@@ -1,6 +1,6 @@
 # DOTNPB_NOTE（ext-hallmark）
 
-このフォルダは、外部スキル Hallmark の一部を、DOT-NPB のプロジェクト用に写したものです。上流の文章（SKILL.md・references・LICENSE）は1バイトも変えていません（`cmp` で一致を確認、2026-12-04）。
+このフォルダは、外部スキル Hallmark の一部を、DOT-NPB のプロジェクト用に写したものです。上流の文章（SKILL.md・references・LICENSE）は1バイトも変えていません（`cmp` で一致を確認、2026-12-04）。ただし 2026-12-04 の独立検証（D1）を受けて、SKILL.md の frontmatter に `disable-model-invocation: true` の1行だけを足した（`version: 2.0.0` の次の行）。自動で選ばれて、このコピーにない scripts を動かそうとするのを防ぐため。名前で呼んだときだけ使う。
 
 ## 出どころ
 - 上流：https://github.com/Nutlope/hallmark
@@ -33,3 +33,7 @@
 - SKILL.md は全文を読んだ。references は全行を走査ツール（`scratchpad/design/phase05/tools/scan_text.py`：URL・シェルコマンド・ホームのパス・秘密情報・注入の文言・フック）で調べ、当たった行を前後とともに読んだ。gates・craft・flow・redesign・data-viz・layout・responsive などは Phase 0 で読み済み（`scratchpad/design/phase0/skill_hallmark_taste.md`）。
 - フック・allowed-tools は frontmatter にない。注入の文言は見つからなかった。
 - 監査日：2026-12-04。報告：`scratchpad/design/phase05/SKILL_ADOPTION.md`
+
+## 上流との差（2026-12-04）
+- SKILL.md：frontmatter に `disable-model-invocation: true` を1行足した。ほかは上流と同じ。
+- references/flow.md などに書かれている `npm i -g puppeteer-core` などのグローバルな導入は、ユーザーの規則で禁止。勧めない・実行しない。
