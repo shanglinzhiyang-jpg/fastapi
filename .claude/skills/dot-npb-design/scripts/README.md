@@ -59,3 +59,8 @@ node $K/browser_perf.js $B $ST $R/perf/base.json 3; node $K/browser_perf.js $A $
 - `canvas_qa.js`（この写し）で上の版の home・390×844：A0/B1/C16/D4（O56v の結果と同じ件数）。`qa_diff.js` で O56v とくらべて増減なし。O56v と欠陥の試作（qa_defect）をくらべると新しい B を 8 件見つけて FAIL。
 - `state_hash.js`（この写し）で上の版・6 日・描かない：`5274c56a92df0068`、simRandPerDay は O56v と同じ。
 - `browser_perf.js`・`same_hl.js` の写しは、文法の確認（`node --check`）だけ（**未実行**）。
+
+## 実行の記録（Phase 0.5 の独立検証 D2、2026-12-05）
+- `build_variant.sh P1base <空のフォルダ> 1`：O56x と sha256 が同じ HTML（6aea1171…）とヘッドレスができた（終了コード 0）。
+- `same_hl.js var/P1base/headless headless109`：`SAME-ALL PASS`（2004 巨人・2011 日本ハム 0d4d8ccb68e2d2af／144）。
+- `browser_perf.js`（P1base・3回）：起動 2,634 ms・セーブの読みこみ 121 ms・セーブ 319 ms・1日 2,380 ms・1フレーム 33.3 ms・ヒープ 117.1→227.7 MB・エラーなし。改修前の基準（O56v）とほぼ同じ。
