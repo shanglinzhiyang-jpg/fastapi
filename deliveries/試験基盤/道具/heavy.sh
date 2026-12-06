@@ -15,6 +15,11 @@
 #   実際にページ（renderer）が 6.8 GB まで増えて、cgroup のメモリ不足で殺された（Target crashed）。見積もり 2600 は小さすぎた。
 #   → 種類 bigbrowser（見積もり 7000）を足し、M3 の「ブラウザ 2 つまで」に数える。browser で呼ばれても、コマンドが BIG_PAT に合うものは bigbrowser として数える。
 #   （動いている heavy.sh を壊さないよう、このファイルは新しいファイルを作って mv で置きかえる）
+# 版2.4（2026-12-06 16:55）：大きい試験が待ち続ける（飢える）のを直した。モードの復元の試験（bigbrowser 7000）が 15:35 から、zh が 15:05 から、
+#   小さいヘッドレスの試験（hl）が次々に枠を取るので 80 分以上始まらなかった。→ M5 を足した。
+#   （動いている heavy.sh を壊さないよう、新しいファイルを作って mv で置きかえる。版2.3 のまま待っているものは、待ちの印を手で作って順番に入れる）
+# 版2.5（2026-12-06 17:05）：優先の順。環境変数 HEAVY_PRIO=1 の試験（修正版 S3 の最終の試験＝ユーザーの指示「独立した優先修正版」）は、
+#   待ち始めの時刻を 1 日前として印に書く（版2.4 のまま待っているものからも、先に待っているものに見える）。ほかは 2.4 と同じ先着順。
 # 決まり（この機械：4 CPU・16 GB。cgroup の上限も 16 GB）：
 #   M1 種類ごとの見積もり（ピーク）：browser 2600・zh 8600・meas 7200・hl 4000・stat 1200（MiB）。
 #   M2 動いている重い試験の見積もりの合計＋始めるものの見積もり ≦ 13500 MiB のときだけ始める。
@@ -22,6 +27,8 @@
 #      s1_zh.js＝zh、s1_meas.js＝meas、s1_stat.js＝stat、s3_fault_hl.js・mode_restore.js のヘッドレス＝hl。chrome-headless-shell の数＝browser）。
 #   M3 ブラウザ（Chromium）は同時に 2 つまで。
 #   M4 始める前に、空きメモリ（MemAvailable）が、始めるものの見積もり以上あること。
+#   M5 先に待ち始めたもの（$L/wait/<pid> に「種類 時刻」）を追い越さない。ただし、自分を始めても、先に待っているそれぞれが入る余地が残る
+#      （いまの合計＋自分＋先のもの ≦ 上限。ブラウザどうしは、先のブラウザが待っていれば始めない）ときだけは先に始めてよい。
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
 L=$S/locks; mkdir -p $L/run
 cls=$1; shift
@@ -54,15 +61,24 @@ ok() { local u; u=$(used)
   { [ $cls = browser ] || [ $cls = bigbrowser ]; } && [ $(( $(n_of browser) + $(n_of bigbrowser) )) -ge 2 ] && return 1
   [ $(( u + ${EST[$cls]} )) -le $BUDGET ] || return 1
   [ "$(mem)" -ge ${EST[$cls]} ] || return 1; return 0; }
+mkdir -p $L/wait; MYT=$(date +%s%N); [ "${HEAVY_PRIO:-5}" -le 1 ] 2>/dev/null && MYT=$((MYT - 86400000000000)); echo "$cls $MYT" > $L/wait/$$
+isb() { [ "$1" = browser ] || [ "$1" = bigbrowser ]; }
+# M5：先に待っているものを追い越すか（追い越すなら 0 以外を返す）
+fifo() { local f p c t u; u=$(used); for f in $L/wait/*; do [ -e "$f" ] || continue; p=${f##*/}; [ "$p" = $$ ] && continue
+    if ! kill -0 "$p" 2>/dev/null || compgen -G "$L/run/*.$p" > /dev/null; then rm -f "$f"; continue; fi
+    read c t < "$f" 2>/dev/null || continue; [ -n "$t" ] && [ "$t" -lt $MYT ] || continue
+    isb $cls && isb $c && return 1
+    [ $(( u + ${EST[$cls]} + ${EST[$c]:-0} )) -le $BUDGET ] || return 1; done; return 0; }
+trap 'rm -f $L/wait/$$' EXIT
 t0=$(date +%s); said=0
 while :; do
   exec 9>$L/mutex; flock 9
-  if ok; then touch $L/run/$cls.$$; flock -u 9; exec 9>&-; break; fi
+  if ok && fifo; then touch $L/run/$cls.$$; rm -f $L/wait/$$; flock -u 9; exec 9>&-; break; fi
   flock -u 9; exec 9>&-
   if [ $said = 0 ]; then echo "heavy.sh: $cls を待つ（見積もりの合計 $(used) MiB＋${EST[$cls]}／上限 $BUDGET・空き $(mem) MiB・browser $(n_of browser) big $(n_of bigbrowser) zh $(n_of zh) meas $(n_of meas) hl $(n_of hl)）" >&2; said=1; fi
   sleep 5
 done
 w=$(( $(date +%s) - t0 )); [ $w -gt 0 ] && echo "heavy.sh: $cls を ${w} 秒待って始めた" >&2
-trap 'rm -f $L/run/$cls.$$' EXIT
+trap 'rm -f $L/run/$cls.$$ $L/wait/$$' EXIT
 "$@"; rc=$?
 exit $rc
