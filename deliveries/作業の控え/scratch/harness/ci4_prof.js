@@ -18,5 +18,5 @@ const t = f => { const a = process.hrtime.bigint(); const r = f(); return [Numbe
   };
   out.ms = {};
   for (const [k, f] of Object.entries(F)) { const xs = []; for (let i = 0; i < 3; i++) xs.push(+t(f)[0].toFixed(1)); out.ms[k] = xs; console.log(k, xs.join(' ')); }
-  fs.writeFileSync(outF, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out.plog), JSON.stringify(out.book));
+  fs.writeFileSync(outF, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out.plog), JSON.stringify(out.book)); process.exit(0);   // 版2：終わったら閉じる（ヘッドレスの時計が残って終わらず、枠を取りつづけた）
 })().catch(e => { console.error('ERR', e.stack); process.exit(1); });

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/r101z; grep -aE '^EXIT' go.out go.killed1.out 2>/dev/null | awk '{print $0}' | sort | uniq | head -70; grep -aE '^EXIT' go.out | wc -l

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness && node --check s3_hl_a.js && node --check s3_e3.js && echo SYNTAX-OK; date +%T; ls $S/run 2>/dev/null; ls /tmp/heavy* 2>/dev/null | head; grep -n '^L=' heavy.sh | head -3; tail -5 $S/tasks/bsitqfzzs.output 2>/dev/null || tail -20 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/bsitqfzzs.output

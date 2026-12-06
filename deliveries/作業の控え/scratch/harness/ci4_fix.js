@@ -111,6 +111,6 @@ function mkPlog(ids, tps, rks, games) { // games: [{h,a,pas:[{p,c,bt,no,bot,side
     R.realByCheck = tot; R.realCondFails = base.flatMap(A => A.conds.filter(c => c.fail).map(c => ({ cond: c.cond, ci: c.ci, n: c.n, fail: c.fail, ex: c.ex.slice(0, 2) })));
     console.log('本物の記録（検査ごと）', JSON.stringify(tot));
   }
-  R.summary = { pass, fail, unverified: unk }; fs.writeFileSync(outF, JSON.stringify(R, null, 1)); console.log('SUMMARY pass', pass, 'fail', fail, 'unverified', unk);
+  R.summary = { pass, fail, unverified: unk }; fs.writeFileSync(outF, JSON.stringify(R, null, 1)); console.log('SUMMARY pass', pass, 'fail', fail, 'unverified', unk); process.exit(0);   // 版2：終わったら閉じる
 })().catch(e => { console.error('ERR', e.stack); fs.writeFileSync(outF, JSON.stringify({ ...R, err: String(e.stack) }, null, 1)); process.exit(1); });
 function num(v, d = 0) { return v !== null && v !== '' && Number.isFinite(Number(v)) ? Number(v) : d; }

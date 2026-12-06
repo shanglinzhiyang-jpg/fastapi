@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e 'const r=require(process.argv[1]); console.log(r.sec, r.pass, r.fail)' $S/out/r101z/bp4_commit.json; head -3 $S/out/r101z/bp4_ui.log | cut -c1-200; grep -n 'O57x\|headless142' $S/out/r101z3/notes.txt | head -3 | cut -c1-200; ls $S/out/dot-npb.O57x.html $S/headless142/engine.js

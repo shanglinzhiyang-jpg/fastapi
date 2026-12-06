@@ -202,3 +202,19 @@
 1159 SKIP node s3_m3smoke.js
 1176 SKIP node ci4_prof.js
 1184 SKIP node s3_idle.js
+1206 RUN node patch_hl.js
+1206 RUN node headless-cli.mjs
+1212 RUN node inputs_protect.js
+1212 SKIP node ci4_memo.js
+1212 SKIP node ci4_memo.js
+1212 SKIP node ci4_memo.js
+1212 SKIP node ci4_memo.js
+1234 SKIP nohup
+1253 SKIP nohup
+1270 SKIP setsid
+1273 SKIP setsid
+1274 SKIP setsid
+1274 SKIP setsid
+1313 SKIP setsid
+1359 SKIP setsid
+1361 SKIP setsid

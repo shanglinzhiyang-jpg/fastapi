@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; for id in A-2 A-4 B-2 B-3 B-5 C-1 C-3 D-1 D-2 D-4 E-3 G-5 G-6; do echo "$id: $(grep -l "$id" *.js 2>/dev/null | tr '\n' ' ')"; done; ls $S/out/r101z3/*.json | xargs -n1 basename | tr '\n' ' '

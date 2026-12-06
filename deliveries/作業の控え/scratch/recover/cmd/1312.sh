@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; head -12 $S/harness/s3_hl_a.js | cut -c1-300; grep -c . $S/harness/s3_hl_a.js; grep -n 'mkdirSync\|process.exit' $S/harness/s3_hl_a.js | head

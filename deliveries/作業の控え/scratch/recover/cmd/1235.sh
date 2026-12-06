@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+tr '\0' ' ' < /proc/22924/cmdline | cut -c1-300; echo; ps -o pid,ppid,lstart,args -p 22924 | cut -c1-120; ps -o pid,args --ppid 22924 | cut -c1-200

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cat $S/work/s1/q4.sh; pgrep -af 's1_zh|heavy.sh zh' | cut -c1-120; tail -3 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/b85kpegd4.output; ls $S/locks/wait; (nohup bash $S/work/reap_fix.sh > $S/work/reap_fix.log 2>&1 &); echo reaper started

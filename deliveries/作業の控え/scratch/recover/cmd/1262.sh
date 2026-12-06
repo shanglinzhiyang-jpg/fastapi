@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; kill 26603 26921 26923 25607 2>/dev/null; sleep 1; pgrep -af 's3_fault_hl' | cut -c1-80; echo "EXIT laneH2 stopped-for-final $(date +%T)" >> $S/out/r101z3/laneH2.out; ls $S/harness/same_hl.js $S/.claude 2>/dev/null; find $S /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/.claude -name same_hl.js 2>/dev/null | head -3

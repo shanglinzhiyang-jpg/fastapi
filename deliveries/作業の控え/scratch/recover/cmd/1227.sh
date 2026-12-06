@@ -1,0 +1,4 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; L=$S/locks; cd $S/harness && mv heavy.sh.new heavy.sh && mkdir -p $L/wait
+reg() { local p=$1 c=$2; kill -0 $p 2>/dev/null || { echo "$p gone"; return; }; ls $L/run/*.$p >/dev/null 2>&1 && { echo "$p running"; return; }; local t=$(date -d "$(ps -o lstart= -p $p)" +%s); echo "$c ${t}000000000" > $L/wait/$p; echo "reg $p $c $t"; }
+reg 22867 zh; reg 10921 bigbrowser; reg 26923 hl; reg 23685 browser; reg 6540 hl; ls -la $L/wait; ls $L/run; rm -rf $S/work/heavytest

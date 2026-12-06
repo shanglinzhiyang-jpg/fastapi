@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/out | grep -E '^r9[0-9]|^r100'; for d in r98 r101 r101s3; do for f in bp4_commit bp4_ui bui r44_hl r46_hl r47_hl; do L=$S/out/$d/$f.log; [ -f $L ] && echo "$d/$f: $(grep -acE '^FAIL' $L) FAIL: $(grep -aE '^FAIL' $L | awk '{print $2}' | tr '\n' ' ')"; done; done

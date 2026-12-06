@@ -1,0 +1,7 @@
+{"id":"D-4","at":"2026-12-06T22:35:24","before":{"html":"dot-npb.O57x.html","sha16":"f7a7d9dcbff14a08"},"after":{"html":"dot-npb.O57z3.html","sha16":"a667ccd2e7070efa"},
+ "checks":[
+  {"id":"D-4a","d":"ビルドのガード（1035 FINAL の区間・head・tail がバイト単位で同じでないと build.py が止まる）が働いたまま、O57z3 のビルドが出力まで終わった","st":"PASS","v":{"log":"work/s3/build_O57z3.log","last":"patches=281 modules=158","guardInBuildPy":"build.py 106行 sys.exit('[build] 1035 FINAL region changed — refused')"}},
+  {"id":"D-4b","d":"O57x（S3 の前）→ O57z3 の HTML の差は、行の追加だけ（消した行・書きかえた行が0）","st":"PASS","v":{"added":217,"removed":0,"hunks":"137901a137902,138118 ","diff":"work/s3/d4_O57x_O57z3.diff"}},
+  {"id":"D-4c","d":"足した行は S3 のモジュール2本（tm_O53_99_zzzzz3day.js・tm_O53_99_zzzzz4arc.js）だけで、サッカーの語（soccer・サッカー）を1つもふくまない（サッカーの処理は1行も変わっていない）","st":"PASS","v":{"modules":["tm_O53_99_zzzzz3day.js","tm_O53_99_zzzzz4arc.js"],"soccerHits":0}},
+  {"id":"D-4n","d":"記録：zzzzz4arc は 1035 の詳しい記録の一覧（N.ai1035Arc.g）の『保存中』の印を、取り消しのあとに日の前の物へつなぎなおす（記録の中身・1035 の判断・計算は変えない。1035 の区間の外から包む）","st":"INFO","v":{}}
+ ]}

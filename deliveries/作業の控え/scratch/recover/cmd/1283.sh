@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; date +%T; for l in FH1 FH2 FB1 FB2 RF; do echo "$l: $(tail -2 $F/lane$l.out | tr '\n' ' ' | cut -c1-160)"; done; ls $S/locks/run; tail -2 $S/out/ci4/memo2.out; tail -3 $S/out/ci4/k1.out; free -m | sed -n 2p

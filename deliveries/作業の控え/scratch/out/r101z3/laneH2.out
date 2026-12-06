@@ -1,0 +1,14 @@
+==> rhl_legacy 22:27:37
+EXIT rhl_legacy 0
+==> rhl_shadow 22:27:37
+EXIT rhl_shadow 0
+==> rhl_physics-v1 22:27:37
+EXIT rhl_physics-v1 0
+==> fhl_legacy 22:27:37
+EXIT fhl_legacy 0
+==> fhl_shadow 22:27:37
+EXIT fhl_shadow 0
+==> fhl_physics-v1 22:27:37
+EXIT fhl_physics-v1 0
+LANEH_DONE 22:27:37
+EXIT laneH2 stopped-for-final 22:35:20

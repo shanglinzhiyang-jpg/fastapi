@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; for f in $S/locks/run/*; do echo "== $(basename $f): $(cat $f | head -c 300)"; done; ps aux | grep -c '[c]hrome.*--type=renderer'; ps aux | grep -E '[n]ode .*(s3_|mode_restore|bp)' | awk '{print $2, substr($0,index($0,$11),140)}'

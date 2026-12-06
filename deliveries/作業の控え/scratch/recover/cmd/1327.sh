@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps -o pid,ppid,etime,args -p 27293 | cut -c1-200; P=$(ps -o ppid= -p 27293 | tr -d ' '); ps -o pid,ppid,etime,args -p $P | cut -c1-200; P2=$(ps -o ppid= -p $P | tr -d ' '); ps -o pid,ppid,etime,args -p $P2 | cut -c1-200; ps -o pid,etime,args -p 10921 | cut -c1-200; pgrep -af mode_restore | cut -c1-160

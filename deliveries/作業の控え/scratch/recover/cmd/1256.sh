@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; grep -n "daytx-3\|O57z3\|headless146\|mods_s3d" $O/notes.txt | cut -c1-300 | head -20; wc -l $O/notes.txt

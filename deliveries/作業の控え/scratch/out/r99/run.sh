@@ -1,0 +1,68 @@
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+cd $S/harness
+H=../out/dot-npb.O57w.html HD=../headless141 O=$S/out/r99
+# r99：O57w（修正版 S1：zoneHot のメモの鍵・ドラフトの記録の写し）の全体の回帰試験。r98（O57v）とくらべる
+t() { local name=$1 to=$2; shift 2; ( timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+# 重い試験の同時実行の制限（harness/heavy.sh）：Chromium の試験は tb、大きなメモリのヘッドレスは tz
+tb() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh browser timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+tz() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh zh timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+laneA() {
+ tb stand 3000 node stand_ui.js $H ../out/dot-npb.O56n.html $O/stand.json $O/standshots
+ tb yrv 2000 node yrv_ui.js $H ../out/dot-npb.O56p.html $O/yrv.json $O/yrvshots
+ tb tip 2000 node tip_ui.js $H ../out/dot-npb.O56m.html $O/tip.json $O/tipshots
+ tb ob8_ui 2000 node ob8_ui.js $H ../work/ob8/ob8.json $O/ob8_ui.json $O/ob8shots
+ tb bui 2000 node body_ui.js $H $O/bui.json $O/buis
+ tb dbl_ui 2000 node dbl_ui.js $H ../out/dot-npb.O56f.html $O/dbl_ui.json $O/dblshots
+ tb r49_ui 2000 node r49_ui.js $H $O/r49_ui.json $O/r49shots
+ mkdir -p $O/aiuis $O/hrbs $O/hrps $O/hrvs $O/plogs
+ tb aiui 2000 node off_aiui.js $H ../cache/o1d_md76.json $O/aiui.json $O/aiuis
+ tb hrbat 2000 node off_hrbat.js $H ../cache/o1d_md76.json $O/hrbat.json $O/hrbs
+ tb hrp 2000 node off_hrp.js $H ../cache/o1d_md76.json $O/hrp.json $O/hrps
+ tb hrvenue 2000 node off_hrvenue.js $H ../cache/o1d_md76.json $O/hrvenue.json $O/hrvs
+ tb plog_ui 2000 node plog_ui.js $H ../cache/o1d_md76.json $O/plog_ui.json $O/plogs
+}
+laneB() {
+ tb kmui 2000 node km_new_ui.js $H $O/kmui.json $O/kmshots
+ tb f28 2000 node fix28_ui.js $H $O/f28.json $O/f28s
+ tb dhdbl 3000 node off_dhdbl.js $H $O/dhdbl.json $O/dhshots
+ tb pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O56t.html $S/out/r76/pq_state.json $O/pq_ui.json $O/pqshots
+ tb obemb 2000 node obemb_ui.js $H ../out/dot-npb.O56r.html $O/obemb.json $O/obembshots
+ tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57w.html $S/headless141 $S/work/eq44/start.json 10 $O/eq10.json 7
+ tb bp4_ui 2000 node bp4_ui.js $H $O/bp4_ui.json $O/bp4_ui_tx_error.png
+}
+laneC() {
+ t r44_hl 1500 node r44_hl.js $HD ../headless108 $O/r44_hl.json $O/w44
+ t r42_hl 1500 env R42_LATER=大久保博元 node r42_hl.js $HD ../headless106 $O/r42_hl.json $O/w42
+ t r43_hl 1500 node r43_hl.js $HD ../headless107 $O/r43_hl.json $O/w43
+ t r46_hl 2400 node r46_hl.js $HD ../headless110 $O/r46_hl.json
+ t r47_hl 2400 node r47_hl.js $HD ../headless111 $O/r47_hl.json
+ t r47_real 2400 node r47_real.js $HD $O/r47_real.json
+ t r48_hl 2400 node r48_hl.js $HD ../headless111 $O/r48_hl.json
+ t bp4_commit 3000 env BP_MODEL=bp-1.1 node bp4_commit.js $HD ../headless123 ../headless122 ../headless121 $O/bp4_commit.json
+ t bp4_tx 2000 node bp4_tx.js $HD $O/bp4_tx.json
+ t bp3_unit 1200 node bp3_unit.js $HD $O/bp3_unit.json
+ t bp3_cov 1200 node bp3_cov.js $HD $O/bp3_cov.json
+ t bp1_unit 1200 node bp1_unit.js $HD $O/bp1_unit.json
+ t bp4_season 3600 node bp4_season.js $HD $O/bp4_season.json G 41
+ t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r99map 4
+ t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r99save
+ t bp3_shadow 3000 node bp3_shadow.js $HD $O/bp3_shadow.json g2004 1
+}
+laneD() {
+ t plog_hl 2400 node plog_hl.js $HD $O/plog_hl.json 30 41 G
+ t plog_season 3000 node plog_season.js $HD ../headless126 $O/plog_season.json
+ t bp5_season 5400 node bp5_season.js $HD $O/bp5_season.json G 41
+ t same_hl 5400 node /home/user/fastapi/.claude/skills/dot-npb-design/scripts/same_hl.js $HD ../headless132
+}
+laneE() {
+ mkdir -p $O/p7
+ t p7_a2 5400 node p7_a2.js $HD ../headless140 $O/p7/a2 41 3
+ t p7_e4 3000 node p7_e4.js $HD $O/p7/e4.json
+ t p7_b 5400 node p7_b.js $HD $O/p7/b $O/p7/b.json
+ t p7_d 3000 node p7_d.js $HD $O/p7/d.json
+ t p7_c 5400 node p7_c.js $HD $O/p7/c $O/p7/c.json
+ t bp2_api 2400 node bp2_api.js $HD ../headless121 $O/bp2_api.json # 修正版 S2 の r100 とくらべる土台（BP2-A10 の前の決まり）
+}
+laneA & laneB & laneC & laneD & wait
+laneE
+echo R99-DONE > $O/done.txt

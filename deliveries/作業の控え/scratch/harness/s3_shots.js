@@ -2,6 +2,8 @@
 // node s3_shots.js <html> <physics-v1 の状態.json> <outDir> <out.json>
 // (1) 未知のモード（physics-v9）のセーブで「次の日へ」→「物理エンジンの設定」の窓（始める前の検査で止めた）
 // (2) legacy のセーブで「次の日へ ▶ 1週間」の途中、プロ野球の1日の処理がエラー（試験だけ：processDay を1回だけ投げる関数にする）→「処理のエラー」の窓（その日を取り消した）
+// 版2（2026-12-06 17:20 道具の直し）：版1は await window.__solo.start(...) で、プロ野球の画面が閉じるまで終わらない約束を待っていた（16:13 の EXIT 124 も、待ちの時間ではなくこれが原因と考えられる）。
+//   → 待たずに呼び、画面が積まれるまで（最大30秒）待つ。基準は変えない。
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const [html, physF, outDir, outF] = process.argv.slice(2);
@@ -22,7 +24,7 @@ const CASES = [
       p.on('pageerror', e => errs.push('pageerror: ' + (e.stack || e.message).slice(0, 300)));
       await p.addInitScript(() => { window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { }; });
       await p.goto('file://' + path.resolve(html), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1500);
-      await p.evaluate(async j => { await window.__solo.start(JSON.parse(j), false); }, cs.st); await p.waitForTimeout(2500);
+      await p.evaluate(async j => { const pr = window.__solo.start(JSON.parse(j), false); pr.catch(e => console.error('[test] start', e)); { const G0 = window.__game, t0 = performance.now(); while (!(G0.stack && G0.stack.length) && performance.now() - t0 < 30000) await new Promise(r => setTimeout(r, 50)); if (!(G0.stack && G0.stack.length)) throw new Error('[test] start：30秒で画面が積まれない'); } }, cs.st); await p.waitForTimeout(2500);
       const modal = () => p.evaluate(() => { const sc = window.__game.ui(), m = sc && sc.modal; return m ? { kind: m.kind, title: m.title || '', lines: (m.lines || []).slice(0, 8) } : null; });
       for (let i = 0; i < 16; i++) { const m = await modal(); if (!m) { await p.waitForTimeout(600); if (!(await modal())) break; continue; } await p.evaluate(() => { const sc = window.__game.ui(), m = sc.modal; sc.modal = null; try { m.res(0); } catch (e) { } }); await p.waitForTimeout(500); }
       const day0 = await p.evaluate(() => window.__game.state.day);

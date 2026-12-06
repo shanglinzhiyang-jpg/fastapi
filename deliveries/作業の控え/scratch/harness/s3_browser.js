@@ -12,6 +12,11 @@
 //   M3：セーブを開く前に毎回ページを読みなおす（新しいページで1回ずつ測るのと同じ。前の回のページの記憶が残らない）。同じページで開きなおした回は B-0s に参考として記録する。
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+// 版5（2026-12-06 17:10）：A-1 を計画のとおりにそろえた（版4までは「physics-v9」「版 bp-0.9」×「1日（ホストの1日）」「1週間」だけで、計画の A-1 より少なかった）。
+//   A-1x：未知のモード4種（physics-v9・PHYSICS-V1・空の文字・数の2）と版のちがい（bp-9.9）× 5つの操作（次の日へ・1週間・監督の次の試合へ・プロ野球を開く（残りの日あり）・眠る＝ホストの1日）。
+//   A-3 を shadow・physics-v1 にも（版4までは legacy だけ）。合否の基準は計画の A-1・A-3 のまま（あとから変えていない）。最終の版 O57z3 の試験（r101f）の前に足した。
+// M5（2026-12-06 17:05）：開く前にタイトルの花火（window.__TitleFX）を止める。本物の流れ（新しく始める・続きから）はタイトルを出るとき FX('stop') を呼ぶが、
+//   試験はタイトルを通らず openNPB を直接呼ぶので、花火が裏で動きつづけ、Math.random（試験では数える乱数）を引いていた（s3_idle：3モードとも 3 秒で 1300〜2300 回）。
 const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys, dropArcAt, dropWall } = require('./s3_lib.js');
 const hb = s => h(normMark(s ? JSON.parse(s) : null));
 const [htmlA, htmlB, physF, outF, modesA, maxA] = process.argv.slice(2);
@@ -38,7 +43,7 @@ async function boot(file) {
 const PAGE = `
 window.__s3 = {
   ev: s => window.__tmEval(s),
-  open(j) { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; },
+  open(j) { try { if (window.__TitleFX) window.__TitleFX.stop(); } catch (e) { } window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; },
   snapS() { const G = window.__game, c0 = window.__rcnt, s = window.__tmEval('bp4TxSnap')(G); const bpm = s.bpm ? JSON.parse(JSON.stringify(s.bpm, (k, v) => k === 'ms' ? undefined : v)) : null;
     const A = G.state.npb && G.state.npb.ai1035Arc, now = Date.now(); const fl = A && Array.isArray(A.g) ? A.g.map((e, i) => (e && e.st === 'saving' && now - (+e.at || 0) < 10000) ? i : -1).filter(i => i >= 0) : [];
     return { json: s.json, vol: JSON.stringify(s.vol), bpm: JSON.stringify(bpm), rng: window.__rget(), rcnt: window.__rcnt, snapDraws: window.__rcnt - c0, day: G.state.day, fl, sync: true }; },
@@ -53,8 +58,8 @@ window.__s3 = {
     try { G.soloNextDay(); } catch (e) { thrown = String(e && e.message || e).slice(0, 200); }
     const notes = (G.morningNotes || []).map(String); G.morningNotes = []; window.__rthrow = 0;
     return { rngSeed: rs, rngEnd: window.__rget(), draws: window.__rcnt - c0, threwAt: window.__rthrew ? window.__rthrew - c0 : 0, thrown, notes: notes.filter(t => /処理のエラー|物理エンジンの設定/.test(t)).map(t => t.slice(0, 500)), nNotes: notes.length }; },
-  async week(seed, K, days) { const G = window.__game, N = G.state.npb; window.__reseed(seed); const rs = window.__rget(); window.__rthrow = K ? window.__rcnt + K : 0; window.__rthrew = 0; const c0 = window.__rcnt; const sc = { queue: [], say: (t) => { sc.said = t; } }; let thrown = null;
-    try { await window.__tmEval('soloNext')(sc, G, N, days || 7, true); } catch (e) { thrown = String(e && e.message || e).slice(0, 200); }
+  async week(seed, K, days, auto) { const G = window.__game, N = G.state.npb; window.__reseed(seed); const rs = window.__rget(); window.__rthrow = K ? window.__rcnt + K : 0; window.__rthrew = 0; const c0 = window.__rcnt; const sc = { queue: [], say: (t) => { sc.said = t; } }; let thrown = null;
+    try { await window.__tmEval('soloNext')(sc, G, N, days || 7, auto === false ? false : true); } catch (e) { thrown = String(e && e.message || e).slice(0, 200); }
     window.__rthrow = 0; return { rngSeed: rs, rngEnd: window.__rget(), draws: window.__rcnt - c0, threwAt: window.__rthrew ? window.__rthrew - c0 : 0, thrown, said: sc.said, queue: sc.queue.map(q => ({ title: q.title, text: (q.text || []).join(' / ').slice(0, 400) })).filter(q => /処理のエラー|物理エンジンの設定/.test(q.title)), nQueue: sc.queue.length, day: G.state.day }; },
   // 直接の注入（B-1d）：エンジンの関数（同じスコープの名前）か毎日の処理 HOOKS の1つを、「元を呼んでから、n 回目に1回だけ投げる」関数にする（試験だけ）
   inject(fn, n) { window.__s3.injFired = 0;
@@ -62,6 +67,11 @@ window.__s3 = {
       H[i] = function () { const r = o.apply(this, arguments); if (++c === n) { H[i] = o; window.__s3.injFired = 1; throw new Error('S3 試験のエラー（毎日の処理 HOOKS[' + i + '] のあと）'); } return r; }; window.__s3.injUndo = () => { H[i] = o; }; return i; }
     window.__tmEval('(() => { const o = ' + fn + '; let c = 0; ' + fn + ' = function () { const r = o.apply(this, arguments); if (++c === ' + n + ') { ' + fn + ' = o; window.__s3.injFired = 1; throw new Error("S3 試験のエラー（' + fn + ' のあと）"); } return r; }; window.__s3.injUndo = () => { ' + fn + ' = o; }; })()'); return fn; },
   injEnd() { const f = window.__s3.injFired; try { window.__s3.injUndo && window.__s3.injUndo(); } catch (e) { } window.__s3.injUndo = null; return f; },
+  async kmOne(seed) { const G = window.__game, N = G.state.npb; window.__reseed(seed); const rs = window.__rget(), c0 = window.__rcnt; const sc = { queue: [], say: (t) => { sc.said = t; } }; let thrown = null, ret = null;
+    try { ret = await window.__tmEval('kmPlayOne')(sc, G, N); } catch (e) { thrown = String(e && e.message || e).slice(0, 200); }
+    return { rngSeed: rs, rngEnd: window.__rget(), draws: window.__rcnt - c0, thrown, ret: ret === true ? true : ret === false ? false : typeof ret, said: sc.said, queue: sc.queue.map(q => ({ title: q.title, text: (q.text || []).join(' / ').slice(0, 400) })).filter(q => /処理のエラー|物理エンジンの設定/.test(q.title)), nQueue: sc.queue.length }; },
+  openM(j) { const c0 = window.__rcnt; window.__s3.open(j); const G = window.__game, N = G.state.npb; const notes = (G.morningNotes || []).map(String); G.morningNotes = [];
+    return { draws: window.__rcnt - c0, notes: notes.filter(t => /物理エンジンの設定|処理のエラー/.test(t)).map(t => t.slice(0, 500)), nNotes: notes.length, lastDay: N ? N.lastDay : null, day: G.state.day, done: N && N.S ? N.S.done : null }; },
   info() { try { return window.__daytx ? window.__daytx.info() : null; } catch (e) { return 'err ' + e.message; } },
   phys() { let dec = null, n = null; try { dec = window.__tmEval('BP4').summary().decided; } catch (e) { dec = 'err'; } try { n = window.__tmEval('BP2_S').n; } catch (e) { n = 'err'; } return { inst: window.__bp2 ? window.__bp2.installed() : null, dec, n }; },
 };`;
@@ -107,6 +117,44 @@ const OPEN = async (B, j) => { const t0 = Date.now(); await B.p.reload({ waitUnt
     const dd = cmp(s3, sL).filter(x => x !== 'セーブ全体' && x !== '物理（セーブの中）');
     C('A-3', '未知のモードで止まったあと、物理エンジンの設定で legacy を選びなおすと進み、土台の legacy のセーブで1日進めた回と、日付・選手・成績・練習・乱数が同じ（物理の設定の項目そのものは選びなおしの記録があるので除く）',
       !!(rs.ok && dd.length === 0 && r3.draws === rL.draws && s3.rng === sL.rng && s3.day === sL.day), { reselect: rs, diff: dd, diffAll: cmp(s3, sL), draws: [r3.draws, rL.draws], rng: [s3.rng, sL.rng] });
+    try {   // 版5 の追加：道具のエラーで、あとの B〜の試験を止めない
+    // ---- A-1x（版5）：計画 A-1 の全部（未知のモード4種と版のちがい × 5つの操作） ----
+    const OPENM = async j => { await B.p.reload({ waitUntil: 'load', timeout: 180000 }); await B.p.waitForTimeout(1200); await B.p.evaluate(PAGE); if (B.armed) await B.p.evaluate(() => window.__s3.arm()); RL.n++; R.reload = RL; return B.p.evaluate(x => window.__s3.openM(x), j); };
+    const VX = { 'physics-v9': N => { N.bpMode = 'physics-v9'; }, 'PHYSICS-V1': N => { N.bpMode = 'PHYSICS-V1'; }, '空の文字': N => { N.bpMode = ''; }, '数の2': N => { N.bpMode = 2; }, '版 bp-9.9': N => { N.bpMode = 'physics-v1'; N.bpModeVer = 'bp-9.9'; } };
+    const msgOK = m => /物理エンジン/.test(m) && /選びなおす/.test(m) && /何も進めていない/.test(m);
+    for (const [vk, vf] of Object.entries(VX)) {
+      const jv = variant(physJ, vf);
+      for (const [ok, run, pick] of [
+        ['次の日へ', () => p.evaluate(() => window.__s3.week('a1x', 0, 1, false)), r => (r.queue || []).map(q => q.title + ' ' + q.text).join('\n')],
+        ['1週間', () => p.evaluate(() => window.__s3.week('a1x', 0, 7)), r => (r.queue || []).map(q => q.title + ' ' + q.text).join('\n')],
+        ['監督の次の試合へ', () => p.evaluate(() => window.__s3.kmOne('a1x')), r => (r.queue || []).map(q => q.title + ' ' + q.text).join('\n')],
+        ['眠る（ホストの1日）', () => p.evaluate(() => window.__s3.day('a1x', 0)), r => (r.notes || []).join('\n')]]) {
+        await OPEN(B, jv); const s0 = await p.evaluate(() => window.__s3.snap()); const i0 = await p.evaluate(() => window.__s3.info());
+        const r = await run(); const s1 = await p.evaluate(() => window.__s3.snap()); const i1 = await p.evaluate(() => window.__s3.info()); const d = cmp(s0, s1), msg = pick(r);
+        C(`A-1x[${vk}・${ok}]`, `物理のモードが「${vk}」のセーブで${ok}：始める前に止まり、日付・日程・選手・成績・練習・経験値・疲労・物理・セーブの中身が前と同じ。乱数を1回も引かない。理由と選びなおし方の窓が出る`,
+          d.length === 0 && r.draws === 0 && r.rngEnd === r.rngSeed && !r.thrown && i1.stop === i0.stop + 1 && msgOK(msg), { diff: d, draws: r.draws, rng: [r.rngSeed, r.rngEnd], thrown: r.thrown, day: [s0.day, s1.day], stop: [i0.stop, i1.stop], msg: msg.slice(0, 300) });
+      }
+      // プロ野球を開く（残りの日あり）：lastDay を1日前にしたセーブを開く。残りの日の処理（advance）が始める前に止まる。比べる相手は、同じモードで残りの日の無いセーブを開いた回（lastDay だけそろえる）
+      { const jn = jv, jp = variant(physJ, N => { vf(N); N.lastDay = Number(N.lastDay) - 1; });
+        const on = await OPENM(jn); const sn = await p.evaluate(() => window.__s3.snap()); const inn = await p.evaluate(() => window.__s3.info());
+        const op = await OPENM(jp); const sp = await p.evaluate(() => window.__s3.snap()); const ip = await p.evaluate(() => window.__s3.info());
+        const o = JSON.parse(sp.json); const pendKept = o.npb && Number(o.npb.lastDay) === Number(JSON.parse(sn.json).npb.lastDay) - 1; if (o.npb) o.npb.lastDay = JSON.parse(sn.json).npb.lastDay; const spN = { ...sp, json: JSON.stringify(o) };
+        const d = cmp(sn, spN), msg = (op.notes || []).join('\n');
+        C(`A-1x[${vk}・プロ野球を開く（残りの日あり）]`, `物理のモードが「${vk}」で残りの日があるセーブを開く：残りの日の処理の前に止まり、残りの日のまま（lastDay が進まない）。ほかは残りの日の無いセーブを開いた回と同じ。開くときに引いた乱数の数も同じ（S3 が引かない）。理由と選びなおし方`,
+          pendKept && d.length === 0 && op.draws === on.draws && ip.stop === inn.stop + 1 && msgOK(msg), { pendKept, diff: d, draws: [on.draws, op.draws], lastDay: [on.lastDay, op.lastDay], stop: [inn.stop, ip.stop], msg: msg.slice(0, 300) }); }
+    }
+    // ---- A-3（版5）：shadow・physics-v1 を選びなおしても、最初からそのモードのセーブと同じ ----
+    for (const M of ['shadow', 'physics-v1']) {
+      const jU = variant(physJ, N => { delete N.bpExtras; N.bpMode = 'physics-v9'; });
+      await OPEN(B, jU); const rStop = await p.evaluate(() => window.__s3.day('a1', 0));
+      const rs = await p.evaluate(m => { const N = window.__game.state.npb; const s = window.__bp2.setMode(N, m); return { ok: s && s.ok, err: s && s.err }; }, M);
+      const r3 = await p.evaluate(() => window.__s3.day('a3', 0)); const s3 = await p.evaluate(() => window.__s3.snap());
+      await OPEN(B, ST[M]); const rM = await p.evaluate(() => window.__s3.day('a3', 0)); const sM = await p.evaluate(() => window.__s3.snap());
+      const dd = cmp(s3, sM).filter(x => x !== 'セーブ全体' && x !== '物理（セーブの中）');
+      C(`A-3[${M}]`, `未知のモードで止まったあと、物理エンジンの設定で ${M} を選びなおすと進み、最初から ${M} のセーブで1日進めた回と、日付・選手・成績・練習・乱数が同じ（物理の設定の項目そのものとセーブ全体は、選びなおしの記録があるので除く）`,
+        !!(rStop.draws === 0 && rs.ok && dd.length === 0 && r3.draws === rM.draws && s3.rng === sM.rng && s3.day === sM.day), { stopDraws: rStop.draws, reselect: rs, diff: dd, diffAll: cmp(s3, sM), draws: [r3.draws, rM.draws], rng: [s3.rng, sM.rng], day: [s3.day, sM.day] });
+    }
+    } catch (e) { C('A-1x・A-3x[道具のエラー]', '版5 で足した A-1x・A-3（shadow・physics-v1）の道具がエラーで止まった（試験の結果ではない）', false, { err: String(e && e.stack || e).slice(0, 600) }); }
     R.errsA = B.errs.slice(0, 6); await B.b.close(); }
   // ---- B：途中のエラー（各モード） ----
   for (const M of MODES) {

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; grep -il 'guard\|refused\|1035' work/s3/build_O57z3.log; grep -i 'guard\|final' work/s3/build_O57z3.log | head; ls harness | grep -i -E 'soccer|sc_same|mod_diff|d4' | head; ls work/s3 | grep -i mods

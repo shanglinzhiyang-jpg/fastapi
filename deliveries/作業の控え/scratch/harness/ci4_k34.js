@@ -9,12 +9,15 @@ const boot = async (hd, save) => { const { DotHeadless } = require(path.resolve(
 const fp = H => ({ save: hash(H.saveText()), rng: String(H._rngState()), clock: String(H.w.__detGet ? H.w.__detGet() : null) });
 // 出力の中の、実行のたびに変わる時間の欄（ms・elapsed など）は比べない（ヘッドレスは時計を固定するが、生の時計で測る欄があるため）
 const stable = o => JSON.stringify(o, (k, v) => (k === 'ms' || k === 'elapsedMs' || k === 'tookMs') ? undefined : v);
-const K4CMDS = [['getPitchLog', {}], ['getPitchLog', { team: 'G' }], ['searchPitches', {}], ['searchPitches', { team: 'G', limit: 200 }], ['getCatcherAnalysis', {}], ['getSplits', {}], ['getRecent', {}], ['getGameHighlights', {}], ['getState', {}], ['getTeamStats', {}]];
+// 版2（2026-12-06 17:00 試験の直し）：getPitchLog は引数 gameId が要る。版1は {}・{team} を渡していて、両方の版で NO_LOG になっていた（K-4 の okAll が通らない原因）。
+//   保存中の詳しい記録（S.ai1035.recent）の最初と最後の試合の gameId を渡す（基準は変えない：両方の版で同じ出力・全部 ok）
+const K4CMDS = [['getPitchLog', { gameId: '@recent0' }], ['getPitchLog', { gameId: '@recentLast' }], ['searchPitches', {}], ['searchPitches', { team: 'G', limit: 200 }], ['getCatcherAnalysis', {}], ['getSplits', {}], ['getRecent', {}], ['getGameHighlights', {}], ['getState', {}], ['getTeamStats', {}]];
 const K3CMDS = [['getLeadDictionary', {}], ['getReasonAudit', {}], ['getReasonAudit', { detail: true }], ['getCenterStats', { by: 'team' }], ['getCenterStats', { by: 'count' }], ['getCountTable', {}], ['getBatteryTable', { kind: 'C' }], ['getBatteryTable', { kind: 'P' }], ['getBatteryTable', { kind: 'X' }], ['getBatteryTable', { kind: 'T' }]];
 (async () => {
   if (cmd === 'k4') {
     const [, hd, save, outF] = process.argv.slice(2); const H = await boot(hd, save); const f0 = fp(H), out = { hd: path.basename(hd), f0, cmds: {} };
-    for (const [c, a] of K4CMDS) { const r = await H.run({ command: c, args: a }); out.cmds[c + JSON.stringify(a)] = { ok: r.ok !== false, err: r.error ? (r.error.code || String(r.error)) : null, h: hash(stable(r)), len: stable(r).length }; }
+    const rec = ((H._need().S.ai1035 || {}).recent || []).map(g => g.key); out.recentKeys = rec;
+    for (const [c, a0] of K4CMDS) { const a = a0.gameId === '@recent0' ? { gameId: rec[0] } : a0.gameId === '@recentLast' ? { gameId: rec[rec.length - 1] } : a0; const r = await H.run({ command: c, args: a }); out.cmds[c + JSON.stringify(a0)] = { ok: r.ok !== false, err: r.error ? (r.error.code || String(r.error)) : null, h: hash(stable(r)), len: stable(r).length }; }
     out.f1 = fp(H); out.roChanged = H.roChanged || 0; fs.writeFileSync(outF, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out).slice(0, 2000)); process.exit(0);
   }
   if (cmd === 'k3') {

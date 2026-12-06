@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; L=$S/locks; t=$(date -d "$(ps -o lstart= -p 22924)" +%s); echo "zh ${t}000000000" > $L/wait/22924; rm -f $L/wait/22867; ls -la $S/work/s1/t/q3.done; tail -2 $S/work/s1/t/zh_a3.log; echo "--- 2026-12-06 $(date +%T) zh_a3 のキュー（q4）が 30 分の背景の上限で止められた（待っている間）。heavy.sh 版2.4（先着順）のあと、上限 2 時間でやりなおす" >> $S/work/s1/t/zh_a3.log

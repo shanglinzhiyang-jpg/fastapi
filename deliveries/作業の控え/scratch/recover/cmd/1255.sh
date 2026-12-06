@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; for h in headless142 headless143 headless144 headless145 headless146; do echo "$h $(grep -o "s3-daytx-[0-9a-z]*" $h/engine.js | sort -u | tr '\n' ' ') $(sha256sum $h/engine.js | cut -c1-12) $(cat $h/BUILD* 2>/dev/null | head -1 | cut -c1-80)"; done; ls -d out/dot-npb.O57z*.html; grep -o "s3-daytx-[0-9a-z]*" out/dot-npb.O57z.html out/dot-npb.O57z2.html out/dot-npb.O57z3.html | sort -u

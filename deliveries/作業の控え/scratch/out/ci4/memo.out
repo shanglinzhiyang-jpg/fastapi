@@ -1,0 +1,6 @@
+EXIT memo_real 0
+EXIT memo_legacy 0
+EXIT memo_shadow 0
+EXIT memo_physics-v1 0
+MEMO_DONE 22:33:59
+EXIT memo.sh stopped 17:06（timeout が待ちの時間もふくむため。memo2.sh で入れなおし）

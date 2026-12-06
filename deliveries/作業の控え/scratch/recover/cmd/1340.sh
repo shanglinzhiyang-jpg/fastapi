@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -an 'ERR\|crash\|Error' $S/out/r101z3/mode_restore_before2.log | cut -c1-300 | tail -5; ls -la $S/out/r101z3/ | grep -i mode_restore; cat $S/work/wait_mrb2.sh | head -20; sed -n 1,60p $S/harness/mode_restore.js | cut -c1-260 | grep -n 'chromium\|launch\|for (const\|page\|M-2\|M-3' | head -20

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cat /sys/fs/cgroup/memory.max 2>/dev/null; cat /proc/self/cgroup; for f in /sys/fs/cgroup/process_api/*/claude-code-bash/memory.max /sys/fs/cgroup/memory.max; do [ -f $f ] && echo "$f $(cat $f)"; done 2>/dev/null; grep MemTotal /proc/meminfo; S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; tail -n 12 $S/out/r101z3/mode_restore_before2.log | cut -c1-300

@@ -1,0 +1,78 @@
+22:29:58 mode_restore_before（O57w）：ヘッドレスの M-1 ×3 は合格。ブラウザの段で page.evaluate: Target crashed（mode_restore.js:50）。メモリの逼迫の疑い（実行中：s3_browser・s3_review_hl・same_hl）。結果ではなく実行の失敗。あとで1本だけで再実行する。
+22:29:58 heavy.sh 版2.3（bigbrowser 7000・mode_restore.js を自動で bigbrowser）。laneB5＝mode_restore_before2 を順番待ちに入れた。
+22:30:31 s3_review_br 版3：physics-v1 の bpModeVer を BP4_VER に（版2は BP2_VER で、physics-v1 の G-3・G-7・G-8 が始める前の検査で止まっていた＝道具の誤り）。laneB6 で physics-v1 だけ再実行。
+
+## 16:00〜 S3 の直し（試験で見つけたもの）
+- G-9（review_br の legacy・shadow で FAIL）：bp4TxRestore が JSON の写しから一覧 ai1035Arc.g をもどすため、写しの時に保存中（st 'saving'）だった項目は新しい入れ物になり、
+  IndexedDB の書きこみの完了（alogSave の .then）が元の入れ物に 'ok' を書いても、もどした一覧は 'saving' のまま。
+  → 新しいモジュール tm_O53_99_zzzzz4arc.js（ARCREL_VER s3-arc-1）：もどす直前の項目を k2+at で覚え、もどしたあとの 'saving' の項目が同じ保存の回なら元の入れ物に置きかえる。
+  mods_s3c → O57z2（9fad33deda81a3db）・headless145。焦点の試験 s3_g9.js（laneB7、O57z と比べる・__ARCREL_OFF の回つき）。
+- G-4 playRoundR（legacy・shadow で FAIL）：開幕を待つ日の「押す前にもどす」条件 `(S1 ? S1.done : null) === done0` が、開幕の前（S なし → null）と
+  開幕の朝の処理で作られた S（done 0）を別のものとして比べ、監督の1試合のエラーで押す前にもどさなかった（kmPlayOne の取り消しだけ）。
+  → zzzzz3day.js 版3（DAYTX_VER s3-daytx-3）：daytxGames（S なし・done なしを 0）で比べる。mods_s3d → O57z3（a667ccd2e7070efa）・headless146。
+- G-4 processDay・deliverMorning の「やりなおすと対照と同じ」が「セーブ全体」で FAIL（取り消しは一致）：原因の候補は ai1035Arc の id（alogIdx が Date.now() で作る）と g[].st の時間差。
+  診断 s3_g4diag.js（laneB8、O57z3、legacy・shadow、すぐ取る・保存を待って取る）。G-5b shadow の「物理の記録（状態の外）」も同じ診断で場所を出す。
+- 要約の誤りの訂正：G-4 の3つは「取り消しは一致」ではなかった。playRoundR は取り消しの時点で不一致（上の不具合）。processDay・deliverMorning はやりなおしだけ不一致。
+- 16:13 s3_shots（laneB2）が EXIT 124：timeout 2400 秒が heavy.sh の順番待ち（1394 秒）も数えていて、撮影の途中で切れた（Target page closed）。
+  試験の進め方の誤り（試験の不合格ではない）。最終版でやりなおす。以後の lane は timeout を「待ち＋実行」に足りる長さにする。
+- 16:20 laneB6（O57z の physics-v1 だけの review_br の再実行）は、順番待ちのまま取りやめた。最終版（O57z3 以降）で全モードの review_br をやりなおす（古い版の結果は最終の判定に使わない）。
+- 16:30 s3_b0diag（timeout 2400、1252 秒待ち）を止め、laneB9 で timeout 9000・O57z と O57z3 で入れなおした。
+
+## 2026-12-06 16:30 測り方の直し（M1〜M3）：s3_lib 版4・s3_browser 版4・s3_review_br 版4・s3_g9 版2（基準は変えない）
+- 原因（診断 s3_b0diag・s3_g4diag・s3_g4b）：B-0・G-4 processDay の「やりなおし」・G-5b の差は、ゲームの取り消しの不具合ではなく、測り方から来ていた。
+  (1) 1035 の詳しい記録の一覧 ai1035Arc.g[].st：IndexedDB への保存が非同期で終わる（'saving'→'ok'）。すぐ写すと、保存が終わったかどうかで差が出る。
+  (2) 壁の時計から作る名前：ai1035Arc.id・g[].k2 の先頭（Date.now() から作る）・tm.run.startSave と .at（記録を始めた時刻）。
+  (3) 同じページで開きなおすと、前の回のページの記憶が残る：物理の記録 BP2_S（状態の外。shadow・physics-v1 で数が2倍）、オフシーズンの移行の写しの日付 tm.off.backup.at・migLog.before.at（offMigrate が前に開いていたセーブの日付 TM_CUR を使う）。
+- 直し：M1 保存が終わるのを待ってから写す（最大8秒。保存を始めて10秒以内の 'saving' だけ待つ。待っても終わらない一覧は「1035の記録の保存が終わらない」として差に数える）。
+         M1b 1週間の各日の頭の同期の写しは、保存の途中の一覧の st を 'ok' として比べる（相手が 'err' なら差になる）。
+         M2 dropMs に壁の時計の名前3つを足す（k2 の名前より後ろは比べる）。
+         M3 開く前に毎回ページを読みなおす（新しいページで1回ずつ測るのと同じ）。同じページで開きなおした回は B-0s に参考（判定しない）として残す。
+- 直す前からある動き（直さない。報告に書く）：(3) の2つ。物理の記録の持ち越しは表示だけ（セーブの中身・試合には入らない）。backup.at は移行の写しの日付の記録だけ。
+- 小さな確かめ：s3_m3smoke.js（O57z3、laneB11）。そのあと最終の版で全部を回しなおす。
+- 走っていた s3_g9（laneB7、O57z/O57z2）は 16:30:40 に古い版（v1）で始まっていた（入れかえは 16:31）。結果は参考にする。最終の版で版2を回す。
+- 16:33 s3_g9（古い版 v1、O57z→O57z2）：直した版 3モードとも PASS（取り消しのあと一覧の st がすべて ok・対照と同じ・relinked 2・left 0）。
+  __ARCREL_OFF と直す前の版は 3モードとも 'saving' が残る（firstDiff 2）＝不具合が再現し、直しで消えることを確認。最終の版で版2を回す。
+
+## 16:45〜17:00
+- E-2 の切り分け（s3_heap、O57z3、legacy、30日、毎回新しいブラウザ）：gc 直後（h1）は on 209・off 227/226・offSnap 208・offJson 229・offHm 181 MB とばらつくが、
+  2秒待ってもう一度 gc（h2）は on 173.2/173.4・off 174.8/174.3・offSnap 171.2・offJson 177.0・offHm 173.7 MB でそろう。S3 の包みは残るヒープを増やさない（on ≦ off）。
+  前の E-2 の不合格（+14%）は、30日の直後に残っている非同期の仕事（IndexedDB への保存など）の分を gc 直後に測っていたため。→ 測り方の直し M4：s3_b30 の E-2 を「2秒待って gc」の値で判定（基準 +10% は変えない。gc 直後の値も記録に残す）。
+- s3_m3smoke（O57z3、M1〜M3）：3モードとも B-0 の差なし（状態・一時記憶・物理の記録）・保存が終わらない一覧 0・待ち 0.2 秒・読みなおし 3.1〜3.6 秒。
+  B-0s（同じページで開きなおし）は shadow・physics-v1 で物理の記録（状態の外）が2倍（717→1434、730→1460）＝前の回の記憶の持ち越し（直す前からある動き。表示だけ）。legacy は差なし（offMigrate の日付の差は、M3 の読みなおしのあとの同じページでは出ない＝開いていたセーブが同じ日のため）。
+  新しく見つけたこと：shadow・physics-v1 で、1日を進めて戻ったあと次の操作までの間に乱数の状態が変わる（2回で一致しない。引いた数は同じ）。legacy は一致。→ s3_idle.js で診断中（laneB12）。
+- K-4 の不合格（CI4 第1段）：getPitchLog に gameId を渡していなかった（試験の道具の誤り）。両方の版で NO_LOG・出力は同じ。ci4_k34.js 版2で gameId（保存中の詳しい記録の最初と最後の試合）を渡す。最終の CI4 の版で回しなおす。
+- CI4 P-1：集計の時間を測った（ci4_prof、headless151c、2004年 270,057 球）。中央 69〜131 ms・12カウント 83〜90 ms・達成（X）28〜86 ms・検査 38〜53 ms・反復 13〜16 ms。
+  → memo_ci4.js（CACHE_PRINCIPLES の C1〜C10）。O57zc3（O57z3＋CI4＋メモ、sha 00038ee013288a50、headless152c）。試験 ci4_memo.js（M-1〜M-4・P-1h）を本物の記録と3モードで（memo.sh）。
+--- 17:00 mode_restore_before2 は 16:59 に始まったが、timeout 5400（15:35 の待ち始めから数える）で 17:05 に止まるので、timeout だけを止めた（試験そのものは続く）。終わりは wait_mrb2.sh が laneB5.out に書く
+
+## 17:00〜 最終の試験の準備
+- s3_idle（O57z3、3秒の待ち×3回）：何もしていない間の乱数は、3モードとも（legacy もふくむ）タイトルの花火（window.__TitleFX の step・burst・draw、rAF）から引かれていた（3秒で 1326〜2339 回）。
+  本物の流れ（新しく始める・続きから）は、タイトルを出るとき FX('stop') を呼ぶので、ゲームの中では花火は動かない。試験はタイトルを通らず openNPB を直接呼ぶため動きつづけた。
+  → ゲームの不具合ではない（試験の道具の開き方の差）。測り方の直し M5：開く前に __TitleFX.stop()（s3_browser・review_br・b30・idle 版2。g9・m3smoke は review_br・browser の PAGE を読む）。確かめ：r101f の s3_idle2（stopfx=1）。
+- s3_b30 版3（M4）：30日の直後に乱数を記録 → 2秒＋保存の終わり（最大8秒）を待って gc → heap2 で E-2 を判定（基準 +10% は変えない。gc 直後の heap1 も記録）。
+- heavy.sh 版2.4（16:56）：大きい試験の飢え（mode_restore_before2 が 15:35 から 80 分以上、zh が 15:05 から始まらない）→ M5 先着順（追い越しは、先のものが入る余地が残るときだけ）。
+  版2.5（17:05）：HEAVY_PRIO=1（S3 の最終の試験）を先に。
+- 背景の時間の上限で止まったもの：S1 の zh_a3 のキュー q4（16:58、待っている間）・r101z の回帰試験の親（17:01、bp3_shadow 実行中・bp7_years 待ち）。
+  timeout が heavy.sh の外にあり待ち時間を数えていたもの：mode_restore_before2（16:59 に始まり 17:05 で切れるところ → timeout だけ止めた）・memo.sh。
+  → 以後の試験は timeout を heavy.sh の中に入れ、setsid で起こす（r101f・memo2.sh・q5.sh）。
+- 終わっても閉じない道具（ヘッドレスの時計が残る）：ci4_prof・ci4_quick・ci4_fix（結果は書き終わってから止めた。EXIT 143 は止めたため）→ 版2で process.exit(0)。
+- CI4 memo_real（版1）：M-1・M-3・M-4 合格、M-2 不合格 → 原因は試験の道具：run の返事の包みにある ms（かかった時間）まで比べていた。ci4_memo 版2で ms・requestId だけ除く（基準は変えない）。memo2.sh で4本やりなおし。
+- r101z（O57z・headless144）の回帰：終わった 45 本はすべて EXIT 0（bp5_map の MAP-13 だけ不合格 ＝ r98 から同じ。S3 と関係なし）。止まる前に終わらなかったもの：p61_years・laneE（p7_*・bp2_api・s2_*・mode_restore）。
+- O57z → O57z3 の差（diff 45 行）：daytx-3（開幕を待つ日の比べ方 daytxGames）・zzzzz4arc（bp4TxRestore の包み）。どちらも取り消しの道すじだけで動く。
+  → r101f（O57z3・headless146、HEAVY_PRIO=1、setsid）：S3 の受入試験の全部（M1〜M5）＋回帰の差分（same_hl 146/144・bp4_tx・bp4_commit・bp4_ui・eq10・laneE 全部・p61_years）。ほかの回帰は r101z の結果を使う（報告に書く）。
+
+## 17:15〜17:21
+- laneFH3（s3_hl_a：A-2x＋D-4k、s3_e3：E-3、d1_tags ×3：D-1 後・D-2）を最終版 headless146 で順番待ちに入れた（HEAVY_PRIO=1、setsid）。
+- D-4（r101f/d4.json）：ビルドのガードが働いたまま O57z3 が出力まで終わった・O57x→O57z3 は行の追加だけ（217 行、消した 0）・足したのは S3 のモジュール2本・サッカーの語 0 → PASS。
+- 計画の追補 7.5 を commit（7e380c4）。
+- 17:17 mode_restore_before2（O57w）のブラウザの段が、また Target crashed（Chrome 8.6 GB、メモリの cgroup が落とした。OOM の数 8）。
+  原因：試験の道具。PAGE.start が await window.__solo.start(...) をしていた。ホストの start は API.openNPB の約束（new Promise(res => new NpbScene(g, res, q))＝プロ野球の画面が閉じるまで終わらない）を待つので、評価が永久に終わらず、その間に Chrome のメモリが増えた（増えた理由は調べていない。何もしないで画面を開いたまま 18 分）。
+  → mode_restore 版2・s3_shots 版2：待たずに呼び、画面が積まれるまで（最大30秒）待つ。基準は変えない。
+  16:13 の s3_shots の EXIT 124 も、「待ちの時間を数えた timeout」ではなく、これで評価が終わらなかったのが原因と考えられる（16:13 のメモの訂正）。
+  mode_restore（S3 の後）は r101f laneRF で版2が走る。S2 の前（O57w）の mode_restore はもう一度順番待ちに入れる（あとで）。
+- 回帰の見なおし（r101z の記録の読みなおし）：「45 本すべて合格」は EXIT コードだけを見た誤り。r98 では合格で、r101z（O57z）で不合格になったもの：
+  BP4-08（bp4_commit：版のちがう physics-v1 のセーブを進めると BP3_COMMIT のエラーで止まる → いまは「始める前の検査で止めた」ENGINE_ERROR。状態は変わらない・選びなおすと進む）、
+  BP4-UI4・UI5（窓・おしらせの題名が「物理エンジンのエラー」→ S3 の「処理のエラー」。本文には「物理エンジン（physics-v1）の処理がエラーになった」とある。状態は1文字も変わらない）、
+  BP4-UI4〜6（失敗の数 __bp4tx.info().n が 0：S3 の1日の取り消し DAYTX が bp4tx の代わりにもどし、記録は __daytx の log（cause BP3_COMMIT）に入る）。
+  ほかの FAIL の行（bui UI-02/03/05・r44 坂田遼・R46-05・R47-09・bp5_map MAP-13）は r98 と同じ。
+  → S2 か S3 かを分ける：laneAT（bp4_commit を headless142・141、bp4_ui を O57x・O57w）。最終版 O57z3 の結果は laneRF。基準は変えない（報告に不合格として書き、原因と対策の案を書く）。

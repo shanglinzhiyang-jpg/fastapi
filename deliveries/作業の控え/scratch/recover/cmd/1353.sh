@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/r101z; ls -la bp4_commit.json bp4_ui.json; node -e 'for (const f of ["bp4_commit.json","bp4_ui.json"]) { const r=require("./"+f); console.log(f, Object.keys(r).slice(0,12)); }'

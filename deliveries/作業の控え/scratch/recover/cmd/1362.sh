@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; grep -a 'day draws' $F/s3_idle2.log | cut -c1-200; node -e 'const r=require(process.argv[1]); for (const [m,x] of Object.entries(r.runs)) console.log(m, x.idle.map(i=>i.tag+":"+i.n).join(" "), "top:", JSON.stringify((x.idle[1].top[0]||{}).at||"").slice(0,200), "errs", x.errs.length)' $F/s3_idle2.json

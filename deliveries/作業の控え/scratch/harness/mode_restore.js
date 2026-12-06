@@ -10,6 +10,8 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const { chromium } = require('playwright');
 const { items, sameItems, h, normMark } = require('./s3_lib.js');
+// 版2（2026-12-06 17:20 道具の直し）：版1は PAGE.start で await window.__solo.start(...) をしていた。ホストの start は openNPB の約束（プロ野球の画面が閉じるまで終わらない）を待つので、
+//   評価が終わらず、その間にブラウザのメモリが増えて落ちた（15:34・17:17 の Target crashed、Chrome 8.6 GB）。→ 待たずに呼び、画面が積まれるまで（最大30秒）待つ。基準は変えない。
 const [hdir, html, wdir, outF, seedA, labelA] = process.argv.slice(2), HD = path.resolve(hdir), SEED = +(seedA || 41), LABEL = labelA || 'after', INFO = LABEL === 'before';
 fs.rmSync(wdir, { recursive: true, force: true }); fs.mkdirSync(wdir, { recursive: true });
 const { DotHeadless } = require(HD + '/headless-api.js');
@@ -47,8 +49,8 @@ const GAME = ['日付と日程', '全選手', '一軍の成績', '二軍の成�
   const load = async () => { await p.goto('file://' + path.resolve(html), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200); };
   const reload = async () => { await p.reload({ waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200); };
   const PAGE = {
-    start: async j => p.evaluate(async j => { window.__reseed('load'); await window.__solo.start(JSON.parse(j), false); const G = window.__game; G.morningNotes = []; const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; return true; }, j),
-    startSaved: async () => p.evaluate(async () => { const st = await window.__solo.loadSave(); if (!st) return false; window.__reseed('load'); await window.__solo.start(st, false); const G = window.__game; G.morningNotes = []; const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; return true; }),
+    start: async j => p.evaluate(async j => { window.__reseed('load'); const pr = window.__solo.start(JSON.parse(j), false); pr.catch(e => console.error('[test] start', e)); { const G0 = window.__game, t0 = performance.now(); while (!(G0.stack && G0.stack.length) && performance.now() - t0 < 30000) await new Promise(r => setTimeout(r, 50)); if (!(G0.stack && G0.stack.length)) throw new Error('[test] start：30秒で画面が積まれない'); } const G = window.__game; G.morningNotes = []; const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; return true; }, j),
+    startSaved: async () => p.evaluate(async () => { const st = await window.__solo.loadSave(); if (!st) return false; window.__reseed('load'); const pr = window.__solo.start(st, false); pr.catch(e => console.error('[test] start', e)); { const G0 = window.__game, t0 = performance.now(); while (!(G0.stack && G0.stack.length) && performance.now() - t0 < 30000) await new Promise(r => setTimeout(r, 50)); if (!(G0.stack && G0.stack.length)) throw new Error('[test] start：30秒で画面が積まれない'); } const G = window.__game; G.morningNotes = []; const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; return true; }),
     phys: async () => p.evaluate(() => { const N = window.__game.state.npb; let dec = null, n = null, ex = null; try { dec = window.__tmEval('BP4').summary().decided; } catch (e) { dec = 'err'; } try { n = window.__tmEval('BP2_S').n; } catch (e) { n = 'err'; } try { ex = window.__tmEval('BP5_S').cur.slice(); } catch (e) { ex = 'err'; }
       let m = null; try { m = window.__tmEval('bp2ModeOf')(N); } catch (e) { m = { err: String(e.message) }; } return { inst: window.__bp2 ? window.__bp2.installed() : 'none', mode: m && m.mode, modeOk: m && m.ok, bpMode: N.bpMode === undefined ? null : N.bpMode, dec, n, ex }; }),
     day: async seed => p.evaluate(s => { const G = window.__game; window.__reseed(s); const c0 = window.__rcnt; G.soloNextDay(); G.morningNotes = []; return { draws: window.__rcnt - c0, rng: window.__rget(), day: G.state.day }; }, seed),

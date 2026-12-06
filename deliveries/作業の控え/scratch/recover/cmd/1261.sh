@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; pgrep -af 'laneH2' | cut -c1-120; ps -o pid,ppid,etime,args -p 26921,26923 | cut -c1-120; ps -o pid,args --ppid 26923 | cut -c1-140; tail -5 $O/fhl_legacy.log | cut -c1-300

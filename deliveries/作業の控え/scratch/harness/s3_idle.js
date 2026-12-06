@@ -4,9 +4,10 @@
 //   ここでは、1日のあと waitMs のあいだに引かれた乱数の数と、呼んだ所（スタックの上の6段）を数える。1日の前（開いた直後）の待ちも同じように測る。
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const [html, physF, outF, modesA, waitA] = process.argv.slice(2);
+// 版2（M5 の確かめ）：6番目の引数 stopfx=1 で、開く前にタイトルの花火を止める（s3_browser などの M5 と同じ）
+const [html, physF, outF, modesA, waitA, stopA] = process.argv.slice(2); const STOPFX = stopA === 'stopfx=1';
 const MODES = (modesA || 'legacy,shadow,physics-v1').split(','), WAIT = +(waitA || 3000);
-const R = { html: path.basename(html), wait: WAIT, runs: {} };
+const R = { html: path.basename(html), wait: WAIT, stopfx: STOPFX, runs: {} };
 const put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
 const variant = (j, f) => { const o = JSON.parse(j); const N = (o.state || o).npb; f(N); return JSON.stringify(o.state || o); };
 (async () => {
@@ -22,7 +23,7 @@ const variant = (j, f) => { const o = JSON.parse(j); const N = (o.state || o).np
     const ST = variant(physJ, N => { delete N.bpExtras; if (M === 'legacy') { delete N.bpMode; delete N.bpModeVer; } else { N.bpMode = M; N.bpModeVer = M === 'physics-v1' ? ver.bp4 : ver.bp2; } });
     const idle = async tag => { await p.evaluate(() => { window.__tr = new Map(); window.__trace = 1; window.__c0 = window.__rcnt; }); await p.waitForTimeout(WAIT);
       return p.evaluate(tag => { window.__trace = 0; const n = window.__rcnt - window.__c0; const top = [...window.__tr.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ n: v, at: k.slice(0, 600) })); return { tag, n, top }; }, tag); };
-    await p.evaluate(j => { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; }, ST);
+    await p.evaluate(([j, sf]) => { if (sf) { try { if (window.__TitleFX) window.__TitleFX.stop(); } catch (e) { } } window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; }, [ST, STOPFX]);
     const a = await idle('開いたあと');
     const d = await p.evaluate(() => { window.__reseed('b1'); const c0 = window.__rcnt; window.__game.soloNextDay(); window.__game.morningNotes = []; return { draws: window.__rcnt - c0, scr: (window.__game.stack || []).map(s => s && s.constructor && s.constructor.name).slice(-3) }; });
     const b1 = await idle('1日のあと');

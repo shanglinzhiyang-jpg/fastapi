@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; find $S/out -name 'mode_restore*.json' -newer $S/harness/heavy.sh.v2.3 2>/dev/null | head; find $S/out -name 'mode_restore*.json' | xargs -I{} sh -c 'echo "{} $(stat -c %y {} | cut -c1-16) $(node -e "const r=require(\"{}\");console.log((r.checks||[]).map(c=>c.st).join(\",\"), r.err?\"ERR\":\"\")")"'; sed -n '/laneRF()/,/^}/p' $S/out/r101f/final.sh | cut -c1-220

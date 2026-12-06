@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; mv mode_restore.js.new mr_new.js; mv s3_shots.js.new sh_new.js; node --check mr_new.js && node --check sh_new.js && mv mr_new.js mode_restore.js && mv sh_new.js s3_shots.js && grep -c '30秒で画面が積まれない' mode_restore.js s3_shots.js

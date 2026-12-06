@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; dmesg 2>/dev/null | grep -i 'oom-kill\|Killed process' | tail -4; ls $S/locks/run; grep MemAvail /proc/meminfo; ps -eo pid,rss,etime,args --sort=-rss | head -8 | cut -c1-160; tail -3 $S/out/r101f/laneFH1.out $S/out/r101z3/laneB5.out

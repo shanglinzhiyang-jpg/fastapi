@@ -12,5 +12,5 @@ const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
     console.log(c, a.kind || '', ms + 'ms', r.ok, r.error ? JSON.stringify(r.error) : '');
   }
   out.roChanged = H.roChanged || 0;
-  fs.writeFileSync(outF, JSON.stringify(out, null, 1)); console.log('roChanged', out.roChanged);
+  fs.writeFileSync(outF, JSON.stringify(out, null, 1)); console.log('roChanged', out.roChanged); process.exit(0);   // 版2：終わったら閉じる
 })().catch(e => { console.error('ERR', e.stack); process.exit(1); });

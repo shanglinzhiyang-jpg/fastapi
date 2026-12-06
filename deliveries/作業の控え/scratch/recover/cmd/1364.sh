@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo; unzip -l deliveries/dot-npb_93_物理P7_操作.zip | awk '{print $1, $4}' | grep -v '/$' | grep -E '\.html|REPORT|README|試験|\.md$' | head -30; unzip -l deliveries/dot-npb_93_物理P7_操作.zip | tail -2

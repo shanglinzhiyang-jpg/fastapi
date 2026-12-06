@@ -1,0 +1,3 @@
+{"policy":"P1","timeOnly":true,"seasons":1,"mode":"legacy","seed":41,"steps":[{"s":0,"what":"season","ms":114162,"y":2004,"cmds":1,"zs":{"mode":"clear","cap":3000,"off":false,"size":398,"calls":67935,"hit":67537,"miss":398,"purge":0,"evict":0,"peak":398,"hitRate":0.9941414587473321},"heap":207533280}],"totalMs":114493,"sameEngine":true,"stats":{"loaded":0,"reused":1,"dropped":0,"discardedOnError":0},"cacheBytes":100240,"heapEnd":207320536,"final":{"state":"04d947c04e27f828","rng":2212132196,"clock":34.82000000000164,"saveBytes":14574535}}
+EXIT 0
+d6b127953a06492c00aa760c01d6f402fa5dcc31ec4e1a8ce391213c9390d018  /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/regen/tw/cur.json

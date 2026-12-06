@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; D=$S/work/s3/d4_O57x_O57z3.diff; grep -c '^>' $D; grep -c '^<' $D; grep -n -i 'soccer\|サッカー' $D | head; grep -o 'tm_O53_99_[a-z0-9]*\.js' $D | sort -u; grep -n 'ai1035\|finalCenter\|FINAL_RULES' $D | cut -c1-160 | head

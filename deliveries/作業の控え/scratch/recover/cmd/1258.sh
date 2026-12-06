@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; sed -n 1,6p s3_review_hl.js | cut -c1-250; echo; sed -n 1,6p s3_fault_hl.js | cut -c1-250; echo; sed -n 1,5p s3_browser.js | cut -c1-250; echo; sed -n 1,5p s3_review_br.js | cut -c1-250; echo; sed -n 1,4p s3_g9.js | cut -c1-250; sed -n 1,4p s3_shots.js | cut -c1-200; sed -n 1,6p mode_restore.js | cut -c1-250

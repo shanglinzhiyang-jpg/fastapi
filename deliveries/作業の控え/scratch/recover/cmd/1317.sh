@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out; wc -l dot-npb.O57x.html dot-npb.O57z3.html; diff dot-npb.O57x.html dot-npb.O57z3.html > $S/work/s3/d4_O57x_O57z3.diff; echo rc=$?; wc -l $S/work/s3/d4_O57x_O57z3.diff; grep -c '^[<>]' $S/work/s3/d4_O57x_O57z3.diff; grep '^[0-9]' $S/work/s3/d4_O57x_O57z3.diff | head -40

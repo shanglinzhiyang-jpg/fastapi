@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/ci4/src; grep -n 'function hlCi4' -A40 core_ci4.js | cut -c1-260 | head -60; grep -n 'const ci4Clone\|function ci4Clone' -A3 *.js | cut -c1-200

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/r101z; for f in *.log; do s=$(grep -aE 'SUMMARY|SAME-ALL|^PASS ALL|ALL PASS|合格' $f | tail -1 | cut -c1-90); e=$(grep -acE '^FAIL|\bFAIL\b' $f); echo "${f%.log} | ${s:-（SUMMARY なし）} | FAIL行 $e"; done 2>/dev/null | head -80

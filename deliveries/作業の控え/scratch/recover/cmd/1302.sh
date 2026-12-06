@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; grep -l "physics-v9" *.js | head; grep -n "physics-v9" s2_mode.js | head -5 | cut -c1-250; sed -n 1,12p s2_mode.js | cut -c1-250

@@ -21,7 +21,9 @@ S, D = sys.argv[1], sys.argv[2]
 MAX = 3*1024*1024
 EXT = ('.js','.mjs','.sh','.md','.tsv','.json','.txt','.log','.py','.csv','.out','.err')
 # 写す場所（S からの相対）。glob 可。
-ROOTS = ['work/s1','work/s2','work/s3','work/ci4','work/bp10/mods_v','work/eq44','harness','recover','NOTES.md','*.md','work/*.sh','work/*.md']
+ROOTS = ['work/s1','work/s2','work/s3','work/ci4','work/bp10/mods_v','work/eq44','work/regen','harness','recover','NOTES.md','*.md','work/*.sh','work/*.md',
+         'out/r99','out/r100','out/r101*','out/s31','out/ci4','out/r76/*.log','inputs/MANIFEST.json','review_s2s3']
+SKIP_SUB = ('/replay_quarantine/', '/cmdout/')
 HL_GLOBS = ['headless14[1-9]*','headless15*','headless16*']
 SKIP_DIRS = {'node_modules','.git'}
 skipped, builds, n, tot = [], [], 0, 0
@@ -53,6 +55,7 @@ def walk(rel0):
         for fn in fns:
             src = os.path.join(dp, fn); rel = os.path.relpath(src, S)
             if os.path.islink(src): continue
+            if any(k in '/'+rel for k in SKIP_SUB): continue
             put(src, rel)
 import glob
 for r in ROOTS:

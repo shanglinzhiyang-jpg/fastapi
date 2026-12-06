@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; for f in s3_*.js; do ids=$(grep -oE "(C|chk|ck|put|rec)\(\s*['\`\"][A-Z]-[0-9][0-9a-z]*" $f | grep -oE "[A-Z]-[0-9][0-9a-z]*" | sort -u | tr '\n' ' '); [ -n "$ids" ] && echo "$f: $ids"; done; ls s3_*.js

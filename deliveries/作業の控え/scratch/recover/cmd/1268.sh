@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -a 'FAIL' $S/out/r101z/bp5_map.log | cut -c1-400 | head -5; for r in r100 r99 r98 r101; do f=$S/out/$r/bp5_map.log; [ -f $f ] && echo "$r: $(grep -a SUMMARY $f | tail -1 | cut -c1-100) | $(grep -a '^FAIL' $f | cut -c1-120 | head -2 | tr '\n' ' ')"; done

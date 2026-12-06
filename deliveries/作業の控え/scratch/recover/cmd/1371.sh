@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+J=/root/.claude/projects/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064.jsonl; grep -o '"command":"[^"]\{0,4000\}zip -[^"]\{0,3000\}dot-npb_9[0-3][^"]\{0,1500\}' $J | tail -1 | sed 's/\\n/\n/g; s/\\"/"/g' | cut -c1-260 | head -70

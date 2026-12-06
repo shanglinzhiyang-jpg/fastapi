@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps -o pid,etime,time,pcpu,rss,args -p 17023,27027,26772,10304 | cut -c1-140; S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; tail -3 $S/harness/ci4_prof.js | cut -c1-200; grep -n 'process.exit' $S/harness/ci4_quick.js | head -3; cat /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/b9awrg9ks.output | tail -3

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; R=$S/out/r101z; pgrep -af 'r101z|bp3_shadow|bp7_years' | cut -c1-120; echo; tail -15 $R/go.out; cat $R/run.sh | grep -oE '^[a-z]+ [a-z0-9_]+' | head -80 | tr '\n' ' '

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "new DotHeadless\|getPitchLog" $S/harness/ci4_k34.js | cut -c1-300; grep -o "getPitchLog(.\{0,400\}" $S/headless152c/headless-api.js | head -2; grep -n "logs" $S/headless152c/README.md | head -5

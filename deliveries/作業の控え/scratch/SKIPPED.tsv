@@ -1,3 +1,4 @@
 path	bytes	sha256_16
-recover/cmdout/896.out	56605749	86d359cd0364f6a5
 recover/ops.json	5883333	798dc12778abe23f
+work/ci4/in/real_2004_G_O57wa.json	14574535	d6b127953a06492c
+work/regen/tw/cur.json	14574535	d6b127953a06492c

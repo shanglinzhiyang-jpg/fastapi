@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/r101z; node -e 'for (const f of ["bp4_commit.json","bp4_ui.json"]) { const r=require("./"+f); for (const c of r.R) { const st=c.st||c.status||c[1]; if (JSON.stringify(c).includes("\"FAIL\"")) console.log(f, JSON.stringify(c).slice(0,1800), "\n"); } }'

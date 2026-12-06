@@ -1,0 +1,9 @@
+#!/bin/bash
+# 2026-12-06 17:22：mode_restore 版2（ホストの start を待たない直し）で、S2 の前（O57w・headless141、before＝記録だけ）と S2 の後（O57x・headless142）を測る。
+# S3 の最終版（O57z3）の mode_restore は r101f laneRF。優先は S3 の試験より後（HEAVY_PRIO なし）。
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness
+F=$S/out/r101f/attr
+run() { local cls=$1 n=$2 to=$3; shift 3; echo "==> $n $(date +%T)"; bash heavy.sh $cls timeout $to "$@" > $F/$n.log 2>&1; local rc=$?; echo "EXIT $n $rc"; grep -aE '^SUMMARY' $F/$n.log | tail -1; }
+run browser mode_restore_O57w 7200 node mode_restore.js ../headless141 ../out/dot-npb.O57w.html $S/work/s3/mr_O57w $F/mode_restore_O57w.json 41 before
+run browser mode_restore_O57x 7200 node mode_restore.js ../headless142 ../out/dot-npb.O57x.html $S/work/s3/mr_O57x $F/mode_restore_O57x.json 41 after
+echo "LANE_MR_DONE $(date +%T)"

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e 'const r=require(process.argv[1]); console.log(Object.keys(r)); console.log(JSON.stringify(r.err||r.error||"").slice(0,600)); console.log((r.checks||[]).map(c=>c.id+" "+c.st).join(" | "))' $S/out/r101z3/mode_restore_before2.json; sed -n 60,140p $S/harness/mode_restore.js | cut -c1-200 | head -60

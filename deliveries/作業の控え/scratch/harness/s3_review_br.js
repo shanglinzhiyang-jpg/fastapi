@@ -8,6 +8,8 @@
 //   M3：セーブを開く前に毎回ページを読みなおす（新しいページで1回ずつ測るのと同じ）。
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+// M5（2026-12-06 17:05）：開く前にタイトルの花火（window.__TitleFX）を止める。本物の流れ（新しく始める・続きから）はタイトルを出るとき FX('stop') を呼ぶが、
+//   試験はタイトルを通らず openNPB を直接呼ぶので、花火が裏で動きつづけ、Math.random（試験では数える乱数）を引いていた（s3_idle：3モードとも 3 秒で 1300〜2300 回）。
 const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys } = require('./s3_lib.js');
 const hb = s => h(normMark(s ? JSON.parse(s) : null));
 const [htmlA, htmlB, physF, holdF, outF, modesA] = process.argv.slice(2);
@@ -33,7 +35,7 @@ async function boot(file) {
 const PAGE = `
 window.__g = {
   ev: s => window.__tmEval(s),
-  open(j, keepHold) { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (!keepHold && N && N.mgr && N.mgr.hold) N.mgr.hold = 0; },
+  open(j, keepHold) { try { if (window.__TitleFX) window.__TitleFX.stop(); } catch (e) { } window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (!keepHold && N && N.mgr && N.mgr.hold) N.mgr.hold = 0; },
   async settle(ms) { const t0 = Date.now(), lim = ms || 8000; const busy = () => { const G = window.__game, A = G && G.state && G.state.npb && G.state.npb.ai1035Arc, now = Date.now(); return A && Array.isArray(A.g) ? A.g.filter(e => e && e.st === 'saving' && now - (+e.at || 0) < 10000 + lim).length : 0; };
     while (busy() && Date.now() - t0 < lim) await new Promise(r => setTimeout(r, 50)); return { left: busy(), waited: Date.now() - t0 }; },
   async snap() { const w = await window.__g.settle(); const G = window.__game, s = window.__tmEval('bp4TxSnap')(G); const bpm = s.bpm ? JSON.parse(JSON.stringify(s.bpm, (k, v) => k === 'ms' ? undefined : v)) : null; let k68 = null; try { k68 = JSON.stringify(window.__tmEval('K68_BUF').map(x => [x.kind, x.tid, x.pid, x.pri, x.r, x.sc])); } catch (e) { k68 = 'err'; }
