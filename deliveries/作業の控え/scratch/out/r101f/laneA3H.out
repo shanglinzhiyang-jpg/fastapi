@@ -1,1 +1,4 @@
 ==> s3_hl_a3 22:55:14
+EXIT s3_hl_a3 0
+SUMMARY pass 1 fail 5
+LANE_A3H_DONE 23:08:43

@@ -639,5 +639,132 @@
     "sameAsStart": false
    }
   }
+ },
+ {
+  "id": "C-1d[legacy] 1週 farmSim",
+  "d": "farmSim が 3 回目の処理のあとでエラー（印 [farm] sim）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[farm] sim S3 試験のエラー（farmSim のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 HOOK:last",
+  "d": "HOOK:last が 3 回目の処理のあとでエラー（印 S3 試験のエラー）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[host] hook S3 試験のエラー（毎日の処理 HOOKS[4] のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-2[legacy] K=1",
+  "d": "AI DIRECT の advance 1日：朝の処理（プロ野球の1日）の途中でエラー → 明示のエラー・セーブのファイルが変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（AI DIRECT）",
+   "fileSame": true
+  }
+ },
+ {
+  "id": "C-2[legacy] K=1274",
+  "d": "AI DIRECT の advance 1日：朝の処理（プロ野球の1日）の途中でエラー → 明示のエラー・セーブのファイルが変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（AI DIRECT）",
+   "fileSame": true
+  }
+ },
+ {
+  "id": "C-2[legacy] K=638",
+  "d": "AI DIRECT の advance 1日：朝の処理（プロ野球の1日）の途中でエラー（エンジンの中で受けとめる点）→ S2 の版の AI DIRECT と同じ状態・乱数（ファイルの版の表示などは比べない）",
+  "st": "PASS",
+  "v": {
+   "ok": true,
+   "beforeOk": true,
+   "diffItems": [],
+   "sameFileBytes": false
+  }
+ },
+ {
+  "id": "C-2[legacy] K=1275",
+  "d": "AI DIRECT の advance 1日：二軍の試合 farmSimの途中でエラー（エンジンの中で受けとめる点）→ S2 の版の AI DIRECT と同じ状態・乱数（ファイルの版の表示などは比べない）",
+  "st": "PASS",
+  "v": {
+   "ok": true,
+   "beforeOk": true,
+   "diffItems": [],
+   "sameFileBytes": false
+  }
+ },
+ {
+  "id": "C-SUM[legacy]",
+  "d": "まとめ",
+  "st": "INFO",
+  "v": {
+   "fatal": 25,
+   "fatalPass": 25,
+   "nonFatal": 9,
+   "nonFatalSame": 9,
+   "control": {
+    "1日": {
+     "items": {
+      "日付と日程": "0916ec2fd4fb01c7",
+      "全選手": "22b14dd7d06a8909",
+      "一軍の成績": "9a350e6bab297a53",
+      "二軍の成績": "98b5d6d2e62a3dca",
+      "練習・経験値・疲労・体": "7cd5cf421413e514",
+      "物理（セーブの中）": "44136fa355b3678a",
+      "エンジンの記憶（__hm）": "5164b1eb75b30071",
+      "お金・名声ほか": "f609afb9bfe0635e",
+      "セーブ全体": "0893ef2f0c2d0e9f"
+     },
+     "rng": 646018146,
+     "clock": 1.0200000000000007,
+     "phys": "ded3eb2608a70a2e"
+    },
+    "1週": {
+     "items": {
+      "日付と日程": "a4e6e5bc89536c42",
+      "全選手": "04d4d84af5a3cedf",
+      "一軍の成績": "4b2f8afae57b0b13",
+      "二軍の成績": "7f36b36d3d321d0e",
+      "練習・経験値・疲労・体": "eba4475557d3c0be",
+      "物理（セーブの中）": "44136fa355b3678a",
+      "エンジンの記憶（__hm）": "78a1309a158c6c30",
+      "お金・名声ほか": "f609afb9bfe0635e",
+      "セーブ全体": "df4603a35d85348f"
+     },
+     "rng": 144708517,
+     "clock": 2.259999999999996,
+     "phys": "ded3eb2608a70a2e"
+    }
+   }
+  }
  }
 ]

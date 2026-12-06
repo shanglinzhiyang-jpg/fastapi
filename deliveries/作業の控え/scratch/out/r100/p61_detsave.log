@@ -1,1 +1,5 @@
 heavy.sh: hl を待つ（見積もりの合計 12000 MiB＋4000／上限 13500・空き 6321 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/23237/cmdline: No such file or directory
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/23317/cmdline: No such file or directory
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/23323/cmdline: No such file or directory
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/26155/cmdline: No such file or directory

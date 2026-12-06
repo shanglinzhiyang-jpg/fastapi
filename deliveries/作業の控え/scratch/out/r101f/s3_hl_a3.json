@@ -1,0 +1,258 @@
+{
+ "hd": "headless146",
+ "seed": 41,
+ "checks": [
+  {
+   "id": "A-3h[physics-v9→legacy]",
+   "d": "ヘッドレス：physics-v9 のセーブで advanceGames が止まったあと、setPhysicsMode legacy を選びなおして1日進めると、元の有効なセーブで最初から legacy を選んで1日進めた回と、状態（物理の設定の項目を除く）・乱数・時計・物理の記録が同じ",
+   "st": "FAIL",
+   "v": {
+    "stop": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "unchanged": true
+    },
+    "reselect": true,
+    "adv": [
+     true,
+     true
+    ],
+    "day": [
+     2,
+     3,
+     3
+    ],
+    "noBp": [
+     "0893ef2f0c2d0e9f",
+     "0893ef2f0c2d0e9f"
+    ],
+    "all": [
+     "0893ef2f0c2d0e9f",
+     "0893ef2f0c2d0e9f"
+    ],
+    "rng": [
+     646018146,
+     646018146
+    ],
+    "clock": [
+     1.0200000000000007,
+     1.0200000000000007
+    ],
+    "phys": [
+     "57734046cac13ee2",
+     "9aec0a124cb57fdb"
+    ]
+   }
+  },
+  {
+   "id": "A-3h[physics-v9→shadow]",
+   "d": "ヘッドレス：physics-v9 のセーブで advanceGames が止まったあと、setPhysicsMode shadow を選びなおして1日進めると、元の有効なセーブで最初から shadow を選んで1日進めた回と、状態（物理の設定の項目を除く）・乱数・時計・物理の記録が同じ",
+   "st": "FAIL",
+   "v": {
+    "stop": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "unchanged": true
+    },
+    "reselect": true,
+    "adv": [
+     true,
+     true
+    ],
+    "day": [
+     2,
+     3,
+     3
+    ],
+    "noBp": [
+     "0893ef2f0c2d0e9f",
+     "0893ef2f0c2d0e9f"
+    ],
+    "all": [
+     "b5db302040023074",
+     "b5db302040023074"
+    ],
+    "rng": [
+     646018146,
+     646018146
+    ],
+    "clock": [
+     1.0200000000000007,
+     1.0200000000000007
+    ],
+    "phys": [
+     "068fa7f35c525136",
+     "5a177538510b5385"
+    ]
+   }
+  },
+  {
+   "id": "A-3h[physics-v9→physics-v1]",
+   "d": "ヘッドレス：physics-v9 のセーブで advanceGames が止まったあと、setPhysicsMode physics-v1 を選びなおして1日進めると、元の有効なセーブで最初から physics-v1 を選んで1日進めた回と、状態（物理の設定の項目を除く）・乱数・時計・物理の記録が同じ",
+   "st": "FAIL",
+   "v": {
+    "stop": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "unchanged": true
+    },
+    "reselect": true,
+    "adv": [
+     true,
+     true
+    ],
+    "day": [
+     2,
+     3,
+     3
+    ],
+    "noBp": [
+     "ebf9dd5282cd8d94",
+     "ebf9dd5282cd8d94"
+    ],
+    "all": [
+     "d0e48850fdacb39a",
+     "d0e48850fdacb39a"
+    ],
+    "rng": [
+     646018146,
+     646018146
+    ],
+    "clock": [
+     1.0200000000000007,
+     1.0200000000000007
+    ],
+    "phys": [
+     "6080b0f30733afdf",
+     "fd42db83f127853c"
+    ]
+   }
+  },
+  {
+   "id": "A-3h[版 bp-9.9→legacy]",
+   "d": "ヘッドレス：版 bp-9.9 のセーブで advanceGames が止まったあと、setPhysicsMode legacy を選びなおして1日進めると、元の有効なセーブで最初から legacy を選んで1日進めた回と、状態（物理の設定の項目を除く）・乱数・時計・物理の記録が同じ",
+   "st": "PASS",
+   "v": {
+    "stop": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "unchanged": true
+    },
+    "reselect": true,
+    "adv": [
+     true,
+     true
+    ],
+    "day": [
+     2,
+     3,
+     3
+    ],
+    "noBp": [
+     "753cc3614214aa3f",
+     "753cc3614214aa3f"
+    ],
+    "all": [
+     "753cc3614214aa3f",
+     "753cc3614214aa3f"
+    ],
+    "rng": [
+     309937262,
+     309937262
+    ],
+    "clock": [
+     1.0200000000000007,
+     1.0200000000000007
+    ],
+    "phys": [
+     "57734046cac13ee2",
+     "57734046cac13ee2"
+    ]
+   }
+  },
+  {
+   "id": "A-3h[版 bp-9.9→shadow]",
+   "d": "ヘッドレス：版 bp-9.9 のセーブで advanceGames が止まったあと、setPhysicsMode shadow を選びなおして1日進めると、元の有効なセーブで最初から shadow を選んで1日進めた回と、状態（物理の設定の項目を除く）・乱数・時計・物理の記録が同じ",
+   "st": "FAIL",
+   "v": {
+    "stop": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "unchanged": true
+    },
+    "reselect": true,
+    "adv": [
+     true,
+     true
+    ],
+    "day": [
+     2,
+     3,
+     3
+    ],
+    "noBp": [
+     "753cc3614214aa3f",
+     "753cc3614214aa3f"
+    ],
+    "all": [
+     "31c3a69ec989cedb",
+     "31c3a69ec989cedb"
+    ],
+    "rng": [
+     309937262,
+     309937262
+    ],
+    "clock": [
+     1.0200000000000007,
+     1.0200000000000007
+    ],
+    "phys": [
+     "24d51ba55e0b474a",
+     "05e59610a672efd3"
+    ]
+   }
+  },
+  {
+   "id": "A-3h[版 bp-9.9→physics-v1]",
+   "d": "ヘッドレス：版 bp-9.9 のセーブで advanceGames が止まったあと、setPhysicsMode physics-v1 を選びなおして1日進めると、元の有効なセーブで最初から physics-v1 を選んで1日進めた回と、状態（物理の設定の項目を除く）・乱数・時計・物理の記録が同じ",
+   "st": "FAIL",
+   "v": {
+    "stop": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "unchanged": true
+    },
+    "reselect": true,
+    "adv": [
+     true,
+     true
+    ],
+    "day": [
+     2,
+     3,
+     3
+    ],
+    "noBp": [
+     "6606d31b040e68d3",
+     "6606d31b040e68d3"
+    ],
+    "all": [
+     "fe83c870d2f36994",
+     "fe83c870d2f36994"
+    ],
+    "rng": [
+     507597811,
+     507597811
+    ],
+    "clock": [
+     1.0200000000000007,
+     1.0200000000000007
+    ],
+    "phys": [
+     "cfe724ba69c072f0",
+     "a446c00d08a83c2c"
+    ]
+   }
+  }
+ ]
+}

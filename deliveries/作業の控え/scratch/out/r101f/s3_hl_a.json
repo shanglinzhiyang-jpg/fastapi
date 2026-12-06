@@ -1,0 +1,456 @@
+{
+ "hA": "headless146",
+ "hB": "headless142",
+ "seed": 41,
+ "checks": [
+  {
+   "id": "A-2x-0",
+   "d": "土台：legacy・physics-v1 で2日進めたセーブと、判断の場面まで進めたセーブ（applyDecision 用）",
+   "st": "INFO",
+   "v": {
+    "decisionLegacy": true,
+    "decisionP1": true
+   }
+  },
+  {
+   "id": "A-2x-pre",
+   "d": "試験の前提：有効な土台（legacy）の判断の場面で applyDecision（打順おまかせ）が進む",
+   "st": "PASS",
+   "v": {
+    "ok": true,
+    "games": 2
+   }
+  },
+  {
+   "id": "A-2x[physics-v9・advanceGames]",
+   "d": "physics-v9：advanceGames 1日は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "before": {
+     "state": "260be28906f153e0",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "260be28906f153e0",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[physics-v9・AI DIRECT]",
+   "d": "physics-v9：AI DIRECT の advance 1日は明示のエラー（理由の文）で止まり、セーブのファイルが変わらない",
+   "st": "PASS",
+   "v": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる\"\"",
+    "fileSame": true
+   }
+  },
+  {
+   "id": "A-2x[physics-v9・liveStart]",
+   "d": "physics-v9：試合采配（liveStart から1球）は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が変わらない。試合采配は始まっていない",
+   "st": "PASS",
+   "v": {
+    "liveStart": {
+     "code": "LIVE_FAILED",
+     "msg": "試合を始められませんでした（false）：BP3_COMMIT：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態"
+    },
+    "liveCommand": null,
+    "active": false,
+    "before": {
+     "state": "260be28906f153e0",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "260be28906f153e0",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[physics-v9・applyDecision]",
+   "d": "physics-v9：判断の場面のセーブで applyDecision は明示のエラー（理由の文）で止まり、状態（打順の設定もふくむ）・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "stateUnchanged": true,
+    "before": {
+     "state": "260be28906f153e0",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "260be28906f153e0",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[PHYSICS-V1・advanceGames]",
+   "d": "PHYSICS-V1：advanceGames 1日は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "before": {
+     "state": "f292d7ef64b61c92",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "f292d7ef64b61c92",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[PHYSICS-V1・AI DIRECT]",
+   "d": "PHYSICS-V1：AI DIRECT の advance 1日は明示のエラー（理由の文）で止まり、セーブのファイルが変わらない",
+   "st": "PASS",
+   "v": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる\"\"",
+    "fileSame": true
+   }
+  },
+  {
+   "id": "A-2x[PHYSICS-V1・liveStart]",
+   "d": "PHYSICS-V1：試合采配（liveStart から1球）は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が変わらない。試合采配は始まっていない",
+   "st": "PASS",
+   "v": {
+    "liveStart": {
+     "code": "LIVE_FAILED",
+     "msg": "試合を始められませんでした（false）：BP3_COMMIT：知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態"
+    },
+    "liveCommand": null,
+    "active": false,
+    "before": {
+     "state": "f292d7ef64b61c92",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "f292d7ef64b61c92",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[PHYSICS-V1・applyDecision]",
+   "d": "PHYSICS-V1：判断の場面のセーブで applyDecision は明示のエラー（理由の文）で止まり、状態（打順の設定もふくむ）・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "stateUnchanged": true,
+    "before": {
+     "state": "f292d7ef64b61c92",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "f292d7ef64b61c92",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[空の文字・advanceGames]",
+   "d": "空の文字：advanceGames 1日は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "before": {
+     "state": "82dc78818b111824",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "82dc78818b111824",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[空の文字・AI DIRECT]",
+   "d": "空の文字：AI DIRECT の advance 1日は明示のエラー（理由の文）で止まり、セーブのファイルが変わらない",
+   "st": "PASS",
+   "v": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる\"\"",
+    "fileSame": true
+   }
+  },
+  {
+   "id": "A-2x[空の文字・liveStart]",
+   "d": "空の文字：試合采配（liveStart から1球）は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が変わらない。試合采配は始まっていない",
+   "st": "PASS",
+   "v": {
+    "liveStart": {
+     "code": "LIVE_FAILED",
+     "msg": "試合を始められませんでした（false）：BP3_COMMIT：知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態にもどした：true"
+    },
+    "liveCommand": null,
+    "active": false,
+    "before": {
+     "state": "82dc78818b111824",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "82dc78818b111824",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[空の文字・applyDecision]",
+   "d": "空の文字：判断の場面のセーブで applyDecision は明示のエラー（理由の文）で止まり、状態（打順の設定もふくむ）・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "stateUnchanged": true,
+    "before": {
+     "state": "82dc78818b111824",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "82dc78818b111824",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[数の2・advanceGames]",
+   "d": "数の2：advanceGames 1日は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "before": {
+     "state": "3c3f7edd844ed15b",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "3c3f7edd844ed15b",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[数の2・AI DIRECT]",
+   "d": "数の2：AI DIRECT の advance 1日は明示のエラー（理由の文）で止まり、セーブのファイルが変わらない",
+   "st": "PASS",
+   "v": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる\"\"",
+    "fileSame": true
+   }
+  },
+  {
+   "id": "A-2x[数の2・liveStart]",
+   "d": "数の2：試合采配（liveStart から1球）は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が変わらない。試合采配は始まっていない",
+   "st": "PASS",
+   "v": {
+    "liveStart": {
+     "code": "LIVE_FAILED",
+     "msg": "試合を始められませんでした（false）：BP3_COMMIT：知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態にもどした：tru"
+    },
+    "liveCommand": null,
+    "active": false,
+    "before": {
+     "state": "3c3f7edd844ed15b",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "3c3f7edd844ed15b",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[数の2・applyDecision]",
+   "d": "数の2：判断の場面のセーブで applyDecision は明示のエラー（理由の文）で止まり、状態（打順の設定もふくむ）・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "stateUnchanged": true,
+    "before": {
+     "state": "3c3f7edd844ed15b",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "3c3f7edd844ed15b",
+     "rng": 1890699158,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[版 bp-9.9・advanceGames]",
+   "d": "版 bp-9.9：advanceGames 1日は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる",
+    "before": {
+     "state": "dbb9db4714cba8a8",
+     "rng": 766632586,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "dbb9db4714cba8a8",
+     "rng": 766632586,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[版 bp-9.9・AI DIRECT]",
+   "d": "版 bp-9.9：AI DIRECT の advance 1日は明示のエラー（理由の文）で止まり、セーブのファイルが変わらない",
+   "st": "PASS",
+   "v": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる\"\"",
+    "fileSame": true
+   }
+  },
+  {
+   "id": "A-2x[版 bp-9.9・liveStart]",
+   "d": "版 bp-9.9：試合采配（liveStart から1球）は明示のエラー（理由の文）で止まり、状態・乱数・時計・物理の記録が変わらない。試合采配は始まっていない",
+   "st": "PASS",
+   "v": {
+    "liveStart": {
+     "code": "LIVE_FAILED",
+     "msg": "試合を始められませんでした（false）：BP3_COMMIT：physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる（試合采配を始める前の状態にもどした：true）"
+    },
+    "liveCommand": null,
+    "active": false,
+    "before": {
+     "state": "dbb9db4714cba8a8",
+     "rng": 766632586,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "dbb9db4714cba8a8",
+     "rng": 766632586,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "A-2x[版 bp-9.9・applyDecision]",
+   "d": "版 bp-9.9：判断の場面のセーブで applyDecision は明示のエラー（理由の文）で止まり、状態（打順の設定もふくむ）・乱数・時計・物理の記録が命令の前と同じ",
+   "st": "PASS",
+   "v": {
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる",
+    "stateUnchanged": true,
+    "before": {
+     "state": "dbb9db4714cba8a8",
+     "rng": 766632586,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    },
+    "after": {
+     "state": "dbb9db4714cba8a8",
+     "rng": 766632586,
+     "clock": 0.5200000000000002,
+     "phys": "df6b96fa381eecc1"
+    }
+   }
+  },
+  {
+   "id": "D-4k",
+   "d": "S3 の版（headless146）と S2 の版（headless142）で、3モード × 新しいシーズン → 10日のセーブが文字まで同じ（新しいキーが無い。ふだんの動きを変えていない）",
+   "st": "PASS",
+   "v": {
+    "legacy": {
+     "okA": true,
+     "okB": true,
+     "sameState": true,
+     "sameMeta": true,
+     "newKeys": [],
+     "goneKeys": []
+    },
+    "shadow": {
+     "okA": true,
+     "okB": true,
+     "sameState": true,
+     "sameMeta": true,
+     "newKeys": [],
+     "goneKeys": []
+    },
+    "physics-v1": {
+     "okA": true,
+     "okB": true,
+     "sameState": true,
+     "sameMeta": true,
+     "newKeys": [],
+     "goneKeys": []
+    }
+   }
+  }
+ ]
+}
