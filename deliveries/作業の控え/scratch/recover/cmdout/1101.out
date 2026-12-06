@@ -1,0 +1,38 @@
+wc: /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/b4.log: No such file or directory
+head: cannot open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/b4.log' for reading: No such file or directory
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/b4.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:1:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/b4.json'
+}
+
+Node.js v22.23.5
+// S1 B-4：納品93までの版で作ったセーブを、修正前（O57v）と修正版（S1B・S1）で読みこんで進め、エラーがないこと・結果が同じことを確かめる
+// node s1_b4.js <workDir> <out.json> <hdBase> <hdList(comma)> <save1,save2,...>
+//   オフの途中のセーブは、最初のセーブ（シーズンの終わり）から hdBase の AI DIRECT で md:10・md:40 まで進めて作る（引数 "OFF:<seasonEndSave>"）
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const [wdir, outF, hdBase, hdListA, savesA] = process.argv.slice(2);
+fs.rmSync(wdir, { recursive: true, force: true }); fs.mkdirSync(wdir, { recursive: true });
+const h = o => crypto.createHash('sha256').update(typeof o === 'string' ? o : JSON.stringify(o)).digest('hex').slice(0, 16);
+const AD = hd => require(path.resolve(hd) + '/ai-direct.js').AiDirect;
+const drOf = st => { const n = st && st.npb; return n && n.tm && n.tm.off && n.tm.off.dr ? n.tm.off.dr : null; };
+const stripDr = st => { const j = JSON.parse(JSON.stringify(st)); const d = drOf(j); if (d) { for (const y of Object.keys(d)) if (d[y] && d[y].cands) for (const c of Object.values(d[y].cands)) if (c) delete c.p; delete d.later; } if (j.npb) delete j.npb.ilSave; return j; };
+const fp = f => { const j = JSON.parse(fs.readFileSync(f, 'utf8')); const st = j.state; return { state: h(st), stateNoDr: h(stripDr(st)), plog: h(st && st.npb && st.npb.plog || null), rng: j.meta && j.meta.rng, clock: j.meta && j.meta.clock, y: st && st.npb && st.npb.S && st.npb.S.y, done: st && st.
+// セーブ本体と、同じ名前で始まるとなりのファイル・フォルダ（cur.json.logs・.manifest.json・.prev など）を写す
+const copySave = (src, dstDir) => { fs.mkdirSync(dstDir, { recursive: true }); const dst = path.join(dstDir, 'cur.json'); fs.copyFileSync(src, dst); const b = path.basename(src);
+  for (const f of fs.readdirSync(path.dirname(src))) if (f !== b && f.startsWith(b + '.')) fs.cpSync(path.join(path.dirname(src), f), dst + f.slice(b.length), { recursive: true }); return dst; };
+const out = { hdBase, saves: [] }; const put = () => fs.writeFileSync(outF, JSON.stringify(out, null, 1));

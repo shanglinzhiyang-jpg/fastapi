@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z3.html; grep -n "BP2\.mark\b\|BP2.mark =\|mark *=\s*\|\bmark\s*(" $H | grep -v "^.*//" | head -10 | cut -c1-200; grep -n "const BP2 = \|var BP2 = \|BP2 = {" $H | head | cut -c1-200

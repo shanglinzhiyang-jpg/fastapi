@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -v "^if(f\.[a-zA-Z]*\(&&f\.[a-zA-Z]*\)*)use([0-9]*);$" $S/work/ci4_appl.txt | head -30 | cut -c1-200; grep -c "use(" $S/work/ci4_appl.txt

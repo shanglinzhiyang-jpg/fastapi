@@ -1,0 +1,7 @@
+OK
+M2 same []
+n differs -> [ 'セーブ全体' ]
+saving vs ok (no inflight) [ 'セーブ全体' ] with inflight [0] []
+inflight vs err [ 'セーブ全体' ]
+k2 tail differs [ 'セーブ全体' ]
+no arc ok 9

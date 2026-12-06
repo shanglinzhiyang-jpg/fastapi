@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo; ls build | head; grep -ln "ai1035" build/*.js 2>/dev/null | head; grep -rn "\.recent\b" build/*.js 2>/dev/null | grep -v "^\s*//" | cut -c1-220 | head -20

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries/計画/ | grep -i "S3\|S2"; tail -20 $S/work/s3/t/sb_dbg.log | cut -c1-300; node -e "const j=require('$S/work/s3/t/sb_dbg.json'); console.log(JSON.stringify(j).slice(0,1500))"

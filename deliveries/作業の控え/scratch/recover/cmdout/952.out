@@ -1,0 +1,5 @@
+29100:  q.k=k; q.course=lvCourse(q.z,st.side);q.call=d.initial;q.agreed=d.agreed;q.reason=d.reason;q.lr=d.source==='C'?d.lr:null;q.source=d.source;q.rejects=d.rejects;
+36129:  family_call: v => ({ dress: 'casual', title: '実家からの電話', chapter: 'DRAMA', bg: 'night', steps: [
+119785:    try { await req.call(el, { navigationUI: 'hide' }); return 'on'; } catch (e) { window.__soloWantFS = 1; return 'tap'; }
+129731:  return { gameId: e.k, meta: o.meta, rows: o.rows.map(r => ({ id: r.id, pa: r.pa, n: r.n, inning: r.inn, half: r.bt ? 'bottom' : 'top', outs: r.outs, bases: r.mask, batter: r.b, pitcher: r.p, 
+138319:      const r = req.call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => { });

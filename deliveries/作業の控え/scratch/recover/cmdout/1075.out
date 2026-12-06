@@ -1,0 +1,35 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s3/mods_s3d/tm_O53_99_zzzzz3day.js:132
+const daytxDone = S => { const v = S ? Number(S.done) : 0; return Number.isFinite(v) ? v : 0; };
+      ^
+
+SyntaxError: Identifier 'daytxDone' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at checkSyntax (node:internal/main/check_syntax:78:3)
+
+Node.js v22.23.5
+14c14
+< const DAYTX_VER = 's3-daytx-2'; // 2：独立した審査の指摘 R3〜R5・R8〜R10 の直し（計画 7章）
+---
+> const DAYTX_VER = 's3-daytx-3'; // 2：独立した審査の指摘 R3〜R5・R8〜R10 の直し（計画 7章）。3：開幕を待つ日の試合の数の比べ（G-4 の試験で見つけた）
+129a130,132
+> // 版3（G-4 の試験で見つけた不具合）：終わった試合の数は、S が無い（開幕の前）・done が無いときを 0 とみなして比べる。
+> //   版2は「S が無い（null）」と「開幕の朝の処理で作られた S の done 0」を別のものとして比べ、開幕の日の監督の1試合のエラーで押す前にもどさなかった。
+> const daytxDone = S => { const v = S ? Number(S.done) : 0; return Number.isFinite(v) ? v : 0; };
+137c140
+<   const preP = hold ? bp4TxSnap(g) : null, c0 = DAYTX.n + BP4TXF.n, s0 = DAYTX.stop, n0 = DAYTX.n, done0 = S0 ? S0.done : null, day0 = g.state.day, cal0 = daytxCal(g);
+14c14
+< const DAYTX_VER = 's3-daytx-2'; // 2：独立した審査の指摘 R3〜R5・R8〜R10 の直し（計画 7章）
+---
+> const DAYTX_VER = 's3-daytx-3'; // 2：独立した審査の指摘 R3〜R5・R8〜R10 の直し（計画 7章）。3：開幕を待つ日の試合の数の比べ（G-4 の試験で見つけた）
+129a130,132
+> // 版3（G-4 の試験で見つけた不具合）：終わった試合の数は、S が無い（開幕の前）・done が無いときを 0 とみなして比べる。
+> //   版2は「S が無い（null）」と「開幕の朝の処理で作られた S の done 0」を別のものとして比べ、開幕の日の監督の1試合のエラーで押す前にもどさなかった。
+> const daytxDone = S => { const v = S ? Number(S.done) : 0; return Number.isFinite(v) ? v : 0; };
+137c140
+<   const preP = hold ? bp4TxSnap(g) : null, c0 = DAYTX.n + BP4TXF.n, s0 = DAYTX.stop, n0 = DAYTX.n, done0 = S0 ? S0.done : null, day0 = g.state.day, cal0 = daytxCal(g);
+---
+>   const preP = hold ? bp4TxSnap(g) : null, c0 = DAYTX.n + BP4TXF.n, s0 = DAYTX.stop, n0 = DAYTX.n, S0done = { done: S0 ? S0.done : 0 }, day0 = g.state.day, cal0 = daytxCal(g);
+141c144
+<     if (g.state.day === day0 && (S1 ? S1.done : null) === done0) { bp4TxRestore(g, preP); DAYTX.press++; const rec = { kind: 'press', where: '開幕を待つ日の「次の日へ」', at: new Date().toISOString(), day: g.state.day, hold: !!(N1 && N1.mgr && N1.mgr.hold) }; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift(); try { console.warn('[daytx] 開幕を待つ日の操作を、押す前の状態にもどした', rec); } catch (e) { } } } } catch (e) { try { console.warn('[daytx] press', e); } catch (x) { } }
+---
+>     if (g.state.day === day0 && daytxDone(S1) === daytxDone(S0done)) { bp4TxRestore(g, preP); DAYTX.press++; const rec = { kind: 'press', where: '開幕を待つ日の「次の日へ」', at: new Date().toISOString(), day: g.state.day, hold: !!(N1 && N1.mgr && N1.mgr.hold) }; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift(); try { console.warn('[daytx] 開幕を待つ日の操作を、押す前の状態にもどした', rec); } catch (e) { } } } } catch (e) { try { console.warn('[daytx] press', e); } catch (x) { } }

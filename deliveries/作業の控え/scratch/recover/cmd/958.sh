@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/ci4; H=$S/out/dot-npb.O57z.html; grep -c "ci4\|CI4" $H; grep -n "^const num\b\|^function num(\|const num *=" $H | head -3; grep -n "^const AIUI_VIEW\|AIUI_VIEW *= *{" $H | head; grep -n "AIUI_VIEW.analysis *=" $H | head

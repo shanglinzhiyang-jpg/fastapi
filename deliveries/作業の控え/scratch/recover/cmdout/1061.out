@@ -1,0 +1,18 @@
+  }
+  /* ブラウザ版で読みこめる形（ゲームの状態だけ）でも書き出す */
+  exportBrowserSave(file) { this._need(); const json = this._saveJson(() => JSON.stringify(this.G.state)); const tmp = file + '.tmp'; fs.writeFileSync(tmp, json); fs.renameSync(tmp, file); return { ok: true, file }; }
+  /* セーブの中身（ファイルに書かない。試験・常駐用） */
+  saveText() { this._need(); return this._saveJson((rng0, clk0) => JSON.stringify({ meta: { rng: rng0, clock: clk0 }, state: this.G.state })); }
+     26 ai1035
+     14 ai1035Checkpoint
+     13 ai1035Arc
+      9 ai1035Plan
+      8 ai1035Text
+      7 ai1035Archive
+      6 ai1035Options
+      5 ai1035Tuning
+      5 ai1035Log
+      5 ai1035Error
+     12 .recent
+      4 N.S.ai1035
+      7 S.ai1035

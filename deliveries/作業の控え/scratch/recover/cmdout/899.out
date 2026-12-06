@@ -1,0 +1,6 @@
+26889:  st.finalHistory=h;
+  if(h.pa!==st.pa){h.priorCounts=h.count;h.count={};h.prior=h.last;if(!g.legacy)h.plan=null;h.prev=h.last=null;h.repeat=0;h.pa=st.pa;}
+  st.finalHistory=h;
+}
+const finalPop=n=>(n&1)+((n>>1)&1)+((n>>2)&1);
+const finalRound=n=>Math.round(n*1000000)/1000000;

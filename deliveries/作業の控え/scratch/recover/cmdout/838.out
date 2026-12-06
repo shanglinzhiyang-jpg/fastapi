@@ -1,0 +1,32 @@
+const PLOG_CACHE = new Map();
+function plogCols(N, y) {
+  const L = plogStore(N), Y = L.y[String(y)]; if (!isObj(Y) || !Array.isArray(Y.g)) return null;
+  let len = 0; for (const G of Y.g) len += G.s ? G.s.length : 0;
+  const key = String(y), c0 = PLOG_CACHE.get(key); if (c0 && c0.Y === Y && c0.len === len && c0.ng === Y.g.length) return c0;
+  let np = 0, na = 0; for (const G of Y.g) { const s = G.s || ''; const nSeg = s.split('.').length - 1; na += nSeg; np += (s.length - nSeg * 14) / 5; }
+  np = Math.max(0, Math.round(np));
+  const P = { pa: new Int32Array(np), t: new Int8Array(np), z: new Int8Array(np), rt: new Int8Array(np), rz: new Int8Array(np), rk: new Int8Array(np), b: new Int8Array(np), s: new Int8Array(np), ibb: new Int8Array(np) };
+  const A = { g: new Int32Array(na), p: new Int16Array(na), c: new Int16Array(na), bt: new Int16Array(na), no: new Int16Array(na), inn: new Int8Array(na), bot: new Int8Array(na), outs: new Int8Array(na), run: new Int8Array(na), side: new Int8Array(na), diff: new Int8Array(na), pc: new Int16Array(na), n: new Int16Array(na) };
+  let pi = 0, ai = -1;
+  Y.g.forEach((G, gi) => {
+    const s = G.s || ''; let i = 0;
+    while (i < s.length) {
+      if (s[i] === '.') { ai++; A.g[ai] = gi; A.p[ai] = plogR(s, i + 1, 2); A.c[ai] = plogR(s, i + 3, 2) - 1; A.bt[ai] = plogR(s, i + 5, 2); A.no[ai] = plogR(s, i + 7, 2); A.inn[ai] = plogR(s, i + 9, 1);
+        const f9 = plogR(s, i + 10, 1), f10 = plogR(s, i + 11, 1); A.bot[ai] = f9 & 1; A.outs[ai] = (f9 >> 1) & 3; A.run[ai] = (f9 >> 3) & 7; A.side[ai] = f10 & 1; A.diff[ai] = (f10 >> 1) - 16; A.pc[ai] = plogR(s, i + 12, 2); i += 14; continue; }
+      if (ai < 0 || pi >= np) { i += 5; continue; }
+      let v = plogR(s, i, 5); i += 5;
+      P.pa[pi] = ai; P.t[pi] = v % 32; v = Math.floor(v / 32); P.z[pi] = v % 16; v = Math.floor(v / 16); P.rt[pi] = v % 32; v = Math.floor(v / 32); P.rz[pi] = v % 16; v = Math.floor(v / 16);
+      P.rk[pi] = v % 64; v = Math.floor(v / 64); P.b[pi] = v % 4; v = Math.floor(v / 4); P.s[pi] = v % 4; v = Math.floor(v / 4); P.ibb[pi] = v % 2; A.n[ai]++; pi++;
+    }
+  });
+  const C = { Y, len, ng: Y.g.length, y: +y, np: pi, na: ai + 1, P, A, id: Y.id.slice(), tp: Y.tp.slice(), rk: Y.rk.slice(), g: Y.g.map(G => ({ g: G.g, d: G.d, h: G.h, a: G.a })) };
+  PLOG_CACHE.set(key, C); return C;
+}
+function plogYears(N) { const L = isObj(N && N.plog) ? N.plog : null; if (!L || !isObj(L.y)) return []; return Object.keys(L.y).filter(k => isObj(L.y[k]) && num(L.y[k].n) > 0).map(Number).sort((a, b) => b - a); }
+// 1球を物にする（試験・ヘッドレス用。画面は列のまま数える）
+function plogRow(C, i) {
+  const P = C.P, A = C.A, a = P.pa[i], G = C.g[A.g[a]], bot = A.bot[a], [k, c] = String(C.rk[P.rk[i]] || '/').split('/');
+  return { g: G.g, d: G.d, h: G.h, a: G.a, bat: bot ? G.h : G.a, fld: bot ? G.a : G.h, pid: C.id[A.p[a]], cid: A.c[a] >= 0 ? C.id[A.c[a]] : null, bid: C.id[A.bt[a]], pa: A.no[a], inn: A.inn[a], bottom: bot, outs: A.outs[a], run: A.run[a], side: A.side[a] ? 'L' : 'R', diff: A.diff[a], pc: A.pc[a],
+    t: P.t[i] < 30 ? C.tp[P.t[i]] : null, z: P.z[i] < 13 ? P.z[i] : null, rt: P.rt[i] < 30 ? C.tp[P.rt[i]] : null, rz: P.rz[i] < 13 ? P.rz[i] : null, k, c: c || '', b: P.b[i], s: P.s[i], ibb: P.ibb[i] };
+}
+if (typeof window !== 'undefined') window.__plog = { cols: y => { try { return plogCols(CUR_N, y); } catch (e) { return null; } }, years: () => { try { return plogYears(CUR_N); } catch (e) { return []; } } };

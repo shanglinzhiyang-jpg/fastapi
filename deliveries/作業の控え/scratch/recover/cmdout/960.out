@@ -1,0 +1,11 @@
+  const apply = () => { for (const b of sw.children) b.setAttribute('aria-pressed', String(b.dataset.v === PLOG_ST.src)); for (const ch of [...pane.children]) { if (keep.has(ch) || ch === sw || ch === box || ch.tagName === 'STYLE') continue; ch.classList.toggle('zpl-hide', PLOG_ST.src === 'all'); } box.hidden = PLOG_ST.src !== 'all'; if (PLOG_ST.src === 'all') plogDraw(N, box); else box.replaceChildren(); };
+  for (const [v, t, s] of [['all', '公式戦の全試合', '全投球の記録'], ['ai', '捕手リードAIの保存中の試合', '直近3試合・各600球まで']]) { const b = aiuiE('button', null, sw, t); b.type = 'button'; b.dataset.v = v; aiuiE('small', null, b, s); b.onclick = () => { if (PLOG_ST.src === v) return; PLOG_ST.src = v; apply(); }; }
+  apply();
+128291:function aiuiE(tag, cls, parent, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; if (parent) parent.append(n); return n; }
+128292:function aiuiH(parent, text, icon) { const h = aiuiE('div', 'aiui-h', parent); if (icon) h.insertAdjacentHTML('beforeend', aiuiSvg(icon)); aiuiE('span', null, h, text); return h; }
+128293:function aiuiPanel(parent, title, icon, cls) { const b = aiuiE('section', 'aiui-panel' + (cls ? ' ' + cls : ''), parent); if (title) aiuiH(b, title, icon); return b; }
+128294:const aiuiF = (a, b, d) => b ? (a * 100 / b).toFixed(d == null ? 1 : d) + '%' : '—';
+128296:function aiuiHeatCol(t, a) { t = Math.max(0, Math.min(1, t)); const h = 240 - 240 * t; return `hsla(${h.toFixed(0)},92%,${(46 + 6 * Math.sin(t * Math.PI)).toFixed(0)}%,${a == null ? 1 : a})`; }
+128393:function aiuiHeader(dlg, art, page, base) {
+128527:function aiuiTbl(parent, head, rows, html) { const w = aiuiE('div', 'aiui-tbl', parent), t = aiuiE('table', null, w), tr = aiuiE('tr', null, aiuiE('thead', null, t)); head.forEach(h => aiuiE('th', null, tr, h)); const b = aiuiE('tbody', null, t); for (const r of rows) { const line = aiuiE('tr', null, b); r.forEach(v => { const td = aiuiE('td', null, line); if (v instanceof Node) td.append(v
+128629:function aiuiHrGo(dlg, page) {

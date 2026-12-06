@@ -1,0 +1,2 @@
+24:      for (const x of t.reason || []) { x.ca = tz(x.candidate); x.aa = tz(x.alternative); } } } catch (e) { }
+125:    for (const x of R) { const b = aiuiE('div', 'hrv-box', P); aiuiE('p', 'hrv-line', b, `${x.phase === 'agreement' ? '合意' : '要求'}：${x.text}`); aiuiE('p', 'aiui-note', b, `選んだ候補 ${x.ca ? alogPt(x.ca[0], x.ca[1], side) : `#${x.candidate}`}・比べた候補 ${x.aa ? alogPt(x.aa[0], x.aa[1], side) : x.alternative >= 0 ? `#${x.alternative}` : 'なし'}・寄与 ${x.delta}・�

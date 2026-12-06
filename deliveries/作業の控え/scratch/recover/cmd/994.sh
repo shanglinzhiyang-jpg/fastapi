@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/ci4; sed -i 's#手動・作戦の球は一球の記録では区別できない（要求は記録のまま数える）。#自分の球団の試合で監督が指定した球（手動・作戦）は一球の記録では区別できず、「要求」に混ざることがある。#' patch_hl.js; grep -c "混ざることがある" patch_hl.js; ls -d $S/headless150c 2>/dev/null && grep -c "混ざることがある" $S/headless150c/README.md; tail -3 build_O57zc1.log 2>/dev/null

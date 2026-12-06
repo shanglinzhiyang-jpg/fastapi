@@ -1,0 +1,4 @@
+49:function daytxDone(g, tx, snap) {
+69:  return onFail(daytxDone(g, tx, snap));
+76:  return onFail(daytxDone(g, tx, snap));
+98:  if (pf && pre) { const rec = daytxDone(g, { where: '1日の処理', fail: pf }, pre); g.morningNotes = (g.morningNotes || []).concat([daytxNote(rec)]); return; }

@@ -1,0 +1,28 @@
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4/ui1.json'
+Require stack:
+- /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/[eval]
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at [eval]:2:9
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/[eval]'
+  ]
+}
+
+Node.js v22.23.5
+1:// CI4 第1段 U-1・P-1（ブラウザ）：AI戦略の配球分析に足した「配球の監査」の欄
+3://  P-1  欄を開く時間：1回目（その欄を初めて開く）500 ms 以下・2回目以降（開いたまま画面を開きなおす＝描きなおし）100 ms 以下
+34:  // ---- P-1：1回目と2回目以降 ----
+43:  C('P-1', '欄を開く時間：1回目 500 ms 以下・2回目以降（開いたまま画面を開きなおす）100 ms 以下', firsts.every(x => x != null && x <= 500) && redraws.length > 0 && redraws.every(x => x <= 100), { firsts: firsts.map(x => x && Math.round(x)), redraws: redraws.map(Math.round), rows: [p1.plogFirst, p1.batFirst, p1.audFirst, p1.dictFirst].map(x => x && x.rows) });

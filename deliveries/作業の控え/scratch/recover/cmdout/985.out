@@ -1,0 +1,66 @@
+  getPlayerStats(filter = {}) { const N = this._need(); return { ok: true, ...this.ev('hlPlayerStats')(N, filter) }; }
+  getTeamStats(filter = {}) { const N = this._need(); return { ok: true, ...this.ev('hlTeamStats')(N, filter) }; }
+  async getPitchLog(gameId) { const N = this._need(); const r = await this.ev('hlPitchLog')(N, gameId); return { ok: !!r && !r.error, ...r }; }
+  getGameHighlights(filter = {}) { const N = this._need(); return { ok: true, ...this.ev('hlHighlights')(N, filter) }; }
+  /* 年間表彰：ゲームの流れ（ポストシーズンのあと）で一度だけ決まる。決まっていなければ、そこまで進める。2回目は決まったものを返す（二重に表彰しない） */
+      switch (req.command) {
+        case 'newSeason': out = this.newSeason(A); break; case 'loadSave': out = this.loadSave(A.path || req.save); break; case 'exportSave': out = this.exportSave(A.path || req.save); break;
+        case 'getState': out = this.getState(); break; case 'setLineup': out = this.setLineup(A.team, A.lineup, A); break; case 'setPolicy': out = this.setPolicy(A.team, A.policy || A); break;
+        case 'advanceGames': out = this.advanceGames(A.n, A.stop); break; case 'advanceMonth': out = this.advanceMonth(); break; case 'advanceTo': out = this.advanceTo(A.date); break; case 'finishSeason': out = this.finishSeason(); break;
+        case 'advanceUntilDecision': out = this.advanceUntilDecision(); break; case 'applyDecision': out = this.applyDecision(A.action || A); break;
+        case 'getRoster': out = this.getRoster(A.team); break; case 'getPlayerStats': out = this.getPlayerStats(A); break; case 'getTeamStats': out = this.getTeamStats(A); break; case 'getPitchLog': out = await this.getPitchLog(A.gameId); break; case 'getGameHighlights': out = this.getGameHighlights(A); break;
+        case 'getFanVotes': out = this.getFanVotes(A); break; case 'getBody': out = this.getBody(A); break; case 'setPhysicsMode': out = this.setPhysicsMode(A); break; case 'getPhysicsStatus': out = this.getPhysicsStatus(); break; case 'setPhysicsTrace': out = this.setPhysicsTrace(A); break; case 'getPhysicsSummary': out = this.getPhysicsSummary(); break; case 'getContactLog': out = this.getContac
+        default: throw new HeadlessError('BAD_COMMAND', `命令 ${req.command} はありません`);
+      }
+      this._chkFatal();
+    } catch (e) {
+      let rolledBack = false;
+      if (snap) { try { this._restoreAll(snap); rolledBack = true; } catch (e2) { this.errors.push('rollback ' + e2); } }
+      return { ok: false, requestId: id, command: req.command, error: { code: e.code || 'ERROR', message: String(e.message || e) }, stateUnchanged: snap ? rolledBack : true, engineErrors: this.errors.slice(-5) };
+    } finally { console.error = ce0; this._fatal = null; this._fatalOn = false; }
+    if (id) this.requests.set(id, true);
+    return { requestId: id, command: req.command, engineVersion: ENGINE_VERSION, ms: Number((process.hrtime.bigint() - t0) / 1000000n), ...out };
+  }
+}
+/* O51〜：読むだけの命令（分析・一覧）は、何回実行しても乱数・時計・演出の乱数を変えない。実行の前の値を覚えて、終わったら元に戻す（変わっていたら roChanged に数える） */
+const RO_METHODS = ['getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOffseason', 'getOffseasonList', 'getRoster
+DotHeadless.prototype._ro = function (fn) {
+  const N = this._N(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null, fx = N ? N.fxr : undefined;
+  const back = () => { this._act(); let ch = 0; if (this._rngState() !== rng) { this.w.__rng.setState(rng); ch++; } if (this.w.__detGet && this.w.__detGet() !== clk) { this.w.__detSet(clk); ch++; } const N2 = this._N(); if (N2 && N2 === N && N2.fxr !== fx) { if (fx === undefined) delete N2.fxr; else N2.fxr = fx; ch++; } if (ch) this.roChanged = (this.roChanged || 0) + 1; };
+  let r; try { this._act(); r = fn(); } catch (e) { back(); throw e; }
+  if (r && typeof r.then === 'function') return r.then(v => { back(); return v; }, e => { back(); throw e; });
+  back(); return r;
+};
+for (const m of RO_METHODS) { const f = DotHeadless.prototype[m]; if (typeof f !== 'function') continue; DotHeadless.prototype[m] = function (...a) { return this._ro(() => f.apply(this, a)); }; }
+/* O53〜：試合中の判断（継投・代打など）・判断要求の通知・試合途中からの再開 */
+require('./headless-live.js')(DotHeadless, HeadlessError);
+/* P7（A1）：本体が受けつける命令の一覧（run の case から取る。live の命令もふくむ）と、状態を変える命令の表（WRITE_CMDS）を出す。
+   コマンドライン（headless-cli.mjs）は、この2つの表を使う（別の古い表を持たない。P6 の BP7-54：setPhysicsMode だけを実行してもセーブされなかった） */
+const COMMANDS = Object.freeze([...new Set([...DotHeadless.prototype.run.toString().matchAll(/case '(\w+)'/g)].map(m => m[1]))]);
+243:  getCatcherAnalysis(filter = {}) { const N = this._need(); let f; try { f = this.ev('hlCatchers'); } catch (e) { f = null; } if (typeof f !== 'function') throw new HeadlessError('NOT_AVAILABLE', 'このエンジンには捕手リードの分析がない（O41 から）'); return { ok: true, ...
+431:        case 'getFanVotes': out = this.getFanVotes(A); break; case 'getBody': out = this.getBody(A); break; case 'setPhysicsMode': out = this.setPhysicsMode(A); break; case 'getPhysicsStatus': out = this.getPhysicsStatus(); break; case 'setPhysicsTrace': out = this.setPhysicsTrace(A); break; cas
+445:const RO_METHODS = ['getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalys
+14:const WRITE_CMDS = new Set(['advanceExactGames', 'newSeason', 'setLineup', 'setPolicy', 'advanceGames', 'advanceMonth', 'advanceTo', 'finishSeason', 'advanceUntilDecision', 'applyDecision', 'finishPostseason', 'runAwards', 'offseasonAction', 'rosterAction', 'teamAction', 'devAction', 'scenarioSet
+458:const COMMANDS = Object.freeze([...new Set([...DotHeadless.prototype.run.toString().matchAll(/case '(\w+)'/g)].map(m => m[1]))]);
+AI_DIRECT_COMMAND.md
+README.md
+ai-analytics.js
+ai-dev.js
+ai-direct.js
+ai-manager.mjs
+ai-offseason.js
+ai-physics.js
+ai-roster.js
+ai-server.mjs
+ai-team.js
+engine.js
+headless-api.js
+headless-api.js.pre_s3b
+headless-build.js
+headless-cli.mjs
+headless-env.js
+headless-live.js
+headless-live.js.pre_s3b
+pdb.js
+samples
+schemas

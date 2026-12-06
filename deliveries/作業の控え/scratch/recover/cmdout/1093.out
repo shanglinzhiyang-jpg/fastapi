@@ -1,0 +1,19 @@
+
+// ============================ AI戦略：配球の監査（記録を読むだけ） ============================
+// 置き場所：分析タブ。「公式戦の全試合」では中央・12カウント（N.plog）、「捕手リードAIの保存中の試合」では首振り・合意・達成と理由の監査�
+// 開いたときだけ数える（details）。見た目の状態は CI4_UI（モジュールの変数。セーブに入れない）。順位は付けない（球数の多い順に並べるだけ）
+const CI4_UI = { open: {}, by: 'team', kind: 'C' };
+const CI4_CSS = `#npb-ai-strategy .ci4-ci{display:block;font-size:.68rem;line-height:1.25;color:#9fb0d8;font-weight:600;white-space:nowrap}
+#npb-ai-strategy .ci4-form{display:inline-block;padding:0 .35em;border-radius:6px;border:1px solid #8a6a1f;color:#ffd77a;font-size:.7rem;font-weight:800;white-space:nowrap}
+#npb-ai-strategy .ci4-def{margin:.3rem 0 .2rem;padding-left:1.1rem;font-size:.74rem;color:#c9d6f5;line-height:1.45}
+#npb-ai-strategy .ci4-def li{margin:.1rem 0}
+#npb-ai-strategy .ci4-bad{color:#ff9a8a;font-weight:800}
+#npb-ai-strategy .ci4-ok{color:#5cff8a;font-weight:800}
+#npb-ai-strategy .ci4-ex{font-size:.74rem;color:#dfe8ff;margin:.15rem 0;padding:.25rem .4rem;border-left:3px solid #8a6a1f;background:#0e1a38;border-radius:4px}`;
+20:function ci4Lazy(parent, id, title, draw) {
+21-  const det = aiuiE('details', 'zpl-det ci4-det', parent); det.dataset.ci4 = id; det.open = !!CI4_UI.open[id];
+22-  aiuiE('summary', null, det, title); const body = aiuiE('div', 'ci4-body', det);
+23-  const run = () => { body.replaceChildren(); try { draw(body, run); } catch (e) { console.error('[ci4] ' + id, e); aiuiE('p', 'aiui-note', body, '集計できませんでした（' + String(e && e.message || e) + '）。記録は変えていません。'); } };
+24-  det.ontoggle = () => { CI4_UI.open[id] = det.open; if (det.open && !body.childElementCount) run(); };
+25-  if (det.open) run(); return det;
+26-}

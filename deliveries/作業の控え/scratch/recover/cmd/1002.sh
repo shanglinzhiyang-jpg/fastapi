@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; mkdir -p $S/out/ci4; grep -n "run(req\|async run\|^  run" $S/headless150c/headless-api.js | head -3 | cut -c1-120; timeout 1500 bash heavy.sh hl node ci4_quick.js ../headless150c ../work/ci4/in/real_2004_G_O57wa.json $S/out/ci4/quick1.json 2>&1 | tail -15

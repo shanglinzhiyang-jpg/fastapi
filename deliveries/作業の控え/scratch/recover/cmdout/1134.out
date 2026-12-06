@@ -1,0 +1,21 @@
+39:  arm() { const H = window.__solo.HOOKS; if (H.__s3) return; H.__s3 = H.slice(); H.forEach((f, i) => { H[i] = function () { const s = window.__rcnt; try { return f.apply(this, arguments); } finally { if (window.__s3.spans) window.__s3.spans.push({
+40:    window.__tmEval('(() => { const _a = soloAutoPrac; soloAutoPrac = function () { const s = window.__rcnt; window.__s3.pre && window.__s3.pre(); try { return _a.apply(this, arguments); } finally { if (window.__s3.spans) window.__s3.spans.push({ 
+75:  { const B = await boot(htmlB), p = B.p; await p.evaluate(() => window.__s3.arm());
+98:    const B = await boot(htmlB), p = B.p; await p.evaluate(() => window.__s3.arm());
+125:    await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { const s = window.__s3.snap(); window.__s3.days.push({ s, c: window.__rcnt }); }; window.__s3.spans = []; });
+127:    const cwDays = await p.evaluate(() => { const d = window.__s3.days.map(x => ({ s: x.s, c: x.c })); window.__s3.pre = null; return d; }); const cwSp = await p.evaluate(() => { const x = window.__s3.spans; window.__s3.spans = null; return x; })
+132:      await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }); }; });
+133:      const r = await p.evaluate(a => window.__s3.week('w1', a, 7), q.K); const i1 = await p.evaluate(() => window.__s3.info()); const ds = await p.evaluate(() => { const d = window.__s3.days; window.__s3.pre = null; return d; }); const s1 = awai
+164:        await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }); }; });
+166:        const i1 = await p.evaluate(() => window.__s3.info()); const ds = await p.evaluate(() => { const d = window.__s3.days; window.__s3.pre = null; return d; }); const s1 = await p.evaluate(() => window.__s3.snap());
+184:    if ((run.non || []).length || (run.nonW || []).length) { const A = await boot(htmlA), pa = A.p; await pa.evaluate(() => window.__s3.arm()); let same = 0, tot = 0; const bad = [];
+50:  inject(fn, n) { window.__s3.injFired = 0;
+52:      H[i] = function () { const r = o.apply(this, arguments); if (++c === n) { H[i] = o; window.__s3.injFired = 1; throw new Error('S3 試験のエラー（毎日の処理 HOOKS[' + i + '] のあ�
+53:    window.__tmEval('(() => { const o = ' + fn + '; let c = 0; ' + fn + ' = function () { const r = o.apply(this, arguments); if (++c === ' + n + ') { ' + fn + ' = o; window.__s3.injFired = 1; thro
+54:  injEnd() { const f = window.__s3.injFired; try { window.__s3.injUndo && window.__s3.injUndo(); } catch (e) { } window.__s3.injUndo = null; return f; },
+100:    const ctl = async (seed) => { await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(() => window.__s3.snap()); await p.evaluate(() => { window.__s3.spans = []; }); con
+125:    await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { const s = window.__s3.snap(); window.__s3.days.push({ s, c: window.__rcnt }); }; window.__s3.spans = []; });
+127:    const cwDays = await p.evaluate(() => { const d = window.__s3.days.map(x => ({ s: x.s, c: x.c })); window.__s3.pre = null; return d; }); const cwSp = await p.evaluate(() => { const x = window.
+132:      await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }); }; });
+133:      const r = await p.evaluate(a => window.__s3.week('w1', a, 7), q.K); const i1 = await p.evaluate(() => window.__s3.info()); const ds = await p.evaluate(() => { const d = window.__s3.days; win
+164:        await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }); }; });

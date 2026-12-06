@@ -1,0 +1,66 @@
+function finalFacts(st,o,policy){
+  const h=st.finalHistory,l=h.last,v=h.prev,p=h.prior,b=st.cnt.b,s=st.cnt.s,n=st.cnt.n,bit=st.bit,outs=st.outs,
+    obs=st.duel.obs,pair=st.pair,ps=st.pitcher,a=st.prof,side=st.side,types=ps.types,sig=st.duel.publicSignature;
+  const old=!!p&&st.faced>1,last=!!l,lastTake=last&&!l.sw,whiff=l?.k==='swing',foul=l?.k==='foul',miss=last&&!l.ok,
+    priorHit=old&&['1B','2B','3B','HR'].includes(p.result),first=n===0,sparse=h.n<5,setup=s<2&&b<3&&types.length>1,
+    samples=h.n>=4,stable=pair.n>=4&&pair.misses<.39,wild=pair.n>=3&&pair.misses>.57,
+    fastRunner=!!(bit&1)&&!(bit&2)&&num(st.ctx.P(st.bases?.[0]?.id)?.spd)>=65,
+    pressure=st.close||bit===7,weapon=types[sig],dropWeapon=['fk','sk','ch'].includes(weapon),
+    lowObs=h.byZone[10],highObs=h.byZone[9],scalar=(col,i)=>col[i][0]>=4?col[i][1]/col[i][0]:null,ump=st.g.final.ump;
+  const record=st.mem.personal,priorData=!!record.hasPrior,aged=record.year!=null&&record.year<st.ctx.S?.y;
+  const count=h.count?.[b*3+s],forecast=h.plan,changed=!!forecast&&(forecast.bit!==bit||forecast.outs!==outs);
+  const seenWeak=st.est.some(e=>e[3]>=3&&e[1]<.31),hot=st.est.some(e=>e[3]>=3&&e[1]>.43);
+  const w=pair.condition[sig],lastFast=l?.t==='st',prevWeapon=l?.t===weapon,weaponLoss=pair.samples[sig]>=3&&w<-.13;
+  const cue=st.g.final.publicP?.[st.p.id],umpTotal=ump.reduce((sum,r)=>sum+r[0],0);
+  const skill=st.prof.skill,release=st.g.final.environment,field=policy.shift||'normal';
+  const plan=st.g.final.plan[st.F.T.id]||'auto',defSig=[field,num(st.F.defSubN)].join('|');
+  const priorCount=old&&h.priorCounts?.[b*3+s],weakSample=h.byType[weapon];
+  let max=0,min=Infinity,minId=-1,countRisk=0,centerMin=Infinity,forkMin=Infinity,safeMin=Infinity,second=Infinity;
+  for(let i=0;i<o.targets.length;i++){
+    const x=o.targets[i],val=st.g.finalWork.target[i*10+9];
+    if(val<min){second=min;min=val;minId=i;}else if(val<second)second=val;
+    max=Math.max(max,val);
+    if(x.z===4)centerMin=Math.min(centerMin,val);
+    if(finalHigh(x.z)&&x.t==='fk')forkMin=Math.min(forkMin,val);
+    if(x.z!==4&&!(finalHigh(x.z)&&x.t==='fk'))safeMin=Math.min(safeMin,val);
+    if(val-min>AI1035.budget)countRisk++;
+  }
+  // ヒステリシスの遷移はコミット時に一度だけ確定する。
+  const attack=h.mode==='attack',caution=h.mode==='caution',reach=!!l&&l.ok&&l.hyp==='布石'&&s===2;
+  return new FinalFacts(h,l,v,old?p:null,b,s,bit,outs,side,sig,weapon,plan,defSig,forecast,priorCount,min,minId,max,safeMin,centerMin,forkMin,true,first,sparse,s===2,b===3,b===3&&s===2,s>b,b>s,!b&&!s,!b&&s===1,!b&&s===2,b===1&&!s,b===1&&s===1,b===1&&s===2,b===2&&s===2,b===3&&!s,b===3&&s===2,samples,seenWeak,hot,st.est.some((e,i)=>i%13===4&&e[3]>=3&&e[1]>.43),h.fastSw>=3&&h.fastSw*2>h.sw,h.sw>=4&&h.fastSw*3<h.sw,h.innerSw>=3&&h.innerSw*2>h.sw,h.outerSw>=3&&h.outerSw*2>h.sw,h.lowSw>=3&&h.lowSw*2>h.sw,h.slowSw>=3&&h.slowSw*2>h.sw,obs.n>=4&&obs.sw/obs.n<.45,obs.first>=3&&obs.firstSW/obs.first<.4,obs.first>=3&&obs.firstSW/obs.first>.58,last,whiff,foul,lastFast&&l.motion==='late',last&&!lastFast&&
+}
+function finalFeatureValues(st,o,f,id){
+  const a=o.targets[id],j=a.j,t=a.t,z=a.z,k=id*10,p=st.g.finalWork.target,lp=st.g.finalWork.actual,e=st.est[id],l=f.l,
+    ins=z<9,out=!ins,low=finalLow(z),high=finalHigh(z),edge=ins&&z!==4,inner=finalInner(z,f.side),outer=finalOuter(z,f.side),
+    fast=t==='st',drop=['fk','sk','ch'].includes(t),m=PT_M[t],lastM=l&&PT_M[l.t],w=t===f.weapon,change=!!l&&l.t!==t,
+    own=f.h.byType[t],command=clamp(.65+.45*st.pair.sensed[j]-(out?.12:0)-(st.pair.misses*(edge?.10:.04)),0,1),
+    tail=clamp(1-6*p[k+5]-(z===4?.38:0),0,1),finish=clamp(2.7*(p[k+7]+(f.s===2?p[k+1]+p[k+2]:.22*(p[k+1]+p[k+2]))),0,1),
+    weak=e[3]>=2?clamp((.48-e[1])*3,0,1):0,play=1-p[k]-p[k+1]-p[k+2]-p[k+3]-p[k+4],lband=l&&duelBand(l.z),band=duelBand(z),
+    probOut=p[k+1]+p[k+2]+p[k+7],bal=clamp(1-p[k]*.50-p[k+5]*7,0,1),typeN=own?.[0]||0,hot=f.h.byZone[z],start=LEAD_ZONES[z],
+    lowQ=clamp(1-(p[k+9]-f.min)/AI1035.budget,0,1),wm=PT_M[f.weapon],speed=Math.abs(m[0]-(lastM?.[0]||0)),mode=f.attack?finish:f.caution?tail:bal,
+    quality=clamp(.48+st.pair.condition[j]+(w?.20:0),0,1),wkScore=f.h.byType[t],knownWeak=wkScore&&wkScore[0]>=3?clamp(wkScore[1]/wkScore[0]*3,0,1):0;
+  return {above:z===9,alt:id===f.altId,balanced:bal,below:z===10,blend:clamp((.55-(e[1]*.70+e[0]*.30))*3,0,1),block:clamp(1-p[k+8]*120-(z===10?.12:0),0,1),
+    breaking:!fast,called:Math.min(1,p[k+1]*3),center:z===4,change,changeup:t==='ch',command,cool:e[3]>0?clamp((.58-e[1])*2,0,1):tail,
+    coolHeight:clamp((.58-e[1])*2,0,1),correct:l?clamp(.55-(start[0]-.5)*l.dx-(start[1]-.5)*l.dy,0,1):0,
+    countWeak:f.h.count?.[f.b*3+f.s]?.types?.[t]?.w/Math.max(1,f.h.count?.[f.b*3+f.s]?.types?.[t]?.n||0)||0,
+    deck:st.nextBat>0?bal:tail,drop,edge,fast,fieldable:clamp(3*p[k+7]*(low?1.35:.9),0,1),film:clamp((.6-e[0])*2.5,0,1),finish,
+    fly:high&&!drop,fork:t==='fk',future:1-typeN/(4+f.h.n),gap:Math.min(1,speed/17),ground:low?(drop||t==='sh'?1:.74):.23,high,in:ins,inner,
+    jam:inner&&ins&&fast,low,mode,newBand:!!l&&band!==lband,newShape:change,newSide:!!l&&((inner&&finalOuter(l.z,f.side))||(outer&&finalInner(l.z,f.side))),
+    newZone:!!l&&z!==l.z,noncenter:z!==4,oppositeBreak:!!lastM&&m[1]*lastM[1]<0,other:!w,outer,outside:out,
+    path:f.s===2?finish:clamp(probOut+(w?0:.16),0,1),platoonFit:clamp(.4+(st.p.th===st.side?1:-1)*m[1]*(outer?1:-1)*.6,0,1),
+    priorBlend:clamp((.62-(e[0]*.8+e[1]*.2))*2,0,1),priorChange:!!f.p&&(t!==f.p.t||z!==f.p.z),priorSame:!!f.p&&t===f.p.t,
+    probe:clamp((ins?.9:.32)/(1+.14*e[3]),0,1),quality,reserve:!w,response:l?.k==='foul'?Number(change):l?.sw?Math.min(1,p[k+2]*5):Math.min(1,p[k+1]*3),
+    retained:id===f.keptId,safe:lowQ,same:!!l&&t===l.t,sameBand:!!l&&band===lband,sameSpeed:!!l&&speed<=5,sameZone:!!l&&z===l.z,
+    secondSetup:!w&&t!==st.pitcher.types[(f.sig+1)%st.pitcher.types.length],setupShape:!w&&Math.abs(m[0]-wm[0])>=7,
+    shiftFit:f.field==='of_deep'?tail:f.field==='in'?(low?0:finish):f.field==='dp'?Number(low):outer?.8:.25,sideEdge:edge&&(inner||outer),slider:t==='sl',slow:m[0]<=-8,
+    soft:clamp((p[k+7]-p[k+5])*3+(low?.10:0),0,1),split:st.mem.comparable?.t===t?clamp(.45+st.mem.comparable.whiff/(4+st.mem.comparable.n),0,1):clamp((.57-e[1])*2,0,1),strike:clamp((p[k+1]+p[k+2])*2.7,0,1),styleFit:mode,tail,
+    throwReady:clamp((out?.55:.72)+(fast?.22:0)-(low?.18:0),0,1),tunnel:!w&&Math.abs(wm[1]-m[1])<=.40&&Math.abs(wm[2]-m[2])>=.15,
+    umpEdge:f.umpLeft?(z===11||z<9&&z%3===0):(z===12||z<9&&z%3===2),weak:Math.max(weak,knownWeak),weakJoint:weak,
+    weakZone:hot[0]>=3?Math.min(1,hot[1]*3/hot[0]):0,weapon:w,whiff:clamp(p[k+2]*4,0,1),wield:command*(fast?1:.85),
+    windFit:f.windCarry>0?(low?1:.3):(high?1:.3),wish:t===f.wish};
+}
+
+const FINAL_VALUE=[v=>v.probe,v=>v.strike,v=>v.outside*v.whiff,v=>v.in,v=>v.in*v.command,v=>v.balanced,v=>v.weak,v=>v.weak*v.low,v=>v.weak*v.high,v=>v.weak*v.inner,v=>v.weak*v.outer,v=>v.weak*v.fast,v=>v.weak*v.slow,v=>v.weak*v.breaking,v=>v.slow,v=>v.fast,v=>v.inner,v=>v.outer,v=>v.high,v=>v.in*v.called,v=>v.change,v=>v.same,v=>v.weapon,v=>v.command,v=>v.whiff,v=>v.low*v.ground,v=>v.weak*v.quality,v=>v.edge*v.command,v=>v.change*v.command,v=>v.tail,v=>v.finish,v=>v.wield,v=>v.other,v=>v.in*v.finish,v=>v.fork,v=>v.slider,v=>v.changeup,v=>v.breaking,v=>v.inner*v.jam,v=>v.outer*v.soft,v=>v.cool,v=>v.sameZone,v=>v.low,v=>v.high*v.fast,v=>v.below*v.breaking,v=>v.coolHeight,v=>v.gap,v=>v.block,v=
+const FINAL_GOALS=[],FINAL_GOAL_INDEX=new Map();
+for(const r of FINAL_RULES){const k=r[5].join('.');if(!FINAL_GOAL_INDEX.has(k)){FINAL_GOAL_INDEX.set(k,FINAL_GOALS.length);FINAL_GOALS.push(r[5]);}r.goal=FINAL_GOAL_INDEX.get(k);}
+function finalActive(st,f,phase){

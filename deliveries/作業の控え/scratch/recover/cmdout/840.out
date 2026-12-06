@@ -1,0 +1,54 @@
+12:const PLOG_KN = { ball: 'ボール', strike: '見逃し', swing: '空振り', foul: 'ファウル', inplay: '打球', hbp: '死球' };
+13:const PLOG_CN = { K: '三振', BB: '四球', HBP: '死球', '1B': '単打', '2B': '二塁打', '3B': '三塁打', HR: '本塁打', GO: 'ゴロアウト', FO: 'フライアウト', LO: 'ライナーアウト', ROE: '失策で出塁', BUNT: 'バント', SF: '犠飛', SH: '犠打', DP: '併殺打', FC: '野手選択' };
+14:const PLOG_HIT = new Set(['1B', '2B', '3B', 'HR']);
+15:const PLOG_NOAB = new Set(['BB', 'HBP', 'BUNT', 'SF', 'SH', 'IBB', 'CI']);
+16:const PLOG_ZN = ['左高', '中高', '右高', '左中', '中央', '右中', '左低', '中低', '右低', '上外', '下外', '左外', '右外'];
+17:const PLOG_RUN = ['走者なし', '一塁', '二塁', '一・二塁', '三塁', '一・三塁', '二・三塁', '満塁'];
+94:const PLOG_ST = { src: 'all', f: {}, zoneMode: 'actual', metric: 'share', y: null, open: null };
+95:const PLOG_CSS = `#npb-ai-strategy .zpl-hide{display:none!important}
+  if (f.month) { const k = +f.month; T.push(i => C.gm[A.g[P.pa[i]]] === k); }
+  if (f.hl) T.push(i => P.z[i] < 13 && hrbHL(P.z[i]) === f.hl);
+  if (f.io) T.push(i => P.z[i] < 13 && hrbIO(P.z[i], A.side[P.pa[i]] ? 'L' : 'R') === f.io);
+  if (f.zone !== undefined && f.zone !== '') { const k = +f.zone; T.push(i => P.z[i] === k); }
+  if (!T.length) return () => true; if (T.length === 1) return T[0];
+  return i => { for (let k = 0; k < T.length; k++) if (!T[k](i)) return false; return true; };
+}
+// 数える：13区画（実投球 or 要求）・球種・スイング・空振り・打数・安打・要求の一致
+function plogCount(C, pred, mode) {
+  const P = C.P, z = new Array(13).fill(0), sw = new Array(13).fill(0), wh = new Array(13).fill(0), ab = new Array(13).fill(0), h = new Array(13).fill(0), type = {};
+  const rq = new Array(13).fill(0), ac = new Array(13).fill(0); let n = 0, nReq = 0, sameZ = 0, sameTZ = 0, noZ = 0, games = new Set(), pas = 0, lastPa = -1;
+  const isSw = C.rkK.map(k => k === 'swing' || k === 'foul' || k === 'inplay' ? 1 : 0), isWh = C.rkK.map(k => k === 'swing' ? 1 : 0), isAB = C.rkC.map(c => c && !PLOG_NOAB.has(c) ? 1 : 0), isH = C.rkC.map(c => PLOG_HIT.has(c) ? 1 : 0);
+  for (let i = 0; i < C.np; i++) {
+    if (!pred(i)) continue; const t = P.t[i], zz = mode === 'req' ? P.rz[i] : P.z[i], tt = mode === 'req' ? P.rt[i] : t; if (mode === 'req' && P.rt[i] >= 30) continue;
+    n++; const a = P.pa[i]; if (a !== lastPa) { pas++; lastPa = a; games.add(C.A.g[a]); }
+    const k = P.rk[i], s1 = isSw[k] || 0, w1 = isWh[k] || 0, ab1 = isAB[k] || 0, h1 = isH[k] || 0;
+    if (zz < 13) { z[zz]++; sw[zz] += s1; wh[zz] += w1; ab[zz] += ab1; h[zz] += h1; } else noZ++;
+    const tk = tt < 30 ? C.tp[tt] : '_'; const o = type[tk] || (type[tk] = { n: 0, sw: 0, wh: 0, ab: 0, h: 0, req: 0, ok: 0 }); o.n++; o.sw += s1; o.wh += w1; o.ab += ab1; o.h += h1;
+    if (P.rt[i] < 30) { nReq++; if (P.rz[i] < 13) rq[P.rz[i]]++; if (P.z[i] < 13) ac[P.z[i]]++; if (P.rz[i] === P.z[i]) sameZ++; if (P.rz[i] === P.z[i] && P.rt[i] === t) { sameTZ++; o.ok++; } o.req++; }
+  }
+  return { n, z, sw, wh, ab, h, type, rq, ac, nReq, sameZ, sameTZ, noZ, games: games.size, pas };
+}
+const plogNm = (N, id) => { const p = N.L.players[id] || (id === 'ME' && N.me ? N.me.p : null); return p ? shortName(p) : (id || '—'); };
+const plogTm = t => TEAM[t] ? TEAM[t].short : (t || '—');
+// 13区画の格子（1035 FINAL の配球分析と同じ並び・同じ数の出し方）
+function plogGrid(parent, R, metric, side) {
+  const grid = aiuiE('div', 'aiheat', parent), vals = [];
+  for (const i of [9, 0, 1, 2, 11, 3, 4, 5, 12, 6, 7, 8, 10]) {
+    const v = metric === 'whiff' ? [R.wh[i], R.sw[i]] : metric === 'avg' ? [R.h[i], R.ab[i]] : [R.z[i], R.n], c = aiuiE('div', null, grid); c.style.gridArea = 'z' + i; vals.push([c, v]);
+    aiuiE('small', null, c, side ? lvCourse(i, side) : PLOG_ZN[i]); aiuiE('strong', null, c, v[1] ? (metric === 'avg' ? (v[0] / v[1]).toFixed(3) : Math.round(100 * v[0] / v[1]) + '%') : '—'); aiuiE('small', null, c, v[0] + '／' + v[1]);
+  }
+  const ratio = vals.map(([, v]) => v[1] ? v[0] / v[1] : 0), mx = Math.max(1e-9, ...ratio); vals.forEach(([c, v], k) => { c.style.background = v[1] ? aiuiHeatCol(ratio[k] / mx, 0.92) : '#0e1d44'; c.classList.add('aiui-cell'); });
+  const w = aiuiE('div', 'aiui-heatw'); grid.before(w); w.append(grid); aiuiScale(w); return w;
+}
+function plogSel(bar, label, opts, val, on, icon) {
+  const lab = aiuiE('label', 'aiui-field', bar); if (icon) lab.insertAdjacentHTML('afterbegin', aiuiSvg(icon)); lab.append(label); const sel = aiuiE('select', null, lab);
+  for (const [v, t] of opts) { const o = aiuiE('option', null, sel, t); o.value = v; } sel.value = val == null ? '' : String(val); if (sel.value !== (val == null ? '' : String(val))) sel.value = ''; sel.onchange = () => on(sel.value); return sel;
+}
+// ---- 配球分析：記録の範囲の切りかえと、全試合の表示 ----
+const PLOG_ST = { src: 'all', f: {}, zoneMode: 'actual', metric: 'share', y: null, open: null };
+const PLOG_CSS = `#npb-ai-strategy .zpl-hide{display:none!important}
+#npb-ai-strategy .zpl-src{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel,#0c1834);border:1px solid var(--edge,#2a3d66);border-radius:12px;padding:4px;margin:.2rem 0 .7rem}
+#npb-ai-strategy .zpl-src button{min-height:44px;border-radius:9px;border:0;background:transparent;color:#cfe0ff;font-weight:800;font-size:.86rem;line-height:1.25;padding:.35rem .4rem}
+#npb-ai-strategy .zpl-src button[aria-pressed="true"]{background:linear-gradient(180deg,#1f8f4a,#14663a);color:#fff;box-shadow:0 0 0 1px rgba(92,255,138,.55) inset}
+#npb-ai-strategy .zpl-src button small{display:block;font-weight:600;font-size:.7rem;color:inherit;opacity:.85}
+#npb-ai-strategy .zpl-box .aiui-fbar{display:grid;gap:.45rem .5rem}

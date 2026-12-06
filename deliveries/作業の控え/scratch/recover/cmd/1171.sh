@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls -t $S/out/ci4/ | head -20; for f in $S/out/ci4/quick*.json; do echo == $f; node -e "const r=require('$f'); for (const k of Object.keys(r)) if (r[k] && r[k].ms!=null) console.log(k, r[k].ms, r[k].ok)"; done 2>/dev/null | head -30

@@ -1,0 +1,5 @@
+119918:      seed: typeof window !== 'undefined' && window.__TM_SEED != null ? window.__TM_SEED : null, startSave: Z.run && Z.run.startSave || ('s' + Date.now().toString(36)), at: Date.now() };
+123248:  o.backup = { at: tmNowDay(N), y: N.S ? N.S.y : null, players: Object.keys(N.L.players).length, rostered: n, teams, money: N.mgr ? N.mgr.money : null };
+123252:  o.migLog = { before: o.backup, after, ok: after.players === o.backup.players && after.money === o.backup.money, note: 'CPU選手の年俸・FAの日数は元のセーブにないため「未確定（推定値のみ）」として扱う' };
+123253:  return o.migLog;
+123269:  return { ok: !err.length, err: err.slice(0, 30), warn: warn.slice(0, 20), tx: st.txOrder.length, cases: Object.keys(offCases(N).cases).length, reg: (o.regLog || []).length, mig: o.migLog || null, rollFail: o.rollFail || [] };

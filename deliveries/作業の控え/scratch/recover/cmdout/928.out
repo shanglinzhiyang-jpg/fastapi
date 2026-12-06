@@ -1,0 +1,16 @@
+const ALOG_V = 1, ALOG_DB = 'dotnpb_log', ALOG_ST = 'g', ALOG_MEM = new Map();
+const ALOG_WHY = { read: '打者に読まれていると判断（打者の読み）', control: 'その球の制球に不安', form: 'その球の球威・キレが悪い', fatigue: 'その球を投げる負担（疲れ）', mind: '気持ちが弱っている', experience: 'バッテリーの経験が浅い', best: '自分の決め球で勝負したい', plan: '投手自身の組み立てと違う', risk: '要求が危険（予測失点の上限をこえる）' };
+const ALOG_SRC = { C: '捕手', P: '投手', M: '手動・作戦' };
+/* 1) 一球の記録に足す */
+{
+  const _c = finalCommit; finalCommit = function (st, q, d, ret, policy, before) {
+    const r = _c.apply(this, arguments);
+    try { const t = q && q.final1035; if (t && !t.lead) { const T = (st && st.pitcher && st.pitcher.targets) || [], tz = id => (id != null && id >= 0 && T[id]) ? [T[id].t, T[id].z] : null;
+      t.lead = d.source || ''; t.fsrc = d.finalSource || ''; t.why = d.refusal || '';
+      for (const x of t.reason || []) { x.ca = tz(x.candidate); x.aa = tz(x.alternative); } } } catch (e) { }
+    return r;
+  };
+}
+/* 2) 試合が終わったら残す */
+function alogIdx(N) { N.ai1035Arc = isObj(N.ai1035Arc) ? N.ai1035Arc : {}; const A = N.ai1035Arc; if (!A.id) A.id = 'L' + Date.now().toString(36) + ((hashStr(String(Math.random())) >>> 0) % 1e6).toString(36); A.g = Array.isArray(A.g) ? A.g : []; return A; }
+function alogDb() { if (alogDb.p) return alogDb.p; alogDb.p = new Promise((res, rej) => { try { const r = indexedDB.open(ALOG_DB, 1); r.onupgradeneeded = () => { try { r.result.createObjectStore(ALOG_ST); } catch (e) { } }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); alogDb.p.catch(() => { alogDb.p = null; }); return alogDb.p; }

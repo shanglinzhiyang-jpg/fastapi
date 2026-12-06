@@ -1,0 +1,17 @@
+27051:function finalApplicable(f,phase,main,sub,use){
+}
+
+const FINAL_RULES=[["first_pitch_probe",0,-1,"request",["first","sparse"],["probe"],[["COUNT-01-1","初球で対戦情報が少ない。{pitch}で反応を確かめる。"],["COUNT-01-2","{pitch}で反応を確かめる。根拠：初球で対戦情報が少ない。"],["COUNT-01-3","状況：初球で対戦情報が少ない／狙い：{pitch}で反応を確かめる"],["COUNT-01-4","判断材料は「初球で対戦情報が少ない」。方針は「{pitch}で反応を確かめる」。"],["COUNT-01-5","着目点：初球で対戦情報が少ない。選択方針：{pitch}で反応を確か
+function finalApplicable(f,phase,main,sub,use){
+if(phase==="request"){
+if(f.first&&f.sparse)use(0);
+if(f.ahead)use(1);
+if(f.two)use(2);
+if(f.ballsAhead)use(3);
+if(f.three)use(4);
+if(f.full)use(5);
+if(f.samples)use(6);
+if(f.samples)use(7);
+if(f.samples)use(8);
+if(f.samples)use(9);
+if(f.samples)use(10);

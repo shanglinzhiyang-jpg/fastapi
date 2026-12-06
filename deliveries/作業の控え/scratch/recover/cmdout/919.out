@@ -1,0 +1,5 @@
+85114:if (typeof lv4TrkTab === 'function') {
+85116:  lv4TrkTab = function (c, V, L, y, cw) {
+128291:function aiuiE(tag, cls, parent, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; if (parent) parent.append(n); return n; }
+128292:function aiuiH(parent, text, icon) { const h = aiuiE('div', 'aiui-h', parent); if (icon) h.insertAdjacentHTML('beforeend', aiuiSvg(icon)); aiuiE('span', null, h, text); return h; }
+128293:function aiuiPanel(parent, title, icon, cls) { const b = aiuiE('section', 'aiui-panel' + (cls ? ' ' + cls : ''), parent); if (title) aiuiH(b, title, icon); return b; }

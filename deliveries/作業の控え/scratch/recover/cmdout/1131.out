@@ -1,0 +1,23 @@
+35:  open(j) { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; },
+36:  snap() { const G = window.__game, c0 = window.__rcnt, s = window.__tmEval('bp4TxSnap')(G); const bpm = s.bpm ? JSON.parse(JSON.stringify(s.bpm, (k, v) => k === 'ms' ? undefined : v)) : null;
+78:        await p.evaluate(j => window.__s3.open(j), ST[k]); const s0 = await p.evaluate(() => window.__s3.snap()); const i0 = await p.evaluate(() => window.__s3.info());
+80:        const s1 = await p.evaluate(() => window.__s3.snap()); const i1 = await p.evaluate(() => window.__s3.info()); const d = cmp(s0, s1);
+87:    await p.evaluate(j => window.__s3.open(j), ST.unknown); await p.evaluate(() => window.__s3.day('a1', 0));
+89:    const r3 = await p.evaluate(() => window.__s3.day('a3', 0)); const s3 = await p.evaluate(() => window.__s3.snap());
+90:    await p.evaluate(j => window.__s3.open(j), ST.legacy); const rL = await p.evaluate(() => window.__s3.day('a3', 0)); const sL = await p.evaluate(() => window.__s3.snap());
+100:    const ctl = async (seed) => { await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(() => window.__s3.snap()); await p.evaluate(() => { window.__s3.spans = []; }); const r = await p.evaluate(s => window.__s3.day(s, 0), seed); const sp = await p.evaluate(() => { const x = window.__s3.spans; window.__s3.spans = null; return x; }); const s1 = await p.evaluate(() => wi
+109:      const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(() => window.__s3.snap()); const i0 = await p.evaluate(() => window.__s3.info());
+110:      const r = await p.evaluate(a => window.__s3.day('b1', a), q.K); const s1 = await p.evaluate(() => window.__s3.snap()); const i1 = await p.evaluate(() => window.__s3.info());
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_b0diag.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_b30.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_fault_hl.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_g4b.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_g4diag.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_g9.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_heap.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_holdbase.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_lib.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_hl.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_shots.js

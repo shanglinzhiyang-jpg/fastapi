@@ -1,0 +1,6 @@
+27713:  const requested=r.first,exception=o.override?'MANAGER':F.z===4&&f.c02?'CENTER-02':F.t==='fk'&&finalHigh(F.z)?'FORK-HIGH':null;
+27715:    requested,initial:n.first,pitcher:alt??null,agreed:selected,best:r.best,minimum:Q(r.best),qRequest:Q(requested),qFirst:Q(n.first),qAgreed:Q(selected),
+27761:      req:special?[d.initial.t,d.initial.z]:au?[st.pitcher.targets[au.requested].t,st.pitcher.targets[au.requested].z]:[d.initial.t,d.initial.z],
+130003:    const src = forced ? 'M' : (d.source === 'P' ? 'P' : 'C'), T = (st.pitcher && st.pitcher.targets) || [], rq = T[au.requested] || d.initial || {}, top = d.pitcherTop, ag = d.agreed || {};
+130338:      if (au && !special && d.agreed && d.initial) { const T = (st.pitcher && st.pitcher.targets) || [], rq = T[au.requested] || d.initial, e = awxZd(rq.z, z);
+133036:        else if (au && T && T[au.requested]) req = [T[au.requested].t, T[au.requested].z];

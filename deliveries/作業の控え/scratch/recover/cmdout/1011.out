@@ -1,0 +1,5 @@
+81:      ev(`alogPut = async function (k, v) { return window.__hlLogPut(k, v); }`); ev(`alogGetRaw = async function (k) { return window.__hlLogGet(k); }`); ev(`alogDel = async function (k) { return window.__hlLogDel(k); }`);
+99:  _N() { const st = this.G.state; return st && st.npb ? st.npb : null; }
+100:  _need() { const N = this._N(); if (!N) throw new HeadlessError('NO_GAME', 'ゲームが始まっていません（newSeason か loadSave を先に）'); return N; }
+134374:const PLOG_V = 1;
+134439:const PLOG_CACHE = new Map();

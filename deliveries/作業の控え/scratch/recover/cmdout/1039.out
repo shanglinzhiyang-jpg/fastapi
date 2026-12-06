@@ -1,0 +1,6 @@
+129370:  const e = { k: meta.key, k2, y: meta.y, kind: meta.kind, round: meta.round, day: meta.day, home: meta.home, away: meta.away, score: meta.score, n: rows.length, raw: body.length, size: data.length, st: 'saving', at: Date.now() };
+129414:  const A = alogIdx(N); /* 「保存中」のまま残っている試合は、保存領域にあるか確かめる */ for (const e of A.g.filter(x => x.st === 'saving' && Date.now() - num(x.at) > 5000)) alogGetRaw(e.k2).then(v => { e.st = v ? 'ok' : 'fail'; if (!v) e.err = '見つからない
+129421:    const sn = t => TEAM[t] ? TEAM[t].short : t; aiuiE('span', 'aiui-gname', r, `${sn(e.away)}　${e.score ? e.score[1] : ''}－${e.score ? e.score[0] : ''}　${sn(e.home)}${e.st === 'fail' ? '（保存できなかった）' : e.st === 'saving' ? '（保存中）' : ''}`); const pc = aiuiE('s
+1:// 修正版 S3 版2：独立した審査の指摘の試験（ブラウザ）。計画 7.4 の G-3・G-4・G-5（ブラウザ）・G-6（ブラウザ）・G-7・G-8・G-9
+70:      // ---- G-3・G-9：監督の1週間で2日目・3日目にエラー → まとめ（N.mgr.rep）は終わった日の試合だけ ----
+82:        if (fn === 'HOOK:last' && n === 2) C(`G-9${tag}`, '1035 の詳しい記録の一覧の保存の状態（ai1035Arc.g[].st）が、取り消しのあとも対照と同じ', fixed ? JSON.stringify(arcE) === JSON.stringify(arcC) : null, { nErr: arcE && arcE.length, nCtl: arcC && arcC.length, stErr: arcE && [...new Set(arcE.map(x => x[1]))], stCtl: arcC && [...new Set(arcC.map(x => x[1]))], firstDiff: arcE && arcC ? arcE.findIndex((x, i) => JSON.stringify(x) !== JSON.stringify(arcC[i])) : null });

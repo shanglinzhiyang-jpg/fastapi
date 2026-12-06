@@ -1,0 +1,5 @@
+cat: /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/batex1o9h.output: No such file or directory
+---
+               total        used        free      shared  buff/cache   available
+Mem:           16087         924       12000          13        3475       15162
+   99       47:41  1960 /bin/sh -c if ! { [ ! -L /var/lib/ccr-ca-store ] && { [ ! -e /var/lib/ccr-ca-store ] || { [ -d /var/lib/ccr-ca-store ] && [ -O /var/lib/ccr-ca-store ] ; } ; } ; } ; then true ;

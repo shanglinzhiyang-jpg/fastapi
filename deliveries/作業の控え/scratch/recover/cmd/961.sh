@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/work/s3/mods_s3b/; grep -n "zpl-hide" $S/out/dot-npb.O57z.html | head -3 | cut -c1-200; grep -o "tm_O5[0-9]_[0-9]*_[a-z0-9]*" $S/out/dot-npb.O57z.html | sort -u | tail -30

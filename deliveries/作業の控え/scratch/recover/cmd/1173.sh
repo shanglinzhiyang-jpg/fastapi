@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; tail -5 $O/laneB7.out; ls -t $O | head -5; f=$(ls -t $O/s3_g9*.json | head -1); echo $f; node -e "const r=require('$f'); for (const c of r.checks) console.log(c.st, c.id, JSON.stringify({f:c.v.fired,p:c.v.pDays,n:[c.v.nErr,c.v.nCtl],st:[c.v.stErr,c.v.stCtl],fd:c.v.firstDiff,arc:c.v.arcrel}))"

@@ -1,0 +1,9 @@
+1:// 修正版 S3 版2：独立した審査の指摘の試験（ヘッドレス）。計画 7.4 の G-1・G-2・G-5（ヘッドレス）・G-6（ヘッドレス）
+22:  const base = path.join(wdir, 'base.json');
+24:  // ---- G-1：試合采配の最後の1日のエラー ----
+26:    rec(`G-1[${MODE}] 対照`, 'エラーなしで試合采配（liveStart notify:start → liveCommand auto:both）', c.a.ok && c.b && c.b.ok && c.b.done ? null : false, { pend: c.pend, a: em(c.a)
+29:      if (!a.ok || a.done) { rec(`G-1[${MODE}] ${nm}`, 'liveStart が判断の場面で止まらなかった（試験できない）', false, em(a)); continue; }
+35:        rec(`G-1[${MODE}] ${nm}`, 'その日の最後の試合のあとの1日の処理（二軍の試合 farmSim）でエラー → LIVE_FAILED・試合采配が残らない・liveStart の前と�
+36:      } else rec(`G-1[${MODE}] ${nm}`, '直す前のふるまい（記録）', null, { pend, fired, b: em(b), liveActive: act, diffItems: d });
+75:      if (!fired) { rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（注入が届かない。監督モードで N.me が無いと evD
+77:      rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中の evDispatch が投げる → 明示のエラー（[npb] ev dispatch）・命令の前と一致', nm === '直した版' ? pass : null, { r: em(r)

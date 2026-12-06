@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps aux | grep -E "node |heavy" | grep -v grep | awk '{print $2, $6/1024"MB", substr($0, index($0,$11), 160)}'

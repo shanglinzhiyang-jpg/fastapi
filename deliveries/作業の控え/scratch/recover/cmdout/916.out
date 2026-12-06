@@ -1,0 +1,11 @@
+  const cid=leadCatcher(ctx,F),cat=cid?ctx.P(cid):null,prof=leadProfile(g,cid,cat),side=leadSide(b,p);
+  const heat=zoneHot(b.id,side===b.bt?b:{...b,bt:side}),pitcher=leadPitcher(g,p,ctx.S?.leadV2);
+  const mem=leadMemory(g,ctx,b,p,cid,side,F.T.id),pair=leadBattery(g,ctx,cid,p,prof,pitcher);
+  const next=ctx.P(Bt.lineup[(Bt.bi+1)%Bt.lineup.length]),diff=F.runs-Bt.runs;
+  const observe=sRand(hashStr('film|'+b.id+'|'+cid+'|'+side));
+  const film=pitcher.targets.map(a=>.32+(a.z===4?.105:0)+(a.z>=9?-.08:0)+(observe()-.5)*(.43-.28*prof.scout));
+  const st={g,ctx,F,Bt,b,p,bases,outs,inn,bottom,model,cnt,pa,cid,prof,mem,pitcher,side,heat,pair,film,
+    bit:bitsOf(bases),close:inn>=7&&Math.abs(diff)<=2,diff,pitchLed:hkOf(p)==='P',read:mem.hitter,
+    nextBat:next?.pos==='P'?-1:(num(next?.pow)+num(next?.con))/2>=63?1:0,
+    defense:clamp((num(F.T.def,50)-40)/45,.12,1),faced:1,planBias:0};
+  if(g.duel){st.duel=duelPrepare(st);

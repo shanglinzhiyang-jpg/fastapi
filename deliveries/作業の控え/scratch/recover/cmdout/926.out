@@ -1,0 +1,15 @@
+  if(rank)st.g.final.calls.catcher++;
+  if(st.g.final&&st.duel.g.flags.p)st.g.final.calls.pitcher++;
+  const n=st.duel?.g.flags.p?duelNegotiate(st,o,policy,seed):leadNegotiate(st,o,sRand(seed^0x3bd04d));
+  const audit=rank?finalNegotiate(st,o,n,rank):null;
+  const a=o.targets[n.first],f=o.targets[n.agreed];let mean=0;
+  for(let z=0;z<13;z++)mean+=o.risk[a.j*13+z]*(z<9?(1-o.outside)/9:o.outside/4);
+  const d={...(audit?{audit}:{}),initial:a,agreed:f,source:n.source,finalSource:n.finalSource,rejects:n.rejects,refusal:n.why,
+    alternate:n.alternative<0?null:o.targets[n.alternative],reason:o.intent,reference:o.reference,initialRisk:o.risk[n.first],agreedRisk:o.risk[n.agreed],
+    lr:o.reference-o.risk[n.first],sel:o.reference-mean,loc:mean-o.risk[n.first],swingZone:o.swingZone,chase:o.chase,
+    seqRuns:o.risk[o.best[1]]-o.risk[o.first],adaptRuns:o.risk[o.best[2]]-o.risk[o.first],planRuns:o.risk[o.best[3]]-o.risk[o.first],
+    style:st.prof.main,sub:st.prof.sub,level:st.prof.level,stage:st.faced,observed:Math.min(12,st.read.n),
+    candidates:o.needView?o.picks.map(id=>{const a=o.targets[id],e=st.est[id];return {t:a.t,z:a.z,contact:e[1],confidence:e[2],samples:e[3],avg:e[4],ab:e[5],
+      command:st.pair.sensed[a.j],form:st.pair.condition[a.j],caught:st.pair.samples[a.j]};}):[]};
+  if(n.pitcherTop!=null)d.pitcherTop=o.targets[n.pitcherTop];
+  if(o.debug)d.debug={seed,rates,values:Array.from(o.risk.subarray(0,o.targets.length)),candidates:o.picks.map(id=>o.risk[id])};

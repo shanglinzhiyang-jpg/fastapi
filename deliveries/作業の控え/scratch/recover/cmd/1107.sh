@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps -eo pid,etimes,rss,cmd | grep -E "node (s3_|ci4_|mode_restore|s1_|r47|bp|run)" | grep -v grep | awk '{printf "%s %ss %dMB ", $1,$2,$3/1024; for(i=4;i<=8;i++) printf "%s ", $i; print ""}' | cut -c1-200; free -m | sed -n 2p

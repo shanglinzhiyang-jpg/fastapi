@@ -1,0 +1,6 @@
+OK
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r98/p61/three/s0.browser.json
+16:#   → 種類 bigbrowser（見積もり 7000）を足し、M3 の「ブラウザ 2 つまで」に数える。browser で呼ばれても、コマンドが BIG_PAT に合うものは bigbrowser として数える。
+28:declare -A EST=([browser]=2600 [bigbrowser]=7000 [zh]=8600 [meas]=7200 [hl]=4000 [stat]=1200)
+30:[ "$cls" = browser ] && echo "$*" | grep -qE "$BIG_PAT" && cls=bigbrowser
+31:[ -n "${EST[$cls]}" ] || { echo "heavy.sh: 種類は browser・bigbrowser・zh・meas・hl・stat" >&2; exit 2; }

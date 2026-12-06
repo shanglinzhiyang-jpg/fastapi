@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; for f in laneB laneB3 laneH2 laneB4; do echo "== $f.sh"; grep -E "^t[bh]|^tb |node " $O/$f.sh | cut -c1-200; done; grep -rn "mode_restore" $S/out/r101z/go.sh | cut -c1-200; grep -n "max-old-space" $S/harness/*.js | cut -c1-160

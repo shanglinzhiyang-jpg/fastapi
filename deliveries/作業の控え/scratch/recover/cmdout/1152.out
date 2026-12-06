@@ -1,0 +1,5 @@
+SYNTAX_OK
+12
+120:    { await OPEN(B, ST[M]); await p.evaluate(() => window.__s3.day('b1', 0)); const x1 = await p.evaluate(() => wind
+PAGE_OK 5072
+LIB_OK

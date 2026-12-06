@@ -1,0 +1,5 @@
+function tmNowDay(N) {
+  if (TM_CUR) return TM_CUR.day;
+  const g = CUR_G; try { const d = dateOf(g, num(g.state.day)); return num(d.year) * 360 + (num(d.month) - 1) * 30 + (num(d.dom) - 1); } catch (e) { return N && N.S ? num(N.S.y) * 360 : 0; }
+}
+function tmDayLabel(day) { const m = Math.floor((day % 360) / 30) + 1, d = (day % 30) + 1; return `${m}/${d}`; }

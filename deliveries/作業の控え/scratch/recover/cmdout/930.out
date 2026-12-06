@@ -1,0 +1,26 @@
+      reserved=null;
+      const duel=st.duel;
+      if(duel){duel.token=seed;duel.snapshot=duelSnapshot(st);duel.bunt=!!bunt;duel.seen=null;duel.reaction=null;
+        if(lg.final&&duel.g.flags.b)lg.final.calls.batter++;duel.plan=duel.g.flags.b?duelPlan(duel.batter,st.pitcher.types,duel.snapshot,seed):null;duel.local=duel.batter.local;}
+      let decision, lastKey, thrown;
+      function preview(policy={}) {
+        const key=(duel?[policy.sign,policy.plan,policy.pitchout,policy.quick,policy.cold,policy.visit]:[policy.sign,policy.plan,policy.pitchout]).join('|');
+        if(!decision || key!==lastKey) {finalSnapPolicy(st,key);decision=leadDecision(st,policy,seed,rates);lastKey=key;if(duel)thrown=null;}
+        return decision;
+      }
+      function delivery(policy) {
+        const d=preview(policy);
+        if(!thrown)thrown=leadThrow(st,d,policy||{});
+        return thrown;
+      }
+      let policy={};
+      if(live){
+        const side=(LV?Bt.T.id===LV:bid===meId)?'bat':'pit';
+        policy=(yield {kind:LV?'leadReady':side,leadTurn:true,side,b,p,bid,pid,pa,inn,bottom,outs,
+          hs:H.runs,as:A.runs,pc:F.pc,bases:bases.map(v=>v&&v.id),cnt:{...cnt},preview,delivery,...(duel?.plan&&side==='bat'?{ownPlan:{t:duel.plan.t,band:duel.plan.band,posture:duel.plan.posture,confidence:duel.plan.confidence}}:{})})||{};
+        if(policy.redo)return {redo:1,cnt:{...cnt},pa,seed};
+      }
+      if(duel?.plan&&policy.aim){const i=policy.aim==='brk'?Math.max(1,duel.plan.j):st.pitcher.types.indexOf(policy.aim);
+        if(i>=0&&i<st.pitcher.types.length)duel.plan={...duel.plan,t:st.pitcher.types[i],j:i,strength:1};}
+      if(!live)finalSnapPolicy(st,'');let d=live?preview(policy):leadDecision(st,policy,seed,rates), q;
+      if(ibb){

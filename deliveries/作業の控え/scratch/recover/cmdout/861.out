@@ -1,0 +1,7 @@
+40:  const e = { k: meta.key, k2, y: meta.y, kind: meta.kind, round: meta.round, day: meta.day, home: meta.home, away: meta.away, score: meta.score, n: rows.length, raw: body.length, size: data.length, st: 'saving', at: Date.now() };
+43:  const p = alogPut(k2, { meta, data }).then(() => { e.st = 'ok'; }).catch(er => { e.st = 'fail'; e.err = String((er && er.name) || er); console.warn('[alog] put', er); });
+70:    aiuiE('p', 'aiui-note', P, `自分のチームの試合の一球ごとの記録（捕手の要求球・投手の提案球・合意球・実投球・首振りの理由・配球理由・計画・予測失点）を、試合ごとに全部残しています
+84:  const A = alogIdx(N); /* 「保存中」のまま残っている試合は、保存領域にあるか確かめる */ for (const e of A.g.filter(x => x.st === 'saving' && Date.now() - num(x.at) > 5000)) alogGetRaw(e.k2).then(v => { e.st = v ? 'ok' : 'fail';
+88:  const fail = G.filter(e => e.st === 'fail'); if (fail.length) aiuiE('p', 'aiui-note', pane, `ブラウザの保存領域に保存できなかった試合が${fail.length}試合あります（${fail[0].err || ''}）。この試合は、ゲームを閉じ�
+91:    const sn = t => TEAM[t] ? TEAM[t].short : t; aiuiE('span', 'aiui-gname', r, `${sn(e.away)}　${e.score ? e.score[1] : ''}－${e.score ? e.score[0] : ''}　${sn(e.home)}${e.st === 'fail' ? '（保存できなかった）' : e.st === 'saving' ? '（保存
+103:  if (!o) { aiuiE('p', 'aiui-note', pane, e.st === 'fail' ? 'この試合はブラウザの保存領域に保存できなかったので、見られません。' : 'この試合の詳細ログが見つかりません（別のブラウザ・端末で遊ん�

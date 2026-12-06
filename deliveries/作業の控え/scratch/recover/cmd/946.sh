@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z.html; grep -n "^function shortName\|^const shortName\|^function lvName\|^const LEAD_REASON\|^const LEAD_STYLE_MSG\|^const LV6_COL\|^function num(\|^const num\b\|^function isObj\|^const isObj\|^function clamp\|^const clamp" $H | cut -c1-160; grep -n "HRP_COUNTS\s*=" $H | cut -c1-200

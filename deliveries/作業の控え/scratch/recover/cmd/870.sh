@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z.html; grep -n 'ai1035.recent\|\.recent\.push\|recent.unshift' $H | head -8 | cut -c1-260; L=$(grep -n '^function finalFinish' $H | cut -d: -f1); sed -n "$((L+2)),$((L+16))p" $H | cut -c1-400

@@ -1,0 +1,21 @@
+function finalNegotiate(st,o,n,r){
+  const f=r.f,w=r.work,eligible=w.legal,raw=n.agreed;
+  const refused=!eligible[raw],top=r.first,alt=n.pitcherTop;
+  if(!eligible[n.first]){n.first=top;n.source=o.override?'M':'C';}
+  if(refused){n.agreed=top;n.finalSource=o.override?'M':'C';n.rejects=Math.min(2,Math.max(1,n.rejects));n.why='risk';}
+  if(n.rejects>=2&&!o.override){n.agreed=r.best;n.finalSource='C';}
+  f.altId=n.agreed;f.keptId=n.agreed;
+  const A=o.targets[n.first],shook=!!n.rejects;let F=o.targets[n.agreed],change=n.first!==n.agreed;
+  Object.assign(f,{agreeAlt:shook&&n.finalSource==='P',agreeEdge:shook&&n.finalSource==='P'&&F.z<9&&F.z!==4,
+    rejectCommand:shook&&change&&n.why==='control',rejectQuality:shook&&change&&n.why==='form',rejectRead:shook&&change&&n.why==='read',
+    catcherRetain:shook&&n.finalSource==='C',zoneOnly:shook&&change&&A.t===F.t,pitchOnly:shook&&change&&A.z===F.z,
+    rejectedRisk:shook&&refused,maxRounds:n.rejects===2});
+  let negotiated=[];
+  if(shook&&!o.override){
+    const original=n.agreed,choices=[...new Set([original,n.first,alt,top,r.best].filter(i=>i!=null&&i>=0&&eligible[i]))];
+    const rank=new Map();let bestChoice=original,bestCost=Infinity;
+    // 投手が危険範囲外の提案をした、または協議上限に達した場合は安全側へ収束。
+    if(!refused&&n.rejects<2)for(const id of choices){
+      const target=o.targets[id];f.altId=alt;f.keptId=top;const different=id!==n.first;
+      Object.assign(f,{zoneOnly:different&&A.t===target.t,pitchOnly:different&&A.z===target.z,
+        catcherRetain:id===top&&id!==alt,agreeAlt:id===alt&&different,agreeEdge:id===alt&&target.z<9&&target.z!==4,

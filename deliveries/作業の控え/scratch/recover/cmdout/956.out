@@ -1,0 +1,87 @@
+  337 38401 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/mods_c1/tm_O53_99_zzci4a.js
+1:// ---------------------------------------------------------------------------------------------
+2:// CATCHER INTELLIGENCE 4.0 第1段：読むだけの配球の記録と理由の監査（2026-12-06）
+3://  計画：deliveries/計画/CI4_第1段_読むだけの配球の記録と理由の監査_計画と合格基準.md（C1〜C6）
+4://  ・すべて「記録を読むだけ」。1035 FINAL の区間・判断の経路（lead*）・試合・乱数・セーブは変えない。
+5://    - セーブに新しいキーを足さない。記録（q.final1035・N.plog・S.ai1035）に欄を足さない。見た目の状態はモジュール�
+6://    - Math.random・RND・pick・ri・chance・gauss・zoneHot を呼ばない。並べ替えで同じ値のときは ID の順。
+7://    - ctx.onDecisionAudit・ctx.onLeadPitch を使わない。1035 の区間の関数は finalNegotiate だけを「元を先に呼んでから読む」形�
+8://      （生中継の画面で、投球の前に「捕手の要求（1035 の第1候補）」の球種・コースを出すため。試合中の画面のと
+9://  ・C1 理由の辞書の報告と文面の反復の計測　C2 生中継の「要求／最初のサイン／投手の対案／合意／実投球」を分�
+10://    C3 中央の集計　C4 首振り・合意・要求の達成の表　C5 12 カウントの表　C6 理由の構造の検査（検査に通らない理�
+11://  ・切りかえ：window.__CI4_OFF が真なら、生中継の表示と AI戦略の監査の欄は元のまま（集計の関数・ヘッドレスの命�
+12:// ---------------------------------------------------------------------------------------------
+13:const CI4_V = 'ci4-s1-1';
+14:// 最低の機会の数（これより少ない行は「形成中」。順位を付けない）。決めた値：計画 C4-b・C5-b（CI-080）
+15:const CI4_MIN = { pitch: 200, count: 30, pair: 100, reason: 1 };
+16:const CI4_OFF = () => { try { return typeof window !== 'undefined' && !!window.__CI4_OFF; } catch (e) { return false; } };
+17:const ci4Pt = t => (t && PT_N[t]) || (t ? String(t) : '未記録');
+18:const ci4Pz = (p, side) => p ? `${ci4Pt(p[0])}・${lvCourse(p[1], side === 'L' ? 'L' : 'R')}` : '未記録';
+19:const ci4Eq = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
+20:const ci4Pop = n => (n & 1) + ((n >> 1) & 1) + ((n >> 2) & 1);
+21:// 95% の幅（Wilson）。少ない標本のときの不確実性を出す
+22:function ci4Wilson(k, n) { if (!n) return null; const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / 
+23:const ci4Rate = (k, n) => ({ k, n, rate: n ? k / n : null, ci: ci4Wilson(k, n) });
+24:const ci4Clone = o => o == null ? o : JSON.parse(JSON.stringify(o));
+26:// ============================ C1：理由の辞書 ============================
+27:// 辞書（FINAL_RULES と同じ形の配列）を静的に数える。作り物の辞書でも同じ関数で調べられる（C1-b）
+28:function ci4DictStats(rules) {
+42:}
+43:// 今季の発火（S.ai1035.codes・templates：全球団の公式戦。手動・作戦・申告敬遠の球は 1035 が数えない）
+44:function ci4DictFire(rules, book) {
+55:}
+56:// 文面の反復（C1-c・CI-281）。単位は理由1件。範囲は 1035 の詳細な記録（S.ai1035.recent：直近3試合・その試合の両球団�
+57://  Repeat-8：同じ試合・同じ守備球団の直近8球（記録の行）に、同じ文面（または同じ規則＝同じ意味）があった理由
+58:function ci4Repeat(recent, opt) {
+80:}
+82:// ============================ C3・C5：全試合の一球の記録（N.plog）から ============================
+83:// 守備球団・捕手・投手で絞る（ID は記録の表の番号に直す）
+84:function ci4PlogPred(C, f) {
+90:}
+91:const ci4Key = (C, i, by) => { const a = C.P.pa[i], A = C.A; if (by === 'count') return C.P.b[i] + '-' + C.P.s[i]; if (by === 'c') return A.c[a] >= 0 ? C.id[
+93:// C3：中央の集計（CI-215）。「要求」は 1035 の第1候補（記録 rt・rz。申告敬遠の球は除く）
+94:function ci4Center(C, f, by) {
+116:}
+117:// C5：12 カウントの表（要求の球種・高低・内外・ゾーン内率・結果。要求のある球だけ、申告敬遠を除く）
+118:function ci4Count12(C, f) {
+129:}
+131:// ============================ C4：首振り・合意・要求の達成 ============================
+132:// 1035 の年の集計（S.ai1035.stat：全球団の公式戦）と、全試合の一球の記録（N.plog の要求と実投球）を、定義と分母�
+133:const CI4_BAT_DEF = [
+140:function ci4Battery(N, kind, y) {
+152:}
+154:// ============================ C6：理由の構造の検査 ============================
+155:// 記録（S.ai1035.recent の行）から、1035 が理由を選んだときの状態（同じ試合の中の対戦の履歴 h）を作りなおし、
+156:// 理由の規則の条件のうち「記録で決まるもの」が成り立っていたか・差し込みの文字・段階と主体・比較の候補を
+157:// 写しの元：finalSetup・finalCommit・finalMark・finalFacts・finalWords・finalEvidence・finalNegotiate（1035 FINAL。読むだけ）
+158:const CI4_CHECKS = {
+166:// 条件と CI の対応（報告用）
+167:const CI4_COND_CI = { c01: 'CI-237', ahead: 'CI-237', c10: 'CI-239', ballsAhead: 'CI-239', foul: 'CI-249', whiff: 'CI-249', lastCalled: 'CI-249', success: '
+169:function ci4NewH() { return { n: 0, pa: 0, last: null, prev: null, prior: null, repeat: 0, byType: {}, byZone: Array.from({ length: 13 }, () => [0, 0]), mod
+170:// 判断のときの事実のうち、記録で決まるもの（undefined＝記録では決まらない）
+171:function ci4Facts(x, h, G, first) {
+202:}
+203:// 一球を確定したあとの履歴の更新（finalCommit・finalMark の写し。記録で分かる項目だけ）
+204:function ci4Commit(x, h, G) {
+225:}
+226:// 文面を記録から作りなおして比べる（finalWords の写し）。{finishPitch} は記録に無いので、どの球種でもよいとする
+227:function ci4Render(tpl, labels) {
+232:}
+233:let CI4_TPL = null;
+234:function ci4TplIndex() { if (CI4_TPL) return CI4_TPL; const m = new Map(); FINAL_RULES.forEach((r, i) => { for (const tp of r[6]) m.set(tp[0], { i, rule: r,
+235:function ci4Audit(N, opt) {
+285:}
+286:// 1球の行の印（画面用）：検査に通らなかった検査の名前
+287:const CI4_FLAG = new WeakMap();
+288:function ci4FlagMap(N) { const S = N && N.S, book = S && S.ai1035; if (!book) return new Map(); const c = CI4_FLAG.get(book); const sig = (book.recent || []
+291:// ============================ ヘッドレス：読むだけの入口（独立した写しを返す） ============================
+292:function hlCi4(N, what, a) {
+303:}
+305:// ============================ C2：生中継の「捕手の要求」を投球の前に分かるようにする ============================
+306:// finalNegotiate（1035 の区間）は、元を先に呼んでから読むだけ。試合中の画面（ctx.live）のときだけ、候補の番号を球
+307:const CI4_AUD = new WeakMap();
+308:{
+315:}
+316:// 一球の段（画面用・試験用）。d＝投球前の判断（V.leadCall）、t＝投球のあとの記録（q.final1035）、q＝投球
+317:function ci4LeadRows(d, t, q, side) {
+337:}

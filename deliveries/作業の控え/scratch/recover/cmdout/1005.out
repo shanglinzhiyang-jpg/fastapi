@@ -1,0 +1,55 @@
+function ci4Facts(x, h, G, first) {
+  const l = h.last, v = h.prev, b = num(x.before && x.before[0]), s = num(x.before && x.before[1]), n = num(x.n) - 1, bit = num(x.mask), outs = num(x.outs), diff = num(x.diff), inn = num(x.inn), bottom = !!x.bt, side = x.side;
+  const close = inn >= 7 && Math.abs(diff) <= 2, pressure = close || bit === 7, last = !!l, lastTake = last && !l.sw, whiff = l?.k === 'swing', foul = l?.k === 'foul', miss = last && !l.ok, sparse = h.n < 5, samples = h.n >= 4, lastFast = l?.t === 'st';
+  const forecast = h.plan, cnt = h.count[b * 3 + s], bz10 = h.byZone[10], bz9 = h.byZone[9], bt = l ? h.byType[l.t] : null;
+  const F = { always: true, first: n === 0, sparse, two: s === 2, three: b === 3, full: b === 3 && s === 2, ahead: s > b, ballsAhead: b > s, c00: !b && !s, c01: !b && s === 1, c02: !b && s === 2, c10: b === 1 && !s, c11: b === 1 && s === 1, c12: b === 1 && s === 2, c22: b === 2 && s === 2, c30: b === 3 && !s, c32: b === 3 && s === 2, samples,
+    fastRead: h.fastSw >= 3 && h.fastSw * 2 > h.sw, breakRead: h.sw >= 4 && h.fastSw * 3 < h.sw, innerRead: h.innerSw >= 3 && h.innerSw * 2 > h.sw, outerRead: h.outerSw >= 3 && h.outerSw * 2 > h.sw, lowRead: h.lowSw >= 3 && h.lowSw * 2 > h.sw, slowRead: h.slowSw >= 3 && h.slowSw * 2 > h.sw,
+    last, whiff, foul, lateFast: lastFast && l.motion === 'late', earlySlow: last && !lastFast && l.motion === 'early', hardFoul: foul && !!l.hard, miss, repeatedMiss: miss && !!v && !v.ok,
+    whiffs: h.sw >= 4 && h.whiffs / h.sw > .25, lastFast, lastFork: l?.t === 'fk', runFast: lastFast && v?.t === 'st', lastSlider: l?.t === 'sl', lastCurve: l?.t === 'cv', lastChange: l?.t === 'ch',
+    prevInner: last && finalInner(l.z, side), prevOuter: last && finalOuter(l.z, side), prevHigh: last && finalHigh(l.z), prevLow: last && finalLow(l.z), success: !!l && (whiff || l.k === 'strike'), repeatGood: !!v && l.t === v.t && l.ok && v.ok,
+    repeated: h.repeat >= 2, cycle: !!h.cycle, finishOuter: !!forecast && finalOuter(forecast.endZ, side), lastOK: !!l && l.ok, lastGround: l?.result === 'GO',
+    abort: !!forecast && forecast.endZ >= 9, missedSetup: !!l && l.hyp === '布石' && (!l.ok || l.k === 'ball' || l.k === 'foul'), investigated: miss && l.hyp === '布石', reached: !!l && l.ok && l.hyp === '布石' && s === 2,
+    pressure, close, big: diff >= 3, behind: diff < 0, early: inn <= 3, tieLate: inn >= 7 && diff === 0, oneLead: diff === 1, walkoff: bottom && inn >= 9 && diff >= 0 && ci4Pop(bit) > diff, urgent: pressure || b >= 2 || s === 2,
+    empty: bit === 0, runner: !!bit, scoring: !!(bit & 6), firstBase: !!(bit & 1), second: !!(bit & 2), secondOnly: bit === 2, third: !!(bit & 4), loaded: bit === 7, firstThird: bit === 5, dp: !!(bit & 1) && outs < 2,
+    noneOut: outs === 0, oneOut: outs === 1, twoOut: outs === 2, beforeTwo: outs < 2, tying: diff > 0 && ci4Pop(bit) >= diff,
+    abs: G.flags ? G.flags.aiStrikeJudge === 'abs' : undefined,
+    countSample: num(cnt && cnt.n) >= 3, countAdapt: s === 2 && h.twoN >= 3 && Math.abs(h.twoSw / h.twoN - (h.sw || 0) / Math.max(1, h.n)) > .15,
+    adapted: !!v && v.t === l.t && (v.k === 'swing' || v.k === 'strike') && (l.k === 'foul' || l.k === 'inplay'), lostWeak: !!l && (l.k === 'foul' || l.k === 'inplay') && h.repeat >= 2 && samples,
+    lowAvoid: bz10[0] >= 3 && h.lowChase / bz10[0] < .25, highChase: bz9[0] >= 3 && h.highChase / bz9[0] > .35, chaseRecovered: !!v && l.z === 10 && v.z === 10 && !l.sw && !v.sw && h.lowChase > 0,
+    speedAdapt: !!v && l.t === v.t && !!v.motion && l.motion !== v.motion && l.k === 'inplay', checkSwing: l?.motion === 'check',
+    // 打球の向き（l.dir）は、打球の記録（flight）があるときだけ記録で決まる（無いときは結果の duelDirection で、記録に無い）
+    foulKnown: !foul ? false : l.fl ? !!l.dir : undefined, foulPull: !foul ? false : l.fl ? l.dir === 'pull' : undefined, foulOppo: !foul ? false : l.fl ? l.dir === 'oppo' : undefined, foulUnknown: !foul ? false : l.fl ? !l.dir : undefined,
+    hardContact: !!l && !!l.hard, softContact: l?.k === 'inplay' && !!l.soft, takeCenter: lastTake && l.z === 4, lastTake, lastCalled: l?.k === 'strike', missedWhiff: whiff && miss,
+    velocityLoss: !!l && !!bt && bt[0] >= 3 && l.vel + 2 < bt[3] / bt[0], newPitcher: !!G.lastArm[x.team] && G.lastArm[x.team] !== x.p, knownWish: !!G.publicP[x.p],
+    attack: h.mode === 'attack', caution: h.mode === 'caution', steady: !h.modeChanged, modeChanged: !!h.modeChanged, runnerChanged: !!forecast && (forecast.bit !== bit || forecast.outs !== outs),
+    variedSuccess: !!v && l.t === v.t && l.k !== v.k && (!!l.soft || whiff) && h.repeat >= 2 };
+  // 合意の段階の事実（finalNegotiate）：A＝最初のサイン（要求の理由の候補から分かるときだけ）、F＝合意、top＝捕手の要求、alt＝投手の第1希望
+  const shook = num(x.reject) > 0, ag = x.ag, req = x.req, alt = x.prop, A = first, change = A ? !ci4Eq(A, ag) : undefined;
+  Object.assign(F, { catcherRetain: shook && ci4Eq(ag, req) && !ci4Eq(ag, alt), agreeEdge: shook && ci4Eq(ag, alt) && ag[1] < 9 && ag[1] !== 4, maxRounds: num(x.reject) === 2,
+    zoneOnly: A ? shook && change && A[0] === ag[0] : undefined, pitchOnly: A ? shook && change && A[1] === ag[1] : undefined, agreeAlt: A ? shook && change && ci4Eq(ag, alt) : undefined,
+    rejectCommand: A ? shook && change && ci4Eq(ag, alt) && x.why === 'control' : undefined, rejectQuality: A ? shook && change && ci4Eq(ag, alt) && x.why === 'form' : undefined, rejectRead: A ? shook && change && ci4Eq(ag, alt) && x.why === 'read' : undefined });
+  return F;
+}
+// 一球を確定したあとの履歴の更新（finalCommit・finalMark の写し。記録で分かる項目だけ）
+function ci4Commit(x, h, G) {
+  const special = x.exception === 'MANUAL', forced = !!x.forced, a = Array.isArray(x.actual) ? x.actual : [], q = { t: a[0], z: num(a[1]), vel: num(a[2]), k: x.k };
+  if (!special && x.plan && G.learn) h.plan = { ...x.plan };
+  if (!forced && G.learn) {
+    const known = h.last, prev = h.prev, b = num(x.before && x.before[0]), s = num(x.before && x.before[1]), c = h.count[b * 3 + s] || (h.count[b * 3 + s] = { n: 0 }); c.n++;
+    const sw = q.k === 'inplay' || q.k === 'foul' || q.k === 'swing', inc = k => { h[k] = (h[k] || 0) + 1; };
+    if (sw) { inc('sw'); if (q.t === 'st') inc('fastSw'); if (((PT_M[q.t] && PT_M[q.t][0]) || 0) <= -8) inc('slowSw'); if (q.z === 10) inc('lowChase'); if (q.z === 9) inc('highChase');
+      if (finalLow(q.z)) inc('lowSw'); if (finalInner(q.z, x.side)) inc('innerSw'); if (finalOuter(q.z, x.side)) inc('outerSw'); }
+    if (q.k === 'swing') inc('whiffs'); if (s === 2) { inc('twoN'); if (sw) inc('twoSw'); }
+    h.cycle = !!prev && !!known && prev.t === q.t && known.t !== q.t;
+    const old = h.mode, ag = x.ag || [], ok = q.z === ag[1], aft = x.after || [0, 0], bt = h.byType[q.t] || (h.byType[q.t] = [0, 0, 0, 0, 0]);
+    bt[0]++; bt[1] += Number(q.k === 'swing'); bt[2] += Number(ok); bt[3] += q.vel; bt[4] += Number(sw); if (h.byZone[q.z]) { h.byZone[q.z][0]++; h.byZone[q.z][1] += Number(q.k === 'swing'); }
+    h.n++; h.repeat = h.last?.t === q.t ? h.repeat + 1 : 1; h.prev = h.last;
+    h.last = { t: q.t, z: q.z, ask: ag[1], vel: q.vel, k: q.k, result: x.result || '', ok, sw, side: x.side, hyp: x.plan ? x.plan.intent : undefined, pa: x.pa };
+    const close = num(x.inn) >= 7 && Math.abs(num(x.diff)) <= 2, bit = num(x.mask);
+    h.mode = h.mode === 'caution' ? (num(x.diff) >= 3 && !bit ? 'attack' : 'caution') : bit && close ? 'caution' : num(aft[1]) > num(aft[0]) ? 'attack' : 'balance';
+    h.modeChanged = old !== h.mode;
+    if (x.flight) { Object.assign(h.last, x.flight); h.last.fl = 1; }
+    if (x.prop) G.publicP[x.p] = x.prop[0];
+  }
+  G.lastArm[x.team] = x.p;
+}

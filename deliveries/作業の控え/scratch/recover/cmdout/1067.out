@@ -1,0 +1,31 @@
+| | `node inputs_protect.js check [--restore]` | 全部を確かめる。無いものは `--restore` で保管の写しから戻し、ログに出す。**中身がちがうものは不合格**（黙って戻さない） |
+| | `node inputs_protect.js list` | 台帳を見る |
+| `safe_rm.sh` | `bash safe_rm.sh <path...>` | 片づけ用の消す道具。台帳のものを含むフォルダ・ファイルは**何も消さずに止まる**。作業場所の外も消さない |
+| `inputs_scan.js` | `node inputs_scan.js <run.sh>` | 回帰試験の台本から、読んでいる入力のファイルを洗い出す（台帳の漏れを探す） |
+| `heavy.sh` | `bash heavy.sh <browser\|zh> <command...>` | 重い試験を、同時の数の決まりを守れるまで待ってから始める（4章） |
+
+- 回帰試験の入口（`go.sh`）は、最初に `inputs_protect.js check --restore` を走らせます。不合格なら回帰試験を始めません（r99・r100 から）。
+- 片づけには `safe_rm.sh` だけを使います。`rm -rf` で出力のフォルダを消しません。
+
+## 4. 重い試験の同時実行の制限（`heavy.sh`）
+### 4.1 起きたこと（メモリ不足 2 回）
+| 回 | 時刻 | 起きたこと | 原因 |
+|---|---|---|---|
+| 1 | 12:42 | zh（`s1_zh.js`）2 つ＋Chromium で、zh の 1 つが殺された | 重い試験の数の決まりが無かった → 版1（R1〜R3）を作った |
+| 2 | 14:15 | zh 8.3 GB＋ブラウザ＋ヘッドレスの試験 `s3_fault_hl.js`（約 3.7 GB）で、zh がまた殺された | 版1は「ブラウザ」と「zh」しか数えず、中くらいのヘッドレスの試験を道具を通さずに始めた。あわせて `pgrep -c` が 0 件のとき「0」を 2 回出して比べに失敗する不具合があった |
+
+- 2 回とも、殺されたのは S1 の zh の試験です。S1 の zh_a2 は `heavy.sh zh` でやりなおします（まだ終わっていません）。
+
+### 4.2 いまの決まり（版2.2）
+使い方：`bash heavy.sh <browser|zh|meas|hl|stat> <command...>`
+
+| 決まり | 中身 |
+|---|---|
+| M1 | 種類ごとの見積もり（ピーク）：browser 2600・zh 8600・meas 7200・hl 4000・stat 1200（MiB） |
+| M2 | 動いている重い試験の見積もりの合計＋始めるものの見積もり ≦ 13500 MiB のときだけ始める |
+| M3 | ブラウザ（Chromium）は同時に 2 つまで |
+| M4 | 始める前に、空きメモリ（MemAvailable）が、始めるものの見積もり以上あること |
+
+- 数えるもの：
+  - `heavy.sh` で始めたもの（印のファイル `locks/run/<種類>.<pid>`。終わったら消す。プロセスが死んで残った印は数えない）。
+  - `heavy.sh` を通さずに動いているもの（プロセスの名前で数える）：`s1_zh.js`・`bp7_years.js`＝zh、`s1_meas.js`＝meas、`s1_stat.js`＝stat、`s3_fault_hl.js`・`s1_b4.js`＝hl、`chrome-headless-shell` の本体（`--type=` の無いもの）の数＝browser。

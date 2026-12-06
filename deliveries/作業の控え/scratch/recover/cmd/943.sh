@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z.html; grep -c "\bci4[A-Za-z]\|\bCI4_" $H; grep -n "^const PT_M\|^const LEAD_REJECT\|^const LEAD_STYLES\b\|^const ZONE_NAME" $H | cut -c1-200; grep -n "function aiuiTbl\|function aiuiF\b\|const aiuiF\|function aiuiPc" $H | cut -c1-250

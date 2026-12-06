@@ -1,0 +1,17 @@
+function finalMark(st,q,ret,d){
+  const h=st.finalHistory,g=st.g.final;if(!h||!g.flags.duelLearning||q.ibb||d.source==='M')return;
+  const k=q.k,t=q.t,sw=k==='inplay'||k==='foul'||k==='swing',ok=q.z===d.agreed.z,side=st.side;
+  const n=h.byType[t]||(h.byType[t]=[0,0,0,0,0]);n[0]++;n[1]+=Number(k==='swing');n[2]+=Number(ok);n[3]+=q.vel;n[4]+=Number(sw);
+  h.byZone[q.z][0]++;h.byZone[q.z][1]+=Number(k==='swing');
+  h.n++;g.observations++;h.repeat=h.last?.t===t?h.repeat+1:1;h.prev=h.last;
+  h.last={t,z:q.z,ask:d.agreed.z,vel:q.vel,k,result:ret.r?.c||'',ok,sw,side,hyp:d.audit?.plan?.intent,pa:st.pa,i:g.sample,balls:st.cnt.b,strikes:st.cnt.s,
+    quality:d.audit?.loss??null,dir:ret.r?.duelDirection||null,dx:q.u-LEAD_ZONES[d.agreed.z][0],dy:q.v-LEAD_ZONES[d.agreed.z][1]};
+  const edge=Math.min(Math.abs(q.u),Math.abs(1-q.u),Math.abs(q.v),Math.abs(1-q.v))<.08;
+  if(edge&&(k==='strike'||k==='ball')){const side=Math.abs(q.u-.5)>Math.abs(q.v-.5)?(q.u<.5?2:3):(q.v<.5?0:1);const cell=g.ump[side],old=cell[0]?cell[1]/cell[0]:0;cell[0]++;cell[1]+=Number(k==='strike');const recent=g.umpRecent||(g.umpRecent=[[],[],[],[]]);recent[side].push(Number(k==='strike'));if(recent[side].length>5)recent[side].shift();g.umpChanged=cell[0]>=10&&Math.abs(recent[side].reduce((a,b)=>a+b,0)/5-old)>.35;}
+  h.mode=h.mode==='caution'?(st.diff>=3&&!st.bit?'attack':'caution'):st.bit&&st.close?'caution':st.cnt.s>st.cnt.b?'attack':'balance';
+}
+function finalPublicContact(st,q,ret,policy){
+  if(st.duel?.reaction?.checked){q.flight={motion:'check',dir:null,hard:false,soft:false};return;}
+  if(!['swing','foul','inplay'].includes(q.k))return;
+  const seen=st.duel?.seen,offset=policy.manual&&Number.isFinite(policy.timing)?policy.timing-5:seen?seen.timing-q.vel:null;
+  const motion=offset==null?null:offset>2?'early':offset< -2?'late':'on';

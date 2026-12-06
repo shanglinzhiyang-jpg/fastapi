@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries/CI4; head -1 CI4_TEST_LEDGER.tsv; for i in 206 207 237 239 248 249 253 259 260 261 264 265 267 270 271 318 229 232 281 298 316 299 215 080; do grep -P "^CI-0*$i\t" CI4_TEST_LEDGER.tsv | cut -c1-420; done

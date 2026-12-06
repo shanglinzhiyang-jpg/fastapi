@@ -1,0 +1,6 @@
+
+function aiuiTbl(parent, head, rows, html) { const w = aiuiE('div', 'aiui-tbl', parent), t = aiuiE('table', null, w), tr = aiuiE('tr', null, aiuiE('thead', null, t)); head.forEach(h => aiuiE('th', null, tr, h)); const b = aiuiE('tbody', null, t); for (const r of rows) { const line = aiuiE('tr', null, b); r.forEach(v => { const td = aiuiE('td', null, line); if (v instanceof Node) td.append(v); else if (html) td.innerHTML = String(v); else td.textContent = String(v); }); } return w; }
+134668:const plogTm = t => TEAM[t] ? TEAM[t].short : (t || '—');
+128527:function aiuiTbl(parent, head, rows, html) { const w = aiuiE('div', 'aiui-tbl', parent), t = aiuiE('table', null, w), tr = aiuiE('tr', null, aiuiE('thead', null, t)); head.forEach(h => aiuiE('th', null, tr, h)); const b = aiuiE('tbody', null, 
+128782:#npb-ai-strategy.aiui .aiui-legend i,#npb-ai-strategy.aiui .aiui-tbl td i{display:inline-block;width:.8em;height:.8em;border-radius:50%;box-shadow:0 0 4px currentColor;margin-right:.35em;vertical-align:-.05em}
+128795:#npb-ai-strategy.aiui .aiui-tbl{overflow-x:auto;margin:.2rem 0}

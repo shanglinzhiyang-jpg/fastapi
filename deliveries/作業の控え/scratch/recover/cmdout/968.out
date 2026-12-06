@@ -1,0 +1,2 @@
+  plogSel(bar, 'リーグ', [['', 'すべて'], ...[...new Set(C.teams.map(t => TEAM[t] && TEAM[t].lg).filter(Boolean))].map(l => [l, l === 'C' ? 'セ・リーグ' : l === 'P' ? 'パ・リーグ' : l])], f.lg, v => set('lg', v), 'flag');
+134667:const plogNm = (N, id) => { const p = N.L.players[id] || (id === 'ME' && N.me ? N.me.p : null); return p ? shortName(p) : (id || '—'); };

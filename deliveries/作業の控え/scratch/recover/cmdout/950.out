@@ -1,0 +1,4 @@
+      return lv4LastResult(c, V, L, y, cw, 0);
+    } catch (er) { console.error('[ci4] trk', er); return _ci4trk.apply(this, arguments); }
+  };
+}

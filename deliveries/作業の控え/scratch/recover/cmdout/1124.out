@@ -1,0 +1,9 @@
+6:const DAYS = +(daysA || 30), MODES = (modesA || 'legacy,shadow,physics-v1').split(',');
+8:const R = { before: path.basename(htmlA), after: path.basename(htmlB), days: DAYS, runs: {}, checks: [] };
+13:  const b = await chromium.launch({ args: ['--js-flags=--max-old-space-size=6144 --expose-gc', '--enable-precise-memory-info'] });
+31:    if (window.gc) window.gc(); const heap0 = performance.memory ? performance.memory.usedJSHeapSize : null; const stLen = JSON.stringify(G.state).length;
+33:    for (let d = 0; d < D; d++) { const t = performance.now(); G.soloNextDay(); ms.push(performance.now() - t); const n = (G.morningNotes || []).map(String); notes += n.length; err += n.filter(x => /処理のエラー|物理エンジンの設定/.test(x)).length; G.morningNotes = []; }
+34:    if (window.gc) window.gc(); const heap1 = performance.memory ? performance.memory.usedJSHeapSize : null;
+41:    return { json: s.json, vol: JSON.stringify(s.vol), vol2, bpm: JSON.stringify(bpm), draws: window.__rcnt - c0, rng: window.__rget(), ms, heap0, heap1, stLen, notes, errNotes: err, day: G.state.day, done: N.S.done, dtx: dtx ? { n: dtx.n, stop: dtx.stop, on: dtx.on, off: dtx.off } : null };
+42:  }, { j: stJ, D: DAYS });
+43:  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), vol2: h(r.vol2), vol2Err: /^ERR/.test(r.vol2 || '') ? r.vol2 : null, bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum: r.ms.reduce((a, b) => a + b, 0), heap0: r.heap0, heap1: r.heap1, stLen: r.stLen, notes: r.notes, errNotes: r.errNotes, day: r.day, done: r.done, dtx: r.dtx, tags: B.tags.slice(0, 

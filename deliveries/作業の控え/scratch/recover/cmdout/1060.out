@@ -1,0 +1,33 @@
+    return { ok: true, file, warnings, ...this._summary(this._N()) };
+  }
+  /* O51〜：セーブはゲームを変えない。セーブの前の処理（記憶の写し・重複よけの記録）は書き出すためだけで、書き出したらすぐ元に戻す（afterSave）。
+     乱数・時計は書き出しの前の値を残し、もし変わっていたら元に戻して errors に知らせる */
+  _saveJson(extra) {
+    const rng0 = this._rngState(), clk0 = this.w.__detGet ? this.w.__detGet() : null; let json;
+    try { if (this.API.beforeSave) this.API.beforeSave(this.G.state); } catch (e) { }
+    try { json = extra(rng0, clk0); } finally { try { if (this.API.afterSave) this.API.afterSave(this.G.state); } catch (e) { } }
+    if (this._rngState() !== rng0) { this.w.__rng.setState(rng0); this.errors.push('save: rng changed (restored)'); }
+    if (this.w.__detGet && this.w.__detGet() !== clk0) { this.w.__detSet(clk0); this.errors.push('save: clock changed (restored)'); }
+    return json;
+  }
+  exportSave(file) {
+    const N = this._need(); let meta;
+    const json = this._saveJson((rng0, clk0) => { meta = { ...(this.meta || {}), engineVersion: ENGINE_VERSION, stateVersion: STATE_VERSION, engine: this.engineMeta, seed: this.opt.seed, rng: rng0, clock: clk0, savedAt: new Date().toISOString(), team: this._myTeam(N), year: N.S ? num(N.S.y) : this._
+    const tmp = file + '.tmp'; fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true }); fs.writeFileSync(tmp, json); fs.renameSync(tmp, file);
+    return { ok: true, file, bytes: fs.statSync(file).size };
+  }
+  /* ブラウザ版で読みこめる形（ゲームの状態だけ）でも書き出す */
+  exportBrowserSave(file) { this._need(); const json = this._saveJson(() => JSON.stringify(this.G.state)); const tmp = file + '.tmp'; fs.writeFileSync(tmp, json); fs.renameSync(tmp, file); return { ok: true, file }; }
+  /* セーブの中身（ファイルに書かない。試験・常駐用） */
+222:  finishSeason() { const N0 = this._need(), y0 = this._y(N0); return this._advance(N => this._y(N) !== y0 || (!!N.S && num(N.S.done) >= num(N.S.N)), 400); }
+223:  finishPostseason() { const N0 = this._need(), y0 = num(N0.S.y); if (num(N0.S.done) < num(N0.S.N)) throw new HeadlessError('NOT_FINISHED', 'レギュラーシーズンが終わっていません（finishSeason を先に）'); if (N0.S.awardsDone
+303:  setPhysicsMode(A = {}) { const N = this._need(); const B = this._bp2(); const mode = A.mode == null ? '' : String(A.mode); const r = B.setMode(N, mode, A.extras); if (!r.ok) throw new HeadlessError(mode === 'physics-v1' && !/extras|追加プレ
+s1_b4.js
+s1_base.js
+s1_dr.js
+s1_meas.js
+s1_stat.js
+s1_z7.js
+s1_z9.js
+s1_zh.js
+s3_fault_hl.js

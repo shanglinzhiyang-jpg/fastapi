@@ -1,0 +1,47 @@
+27765:    q.final1035=trace;if(state.records.length<600)state.records.push(trace);
+function finalCommit(st,q,d,ret,policy,before){
+  const state=st.g.final,au=d.audit,forced=q.ibb||policy.manualBall||policy.manual||policy.sign!=null||policy.pitchout||policy.aim||policy.hitRun||st.duel?.bunt||d.source==='M';
+  const h=st.finalHistory,idx=q.j*13+q.z,sw=['inplay','foul','swing'].includes(q.k),ab=!!ret.r&&['1B','2B','3B','HR','K','LO','FO','GO','ROE'].includes(ret.r.c),hit=!!ret.r&&['1B','2B','3B','HR'].includes(ret.r.c);
+  state.sample++;if(forced)state.manual++;else state.normal++;
+  const stamp=[state.key,st.pa,st.cnt.n,st.cid,st.p.id,st.b.id,au?.rev||0].join(':');
+  if(stamp===state.last)throw Error('AI1035 投球の重複確定 '+stamp);state.last=stamp;
+  const special=q.ibb||policy.manualBall;
+  if(au&&!special){au.landingQ=finalRound(st.g.finalWork.actual[idx*10+9]);if(!forced){
+    state.loss+=au.loss;state.maxLoss=Math.max(state.maxLoss,au.loss);state.shake+=d.rejects;
+    const isBall=Number(q.k==='ball');state.brier+=(isBall-au.pBall)**2;const bin=state.bins[Math.min(9,Math.floor(10*au.pBall))];bin[0]++;bin[1]+=au.pBall;bin[2]+=isBall;
+    for(const why of [...au.reason,...au.agreement]){leadInc(state.byCode,why.code);leadInc(state.byTemplate,why.template);}
+  }}
+  for(const key of ['C'+st.cid,'P'+st.p.id,'B'+st.b.id,'X'+st.cid+'|'+st.p.id,'T'+st.F.T.id]){
+    const a=finalStat(state.stat,key);a.n++;if(!forced&&au)a.normal++;a.sw+=+sw;a.whiff+=Number(q.k==='swing');a.miss+=Number(q.z!==d.agreed.z);
+    if(key[0]==='X'&&!forced&&au){a.diagN=num(a.diagN)+1;a.same=num(a.same)+Number(!d.rejects);a.trust=num(a.trust)+st.pair.trust;a.change=num(a.change)+au.qAgreed-au.qRequest;}
+    a.shake+=Number(!!d.rejects);a.loss+=!forced&&au?au.loss:0;a.pa+=Number(!!ret.r);a.hit+=+hit;a.ab+=+ab;
+  }
+  if(au&&!forced&&!state.legacy)finalReviewPitch(st,d,q,ret,au,hit);
+  if(au&&!special&&state.flags.duelLearning)h.plan={...au.plan};
+  if(!forced&&state.flags.duelLearning){
+    const scoutKey=st.finalScoutKey+'|'+st.p.id+'|'+q.t,scout=state.scouts[scoutKey]||(state.scouts[scoutKey]=[st.finalScoutKey,st.p.id,q.t,0,0]);
+    scout[3]++;scout[4]+=Number(q.k==='swing');const known=h.last,prev=h.prev,ct=h.count||(h.count={}),c=ct[before[0]*3+before[1]]||(ct[before[0]*3+before[1]]={n:0,types:{}});c.n++;
+    const t=c.types[q.t]||(c.types[q.t]={n:0,w:0});t.n++;t.w+=Number(q.k==='swing');
+    const inc=(key,n=1)=>h[key]=(h[key]||0)+n;
+    if(sw){inc('sw');if(q.t==='st')inc('fastSw');if((PT_M[q.t]?.[0]||0)<=-8)inc('slowSw');if(q.z===10)inc('lowChase');if(q.z===9)inc('highChase');
+      if(finalLow(q.z))inc('lowSw');if(finalInner(q.z,st.side))inc('innerSw');if(finalOuter(q.z,st.side))inc('outerSw');}
+    if(q.k==='swing')inc('whiffs');if(before[1]===2){inc('twoN');if(sw)inc('twoSw');}
+    h.cycle=!!prev&&!!known&&prev.t===q.t&&known.t!==q.t;
+    const old=h.mode;finalMark(st,q,ret,d);h.modeChanged=old!==h.mode;h.last.edge=Math.min(Math.abs(q.u),Math.abs(1-q.u),Math.abs(q.v),Math.abs(1-q.v))<.10;
+    if(q.flight){Object.assign(h.last,q.flight);}
+    if(d.pitcherTop)(state.publicP||(state.publicP={}))[st.p.id]=d.pitcherTop.t;
+  }
+  (state.lastArm||(state.lastArm={}))[st.F.T.id]=st.p.id;
+  if(state.detail||st.ctx.onLeadPitch){
+    const trace={id:au?.id||stamp,version:AI1035.engine,revision:au?.rev||0,i:state.sample,pa:st.pa,n:st.cnt.n,b:st.b.id,p:st.p.id,c:st.cid,team:st.F.T.id,bat:st.Bt.T.id,side:st.side,inn:st.inn,bt:+st.bottom,outs:st.outs,mask:st.bit,diff:st.diff,before,after:[st.cnt.b,st.cnt.s],
+      req:special?[d.initial.t,d.initial.z]:au?[st.pitcher.targets[au.requested].t,st.pitcher.targets[au.requested].z]:[d.initial.t,d.initial.z],
+      prop:!special&&d.pitcherTop?[d.pitcherTop.t,d.pitcherTop.z]:null,ag:[d.agreed.t,d.agreed.z],actual:[q.t,q.z,q.vel],k:q.k,result:ret.r?.c||'',sw,ab,hit,source:d.source,forced:!!forced,reject:d.rejects,reason:special?[]:[...(au?.reason||[]),...(au?.agreement||[])],plan:special?null:au?.plan,
+      risk:special||!au?null:[au.minimum,au.qRequest,au.qAgreed,au.landingQ,au.loss],exception:special?'MANUAL':au?.exception||null,
+      win:special?null:au?.winProbability??null,style:[st.prof.main,st.duel?.p.main,st.duel?.b.main],flight:q.flight||null};
+    q.final1035=trace;if(state.records.length<600)state.records.push(trace);
+  }
+}
+function finalFinish(g,ctx,H,A,res){
+  const v=g.final;if(!v)return;
+  if(!v.legacy)finalReviewGame(g);
+  res.ai1035={model:AI1035.engine,key:v.key,seed:g.seed,options:v.flags,calls:{...v.calls},pitches:v.sample,normal:v.normal,manual:v.manual,observations:v.observations,

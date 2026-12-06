@@ -1,0 +1,89 @@
+15:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAACPYABEA
+37:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAUAABEA
+39:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAucABEA
+129:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAABfgMABE
+151:@font-face{font-family:"NPBSans";font-style:normal;font-weight:700;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAB6IABE
+166:@font-face{font-family:"NPBSans";font-style:normal;font-weight:700;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAa0ABE
+228:@font-face{font-family:"NPBSans";font-style:normal;font-weight:700;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAABzcABE
+254:@font-face{font-family:"NPBSans";font-style:normal;font-weight:700;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAABgroABE
+255:@font-face{font-family:"NPBSans";font-style:normal;font-weight:700;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAACioABE
+267:@font-face{font-family:"NPBNum";font-style:normal;font-weight:600;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAACtEAA4A
+271:@font-face{font-family:"NPBDisp";font-style:italic;font-weight:900;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAACzkAA4
+291:@font-face{font-family:"NPBDot";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAABDMABAA
+297:@font-face{font-family:"NPBDot";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAUIABAA
+394:@font-face{font-family:"NPBDot";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAkvEABAA
+6778:<script>window.__SOC_LOGOS = {"alaves": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAACI1ElEQVR42uyddZwd5fn2v8/I
+26026:<script>window.__DOT_ASSETS = {};window.__NPB_LOGOS = {"G": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAB1Okl
+128058:const TVA = {"J":{"W":941,"H":529,"body":{"x":143,"y":243,"w":304,"h":146},"head":{"x":234,"y":94,"w":133,"h":155},"mic":{"x":398,"y"
+128193:const TVL = {"J":{"W":920,"H":518,"a_body":{"x":90,"y":262,"w":229,"h":167},"a_head":{"x":138,"y":124,"w":127,"h":149},"k_body":{"x":
+#npb-ai-strategy .zpl-box .aiui-fbar{display:grid;gap:.45rem .5rem}
+#npb-ai-strategy .zpl-clear{min-height:40px;margin:.2rem 0 .4rem;padding:.3rem .8rem;border-radius:9px;border:1px solid var(--edge,#2a3d66);background:#13234a;color:#dfe8ff;font-weight:700}
+#npb-ai-strategy .zpl-cnt{font-weight:800;color:#5cff8a}
+#npb-ai-strategy details.zpl-det>summary{min-height:44px;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-weight:800;color:#e8f0ff;padding:.2rem .1rem}
+#npb-ai-strategy .pq-zf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.4rem),1fr));gap:.4rem .5rem;margin:.3rem 0 .5rem}
+#npb-ai-strategy .pq-zf label{display:grid;font-size:.78rem;color:#dfe8ff;font-weight:700}
+#npb-ai-strategy .pq-zf select{min-height:40px}`;
+function plogCss(dlg) { if (dlg && !dlg.querySelector('style[data-zpl]')) { const s = document.createElement('style'); s.dataset.zpl = '1'; s.textContent = PLOG_CSS; dlg.append(s); } }
+{
+  const _an = AIUI_VIEW.analysis; AIUI_VIEW.analysis = function (N, sc, dlg, pane, St) {
+    try { _an.apply(this, arguments); } catch (e) { console.error('[plog] analysis(1035)', e); }
+    try { plogAnalysis(N, dlg, pane); } catch (e) { console.error('[plog] analysis', e); }
+  };
+}
+function plogAnalysis(N, dlg, pane) {
+  plogCss(dlg); for (const o of pane.querySelectorAll(':scope>.zpl-src,:scope>.zpl-box')) o.remove();
+  const keep = new Set([...pane.querySelectorAll(':scope>.aiui-mark,:scope>.aiui-lead')]);
+  const sw = aiuiE('div', 'zpl-src'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', '記録の範囲');
+  const after = [...keep].pop(); if (after) after.after(sw); else pane.prepend(sw);
+  const box = aiuiE('div', 'zpl-box'); sw.after(box);
+  const apply = () => { for (const b of sw.children) b.setAttribute('aria-pressed', String(b.dataset.v === PLOG_ST.src)); for (const ch of [...pane.children]) { if (keep.has(ch) || ch === sw || ch === box || ch.tagName === 'STYLE') continue; ch.classList.toggl
+  for (const [v, t, s] of [['all', '公式戦の全試合', '全投球の記録'], ['ai', '捕手リードAIの保存中の試合', '直近3試合・各600球まで']]) { const b = aiuiE('button', null, sw, t); b.type = 'button'; b.dataset.v = v; aiuiE('small'
+  apply();
+}
+function plogDraw(N, box) {
+  box.replaceChildren(); const ys = plogYears(N), y0 = num(N.S && N.S.y);
+  if (!ys.length) { const P = aiuiPanel(box, '公式戦の全試合の記録', 'grid'); aiuiE('p', 'aiui-note', P, 'まだ記録がありません。この版で公式戦を進めると、すべての試合の投球が1球ずつ記録されます（自分の�
+  const y = ys.includes(PLOG_ST.y) ? PLOG_ST.y : (ys.includes(y0) ? y0 : ys[0]); PLOG_ST.y = y;
+  const C = plogPrep(plogCols(N, y)), f = PLOG_ST.f, set = (k, v) => { if (v === '' || v == null) delete f[k]; else f[k] = v; plogDraw(N, box); };
+  // 絞り込みの欄
+  const nF = Object.keys(f).length, det = aiuiE('details', 'zpl-det', box); det.open = PLOG_ST.open != null ? PLOG_ST.open : nF > 0; det.ontoggle = () => { PLOG_ST.open = det.open; };
+  aiuiE('summary', null, det, `絞り込み（${nF ? `${nF}つの条件` : '条件なし'}・対象位置 ${PLOG_ST.zoneMode === 'req' ? '捕手の要求' : '実投球'}）`);
+  const bar = aiuiE('div', 'aifilters aiui-fbar', det);
+  plogSel(bar, '年度', ys.map(v => [String(v), `${v}年`]), y, v => { PLOG_ST.y = +v; plogDraw(N, box); }, 'cal');
+  plogSel(bar, 'リーグ', [['', 'すべて'], ...[...new Set(C.teams.map(t => TEAM[t] && TEAM[t].lg).filter(Boolean))].map(l => [l, l === 'C' ? 'セ・リーグ' : l === 'P' ? 'パ・リーグ' : l])], f.lg, v => set('lg', v), 'flag');
+  plogSel(bar, '守備球団', [['', 'すべて'], ...C.teams.filter(t => TEAM[t]).map(t => [t, plogTm(t)])], f.team, v => { delete f.c; delete f.p; set('team', v); }, 'flag');
+  const role = (r, tmK) => { const m = new Map(); for (const [k, n] of C.cnt[r]) { const id = Math.floor(k / 64), tm = k % 64; if (tmK && C.teams[tm] !== tmK) continue; m.set(id, (m.get(id) || 0) + n); } return [...m.entries()].sort((a, b) => b[1] - a[1]).map(
+  plogSel(bar, '捕手', [['', 'すべて'], ...role('c', f.team)], f.c, v => set('c', v));
+  plogSel(bar, '投手', [['', 'すべて'], ...role('p', f.team)], f.p, v => set('p', v));
+  plogSel(bar, '打者', [['', 'すべて'], ...role('b', f.bteam || null)], f.b, v => set('b', v));
+  plogSel(bar, '実投球の球種', [['', 'すべて'], ...C.tp.map(t => [t, PT_N[t] || t])], f.pitch, v => set('pitch', v));
+  plogSel(bar, '打席', [['', '左右両方'], ['R', '右打席'], ['L', '左打席']], f.side, v => set('side', v));
+  plogSel(bar, '投球前カウント', [['', 'すべて'], ...HRP_COUNTS.map(k => [k, `${k[0]}ボール${k[2]}ストライク`]), ['s2', '2ストライク'], ['adv', '打者有利（ボール＞ストライク）']], f.count, v => set('count', v));
+  plogSel(bar, '回', [['', 'すべて'], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => [String(i), `${i}回`]), ['10', '延長（10回〜）']], f.inn, v => set('inn', v));
+  plogSel(bar, '走者', [['', 'すべて'], ...PLOG_RUN.map((t, i) => [String(i), t]), ['on', '走者あり'], ['risp', '得点圏']], f.mask, v => set('mask', v));
+  plogSel(bar, 'アウト', [['', 'すべて'], ['0', '0アウト'], ['1', '1アウト'], ['2', '2アウト']], f.outs, v => set('outs', v));
+  plogSel(bar, '守備側点差', [['', 'すべて'], ['m4', '4点以上負け'], ['-3', '3点負け'], ['-2', '2点負け'], ['-1', '1点負け'], ['0', '同点'], ['1', '1点勝ち'], ['2', '2点勝ち'], ['3', '3点勝ち'], ['p4', '4点以上勝ち']], f.d
+  const kOpts = [...new Set(C.rkK)].filter(Boolean).map(k => [`k:${k}`, `投球：${PLOG_KN[k] || k}`]), cOpts = [...new Set(C.rkC)].filter(Boolean).map(c => [`c:${c}`, `打席：${PLOG_CN[c] || c}`]);
+  plogSel(bar, '投球・打席結果', [['', 'すべて'], ...kOpts, ...cOpts], f.result, v => set('result', v));
+  plogSel(bar, '対象位置', [['actual', '実投球'], ['req', '捕手の要求']], PLOG_ST.zoneMode, v => { PLOG_ST.zoneMode = v || 'actual'; plogDraw(N, box); });
+  plogSel(bar, '指標', [['share', '投球割合'], ['whiff', '空振り／スイング'], ['avg', '被打率']], PLOG_ST.metric, v => { PLOG_ST.metric = v || 'share'; plogDraw(N, box); });
+  if (Object.keys(f).length) { const b = aiuiE('button', 'zpl-clear', det, '絞り込みをすべて解除'); b.type = 'button'; b.onclick = () => { for (const k of Object.keys(f)) delete f[k]; plogDraw(N, box); }; }
+  // 数える
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0, pred = plogPred(N, C, f), mode = PLOG_ST.zoneMode, R = plogCount(C, pred, mode), RA = mode === 'req' ? plogCount(C, pred, 'actual') : R;
+  const Y = N.plog.y[String(y)], on = Y && Y.on;
+  const T = aiuiE('div', 'aiui-tiles', box);
+  for (const [ic, k, v, u] of [['ball', mode === 'req' ? '要求の記録がある球' : '対象の投球', R.n, '球'], ['layers', '打席', R.pas, '打席'], ['cal', '試合', R.games, '試合']]) { const c = aiuiE('div', null, T); c.innerHTML = aiuiSvg(ic);
+  aiuiE('p', 'aiui-note', box, `${y}年の公式戦の全試合（記録した ${C.np.toLocaleString()}球・${C.g.length.toLocaleString()}試合）から数えています。${on && on.part ? `この年は、この版にした日${on.day != null ? `（${tmDay
+  // 13区画
+  const side = f.side || null;
+  const P1 = aiuiPanel(box, `捕手から見た13区画（${mode === 'req' ? '捕手の要求' : '実投球'}）`, 'grid');
+  aiuiE('p', 'aiui-note', P1, `${side === 'R' ? '右打者　画面左が内角' : side === 'L' ? '左打者　画面右が内角' : '左右両打席　画面左右は捕手視点'}　対象 ${R.n.toLocaleString()}球。${PLOG_ST.metric === 'whiff' ? '数は �
+  plogGrid(P1, R, PLOG_ST.metric, side);
+  if (R.noZ) aiuiE('p', 'aiui-note', P1, `コースの記録がない球：${R.noZ.toLocaleString()}球（区画には入れていません）。`);
+  if (PLOG_ST.metric === 'avg') aiuiE('p', 'aiui-note', P1, '被打率：打席の最後の球の結果から数える。四球・死球・バントは打数に入れない。犠飛は一球の記録ではフライアウトと区別できないため、打数�
+  // 球種別
+  const P2 = aiuiPanel(box, `球種別 投球割合・空振り率（${mode === 'req' ? '要求の球種' : '実投球の球種'}）`, 'ball');
+  const ts = Object.entries(R.type).sort((a, b) => b[1].n - a[1].n);
+  if (ts.length) aiuiTbl(P2, ['球種', '球数', '割合', '空振り／スイング', '被打率', '要求どおり'], ts.map(([t, o]) => [`<i style="background:${aiuiPc(t)}"></i>${t === '_' ? '球種の記録なし' : (PT_N[t] || t)}`, o.n.toLocaleString(),
+  else aiuiE('p', 'aiui-note', P2, '対象の投球がありません。');
+  aiuiE('p', 'aiui-note', P2, '要求どおり：捕手の要求と、実際の投球の球種・区画がどちらも同じだった割合（要求の記録がある球のうち）。');

@@ -1,0 +1,24 @@
+sha256sum: /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/tw/cur.json: No such file or directory
+cp: cannot stat '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/tw/cur.json': No such file or directory
+chmod: cannot access '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/in/real_2004_G_O57wa.json': No such file or directory
+node:fs:1746
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/in/real_2004_G_O57wa.json'
+    at Object.statSync (node:fs:1746:25)
+    at Object.<anonymous> (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/inputs_protect.js:18:96)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/in/real_2004_G_O57wa.json'
+}
+
+Node.js v22.23.5

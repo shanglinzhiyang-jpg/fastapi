@@ -1,0 +1,55 @@
+// ============================ C1：理由の辞書 ============================
+// 辞書（FINAL_RULES と同じ形の配列）を静的に数える。作り物の辞書でも同じ関数で調べられる（C1-b）
+function ci4DictStats(rules) {
+  const R = Array.isArray(rules) ? rules : [], codes = new Map(), tids = new Map(), texts = new Map(), groups = new Set(), conds = new Set();
+  const phase = {}, style = {}, slots = { pitch: 0, zone: 0, finishPitch: 0, prevPitch: 0, pitcher: 0, other: 0 }, tplPer = {}, bad = [];
+  let templates = 0;
+  R.forEach((r, i) => {
+    if (!Array.isArray(r) || r.length < 7 || typeof r[0] !== 'string' || !Array.isArray(r[4]) || !Array.isArray(r[5]) || !Array.isArray(r[6])) { bad.push(i); return; }
+    codes.set(r[0], (codes.get(r[0]) || 0) + 1); groups.add(r[1]); const sk = r[2] < 0 ? 'common' : 'style' + r[2]; style[sk] = (style[sk] || 0) + 1; phase[r[3]] = (phase[r[3]] || 0) + 1;
+    for (const c of r[4]) conds.add(c); tplPer[r[6].length] = (tplPer[r[6].length] || 0) + 1;
+    for (const tp of r[6]) { if (!Array.isArray(tp) || tp.length < 2) { bad.push(i); continue; } templates++; tids.set(tp[0], (tids.get(tp[0]) || 0) + 1); texts.set(tp[1], (texts.get(tp[1]) || 0) + 1);
+      for (const m of String(tp[1]).matchAll(/\{(\w+)\}/g)) { if (m[1] in slots && m[1] !== 'other') slots[m[1]]++; else slots.other++; } }
+  });
+  const dup = m => [...m.entries()].filter(([, n]) => n > 1).sort((a, b) => String(a[0]) < String(b[0]) ? -1 : 1);
+  const styles = Object.keys(style).filter(k => k !== 'common').length;
+  return { rules: R.length, templates, groups: groups.size, conds: conds.size, phase, style: { common: style.common || 0, styled: R.length - (style.common || 0) - bad.length, styles }, templatesPerRule: tplPer, slots, dupCodes: dup(codes), dupTemplates: dup(tids), dupTexts: dup(texts).length, bad: [...new Set(bad)] };
+}
+// 今季の発火（S.ai1035.codes・templates：全球団の公式戦。手動・作戦・申告敬遠の球は 1035 が数えない）
+function ci4DictFire(rules, book) {
+  const R = Array.isArray(rules) ? rules : [], B = book || {}, codes = isObj(B.codes) ? B.codes : {}, tpl = isObj(B.templates) ? B.templates : {};
+  const known = new Set(R.map(r => r[0])), knownT = new Set(), unfired = [], perGroup = {};
+  let firedR = 0, firedT = 0, totalT = 0, uses = 0;
+  R.forEach((r, i) => { const n = num(codes[r[0]]); if (n > 0) firedR++; else unfired.push({ i, code: r[0], group: r[1], style: r[2], phase: r[3], conds: r[4].slice() });
+    const g = perGroup[r[1]] || (perGroup[r[1]] = { rules: 0, fired: 0, uses: 0 }); g.rules++; if (n > 0) g.fired++; g.uses += n;
+    for (const tp of r[6]) { totalT++; knownT.add(tp[0]); if (num(tpl[tp[0]]) > 0) firedT++; } });
+  for (const k of Object.keys(codes)) uses += num(codes[k]);
+  const top = Object.entries(codes).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 15).map(([code, n]) => ({ code, n }));
+  return { games: num(B.games), pitches: num(B.pitches), normal: num(B.normal), manual: num(B.manual), uses, rules: R.length, firedRules: firedR, unfiredRules: unfired.length, templates: totalT, firedTemplates: firedT,
+    unknownCodes: Object.keys(codes).filter(k => !known.has(k)).sort(), unknownTemplates: Object.keys(tpl).filter(k => !knownT.has(k)).sort(), top, unfired, perGroup };
+}
+// 文面の反復（C1-c・CI-281）。単位は理由1件。範囲は 1035 の詳細な記録（S.ai1035.recent：直近3試合・その試合の両球団の全投球・各600球まで）
+//  Repeat-8：同じ試合・同じ守備球団の直近8球（記録の行）に、同じ文面（または同じ規則＝同じ意味）があった理由の割合
+function ci4Repeat(recent, opt) {
+  const o = opt || {}, games = Array.isArray(recent) ? recent : [], tset = new Set(), cset = new Set();
+  const c = { games: 0, pitches: 0, withReason: 0, items: 0, request: 0, agreement: 0, rep8T: 0, rep8C: 0, paT: 0, paC: 0, gameT: 0, gameC: 0 };
+  for (const g of games) {
+    const rows = Array.isArray(g && g.rows) ? g.rows : []; if (!rows.length) continue; c.games++;
+    const win = {}, seenG = {}, seenPa = {};
+    for (const x of rows) {
+      if (o.team && x.team !== o.team) continue; c.pitches++;
+      const W = win[x.team] || (win[x.team] = []), SG = seenG[x.team] || (seenG[x.team] = { t: new Set(), c: new Set() });
+      const pk = x.team + '|' + x.pa, SP = seenPa[pk] || (seenPa[pk] = { t: new Set(), c: new Set() }), rs = Array.isArray(x.reason) ? x.reason : [];
+      if (rs.length) c.withReason++;
+      for (const r of rs) {
+        c.items++; if (r.phase === 'agreement') c.agreement++; else c.request++; tset.add(r.template); cset.add(r.code);
+        if (W.some(w => w.t.has(r.template))) c.rep8T++; if (W.some(w => w.c.has(r.code))) c.rep8C++;
+        if (SP.t.has(r.template)) c.paT++; if (SP.c.has(r.code)) c.paC++; if (SG.t.has(r.template)) c.gameT++; if (SG.c.has(r.code)) c.gameC++;
+      }
+      const cur = { t: new Set(rs.map(r => r.template)), c: new Set(rs.map(r => r.code)) };
+      for (const r of rs) { SP.t.add(r.template); SP.c.add(r.code); SG.t.add(r.template); SG.c.add(r.code); }
+      W.push(cur); if (W.length > 8) W.shift();
+    }
+  }
+  return { ...c, templates: tset.size, codes: cset.size, repeat8: ci4Rate(c.rep8T, c.items), repeat8Code: ci4Rate(c.rep8C, c.items), samePA: ci4Rate(c.paT, c.items), samePACode: ci4Rate(c.paC, c.items), sameGame: ci4Rate(c.gameT, c.items), sameGameCode: ci4Rate(c.gameC, c.items) };
+}

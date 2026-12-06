@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; cd $S/harness; node --check s3_m3smoke.js && echo OK; ls $S/out/r98/p61/three/s0.browser.json; sed -n 1,40p heavy.sh | grep -n "bigbrowser\|browser)" | head

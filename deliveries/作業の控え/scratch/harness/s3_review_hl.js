@@ -22,7 +22,14 @@ const playLive = async H => { const a = await H.run({ command: 'liveStart', args
   const base = path.join(wdir, 'base.json');
   { const H = new DA({ seed: SEED, quiet: true }); let r = await H.run({ command: 'newSeason', args: { team: 'G' } }); if (MODE !== 'legacy') r = await H.run({ command: 'setPhysicsMode', args: { mode: MODE } }); r = await H.run({ command: 'advanceGames', args: { n: 2 } }); r = await H.run({ command: 'exportSave', args: { path: base } }); if (!r.ok) throw new Error('base'); }
   // ---- G-1：試合采配の最後の1日のエラー ----
-  { const C = await load(DA, base); const c = await playLive(C); const c1 = fin(C);
+  // 版2（試験の直し）：base の日は自分の試合のあとにもう1節残っていて（pend 2）、試合のあとの1日の処理（_liveEnd の _day）が動かず、注入が届かなかった。
+  //   自分の試合がその日の最後の節（pend 1）になる所まで、直した版の試合采配（自動）で進めて、その状態を G-1 の始まりにする（8 試合まで）。
+  let g1base = base, g1find = [];
+  for (let t = 0; t < 8; t++) { const H = await load(DA, g1base); const a = await H.run({ command: 'liveStart', args: { notify: 'start' } }); const pd = H._live ? H._live.pend : null; g1find.push({ t, ok: a.ok, done: !!a.done, pend: pd });
+    if (a.ok && !a.done && pd === 1) break; if (a.ok && !a.done) await H.run({ command: 'liveCommand', args: { command: { auto: 'both' } } }); else if (!a.ok) break;
+    const f = path.join(wdir, 'g1_' + t + '.json'); const x = await H.run({ command: 'exportSave', args: { path: f } }); if (!x.ok) break; g1base = f; }
+  rec(`G-1[${MODE}] 始まりの状態`, '自分の試合がその日の最後の節（pend 1）になる所を探した', null, { find: g1find, base: path.basename(g1base) });
+  { const base = g1base; const C = await load(DA, base); const c = await playLive(C); const c1 = fin(C);
     rec(`G-1[${MODE}] 対照`, 'エラーなしで試合采配（liveStart notify:start → liveCommand auto:both）', c.a.ok && c.b && c.b.ok && c.b.done ? null : false, { pend: c.pend, a: em(c.a), b: c.b && em(c.b), done: c.b && c.b.done });
     for (const [nm, D] of [['直した版', DA], ['直す前の版', DB]]) {
       const H = await load(D, base); const s0 = fin(H); const a = await H.run({ command: 'liveStart', args: { notify: 'start' } }); const pend = H._live ? H._live.pend : null;
@@ -68,13 +75,16 @@ const playLive = async H => { const a = await H.run({ command: 'liveStart', args
   // ---- G-6（ヘッドレス）：「次の試合へ」（kmPlayOne）の中の evDispatch が投げる（のみこまれていた所） ----
   { const CMD = { command: 'advanceGames', args: { n: 1 } };
     for (const [nm, D] of [['直した版', DA], ['直す前の版', DB]]) {
-      const H = await load(D, base); const s0 = fin(H); H._act(); H.w.__injF = 0;
-      H.ev('(() => { const ok = kmPlayOne; let inK = 0; kmPlayOne = function () { inK++; try { return ok.apply(this, arguments); } finally { inK--; } }; const rule = [/./, () => { if (inK > 0 && !window.__injF) { window.__injF = 1; throw new Error("S3 試験のエラー（kmPlayOne の中の evDispatch）"); } return null; }]; EV_RULES.unshift(rule); window.__injU = () => { kmPlayOne = ok; const i = EV_RULES.indexOf(rule); if (i >= 0) EV_RULES.splice(i, 1); }; })()');
-      const r = await H.run(CMD); H._act(); try { H.w.__injU(); } catch (e) { } const fired = H.w.__injF; const s1 = fin(H), d = eqFin(s0, s1);
+      // 版2（試験の直し）：evDispatch は見出し（【…】）のある知らせがある日だけ規則を見る。1回では届かなかったので、届くまで（40回まで）くりかえす
+      const H = await load(D, base); let s0 = null, r = null, fired = 0, tries = 0;
+      for (tries = 0; tries < 40 && !fired; tries++) { s0 = fin(H); H._act(); H.w.__injF = 0;
+        H.ev('(() => { const ok = kmPlayOne; let inK = 0; kmPlayOne = function () { inK++; try { return ok.apply(this, arguments); } finally { inK--; } }; const rule = [/./, () => { if (inK > 0 && !window.__injF) { window.__injF = 1; throw new Error("S3 試験のエラー（kmPlayOne の中の evDispatch）"); } return null; }]; EV_RULES.unshift(rule); window.__injU = () => { kmPlayOne = ok; const i = EV_RULES.indexOf(rule); if (i >= 0) EV_RULES.splice(i, 1); }; })()');
+        r = await H.run(CMD); H._act(); try { H.w.__injU(); } catch (e) { } fired = H.w.__injF; if (!fired && !r.ok) break; }
+      const s1 = fin(H), d = eqFin(s0, s1);
       let evd = null; try { evd = H.ev('DAYTX.evd'); } catch (e) { evd = 'n/a'; }
-      if (!fired) { rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す）', null, { ok: r.ok, me: !!(H._N() && H._N().me) }); continue; }
+      if (!fired) { rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（40回まで。注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す）', null, { ok: r.ok, err: em(r), tries, me: !!(H._N() && H._N().me) }); continue; }
       const pass = r.ok === false && /ev dispatch/.test(String(r.error && r.error.message)) && d.length === 0;
-      rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中の evDispatch が投げる → 明示のエラー（[npb] ev dispatch）・命令の前と一致', nm === '直した版' ? pass : null, { r: em(r), evd, diffItems: d });
+      rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中の evDispatch が投げる → 明示のエラー（[npb] ev dispatch）・命令の前と一致', nm === '直した版' ? pass : null, { r: em(r), evd, tries, diffItems: d });
     }
   }
   const f = R.filter(x => x.st === 'FAIL').length, p = R.filter(x => x.st === 'PASS').length; console.log(`SUMMARY pass ${p} fail ${f} info ${R.length - p - f}`); process.exit(0);

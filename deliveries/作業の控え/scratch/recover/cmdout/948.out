@@ -1,0 +1,33 @@
+// ---- 球跡タブ：大きなコース図（矢印つき）と配球 ----
+if (typeof lv4TrkTab === 'function') {
+  const _trk9 = lv4TrkTab;
+  lv4TrkTab = function (c, V, L, y, cw) {
+    if (typeof window !== 'undefined' && window.__DOT_OFF) return _trk9.apply(this, arguments);
+    try {
+      const e = V.cur, seq = V.seq && V.pi ? V.seq.slice(0, V.pi) : V.last && V.last.seq ? V.last.seq : [], bt = e ? V.ctx.P(e.bid) : V.last ? V.ctx.P(V.last.bid) : null, inLeft = !bt || leadSide(bt,V
+      const myPit = !!(e && e.side === 'pit' && !V.auto.pit && !V.done), sign = myPit ? V.cmd.sign : null, y0 = y, G = { zw: 123, zh: 141, r: 24, zx: 8 + 24 + 4, zy: 34 + 20 + 24 };
+      const own=(!e || e.side==='pit') && (V.seq && V.pi ? e && e.side==='pit' : V.last && !V.last.mine);
+      const d=e && e.side==='pit'?V.leadCall:null, shown=d || (own && last && last.call ? {initial:last.call,agreed:last.agreed,reason:last.reason,rejects:last.rejects,source:last.source,style:last.st
+      const detail=V.N && V.N.gopt && V.N.gopt.leadDetail===2;
+      const key = `${(e || V.lastE || {}).bid || ''}|${seq.length}|${last ? `${last.t}${last.k}${last.u}${last.v}${last.bx}${last.hang ? 'h' : ''}` : ''}|${inLeft ? 1 : 0}|${myPit ? 1 : 0}|${sign}|${s
+...
+              line('接触率 '+leadPercent(obs.contact,1)+'　当日観測の信頼度 '+leadPercent(obs.confidence,1),P.t2);
+              line('球種の捕球 '+obs.caught+'球　制球推定 '+(obs.command>.12?'安定':obs.command<-.12?'ばらつき':'様子見'),P.t2);}
+            line('直近の観測 '+d.observed+'球　破線は要求／実線は合意',P.t2);}
+          if(d && d.debug){line('モデル '+LEAD_VERSION+' ／ 判断seed '+d.debug.seed,P.t2);
+            line('ボール基準 '+d.debug.rates.ball.toFixed(3)+' ／ ストライク基準 '+d.debug.rates.strike.toFixed(3),P.t2);}
+          ly=y2;
+        }
+        K.rect(0, Math.max(ly, ry) + 4, 1, 1, P.bg);
+      });
+      if (myPit) { // 配球サインのタップ（図の位置＝パネルの左上(6, y0)＋図の位置）
+        const zx = 6 + G.zx, zy = y0 + G.zy, zw = G.zw, zh = G.zh, r = G.r, set = z => { V.cmd.sign = V.cmd.sign === z ? null : z; try { if (V.sw) lvReroll(V); } catch (er) { } }, o = { always: true, nofx: true };
+        V.__ztrk = { zx, zy: zy + num(PT.oy), zw, zh, r };
+        for (let z = 0; z < 9; z++) ptHit(zx + (z % 3) * zw / 3, zy + Math.floor(z / 3) * zh / 3, zw / 3, zh / 3, () => { tt.sfx('cursor'); set(z); }, o);
+        ptHit(zx, zy - r, zw, r, () => { tt.sfx('cursor'); set(9); }, o); ptHit(zx, zy + zh, zw, r, () => { tt.sfx('cursor'); set(10); }, o);
+        ptHit(zx - r, zy, r, zh, () => { tt.sfx('cursor'); set(11); }, o); ptHit(zx + zw, zy, r, zh, () => { tt.sfx('cursor'); set(12); }, o);
+      } else V.__ztrk = null;
+      y = lv6BrkPanel(c, V, L, y, cw);
+      return lv4LastResult(c, V, L, y, cw, 0);
+    } catch (er) { console.error('[live] dot trk', er); return _trk9.apply(this, arguments); }
+  };

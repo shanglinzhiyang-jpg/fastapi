@@ -42,13 +42,17 @@ async function run30(file, off, M, stJ) {
     if (window.gc) window.gc(); const heap1 = performance.memory ? performance.memory.usedJSHeapSize : null;
     const s = window.__tmEval('bp4TxSnap')(G); const bpm = s.bpm ? JSON.parse(JSON.stringify(s.bpm, (k, v) => k === 'ms' ? undefined : v)) : null;
     let dtx = null; try { dtx = window.__daytx ? window.__daytx.info() : null; } catch (e) { }
-    return { json: s.json, vol: JSON.stringify(s.vol), bpm: JSON.stringify(bpm), draws: window.__rcnt - c0, rng: window.__rget(), ms, heap0, heap1, stLen, notes, errNotes: err, day: G.state.day, done: N.S.done, dtx: dtx ? { n: dtx.n, stop: dtx.stop, on: dtx.on, off: dtx.off } : null };
+    // 版2（2026-12-06 15:40）：S3 は hmVolatile の写しに K68_BUF・KMB を足すので、写しの文字を版どうしで比べると形のちがいだけで一致しない。
+    //   両方の版で同じ項目（元の4項目＋K68_BUF と KM_BATCH を直接読む）を比べる（vol2）。vol は参考に残す
+    let vol2 = null; try { const V0 = window.__tmEval('hmVolatile')() || {}; const ev = n => { try { return window.__tmEval(n); } catch (e) { return undefined; } }; const KB = ev('KM_BATCH');
+      vol2 = JSON.stringify({ CR_BUF: V0.CR_BUF, K69_BUF: V0.K69_BUF, HRD_Q: V0.HRD_Q, AWX_G: V0.AWX_G ? [...V0.AWX_G.entries()] : null, K68_BUF: ev('K68_BUF'), KMB: KB && Array.isArray(KB.games) ? { n: KB.games.length, line: KB.line } : null }); } catch (e) { vol2 = 'ERR ' + e.message; }
+    return { json: s.json, vol: JSON.stringify(s.vol), vol2, bpm: JSON.stringify(bpm), draws: window.__rcnt - c0, rng: window.__rget(), ms, heap0, heap1, stLen, notes, errNotes: err, day: G.state.day, done: N.S.done, dtx: dtx ? { n: dtx.n, stop: dtx.stop, on: dtx.on, off: dtx.off } : null };
   }, { j: stJ, D: DAYS });
-  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum: r.ms.reduce((a, b) => a + b, 0), heap0: r.heap0, heap1: r.heap1, stLen: r.stLen, notes: r.notes, errNotes: r.errNotes, day: r.day, done: r.done, dtx: r.dtx, tags: B.tags.slice(0, 10), nTags: B.tags.length, errs: B.errs.slice(0, 5) };
+  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), vol2: h(r.vol2), vol2Err: /^ERR/.test(r.vol2 || '') ? r.vol2 : null, bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum: r.ms.reduce((a, b) => a + b, 0), heap0: r.heap0, heap1: r.heap1, stLen: r.stLen, notes: r.notes, errNotes: r.errNotes, day: r.day, done: r.done, dtx: r.dtx, tags: B.tags.slice(0, 10), nTags: B.tags.length, errs: B.errs.slice(0, 5) };
   await B.b.close(); return out;
 }
 const variant = (j, f) => { const o = JSON.parse(j); const N = (o.state || o).npb; f(N); return JSON.stringify(o.state || o); };
-const dif = (a, b) => { const d = sameItems(a.it, b.it); if (a.vol !== b.vol) d.push('エンジンの一時記憶'); if (a.bpm !== b.bpm) d.push('物理の記録'); if (a.rng !== b.rng) d.push('乱数の状態'); if (a.draws !== b.draws) d.push('乱数の数'); return d; };
+const dif = (a, b) => { const d = sameItems(a.it, b.it); if (a.vol2Err || b.vol2Err || a.vol2 !== b.vol2) d.push('エンジンの一時記憶'); if (a.bpm !== b.bpm) d.push('物理の記録'); if (a.rng !== b.rng) d.push('乱数の状態'); if (a.draws !== b.draws) d.push('乱数の数'); return d; };
 (async () => {
   const physJ = fs.readFileSync(physF, 'utf8');
   const ST = { 'physics-v1': variant(physJ, N => { delete N.bpExtras; }), shadow: variant(physJ, N => { N.bpMode = 'shadow'; N.bpModeVer = 'bp-1.0-p2'; delete N.bpExtras; }), legacy: variant(physJ, N => { delete N.bpMode; delete N.bpModeVer; delete N.bpExtras; }) };

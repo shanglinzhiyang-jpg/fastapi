@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z.html; grep -n 'finalHistory=' $H | cut -c1-300 | head -5; L=$(grep -n '^function finalMark' $H | cut -d: -f1); sed -n "${L},$((L+12))p" $H | cut -c1-500; grep -n 'st.close=\|close:' $H | sed -n 1,5p | cut -c1-200

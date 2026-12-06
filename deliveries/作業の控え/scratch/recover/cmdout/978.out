@@ -1,0 +1,35 @@
+6:t() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh hl timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }   # r101z：ヘッドレスの試験も heavy.sh を通す（2回目の OOM の教訓）
+7:# 重い試験の同時実行の制限（harness/heavy.sh）：Chromium の試験は tb、大きなメモリのヘッドレスは tz
+8:tb() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh browser timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+9:tz() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh zh timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+49
+aiui.log
+aiuis
+bp1_unit.log
+bp2_api.log
+bp3_cov.log
+bp3_shadow.log
+bp3_unit.log
+bp4_commit.log
+bp4_season.log
+bp4_tx.log
+bp4_ui.log
+bp5_map.log
+bp5_save.log
+bp5_season.log
+bui.log
+dbl_ui.log
+dhdbl.log
+done.txt
+eq10.log
+f28.log
+go.out
+go.sh
+hrbat.log
+hrbs
+hrp.log
+hrps
+hrvenue.log
+hrvs
+inputs_check.log
+killed1

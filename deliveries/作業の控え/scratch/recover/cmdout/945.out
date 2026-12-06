@@ -1,0 +1,8 @@
+          if(d && d.debug){line('モデル '+LEAD_VERSION+' ／ 判断seed '+d.debug.seed,P.t2);
+            line('ボール基準 '+d.debug.rates.ball.toFixed(3)+' ／ ストライク基準 '+d.debug.rates.strike.toFixed(3),P.t2);}
+          ly=y2;
+        }
+        K.rect(0, Math.max(ly, ry) + 4, 1, 1, P.bg);
+      });
+      if (myPit) { // 配球サインのタップ（図の位置＝パネルの左上(6, y0)＋図の位置）
+        const zx = 6 + G.zx, zy = y0 + G.zy, zw = G.zw, zh = G.zh, r = G.r, set = z => { V.cmd.sign = V.cmd.sign === z ? null : z; try { if (V.sw) lvReroll(V); } catch (er) { } }, o = { always: true, nofx: true };

@@ -1,0 +1,5 @@
+      1 p.evaluate(j => window.__s3.open(j), ST.legacy)
+      1 p.evaluate(j => window.__s3.open(j), ST.unknown)
+      6 p.evaluate(j => window.__s3.open(j), ST[M])
+      1 p.evaluate(j => window.__s3.open(j), ST[k])
+      2 pa.evaluate(j => window.__s3.open(j), ST[M])

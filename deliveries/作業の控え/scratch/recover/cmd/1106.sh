@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries/CI4; awk -F'\t' 'NR>1{print $6}' CI4_TEST_LEDGER.tsv | sort | uniq -c; grep -n "第1段" ../計画/CI4_第1段_読むだけの配球の記録と理由の監査_計画と合格基準.md | head -5; grep -o "CI-[0-9]\{3\}" ../計画/CI4_第1段_読むだけの配球の記録と理由の監査_計画と合格基準.md | sort -u | wc -l

@@ -1,0 +1,44 @@
+const IT = j => items(JSON.parse(j), { dropMs: true });
+const cmp = (a, b) => { const A = { it: IT(a.json), vol: h(a.vol), bpm: hb(a.bpm) }, B = { it: IT(b.json), vol: h(b.vol), bpm: hb(b.bpm) }; const d = sameItems(A.it, B.it); if (A.vol !== B.vol) d.push('エンジンの一時記憶'); if (A.bpm !== B.bpm) d.push('物理の記録（状態の外）'); if (a.k68 !== b.k68) d.push('記事の候補 K68_BUF'); return d; };
+const dk = (a, b) => { try { return diffKeys(JSON.parse(a.json), JSON.parse(b.json)).slice(0, 12); } catch (e) { return ['?']; } };
+const E = (B, f, a) => B.p.evaluate(f, a);
+(async () => {
+  const physJ = fs.readFileSync(physF, 'utf8'), holdJ = fs.readFileSync(holdF, 'utf8');
+  const ver = await (async () => { const B = await boot(htmlB); const v = await B.p.evaluate(() => ({ bp2: window.__tmEval('BP2_VER').model, daytx: window.__tmEval('DAYTX_VER') })); await B.b.close(); return v; })();
+  R.ver = ver; console.log('ver', JSON.stringify(ver));
+  const mk = (j, M) => variant(j, N => { delete N.bpExtras; if (M === 'legacy') { delete N.bpMode; delete N.bpModeVer; } else { N.bpMode = M; N.bpModeVer = ver.bp2; } });
+  for (const M of MODES) {
+    const ST = mk(physJ, M), HS = mk(holdJ, M);
+    for (const [VN, html] of [['直した版', htmlB], ['直す前の版', htmlA]]) {
+      const fixed = VN === '直した版', B = await boot(html), e0 = B.errs.length; const tag = `[${M}] ${VN}`;
+      // ---- G-3・G-9：監督の1週間で2日目・3日目にエラー → まとめ（N.mgr.rep）は終わった日の試合だけ ----
+      for (const n of [2, 3]) {
+        await E(B, j => window.__g.open(j), ST); const ctl = await E(B, d => window.__g.press('g3', d, true), n); await B.p.waitForTimeout(600); const repC = await E(B, () => window.__g.rep()), arcC = await E(B, () => window.__g.arc());
+        await E(B, j => window.__g.open(j), ST); const c0 = await E(B, () => window.__g.cnt()); await E(B, x => window.__g.inject(x[0], x[1]), ['HOOK:last', n]);
+        const r = await E(B, () => window.__g.press('g3', 7, true)); const fired = await E(B, () => window.__g.injEnd()); await B.p.waitForTimeout(600); const c1 = await E(B, () => window.__g.cnt()), repE = await E(B, () => window.__g.rep()), arcE = await E(B, () => window.__g.arc());
+        const same = JSON.stringify(repE) === JSON.stringify(repC), rb = c1 && c0 ? c1.n - c0.n : null;
+        const sumE = (r.queue.find(q => /の試合$/.test(q.title)) || {}).text || null, sumC = (ctl.queue.find(q => /の試合$/.test(q.title)) || {}).text || null;
+        C(`G-3${tag} ${n}日目`, `監督の1週間の ${n} 日目の毎日の処理（最後の HOOKS）でエラー → まとめ（N.mgr.rep）とまとめの窓が、終わった ${n - 1} 日の分だけ（同じ日数で止めた対照と同じ）`, fixed ? (fired === 1 && rb >= 1 && same && sumE === sumC) : null, { fired, rollbacks: rb, repErr: repE && { n: repE.games.length, line: repE.line }, repCtl: repC && { n: repC.games.length, line: repC.line }, same, sumSame: sumE === sumC, sumErr: sumE && sumE.slice(0, 160), said: r.said });
+        if (n === 2) C(`G-9${tag}`, '1035 の詳しい記録の一覧の保存の状態（ai1035Arc.g[].st）が、取り消しのあとも対照と同じ', fixed ? JSON.stringify(arcE) === JSON.stringify(arcC) : null, { nErr: arcE && arcE.length, nCtl: arcC && arcC.length, stErr: arcE && [...new Set(arcE.map(x => x[1]))], stCtl: arcC && [...new Set(arcC.map(x => x[1]))], firstDiff: arcE && arcC ? arcE.findIndex((x, i) => JSON.stringify(x) !== JSON.stringify(arcC[i])) : null });
+      }
+      // ---- G-7：取り消したときの文（1週間の3日目・1日） ----
+      { await E(B, j => window.__g.open(j), ST); const cal0 = await E(B, () => window.__g.cal()); await E(B, x => window.__g.inject(x[0], x[1]), ['HOOK:last', 3]); const r = await E(B, () => window.__g.press('g7', 7, true)); const fired = await E(B, () => window.__g.injEnd()); const cal1 = await E(B, () => window.__g.cal()); const p = Math.round(cal1 - cal0);
+        C(`G-7${tag} 1週間`, '1週間の3日目のエラーのあとの画面の文：進んだ日数（カレンダーの差）と取り消し', fixed ? fired === 1 && new RegExp('^' + p + '日すすんで、処理のエラーで止めた').test(String(r.said)) : null, { fired, calDiff: p, said: r.said });
+        await E(B, j => window.__g.open(j), ST); const tp = await E(B, () => window.__g.toPend('one')); await E(B, x => window.__g.inject(x[0], x[1]), ['HOOK:last', 1]); const r1 = await E(B, () => window.__g.press('g7b', 1, false)); const f1 = await E(B, () => window.__g.injEnd());
+        C(`G-7${tag} 1日`, '1日（ホストの1日を通る朝）のエラーのあとの画面の文：「朝になった」でなく取り消しの文（日付は進めていない）', fixed ? f1 === 1 && /^処理のエラーで止めた.*日付は進めていない/.test(String(r1.said)) : null, { toPend: tp, fired: f1, said: r1.said });
+      }
+      // ---- G-4：開幕を待つ日 ----
+      { await E(B, j => window.__g.open(j, true), HS); const st0 = await E(B, () => window.__g.st());
+        if (!st0.hold) C(`G-4${tag}`, '開幕を待つ日のセーブなのに hold が無い（試験できない）', false, st0);
+        else {
+          // 対照：エラーなしで押す
+          await E(B, j => window.__g.open(j, true), HS); const ctl = await E(B, () => window.__g.press('g4', 1, false)); const sC = await E(B, () => window.__g.snap()), stC = await E(B, () => window.__g.st());
+          C(`G-4${tag} 対照`, '開幕を待つ日に「次の日へ」（エラーなし）', null, { st0, after: stC, picks: ctl.picks, said: ctl.said });
+          for (const [fn, n, what] of [['processDay', 1, '開幕の日の朝の処理（advance の中の1日の処理 [npb] day）'], ['deliverMorning', 1, '開幕の日の朝のおしらせ（deliverMorning [npb] morning）'], ['playRoundR', 1, '監督の1試合（[mgr] one）']]) {
+            await E(B, j => window.__g.open(j, true), HS); const s0 = await E(B, () => window.__g.snap()), c0 = await E(B, () => window.__g.cnt());
+            await E(B, x => window.__g.inject(x[0], x[1]), [fn, n]); const r = await E(B, () => window.__g.press('g4', 1, false)); const fired = await E(B, () => window.__g.injEnd());
+            const s1 = await E(B, () => window.__g.snap()), st1 = await E(B, () => window.__g.st()), c1 = await E(B, () => window.__g.cnt()), d = cmp(s0, s1);
+            if (!fired) { C(`G-4${tag} ${fn}`, `${what}：この操作の中で呼ばれなかった（注入が届かない）`, null, { st1, picks: r.picks }); continue; }
+            let resume = null; if (fixed && !d.length) { const r2 = await E(B, () => window.__g.press('g4', 1, false)); const s2 = await E(B, () => window.__g.snap()); resume = cmp(s2, sC); }
+            const pass = d.length === 0 && r.picksAfter === 0 && resume && resume.length === 0;
+            C(`G-4${tag} ${fn}`, `${what}でエラー → 押す前の状態と一致（hold・openFix を含む）・取り消しのあと開幕監査・試合前の確認の窓が出ない・エラーを外して押すと対照と同じ`, fixed ? pass : null, { st1, picks: r.picks, picksAfter: r.picksAfter, diffItems: d, diffKeys: d.length ? dk(s0, s1) : [], resumeDiff: resume, cnt: { before: c0, after: c1 }, said: r.said, q: r.queue.slice(0, 2) });

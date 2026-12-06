@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; tail -40 $O/mode_restore_before.log | cut -c1-300; node -e "const j=require('$O/mode_restore_before.json'); console.log(JSON.stringify(j.summary||Object.keys(j)).slice(0,1500))"

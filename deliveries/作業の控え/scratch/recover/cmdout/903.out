@@ -1,0 +1,9 @@
+117 167
+109	confirmed	seenWeak&&h.n>=8
+110	pressure	pressure
+111	close	st.close
+112	big	st.diff>=3
+113	behind	st.diff<0
+114	early	st.inn<=3
+115	tieLate	st.inn>=7&&st.diff===0
+116	oneLead	st.diff===1

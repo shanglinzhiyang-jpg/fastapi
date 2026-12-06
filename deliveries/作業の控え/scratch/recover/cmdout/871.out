@@ -1,0 +1,32 @@
+function finalWords(rule,template,r,who,finishPitch){
+  const a=who,st=r.st,h=r.f.h,prev=rule[0].startsWith('prior_')?r.f.p:r.f.l;
+  const labels={pitch:PT_N[a.t],zone:lvCourse(a.z,st.side),pitcher:st.p.n,prevPitch:prev&&PT_N[prev.t],finishPitch:PT_N[finishPitch]};
+  const line=template[1];if([...line.matchAll(/\{(\w+)\}/g)].some(m=>!labels[m[1]]))return null;
+  return line.replace(/\{(\w+)\}/g,(_,k)=>labels[k]);
+}
+function finalEvidence(r,ids,chosen,other,phase){
+  if(other<0||chosen===other)return [];
+  const n=FINAL_GOALS.length,dir=r.ranked,by=[],s=r.st,f=r.f,t=r.source.targets[chosen];
+  const A=phase==='agreement'?finalFeatureValues(s,r.source,f,chosen):null,B=A&&finalFeatureValues(s,r.source,f,other);
+  for(const row of ids){
+    const rule=FINAL_RULES[row.i],value=A?finalGoal(A,rule[5]):dir[chosen*n+row.goal],alternative=B?finalGoal(B,rule[5]):dir[other*n+row.goal];
+    const delta=(value-alternative)*row.weight;if(!(value>0&&delta>.000001))continue;
+    by.push({row,delta});
+  }
+  // 同じ寄与なら、同じ試合で説明した回数の少ない根拠を先にする。候補の得点・試合乱数には影響しない。
+  const used=s.g.final.byCode;
+  by.sort((a,b)=>b.delta-a.delta||(used[FINAL_RULES[a.row.i][0]]||0)-(used[FINAL_RULES[b.row.i][0]]||0)||a.row.i-b.row.i);
+  const results=[],categories=new Set(),goals=new Set(),future=r.work.continuations?r.source.targets[finalNextId(r.work,chosen)]:null;
+  for(const e of by){
+    const row=e.row,rule=FINAL_RULES[row.i];if(categories.has(row.g)||goals.has(row.goal))continue;
+    const sequence=(s.g.n+row.i*13+s.pa)%rule[6].length,templ=rule[6][sequence];
+    // 矛盾する個別目的を一つの判断文に重ねない。
+    if(results.length&&rule[1]===results[0].group)continue;
+    if(future&&(rule[4].includes('finishLow')&&!finalLow(future.z)||rule[4].includes('finishOuter')&&!finalOuter(future.z,s.side)||rule[4].includes('finishFast')&&future.t!=='st'||rule[4].includes('finishSlow')&&future.t==='st'))continue;
+    const text=finalWords(rule,templ,r,t,future?future.t:r.f.weapon);if(!text)continue;
+    const evidence=phase+'@'+s.g.n+'/'+s.pa+'/'+chosen+'~'+other;
+    results.push({code:rule[0],template:templ[0],text,phase,candidate:chosen,alternative:other,delta:finalRound(e.delta),at:s.g.n,source:evidence,group:row.g});
+    categories.add(row.g);goals.add(row.goal);if(results.length===3)break;
+  }
+  return results;
+}

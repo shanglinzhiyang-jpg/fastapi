@@ -1,0 +1,4 @@
+33202:    try { processDay(g, N, d, out); } catch (e) { console.error('[npb] day', d, e); }
+38632:function processDay(g, N, day, out) {
+137995:{ const GP = typeof E !== 'undefined' && E && E.Oa && E.Oa.prototype; if (GP && typeof GP.soloNextDay === 'function') { const _sd = GP.soloNextDay; GP.soloNextDay = function () {
+138370:    soloNextDay() {

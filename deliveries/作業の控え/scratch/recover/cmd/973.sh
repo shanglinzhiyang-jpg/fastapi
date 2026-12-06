@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+dmesg 2>/dev/null | tail -5; cat /sys/fs/cgroup/memory.events 2>/dev/null; S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; echo "$(date +%T) mode_restore_before（O57w）：ヘッドレスの M-1 ×3 は合格。ブラウザの段で page.evaluate: Target crashed（mode_restore.js:50）。メモリの逼迫の疑い（実行中：s3_browser・s3_review_hl・same_hl）。結果ではなく実行の失敗。あとで1本だけで再実行する。" >> $S/out/r101z3/notes.txt

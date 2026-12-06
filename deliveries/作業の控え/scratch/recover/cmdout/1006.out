@@ -1,0 +1,7 @@
+134375:const PLOG_A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+134378:function plogStore(N) { N.plog = isObj(N.plog) ? N.plog : { v: PLOG_V, y: {} }; const L = N.plog; L.y = isObj(L.y) ? L.y : {}; return L; }
+134385:const plogR = (s, i, n) => { let v = 0, m = 1; for (let k = 0; k < n; k++) { const c = PLOG_D[s.charCodeAt(i + k)]; v += (c < 0 ? 0 : c) * m; m *= 64; } return v; };
+134465:function plogRow(C, i) {
+heavy.sh: hl を 1 秒待って始めた
+[stub] node ci4_quick.js skipped
+EXIT 0

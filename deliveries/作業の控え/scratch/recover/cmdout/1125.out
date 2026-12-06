@@ -1,0 +1,39 @@
+// ---- 1日まるごとの取り消し ----
+const DAYTX_WHAT = { '[npb] day': 'プロ野球の1日の処理', '[npb] ev dispatch': 'その日のできごとの処理', '[npb] morning': '朝の処理', '[km] daily': '監督の毎日の処理', '[cpu] front': 'CPU球団の編成', '[cpu] foreign': 'CPU球団の外国人選手の処理', '[farm] sim': '二軍の試合', '[host] hook': '毎日の処理', '[solo] auto': '自動の練習', '[mgr] one': '監督の1�
+const daytxWhat = tag => DAYTX_WHAT[tag] || String(tag || '処理');
+function daytxStart(where) {
+  const tx = { where, fail: null, daytx: true }, ce = console.error;
+  const hook = function (...a) { try { if (BP4TXF.cur === tx && !tx.fail && typeof a[0] === 'string' && DAYTX_TAG.test(a[0])) tx.fail = { tag: (/^\[[^\]]+\]\s*[^\s]*(?:\s(?:dispatch))?/.exec(a[0]) || [a[0]])[0].slice(0, 40), msg: bp4TxErrMsg(a.slice(1)) }; } catch (e) { } return ce.apply(this, a); };
+  console.error = hook; BP4TXF.cur = tx; tx.end = () => { if (console.error === hook) console.error = ce; if (BP4TXF.cur === tx) BP4TXF.cur = null; };
+  return tx;
+}
+function daytxDone(g, tx, snap) {
+  const hm = bp4TxRestore(g, snap), N = daytxN(g), S = N && N.S;
+  const rec = { kind: 'rollback', where: tx.where, at: new Date().toISOString(), cause: tx.fail.tag, msg: tx.fail.msg, day: g.state.day, y: S ? S.y : null, done: S ? S.done : null, lastDay: N ? N.lastDay : null, hmRestored: hm ? hm.restored : null };
+  DAYTX.n++; DAYTX.lastRb = rec; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift();
+  if (BP4TXF.depth > 0) BP4TXF.halt = true; // 「次の日へ」の1週間・1か月の残りは進めない（soloStop が止める）
+  try { console.warn('[daytx] エラーで、その処理の前の状態にもどした', rec); } catch (e) { }
+  return rec;
+}
+function daytxLines(rec) {
+  const phys = rec.cause === 'BP3_COMMIT';
+  return [`${rec.where}の途中で、${daytxWhat(rec.cause)}がエラーになった。`,
+    rec.where === '1日の処理' ? 'その日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。' : '途中まで進んだ分（試合の結果・成績・記録）を全部取り消して、進める前の状態にもどした。',
+    `エラー：${rec.msg}`, phys ? 'もう一度進めると、やりなおす。同じエラーが続くときは、物理エンジンの設定で legacy を選ぶと進められる。' : 'もう一度進めると、やりなおす。'];
+}
+const daytxNote = rec => '【処理のエラー】\n' + daytxLines(rec).join('\n');
+function daytxRun(g, where, call, onFail, pre) {
+  if (BP4TXF.cur) return call(); // 外側でもう取っておいた
+  const snap = pre || bp4TxSnap(g), tx = daytxStart(where); let r;
+  try { r = call(); } catch (e) { if (!tx.fail) tx.fail = { tag: 'throw', msg: String(e && e.message || e).slice(0, 240) }; try { console.warn('[daytx] throw', e); } catch (x) { } } finally { tx.end(); }
+  if (!tx.fail) return r;
+  return onFail(daytxDone(g, tx, snap));
+}
+async function daytxRunAsync(g, where, call, onFail) {
+  if (BP4TXF.cur) return call();
+  const snap = bp4TxSnap(g), tx = daytxStart(where); let r;
+  try { r = await call(); } catch (e) { if (!tx.fail) tx.fail = { tag: 'throw', msg: String(e && e.message || e).slice(0, 240) }; try { console.warn('[daytx] throw', e); } catch (x) { } } finally { tx.end(); }
+  if (!tx.fail) return r;
+  return onFail(daytxDone(g, tx, snap));
+}
+const daytxQueue = (sc, q0, rec) => { try { if (sc && Array.isArray(sc.queue)) { sc.queue.splice(q0); sc.queue.push({ title: '処理のエラー', text: daytxLines(rec) }); } } catch (e) { } try { if (sc && sc.say) sc.say('処理がエラーになったので、進める前の状態にもどした', daytxBad()); } catch (e) { } };

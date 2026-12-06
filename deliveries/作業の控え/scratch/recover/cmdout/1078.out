@@ -1,0 +1,14 @@
+  return X;
+}
+// どこがちがうか（npb と S の1段目のキー）
+function diffKeys(a, b) {
+  const out = [], cmp = (x, y, p) => { for (const k of new Set([...Object.keys(x || {}), ...Object.keys(y || {})])) if (JSON.stringify(x ? x[k] : undefined) !== JSON.stringify(y ? y[k] : undefined)) out.push(p + k); };
+  const A = { ...a }, B = { ...b }; delete A.npb; delete B.npb; cmp(A, B, 'state.');
+  const NA = { ...(a.npb || {}) }, NB = { ...(b.npb || {}) }; delete NA.S; delete NB.S; cmp(NA, NB, 'npb.'); cmp((a.npb || {}).S, (b.npb || {}).S, 'npb.S.');
+  return out.slice(0, 40);
+}
+// どこがちがうか（深いパス。報告用。判定には使わない）
+function deepPaths(a, b, lim) { const out = [], f = (x, y, p) => { if (out.length >= (lim || 30)) return; if (JSON.stringify(x) === JSON.stringify(y)) return; if (x && y && typeof x === 'object' && typeof y === 'object') { for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) f(x[k], y[k], p + '.' + k); return; } out.push(p + ' ' + JSON.stringify(x === undefined ? null : x).slice(0, 40) + ' | ' + JSON.stringify(y === undefined ? null : y).slice(0, 40)); }; f(a, b, 'state'); return out
+const sameItems = (x, y) => Object.keys(x).filter(k => x[k] !== y[k]);
+// 物理の記録（BP2.mark）を比べる形に：中の JSON の文字列（agg・b4・b5）もひらき、壁時計で計った時間（キー ms）を除く（計画 L3。ヘッドレスも物理の時間は生の時計 __rawNow で計る）
+function normMark(m) { const f = v => { if (typeof v === 'string' && /^[\[{]/.test(v)) { try { return f(JSON.parse(v)); } catch (e) { return v; } } if (v && typeof v === 'object') { const o = Array.isArray(v) ? [] : {}; for (const k of Object.keys(v)) { if (k === 'ms' && typeof v[k] === 'number') continue; o[k] = f(v[k]); } return o; } return v; }; return f(m === undefined ? null : m); }

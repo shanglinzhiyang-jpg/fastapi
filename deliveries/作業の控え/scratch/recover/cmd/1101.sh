@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; T=$S/work/s1/t; wc -l $T/b4.log; head -3 $T/b4.log | cut -c1-300; node -e 'const R=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(Object.keys(R)); console.log(JSON.stringify(R).slice(0,1500))' $T/b4.json; head -15 $S/harness/s1_b4.js | cut -c1-300

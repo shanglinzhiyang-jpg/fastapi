@@ -1,0 +1,10 @@
+const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: bp2SetMode, sync: bp2Sync, installed: bp2Installed, summary: bp2Summary, log: bp2Log, reset: bp2Reset, mark: bp2Mark, rollback: bp2Rollback, setTrace: bp2SetTrace });
+try { if (typeof window !== 'undefined' && !window.__HEADLESS) window.__bp2 = BP2; } catch (e) { }
+
+
+/* ==== TEAM MANAGEMENT AI 1.0 OFFSEASON 2.0 — O53 / tm_O53_99_zzzdplay.js ==== */
+135511:const BP2_LOG_MAX = 20000;
+135631:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1' || m.unknown) bp2Inst
+135663:function bp2Mark() {
+135669:function bp2Rollback(m) {
+135678:function bp2Log(o) { const a = o || {}, lim = bp2Clamp(Math.floor(bp2Num(a.limit, 50)), 1, 1000), off = Math.max(0, Math.floor(bp2Num(a.offset, 0))); let L = BP2_S.log; if (a.onlyDiff) L = L.fi

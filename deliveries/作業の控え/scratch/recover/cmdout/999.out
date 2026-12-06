@@ -1,0 +1,3 @@
+22:  r t_P0_$k 3600 node --expose-gc s1_meas.js ../headless140 $T/tw $T/t_P0_$k.json P0t 1
+23:  r t_P1_$k 3600 node --expose-gc s1_meas.js ../headless141a $T/tw $T/t_P1_$k.json P1t 1
+24:  r t_P2_$k 3600 node --expose-gc s1_meas.js ../headless141a $T/tw $T/t_P2_$k.json P2t 1

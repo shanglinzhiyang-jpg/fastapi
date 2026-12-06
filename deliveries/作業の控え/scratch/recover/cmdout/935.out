@@ -1,0 +1,22 @@
+// 修正版 S3 のブラウザ 30 日（計画 D-1 のブラウザ・D-3・B-6・E-1・E-2）
+// node s3_b30.js <html直す前 O57x> <html直した版 O57y> <physics-v1 の状態.json> <out.json> [days=30] [modes=legacy,shadow,physics-v1]
+// 3 通りで同じ 30 日を進める：O57x／O57y（S3 あり）／O57y で window.__DAYTX_OFF=1（S3 の包みを使わない）。
+// ・D-1：ふつうに遊んだ 30 日で、1日の処理の止まる印（DAYTX_TAG と同じ）のエラーが 0（O57x と O57y の両方）。
+// ・B-6：エラーなしの 30 日で、O57y の結果（状態・一時記憶・物理の記録）と乱数の数が O57x と同じ。
+// ・D-3：__DAYTX_OFF の O57y も O57x と同じ。
+// ・E-1：S3 で足した時間（1日あたりの中央値の差）が、1日の中央値の 25% 以下。
+// ・E-2：30 日のあとのヒープ（gc のあと）が、包みなしより +10% 以内。1日の写しの大きさ（状態の JSON）を記録。
+const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const { items, sameItems, h, normMark } = require('./s3_lib.js');
+const hb = s => h(normMark(s ? JSON.parse(s) : null));
+const [htmlA, htmlB, physF, outF, daysA, modesA] = process.argv.slice(2);
+const DAYS = +(daysA || 30), MODES = (modesA || 'legacy,shadow,physics-v1').split(',');
+const TAG = /^\[(npb\] day|npb\] ev dispatch|npb\] morning|km\] daily|cpu\] front|cpu\] foreign|farm\] sim|host\] hook|solo\] auto|mgr\] one|live\] round|live\] sim|daytx\])/;
+const R = { before: path.basename(htmlA), after: path.basename(htmlB), days: DAYS, runs: {}, checks: [] };
+const put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
+const C = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok ? 'PASS' : 'FAIL'; R.checks.push({ id, d, st, v }); console.log(st, id, d, JSON.stringify(v).slice(0, 700)); put(); };
+const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+131520:function hmVolatile() { return { CR_BUF: CR_BUF.map(x => ({ ...x })), K69_BUF: K69_BUF.map(x => ({ ...x })), HRD_Q: HRD_Q.map(x => ({ ...x })), AWX_G: new Map([...AWX_G.entries()].map(([k, g]) => [k, JSON.parse(JSON.stringify(g))])) }; }
+131521:function hmVolatileSet(V) { if (!V) return; CR_BUF = (V.CR_BUF || []).map(x => ({ ...x })); K69_BUF = (V.K69_BUF || []).map(x => ({ ...x })); HRD_Q.length = 0; for (const x of V.HRD_Q || []) HRD_Q.push({ ...x }); AWX_G.clear(); for (const [k, g] of V.AWX_G || []) AWX_G.set(k, JSON.parse(JSON.stringify(g))); }
+136661:function bp4TxSnap(g) {

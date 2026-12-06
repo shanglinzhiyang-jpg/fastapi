@@ -1,0 +1,6 @@
+    const rs = Array.isArray(t.reason) ? t.reason : [], why = [...rs.filter(r => r.phase === 'agreement'), ...rs.filter(r => r.phase !== 'agreement')].map(r => ({ phase: r.phase === 'agreement' ? 'agr
+    return { rows, why, hasAudit: true, refusal: t.why || null };
+  }
+  return null;
+}
+0

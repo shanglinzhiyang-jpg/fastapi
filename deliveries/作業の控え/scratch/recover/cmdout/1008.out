@@ -1,0 +1,5 @@
+27505:const finalLow=z=>z===10||z>=6&&z<=8,finalHigh=z=>z===9||z>=0&&z<=2;
+27506:const finalInner=(z,side)=>side==='R'?(z===11||z<9&&z%3===0):(z===12||z<9&&z%3===2);
+27507:const finalOuter=(z,side)=>side==='R'?(z===12||z<9&&z%3===2):(z===11||z<9&&z%3===0);
+const FINAL_RULES=[["first_pitch_probe",0,-1,"request",["first","sparse"],["probe"],[["COUNT-01-1","初球で対戦情報が少ない。{pitch}で反応を確かめる。"],["COUNT-01-2","{pitch}で反応を確かめる。根拠：初球で対戦情報が少ない。"],["COUNT-01-3","状況：初球で対戦情報が少ない／狙い：{pitch}で反応を確かめる"],["COUNT-01-4","判断材料
+143619 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4_rules.txt

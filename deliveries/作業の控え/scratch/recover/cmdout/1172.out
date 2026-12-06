@@ -1,0 +1,5 @@
+16:class DotHeadless {
+17:  constructor(opt = {}) {
+38:      constructor() { Object.assign(this, { stack: [], state: null, canvas: self.w.document.createElement('canvas'), input: { tick() { }, pressed: () => false, repeat: () => false, held: () => false, consume() { } }, map: null, busy: 0, fade: 0, pendingTips: [], morningNotes: [], solo: true, auto: null, lastSave: '', sfxOn: false }); }
+81:      ev(`alogPut = async function (k, v) { return window.__hlLogPut(k, v); }`); ev(`alogGetRaw = async function (k) { return window.__hlLogGet(k); }`); ev(`alogDel = async function (k) { return window.__hlLogDel(k); }`);
+100:  _need() { const N = this._N(); if (!N) throw new HeadlessError('NO_GAME', 'ゲームが始まっていません（newSeason か loadSave を先に）'); return N; }

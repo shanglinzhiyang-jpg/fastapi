@@ -1,0 +1,11 @@
+16:const DAYTX = { n: 0, stop: 0, log: [], pre: null, preFail: null, force: false, evd: 0, lastRb: null, press: 0, stale: 0 };
+49:function daytxDone(g, tx, snap) {
+50:  const hm = bp4TxRestore(g, snap), N = daytxN(g), S = N && N.S;
+52:  DAYTX.n++; DAYTX.lastRb = rec; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift();
+66:  const snap = pre || bp4TxSnap(g), tx = daytxStart(where); let r;
+69:  return onFail(daytxDone(g, tx, snap));
+73:  const snap = bp4TxSnap(g), tx = daytxStart(where); let r;
+76:  return onFail(daytxDone(g, tx, snap));
+88:  DAYTX.pre = { day: g.state.day, snap: bp4TxSnap(g) }; DAYTX.preFail = null;
+89:  try { return _ap.apply(this, arguments); } catch (e) { DAYTX.preFail = { tag: '[solo] auto', msg: String(e && e.message || e).slice(0, 240) }; throw e; }
+94:  const pre = DAYTX.pre && g.state && DAYTX.pre.day === g.state.day ? DAYTX.pre.snap : null, pf = DAYTX.preFail; DAYTX.pre = null; DAYTX.preFail = null;

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls -la $S/out/*/s3_browser.json 2>/dev/null; for f in $S/out/*/s3_browser.json; do node -e "const j=require('$f'); const c=j.checks.filter(c=>/^B-0/.test(c.id)); console.log('$f'.split('/').slice(-2).join('/'), j.html||'', c.map(x=>x.id+':'+x.st+' '+JSON.stringify(x.v.keys||x.v.diff||'')).join(' | '))"; done

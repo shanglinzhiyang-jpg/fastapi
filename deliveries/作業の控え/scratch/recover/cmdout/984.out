@@ -1,0 +1,7 @@
+459 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/headless-api.js
+445:const RO_METHODS = ['getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalys
+453:for (const m of RO_METHODS) { const f = DotHeadless.prototype[m]; if (typeof f !== 'function') continue; DotHeadless.prototype[m] = function (...a) { return this._ro(() => f.apply(this, a)); }; }
+459:module.exports = { DotHeadless, HeadlessError, ENGINE_VERSION, RO_METHODS, COMMANDS, WRITE_CMDS };
+238:  async getPitchLog(gameId) { const N = this._need(); const r = await this.ev('hlPitchLog')(N, gameId); return { ok: !!r && !r.error, ...r }; }
+430:        case 'getRoster': out = this.getRoster(A.team); break; case 'getPlayerStats': out = this.getPlayerStats(A); break; case 'getTeamStats': out = this.getTeamStats(A); break; case 'getPitchLog': out = await this.getPitchLog(A.gameId); break; 
+445:const RO_METHODS = ['getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameH

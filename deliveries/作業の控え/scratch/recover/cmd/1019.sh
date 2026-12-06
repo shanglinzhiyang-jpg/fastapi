@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+F="/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries/計画/修正版S3_1日の処理の完全な復旧_計画と合格基準.md"; wc -l "$F"; grep -n "B-0\|B-1\|B-2\|B-4\|L3\|L5\|L2\|R6\|R7" "$F" | cut -c1-400 | head -30

@@ -1,0 +1,15 @@
+if(f.rejectCommand)use(383);
+}
+}
+}
+const finalKnown=o=>o&&Object.keys(o).length;
+const finalLow=z=>z===10||z>=6&&z<=8,finalHigh=z=>z===9||z>=0&&z<=2;
+const finalInner=(z,side)=>side==='R'?(z===11||z<9&&z%3===0):(z===12||z<9&&z%3===2);
+const finalOuter=(z,side)=>side==='R'?(z===12||z<9&&z%3===2):(z===11||z<9&&z%3===0);
+// 224項目の事実は、オブジェクトリテラルだと V8 が辞書モード（低速）にするため、コンストラクタで作る（項目と値は同じ）
+function lvCourse(z, bt) {
+  const inL = bt !== 'L'; // 右打者（両打ちは右投手に対して左打席なので、ここでは左扱い）
+  const lr = s => s.replace('左', inL ? '内角' : '外角').replace('右', inL ? '外角' : '内角');
+  if (z < 9) { const n = ZONE_NAME[z]; return n === 'ど真ん中' ? 'ど真ん中' : lr(n).replace('真ん中', '').replace(/^$/, '真ん中'); }
+  return z === 9 ? '高めボール' : z === 10 ? '低めボール' : (inL === (z === 11) ? '内角ボール' : '外角ボール');
+}

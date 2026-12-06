@@ -1,0 +1,43 @@
+        rejectCommand:id===alt&&different&&n.why==='control',rejectQuality:id===alt&&different&&n.why==='form',rejectRead:id===alt&&different&&n.why==='read'});
+      const terms=finalActive(st,f,'agreement'),v=finalFeatureValues(st,o,f,id);
+      let cost=r.evaluate(id)+(id===original?0:.019)+(id===alt?-.004*st.pair.trust:0);
+      for(const row of terms)cost-=row.weight*FINAL_VALUE[row.goal](v);
+      rank.set(id,terms);if(cost<bestCost){bestCost=cost;bestChoice=id;}
+    }
+    n.agreed=bestChoice;n.finalSource=bestChoice===alt?'P':'C';
+    F=o.targets[n.agreed];change=n.agreed!==n.first;f.altId=alt;f.keptId=refused||n.rejects===2?n.agreed:top;
+    Object.assign(f,{zoneOnly:change&&A.t===F.t,pitchOnly:change&&A.z===F.z,catcherRetain:n.agreed===top&&n.agreed!==alt,
+      agreeAlt:change&&n.agreed===alt,agreeEdge:n.agreed===alt&&F.z<9&&F.z!==4,
+      rejectCommand:change&&n.agreed===alt&&n.why==='control',rejectQuality:change&&n.agreed===alt&&n.why==='form',rejectRead:change&&n.agreed===alt&&n.why==='read'});
+    negotiated=rank.get(n.agreed)||finalActive(st,f,'agreement');
+  }
+  const requestOther=o.picks.find(id=>id!==n.first)??-1;
+  const agreementOther=(refused||n.rejects===2)&&raw!==n.agreed?raw:change?n.first:alt!=null&&alt!==n.agreed?alt:raw!==n.agreed?raw:-1;
+  const req=!o.override&&n.source==='C'?finalEvidence(r,r.request,n.first,requestOther,'request'):[];
+  const neg=!o.override&&shook?finalEvidence(r,negotiated,n.agreed,agreementOther,'agreement'):[];
+  const selected=n.agreed,idx=selected*10,end=w.continuations?finalNextId(w,selected):st.duel.publicSignature*13+(f.finishLow?8:0),Q=i=>finalRound(w.target[i*10+9]),t=st.g.final,old=f.forecast;
+  const revision=st._pendingPolicy?.rev||0,decisionId=[t.key,st.pa,st.cnt.n+1,st.cid,st.p.id,st.b.id,revision].join(':');
+  const plan={id:t.key+'/'+st.pa+'/'+st.cid+'/'+st.p.id,end,endZ:end%13,intent:f.setup&&!f.urgent?'布石':'決着',condition:f.setup?'要求位置・見逃しまたは空振り':'現カウント',reason:f.missedSetup?'前球の要求未到達':f.runnerChanged?'走者・アウト変化':f.abort?'打者の反応':f.unsafePlan?'許容損失超過':'',bit:st.bit,outs:st.outs,defSig:f.defSig,from:old?.intent||'',scout:f.plan};
+  if(w.continuations){plan.phase=f.missedSetup||f.runnerChanged||f.abort?'REPLAN':f.wild||f.b>=3?'RECOVERY':f.s===2?'FINISH':f.sparse?'OBSERVE':plan.intent==='布石'?'SETUP':'ATTACK';
+  plan.revision=old&&old.id===plan.id?num(old.revision)+1:0;plan.expires=st.pa;plan.value=finalRound(w.routeQ[selected]);
+  plan.routes=w.continuations.map(path=>{if(!path)return null;const a=o.targets[path.id];return [path.b,path.s,LEAD_TI[a.t]*13+a.z,finalRound(path.value)];});}
+8581:      var p = { id: id + '-' + r[0], n: r[1], ja: r[2], no: r[0], pos: POS[r[3]], role: r[3], nat: r[4], age: r[5], ht: r[6], foot: r[7], caps: r[11] || 0, ovr: r[8], at: at, pot: r[10], legend: 
+11672:  function tierOf(t) { var r = TIERS[0]; TIERS.forEach(function (x) { if (t >= x[0]) r = x; }); return { min: r[0], lab: r[1], col: r[2], mult: r[3], per: r[4] }; }
+12086:    var seasons = (G.chs[cid] || []).map(function (r) { return { y: r[0], lg: r[1], season: label(r[1], r[0]), pos: r[2], pts: r[3], w: r[4], d: r[5], l: r[6], gf: r[7], ga: r[8] }; }).sort(func
+15903:        var at = {}, ks = r[4] === 'GK' ? GKK : OFK;
+15905:        return { id: r[0], n: r[2], ja: r[3], no: null, pos: r[4], role: r[5], nat: c, age: r[6], caps: r[7], ng: r[8], ovr: r[9], at: at, pot: r[11], ghost: true, nti: 1, club: r[12], cnat: r[1
+32373:        L.forEach((r, j) => this.uRecRow(c, x, y + 26 + j * 16, w, j, r[2], r[1], `${r[3]} ${mdDate(r[4])}${TEAM[r[5]] ? ` 対${TEAM[r[5]].s1}` : ''}`, String(cat[3](r[0])), !!r[6], false));
+33487:    const list = (R.season[cat[0]] || []).filter(r => r[3] !== S.y).map(r => ({ v: r[0], n: r[1], t: r[2], y: r[3], me: r[4] }));
+33498:  const list = (R.season[cat[0]] || []).map(r => ({ v: r[0], n: r[1], t: r[2], y: r[3], me: r[4] }));
+46219:    for (const cat of GREC) { const L = (G[cat[0]] || []).slice(0, 5); yy += ptRecCard(c, x, yy, w, cat[1], L.map(r => ({ t: r[2], n: r[1], sub: `${r[3]} ${mdDate(r[4])}`, v: String(cat[3](r[0])
+48114:    for (const cat of GREC) { const L = (G[cat[0]] || []).slice(0, 5); bl.push({ t: 'leader', title: cat[1], sub: '1試合の記録', rows: L.map(r => ({ t: r[2], n: r[1], sub: `${r[3]}年 ${mdD
+68340:    const cg = P.length === 1 && r[2] >= 27, so = cg && r[4] === 0, era = z && z[0] >= 54 ? `（防御率${fmtERA(z[1] * 27 / z[0])}）` : '';
+68345:      if (r[2] >= 21 && r[4] <= 1) return add(pick([`相手先発・${N1}に${ipr(r[2], r[4])}と抑えこまれた`, `${OP}の${N1}の前に打線が沈黙（${ipr(r[2], r[4])}）`, `${N1}の�
+68346:      if (r[2] < 15 && r[4] >= 4) return add(pick([`相手先発・${N1}を${ip(r[2])}で${r[4]}失点KO`, `${OP}先発の${N1}を${ip(r[2])}で引きずり降ろした`, `打線が${N1}を攻�
+68347:      return add(`${OP}の先発・${N1}は${ipr(r[2], r[4])}${w ? '（勝ち投手）' : l ? '（負け投手）' : ''}`, NU.t2);
+68350:    if (cg) return add(pick([`${N1}が${r[4]}失点完投${W1 || L1}`, `${N1}が最後まで投げ抜いた（${r[4]}失点完投）${W1 || L1}`]), w ? GOOD : BAD);
+68352:    if (r[2] >= 21 && r[4] <= 1) t = pick([`先発・${N1}は${ipr(r[2], r[4])}の快投${kk}`, `${N1}が${ipr(r[2], r[4])}と圧巻の投球${kk}`, `${N1}が${ip(r[2])}を投げて${r[4] ? r[4]
+68353:    else if (r[2] >= 18 && r[5] <= 3) t = pick([`先発・${N1}は${ipr(r[2], r[4])}${kk}、試合をつくった`, `${N1}が${ipr(r[2], r[4])}でクオリティスタート${kk}`, `${N1}が${ip
+68354:    else if (r[2] < 15 && r[4] >= 4) t = pick([`先発・${N1}は${ipr(r[2], r[4])}で降板`, `${N1}が序盤につかまり${ip(r[2])}で${r[4]}失点`, `${N1}は5回もたずに${r[4]}失点�
+68355:    else if (r[2] < 15) t = `先発・${N1}は${ipr(r[2], r[4])}で早めの降板`;
+68356:    else t = `先発・${N1}は${ipr(r[2], r[4])}${kk}`;

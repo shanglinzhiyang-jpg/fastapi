@@ -1,0 +1,26 @@
+  if (!pend) return _mh.apply(this, arguments);
+  const chk = daytxCheck(g); if (chk) { daytxStop(g, '朝の処理', chk, null); if (BP4TXF.depth > 0) BP4TXF.halt = true; return; }
+  return daytxRunAsync(g, '朝の処理', () => _mh.apply(this, arguments), rec => { g.morningNotes = (Array.isArray(g.morningNotes) ? g.morningNotes : []).concat([daytxNote(rec)]); });
+}; }
+const daytxCal = g => { try { const d = dateOf(g, g.state.day); return Date.UTC(d.year, d.month - 1, d.dom) / 864e5; } catch (e) { return null; } };
+// 「次の日へ・1週間・1か月」：自動の練習・監督の1試合より前に検査する
+{ const _n = soloNext; soloNext = async function (sc, g, N) {
+  if (daytxOff()) return _n.apply(this, arguments);
+  if (BP4TXF.depth === 0 && daytxOn(g)) daytxStale('「次の日へ」の操作');
+  { const chk = daytxCheck(g); if (chk) { daytxStop(g, '「次の日へ」の処理', chk, sc); return; } }
+  // 審査 R4：開幕を待つ日は、押した時点の写しを取る（holdfix・元の soloNext が、1日の写しより前に hold・openFix・カスタムの確定を書くため）
+  const N0 = daytxN(g), S0 = N0 && N0.S, hold = BP4TXF.depth === 0 && daytxOn(g) && !!(N0 && N0.mgr && N0.mgr.hold && kmOn(N0));
+  const preP = hold ? bp4TxSnap(g) : null, c0 = DAYTX.n + BP4TXF.n, s0 = DAYTX.stop, n0 = DAYTX.n, done0 = S0 ? S0.done : null, day0 = g.state.day, cal0 = daytxCal(g);
+  const r = await _n.apply(this, arguments);
+  // その操作の中で取り消し・停止があり、試合が1つも終わっていない（日付・S.done が同じ）なら、押す前の状態にもどす
+  try { if (preP && (DAYTX.n + BP4TXF.n > c0 || DAYTX.stop > s0)) { const N1 = daytxN(g), S1 = N1 && N1.S;
+    if (g.state.day === day0 && (S1 ? S1.done : null) === done0) { bp4TxRestore(g, preP); DAYTX.press++; const rec = { kind: 'press', where: '開幕を待つ日の「次の日へ」', at: new Date().toISOString(), day: g.state.day, hold: !!(N1 && N1.mgr && N1.mgr.hold) }; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift(); try { console.warn('[daytx] 開幕を待つ日の操作を、押す前の状態にもどした', rec); } catch (e) { } } } } catch (e) { try { console.warn('[daytx] press', e); } catch (x) { } }
+  // 審査 R9：その日を取り消したとき、「〜日すすんだ・〜の朝になった」のままにしない。進んだ日数はカレンダーの差（取り消した日は数えない）（監督の1試合は daytxQueue が言う）
+  try { const L = DAYTX.lastRb; if (DAYTX.n > n0 && L && L.where === '1日の処理' && sc && sc.say) { const d = dateOf(g, g.state.day), c1 = daytxCal(g), p = c0 != null && cal0 != null && c1 != null ? Math.max(0, Math.round(c1 - cal0)) : 0;
+    sc.say(p > 0 ? `${p}日すすんで、処理のエラーで止めた（${d.month}月${d.dom}日。エラーの日は取り消した）` : `処理のエラーで止めた（${d.month}月${d.dom}日。エラーの日は取り消した。日付は進めていない）`, daytxBad()); } } catch (e) { }
+  return r;
+}; }
+// 残りの日の1日の処理（プロ野球を開いたとき）：日付はもう進んでいるので、プロ野球の処理の前で止める・もどす
+{ const _a = advance; advance = function (g) {
+  if (daytxOff()) return _a.apply(this, arguments);
+  const N = daytxN(g), pend = !!(N && g.state && (N.lastDay == null || !Number.isFinite(N.lastDay) || N.lastDay < Number(g.state.day)));

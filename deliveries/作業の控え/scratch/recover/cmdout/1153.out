@@ -1,0 +1,3 @@
+      8 E(B, j => window.__g.open(j), ST)
+      3 E(B, j => window.__g.open(j, true), HS)
+2

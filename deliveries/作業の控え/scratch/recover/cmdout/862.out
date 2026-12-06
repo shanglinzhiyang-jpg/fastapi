@@ -1,0 +1,29 @@
+    return r;
+  };
+}
+/* 2) 試合が終わったら残す */
+function alogIdx(N) { N.ai1035Arc = isObj(N.ai1035Arc) ? N.ai1035Arc : {}; const A = N.ai1035Arc; if (!A.id) A.id = 'L' + Date.now().toString(36) + ((hashStr(String(Math.random())) >>> 0) % 1e6).toString(36); A.g = Array.isArray(A.g) ? A.g : []; return A; }
+function alogDb() { if (alogDb.p) return alogDb.p; alogDb.p = new Promise((res, rej) => { try { const r = indexedDB.open(ALOG_DB, 1); r.onupgradeneeded = () => { try { r.result.createObjectStore(ALOG_ST); } catch (e) { } }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); alogDb.p.ca
+async function alogPut(k, v) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readwrite'); tx.objectStore(ALOG_ST).put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); }); }
+async function alogGetRaw(k) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readonly'), q = tx.objectStore(ALOG_ST).get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+async function alogDel(k) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readwrite'); tx.objectStore(ALOG_ST).delete(k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); }); }
+const alogPack = s => (typeof window !== 'undefined' && window.DOT_LZ) ? 'lz1:' + window.DOT_LZ.pack(s) : s;
+const alogUnpack = s => (typeof s === 'string' && s.slice(0, 4) === 'lz1:' && window.DOT_LZ) ? window.DOT_LZ.unpack(s.slice(4)) : s;
+async function alogGet(N, e) { if (ALOG_MEM.has(e.k2)) return ALOG_MEM.get(e.k2); let v = null; try { v = await alogGetRaw(e.k2); } catch (er) { v = null; } if (!v) return null; try { const o = JSON.parse(alogUnpack(v.data)); ALOG_MEM.set(e.k2, o); if (ALOG_MEM.size > 6) ALOG_MEM.delete(ALOG_MEM.keys().next().value); return o; }
+const ALOG_Q = [];
+function alogSave(N, meta, rows) {
+  const A = alogIdx(N), k2 = A.id + '|' + meta.key, body = JSON.stringify({ v: ALOG_V, meta, rows }), data = alogPack(body);
+  const e = { k: meta.key, k2, y: meta.y, kind: meta.kind, round: meta.round, day: meta.day, home: meta.home, away: meta.away, score: meta.score, n: rows.length, raw: body.length, size: data.length, st: 'saving', at: Date.now() };
+  const i = A.g.findIndex(x => x.k === meta.key); if (i >= 0) A.g[i] = e; else A.g.push(e);
+  ALOG_MEM.set(k2, { v: ALOG_V, meta, rows }); if (ALOG_MEM.size > 6) ALOG_MEM.delete(ALOG_MEM.keys().next().value);
+  const p = alogPut(k2, { meta, data }).then(() => { e.st = 'ok'; }).catch(er => { e.st = 'fail'; e.err = String((er && er.name) || er); console.warn('[alog] put', er); });
+  ALOG_Q.push(p); if (ALOG_Q.length > 20) ALOG_Q.shift(); return e;
+}
+{
+  const _f = finalFinish; finalFinish = function (g, ctx, H, A, res) {
+    const r = _f.apply(this, arguments);
+/* 試合の一覧 */
+function alogViewGames(N, pane, s, go) {
+  const A = alogIdx(N); /* 「保存中」のまま残っている試合は、保存領域にあるか確かめる */ for (const e of A.g.filter(x => x.st === 'saving' && Date.now() - num(x.at) > 5000)) alogGetRaw(e.k2).then(v => { e.st = v ? 'ok' : 'fail'; if (!v) e.err = '見つからない'; }).catch(() => { });
+  const y0 = num(N.S && N.S.y), ys = [...new Set(A.g.map(e => e.y))].sort((a, b) => b - a), y = num(s.y) || y0; const G = A.g.filter(e => e.y === y).slice().reverse();
+  const bar = aiuiE('div', 'aifilters aiui-fbar', pane); { const lab = aiuiE('label', null, bar); lab.innerHTML = aiuiSvg('cal'); lab.append('年度'); const sel = aiuiE('select', null, lab); for (const yy of (ys.length ? ys : [y0])) { const o = aiuiE('option', null, sel, `${yy}年（${A.g.filter(e => e.y === yy).length}試合）`); o.value = String(yy); } sel.value = String(y); sel.onchange = () 

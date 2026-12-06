@@ -1,0 +1,15 @@
+tm_O53_99_zplog.js
+tm_O53_99_zploghr.js
+tm_O53_99_zplogui.js
+  });
+  const C = { Y, len, ng: Y.g.length, y: +y, np: pi, na: ai + 1, P, A, id: Y.id.slice(), tp: Y.tp.slice(), rk: Y.rk.slice(), g: Y.g.map(G => ({ g: G.g, d: G.d, h: G.h, a: G.a })) };
+  PLOG_CACHE.set(key, C); return C;
+}
+function plogYears(N) { const L = isObj(N && N.plog) ? N.plog : null; if (!L || !isObj(L.y)) return []; return Object.keys(L.y).filter(k => isObj(L.y[k]) && num(L.y[k].n) > 0).map(Number).sort((a, b) => b - a); }
+// 1球を物にする（試験・ヘッドレス用。画面は列のまま数える）
+function plogRow(C, i) {
+  const P = C.P, A = C.A, a = P.pa[i], G = C.g[A.g[a]], bot = A.bot[a], [k, c] = String(C.rk[P.rk[i]] || '/').split('/');
+  return { g: G.g, d: G.d, h: G.h, a: G.a, bat: bot ? G.h : G.a, fld: bot ? G.a : G.h, pid: C.id[A.p[a]], cid: A.c[a] >= 0 ? C.id[A.c[a]] : null, bid: C.id[A.bt[a]], pa: A.no[a], inn: A.inn[a], bottom: bot, outs: A.outs[a], run: A.run[a], side: A.side[a] ? 'L' : 'R', diff: A.diff[a], pc: A.pc[a],
+    t: P.t[i] < 30 ? C.tp[P.t[i]] : null, z: P.z[i] < 13 ? P.z[i] : null, rt: P.rt[i] < 30 ? C.tp[P.rt[i]] : null, rz: P.rz[i] < 13 ? P.rz[i] : null, k, c: c || '', b: P.b[i], s: P.s[i], ibb: P.ibb[i] };
+}
+if (typeof window !== 'undefined') window.__plog = { cols: y => { try { return plogCols(CUR_N, y); } catch (e) { return null; } }, years: () => { try { return plogYears(CUR_N); } catch (e) { return []; } } };

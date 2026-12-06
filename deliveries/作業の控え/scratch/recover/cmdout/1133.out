@@ -1,0 +1,47 @@
+async function boot(file) {
+  const b = await chromium.launch({ args: ['--js-flags=--max-old-space-size=6144'] });
+  const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); const errs = [];
+  p.on('pageerror', e => errs.push('pageerror: ' + (e.stack || e.message).slice(0, 300)));
+  p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 240)); });
+  await p.addInitScript(() => {
+    let x = 1; window.__rcnt = 0; window.__rthrow = 0; window.__rthrew = 0;
+    window.__reseed = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } x = h || 1; };
+    window.__rget = () => x; window.__rset = v => { x = (v >>> 0) || 1; };
+    window.__reseed('boot61');
+    Math.random = () => { window.__rcnt++; x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; if (window.__rthrow && window.__rcnt === window.__rthrow) { window.__rthrew = window.__rcnt; window.__rthrow = 0; throw new Error('S3 試験のエラー（ブラウザの乱数の ' + window.__rcnt + ' 回目）'); } return x
+    window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { };
+  });
+  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200);
+  await p.evaluate(PAGE); return { b, p, errs };
+}
+const PAGE = `
+window.__s3 = {
+  ev: s => window.__tmEval(s),
+  open(j) { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; },
+  snap() { const G = window.__game, c0 = window.__rcnt, s = window.__tmEval('bp4TxSnap')(G); const bpm = s.bpm ? JSON.parse(JSON.stringify(s.bpm, (k, v) => k === 'ms' ? undefined : v)) : null;
+    return { json: s.json, vol: JSON.stringify(s.vol), bpm: JSON.stringify(bpm), rng: window.__rget(), rcnt: window.__rcnt, snapDraws: window.__rcnt - c0, day: G.state.day }; },
+  spans: null,
+  arm() { const H = window.__solo.HOOKS; if (H.__s3) return; H.__s3 = H.slice(); H.forEach((f, i) => { H[i] = function () { const s = window.__rcnt; try { return f.apply(this, arguments); } finally { if (window.__s3.spans) window.__s3.spans.push({ hook: i, day: window.__game.state.day, from: s + 1, to: window.__rcnt }); } }; });
+    window.__tmEval('(() => { const _a = soloAutoPrac; soloAutoPrac = function () { const s = window.__rcnt; window.__s3.pre && window.__s3.pre(); try { return _a.apply(this, arguments); } finally { if (window.__s3.spans) window.__s3.spans.push({ hook: "auto", day: window.__game.state.day, from: s + 1, to: window.__rcnt }); } };
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:78:        await p.evaluate(j => window.__s3.open(j), ST[k]); const s0 = await p.evaluate(() => window.__s3.snap()); 
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:87:    await p.evaluate(j => window.__s3.open(j), ST.unknown); await p.evaluate(() => window.__s3.day('a1', 0));
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:90:    await p.evaluate(j => window.__s3.open(j), ST.legacy); const rL = await p.evaluate(() => window.__s3.day('a3',
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:100:    const ctl = async (seed) => { await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:109:      const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(()
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:124:    await p.evaluate(j => window.__s3.open(j), ST[M]);
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:131:      const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const i0 = await p.evaluate(()
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:152:      { const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:163:      { const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const i0 = await p.evaluate(
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:185:      for (const x of run.non || []) { await pa.evaluate(j => window.__s3.open(j), ST[M]); await pa.evaluate(a =>
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_browser.js:186:      for (const x of run.nonW || []) { await pa.evaluate(j => window.__s3.open(j), ST[M]); await pa.evaluate(a =
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:74:        await E(B, j => window.__g.open(j), ST); const cal0 = await E(B, () => window.__g.cal()), rep0 = await E
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:76:        let ctl = { queue: [] }, repC = rep0, arcC = null; await E(B, j => window.__g.open(j), ST);
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:85:      { await E(B, j => window.__g.open(j), ST); const cal0 = await E(B, () => window.__g.cal()); await E(B, x =
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:87:        await E(B, j => window.__g.open(j), ST); const tp = await E(B, () => window.__g.toPend('one')); await E(
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:91:      { await E(B, j => window.__g.open(j, true), HS); const st0 = await E(B, () => window.__g.st());
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:95:          await E(B, j => window.__g.open(j, true), HS); const ctl = await E(B, () => window.__g.press('g4', 1, 
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:98:            await E(B, j => window.__g.open(j, true), HS); const s0 = await E(B, () => window.__g.snap()), c0 = 
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:109:      { await E(B, j => window.__g.open(j), ST); const ctl = await E(B, () => window.__g.day('g5')); const sC =
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:111:        for (tries = 0; tries < 6 && !fired; tries++) { await E(B, j => window.__g.open(j), ST); for (let k = 0
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:119:      { await E(B, j => window.__g.open(j), ST); let tp = null, s0 = null, c0 = null, me = null, r = null, fire
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:130:      { await E(B, j => window.__g.open(j), ST); const s0 = await E(B, () => window.__g.snap()), c0 = await E(B

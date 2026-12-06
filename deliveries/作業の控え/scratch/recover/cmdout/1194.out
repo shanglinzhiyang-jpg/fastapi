@@ -1,0 +1,18 @@
+tm_O53_99_zplog.js:107:  const P = C.P, A = C.A, a = P.pa[i], G = C.g[A.g[a]], bot = A.bot[a], [k, c] = String(C.rk[P.rk[i]] || '/').split('/');
+tm_O53_99_zplogui.js:23:  C.g.forEach((G, i) => { C.gh[i] = tix(G.h); C.ga[i] = tix(G.a); C.gm[i] = num(plogMonth(G.d)); });
+tm_O53_99_zplogui.js:24:  C.teams = T; C.tix = ti; C.idx = new Map(C.id.map((v, i) => [v, i]));
+tm_O53_99_zplogui.js:25:  C.rkK = C.rk.map(s => String(s).split('/')[0]); C.rkC = C.rk.map(s => String(s).split('/')[1] || '');
+tm_O53_99_zplogui.js:27:  const P = C.P, A = C.A, cnt = { p: new Map(), c: new Map(), b: new Map() };
+tm_O53_99_zplogui.js:34:  plogPrep(C); const P = C.P, A = C.A, T = [];
+tm_O53_99_zplogui.js:46:  if (f.pth) { const L = new Int8Array(C.id.length); C.id.forEach((v, i) => { const p = N.L.players[v] || (v === 'ME' && N.me ? N.me.p : null); L[i] = p && p.th === 'L' ? 1 : 0
+tm_O53_99_zplogui.js:64:  const P = C.P, z = new Array(13).fill(0), sw = new Array(13).fill(0), wh = new Array(13).fill(0), ab = new Array(13).fill(0), h = new Array(13).fill(0), type = {};
+tm_O53_99_zplogui.js:140:  plogSel(bar, '実投球の球種', [['', 'すべて'], ...C.tp.map(t => [t, PT_N[t] || t])], f.pitch, v => set('pitch', v));
+tm_O53_99_zplogui.js:219:  sel('投手', [['', 'すべて'], ...[...pm.entries()].sort((a, b) => b[1] - a[1]).map(([i, n]) => [C.id[i], `${plogNm(N, C.id[i])}（${n.toLocaleString()}球）`])], f.p, v
+tm_O53_99_zplogui.js:21:  if (C.prep) return C; const T = [], ti = new Map(), tix = id => { if (id == null) return -1; let i = ti.get(id); if (i == null) { i = T.length; T.push(id); ti.set(id, i); } r
+tm_O53_99_zplogui.js:29:    for (const [r, id, tm] of [['p', A.p[a], fld], ['c', A.c[a], fld], ['b', A.bt[a], bat]]) { if (id < 0) continue; const k = id * 64 + tm; cnt[r].set(k, (cnt[r].get(k) || 0) 
+tm_O53_99_zplogui.js:64:  const P = C.P, z = new Array(13).fill(0), sw = new Array(13).fill(0), wh = new Array(13).fill(0), ab = new Array(13).fill(0), h = new Array(13).fill(0), type = {};
+tm_O53_99_zplogui.js:136:  const role = (r, tmK) => { const m = new Map(); for (const [k, n] of C.cnt[r]) { const id = Math.floor(k / 64), tm = k % 64; if (tmK && C.teams[tm] !== tmK) continue; m.set(
+tm_O53_99_zplogui.js:180:  const z = RA.z, n = RA.n, sh = k => k.reduce((s, i) => s + z[i], 0), st = num(RA.type.st && RA.type.st.n), types = Object.entries(RA.type).filter(([t]) => t !== 'st' && t !=
+tm_O53_99_zplogui.js:218:  const ci = C.idx.get(p.id), pm = new Map(); { const A = C.A; for (let a = 0; a < C.na; a++) if (A.c[a] === ci) pm.set(A.p[a], (pm.get(A.p[a]) || 0) + A.n[a]); }
+tm_O53_99_zplogui.js:219:  sel('投手', [['', 'すべて'], ...[...pm.entries()].sort((a, b) => b[1] - a[1]).map(([i, n]) => [C.id[i], `${plogNm(N, C.id[i])}（${n.toLocaleString()}球）`])], f.p, v
+tm_O53_99_zplogui.js:233:  const tz = {}; { const P = C.P; for (let i = 0; i < C.np; i++) { if (!pred0(i)) continue; const tt = mode === 'req' ? P.rt[i] : P.t[i], zz = mode === 'req' ? P.rz[i] : P.z[i

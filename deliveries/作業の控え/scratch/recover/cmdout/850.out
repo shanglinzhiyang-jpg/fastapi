@@ -1,0 +1,25 @@
+function kmPending(g, N) {
+  const S = N && N.S; if (!kmOn(N) || !S || N.mgr.hold || S.done >= S.N) return 0;
+  const day = num(g.state.day), dt = dateOf(g, day); if (dt.year !== S.y || num(N.lastDay) < day) return 0;
+  return Math.max(0, Math.min(S.N, dueRounds(S, mdOf(dt))) - S.done);
+}
+function kmPlayOne(sc, g, N) {
+  if (kmPending(g, N) < 2) return false;
+24:  P._liveReady = function (maxSteps = 400) {
+27:      const pend = num(this.ev('kmPending')(G, N)); if (pend >= 1 && this.ev('S_hasMyGame')(N)) return { ready: true, pend, steps };
+29:      if (pend >= 2) { this._watchFatal(() => this.ev('kmPlayOne')({ queue: [], say() { } }, G, N)); G.morningNotes = []; this._chkFatal(); } else this._day(); G.morningNotes = []; steps++; }
+32:  P.liveStatus = function () { const L = this._live; if (!L) return { ok: true, active: false }; return { ok: true, active: true, pa: L.pa, decision: L.pending || null, journal: L.journal.length, notify: L.notify }; };
+39:    try { rd = opt.noAdvance ? { ready: num(this.ev('kmPending')(G, N)) >= 1 && this.ev('S_hasMyGame')(N), pend: num(this.ev('kmPending')(G, N)), steps: 0 } : this._liveReady(); } catch (e) { this._restoreAll(pre); throw e; }
+43:    const r = await this._liveBegin({ base, pre, notify, plan, suggest: !!opt.suggest, pend: rd.pend, journal: [], replay: null, advanced: rd.steps, startSeed: rngMode === 'same' ? null : rngMode === 'fresh' ? newSeed() : rngMode });
+48:    const L = this._live = { ...o, sc, pa: 0, lastE: null, memo: {}, pending: null, journal: o.journal || [] };
+74:  P._liveReseed = function (seed) { const L = this._live, r = this._liveReseedApply(seed); L.journal.push([L.pa, { _reseed: seed }]); (L.reseeds = L.reseeds || []).push([L.pa, seed]); if (L.pending && L.V.cur) L.pending.stamp = this._liveStamp(L.V.cur); ret
+79:      if (V.done) return this._liveEnd();
+86:      if ((!L.replay || !L.replay.length) && L.stopAt != null && L.pa === L.stopAt) { L.stopAt = null; L.replay = null; L.pending = this._liveSituation(e, ['restore'].concat(L.why || [])); return { ok: true, live: true, done: false, decision: L.pending }; }
+87:      if ((!L.replay || !L.replay.length) && L.why.length) { L.replay = null; L.pending = this._liveSituation(e, L.why); return { ok: true, live: true, done: false, decision: L.pending }; }
+93:    const L = this._live; if (!L || !L.pending) throw bad('NO_LIVE', '判断を待っている試合がありません（liveStart で始める）');
+95:    L.journal.push([L.pa, cmd]); L.pending = null; this._liveApply(cmd);
+147:  P._liveEnd = async function () {
+152:    if (L.pend === 1) { try { this._day(); } catch (e) { G.morningNotes = []; return this._liveFail('試合のあとの、その日の残りの処理がエラーになりました：' + String((e && e.message) || e).replace(/^ゲームの処理の途中で
+166:  P.liveExport = function () { const L = this._live; if (!L) throw bad('NO_LIVE', '試合采配の途中ではありません'); const { vol, ...base } = L.base; /* vol（記事の候補などの、このエンジンの中だけのもの）は書き出さ�
+170:  P.liveInnings = function () { const L = this._live; if (!L) throw bad('NO_LIVE', '試合采配の途中ではありません'); return { ok: true, innings: (L.innings || []).map(x => ({ ...x, current: !!(L.pending && L.innKey === `${x.inning}${x.half ===
+185:    const r = await this._liveBegin({ base: X.base, notify: X.notify, plan: X.plan || null, suggest: !!X.suggest, pend: X.pend, journal: X.journal.slice(), replay: X.journal.map(x => [x[0], x[1]]), stopAt: X.stopAt != null ? X.stopAt : null });

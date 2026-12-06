@@ -1,0 +1,3 @@
+function\s+lvCourse "function lvCourse(z, bt) {\n  const inL = bt !== 'L'; // 右打者（両打ちは右投手に対して左打席なので、ここでは左扱い）\n  const lr = s => s.replace('左', inL ? '内角' : '外角').replace('右', inL ? '外角' : '内角');\n  if (z < 9) { const n = ZONE_NAME[z]; return n === 'ど真ん中' ? 'ど真ん中' : lr(n).replace('真ん中', '').replace(/^$/, '真ん中'); }\n  return z === 9 ? '高めボール' : z === 10 ? '低めボール' : (inL === (z === 11) ? '内角ボール' : '外角ボール');\n}\nfunction lvSeq(r, p, b, start) {\n  "
+lvCourse\s*=\s* None
+function\s+plogNm None

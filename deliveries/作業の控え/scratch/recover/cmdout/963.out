@@ -1,0 +1,18 @@
+134440:function plogCols(N, y) {
+134463:function plogYears(N) { const L = isObj(N && N.plog) ? N.plog : null; if (!L || !isObj(L.y)) return []; return Object.keys(L.y).filter(k => isObj(L.y[k]) && num(L.y[k].n) > 0).map(Number).sort((a, b) => b - a); }
+134610:function plogPrep(C) {
+134623:function plogPred(N, C, f) {
+134679:function plogSel(bar, label, opts, val, on, icon) {
+134684:const PLOG_ST = { src: 'all', f: {}, zoneMode: 'actual', metric: 'share', y: null, open: null };
+function plogPred(N, C, f) {
+  plogPrep(C); const P = C.P, A = C.A, T = [];
+  const fldOf = a => A.bot[a] ? C.ga[A.g[a]] : C.gh[A.g[a]], batOf = a => A.bot[a] ? C.gh[A.g[a]] : C.ga[A.g[a]];
+  const id = v => { const i = C.idx.get(v); return i == null ? -9 : i; }, tm = v => { const i = C.tix.get(v); return i == null ? -9 : i; };
+  if (f.lg) { const ok = new Int8Array(C.teams.length); C.teams.forEach((t, i) => { ok[i] = TEAM[t] && TEAM[t].lg === f.lg ? 1 : 0; }); T.push(i => ok[fldOf(P.pa[i])] === 1); }
+  if (f.team) { const k = tm(f.team); T.push(i => fldOf(P.pa[i]) === k); }
+  if (f.bteam) { const k = tm(f.bteam); T.push(i => batOf(P.pa[i]) === k); }
+22011:      pins: LV.pins, live: true, short: !!(MQ_SHORT && MQ_SHORT.matches) }, LV.cols.h, LV.cols.a, fmt.code(M.home), fmt.code(M.away));
+26879:    detail:!!(N?.ai1035Log==="all"||ctx.live||ctx.onLeadPitch||N?.mgr&&[home.id,away.id].includes(N.mgr.team)||N?.me?.team&&[home.id,away.id].includes(N.me.team)),stat:{},bins:Array.from({length
+27824:    ctx.live=true;ctx.mgrLive=V.my;ctx.pitchSeed=cp.base.seed;ctx.ai1035Tuning=cp.tuning;
+27845:    finalCenter(V.sc,V.N,'live',{audit:own?V.leadCall?.audit:null,b:own?V.cur?.bid:null,c:own?cid:null,prev:own?Vprev:null,live:true}).finally(()=>{V.aiStudyOpen=false;V.autoPlay=wasAuto;});};
+28235:          ctx.live=true;ctx.mgrLive=team;ctx.pitchSeed=711235+trial;let ev=null;ctx.onLeadPitch=e=>{ev=e;};const it=simGameGen(ctx,H,A);

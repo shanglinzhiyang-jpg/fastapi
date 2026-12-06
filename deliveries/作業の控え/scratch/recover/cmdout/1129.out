@@ -1,0 +1,46 @@
+  ['K29_RD', () => K29_RD, v => { K29_RD = v || { key: '', seen: {} }; }],
+  ['TR_PH', () => TR_PH, v => { TR_PH = v || { d: -1, v: 0.5 }; }],
+  ['TR5_PK', () => TR5_PK, v => { hmObj(TR5_PK, v || {}); }],
+  ['K68_GAME_BUF0', () => K68_GAME_BUF0, v => { K68_GAME_BUF0 = num(v); }],
+  ['K69_STAT', () => K69_STAT, v => { hmObj(K69_STAT, v || { fired: {}, posted: {}, ms: 0 }); }],
+  ['K69_TA', () => K69_TA, v => { K69_TA = v || null; }],
+  ['K69_RK', () => K69_RK, v => { K69_RK = v || null; }],
+  ['K69_FORM', () => K69_FORM, v => { hmObj(K69_FORM, v || { y: 0, b: {}, p: {} }); }],
+  ['HINPA_C', () => HINPA_C, v => { HINPA_C = v || { key: null, g: 0, m: 0, mode: null, snap: null, free: null }; }],
+  ['HINPA_L', () => HINPA_L, v => { HINPA_L = v || { y: 0, aug: { g: 0, ab: 0, h: 0, hr: 0 }, free: { ab: 0, h: 0, hr: 0, mh: 0, mr: 0 } }; }],
+  ['HINPA_BLOCK', () => HINPA_BLOCK, v => { hmObj(HINPA_BLOCK, v || { n: 0 }); }],
+];
+function hmMark(st) { const N = st && st.npb, S = N && N.S; return { day: num(st && st.day), y: S ? num(S.y) : null, done: S ? num(S.done) : null }; }
+/* 記憶の写し（読むだけ。乱数・時計・ゲームの状態を変えない） */
+function hmSnap(st) {
+  const data = {}, bad = [];
+  for (const [k, get] of HM_ITEMS) { try { const v = get(); data[k] = v === undefined ? null : hmCopy(v); } catch (e) { bad.push(k); } }
+  return { v: HM_VER, ...hmMark(st), data, bad };
+}
+// ---- セーブはゲームを変えない ----
+// これまでのセーブの前の処理（beforeSave）は、SNS のまだ書いていない返信をその場で書き（ゲームの乱数を使った）、重複よけの記録をまとめていた。
+// そのため、セーブしたかどうか・何回セーブしたかで、そのあとの乱数と試合が変わっていた。この版から：
+//   ・セーブの前：記憶の写し（__hm）と、重複よけの記録（sns.uqb）を、セーブに入れるためだけに一時的に書く。返信は書かない（返信は試合のあと・1日の終わりに書く）
+//   ・セーブのあと（afterSave。ブラウザ版は書き出しの直後に自動で）：一時的に書いたものを元に戻す。ゲームの状態・乱数・時計は、セーブの前とまったく同じ
+let SV_UNDO = null;
+function svBefore(st) {
+  if (!st || !st.npb) return; svAfter(st); const N = st.npb, U = [];
+  U.push(['hm', Object.prototype.hasOwnProperty.call(N, '__hm'), N.__hm]); N.__hm = hmSnap(st);
+  try { const Z = N.sns; if (Z && SNS_UQ_RT.z === Z && SNS_UQ_RT.dirty) { U.push(['uq', Z, Object.prototype.hasOwnProperty.call(Z, 'uqb'), Z.uqb, SNS_UQ_RT.dirty]); snsUqFlush(Z); } } catch (e) { console.error('[save] uq', e); }
+  SV_UNDO = { N, U }; try { Promise.resolve().then(() => svAfter(st)); } catch (e) { }
+}
+function svAfter(st) {
+  const X = SV_UNDO; if (!X) return; SV_UNDO = null;
+  for (const u of X.U.reverse()) { try {
+    if (u[0] === 'hm') { if (u[1]) X.N.__hm = u[2]; else delete X.N.__hm; }
+    else if (u[0] === 'uq') { const Z = u[1]; if (u[2]) Z.uqb = u[3]; else delete Z.uqb; SNS_UQ_RT.dirty = u[4]; }
+  } catch (e) { console.error('[save] undo', e); } }
+}
+function hmSave(st) { svBefore(st); }
+/* 読みこんだあとの最初の1回：記憶を戻す（同じ N では2回目からは何もしない＝ふだん画面を開きなおしても上書きしない） */
+let HM_LAST_N = null, HM_LAST = null;
+function hmLoad(g) {
+  const st = g && g.state, N = st && st.npb; if (!N || HM_LAST_N === N) return null; HM_LAST_N = N;
+  const M = N.__hm; delete N.__hm; if (!M || M.v !== HM_VER || !M.data) { HM_LAST = { restored: 0, why: M ? 'version' : 'none' }; return HM_LAST; }
+  const now = hmMark(st); if (now.day !== M.day || now.y !== M.y || now.done !== M.done) { HM_LAST = { restored: 0, why: 'mismatch', saved: { day: M.day, y: M.y, done: M.done }, now }; return HM_LAST; }
+  let n = 0; const bad = [];

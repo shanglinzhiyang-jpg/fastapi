@@ -1,0 +1,8 @@
+73593:function lv4TrkTab(c, V, L, y, cw) {
+73693:    else if (tab === 'trk') yy = lv4TrkTab(c, V, L, yy, cw);
+84197:// k14〜k20 の関数（lvDock・lv4Tabs・lv4TrkTab・lv4OrdTab・lv4LastResult・lv4ZoneBox・lv4Card など）はそのまま使う
+84441:    else if (tab === 'trk') yy = lv4TrkTab(c, V, L, yy, cw);
+84592:function lv4TrkTab(c, V, L, y, cw) {
+85114:if (typeof lv4TrkTab === 'function') {
+85115:  const _trk9 = lv4TrkTab;
+85116:  lv4TrkTab = function (c, V, L, y, cw) {

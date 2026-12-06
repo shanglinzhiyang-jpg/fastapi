@@ -1,0 +1,25 @@
+    if (snap) { try { const s = JSON.parse(snap); for (const k of Object.keys(N.L.players)) if (!(k in s.players)) delete N.L.players[k]; Object.assign(N.L.players, s.players); for (const t in s.teams) Object.assign(N.L.teams[t], s.teams[t]); N.L.pid = s.pid; if (Array.isArray(N.H)) N.H.length = Math.min(N.H.length, s.H); const o = offCfg(N); o.rollFail = (o.rollFail || []).concat([{ y, at: Date.n
+    throw e;
+  }
+}; }
+// ---- 移行（既存セーブを初めて読んだとき）：数を記録してから台帳を作る。わからない値は未確定 ----
+function offMigrate(N) {
+  const o = offCfg(N); if (num(o.schema) >= 1) return null;
+  const teams = {}; let n = 0; for (const t in N.L.teams) { const T = N.L.teams[t]; teams[t] = { bat: T.bat.length, pit: T.pit.length, fb: (T.fb || []).length, fp: (T.fp || []).length }; n += teams[t].bat + teams[t].pit + teams[t].fb + teams[t].fp; }
+  o.backup = { at: tmNowDay(N), y: N.S ? N.S.y : null, players: Object.keys(N.L.players).length, rostered: n, teams, money: N.mgr ? N.mgr.money : null };
+  for (const id of Object.keys(offRegSnap(N))) offIdOf(N, id);
+  o.reg = offRegSnap(N); o.schema = 1; o.ver = OFF_VER;
+119943:function tmNowDay(N) {
+123245:function offMigrate(N) {
+123256:{ const _kd = kmDaily; kmDaily = function (g) { const r = _kd.apply(this, arguments); try { const N = (g && g.state && g.state.npb) || CUR_N; if (N && N.L && N.S && tmOn0()) { offMigrate(N); offRegDaily(N); offCaseDaily(N); } } catch (e) { con
+123257:{ const _op = openNPB; openNPB = function (g) { try { const N = g && g.state && g.state.npb; if (N && N.L) { offRecover(N); offMigrate(N); } } catch (e) { console.error('[off] open', e); } return _op.apply(this, arguments); }; }
+  return { ok: !err.length, n: Z.ev.length, err: err.slice(0, 50) };
+}
+// ---- 実行メタデータ（第48章）：版・実行モード・乱数・年度・ロスター・ルール・開始セーブ ----
+function tmRunMeta(g, N) {
+  const Z = tmLeague(N); if (!Z) return null;
+  if (!Z.run || Z.run.y !== (N.S && N.S.y)) {
+    const st = g && g.state || {}, sp = st.special || {};
+    Z.run = { ver: TM_VER, engine: (typeof AI1035 !== 'undefined' && AI1035.engine) || '', y: N.S ? N.S.y : null, mode: st.mode || '', real: !!st.realRoster, special: { ...sp }, lgYear: st.lgYear || null,
+      seed: typeof window !== 'undefined' && window.__TM_SEED != null ? window.__TM_SEED : null, startSave: Z.run && Z.run.startSave || ('s' + Date.now().toString(36)), at: Date.now() };
+  }

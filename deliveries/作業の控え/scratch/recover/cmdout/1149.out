@@ -1,0 +1,6 @@
+11
+      2 p.evaluate(() => window.__s3.arm())
+      1 pa.evaluate(() => window.__s3.arm())
+window.__s3.pre = () => { const s = window.__s3.snap(); window.__s3.days.push({ s, c: window.__rcnt }
+window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }
+window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }

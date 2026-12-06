@@ -1,0 +1,13 @@
+6:// opt.dropMs：エンジンの記憶（__hm）の中の、壁時計で計った時間の欄（キー ms）を比べない（ブラウザの時計は止められない：計画 L3。ヘッドレスは時計を固定するので使わない）
+7:const dropMsKeys = o => JSON.parse(JSON.stringify(o === undefined ? null : o, (k, v) => (k === 'ms' && typeof v === 'number' ? undefined : v)));
+8:// opt.dropMs は、1035 の詳しい記録の一覧（npb.ai1035Arc.g[]）の保存した時刻 at（Date.now()）も比べない（計画 L3 の壁の時計の値。
+9://   時計の進み方だけを変えた2回の診断 work/s3/t/clock_diag.js で、状態の中で時計から変わるのは __hm の K69_STAT.ms と ai1035Arc.g[].at だけだった）
+11:const dropArcAt = N => { const A = N && N.ai1035Arc; if (!A || !Array.isArray(A.g)) return N; return { ...N, ai1035Arc: { ...A, g: A.g.map(e => { if (!e || typeof e !== 'object') return e; const { at, ...r } = e; return r; }) } }; };
+12:function items(st, opt) {
+13:  if (opt && opt.dropMs && st && st.npb && st.npb.__hm) st = { ...st, npb: { ...st.npb, __hm: dropMsKeys(st.npb.__hm) } };
+14:  if (opt && opt.dropMs && st && st.npb) st = { ...st, npb: dropArcAt(st.npb) };
+39:module.exports = { h, items, diffKeys, deepPaths, sameItems, dropMsKeys, dropArcAt, normMark };
+   39 s3_lib.js
+  190 s3_browser.js
+  143 s3_review_br.js
+  372 total

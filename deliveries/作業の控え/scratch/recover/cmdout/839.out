@@ -1,0 +1,13 @@
+32134 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s3/mods_s3b/tm_O53_99_zplogui.js
+rkK = C.rk.map(s => String(s).split('/')[0])
+rkC = C.rk.map(s => String(s).split('/')[1] || '')
+rkK.forEach((x, j) => { ks[j] = x === v ? 1 : 0
+rk[i]] === 1)
+rkC.forEach((x, j) => { cs[j] = x === v ? 1 : 0
+rk[i]] === 1)
+rkK.map(k => k === 'swing' || k === 'foul' || k === 'inplay' ? 1 : 0), isWh = C.rkK.map(k => k === 'swing' ? 1 : 0), isAB 
+rkC.map(c => c && !PLOG_NOAB.has(c) ? 1 : 0), isH = C.rkC.map(c => PLOG_HIT.has(c) ? 1 : 0)
+rk[i], s1 = isSw[k] || 0, w1 = isWh[k] || 0, ab1 = isAB[k] || 0, h1 = isH[k] || 0
+rk,:scope>.aiui-lead')])
+rkK)].filter(Boolean).map(k => [`k:${k}`, `投球：${PLOG_KN[k] || k}`]), cOpts = [...new Set(C.rkC)].filter(Boolean).map(c => 
+63:function plogCount(C, pred, mode) {

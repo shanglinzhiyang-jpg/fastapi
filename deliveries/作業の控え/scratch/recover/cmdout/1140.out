@@ -1,0 +1,78 @@
+const IT = j => items(JSON.parse(j), { dropMs: true });
+const cmp = (a, b) => { const A = { it: IT(a.json), vol: h(a.vol), bpm: hb(a.bpm) }, B = { it: IT(b.json), vol: h(b.vol), bpm: hb(b.bpm) }; const d = sameItems(A.it, B.it); if (A.vol !== B.vol) d.push('エンジンの一時記憶'); if (A.bpm !== B.bpm) d.push('物理の記録（状態の外）'); return d; };
+const lite = s => ({ it: IT(s.json), vol: h(s.vol), bpm: hb(s.bpm), rng: s.rng, day: s.day });
+(async () => {
+  const physJ = fs.readFileSync(physF, 'utf8');
+  const ver = await (async () => { const B = await boot(htmlB); const v = await B.p.evaluate(() => ({ bp2: window.__tmEval('BP2_VER').model, bp4: window.__tmEval('BP4_VER').model, daytx: window.__tmEval('DAYTX_VER') })); await B.b.close(); return v; })();
+  R.ver = ver; console.log('ver', JSON.stringify(ver));
+  const ST = {
+    'physics-v1': variant(physJ, N => { delete N.bpExtras; }),
+    shadow: variant(physJ, N => { N.bpMode = 'shadow'; N.bpModeVer = ver.bp2; delete N.bpExtras; }),
+    legacy: variant(physJ, N => { delete N.bpMode; delete N.bpModeVer; delete N.bpExtras; }),
+    unknown: variant(physJ, N => { N.bpMode = 'physics-v9'; }),
+    oldver: variant(physJ, N => { N.bpModeVer = 'bp-0.9'; }),
+  };
+  // ---- A-1・A-3：始める前の検査（1日・1週間）。同じページで選びなおして再開 ----
+  { const B = await boot(htmlB), p = B.p; await p.evaluate(() => window.__s3.arm());
+    for (const [k, nm] of [['unknown', '未知のモード physics-v9'], ['oldver', 'physics-v1 の版のちがい（bp-0.9）']]) {
+      for (const how of ['1日', '1週間']) {
+        await p.evaluate(j => window.__s3.open(j), ST[k]); const s0 = await p.evaluate(() => window.__s3.snap()); const i0 = await p.evaluate(() => window.__s3.info());
+        const r = how === '1日' ? await p.evaluate(() => window.__s3.day('a1', 0)) : await p.evaluate(() => window.__s3.week('a1', 0, 7));
+        const s1 = await p.evaluate(() => window.__s3.snap()); const i1 = await p.evaluate(() => window.__s3.info()); const d = cmp(s0, s1);
+        const msg = how === '1日' ? (r.notes || []).join('\n') : (r.queue || []).map(q => q.title + ' ' + q.text).join('\n');
+        C(`A-1[${k}・${how}]`, `${nm}で${how}：始める前に止まり、日付・日程・選手・成績・練習・経験値・疲労・物理・セーブの中身が前と同じ。乱数を1回も引かない。理由と選びなおし方の窓が出る`,
+          d.length === 0 && r.draws === 0 && r.rngEnd === r.rngSeed && i1.stop === i0.stop + 1 && /物理エンジン/.test(msg) && /選びなおす/.test(msg) && /何も進めていない/.test(msg), { diff: d, draws: r.draws, rng: [r.rngSeed, r.rngEnd], day: [s0.day, s1.day], stop: [i0.stop, i1.stop], msg: msg.slice(0, 300), thrown: r.thrown });
+      }
+    }
+    // A-3：同じページで legacy を選びなおす → 1日。土台の legacy のセーブを開いて1日進めた回と同じ
+    await p.evaluate(j => window.__s3.open(j), ST.unknown); await p.evaluate(() => window.__s3.day('a1', 0));
+    const rs = await p.evaluate(() => { const N = window.__game.state.npb; const s = window.__bp2.setMode(N, 'legacy'); return { ok: s && s.ok, err: s && s.err }; });
+    const r3 = await p.evaluate(() => window.__s3.day('a3', 0)); const s3 = await p.evaluate(() => window.__s3.snap());
+    await p.evaluate(j => window.__s3.open(j), ST.legacy); const rL = await p.evaluate(() => window.__s3.day('a3', 0)); const sL = await p.evaluate(() => window.__s3.snap());
+    const dd = cmp(s3, sL).filter(x => x !== 'セーブ全体' && x !== '物理（セーブの中）');
+    C('A-3', '未知のモードで止まったあと、物理エンジンの設定で legacy を選びなおすと進み、土台の legacy のセーブで1日進めた回と、日付・選手・成績・練習・乱数が同じ（物理の設定の項目そのものは選びなおしの記録があるので除く）',
+      !!(rs.ok && dd.length === 0 && r3.draws === rL.draws && s3.rng === sL.rng && s3.day === sL.day), { reselect: rs, diff: dd, diffAll: cmp(s3, sL), draws: [r3.draws, rL.draws], rng: [s3.rng, sL.rng] });
+    R.errsA = B.errs.slice(0, 6); await B.b.close(); }
+  // ---- B：途中のエラー（各モード） ----
+----
+    for (const [fn, tag] of INJ) {
+      // 1日
+      { const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(() => window.__s3.snap()); const i0 = await p.evaluate(() => window.__s3.info());
+        await p.evaluate(a => window.__s3.inject(a, 1), fn); const r = await p.evaluate(() => window.__s3.day('b1', 0)); const fired = await p.evaluate(() => window.__s3.injEnd());
+        const s1 = await p.evaluate(() => window.__s3.snap()); const i1 = await p.evaluate(() => window.__s3.info());
+        if (!fired) { dNo++; C(`B-1d[${M}] 1日 ${fn}`, `${fn} はこの日に呼ばれなかった（注入が届かない）`, null, { fired }); }
+        else if (i1.n > i0.n) { dF++; const d = cmp(s0, s1); const r2 = await p.evaluate(() => window.__s3.day('b1', 0)); const s2 = await p.evaluate(() => window.__s3.snap()); const d2 = cmp(s2, c1.s1);
+          const last = i1.log[i1.log.length - 1] || {}; const msg = (r.notes || []).join('\n');
+          const ok = d.length === 0 && s1.day === s0.day && d2.length === 0 && s2.rng === c1.s1.rng && r2.draws === c1.r.draws && last.cause === tag && /処理のエラー/.test(msg) && /取り消して/.test(msg) && (M === 'physics-v1' || !/物理/.test(msg.replace(/物理エンジン（physics-v1）/g, '')));
+          if (ok) dFp++;
+          C(`B-1d[${M}] 1日 ${fn}`, `${fn} が処理のあとでエラー（印 ${tag}）→ その日を全部取り消し（前と一致）。やりなおすと対照と同じ（B-2）。窓の文が合う`, ok, { cause: last.cause, where: last.where, diff: d, day: [s0.day, s1.day], resume: { diff: d2, draws: [r2.draws, c1.r.draws], rng: s2.rng === c1.s1.rng }, msg: msg.slice(0, 240), thrown: r.thrown }); }
+        else { dSw++; C(`B-1d[${M}] 1日 ${fn}`, `${fn} が処理のあとでエラー（印 ${tag} のはず）→ その日を取り消すはずが、取り消しが起きなかった`, false, { tags: tagsOf(B, e0), diff: cmp(s0, s1), thrown: r.thrown }); } }
+      // 1週間（3回目に呼ばれたときに投げる）
+      { const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const i0 = await p.evaluate(() => window.__s3.info());
+        await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }); }; });
+        await p.evaluate(a => window.__s3.inject(a, 3), fn); const r = await p.evaluate(() => window.__s3.week('w1', 0, 7)); const fired = await p.evaluate(() => window.__s3.injEnd());
+        const i1 = await p.evaluate(() => window.__s3.info()); const ds = await p.evaluate(() => { const d = window.__s3.days; window.__s3.pre = null; return d; }); const s1 = await p.evaluate(() => window.__s3.snap());
+        if (!fired) { dNo++; C(`B-1d[${M}] 1週間 ${fn}`, `${fn} は1週間で3回呼ばれなかった（注入が届かない）`, null, { fired, endDay: s1.day }); }
+        else if (i1.n > i0.n) { dF++; const di = ds.length - 1, sPre = ds[di].s, d = cmp(sPre, s1), dc = cmp(cwDays[di].s, sPre); const last = i1.log[i1.log.length - 1] || {};
+          const nextCtl = cwDays[di + 1] ? cwDays[di + 1].s : cwEnd;
+          const r2 = await p.evaluate(async (rng) => { window.__rset(rng); const G = window.__game, N = G.state.npb; const c0 = window.__rcnt; window.__tmEval('soloAutoPrac')(G, N); G.soloNextDay(); G.morningNotes = []; return { draws: window.__rcnt - c0 }; }, cwDays[di].s.rng);
+          const s2 = await p.evaluate(() => window.__s3.snap()); const d2 = cmp(s2, nextCtl); const msg = (r.queue || []).map(x => x.title + ' ' + x.text).join('\n');
+          const ok = d.length === 0 && dc.length === 0 && s1.day === sPre.day && d2.length === 0 && s2.rng === nextCtl.rng && last.cause === tag && /処理のエラー/.test(msg) && /処理のエラーで止めた/.test(r.said || '');
+          if (ok) dFp++;
+          C(`B-1d[${M}] 1週間 ${fn}`, `1週間の${di + 1}日目に ${fn} が処理のあとでエラー（印 ${tag}）→ その日を全部取り消し、残りの日を進めない。それまでの日は対照と同じ。やりなおすと対照の次の日と同じ`, ok, { cause: last.cause, dayIdx: di, diff: d, prevSameAsCtl: dc.length === 0, day: [sPre.day, s1.day], said: r.said, resume: { diff: d2, rng: s2.rng === nextCtl.rng }, msg: msg.slice(0, 240), thrown: r.thrown }); }
+        else { dSw++; C(`B-1d[${M}] 1週間 ${fn}`, `${fn} が処理のあとでエラー（印 ${tag} のはず）→ 取り消しが起きなかった`, false, { tags: tagsOf(B, e0), said: r.said, thrown: r.thrown }); } }
+    }
+    run.direct = { fatal: dF, fatalPass: dFp, notReached: dNo, notRolled: dSw };
+    C(`B-1d[${M}] まとめ`, `直接の注入 ${INJ.length} 関数 × 1日・1週間：取り消し ${dF} のうち合格 ${dFp}。届かなかった ${dNo}。取り消しが起きなかった ${dSw}`, dF > 0 && dF === dFp && dSw === 0, run.direct);
+    run.pts = { day: pts1.length, week: ptsW.length, fatal: nF, fatalPass: nFp, non: nN }; run.swallowed = Object.fromEntries(Object.entries(swal).map(([k, v]) => [k, { n: v.length, K: v.slice(0, 8) }]));
+    C(`B-4[${M}] 受けとめた所`, 'エンジンの中で受けとめた点を、受けとめた処理の印ごとに数えた（毎日の処理の外へ出ないので、取り消しは起きない）', null, run.swallowed);
+    C(`B-1[${M}] まとめ`, `エラーの点：乱数 ${pts1.length + ptsW.length}（1日 ${pts1.length}・1週間 ${ptsW.length}）＋直接の注入 ${INJ.length * 2}。取り消し ${nF + dF}（乱数 ${nF}・直接 ${dF}）のうち合格 ${nFp + dFp}。エンジンの中で受けとめた点 ${nN}。印の場所なのに取り消さなかった ${dSw}`, nF + dF > 0 && nF + dF === nFp + dFp && dSw === 0 && pts1.length + ptsW.length + INJ.length * 2 >= 12, { ...run.pts, direct: run.direct })
+    run.errs = B.errs.slice(0, 6); await B.b.close(); put();
+    // B-4：エンジンの中で受けとめた点は、直す前の版（O57x）でも同じ結果か
+    if ((run.non || []).length || (run.nonW || []).length) { const A = await boot(htmlA), pa = A.p; await pa.evaluate(() => window.__s3.arm()); let same = 0, tot = 0; const bad = [];
+      for (const x of run.non || []) { await pa.evaluate(j => window.__s3.open(j), ST[M]); await pa.evaluate(a => window.__s3.day('b1', a), x.K); const s = lite(await pa.evaluate(() => window.__s3.snap())); tot++; const d = sameItems(s.it, x.s1.it); if (s.vol !== x.s1.vol) d.push('一時記憶'); if (s.bpm !== x.s1.bpm) d.push('物理の記録'); if (s.rng !== x.s1.rng) d.push('乱数'); if (!d.length) same++; else bad.push({ K: x.K, d }); }
+      for (const x of run.nonW || []) { await pa.evaluate(j => window.__s3.open(j), ST[M]); await pa.evaluate(a => window.__s3.week('w1', a, 7), x.K); const s = lite(await pa.evaluate(() => window.__s3.snap())); tot++; const d = sameItems(s.it, x.s1.it); if (s.vol !== x.s1.vol) d.push('一時記憶'); if (s.bpm !== x.s1.bpm) d.push('物理の記録'); if (s.rng !== x.s1.rng) d.push('乱数'); if (!d.length) same++; else bad.push({ K: 'w' + x.K, d }); }
+      C(`B-4[${M}]`, 'エンジンの中で受けとめたエラーの点は、直す前の版（O57x）と同じ結果（S3 で動きを変えていない）', same === tot, { same, tot, bad: bad.slice(0, 5) }); await A.b.close(); }
+  }
+  const n = R.checks.filter(c => c.st === 'PASS').length, f = R.checks.filter(c => c.st === 'FAIL').length; console.log(`SUMMARY pass ${n} fail ${f}`); put(); process.exit(0);
+})().catch(e => { console.error(e); R.err = String(e && e.stack || e); put(); process.exit(1); });

@@ -1,0 +1,2 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:63:  const ver = await (async () => { const B = await boot(htmlB); const v = await B.p.evaluate(() => ({ bp2: window.__tmEval('BP2_VER').model, daytx: window.__tmEval('DAYTX_VER') })); await B.b.
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_review_br.js:64:  R.ver = ver; console.log('ver', JSON.stringify(ver));

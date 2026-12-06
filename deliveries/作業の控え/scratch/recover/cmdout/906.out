@@ -1,0 +1,4 @@
+27643:function finalEvidence(r,ids,chosen,other,phase){
+27705:  const req=!o.override&&n.source==='C'?finalEvidence(r,r.request,n.first,requestOther,'request'):[];
+27706:  const neg=!o.override&&shook?finalEvidence(r,negotiated,n.agreed,agreementOther,'agreement'):[];
+27661:    if(future&&(rule[4].includes('finishLow')&&!finalLow(future.z)||rule[4].includes('finishOuter')&&!finalOuter(future.z,s.side)||rule[4].includes('finishFast')&&future.t!=='st'||rule[4].includes('finishSlow')&&future.t==='st'))continue;

@@ -1,0 +1,12 @@
+27833:    Object.assign(V,finalJSON(cp.fields));V.cur=V.lastE=V.finalJournal.current;V.leadPending=V.sw=e;V.leadCall=e.side==='pit'?d:null;V.duelAim=e.ownPlan||null;
+27845:    finalCenter(V.sc,V.N,'live',{audit:own?V.leadCall?.audit:null,b:own?V.cur?.bid:null,c:own?cid:null,prev:own?Vprev:null,live:true}).finally(()=>{V.aiStudyOpen=false;V.autoPlay=wasAuto;});};
+71379:  if(V.leadPending){if(V.leadPending.side==='pit')V.leadCall=V.leadPending.preview(leadPolicy(V,V.leadPending));return;}
+73183:      V.leadCall=e.side==='pit'?e.preview(policy):null;V.duelAim=e.ownPlan||null;
+73188:      V.leadPending=null;V.leadCall=null;V.duelAim=null;V.seq.push(e.q);V.pi=V.seq.length;V.cnt={...e.cnt};
+73201:      V.leadCall=null;V.leadPending=null;V.leadPause=false;
+85122:      const d=e && e.side==='pit'?V.leadCall:null, shown=d || (own && last && last.call ? {initial:last.call,agreed:last.agreed,reason:last.reason,rejects:last.rejects,source:last.source,style:last.style,stage:last.stage,refusal:last.refusal}:null);
+112890:  V.leadPending=null;V.leadPause=false;V.leadCall=null;V.duelAim=null;
+132004:const ILS_EXCL = new Set(['sc', 'g', 'N', 'S', 'ctx', 'it', 'home', 'away', 'resolve', 'pump', 'cur', 'sw', 'lastE', 'finalJournal', 'ilJ', 'ilOff', 'ilResume', 'leadPending', 'leadCall', 'openStrategy', 'duelAim', 'res', 'plan', 'ump', 'prom', 'busyPick', 'resume', 'flash', 'banner', 'anim']
+132065:  Object.assign(V, { flash: null, banner: null, anim: null, done: false, res: null, review: null, prop: null, autoPlay: false, step: 'pa', leadPending: null, leadCall: null, leadPause: false, sw: null, seq: null, resume: null, pre: false });
+132071:function ilsTx(V) { return { nJ: JSON.stringify(ilsNoSave(V.N)), vol: typeof hmVolatile === 'function' ? hmVolatile() : null, ump: UMP_CUR, keep: { it: V.it, ctx: V.ctx, home: V.home, away: V.away, ilJ: V.ilJ, cur: V.cur, lastE: V.lastE, sw: V.sw, leadPending: V.leadPending, leadCall: V.leadC
+132072:function ilsUndo(V, tx) { try { ilsApply(V.N, JSON.parse(tx.nJ), true); if (tx.vol && typeof hmVolatileSet === 'function') hmVolatileSet(tx.vol); UMP_CUR = tx.ump; Object.assign(V, ilsClone(tx.fields)); const k = tx.keep; Object.assign(V, { it: k.it, ctx: k.ctx, home: k.home, away: k.away, il

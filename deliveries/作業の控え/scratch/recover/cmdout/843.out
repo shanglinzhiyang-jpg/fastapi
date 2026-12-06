@@ -1,0 +1,29 @@
+}
+const PAGE = `
+window.__g = {
+  ev: s => window.__tmEval(s),
+  open(j, keepHold) { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); const N = G.state.npb; if (!keepHold && N && N.mgr && N.mgr.hold) N.mgr.hold = 0; },
+  snap() { const G = window.__game, s = window.__tmEval('bp4TxSnap')(G); const bpm = s.bpm ? JSON.parse(JSON.stringify(s.bpm, (k, v) => k === 'ms' ? undefined : v)) : null; let k68 = null; try { k68 = JSON.stringify(window.__tmEval('K68_BUF').map(x => [x.kind, x.tid, x.pid, x.pri, x.r, x.sc])); } catch (e) { k68 = 'err'; }
+    return { json: s.json, vol: JSON.stringify(s.vol, (k, v) => (k === 'K68_BUF' || k === 'KMB') ? undefined : v), bpm: JSON.stringify(bpm), k68, day: G.state.day }; },
+  info() { try { return window.__daytx ? window.__daytx.info() : null; } catch (e) { return 'err ' + e.message; } },
+  cnt() { const i = window.__g.info(); return i && typeof i === 'object' ? { n: i.n, stop: i.stop, press: i.press, stale: i.stale, evd: i.evd } : null; },
+  st() { const G = window.__game, N = G.state.npb, S = N.S; let pend = null, my = null; try { pend = window.__tmEval('kmPending')(G, N); my = window.__tmEval('S_hasMyGame')(N); } catch (e) { }
+    return { day: G.state.day, lastDay: N.lastDay, done: S.done, hold: N.mgr && N.mgr.hold, openFix: N.mgr && N.mgr.openFix ? 1 : 0, built: !!(N.mgr && N.mgr.custom && N.mgr.custom.built), pend, my, me: !!N.me }; },
+  cal() { const G = window.__game, d = window.__tmEval('dateOf')(G, G.state.day); return Date.UTC(d.year, d.month - 1, d.dom) / 864e5; },
+  rep() { const N = window.__game.state.npb, r = N.mgr && N.mgr.rep; return r ? { week: r.week || 0, line: r.line, games: (r.games || []).map(e => [e.o, e.s && e.s[0], e.s && e.s[1], e.k || '', e.d || e.day || null]) } : null; },
+  arc() { const A = window.__game.state.npb.ai1035Arc; return A && Array.isArray(A.g) ? A.g.map(e => [e.k, e.st]) : null; },
+  mkSc() { const n0 = (window.__g.info() || {}).n; const sc = { queue: [], picks: 0, picksAfter: 0, said: null, say(t) { sc.said = t; }, toast() { }, info: async () => { }, endModal() { }, pick: async () => { sc.picks++; const i = window.__g.info(); if (i && i.n > n0) sc.picksAfter++; return 0; } }; return sc; },
+  async press(seed, days, auto) { const G = window.__game, N = G.state.npb, sc = window.__g.mkSc(); if (seed) window.__reseed(seed); let thrown = null;
+    try { await window.__tmEval('soloNext')(sc, G, N, days, auto); } catch (e) { thrown = String(e && e.message || e).slice(0, 200); }
+    return { thrown, said: sc.said, picks: sc.picks, picksAfter: sc.picksAfter, queue: sc.queue.map(q => ({ title: q.title, text: (q.text || []).join(' / ').slice(0, 300) })) }; },
+  day(seed) { const G = window.__game; if (seed) window.__reseed(seed); let thrown = null; try { G.soloNextDay(); } catch (e) { thrown = String(e && e.message || e).slice(0, 200); } G.morningNotes = []; return { thrown }; },
+  inject(fn, n) { window.__g.fired = 0;
+    if (fn.indexOf('HOOK:') === 0) { const H = window.__solo.HOOKS, i = fn.slice(5) === 'last' ? H.length - 1 : +fn.slice(5), o = H[i]; let c = 0;
+      H[i] = function () { const r = o.apply(this, arguments); if (++c === n) { H[i] = o; window.__g.fired = 1; throw new Error('S3 試験のエラー（毎日の処理 HOOKS[' + i + '] のあと）'); } return r; }; window.__g.undo = () => { H[i] = o; }; return; }
+    window.__tmEval('(() => { const o = ' + fn + '; let c = 0; ' + fn + ' = function () { const r = o.apply(this, arguments); if (++c === ' + n + ') { ' + fn + ' = o; window.__g.fired = 1; throw new Error("S3 試験のエラー（' + fn + ' のあと）"); } return r; }; window.__g.undo = () => { ' + fn + ' = o; }; })()'); },
+  injK68() { window.__g.fired = 0; window.__tmEval('(() => { const oc = k68Cand, op = playGame; let armed = 0; k68Cand = function () { const r = oc.apply(this, arguments); armed = 1; return r; }; playGame = function () { if (armed === 1 && K68_BUF.length > 0) { armed = 2; k68Cand = oc; playGame = op; window.__g.fired = 1; throw new Error("S3 試験のエラー（記事の候補のあと）"); } return op.apply(this, arguments); }; window.__g.undo = () => { k68Cand = oc; playGame = op; }; })()'); },
+  injEvd() { window.__g.fired = 0; window.__tmEval('(() => { const ok = kmPlayOne; let inK = 0; kmPlayOne = function () { inK++; try { return ok.apply(this, arguments); } finally { inK--; } }; const rule = [/./, () => { if (inK > 0 && !window.__g.fired) { window.__g.fired = 1; throw new Error("S3 試験のエラー（kmPlayOne の中の evDispatch）"); } return null; }]; EV_RULES.unshift(rule); window.__g.undo = () => { kmPlayOne = ok; const i = EV_RULES.indexOf(rule); if (i >= 0) EV_RULES.splice(i, 1); }; })()'); },
+  injEnd() { const f = window.__g.fired; try { window.__g.undo && window.__g.undo(); } catch (e) { } window.__g.undo = null; return f; },
+  async toPend(want) { const G = window.__game; for (let i = 0; i < 12; i++) { const N = G.state.npb, p = window.__tmEval('kmPending')(G, N); if (want === 'one' ? p < 2 : p >= 2) return { i, p }; if (p >= 2) window.__tmEval('kmPlayOne')(window.__g.mkSc(), G, N); else { G.soloNextDay(); G.morningNotes = []; } } return null; },
+};`;
+const variant = (j, f) => { const o = JSON.parse(j); const N = (o.state || o).npb; f(N); return JSON.stringify(o.state || o); };

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z.html; grep -n "^function finalInner\|^function finalOuter\|^function finalHigh\|^function finalLow\|^const finalInner\|finalInner=\|function lvCourse\|^const PT_N\|^const LEAD_ZONES" $H | head; for f in finalInner finalOuter finalHigh finalLow lvCourse; do n=$(grep -n "function $f(" $H | head -1 | cut -d: -f1); sed -n "${n}p" $H | cut -c1-400; done

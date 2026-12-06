@@ -1,0 +1,26 @@
+    note: 'shadow では P3-1 の解決は記録だけ（試合の結果・成績・守備記録は旧判定のまま）。physics-v1 では、この解決を結果に使う（summary.commit）。係数の一部は P6 で legacy の総合成績に合わせて校正した（getPhysicsCalibration。ほかは仮）。打球は P2 の生成をそのまま使う（旧判定でインプレーになった打球だけ）' };
+}
+// 書きこみの命令の巻きもどし（ヘッドレス）：命令の前の記録の位置と集計を覚え、エラーで状態を戻すときに、そのあとに書いた記録（確定しなかった記録）を消す（仕様書40章・BP-124）
+function bp2Mark() {
+  const b4 = typeof BP4_S !== 'undefined' ? BP4_S : null;
+  const b5 = typeof BP5_S !== 'undefined' ? BP5_S : null, b5a = b5 && b5.agg;
+  if (!BP2_S.n && !BP2_S.agg.n && !BP2_S.err && !(b4 && (b4.n || b4.skip || b4.err || b4.noN)) && !(b5a && (b5a.bunt.n || b5a.bunt.err || b5a.bunt.noN || b5a.xp.n))) return { empty: true };
+  return { b5: b5 && typeof bp5Mark === 'function' ? bp5Mark() : null, n: BP2_S.n, agg: JSON.stringify(BP2_S.agg), err: BP2_S.err, errLast: BP2_S.errLast, ms: BP2_S.ms, b4: b4 ? JSON.stringify({ n: b4.n, foul: b4.foul, apply: b4.apply, skip: b4.skip, skipWhy: b4.skipWhy, codes: b4.codes, err: b4.err, errLast: b4.errLast, noN: b4.noN, noNKind: b4.noNKind }) : null };
+}
+function bp2Rollback(m) {
+  if (!m) return false;
+  const b4 = typeof BP4_S !== 'undefined' ? BP4_S : null;
+  if (m.empty) { BP2_S.log = []; BP2_S.agg = bp2AggNew(); BP2_S.err = 0; BP2_S.errLast = ''; BP2_S.ms = 0; BP2_S.n = 0; if (b4 && typeof bp4Reset === 'function') bp4Reset(); if (typeof bp5Reset === 'function') bp5Reset(); return true; }
+  if (typeof bp5Rollback === 'function') bp5Rollback(m.b5 || null);
+  BP2_S.log = BP2_S.log.filter(r => r.i < m.n); BP2_S.n = m.n; BP2_S.agg = JSON.parse(m.agg); BP2_S.err = m.err; BP2_S.errLast = m.errLast; BP2_S.ms = m.ms;
+  if (b4 && m.b4) Object.assign(b4, JSON.parse(m.b4));
+  return true;
+}
+135512:const BP2_S = { log: [], agg: null, err: 0, errLast: '', ms: 0, n: 0, parks: new Map(), since: null, trace: true }; // trace（P6・BP-138）：打球ごとの記録（log）を残すか。メモリだけの設定でセーブに入らない。
+135518:BP2_S.agg = bp2AggNew();
+135520:function bp2Reset() { BP2_S.log = []; BP2_S.agg = bp2AggNew(); BP2_S.err = 0; BP2_S.errLast = ''; BP2_S.ms = 0; BP2_S.n = 0; BP2_S.parks = new Map(); BP2_S.since = null; }
+135551:  const A = BP2_S.agg;
+135584:  BP2_S.n++; if (BP2_S.trace) { BP2_S.log.push(rec); if (BP2_S.log.length > BP2_LOG_MAX) BP2_S.log.splice(0, BP2_S.log.length - BP2_LOG_MAX); }
+135646:  const A = BP2_S.agg, n = Math.max(1, A.n), sd = (s, q) => Math.sqrt(Math.max(0, q / n - (s / n) * (s / n)));
+135655:  const P = BP2_S.agg.play, n = P.n, r = (a, b) => b ? +(a / b).toFixed(4) : null, cnt = (o, f) => Object.keys(o).filter(f).reduce((s, k) => s + o[k], 0);
+135666:  if (!BP2_S.n && !BP2_S.agg.n && !BP2_S.err && !(b4 && (b4.n || b4.skip || b4.err || b4.noN)) && !(b5a && (b5a.bunt.n || b5a.bunt.err || b5a.bunt.noN || b5a.xp.n))) return { empty: true };

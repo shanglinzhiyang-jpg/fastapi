@@ -1,0 +1,9 @@
+27:      this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval; /* 修正版 S3：命令のエラーとみなす印は、エンジンの一覧（DAYTX_TAG：毎日の処理の�
+81:      ev(`alogPut = async function (k, v) { return window.__hlLogPut(k, v); }`); ev(`alogGetRaw = async function (k) { return window.__hlLogGet(k); }`); ev(`alogDel = async function (k) { return wi
+92:      let has = false; try { has = typeof ev('pdbGame') === 'function'; } catch (e) { has = false; }
+93:      if (has) { ev(`pdbPut = function (k, v) { return window.__hlPdbPut(k, v); }`); ev(`HL_PDB = ${self.opt.logs ? 'true' : 'false'}`); }
+102:  _dateOfDay(day) { try { const d = this.ev('dateOf')(this.G, day); return d ? `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.dom).padStart(2, '0')}` : null; } catch (e) { return null; 
+27:      this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval; /* 修正版 S3：命令のエラーとみなす印は、エンジンの一覧（DAYTX_TAG：毎日の処理の�
+79:    const self = this, ev = this.ev;
+282:  _offFn(name) { let f; try { f = this.ev(name); } catch (e) { f = null; } if (typeof f !== 'function') throw new HeadlessError('NOT_SUPPORTED', 'このエンジンにはオフシーズンの操�
+373:    const ev = k => this.ev(k), S = N.S, past = (Array.isArray(K.scenPast) ? K.scenPast : []).map(x => ({ key: x.key, title: x.title, status: x.st, revenge: !!x.rv, startYear: x.y0, endYear: x.end

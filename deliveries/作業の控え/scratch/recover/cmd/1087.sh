@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -ln "plogAnalysis\|AIUI_VIEW\|aiuiOpen" $S/harness/*.js | head; grep -n "function plogAnalysis\|function aiuiOpen\|AIUI_VIEW.analysis *=" $S/out/dot-npb.O57zc2.html | head -5 | cut -c1-200

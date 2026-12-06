@@ -1,0 +1,12 @@
+2:if(phase==="request"){
+199:if(main===0||sub===0){
+213 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4_appl.txt
+if(f.pairKnown)use(111);
+if(f.pressure)use(112);
+if(f.weaponLoss)use(113);
+if(f.repeated)use(114);
+if(f.newPair&&f.knownWish)use(345);
+if(f.repeatedMiss)use(346);
+if(f.goodBlock&&f.dropWeapon)use(347);
+if(f.pressure&&f.sparse)use(348);
+}

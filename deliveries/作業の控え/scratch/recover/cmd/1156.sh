@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps -eo pid,lstart,args | grep "node s3_g9" | grep -v grep | grep -v heavy | cut -c1-120; tail -3 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101z3/laneB7.out | cut -c1-200; date

@@ -1,0 +1,8 @@
+27050
+27050:const FINAL_RULES=[["first_pitch_probe",0,-1,"request",["first","sparse"],["probe"],[["COUNT-01-1","初球で対戦情報が少ない。{pitch}で反応を確かめる。"],["COUNT-01-2","{pitch
+27574:for(const r of FINAL_RULES){const k=r[5].join('.');if(!FINAL_GOAL_INDEX.has(k)){FINAL_GOAL_INDEX.set(k,FINAL_GOALS.length);FINAL_GOALS.push(r[5]);}r.goal=FINAL_GOAL_INDEX.get(k);}
+27577:  function use(i){const r=FINAL_RULES[i],style=r[2],share=style<0?1:style===profile.main?mix:style===profile.sub?1-mix:0;
+27648:    const rule=FINAL_RULES[row.i],value=A?finalGoal(A,rule[5]):dir[chosen*n+row.goal],alternative=B?finalGoal(B,rule[5]):dir[other*n+row.goal];
+27654:  by.sort((a,b)=>b.delta-a.delta||(used[FINAL_RULES[a.row.i][0]]||0)-(used[FINAL_RULES[b.row.i][0]]||0)||a.row.i-b.row.i);
+27657:    const row=e.row,rule=FINAL_RULES[row.i];if(categories.has(row.g)||goals.has(row.goal))continue;
+const FINAL_RULES=[["first_pitch_probe",0,-1,"request",["first","sparse"],["probe"],[["COUNT-01-1","初球で対戦情報が少ない。{pitch}で反応を確かめる。"],["COUNT-01-2","{pitch}で反応を確かめる。根拠：初球で対戦情報が少ない。"],["COUNT-01-3","状況：初球で対戦情報が少ない／狙い：{pitch}で反応を確かめる"],["COUNT-01-4","判断材料は「初球で対戦情報が少ない」。方針は「{pitch}で反応を確かめる」。"],["COUNT-01-5","着目点：初球で対戦情報が少ない。選択方針：{pitch}で反応を確かめる。"]]],["ahead_attack",0,-1,"request",["ahead"],["strike"],[["COUNT-02-1","ストライク先行で投手有利。{pitch}で早めに追い込む。"],["COUNT-02-2","{pitch}で早めに追い込む。根拠：ストライク先行で投手有利。"],["COUNT-02-3","状況：ストライク先行で投手有利／狙い：{pitch}で早めに追い込む"],["COUNT-02-4","判断材料は「ストライク先行で投手有利」。方針は「{pitch}で早めに追い込む」。"],["COUNT-02-5","着目点：ストライク先行で投手有利。選択方針：{pitch}で早めに追い込む。"]]],["two_strike_chase",0,-1,"request",["two"],["outside","whiff"],[["COUNT-03-1","2ストライクで空振りが見込める。ゾーン外の{pitch}で空振りを誘う。"],["COUNT-03-2","ゾーン外の{pitch}で空振りを誘う。根拠：2ストライクで空振りが見込める�

@@ -1,0 +1,26 @@
+32134 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s3/mods_s3b/tm_O53_99_zplogui.js
+12:const PLOG_KN = { ball: 'ボール', strike: '見逃し', swing: '空振り', foul: 'ファウル', inplay: '打球', hbp: '死球' };
+13:const PLOG_CN = { K: '三振', BB: '四球', HBP: '死球', '1B': '単打', '2B': '二塁打', '3B': '三塁打', HR: '本塁打', GO: 'ゴロアウト', FO: 'フライアウト', LO: 'ライナーアウト', ROE: '�
+14:const PLOG_HIT = new Set(['1B', '2B', '3B', 'HR']);
+15:const PLOG_NOAB = new Set(['BB', 'HBP', 'BUNT', 'SF', 'SH', 'IBB', 'CI']);
+16:const PLOG_ZN = ['左高', '中高', '右高', '左中', '中央', '右中', '左低', '中低', '右低', '上外', '下外', '左外', '右外'];
+17:const PLOG_RUN = ['走者なし', '一塁', '二塁', '一・二塁', '三塁', '一・三塁', '二・三塁', '満塁'];
+18:const plogMonth = d => d == null ? null : Math.floor((num(d) % 360) / 30) + 1;
+20:function plogPrep(C) {
+33:function plogPred(N, C, f) {
+63:function plogCount(C, pred, mode) {
+77:const plogNm = (N, id) => { const p = N.L.players[id] || (id === 'ME' && N.me ? N.me.p : null); return p ? shortName(p) : (id || '—'); };
+78:const plogTm = t => TEAM[t] ? TEAM[t].short : (t || '—');
+80:function plogGrid(parent, R, metric, side) {
+89:function plogSel(bar, label, opts, val, on, icon) {
+94:const PLOG_ST = { src: 'all', f: {}, zoneMode: 'actual', metric: 'share', y: null, open: null };
+95:const PLOG_CSS = `#npb-ai-strategy .zpl-hide{display:none!important}
+107:function plogCss(dlg) { if (dlg && !dlg.querySelector('style[data-zpl]')) { const s = document.createElement('style'); s.dataset.zpl = '1'; s.textContent = PLOG_CSS; dlg.append(s); } }
+108:{
+109:  const _an = AIUI_VIEW.analysis; AIUI_VIEW.analysis = function (N, sc, dlg, pane, St) {
+114:function plogAnalysis(N, dlg, pane) {
+124:function plogDraw(N, box) {
+196:const PQC_ST = new Map(); // 捕手ごとの絞り込み（画面を開いている間）
+197:{
+198:  const _pd = pqcDraw; pqcDraw = function (N, box, p, yPick) {
+203:function plogCatcher(N, box, p, yPick, fallback) {

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; find $S/out $S/work -maxdepth 4 -name "*.json" -size +5M -mtime -2 2>/dev/null | xargs ls -la --sort=time 2>/dev/null | head -20

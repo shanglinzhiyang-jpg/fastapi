@@ -1,0 +1,22 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/samples:
+01_hanshin1995_month.json
+02_next_month.json
+03_until_decision.json
+04_apply_decision.json
+05_stats_logs.json
+06_season_awards.json
+07_tempo_fanvotes.json
+08_catcher_analysis.json
+09_lineup_compare.json
+10_sponsor_awards.json
+11_offseason.json
+12_roster.json
+13_team.json
+14_dev.json
+15_analytics.json
+16_scenario.json
+
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/schemas:
+ai-direct-1.0.schema.json
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/README.md:109:| `getCatcherAnalysis` | `team`（省略すると全球団）・`minPitches`（既定 100）�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/README.md:176:- 読むだけの命令（`getState`・`getRoster`・`getPlayerStats`・`getTeamStats`・`get

@@ -1,0 +1,16 @@
+function finalApplicable(f,phase,main,sub,use){
+if(phase==="request"){
+if(f.c00&&f.firstTake)use(245);
+if(f.c00&&f.firstSwing)use(246);
+if(f.c01)use(247);
+if(f.c02)use(248);
+if(f.c02&&f.approveCenter)use(249);
+if(f.c10)use(250);
+if(f.c11)use(251);
+if(f.c12&&f.chases)use(252);
+if(f.c22)use(253);
+if(f.c32&&f.foul)use(254);
+if(f.c02&&f.noChase)use(338);
+if(main===0||sub===0){
+}
+209

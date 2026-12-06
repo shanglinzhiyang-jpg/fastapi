@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; grep -c "window.__s3.open(j), " s3_browser.js; grep -o "p[a]*\.evaluate(j => window.__s3.open(j), [A-Za-z.\[\]]*)" s3_browser.js | sort | uniq -c; grep -o "[a-zA-Z]*\.evaluate(() => window.__s3.arm())" s3_browser.js | sort | uniq -c; grep -o "window.__s3.pre = () => {[^}]*}" s3_browser.js

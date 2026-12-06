@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; kill 12863 12869 12870 2>/dev/null; sleep 1; ps -p 12870 >/dev/null && echo still || echo stopped; ls $S/harness/locks/run/ 2>/dev/null; echo "- 16:20 laneB6（O57z の physics-v1 だけの review_br の再実行）は、順番待ちのまま取りやめた。最終版（O57z3 以降）で全モードの review_br をやりなおす（古い版の結果は最終の判定に使わない）。" >> $S/out/r101z3/notes.txt

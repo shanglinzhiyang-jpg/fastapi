@@ -1,0 +1,11 @@
+    records:[],byCode:{},byTemplate:{},sample:0,normal:0,manual:0,loss:0,shake:0,maxLoss:0,trace:0,history:new Map(),ump:[[0,0],[0,0],[0,0],[0,0]],observations:0,
+    detail:!!(N?.ai1035Log==="all"||ctx.live||ctx.onLeadPitch||N?.mgr&&[home.id,away.id].includes(N.mgr.team)||N?.me?.team&&[home.id,away.id].includes(N.me.team)),stat:{},bins:Array.from({length:10},()=>[0,0,0]),brier:0};
+  g.final.legacy=ctx.ai1035Tuning==='re24-1';g.final.tuning=g.final.legacy?'re24-1':AI1035.tuning;
+  const players=[...(home.lineup||[]),...(away.lineup||[]),...(home.bench||[]),...(away.bench||[]),...(home.pen||[]),...(away.pen||[]),home.sp,away.sp];
+  if(g.duel)for(const id of new Set(players)){const p=id&&ctx.P(id);if(p){duelProfile(g.duel,p,'b');if(p.pos==='P')duelProfile(g.duel,p,'p');if(p.pos==='C')leadProfile(g,id,p);}}
+}
+function finalSetup(st){
+  const g=st.g.final,key=[st.cid,st.p.id,st.b.id,st.side].join('|');let h=g.history.get(key);
+  if(!h){h={n:0,pa:0,last:null,prev:null,prior:null,byType:{},byZone:Array.from({length:13},()=>[0,0]),mode:'balance',attempt:0,rev:0,repeat:0};
+    g.history.set(key,h);}
+  if(h.pa!==st.pa){h.priorCounts=h.count;h.count={};h.prior=h.last;if(!g.legacy)h.plan=null;h.prev=h.last=null;h.repeat=0;h.pa=st.pa;}

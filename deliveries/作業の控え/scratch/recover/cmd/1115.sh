@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; T=$S/work/s1/t; for f in $O/laneH2.out $O/laneB2.out $O/laneB4.out $O/laneB5.out $O/laneB6.out $O/s3_b0diag.log $S/out/ci4/chain1.out $S/out/r101z/started.txt $T/b4.log $T/zh_a3.log; do grep -l "DONE" $f 2>/dev/null; done; tail -3 $O/s3_b0diag.log

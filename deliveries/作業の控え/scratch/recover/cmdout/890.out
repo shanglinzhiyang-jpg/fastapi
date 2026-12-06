@@ -1,0 +1,63 @@
+{
+ "note": "試験の入力の台帳。消さない・書きかえない。作りなおしたら add で台帳も新しくする",
+ "entries": [
+  {
+   "path": "cache/o1d_md76.json",
+   "kind": "save",
+   "regen": "古い回帰試験の道具（run_all*.sh）が作ったもの。今の道具での作りなおし方は未確認。保管の写しから戻す",
+   "usedBy": "aiui・hrbat・hrp・hrvenue・plog_ui",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 8332166,
+   "sha256": "4c791047cdb215ed980e28df9214cd106e0e6df8b828a67d83922c0a3ee95f57",
+   "store": "inputs/store/4c791047cdb215ed980e28df9214cd106e0e6df8b828a67d83922c0a3ee95f57.gz"
+  },
+  {
+   "path": "headless106",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "fc62f09cd4e3339456fdc0a97665531650cfd5deeab16611d24c0018263178bf",
+   "files": 33
+  },
+  {
+   "path": "headless107",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "ad9347c75619ab7958fbb5d86b634750ffe82e7c75aaa992d97ce8c609933025",
+   "files": 33
+  },
+  {
+   "path": "headless108",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "41556b7d8f245b79e5359d12ae13fbc0e0de2cbf35b5d82379d4c88770562a25",
+   "files": 33
+  },
+  {
+   "path": "headless110",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "64d4ad1e0a30dd1aa388d0ce54bab75db59cf7f7c5c080eb100d9c92ba1fd1ab",
+   "files": 33
+  },
+  {
+   "path": "headless111",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+MANIFEST.json
+scan_r100.json
+store

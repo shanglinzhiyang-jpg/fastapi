@@ -1,0 +1,55 @@
+  for (const M of MODES) {
+    const run = R.runs[M] = {};
+    const B = await boot(htmlB), p = B.p; await p.evaluate(() => window.__s3.arm());
+    // 対照（2回：同じページで開きなおしても同じになるか＝試験の前提）
+    const ctl = async (seed) => { await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(() => window.__s3.snap()); await p.evaluate(() => { window.__s3.spans = []; }); const r = await p.evaluate(s => window.__s3.day(s, 0), seed); const sp = await p.evaluate(() => { const x = window.__s3.spans; window.__s3.spans = null; return x; }); const s1 = await p.evaluate(() => window.__s3.snap()); return { s0, s1, r, sp }; };
+    const c1 = await ctl('b1'), c2 = await ctl('b1');
+    C(`B-0[${M}]`, '試験の前提：同じページでセーブを開きなおして同じ乱数で1日進めると、2回とも同じ（開きなおしで前の回の記憶が残らない）', cmp(c1.s1, c2.s1).length === 0 && c1.r.draws === c2.r.draws && c1.s1.rng === c2.s1.rng, { diff: cmp(c1.s1, c2.s1), keys: cmp(c1.s1, c2.s1).length ? diffKeys(JSON.parse(c1.s1.json), JSON.parse(c2.s1.json)) : [], deep: cmp(c1.s1, c2.s1).length ? deepPaths(dropMsKeys(JSON.parse(c1.s1.json)), dropMsKeys(JSON.parse(c2.s1.json)), 30) : [], draws: [c1.r.draws, c2.r.draws], spans: c1.sp.filter(s => s.to >= s.
+    // エラーの点（1日）：範囲ごとに最初・真ん中・最後 → 多ければ等間隔
+    const pick = (sp, max, base0, total) => { const set = new Map(); for (const s of sp) { const len = s.to - s.from + 1; if (len <= 0) continue; for (const k of [s.from, s.from + 1, s.from + Math.floor(len / 2), s.to - 1, s.to]) if (k >= s.from && k <= s.to) set.set(k - base0, { K: k - base0, hook: s.hook, day: s.day }); }
+      const tot = total || 0; for (let i = 0; i < SCAN; i++) { const K = 1 + Math.floor((i + 0.5) * tot / SCAN); const s = sp.find(x => K + base0 >= x.from && K + base0 <= x.to); if (!set.has(K)) set.set(K, { K, hook: s ? s.hook : 'host', day: s ? s.day : null }); } return [...set.values()].sort((a, b) => a.K - b.K); };
+    const base0 = c1.s0.rcnt; const pts1 = pick(c1.sp, MAXP, base0, c1.r.draws);
+    let nF = 0, nFp = 0, nN = 0; const swal = {};
+    for (const q of pts1) {
+      const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const s0 = await p.evaluate(() => window.__s3.snap()); const i0 = await p.evaluate(() => window.__s3.info());
+      const r = await p.evaluate(a => window.__s3.day('b1', a), q.K); const s1 = await p.evaluate(() => window.__s3.snap()); const i1 = await p.evaluate(() => window.__s3.info());
+      const rolled = i1.n > i0.n, d = cmp(s0, s1);
+      if (rolled) { nF++;
+        // B-2：やりなおし（試験の乱数を対照のその日の前の位置にもどす＝同じ種）→ 対照と同じ
+        const r2 = await p.evaluate(() => window.__s3.day('b1', 0)); const s2 = await p.evaluate(() => window.__s3.snap()); const d2 = cmp(s2, c1.s1);
+        const last = i1.log[i1.log.length - 1] || {}; const msg = (r.notes || []).join('\n');
+        const ok = d.length === 0 && s1.day === s0.day && d2.length === 0 && s2.rng === c1.s1.rng && r2.draws === c1.r.draws && /処理のエラー/.test(msg) && /取り消して/.test(msg) && (M === 'physics-v1' || !/物理/.test(msg.replace(/物理エンジン（physics-v1）/g, '')));
+        if (ok) nFp++;
+        C(`B-1[${M}] 1日 K=${q.K}`, `毎日の処理 ${q.hook}（${q.day}日目）の途中でエラー → その日を全部取り消し（日付・日程・選手・一軍と二軍の成績・練習・経験値・疲労・物理・一時記憶が前と同じ）。乱数は記録だけ（L1）。やりなおすと対照と同じ（B-2）`, ok,
+          { cause: last.cause, where: last.where, diff: d, day: [s0.day, s1.day], rngMoved: s1.rng !== s0.rng, drawsInFailedDay: r.draws, resume: { diff: d2, draws: [r2.draws, c1.r.draws], rng: s2.rng === c1.s1.rng }, msg: msg.slice(0, 260), thrown: r.thrown });
+      } else { nN++; const tg = tagsOf(B, e0).join(' ') || (r.threwAt ? '（記録なし＝黙って受けとめた）' : '（エラーを起こす前に1日が終わった）'); (swal['1日 ' + tg] = swal['1日 ' + tg] || []).push(q.K);
+        if ((run.non || []).length < 6) (run.non = run.non || []).push({ K: q.K, s1: lite(s1), draws: r.draws, tag: tg }); }
+    }
+    // 1週間：対照（日ごとの写し）→ 点を選んで途中でエラー → 止まった日の前と一致・残りを進めない・その日をやりなおすと対照の同じ日と同じ
+    await p.evaluate(j => window.__s3.open(j), ST[M]);
+    await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { const s = window.__s3.snap(); window.__s3.days.push({ s, c: window.__rcnt }); }; window.__s3.spans = []; });
+    const w0 = await p.evaluate(() => window.__s3.snap()); const cw = await p.evaluate(() => window.__s3.week('w1', 0, 7));
+    const cwDays = await p.evaluate(() => { const d = window.__s3.days.map(x => ({ s: x.s, c: x.c })); window.__s3.pre = null; return d; }); const cwSp = await p.evaluate(() => { const x = window.__s3.spans; window.__s3.spans = null; return x; }); const cwEnd = await p.evaluate(() => window.__s3.snap());
+    run.weekCtl = { draws: cw.draws, days: cwDays.length, endDay: cwEnd.day };
+    const ptsW = pick(cwSp, MAXP, w0.rcnt, cw.draws);
+    for (const q of ptsW) {
+      const e0 = B.errs.length; await p.evaluate(j => window.__s3.open(j), ST[M]); const i0 = await p.evaluate(() => window.__s3.info());
+      await p.evaluate(() => { window.__s3.days = []; window.__s3.pre = () => { window.__s3.days.push({ s: window.__s3.snap(), c: window.__rcnt }); }; });
+      const r = await p.evaluate(a => window.__s3.week('w1', a, 7), q.K); const i1 = await p.evaluate(() => window.__s3.info()); const ds = await p.evaluate(() => { const d = window.__s3.days; window.__s3.pre = null; return d; }); const s1 = await p.evaluate(() => window.__s3.snap());
+      if (i1.n > i0.n) { nF++;
+        const di = ds.length - 1, sPre = ds[di].s, d = cmp(sPre, s1), dc = cmp(cwDays[di].s, sPre); const last = i1.log[i1.log.length - 1] || {};
+        // やりなおし：その日の頭の乱数（対照の同じ日の頭の位置）にもどして、その日（自動の練習＋1日）を進める → 対照の次の日の頭と同じ
+        const nextCtl = cwDays[di + 1] ? cwDays[di + 1].s : cwEnd;
+        const r2 = await p.evaluate(async (rng) => { window.__rset(rng); const G = window.__game, N = G.state.npb; const c0 = window.__rcnt; window.__tmEval('soloAutoPrac')(G, N); G.soloNextDay(); G.morningNotes = []; return { draws: window.__rcnt - c0 }; }, cwDays[di].s.rng);
+        const s2 = await p.evaluate(() => window.__s3.snap()); const d2 = cmp(s2, nextCtl);
+        const msg = (r.queue || []).map(x => x.title + ' ' + x.text).join('\n');
+        const ok = d.length === 0 && dc.length === 0 && s1.day === sPre.day && d2.length === 0 && s2.rng === nextCtl.rng && /処理のエラー/.test(msg) && /処理のエラーで止めた/.test(r.said || '');
+        if (ok) nFp++;
+        C(`B-1[${M}] 1週間 K=${q.K}`, `1週間の${di + 1}日目の ${q.hook} の途中でエラー → その日（自動の練習を含む）を全部取り消し、残りの日を進めない。それまでの日は対照と同じ。その日をやりなおすと対照の次の日と同じ（B-2）`, ok,
+          { cause: last.cause, where: last.where, dayIdx: di, diff: d, prevSameAsCtl: dc.length === 0, day: [sPre.day, s1.day], said: r.said, resume: { diff: d2, rng: s2.rng === nextCtl.rng }, msg: msg.slice(0, 260), thrown: r.thrown });
+      } else { nN++; const tg = tagsOf(B, e0).join(' ') || (r.threwAt ? '（記録なし＝黙って受けとめた）' : '（エラーを起こす前に終わった）'); (swal['1週間 ' + tg] = swal['1週間 ' + tg] || []).push(q.K); if ((run.nonW || []).length < 4) (run.nonW = run.nonW || []).push({ K: q.K, s1: lite(s1), draws: r.draws, tag: tg }); }
+    }
+    // B-1d：直接の注入（計画の印の場所で呼ばれる関数を、元を呼んでから投げる関数にする。乱数の点ではエンジンの中で黙って受けとめられる所に当たり、印の場所まで届かなかったため）
+    const INJ = [['processDay', '[npb] day'], ['evDispatch', '[npb] ev dispatch'], ['deliverMorning', '[npb] morning'], ['kmDaily', '[km] daily'], ['cpuFront', '[cpu] front'], ['cpuFrontTeam', '[cpu] front'], ['cpuForeign', '[cpu] foreign'], ['farmSim', '[farm] sim'], ['HOOK:last', 'throw']];
+    let dF = 0, dFp = 0, dNo = 0, dSw = 0;
+    for (const [fn, tag] of INJ) {

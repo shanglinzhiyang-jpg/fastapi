@@ -1,0 +1,23 @@
+case 'exportSave'
+case 'finishPostseason'
+case 'finishSeason'
+case 'getFieldingPhysics'
+case 'getOffseason'
+case 'getOffseasonList'
+case 'getPhysicsCalibration'
+case 'getPhysicsCoverage'
+case 'getPhysicsStatus'
+case 'getPhysicsSummary'
+case 'loadSave'
+case 'newSeason'
+case 'offseasonAction'
+case 'setPhysicsMode'
+case 'setPhysicsTrace'
+108:  _rngState() { return this.w.__rng.getState(); }
+160:    const rng0 = this._rngState(), clk0 = this.w.__detGet ? this.w.__detGet() : null; let json;
+163:    if (this._rngState() !== rng0) { this.w.__rng.setState(rng0); this.errors.push('save: rng changed (restored)'); }
+167:  exportSave(file) {
+413:  _snapAll() { const hm = this._hasHm(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null; const st = hm ? this._saveJson(() => JSON.stringify(this.G.state)) : JSON.stringi
+426:        case 'newSeason': out = this.newSeason(A); break; case 'loadSave': out = this.loadSave(A.path || req.save); break; case 'exportSave': out = this.exportSave(A.path || req.save); break;
+447:  const N = this._N(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null, fx = N ? N.fxr : undefined;
+448:  const back = () => { this._act(); let ch = 0; if (this._rngState() !== rng) { this.w.__rng.setState(rng); ch++; } if (this.w.__detGet && this.w.__detGet() !== clk) { this.w.__detSet(clk); ch++; 

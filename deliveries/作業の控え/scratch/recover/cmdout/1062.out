@@ -1,0 +1,4 @@
+ok
+1753:  const book=S.ai1035||(S.ai1035={model:AI1035.engine,tuning:v.tuning,games:0,pitches:0,normal:0,manual:0,observations:0,loss:0,stat:{},codes:{},templates:{},calls:{},recent:old?.recent?.slice(-3
+1911:  const data=N.S?.ai1035,gameList=(data?.recent||[]).slice().reverse(),records=gameList.flatMap(g=>g.rows.map(r=>({r,g})));
+2137:    const current=yr?data:recent[0],previous=yr?(N.ai1035Archive||[]).filter(v=>v.y===N.S?.y-1&&sameModel(v)):recent.slice(1);

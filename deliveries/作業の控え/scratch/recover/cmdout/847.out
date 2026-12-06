@@ -1,0 +1,8 @@
+137908:// 2) 1日まるごとの取り消し（ブラウザ）：「1日」＝その日の自動の練習（1週間・1か月）＋ホストの1日（日付・体力・毎日の処理 HOOKS すべて）。
+137909://    始める前にセーブと同じ中身などを取っておき（bp4tx と同じ写し）、その日の中でのみこまれたエラー（DAYTX_TAG）・物理の反映の失敗・HOOKS が投げたエラ
+137982:// HOOKS が投げたエラー：登録する関数を包み、投げたら今の取り消しに印をつける（ヘッドレスは見はりに出す）。投げなおして、ホストのいつもの扱いは変
+138024://   毎日の処理（HOOKS）に登録した morningHook は登録したときの関数なので、この包みは通らない（ホストの1日の取り消しの中で動く）
+138340:  const HOOKS = [];
+138382:      for (const h of HOOKS) { try { const r = h(this); if (r && r.catch) r.catch(e => console.error('[host] hook', e)); } catch (e) { console.error('[host] hook', e); } }
+138421:    Un: () => { }, Tn: f => { HOOKS.push(f); },
+138436:  window.__solo = { G, E, API, HOOKS, newState, start, loadSave };

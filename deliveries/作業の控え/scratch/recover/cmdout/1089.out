@@ -1,0 +1,26 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ai_tour.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/canvas_qa_p7.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/off_aiui.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/off_aiui_o33.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/off_apa.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/off_cres.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/off_hrbat.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/off_hrp.js
+#npb-ai-strategy .pq-zf label{display:grid;font-size:.78rem;color:#dfe8ff;font-weight:700}
+#npb-ai-strategy .pq-zf select{min-height:40px}`;
+function plogCss(dlg) { if (dlg && !dlg.querySelector('style[data-zpl]')) { const s = document.createElement('style'); s.dataset.zpl = '1'; s.textContent = PLOG_CSS; dlg.append(s); } }
+{
+  const _an = AIUI_VIEW.analysis; AIUI_VIEW.analysis = function (N, sc, dlg, pane, St) {
+    try { _an.apply(this, arguments); } catch (e) { console.error('[plog] analysis(1035)', e); }
+    try { plogAnalysis(N, dlg, pane); } catch (e) { console.error('[plog] analysis', e); }
+  };
+}
+function plogAnalysis(N, dlg, pane) {
+  plogCss(dlg); for (const o of pane.querySelectorAll(':scope>.zpl-src,:scope>.zpl-box')) o.remove();
+  const keep = new Set([...pane.querySelectorAll(':scope>.aiui-mark,:scope>.aiui-lead')]);
+  const sw = aiuiE('div', 'zpl-src'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', '記録の範囲');
+  const after = [...keep].pop(); if (after) after.after(sw); else pane.prepend(sw);
+  const box = aiuiE('div', 'zpl-box'); sw.after(box);
+  const apply = () => { for (const b of sw.children) b.setAttribute('aria-pressed', String(b.dataset.v === PLOG_ST.src)); for (const ch of [...pane.children]) { if (keep.has(ch) || ch === sw || ch === box || ch.tagName === 'STYLE') continue; ch.classList.toggl
+  for (const [v, t, s] of [['all', '公式戦の全試合', '全投球の記録'], ['ai', '捕手リードAIの保存中の試合', '直近3試合・各600球まで']]) { const b = aiuiE('button', null, sw, t); b.type = 'button'; b.dataset.v = v; aiuiE('small'
+  apply();

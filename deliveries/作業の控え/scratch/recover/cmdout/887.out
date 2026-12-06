@@ -1,0 +1,19 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90/orig/dot-npb.original.html
+bio_new.json
+k13f_new.json
+km_raw_new.txt
+meta_new.json
+special_new.json
+staff_new.json
+tend_new.json
+
+// ===== 試合采配 5：見やすさと速さの大改良 =====
+// 見た目：見出し（日付・天気）→ 放送風スコアボード → 球場とコース図 → 「いまのプレー」帯（直前の球・結果がいつも見える）
+//        → 勝つ確率と流れを1本の帯 → タブ（対戦・球跡・経過・オーダー）→ 指示のドック → 進めるボタン
+//        対戦カードの重複（小さいコース図・勝率の枠）を整理。経過は新しい順。全画面のぼかし（場面の雰囲気）はやめ、スコアボードの縁の色�
+// 速さ：変化のないフレームは描き直さない（前の絵をそのまま使う。1秒ごとには必ず描き直す）。縦画面のあいだは裏の横長キャンバスを隠す。
+//       「自動」の進み方はフレーム数ではなく時間で数える（遅い端末でもフレームが落ちても同じ速さ）。点灯の影（ぼかし）を減らす
+// k14〜k20 の関数（lvDock・lv4Tabs・lv4TrkTab・lv4OrdTab・lv4LastResult・lv4ZoneBox・lv4Card など）はそのまま使う
+const LV5P = { a: [] };
+const LV5S = { sig: '', at: 0, hot: 0, w: 0, h: 0, att: false, full: 0, skip: 0 };
+const LV5_PK = { ball: 'ボール', strike: '見逃しストライク', swing: '空振り', foul: 'ファウル', hbp: 'デッドボール', inplay: '打った！' };

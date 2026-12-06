@@ -1,0 +1,11 @@
+1013:/* the league mark (round 3 fix 2): whole glyphs (it fits the card's height), right-anchored behind the crest stack at a low
+2681:/* residual fixes: on a 360-wide phone role ear + OVR chip + 適性 mark (≈92px) are wider than the IN half (87px), and the
+44372:  const P = pnSt(S), Q = p2St(S), me = N.me, myT = me && me.st === 'pro' ? me.team : null, mark = id => myT === id ? '　★' : '';
+44379:      for (const r of standings(S, lg)) { const F = Q.flag, tg = [F['vx' + r.id] != null ? 'V消滅' : F['jv' + r.id] != null ? '自力V消滅' : '', F['cs' + r.id] != null ? `${csN}決定` : F[
+44389:      for (const r of standings(S, lg)) { const s = Q.sp[r.id] || {}, f = (w, l) => `${num(s[w])}-${num(s[l])}`; X.push(`　${TEAM[r.id].short}　本拠地 ${f('hw', 'hl')}　ビジター ${f('a
+44404:      else { rows.forEach((r, i) => X.push(`　${i + 1}位 ${TEAM[r.id].short}（${LGS[TEAM[r.id].lg].s1}）${r.w}勝${r.l}敗${r.d ? r.d + '分' : ''}${mark(r.id)}`)); const lw = { C: 0, P: 0 }
+44409:    if (!orows.length) X.push('　まだ'); orows.forEach((r, i) => X.push(`　${i + 1}位 ${TEAM[r.id].short}　${r.w}勝${r.l}敗${r.d ? r.d + '分' : ''}${mark(r.id)}`)); if (Q.opMe) X.push(`
+67502:    const ev = give.length ? kmTradeEval(N, give, take) : null, mark = !ev ? '' : ev.ok ? (ev.ratio > 1.4 ? '◎ 成立しそう' : '○ 成立の見込み') : ev.ratio > 0.9 ? '△ もう一歩
+68921:  const ratio = ev ? clamp(num(ev.ratio), 0, 2) : 0, mark = !ev ? ['出す選手を選ぼう', NU.t3] : ev.ok ? (ev.ratio > 1.4 ? ['◎ 成立しそう', NU.good] : ['○ 成立の見込み', NU
+71097:    const mark = q.ok != null ? '◎' : q.ng ? '×' : now && now.ok ? '○' : '・', mc = q.ok != null ? NU.gold : q.ng ? NU.bad : now && now.ok ? NU.good : NU.t2;
+135688:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: 

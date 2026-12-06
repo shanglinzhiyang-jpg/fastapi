@@ -1,0 +1,21 @@
+OK
+140,143c140,143
+< function ci4Battery(N, kind, y) {
+<   const K = ['C', 'P', 'X', 'T'].includes(kind) ? kind : 'C', S = N && N.S, book = S && S.ai1035, stat = book && isObj(book.stat) ? book.stat : {};
+<   const yy = y != null ? +y : num(S && S.y), C = typeof plogCols === 'function' ? plogCols(N, yy) : null, pl = new Map();
+<   if (C) { const P = C.P, A = C.A; for (let i = 0; i < C.np; i++) { if (P.ibb[i] || !(P.rt[i] < 30 && P.rz[i] < 13) || !(P.t[i] < 30 && P.z[i] < 13)) continue; const a = P.pa[i], G = C.g[A.g[a]];
+---
+> // 要求の達成（一球の記録の部分）：C と単位 K だけで決まる（P-1 のメモの対象。memo_ci4.js）。[鍵, { n, tz, z }] の並び
+> function ci4BatPlog(C, K) {
+>   const pl = new Map(); if (!C) return [];
+>   { const P = C.P, A = C.A; for (let i = 0; i < C.np; i++) { if (P.ibb[i] || !(P.rt[i] < 30 && P.rz[i] < 13) || !(P.t[i] < 30 && P.z[i] < 13)) continue; const a = P.pa[i], G = C.g[A.g[a]];
+145a146,150
+>   return [...pl.entries()];
+> }
+> function ci4Battery(N, kind, y) {
+>   const K = ['C', 'P', 'X', 'T'].includes(kind) ? kind : 'C', S = N && N.S, book = S && S.ai1035, stat = book && isObj(book.stat) ? book.stat : {};
+>   const yy = y != null ? +y : num(S && S.y), C = typeof plogCols === 'function' ? plogCols(N, yy) : null, pl = new Map(C ? ci4BatPlog(C, K) : []);
+295c300
+<   if (what === 'audit') { const r = ci4Audit(N, { team: A.team || null }); if (!A.detail) r.flagged = r.flagged.slice(0, 50); return ci4Clone(r); }
+---
+>   if (what === 'audit') { const r = ci4Clone(ci4Audit(N, { team: A.team || null })); if (!A.detail) r.flagged = r.flagged.slice(0, 50); return r; }   // P-1：写してから切る（メモの値を書きかえない）

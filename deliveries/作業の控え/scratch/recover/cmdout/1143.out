@@ -1,0 +1,7 @@
+3://   s3_review_br.js の G-9 と同じ手順・同じ比べ方（PAGE と状態の作り方は s3_review_br.js から読む）。加えて、直した版で window.__ARCREL_OFF を立てた回（直す前と同じ動きのはず）。
+10:const PAGE = src.slice(src.indexOf('const PAGE = `') + 14, src.indexOf('};`;', src.indexOf('const PAGE = `')) + 2);
+20:  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200); await p.evaluate(PAGE); return { b, p, errs };
+32:      await E(B, j => window.__g.open(j), ST); const cal0 = await E(B, () => window.__g.cal()); const arc0 = await E(B, () => window.__g.arc());
+35:      const arcE = await E(B, () => window.__g.arc()), pDays = Math.round((await E(B, () => window.__g.cal())) - cal0);
+37:      await E(B, j => window.__g.open(j), ST); if (pDays > 0) { await E(B, d => window.__g.press('g3', d, true), pDays); await B.p.waitForTimeout(600); }
+38:      const arcC = await E(B, () => window.__g.arc());

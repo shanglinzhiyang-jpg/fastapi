@@ -1,0 +1,48 @@
+fs.rmSync(wdir, { recursive: true, force: true }); fs.mkdirSync(wdir, { recursive: true });
+const R = []; const rec = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok ? 'PASS' : 'FAIL'; R.push({ id, d, st, v }); fs.writeSync(1, `${st} ${id} ${d} ${JSON.stringify(v).slice(0, 700)}\n`); fs.writeFileSync(outF, JSON.stringify(R, null, 1)); };
+const phys = H => { try { H._act(); const B = H.ev('BP2'); return h(normMark(B.mark())); } catch (e) { return 'ERR ' + e.message; } };
+const k68 = H => { try { H._act(); return H.ev('JSON.stringify(K68_BUF.map(x => [x.kind, x.tid, x.pid, x.pri, x.r, x.sc]))'); } catch (e) { return 'ERR ' + e.message; } };
+const fin = H => { const j = JSON.parse(H.saveText()); if (j.state.npb) delete j.state.npb.ilSave; return { it: items(j.state), rng: j.meta.rng, clock: j.meta.clock, phys: phys(H), k68: k68(H), st: j.state }; };
+const eqFin = (a, b) => { const d = sameItems(a.it, b.it); if (a.rng !== b.rng) d.push('乱数'); if (a.clock !== b.clock) d.push('時計'); if (a.phys !== b.phys) d.push('物理の記録（状態の外）'); if (a.k68 !== b.k68) d.push('記事の候補 K68_BUF'); return d; };
+const em = r => ({ ok: r.ok, code: r.error && r.error.code, msg: String((r.error && r.error.message) || '').slice(0, 220), stateUnchanged: r.stateUnchanged });
+// 注入（試験だけ）：エンジンの関数を「元を呼んでから n 回目に1回だけ投げる」関数にする
+const inject = (H, fn, n) => { H._act(); H.w.__injF = 0;
+  H.ev('(() => { const o = ' + fn + '; let c = 0; ' + fn + ' = function () { const r = o.apply(this, arguments); if (++c === ' + n + ') { ' + fn + ' = o; window.__injF = 1; throw new Error("S3 試験のエラー（' + fn + ' のあと）"); } return r; }; window.__injU = () => { ' + fn + ' = o; }; })()');
+  return () => { H._act(); try { H.w.__injU && H.w.__injU(); } catch (e) { } return H.w.__injF; }; };
+const load = async (D, f) => { const H = new D({ seed: SEED, quiet: true }); const r = await H.run({ command: 'loadSave', args: { path: f } }); if (!r.ok) throw new Error('loadSave ' + JSON.stringify(r).slice(0, 300)); return H; };
+const playLive = async H => { const a = await H.run({ command: 'liveStart', args: { notify: 'start' } }); if (!a.ok) return { a }; const pend = H._live ? H._live.pend : null; if (a.done) return { a, pend }; const b = await H.run({ command: 'liveCommand', args: { command: { auto: 'both' } } }); return { a, b, pend }; };
+(async () => {
+  const base = path.join(wdir, 'base.json');
+  { const H = new DA({ seed: SEED, quiet: true }); let r = await H.run({ command: 'newSeason', args: { team: 'G' } }); if (MODE !== 'legacy') r = await H.run({ command: 'setPhysicsMode', args: { mode: MODE } }); r = await H.run({ command: 'advanceGames', args: { n: 2 } }); r = await H.run({ command: 'exportSave', args: { path: base } }); if (!r.ok) throw new Error('base'); }
+  // ---- G-1：試合采配の最後の1日のエラー ----
+  { const C = await load(DA, base); const c = await playLive(C); const c1 = fin(C);
+    rec(`G-1[${MODE}] 対照`, 'エラーなしで試合采配（liveStart notify:start → liveCommand auto:both）', c.a.ok && c.b && c.b.ok && c.b.done ? null : false, { pend: c.pend, a: em(c.a), b: c.b && em(c.b), done: c.b && c.b.done });
+    for (const [nm, D] of [['直した版', DA], ['直す前の版', DB]]) {
+      const H = await load(D, base); const s0 = fin(H); const a = await H.run({ command: 'liveStart', args: { notify: 'start' } }); const pend = H._live ? H._live.pend : null;
+      if (!a.ok || a.done) { rec(`G-1[${MODE}] ${nm}`, 'liveStart が判断の場面で止まらなかった（試験できない）', false, em(a)); continue; }
+      const undo = inject(H, 'farmSim', 1); const b = await H.run({ command: 'liveCommand', args: { command: { auto: 'both' } } }); const fired = undo();
+      const act = H.liveStatus().active, s1 = fin(H), d = eqFin(s0, s1);
+      if (nm === '直した版') {
+        let resume = null; if (!act) { const r2 = await playLive(H); const s2 = fin(H); resume = r2.b && r2.b.ok && r2.b.done ? eqFin(s2, c1) : ['やりなおしが失敗：' + JSON.stringify(em(r2.b || r2.a))]; }
+        const pass = pend === 1 && fired === 1 && b.ok === false && b.error && b.error.code === 'LIVE_FAILED' && /試合のあとの/.test(b.error.message) && !act && d.length === 0 && resume && resume.length === 0;
+        rec(`G-1[${MODE}] ${nm}`, 'その日の最後の試合のあとの1日の処理（二軍の試合 farmSim）でエラー → LIVE_FAILED・試合采配が残らない・liveStart の前と一致・やりなおすと対照と同じ', pass, { pend, fired, b: em(b), liveActive: act, diffItems: d, diffKeys: d.length ? diffKeys(s0.st, s1.st).slice(0, 12) : [], resumeDiff: resume });
+      } else rec(`G-1[${MODE}] ${nm}`, '直す前のふるまい（記録）', null, { pend, fired, b: em(b), liveActive: act, diffItems: d });
+    }
+  }
+  // ---- G-2：liveStart の前進（_liveReady の kmPlayOne）のエラー・無効なモード ----
+  { const H0 = await load(DA, base); H0._act(); const G = H0.G; let found = null;
+    }
+  }
+  // ---- G-6（ヘッドレス）：「次の試合へ」（kmPlayOne）の中の evDispatch が投げる（のみこまれていた所） ----
+  { const CMD = { command: 'advanceGames', args: { n: 1 } };
+    for (const [nm, D] of [['直した版', DA], ['直す前の版', DB]]) {
+      const H = await load(D, base); const s0 = fin(H); H._act(); H.w.__injF = 0;
+      H.ev('(() => { const ok = kmPlayOne; let inK = 0; kmPlayOne = function () { inK++; try { return ok.apply(this, arguments); } finally { inK--; } }; const rule = [/./, () => { if (inK > 0 && !window.__injF) { window.__injF = 1; throw new Error("S3 試験のエラー（kmPlayOne の中の evDispatch）"); } return null; }]; EV_RULES.unshift(rule); window.__injU = () => { kmPlayOne = ok; const i = EV_RULES.indexOf(rule); if (i >= 0) EV_RULES.splice(i, 1); }; })()');
+      const r = await H.run(CMD); H._act(); try { H.w.__injU(); } catch (e) { } const fired = H.w.__injF; const s1 = fin(H), d = eqFin(s0, s1);
+      let evd = null; try { evd = H.ev('DAYTX.evd'); } catch (e) { evd = 'n/a'; }
+      if (!fired) { rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す）', null, { ok: r.ok, me: !!(H._N() && H._N().me) }); continue; }
+      const pass = r.ok === false && /ev dispatch/.test(String(r.error && r.error.message)) && d.length === 0;
+      rec(`G-6h[${MODE}] ${nm}`, 'kmPlayOne の中の evDispatch が投げる → 明示のエラー（[npb] ev dispatch）・命令の前と一致', nm === '直した版' ? pass : null, { r: em(r), evd, diffItems: d });
+    }
+  }
+  const f = R.filter(x => x.st === 'FAIL').length, p = R.filter(x => x.st === 'PASS').length; console.log(`SUMMARY pass ${p} fail ${f} info ${R.length - p - f}`); process.exit(0);

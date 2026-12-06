@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "セーブ全体\|物理の記録\|function items\|dropMs\|ai1035Arc\|'at'" $S/harness/s3_lib.js | cut -c1-400 | head -20

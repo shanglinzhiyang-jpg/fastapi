@@ -1,0 +1,3 @@
+OK
+52:    if (ci4MemoOff() || ko == null) { CI4_MEMO.skip++; return _au.call(this, N, opt); } return ci4MemoRec('audit', ci4MemoRecKey(N, rec), 'audit\u0004' + ko,
+56:    return ci4MemoRec('repeat', rj, 'repeat\u0004' + ko, () => _rp.call(this, recent, opt)); };

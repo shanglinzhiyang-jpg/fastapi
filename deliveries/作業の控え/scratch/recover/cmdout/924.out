@@ -1,0 +1,14 @@
+  const requested=r.first,exception=o.override?'MANAGER':F.z===4&&f.c02?'CENTER-02':F.t==='fk'&&finalHigh(F.z)?'FORK-HIGH':null;
+  const audit={id:decisionId,rev:revision,model:AI1035.engine,tuning:t.tuning,count:[st.cnt.b,st.cnt.s],countN:st.cnt.n,
+    requested,initial:n.first,pitcher:alt??null,agreed:selected,best:r.best,minimum:Q(r.best),qRequest:Q(requested),qFirst:Q(n.first),qAgreed:Q(selected),
+    loss:finalRound(w.target[idx+9]-r.min),exception,alternativeQ:Number.isFinite(f.safeMin)?finalRound(f.safeMin):null,
+    reason:req,agreement:neg,plan,approval:!!exception,tier:r.wins?'WP（RE24上限内）':'RE24',winProbability:r.wins?finalRound(w.wp[selected]):null,pBall:w.target[idx],legal:o.targets.length,
+    J:finalRound(r.evaluate(selected)),seed:r.seed,refused};
+  if(r.capture)audit.prob=Array.from(w.target.subarray(idx,idx+9),finalRound);
+  if(exception&&!o.override){audit.compared=o.targets.map((_,i)=>i).filter(i=>i!==selected);audit.exceptionId=decisionId+'/'+exception;}
+  if(st.ctx.onDecisionAudit)st.ctx.onDecisionAudit({st,policy:r.forced,options:o,decision:audit,work:w,facts:f});
+  return audit;
+}
+function finalSnapPolicy(st,key){const old=st._pendingPolicy;st._pendingPolicy={key,rev:old?old.rev+(old.key!==key):0};}
+80006:  data: () => OB_DATA, fx: k => TR_FX[k] || null, build: (N, v) => obBuild(N, v), preview: v => trObPreview(v), find: id => OB_DATA.find(v => v.id === id) || null,
+131270:      preview: F.player ? (() => { const out = {}; for (const ph of Object.keys(OCP_PH)) { try { out[ph] = ocpPlan(N, my, ph, F.player); } catch (e) { out[ph] = null; } } return out; })() : null,

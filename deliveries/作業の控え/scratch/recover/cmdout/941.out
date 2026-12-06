@@ -1,0 +1,16 @@
+        V.__ztrk = { zx, zy: zy + num(PT.oy), zw, zh, r };
+        for (let z = 0; z < 9; z++) ptHit(zx + (z % 3) * zw / 3, zy + Math.floor(z / 3) * zh / 3, zw / 3, zh / 3, () => { tt.sfx('cursor'); set(z); }, o);
+        ptHit(zx, zy - r, zw, r, () => { tt.sfx('cursor'); set(9); }, o); ptHit(zx, zy + zh, zw, r, () => { tt.sfx('cursor'); set(10); }, o);
+        ptHit(zx - r, zy, r, zh, () => { tt.sfx('cursor'); set(11); }, o); ptHit(zx + zw, zy, r, zh, () => { tt.sfx('cursor'); set(12); }, o);
+      } else V.__ztrk = null;
+      y = lv6BrkPanel(c, V, L, y, cw);
+      return lv4LastResult(c, V, L, y, cw, 0);
+    } catch (er) { console.error('[live] dot trk', er); return _trk9.apply(this, arguments); }
+  };
+}
+
+// ===== 試合采配：「打球」タブ（球跡の横）。打った打球の速度・角度・飛距離・滞空時間・質・方向・打った球をドット絵で =====
+// ・打球（lvBatted）に角度・滞空時間・最高到達点・バレルかどうか・安打になる確率などを足す（乱数は使わず、打球の値から決める）
+// ・打席が終わるたびに、この試合の打球の記録（V.bbLog）に入れる。一覧の行をタップすると、その打球をくわしく出す
+const BB8_Q = {
+2

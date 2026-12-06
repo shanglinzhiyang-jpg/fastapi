@@ -1,0 +1,9 @@
+27573:const FINAL_GOALS=[],FINAL_GOAL_INDEX=new Map();
+27575:function finalActive(st,f,phase){
+function finalActive(st,f,phase){
+  const rows=[],groups=new Set(),mix=clamp(st.prof.share,.5,1),profile=st.prof;
+  function use(i){const r=FINAL_RULES[i],style=r[2],share=style<0?1:style===profile.main?mix:style===profile.sub?1-mix:0;
+    if(!share)return;rows.push({i,goal:r.goal,g:r[1],weight:share*(style<0?(r[1]>=33?1.2:1):1.6)*(.7+profile.level*.03)});groups.add(r[1]);}
+  finalApplicable(f,phase,profile.main,profile.sub,use);
+  // Le poids d'une famille ne dépend pas du nombre de phrases de son dictionnaire.
+  const norm={};for(const r of rows)norm[r.g]=(norm[r.g]||0)+r.weight;

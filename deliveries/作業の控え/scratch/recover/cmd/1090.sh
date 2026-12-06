@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls -t $S/harness/*.js | xargs grep -l "plogAnalysis\|zpl-src" 2>/dev/null | head -3; f=$(ls -t $S/harness/*.js | xargs grep -l "zpl-src" 2>/dev/null | head -1); echo $f; head -60 $f | cut -c1-300

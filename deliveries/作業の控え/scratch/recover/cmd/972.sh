@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; node -e "const j=require('$O/mode_restore_before.json'); console.log('err',j.err); for(const c of j.checks) console.log(c.id, c.res||c.ok||c.st, String(c.desc||c.label||'').slice(0,60), JSON.stringify(c.detail||c.d||'').slice(0,300))"; grep -n "^ERR\|Error\|FAIL" $O/mode_restore_before.log | head | cut -c1-300

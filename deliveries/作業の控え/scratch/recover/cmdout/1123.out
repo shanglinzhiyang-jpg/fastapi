@@ -1,0 +1,24 @@
+const daytxMark = (tag, e) => { try { const tx = BP4TXF.cur; if (tx && tx.daytx && !tx.fail) tx.fail = { tag, msg: String(e && e.message || e).slice(0, 240) }; } catch (x) { } try { if (daytxHL()) console.error(tag, e); } catch (x) { } };
+{ if (typeof E !== 'undefined' && E && typeof E.Tn === 'function') { const _tn = E.Tn; E.Tn = function (f) {
+  if (typeof f !== 'function') return _tn.apply(this, arguments);
+  const w = function () { if (daytxOff()) return f.apply(this, arguments); try { const r = f.apply(this, arguments); if (r && typeof r.then === 'function') r.then(null, e => daytxMark('[host] hook', e)); return r; } catch (e) { daytxMark('[host] hook', e); throw e; } };
+  return _tn.call(this, w); }; } }
+// 自動の練習（1週間・1か月）：その日の写しは、自動の練習の前から取る
+{ const _ap = soloAutoPrac; soloAutoPrac = function (g, N) {
+  if (!daytxOn(g) || BP4TXF.cur) return _ap.apply(this, arguments);
+  DAYTX.pre = { day: g.state.day, snap: bp4TxSnap(g) }; DAYTX.preFail = null;
+  try { return _ap.apply(this, arguments); } catch (e) { DAYTX.preFail = { tag: '[solo] auto', msg: String(e && e.message || e).slice(0, 240) }; throw e; }
+}; }
+// ホストの1日（日付・体力・毎日の処理すべて）。E.Oa はホストの Game（ブラウザ）・ヘッドレスの代わりの Game
+{ const GP = typeof E !== 'undefined' && E && E.Oa && E.Oa.prototype; if (GP && typeof GP.soloNextDay === 'function') { const _sd = GP.soloNextDay; GP.soloNextDay = function () {
+  const g = this; if (daytxOff()) return _sd.apply(this, arguments);
+  const pre = DAYTX.pre && g.state && DAYTX.pre.day === g.state.day ? DAYTX.pre.snap : null, pf = DAYTX.preFail; DAYTX.pre = null; DAYTX.preFail = null;
+  const chk = daytxCheck(g);
+  if (chk) { if (pre) { try { bp4TxRestore(g, pre); } catch (e) { } } daytxStop(g, '1日の処理', chk, null); if (BP4TXF.depth > 0) BP4TXF.halt = true; return; }
+  if (!daytxOn(g)) return _sd.apply(this, arguments);
+  if (pf && pre) { const rec = daytxDone(g, { where: '1日の処理', fail: pf }, pre); g.morningNotes = (g.morningNotes || []).concat([daytxNote(rec)]); return; }
+  return daytxRun(g, '1日の処理', () => _sd.apply(this, arguments), rec => { g.morningNotes = (Array.isArray(g.morningNotes) ? g.morningNotes : []).concat([daytxNote(rec)]); }, pre);
+}; } }
+1:// 修正版 S3 のブラウザ 30 日（計画 D-1 のブラウザ・D-3・B-6・E-1・E-2）
+8:// ・E-2：30 日のあとのヒープ（gc のあと）が、包みなしより +10% 以内。1日の写しの大きさ（状態の JSON）を記録。
+69:    C(`E-2[${M}]`, `${DAYS} 日のあとのヒープ（gc のあと）が、包みなしより +10% 以内（1日の写しの大きさ＝状態の JSON の長さも記録）`, Y.heap1 != null && Z.heap1 != null && Y.heap1 <= Z.heap1 * 1.10, { heapOnMB: +(Y.heap1 / 1048576).toFixed(1), heapOffMB: +(Z.heap1 / 1048576).toFixed(1), heapBeforeMB: +(X.heap1 / 1048576).toFixed(1), ratio: +(Y.heap1 / Z.heap1).toFixed(3), stateJsonMB: +(Y.stLen / 1048576).toFixed(2) });

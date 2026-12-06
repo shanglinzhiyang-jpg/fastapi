@@ -1,0 +1,48 @@
+aud_ci4.js:5:const CI4_UI = { open: {}, by: 'team', kind: 'C' };
+aud_ci4.js:6:const CI4_CSS = `#npb-ai-strategy .ci4-ci{display:block;font-size:.68rem;line-height:1.25;color:#9fb0d8;font-weight:600;white-space:nowrap}
+aud_ci4.js:13:function ci4Css(root) { try { if (root && !root.querySelector('style[data-ci4]')) { const s = document.createElement('style'); s.dataset.ci4 = '1'; s.textContent = CI4_CSS; root.append(s
+aud_ci4.js:14:const ci4Esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+aud_ci4.js:15:const ci4P1 = v => (v * 100).toFixed(1) + '%';
+aud_ci4.js:17:const ci4Cell = r => !r || !r.n ? '—<small class="ci4-ci">分母 0</small>' : `${ci4P1(r.rate)}<small class="ci4-ci">${r.k.toLocaleString()}/${r.n.toLocaleString()}・幅 ${ci4P1(r.ci[
+aud_ci4.js:18:const ci4Form = (on, why) => on ? `<span class="ci4-form">形成中</span><small class="ci4-ci">${ci4Esc(why)}</small>` : '';
+aud_ci4.js:19:function ci4Defs(parent, list) { const ul = aiuiE('ul', 'ci4-def', parent); for (const [k, v] of list) { const li = aiuiE('li', null, ul); aiuiE('b', null, li, k + '：'); li.append(docu
+aud_ci4.js:20:function ci4Lazy(parent, id, title, draw) {
+aud_ci4.js:27:const ci4Who = (N, kind, id) => { try { if (kind === 'T' || kind === 'team') return plogTm(id); if (kind === 'count') return `${String(id)[0]}ボール${String(id)[2]}ストライク`; i
+aud_ci4.js:30:function ci4PlogSection(N, box) {
+aud_ci4.js:62:function ci4PlogRedraw(box) { try { if (CI4_UI.lastN) plogDraw(CI4_UI.lastN, box); } catch (e) { console.error('[ci4] redraw', e); } }
+aud_ci4.js:65:function ci4AiSection(N, dlg, pane) {
+aud_ci4.js:108:  if (typeof plogDraw === 'function') { const _pd = plogDraw; plogDraw = function (N, box) { const r = _pd.apply(this, arguments); try { CI4_UI.lastN = N; if (!CI4_OFF() && typeof docum
+aud_ci4.js:109:  if (typeof AIUI_VIEW !== 'undefined' && AIUI_VIEW && typeof AIUI_VIEW.analysis === 'function') { const _an = AIUI_VIEW.analysis; AIUI_VIEW.analysis = function (N, sc, dlg, pane, St) {
+core_ci4.js:13:const CI4_V = 'ci4-s1-1';
+core_ci4.js:15:const CI4_MIN = { pitch: 200, count: 30, pair: 100, reason: 1 };
+core_ci4.js:16:const CI4_OFF = () => { try { return typeof window !== 'undefined' && !!window.__CI4_OFF; } catch (e) { return false; } };
+core_ci4.js:17:const ci4Pt = t => (t && PT_N[t]) || (t ? String(t) : '未記録');
+core_ci4.js:18:const ci4Pz = (p, side) => p ? `${ci4Pt(p[0])}・${lvCourse(p[1], side === 'L' ? 'L' : 'R')}` : '未記録';
+core_ci4.js:19:const ci4Eq = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
+core_ci4.js:20:const ci4Pop = n => (n & 1) + ((n >> 1) & 1) + ((n >> 2) & 1);
+core_ci4.js:22:function ci4Wilson(k, n) { if (!n) return null; const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+core_ci4.js:23:const ci4Rate = (k, n) => ({ k, n, rate: n ? k / n : null, ci: ci4Wilson(k, n) });
+core_ci4.js:24:const ci4Clone = o => o == null ? o : JSON.parse(JSON.stringify(o));
+core_ci4.js:28:function ci4DictStats(rules) {
+core_ci4.js:44:function ci4DictFire(rules, book) {
+core_ci4.js:58:function ci4Repeat(recent, opt) {
+core_ci4.js:84:function ci4PlogPred(C, f) {
+core_ci4.js:91:const ci4Key = (C, i, by) => { const a = C.P.pa[i], A = C.A; if (by === 'count') return C.P.b[i] + '-' + C.P.s[i]; if (by === 'c') return A.c[a] >= 0 ? C.id[A.c[a]] : '_'; if (by === 'p
+core_ci4.js:94:function ci4Center(C, f, by) {
+core_ci4.js:118:function ci4Count12(C, f) {
+core_ci4.js:133:const CI4_BAT_DEF = [
+core_ci4.js:140:function ci4Battery(N, kind, y) {
+core_ci4.js:158:const CI4_CHECKS = {
+core_ci4.js:167:const CI4_COND_CI = { c01: 'CI-237', ahead: 'CI-237', c10: 'CI-239', ballsAhead: 'CI-239', foul: 'CI-249', whiff: 'CI-249', lastCalled: 'CI-249', success: 'CI-249', foulKnown: 'CI-249'
+core_ci4.js:169:function ci4NewH() { return { n: 0, pa: 0, last: null, prev: null, prior: null, repeat: 0, byType: {}, byZone: Array.from({ length: 13 }, () => [0, 0]), mode: 'balance', count: {}, pri
+core_ci4.js:171:function ci4Facts(x, h, G, first) {
+core_ci4.js:204:function ci4Commit(x, h, G) {
+core_ci4.js:227:function ci4Render(tpl, labels) {
+core_ci4.js:233:let CI4_TPL = null;
+core_ci4.js:234:function ci4TplIndex() { if (CI4_TPL) return CI4_TPL; const m = new Map(); FINAL_RULES.forEach((r, i) => { for (const tp of r[6]) m.set(tp[0], { i, rule: r, text: tp[1] }); }); CI4_TPL
+core_ci4.js:235:function ci4Audit(N, opt) {
+core_ci4.js:287:const CI4_FLAG = new WeakMap();
+core_ci4.js:288:function ci4FlagMap(N) { const S = N && N.S, book = S && S.ai1035; if (!book) return new Map(); const c = CI4_FLAG.get(book); const sig = (book.recent || []).map(g => g.key + ':' + (g.
+core_ci4.js:292:function hlCi4(N, what, a) {
+core_ci4.js:307:const CI4_AUD = new WeakMap();
+core_ci4.js:317:function ci4LeadRows(d, t, q, side) {

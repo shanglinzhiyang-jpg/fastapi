@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps -eo pid,ppid,rss,etime,args --sort=-rss | grep -E "chrome-headless|node " | grep -v grep | head -12 | awk '{printf "%s %s %dMB %s ", $1,$2,$3/1024,$4; for(i=5;i<=NF&&i<9;i++) printf "%s ", substr($i,1,60); print ""}'; free -m | sed -n 2p

@@ -1,0 +1,71 @@
+// ============================ C3・C5：全試合の一球の記録（N.plog）から ============================
+// 守備球団・捕手・投手で絞る（ID は記録の表の番号に直す）
+function ci4PlogPred(C, f) {
+  const F = f || {}, A = C.A, P = C.P, id = v => { const i = C.id.indexOf(v); return i < 0 ? -9 : i; }, T = [];
+  if (F.team) T.push(i => { const a = P.pa[i], G = C.g[A.g[a]]; return (A.bot[a] ? G.a : G.h) === F.team; });
+  if (F.c) { const k = id(F.c); T.push(i => A.c[P.pa[i]] === k); }
+  if (F.p) { const k = id(F.p); T.push(i => A.p[P.pa[i]] === k); }
+  return i => { for (const t of T) if (!t(i)) return false; return true; };
+}
+const ci4Key = (C, i, by) => { const a = C.P.pa[i], A = C.A; if (by === 'count') return C.P.b[i] + '-' + C.P.s[i]; if (by === 'c') return A.c[a] >= 0 ? C.id[A.c[a]] : '_'; if (by === 'p') return C.id[A.p[a]];
+  if (by === 'team') { const G = C.g[A.g[a]]; return A.bot[a] ? G.a : G.h; } return 'all'; };
+// C3：中央の集計（CI-215）。「要求」は 1035 の第1候補（記録 rt・rz。申告敬遠の球は除く）
+function ci4Center(C, f, by) {
+  if (!C) return null; const P = C.P, A = C.A, pred = ci4PlogPred(C, f), G = new Map(), mk = () => ({ n: 0, ibb: 0, reqN: 0, reqC: 0, actN: 0, actC: 0, offN: 0, offC: 0, cenN: 0, cenMiss: 0, pa3: 0, bb3: 0 });
+  const grp = k => { let g = G.get(k); if (!g) { g = mk(); G.set(k, g); } return g; };
+  const cBB = C.rk.map(s => String(s).split('/')[1] === 'BB');
+  let curKey = null, cur = null;
+  const closePa = () => { if (!cur) return; if (!cur.ibb && cur.three && cur.done) for (const g of cur.gs) { g.pa3++; if (cur.bb) g.bb3++; } cur = null; };
+  for (let i = 0; i < C.np; i++) {
+    const a = P.pa[i], pk = A.g[a] + ':' + A.no[a]; if (pk !== curKey) { closePa(); curKey = pk; cur = { ibb: false, three: false, done: false, bb: false, gs: [] }; }
+    if (!pred(i)) continue;
+    const gs = by && by !== 'all' ? [grp('all'), grp(ci4Key(C, i, by))] : [grp('all')]; for (const g of gs) if (!cur.gs.includes(g)) cur.gs.push(g);
+    if (P.ibb[i]) { cur.ibb = true; for (const g of gs) g.ibb++; continue; }
+    const rk = String(C.rk[P.rk[i]] || '/'), res = rk.split('/')[1] || ''; if (P.b[i] === 3) cur.three = true; if (res) { cur.done = true; cur.bb = cBB[P.rk[i]]; }
+    const hasR = P.rt[i] < 30 && P.rz[i] < 13, hasZ = P.z[i] < 13;
+    for (const g of gs) { g.n++;
+      if (hasZ) { g.actN++; if (P.z[i] === 4) g.actC++; }
+      if (hasR) { g.reqN++; if (P.rz[i] === 4) g.reqC++; if (hasZ) { if (P.rz[i] !== 4) { g.offN++; if (P.z[i] === 4) g.offC++; } else { g.cenN++; if (P.z[i] !== 4) g.cenMiss++; } } } }
+  }
+  closePa();
+  const out = [...G.entries()].map(([k, g]) => ({ key: k, n: g.n, ibb: g.ibb, req: ci4Rate(g.reqC, g.reqN), actual: ci4Rate(g.actC, g.actN), offToCenter: ci4Rate(g.offC, g.offN), centerMissed: ci4Rate(g.cenMiss, g.cenN), threeBallWalk: ci4Rate(g.bb3, g.pa3), forming: k !== 'all' && g.reqN < (by === 'count' ? CI4_MIN.count : CI4_MIN.pitch) }));
+  const all = out.find(r => r.key === 'all') || { key: 'all', n: 0, ibb: 0, req: ci4Rate(0, 0), actual: ci4Rate(0, 0), offToCenter: ci4Rate(0, 0), centerMissed: ci4Rate(0, 0), threeBallWalk: ci4Rate(0, 0), forming: false };
+  const rows = out.filter(r => r.key !== 'all').sort((a, b) => by === 'count' ? (HRP_COUNTS.indexOf(a.key) - HRP_COUNTS.indexOf(b.key)) : (b.req.n - a.req.n || (a.key < b.key ? -1 : 1)));
+  return { y: C.y, by: by || 'all', filter: { ...(f || {}) }, all, rows };
+}
+// C5：12 カウントの表（要求の球種・高低・内外・ゾーン内率・結果。要求のある球だけ、申告敬遠を除く）
+function ci4Count12(C, f) {
+  if (!C) return null; const P = C.P, A = C.A, pred = ci4PlogPred(C, f), M = new Map(HRP_COUNTS.map(k => [k, { key: k, n: 0, types: {}, high: 0, mid: 0, low: 0, inner: 0, middle: 0, outer: 0, zin: 0, center: 0, actZin: 0, actN: 0, k: {} }]));
+  for (let i = 0; i < C.np; i++) {
+    if (P.ibb[i] || !(P.rt[i] < 30 && P.rz[i] < 13) || !pred(i)) continue; const r = M.get(P.b[i] + '-' + P.s[i]); if (!r) continue;
+    const z = P.rz[i], side = A.side[P.pa[i]] ? 'L' : 'R', t = C.tp[P.rt[i]], kk = String(C.rk[P.rk[i]] || '/').split('/')[0] || '_';
+    r.n++; r.types[t] = (r.types[t] || 0) + 1; if (finalHigh(z)) r.high++; else if (finalLow(z)) r.low++; else r.mid++;
+    if (finalInner(z, side)) r.inner++; else if (finalOuter(z, side)) r.outer++; else r.middle++; if (z < 9) r.zin++; if (z === 4) r.center++;
+    if (P.z[i] < 13) { r.actN++; if (P.z[i] < 9) r.actZin++; } r.k[kk] = (r.k[kk] || 0) + 1;
+  }
+  const rows = [...M.values()].map(r => ({ ...r, types: Object.entries(r.types).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), zone: ci4Rate(r.zin, r.n), forming: r.n < CI4_MIN.count }));
+  return { y: C.y, filter: { ...(f || {}) }, rows, n: rows.reduce((s, r) => s + r.n, 0) };
+}
+
+// ============================ C4：首振り・合意・要求の達成 ============================
+// 1035 の年の集計（S.ai1035.stat：全球団の公式戦）と、全試合の一球の記録（N.plog の要求と実投球）を、定義と分母をつけて1つの表にする
+const CI4_BAT_DEF = [
+  ['球数', '1035 の年の集計の球数（手動・作戦・申告敬遠の球をふくむ全投球）'],
+  ['首振り率', '首振りが1回以上あった球 ÷ 全投球（S.ai1035.stat の shake÷n）'],
+  ['首振りなし', '首振りなしで合意した球 ÷ 1035 が判断した球（手動・作戦を除く。組の行だけ：same÷diagN）'],
+  ['合意区画どおり', '実投球の区画が合意の区画と同じだった球 ÷ 全投球（1−miss÷n）'],
+  ['要求どおり', '捕手の要求（1035 の第1候補）と実投球の球種・区画がどちらも同じ ÷ 要求の記録がある球（申告敬遠を除く。N.plog）'],
+  ['要求の区画どおり', '捕手の要求の区画と実投球の区画が同じ ÷ 要求の記録がある球（同上）']];
+function ci4Battery(N, kind, y) {
+  const K = ['C', 'P', 'X', 'T'].includes(kind) ? kind : 'C', S = N && N.S, book = S && S.ai1035, stat = book && isObj(book.stat) ? book.stat : {};
+  const yy = y != null ? +y : num(S && S.y), C = typeof plogCols === 'function' ? plogCols(N, yy) : null, pl = new Map();
+  if (C) { const P = C.P, A = C.A; for (let i = 0; i < C.np; i++) { if (P.ibb[i] || !(P.rt[i] < 30 && P.rz[i] < 13) || !(P.t[i] < 30 && P.z[i] < 13)) continue; const a = P.pa[i], G = C.g[A.g[a]];
+      const cid = A.c[a] >= 0 ? C.id[A.c[a]] : null, pid = C.id[A.p[a]], key = K === 'C' ? cid : K === 'P' ? pid : K === 'X' ? (cid ? cid + '|' + pid : null) : (A.bot[a] ? G.a : G.h); if (!key) continue;
+      let o = pl.get(key); if (!o) { o = { n: 0, tz: 0, z: 0 }; pl.set(key, o); } o.n++; if (P.rz[i] === P.z[i]) { o.z++; if (P.rt[i] === P.t[i]) o.tz++; } } }
+  const rows = [];
+  for (const [k, a] of Object.entries(stat)) { if (k[0] !== K) continue; const id = k.slice(1), q = pl.get(id) || { n: 0, tz: 0, z: 0 };
+    rows.push({ id, n: num(a.n), normal: num(a.normal), shake: ci4Rate(num(a.shake), num(a.n)), noShake: K === 'X' ? ci4Rate(num(a.same), num(a.diagN)) : null, agreedZone: ci4Rate(num(a.n) - num(a.miss), num(a.n)),
+      reqN: q.n, reqTZ: ci4Rate(q.tz, q.n), reqZ: ci4Rate(q.z, q.n), forming: num(a.n) < (K === 'X' ? CI4_MIN.pair : CI4_MIN.pitch) }); }
+  rows.sort((a, b) => b.n - a.n || (a.id < b.id ? -1 : 1));
+  return { kind: K, y: yy, tuning: book ? book.tuning : null, games: book ? num(book.games) : 0, plogYear: C ? C.y : null, min: K === 'X' ? CI4_MIN.pair : CI4_MIN.pitch, def: CI4_BAT_DEF.map(x => x.slice()), rows };
+}

@@ -1,0 +1,14 @@
+// ===== 修正版 S3：1日の処理の完全な復旧（始める前の検査・途中のエラーで1日まるごと元にもどす） =====
+// 計画と合格基準：deliveries/計画/修正版S3_1日の処理の完全な復旧_計画と合格基準.md（コードの前に書いた）
+// 1) 始める前の検査（ブラウザ・ヘッドレス）：物理の状態が無効（bp2ModeOf の ok:false＝未知のモード・physics-v1 の版のちがい・追加の処理の設定の誤り）なら、
+//    日付・練習・試合・成績・乱数を何も変えずに止める。入口：soloNext（次の日へ・1週間・1か月）・ホストの1日（Game.soloNextDay）・残りの日の advance・kmPlayOne・kmLiveRound。
+// 2) 1日まるごとの取り消し（ブラウザ）：「1日」＝その日の自動の練習（1週間・1か月）＋ホストの1日（日付・体力・毎日の処理 HOOKS すべて）。
+//    始める前にセーブと同じ中身などを取っておき（bp4tx と同じ写し）、その日の中でのみこまれたエラー（DAYTX_TAG）・物理の反映の失敗・HOOKS が投げたエラーがあれば、
+//    全部を元にもどす（日付も進めない）。1週間・1か月の残りの日は進めない。監督の1試合（kmPlayOne）・試合采配（kmLiveRound）も、すべてのモードで同じ方法でもどす。
+// 3) ヘッドレス：1日ごとの写しは取らない（命令ごとに全部をもどす仕組みを前から持つ）。命令のエラーとみなす印を DAYTX_TAG にそろえる（headless-api.js が読む）。
+// ・ゲームの乱数・AI の判断・試合と物理の計算・1035 FINAL・セーブの形は変えない。セーブに新しいキーを足さない（写しと数はこのモジュールの変数だけ）。
+// ・window.__DAYTX_OFF が真なら、この包みは何もしない（修正版 S2 と同じ動き。性能の比べ・もしものとき用）。
+// 4) 版2（独立した審査のあと。計画 7章）：写しに記事の候補 K68_BUF・監督のまとめの試合 KM_BATCH を足す（R3・R5）。開幕を待つ日は押す前の状態までもどす（R4）。
+//    evDispatch が投げたら印（R8）。取り消したときの文に進んだ日数（R9）。閉じ忘れの取り消しを閉じる（R10）。ヘッドレスの試合采配の直し（R1・R2）は headless-live.js。
+14:const DAYTX_VER = 's3-daytx-2'; // 2：独立した審査の指摘 R3〜R5・R8〜R10 の直し（計画 7章）
+174:function daytxInfo() { return { ver: DAYTX_VER, off: daytxOff(), on: typeof window !== 'undefined' && window.__game ? daytxOn(window.__game) : false, n: DAYTX.n, stop: DAYTX.stop, evd: DAYTX.evd, press: DAYTX.press, stale: DAYTX.stale, log: DAYTX.log.map(x => ({ ...x })), tag: String(DAYTX_TAG) }; }

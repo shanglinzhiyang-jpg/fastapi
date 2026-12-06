@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "^tb()\|^th()\|^t()\|heavy.sh" $S/out/r101z/run.sh | head -8 | cut -c1-250; grep -c "^ *tb \|^ *th \|^ *t " $S/out/r101z/run.sh; grep -n "==>" $S/out/r101z/run.out 2>/dev/null | tail -3; ls $S/out/r101z/ | head -30

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z3.html; grep -o ".\{160\}recent\.\(push\|unshift\|shift\|splice\|length *>\).\{200\}" $H | head -8; echo; grep -o ".\{120\}\.rows\.push(.\{160\}" $H | grep -i "final\|1035\|lead" | head -5

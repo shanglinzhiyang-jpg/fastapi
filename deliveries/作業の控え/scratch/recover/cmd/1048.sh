@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; mkdir -p headless145 && (cd headless144 && tar cf - --exclude=engine.js --exclude=.ok --exclude='*.pre_s3b' .) | (cd headless145 && tar xf -); time bash work/s3/rb.sh O57z2 $S/work/s3/mods_s3c headless145 2>&1 | tail -5

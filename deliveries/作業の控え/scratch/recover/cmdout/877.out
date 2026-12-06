@@ -1,0 +1,24 @@
+headless-api.js DIFF
+headless-cli.mjs same
+ai-direct.js same
+81:      ev(`alogPut = async function (k, v) { return window.__hlLogPut(k, v); }`); ev(`alogGetRaw = async function (k) { return window.__hlLogGet(k); }`); ev(`alogDel = async function (k) { return window.__hlLogDel(k); }`);
+453:for (const m of RO_METHODS) { const f = DotHeadless.prototype[m]; if (typeof f !== 'function') continue; DotHeadless.prototype[m] = function (...a) { return this._ro(() => f.apply(this, a)); }; }
+    if (id) this.requests.set(id, true);
+    return { requestId: id, command: req.command, engineVersion: ENGINE_VERSION, ms: Number((process.hrtime.bigint() - t0) / 1000000n), ...out };
+  }
+}
+/* O51〜：読むだけの命令（分析・一覧）は、何回実行しても乱数・時計・演出の乱数を変えない。実行の前の値を覚えて、終わったら元に戻す（変わっていたら roChanged に数える） */
+const RO_METHODS = ['getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOffseason', 'getOffseasonList', 'getRosterList', 'getTeamList', 'getDevList', 'getRecent', 'getSplits', 'searchPitches', 'getAwards', 'getBody', 'getScenario'];
+DotHeadless.prototype._ro = function (fn) {
+  const N = this._N(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null, fx = N ? N.fxr : undefined;
+  const back = () => { this._act(); let ch = 0; if (this._rngState() !== rng) { this.w.__rng.setState(rng); ch++; } if (this.w.__detGet && this.w.__detGet() !== clk) { this.w.__detSet(clk); ch++; } const N2 = this._N(); if (N2 && N2 === N && N2.fxr !== fx) { if (fx === undefined) delete N2.fxr; else N2.fxr = fx; ch++; } if (ch) this.roChanged = (this.roChanged || 0) + 1; };
+  let r; try { this._act(); r = fn(); } catch (e) { back(); throw e; }
+  if (r && typeof r.then === 'function') return r.then(v => { back(); return v; }, e => { back(); throw e; });
+  back(); return r;
+};
+for (const m of RO_METHODS) { const f = DotHeadless.prototype[m]; if (typeof f !== 'function') continue; DotHeadless.prototype[m] = function (...a) { return this._ro(() => f.apply(this, a)); }; }
+/* O53〜：試合中の判断（継投・代打など）・判断要求の通知・試合途中からの再開 */
+require('./headless-live.js')(DotHeadless, HeadlessError);
+/* P7（A1）：本体が受けつける命令の一覧（run の case から取る。live の命令もふくむ）と、状態を変える命令の表（WRITE_CMDS）を出す。
+   コマンドライン（headless-cli.mjs）は、この2つの表を使う（別の古い表を持たない。P6 の BP7-54：setPhysicsMode だけを実行してもセーブされなかった） */
+const COMMANDS = Object.freeze([...new Set([...DotHeadless.prototype.run.toString().matchAll(/case '(\w+)'/g)].map(m => m[1]))]);

@@ -1,0 +1,95 @@
+// ============================ C6：理由の構造の検査 ============================
+// 記録（S.ai1035.recent の行）から、1035 が理由を選んだときの状態（同じ試合の中の対戦の履歴 h）を作りなおし、
+// 理由の規則の条件のうち「記録で決まるもの」が成り立っていたか・差し込みの文字・段階と主体・比較の候補を確かめる。
+// 写しの元：finalSetup・finalCommit・finalMark・finalFacts・finalWords・finalEvidence・finalNegotiate（1035 FINAL。読むだけ）
+const CI4_CHECKS = {
+  'stage.request': { ci: ['CI-264', 'CI-267'], label: '要求の理由：捕手がサインを出した球だけ・理由の候補＝記録の捕手の要求' },
+  'stage.agreement': { ci: ['CI-264', 'CI-265'], label: '合意の理由：首振りがあった球だけ・理由の候補＝記録の合意' },
+  'stage.manual': { ci: ['CI-267'], label: '手動・作戦・申告敬遠の球に、自動の理由が無い' },
+  'text.slots': { ci: ['CI-206', 'CI-207', 'CI-248', 'CI-253'], label: '文面の差し込み（球種・コース・前の球・投手）が記録と一致（前の球は実投球）' },
+  'group.dup': { ci: ['CI-270'], label: '同じ球の同じ段階で、同じ群の理由を重ねない・同じ規則を重ねない' },
+  'compare': { ci: ['CI-271'], label: '比べた候補がある（候補とちがう・寄与が正）' },
+  'cond': { ci: ['CI-237', 'CI-239', 'CI-249', 'CI-259', 'CI-260', 'CI-261', 'CI-265'], label: '規則の条件のうち記録で決まるものが成り立つ' } };
+// 条件と CI の対応（報告用）
+const CI4_COND_CI = { c01: 'CI-237', ahead: 'CI-237', c10: 'CI-239', ballsAhead: 'CI-239', foul: 'CI-249', whiff: 'CI-249', lastCalled: 'CI-249', success: 'CI-249', foulKnown: 'CI-249', foulPull: 'CI-249', foulOppo: 'CI-249', foulUnknown: 'CI-249', hardFoul: 'CI-249',
+  dp: 'CI-259', third: 'CI-260', scoring: 'CI-260', loaded: 'CI-261', three: 'CI-261', full: 'CI-261', zoneOnly: 'CI-265', pitchOnly: 'CI-265' };
+function ci4NewH() { return { n: 0, pa: 0, last: null, prev: null, prior: null, repeat: 0, byType: {}, byZone: Array.from({ length: 13 }, () => [0, 0]), mode: 'balance', count: {}, priorCounts: null, plan: null, cycle: false, modeChanged: undefined }; }
+// 判断のときの事実のうち、記録で決まるもの（undefined＝記録では決まらない）
+// 文面を記録から作りなおして比べる（finalWords の写し）。{finishPitch} は記録に無いので、どの球種でもよいとする
+function ci4Render(tpl, labels) {
+  const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), any = '(?:' + Object.values(PT_N).map(esc).join('|') + ')';
+  let re = '', i = 0; const line = String(tpl);
+  for (const m of line.matchAll(/\{(\w+)\}/g)) { re += esc(line.slice(i, m.index)); const k = m[1]; re += k === 'finishPitch' || labels[k] === undefined ? any : esc(labels[k]); i = m.index + m[0].length; }
+  re += esc(line.slice(i)); return new RegExp('^' + re + '$');
+}
+let CI4_TPL = null;
+function ci4TplIndex() { if (CI4_TPL) return CI4_TPL; const m = new Map(); FINAL_RULES.forEach((r, i) => { for (const tp of r[6]) m.set(tp[0], { i, rule: r, text: tp[1] }); }); CI4_TPL = m; return m; }
+function ci4Audit(N, opt) {
+  const o = opt || {}, S = N && N.S, book = S && S.ai1035, games = book && Array.isArray(book.recent) ? book.recent : [], rulesBy = new Map(FINAL_RULES.map((r, i) => [r[0], i])), TI = ci4TplIndex();
+  const chk = {}; for (const k of Object.keys(CI4_CHECKS)) chk[k] = { id: k, label: CI4_CHECKS[k].label, ci: CI4_CHECKS[k].ci.slice(), n: 0, fail: 0, skip: 0, ex: [] };
+  const cond = {}, flagged = [], pname = id => { const p = N && N.L && N.L.players && N.L.players[id]; return p ? p.n : undefined; };
+  let rows = 0, reasons = 0, gcount = 0;
+  const failAt = (k, x, r, why) => { const c = chk[k]; c.fail++; if (c.ex.length < 8) c.ex.push({ game: x.id ? String(x.id).split(':')[0] : null, row: x.id, code: r ? r.code : null, template: r ? r.template : null, text: r ? r.text : null, why }); };
+  for (const g of games) {
+    const R = Array.isArray(g && g.rows) ? g.rows : []; if (!R.length) continue; gcount++;
+    const flags = g.flags || null, G = { flags, learn: flags ? !!flags.duelLearning : true, legacy: g.tuning === 're24-1', lastArm: {}, publicP: {} }, hist = new Map();
+    for (const x of R) {
+      if (o.team && x.team !== o.team) { /* 履歴は両球団とも作る（相手の球の確定も同じ試合の状態） */ }
+      rows++; const key = [x.c, x.p, x.b, x.side].join('|'); let h = hist.get(key); if (!h) { h = ci4NewH(); hist.set(key, h); }
+      if (h.pa !== x.pa) { h.priorCounts = h.count; h.count = {}; h.prior = h.last; if (!G.legacy) h.plan = null; h.prev = h.last = null; h.repeat = 0; h.pa = x.pa; }
+      const rs = Array.isArray(x.reason) ? x.reason : [], show = !o.team || x.team === o.team, reqR = rs.filter(r => r.phase !== 'agreement'), agR = rs.filter(r => r.phase === 'agreement');
+      const first = reqR.length && reqR[0].ca ? reqR[0].ca : null, F = show && rs.length ? ci4Facts(x, h, G, first) : null, bad = new Set();
+      if (show) {
+        // 段階と主体
+        if (reqR.length) { chk['stage.request'].n++; if (x.source !== 'C' || reqR.some(r => r.ca && !ci4Eq(r.ca, x.req))) { failAt('stage.request', x, reqR[0], x.source !== 'C' ? '捕手のサインでない球に要求の理由' : '要求の理由の候補が記録の捕手の要求とちがう'); bad.add('stage.request'); } }
+        if (agR.length) { chk['stage.agreement'].n++; if (!num(x.reject) || agR.some(r => r.ca && !ci4Eq(r.ca, x.ag))) { failAt('stage.agreement', x, agR[0], !num(x.reject) ? '首振りの無い球に合意の理由' : '合意の理由の候補が記録の合意とちがう'); bad.add('stage.agreement'); } }
+        if (x.forced || x.exception === 'MANUAL') { chk['stage.manual'].n++; if (rs.length) { failAt('stage.manual', x, rs[0], x.exception === 'MANUAL' ? '申告敬遠・手動の球に自動の理由' : '手動・作戦の球（forced）に自動の理由'); bad.add('stage.manual'); } }
+        // 同じ群・同じ規則
+        if (rs.length > 1) { chk['group.dup'].n++; let dup = false; for (const ph of ['request', 'agreement']) { const gs = rs.filter(r => (r.phase === 'agreement') === (ph === 'agreement')).map(r => r.group); if (new Set(gs).size !== gs.length) dup = true; }
+          if (new Set(rs.map(r => r.code)).size !== rs.length) dup = true; if (dup) { failAt('group.dup', x, rs[0], '同じ群または同じ規則の理由が重なった'); bad.add('group.dup'); } }
+        for (const r of rs) {
+          reasons++; const ri = rulesBy.get(r.code), rule = ri == null ? null : FINAL_RULES[ri];
+          // 比べた候補
+          chk.compare.n++; if (!(num(r.alternative, -1) >= 0 && r.alternative !== r.candidate && num(r.delta) > 0) || (r.ca && r.aa && ci4Eq(r.ca, r.aa))) { failAt('compare', x, r, '比べた候補が無い・同じ・寄与が正でない'); bad.add('compare'); }
+          // 差し込み
+          const T = TI.get(r.template); chk['text.slots'].n++;
+          if (!rule || !T || T.rule !== rule) { failAt('text.slots', x, r, '辞書に無い規則・文面'); bad.add('text.slots'); }
+          else {
+            const pr = rule[0].startsWith('prior_') ? h.prior : h.last, lab = { pitch: r.ca ? PT_N[r.ca[0]] : undefined, zone: r.ca ? lvCourse(r.ca[1], x.side) : undefined, pitcher: pname(x.p), prevPitch: pr ? PT_N[pr.t] : undefined };
+            const needPrev = /\{prevPitch\}/.test(T.text);
+            if (needPrev && !pr) { failAt('text.slots', x, r, '前の球が記録に無いのに {prevPitch} の文面'); bad.add('text.slots'); }
+            else if (!ci4Render(T.text, lab).test(String(r.text))) { failAt('text.slots', x, r, '差し込みが記録と合わない（期待：' + String(T.text).replace(/\{(\w+)\}/g, (_, k) => k === 'finishPitch' ? '（決め球）' : lab[k] || '？') + '）'); bad.add('text.slots'); }
+            // 条件
+            chk.cond.n++; let cf = false;
+            for (const c of rule[4]) { const st = cond[c] || (cond[c] = { cond: c, ci: CI4_COND_CI[c] || null, n: 0, fail: 0, skip: 0, ex: [] }), val = F ? F[c] : undefined;
+              if (val === undefined) { st.skip++; continue; } st.n++; if (!val) { st.fail++; cf = true; if (st.ex.length < 4) st.ex.push({ row: x.id, code: r.code, text: r.text }); } }
+            if (cf) { failAt('cond', x, r, '条件が記録と合わない（' + rule[4].filter(c => F && F[c] === false).join('・') + '）'); bad.add('cond'); }
+            if (rule[4].some(c => !F || F[c] === undefined)) chk.cond.skip++;
+          }
+        }
+        if (bad.size) flagged.push({ row: x.id, team: x.team, pa: x.pa, n: x.n, checks: [...bad] });
+      }
+      ci4Commit(x, h, G);
+    }
+  }
+  const conds = Object.values(cond).sort((a, b) => b.fail - a.fail || b.n - a.n || (a.cond < b.cond ? -1 : 1));
+  return { v: CI4_V, games: gcount, rows, reasons, team: o.team || null, checks: Object.values(chk), conds, flagged, scope: '1035 の詳細な記録（S.ai1035.recent：直近3試合・各600球まで）。判断のときの事実（finalFacts）は記録に残らないので、記録で決まる条件だけを検査する' };
+}
+// 1球の行の印（画面用）：検査に通らなかった検査の名前
+const CI4_FLAG = new WeakMap();
+function ci4FlagMap(N) { const S = N && N.S, book = S && S.ai1035; if (!book) return new Map(); const c = CI4_FLAG.get(book); const sig = (book.recent || []).map(g => g.key + ':' + (g.rows || []).length).join('|');
+  if (c && c.sig === sig) return c.m; const A = ci4Audit(N, {}), m = new Map(A.flagged.map(f => [f.row, f.checks])); CI4_FLAG.set(book, { sig, m, audit: A }); return m; }
+
+// ============================ ヘッドレス：読むだけの入口（独立した写しを返す） ============================
+function hlCi4(N, what, a) {
+  const A = a || {}, S = N && N.S;
+  if (what === 'dict') return ci4Clone({ v: CI4_V, dict: ci4DictStats(FINAL_RULES), fire: ci4DictFire(FINAL_RULES, S && S.ai1035), repeat: ci4Repeat(S && S.ai1035 && S.ai1035.recent, { team: A.team || null }) });
+  if (what === 'audit') { const r = ci4Audit(N, { team: A.team || null }); if (!A.detail) r.flagged = r.flagged.slice(0, 50); return ci4Clone(r); }
+  const ys = typeof plogYears === 'function' ? plogYears(N) : [], y = A.year != null ? +A.year : (ys.includes(num(S && S.y)) ? num(S.y) : ys[0]);
+  const C = y != null && typeof plogCols === 'function' ? plogCols(N, y) : null, f = { team: A.team || null, c: A.catcher || A.c || null, p: A.pitcher || A.p || null };
+  for (const k of Object.keys(f)) if (!f[k]) delete f[k];
+  if (what === 'center') return ci4Clone({ v: CI4_V, years: ys, ...(ci4Center(C, f, A.by || 'all') || { y, empty: true }) });
+  if (what === 'count') return ci4Clone({ v: CI4_V, years: ys, ...(ci4Count12(C, f) || { y, empty: true }) });
+  if (what === 'battery') return ci4Clone({ v: CI4_V, ...ci4Battery(N, A.kind || 'C', A.year) });
+  return { error: 'unknown ' + what };
+}

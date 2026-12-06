@@ -1,0 +1,46 @@
+    return r;
+  };
+}
+/* 2) 試合が終わったら残す */
+function alogIdx(N) { N.ai1035Arc = isObj(N.ai1035Arc) ? N.ai1035Arc : {}; const A = N.ai1035Arc; if (!A.id) A.id = 'L' + Date.now().toString(36) + ((hashStr(String(Math.random())) >>> 0) % 1e6).toString(36); A.g = Array.isArray(A.g) ? A.g : []; return A; }
+function alogDb() { if (alogDb.p) return alogDb.p; alogDb.p = new Promise((res, rej) => { try { const r = indexedDB.open(ALOG_DB, 1); r.onupgradeneeded = () => { try { r.result.createObjectStore(ALOG_ST); } catch (e) { } }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); alogDb.p.catch(() => { alogDb.p = null; }); return alogDb.p; }
+async function alogPut(k, v) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readwrite'); tx.objectStore(ALOG_ST).put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); }); }
+async function alogGetRaw(k) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readonly'), q = tx.objectStore(ALOG_ST).get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+async function alogDel(k) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readwrite'); tx.objectStore(ALOG_ST).delete(k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); }); }
+const alogPack = s => (typeof window !== 'undefined' && window.DOT_LZ) ? 'lz1:' + window.DOT_LZ.pack(s) : s;
+const alogUnpack = s => (typeof s === 'string' && s.slice(0, 4) === 'lz1:' && window.DOT_LZ) ? window.DOT_LZ.unpack(s.slice(4)) : s;
+async function alogGet(N, e) { if (ALOG_MEM.has(e.k2)) return ALOG_MEM.get(e.k2); let v = null; try { v = await alogGetRaw(e.k2); } catch (er) { v = null; } if (!v) return null; try { const o = JSON.parse(alogUnpack(v.data)); ALOG_MEM.set(e.k2, o); if (ALOG_MEM.size > 6) ALOG_MEM.delete(ALOG_MEM.keys().next().value); return o; } catch (er) { return null; } }
+const ALOG_Q = [];
+function alogSave(N, meta, rows) {
+  const A = alogIdx(N), k2 = A.id + '|' + meta.key, body = JSON.stringify({ v: ALOG_V, meta, rows }), data = alogPack(body);
+  const e = { k: meta.key, k2, y: meta.y, kind: meta.kind, round: meta.round, day: meta.day, home: meta.home, away: meta.away, score: meta.score, n: rows.length, raw: body.length, size: data.length, st: 'saving', at: Date.now() };
+  const i = A.g.findIndex(x => x.k === meta.key); if (i >= 0) A.g[i] = e; else A.g.push(e);
+  ALOG_MEM.set(k2, { v: ALOG_V, meta, rows }); if (ALOG_MEM.size > 6) ALOG_MEM.delete(ALOG_MEM.keys().next().value);
+  const p = alogPut(k2, { meta, data }).then(() => { e.st = 'ok'; }).catch(er => { e.st = 'fail'; e.err = String((er && er.name) || er); console.warn('[alog] put', er); });
+  ALOG_Q.push(p); if (ALOG_Q.length > 20) ALOG_Q.shift(); return e;
+}
+{
+  const _f = finalFinish; finalFinish = function (g, ctx, H, A, res) {
+    const r = _f.apply(this, arguments);
+    try {
+      const v = g && g.final, N = ctx && ctx.N, S = ctx && ctx.S; if (!v || !N || !S || !v.records || !v.records.length) return r;
+      const my = (N.mgr && N.mgr.team) || (N.me && N.me.team); if (!my || ![H.T.id, A.T.id].includes(my)) return r;
+      const cur = typeof TM_CUR !== 'undefined' ? TM_CUR : null, kind = (cur && cur.kind) || ctx.kind || String(v.key || '').split('/')[1] || 'R';
+      alogSave(N, { key: v.key, y: S.y, kind, round: ctx.sink ? ctx.sink.round : null, day: ctx.md, home: H.T.id, away: A.T.id, score: [res.hs, res.as], my, model: AI1035.engine, tuning: v.tuning, flags: v.flags, pitches: v.sample }, v.records);
+    } catch (e) { console.error('[alog] finish', e); }
+    return r;
+  };
+}
+// ---- 3) 見る・書き出す（AI戦略の「配球記録」から） ----
+const alogPt = (t, z, side) => t == null ? '—' : `${PT_N[t] || t}・${z == null ? '' : lvCourse(z, side || 'R')}`;
+const alogPair = (a, side) => Array.isArray(a) ? alogPt(a[0], a[1], side) : '—';
+const alogNm = (N, id) => { const p = N.L.players[id] || (id === 'ME' && N.me ? N.me.p : null); return p ? p.n : (id || '—'); };
+const alogKind = k => ({ R: '公式戦', OP: 'オープン戦', CS: 'クライマックス', JS: '日本シリーズ', PO: 'プレーオフ' }[k] || k || '');
+function alogDownload(name, obj) { try { const b = new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); return true; } catch (e) { return false; } }
+function alogAttach(N) {
+  const dlg = typeof document !== 'undefined' && document.querySelector('#npb-ai-strategy'); if (!dlg || dlg.dataset.alog) return; dlg.dataset.alog = '1';
+  const pane = dlg.querySelector('main'), title = dlg.querySelector('h1'), back = dlg.querySelector('header>button'); if (!pane || !title) return;
+  const St = { on: false, saved: null, title0: '', stack: [], cur: null };
+  const addPanel = () => { if (St.on || title.textContent !== '配球記録' || pane.querySelector('#alog-panel')) return; const A = alogIdx(N), y = num(N.S && N.S.y), G = A.g.filter(e => e.y === y), all = A.g;
+    const P = aiuiPanel(null, `詳細ログ（全試合・${y}年 ${G.length}試合）`, 'db'); P.id = 'alog-panel'; const foot = pane.querySelector('.aiui-foot'); if (foot) foot.before(P); else pane.append(P);
+    aiuiE('p', 'aiui-note', P, `自分のチームの試合の一球ごとの記録（捕手の要求球・投手の提案球・合意球・実投球・首振りの理由・配球理由・計画・予測失点）を、試合ごとに全部残しています（この版から）。今季 ${G.reduce((s, e) => s + e.n, 0).toLocaleString()}球・全期間 ${all.length}試合・保存の大きさ 約${(all.reduce((s, e) =

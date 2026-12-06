@@ -1,0 +1,4 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; O=$S/out/r101z3; node -e "
+const j=require('$O/review_br.json'); console.log(JSON.stringify(j.ver));
+for (const f of ['$S/work/s3/g/hold.browser.json','$S/out/r98/p61/three/s0.browser.json']) { const o=require(f); const N=(o.state||o).npb; console.log(f.split('/').slice(-3).join('/'), N.bpMode, N.bpModeVer, !!N.bpExtras, (o.state||o).day); }"; grep -n "physics-v1\|bpModeVer\|variant(" $S/harness/s3_review_br.js | head -20 | cut -c1-260

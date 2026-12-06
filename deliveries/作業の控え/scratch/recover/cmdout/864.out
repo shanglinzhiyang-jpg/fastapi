@@ -1,0 +1,6 @@
+415 1035
+208
+[('samples', 18), ('setup', 18), ('sparse', 17), ('power', 13), ('two', 12), ('last', 10), ('prior', 9), ('runner', 9), ('dp', 8), ('three', 7), ('stable', 7), ('wild', 7), ('weaponLoss', 7), ('success', 7), ('repeated', 7), ('pressure', 7), ('adapted', 7), ('c02', 7), ('whiff', 6), ('third', 6), ('conflict', 6), ('ahead', 5), ('hot', 5), ('twoOut', 5), ('goodDefense', 5), ('weakSeen', 5), ('priorData', 5), ('knownWeapon', 4), ('recovery', 4), ('tired', 4), ('big', 4), ('abort', 4), ('beforeTwo', 4), ('close', 4), ('weaponReady', 4), ('always', 4), ('first', 3), ('ballsAhead', 3), ('foul', 3), ('contact', 3), ('grounder', 3), ('loaded', 3), ('fastRunner', 3), ('priorHit', 3), ('miss', 3), ('unsafe', 3), ('unstable', 3), ('confirmed', 3), ('dropWeapon', 3), ('prevWeapon', 3), ('c00', 3), ('approveCenter', 3), ('c32', 3), ('missedSetup', 3), ('foulUnknown', 3), ('empty', 3), ('badBlock', 3), ('fastRead', 2), ('lateFast', 2), ('earlySlow', 2)]
+Counter({'request': 402, 'agreement': 13})
+groups 57
+dupT 0 dupC 0

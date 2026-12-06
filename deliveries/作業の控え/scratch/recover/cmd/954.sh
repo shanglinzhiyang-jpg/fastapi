@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; date; tail -20 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/bd4zrhmp7.output; for f in laneH2 laneB3 laneB laneB2 laneB4; do echo "== $f"; tail -3 $S/out/r101z3/$f.out; done; tail -3 $S/out/r101z/go.out; ls $S/locks/run; free -m | head -2

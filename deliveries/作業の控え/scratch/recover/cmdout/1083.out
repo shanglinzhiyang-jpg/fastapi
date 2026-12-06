@@ -1,0 +1,6 @@
+298:  _pdbOut(D, body) { const y = body.year != null ? body.year : this._need().S.y; return { ok: true, ...body, coverage: D.coverage(y), warnings: [...(D.bad.length ? [`記録の指紋が合わない試合 ${D.bad.length}`] : []), ...(D.missing.length ? [`記
+300:    if (pid) return this._pdbOut(D, { player: A.recentPlayer(D, pid, W, { year: a.year }) }); const tm = a.team || this._myTeam(this._need()); return this._pdbOut(D, { team: A.recentTeam(D, tm, W, { year: a.year }), players: a.players ? A.recentTeamPlayers
+302:    return this._pdbOut(D, { as, ...A.splits(D, { player: pid, team: pid ? null : (a.team || this._myTeam(N)), as, by: a.by, year: a.year, from: a.from, to: a.to, vs: a.vs }) }); }
+303:  searchPitches(a = {}) { const { A, D } = this._pdb(); return this._pdbOut(D, A.searchPitches(D, { ...a, pitcher: this._pid(a.pitcher), batter: this._pid(a.batter), catcher: this._pid(a.catcher) })); }
+452:/* O51〜：読むだけの命令（分析・一覧）は、何回実行しても乱数・時計・演出の乱数を変えない。実行の前の値を覚えて、終わったら元に戻す（変わっていたら roChanged に数える） */
+456:  const back = () => { this._act(); let ch = 0; if (this._rngState() !== rng) { this.w.__rng.setState(rng); ch++; } if (this.w.__detGet && this.w.__detGet() !== clk) { this.w.__detSet(clk); ch++; } const N2 = this._N(); if (N2 && N2 === N && N2.fxr !== fx)

@@ -1,0 +1,19 @@
+11
+11
+16:async function boot(file) {
+32:const PAGE = `
+// 修正版 S3 のブラウザの受入試験（計画 3章 A-1・A-3・B-1〜B-6）
+// node s3_browser.js <html直す前 O57x> <html直した版 O57y> <physics-v1 の状態.json> <out.json> [modes=legacy,shadow,physics-v1] [maxPts=7]
+// ・ブラウザの乱数：ページのスクリプトより前に、種を入れなおせて、状態を読み書きでき、引いた回数を数え、K 回目に例外を投げられる Math.random を入れる（試験だけ）。
+// ・1日＝G.soloNextDay（ホストの1日）。1週間＝soloNext(sc, G, N, 7, true)（「次の日へ ▶ 1週間」と同じ関数。自動の練習つき）。
+// ・比べる中身：bp4TxSnap(G).json（セーブと同じ中身：__hm を含む）を s3_lib の項目に分けたハッシュ＋エンジンの一時記憶（hmVolatile）＋物理の記録（BP2.mark、時間 ms を除く）。
+//   乱数はブラウザではもどせない（計画 L1）。乱数の状態は記録だけして、やりなおしの比べでは試験の乱数を対照のその日の前の位置にもどしてから進める（B-2）。
+const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys } = require('./s3_lib.js');
+const hb = s => h(normMark(s ? JSON.parse(s) : null));
+const [htmlA, htmlB, physF, outF, modesA, maxA] = process.argv.slice(2);
+const MODES = (modesA || 'legacy,shadow,physics-v1').split(','), MAXP = +(maxA || 8), SCAN = 24; // MAXP：取り消しが起きた点のうち、全部を比べる点の数（1日・1週間それぞれ）。SCAN：等間隔に試す点の数
+const R = { before: path.basename(htmlA), after: path.basename(htmlB), checks: [], runs: {} };
+const put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
+const C = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok ? 'PASS' : 'FAIL'; R.checks.push({ id, d, st, v }); console.log(st, id, d, JSON.stringify(v).slice(0, 700)); put(); };

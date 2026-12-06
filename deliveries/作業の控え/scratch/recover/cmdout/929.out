@@ -1,0 +1,5 @@
+28329: // Avalanche before creating a stream: a preview seed differing by one bit must not reuse a neighboring decision draw.
+29510:       function preview(policy={}) {
+29516:         const d=preview(policy);
+29524:           hs:H.runs,as:A.runs,pc:F.pc,bases:bases.map(v=>v&&v.id),cnt:{...cnt},preview,delivery,...(duel?.plan&&side==='bat'?{ownPlan:{t:duel.plan.t,band:duel.plan.band,posture:duel.plan.posture,confidence:duel.plan.confidence}}:{})})||{};
+29529:       if(!live)finalSnapPolicy(st,'');let d=live?preview(policy):leadDecision(st,policy,seed,rates), q;

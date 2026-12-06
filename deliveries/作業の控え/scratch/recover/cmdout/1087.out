@@ -1,0 +1,4 @@
+128535:AIUI_VIEW.analysis = (N, sc, dlg, pane) => {
+134699:  const _an = AIUI_VIEW.analysis; AIUI_VIEW.analysis = function (N, sc, dlg, pane, St) {
+134704:function plogAnalysis(N, dlg, pane) {
+135361:  if (typeof AIUI_VIEW !== 'undefined' && AIUI_VIEW && typeof AIUI_VIEW.analysis === 'function') { const _an = AIUI_VIEW.analysis; AIUI_VIEW.analysis = function (N, sc, dlg, pane, St) { const r

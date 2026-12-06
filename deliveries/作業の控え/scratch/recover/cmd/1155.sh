@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness && for f in s3_lib s3_browser s3_review_br s3_g9; do mv $f.js.new $f.js; done; rm -f $S/work/s3/chk_*.js; ls -la s3_lib.js s3_browser.js s3_review_br.js s3_g9.js; ps aux | grep "node s3_g9" | grep -v grep | grep -v heavy | wc -l

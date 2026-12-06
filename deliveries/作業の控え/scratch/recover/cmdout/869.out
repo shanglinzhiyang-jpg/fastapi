@@ -1,0 +1,19 @@
+  g.final.legacy=ctx.ai1035Tuning==='re24-1';g.final.tuning=g.final.legacy?'re24-1':AI1035.tuning;
+  const players=[...(home.lineup||[]),...(away.lineup||[]),...(home.bench||[]),...(away.bench||[]),...(home.pen||[]),...(away.pen||[]),home.sp,away.sp];
+  if(g.duel)for(const id of new Set(players)){const p=id&&ctx.P(id);if(p){duelProfile(g.duel,p,'b');if(p.pos==='P')duelProfile(g.duel,p,'p');if(p.pos==='C')leadProfile(g,id,p);}}
+}
+function finalSetup(st){
+  const g=st.g.final,key=[st.cid,st.p.id,st.b.id,st.side].join('|');let h=g.history.get(key);
+  if(!h){h={n:0,pa:0,last:null,prev:null,prior:null,byType:{},byZone:Array.from({length:13},()=>[0,0]),mode:'balance',attempt:0,rev:0,repeat:0};
+    g.history.set(key,h);}
+  if(h.pa!==st.pa){h.priorCounts=h.count;h.count={};h.prior=h.last;if(!g.legacy)h.plan=null;h.prev=h.last=null;h.repeat=0;h.pa=st.pa;}
+  st.finalHistory=h;
+}
+  const mem=leadMemory(g,ctx,b,p,cid,side,F.T.id),pair=leadBattery(g,ctx,cid,p,prof,pitcher);
+  const next=ctx.P(Bt.lineup[(Bt.bi+1)%Bt.lineup.length]),diff=F.runs-Bt.runs;
+  const observe=sRand(hashStr('film|'+b.id+'|'+cid+'|'+side));
+  const film=pitcher.targets.map(a=>.32+(a.z===4?.105:0)+(a.z>=9?-.08:0)+(observe()-.5)*(.43-.28*prof.scout));
+  const st={g,ctx,F,Bt,b,p,bases,outs,inn,bottom,model,cnt,pa,cid,prof,mem,pitcher,side,heat,pair,film,
+    bit:bitsOf(bases),close:inn>=7&&Math.abs(diff)<=2,diff,pitchLed:hkOf(p)==='P',read:mem.hitter,
+    nextBat:next?.pos==='P'?-1:(num(next?.pow)+num(next?.con))/2>=63?1:0,
+    defense:clamp((num(F.T.def,50)-40)/45,.12,1),faced:1,planBias:0};

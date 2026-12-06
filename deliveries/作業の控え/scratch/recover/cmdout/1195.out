@@ -1,0 +1,128 @@
+const CI4_CHECKS = {
+  'stage.request': { ci: ['CI-264', 'CI-267'], label: '要求の理由：捕手がサインを出した球だけ・理由の候補＝記録の捕手の要求' },
+  'stage.agreement': { ci: ['CI-264', 'CI-265'], label: '合意の理由：首振りがあった球だけ・理由の候補＝記録の合意' },
+  'stage.manual': { ci: ['CI-267'], label: '手動・作戦・申告敬遠の球に、自動の理由が無い' },
+  'text.slots': { ci: ['CI-206', 'CI-207', 'CI-248', 'CI-253'], label: '文面の差し込み（球種・コース・前の球・投手）が記録と一致（前の球は実投球）' },
+  'group.dup': { ci: ['CI-270'], label: '同じ球の同じ段階で、同じ群の理由を重ねない・同じ規則を重ねない' },
+  'compare': { ci: ['CI-271'], label: '比べた候補がある（候補とちがう・寄与が正）' },
+  'cond': { ci: ['CI-237', 'CI-239', 'CI-249', 'CI-259', 'CI-260', 'CI-261', 'CI-265'], label: '規則の条件のうち記録で決まるものが成り立つ' } };
+// 条件と CI の対応（報告用）
+const CI4_COND_CI = { c01: 'CI-237', ahead: 'CI-237', c10: 'CI-239', ballsAhead: 'CI-239', foul: 'CI-249', whiff: 'CI-249', lastCalled: 'CI-249', success: 'CI-249', foulKnown: 'CI-249', foulPull: 'CI-249', foulOppo: 'CI-249', foulUnknown: 'CI-249', hardFoul: 'CI-249',
+  dp: 'CI-259', third: 'CI-260', scoring: 'CI-260', loaded: 'CI-261', three: 'CI-261', full: 'CI-261', zoneOnly: 'CI-265', pitchOnly: 'CI-265' };
+function ci4NewH() { return { n: 0, pa: 0, last: null, prev: null, prior: null, repeat: 0, byType: {}, byZone: Array.from({ length: 13 }, () => [0, 0]), mode: 'balance', count: {}, priorCounts: null, plan: null, cycle: false, modeChanged: undefined }; }
+// 判断のときの事実のうち、記録で決まるもの（undefined＝記録では決まらない）
+function ci4Facts(x, h, G, first) {
+  const l = h.last, v = h.prev, b = num(x.before && x.before[0]), s = num(x.before && x.before[1]), n = num(x.n) - 1, bit = num(x.mask), outs = num(x.outs), diff = num(x.diff), inn = num(x.inn), bottom = !!x.bt, side = x.side;
+  const close = inn >= 7 && Math.abs(diff) <= 2, pressure = close || bit === 7, last = !!l, lastTake = last && !l.sw, whiff = l?.k === 'swing', foul = l?.k === 'foul', miss = last && !l.ok, sparse = h.n < 5, samples = h.n >= 4, lastFast = l?.t === 'st';
+  const forecast = h.plan, cnt = h.count[b * 3 + s], bz10 = h.byZone[10], bz9 = h.byZone[9], bt = l ? h.byType[l.t] : null;
+  const F = { always: true, first: n === 0, sparse, two: s === 2, three: b === 3, full: b === 3 && s === 2, ahead: s > b, ballsAhead: b > s, c00: !b && !s, c01: !b && s === 1, c02: !b && s === 2, c10: b === 1 && !s, c11: b === 1 && s === 1, c12: b === 1 && s === 2, c22: b === 2 && s === 2, c30: b === 3 && !s, c32: b === 3 && s === 2, samples,
+    fastRead: h.fastSw >= 3 && h.fastSw * 2 > h.sw, breakRead: h.sw >= 4 && h.fastSw * 3 < h.sw, innerRead: h.innerSw >= 3 && h.innerSw * 2 > h.sw, outerRead: h.outerSw >= 3 && h.outerSw * 2 > h.sw, lowRead: h.lowSw >= 3 && h.lowSw * 2 > h.sw, slowRead: h.slowSw >= 3 && h.slowSw * 2 > h.sw,
+    last, whiff, foul, lateFast: lastFast && l.motion === 'late', earlySlow: last && !lastFast && l.motion === 'early', hardFoul: foul && !!l.hard, miss, repeatedMiss: miss && !!v && !v.ok,
+    whiffs: h.sw >= 4 && h.whiffs / h.sw > .25, lastFast, lastFork: l?.t === 'fk', runFast: lastFast && v?.t === 'st', lastSlider: l?.t === 'sl', lastCurve: l?.t === 'cv', lastChange: l?.t === 'ch',
+    prevInner: last && finalInner(l.z, side), prevOuter: last && finalOuter(l.z, side), prevHigh: last && finalHigh(l.z), prevLow: last && finalLow(l.z), success: !!l && (whiff || l.k === 'strike'), repeatGood: !!v && l.t === v.t && l.ok && v.ok,
+    repeated: h.repeat >= 2, cycle: !!h.cycle, finishOuter: !!forecast && finalOuter(forecast.endZ, side), lastOK: !!l && l.ok, lastGround: l?.result === 'GO',
+    abort: !!forecast && forecast.endZ >= 9, missedSetup: !!l && l.hyp === '布石' && (!l.ok || l.k === 'ball' || l.k === 'foul'), investigated: miss && l.hyp === '布石', reached: !!l && l.ok && l.hyp === '布石' && s === 2,
+    pressure, close, big: diff >= 3, behind: diff < 0, early: inn <= 3, tieLate: inn >= 7 && diff === 0, oneLead: diff === 1, walkoff: bottom && inn >= 9 && diff >= 0 && ci4Pop(bit) > diff, urgent: pressure || b >= 2 || s === 2,
+    empty: bit === 0, runner: !!bit, scoring: !!(bit & 6), firstBase: !!(bit & 1), second: !!(bit & 2), secondOnly: bit === 2, third: !!(bit & 4), loaded: bit === 7, firstThird: bit === 5, dp: !!(bit & 1) && outs < 2,
+    noneOut: outs === 0, oneOut: outs === 1, twoOut: outs === 2, beforeTwo: outs < 2, tying: diff > 0 && ci4Pop(bit) >= diff,
+    abs: G.flags ? G.flags.aiStrikeJudge === 'abs' : undefined,
+    countSample: num(cnt && cnt.n) >= 3, countAdapt: s === 2 && h.twoN >= 3 && Math.abs(h.twoSw / h.twoN - (h.sw || 0) / Math.max(1, h.n)) > .15,
+    adapted: !!v && v.t === l.t && (v.k === 'swing' || v.k === 'strike') && (l.k === 'foul' || l.k === 'inplay'), lostWeak: !!l && (l.k === 'foul' || l.k === 'inplay') && h.repeat >= 2 && samples,
+    lowAvoid: bz10[0] >= 3 && h.lowChase / bz10[0] < .25, highChase: bz9[0] >= 3 && h.highChase / bz9[0] > .35, chaseRecovered: !!v && l.z === 10 && v.z === 10 && !l.sw && !v.sw && h.lowChase > 0,
+    speedAdapt: !!v && l.t === v.t && !!v.motion && l.motion !== v.motion && l.k === 'inplay', checkSwing: l?.motion === 'check',
+    // 打球の向き（l.dir）は、打球の記録（flight）があるときだけ記録で決まる（無いときは結果の duelDirection で、記録に無い）
+    foulKnown: !foul ? false : l.fl ? !!l.dir : undefined, foulPull: !foul ? false : l.fl ? l.dir === 'pull' : undefined, foulOppo: !foul ? false : l.fl ? l.dir === 'oppo' : undefined, foulUnknown: !foul ? false : l.fl ? !l.dir : undefined,
+    hardContact: !!l && !!l.hard, softContact: l?.k === 'inplay' && !!l.soft, takeCenter: lastTake && l.z === 4, lastTake, lastCalled: l?.k === 'strike', missedWhiff: whiff && miss,
+    velocityLoss: !!l && !!bt && bt[0] >= 3 && l.vel + 2 < bt[3] / bt[0], newPitcher: !!G.lastArm[x.team] && G.lastArm[x.team] !== x.p, knownWish: !!G.publicP[x.p],
+    attack: h.mode === 'attack', caution: h.mode === 'caution', steady: !h.modeChanged, modeChanged: !!h.modeChanged, runnerChanged: !!forecast && (forecast.bit !== bit || forecast.outs !== outs),
+    variedSuccess: !!v && l.t === v.t && l.k !== v.k && (!!l.soft || whiff) && h.repeat >= 2 };
+  // 合意の段階の事実（finalNegotiate）：A＝最初のサイン（要求の理由の候補から分かるときだけ）、F＝合意、top＝捕手の要求、alt＝投手の第1希望
+  const shook = num(x.reject) > 0, ag = x.ag, req = x.req, alt = x.prop, A = first, change = A ? !ci4Eq(A, ag) : undefined;
+  Object.assign(F, { catcherRetain: shook && ci4Eq(ag, req) && !ci4Eq(ag, alt), agreeEdge: shook && ci4Eq(ag, alt) && ag[1] < 9 && ag[1] !== 4, maxRounds: num(x.reject) === 2,
+    zoneOnly: A ? shook && change && A[0] === ag[0] : undefined, pitchOnly: A ? shook && change && A[1] === ag[1] : undefined, agreeAlt: A ? shook && change && ci4Eq(ag, alt) : undefined,
+    rejectCommand: A ? shook && change && ci4Eq(ag, alt) && x.why === 'control' : undefined, rejectQuality: A ? shook && change && ci4Eq(ag, alt) && x.why === 'form' : undefined, rejectRead: A ? shook && change && ci4Eq(ag, alt) && x.why === 'read' : undefined });
+  return F;
+}
+// 一球を確定したあとの履歴の更新（finalCommit・finalMark の写し。記録で分かる項目だけ）
+function ci4Commit(x, h, G) {
+  const special = x.exception === 'MANUAL', forced = !!x.forced, a = Array.isArray(x.actual) ? x.actual : [], q = { t: a[0], z: num(a[1]), vel: num(a[2]), k: x.k };
+  if (!special && x.plan && G.learn) h.plan = { ...x.plan };
+  if (!forced && G.learn) {
+    const known = h.last, prev = h.prev, b = num(x.before && x.before[0]), s = num(x.before && x.before[1]), c = h.count[b * 3 + s] || (h.count[b * 3 + s] = { n: 0 }); c.n++;
+    const sw = q.k === 'inplay' || q.k === 'foul' || q.k === 'swing', inc = k => { h[k] = (h[k] || 0) + 1; };
+    if (sw) { inc('sw'); if (q.t === 'st') inc('fastSw'); if (((PT_M[q.t] && PT_M[q.t][0]) || 0) <= -8) inc('slowSw'); if (q.z === 10) inc('lowChase'); if (q.z === 9) inc('highChase');
+      if (finalLow(q.z)) inc('lowSw'); if (finalInner(q.z, x.side)) inc('innerSw'); if (finalOuter(q.z, x.side)) inc('outerSw'); }
+    if (q.k === 'swing') inc('whiffs'); if (s === 2) { inc('twoN'); if (sw) inc('twoSw'); }
+    h.cycle = !!prev && !!known && prev.t === q.t && known.t !== q.t;
+    const old = h.mode, ag = x.ag || [], ok = q.z === ag[1], aft = x.after || [0, 0], bt = h.byType[q.t] || (h.byType[q.t] = [0, 0, 0, 0, 0]);
+    bt[0]++; bt[1] += Number(q.k === 'swing'); bt[2] += Number(ok); bt[3] += q.vel; bt[4] += Number(sw); if (h.byZone[q.z]) { h.byZone[q.z][0]++; h.byZone[q.z][1] += Number(q.k === 'swing'); }
+    h.n++; h.repeat = h.last?.t === q.t ? h.repeat + 1 : 1; h.prev = h.last;
+    h.last = { t: q.t, z: q.z, ask: ag[1], vel: q.vel, k: q.k, result: x.result || '', ok, sw, side: x.side, hyp: x.plan ? x.plan.intent : undefined, pa: x.pa };
+    const close = num(x.inn) >= 7 && Math.abs(num(x.diff)) <= 2, bit = num(x.mask);
+    h.mode = h.mode === 'caution' ? (num(x.diff) >= 3 && !bit ? 'attack' : 'caution') : bit && close ? 'caution' : num(aft[1]) > num(aft[0]) ? 'attack' : 'balance';
+    h.modeChanged = old !== h.mode;
+    if (x.flight) { Object.assign(h.last, x.flight); h.last.fl = 1; }
+    if (x.prop) G.publicP[x.p] = x.prop[0];
+  }
+  G.lastArm[x.team] = x.p;
+}
+// 文面を記録から作りなおして比べる（finalWords の写し）。{finishPitch} は記録に無いので、どの球種でもよいとする
+function ci4Render(tpl, labels) {
+  const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), any = '(?:' + Object.values(PT_N).map(esc).join('|') + ')';
+  let re = '', i = 0; const line = String(tpl);
+  for (const m of line.matchAll(/\{(\w+)\}/g)) { re += esc(line.slice(i, m.index)); const k = m[1]; re += k === 'finishPitch' || labels[k] === undefined ? any : esc(labels[k]); i = m.index + m[0].length; }
+  re += esc(line.slice(i)); return new RegExp('^' + re + '$');
+}
+let CI4_TPL = null;
+function ci4TplIndex() { if (CI4_TPL) return CI4_TPL; const m = new Map(); FINAL_RULES.forEach((r, i) => { for (const tp of r[6]) m.set(tp[0], { i, rule: r, text: tp[1] }); }); CI4_TPL = m; return m; }
+function ci4Audit(N, opt) {
+  const o = opt || {}, S = N && N.S, book = S && S.ai1035, games = book && Array.isArray(book.recent) ? book.recent : [], rulesBy = new Map(FINAL_RULES.map((r, i) => [r[0], i])), TI = ci4TplIndex();
+  const chk = {}; for (const k of Object.keys(CI4_CHECKS)) chk[k] = { id: k, label: CI4_CHECKS[k].label, ci: CI4_CHECKS[k].ci.slice(), n: 0, fail: 0, skip: 0, ex: [] };
+  const cond = {}, flagged = [], pname = id => { const p = N && N.L && N.L.players && N.L.players[id]; return p ? p.n : undefined; };
+  let rows = 0, reasons = 0, gcount = 0;
+  const failAt = (k, x, r, why) => { const c = chk[k]; c.fail++; if (c.ex.length < 8) c.ex.push({ game: x.id ? String(x.id).split(':')[0] : null, row: x.id, code: r ? r.code : null, template: r ? r.template : null, text: r ? r.text : null, why }); };
+  for (const g of games) {
+    const R = Array.isArray(g && g.rows) ? g.rows : []; if (!R.length) continue; gcount++;
+    const flags = g.flags || null, G = { flags, learn: flags ? !!flags.duelLearning : true, legacy: g.tuning === 're24-1', lastArm: {}, publicP: {} }, hist = new Map();
+    for (const x of R) {
+      if (o.team && x.team !== o.team) { /* 履歴は両球団とも作る（相手の球の確定も同じ試合の状態） */ }
+      rows++; const key = [x.c, x.p, x.b, x.side].join('|'); let h = hist.get(key); if (!h) { h = ci4NewH(); hist.set(key, h); }
+      if (h.pa !== x.pa) { h.priorCounts = h.count; h.count = {}; h.prior = h.last; if (!G.legacy) h.plan = null; h.prev = h.last = null; h.repeat = 0; h.pa = x.pa; }
+      const rs = Array.isArray(x.reason) ? x.reason : [], show = !o.team || x.team === o.team, reqR = rs.filter(r => r.phase !== 'agreement'), agR = rs.filter(r => r.phase === 'agreement');
+      const first = reqR.length && reqR[0].ca ? reqR[0].ca : null, F = show && rs.length ? ci4Facts(x, h, G, first) : null, bad = new Set();
+      if (show) {
+        // 段階と主体
+        if (reqR.length) { chk['stage.request'].n++; if (x.source !== 'C' || reqR.some(r => r.ca && !ci4Eq(r.ca, x.req))) { failAt('stage.request', x, reqR[0], x.source !== 'C' ? '捕手のサインでない球に要求の理由' : '要求の理由の候補が記録の捕手の要求とちがう'); bad.add('stage.request'); } }
+        if (agR.length) { chk['stage.agreement'].n++; if (!num(x.reject) || agR.some(r => r.ca && !ci4Eq(r.ca, x.ag))) { failAt('stage.agreement', x, agR[0], !num(x.reject) ? '首振りの無い球に合意の理由' : '合意の理由の候補が記録の合意とちがう'); bad.add('stage.agreement'); } }
+        if (x.forced || x.exception === 'MANUAL') { chk['stage.manual'].n++; if (rs.length) { failAt('stage.manual', x, rs[0], x.exception === 'MANUAL' ? '申告敬遠・手動の球に自動の理由' : '手動・作戦の球（forced）に自動の理由'); bad.add('stage.manual'); } }
+        // 同じ群・同じ規則
+        if (rs.length > 1) { chk['group.dup'].n++; let dup = false; for (const ph of ['request', 'agreement']) { const gs = rs.filter(r => (r.phase === 'agreement') === (ph === 'agreement')).map(r => r.group); if (new Set(gs).size !== gs.length) dup = true; }
+          if (new Set(rs.map(r => r.code)).size !== rs.length) dup = true; if (dup) { failAt('group.dup', x, rs[0], '同じ群または同じ規則の理由が重なった'); bad.add('group.dup'); } }
+        for (const r of rs) {
+          reasons++; const ri = rulesBy.get(r.code), rule = ri == null ? null : FINAL_RULES[ri];
+          // 比べた候補
+          chk.compare.n++; if (!(num(r.alternative, -1) >= 0 && r.alternative !== r.candidate && num(r.delta) > 0) || (r.ca && r.aa && ci4Eq(r.ca, r.aa))) { failAt('compare', x, r, '比べた候補が無い・同じ・寄与が正でない'); bad.add('compare'); }
+          // 差し込み
+          const T = TI.get(r.template); chk['text.slots'].n++;
+          if (!rule || !T || T.rule !== rule) { failAt('text.slots', x, r, '辞書に無い規則・文面'); bad.add('text.slots'); }
+          else {
+            const pr = rule[0].startsWith('prior_') ? h.prior : h.last, lab = { pitch: r.ca ? PT_N[r.ca[0]] : undefined, zone: r.ca ? lvCourse(r.ca[1], x.side) : undefined, pitcher: pname(x.p), prevPitch: pr ? PT_N[pr.t] : undefined };
+            const needPrev = /\{prevPitch\}/.test(T.text);
+            if (needPrev && !pr) { failAt('text.slots', x, r, '前の球が記録に無いのに {prevPitch} の文面'); bad.add('text.slots'); }
+            else if (!ci4Render(T.text, lab).test(String(r.text))) { failAt('text.slots', x, r, '差し込みが記録と合わない（期待：' + String(T.text).replace(/\{(\w+)\}/g, (_, k) => k === 'finishPitch' ? '（決め球）' : lab[k] || '？') + '）'); bad.add('text.slots'); }
+            // 条件
+            chk.cond.n++; let cf = false;
+            for (const c of rule[4]) { const st = cond[c] || (cond[c] = { cond: c, ci: CI4_COND_CI[c] || null, n: 0, fail: 0, skip: 0, ex: [] }), val = F ? F[c] : undefined;
+              if (val === undefined) { st.skip++; continue; } st.n++; if (!val) { st.fail++; cf = true; if (st.ex.length < 4) st.ex.push({ row: x.id, code: r.code, text: r.text }); } }
+            if (cf) { failAt('cond', x, r, '条件が記録と合わない（' + rule[4].filter(c => F && F[c] === false).join('・') + '）'); bad.add('cond'); }
+            if (rule[4].some(c => !F || F[c] === undefined)) chk.cond.skip++;
+          }
+        }
+        if (bad.size) flagged.push({ row: x.id, team: x.team, pa: x.pa, n: x.n, checks: [...bad] });
+      }
+      ci4Commit(x, h, G);
+    }
+  }
+  const conds = Object.values(cond).sort((a, b) => b.fail - a.fail || b.n - a.n || (a.cond < b.cond ? -1 : 1));
+  return { v: CI4_V, games: gcount, rows, reasons, team: o.team || null, checks: Object.values(chk), conds, flagged, scope: '1035 の詳細な記録（S.ai1035.recent：直近3試合・各600球まで）。判断のときの事実（finalFacts）は記録に残らないので、記録で決まる条件だけを検査する' };
+}

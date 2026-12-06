@@ -1,0 +1,17 @@
+__pycache__
+aiui_img.json
+aiui_tpl.js
+build.py
+detmath_src.js
+km_new
+logo
+patches_I0.py
+patches_I1.py
+patches_O1.py
+./aiui_tpl.js
+./tm_O39_10_headless.js
+./tm_O33_10_aiui.js
+./tm_O53_99_zbody.js
+./tm_O43_20_awards.js:183:  const tieTop = r.rows.length > 1 && spxF1(r.rows[0].score) === spxF1(r.rows[1].score) && r.rows[0].tie === r.rows[1].tie;
+./tm_O1_10_contracts.js:260:  for (let i = 0; i < yrs; i++) { const yy = r.cy + i, b = offBudget(N, tid, r.cy).amt, tot = offCommitted(N, tid, yy, r.pid).sum + sal; out.rows.push({ y: yy, tot, b }); if (tot > b) { out.ok = false; out.over = Math.max(
+./tm_O1_20_fa.js:91:  for (let i = 1; i <= yrs; i++) { const yy = y + i, cm = offCommitted(N, tid, yy, pid), use = (i === 1 ? cm.sum : cm.gsum) + (noRsv ? 0 : offFaRsv(N, y, tid, pid)) + sal; out.rows.push([yy, use, b]); if (use > b) { out.ok = false

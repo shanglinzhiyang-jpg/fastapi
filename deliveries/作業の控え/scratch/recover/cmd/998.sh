@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -ln "t/tw\|'tw'\|/tw\b" $S/harness/*.js $S/harness/*.sh $S/work/s1/*.sh 2>/dev/null | head; ls $S/work/s1/ | head -30

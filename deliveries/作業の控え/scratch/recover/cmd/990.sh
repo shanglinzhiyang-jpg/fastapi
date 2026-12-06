@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/ci4; sed -i 's#（ヘッドレスの雛形は headless141＝S1）#（ヘッドレスの雛形は headless144＝S3。CI4 の命令5つを patch_hl.js で足す）#' rbc.sh; free -m | sed -n 2p; ls -d $S/headless150c 2>/dev/null; (bash rbc.sh O57zc1 $S/work/ci4/mods_c1 headless150c > build_O57zc1.out 2>&1; echo "BUILD_EXIT $?" >> build_O57zc1.out) & sleep 2; echo started

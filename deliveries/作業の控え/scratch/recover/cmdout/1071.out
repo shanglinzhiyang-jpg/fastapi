@@ -1,0 +1,39 @@
+1:// 修正版 S3 版2：独立した審査の指摘の試験（ブラウザ）。計画 7.4 の G-3・G-4・G-5（ブ�
+90:      // ---- G-4：開幕を待つ日 ----
+92:        if (!st0.hold) C(`G-4${tag}`, '開幕を待つ日のセーブなのに hold が無い（試験できない）
+96:          C(`G-4${tag} 対照`, '開幕を待つ日に「次の日へ」（エラーなし）', null, { st0, after: s
+101:            if (!fired) { C(`G-4${tag} ${fn}`, `${what}：この操作の中で呼ばれなかった（注入が届�
+104:            C(`G-4${tag} ${fn}`, `${what}でエラー → 押す前の状態と一致（hold・openFix を含む）�
+108:      // ---- G-5（ブラウザ）：記事の候補がたまった節の途中のエラー ----
+113:        if (!fired) C(`G-5b${tag}`, '6日のうちに記事の候補がたまったあとの試合が無かった（
+115:          C(`G-5b${tag}`, '記事の候補（K68_BUF）がたまった節の途中でエラー（1日の処理 [npb]
+          C(`G-4${tag} 対照`, '開幕を待つ日に「次の日へ」（エラーなし）', null, { st0, after: stC, picks: ctl.picks, said: ctl.said });
+          for (const [fn, n, what] of [['processDay', 1, '開幕の日の朝の処理（advance の中の1日の処理 [npb] day）'], ['deliverMorning', 1, '開幕の日の朝のおしらせ（deliverMorning [npb] morning）'], ['playRoundR', 1, '監督の1試合（[mgr] one）']]) {
+            await E(B, j => window.__g.open(j, true), HS); const s0 = await E(B, () => window.__g.snap()), c0 = await E(B, () => window.__g.cnt());
+            await E(B, x => window.__g.inject(x[0], x[1]), [fn, n]); const r = await E(B, () => window.__g.press('g4', 1, false)); const fired = await E(B, () => window.__g.injEnd());
+            const s1 = await E(B, () => window.__g.snap()), st1 = await E(B, () => window.__g.st()), c1 = await E(B, () => window.__g.cnt()), d = cmp(s0, s1);
+            if (!fired) { C(`G-4${tag} ${fn}`, `${what}：この操作の中で呼ばれなかった（注入が届かない）`, null, { st1, picks: r.picks }); continue; }
+            let resume = null; if (fixed && !d.length) { const r2 = await E(B, () => window.__g.press('g4', 1, false)); const s2 = await E(B, () => window.__g.snap()); resume = cmp(s2, sC); }
+            const pass = d.length === 0 && r.picksAfter === 0 && resume && resume.length === 0;
+            C(`G-4${tag} ${fn}`, `${what}でエラー → 押す前の状態と一致（hold・openFix を含む）・取り消しのあと開幕監査・試合前の確認の窓が出ない・エラーを外して押すと対照と同じ`, fixed ? pass : null, { st1, picks: r.picks, picksAfter: r.picksAfter, diffItems: d, diffKeys: d.length ? dk(s0, s1) : [], resumeDiff: resume, cnt: { before: c0, after: c1 }, said: r.said, q: r.queue.slice(0, 2) });
+          }
+        }
+      }
+      // ---- G-5（ブラウザ）：記事の候補がたまった節の途中のエラー ----
+      { await E(B, j => window.__g.open(j), ST); const ctl = await E(B, () => window.__g.day('g5')); const sC = await E(B, () => window.__g.snap());
+        let fired = 0, tries = 0, s0 = null, s1 = null, rb = null;
+        for (tries = 0; tries < 6 && !fired; tries++) { await E(B, j => window.__g.open(j), ST); for (let k = 0; k < tries; k++) await E(B, s => window.__g.day(s), 'g5pre' + k);
+          s0 = await E(B, () => window.__g.snap()); const c0 = await E(B, () => window.__g.cnt()); await E(B, () => window.__g.injK68()); await E(B, () => window.__g.day('g5')); fired = await E(B, () => window.__g.injEnd()); s1 = await E(B, () => window.__g.snap()); const c1 = await E(B, () => window.__g.cnt()); rb = c1 && c0 ? c1.n - c0.n : null; }
+        if (!fired) C(`G-5b${tag}`, '6日のうちに記事の候補がたまったあとの試合が無かった（注入が届かない）', null, {});
+        else { const d = cmp(s0, s1); let resume = null; if (fixed && tries === 1 && !d.length) { await E(B, () => window.__g.day('g5')); const s2 = await E(B, () => window.__g.snap()); resume = cmp(s2, sC); }
+          C(`G-5b${tag}`, '記事の候補（K68_BUF）がたまった節の途中でエラー（1日の処理 [npb] day）→ K68_BUF を含めて始める前と一致・やりなおすと対照と同じ（1日目で起きたとき）', fixed ? rb >= 1 && d.length === 0 && (tries > 1 || (resume && resume.length === 0)) : null, { tries, rollbacks: rb, k68Before: String(s0.k68).slice(0, 100), k68After: String(s1.k68).slice(0, 100), diffItems: d, resumeDiff: resume }); }
+      }
+      // ---- G-6（ブラウザ）：kmPlayOne の中の evDispatch ----
+      // 版2（試験の直し）：evDispatch は見出し（【…】）のある知らせがある日だけ規則を見る。1回だけでは届かなかったので、届くまで（40回まで）「次の試合へ」をくりかえす
+      { await E(B, j => window.__g.open(j), ST); let tp = null, s0 = null, c0 = null, me = null, r = null, fired = 0, tries = 0;
+        for (tries = 0; tries < 40 && !fired; tries++) { tp = await E(B, () => window.__g.toPend('two')); if (!tp) break;
+          s0 = await E(B, () => window.__g.snap()); c0 = await E(B, () => window.__g.cnt()); me = (await E(B, () => window.__g.st())).me; await E(B, () => window.__g.injEvd());
+          r = await E(B, () => { const G = window.__game, sc = window.__g.mkSc(); let ok = null; try { ok = window.__tmEval('kmPlayOne')(sc, G, G.state.npb); } catch (e) { ok = 'throw ' + e.message; } return { ok, said: sc.said }; });
+          fired = await E(B, () => window.__g.injEnd()); }
+        if (!tp && !fired) C(`G-6b${tag}`, '2節以上残っている朝が見つからない（試験できない）', null, { tries });
+        else { const s1 = await E(B, () => window.__g.snap()), c1 = await E(B, () => window.__g.cnt()), d = cmp(s0, s1);

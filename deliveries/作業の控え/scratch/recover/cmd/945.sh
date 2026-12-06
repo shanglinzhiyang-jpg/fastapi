@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z.html; mkdir -p $S/work/ci4/mods_c1 $S/work/ci4/src; sed -n 85113,85184p $H > $S/work/ci4/src/trk_dot_O57z.js; sed -n 85168,85175p $H | cut -c1-500

@@ -1,0 +1,2 @@
+[stub] git show --stat HEAD~1
+[stub] git show --stat HEAD

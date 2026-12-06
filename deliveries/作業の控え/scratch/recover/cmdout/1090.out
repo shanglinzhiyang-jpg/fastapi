@@ -1,0 +1,62 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/plog_ui.js
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/plog_ui.js
+// 修正50・51 の画面の試験（ブラウザ）。node plog_ui.js <html> <state.json> <out.json> [shotDir]
+//  PLOGUI-REC   試合を進めると一球記録がふえる（記録の数＝公式戦の投球数のふえた分）。途中からの記録の印
+//  PLOGUI-SRC   配球分析：記録の範囲の切りかえ（全試合が既定・1035 の画面は隠すだけで残る・切りかえで戻る）
+//  PLOGUI-ALL   全試合の表示：対象の球数・13区画の数・球種表の合計が、エンジンで数えた数と一致
+//  PLOGUI-FILT  絞り込み（守備球団・捕手・打席・カウント・結果）で数がエンジンの数と一致・解除で戻る
+//  PLOGUI-REQ   対象位置＝捕手の要求・指標の切りかえ・要求と実投球の比較の一致率
+//  PLOGUI-CATCH 捕手の画面：絞り込みの欄・13区画・投手で絞ると数がエンジンの数と一致
+//  PLOGUI-HR    本塁打分析：絞り込みで「コース」「方向と飛距離」の本数が条件に合う本塁打の数と一致・率の母数・打者1人の画面
+//  PAGE-ERR     画面のエラーなし
+const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
+const R = {}; let OUT; const rec = (id, status, ev) => { R[id] = { status, evidence: ev }; console.log(id, status, JSON.stringify(ev).slice(0, 900)); fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); };
+async function boot(file, seed, dpr) {
+  const b = await chromium.launch({ args: ['--js-flags=--max-old-space-size=6144'] }); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: dpr || 1 }); const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push('pageerror: ' + (e.stack || e.message).slice(0, 600))); p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 400)); });
+  await p.addInitScript(s => { window.__TM_SEED = s; let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } let x = h || 1; Math.random = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }, seed);
+  await p.addInitScript(() => { window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { }; });
+  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200);
+  return { b, p, errs, ev: src => p.evaluate(s => { const r = window.__tmEval(s); return r === undefined ? null : JSON.parse(JSON.stringify(r)); }, src) };
+}
+(async () => {
+  const [file, st, out, dir] = process.argv.slice(2); OUT = out; if (dir) fs.mkdirSync(dir, { recursive: true });
+  const B = await boot(file, 41, dir ? 2 : 1), P = B.p, W = ms => P.waitForTimeout(ms || 250);
+  await P.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, fs.readFileSync(st, 'utf8')); await W(300);
+  const TOT = `(()=>{const N=CUR_N,Y=hrpPc(N,N.S.y);let p=0;for(const a of Object.values(Y.p))p+=a.n;return p;})()`;
+  const p0 = await B.ev(TOT); await P.evaluate(n => { const G = window.__game; for (let i = 0; i < n; i++) { const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; G.soloNextDay(); G.morningNotes = []; } }, 4); const p1 = await B.ev(TOT);
+  const lg = await B.ev(`(()=>{const N=CUR_N,y=num(N.S.y),C=plogCols(N,y),Y=N.plog.y[String(y)];return {y,np:C?C.np:0,games:C?C.g.length:0,on:Y&&Y.on,team:hrbMyTeam(N)};})()`);
+  rec('PLOGUI-REC', lg.np > 0 && lg.np === p1 - p0 && lg.on && lg.on.part === 1 ? 'PASS' : 'FAIL', { note: '試合を4日進める：一球記録の数＝公式戦の投球数のふえた分。シーズンの途中からなので「この版にした日から」の印', pitched: p1 - p0, ...lg });
+  const shot = async name => { if (!dir) return; const h = await P.evaluate(() => { const d = document.querySelector('#npb-ai-strategy'), m = d.querySelector('main'); d.style.height = 'auto'; return Math.max(m.scrollHeight, d.scrollHeight) + 160; }); await P.setViewportSize({ width: 390, height: Mat
+  const open = () => P.evaluate(async () => { const d0 = document.querySelector('#npb-ai-strategy'); if (d0) d0.remove(); const ev = window.__tmEval, G = window.__game, sc = G.stack[G.stack.length - 1]; ev('finalCenter')(sc, ev('CUR_N')); await new Promise(r => setTimeout(r, 300)); });
+  const card = t => P.evaluate(t => { const d = document.querySelector('#npb-ai-strategy'); const b = [...d.querySelectorAll('.aicards button')].find(x => (x.querySelector('strong') || {}).textContent === t); if (b) b.click(); return !!b; }, t);
+  const back = () => P.evaluate(() => document.querySelector('#npb-ai-strategy header>button').click());
+  await open(); await card('配球分析'); await W(400);
+  // 切りかえ
+  const src = await P.evaluate(() => { const d = document.querySelector('#npb-ai-strategy'), m = d.querySelector('main'), sw = m.querySelector(':scope>.zpl-src'), box = m.querySelector(':scope>.zpl-box'); const bs = sw ? [...sw.querySelectorAll('button')] : [];
+    const hidden = [...m.children].filter(c => c.classList.contains('zpl-hide')).length, heat1035 = m.querySelector(':scope>.aiui-heatw .aiheat, :scope>.aiheat'); return { title: d.querySelector('h1').textContent, sw: !!sw, labels: bs.map(b => b.textContent), pressed: bs.map(b => b.getAttribute('ari
+  await shot('plog_analysis_all');
+  const sw2 = await P.evaluate(async () => { const m = document.querySelector('#npb-ai-strategy main'), bs = [...m.querySelectorAll(':scope>.zpl-src button')]; bs[1].click(); await new Promise(r => setTimeout(r, 200)); const a = { hidden: [...m.children].filter(c => c.classList.contains('zpl-hide'))
+    bs[0].click(); await new Promise(r => setTimeout(r, 300)); a.back = { hidden: [...m.children].filter(c => c.classList.contains('zpl-hide')).length, boxHidden: m.querySelector(':scope>.zpl-box').hidden }; return a; });
+  rec('PLOGUI-SRC', src.title === '配球分析' && src.sw && src.labels.length === 2 && /公式戦の全試合/.test(src.labels[0]) && /捕手リードAI/.test(src.labels[1]) && src.pressed[0] === 'true' && src.box && src.hidden > 0 && src.h1035Exists && src.h1035Hidden && sw2.hidden === 0 && sw2.b
+  // 全試合の表示の数
+  const readBox = () => P.evaluate(() => { const box = document.querySelector('#npb-ai-strategy main>.zpl-box'); const tiles = [...box.querySelectorAll('.aiui-tiles b')].map(b => Number(b.firstChild.textContent.replace(/,/g, ''))); const cells = [...box.querySelectorAll('.aiheat>div')].map(c => { co
+    const tb = [...box.querySelectorAll('.aiui-tbl')][0]; const rows = tb ? [...tb.querySelectorAll('tbody tr')].map(tr => Number(tr.children[1].textContent.replace(/,/g, ''))) : []; const match = box.querySelector('.aiui-match small'); return { tiles, cells, typeSum: rows.reduce((s, v) => s + v, 0)
+  const eng = f => B.ev(`(()=>{const N=CUR_N,y=num(N.S.y),C=plogPrep(plogCols(N,y)),R=plogCount(C,plogPred(N,C,${JSON.stringify(f)}),'actual'),Q=plogCount(C,plogPred(N,C,${JSON.stringify(f)}),'req');return {n:R.n,pas:R.pas,games:R.games,z:R.z,noZ:R.noZ,nReq:Q.n,sameZ:R.sameZ,rq:R.nReq,rz:Q.z};})()`)
+  const a0 = await readBox(), e0 = await eng({});
+  const cellsOk = (a, e, z) => a.cells.length === 13 && [9, 0, 1, 2, 11, 3, 4, 5, 12, 6, 7, 8, 10].every((i, k) => a.cells[k] && a.cells[k][0] === z[i] && a.cells[k][1] === e);
+  rec('PLOGUI-ALL', a0.tiles[0] === e0.n && a0.tiles[0] === lg.np && a0.tiles[1] === e0.pas && a0.tiles[2] === e0.games && cellsOk(a0, e0.n, e0.z) && a0.typeSum === e0.n ? 'PASS' : 'FAIL', { note: '全試合：対象の球数＝記録した全投球。13区画の「数／対象」・球種表の合�
+  // 絞り込み
+  const pick = (label, idx) => P.evaluate(async ([label, idx]) => { const box = document.querySelector('#npb-ai-strategy main>.zpl-box'); const lab = [...box.querySelectorAll('.aiui-fbar label')].find(l => l.textContent.replace(l.querySelector('select').textContent, '').trim() === label); const s = 
+  const F = {}, steps = [];
+  F.team = await pick('守備球団', lg.team); { const a = await readBox(), e = await eng(F); steps.push({ f: { ...F }, ui: a.tiles[0], eng: e.n, cells: cellsOk(a, e.n, e.z) }); }
+  F.c = await pick('捕手', 1); { const a = await readBox(), e = await eng(F); steps.push({ f: { ...F }, ui: a.tiles[0], eng: e.n, cells: cellsOk(a, e.n, e.z) }); }
+  F.side = await pick('打席', 'L'); { const a = await readBox(), e = await eng(F); steps.push({ f: { ...F }, ui: a.tiles[0], eng: e.n, cells: cellsOk(a, e.n, e.z) }); }
+  F.count = await pick('投球前カウント', 's2'); { const a = await readBox(), e = await eng(F); steps.push({ f: { ...F }, ui: a.tiles[0], eng: e.n, cells: cellsOk(a, e.n, e.z) }); }
+  await shot('plog_analysis_filtered');
+  delete F.count; delete F.side; await pick('投球前カウント', ''); await pick('打席', '');
+  F.result = await pick('投球・打席結果', 'k:swing'); { const a = await readBox(), e = await eng(F); steps.push({ f: { ...F }, ui: a.tiles[0], eng: e.n, cells: cellsOk(a, e.n, e.z) }); }
+  const clr = await P.evaluate(async () => { const b = document.querySelector('#npb-ai-strategy main>.zpl-box .zpl-clear'); if (!b) return false; b.click(); await new Promise(r => setTimeout(r, 250)); return true; }); const ac = await readBox();
+  rec('PLOGUI-FILT', steps.every(s => s.ui === s.eng && s.cells) && steps[0].eng < e0.n && steps[1].eng <= steps[0].eng && steps[1].eng > 0 && clr && ac.tiles[0] === e0.n ? 'PASS' : 'FAIL', { steps, cleared: ac.tiles[0], all: e0.n });
+  // 捕手の要求・指標
+  await pick('対象位置', 'req'); const ar = await readBox(); await pick('指標', 'whiff'); const aw = await readBox(); await pick('指標', 'share'); await pick('対象位置', 'actual');

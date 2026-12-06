@@ -1,0 +1,19 @@
+s3_lib.js:5:// 状態（セーブと同じ中身：__hm を含む）から、項目ごとのハッシュ
+s3_lib.js:6:// opt.dropMs：エンジンの記憶（__hm）の中の、壁時計で計った時間の欄（キー ms）を比べない（ブラウザの時計は止められない：計画 L3。ヘッドレスは時計を固定するので使わない）
+s3_lib.js:7:const dropMsKeys = o => JSON.parse(JSON.stringify(o === undefined ? null : o, (k, v) => (k === 'ms' && typeof v === 'number' ? undefined : v)));
+s3_lib.js:8:// opt.dropMs は、1035 の詳しい記録の一覧（npb.ai1035Arc.g[]）の保存した時刻 at（Date.now()）も比べない（計画 L3 の壁の時計の値。
+s3_lib.js:9://   時計の進み方だけを変えた2回の診断 work/s3/t/clock_diag.js で、状態の中で時計から変わるのは __hm の K69_STAT.ms と ai1035Arc.g[].at だけだった）
+s3_lib.js:11:const dropArcAt = N => { const A = N && N.ai1035Arc; if (!A || !Array.isArray(A.g)) return N; return { ...N, ai1035Arc: { ...A, g: A.g.map(e => { if (!e || typeof e !== 'object') return e; const { at, ...r } = e; return r; }) } }; };
+s3_lib.js:13:  if (opt && opt.dropMs && st && st.npb && st.npb.__hm) st = { ...st, npb: { ...st.npb, __hm: dropMsKeys(st.npb.__hm) } };
+s3_lib.js:14:  if (opt && opt.dropMs && st && st.npb) st = { ...st, npb: dropArcAt(st.npb) };
+s3_lib.js:22:  X['エンジンの記憶（__hm）'] = h(N.__hm);
+s3_lib.js:39:module.exports = { h, items, diffKeys, deepPaths, sameItems, dropMsKeys, dropArcAt, normMark };
+s3_browser.js:5:// ・比べる中身：bp4TxSnap(G).json（セーブと同じ中身：__hm を含む）を s3_lib の項目に分けたハッシュ＋エンジンの一時記憶（hmVolatile）＋物理の記録（BP2.mark、時間 ms を除く）。
+s3_browser.js:9:const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys } = require('./s3_lib.js');
+s3_browser.js:60:const IT = j => items(JSON.parse(j), { dropMs: true });
+s3_browser.js:102:    C(`B-0[${M}]`, '試験の前提：同じページでセーブを開きなおして同じ乱数で1日進めると、2回とも同じ（開きなおしで前の回の記憶が残らない）', cmp(c1.s1, c2.s1).length === 0 && c1.r.draws =
+s3_review_br.js:7:const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys } = require('./s3_lib.js');
+s3_review_br.js:41:  arc() { const A = window.__game.state.npb.ai1035Arc; return A && Array.isArray(A.g) ? A.g.map(e => [e.k, e.st]) : null; },
+s3_review_br.js:57:const IT = j => items(JSON.parse(j), { dropMs: true });
+s3_review_br.js:82:        if (fn === 'HOOK:last' && n === 2) C(`G-9${tag}`, '1035 の詳しい記録の一覧の保存の状態（ai1035Arc.g[].st）が、取り消しのあとも対照と同じ', fixed ? JSON.stringify(arcE) === JSON.stringify(arcC) : null, 
+s3_b30.js:51:  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), vol2: h(r.vol2), vol2Err: /^ERR/.test(r.vol2 || '') ? r.vol2 : null, bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum: r.ms.reduce((a, b) => a + b, 

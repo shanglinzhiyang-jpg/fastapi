@@ -1,0 +1,11 @@
+head: cannot open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/in/real_2004_G_O57wa.json' for reading: No such file or directory
+
+ci4Lazy(box, 'plog', '配球の監査：中央・12カウント（全試合の一球の記録・読むだけ）'
+ci4Lazy(wrap, 'bat', '配球の監査：首振り・合意・要求の達成（読むだけ）'
+ci4Lazy(wrap, 'aud', '配球の監査：理由の構造の検査（読むだけ）'
+ci4Lazy(wrap, 'dict', '配球の監査：理由の辞書と文面の反復（読むだけ）'
+'ci4-ai'
+'ci4-body'
+'ci4-def'
+'ci4-ex'
+6:const CI4_CSS = `#npb-ai-strategy .ci4-ci{display:block;font-size:.68rem;line-height:1.25;color:#9fb0d8;font-weight:600;white-space:nowrap}

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z.html; grep -n "function bp2ModeOf\|bp2ModeOf *=" $H | head -3 | cut -c1-120; L=$(grep -n "function bp2ModeOf" $H | head -1 | cut -d: -f1); sed -n "${L},$((L+8))p" $H | cut -c1-400; grep -n "bpModeVer *=" $H | head -8 | cut -c1-220

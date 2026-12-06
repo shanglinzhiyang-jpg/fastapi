@@ -165,3 +165,40 @@
 831 SKIP node s2_h1.js
 831 SKIP node s2_open.js
 831 SKIP node mode_restore.js
+859 SKIP node s3_review_br.js
+859 SKIP node s3_review_hl.js
+859 SKIP node s3_review_hl.js
+859 SKIP node s3_review_hl.js
+859 SKIP node s3_fault_hl.js
+859 SKIP node s3_fault_hl.js
+859 SKIP node s3_fault_hl.js
+940 SKIP nohup
+980 SKIP setsid
+990 RUN node patch_hl.js
+990 RUN node headless-cli.mjs
+1000 RUN node inputs_protect.js
+1002 SKIP node ci4_quick.js
+1004 SKIP node ci4_quick.js
+1024 SKIP node s3_b0diag.js
+1026 SKIP node ci4_quick.js
+1026 SKIP node ci4_real.js
+1026 SKIP node ci4_fix.js
+1032 SKIP setsid
+1048 RUN node headless-cli.mjs
+1053 SKIP nohup
+1056 RUN node patch_hl.js
+1056 RUN node headless-cli.mjs
+1063 SKIP nohup
+1080 RUN node headless-cli.mjs
+1080 SKIP nohup
+1085 SKIP nohup
+1096 SKIP nohup
+1108 SKIP nohup
+1119 SKIP node s3_g4b.js
+1130 SKIP nohup
+1148 RUN node patch_lib4.js
+1151 RUN node patch_br4.js
+1154 RUN node patch_rv4.js
+1159 SKIP node s3_m3smoke.js
+1176 SKIP node ci4_prof.js
+1184 SKIP node s3_idle.js

@@ -1,0 +1,32 @@
+119611:async function soloNext(sc, g, N, days, auto) {
+async function soloNext(sc, g, N, days, auto) {
+  if (!g.soloNextDay) return;
+  if (N.mgr && N.mgr.hold) N.mgr.hold = 0; // 監督モード：開幕を待っていた日程を動かす
+  const all = []; let n = 0;
+  // 1回の「次の日」はカレンダーで3日ぶん。まとめて進むときは、カレンダーで days 日たつまで進める（1週間＝7日、1か月＝30日）
+  const calD = () => { const d = dateOf(g, g.state.day); return Date.UTC(d.year, d.month - 1, d.dom) / 864e5; }, t0 = calD(), lim = days > 1 ? days : 1;
+  for (let i = 0; i < lim; i++) {
+    if (auto) { try { soloAutoPrac(g, N); } catch (e) { console.error('[solo] auto', e); } }
+    g.soloNextDay(); n++;
+    const ms = g.morningNotes || []; g.morningNotes = [];
+    for (const t of ms) all.push(String(t));
+    if (days > 1 && calD() - t0 >= days - 1) break;
+    if (i < lim - 1 && soloStop(N)) break;
+  }
+  const passed = Math.max(n, Math.round(calD() - t0));
+  // 1週間ぶんのときは、試合のまとめは最後の1日だけ
+  let notes = all;
+  if (days > 1) { const imp = all.filter(t => SOLO_IMPORTANT.test(t) || !/^【/.test(t)), last = all.filter(t => !SOLO_IMPORTANT.test(t) && /^【/.test(t)).slice(-1); notes = imp.concat(last); }
+  for (const t of notes.slice(-10)) { const ls = String(t).split('\n'), m = /^【(.+)】$/.exec(ls[0]); sc.queue.push(m ? { title: m[1], text: ls.slice(1) } : { title: 'おしらせ', text: ls }); }
+  const d = dateOf(g, g.state.day);
+  const full = passed >= days - 1, unit = days === 7 ? '1週間' : days === 30 ? '1か月' : `${passed}日`;
+  sc.say(days > 1 ? (full ? `${unit}すすんだ（${d.month}月${d.dom}日）` : `${passed}日すすんで止まった（${d.month}月${d.dom}日）`) : `${d.month}月${d.dom}日の朝になった`);
+  try { tt.sfx('ok'); } catch (e) { }
+  try { if (g.saveSoon) g.saveSoon(); } catch (e) { }
+}
+
+// ---- イベントの発生：全体と種類ごとにオン・オフ ----
+const SOLO_EVC = [
+  ['career', '進路・入団・契約', 'ドラフト・入団・契約更改・FA・メジャー・引退など'],
+  ['game', '試合・記録', '初安打・初勝利・サヨナラ・タイトル・優勝・記録など'],
+  ['daily', '日々のドラマ', '監督・仲間・ファン・家族・ライバル・テレビ出演など'],

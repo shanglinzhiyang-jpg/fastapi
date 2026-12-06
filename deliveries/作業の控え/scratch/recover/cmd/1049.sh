@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; grep -c "ARCREL_VER" out/dot-npb.O57z2.html headless145/engine.js; grep -i "guard\|1035" work/s3/build_O57z2.log | head -3; diff <(grep -o "tm_O53_99_[a-z0-9]*" out/dot-npb.O57z.html | sort -u) <(grep -o "tm_O53_99_[a-z0-9]*" out/dot-npb.O57z2.html | sort -u)

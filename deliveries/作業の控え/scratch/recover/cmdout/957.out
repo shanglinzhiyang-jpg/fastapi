@@ -1,0 +1,57 @@
+// ---- C2：球跡タブの配球の段（元：試合采配「球跡タブ：大きなコース図と配球」の包み。文字の段のほかは同じ。元の包みを写したもの）----
+if (typeof lv4TrkTab === 'function') {
+  const _ci4trk = lv4TrkTab;
+  lv4TrkTab = function (c, V, L, y, cw) {
+    if ((typeof window !== 'undefined' && window.__DOT_OFF) || CI4_OFF()) return _ci4trk.apply(this, arguments);
+    try {
+      const e = V.cur, seq = V.seq && V.pi ? V.seq.slice(0, V.pi) : V.last && V.last.seq ? V.last.seq : [], bt = e ? V.ctx.P(e.bid) : V.last ? V.ctx.P(V.last.bid) : null, inLeft = !bt || leadSide(bt,V.ctx.P((e||V.last||{}).pid)||{})!=='L', last = seq[seq.length - 1];
+      const myPit = !!(e && e.side === 'pit' && !V.auto.pit && !V.done), sign = myPit ? V.cmd.sign : null, y0 = y, G = { zw: 123, zh: 141, r: 24, zx: 8 + 24 + 4, zy: 34 + 20 + 24 };
+      const own=(!e || e.side==='pit') && (V.seq && V.pi ? e && e.side==='pit' : V.last && !V.last.mine);
+      const d=e && e.side==='pit'?V.leadCall:null, shown=d || (own && last && last.call ? {initial:last.call,agreed:last.agreed,reason:last.reason,rejects:last.rejects,source:last.source,style:last.style,stage:last.stage,refusal:last.refusal}:null);
+      const detail=V.N && V.N.gopt && V.N.gopt.leadDetail===2;
+      const ci4Hand=bt?leadSide(bt,V.ctx.P((e||V.last||{}).pid)||{}):'R', ci4L=shown?ci4LeadRows(d, d?null:(last&&last.final1035)||null, last, ci4Hand):null;
+      const key = `${(e || V.lastE || {}).bid
+----
+* zw / 3, zy + Math.floor(z / 3) * zh / 3, zw / 3, zh / 3, () => { tt.sfx('cursor'); set(z); }, o);
+        ptHit(zx, zy - r, zw, r, () => { tt.sfx('cursor'); set(9); }, o); ptHit(zx, zy + zh, zw, r, () => { tt.sfx('cursor'); set(10); }, o);
+        ptHit(zx - r, zy, r, zh, () => { tt.sfx('cursor'); set(11); }, o); ptHit(zx + zw, zy, r, zh, () => { tt.sfx('cursor'); set(12); }, o);
+      } else V.__ztrk = null;
+      y = lv6BrkPanel(c, V, L, y, cw);
+      return lv4LastResult(c, V, L, y, cw, 0);
+    } catch (er) { console.error('[ci4] trk', er); return _ci4trk.apply(this, arguments); }
+  };
+}
+
+// ============================ C2：生中継の「捕手の要求」を投球の前に分かるようにする ============================
+// finalNegotiate（1035 の区間）は、元を先に呼んでから読むだけ。試合中の画面（ctx.live）のときだけ、候補の番号を球種・コースに直して WeakMap に置く
+const CI4_AUD = new WeakMap();
+{
+  const _fn = finalNegotiate; finalNegotiate = function (st, o, n, r) {
+    const a = _fn.apply(this, arguments);
+    try { if (a && st && st.ctx && st.ctx.live && o && Array.isArray(o.targets)) { const T = o.targets, pz = i => (i != null && i >= 0 && T[i]) ? [T[i].t, T[i].z] : null;
+      CI4_AUD.set(a, { req: pz(a.requested), first: pz(a.initial), pitcher: pz(a.pitcher), agreed: pz(a.agreed), rc: (a.reason || []).map(x => pz(x.candidate)), gc: (a.agreement || []).map(x => pz(x.candidate)) }); } } catch (e) { }
+    return a;
+  };
+}
+// 一球の段（画面用・試験用）。d＝投球前の判断（V.leadCall）、t＝投球のあとの記録（q.final1035）、q＝投球
+function ci4LeadRows(d, t, q, side) {
+  const S = { C: '捕手', P: '投手', M: '手動・作戦' }, rows = [];
+  if (d) { const x = d.audit ? CI4_AUD.get(d.audit) : null, ini = d.initial ? [d.initial.t, d.initial.z] : null, ag = d.agreed ? [d.agreed.t, d.agreed.z] : null, top = d.pitcherTop ? [d.pitcherTop.t, d.pitcherTop.z] : null, rj = num(d.rejects);
+    rows.push({ k: 'agreed', label: '合意', v: ci4Pz(ag, side) + '　首振り' + rj + '回' });
+    rows.push({ k: 'req', label: '捕手の要求（1035の第1候補）', v: x && x.req ? ci4Pz(x.req, side) : '未記録' });
+    rows.push({ k: 'first', label: `最初のサイン（${S[d.source] || '未記録'}）`, v: ci4Pz(ini, side) });
+    rows.push({ k: 'alt', label: '投手の対案', v: rj > 0 && top ? ci4Pz(top, side) : 'なし' });
+    const why = []; for (const r of (d.audit && d.audit.agreement) || []) why.push({ phase: 'agreement', text: r.text }); for (const r of (d.audit && d.audit.reason) || []) why.push({ phase: 'request', text: r.text });
+    return { rows, why, hasAudit: !!d.audit, refusal: d.refusal || null };
+  }
+  if (t) { const rj = num(t.reject), rq0 = (Array.isArray(t.reason) ? t.reason : []).find(r => r.phase !== 'agreement' && r.ca), first = q && q.call ? [q.call.t, q.call.z] : rq0 ? rq0.ca : null;
+    rows.push({ k: 'agreed', label: '合意', v: ci4Pz(t.ag, side) + '　首振り' + rj + '回' });
+    rows.push({ k: 'req', label: '捕手の要求（1035の第1候補）', v: t.exception === 'MANUAL' ? '—（申告敬遠・手動）' : ci4Pz(t.req, side) });
+    rows.push({ k: 'first', label: `最初のサイン（${S[t.lead || t.source] || '未記録'}）`, v: first ? ci4Pz(first, side) : '記録なし' });
+    rows.push({ k: 'alt', label: '投手の対案', v: rj > 0 && t.prop ? ci4Pz(t.prop, side) : 'なし' });
+    rows.push({ k: 'actual', label: '実投球', v: Array.isArray(t.actual) ? ci4Pz(t.actual, side) + (t.actual[2] ? `　${t.actual[2]}km/h` : '') : '未記録' });
+    const rs = Array.isArray(t.reason) ? t.reason : [], why = [...rs.filter(r => r.phase === 'agreement'), ...rs.filter(r => r.phase !== 'agreement')].map(r => ({ phase: r.phase === 'agreement' ? 'agreement' : 'request', text: r.text }));
+    return { rows, why, hasAudit: true, refusal: t.why || null };
+  }
+  return null;
+}

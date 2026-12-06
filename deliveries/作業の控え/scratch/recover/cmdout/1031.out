@@ -1,0 +1,13 @@
+135623:function bp2ModeOf(N) {
+137539:  const m = typeof bp2ModeOf === 'function' ? bp2ModeOf(N) : { mode: null }, mode = m && m.mode || null, POS = ['
+137591:  const modeOf = N => { try { return typeof bp2ModeOf === 'function' && N ? bp2ModeOf(N).mode : 'legacy'; } catch
+function bp2ModeOf(N) {
+  const m = N && N.bpMode; if (m == null) return { mode: 'legacy', ok: true };
+  if (!BP2_MODES.includes(m)) return { mode: String(m), ok: false, unknown: true, err: bp2UnknownMsg(m) };
+  if (m === 'physics-v1' && (typeof BP4_VER === 'undefined' || N.bpModeVer !== BP4_VER.model)) return { mode: m, ok: false, err: `physics-v1 のモデルの版（${N.bpModeVer}）が今の版（${typeof BP4_VER !== 'undefined' ? BP4_VER.model : '?'}）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選び�
+  if (typeof bp5Check === 'function') { const xe = bp5Check(N); if (xe) return { mode: m, ok: false, err: xe }; }
+  return { mode: m, ok: true };
+}
+// physics-v1 は版がちがっても包む（包みの中で、版のちがいをエラーにするため）。S2：未知のモードも包む（包みの中で止めるため）
+function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1' || m.unknown) bp2Install(); else bp2Uninstall(); return m; }
+135639:  if (mode === 'legacy') { delete N.bpMode; delete N.bpModeVer; } else { N.bpMode = mode; N.bpModeVer = mode === 'physics-v1' ? BP4_VER.model : BP2_VER.model; }

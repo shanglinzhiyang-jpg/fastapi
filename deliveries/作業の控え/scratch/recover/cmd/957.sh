@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/ci4; head -c 1500 src/trk_ci4.js; echo; echo ----; tail -c 600 src/trk_ci4.js; echo; sed -n 305,337p mods_c1/tm_O53_99_zzci4a.js

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/locks/run; free -m | sed -n 2p; ps -eo pid,etime,rss,args | grep -E '^ *[0-9]+ +[0-9:]+ +[0-9]+ node ' | cut -c1-140; cat $S/out/r101z/started.txt | tail -2

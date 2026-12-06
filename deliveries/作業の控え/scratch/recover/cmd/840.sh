@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; M=$S/work/s3/mods_s3b; grep -n "PLOG_NOAB\s*=\|PLOG_HIT\s*=\|PLOG_KN\s*=\|PLOG_CN\s*=\|const PLOG_[A-Z]* =" $M/tm_O53_99_zplogui.js | cut -c1-400; sed -n 55,100p $M/tm_O53_99_zplogui.js | cut -c1-300

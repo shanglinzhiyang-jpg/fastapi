@@ -1,0 +1,8 @@
+2:# CI4（S3 の上）：版を組み立て、ヘッドレスのエンジンを作る。rb.sh <NAME> <MODDIR> <HEADLESSDIR>（ヘッドレスの雛形は TPL（既定 headless144＝S3）。CI4 の命�
+8:[ -d $HD ] || { mkdir -p $HD && (cd ${TPL:-headless144} && tar cf - --exclude=engine.js --exclude=.ok --exclude="*.pre_s3b" .) | (cd $HD && tar xf -) && node work/ci4/patch_hl.js $HD || exit 1; }
+ASSEMBLED mods_c2
+25
+PATCHED /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless151c/headless-api.js
+O57zc2 4b4f11c5ebe9ee80
+3
+4

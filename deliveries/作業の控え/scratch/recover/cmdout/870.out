@@ -1,0 +1,18 @@
+27782:  book.last=latest;if(v.records.length){book.recent.push({...latest,stat:v.stat,rows:v.records});if(book.recent.length>3)book.recent.shift();}
+29160:  if(g.traces.length){store.recent.push({key,report,events:g.traces});if(store.recent.length>2)store.recent.shift();}
+129729:  if (!e) { const R = ((N.S && N.S.ai1035 && N.S.ai1035.recent) || []).find(g => g.key === gameId); if (R) return { gameId, source: 'recent', rows: R.rows }; return { gameId, rows: null, error: { code: 'NO_LOG', message: '一球ログがない（自分�
+  if(!v.legacy)finalReviewGame(g);
+  res.ai1035={model:AI1035.engine,key:v.key,seed:g.seed,options:v.flags,calls:{...v.calls},pitches:v.sample,normal:v.normal,manual:v.manual,observations:v.observations,
+    loss:v.loss,maxLoss:v.maxLoss,brier:v.brier,bins:v.bins,byCode:v.byCode,byTemplate:v.byTemplate};
+  const S=ctx.S,old=S.ai1035;if(old&&old.tuning!==v.tuning){if(ctx.N)finalArchive(ctx.N);S.ai1035=null;}
+  const book=S.ai1035||(S.ai1035={model:AI1035.engine,tuning:v.tuning,games:0,pitches:0,normal:0,manual:0,observations:0,loss:0,stat:{},codes:{},templates:{},calls:{},recent:old?.recent?.slice(-3)||[],last:null});
+  book.games++;for(const k of ['normal','manual','observations','loss'])book[k]+=v[k];book.pitches+=v.sample;
+  for(const [id,row] of Object.entries(v.stat))leadMerge(finalStat(book.stat,id),row);
+  for(const [dest,from] of [[book.codes,v.byCode],[book.templates,v.byTemplate],[book.calls,v.calls]])for(const [id,n] of Object.entries(from))leadInc(dest,id,n);
+  const latest={key:v.key,y:S.y,round:ctx.sink?.round,day:ctx.md,home:H.T.id,away:A.T.id,score:[res.hs,res.as],flags:v.flags,calls:v.calls,pitches:v.sample,model:AI1035.engine,tuning:v.tuning};
+  if(v.flags.duelLearning&&ctx.N){const scouts=ctx.N.ai1035Scout||(ctx.N.ai1035Scout={});
+    for(const [key,p,t,n,w] of Object.values(v.scouts)){if(n<2)continue;const old=scouts[key];if(old&&old[0]===S.y&&old[3]>n)continue;
+      delete scouts[key];scouts[key]=[S.y,p,t,n,w];}const keys=Object.keys(scouts);for(let i=0;i<keys.length-350;i++)delete scouts[keys[i]];}
+  book.last=latest;if(v.records.length){book.recent.push({...latest,stat:v.stat,rows:v.records});if(book.recent.length>3)book.recent.shift();}
+}
+

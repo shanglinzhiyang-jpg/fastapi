@@ -1,0 +1,10 @@
+16:#   → 種類 bigbrowser（見積もり 7000）を足し、M3 の「ブラウザ 2 つまで」に数える。browser で呼ばれても、コマンドが BIG_PAT に合うものは bigbrowser と
+27:cls=$1; shift
+28:declare -A EST=([browser]=2600 [bigbrowser]=7000 [zh]=8600 [meas]=7200 [hl]=4000 [stat]=1200)
+29:BIG_PAT='mode_restore\.js'
+30:[ "$cls" = browser ] && echo "$*" | grep -qE "$BIG_PAT" && cls=bigbrowser
+31:[ -n "${EST[$cls]}" ] || { echo "heavy.sh: 種類は browser・bigbrowser・zh・meas・hl・stat" >&2; exit 2; }
+48:  bigbrowser) echo 0 ;;   # 道具の外のブラウザは browser で数える
+54:  { [ $cls = browser ] || [ $cls = bigbrowser ]; } && [ $(( $(n_of browser) + $(n_of bigbrowser) )) -ge 2 ] && return 1
+62:  if [ $said = 0 ]; then echo "heavy.sh: $cls を待つ（見積もりの合計 $(used) MiB＋${EST[$cls]}／上限 $BUDGET・空き $(mem) MiB・browser $(n_of browser) big $(n_of bigbrowser) zh $
+replaced

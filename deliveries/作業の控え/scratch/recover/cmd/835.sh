@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/root90/build/ | grep -E 'zplog|pqcatch|alog|cres|pdb' ; wc -c $S/root90/build/tm_O53_99_zplog*.js; grep -n 'function plogCols\|function plogCount\|const PLOG_\|function plogDec\|function plogAdd\|PQC_REQ' $S/root90/build/tm_O53_99_zplog*.js | head -20

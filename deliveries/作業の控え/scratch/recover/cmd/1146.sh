@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; mkdir -p bak_v3; cp -p s3_lib.js s3_browser.js s3_review_br.js s3_g9.js bak_v3/; ls -la bak_v3; grep -rln "require('./s3_lib.js')" . | grep -v bak_ | head -20

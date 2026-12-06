@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z3.html; sed -n 135688,135692p $H | cut -c1-1200; grep -n "^function bp2Mark\|^function bp2Rollback\|^function bp2Sync\|^const BP2_LOG\|^let BP2_LOG\|BP2_PEND\|^function bp2Log" $H | head -12 | cut -c1-200

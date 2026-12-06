@@ -1,0 +1,14 @@
+AI_DIRECT_COMMAND.md
+README.md
+ai-analytics.js
+ai-dev.js
+ai-direct.js
+ai-manager.mjs
+ai-offseason.js
+ai-physics.js
+ai-roster.js
+ai-server.mjs
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/headless-api.js:445:const RO_METHODS = ['getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOffseason', 'getOffseasonList', 'getRosterList', 'getTeamList', 'getDevList', 'getRecent', 'getSplits', 'searchPitches', 'getAwards', 'getBody', 'getScenario'];
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/headless-api.js:453:for (const m of RO_METHODS) { const f = DotHeadless.prototype[m]; if (typeof f !== 'function') continue; DotHeadless.prototype[m] = function (...a) { return this._ro(() => f.apply(this, a)); }; }
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless144/headless-api.js:459:module.exports = { DotHeadless, HeadlessError, ENGINE_VERSION, RO_METHODS, COMMANDS, WRITE_CMDS };
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/off_rngsep.js

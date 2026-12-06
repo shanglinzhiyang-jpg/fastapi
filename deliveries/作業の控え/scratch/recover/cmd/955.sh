@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ls /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/ | tail; ps aux | grep -E "tail -n0 -F|node " | grep -v grep | awk '{print $2, $6/1024 "MB", substr($0, index($0,$11), 150)}'

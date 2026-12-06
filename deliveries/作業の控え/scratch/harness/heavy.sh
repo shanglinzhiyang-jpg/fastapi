@@ -11,6 +11,10 @@
 #       ブラウザ1つで 6 と数えて、ほかの重い試験がすべて止まった。→ 本体（--type= の無いもの）だけ数える。
 #   (2) 同じ種類の、道具を通したもの（印）と通さないもの（名前）を max でまとめていたので、hl を道具で1つ・道具の外で1つ動かすと 1 と数えた。
 #       → 名前で数えるときは、先祖に heavy.sh があるもの（印で数え済み）を除き、印の数に足す。
+# 版2.3（2026-12-06 15:35 の3回目の OOM のあと）：mode_restore.js（モードの復元の試験）のブラウザは、ページのヒープを 6 GB まで許す設定で、
+#   実際にページ（renderer）が 6.8 GB まで増えて、cgroup のメモリ不足で殺された（Target crashed）。見積もり 2600 は小さすぎた。
+#   → 種類 bigbrowser（見積もり 7000）を足し、M3 の「ブラウザ 2 つまで」に数える。browser で呼ばれても、コマンドが BIG_PAT に合うものは bigbrowser として数える。
+#   （動いている heavy.sh を壊さないよう、このファイルは新しいファイルを作って mv で置きかえる）
 # 決まり（この機械：4 CPU・16 GB。cgroup の上限も 16 GB）：
 #   M1 種類ごとの見積もり（ピーク）：browser 2600・zh 8600・meas 7200・hl 4000・stat 1200（MiB）。
 #   M2 動いている重い試験の見積もりの合計＋始めるものの見積もり ≦ 13500 MiB のときだけ始める。
@@ -21,8 +25,10 @@
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
 L=$S/locks; mkdir -p $L/run
 cls=$1; shift
-declare -A EST=([browser]=2600 [zh]=8600 [meas]=7200 [hl]=4000 [stat]=1200)
-[ -n "${EST[$cls]}" ] || { echo "heavy.sh: 種類は browser・zh・meas・hl・stat" >&2; exit 2; }
+declare -A EST=([browser]=2600 [bigbrowser]=7000 [zh]=8600 [meas]=7200 [hl]=4000 [stat]=1200)
+BIG_PAT='mode_restore\.js'
+[ "$cls" = browser ] && echo "$*" | grep -qE "$BIG_PAT" && cls=bigbrowser
+[ -n "${EST[$cls]}" ] || { echo "heavy.sh: 種類は browser・bigbrowser・zh・meas・hl・stat" >&2; exit 2; }
 BUDGET=13500
 alive() { local n=0 f p; for f in $L/run/$1.*; do [ -e "$f" ] || continue; p=${f##*.}; if kill -0 "$p" 2>/dev/null; then n=$((n+1)); else rm -f "$f"; fi; done; echo $n; }
 # 名前で数える：先祖（5代まで）に heavy.sh があるもの（道具を通したもの＝印で数え済み）を除く
@@ -39,12 +45,13 @@ cnt() { case $1 in
   browser) local n=0 p; for p in $(pgrep -f 'chrome-headless-shell\.real' 2>/dev/null); do tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -q -- '--type=' && continue; q=$p; i=0; inh=0
       while [ $i -lt 6 ]; do q=$(awk '{print $4}' /proc/$q/stat 2>/dev/null); [ -z "$q" ] || [ "$q" -le 1 ] && break; if tr '\0' ' ' < /proc/$q/cmdline 2>/dev/null | grep -q 'heavy\.sh'; then inh=1; break; fi; i=$((i+1)); done
       [ $inh = 0 ] && n=$((n+1)); done; echo $n ;;   # ブラウザ本体（--type= の無いもの。1つのブラウザに1つ）で、heavy.sh を通さずに起こしたもの
+  bigbrowser) echo 0 ;;   # 道具の外のブラウザは browser で数える
 esac; }
 n_of() { echo $(( $(alive $1) + $(cnt $1) )); }   # 印（道具を通したもの）＋道具の外のもの
 used() { local t=0 k; for k in "${!EST[@]}"; do t=$(( t + $(n_of $k) * ${EST[$k]} )); done; echo $t; }
 mem() { awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo; }
 ok() { local u; u=$(used)
-  [ $cls = browser ] && [ "$(n_of browser)" -ge 2 ] && return 1
+  { [ $cls = browser ] || [ $cls = bigbrowser ]; } && [ $(( $(n_of browser) + $(n_of bigbrowser) )) -ge 2 ] && return 1
   [ $(( u + ${EST[$cls]} )) -le $BUDGET ] || return 1
   [ "$(mem)" -ge ${EST[$cls]} ] || return 1; return 0; }
 t0=$(date +%s); said=0
@@ -52,7 +59,7 @@ while :; do
   exec 9>$L/mutex; flock 9
   if ok; then touch $L/run/$cls.$$; flock -u 9; exec 9>&-; break; fi
   flock -u 9; exec 9>&-
-  if [ $said = 0 ]; then echo "heavy.sh: $cls を待つ（見積もりの合計 $(used) MiB＋${EST[$cls]}／上限 $BUDGET・空き $(mem) MiB・browser $(n_of browser) zh $(n_of zh) meas $(n_of meas) hl $(n_of hl)）" >&2; said=1; fi
+  if [ $said = 0 ]; then echo "heavy.sh: $cls を待つ（見積もりの合計 $(used) MiB＋${EST[$cls]}／上限 $BUDGET・空き $(mem) MiB・browser $(n_of browser) big $(n_of bigbrowser) zh $(n_of zh) meas $(n_of meas) hl $(n_of hl)）" >&2; said=1; fi
   sleep 5
 done
 w=$(( $(date +%s) - t0 )); [ $w -gt 0 ] && echo "heavy.sh: $cls を ${w} 秒待って始めた" >&2

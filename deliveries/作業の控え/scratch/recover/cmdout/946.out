@@ -1,0 +1,9 @@
+26376:const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+26380:const num = (v, d = 0) => (v !== null && v !== '' && Number.isFinite(Number(v))) ? Number(v) : d;
+26381:const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+26628:const shortName = p => { const n = String(p && p.n || '？'); const i = n.indexOf(' '); return i > 0 ? n.slice(0, i) : n; };
+28758:const LEAD_REASON={sign:'監督の指定コース',low:'低めで長打を警戒',zone:'ボール先行を避ける',chase:'追い込んで空振りを誘
+28762:const LEAD_STYLE_MSG=['投手の感覚','早めの勝負','前球の伏線','弱点分析','失投幅を見て勝負','状況適応','事前スカウト',
+71253:function lvName(V, id) { const p = V.ctx.P(id); return p ? shortName(p) : '？'; }
+84508:const LV6_COL = { st: '#ff6b6b', sl: '#ffd166', cv: '#4cc9f0', fk: '#b388ff', ch: '#7bd389', sh: '#ff9f43', ct: '#f78fb3', sk: '#38d9a9' };
+125504:const HRP_COUNTS = ['0-0', '0-1', '0-2', '1-0', '1-1', '1-2', '2-0', '2-1', '2-2', '3-0', '3-1', '3-2'];

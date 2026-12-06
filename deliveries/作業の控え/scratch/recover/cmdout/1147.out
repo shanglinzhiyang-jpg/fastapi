@@ -1,0 +1,5 @@
+s3_b30.js:51:  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), vol2: h(r.vol2), vol2Err: /^ERR/.test(r.vol2 || '') ? r.vol2 : null, bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum: r.ms.reduce((a, b) 
+mode_restore.js:55:    snap: async () => { const s = await p.evaluate(() => { const G = window.__game, x = window.__tmEval('bp4TxSnap')(G); return { json: x.json, vol: JSON.stringify(x.vol), bpm: x.bpm ? JSON.stringify(x.bpm) : null, rng: window.__rg
+s3_fault_hl.js:12:const dropMs = o => JSON.parse(JSON.stringify(o, (k, v) => (k === 'ms' ? undefined : v)));
+s3_g4diag.js:6:const { deepPaths, dropMsKeys, dropArcAt, normMark } = require('./s3_lib.js');
+s3_g4diag.js:13:const norm = j => { let st = JSON.parse(j); if (st.npb && st.npb.__hm) st.npb.__hm = dropMsKeys(st.npb.__hm); if (st.npb) st.npb = dropArcAt(st.npb); return st; };

@@ -1,0 +1,6 @@
+135520:function bp2Reset() { BP2_S.log = []; BP2_S.agg = bp2AggNew(); BP2_S.err = 0; BP2_S.errLast = ''; BP2_S.ms = 0; BP2_S.n = 0; BP2_S.parks = new Map(); BP2_S.since = null; }
+135641:  if (before !== mode || verBefore !== N.bpModeVer || xr.changed) { bp2Reset(); if (typeof bp4Reset === 'function') bp4Reset(); if (typeof bp5Reset === 'function') bp5Reset(); BP2_S.since = { y: bp2Num(N.S && N.S.
+24:135520:function bp2Reset() { BP2_S.log = []; BP2_S.agg = bp2AggNew(); BP2_S.err = 0; BP2_S.errLast = ''; BP2_S.ms = 0; BP2_S.n = 0; BP2_S.parks = new Map(); BP2_S.since = null; }
+25:135641:  if (before !== mode || verBefore !== N.bpModeVer || xr.changed) { bp2Reset(); if (typeof bp4Reset === 'function') bp4Reset(); if (typeof bp5Reset === 'function') bp5Reset(); BP2_S.since = { y: bp2Num(N.S && N.S.y, 0), day: bp2Num(N.S && N
+26:135647:  return { model: BP2_VER.model, physics: BP.VER.model, cfgHash: BP.CFG0.hash, installed: bp2Installed(), since: BP2_S.since, n: A.n, finite: A.fin, cap: A.cap, errors: BP2_S.err, errLast: BP2_S.errLast,
+28:137686:    const since = typeof BP2_S !== 'undefined' && BP2_S && BP2_S.since ? `${BP2_S.since.y}年の${BP2_S.since.day}日目のあとから` : '起動・読みこみのあとから';

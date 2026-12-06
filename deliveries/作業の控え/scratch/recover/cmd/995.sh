@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -i 's#手動・作戦の球は一球の記録では区別できない（要求は記録のまま数える）。#自分の球団の試合で監督が指定した球（手動・作戦）は一球の記録では区別できず、「要求」に混ざることがある。#' $S/headless150c/README.md; grep -c "混ざることがある" $S/headless150c/README.md; grep -c "getLeadDictionary" $S/headless150c/headless-api.js; ls $S/work/s1/t/tw/ | head; ls -la $S/work/s1/t/tw/cur.json
