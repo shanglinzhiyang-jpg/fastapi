@@ -21,3 +21,9 @@
 22:55:50 start /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101f/laneB4.sh > /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101f/laneB4.out
 22:55:52 start /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101f/laneEQ.sh > /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101f/laneEQ.out
 22:55:54 all launched
+22:58:24 start out/ci4/ui.sh（追加）
+23:01:41 restart r100/go.sh（heavy.sh を通す版）
+23:01:43 restart r99/go.sh（heavy.sh を通す版）
+23:01:57 start r101f/laneFB2r.sh（review_br のやりなおし）
+23:02:17 restart r100/go.sh（2回目：t の直しの誤りを直した）
+23:02:19 restart r99/go.sh（2回目：t の直しの誤りを直した）

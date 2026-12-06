@@ -59,5 +59,439 @@
     "[npb] crit Error: S3 試験のエラー（乱数の 638 回目）"
    ]
   }
+ },
+ {
+  "id": "C-1[legacy] 1日 K=1274",
+  "d": "朝の処理（プロ野球の1日）（3日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（乱数の 1274 回目）",
+   "threw": 1274,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[legacy] 1日 K=1275",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 1275,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1[legacy] 1日 K=1682",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 1682,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1[legacy] 1日 K=2089",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 2089,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 processDay",
+  "d": "processDay が処理のあとでエラー（印 [npb] day）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（processDay のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": false,
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（processDay のあと）",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 evDispatch",
+  "d": "evDispatch が処理のあとでエラー（印 [npb] ev dispatch）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] ev dispatch S3 試験のエラー（evDispatch のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 deliverMorning",
+  "d": "deliverMorning が処理のあとでエラー（印 [npb] morning）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] morning S3 試験のエラー（deliverMorning のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 kmDaily",
+  "d": "kmDaily が処理のあとでエラー（印 [km] daily）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[km] daily S3 試験のエラー（kmDaily のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 cpuFront",
+  "d": "cpuFront が処理のあとでエラー（印 [cpu] front）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[cpu] front S3 試験のエラー（cpuFront のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 cpuFrontTeam",
+  "d": "cpuFrontTeam が処理のあとでエラー（印 [cpu] front）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[cpu] front T S3 試験のエラー（cpuFrontTeam のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 cpuForeign",
+  "d": "cpuForeign が処理のあとでエラー（印 [cpu] foreign）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[cpu] foreign S3 試験のエラー（cpuForeign のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 farmSim",
+  "d": "farmSim が処理のあとでエラー（印 [farm] sim）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[farm] sim S3 試験のエラー（farmSim のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1日 HOOK:last",
+  "d": "HOOK:last が処理のあとでエラー（印 S3 試験のエラー）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[host] hook S3 試験のエラー（毎日の処理 HOOKS[4] のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-0[legacy] 1週",
+  "d": "対照（legacy・1週）：エラーなし。乱数を引いた数と、毎日の処理ごとの範囲",
+  "st": "INFO",
+  "v": {
+   "ok": true,
+   "ms": 2,
+   "draws": 6811,
+   "outside": 0,
+   "spans": [
+    {
+     "hook": 0,
+     "day": 3,
+     "from": 1,
+     "to": 1274,
+     "name": "朝の処理（プロ野球の1日）"
+    },
+    {
+     "hook": 4,
+     "day": 3,
+     "from": 1275,
+     "to": 2089,
+     "name": "二軍の試合 farmSim"
+    },
+    {
+     "hook": 0,
+     "day": 4,
+     "from": 2090,
+     "to": 3962,
+     "name": "朝の処理（プロ野球の1日）"
+    },
+    {
+     "hook": 4,
+     "day": 4,
+     "from": 3963,
+     "to": 4756,
+     "name": "二軍の試合 farmSim"
+    },
+    {
+     "hook": 0,
+     "day": 5,
+     "from": 4757,
+     "to": 5984,
+     "name": "朝の処理（プロ野球の1日）"
+    },
+    {
+     "hook": 2,
+     "day": 5,
+     "from": 5985,
+     "to": 5985,
+     "name": "CPU 球団の編成 cpuFront"
+    },
+    {
+     "hook": 4,
+     "day": 5,
+     "from": 5986,
+     "to": 6811,
+     "name": "二軍の試合 farmSim"
+    }
+   ],
+   "nSpans": 7
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=1",
+  "d": "朝の処理（プロ野球の1日）（3日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（乱数の 1 回目）",
+   "threw": 1,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=1274",
+  "d": "朝の処理（プロ野球の1日）（3日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（乱数の 1274 回目）",
+   "threw": 1274,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=1275",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 1275,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=2089",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 2089,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=3026",
+  "d": "朝の処理（プロ野球の1日）（4日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 3026,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": [
+    "[npb] p5 game Error: S3 試験のエラー（乱数の 3026 回目）"
+   ]
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=4360",
+  "d": "二軍の試合 farmSim（4日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 4360,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=4757",
+  "d": "朝の処理（プロ野球の1日）（5日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 5 S3 試験のエラー（乱数の 4757 回目）",
+   "threw": 4757,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=5984",
+  "d": "朝の処理（プロ野球の1日）（5日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 5 S3 試験のエラー（乱数の 5984 回目）",
+   "threw": 5984,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=5985",
+  "d": "CPU 球団の編成 cpuFront（5日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[cpu] front D S3 試験のエラー（乱数の 5985 回目）",
+   "threw": 5985,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": true,
+    "sameAsStart": false
+   }
+  }
  }
 ]

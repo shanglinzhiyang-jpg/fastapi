@@ -1,0 +1,292 @@
+{
+ "before": "dot-npb.O57y.html",
+ "after": "dot-npb.O57z3.html",
+ "checks": [
+  {
+   "id": "G-3[legacy] 直した版 HOOK:last#2／7日",
+   "d": "監督の1週間で、ホストの1日の 2 回目の毎日の処理（最後の HOOKS）でエラー → まとめ（N.mgr.rep）とまとめの窓が、終わった日の分だけ（エラーの回と同じカレンダーの日数で止めた対照と同じ）",
+   "st": "PASS",
+   "v": {
+    "fired": 1,
+    "pDays": 3,
+    "rollbacks": 1,
+    "repErr": {
+     "n": 2,
+     "line": "3勝1敗　セ1位（首位）"
+    },
+    "repCtl": {
+     "n": 2,
+     "line": "3勝1敗　セ1位（首位）"
+    },
+    "same": true,
+    "sumSame": true,
+    "sumErr": "⁣KMREP / 2試合　2勝0敗 / ○ 巨人 2-1 ヤクルト / ○ 巨人 8-0 阪神 / 3勝1敗　セ1位（首位）",
+    "said": "3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）"
+   }
+  },
+  {
+   "id": "G-9[legacy] 直した版",
+   "d": "1035 の詳しい記録の一覧の保存の状態（ai1035Arc.g[].st）が、取り消しのあとも対照と同じ",
+   "st": "PASS",
+   "v": {
+    "nErr": 4,
+    "nCtl": 4,
+    "stErr": [
+     "ok"
+    ],
+    "stCtl": [
+     "ok"
+    ],
+    "firstDiff": -1
+   }
+  },
+  {
+   "id": "G-3[legacy] 直した版 HOOK:last#3／30日",
+   "d": "監督の1か月で、ホストの1日の 3 回目の毎日の処理（最後の HOOKS）でエラー → まとめ（N.mgr.rep）とまとめの窓が、終わった日の分だけ（エラーの回と同じカレンダーの日数で止めた対照と同じ）",
+   "st": "PASS",
+   "v": {
+    "fired": 1,
+    "pDays": 6,
+    "rollbacks": 1,
+    "repErr": {
+     "n": 5,
+     "line": "5勝2敗　セ2位（首位と1.0差）"
+    },
+    "repCtl": {
+     "n": 5,
+     "line": "5勝2敗　セ2位（首位と1.0差）"
+    },
+    "same": true,
+    "sumSame": true,
+    "sumErr": "⁣KMREP / 5試合　4勝1敗 / ○ 巨人 2-1 ヤクルト / ○ 巨人 8-0 阪神 / ○ 巨人 12-6 阪神 / ● 巨人 1-4 阪神 / ○ 巨人 5-0 中日 / 5勝2敗　セ2位（首位と1.0差）",
+    "said": "6日すすんで、処理のエラーで止めた（4月10日。エラーの日は取り消した）"
+   }
+  },
+  {
+   "id": "G-3[legacy] 直した版 processDay#2／7日",
+   "d": "監督の1週間で、ホストの1日の 2 回目の1日の処理（processDay）でエラー → まとめ（N.mgr.rep）とまとめの窓が、終わった日の分だけ（エラーの回と同じカレンダーの日数で止めた対照と同じ）",
+   "st": "PASS",
+   "v": {
+    "fired": 1,
+    "pDays": 3,
+    "rollbacks": 1,
+    "repErr": {
+     "n": 2,
+     "line": "3勝1敗　セ1位（首位）"
+    },
+    "repCtl": {
+     "n": 2,
+     "line": "3勝1敗　セ1位（首位）"
+    },
+    "same": true,
+    "sumSame": true,
+    "sumErr": "⁣KMREP / 2試合　2勝0敗 / ○ 巨人 2-1 ヤクルト / ○ 巨人 8-0 阪神 / 3勝1敗　セ1位（首位）",
+    "said": "3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）"
+   }
+  },
+  {
+   "id": "G-7[legacy] 直した版 1週間",
+   "d": "1週間の途中（ホストの1日の2回目＝カレンダーの4〜6日目）のエラーのあとの画面の文：進んだ日数（カレンダーの差）と取り消し",
+   "st": "PASS",
+   "v": {
+    "fired": 1,
+    "calDiff": 3,
+    "said": "3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）"
+   }
+  },
+  {
+   "id": "G-7[legacy] 直した版 1日",
+   "d": "1日（ホストの1日を通る朝）のエラーのあとの画面の文：「朝になった」でなく取り消しの文（日付は進めていない）",
+   "st": "PASS",
+   "v": {
+    "toPend": {
+     "i": 1,
+     "p": 1
+    },
+    "fired": 1,
+    "said": "処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）"
+   }
+  },
+  {
+   "id": "G-4[legacy] 直した版 対照",
+   "d": "開幕を待つ日に「次の日へ」（エラーなし）",
+   "st": "INFO",
+   "v": {
+    "st0": {
+     "day": 1,
+     "lastDay": 0,
+     "done": null,
+     "hold": 1,
+     "openFix": 0,
+     "built": false,
+     "pend": 0,
+     "my": false,
+     "me": true
+    },
+    "after": {
+     "day": 1,
+     "lastDay": 1,
+     "done": 1,
+     "hold": 0,
+     "openFix": 1,
+     "built": false,
+     "pend": 1,
+     "my": true,
+     "me": true
+    },
+    "picks": 0,
+    "said": "4月1日の試合が終わった"
+   }
+  },
+  {
+   "id": "G-4[legacy] 直した版 processDay",
+   "d": "開幕の日の朝の処理（advance の中の1日の処理 [npb] day）でエラー → 押す前の状態と一致（hold・openFix を含む）・取り消しのあと開幕監査・試合前の確認の窓が出ない・エラーを外して押すと対照と同じ",
+   "st": "PASS",
+   "v": {
+    "st1": {
+     "day": 1,
+     "lastDay": 0,
+     "done": null,
+     "hold": 1,
+     "openFix": 0,
+     "built": false,
+     "pend": 0,
+     "my": false,
+     "me": true
+    },
+    "picks": 0,
+    "picksAfter": 0,
+    "diffItems": [],
+    "diffKeys": [],
+    "resumeDiff": [],
+    "cnt": {
+     "before": {
+      "n": 0,
+      "stop": 0,
+      "press": 0,
+      "stale": 0,
+      "evd": 0
+     },
+     "after": {
+      "n": 1,
+      "stop": 0,
+      "press": 1,
+      "stale": 0,
+      "evd": 0
+     }
+    },
+    "said": null,
+    "q": []
+   }
+  },
+  {
+   "id": "G-4[legacy] 直した版 deliverMorning",
+   "d": "開幕の日の朝のおしらせ（deliverMorning [npb] morning）でエラー → 押す前の状態と一致（hold・openFix を含む）・取り消しのあと開幕監査・試合前の確認の窓が出ない・エラーを外して押すと対照と同じ",
+   "st": "PASS",
+   "v": {
+    "st1": {
+     "day": 1,
+     "lastDay": 0,
+     "done": null,
+     "hold": 1,
+     "openFix": 0,
+     "built": false,
+     "pend": 0,
+     "my": false,
+     "me": true
+    },
+    "picks": 0,
+    "picksAfter": 0,
+    "diffItems": [],
+    "diffKeys": [],
+    "resumeDiff": [],
+    "cnt": {
+     "before": {
+      "n": 0,
+      "stop": 0,
+      "press": 0,
+      "stale": 0,
+      "evd": 0
+     },
+     "after": {
+      "n": 1,
+      "stop": 0,
+      "press": 1,
+      "stale": 0,
+      "evd": 0
+     }
+    },
+    "said": null,
+    "q": []
+   }
+  },
+  {
+   "id": "G-4[legacy] 直した版 playRoundR",
+   "d": "監督の1試合（[mgr] one）でエラー → 押す前の状態と一致（hold・openFix を含む）・取り消しのあと開幕監査・試合前の確認の窓が出ない・エラーを外して押すと対照と同じ",
+   "st": "PASS",
+   "v": {
+    "st1": {
+     "day": 1,
+     "lastDay": 0,
+     "done": null,
+     "hold": 1,
+     "openFix": 0,
+     "built": false,
+     "pend": 0,
+     "my": false,
+     "me": true
+    },
+    "picks": 0,
+    "picksAfter": 0,
+    "diffItems": [],
+    "diffKeys": [],
+    "resumeDiff": [],
+    "cnt": {
+     "before": {
+      "n": 0,
+      "stop": 0,
+      "press": 0,
+      "stale": 0,
+      "evd": 0
+     },
+     "after": {
+      "n": 1,
+      "stop": 0,
+      "press": 1,
+      "stale": 0,
+      "evd": 0
+     }
+    },
+    "said": "処理がエラーになったので、進める前の状態にもどした",
+    "q": [
+     {
+      "title": "処理のエラー",
+      "text": "試合（1節）の処理の途中で、監督の1試合がエラーになった。 / 途中まで進んだ分（試合の結果・成績・記録）を全部取り消して、進める前の状態にもどした。 / エラー：S3 試験のエラー（playRoundR のあと） / もう一度進めると、やりなおす。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-5b[legacy] 直した版",
+   "d": "記事の候補（K68_BUF）がたまった節の途中でエラー（1日の処理 [npb] day）→ K68_BUF を含めて始める前と一致・やりなおすと対照と同じ（1日目で起きたとき）",
+   "st": "PASS",
+   "v": {
+    "tries": 1,
+    "rollbacks": 1,
+    "k68Before": "[]",
+    "k68After": "[]",
+    "diffItems": [],
+    "resumeDiff": []
+   }
+  }
+ ],
+ "ver": {
+  "bp2": "bp-1.0-p2",
+  "bp4": "bp-1.1",
+  "daytx": "s3-daytx-3"
+ },
+ "reload": {
+  "n": 15,
+  "ms": 52938
+ }
+}

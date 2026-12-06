@@ -83,5 +83,125 @@
     "時計"
    ]
   }
+ },
+ {
+  "id": "G-2a[legacy] 直した版",
+  "d": "前進の「次の試合へ」（kmPlayOne）の中でエラー（[mgr] one）→ NO_GAME でなく理由のあるエラー・liveStart の前と一致（{\"i\":33,\"day\":16,\"done\":35,\"pend\":2}）",
+  "st": "PASS",
+  "v": {
+   "fired": 1,
+   "a": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[mgr] one S3 試験のエラー（playRoundR のあと）",
+    "stateUnchanged": true
+   },
+   "diffItems": []
+  }
+ },
+ {
+  "id": "G-2b[legacy] 直した版",
+  "d": "無効なモード（physics-v9）で前進が要る liveStart → NO_GAME でなく、始める前の検査の理由のあるエラー・liveStart の前と一致",
+  "st": "PASS",
+  "v": {
+   "a": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：試合（1節）の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+    "stateUnchanged": true
+   },
+   "diffItems": []
+  }
+ },
+ {
+  "id": "G-2a[legacy] 直す前の版",
+  "d": "前進の「次の試合へ」（kmPlayOne）の中でエラー（[mgr] one）→ NO_GAME でなく理由のあるエラー・liveStart の前と一致（{\"i\":33,\"day\":16,\"done\":35,\"pend\":2}）",
+  "st": "INFO",
+  "v": {
+   "fired": 1,
+   "a": {
+    "ok": true,
+    "msg": ""
+   },
+   "diffItems": [
+    "日付と日程",
+    "全選手",
+    "一軍の成績",
+    "二軍の成績",
+    "練習・経験値・疲労・体",
+    "エンジンの記憶（__hm）",
+    "セーブ全体",
+    "乱数",
+    "時計"
+   ]
+  }
+ },
+ {
+  "id": "G-2b[legacy] 直す前の版",
+  "d": "無効なモード（physics-v9）で前進が要る liveStart → NO_GAME でなく、始める前の検査の理由のあるエラー・liveStart の前と一致",
+  "st": "INFO",
+  "v": {
+   "a": {
+    "ok": false,
+    "code": "NO_GAME",
+    "msg": "自分の試合が見つかりません",
+    "stateUnchanged": true
+   },
+   "diffItems": []
+  }
+ },
+ {
+  "id": "G-5h[legacy] 直した版",
+  "d": "記事の候補（K68_BUF）がたまった節の途中でエラー → 明示のエラー・K68_BUF を含めて命令の前と一致・やりなおすと対照と同じ",
+  "st": "PASS",
+  "v": {
+   "r": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（記事の候補のあと）",
+    "stateUnchanged": true
+   },
+   "k68Before": "[]",
+   "k68After": "[]",
+   "diffItems": [],
+   "resumeDiff": []
+  }
+ },
+ {
+  "id": "G-5h[legacy] 直す前の版",
+  "d": "記事の候補（K68_BUF）がたまった節の途中でエラー → 明示のエラー・K68_BUF を含めて命令の前と一致・やりなおすと対照と同じ",
+  "st": "INFO",
+  "v": {
+   "r": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（記事の候補のあと）",
+    "stateUnchanged": true
+   },
+   "k68Before": "[]",
+   "k68After": "[[\"k68_car\",\"T\",\"p72\",5,2,53.59809672906906]]",
+   "diffItems": [
+    "記事の候補 K68_BUF"
+   ],
+   "resumeDiff": [
+    "一軍の成績",
+    "エンジンの記憶（__hm）",
+    "セーブ全体"
+   ]
+  }
+ },
+ {
+  "id": "G-6h[legacy] 直した版",
+  "d": "kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（40回まで。注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す）",
+  "st": "INFO",
+  "v": {
+   "ok": true,
+   "err": {
+    "ok": true,
+    "msg": ""
+   },
+   "tries": 40,
+   "me": true
+  }
  }
 ]

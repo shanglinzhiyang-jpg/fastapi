@@ -64,6 +64,37 @@
     "raf": "undefined"
    },
    "errs": []
+  },
+  "physics-v1": {
+   "day": {
+    "draws": 2071,
+    "scr": [
+     "NpbScene"
+    ]
+   },
+   "idle": [
+    {
+     "tag": "開いたあと",
+     "n": 0,
+     "top": []
+    },
+    {
+     "tag": "1日のあと",
+     "n": 0,
+     "top": []
+    },
+    {
+     "tag": "1日のあと（2回目の待ち）",
+     "n": 0,
+     "top": []
+    }
+   ],
+   "scr": {
+    "stack": 1,
+    "top": "NpbScene",
+    "raf": "undefined"
+   },
+   "errs": []
   }
  }
 }

@@ -1,0 +1,341 @@
+{
+ "html": "dot-npb.O57z4.html",
+ "runs": [
+  {
+   "how": "ホストの1日（G.soloNextDay）",
+   "cause": "物理（BP3_COMMIT）",
+   "ver": "s3-daytx-4",
+   "consumed": true,
+   "same": true,
+   "day": [
+    2,
+    2
+   ],
+   "done": [
+    2,
+    2
+   ],
+   "daytx": {
+    "n": [
+     0,
+     1
+    ],
+    "last": {
+     "kind": "rollback",
+     "where": "1日の処理",
+     "at": "2026-12-06T22:57:12.929Z",
+     "cause": "BP3_COMMIT",
+     "msg": "BP3_COMMIT：試験の障害注入（commit）",
+     "day": 2,
+     "y": 2004,
+     "done": 2,
+     "lastDay": 2,
+     "hmRestored": 27
+    }
+   },
+   "bp4tx": {
+    "n": [
+     0,
+     1
+    ],
+    "log": [
+     {
+      "where": "1日の処理",
+      "at": "2026-12-06T22:57:12.929Z",
+      "cause": "BP3_COMMIT",
+      "msg": "BP3_COMMIT：試験の障害注入（commit）",
+      "day": 2,
+      "y": 2004,
+      "done": 2,
+      "lastDay": 2,
+      "hmRestored": 27,
+      "halt": false
+     }
+    ]
+   },
+   "queue": [],
+   "morning": [
+    "【物理エンジンのエラー】\n1日の処理の途中で、物理エンジン（physics-v1）の処理がエラーになった。\nその日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。\nエラー：BP3_COMMIT：試験の障害注入（commit）\nもう一度進めると、やりなおす。同じエラーが続くときは、物理エンジンの設定で legacy を選ぶと進められる。"
+   ],
+   "said": null,
+   "errs": []
+  },
+  {
+   "how": "次の日へ ▶ 1週間（soloNext 7）",
+   "cause": "物理（BP3_COMMIT）",
+   "ver": "s3-daytx-4",
+   "consumed": true,
+   "same": true,
+   "day": [
+    2,
+    2
+   ],
+   "done": [
+    2,
+    2
+   ],
+   "daytx": {
+    "n": [
+     0,
+     1
+    ],
+    "last": {
+     "kind": "rollback",
+     "where": "1日の処理",
+     "at": "2026-12-06T22:57:21.448Z",
+     "cause": "BP3_COMMIT",
+     "msg": "BP3_COMMIT：試験の障害注入（commit）",
+     "day": 2,
+     "y": 2004,
+     "done": 2,
+     "lastDay": 2,
+     "hmRestored": 27
+    }
+   },
+   "bp4tx": {
+    "n": [
+     0,
+     1
+    ],
+    "log": [
+     {
+      "where": "1日の処理",
+      "at": "2026-12-06T22:57:21.448Z",
+      "cause": "BP3_COMMIT",
+      "msg": "BP3_COMMIT：試験の障害注入（commit）",
+      "day": 2,
+      "y": 2004,
+      "done": 2,
+      "lastDay": 2,
+      "hmRestored": 27,
+      "halt": true
+     }
+    ]
+   },
+   "queue": [
+    {
+     "title": "物理エンジンのエラー",
+     "text": [
+      "1日の処理の途中で、物理エンジン（physics-v1）の処理がエラーになった。",
+      "その日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。",
+      "エラー：BP3_COMMIT：試験の障害注入（commit）",
+      "もう一度進めると、やりなおす。同じエラーが続くときは、物理エンジンの設定で legacy を選ぶと進められる。"
+     ]
+    }
+   ],
+   "morning": [],
+   "said": "処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）",
+   "errs": []
+  },
+  {
+   "how": "ホストの1日（G.soloNextDay）",
+   "cause": "物理でない（[farm] sim）",
+   "ver": "s3-daytx-4",
+   "consumed": true,
+   "same": true,
+   "day": [
+    2,
+    2
+   ],
+   "done": [
+    2,
+    2
+   ],
+   "daytx": {
+    "n": [
+     0,
+     1
+    ],
+    "last": {
+     "kind": "rollback",
+     "where": "1日の処理",
+     "at": "2026-12-06T22:57:55.087Z",
+     "cause": "[farm] sim",
+     "msg": "S3.1 試験のエラー（farmSim のあと）",
+     "day": 2,
+     "y": 2004,
+     "done": 2,
+     "lastDay": 2,
+     "hmRestored": 27
+    }
+   },
+   "bp4tx": {
+    "n": [
+     0,
+     0
+    ],
+    "log": []
+   },
+   "queue": [],
+   "morning": [
+    "【処理のエラー】\n1日の処理の途中で、二軍の試合がエラーになった。\nその日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。\nエラー：S3.1 試験のエラー（farmSim のあと）\nもう一度進めると、やりなおす。"
+   ],
+   "said": null,
+   "errs": []
+  },
+  {
+   "how": "次の日へ ▶ 1週間（soloNext 7）",
+   "cause": "物理でない（[farm] sim）",
+   "ver": "s3-daytx-4",
+   "consumed": true,
+   "same": true,
+   "day": [
+    2,
+    2
+   ],
+   "done": [
+    2,
+    2
+   ],
+   "daytx": {
+    "n": [
+     0,
+     1
+    ],
+    "last": {
+     "kind": "rollback",
+     "where": "1日の処理",
+     "at": "2026-12-06T22:58:25.210Z",
+     "cause": "[farm] sim",
+     "msg": "S3.1 試験のエラー（farmSim のあと）",
+     "day": 2,
+     "y": 2004,
+     "done": 2,
+     "lastDay": 2,
+     "hmRestored": 27
+    }
+   },
+   "bp4tx": {
+    "n": [
+     0,
+     0
+    ],
+    "log": []
+   },
+   "queue": [
+    {
+     "title": "処理のエラー",
+     "text": [
+      "1日の処理の途中で、二軍の試合がエラーになった。",
+      "その日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。",
+      "エラー：S3.1 試験のエラー（farmSim のあと）",
+      "もう一度進めると、やりなおす。"
+     ]
+    }
+   ],
+   "morning": [],
+   "said": "処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）",
+   "errs": []
+  }
+ ],
+ "checks": [
+  {
+   "id": "S31-2[物理（BP3_COMMIT）・ホストの1日（G.soloNextDay）]",
+   "d": "physics-v1・ホストの1日（G.soloNextDay）で物理（BP3_COMMIT）のエラー：__daytx の取り消し＋1、__bp4tx の数＋1（原因 BP3_COMMIT）、題名「物理エンジンのエラー」、状態が始める前と同じ",
+   "st": "PASS",
+   "v": {
+    "ver": "s3-daytx-4",
+    "same": true,
+    "day": [
+     2,
+     2
+    ],
+    "daytx": [
+     0,
+     1
+    ],
+    "cause": "BP3_COMMIT",
+    "bp4tx": [
+     0,
+     1
+    ],
+    "bp4cause": "BP3_COMMIT",
+    "titles": [
+     "物理エンジンのエラー"
+    ],
+    "said": null
+   }
+  },
+  {
+   "id": "S31-2[物理（BP3_COMMIT）・次の日へ ▶ 1週間（soloNext 7）]",
+   "d": "physics-v1・次の日へ ▶ 1週間（soloNext 7）で物理（BP3_COMMIT）のエラー：__daytx の取り消し＋1、__bp4tx の数＋1（原因 BP3_COMMIT）、題名「物理エンジンのエラー」、状態が始める前と同じ",
+   "st": "PASS",
+   "v": {
+    "ver": "s3-daytx-4",
+    "same": true,
+    "day": [
+     2,
+     2
+    ],
+    "daytx": [
+     0,
+     1
+    ],
+    "cause": "BP3_COMMIT",
+    "bp4tx": [
+     0,
+     1
+    ],
+    "bp4cause": "BP3_COMMIT",
+    "titles": [
+     "物理エンジンのエラー"
+    ],
+    "said": "処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）"
+   }
+  },
+  {
+   "id": "S31-2[物理でない（[farm] sim）・ホストの1日（G.soloNextDay）]",
+   "d": "physics-v1・ホストの1日（G.soloNextDay）で物理でない（[farm] sim）のエラー：__daytx の取り消し＋1、__bp4tx の数は変わらない、題名「処理のエラー」、状態が始める前と同じ",
+   "st": "PASS",
+   "v": {
+    "ver": "s3-daytx-4",
+    "same": true,
+    "day": [
+     2,
+     2
+    ],
+    "daytx": [
+     0,
+     1
+    ],
+    "cause": "[farm] sim",
+    "bp4tx": [
+     0,
+     0
+    ],
+    "bp4cause": null,
+    "titles": [
+     "処理のエラー"
+    ],
+    "said": null
+   }
+  },
+  {
+   "id": "S31-2[物理でない（[farm] sim）・次の日へ ▶ 1週間（soloNext 7）]",
+   "d": "physics-v1・次の日へ ▶ 1週間（soloNext 7）で物理でない（[farm] sim）のエラー：__daytx の取り消し＋1、__bp4tx の数は変わらない、題名「処理のエラー」、状態が始める前と同じ",
+   "st": "PASS",
+   "v": {
+    "ver": "s3-daytx-4",
+    "same": true,
+    "day": [
+     2,
+     2
+    ],
+    "daytx": [
+     0,
+     1
+    ],
+    "cause": "[farm] sim",
+    "bp4tx": [
+     0,
+     0
+    ],
+    "bp4cause": null,
+    "titles": [
+     "処理のエラー"
+    ],
+    "said": "処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）"
+   }
+  }
+ ]
+}
