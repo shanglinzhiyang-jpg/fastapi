@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; grep -l "OOMErrorHandler" out/s31/*.out out/s31/*.log out/r101f/*.out work/s1/*.out work/s1/t/*.log out/ci4/*.out out/ci4/f/*.log 2>/dev/null; date +%T; ls locks/run

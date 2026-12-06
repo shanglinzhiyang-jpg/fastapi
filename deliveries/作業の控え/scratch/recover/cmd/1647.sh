@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/locks/run; for f in $S/locks/wait/*; do p=${f##*/}; read c t < $f; echo "$p $c $(date -d @$((t/1000000000)) '+%H:%M:%S') $(ps -o args= -p $p | cut -c20-70)"; done | sort -k3; tail -4 $S/out/ci4/memo2.out | cut -c1-200

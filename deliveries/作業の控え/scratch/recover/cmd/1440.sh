@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; head -3 $S/work/ci4/CI4_TEST_LEDGER.tsv; awk -F'\t' 'NR>1{c[$NF]++} END{for(k in c) print k, c[k]}' $S/work/ci4/CI4_TEST_LEDGER.tsv | head; awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) print i, $i}' $S/work/ci4/CI4_TEST_LEDGER.tsv

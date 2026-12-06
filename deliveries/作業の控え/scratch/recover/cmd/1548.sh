@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; tail -5 $S/out/r101z/p7_a2.log | cut -c1-400; ls -la $S/out/r101z/p7_a2.log; grep -n "oldHasFx\|logSameWithoutFx" $S/harness/p7_a2.js | head -5 | cut -c1-400

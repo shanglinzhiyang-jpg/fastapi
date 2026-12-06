@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/root90/ | head; ls $S/root90/var | tail -5; grep -rln "variant \$" $S/*.sh $S/harness/*.sh $S/root90/*.sh 2>/dev/null | head; ls $S/*.sh 2>/dev/null | head; grep -rn "build_variant\|mkvar" $S/out/r101z3/notes.txt | head -3 | cut -c1-300

@@ -218,3 +218,29 @@
 1313 SKIP setsid
 1359 SKIP setsid
 1361 SKIP setsid
+1390 SKIP setsid
+1399 SKIP setsid
+1407 SKIP setsid
+1416 SKIP node s3_tables.js
+1455 SKIP setsid
+1473 SKIP setsid
+1477 SKIP setsid
+1482 SKIP node s3_tables.js
+1489 SKIP setsid
+1517 SKIP setsid
+1527 SKIP setsid
+1529 SKIP setsid
+1551 SKIP setsid
+1555 SKIP node s3_tables.js
+1566 SKIP setsid
+1588 RUN node headless-cli.mjs
+1592 SKIP setsid
+1595 SKIP node-e
+1668 SKIP setsid
+1707 SKIP setsid
+1733 SKIP setsid
+1750 SKIP setsid
+1797 RUN node inputs_protect.js
+1798 SKIP setsid
+1827 SKIP setsid
+1831 SKIP setsid

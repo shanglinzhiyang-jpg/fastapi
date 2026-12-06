@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; bash -n work/s1/s1rest.sh && echo SYNTAX_OK; ls headless140/ai-direct.js headless141b/ai-direct.js headless141/ai-direct.js out/dot-npb.O57w.html work/eq44/start.json work/s1/t/base_sh/cur.json work/s1/t/base_ph/cur.json >/dev/null && echo FILES_OK; cd harness && node inputs_protect.js check 2>&1 | tail -2

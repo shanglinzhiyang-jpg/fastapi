@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; grep -n "async run(" headless141/ai-direct.js | head -3; n=$(grep -n "async run(" headless141/ai-direct.js | head -1 | cut -d: -f1); sed -n "${n},$((n+14))p" headless141/ai-direct.js | cut -c1-500; sed -n 93,97p headless141/ai-offseason.js | cut -c1-600; grep -n "const mk\|function mk" headless141/ai-offseason.js | head -2

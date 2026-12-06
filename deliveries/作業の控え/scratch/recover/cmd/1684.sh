@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; ls work/ci4/src work/ci4/mods_c3 work/ci4/in out/ci4/f | head -60; P="/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries/計画/CI4_第1段_読むだけの配球の記録と理由の監査_計画と合格基準.md"; wc -l "$P"; grep -n "^#" "$P"

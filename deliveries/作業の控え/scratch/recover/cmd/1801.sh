@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; node -e 'const j=require("./out/r101f/eq10.json"); console.log(Object.keys(j)); console.log(JSON.stringify({same:j.same,days:j.days,phys:j.phys,diff:j.diff,st:j.st}).slice(0,600))'; grep -n "same\b\|same:" harness/off_hl_equiv.js | tail -5 | cut -c1-300

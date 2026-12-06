@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; ls headless141 | tr '\n' ' '; echo; ls headless140 | tr '\n' ' '; echo; diff headless142/headless-api.js headless146/headless-api.js | cut -c1-250; diff headless142/headless-live.js headless146/headless-live.js | cut -c1-250

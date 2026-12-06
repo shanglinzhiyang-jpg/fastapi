@@ -1,0 +1,5 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; node -e '
+const r=require("'$F'/s3_browser.json"); for(const c of r.checks.filter(c=>/まとめ|受けとめた所|^B-0\[/.test(c.id))) console.log(c.st,c.id,"|",c.d.slice(0,200),"|",JSON.stringify(c.v).slice(0,300));
+const n1=r.checks.filter(c=>/^B-1\[.*\] 1日/.test(c.id)); console.log("B-1 1日",n1.length,n1.filter(c=>c.st==="PASS").length, [...new Set(n1.map(c=>c.v&&c.v.cause))].join(","));
+const nw=r.checks.filter(c=>/^B-1\[.*\] 1週間/.test(c.id)); console.log("B-1 1週間",nw.length,[...new Set(nw.map(c=>c.v&&c.v.cause))].join(","), "dayIdx", JSON.stringify(nw.map(c=>c.v.dayIdx)), "prevSame", nw.every(c=>c.v.prevSameAsCtl), "rbdiff", JSON.stringify([...new Set(nw.map(c=>c.v.diff.join("+")))]), "resdiff",JSON.stringify([...new Set(nw.map(c=>c.v.resume.diff.join("+")))]), "rng", nw.every(c=>c.v.resume.rng));'

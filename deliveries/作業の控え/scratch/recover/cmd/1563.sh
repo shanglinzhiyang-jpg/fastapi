@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; grep -ln "kmLiveRound" $S/harness/s3_*.js $S/harness/fhl*.js $S/harness/rhl*.js 2>/dev/null; ls $S/harness | grep -E "^(fhl|rhl|s3_)" ; for m in legacy shadow physics-v1; do node -e '
+const r=require(process.argv[1]); for(const c of r.filter(c=>c.st!=="PASS")) console.log(c.st,c.id,"|",String(c.d).slice(0,110),"|",JSON.stringify(c.v).slice(0,160));' $F/rhl_$m.json; done 2>&1 | head -30

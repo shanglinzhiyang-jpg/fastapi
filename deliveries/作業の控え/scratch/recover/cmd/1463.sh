@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; f=$(ls $S/root90/var/O57z3/build/modules/tm_O53_99_zzzzz3day.js 2>/dev/null || find $S/work/s3 -name 'tm_O53_99_zzzzz3day.js' | head -1); echo $f; wc -l $f; grep -nE 'snap|bp4TxSnap|= null|delete|tx\.|DAYTX\.cur|function daytx(Start|Done|Run)' $f | head -60

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; date; tail -5 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/bff5cis2u.output; echo ---run; ls -la locks/run/ 2>/dev/null; echo ---wait; ls locks/wait/ 2>/dev/null; for f in locks/wait/*; do cat $f 2>/dev/null; echo; done | head -20; free -m | head -2

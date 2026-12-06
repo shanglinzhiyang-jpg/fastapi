@@ -1,0 +1,4 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/s1/t; node -e '
+const fs=require("fs");const sk=(o,d,p)=>{if(d>3||o==null||typeof o!=="object")return;for(const k of Object.keys(o).slice(0,14)){const v=o[k];const t=Array.isArray(v)?"arr"+v.length:typeof v;console.log(p+k+":"+t+(t!=="object"&&!t.startsWith("arr")?"="+JSON.stringify(v).slice(0,60):""));if(t==="object"||(t.startsWith("arr")&&v.length&&typeof v[0]==="object"&&d<2))sk(Array.isArray(v)?v[0]:v,d+1,p+"  ")}};
+for(const f of ["dr_141.json","z7_a.json"]){console.log("=====",f);sk(JSON.parse(fs.readFileSync(f)),0,"")}' 2>&1 | head -120

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; for f in $S/locks/wait/* $S/locks/run/*; do echo "$(basename $f): $(cat $f 2>/dev/null | head -c 200)"; done; ps -eo pid,etime,rss,args --sort=-rss | grep -E "node|chrom" | grep -v grep | head -12 | cut -c1-200

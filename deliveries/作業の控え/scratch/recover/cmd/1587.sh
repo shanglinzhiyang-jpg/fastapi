@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; NAME=O57z4; DOTNPB_ROOT=$S/root90 nice -n 10 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/.claude/skills/dot-npb-design/scripts/build_variant.sh $NAME work/s3/mods_s3e > work/s3/build_$NAME.log 2>&1; echo "rc $?"; cat work/s3/build_$NAME.log; grep -c "refused\|WARNING" work/s3/build_$NAME.log

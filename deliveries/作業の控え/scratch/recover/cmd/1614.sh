@@ -1,0 +1,4 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; node -e '
+for (const m of ["legacy","shadow","physics-v1"]) { const r=require("'$F'/fhl_"+m+".json"); const cs=Object.values(r); const s=cs.find(c=>String(c.id).startsWith("C-SUM")); const v=s.v; console.log(m, "fatal",v.fatal,"pass",v.fatalPass,"nonFatal",v.nonFatal,"same",v.nonFatalSame, Object.keys(v).filter(k=>!["control"].includes(k)).join(","), "C-1",cs.filter(c=>/^C-1\[/.test(c.id)).length,"C-1d",cs.filter(c=>/^C-1d/.test(c.id)).length,"C-2",cs.filter(c=>/^C-2/.test(c.id)).length, "fail", cs.filter(c=>c.st==="FAIL").length); }
+const b=require("'$F'/s3_browser.json"); const d=b.checks.filter(c=>/^B-1\[/.test(c.id)&&c.v&&c.v.drawsInFailedDay!=null).map(c=>c.v.drawsInFailedDay); console.log("B-3 n",d.length,"min",Math.min(...d),"max",Math.max(...d));'

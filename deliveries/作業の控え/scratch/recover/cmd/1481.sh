@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; ls -t $F/*.json $F/attr/*.json $F/p7/ $F/p61 2>/dev/null | head -40; date +%T; for f in $S/locks/run/*; do echo "$(basename $f)"; done

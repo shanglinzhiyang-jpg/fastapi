@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; tail -3 work/s1/t/zh_a3.log | cut -c1-200; node -e 'const j=require("./work/s1/t/zh_a3.json"); console.log(j.length, j.filter(x=>x.st==="FAIL").length, j.slice(-1)[0].id)'; node -e 'const j=require("./work/s1/t/zh_a2.json"); const ids=j.map(x=>x.id); console.log(j.length, j.filter(x=>x.st==="FAIL").length, ids.filter(i=>/physics/.test(i)).join(","))'

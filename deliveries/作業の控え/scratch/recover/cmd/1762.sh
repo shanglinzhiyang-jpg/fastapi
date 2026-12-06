@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -o "case '[a-zA-Z]*[Dd]raft[a-zA-Z]*'" $S/headless141/headless-api.js $S/headless141/ai-direct.js | sort -u | head; grep -o "'[a-zA-Z]*[Dd]raft[a-zA-Z]*'" $S/headless141/ai-direct.js | sort -u | head -20; head -8 $S/harness/s1_stat.js | cut -c1-250

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "  open(j)\|open(j) {" $S/harness/s3_browser.js | cut -c1-1200; grep -n "全選手" $S/harness/s3_lib.js | cut -c1-400 | head -5

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e 'const r=require("'$S'/out/r101f/attr/s3_e2diag.json"); for(const x of r.runs) console.log(x.i, x.s3, x.heap0, x.heap1, x.heap2, x.heap3, x.msMed|0, x.draws, x.done, JSON.stringify(x.sizes))'

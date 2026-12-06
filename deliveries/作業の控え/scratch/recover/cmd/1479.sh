@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; echo "$(date +%H:%M) 帰属：bp4_ui を O57x（S2）で 7/7 合格 → BP4-UI4〜6 の不合格は S3 から（題名が「処理のエラー」・__bp4tx.n が増えない。記録は __daytx に cause BP3_COMMIT で残る：s3_bp4rec）。" >> $S/out/r101z3/notes.txt

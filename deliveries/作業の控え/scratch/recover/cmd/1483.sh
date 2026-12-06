@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e 'const r=require("'$S'/out/r101f/s3_browser.json"); console.log(r.ver, Object.keys(r)); for(const c of r.checks) if(/^B-1 |^B-1\[|^B-0|^B-4/.test(c.id)) console.log(c.st, c.id, JSON.stringify(c.v).slice(0,260))' | head -60

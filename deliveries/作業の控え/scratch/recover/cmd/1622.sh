@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -rl 'BP2-A02' $S/out --include=*.log --include=*.out 2>/dev/null | head -8; for f in $(grep -rl 'BP2-A02' $S/out --include=*.log 2>/dev/null | head -8); do echo "$f: $(grep -a 'BP2-A02\|BP2-A05' $f | cut -c1-6 | tr '\n' ' ') $(stat -c %y $f | cut -c1-16)"; done

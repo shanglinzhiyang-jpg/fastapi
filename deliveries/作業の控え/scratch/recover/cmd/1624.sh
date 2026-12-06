@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; date '+%H:%M:%S'; ls $S/locks/run; for p in $(ls $S/locks/wait); do echo "W $p $(stat -c %y $S/locks/wait/$p | cut -c12-19) $(ps -o args= -p $p 2>/dev/null | cut -c1-90)"; done; grep -aE '^EXIT|SUMMARY' $S/out/r101f/laneRF.out | tail -3; tail -2 $S/out/r101f/s2_h1.log | cut -c1-200

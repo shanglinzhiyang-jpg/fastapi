@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; mv heavy.sh.new heavy.sh && bash -n heavy.sh && echo INSTALLED; L=$S/locks; ( flock 9; cat $L/wait/27254 $L/wait/21969; read c t < $L/wait/21969; echo "bigbrowser $((t+1))" > $L/wait/27254.tmp && mv $L/wait/27254.tmp $L/wait/27254; cat $L/wait/27254 ) 9>$L/mutex; sleep 8; ls $L/run; ps -eo pid,etime,cmd | grep -E "node ci4_quick" | grep -v grep | cut -c1-120

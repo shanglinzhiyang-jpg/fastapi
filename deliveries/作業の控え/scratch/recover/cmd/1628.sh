@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; node -e 'const r=require("'$F'/s2_open.json"); const cs=Array.isArray(r)?r:(r.checks||r.R||[]); const c=cs.find(x=>/U-4a/.test(x.id)); console.log(JSON.stringify(c.v,null,1).slice(0,2500));'; grep -n "U-4a" $S/harness/s2_open.js | head -5

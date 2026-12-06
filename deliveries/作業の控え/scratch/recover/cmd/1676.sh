@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "G-6" $S/harness/s3_review_br.js | head -5 | cut -c1-300; grep -n "evInj\|EV_RULES\|evd" $S/harness/s3_review_br.js | head -10 | cut -c1-400

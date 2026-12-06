@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node --check $S/harness/s3_x6.js && echo OK; node -e 'const B3=require("'$S'/out/r101f/s3_browser.json"); for (const M of ["legacy","shadow","physics-v1"]) for (const how of ["1日","1週間"]) console.log(M,how,JSON.stringify([...new Set(B3.checks.filter(c=>c.id.startsWith(`B-1[${M}] ${how} K=`)).map(c=>+c.id.split("K=")[1]))]));'; cat $S/out/s31/laneS31.sh | head -30

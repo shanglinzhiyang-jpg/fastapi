@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; L=$S/locks; bash $S/work/sim26.sh 2>&1 | head -4; ( flock 9; read c t < $L/wait/8677; echo "bigbrowser $((t+1))" > $L/wait/27254.tmp && mv $L/wait/27254.tmp $L/wait/27254; cat $L/wait/27254 ) 9>$L/mutex; sleep 10; ls $L/run; free -m | sed -n 2p

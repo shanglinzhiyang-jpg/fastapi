@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -l 'BP3_COMMIT' -r $S/out/r101s3 $S/out/r101z3 $S/work/s3 --include=*.json 2>/dev/null | head; grep -n "inject('commit')\|BP4.inject\|bp4Err\|commit" $S/harness/s3_browser.js $S/harness/s3_review_br.js | head -5 | cut -c1-200

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; date +%T; ls $S/locks/run; for f in $S/out/ci4/memo2.out $S/out/ci4/ci4_final.out $S/out/ci4/ci4_final2.out $S/work/s1/t/zh_a3.log $S/out/r101f/laneMR.out $S/out/r101f/laneB4.out $S/out/r101f/laneA1X2.out; do echo "== $(basename $f)"; grep -aE "^==>|^EXIT|SUMMARY|heavy.sh: .*始めた|DONE" $f | tail -4 | cut -c1-200; done; free -m | head -2

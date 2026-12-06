@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; echo "$(date +%H:%M) r101f：rhl_shadow pass 4 fail 0 info 8。same_hl（headless146 と headless144）SAME-ALL PASS。結果の表を作る道具 harness/s3_tables.js（判定は各 JSON の st のまま）。" >> $S/out/r101z3/notes.txt; tail -3 $S/out/r101f/same_hl.log

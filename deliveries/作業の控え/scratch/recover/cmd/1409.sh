@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; date +%T; ls $S/locks/run; for f in $F/lane*.out $S/out/ci4/ci4_final*.out; do echo "$(basename $f): $(grep -a '^==>\|^EXIT\|SUMMARY' $f | tail -2 | tr '\n' ' ' | cut -c1-140)"; done; ls $S/locks/wait | wc -l

@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/ci4; for f in f/k2.json f/quick.json k34.json ui1.json real1.json memo2_real.json f/k5.json; do echo "== $f"; node -e '
+const j=require("./'$f'"); const A=Array.isArray(j)?j:(j.checks||j.R||[]); console.log("keys:",Object.keys(j).slice(0,8).join(",")); for(const c of A.slice(0,40)) console.log(" ",c.id, c.st);' 2>&1 | head -25; done; ls k1*.json; grep -n "SUMMARY\|^PASS\|^FAIL" k1.out 2>/dev/null | head

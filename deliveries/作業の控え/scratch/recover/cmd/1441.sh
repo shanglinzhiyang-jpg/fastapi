@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; awk -F'\t' 'NR>1{c[$6]++} END{for(k in c) print k, c[k]}' $S/work/ci4/CI4_TEST_LEDGER.tsv; awk -F'\t' 'NR>1{c[$2]++} END{for(k in c) print c[k], k}' $S/work/ci4/CI4_TEST_LEDGER.tsv | sort -k2 | head -30; grep -nE '^## |台帳|ledger' /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries/計画/CI4_*.md | head -20

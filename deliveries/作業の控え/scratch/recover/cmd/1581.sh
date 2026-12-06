@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; rm -rf $S/work/s3/mods_s3e; cp -r $S/work/s3/mods_s3c $S/work/s3/mods_s3e; M=$S/work/s3/mods_s3e/tm_O53_99_zzzzz3day.js; grep -n "DAYTX_VER\|s3-daytx-3\|^// " $M | head -12 | cut -c1-250

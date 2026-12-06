@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; ls $F/*.json | xargs -n1 basename | tr '\n' ' '; echo; node -e '
+for (const f of ["fhl_legacy","rhl_legacy","s3_hl_a","d1_after_legacy","d1_after_shadow","d1_after_physics-v1"]) { let r; try { r=require("'$F'/"+f+".json"); } catch(e){ console.log(f,"none"); continue; } const cs=Array.isArray(r)?r:(r.checks||r.R||[]); const g={}; for(const c of cs){const k=String(c.id).replace(/\[.*?\]/g,"").split(" ")[0]; g[k]=g[k]||{}; g[k][c.st]=(g[k][c.st]||0)+1;} console.log(f, JSON.stringify(g).slice(0,600)); if(/^d1/.test(f)) console.log(JSON.stringify(r).slice(0,500)); }'

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; echo "$(date +%H:%M) 帰属：bp4_commit を headless142（S2）で 12/12 合格。BP4-08 の不合格は S3 から（S3 は始める前の検査で同じ理由の文を出して止まるが、文に BP3_COMMIT の印が無い。警告・状態が同じ・選びなおしで進むは同じ）。" >> $S/out/r101z3/notes.txt

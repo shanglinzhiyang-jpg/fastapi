@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e 'const r=require("'$S'/out/r101f/d1_after_shadow.json"); console.log("fatalTotal",r.fatalTotal,"total",r.total,"hookErr",r.hookErr,"tags",JSON.stringify(r.tags), r.steps.map(s=>s.label+":"+s.errs+"/"+s.fatal).join(" "))'

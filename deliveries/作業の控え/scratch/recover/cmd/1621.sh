@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; for f in $(find $S/out/r98 $S/out/r101z -name 'bp2_api*.json' 2>/dev/null); do node -e 'const r=require(process.argv[1]); const cs=Array.isArray(r)?r:(r.checks||r.R||[]); console.log(process.argv[1].replace(/.*out\//,""), cs.length, cs.filter(x=>x.st==="FAIL").map(x=>x.id).join(","));' $f; done; tail -3 $S/out/r101f/s2_h1.log | cut -c1-300

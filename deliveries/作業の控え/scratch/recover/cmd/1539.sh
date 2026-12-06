@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; for p in 19407 19942 21969 27254 5149 8677 2329 29977 15402; do if [ -d /proc/$p ]; then echo "$p alive: $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-180)"; else echo "$p dead"; fi; done; sed -n 1,60p $S/harness/heavy.sh | grep -n "stale\|kill -0\|/proc" | head

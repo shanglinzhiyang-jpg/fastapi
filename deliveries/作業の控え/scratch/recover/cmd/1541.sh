@@ -1,0 +1,4 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; tail -2 $F/laneA1X2.out; node -e '
+const r=require("'$F'/attr/s3_a1xdiag2.json");
+for(const c of r.cases){ console.log("==",c.vk, "pendVsNoPend", JSON.stringify(c.pendVsNoPend.items), c.vk.startsWith("legacy")?"":JSON.stringify(c.pendVsNoPend.all)); console.log("  afterDismiss", JSON.stringify(c.afterDismiss).slice(0,900)); console.log("  pend modal", (c.open.pend.sc.modal||"").slice(0,400)); }'; grep -aE "FAIL|SUMMARY" $F/p7_a2.log | tail -5 | cut -c1-500

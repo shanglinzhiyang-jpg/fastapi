@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -rn "p7_a2" $S/out/r101z3/notes.txt | tail -5 | cut -c1-300; ls $S/out/r101z* -d; grep -ln "p7_a2" $S/out/r101z/*.sh $S/out/r98/*.sh 2>/dev/null | head; grep -h "p7_a2" $S/out/r101z/*.sh $S/out/r98/*.sh 2>/dev/null | head -3 | cut -c1-300

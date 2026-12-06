@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; echo "$(date +%H:%M) review_br（O57z3 最終）：31 合格・2 不合格（G-4[shadow] processDay・playRoundR：取り消しは一致・窓も出ないが、エラーを外して押しなおした結果がセーブ全体で対照とちがう。ほかの項目は同じ）。診断 s3_g4diag（laneG4、優先）を起こした。s3_bp4rec（laneDX）：物理の失敗は __daytx の記録に cause BP3_COMMIT で残る・状態は同じ・__bp4tx.n は 0 のまま・題名は処理のエラーで本文に物理エンジン（physics-v1）。" >> $S/out/r101z3/notes.txt

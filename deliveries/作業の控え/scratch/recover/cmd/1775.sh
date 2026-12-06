@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; H=out/dot-npb.O57w.html; grep -o "function hlOffList(.\{0,1500\}" $H | cut -c1-1500; echo; echo ----; grep -o "function offDrTab(.\{0,1200\}" $H | cut -c1-1200

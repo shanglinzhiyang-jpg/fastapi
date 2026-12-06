@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; H=out/dot-npb.O57w.html; grep -o ".\{200\}通信簿.\{100\}" $H | grep -i "dr\|ドラフト\|指名" | cut -c1-320; echo; grep -o "function offDrEst(.\{0,600\}" $H | cut -c1-600

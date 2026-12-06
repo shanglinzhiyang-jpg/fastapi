@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; for f in $S/locks/wait/*; do p=${f##*/}; read c t < $f; echo "$p $c $(date -d @$((t/1000000000)) '+%m-%d %H:%M:%S') alive=$(kill -0 $p 2>/dev/null && echo y || echo n)"; done | sort -k3,4; pgrep -af 'chrome-headless-shell.real' | grep -v -- '--type=' | head; pgrep -af '^node' | cut -c1-120

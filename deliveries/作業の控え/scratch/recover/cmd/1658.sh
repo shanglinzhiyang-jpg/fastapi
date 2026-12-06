@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; n=$(grep -n '^(async () => {' s3_wkdiag.js | cut -d: -f1); echo $n; grep -n "const \[htmlA" s3_wkdiag.js; grep -n "^const MODES\|MAXP\|^const R = \|^const put\|^const C = " s3_wkdiag.js | cut -c1-150

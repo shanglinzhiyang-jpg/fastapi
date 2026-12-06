@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/ci4/src; head -12 trk_ci4.js | cut -c1-300; head -8 memo_ci4.js | cut -c1-300; grep -n "RO_METHODS\|getLeadDictionary\|getReasonAudit\|getCenterStats\|getCountTable\|getBatteryTable" core_ci4.js | head | cut -c1-200; head -3 ../CI4_TEST_LEDGER.tsv | cut -c1-300; awk -F'\t' 'NR>1{print $NF}' ../CI4_TEST_LEDGER.tsv | sort | uniq -c | head

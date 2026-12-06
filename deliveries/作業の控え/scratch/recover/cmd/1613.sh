@@ -1,0 +1,5 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; node -e '
+const r=require("'$F'/fhl_legacy.json"); const cs=Array.isArray(r)?r:(r.R||r.res||Object.values(r).find(Array.isArray)); console.log(Object.keys(r).slice(0,10)); const seen=new Set(); for(const c of cs){const k=String(c.id).replace(/\[.*?\]/g,"").split(" ")[0]; if(seen.has(k)) continue; seen.add(k); console.log(c.st,c.id,"|",String(c.d).slice(0,230));}
+const s=cs.find(c=>String(c.id).startsWith("C-SUM")); console.log(JSON.stringify(s&&s.v).slice(0,400));
+const b=require("'$F'/s3_browser.json"); const w=b.checks.find(c=>/^B-1\[legacy\] 1日/.test(c.id)); console.log(Object.keys(w.v), JSON.stringify(w.v).slice(0,400)); const s0=b.checks.find(c=>/^B-0s/.test(c.id)); console.log(s0.id, s0.d.slice(0,200), JSON.stringify(s0.v).slice(0,300));'

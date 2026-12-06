@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -nE '^(const|function|module)|deepPaths|diffKeys' $S/harness/s3_lib.js | head -30; sed -n 122,140p $S/harness/s3_review_br.js | cut -c1-300

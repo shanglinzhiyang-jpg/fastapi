@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; H=$S/out/dot-npb.O57z4.html; for n in 67237 71705; do awk -v n=$n 'NR>=n-25 && NR<=n+2' $H | grep -nE 'function |evDispatch|return|if \(' | cut -c1-220 | tail -12; echo ----; done; sed -n 36412,36425p $H | cut -c1-200

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; head -40 $S/tools/pack_off_hl.sh; ls $S/root90/var/ | grep -E 'O57z|O57x' ; ls $S/out/manifest.O57* 2>/dev/null | tail -4

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries/CI4; head -3 CI4_TEST_LEDGER.tsv | cut -c1-400; wc -l CI4_TEST_LEDGER.tsv; awk -F'\t' 'NR>1{print $NF}' CI4_TEST_LEDGER.tsv | sort | uniq -c | head; awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) print i, $i}' CI4_TEST_LEDGER.tsv

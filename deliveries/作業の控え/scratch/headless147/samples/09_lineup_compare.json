@@ -1,0 +1,7 @@
+{
+  "save": "kurose1995.json",
+  "commands": [
+    { "command": "getLineupAnalysis", "args": { "team": "T" } },
+    { "command": "compareLineups", "args": { "lineups": [["p72", "p75", "p79", "p77", "p76", "p81", "p78", "p74", "p80"]], "days": 3, "seeds": [11, 22] } }
+  ]
+}

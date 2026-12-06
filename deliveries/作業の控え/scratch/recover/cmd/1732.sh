@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; for f in work/trk/browser.json out/r98/p61/three/s0.browser.json; do node -e 'const o=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const N=(o.state||o).npb;console.log(process.argv[1],N.bpMode||"(legacy)",N.bpModeVer||"",N.S&&N.S.done,(o.state||o).day)' $f; done; ls out/dot-npb.O57v.html

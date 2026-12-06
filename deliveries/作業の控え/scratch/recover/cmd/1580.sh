@@ -1,0 +1,4 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; node -e '
+const r=require("'$F'/attr/s3_b4diag.json");
+for(const [m,a] of Object.entries(r.res)){ let n=0,full=0,nos3=0,it=0,bpm=0,rng=0; const bad=[]; for(const x of a){n++; if(x.volFull)full++; if(x.volNoS3)nos3++; if(!x.items.length)it++; if(x.bpm)bpm++; if(x.rng)rng++; if(!x.volNoS3||x.items.length||!x.bpm||!x.rng) bad.push(x);} console.log(m,"n",n,"volFull",full,"volNoS3",nos3,"items",it,"bpm",bpm,"rng",rng,"s3keys",JSON.stringify(a.map(x=>x.s3keysB)).slice(0,300)); for(const b of bad) console.log("  BAD",JSON.stringify(b).slice(0,600)); }'

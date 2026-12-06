@@ -110,6 +110,21 @@ function mkPlog(ids, tps, rks, games) { // games: [{h,a,pas:[{p,c,bt,no,bot,side
     const tot = {}; for (const A of base) for (const c of A.checks) { const t = tot[c.id] || (tot[c.id] = { n: 0, fail: 0, skip: 0 }); t.n += c.n; t.fail += c.fail; t.skip += c.skip; }
     R.realByCheck = tot; R.realCondFails = base.flatMap(A => A.conds.filter(c => c.fail).map(c => ({ cond: c.cond, ci: c.ci, n: c.n, fail: c.fail, ex: c.ex.slice(0, 2) })));
     console.log('本物の記録（検査ごと）', JSON.stringify(tot));
+    // ---------------- C6-b：検査に通らない理由は、印を付けるだけ（文を消さない・変えない）。2026-12-06 20:1x に足した（計画 3.2 の C6-b に試験が無かった。基準は変えない） ----------------
+    // (1) 検査は記録を書きかえない：本物の全試合で、検査の前と後の記録の JSON が同じ
+    const before = JSON.stringify(games); base.length = 0; for (const g of games) base.push(run(g));
+    const sameRec = JSON.stringify(games) === before;
+    // (2) まちがった例（文面の球種を書きかえた行）で、印の付いた理由の文が、書きかえた記録の文のまま出る（検査の例・生中継の段の両方）
+    const hit6 = find(x => (x.reason || []).find(r => { const rule = byCode.get(r.code), tp = rule && rule[6].find(t => t[0] === r.template); return tp && tp[1].includes('{pitch}') && r.ca; }));
+    let c6b = null;
+    if (hit6) {
+      const g = clone(games[hit6.gi]), x = g.rows[hit6.i], r = x.reason.find(r => { const rule = byCode.get(r.code), tp = rule && rule[6].find(t => t[0] === r.template); return tp && tp[1].includes('{pitch}') && r.ca; });
+      const a = PT_N[r.ca[0]], b = PT_N[otherPitch(r.ca[0])]; r.text = r.text.split(a).join(b); const wrong = r.text, g0 = JSON.stringify(g);
+      const A = run(g), fl = flagOf(A, x.id), A1 = run({ ...g, rows: [x] }), ex = A1.checks.flatMap(c => c.ex).filter(e => e.row === x.id).map(e => e.text); // 例は検査ごとに 8 件までなので、この行だけの試合でも数える
+      const LR2 = ev('ci4LeadRows'), L = LR2(null, x, null, x.side), live = L.why.map(w => w.text);
+      c6b = { row: x.id, flagged: fl, wrong, exTexts: ex, liveHas: live.includes(wrong), recUnchanged: JSON.stringify(g) === g0, nReasons: [live.length, (x.reason || []).length] };
+      C('C6-b', '検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）。検査で記録が変わらない', fl.includes('text.slots') && ex.length > 0 && ex.every(t => t === wrong || t == null) && ex.includes(wrong) && c6b.liveHas && c6b.recUnchanged && live.length === (x.reason || []).length && sameRec, { ...c6b, sameRec });
+    } else C('C6-b', '検査に通らない理由は印だけ（本物の記録に {pitch} の例が無い）', null, { sameRec });
   }
   R.summary = { pass, fail, unverified: unk }; fs.writeFileSync(outF, JSON.stringify(R, null, 1)); console.log('SUMMARY pass', pass, 'fail', fail, 'unverified', unk); process.exit(0);   // 版2：終わったら閉じる
 })().catch(e => { console.error('ERR', e.stack); fs.writeFileSync(outF, JSON.stringify({ ...R, err: String(e.stack) }, null, 1)); process.exit(1); });

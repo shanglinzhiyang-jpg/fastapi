@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; for f in ci4_k34.js:21 ci4_k34.js:34 ci4_k34.js:45 ci4_fix.js:114 ci4_real.js:0 ci4_ui.js:59; do n=${f#*:}; fn=${f%:*}; [ $n = 0 ] && n=$(grep -c . $fn); sed -n "${n}p" $fn | grep -o '.\{0,60\}$'; done; tail -c 300 ci4_real.js

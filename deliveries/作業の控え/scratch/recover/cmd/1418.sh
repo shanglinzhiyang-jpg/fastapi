@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; L=$S/locks; date +%T; echo run:; for f in $L/run/*; do p=${f##*.}; echo "$(basename $f) $(ps -o args= -p $(pgrep -P $p | head -1) 2>/dev/null | cut -c1-110)"; done; echo wait:; for f in $L/wait/*; do p=$(basename $f); echo "$p $(cat $f 2>/dev/null | head -c 80) | $(ps -o args= -p $p | cut -c1-130)"; done

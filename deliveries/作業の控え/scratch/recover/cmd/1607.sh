@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls -d $S/out/*/ | tr '\n' ' '; echo; find $S/out -maxdepth 2 -name 'd1_*' | head; node -e '
+const r=require("'$S'/out/r101f/d1_after_physics-v1.json"); const k=Object.keys(r); console.log(k); const s=r.steps; console.log(s.length, JSON.stringify(s[s.length-1])); for (const x of k.filter(x=>x!=="steps")) console.log(x, JSON.stringify(r[x]).slice(0,300));'

@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; grep -c "setPhysicsMode" $S/harness/s3_hl_a.js $S/harness/s3_fault_hl.js; node -e '
+const r=require("'$F'/s3_hl_a.json"); for(const c of r.checks.slice(0,3).concat(r.checks.slice(-3))) console.log(c.st,c.id,"|",c.d.slice(0,200));'

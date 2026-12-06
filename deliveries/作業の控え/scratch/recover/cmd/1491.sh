@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; date +%T; for f in $F/laneG4.out $F/laneG4b.out $F/laneE2.out $F/laneWK.out; do echo "$(basename $f): $(head -1 $f)"; done; stat -c '%y %n' $S/harness/s3_g4diag.js $S/harness/s3_e2diag.js $S/harness/s3_wkdiag.js $S/harness/s3_tables.js | cut -c12-19,36-

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -o "__s3.week('[a-z0-9]*'\|__s3.day('[a-z0-9]*'\|__s3.week(\"[a-z0-9]*\"" $S/harness/s3_browser.js | sort | uniq -c; grep -n "1日 K=\|q.day\|seedDay\|'b1d'\|'b1'" $S/harness/s3_browser.js | head -8 | cut -c1-300

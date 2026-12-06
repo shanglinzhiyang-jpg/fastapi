@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; for d in mods_s3c mods_s3d; do echo "$d: $(ls $S/work/s3/$d | wc -l) $(grep -o "DAYTX_VER = '[^']*'" $S/work/s3/$d/tm_O53_99_zzzzz3day.js)"; done; diff <(cd $S/work/s3/mods_s3d; md5sum * ) <(cd $S/work/s3/mods_s3c; md5sum *); H=$S/out/dot-npb.O57z3.html; grep -o "DAYTX_VER = '[^']*'" $H

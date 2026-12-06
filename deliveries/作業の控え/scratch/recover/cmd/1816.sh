@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/ci4; node -e '
+const j=require("./fix1.json"); console.log(JSON.stringify(j.realByCheck).slice(0,800)); console.log(JSON.stringify(j.realCondFails).slice(0,800)); console.log(JSON.stringify(j.summary));'; grep -n "CI-2[0-9][0-9]\|ciOf\|CI_OF\|const CIS" $S/harness/ci4_fix.js | head -20 | cut -c1-200

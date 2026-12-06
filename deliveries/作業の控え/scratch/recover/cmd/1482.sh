@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; cd $S/harness; node s3_tables.js $S/work/s3/t_now.md s3_browser=$F/s3_browser.json fhl_physics-v1=$F/fhl_physics-v1.json d1_after_legacy=$F/d1_after_legacy.json >/dev/null; sed -n 1,12p $S/work/s3/t_now.md; grep -A30 '### s3_browser' $S/work/s3/t_now.md | head -45

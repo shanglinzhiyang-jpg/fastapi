@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; for f in attr/bp4_ui_O57w attr/bp4_ui_O57x bp4_ui; do node -e '
+const r=require(process.argv[1]); const x=(r.R||[]).find(c=>c.id==="BP4-UI3"); console.log(process.argv[1].split("/").pop(), x.st, JSON.stringify(x.v).slice(0,700));' $F/$f.json; done; grep -rn "BP4-UI3" $S/out/r101z3/notes.txt $S/out/off/93/*.md 2>/dev/null | head -5 | cut -c1-300

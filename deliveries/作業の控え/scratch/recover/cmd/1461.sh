@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; echo "$(date +%H:%M) E-3（s3_e3、CPU の中央値の比、5回ずつ交互）：legacy 0.9941（壁 0.9896）・physics-v1 0.9595（壁 0.9776）→ 2 合格。physics-v1 は S3 の方が 4% 速く出た（S3 は速くする処理を入れていないので、共用の機械のゆれと考える。基準の中だが境に近い）。bp4_commit_141 12/12・bp4_tx 6/6・fhl_shadow 38/0・rhl_physics-v1 4/0。" >> $S/out/r101z3/notes.txt

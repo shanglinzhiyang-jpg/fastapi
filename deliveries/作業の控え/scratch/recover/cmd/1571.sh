@@ -1,0 +1,4 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "BP4-UI4\|BP4-UI5\|BP4-UI6" $S/harness/bp4_ui.js | cut -c1-900; node -e '
+const r=require("'$S'/out/r101f/s3_browser.json"); const cs=r.checks.filter(c=>JSON.stringify(c.v||{}).includes("BP3_COMMIT")); console.log("s3_browser BP3_COMMIT checks",cs.length, cs.slice(0,3).map(c=>c.id));
+const q=require("'$S'/out/r101f/review_br.json"); const cq=q.checks.filter(c=>JSON.stringify(c.v||{}).includes("BP3_COMMIT")); console.log("review_br BP3_COMMIT",cq.length,cq.slice(0,4).map(c=>c.id+":"+c.st));'

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; for f in $(ls headless146); do if [ -f headless142/$f ]; then cmp -s headless146/$f headless142/$f || echo "changed $f $(diff headless142/$f headless146/$f | grep -c '^[<>]')"; else echo "new $f"; fi; done; for f in $(ls headless142); do [ -e headless146/$f ] || echo "gone $f"; done

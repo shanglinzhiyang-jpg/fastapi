@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; for f in out/s31/laneS31.out out/s31/laneSX.out out/r101f/laneA3H.out out/r101f/laneEQ.out out/r101f/laneMR.out out/r101f/laneRF.out out/ci4/ci4_final.out out/ci4/ci4_final2.out out/ci4/memo2.out; do echo "== $f"; cat $f; done; ls -lt out/ci4/ | head -15

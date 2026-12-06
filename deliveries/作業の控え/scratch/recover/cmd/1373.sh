@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/work/bp*/pack*.sh $S/work/*/pack*.sh 2>/dev/null | sort -u; cat $S/work/bp6/pack89.sh | cut -c1-250 | head -50

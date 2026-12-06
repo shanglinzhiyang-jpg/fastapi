@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+F=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101f; until grep -q 'LANE_G4_DONE' $F/laneG4.out 2>/dev/null; do sleep 15; done; cat $F/laneG4.out; tail -c 3000 $F/attr/s3_g4diag.log

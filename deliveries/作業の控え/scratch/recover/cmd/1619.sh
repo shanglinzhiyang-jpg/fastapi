@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n -E '3日|resume3|three|B-2' $S/harness/s3_browser.js | head -12; grep -n -E 'evd' $S/harness/s3_b30.js $S/harness/review_br.js $S/harness/d1_tags.js 2>/dev/null | head -5; grep -aE 'EXIT|SUMMARY' $S/out/r101f/laneRF.out | tail -4; node -e 'const r=require("'$S'/out/r101f/p7/c/../../p7_c.json")' 2>/dev/null; ls $S/out/r101f/ | grep -E 'p7_c|bp2_api|s2_' 

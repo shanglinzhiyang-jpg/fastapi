@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; L=$S/locks; ( flock 9; read c t < $L/wait/4317; echo "bigbrowser $((t+1))" > $L/wait/27254.tmp && mv $L/wait/27254.tmp $L/wait/27254; cat $L/wait/27254 ) 9>$L/mutex; sleep 8; ls $L/run; echo "- 20:24 s3_31（S31-1）4/0 合格。bigbrowser の印を ci4_memo（4317）のすぐうしろへ（6回目、版2.6 と同じ判定）。" >> $S/out/r101z3/notes.txt

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; ls work/s1/t | grep -E "^st_" ; cat work/s1/q3.sh | head -6; grep -n "EST\[\|^EST\|declare -A" harness/heavy.sh | head -5

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; date +%T; grep -c "" $S/work/s1/t/zh_a3.log; tail -2 $S/work/s1/t/zh_a3.log | cut -c1-120; grep -c "^\(PASS\|FAIL\|INFO\)" $S/work/s1/t/zh_a3.log; grep "^FAIL" $S/work/s1/t/zh_a3.log | cut -c1-150

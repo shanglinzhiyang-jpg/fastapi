@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/ci4; node -e '
+const j=require("./fix1.json"); const A=Array.isArray(j)?j:(j.checks||j.R); console.log(Object.keys(j).slice(0,10)); for(const c of (A||[])) console.log(c.id, c.st, (c.ci||c.CI||""), JSON.stringify(c.v||"").slice(0,120));' | head -40

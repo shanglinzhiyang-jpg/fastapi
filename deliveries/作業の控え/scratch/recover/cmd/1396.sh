@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; ls ci4_*; for f in ci4_*.js; do echo "== $f: $(sed -n 2p $f | cut -c1-200)"; done; cat $S/out/ci4/chain1.sh | cut -c1-250 | head -20

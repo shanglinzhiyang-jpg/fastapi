@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; L=$(grep -n "^const variant" s3_review_br.js | cut -d: -f1); sed -n "$((L+7))p" s3_review_br.js | cut -c1-80; grep -c '^const OPEN' s3_g4diag.js

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness && node --check s1_b6.js && echo OK; grep -n "c_status\|'status'" $S/headless141/ai-direct.js | head -3; grep -n "WRITE = \|const WRITE" $S/headless141/ai-direct.js | cut -c1-300

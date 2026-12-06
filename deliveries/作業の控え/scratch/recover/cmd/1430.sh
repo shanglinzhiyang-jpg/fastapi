@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -i 's#out/ci4/f/k1_cmp.json#out/ci4/f/k1.json#' $S/out/ci4/f/k5.json; grep -o 'out/ci4/f/k1[^"]*' $S/out/ci4/f/k5.json; echo "17:41 CI4 K-5（静的）：ガード・追加行だけ（591 行＝zzci4a 588＋見出し1＋空行2、消した行0）・サッカー0 を out/ci4/f/k5.json に記録。セーブのキーは K-1 で判定。" >> $S/out/r101z3/notes.txt

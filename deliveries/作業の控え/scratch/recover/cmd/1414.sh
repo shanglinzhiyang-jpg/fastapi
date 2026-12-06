@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out; node -e '
+const fs=require("fs");for(const f of ["r101z3/s3_browser.json","r101z3/review_br.json","r101z3/s3_b30.json","r101z3/s3_g9.json","r101f/fhl_legacy.json","r101f/rhl_legacy.json","r101f/s3_idle2.json"]){ if(!fs.existsSync(f)) {console.log("missing",f);continue;} const r=JSON.parse(fs.readFileSync(f)); const cs=Array.isArray(r)?r:(r.checks||[]); const pre={}; for(const c of cs){const k=(c.id||"").replace(/\[.*$/,"").replace(/ .*/,""); const s=c.st; pre[k]=pre[k]||{}; pre[k][s]=(pre[k][s]||0)+1;} console.log(f, JSON.stringify(pre));}'

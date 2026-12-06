@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/s1/t; for f in dr_141.json dr_141b.json z7_a.json z7_ph.json st_141a_leg.json m_P1.json t_P1_1.json b4.json; do echo "== $f"; head -c 600 $f; echo; done 2>/dev/null | cut -c1-400

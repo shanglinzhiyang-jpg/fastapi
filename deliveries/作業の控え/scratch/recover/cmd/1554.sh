@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; for f in $F/*.json $F/p7/*/*.json $F/p7/*.json; do [ -f "$f" ] || continue; node -e '
+const f=process.argv[1]; let r=require(f); const k=Array.isArray(r)?"array":Object.keys(r).slice(0,8).join(","); const cs=Array.isArray(r)?r:(r.checks||r.R||r.results||[]); const c={}; cs.forEach(x=>c[x.st||x.status||"?"]=(c[x.st||x.status||"?"]||0)+1); console.log(f.replace(/.*r101f\//,""), "|", k, "|", JSON.stringify(c));' $f; done 2>&1 | cut -c1-200; ls $F/p7/*

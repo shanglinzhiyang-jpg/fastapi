@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/ci4; for f in *.log; do s=$(grep -aE 'SUMMARY|SAME-ALL' $f | tail -1 | cut -c1-80); fl=$(grep -aE '^FAIL' $f | awk '{print $2}' | tr '\n' ' ' | cut -c1-120); echo "$f | ${s:-—} | FAIL: $fl"; done; cat k1.out | tail -8; cat memo2.out

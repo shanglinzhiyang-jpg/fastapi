@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e '
+const r=require("'$S'/out/r101f/attr/s3_bp4rec.json"); for(const x of r.runs) console.log(x.how, "same",x.same,"day",x.day,"done",x.done,"daytx",JSON.stringify(x.daytx.n),"bp4tx",JSON.stringify(x.bp4tx.n),"queue",JSON.stringify((x.queue||[]).map(q=>q.title)),"morning",JSON.stringify(x.morning).slice(0,80),"said",x.said);'

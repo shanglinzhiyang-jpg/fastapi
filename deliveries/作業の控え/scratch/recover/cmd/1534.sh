@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; for f in bp4_ui eq10 d1_after_physics-v1; do echo "== $f"; head -c 600 $F/$f.json; echo; grep -aE "PASS|FAIL|SUMMARY" $F/$f.log | tail -12 | cut -c1-220; done

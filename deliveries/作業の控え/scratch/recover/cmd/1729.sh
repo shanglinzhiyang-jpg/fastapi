@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; grep -l "Z-9\|Z-1\b\|'Z-1'\|B-0\|S-1\b" s1_*.js 2>/dev/null; ls s1_*.js; grep -o "Z-[0-9]*\|B-[0-9]\|S-[0-9]" s1_*.js | sort | uniq -c | sort -k2 | head -40

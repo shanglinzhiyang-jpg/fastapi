@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -rln 'function bp4TxSnap' $S/work/s2/mods_s2/ $S/work/s3/mods_s3c/ 2>/dev/null; f=$(grep -rln 'function bp4TxSnap' $S/work/s3/mods_s3c/ | head -1); grep -n 'function bp4TxSnap' $f; L=$(grep -n 'function bp4TxSnap' $f | cut -d: -f1); sed -n "$L,$((L+12))p" $f | cut -c1-400; grep -nE 'BP4TXF\s*=|BP4TXF\.(last|snap|keep)' $f | head
