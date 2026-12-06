@@ -72,6 +72,56 @@
     "size": 961
    },
    "heap": 215590704
+  },
+  {
+   "s": 2,
+   "what": "season",
+   "ms": 123268,
+   "y": 2006,
+   "cmds": 1,
+   "zs": {
+    "calls": 213621,
+    "hit": 212557,
+    "miss": 1064,
+    "purge": 0,
+    "evict": 0,
+    "peak": 1064,
+    "size": 1064
+   },
+   "heap": 228315056
+  },
+  {
+   "s": 2,
+   "what": "offseason",
+   "ms": 17945,
+   "y": 2007,
+   "cmds": 1,
+   "zs": {
+    "calls": 217236,
+    "hit": 216018,
+    "miss": 1218,
+    "purge": 0,
+    "evict": 0,
+    "peak": 1218,
+    "size": 1218
+   },
+   "heap": 225328824
   }
- ]
+ ],
+ "totalMs": 403184,
+ "sameEngine": true,
+ "stats": {
+  "loaded": 0,
+  "reused": 6,
+  "dropped": 0,
+  "discardedOnError": 0
+ },
+ "cacheBytes": 311424,
+ "heapEnd": 225317688,
+ "final": {
+  "state": "e6c53dce7a5e675d",
+  "rng": 452878907,
+  "clock": 110.90000000001983,
+  "saveBytes": 14976623
+ }
 }

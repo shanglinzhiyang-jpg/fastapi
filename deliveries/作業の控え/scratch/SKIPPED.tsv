@@ -12,6 +12,13 @@ out/r100/p61/detsave/p6_legacy.json	4970505	f57a94d168c11448
 out/r100/p61/detsave/p6_physics-v1.json	5386036	6ecbeff7b94fe772
 out/r100/p61/detsave/p6_shadow.json	4970547	4f02e7ed939b02c2
 out/r100/p61/detsave/unknown_ver.json	6575653	d461b2c56c36c9e1
+out/r101f/attr/bp4_tmp/back_legacy.json	7186378	418b244cbdb7e30c
+out/r101f/attr/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
+out/r101f/attr/bp4_tmp/phys.json	5134438	67d5dcb25be585f7
+out/r101f/attr/bp4_tmp/phys_d3.json	6269884	64d1989ae20ff0e7
+out/r101f/attr/bp4_tmp/phys_oldver.json	5134444	ec578e00a3aed8f2
+out/r101f/attr/bp4_tmp/shadow_O57e.json	4936768	dd72fe14163166a1
+out/r101f/attr/bp4_tmp/shadow_O57f.json	4936768	b9872bcb907178e9
 out/r102/p61/detsave/ce003_mid.json	5380050	20161a67e5a92cd1
 out/r102/p61/detsave/p61_physics.json	6575646	337fc167b6fdd5cf
 out/r102/p61/detsave/p6_legacy.json	4970505	f57a94d168c11448
@@ -37,7 +44,7 @@ recover/ops.json	5883333	798dc12778abe23f
 work/ci4/in/real_2004_G_O57wa.json	14574535	d6b127953a06492c
 work/regen/tw/cur.json	14574535	d6b127953a06492c
 work/s1/t/base_leg/cur.json	14630146	476462d5f737b935
-work/s1/t/mw_P0/cur.json	12485488	61f758cc7404a29b
+work/s1/t/mw_P0/cur.json	14976623	25b0ddf4ebaa62e8
 work/s3/f_fhl_legacy/ad_a1/cur.json	5122303	bedeed191e1d9885
 work/s3/f_fhl_legacy/ad_a1274/cur.json	5122303	bedeed191e1d9885
 work/s3/f_fhl_legacy/ad_a1275/cur.json	6721012	91a54cbb5380b343
@@ -72,3 +79,9 @@ work/s3/f_rhl_legacy/base.json	5122303	bedeed191e1d9885
 work/s3/f_rhl_legacy/g1_0.json	6166630	eea913afbe731898
 work/s3/f_rhl_legacy/g2.json	9742148	772bf5989d6c5c99
 work/s3/f_rhl_legacy/g2x.json	9742170	9edc2a61149a77a8
+work/s3/mr_O57w/s2_legacy.browser.json	5121767	485d672c9ca05fa0
+work/s3/mr_O57w/s2_legacy.json	5122302	43df2282bab42cdc
+work/s3/mr_O57w/s2_physics-v1.browser.json	5514476	508fbfa92ff35070
+work/s3/mr_O57w/s2_physics-v1.json	5515010	d13e21ed0c168b31
+work/s3/mr_O57w/s2_shadow.browser.json	5121809	79e4bfda3bf9f520
+work/s3/mr_O57w/s2_shadow.json	5122344	d00694a76323780c
