@@ -7,6 +7,6 @@
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; O=$S/out/ci4/f
 node inputs_protect.js check > $O/k6_inputs.log 2>&1 || { echo "EXIT inputs FAIL"; exit 1; }
 run() { local cls=$1 n=$2 to=$3; shift 3; echo "==> $n $(date +%T)"; bash heavy.sh $cls timeout $to "$@" > $O/$n.log 2>&1; local rc=$?; echo "EXIT $n $rc"; grep -aE '^SUMMARY|SAME-ALL' $O/$n.log | tail -1; }
-run hl k6_same_hl 5400 node /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/.claude/skills/dot-npb-design/scripts/same_hl.js ../headless152c ../headless146
+run hl k6_same_hl 5400 node /home/user/fastapi/.claude/skills/dot-npb-design/scripts/same_hl.js ../headless152c ../headless146
 run browser k6_eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57zc3.html $S/headless152c $S/work/eq44/start.json 10 $O/k6_eq10.json 7
 echo "CI4_K6_DONE $(date +%T)"

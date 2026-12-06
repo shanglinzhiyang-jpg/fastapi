@@ -44,7 +44,7 @@ laneC() {
  t bp3_cov 1200 node bp3_cov.js $HD $O/bp3_cov.json
  t bp1_unit 1200 node bp1_unit.js $HD $O/bp1_unit.json
  t bp4_season 3600 node bp4_season.js $HD $O/bp4_season.json G 41
- t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r100map 4
+ t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r100/map 4
  t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r100save
  t bp3_shadow 3000 node bp3_shadow.js $HD $O/bp3_shadow.json g2004 1
 }

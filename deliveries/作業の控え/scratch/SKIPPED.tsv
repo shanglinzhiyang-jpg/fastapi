@@ -1,4 +1,8 @@
 path	bytes	sha256_16
+out/r100/w44/r44_headless142_44.json	6969469	5185a923d5c143c0
 recover/ops.json	5883333	798dc12778abe23f
 work/ci4/in/real_2004_G_O57wa.json	14574535	d6b127953a06492c
 work/regen/tw/cur.json	14574535	d6b127953a06492c
+work/s3/f_fhl_legacy/base.json	5122303	bedeed191e1d9885
+work/s3/f_rhl_legacy/base.json	5122303	bedeed191e1d9885
+work/s3/f_rhl_legacy/g1_0.json	6166630	eea913afbe731898

@@ -272,6 +272,17 @@
    "store": "inputs/store/c78ad8c193d48f2f8d2192fd2112b639d51198d493e3cb220010b87ce5556813.gz"
   },
   {
+   "path": "out/r76/pq_state.json",
+   "kind": "save",
+   "regen": "cd harness; node pq_gen.js ../headless106 ../out/r76/pq_state.json（復旧後に作りなおし、記録のハッシュ dc46435f278bf5e4 と一致）",
+   "usedBy": "pq_ui（回帰）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 10957708,
+   "sha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+   "store": "inputs/store/dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2.gz"
+  },
+  {
    "path": "out/r98/bp4_tmp/old_O57d.json",
    "kind": "save",
    "regen": "回帰試験 r98 の bp4_commit.js・bp2_api.js が作ったもの",
@@ -391,6 +402,17 @@
    "size": 241410,
    "sha256": "981691c134377faec11ca8a3505896a2c053f44d63f9e91ffdfdc3a4ee73be89",
    "store": "inputs/store/981691c134377faec11ca8a3505896a2c053f44d63f9e91ffdfdc3a4ee73be89.gz"
+  },
+  {
+   "path": "work/s3/g/hold.browser.json",
+   "kind": "save",
+   "regen": "cd harness; node s3_holdbase.js ../headless144 $S/work/s3/g/hold.browser.json 41（復旧後 2026-12-06 22:53 に作りなおし。消える前のハッシュは記録に無い）",
+   "usedBy": "s3_review_br・s3_g4diag",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 1732066,
+   "sha256": "94a468bf181d4ac92609ccf29bbeb61d77c510f7492369df6f23be5fe4cc8628",
+   "store": "inputs/store/94a468bf181d4ac92609ccf29bbeb61d77c510f7492369df6f23be5fe4cc8628.gz"
   },
   {
    "path": "work/trk/browser.json",

@@ -2,7 +2,7 @@
 # S1：版を組み立て、ヘッドレスのエンジンを作る。rb.sh <NAME> <MODDIR> <HEADLESSDIR>（ヘッドレスの雛形は headless141＝S1）
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
 NAME=$1; MOD=$2; HD=$3; cd $S
-DOTNPB_ROOT=$S/root90 nice -n 10 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/.claude/skills/dot-npb-design/scripts/build_variant.sh $NAME $MOD > work/s2/build_$NAME.log 2>&1 || { echo BUILD_FAIL; tail -5 work/s2/build_$NAME.log; exit 1; }
+DOTNPB_ROOT=$S/root90 nice -n 10 bash /home/user/fastapi/.claude/skills/dot-npb-design/scripts/build_variant.sh $NAME $MOD > work/s2/build_$NAME.log 2>&1 || { echo BUILD_FAIL; tail -5 work/s2/build_$NAME.log; exit 1; }
 grep -q "refused\|WARNING" work/s2/build_$NAME.log && { echo BUILD_WARN; grep "refused\|WARNING" work/s2/build_$NAME.log; exit 1; }
 cp root90/var/$NAME/out/dot-npb.$NAME.html out/ || exit 1
 [ -d $HD ] || { mkdir -p $HD && (cd headless141 && tar cf - --exclude=engine.js --exclude=.ok .) | (cd $HD && tar xf -); }

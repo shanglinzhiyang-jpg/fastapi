@@ -6,5 +6,5 @@ run browser s3_31 1800 node s3_31.js ../out/dot-npb.O57z4.html ../out/r98/p61/th
 run browser bp4_ui 2000 node bp4_ui.js ../out/dot-npb.O57z4.html $G/bp4_ui.json $G/bp4_ui_tx_error.png
 run hl bp4_tx 2000 node bp4_tx.js ../headless147 $G/bp4_tx.json
 run hl bp4_commit 3000 env BP_MODEL=bp-1.1 node bp4_commit.js ../headless147 ../headless123 ../headless122 ../headless121 $G/bp4_commit.json
-run hl same_hl 5400 node /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/.claude/skills/dot-npb-design/scripts/same_hl.js ../headless147 ../headless146
+run hl same_hl 5400 node /home/user/fastapi/.claude/skills/dot-npb-design/scripts/same_hl.js ../headless147 ../headless146
 echo "LANE_S31_DONE $(date +%T)"

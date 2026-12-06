@@ -1,0 +1,69 @@
+{
+ "html": "dot-npb.O57z3.html",
+ "wait": 3000,
+ "stopfx": true,
+ "runs": {
+  "legacy": {
+   "day": {
+    "draws": 2092,
+    "scr": [
+     "NpbScene"
+    ]
+   },
+   "idle": [
+    {
+     "tag": "開いたあと",
+     "n": 0,
+     "top": []
+    },
+    {
+     "tag": "1日のあと",
+     "n": 0,
+     "top": []
+    },
+    {
+     "tag": "1日のあと（2回目の待ち）",
+     "n": 0,
+     "top": []
+    }
+   ],
+   "scr": {
+    "stack": 1,
+    "top": "NpbScene",
+    "raf": "undefined"
+   },
+   "errs": []
+  },
+  "shadow": {
+   "day": {
+    "draws": 2092,
+    "scr": [
+     "NpbScene"
+    ]
+   },
+   "idle": [
+    {
+     "tag": "開いたあと",
+     "n": 0,
+     "top": []
+    },
+    {
+     "tag": "1日のあと",
+     "n": 0,
+     "top": []
+    },
+    {
+     "tag": "1日のあと（2回目の待ち）",
+     "n": 0,
+     "top": []
+    }
+   ],
+   "scr": {
+    "stack": 1,
+    "top": "NpbScene",
+    "raf": "undefined"
+   },
+   "errs": []
+  }
+ }
+}

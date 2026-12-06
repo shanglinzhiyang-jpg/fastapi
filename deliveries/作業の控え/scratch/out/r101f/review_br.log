@@ -1,0 +1,4 @@
+heavy.sh: browser を 1 秒待って始めた
+ver {"bp2":"bp-1.0-p2","bp4":"bp-1.1","daytx":"s3-daytx-3"}
+PASS G-3[legacy] 直した版 HOOK:last#2／7日 監督の1週間で、ホストの1日の 2 回目の毎日の処理（最後の HOOKS）でエラー → まとめ（N.mgr.rep）とまとめの窓が、終わった日の分だけ（エラーの回と同じカレンダーの日数で止めた対照と同じ） {"fired":1,"pDays":3,"rollbacks":1,"repErr":{"n":2,"line":"3勝1敗　セ1位（首位）"},"repCtl":{"n":2,"line":"3勝1敗　セ1位（首位）"},"same":true,"sumSame":true,"sumErr":"⁣KMREP / 2試合　2勝0敗 / ○ 巨人 2-1 ヤクルト / ○ 巨人 8-0 阪神 / 3勝1敗　セ1位（首位）","said":"3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）"}
+PASS G-9[legacy] 直した版 1035 の詳しい記録の一覧の保存の状態（ai1035Arc.g[].st）が、取り消しのあとも対照と同じ {"nErr":4,"nCtl":4,"stErr":["ok"],"stCtl":["ok"],"firstDiff":-1}
