@@ -1,0 +1,244 @@
+{
+ "runs": [
+  {
+   "M": "shadow",
+   "ctlWhy": {
+    "rawSame": true,
+    "canonSame": true,
+    "order": [],
+    "valuePaths": []
+   },
+   "ctlSelf": [
+    "npb.tm",
+    "npb.ai1035Arc",
+    "npb.__hm"
+   ],
+   "ctlSelfPaths": [
+    "state.npb.tm.run.startSave \"smxcgynxn\" | \"smxcgysmi\"",
+    "state.npb.tm.run.at 1796599512491 | 1796599518570",
+    "state.npb.ai1035Arc.id \"Lmxcgyocj2g6w\" | \"Lmxcgysyj2g6w\"",
+    "state.npb.ai1035Arc.g.0.k2 \"Lmxcgyocj2g6w|2004/R/30/0/G/S\" | \"Lmxcgysyj2g6w|2004/R/30/0/G/S\"",
+    "state.npb.ai1035Arc.g.0.at 1796599513137 | 1796599519110",
+    "state.npb.__hm.data.K69_STAT.ms 72.79999999981374 | 53.90000000037253"
+   ],
+   "cases": [
+    {
+     "fn": "processDay",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxcgyyo1\" | \"smxcgynxn\"",
+      "state.npb.tm.run.at 1796599526401 | 1796599512491",
+      "state.npb.ai1035Arc.id \"Lmxcgyz3z2g6w\" | \"Lmxcgyocj2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxcgyz3z2g6w|2004/R/30/0/G/S\" | \"Lmxcgyocj2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796599527235 | 1796599513137",
+      "state.npb.__hm.data.K69_STAT.ms 51.700000000186265 | 72.79999999981374"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "playRoundR",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxcgz6ty\" | \"smxcgynxn\"",
+      "state.npb.tm.run.at 1796599536982 | 1796599512491",
+      "state.npb.ai1035Arc.id \"Lmxcgz7162g6w\" | \"Lmxcgyocj2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxcgz7162g6w|2004/R/30/0/G/S\" | \"Lmxcgyocj2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796599537372 | 1796599513137",
+      "state.npb.__hm.data.K69_STAT.ms 52.69999999925494 | 72.79999999981374"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "deliverMorning",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxcgzcdm\" | \"smxcgynxn\"",
+      "state.npb.tm.run.at 1796599544170 | 1796599512491",
+      "state.npb.ai1035Arc.id \"Lmxcgzcro2g6w\" | \"Lmxcgyocj2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxcgzcro2g6w|2004/R/30/0/G/S\" | \"Lmxcgyocj2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796599544794 | 1796599513137",
+      "state.npb.__hm.data.K69_STAT.ms 51.00000000093132 | 72.79999999981374"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    }
+   ]
+  },
+  {
+   "M": "legacy",
+   "ctlWhy": {
+    "rawSame": true,
+    "canonSame": true,
+    "order": [],
+    "valuePaths": []
+   },
+   "ctlSelf": [
+    "npb.tm",
+    "npb.ai1035Arc",
+    "npb.__hm"
+   ],
+   "ctlSelfPaths": [
+    "state.npb.tm.run.startSave \"smxcgzlbg\" | \"smxcgzp6f\"",
+    "state.npb.tm.run.at 1796599555756 | 1796599560759",
+    "state.npb.ai1035Arc.id \"Lmxcgzlhk2g6w\" | \"Lmxcgzpd62g6w\"",
+    "state.npb.ai1035Arc.g.0.k2 \"Lmxcgzlhk2g6w|2004/R/30/0/G/S\" | \"Lmxcgzpd62g6w|2004/R/30/0/G/S\"",
+    "state.npb.ai1035Arc.g.0.at 1796599556086 | 1796599561121",
+    "state.npb.__hm.data.K69_STAT.ms 53.10000000055879 | 39.700000000186265"
+   ],
+   "cases": [
+    {
+     "fn": "processDay",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxcgzuvw\" | \"smxcgzlbg\"",
+      "state.npb.tm.run.at 1796599568156 | 1796599555756",
+      "state.npb.ai1035Arc.id \"Lmxcgzv3d2g6w\" | \"Lmxcgzlhk2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxcgzv3d2g6w|2004/R/30/0/G/S\" | \"Lmxcgzlhk2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796599568608 | 1796599556086",
+      "state.npb.__hm.data.K69_STAT.ms 43.70000000111759 | 53.10000000055879"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "playRoundR",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxch01nb\" | \"smxcgzlbg\"",
+      "state.npb.tm.run.at 1796599576919 | 1796599555756",
+      "state.npb.ai1035Arc.id \"Lmxch01rp2g6w\" | \"Lmxcgzlhk2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxch01rp2g6w|2004/R/30/0/G/S\" | \"Lmxcgzlhk2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796599577269 | 1796599556086",
+      "state.npb.__hm.data.K69_STAT.ms 48 | 53.10000000055879"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "deliverMorning",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxch06vh\" | \"smxcgzlbg\"",
+      "state.npb.tm.run.at 1796599583693 | 1796599555756",
+      "state.npb.ai1035Arc.id \"Lmxch07352g6w\" | \"Lmxcgzlhk2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxch07352g6w|2004/R/30/0/G/S\" | \"Lmxcgzlhk2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796599584091 | 1796599556086",
+      "state.npb.__hm.data.K69_STAT.ms 42.29999999888241 | 53.10000000055879"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    }
+   ]
+  }
+ ]
+}
