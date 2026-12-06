@@ -1,3 +1,7 @@
 heavy.sh: browser を待つ（見積もりの合計 13200 MiB＋2600／上限 13500・空き 8044 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
 heavy.sh: line 60: /proc/24469/cmdline: No such file or directory
 heavy.sh: line 60: /proc/24470/cmdline: No such file or directory
+heavy.sh: browser を 1749 秒待って始めた
+{"how":"ホストの1日（G.soloNextDay）","consumed":true,"same":true,"day":[2,2],"done":[2,2],"daytx":{"n":[0,1],"last":{"kind":"rollback","where":"1日の処理","at":"2026-12-06T23:24:54.589Z","cause":"BP3_COMMIT","msg":"BP3_COMMIT：試験の障害注入（commit）","day":2,"y":2004,"done":2,"lastDay":2,"hmRestored":27}},"bp4tx":{"n":[0,0],"log":[]},"queue":[],"morning":["【処理のエラー】\n1日の処理の途中で、物理エンジン（physics-v1）の処理がエラーになった。\nその日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。\nエラー：BP3_COMMIT：試験の障害注入（commit）\nもう一度進めると、やりなおす。同じエラーが続くときは、物理エンジンの設定で legacy を選ぶと進められる。"],"said":null,"errs":[]}
+{"how":"次の日へ ▶ 1週間（soloNext 7）","consumed":true,"same":true,"day":[2,2],"done":[2,2],"daytx":{"n":[0,1],"last":{"kind":"rollback","where":"1日の処理","at":"2026-12-06T23:24:59.270Z","cause":"BP3_COMMIT","msg":"BP3_COMMIT：試験の障害注入（commit）","day":2,"y":2004,"done":2,"lastDay":2,"hmRestored":27}},"bp4tx":{"n":[0,0],"log":[]},"queue":[{"title":"処理のエラー","text":["1日の処理の途中で、物理エンジン（physics-v1）の処理がエラーになった。","その日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。","エラー：BP3_COMMIT：試験の障害注入（commit）","もう一度進めると、やりなおす。同じエラーが続くときは、物理エンジンの設定で legacy を選ぶと進められる。"]}],"morning":[],"said":"処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）","errs":[]}
+DONE

@@ -391,7 +391,7 @@ safe('B-3', () => {
   C('B-3', eqSt(e), `常駐（U）と読みなおし（P）のドラフトの記録（S1B）：${eqWord(e, '同じ（差が無くなった）')}。残りの差：${rest.same === null ? '欄が無い' : rest.same ? 'なし' : rest.diff.join('・') + ' がちがう（zoneHot の分かは、両方を直した S1 で U＝P になるかで見る：' + (s1same === null ? 'まだ無い' : s1same ? 'S1 では同じ' : 'S1 でもちがう') + '）'}。参考の O57v のドラフトの記録：${ref === null ? 'まだ無い' : ref ? '同じ' : 'ちがう'}`, { U: { dr: o.after.save.dr, ...fpS(o.after.save) }, P: { dr: o.afterP.dr, ...fpS(o.afterP) } });
 });
 // B-4：古いセーブ
-function b4Expected() { try { const t = fs.readFileSync(path.join(W, 's1all.sh'), 'utf8'), m = /s1_b4\.js[^\n]*"([^"]+)"/.exec(t); return m ? m[1].split(',').reduce((n, s) => n + (s.startsWith('OFF:') ? 2 : 1), 0) : null; } catch (e) { return null; } }
+function b4Expected() { try { const t = fs.readFileSync(path.join(W, 's1all.sh'), 'utf8'), m = /s1_b4\.js[^\n]*?"([^"\n]+)"/.exec(t); return m ? m[1].split(',').reduce((n, s) => n + (s.startsWith('OFF:') ? 2 : 1), 0) : null; } catch (e) { return null; } }
 {
   const r = rj(path.join(T, 'b4.json'), MARK.t), exp = b4Expected();
   const judge = hd => {

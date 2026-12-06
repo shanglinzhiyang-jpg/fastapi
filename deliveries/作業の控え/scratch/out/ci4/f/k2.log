@@ -15,3 +15,12 @@ physics-v1 dot-npb.O57zc3.html 開かない draws 2045,2657,2013,1993,2727,1986,
 physics-v1 dot-npb.O57z3.html 開く draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open 0,0,0,0,0,0,0,0,0,0 [] 
 physics-v1 dot-npb.O57z3.html 開かない draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open   
 PASS K-2[physics-v1] {"diffs":[],"openDraws":[0],"openErr":[],"ci4Opened":true,"ci4Flag":[true,true,false,false],"arcNotSaved":0,"errs":[],"dayDraws":[2045,2657,2013,1993,2727,1986,2087,2667,2039,2019]}
+P-2 on 0 med 1722.7 heap 167000000
+P-2 off 0 med 1957.2 heap 167000000
+P-2 off 1 med 2178.7 heap 167000000
+P-2 on 1 med 1981.5 heap 167000000
+P-2 on 2 med 1996.6 heap 177000000
+P-2 off 2 med 1896.5 heap 167000000
+PASS P-2a {"msOn":1900.3,"msOff":2021.8,"ratio":0.9399}
+PASS P-2b {"onMB":159.3,"offMB":159.3,"diffMB":0}
+SUMMARY pass 5 fail 0
