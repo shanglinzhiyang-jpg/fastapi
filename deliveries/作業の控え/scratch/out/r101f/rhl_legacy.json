@@ -203,5 +203,19 @@
    "tries": 40,
    "me": true
   }
+ },
+ {
+  "id": "G-6h[legacy] 直す前の版",
+  "d": "kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（40回まで。注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す）",
+  "st": "INFO",
+  "v": {
+   "ok": true,
+   "err": {
+    "ok": true,
+    "msg": ""
+   },
+   "tries": 40,
+   "me": true
+  }
  }
 ]

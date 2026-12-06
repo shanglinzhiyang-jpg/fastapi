@@ -10,3 +10,5 @@ INFO G-2b[legacy] 直す前の版 無効なモード（physics-v9）で前進が
 PASS G-5h[legacy] 直した版 記事の候補（K68_BUF）がたまった節の途中でエラー → 明示のエラー・K68_BUF を含めて命令の前と一致・やりなおすと対照と同じ {"r":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（記事の候補のあと）","stateUnchanged":true},"k68Before":"[]","k68After":"[]","diffItems":[],"resumeDiff":[]}
 INFO G-5h[legacy] 直す前の版 記事の候補（K68_BUF）がたまった節の途中でエラー → 明示のエラー・K68_BUF を含めて命令の前と一致・やりなおすと対照と同じ {"r":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（記事の候補のあと）","stateUnchanged":true},"k68Before":"[]","k68After":"[[\"k68_car\",\"T\",\"p72\",5,2,53.59809672906906]]","diffItems":["記事の候補 K68_BUF"],"resumeDiff":["一軍の成績","エンジンの記憶（__hm）","セーブ全体"]}
 INFO G-6h[legacy] 直した版 kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（40回まで。注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す） {"ok":true,"err":{"ok":true,"msg":""},"tries":40,"me":true}
+INFO G-6h[legacy] 直す前の版 kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（40回まで。注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す） {"ok":true,"err":{"ok":true,"msg":""},"tries":40,"me":true}
+SUMMARY pass 4 fail 0 info 8

@@ -493,5 +493,151 @@
     "sameAsStart": false
    }
   }
+ },
+ {
+  "id": "C-1[legacy] 1週 K=6399",
+  "d": "二軍の試合 farmSim（5日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 6399,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 processDay",
+  "d": "processDay が 3 回目の処理のあとでエラー（印 [npb] day）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 5 S3 試験のエラー（processDay のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": false,
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 5 S3 試験のエラー（processDay のあと）",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 evDispatch",
+  "d": "evDispatch が 3 回目の処理のあとでエラー（印 [npb] ev dispatch）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] ev dispatch S3 試験のエラー（evDispatch のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 deliverMorning",
+  "d": "deliverMorning が 3 回目の処理のあとでエラー（印 [npb] morning）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] morning S3 試験のエラー（deliverMorning のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 kmDaily",
+  "d": "kmDaily が 3 回目の処理のあとでエラー（印 [km] daily）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[km] daily S3 試験のエラー（kmDaily のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 cpuFront",
+  "d": "cpuFront が 3 回目の処理のあとでエラー（印 [cpu] front）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[cpu] front S3 試験のエラー（cpuFront のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 cpuFrontTeam",
+  "d": "cpuFrontTeam が 3 回目の処理のあとでエラー（印 [cpu] front）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[cpu] front YB S3 試験のエラー（cpuFrontTeam のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
+ },
+ {
+  "id": "C-1d[legacy] 1週 cpuForeign",
+  "d": "cpuForeign が 3 回目の処理のあとでエラー（印 [cpu] foreign）→ 明示のエラー（印つき）・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[cpu] foreign S3 試験のエラー（cpuForeign のあと）",
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "fired": 1,
+    "ok": true,
+    "msg": "",
+    "sameAsStart": false
+   }
+  }
  }
 ]

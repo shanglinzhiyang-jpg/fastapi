@@ -1,0 +1,56 @@
+{
+ "hdir": "../headless142",
+ "mode": "legacy",
+ "seed": 41,
+ "steps": [
+  {
+   "label": "newSeason",
+   "errs": 0,
+   "fatal": 0,
+   "y": null,
+   "done": null,
+   "day": 1,
+   "sec": -1598262
+  },
+  {
+   "label": "advanceMonth0",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 23,
+   "day": 11,
+   "sec": -1598262
+  },
+  {
+   "label": "advanceMonth1",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 46,
+   "day": 21,
+   "sec": -1598262
+  },
+  {
+   "label": "advanceMonth2",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 70,
+   "day": 31,
+   "sec": -1598262
+  },
+  {
+   "label": "advanceMonth3",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 93,
+   "day": 41,
+   "sec": -1598262
+  }
+ ],
+ "tags": {},
+ "fatal": {},
+ "fatalSamples": [],
+ "hookErr": 0
+}
