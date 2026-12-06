@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; ls -la --time-style=+%H:%M s3_b30.js s3_browser.js s2_open.js s3_fault_hl.js s3_shots.js mode_restore.js 2>&1; grep -n 'ai1035Arc\|\.at\b\|saving' s3_b30.js s3_browser.js s2_open.js | head -20; cat $S/out/r101s3/laneB.log | tail -20

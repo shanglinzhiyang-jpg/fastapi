@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/r101z && mkdir -p killed1 && mv kmui.log p61_detsave.log plog_hl.log r44_hl.log stand.log killed1/ 2>/dev/null; echo "r101z: 15:00 に止めた（heavy.sh 版2.1 の数え方の不具合で待ちつづけていたため。試験はまだ1つも始まっていなかった）。版2.2 で始めなおす" >> started.txt; ls

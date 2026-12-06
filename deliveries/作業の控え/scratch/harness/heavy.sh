@@ -6,6 +6,11 @@
 #   2回目（14:15）：版1は「ブラウザ」と「zh」しか数えず、中くらいのヘッドレスの試験（s3_fault_hl.js 約 3.7 GB）を道具を通さずに始めたため、
 #     zh 8.3 GB＋ブラウザ＋ヘッドレスで足りなくなり、zh がまた殺された。あわせて、pgrep -c が 0 件のとき「0」を2回出して比べに失敗する不具合があった。
 # 版2.1（2026-12-06 15:00）：bp7_years を hl でなく zh の大きさで数える（tz で動かすと hl と二重に数えていた）。S1 の s1_b4 を hl で数える。
+# 版2.2（2026-12-06 15:00）：版2.1 の2つの不具合を直した。
+#   (1) ブラウザの数：chrome-headless-shell の「--headless」を含むプロセスを数えていたが、1つのブラウザに6つ（zygote・gpu・utility・renderer）あり、
+#       ブラウザ1つで 6 と数えて、ほかの重い試験がすべて止まった。→ 本体（--type= の無いもの）だけ数える。
+#   (2) 同じ種類の、道具を通したもの（印）と通さないもの（名前）を max でまとめていたので、hl を道具で1つ・道具の外で1つ動かすと 1 と数えた。
+#       → 名前で数えるときは、先祖に heavy.sh があるもの（印で数え済み）を除き、印の数に足す。
 # 決まり（この機械：4 CPU・16 GB。cgroup の上限も 16 GB）：
 #   M1 種類ごとの見積もり（ピーク）：browser 2600・zh 8600・meas 7200・hl 4000・stat 1200（MiB）。
 #   M2 動いている重い試験の見積もりの合計＋始めるものの見積もり ≦ 13500 MiB のときだけ始める。
@@ -20,15 +25,22 @@ declare -A EST=([browser]=2600 [zh]=8600 [meas]=7200 [hl]=4000 [stat]=1200)
 [ -n "${EST[$cls]}" ] || { echo "heavy.sh: 種類は browser・zh・meas・hl・stat" >&2; exit 2; }
 BUDGET=13500
 alive() { local n=0 f p; for f in $L/run/$1.*; do [ -e "$f" ] || continue; p=${f##*.}; if kill -0 "$p" 2>/dev/null; then n=$((n+1)); else rm -f "$f"; fi; done; echo $n; }
-pc() { local c; c=$(pgrep -fc "$1" 2>/dev/null); echo "${c:-0}"; }   # pgrep -c は 0 件でも 0 を出す（終了コードは 1）。前の版の「|| echo 0」は 0 を2回出していた
+# 名前で数える：先祖（5代まで）に heavy.sh があるもの（道具を通したもの＝印で数え済み）を除く
+outside() { local n=0 p q i; for p in $(pgrep -f "$1" 2>/dev/null); do q=$p; i=0; local inh=0
+    while [ $i -lt 5 ]; do q=$(awk '{print $4}' /proc/$q/stat 2>/dev/null); [ -z "$q" ] || [ "$q" -le 1 ] && break
+      if tr '\0' ' ' < /proc/$q/cmdline 2>/dev/null | grep -q 'heavy\.sh'; then inh=1; break; fi; i=$((i+1)); done
+    [ $inh = 0 ] && n=$((n+1)); done; echo $n; }
+pc() { outside "$1"; }
 cnt() { case $1 in
   zh) echo $(( $(pc '^node s1_zh\.js') + $(pc '^node .*bp7_years\.js') )) ;;   # bp7_years（年代の試験）は zh と同じくらいの大きさ（r101 から tz で動かす）
   meas) pc '^node .*s1_meas\.js' ;;
   stat) pc '^node s1_stat\.js' ;;
   hl) echo $(( $(pc '^node s3_fault_hl\.js') + $(pc '^node s1_b4\.js') )) ;;   # s1_b4（S1 の古いセーブの試験）は S1 の順番の道具がこの道具を通さずに動かす
-  browser) pc 'chrome-headless-shell\.real --.*--headless' ;;   # ブラウザ本体（1つのブラウザに1つ）
+  browser) local n=0 p; for p in $(pgrep -f 'chrome-headless-shell\.real' 2>/dev/null); do tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -q -- '--type=' && continue; q=$p; i=0; inh=0
+      while [ $i -lt 6 ]; do q=$(awk '{print $4}' /proc/$q/stat 2>/dev/null); [ -z "$q" ] || [ "$q" -le 1 ] && break; if tr '\0' ' ' < /proc/$q/cmdline 2>/dev/null | grep -q 'heavy\.sh'; then inh=1; break; fi; i=$((i+1)); done
+      [ $inh = 0 ] && n=$((n+1)); done; echo $n ;;   # ブラウザ本体（--type= の無いもの。1つのブラウザに1つ）で、heavy.sh を通さずに起こしたもの
 esac; }
-n_of() { local a b; a=$(alive $1); b=$(cnt $1); [ "$b" -gt "$a" ] && echo $b || echo $a; }
+n_of() { echo $(( $(alive $1) + $(cnt $1) )); }   # 印（道具を通したもの）＋道具の外のもの
 used() { local t=0 k; for k in "${!EST[@]}"; do t=$(( t + $(n_of $k) * ${EST[$k]} )); done; echo $t; }
 mem() { awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo; }
 ok() { local u; u=$(used)

@@ -1,0 +1,5 @@
+9:const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys } = require('./s3_lib.js');
+102:    C(`B-0[${M}]`, '試験の前提：同じページでセーブを開きなおして同じ乱数で1日進めると、2回とも同じ（開きなおしで前の回の記憶が残らない）', cmp(c1.s1, c2.s1).length === 0 && c1.r.draws === c2.r.draws && c1.s1.rng === c2.s1.rng, { diff: cmp(c1.s1, c2.s1), keys: cmp(c1.s1, c2.s1).length ? diffKeys(JSON.parse(c1.s1.json), JSON.parse(c2.s1.json)) : [], deep: cmp(c1.s1, c2.s1).length ? deepPaths(dropMsKeys(JSON.parse(c1.s1.json)), dropMsKeys(JSON.parse(c2.s1.json)), 30) : [], draws: [c1.r.draws, c2.r.draws], spans: c1.sp.filter(s => s.to >= s.from).length, snapDraws: c1.s0.snapDraws });
+179:    run.pts = { day: pts1.length, week: ptsW.length, fatal: nF, fatalPass: nFp, non: nN }; run.swallowed = Object.fromEntries(Object.entries(swal).map(([k, v]) => [k, { n: v.length, K: v.slice(0, 8) }]));
+180:    C(`B-4[${M}] 受けとめた所`, 'エンジンの中で受けとめた点を、受けとめた処理の印ごとに数えた（毎日の処理の外へ出ないので、取り消しは起きない）', null, run.swallowed);
+---

@@ -1,0 +1,17 @@
+s3_b30.js:32:  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200);
+s3_b30.js:47:  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum: r.ms.reduce((a, b) => a + b, 0), heap0: r.heap0, heap1: r.heap1, stLen: r.stLen, notes: r.notes, errNotes: r.errNotes, day: r.day, done: r.done, dtx: r.dtx, tags: B.tags.slice(0, 10), nTags: B.tags.length, errs: B.errs.slice(0, 5) };
+s3_b30.js:67:  const n = R.checks.filter(c => c.st === 'PASS').length, f = R.checks.filter(c => c.st === 'FAIL').length; console.log(`SUMMARY pass ${n} fail ${f}`); put(); process.exit(0);
+s3_browser.js:9:const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys } = require('./s3_lib.js');
+s3_browser.js:29:  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200);
+s3_browser.js:60:const IT = j => items(JSON.parse(j), { dropMs: true });
+s3_browser.js:102:    C(`B-0[${M}]`, '試験の前提：同じページでセーブを開きなおして同じ乱数で1日進めると、2回とも同じ（開きなおしで前の回の記憶が残らない）', cmp(c1.s1, c2.s1).length === 0 && c1.r.draws === c2.r.draws && c1.s1.rng === c2.s1.rng, { diff: cmp(c1.s1, c2.s1), keys: cmp(c1.s1, c2.s1).length ? diffKeys(JSON.parse(c1.s1.json), JSON.parse(c2.s1.json)) : [], deep: cmp(c1.s1, c2.s1).length ? deepPaths(dropMsKeys(JSON.parse(c1.s1.json)), dropMsKeys(JSON.parse(c2.s1.json)), 30) : [], draws: [c1.r.draws, c2.r.draws], spans: c1.sp.filter(s => s.to >= s.from).length, snapDraws: c1.s0.snapDraws });
+s3_browser.js:189:  const n = R.checks.filter(c => c.st === 'PASS').length, f = R.checks.filter(c => c.st === 'FAIL').length; console.log(`SUMMARY pass ${n} fail ${f}`); put(); process.exit(0);
+s2_open.js:23:  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200);
+s2_open.js:44:  await p.evaluate(j => window.__s2.open(j), stateJ); await p.waitForTimeout(500);
+s2_open.js:89:  put(); const n = R.checks.filter(c => c.st === 'PASS').length; console.log(`SUMMARY pass ${n} fail ${R.checks.length - n}`); process.exit(0);
+s3_review_br.js:7:const { items, sameItems, h, normMark, diffKeys, deepPaths, dropMsKeys } = require('./s3_lib.js');
+s3_review_br.js:26:  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200);
+s3_review_br.js:57:const IT = j => items(JSON.parse(j), { dropMs: true });
+s3_review_br.js:72:        await E(B, j => window.__g.open(j), ST); const ctl = await E(B, d => window.__g.press('g3', d, true), n); await B.p.waitForTimeout(600); const repC = await E(B, () => window.__g.rep()), arcC = await E(B, () => window.__g.arc());
+s3_review_br.js:74:        const r = await E(B, () => window.__g.press('g3', 7, true)); const fired = await E(B, () => window.__g.injEnd()); await B.p.waitForTimeout(600); const c1 = await E(B, () => window.__g.cnt()), repE = await E(B, () => window.__g.rep()), arcE = await E(B, () => window.__g.arc());
+s3_review_br.js:135:  const f = R.checks.filter(x => x.st === 'FAIL').length, p = R.checks.filter(x => x.st === 'PASS').length; console.log(`SUMMARY pass ${p} fail ${f} info ${R.checks.length - p - f}`); process.exit(0);

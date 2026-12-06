@@ -1,0 +1,16 @@
+laneB.log
+laneB.sh
+laneB2.log
+laneB2.sh
+laneB3.log
+laneB3.sh
+laneH.log
+laneH.sh
+laneH2.log
+laneH2.sh
+laneH2b.sh
+laneB.log: 
+laneB2.log: 
+laneB3.log: 
+laneH.log: 
+laneH2.log: 

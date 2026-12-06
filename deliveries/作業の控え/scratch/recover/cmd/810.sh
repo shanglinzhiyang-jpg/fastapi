@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S | head -80; find $S /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo -maxdepth 3 -iname '*CI4*' -o -maxdepth 3 -iname '*CATCHER*INTELL*' -o -maxdepth 3 -iname '*4.0*' 2>/dev/null | grep -v node_modules | head -20

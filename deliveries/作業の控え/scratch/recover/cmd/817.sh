@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; for i in 080 087 089 099 120 212 215 229 230 231 232 273 274 276 278 281 298 299 316 321 322 323 494 206 207 237 239 248 249 253 259 260 261 264 265 267 270 271 318; do awk -F'\t' -v id="CI-$i" '$1==id{print $1" | "$2" | "$3" | "$4" | "$5}' $S/work/ci4/CI4_TEST_LEDGER.tsv; done

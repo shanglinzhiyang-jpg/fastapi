@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -n '1,/^t0=/p' $S/harness/heavy.sh.new | sed '$d' > /tmp/claude-0/hv_dbg.sh; echo 'for k in browser zh meas hl stat; do echo "$k alive=$(alive $k) cnt=$(cnt $k) n=$(n_of $k)"; done; echo used=$(used) mem=$(mem)' >> /tmp/claude-0/hv_dbg.sh; bash /tmp/claude-0/hv_dbg.sh stat; ls $S/locks/run

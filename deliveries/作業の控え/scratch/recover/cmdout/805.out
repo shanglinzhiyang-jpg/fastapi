@@ -1,0 +1,4 @@
+heavy.sh: line 15: [: 0
+0: integer expression expected
+[stub] node heap_diag.js skipped
+EXIT 0

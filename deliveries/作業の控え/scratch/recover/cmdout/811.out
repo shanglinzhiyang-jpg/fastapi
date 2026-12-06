@@ -1,0 +1,70 @@
+total 176
+drwxr-xr-x   2 root root  4096 10:47 .
+drwxr-xr-x 131 root root  4096 22:16 ..
+-rw-r--r--   1 root root 42133 10:47 CI4_AUDIT.md
+-rw-r--r--   1 root root 36899 10:47 CI4_AUDIT_MAP.tsv
+-rw-r--r--   1 root root 82655 10:27 CI4_TEST_LEDGER.tsv
+   295 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/CI4_AUDIT.md
+   315 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/CI4_AUDIT_MAP.tsv
+   513 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/CI4_TEST_LEDGER.tsv
+  1123 total
+# CATCHER INTELLIGENCE 4.0 v1.6 — 段階納品のためのコード監査（O57v）
+
+- 作成：2026-12-06
+- 対象：`out/dot-npb.O57v.html`（51,301,877 バイト。`work/bp10/build_O57v.log` の sha256 は ecb1798a…）、`root90/build/tm_*.js`、`work/bp10/mods_v/*.js`、`headless140/`、仕様 `spec_s1/CATCHER_INTELLIGENCE_4.0_v1.6_Claude.md`、台帳 `work/ci4/CI4_TEST_LEDGER.tsv`（512項目。いまはすべて「未対応」）
+- 調べ方：読むだけ。grep・sed と、小さな python（`FINAL_RULES` の JSON を数えるだけ）を使った。ブラウザ・playwright・node の処理は動かしていない。ゲーム・モジュール・ヘッドレス・試験のファイルは書きかえていない。
+- **行番号は、ことわりがなければすべて O57v の版（`out/dot-npb.O57v.html`）の行。**
+- 対応表：`work/ci4/CI4_AUDIT_MAP.tsv`（314行。候補1〜9にかかわる CI と、切り分けを示すための自律・大型・その他の主なもの。台帳の状態の列は変えていない）
+
+---
+
+## 0. 結論
+
+1. **9つの候補は、どれも 1035 FINAL の判断・試合の結果・乱数を変えずに作れる。** 結果を変えないと作れないものは無い。ただし次の2つは今回の第1段から外す。
+   - ブラウザで「全試合の合意球・首振り・手動の印」を数えること：いまの全試合の記録（`N.plog`）に合意球が無いので、記録（セーブ）を増やす必要がある。ヘッドレスだけは PDB に既にある。
+   - 理由の文そのもの（1035 の記録の `text`）を重複しないように変える・増やすこと：文を選ぶ処理と辞書が 1035 の区間の中にあるので変えられない。表示の層で言いかえる形なら作れる（記録の文はそのまま）。
+2. **第1段（推す）**：セーブに新しいキーを足さず、記録にも欄を足さず、すでにある記録を読むだけの5つ（＋余力で1つ）。
+   - A 理由の監査：辞書の集計（候補3）・反復の計測（候補2）・理由の構造の検査（候補1）
+   - B 要求・最初のサイン・投手の対案・合意・実投球を分けた表示（候補4。理由の「要求／合意」の印もここ）
+   - C 中央の要求率・実際の中央率・非中央の要求からの中央の失投率（候補5）
+   - D 首振り・合意・要求の達成の統合の表（候補7）
+   - E 12カウントの表（候補6）
+   - （余力）F 配球の癖の検出（候補8）
+3. **第2段**：自軍限定の読み取り（候補9）、表示の言いかえ（候補2）、表示用の理由の辞書（候補3）、深い事実性の検査（候補1）。
+4. **第3段（記録の版。MPO と一緒に）**：ブラウザでも全試合の合意球・最初のサイン・首振り・手動の印を残す。
+5. **別の開発版**：中央防止（strict・adaptive）、癖への対策、打者の対抗学習、自律型の戦略・学習・育成、捕球物理・守備指揮・盗塁阻止・複数球探索。
+6. **大きな危険（第1段を作るときに守ること）**
+   - `ctx.onDecisionAudit`・`ctx.onLeadPitch` は読むための口に見えるが、**付けると 1035 の探索と記録が変わる**（§1.3）。使わない。読むときは関数を包む形だけにする。
+   - **S1 の前は、画面から `zoneHot` を呼ばない**。キャッシュの中身が変わって 1035 の入力（heat）が変わりうる（§1.4）。
+   - 新しい画面・集計で `Math.random` を呼ばない。ブラウザではゲームの乱数と同じ流れ（§1.5）。
+   - **「要求」の定義が記録ごとに違う**：`N.plog`・pqcatch・cres は 1035 の捕手の第1候補（`audit.requested`）、PDB と生中継の画面は最初のサイン（`d.initial`。投手主導なら投手のサイン）。新しい画面では名前を分ける（§2）。
+   - 既存の画面にも事実性の問題がある：生中継の画面で、投手主導の初球の投手のサインを「次球の要求」と出している。理由が1つのときは「要求／合意」の印が付かない（§3 候補1・4）。
+
+---
+
+## 1. 守る場所と、監査で分かった注意点
+
+### 1.1 1035 FINAL の区間
+- `const AI1035 = Object.freeze(` の 26856 行から、`function simGameGen(` の前の 28592 行まで。`root90/build/build.py` が区間の文字列の一致を確かめる（O39 からは、べき乗の2か所だけ `Math.pow` への置きかえを許す）。
+- 区間の中にあるもの：`finalForecast`（26912）・`finalMark`（26979）・`FINAL_RULES`（27050）・`finalFacts`（27510）・`finalActive`（27575）・`finalEligible`（27586）・`finalRank`（27595）・`finalWords`（27637）・`finalEvidence`（27643）・`finalNegotiate`（27669）・`finalCommit`（27726）・`finalFinish`（27768）・`finalReviewPitch`（27855）・AI戦略の画面 `finalCenter`（27920）・`duelNegotiate`（28511）。
+- 区間の外にも判断の経路がある：`leadSetup`（28725）・`leadOptions`（28803）・`leadNegotiate`（28878）・`leadDecision`（28897）・`leadThrow`・`leadCommit`（29088）・`leadFinish`（29132）・`LEAD_STYLES`（28647）・`leadIdentity`（28662）。組み立ての検査は守らないが、判断・記録を変えるので、凍結と同じに扱う。
+
+### 1.2 包む前例（第1段の作り方の型）
+区間の外のモジュールが、区間の中の関数を「元を呼んだあとで読む」形で包んでいる。
+- O37 `tm_O37_10_alog.js`：`finalCommit`・`finalFinish`
+- O41 `tm_O41_10_cres.js`：`finalCommit`・`apaHook`
+- O50 `tm_O50_10_pdb.js`：`hrpPitch`・`apaHook`（ヘッドレスだけ）
+- O53 `tm_O53_99_pqcatch.js`：`finalCommit`・`hrpPitch`
+- O53 `tm_O53_99_zplog.js`：`hrpPitch`
+
+第1段の新しい読み取りも同じ型にする（元を先に呼ぶ・引数を書きかえない・try/catch で例外を外に出さない・乱数と時計を使わない）。
+**注意**：O37 は 1035 の一球の記録 `q.final1035` に欄（`lead`・`fsrc`・`why`・`reason[].ca`・`reason[].aa`）を足している。記録を変える前例になっている。第1段では、記録にこれ以上欄を足さない。
+
+### 1.3 使ってはいけない口
+- `ctx.onDecisionAudit`：`finalRank` の候補の打ち切り（27624 行 `if(!st.ctx.onDecisionAudit&&top.length===4&&…)break;`）を止め、`capture`（27597 行）も変える。
+- `ctx.onLeadPitch`：`finalStart` の `detail`（26879 行）、`duel.trace`（28737 行）、`needView`（28821 行）を変える。そのため一球の記録（`records`・`S.ai1035.recent`）と探索も変わる。
+- → 読み取りは、関数を包む形だけにする。
+
+### 1.4 zoneHot（S1 の対象）
+- `zoneHot`（37359 行）：キャッシュの鍵は丸めた能力（pow/10・con/10）、値は丸める前の能力から作る。3000件をこえると全部消す。1035 の入力 `heat`（`leadSetup` 28727 行）になる。
+- 画面から呼ぶと、キャッシュの中身や消す時期が変わり、そのあとの 1035 の判断が変わりうる。既存の画面も呼んでいる（72480 行 `lvZoneHotOf`、73412 行）。**第1段の新しい画面は `zoneHot` を呼ばない。** S1-A のあとでこの危険が消えるかは、S1 の試験で確かめる。

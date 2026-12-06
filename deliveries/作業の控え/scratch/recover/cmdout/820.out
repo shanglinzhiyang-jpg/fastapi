@@ -1,0 +1,14 @@
+1:# CATCHER INTELLIGENCE 4.0 v1.6 — 段階納品のためのコード監査（O57v）
+4:- 対象：`out/dot-npb.O57v.html`（51,301,877 バイト。`work/bp10/build_O57v.log` の sha256 は ecb1798a…）、`root90/build/tm_*.js`、`work/bp10/mods_v/*.js`、`headless140/`、仕様 `spec_s1/CATCHER_INTELLIGENCE_4.0_v1.6_Claude.md`、台帳 `work/ci4/CI4_TEST_LEDGER.tsv`（512項目。いまはすべて「未対応」）
+6:- **行番号は、ことわりがなければすべて O57v の版（`out/dot-npb.O57v.html`）の行。**
+7:- 対応表：`work/ci4/CI4_AUDIT_MAP.tsv`（314行。候補1〜9にかかわる CI と、切り分けを示すための自律・大型・その他の主なもの。台帳の状態の列は変えていない）
+68:- O57v は P7 の版で、物理の既定は legacy。physics-v1 ではインプレーの結果が変わるので、結果（被打率・本塁打・四球の打席結果）を使う集計の値は、物理のモードで変わる。`N.plog` には試合ごとの物理のモードの印が無い（画面に注記する）。
+deliveries/CI4/CI4_AUDIT_MAP.tsv:315
+deliveries/CI4/CI4_TEST_LEDGER.tsv:513
+[stub] git add deliveries/CI4 deliveries/計画/CI4_第1段_読むだけの配球の記録と理由の監査_計画と�
+[stub] git commit -q -m CI4: code audit (O57v), 512-item test ledger, and stage-1 plan with criteria written before code
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018JtMvLWoGS1AZgH1D8ZESZ
+[stub] git push -q -u origin claude/new-session-z3bet9
+[stub] git log --oneline -1

@@ -1,0 +1,5 @@
+[stub] kill 20626
+ 5966       00:31 /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796593261760-t56me7.sh 2>/dev/null || true && \builtin export BUN_O
+ 5971       00:31 /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796593261760-t56me7.sh 2>/dev/null || true && \builtin export BUN_O
+ 5972       00:31 timeout 3600 node --expose-gc s1_meas.js ../headless141a /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scrat
+ 5974       00:31 node --expose-gc s1_meas.js ../headless141a /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/re

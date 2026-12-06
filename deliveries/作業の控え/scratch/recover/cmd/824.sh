@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e "const o=JSON.parse(require('fs').readFileSync('$S/work/s3/g/hold.browser.json','utf8'));const st=o.state||o;console.log(st.day, st.npb.mgr.hold, st.npb.S.done, Object.keys(o).slice(0,5))"; cat $S/out/r101z/started.txt; tail -3 $S/out/r101z/inputs_check.log; ps -eo pid,ppid,args | grep -E 'r101z/(run|p61|go)\.sh|r101z3/lane' | grep -v grep | cut -c1-150

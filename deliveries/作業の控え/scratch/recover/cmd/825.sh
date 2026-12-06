@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e "const o=JSON.parse(require('fs').readFileSync('$S/work/s3/g/hold.browser.json','utf8'));console.log(Object.keys(o));const st=o.state||o.data||o;console.log(Object.keys(st).slice(0,12)); const N=st.npb||(st.state&&st.state.npb); console.log(!!N, N&&N.mgr&&N.mgr.hold, N&&N.S&&N.S.done, N&&N.lastDay)"

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cat $S/out/r101z3/review_br.log | head -3; pgrep -fc 'chrome-headless-shell\.real --.*--headless'; pgrep -fa 'chrome-headless-shell\.real' | cut -c1-150 | head; tail -5 $S/work/s3/g/../../../harness/s3_holdbase.js 2>/dev/null || tail -5 $S/harness/s3_holdbase.js

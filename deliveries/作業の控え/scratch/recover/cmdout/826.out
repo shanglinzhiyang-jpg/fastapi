@@ -1,0 +1,5 @@
+29:outside() { local n=0 p q i; for p in $(pgrep -f "$1" 2>/dev/null); do q=$p; i=0; local inh=0
+39:  browser) local n=0 p; for p in $(pgrep -f 'chrome-headless-shell\.real' 2>/dev/null); do tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -q -- '--type=' 
+43:n_of() { echo $(( $(alive $1) + $(cnt $1) )); }   # 印（道具を通したもの）＋道具の外のもの
+47:  [ $cls = browser ] && [ "$(n_of browser)" -ge 2 ] && return 1
+55:  if [ $said = 0 ]; then echo "heavy.sh: $cls を待つ（見積もりの合計 $(used) MiB＋${EST[$cls]}／上限 $BUDGET・空き $(mem) MiB・browser $(n

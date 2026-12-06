@@ -1,0 +1,7 @@
+-rw-r--r-- 1 root root 12677 22:04 mode_restore.js
+-rw-r--r-- 1 root root 11661 22:01 s2_open.js
+-rw-r--r-- 1 root root  8372 22:03 s3_b30.js
+-rw-r--r-- 1 root root 28708 22:04 s3_browser.js
+-rw-r--r-- 1 root root 14173 22:04 s3_fault_hl.js
+-rw-r--r-- 1 root root  5027 22:04 s3_shots.js
+[stub] nohup skipped: bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101s3/laneB.sh
