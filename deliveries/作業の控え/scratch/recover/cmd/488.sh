@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; sed -i 's/var __f0 = farmSim; farmSim/window.__f0 = farmSim; farmSim/; s/farmSim = __f0/farmSim = window.__f0/' d1_ctl.js; timeout 600 node d1_ctl.js ../headless142

@@ -1,0 +1,3 @@
+7:PH=O57v HD=headless140 TESTS="regcmp.py p61_detsave.js p61_perf.js p61_years_mode.js bp7_lib.js bp7_job.js bp7_batch.js bp7_fixed.js bp7_sweep.js bp7_eval.js bp7_acc.js bp7_acc34.js bp7_elast.js bp7
+6:node harness/bp2_api.js headless122 headless121 $O/api.json > $O/api.log 2>&1; echo "EXIT $?" >> $O/api.log
+5:node harness/bp2_api.js headless122 headless121 $O/api.json > $O/api.log 2>&1; echo "EXIT $?" >> $O/api.log

@@ -1,0 +1,14 @@
+162:    if (this._rngState() !== rng0) { this.w.__rng.setState(rng0); this.errors.push('save: rng changed (restored)'); }
+163:    if (this.w.__detGet && this.w.__detGet() !== clk0) { this.w.__detSet(clk0); this.errors.push('save: clock changed (restored)'); }
+184:  _watchFatal(fn) { if (this._fatalOn) return fn(); const ce0 = console.error; this._fatalOn = true;
+185:    console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && /^\[(npb\] day|mgr\] one|live\] round)/.test(m)) this._fatal = m.slice(0, 300); return
+186:    try { return fn(); } finally { console.error = ce0; this._fatalOn = false; } }
+188:  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の状態にもどした�
+412:  _snapAll() { const hm = this._hasHm(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null; const st = hm ? this._saveJson(() => JSON.stringify(this.G.state)) : JSON.stringify(this.G.state); le
+414:  _restoreAll(snap, open) { const G = this.G; G.state = JSON.parse(snap.st); G.stack = []; G.morningNotes = []; if (snap.hm) { try { if (open) this.API.openNPB(G); else this.ev('hmLoad')(G); } catch (e) { this.errors
+415:  async run(req) {
+420:    const snap = WRITE_CMDS.has(req.command) && req.command !== 'newSeason' && this._N() ? this._snapAll() : null;
+421:    const ce0 = console.error; this._fatal = null;
+422:    if (snap) { console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && /^\[(npb\] day|mgr\] one|live\] round)/.test(m)) this._fatal = m.slice(0, 
+436:      if (snap) { try { this._restoreAll(snap); rolledBack = true; } catch (e2) { this.errors.push('rollback ' + e2); } }
+438:    } finally { console.error = ce0; this._fatal = null; this._fatalOn = false; }

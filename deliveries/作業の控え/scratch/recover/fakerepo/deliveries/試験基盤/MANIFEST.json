@@ -1,0 +1,386 @@
+{
+ "note": "試験の入力の台帳。消さない・書きかえない。作りなおしたら add で台帳も新しくする",
+ "entries": [
+  {
+   "path": "cache/o1d_md76.json",
+   "kind": "save",
+   "regen": "古い回帰試験の道具（run_all*.sh）が作ったもの。今の道具での作りなおし方は未確認。保管の写しから戻す",
+   "usedBy": "aiui・hrbat・hrp・hrvenue・plog_ui",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 8332166,
+   "sha256": "4c791047cdb215ed980e28df9214cd106e0e6df8b828a67d83922c0a3ee95f57",
+   "store": "inputs/store/4c791047cdb215ed980e28df9214cd106e0e6df8b828a67d83922c0a3ee95f57.gz"
+  },
+  {
+   "path": "headless106",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "fc62f09cd4e3339456fdc0a97665531650cfd5deeab16611d24c0018263178bf",
+   "files": 33
+  },
+  {
+   "path": "headless107",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "ad9347c75619ab7958fbb5d86b634750ffe82e7c75aaa992d97ce8c609933025",
+   "files": 33
+  },
+  {
+   "path": "headless108",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "41556b7d8f245b79e5359d12ae13fbc0e0de2cbf35b5d82379d4c88770562a25",
+   "files": 33
+  },
+  {
+   "path": "headless110",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "64d4ad1e0a30dd1aa388d0ce54bab75db59cf7f7c5c080eb100d9c92ba1fd1ab",
+   "files": 33
+  },
+  {
+   "path": "headless111",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "33332d4a479da169177b717a46864df522006d057029645e77dfa6095c367dfe",
+   "files": 33
+  },
+  {
+   "path": "headless121",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "1e1557caf22b8b4f717787a79d140f4d7a18c8f31773c3560e2a6136524ff960",
+   "files": 34
+  },
+  {
+   "path": "headless122",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "c8a3922eb48bba092781ea747c6b3fa9f8ef304274a0ab2527160278acb58543",
+   "files": 34
+  },
+  {
+   "path": "headless123",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "186360ca1c958032ecf25ff5f39e7b57859201b4eccfdf1ec7fec03771c77be6",
+   "files": 34
+  },
+  {
+   "path": "headless126",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "89732153d1a4f3aae26335327d08a81f1b2eab67f7f64caa0dba82cd5133dad0",
+   "files": 34
+  },
+  {
+   "path": "headless132",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "0e82831a040fd7d81f06159b8d4fc6789c242b3f19da4ed5cc7682276170bb08",
+   "files": 34
+  },
+  {
+   "path": "headless140",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "90296add0f4964cab3816acb808e87eec09054eeda8c116f58fa7e5fed37a923",
+   "files": 35
+  },
+  {
+   "path": "headless141",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "4e626b0625cd17601f9f3a13542c950238601b77c71399b85d6ee831a3f78e10",
+   "files": 35
+  },
+  {
+   "path": "headless141a",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "e2d46842de2e3f5b0a2207da28e7292988d25aa821364a0600b929af472d2a1d",
+   "files": 35
+  },
+  {
+   "path": "headless141b",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "af69b846cc2c02755193d397f11b2a4202909afdb1c4d495149bf09a073ee022",
+   "files": 35
+  },
+  {
+   "path": "headless142",
+   "kind": "headless",
+   "regen": "その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作りなおせるが、元の HTML がそろっているかは未確認）",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "dir",
+   "sha256": "c90dcf1059185ea05866469454f02b1592c37410628f3a28d43700404ba31126",
+   "files": 37
+  },
+  {
+   "path": "out/dot-npb.O56f.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 50651567,
+   "sha256": "9652c29d9ee35177775f9c1fe0e66736ef95eb0eac0ccf27179cf487f856f16f",
+   "store": "inputs/store/9652c29d9ee35177775f9c1fe0e66736ef95eb0eac0ccf27179cf487f856f16f.gz"
+  },
+  {
+   "path": "out/dot-npb.O56m.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 50862684,
+   "sha256": "dd549c7caba14306a4395d8c76a5f7bce8d4474073cb24aaa01550f06668c148",
+   "store": "inputs/store/dd549c7caba14306a4395d8c76a5f7bce8d4474073cb24aaa01550f06668c148.gz"
+  },
+  {
+   "path": "out/dot-npb.O56n.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 50862814,
+   "sha256": "ed38fc523c0eac8aada58ffa7d679304d8beda561e518ca8e591afaf5ec0885a",
+   "store": "inputs/store/ed38fc523c0eac8aada58ffa7d679304d8beda561e518ca8e591afaf5ec0885a.gz"
+  },
+  {
+   "path": "out/dot-npb.O56p.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 50866361,
+   "sha256": "be7ef455e32f5147b44f26a58c098d1922b9c27ceb591766a9dda1f339febabc",
+   "store": "inputs/store/be7ef455e32f5147b44f26a58c098d1922b9c27ceb591766a9dda1f339febabc.gz"
+  },
+  {
+   "path": "out/dot-npb.O56r.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 50868412,
+   "sha256": "0f0fe9cdb356677de5fe1d2b295a0e8ad869206503a0bd4fd1c3926e13cb6fb5",
+   "store": "inputs/store/0f0fe9cdb356677de5fe1d2b295a0e8ad869206503a0bd4fd1c3926e13cb6fb5.gz"
+  },
+  {
+   "path": "out/dot-npb.O56t.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 50871746,
+   "sha256": "2a9d1f90067c4c58266db5975f7479e68a7a0d8e02635d5403bbcb00022f4432",
+   "store": "inputs/store/2a9d1f90067c4c58266db5975f7479e68a7a0d8e02635d5403bbcb00022f4432.gz"
+  },
+  {
+   "path": "out/dot-npb.O57w.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 51308411,
+   "sha256": "595031b387bf8d458ecaac1ca1bd24ffd165aaa5033fd275cd0ee4fbce8127e5",
+   "store": "inputs/store/595031b387bf8d458ecaac1ca1bd24ffd165aaa5033fd275cd0ee4fbce8127e5.gz"
+  },
+  {
+   "path": "out/dot-npb.O57x.html",
+   "kind": "html",
+   "regen": "その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す",
+   "usedBy": "比べる相手（前の版）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 51313307,
+   "sha256": "f7a7d9dcbff14a089b1cdd950d6168c5bd6a3db50f92d96b693901485e5c45e0",
+   "store": "inputs/store/f7a7d9dcbff14a089b1cdd950d6168c5bd6a3db50f92d96b693901485e5c45e0.gz"
+  },
+  {
+   "path": "out/r98/bp4_tmp/old_O57d.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の bp4_commit.js・bp2_api.js が作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 6046683,
+   "sha256": "916b36da96c91b09c40d81b22ca5d6f082fb618fe22c524711114b7d636ec7c5",
+   "store": "inputs/store/916b36da96c91b09c40d81b22ca5d6f082fb618fe22c524711114b7d636ec7c5.gz"
+  },
+  {
+   "path": "out/r98/bp4_tmp/phys_d3.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の bp4_commit.js・bp2_api.js が作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 6269884,
+   "sha256": "4fcbf3cd8a2b99f6a89a0d4f4f08fe834127b5a9c514ccd0fca724cef287071c",
+   "store": "inputs/store/4fcbf3cd8a2b99f6a89a0d4f4f08fe834127b5a9c514ccd0fca724cef287071c.gz"
+  },
+  {
+   "path": "out/r98/bp4_tmp/shadow_O57e.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の bp4_commit.js・bp2_api.js が作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 4936768,
+   "sha256": "dd72fe14163166a172e426cc81afa3dd6bb101a4a6ca0b694128625c5c5d9966",
+   "store": "inputs/store/dd72fe14163166a172e426cc81afa3dd6bb101a4a6ca0b694128625c5c5d9966.gz"
+  },
+  {
+   "path": "out/r98/p61/three/s0.browser.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の bp7_three.js が作ったもの（BP7-53 のブラウザのセーブ）。同じ版で bp7_three.js を走らせると作られる（同じ中身になるかは未確認）",
+   "usedBy": "s2_open（L-1・U-4 など）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 5374616,
+   "sha256": "5e98a48c1937c42ffdcc764f95c1d45db667bc3a36edcf9bcef0e97ccea5d6b5",
+   "store": "inputs/store/5e98a48c1937c42ffdcc764f95c1d45db667bc3a36edcf9bcef0e97ccea5d6b5.gz"
+  },
+  {
+   "path": "out/r98/r46.save.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の r46_hl.js（r47_hl・r46_hl・r48_hl）が出力のフォルダに作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 8807562,
+   "sha256": "c807a545eb497172b295c31a780721e3662fb954ca86ca352a22cb9fb1a77427",
+   "store": "inputs/store/c807a545eb497172b295c31a780721e3662fb954ca86ca352a22cb9fb1a77427.gz"
+  },
+  {
+   "path": "out/r98/r47.save.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の r47_hl.js（r47_hl・r46_hl・r48_hl）が出力のフォルダに作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 14484921,
+   "sha256": "2014fac524185158dc8d6353b63e4c5ad34ff475e20b3ecf343a8738cdada253",
+   "store": "inputs/store/2014fac524185158dc8d6353b63e4c5ad34ff475e20b3ecf343a8738cdada253.gz"
+  },
+  {
+   "path": "out/r98/r48_old.save.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の r48_old_hl.js（r47_hl・r46_hl・r48_hl）が出力のフォルダに作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 8744752,
+   "sha256": "b67019652c45d8e7775e3865277c87dac72adc208f85a1f48cce483cf7505881",
+   "store": "inputs/store/b67019652c45d8e7775e3865277c87dac72adc208f85a1f48cce483cf7505881.gz"
+  },
+  {
+   "path": "work/bp10/r98save/old_physics-v1.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の bp5_save.js が作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 5386036,
+   "sha256": "6ecbeff7b94fe772cec5a8a5484a85eb9923420730a73a2cb25ce2c201e78694",
+   "store": "inputs/store/6ecbeff7b94fe772cec5a8a5484a85eb9923420730a73a2cb25ce2c201e78694.gz"
+  },
+  {
+   "path": "work/bp7/fx/set_final.json",
+   "kind": "data",
+   "regen": "物理 P7 の作業で作った校正の組。作った道具は未確認。保管の写しから戻す",
+   "usedBy": "p61_acc（bp7_acc.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 1076340,
+   "sha256": "04188e6e7b5619e3540a99c102fd7938d849f4d6a72c52882f84dd6e177083be",
+   "store": "inputs/store/04188e6e7b5619e3540a99c102fd7938d849f4d6a72c52882f84dd6e177083be.gz"
+  },
+  {
+   "path": "work/eq44/start.json",
+   "kind": "save",
+   "regen": "修正44 のときの作業で作ったセーブ。作った道具は未確認。保管の写しから戻す",
+   "usedBy": "eq10（off_hl_equiv.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 1636820,
+   "sha256": "f8ae4062d017c72c90ff7e3723c358ef033639231a80a16199aad7c600f6d3e4",
+   "store": "inputs/store/f8ae4062d017c72c90ff7e3723c358ef033639231a80a16199aad7c600f6d3e4.gz"
+  },
+  {
+   "path": "work/ob8/ob8.json",
+   "kind": "data",
+   "regen": "ob8_hl.js が作る（OB の試験の記録）",
+   "usedBy": "ob8_ui",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 241410,
+   "sha256": "981691c134377faec11ca8a3505896a2c053f44d63f9e91ffdfdc3a4ee73be89",
+   "store": "inputs/store/981691c134377faec11ca8a3505896a2c053f44d63f9e91ffdfdc3a4ee73be89.gz"
+  },
+  {
+   "path": "work/trk/browser.json",
+   "kind": "save",
+   "regen": "ブラウザ版の形の古いセーブ（2026-12-01）。作った道具は未確認。保管の写しから戻す",
+   "usedBy": "s2_open（OLD）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 8439742,
+   "sha256": "0db30fe3069acb84dafd889a84c99c9603020ee3fff72cb890fe1634e7d24294",
+   "store": "inputs/store/0db30fe3069acb84dafd889a84c99c9603020ee3fff72cb890fe1634e7d24294.gz"
+  }
+ ]
+}

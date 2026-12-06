@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; grep -rn "pq_state" harness/*.js harness/*.sh out/*/go.sh out/*/run.sh 2>/dev/null | grep -v "^out/r9[89]" | cut -c1-220 | head -8; ls work | grep -i pq; df -h . | tail -1; du -sh out 2>/dev/null | tail -1

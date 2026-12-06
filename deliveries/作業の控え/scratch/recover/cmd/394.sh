@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo; grep -n "PR-A2\|PR-A3\|実際の NPB\|実データ\|出典" "deliveries/計画/物理_正式版への移行_計画と合格基準.md" | cut -c1-400 | head -20

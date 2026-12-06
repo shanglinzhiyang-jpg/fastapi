@@ -1,0 +1,12 @@
+      const B = ids.filter(id => S.bs[id] && N.L.players[id].pos !== 'P').map(id => ({ id, name: N.L.players[id].n, team: N.L.players[id].team, b: batLine(S.bs[id]), q: num(S.bs[id][B_I.PA]) >= tg(N.L.players[id].team) * 3.1 }));
+      const P = ids.filter(id => S.ps[id]).map(id => ({ id, name: N.L.players[id].n, team: N.L.players[id].team, p: pitLine(S.ps[id]), q: num(S.ps[id][P_I.OUT]) >= tg(N.L.players[id].team) * 3 }));
+      const top = (L, f, lowBetter, k = 5) => L.filter(x => f(x) != null).sort((a, b) => lowBetter ? f(a) - f(b) : f(b) - f(a)).slice(0, k).map(x => ({ id: x.id, name: x.name, team: x.team, value: f(x) }));
+      out[lg] = { avg: top(B.filter(x => x.q), x => x.b.avg), hr: top(B, x => x.b.hr), rbi: top(B, x => x.b.rbi), sb: top(B, x => x.b.sb), ops: top(B.filter(x => x.q), x => x.b.ops), w: top(P, x => x.p.w), era: top(P.filter(x => x.q), x => x.p.era, true), sv: 
+    return out; }
+  /* report：読取専用 */
+  async c_report(a, t) {
+    let ts = ms(); const H = this.open(this.save); t.load += ms() - ts; ts = ms();
+    const N = H._need(), S = N.S, type = a.type || (a.player ? 'player' : 'summary'), my = H._myTeam(N), rng0 = JSON.stringify(H._rngState()); let report;
+    const page = (L) => { const lim = Math.max(1, Math.min(500, num(a.limit, 100))), pg = Math.max(1, num(a.page, 1)); return { items: L.slice((pg - 1) * lim, pg * lim), page: pg, limit: lim, total: L.length, pages: Math.ceil(L.length / lim) }; };
+    switch (type) {
+99:  async run(cmd, args = {}) {

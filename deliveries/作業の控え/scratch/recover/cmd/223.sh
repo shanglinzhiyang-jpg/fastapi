@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; nohup bash -c "for v in 140 141b; do timeout 5400 node s1_dr.js ../headless\$v ../work/s1/t/base_leg/cur.json ../work/s1/t/dr_\$v ../work/s1/t/dr_\$v.json 2 > ../work/s1/t/dr_\$v.log 2>&1; echo EXIT \$? >> ../work/s1/t/dr_\$v.log; done" > /dev/null 2>&1 &
+echo started

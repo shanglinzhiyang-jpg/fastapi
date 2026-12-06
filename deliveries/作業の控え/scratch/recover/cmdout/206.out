@@ -1,0 +1,81 @@
+    const head = `const ${tbl} = Object.freeze({`; const i = src.indexOf(head); if (i < 0) throw new Error('表がない：' + tbl);
+    // 表の終わり（対応する括弧）
+    let d = 0, j = i + head.length - 1, end = -1; for (let k = j; k < src.length; k++) { const c = src[k]; if (c === '{') d++; else if (c === '}') { d--; if (!d) { end = k; break; } } }
+    let body = src.slice(i, end);
+    for (const [k, v] of Object.entries(kv)) {
+      // BP_PARAM の形（cd: { v: 0.35, ... }）と、ふつうの形（reactIF: 0.40）
+      const reV = new RegExp(`([,{\\s])${k}: \\{ v: (-?[0-9.]+(?:e-?[0-9]+)?)`), re = new RegExp(`([,{\\s])${k}: (-?[0-9.]+(?:e-?[0-9]+)?)`);
+      if (reV.test(body)) body = body.replace(reV, (m, a) => `${a}${k}: { v: ${v}`);
+      else if (re.test(body)) body = body.replace(re, (m, a) => `${a}${k}: ${v}`);
+      else throw new Error(`係数がない：${tbl}.${k}`);
+    }
+    src = src.slice(0, i) + body + src.slice(end);
+  }
+  fs.writeFileSync(path.join(dir, 'engine.js'), src);
+  fs.writeFileSync(path.join(dir, 'over.json'), JSON.stringify(over || {}, null, 1));
+  fs.writeFileSync(path.join(dir, '.ok'), '1');
+  try { fs.renameSync(dir, fin); } catch (e) { if (!fs.existsSync(path.join(fin, '.ok'))) throw e; fs.rmSync(dir, { recursive: true, force: true }); }
+  return fin;
+}
+
+function stats(H) {
+  H._act(); const N = H._N(), S = N.S, B = H.ev('B'), Pp = H.ev('Pp'), FDI = H.ev('FDI');
+  const t = {}; for (const k of Object.keys(B)) t[k] = 0; for (const a of Object.values(S.bs || {})) for (const k of Object.keys(B)) t[k] += num(a[B[k]]);
+  const p = {}; for (const k of Object.keys(Pp)) p[k] = 0; for (const a of Object.values(S.ps || {})) for (const k of Object.keys(Pp)) p[k] += num(a[Pp[k]]);
+  let rs = 0; for (const v of Object.values(S.st || {})) rs += num(v[3]);
+  let po = 0, as = 0, e = 0, dp = 0; const byPos = {};
+  for (const [id, a] of Object.entries(S.fs || {})) { po += num(a[FDI.PO]); as += num(a[FDI.A]); e += num(a[FDI.E]); if (FDI.DP != null) dp += num(a[FDI.DP]);
+    const at = String(id).indexOf('@'), ps = at >= 0 ? String(id).slice(at + 1) : '?', B2 = byPos[ps] || (byPos[ps] = { PO: 0, A: 0, E: 0, DP: 0 }); B2.PO += num(a[FDI.PO]); B2.A += num(a[FDI.A]); B2.E += num(a[FDI.E]); if (FDI.DP != null) B2.DP += num(a[FDI.D
+  // チームごと（分位点のため）：試合・得点・失点は順位表、打撃は選手の所属で集める（シーズン途中の移籍は終わりの所属）
+  const byTeam = {}; try { for (const [tid, v] of Object.entries(S.st || {})) byTeam[tid] = { G: num(v[0]) + num(v[1]) + num(v[2]), W: num(v[0]), L: num(v[1]), R: num(v[3]), RA: num(v[4]), PA: 0, AB: 0, H: 0, D: 0, T: 0, HR: 0, BB: 0, SF: 0, K: 0, E: 0 };
+    for (const [id, a] of Object.entries(S.bs || {})) { const pl = N.L && N.L.players && N.L.players[id], X = pl && byTeam[pl.team]; if (!X) continue; for (const k of ['PA', 'AB', 'H', 'D', 'T', 'HR', 'BB', 'SF']) X[k] += num(a[B[k]]); X.K += num(a[B[B.K != nu
+    for (const [id, a] of Object.entries(S.fs || {})) { const pid = String(id).split('@')[0], pl = N.L && N.L.players && N.L.players[pid], X = pl && byTeam[pl.team]; if (X) X.E += num(a[FDI.E]); } } catch (e) { byTeam.err = String(e && e.message || e); }
+  const d2 = num(t.D), d3 = num(t.T), hr = num(t.HR), h = num(t.H), ab = Math.max(1, num(t.AB)), pa = Math.max(1, num(t.PA)), bb = num(t.BB), hbp = num(t.HBP), sf = num(t.SF), k = num(t.K != null ? t.K : t.SO);
+  let gs = 0; for (const v of Object.values(S.st || {})) gs += num(v[0]) + num(v[1]) + num(v[2]);
+  const r4 = x => +x.toFixed(4), g = Math.max(1, gs / 2); // g：試合の数（両チームで1試合）
+  const bip = Math.max(1, num(t.AB) - k - hr + sf);
+  return { done: num(S.done), PA: pa, AB: num(t.AB), H: h, '1B': h - d2 - d3 - hr, '2B': d2, '3B': d3, HR: hr, BB: bb, HBP: hbp, K: k, SF: sf, SH: num(t.SH), R: num(t.R), SB: num(t.SB), CS: num(t.CS), GDP: num(t.GDP != null ? t.GDP : t.DP), E: e, DPf: dp, PO: 
+    AVG: r4(h / ab), OBP: r4((h + bb + hbp) / Math.max(1, num(t.AB) + bb + hbp + sf)), SLG: r4((h + d2 + 2 * d3 + 3 * hr) / ab), BABIP: r4((h - hr) / bip),
+    HRPA: r4(hr / pa), KPA: r4(k / pa), BBPA: r4(bb / pa), D2PA: r4(d2 / pa), D3PA: r4(d3 / pa), EperG: r4(e / g), RperG: r4(rs / g), GDPperG: r4(num(t.GDP != null ? t.GDP : t.DP) / g), SFperG: r4(sf / g), games: g,
+    GB: num(t.GB), FB: num(t.FB), LD: num(t.LD), IFH: num(t.IFH), XBT: num(t.XBT), XBO: num(t.XBO), GBr: r4(num(t.GB) / Math.max(1, num(t.GB) + num(t.FB) + num(t.LD))), LDr: r4(num(t.LD) / Math.max(1, num(t.GB) + num(t.FB) + num(t.LD))), byPos, byTeam, ERA: ((
+}
+
+// o：{ hdir, team, leagueYear, seed, mode:'legacy'|'shadow'|'physics-v1', days, extras, finish }
+async function run(o) {
+  const { DotHeadless } = require(path.resolve(o.hdir) + '/headless-api.js');
+  const H = new DotHeadless({ seed: o.seed, quiet: true });
+  const args = { team: o.team || 'G' }; if (o.leagueYear) args.leagueYear = o.leagueYear; if (o.luckyZone != null) args.luckyZone = o.luckyZone;
+  let r = await H.run({ command: 'newSeason', args }); if (!r.ok) throw new Error('newSeason ' + JSON.stringify(r).slice(0, 300));
+  // P6.1（CE-010c・CE-013〜016）：開幕のときの能力（パワー・ミート・投手の球威）を読むだけ（ゲームの状態は変えない）
+  let ab0 = null; try { H._act(); const N0 = H._N(), so = H.ev('stuffOf'); ab0 = {}; for (const [id, p] of Object.entries(N0.L.players || {})) { let s = null; try { s = so(p); } catch (e) { } ab0[id] = [num(p.pow), num(p.con), s == null ? null : +(+s).toFixed(
+  // ball（BP-135 の試験）：12球団のホームゲームの使用球を同じものにする（ゲームの設定「球団ごとの使用球」と同じ値。'era'・'super'・'rabbit'・'std'・'uni'）
+  if (o.ball) { H._act(); const N0 = H._N(), C = H.ev('ballCfg')(N0); for (const t of Object.keys(N0.L.teams || {})) C[t] = o.ball; const chk = Object.keys(N0.L.teams || {}).map(t => H.ev('ballKey')(N0, t)); if (chk.some(k => k !== o.ball)) throw new Error('�
+  if (o.mode && o.mode !== 'legacy') { r = await H.run({ command: 'setPhysicsMode', args: o.extras ? { mode: o.mode, extras: o.extras } : { mode: o.mode } }); if (!r.ok) throw new Error('setPhysicsMode ' + JSON.stringify(r).slice(0, 300)); }
+  const t0 = process.hrtime.bigint();
+  r = o.days ? await H.run({ command: 'advanceGames', args: { n: o.days } }) : await H.run({ command: 'finishSeason' });
+  const sec = Number(process.hrtime.bigint() - t0) / 1e9;
+  if (!r.ok) throw new Error('advance ' + JSON.stringify(r).slice(0, 300));
+  const st = stats(H);
+  // 選手ごと（打者 50 打席以上：[打席,打数,安打,二塁打,三塁打,本塁打,四球,三振,犠飛,死球,開幕のパワー,開幕のミート]・投手 50 人以上の打者：[打者,本塁打,安打,開幕の球威]）
+  let players = null; try { H._act(); const S = H._N().S, B = H.ev('B'), Pp = H.ev('Pp'); players = { bat: {}, pit: {} };
+    for (const [id, a] of Object.entries(S.bs || {})) { const pa = num(a[B.PA]); if (pa < 50) continue; const z = ab0 && ab0[id]; players.bat[id] = [pa, num(a[B.AB]), num(a[B.H]), num(a[B.D]), num(a[B.T]), num(a[B.HR]), num(a[B.BB]), num(a[B.K]), num(a[B.SF]),
+    for (const [id, a] of Object.entries(S.ps || {})) { const bf = num(a[Pp.BF]); if (bf < 50) continue; const z = ab0 && ab0[id]; players.pit[id] = [bf, num(a[Pp.HR]), num(a[Pp.H]), z ? z[2] : null]; } } catch (e) { players = { err: String(e && e.message || e
+  st.players = players;
+  let ph = null;
+  if (o.mode && o.mode !== 'legacy') { const s = await H.run({ command: 'getPhysicsSummary' }); ph = s.ok !== false ? s : null; if (ph && ph.result) ph = ph.result; }
+  let balls = null;
+  if (o.mode && o.mode !== 'legacy') { try { H._act(); balls = ballMatrix(H.ev('BP2_S.log')); } catch (e) { balls = { err: String(e && e.message || e) }; } }
+  // P6.1 CE-009（シーズンの打球の記録の部分）：記録した打球（同じ打ち出し・同じ球場）の飛びを、旧方式の本塁打の倍率 ×1.2・÷1.2 にあたる分だけ動かして軌道を計算しなおす（読むだけ。�
+  let ce9 = null;
+  if (o.mode === 'physics-v1' && o.ce9 !== false) { try { H._act(); const N = H._N(), BP = H.ev('BP'), BP3 = H.ev('BP3'), BPM = H.ev('BPM'), park = H.ev('bp2Park'), cpl = BPM.K.carryPerLn, d = cpl * Math.log(1.2), log = H.ev('BP2_S.log') || [], geos = {}, F = 
+    for (const p of ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF']) F[p] = { id: 'F' + p, ab: {}, apt: 1 };
+    let n = 0, h0 = 0, hm = 0, hp = 0, rec = 0;
+    for (const x of log) { if (!x || x.kind !== 'R' || !x.gen || !x.map || !x.map.ok || !x.phys) continue;
+      if (!(x.home in geos)) { try { geos[x.home] = park(N, x.home, N.S).geo; } catch (e) { geos[x.home] = null; } }
+      const g0 = geos[x.home] || BP.PARK_STD, G = x.gen;
+      const hr = c => { const geo = c ? BPM.geo(g0, { carry: c }, G.ph) : g0; const I = { launch: { v: G.vKmh / 3.6, th: G.th, ph: G.ph, back: G.back, side: G.side }, geo, fielders: F, batter: { id: 'B', ab: { spd: 50 } }, side: x.side, runners: [null, null, n
+      n++; if (x.phys.over) rec++; h0 += hr(x.map.carry); hm += hr(x.map.carry - d); hp += hr(x.map.carry + d); }
+    ce9 = { n, hrRec: rec, hr0: h0, hrM: hm, hrP: hp, eta: hm && hp ? +(Math.log(hp / hm) / (2 * Math.log(1.2))).toFixed(3) : null, cpl, note: '打ち出しの速さは記録の 0.1 km/h の丸め' }; } catch (e) { ce9 = { err: String(e && e.message || e) }; }
+  return { balls, ce9, cfg: { team: args.team, leagueYear: o.leagueYear || null, seed: o.seed, mode: o.mode || 'legacy', days: o.days || 'season', ball: o.ball || null }, sec: +sec.toFixed(1), stats: st, phys: ph ? slim(ph) : null };
+}
+// 打球ごとの記録（最大 20000）から：物理の打球の型 × 物理の結果・旧判定の結果、角度と速さの区分ごとの安打の割合、処理した野手

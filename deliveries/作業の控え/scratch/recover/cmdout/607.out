@@ -1,0 +1,2 @@
+36
+5:(cd $S/harness && node inputs_protect.js check --restore) > $S/out/r100/inputs_check.log 2>&1 || { echo "inputs check FAILED（inputs_check.log）" >> $S/out/r100/started.txt; exit 1; }

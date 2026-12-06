@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo; ls deliveries/計画/ | grep -i S3; git log --oneline -5; wc -l deliveries/計画/修正版S3_*.md; grep -n "^#" deliveries/計画/修正版S3_*.md | head -60

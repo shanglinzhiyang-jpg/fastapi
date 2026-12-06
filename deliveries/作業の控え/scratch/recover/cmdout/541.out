@@ -1,0 +1,7 @@
+90226:const tvnPkRemark = (q, ty, pick) => pick(!q.esc ? TVN_REMARK_PK.k10 : (TVN_REMARK_PK[ty] || TVN_REMARK_PK.i));
+136484:function bp4Err(msg) { const e = new Error('BP3_COMMIT：' + msg); e.code = 'BP3_COMMIT'; BP4_S.err++; BP4_S.errLast = String(msg).slice(0, 200); return e; }
+function bp4Err(msg) { const e = new Error('BP3_COMMIT：' + msg); e.code = 'BP3_COMMIT'; BP4_S.err++; BP4_S.errLast = String(msg).slice(0, 200); return e; }
+// 障害注入（試験だけが使う。仕様書40章の注入点）：'contact'＝解決の直前、'resolve'＝解決のあと（捕球・送球のあと）、'commit'＝反映の途中（成績を書く前の確かめのあと）
+function bp4Inject(point) { BP4_S.inject = point || null; return BP4_S.inject; }
+const bp4Hit = point => { if (BP4_S.inject === point) { BP4_S.inject = null; throw bp4Err('試験の障害注入（' + point + '）'); } };
+// 打球の方向（度、一塁側が正）→ 引っぱり・センター・流し（±15°で3つに分ける）と、左・中・右

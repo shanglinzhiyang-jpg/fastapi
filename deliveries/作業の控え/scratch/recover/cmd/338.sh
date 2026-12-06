@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57w.html; sed -n 138325,138345p $F | cut -c1-220; echo ---; grep -n "\.state = JSON.parse\|state = P\b\|\.state = st\b\|g.state = \|G.state = " $F | cut -c1-200 | head -20; ls $S/work/s2/mods_s2 | sort | tail -5

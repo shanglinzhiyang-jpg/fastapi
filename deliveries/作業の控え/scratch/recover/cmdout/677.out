@@ -1,0 +1,16 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless143/headless-api.js:27:      this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval; /* 修正版 S3：命令のエラーとみなす印は
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless143/headless-api.js:28:      if (typeof this.ev !== 'function') throw new HeadlessError('ENGINE', 'エンジンの内部を読めません（__tmEval がない�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless143/headless-api.js:80:      ev(`alogPut = async function (k, v) { return window.__hlLogPut(k, v); }`); ev(`alogGetRaw = async function (k) { return window.__hlL
+  if (sum) { if (rep === 'say') notes.unshift(sum); else if (rep === 'toast') { const ls = sum.split('\n'); out.toasts.unshift(ls[ls.length - 1]); } }
+  if (notes.length) { g.morningNotes = (g.morningNotes || []).concat(notes.slice(0, 6)); if (notes.length > 6) g.morningNotes.push(`（ほか${notes.length - 6}件のできごと。プロ野球アプ�
+  out.toasts.slice(0, 3).forEach(t => { try { g.notify(t, { color: '#bfe8ff', life: 320 }); } catch (e) { } });
+}
+async function morningHook(g) {
+  try {
+    if (!g || !g.state) return;
+    let N = getN(g, false);
+    if (!N && inHSClub(g)) { N = getN(g, true); g.morningNotes = (g.morningNotes || []).concat(['（野球部の仲間から、スマホの「プロ野球」アプリをすすめられた。ポジシ�
+    if (!N) return;
+    const out = advance(g);
+    if (out) deliverMorning(g, N, out);
+  } catch (e) { console.error('[npb] morning', e); }

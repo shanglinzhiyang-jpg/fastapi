@@ -1,0 +1,25 @@
+== laneB.sh
+tb s3_browser 7200 node s3_browser.js ../out/dot-npb.O57x.html ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json $O/s3_browser.json legacy,shadow,physics-v1 7
+tb s3_b30 7200 node s3_b30.js ../out/dot-npb.O57x.html ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json $O/s3_b30.json 30
+tb s2_open 3600 node s2_open.js ../out/dot-npb.O57x.html ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json ../work/trk/browser.json $O/s2_open.json
+== laneB2.sh
+tb s3_browser 10800 node s3_browser.js ../out/dot-npb.O57x.html ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json $O/s3_browser.json legacy,shadow,physics-v1 8
+tb mode_restore 5400 node mode_restore.js ../headless143 ../out/dot-npb.O57y.html $S/work/s3/r101_mr $O/mode_restore.json 41 after
+tb mode_restore_before 5400 node mode_restore.js ../headless141 ../out/dot-npb.O57w.html $S/work/s3/r101_mrb $O/mode_restore_before.json 41 before
+== laneH.sh
+t s2_mode 3600 node s2_mode.js ../headless143 $S/work/s3/r101_mode $O/s2_mode.json 41
+t s2_h1 1800 node s2_h1.js $S/work/s3/r101_h1 $O/s2_h1.json ../headless141,../headless143
+for m in legacy shadow physics-v1; do t fhl_$m 5400 node s3_fault_hl.js ../headless143 ../headless142 $S/work/s3/r101_fhl_$m $O/fhl_$m.json $m 41; done
+== laneH2.sh
+for m in legacy shadow physics-v1; do t fhl2_$m 5400 node s3_fault_hl.js ../headless143 ../headless142 $S/work/s3/r101_fhl2_$m $O/fhl2_$m.json $m 41; done
+laneB.log
+laneB.sh
+laneB2.log
+laneB2.sh
+laneB3.log
+laneB3.sh
+laneH.log
+laneH.sh
+laneH2.log
+laneH2.sh
+laneH2b.sh

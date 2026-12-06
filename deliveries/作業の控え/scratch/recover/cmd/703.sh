@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/headless143; wc -l headless-live.js; grep -n "_liveEnd\|_liveReady\|_day()\|pend\b\|L.pend\|_watchFatal\|_chkFatal\|kmPlayOne" headless-live.js | cut -c1-260 | head -30

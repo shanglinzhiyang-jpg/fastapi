@@ -1,0 +1,34 @@
+'use strict';
+// =============================================================================================
+//  DOT-NPB AI専用ヘッドレスモード：操作API（第一弾）
+//  ・別の簡易シミュレーターは作らない。ゲームと同じエンジン（engine.js＝単一HTMLから取り出した NPB_factory）を、画面なしの土台で動かす
+//  ・画面・音・アニメーションは動かさない。試合の判定・乱数の順番・監督AI・配球AI・疲労・球場・記録・表彰はゲームのまま
+//  ・すべての命令は { ok, ... } の形で返す。エラーのときは状態を変えずに { ok:false, error } を返す
+// =============================================================================================
+const fs = require('fs'), path = require('path'), zlib = require('zlib');
+const { makeWindow, installGlobals, activate } = require('./headless-env');
+const ENGINE_VERSION = '1.0.0', STATE_VERSION = 1;
+const LG_C = ['G', 'T', 'D', 'YB', 'C', 'S'], LG_P = ['H', 'L', 'F', 'M', 'Bu', 'BW'];
+const num = (v, d = 0) => (v !== null && v !== '' && Number.isFinite(Number(v))) ? Number(v) : d;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const WRITE_CMDS = new Set(['advanceExactGames', 'newSeason', 'setLineup', 'setPolicy', 'advanceGames', 'advanceMonth', 'advanceTo', 'finishSeason', 'advanceUntilDecision', 'applyDecision', 'finishPostseason', 'runAwards', 'offseasonAction', 'rosterAction', 'teamAction', 'devAction', 'scenarioSetup', 'scenarioRevenge', 'setPhysicsMode']);
+class HeadlessError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+class DotHeadless {
+  constructor(opt = {}) {
+    this.opt = { seed: opt.seed == null ? 1 : opt.seed, det: opt.det !== false, enginePath: opt.enginePath || path.join(__dirname, 'engine.js'), logDir: opt.logDir || null, quiet: opt.quiet !== false, logs: opt.logs !== false };
+    const t0 = process.hrtime.bigint();
+    this.w = makeWindow({ seed: this.opt.seed });
+    this.saved = installGlobals(this.w, { det: this.opt.det });
+    this.errors = [];
+    const ce = console.error, cw = console.warn; if (this.opt.quiet) { console.error = (...a) => { this.errors.push(a.map(String).join(' ').slice(0, 400)); }; console.warn = () => { }; }
+    try {
+      const mod = require(this.opt.enginePath); const eng = mod(this.w); this.engineMeta = eng.meta;
+      this.HOOKS = []; this.G = this._makeGame(); this.w.__game = this.G; const E = this._makeE();
+      this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval;
+      if (typeof this.ev !== 'function') throw new HeadlessError('ENGINE', 'エンジンの内部を読めません（__tmEval がない）');
+      this._fileLog();
+201:  _advance(stop, maxDays = 400) {
+211:    const r = this._advance(N => out(N) || this._myGames(N) >= target || (stop === 'atMost' && this._myGames(N) + this.ev('hlDayGames')(N, this.G).length > target));
+218:  advanceMonth() { this._need(); const d0 = this._dateOfDay(this.G.state.day); if (!d0) throw new HeadlessError('NO_DATE', '日付が読めません'); const m0 = d0.slice(0, 7); return this._adva
+219:  advanceTo(date) { if (date === 'seasonEnd' || date === 'regularSeasonEnd') return this.finishSeason(); if (!/^(\d{4}-)?\d{2}-\d{2}$/.test(String(date))) throw new HeadlessError('BAD_DATE', '日�
+220:  _advanceToDate(date) { return this._advance(() => { const d = this._dateOfDay(this.G.state.day); return !d || d > date; }, 400); } /* その日（をふくむ日）まで。O45 で1日のずれ�

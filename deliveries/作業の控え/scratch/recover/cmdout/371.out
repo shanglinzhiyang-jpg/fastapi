@@ -1,0 +1,79 @@
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+cd $S/harness
+H=../out/dot-npb.O57w.html HD=../headless141 O=$S/out/r99
+# r99：O57w（修正版 S1：zoneHot のメモの鍵・ドラフトの記録の写し）の全体の回帰試験。r98（O57v）とくらべる
+t() { local name=$1 to=$2; shift 2; ( timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+laneA() {
+ t stand 3000 node stand_ui.js $H ../out/dot-npb.O56n.html $O/stand.json $O/standshots
+ t yrv 2000 node yrv_ui.js $H ../out/dot-npb.O56p.html $O/yrv.json $O/yrvshots
+ t tip 2000 node tip_ui.js $H ../out/dot-npb.O56m.html $O/tip.json $O/tipshots
+ t ob8_ui 2000 node ob8_ui.js $H ../work/ob8/ob8.json $O/ob8_ui.json $O/ob8shots
+ t bui 2000 node body_ui.js $H $O/bui.json $O/buis
+ t dbl_ui 2000 node dbl_ui.js $H ../out/dot-npb.O56f.html $O/dbl_ui.json $O/dblshots
+ t r49_ui 2000 node r49_ui.js $H $O/r49_ui.json $O/r49shots
+ mkdir -p $O/aiuis $O/hrbs $O/hrps $O/hrvs $O/plogs
+ t aiui 2000 node off_aiui.js $H ../cache/o1d_md76.json $O/aiui.json $O/aiuis
+ t hrbat 2000 node off_hrbat.js $H ../cache/o1d_md76.json $O/hrbat.json $O/hrbs
+ t hrp 2000 node off_hrp.js $H ../cache/o1d_md76.json $O/hrp.json $O/hrps
+ t hrvenue 2000 node off_hrvenue.js $H ../cache/o1d_md76.json $O/hrvenue.json $O/hrvs
+ t plog_ui 2000 node plog_ui.js $H ../cache/o1d_md76.json $O/plog_ui.json $O/plogs
+}
+laneB() {
+ t kmui 2000 node km_new_ui.js $H $O/kmui.json $O/kmshots
+ t f28 2000 node fix28_ui.js $H $O/f28.json $O/f28s
+ t dhdbl 3000 node off_dhdbl.js $H $O/dhdbl.json $O/dhshots
+ t pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O56t.html $S/out/r76/pq_state.json $O/pq_ui.json $O/pqshots
+ t obemb 2000 node obemb_ui.js $H ../out/dot-npb.O56r.html $O/obemb.json $O/obembshots
+ t eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57w.html $S/headless141 $S/work/eq44/start.json 10 $O/eq10.json 7
+ t bp4_ui 2000 node bp4_ui.js $H $O/bp4_ui.json $O/bp4_ui_tx_error.png
+}
+laneC() {
+ t r44_hl 1500 node r44_hl.js $HD ../headless108 $O/r44_hl.json $O/w44
+ t r42_hl 1500 env R42_LATER=大久保博元 node r42_hl.js $HD ../headless106 $O/r42_hl.json $O/w42
+ t r43_hl 1500 node r43_hl.js $HD ../headless107 $O/r43_hl.json $O/w43
+ t r46_hl 2400 node r46_hl.js $HD ../headless110 $O/r46_hl.json
+ t r47_hl 2400 node r47_hl.js $HD ../headless111 $O/r47_hl.json
+ t r47_real 2400 node r47_real.js $HD $O/r47_real.json
+ t r48_hl 2400 node r48_hl.js $HD ../headless111 $O/r48_hl.json
+ t bp4_commit 3000 env BP_MODEL=bp-1.1 node bp4_commit.js $HD ../headless123 ../headless122 ../headless121 $O/bp4_commit.json
+ t bp4_tx 2000 node bp4_tx.js $HD $O/bp4_tx.json
+ t bp3_unit 1200 node bp3_unit.js $HD $O/bp3_unit.json
+ t bp3_cov 1200 node bp3_cov.js $HD $O/bp3_cov.json
+ t bp1_unit 1200 node bp1_unit.js $HD $O/bp1_unit.json
+ t bp4_season 3600 node bp4_season.js $HD $O/bp4_season.json G 41
+ t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r99map 4
+ t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r99save
+ t bp3_shadow 3000 node bp3_shadow.js $HD $O/bp3_shadow.json g2004 1
+}
+laneD() {
+ t plog_hl 2400 node plog_hl.js $HD $O/plog_hl.json 30 41 G
+ t plog_season 3000 node plog_season.js $HD ../headless126 $O/plog_season.json
+ t bp5_season 5400 node bp5_season.js $HD $O/bp5_season.json G 41
+ t same_hl 5400 node /home/user/fastapi/.claude/skills/dot-npb-design/scripts/same_hl.js $HD ../headless132
+}
+laneE() {
+ mkdir -p $O/p7
+ t p7_a2 5400 node p7_a2.js $HD ../headless140 $O/p7/a2 41 3
+ t p7_e4 3000 node p7_e4.js $HD $O/p7/e4.json
+ t p7_b 5400 node p7_b.js $HD $O/p7/b $O/p7/b.json
+ t p7_d 3000 node p7_d.js $HD $O/p7/d.json
+ t p7_c 5400 node p7_c.js $HD $O/p7/c $O/p7/c.json
+}
+laneA & laneB & laneC & laneD & wait
+laneE
+echo R99-DONE > $O/done.txt
+----
+#!/bin/bash
+# r99（O57w）の P6.1 の追加試験（CE-003・033・035〜039 と、P6 の受入試験 BP-129〜144 のうちヘッドレス・ブラウザで確かめるもの）。run.sh の4本と同時に、5本目として走らせる
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+cd $S/harness; O=$S/out/r99; mkdir -p $O/p61
+t() { local name=$1 to=$2; shift 2; ( timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+t p61_detsave 1800 node p61_detsave.js ../headless141 ../headless132 $O/p61/detsave
+t p61_acc 3600 node bp7_acc.js ../headless141 ../headless132 ../work/bp7/fx/set_final.json $O/p61/acc
+t p61_acc34 2400 node bp7_acc34.js ../headless141 $O/p61/acc34.json
+t p61_elast 2400 node bp7_elast.js ../headless141 $O/p61/elast.json 102 12
+t p61_three 3600 node bp7_three.js ../headless141 ../out/dot-npb.O57w.html $O/p61/three $O/p61/three.json
+t p61_years 7200 node --expose-gc --max-old-space-size=7000 bp7_years.js ../headless141 $O/p61/years $O/p61/years.json 3 61
+echo P61-DONE > $O/p61_done.txt
+r98 start 10:23:46
+r98 end 11:16:15

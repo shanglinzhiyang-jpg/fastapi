@@ -1,0 +1,5 @@
+s1_meas.js ok
+s1_stat.js ok
+5:const __ms = () => Number(process.hrtime.bigint() / 1000000n); // ヘッドレスの中では Date.now が止まった時計になるので、実際
+28:  const t00 = __ms();
+30:    let n = 0, t0 = __ms(), days = 0; const d0 = H()._N().S && H()._N().S.day;

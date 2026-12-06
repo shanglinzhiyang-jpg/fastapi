@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ps -eo pid,etimes,rss,args --sort=start_time | grep -E "node|chrome-headless-shell.real|bash .*\.sh" | grep -v grep | cut -c1-200; echo; tail -5 $S/out/r101s3/laneH2.log; echo; free -m | head -2; ls -t $S/out/r101s3 | head -20

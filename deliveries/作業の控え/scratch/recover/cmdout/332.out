@@ -1,0 +1,26 @@
+tm_O53_99_zzzhxplay.js:34:function bp5Sync(N) { BP5_S.cur = N && N.bpMode === 'physics-v1' && !bp5Check(N) ? bp5ExtrasOf(N) : []; return BP5_S.cur.slice(); }
+tm_O53_99_zzzhxplay.js:55:  if (!N) { if (BP5_S.cur.includes('bunt')) { let kd = ''; try { const c = typeof TM_CUR !== 'undefined' ? TM_CUR : null; kd = c && c.kind ? String(c.kind) : ctx && ctx.kind ? String(ctx.kind) : 'N なし'; } catch (e) { kd = '?'; } B
+tm_O53_99_zzzhxplay.js:203:  return { model: BP5_VER.model, extras: BP5_S.cur.slice(), names: BP5_EXTRAS.slice(),
+      if (N.S && !now) warnings.push(`シーズンが始まっているので、試合数（${g}）は翌年から反映する`);
+    }
+  }
+  loadSave(file) {
+    this._act();
+    const raw = JSON.parse(fs.readFileSync(file, 'utf8')); const st = raw && raw.state ? raw.state : raw; if (!st || !st.npb) throw new HeadlessError('BAD_SAVE', 'セーブの形が違います（npb がない）');
+    const warnings = []; if (raw.meta && raw.meta.engine && this.engineMeta && raw.meta.engine.sha256 !== this.engineMeta.sha256) warnings.push('セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）');
+    const sameSeed = raw.meta && raw.meta.seed === this.opt.seed;
+    const G = this.G; G.state = st; G.stack = []; G.morningNotes = []; this.API.openNPB(G); this.meta = raw.meta || { createdBy: 'browser' };
+    /* 乱数と（決まった結果のモードの）時計を、セーブしたときの続きにする（同じ種のときだけ） */
+    if (sameSeed && raw.meta.rng != null) this.w.__rng.setState(raw.meta.rng); else if (raw.meta && raw.meta.rng != null) warnings.push(`セーブの乱数の種（${raw.meta.seed}）と、いまの種（${this.opt.seed}）が違うので、乱数は続きにならない`);
+    if (sameSeed && raw.meta.clock != null && this.w.__detSet) this.w.__detSet(raw.meta.clock);
+    if (raw.meta && raw.meta.requests) for (const id of raw.meta.requests) this.requests.set(id, true);
+    { const m = this._bpSync(); if (m && !m.ok) warnings.push(m.err); } /* O57e〜：セーブの物理のモードに合わせる（項目がない古いセーブは legacy） */
+    return { ok: true, file, warnings, ...this._summary(this._N()) };
+  }
+  /* O51〜：セーブはゲームを変えない。セーブの前の処理（記憶の写し・重複よけの記録）は書き出すためだけで、書き出したらすぐ元に戻す（afterSave）。
+     乱数・時計は書き出しの前の値を残し、もし変わっていたら元に戻して errors に知らせる */
+  _saveJson(extra) {
+    const rng0 = this._rngState(), clk0 = this.w.__detGet ? this.w.__detGet() : null; let json;
+    try { if (this.API.beforeSave) this.API.beforeSave(this.G.state); } catch (e) { }
+  _bpSync() { let B; try { B = this.ev('BP2'); } catch (e) { B = null; } const N = this._N(); if (!B || !N) return null; try { const m = B.sync(N); if (m && !m.ok) this.errors.push('physics: ' + m.err); return m; } catch (e) { this.errors.push('physics sync: ' + String(e && e.message || e)); return null; } }
+  setPhysicsMode(A = {}) { const N = this._need(); const B = this._bp2(); const mode = A.mode == null ? '' : String(A.mode); const r = B.setMode(N, mode, A.extras); if (!r.ok) throw new HeadlessError(mode === 'physics-v1' && !/extras|追加プレー/.test(String(r.err)) ? 'NOT_SUPPORTED' : 'BAD_ARGS', r.err); return r; } // P3-2：physics-v1 を選べる（部品がない版では NOT_SUPPORTED）。P5：args.extras（追加プレーの名前の配列。physics-v1 のときだけ）

@@ -1,0 +1,3 @@
+  open(file) {
+    const own = path.resolve(file) === this.P.save;
+    if (this.resident && own && this._cache) { const C = this._cache; if (sha(fs.readFileSync(file)) === C.sha && this._fpH(C.H) === C.fp) { this.stats.reused++; return C.H; } this._cache = null; this

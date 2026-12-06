@@ -1,0 +1,5 @@
+13:case "$cls" in browser) need=3145728 ;; zh) need=7340032 ;; *) echo "heavy.sh: class は browser か zh" >&2; exit 2 ;; esac
+27:  sleep 5
+32:exit $rc
+[stub] nohup skipped: bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101s3/laneB.sh
+[stub] nohup skipped: bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101s3/laneH.sh

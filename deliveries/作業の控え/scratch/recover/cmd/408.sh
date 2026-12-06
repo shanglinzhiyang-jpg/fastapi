@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/headless142; sed -n 40,50p headless-live.js | cut -c1-280; grep -c "BP_LASTERR\|_watchFatal\|_fatalOn" headless-api.js headless-live.js $S/out/dot-npb.O57x.html; diff <(sed 's/engine.js//' $S/headless141/headless-api.js) <(sed 's/engine.js//' headless-api.js) | head -5; diff $S/headless141/headless-live.js headless-live.js | head -3

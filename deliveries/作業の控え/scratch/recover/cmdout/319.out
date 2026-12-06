@@ -1,0 +1,2 @@
+135628:function bp2SetMode(N, mode, extras) {
+137731:    const r = BP2.setMode(N, mode, extras);

@@ -1,0 +1,10 @@
+['v', 'solo', 'name', 'day', 'clock', 'money', 'fame', 'fans', 'stamina', 'maxStamina', 'life', 'profile']
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json;j=json.load(open('work/eq44/start.json'));print(list(j.keys())[:12]);n=j.get('npb') or j['state']['npb'];print(n.get('bpMode'),n['S']['done'],n['S']['y'],j.get('day'),n.get('lastDay'))
+                                                                                                                                               ~^^^^^
+KeyError: 'S'
+PID 0 MB COMMAND
+110 368.98 MB /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+1307 41.6289 MB python3 replay.py 198 1831
+102 40.6953 MB /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1A

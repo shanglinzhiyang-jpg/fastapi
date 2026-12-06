@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; for f in s1_meas.js s1_stat.js; do sed -i 's/Date\.now()/__ms()/g' $f; sed -i "0,/^const fs = require/s//const __ms = () => Number(process.hrtime.bigint() \/ 1000000n); \/\/ ヘッドレスの中では Date.now が止まった時計になるので、実際の時間は hrtime で測る\nconst fs = require/" $f; node --check $f && echo "$f ok"; done; grep -n "__ms" s1_meas.js | head -3 | cut -c1-150

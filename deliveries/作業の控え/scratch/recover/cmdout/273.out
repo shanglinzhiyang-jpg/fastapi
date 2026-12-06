@@ -1,0 +1,17 @@
+3,4c3,4
+< H=../out/dot-npb.O57v.html HD=../headless140 O=$S/out/r98
+< # r98：O57v（物理 P7：設定の画面・試合の打球の値・分析の画面・AI DIRECT COMMAND の物理）の全体の回帰試験。r97（O57u）とくらべる
+---
+> H=../out/dot-npb.O57w.html HD=../headless141 O=$S/out/r99
+> # r99：O57w（物理 P7：設定の画面・試合の打球の値・分析の画面・AI DIRECT COMMAND の物理）の全体の回帰試験。r98（O57v）とくらべる
+27c27
+<  t eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57v.html $S/headless140 $S/work/eq44/start.json 10 $O/eq10.json 7
+---
+>  t eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57w.html $S/headless141 $S/work/eq44/start.json 10 $O/eq10.json 7
+44,45c44,45
+<  t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r98map 4
+<  t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r98save
+---
+>  t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r99map 4
+>  t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r99save
+4:(cd $S/harness && node bp5_ledger.js ../headless141 $S/work/bp10/ledger > $S/out/r99/ledger.log 2>&1) # MAP-25 が読む台帳（r99map の隣の ledger）を先に作る（r96 で忘れた準備）

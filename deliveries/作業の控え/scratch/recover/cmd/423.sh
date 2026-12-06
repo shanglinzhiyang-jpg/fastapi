@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/s1/t; for f in zh_old.log zh_a2.log; do echo "== $f $(grep -c '^PASS\|^FAIL\|^INFO' $f)"; tail -n 1 $f | cut -c1-140; done; grep "^FAIL" zh_old.log zh_a2.log | head; free -m | sed -n 2p; grep -E "^(PASS|FAIL)" $S/work/s2/t/mode2.log | cut -c1-90

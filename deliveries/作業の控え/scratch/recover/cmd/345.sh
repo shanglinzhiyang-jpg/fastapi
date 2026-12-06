@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out; for v in O57e O57i O57m O57n O57t O57u O57v; do f=dot-npb.$v.html; [ -f $f ] && echo "$v $(grep -c 'BP2\.sync\|bp2Sync(' $f) $(grep -o 'BP2\.sync([^)]*)\|bp2Sync([^)]*)' $f | sort | uniq -c | tr '\n' ' ')"; done

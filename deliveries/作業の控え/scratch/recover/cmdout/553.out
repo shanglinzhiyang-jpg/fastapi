@@ -1,0 +1,1 @@
+110644:  let bpm = null; try { bpm = BP2.mark(); } catch (e) { bpm = null; }

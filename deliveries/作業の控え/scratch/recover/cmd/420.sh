@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; sed -i 's/^# r99（O57x）/# r100（O57x）/' out/r100/p61.sh; head -5 harness/bp2_api.js | cut -c1-200; grep -n "^laneE()" -A8 out/r100/run.sh

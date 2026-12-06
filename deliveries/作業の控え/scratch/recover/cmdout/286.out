@@ -1,0 +1,4 @@
+4:    const warnings = []; if (raw.meta && raw.meta.engine && this.engineMeta && raw.meta.engine.sha256 !== this.engineMeta.sha256) warnings.push('セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）');
+8:    if (sameSeed && raw.meta.rng != null) this.w.__rng.setState(raw.meta.rng); else if (raw.meta && raw.meta.rng != null) warnings.push(`セーブの乱数の種（${raw.meta.seed}）と、いまの種（${this.opt.seed}）が違うので、乱数は続きにならない`);
+11:    { const m = this._bpSync(); if (m && !m.ok) warnings.push(m.err); } /* O57e〜：セーブの物理のモードに合わせる（項目がない古いセーブは legacy） */
+12:    return { ok: true, file, warnings, ...this._summary(this._N()) };

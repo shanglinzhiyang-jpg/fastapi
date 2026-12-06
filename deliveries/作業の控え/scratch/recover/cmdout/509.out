@@ -1,0 +1,3 @@
+if (typeof window !== 'undefined' && window.__TM_TEST) window.__tmEval = function (src) { return eval(src); };
+window.__bp2 = BP2; } catch (e) { }
+21:    window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { };

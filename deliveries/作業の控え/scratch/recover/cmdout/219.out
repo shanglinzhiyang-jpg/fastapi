@@ -1,0 +1,12 @@
+s1_meas.js:27:  const t00 = Date.now();
+s1_meas.js:29:    let n = 0, t0 = Date.now(), days = 0; const d0 = H()._N().S && H()._N().S.day;
+s1_meas.js:32:    const tSeason = Date.now() - t0;
+s1_meas.js:34:    if (s < SEAS - 1 || SEAS > 1) { let k = 0; t0 = Date.now(); let x; for (; k < 40; k++) { x = await D.r
+s1_meas.js:35:      out.steps.push({ s, what: 'offseason', ms: Date.now() - t0, y: H()._N().S.y, cmds: k + 1, zs: st(), 
+s1_meas.js:37:  out.totalMs = Date.now() - t00; out.sameEngine = H() === eng0; out.stats = D.stats;
+s1_stat.js:16:    const t0 = Date.now(); r = await H.run({ command: 'finishSeason' }); if (!r.ok) throw new Error('finis
+s1_stat.js:17:    const sec = (Date.now() - t0) / 1000;
+s1_zh.js:44:    const T0 = Date.now();
+s1_zh.js:67:    rec(`T[${mode}]`, '時間', null, { sec: Math.round((Date.now() - T0) / 1000) });
+70:  if (opt && opt.det) { let t = 0; const t0 = 1795000000000; w.__detReset = () => { t = 0; }; w.__detGet = () => t; w.__detSet = v => { t = Number(v) || 0; }; const RD = saved.Date; class FD extend
+76:function activate(w) { const g = w.__glob; if (!g) return; Math.random = g.random; globalThis.Date = g.Date; performance.now = g.perfNow; }

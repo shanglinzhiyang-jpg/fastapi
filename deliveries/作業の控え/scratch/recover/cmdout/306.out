@@ -1,0 +1,6 @@
+2:# S1：版を組み立て、ヘッドレスのエンジンを作る。rb.sh <NAME> <MODDIR> <HEADLESSDIR>（ヘッドレスの雛形は headless141＝S1）
+5:DOTNPB_ROOT=$S/root90 nice -n 10 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/.claude/skills/dot-npb-design/scripts/build_variant.sh $NAME $MOD > work/s2/build_$NAME.log 2>&1 || { echo BUILD_FAIL; tail -5 work/s1/build_$NAME.log; exit 1; }
+6:grep -q "refused\|WARNING" work/s2/build_$NAME.log && { echo BUILD_WARN; grep "refused\|WARNING" work/s1/build_$NAME.log; exit 1; }
+8:[ -d $HD ] || { mkdir -p $HD && (cd headless141 && tar cf - --exclude=engine.js --exclude=.ok .) | (cd $HD && tar xf -); }
+9:rm -f $HD/.ok; cd $HD && nice -n 10 node headless-cli.mjs build ../out/dot-npb.$NAME.html > ../work/s2/hlbuild_$NAME.log 2>&1 || { echo HL_FAIL; tail -5 ../work/s2/hlbuild_$NAME.log; exit 1; }
+started

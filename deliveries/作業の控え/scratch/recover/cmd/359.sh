@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -i "/const shJ = variant(physJ, N => { N.bpMode = 'shadow'; N.bpModeVer = 'bp-1.0'/d" $S/harness/s2_open.js; node --check $S/harness/s2_open.js && echo syntax-ok; ls -la $S/out/r76/pq_state.json; head -30 $S/work/s1/q3b.sh; tail -2 $S/work/s1/t/st_141a_leg.log | cut -c1-100

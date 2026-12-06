@@ -1,0 +1,7 @@
+5:const [fNew, fOld, st, outF, shotDir] = process.argv.slice(2); fs.mkdirSync(shotDir, { recursive: true });
+9:  await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, fs.readFileSync(st, 'utf8')); await B.p.waitForTimeout(400);
+PASS PQUI-01 投手の画面のコース別投球分布が、その年の公式戦の全投球（2005年・記録した188球）。保存中の試合（捕手リードAIの記録）にない投手で�
+PASS PQUI-02 球種別の被打成績の表：球種ごとの投球数・打数・被安打・被打率・被本塁打・奪三振・四死球。合計の行が記録と同じ {"head":["球種","投�
+PASS PQUI-03 年を選ぶと、その年の記録で描きなおす（前の年の球種構成・コース・表） {"years":["2005年","2004年"],"prev":{"n":988,"z":988},"zoneHead":"コース別投�
+PASS PQUI-04 打者の画面：見た球の球種・コースが、その年の公式戦の全投球。球種別の打撃成績の表（合計が記録と同じ） {"batter":{"i":11,"nm":"川中 基�
+PASS PQUI-05 捕手の画面：要求の配球イメージは修正46 で公式戦の全投球から描く（環境変数 PQ_C46 のとき） {"heads":["リード傾向（型と習熟から見た目�

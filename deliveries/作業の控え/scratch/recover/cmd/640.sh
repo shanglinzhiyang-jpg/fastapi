@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; node inputs_protect.js add out/dot-npb.O57y.html html "x" "y" 2>&1 | head -12; sed -n 1,30p inputs_protect.js | cut -c1-250

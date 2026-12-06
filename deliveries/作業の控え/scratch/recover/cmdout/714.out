@@ -1,0 +1,23 @@
+async function oopOpenFlow(sc, g, N) {
+  const my = tmMyTeam(N);
+  for (let guard = 0; guard < 20; guard++) {
+    const a = oopAudit(N, my), lines = [`${a.y}年 開幕監査（${TEAM[my].short}）`, `問題 ${a.err}件・注意 ${a.warn}件`, ...a.items.map(x => `${x.lv === 'err' ? '【問題】' : x.lv === 'warn' ? '【注意】' : '・'}${x.t}${x.fix ? `　→ ${x.fix}` : ''}`), '', `故障からの復帰
+    const ops = [{ label: a.err ? '問題を残したまま開幕を確定する' : 'この内容で開幕を確定する', sub: a.err ? '試合では代役を自動で起用する（記録に残る）' : '監督の決定' }, { label: '自動で直す', sub: '外国人枠・重複・育成選手・�
+    const k = await sc.pick('開幕監査', ops, { note: lines.join('\n') });
+    if (k === 0) { const r = oopAuditRec(N, my, '監督', true); r.withErr = a.err; await sc.info('開幕監査', [`開幕を確定した（問題${a.err}件・注意${a.warn}件）。`]); return 'go'; }
+    if (k === 1) { const d = oopFix(N, my); await sc.info('開幕監査', d.length ? d : ['直すところはなかった（ほかの問題は手で直す）']); continue; }
+    if (k === 2) { await tmHub(sc, g, N); return 'stop'; }
+    return 'stop';
+  }
+  return 'stop';
+}
+{ const _n11 = soloNext; soloNext = async function (sc, g, N, days, auto) {
+  try { if (tmOn0() && N && N.mgr && N.S && kmOn(N) && !N.mgr.retired && num(N.S.done) === 0) { const md = ocpMd(N); if (md >= OOP_AUD_MD[0] - 1 && md <= OOP_AUD_MD[1] && !oopAuditDone(N, tmMyTeam(N))) { const r = await oopOpenFlow(sc, g, N); if (r !== 'go') return; } } } catch (e) { console.error('
+  return _n11.apply(this, arguments);
+}; }
+// ---- 監査（編成センターの監査）：紅白戦の成績が公式戦に入っていない ----
+function oopAudit2(N) {
+  const err = [], warn = [], S = N.S; if (!S) return { err, warn }; const y = num(S.y), Y = oopKsY(N, y);
+  if (num(S.done) === 0) { let pa = 0, out = 0; for (const a of Object.values(S.bs || {})) pa += num(a[B.PA]); for (const a of Object.values(S.ps || {})) out += num(a[Pp.OUT]); if (pa || out) err.push(`公式戦の前なのに公式戦の成績がある（打席${pa}・アウト${out}）`); }
+125992:async function oopOpenFlow(sc, g, N) {
+126006:  try { if (tmOn0() && N && N.mgr && N.S && kmOn(N) && !N.mgr.retired && num(N.S.done) === 0) { const md = ocpMd(N); if (md >= OOP_AUD_MD[0] - 1 && md <= OOP_AUD_MD[1] && !oopAuditDone(N, tmMyTeam(N))) { const r = await oopOpenFlow(sc, g, N); 

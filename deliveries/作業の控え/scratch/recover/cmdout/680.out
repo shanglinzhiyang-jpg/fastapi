@@ -1,0 +1,3 @@
+same with dropMs: []
+st differs: [ 'セーブ全体' ]
+headless(no opt) at differs: [ 'エンジンの記憶（__hm）', 'セーブ全体' ]

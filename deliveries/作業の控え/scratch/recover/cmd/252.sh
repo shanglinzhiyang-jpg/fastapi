@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+free -m | head -2; S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -c "" $S/work/s1/t/zh_a.log $S/work/s1/t/zh_old.log; grep -n "modes\|for (const m" $S/harness/s1_zh.js | head

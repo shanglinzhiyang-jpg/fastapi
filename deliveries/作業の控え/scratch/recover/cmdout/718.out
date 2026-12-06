@@ -1,0 +1,119 @@
+26370:let baseballRandom = null;
+26373:let UMP_CUR = null, ENV_CUR = null; // ENV_CUR：リーグ環境の自動調整（能力インフレの打ち消し） // その試合の球審�
+26374:let CUR_N = null, CUR_G = null;
+26415:let finalRunningOptions=null;
+26452:let SW_WH = 0;
+31135:let FONT_OK = false;
+31139:let TXT_DOT = 0;
+31407:let U_GLOW = 0;
+33165:let TAP_CANVAS = null;
+35187:let CH_CV = null, CH_SIL = null;
+37024:let CH2_CV = null, CH2_SIL = null;
+38742:let CR_DAY = 0;
+41203:let NW_TEX = null, NW_HT = null, NW_FST = '', NW_TABC = null, NW_HUBC = null;
+42241:let NW_ASAHI = null;
+44643:let CUR_OUT = null; // 試合中の自分あての通知の行き先（processDay0 がセット）
+66728:let KM_META_KEY = '', KM_LOGO0 = null;
+66764:let KM_DATA = null;
+67253:let KM_BATCH = null;
+69406:let PH_G = null; // いまの日付（月）を見るため
+69696:let RC_BASE = null;
+70042:let K12_RD = null; // 節の試合の記事を選んでいるところ
+70043:let K12_ART_G = null; // いま作っている k12 の試合の記事が伝える試合
+70044:let K12_SG = null; // いま試合経過・データ欄を書いている試合（同姓の選手を区別するため）
+73402:let LV4_HATCH = null;
+76075:let SNS_TAGF = null, SNS_PIDF = null;
+76271:let KM_USE_C = null;
+76306:let KM_PUNDO = null;
+76561:let OB_LIVE = null;
+76657:let OB_PIDX = null, OB_PIDX_N = -1;
+77442:let CB_KEY = '', CB_MK = null;
+77767:let CB_OBF = null; // 絞りこみ（このゲームのあいだ覚えておく）
+78227:let OB_FAMN = null, OB_FAMN_N = -1;
+84889:let DOT_READY = false;
+85962:let obPsubCur = false; // obPass の間だけ、その条件の「守った位置も」を見る
+88287:let K68_GAME_BUF0 = 0; // その試合で critGame がためた候補（CR_BUF）の始まり。1試合の快挙の記事で、同じ内容の�
+88925:let TV_RND = null;
+93027:let K69_TA = null;
+93041:let K69_RK = null;
+111744:let TR_NC = null; // 計算の使い回し（おすすめ・申し入れを探す間だけ。選手が動いたら捨てる）
+117774:let K89_CUR = null;
+117888:let K89_YR = null;
+119935:let TM_CUR = null;          // いま進めている試合の文脈（playGame の間だけ）
+121221:let TM_RL = null;
+121616:let FDNA_SUSPEND = 0, FDNA_TID = null;
+126653:let INTL_BOX = null; // 大会の間だけ：選手ごとの成績（公式戦とは別）と代表の名簿
+131311:let HL_PDB = false;
+131388:let HM_FN = null;
+131424:let SV_UNDO = null;
+131440:let HM_LAST_N = null, HM_LAST = null;
+131466:let FX_DEPTH = 0, FX_N = 0; const FX_STACK = [];
+131655:let LK_SC = null;
+131980:let LV_LG_LAST = null;
+132157:let FS_COL = null; const FS_OPEN = {}; /* 選手カードの二軍成績のタブを開いている選手 */ /* 毎日の入口で集めた、�
+132441:var FRN_POOL = null;
+133967:let BD_CRIT = null, BD_MEINJ = null;
+134270:let BDI_CTX = null;
+134329:let BDI_G = null;
+134854:let DH_FREE_CUR = null;   // いま行っている予備日の試合（playGame の間だけ）
+134855:let DH_DATE_FREE = null;  // 「次の試合」の日付を予備日にする（自分の予備日の1歩を進める処理の間だけ）
+134856:let DH_FORCE_PEND = false;
+135589:let BP2_ORIG = null, BP2_CUR = 'legacy'; // BP2_CUR：いまのセーブのモード（N を持たない試合を数えるためだけに使う
+
+26402:const TEAM = {}; for (const t of TEAMS) TEAM[t.id] = t;
+27573:const FINAL_GOALS=[],FINAL_GOAL_INDEX=new Map();
+31116:const LEAD_PAGES_X = [];
+31119:const LOGO_CACHE = {};
+31170:const U_FIT = new Map(); let U_FIT_ST = '';
+31478:const U_MEMO = new Map();
+33631:const CITY = {}; for (const c of CITIES) CITY[c.id] = c;
+35303:const EV_BG_CACHE = {};
+36496:const MLG = {}; for (const L of MINOR_LG) MLG[L.id] = L;
+37071:const CH2_PRE = {};
+37358:const ZH_CACHE = {};
+41202:const NW_WC = new Map(), NW_FC = new Map(), NW_AC = new Map(), NW_LAY = new Map(), NW_GRAY = {};
+41229:const NW_CY = new Map();
+66726:const KM_TEAM0 = {}; for (const t of TEAMS) KM_TEAM0[t.id] = { ...t };
+74143:const KA_RECENT = []; // 最近使った部品（同じ言い回しが続かないように）
+76482:const OB_PREV = {};
+76506:const OB_PERF = new Map();
+76671:const OB_GCACHE = {};
+77486:const CB_PREV = {};
+78092:const TR_CAP_CACHE = new Map();
+78516:const TR_OPPM = {}; for (const [a, b] of TR_OPP) { (TR_OPPM[a] = TR_OPPM[a] || []).push(b); (TR_OPPM[b] = TR_OPPM[b] || []).push(a); }
+78868:const TR_OB_CACHE = {};
+81259:const OB_TRDEL2_X = {}; // OB_TRADD のOB（MLB・バースの再来）から外すもの：データに入っている能力から外す
+87351:const TR5_Q = {}, TR5_A = {}, TR5_C = {}, TR5_H = {};
+87391:const TR5_PK = {};
+87538:const TR5_RULE_B = [], TR5_RULE_P = [];
+87572:const TR5_TM = {};
+87685:const TR5_RS = {}; for (const d of TR5_DEF) if (d[9]) TR5_RS[d[0]] = d[9];
+87716:const TR5_FAMK = {}; for (const [cap, ...ks] of TR5_FAM) { const f = { cap, set: new Set(ks) }; for (const k of ks) (TR5_FAMK[k] = TR5_FAMK[k] |
+88261:const K68_COL = [];
+89019:const TV_GAME = [];
+89021:const TV_ROUND = [];
+89127:const TV_PROGS = {}, TV_ORDER = [];
+89173:const TV_DAILY = [];
+89209:const TV_IMG = {};
+89223:const TV_CUTS = {};
+92904:const K69_T = [];
+118578:const K92_LAB = {}; const K92_W = {}; for (const [k, l, w] of [...K92_MAIN, ...K92_OPT, ...K92_UNI]) { K92_LAB[k] = l; K92_W[k] = w; }
+119644:const SOLO_EV_CAT = {};
+121822:const TM_TB_CACHE = new Map();
+121956:const TM_FX_NO = new Map(); // `${y}|${r0}` → 予定の組み合わせ（通し番号の計算用）
+122767:const IL_RATE_C = new Map();
+127110:const TED_LOGO = {};
+128195:const TVL_TINT = {};
+128298:const AIUI_FACE = {};
+128403:const AIUI_VIEW = {};
+128944:const HRD_Q = [];
+129367:const ALOG_Q = [];
+129529:const APG = [];
+129685:const HL_SPLOG = []; /* 指定した先発を使ったか（ヘッドレスで返す・セーブには入れない） */
+130322:const AWX_G = new Map();
+131750:const FT_OPEN = {}; /* 表彰の二軍タイトルのタブを開いているか（年:リーグ） */
+132362:const FS_LEAD_OPEN = {};
+134439:const PLOG_CACHE = new Map();
+134786:const PQC_ST = new Map(); // 捕手ごとの絞り込み（画面を開いている間）
+137461:const OB_LOGO_BASE = {};
+137835:const ZS1_MAP = new Map();

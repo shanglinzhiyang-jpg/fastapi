@@ -1,0 +1,5 @@
+ok
+SYNTAX_OK
+25:  zh) echo $(( $(pc '^node s1_zh\.js') + $(pc '^node .*bp7_years\.js') )) ;;   # bp7_years（年代の試験）は zh と同じくらいの大きさ（r101 から tz で動かす）
+28:  hl) echo $(( $(pc '^node s3_fault_hl\.js') + $(pc '^node s1_b4\.js') )) ;;   # s1_b4（S1 の古いセーブの試験）は S1 の順番の道具がこの道具を通さずに動かす
+43:  if [ $said = 0 ]; then echo "heavy.sh: $cls を待つ（見積もりの合計 $(used) MiB＋${EST[$cls]}／上限 $BUDGET・空き $(mem) MiB・browser $(n_of browser) zh $(n_of zh) meas $(n_of m

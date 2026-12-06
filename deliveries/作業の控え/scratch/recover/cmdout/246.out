@@ -1,0 +1,15 @@
+291:      case 'summary': case 'full': { const start = { year: num(S.y), games: 0, bs: {}, ps: {}, injured: [] }; report = this.buildReport(H, start, type === '
+292:      case 'standings': report = { standings: H._standings(N) }; break;
+293:      case 'team': report = { team: H.getTeamStats({ team: a.team || my }), record: H._record(N), vsOpponent: this.vsOpp(H.ev('hlGamesSince')(N, 0) || []) }
+294:      case 'players': { const r = H.getPlayerStats({ team: a.team || my, kind: a.kind, minPA: a.minPa, minOuts: a.minOuts, sort: a.sort }); report = { ...pa
+295:      case 'player': report = this.playerReport(H, a); break;
+296:      case 'catchers': report = H.getCatcherAnalysis({ team: a.team || my, minPitches: a.minPitches }); break;
+297:      case 'pitchers': { const r = H.getPlayerStats({ team: a.team || my, kind: 'pit', minOuts: a.minOuts, sort: a.sort }); report = page(r.players || []); 
+298:      case 'lineup': report = H.getLineupAnalysis({ team: a.team || my }); break;
+299:      case 'manager': report = this.managerReport(H); break;
+300:      case 'titles': report = { titleRace: this.titles(H) }; break;
+301:      case 'month': report = this.monthReport(H, a); break;
+302:      case 'homeruns': report = this.hrReport(H, a, page); break;
+303:      case 'awards': report = { official: H.getAwards({ year: a.year ? num(a.year) : undefined }), sponsorInProgress: S && !S.awardsDone ? H.getSponsorAward
+304:      case 'fanvotes': report = H.getFanVotes({ year: a.year ? num(a.year) : undefined }); break;
+305:      case 'body': report = a.player ? H.getBody({ id: this.findPlayer(H, a.player).id, days: a.days ? num(a.days) : undefined }) : H.getBody({ team: a.team

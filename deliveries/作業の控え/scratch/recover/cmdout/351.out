@@ -1,0 +1,38 @@
+48 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/state_hash.js
+2:// 同じセーブ（ブラウザの形）を読みこみ、1日ごとに乱数（Math.random）を同じ種に入れなおしてから1日すすめ、
+4:// node state_hash.js <html> <state.json> [日数=6] [画面を描きながら=1]
+7://   このゲームの試合の乱数は Math.random で、画面のアニメーション（タイトル画面など）も Math.random を引く。
+9://   また、描いているあいだ（1日と1日の間）に画面が Math.random を何回引いたかを数えて出す（uiRandPerDay）。
+10://   1日の処理（G.soloNextDay）は同期の処理なので、その間に画面のアニメーションは割りこめない。
+15:// v2b：ゲームの乱数は、読みこみのときの Math.random をとっておいたもの（const baseRandom = Math.random）。
+16://   あとから Math.random を入れかえても、ゲームの乱数は変わらない。そこで、ページのスクリプトより前に、
+17://   種を入れなおせる・引いた回数を数える Math.random を入れておく（ゲームの乱数も画面の乱数もこの関数になる）。
+25:    window.__reseed = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } x = h || 1; };
+26:    window.__reseed('boot61');
+27:    Math.random = () => { window.__rcnt++; x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+37:  await B.p.evaluate(j => { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, fs.readFileSync(stateF, 'utf8'));
+41:    sim.push(await B.p.evaluate(d => { const G = window.__game, N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; window.__reseed('day' + d); const c0 = window.__rcnt; G.soloNextDay(); G.morningNotes = []
+46:  console.log(JSON.stringify({ file: path.basename(file), days: DAYS, draw: DRAW, hash: h, simRandPerDay: sim, uiRandPerDay: ui, errors: B.errs.slice(0, 5) }));
+// ヘッドレス版とブラウザ版（通常の画面）の一致：同じセーブ・同じ乱数・同じ采配で、N日進めた結果がまったく同じか
+// node off_hl_equiv.js <html> <headlessDir> <state.json> <days> <out.json> [seed]
+const { boot, days } = require('./lib'); const fs = require('fs'); const crypto = require('crypto');
+const SNAP = `(()=>{ const N=window.__game.state.npb, S=N.S; const h=o=>JSON.stringify(o); return { day: window.__game.state.day, done:S.done, st:h(S.st), bs:h(S.bs), ps:h(S.ps), log:h((S.log||[]).map(e=>[e.r,e.s,e.ls,e.w,e.l,e.sv])), hrp:h((N.hrp&&N.hrp.y)||{}), apa:h(S.apa||{}), rng: window.Math.random.getState ? window.Math.random.getState() : null }; })()`;
+const hash = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
+(async () => {
+  const [html, hdir, st, nd, out, seedA] = process.argv.slice(2); const seed = seedA ? +seedA : 7, n = +nd, j = fs.readFileSync(st, 'utf8');
+  // ブラウザ版（決まった結果のモード）
+  const B = await boot(html, { seed, det: true });
+  await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, j);
+  await B.p.evaluate(() => window.__TM_DET_RESET());
+  const tb = Date.now(); await days(B.p, n); const msB = Date.now() - tb;
+  const b = await B.p.evaluate(s => eval(s), SNAP); await B.b.close();
+  // ヘッドレス版
+  const { DotHeadless } = require(hdir + '/headless-api.js');
+  const H = new DotHeadless({ seed, det: true }); H.G.state = JSON.parse(j); H.G.stack = []; H.G.morningNotes = []; H.API.openNPB(H.G); H.resetRng();
+  const th = Date.now(); for (let i = 0; i < n; i++) H._day(); const msH = Date.now() - th;
+  const N = H._N(), S = N.S, hh = o => JSON.stringify(o); const h = { day: H.G.state.day, done: S.done, st: hh(S.st), bs: hh(S.bs), ps: hh(S.ps), log: hh((S.log || []).map(e => [e.r, e.s, e.ls, e.w, e.l, e.sv])), hrp: hh((N.hrp && N.hrp.y) || {}), apa: hh(S.apa || {}) };
+  const keys = ['day', 'done', 'st', 'bs', 'ps', 'log', 'hrp', 'apa'], diff = keys.filter(k => String(b[k]) !== String(h[k]));
+  const R = { days: n, seed, msBrowser: msB, msHeadless: msH, same: diff.length === 0, diff, browser: Object.fromEntries(keys.map(k => [k, k === 'day' || k === 'done' ? b[k] : hash(b[k])])), headless: Object.fromEntries(keys.map(k => [k, k === 'day' || k === 'done' ? h[k] : hash(h[k])])), headlessErrors: H.errors.slice(0, 5), browserErrors: B.errs.slice(0, 3) };
+  if (diff.includes('log')) { const L1 = JSON.parse(b.log), L2 = JSON.parse(h.log); const i = L1.findIndex((x, k) => JSON.stringify(x) !== JSON.stringify(L2[k])); R.firstLogDiff = { i, browser: L1[i], headless: L2[i] }; }
+  console.log(JSON.stringify(R)); fs.writeFileSync(out, JSON.stringify(R, null, 1)); process.exit(0);
+})();

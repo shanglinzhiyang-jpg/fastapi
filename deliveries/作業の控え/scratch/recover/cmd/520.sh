@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/s3/t; ls -la d1_* 2>/dev/null; for m in shadow physics-v1; do echo "== $m"; tail -c 600 d1_$m.log 2>/dev/null; done; tail -5 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/bu2arhzm0.output; tail -3 $S/work/s1/t/zh_a2.log | cut -c1-300

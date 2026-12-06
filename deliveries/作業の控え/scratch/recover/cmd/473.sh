@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; mkdir -p $S/work/s3/t; cd $S/harness; nohup bash -c 'for m in legacy shadow physics-v1; do timeout 5400 node d1_tags.js ../headless142 ../work/s3/t/d1_$m.json $m 41 > ../work/s3/t/d1_$m.log 2>&1; echo EXIT $? >> ../work/s3/t/d1_$m.log; done; touch ../work/s3/t/d1.done' > /dev/null 2>&1 &
+echo started

@@ -1,0 +1,34 @@
+async function kmLiveRound(sc, g, N) {
+  const S = N.S, out = { games: [], farm: [], notes: [], toasts: [] }, D = rdMD(S, S.done), r = S.done, rmd = roundMd(S, r);
+  CUR_G = g; CUR_N = N; CUR_OUT = out; BALL_CUR = ballOf(S.y);
+  const pairs = typeof p5Pairs === 'function' ? p5Pairs(N, S, r) : roundPairs(S, r), pair = pairs.find(([h, a]) => h === N.mgr.team || a === N.mgr.team);
+  if (!pair) return false;
+  const res = await kmLiveGame(sc, g, N);
+  if (!res) return false;
+  try { playRoundR(g, N, S, out, { [pair[0] + '|' + pair[1]]: res }); } catch (e) { console.error('[live] round', e); }
+  try { evDispatch(g, N, out.notes); } catch (e) { }
+  deliverMorning(g, N, out);
+  const ms = g.morningNotes || []; g.morningNotes = [];
+  for (const t of ms.slice(-10)) { const ls = String(t).split('\n'), m = /^【(.+)】$/.exec(ls[0]); sc.queue.push(m ? { title: m[1], text: ls.slice(1) } : { title: 'おしらせ', text: ls }); }
+  sc.say(`${D.m}月${D.d}日の試合が終わった`);
+  try { if (g.saveSoon) g.saveSoon(); } catch (e) { }
+  return true;
+}
+const _lvSoloNext = soloNext;
+soloNext = async function (sc, g, N, days, auto) {
+  if (kmOn(N) && days === 1 && !KM_BATCH && kmLiveOn(N) && typeof ptWant === 'function' && ptWant(sc)) {
+    const pend = kmPending(g, N);
+    if (pend >= 1 && S_hasMyGame(N)) {
+      const ok = await kmLiveRound(sc, g, N);
+      if (!ok&&N.ai1035Checkpoint)return;
+      if (ok) { if (pend === 1) return _lvSoloNext(sc, g, N, 1, auto); return; }
+    }
+  }
+  return _lvSoloNext(sc, g, N, days, auto);
+};
+function S_hasMyGame(N) { const S = N.S; if (!S || S.done >= S.N) return false; try { const pairs = typeof p5Pairs === 'function' ? p5Pairs(N, S, S.done) : roundPairs(S, S.done); return pairs.some(([h, a]) => h === N.mgr.team || a === N.mgr.team); } catch (e) 
+// ホームの行：試合采配のオン・オフ
+const _lvRows = soloRows;
+soloRows = function (g, N) { const r = _lvRows(g, N); try { if (kmOn(N)) r.push({ kind: 'act', id: 'mgr_live', label: '試合采配', sub: kmLiveOn(N) ? 'する（1球・1打席ずつ指示）' : 'しない（自動で進む）' }); } catch (e) { } return r; }
+const _lvHomeAct = homeAct;
+homeAct = async function (sc, g, N, id) {

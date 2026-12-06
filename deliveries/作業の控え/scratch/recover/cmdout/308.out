@@ -1,0 +1,3 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzcshadow.js:215:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'functio
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzcshadow.js:226:  bp2Sync(N);
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzftx.js:49:  try { BP2.sync(N); } catch (e) { }

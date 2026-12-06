@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/work/s1/mods_s1; mkdir -p $S/work/s2/mods_s2; cp $S/work/s1/mods_s1/* $S/work/s2/mods_s2/; grep -n "function bp2ModeOf\|function bp2Sync\|function bp2Install" $S/work/s2/mods_s2/tm_O53_99_zzzcshadow.js; sed -n 15,24p $S/work/s2/mods_s2/tm_O53_99_zzzftx.js

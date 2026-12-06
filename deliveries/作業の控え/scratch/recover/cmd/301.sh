@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t; ps aux | grep -E "node (s1_|--expose)" | grep -v "grep\|timeout\|bash -c" | awk '{print $3,$4,$12,$13,$14,$15}'; free -m | sed -n 2p; tail -n 2 $S/zh_a.log | cut -c1-120; tail -n 1 $S/zh_old.log | cut -c1-120; cat $S/st_140_leg.log | cut -c1-60; ls $S | grep -E "dr_141|z7" 

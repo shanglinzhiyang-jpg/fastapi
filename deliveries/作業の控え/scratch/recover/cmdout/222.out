@@ -1,0 +1,6 @@
+cat: 'base_*.log': No such file or directory
+find: ‘base_leg’: No such file or directory
+find: ‘base_sh’: No such file or directory
+find: ‘base_ph’: No such file or directory
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           0          15

@@ -1,0 +1,11 @@
+22:  p.on('pageerror', e => errs.push('pageerror: ' + (e.stack || e.message).slice(0, 600)));
+35:      const G = window.__game; G.state = st; G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); return true; });
+41:    const days = n => p.evaluate(n => { const G = window.__game; for (let i = 0; i < n; i++) { const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; G.soloNextDay(); G.morningNotes = []; } return G.state.day; }, n);
+55:    // 「次の日へ」（ホームの画面の操作と同じ soloNext）の途中の失敗：画面におしらせが出る・続きは進まない
+62:      if (m.kind === 'info') await p.mouse.click(206, 864); else await p.evaluate(() => { const sc = window.__game.ui(), m = sc.modal; sc.modal = null; try { m.res(0); } catch (e) { } });
+65:    const v5 = await evA(`(async function(){ const G = window.__game, N = G.state.npb, sc = G.ui(); if (!sc) return { err: '画面がない' }; const q0 = sc.queue ? sc.queue.length : -1, d0 = N.S.done, l0 = N.lastDay, day0 = G.state.day, n0 = BP4TXF.n; BP4
+66:      await soloNext(sc, G, N, 7, false); return { q0, queue: (sc.queue || []).map(q => q.title), done: [d0, N.S.done], lastDay: [l0, N.lastDay], day: [day0, G.state.day], n: BP4TXF.n - n0, halt: BP4TXF.halt, depth: BP4TXF.depth, consumed: BP4_S.inject === 
+69:    if (shot) await p.screenshot({ path: shot });
+72:      !v5.err && v5.consumed && v5.n === 1 && v5.queue.includes('物理エンジンのエラー') && v5.done[0] === v5.done[1] && v5.lastDay[0] === v5.lastDay[1] && v5.halt === false && v5.depth === 0
+75:    await p.evaluate(() => { const sc = window.__game.ui(); if (sc && sc.queue) sc.queue.length = 0; });
+83:  } catch (e) { T('BP4-UI-ERR', '試験の途中で止まった', false, String(e && e.stack || e).slice(0, 600)); }

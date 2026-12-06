@@ -1,0 +1,13 @@
+function evDispatch(g, N, notes) {
+  if (!N || !N.me || (N.opt && N.opt.ev === 'off')) return;
+  for (const t of notes || []) {
+    const ls = String(t).split('\n'), m = /^【(.+)】$/.exec(ls[0]); if (!m) continue;
+    const title = m[1], body = ls.slice(1).join('\n');
+    for (const [re, f] of EV_RULES) { if (!re.test(title)) continue; const r = f(body, N, title); if (r) evPush(N, r[0], r[1] || {}); break; }
+  }
+}
+// 日々のドラマ（シーズン中にときどき）
+function evDaily(g, N, S, day, md, out) {
+  const me = N.me; if (!me || (N.opt && N.opt.ev === 'off')) return;
+  if (!(me.st === 'pro' || me.st === 'mlb' || isMinor(me))) return;
+  if (!(md >= 32 && md <= 88) || day - num(N.evLast) < 9 || !chance(0.07)) return;

@@ -1,0 +1,28 @@
+    $('startLabel').textContent = mgr ? '監督に就任する！' : 'プレイボール！';
+    $('startSub').textContent = mgr ? '開幕前から指揮をとる（12球団を同じ年にすると、その年のペナント）' : 'ポジションは、はじめてから決める';
+  }
+  async function start(st, fresh) {
+    hideAll(); FX('stop');
+    G.state = st; G.stack = []; G.morningNotes = [];
+    if (!API) { alert('起動に失敗しました'); return; }
+    if (fresh && st.mode === 'mgr') {
+      const sp = st.special && st.special[st.mgrTeam], nm = verOf(st.mgrTeam, sp || 2004).name, others = Object.entries(st.special || {}).filter(([t]) => t !== st.mgrTeam);
+      if (st.custom) { G.morningNotes.push(`【球団創設】\n「${st.custom.name}」が${TEAM_N[st.custom.slot] ? TEAM_N[st.custom.slot][1] : ''}・リーグに参戦する。あなたは初代監督だ。\nまずは�
+      const lgN = others.length ? `\nリーグには再現チームも参戦：${others.map(([t, y]) => `${y}年の${shortOf(t, y)}`).join('、')}。` : '';
+      if (!st.custom) G.morningNotes.push(`【監督就任】\n${st.lgYear ? `${st.lgYear}年の${nm}を率いて、${st.lgYear}年のペナントに挑む。` : sp ? `${sp}年の${nm}を率いて、2004年のペナン�
+    else if (fresh) { const R = ROUTES[st.route] || ROUTES.hs1; G.morningNotes.push(`【あなたの野球人生がはじまる】\n${R.note}\n「次の日へ」で1日がすすむ。まずは「ポジションを決め�
+    try { await API.openNPB(G); } catch (e) { console.error('[host] open', e); }
+    if (fresh) G.saveSoon();
+    // いちばん下の画面が閉じられたら、タイトルへ
+    G.stack = []; showTitle();
+  }
+  // openNPB のあとに積まれた朝のおしらせを、最初の画面に流す
+  const _push = G.push.bind(G);
+  G.push = s => { _push(s); if (G.stack.length === 1 && G.morningNotes.length && s.queue) { for (const t of G.morningNotes) { const ls = String(t).split('\n'), m = /^【(.+)】$/.exec(ls[0]); s.queue.push(m ? { title: m[
+---
+138330:    G.state = st; G.stack = []; G.morningNotes = [];
+tm_O53_99_zzzkp7.js
+tm_O53_99_zzzoffrec.js
+tm_O53_99_zzzzp7ui.js
+tm_O53_99_zzzzs1dr.js
+tm_O53_99_zzzzs1zh.js

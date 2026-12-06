@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; wc -l $S/harness/state_hash.js; grep -n "seed\|Math.random\|__rng\|soloNextDay\|hash" $S/harness/state_hash.js | cut -c1-220 | head -30; cat $S/harness/off_hl_equiv.js | cut -c1-400

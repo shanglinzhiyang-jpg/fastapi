@@ -1,0 +1,6 @@
+scripts 54 paths 32 missing 5
+MISSING out/r76/pq_state.json ← run.sh: t pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O5
+MISSING work/bp10/r100map ← run.sh: t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node 
+MISSING work/bp10/r100save ← run.sh: t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/
+MISSING work/s2/r100_h1 ← run.sh: t s2_h1 1800 node s2_h1.js $S/work/s2/r100_h1 $O/s2_h1.json 
+MISSING work/s2/r100_mode ← run.sh: t s2_mode 3600 node s2_mode.js $HD $S/work/s2/r100_mode $O/s

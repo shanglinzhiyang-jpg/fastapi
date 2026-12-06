@@ -1,0 +1,16 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/r98map
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/r98save
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/after_chain.sh:2:# ブラウザの流れのあとで性能（before・after）、両方の流れが終わったら r98
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/after_chain.sh:9:cd $S && bash out/r98/go.sh > $W/r98_go.out 2>&1
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/pack93.sh:45:# 試験の結果：納品92までのもの＋r98
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/pack93.sh:48:mkdir -p $R/r98
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/pack93.sh:49:(cd out/r98 && find . -type f ! -path '*_tmp/*' ! -path './w4*' ! -name '*.save.json' -size -2M ! -path '*shots/*' ! -path './buis/*' ! -path './f
+o39reg
+o39reg.log
+o40reg
+o44reg
+o44reg.done
+o44reg.out
+o44reg.start
+r97
+r98

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -o "command: '[a-zA-Z]*'" $S/harness/s2_mode.js | sort | uniq -c; grep -o "'[a-zA-Z]*Day[s]*'\|nextDay\|advanceDays" $S/headless143/headless-api.js | sort -u | head; grep -n "getPhysicsStatus" $S/headless143/headless-api.js | head -2 | cut -c1-300

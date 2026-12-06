@@ -1,0 +1,20 @@
+total 28
+drwxr-xr-x 3 root root 4096 Dec  6 22:02 .
+drwxr-xr-x 4 root root 4096 Dec  6 22:02 ..
+-rw-r--r-- 1 root root   36 Dec  6 22:02 h1.log
+-rw-r--r-- 1 root root   38 Dec  6 22:02 mode.log
+-rw-r--r-- 1 root root   38 Dec  6 22:02 mode2.log
+-rw-r--r-- 1 root root   38 Dec  6 22:01 open.log
+drwxr-xr-x 2 root root 4096 Dec  6 22:02 u2b
+ls: cannot access '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/r100_mode/base.json': No such file or directory
+ls: cannot access '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r76/pq_state.json': No such file or directory
+-rw-r--r-- 1 root root 5374616 Dec  6 10:45 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r98/p61/three/s0.browser.json
+-rw-r--r-- 1 root root 8439742 Dec  1 18:44 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/trk/browser.json
+NOTES_94.md
+REPORT_S2_draft.md
+build_O57x.log
+hlbuild_O57x.log
+mods_s2
+rb.sh
+rb_O57x.out
+t

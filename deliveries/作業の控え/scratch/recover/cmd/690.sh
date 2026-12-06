@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; until grep -q "^EXIT" $S/work/s3/t/heap_shadow.log; do sleep 3; done; tail -3 $S/work/s3/t/heap_shadow.log | cut -c1-400; node -e 'const R=require(process.argv[1]);console.log(JSON.stringify(R.steps[0]))' $S/work/s3/t/heap_shadow.json

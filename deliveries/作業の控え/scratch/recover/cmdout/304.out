@@ -1,0 +1,17 @@
+killed
+#!/bin/bash
+# S1：残りの試験の順番。いま走っている試験（zh・stat・q2）が終わってから始める
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; T=../work/s1/t
+r() { local n=$1 to=$2; shift 2; timeout $to "$@" > $T/$n.log 2>&1; echo "EXIT $?" >> $T/$n.log; }
+( r st_141a_leg 5400 node s1_stat.js ../headless141a $T/st_141a_leg.json legacy 41,42,43 ) &
+LA=$!
+while pgrep -f "node s1_zh" > /dev/null; do sleep 30; done
+r() { local n=$1 to=$2; shift 2; timeout $to "$@" > $T/$n.log 2>&1; echo "EXIT $?" >> $T/$n.log; }
+# 1) 数える測定（3シーズン）と成績の変化（並べて3本）
+( wait $LA
+  r st_141a_ph 5400 node s1_stat.js ../headless141a $T/st_141a_ph.json physics-v1 41
+  r st_141a_sh 5400 node s1_stat.js ../headless141a $T/st_141a_sh.json shadow 41 ) &
+( r st_140_ph 5400 node s1_stat.js ../headless140 $T/st_140_ph.json physics-v1 41
+  r st_140_sh 5400 node s1_stat.js ../headless140 $T/st_140_sh.json shadow 41
+  r m_P3 7200 node --expose-gc --max-old-space-size=7000 s1_meas.js ../headless141a $T/mw_P3 $T/m_P3.json P3 3 ) &
+( r m_P0 7200 node --expose-gc --max-old-space-size=7000 s1_meas.js ../headless140 $T/mw_P0 $T/m_P0.json P0 3

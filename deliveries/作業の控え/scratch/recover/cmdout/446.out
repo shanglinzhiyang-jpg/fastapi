@@ -1,0 +1,87 @@
+    const seq = SFX[n] || SFX.cursor; let t = AC.currentTime;
+    for (const [f, d] of seq) { const o = AC.createOscillator(), gn = AC.createGain(); o.type = 'square'; o.frequency.value = f; gn.gain.setValueAtTime(0.035, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(gn); gn.connec
+  }
+
+  // ---- くらしの記録（体力・健康・高校の野球部・お金の記録） ----
+  function lsOf(st) {
+    st.flags = st.flags || {};
+    let ls = st.flags.ls;
+    if (!ls || typeof ls !== 'object') ls = st.flags.ls = { v: 1, stats: { gaku: 40, tai: 60, kan: 40, yu: 45, sei: 40, ken: 82 }, hist: [], ledger: [], high: null };
+    ls.stats = ls.stats || { gaku: 40, tai: 60, kan: 40, yu: 45, sei: 40, ken: 82 }; ls.hist = ls.hist || []; ls.ledger = ls.ledger || [];
+    return ls;
+  }
+  const HOOKS = [];
+
+  // ---- ゲーム本体（場面の重なり・お金・時間） ----
+  class Game {
+    constructor() { Object.assign(this, { stack: [], state: null, canvas: cv, input, map: null, busy: 0, fade: 0, pendingTips: [], morningNotes: [], solo: true, auto: null, lastSave: '' }); try { this.sfxOn = localStorage.getItem('dotnpb_sf
+    get top() { return this.stack[this.stack.length - 1] || null; }
+    get weekday() { return ((this.state ? num(this.state.day, 1) : 1) - 1) % 7; }
+    push(s) { this.stack.push(s); }
+    pop(s) { const i = s ? this.stack.lastIndexOf(s) : this.stack.length - 1; if (i >= 0) this.stack.splice(i, 1); }
+...
+    return { name: `${st.profile.familyName} ${st.profile.givenName}`, age, y, where };
+  }
+
+  // ---- プロ野球の部分とつなぐ ----
+  const G = new Game();
+  window.__game = G;
+  const E = {
+    Un: () => { }, Tn: f => { HOOKS.push(f); },
+    fl: g => (g && g.state ? lsOf(g.state) : null),
+    er: (g, t, k) => { const ls = lsOf(g.state); ls.hist.push({ d: num(g.state.day, 1), a: E.en(g.state), t: String(t), k: k || 'life' }); if (ls.hist.length > 400) ls.hist.shift(); },
+    Kj: (g, ls, item) => { const w = Math.floor((num(g.state.day, 1) - 1) / 7) + 1; let o = ls.ledger.find(x => x.w === w); if (!o) { o = { w, items: [] }; ls.ledger.push(o); if (ls.ledger.length > 10) ls.ledger.shift(); } o.items.push(item); },
+    wu: (ls, d, m = 1) => { const out = []; for (const k in d) { const v = num(d[k]); if (!v || !(k in ls.stats)) continue; const b = ls.stats[k]; ls.stats[k] = clamp(b + Math.round(v * m), 0, 100); if (ls.stats[k] !== b) out.push(k); } return out; },
+    en: st => (st && st.profile ? num(st.profile.age, 18) + Math.floor((num(st.day, 1) - 1) / 120) : 20),
+    I: v => '¥' + Math.round(num(v)).toLocaleString('ja-JP'),
+    Tlt: v => Math.round(num(v)),
+    Bf: st => (st && st.profile) || { familyName: '', givenName: '' },
+    Mc: d => Math.floor((d - 1) / 7) + 1,
+    tt: { sfx: n => sfx(n) },
+    Oa: Game,
+  };
+  let API = null;
+  try { API = NPB_factory(E); API.install(); } catch (e) { console.error('[host] factory', e); }
+  window.__solo = { G, E, API, HOOKS, newState, start, loadSave };
+
+  // ---- 画面を描く・すすめる（1秒に60回） ----
+  let acc = 0, last = performance.now();
+  function frame(now) {
+    acc += Math.min(100, now - last); last = now;
+    let n = 0;
+    while (acc >= 1000 / 60 && n < 4) { acc -= 1000 / 60; n++; input.tick(); try { if (G.stack.length) G.update(); } catch (e) { console.error('[host] update', e); } }
+    if (n) draw();
+    requestAnimationFrame(frame);
+  }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#02040a'; ctx.fillRect(0, 0, cv.width, cv.height);
+    const S = G.stack; if (!S.length) return;
+    let i = S.length - 1; while (i > 0 && !S[i].opaque) i--;
+    for (let j = Math.max(0, i); j < S.length; j++) { ctx.save(); ctx.setTransform(2, 0, 0, 2, 0, 0); try { S[j].draw(ctx, G); } catch (e) { console.error('[host] draw', e); } ctx.restore(); }
+  }
+  requestAnimationFrame(frame);
+
+  // ---- 新しいゲーム ----
+  const ROUTES = {
+    hs1: { age: 15, hs: 0, note: '高校1年の春。野球部に入部した。3年間で甲子園とプロをめざす。' },
+    hs3: { age: 17, hs: 2, note: '高校3年の春。最後の夏が近い。プロ志望届を出すか、進学か。' },
+    grad: { age: 18, hs: -1, note: '高校を卒業したばかり。大学・独立リーグ・入団テストなど、道はいくつもある。' },
+    univ: { age: 22, hs: -1, note: '大学を卒業したばかり。社会人野球・独立リーグ・入団テストからプロをめざす。' },
+    late: { age: 25, hs: -1, note: '25歳。遅咲きの挑戦。入団テストや独立リーグで、最後の夢を追う。' },
+  };
+  function newState(o) {
+    const mgr = o.mode === 'mgr', R = ROUTES[o.route] || ROUTES.hs1;
+    const st = { v: 1, solo: 1, name: `${o.family} ${o.given}`, day: 1, clock: { min: 420 }, money: mgr ? 1000000 : R.age >= 22 ? 300000 : 30000, fame: 0, fans: 0, stamina: 100, maxStamina: 100, life: { stress: 15, hunger: 70 },
+      profile: { familyName: o.family, givenName: o.given, age: mgr ? 45 : R.age, gender: 'm' }, look: { hair: 'short', hairColor: o.hair || 'black', skin: o.skin || 'fair' }, flags: {}, route: mgr ? 'mgr' : o.route, evInit: o.ev === 'off' ? 'off' : 'on',
+      mode: mgr ? 'mgr' : 'player', realRoster: o.real !== 'fake' };
+    if (mgr) st.mgrTeam = o.team || 'G';
+    if (mgr && o.capt === 'pick') st.flags.captPick = 1; // 始めたらすぐ、キャプテン・選手会長を指名する
+    if (mgr && o.build === 'custom') st.custom = { slot: o.team || 'G', name: o.cName || 'ドット・ドリームス', short: o.cShort || 'ドット', color: o.cColor || '#c8102e', budget: o.cBudget || 'std' };
+    // リーグ編成：2004年以外を選んだ球団だけ記録する
+    if (st.realRoster) { const sp = {}; for (const [t, y] of Object.entries(o.league || {})) if (+y && +y !== 2004) sp[t] = +y; if (o.sp && o.team) sp[o.team] = +o.sp; if (Object.keys(sp).length) st.special = sp; }
+    // リーグ全体を同じ年の再現にしたときは、その年のペナントから始める（日付をその年の開幕前に）
+    if (mgr && st.special) { const ys = [...LG_C, ...LG_P].map(t => +st.special[t] || 2004); if (ys.every(y => y === ys[0]) && ys[0] !== 2004) { if (ys[0] < 2004) { st.yOff = ys[0] - 2004; st.day = 1; } else st.day = (ys[0] - 2004) * 120 + 1; st.lgYear = ys[0]; } }
+    const ls = lsOf(st);
+    if (!mgr && R.hs >= 0) ls.high = { entry: 2004 - R.hs, club: 'yakyu', clubN: 0, grad: false, name: '県立ドット高校' };
+    return st;
+  }

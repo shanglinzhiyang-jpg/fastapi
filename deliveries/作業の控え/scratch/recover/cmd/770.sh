@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; T=$S/work/s1/t; ls -la --time-style=+%T $T/t_P*.log $T/m_P*.log $T/st_*.log 2>/dev/null | awk '{print $6, $7}'; tail -2 $T/t_P0_1.log | cut -c1-300

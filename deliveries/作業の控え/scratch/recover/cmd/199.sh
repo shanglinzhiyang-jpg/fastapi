@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; for n in O57wa O57wb O57w; do echo "$n: $(tail -3 work/s1/build_$n.log | tr '\n' ' ' | cut -c1-200)"; echo "  zh=$(grep -c zoneHotS1 out/dot-npb.$n.html) dr=$(grep -c s1drDetach out/dot-npb.$n.html)"; done; grep -c zoneHotS1 headless141a/engine.js headless141/engine.js; grep -c s1drDetach headless141b/engine.js

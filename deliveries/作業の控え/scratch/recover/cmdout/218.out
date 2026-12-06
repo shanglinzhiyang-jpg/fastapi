@@ -1,0 +1,13 @@
+OK
+after_d0.log
+after_d1.log
+after_d1_2.log
+before_d0.log
+before_d1.log
+before_d1_2.log
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/after_chain.sh
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/br_chain.sh
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/perf2_chain.sh
+2:# 2回目の state_hash（この版）：canvas_qa の before の測りなおしのあと（Chromium は1つずつ）
+7:r sh/before_d1_2 node state_hash.js ../root90/var/O57v0/out/dot-npb.O57v0.html ../out/r76/pq_state.json 6 1
+8:r sh/after_d1_2 node state_hash.js ../out/dot-npb.O57v.html ../out/r76/pq_state.json 6 1

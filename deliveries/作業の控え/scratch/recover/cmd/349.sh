@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; (bash work/s2/rb.sh O57x work/s2/mods_s2 headless142 > work/s2/rb_O57x.out 2>&1; echo EXIT $? >> work/s2/rb_O57x.out) & echo started

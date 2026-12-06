@@ -1,0 +1,5 @@
+grep: zh_old.log: No such file or directory
+grep: zh_old.log: No such file or directory
+19:const prewarm = (H, how) => { // 開始前に全選手の値を先に作る（作る順を変える）。'ui' は試合の画面と同じ呼び方。'old' は少し前の能力で先に作る（画面が能力の変わる前に呼んだ場合）
+23:    if (how === 'old') H.ev('zoneHot')(id, { ...p, pow: Math.max(0, Number(p.pow) - 3), con: Math.max(0, Number(p.con) - 3) });
+52:    for (const how of ['fwd', 'rev', 'old']) { const x = await caseRun(base, { prewarm: how }); rec(`${tag4}[${mode}] prewarm-${how}`, `開始前に全選手の値を先に作る（${how}）`, OLD ? null : same(ref, x), { x, sameAsOn: same(on, x) 

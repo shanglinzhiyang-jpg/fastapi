@@ -1,0 +1,8 @@
+109667:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: 
+const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: bp2SetMode, sync: bp2Sync, installed: bp2Installed, summary: bp2Summary, log: bp2Log, reset: bp2Reset, mark: bp2Mark, rollback: bp2Rollback, setTrace: bp2SetTrace });
+try { if (typeof window !== 'undefined' && !window.__HEADLESS) window.__bp2 = BP2; } catch (e) { }
+
+
+109667:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: bp2SetMode, sync: bp2Sync, installed: bp2Installed, summary: bp2Summary, log: bp2Log, reset: bp2Reset, mark: bp2Mark, rollback: bp2Rollback, setTrace: bp2SetTrace });
+110644:  let bpm = null; try { bpm = BP2.mark(); } catch (e) { bpm = null; }
+111239:const BP5 = Object.freeze({ VER: BP5_VER, EXTRAS: BP5_EXTRAS, COVERAGE: BP5_COVERAGE, K: BP5_KG, extrasOf: bp5ExtrasOf, check: bp5Check, sync: bp5Sync, set: bp5Set, xp: bp5Xp, buntOn: bp5BuntOn, buntGen: bp5BuntGen, summary: bp5Summary, log: bp5Log, reset: bp5Reset, mark: bp5Mark, rollback: bp5Rollback });

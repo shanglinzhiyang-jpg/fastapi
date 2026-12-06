@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57y.html; grep -nE "^(let|var) [A-Za-z0-9_]+ *= *(\[\]|null|\{\}|new Map|new Set|0|false|'')" $F | wc -l; grep -nE "^(let|var) [A-Za-z0-9_]+ *= *(\[\]|new Map|new Set|\{\})" $F | cut -c1-120 | head -80

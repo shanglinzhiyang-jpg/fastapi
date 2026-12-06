@@ -1,0 +1,7 @@
+14:  * the 1035 FINAL engine region is byte-identical
+27:FINAL_START = 'const AI1035 = Object.freeze('
+98:    # O39 から：1035 FINAL の中のべき乗の書き方2か所だけ、同じ計算をどこでも同じ値になる Math.pow に書きかえることを許す（判断の手順は同じ）
+103:                sys.exit('[build] 1035 FINAL det-pow anchor missing — refused')
+106:        sys.exit('[build] 1035 FINAL region changed — refused')
+118:                     'guards': {'outside_factory_identical': True, 'final1035_identical': allowed_final == final_region, 'final1035_only_det_pow_rewrites': allowed_final != final_region,
+119:                                'final1035_sha256': sha(final_region.encode('utf-8'))}})

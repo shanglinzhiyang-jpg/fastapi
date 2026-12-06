@@ -1,0 +1,34 @@
+s3_fault_hl.js
+s3_lib.js
+d1_ctl.js
+safe_rm.sh
+inputs_protect.js
+inputs_scan.js
+d1_tags.js
+heavy.sh
+s2_h1.js
+s2_u4diag.js
+p7_c.js
+bp2_api.js
+p7_c.js.s2bak
+bp2_api.js.s2bak
+bp7_three.js
+off_hl_equiv.js
+off_hl_equiv.js.s2bak
+s2_open.js
+s2_probe.js
+s2_mode.js
+s1_b4.js
+s1_z7.js
+s1_stat.js
+s1_meas.js
+s1_z9.js
+s1_base.js
+s1_dr.js
+s1_zh.js
+canvas_qa_p7.js
+p7_e.js
+90 s2_open.js
+16:  await p.addInitScript(() => {
+21:    window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { };
+23:  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1200);

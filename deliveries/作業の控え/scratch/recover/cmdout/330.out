@@ -1,0 +1,6 @@
+173:let BP2_ORIG = null, BP2_CUR = 'legacy'; // BP2_CUR：いまのセーブのモード（N を持たない試合を数えるためだけに使う。結果には使わない）
+174:function bp2Installed() { return !!BP2_ORIG; }
+175:function bp2Install() {
+193:    if (!N && BP2_CUR === 'physics-v1' && out && out.k === 'inplay' && typeof BP4_S !== 'undefined') { // P3-2 の対象外（N を持たない試合）。旧経路のまま。数えるだけ
+203:function bp2Uninstall() { if (!BP2_ORIG) return false; leadResponse = BP2_ORIG; BP2_ORIG = null; return true; }
+215:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1' || m.unknown) bp2Install(); else bp2Uninstall(); return m; }

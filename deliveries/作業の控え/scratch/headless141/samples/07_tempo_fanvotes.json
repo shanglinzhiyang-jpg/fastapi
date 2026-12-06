@@ -1,0 +1,8 @@
+{
+  "save": "kurose1995.json",
+  "commands": [
+    { "command": "getPlayerStats", "args": { "team": "T", "kind": "pit", "minOuts": 30, "limit": 10 } },
+    { "command": "getPlayerStats", "args": { "team": "T", "kind": "bat", "minPA": 30, "limit": 9 } },
+    { "command": "getFanVotes", "args": {} }
+  ]
+}

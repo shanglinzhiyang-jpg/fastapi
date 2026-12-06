@@ -1,0 +1,6 @@
+[stub] git add deliveries/計画/修正版S2_未知のモードの停止_計画と合格基準.md
+[stub] git commit -q -m S2 plan: add headless gaps (AI DIRECT swallows engine errors, live error lacks reason) with crit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018JtMvLWoGS1AZgH1D8ZESZ
+[stub] git log --oneline -1

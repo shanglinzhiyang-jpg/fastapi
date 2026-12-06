@@ -1,0 +1,25 @@
+AI_DIRECT_COMMAND.md
+README.md
+ai-analytics.js
+ai-dev.js
+ai-direct.js
+ai-manager.mjs
+ai-offseason.js
+ai-physics.js
+ai-roster.js
+ai-server.mjs
+ai-team.js
+engine.js
+headless-api.js
+headless-api.js.pre_s3
+headless-build.js
+headless-cli.mjs
+headless-env.js
+headless-live.js
+headless-live.js.pre_s3
+pdb.js
+samples
+schemas
+st DAYTX_WHAT = { '[npb] day': 'プロ野球の1日の処理', '[npb] ev dispatch': 'その日のできごとの処理', '[npb] morning': '朝の処理', '[km] daily': '監督の毎日の処理', '[cpu] front': 'CPU球団の編成', '[cpu] foreign': 'CPU球団の外国人選手の処理', '[farm] sim': '二軍の試合', '[host] hook': '毎日の処理', '[solo] auto
+
+2270

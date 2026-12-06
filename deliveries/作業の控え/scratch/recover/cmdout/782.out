@@ -1,0 +1,28 @@
+deliveries/試験基盤/:
+MANIFEST.json
+試験の入力の保護と重い試験の制限.md
+道具
+
+deliveries/試験基盤/道具:
+heavy.sh
+inputs_protect.js
+inputs_scan.js
+safe_rm.sh
+5:> 試験用セーブの誤削除防止として、試験入力の保護、ハッシュ管理、再生成手順の記録を行う。メモリ不足を防ぐため、重いブラウザ試験の同時�
+10:- **メモリ不足**：大きなヘッドレスの試験 `s1_zh.js`（1つで約 6 GB）が2つ動いているところに Chromium を起こし、zh の1つがメモリ不足で殺されました
+44:| `heavy.sh` | `bash heavy.sh <browser\|zh> <command...>` | 重い試験を、同時の数の決まりを守れるまで待ってから始める（4章） |
+49:## 4. 重い試験の同時実行の制限（`heavy.sh`）
+50:### 4.1 起きたこと（メモリ不足 4 回）
+53:| 1 | 12:42 | zh（`s1_zh.js`）2 つ＋Chromium で、zh の 1 つが殺された | 重い試験の数の決まりが無かった → 版1（R1〜R3）を作った |
+55:| 3 | 15:35 | モードの復元の試験 `mode_restore.js`（S2 の直す前の版で測る回）のページ（renderer）が 6.8 GB まで増え、cgroup のメモリ不足で殺された（Targ
+59:- 1・2 回目に殺されたのは S1 の zh の試験です。S1 の zh_a2 は `heavy.sh zh` でやりなおします（まだ終わっていません）。
+63:使い方：`bash heavy.sh <browser|bigbrowser|zh|meas|hl|stat> <command...>`
+75:  - `heavy.sh` で始めたもの（印のファイル `locks/run/<種類>.<pid>`。終わったら消す。プロセスが死んで残った印は数えない）。
+76:  - `heavy.sh` を通さずに動いているもの（プロセスの名前で数える）：`s1_zh.js`・`bp7_years.js`＝zh、`s1_meas.js`＝meas、`s1_stat.js`＝stat、`s3_fault_hl.js`・`s1_b4
+77:  - 種類ごとに、印の数＋道具の外のプロセスの数（先祖に heavy.sh があるプロセスは印で数え済みなので数えない）。
+80:- 版2.3（15:40）の直し（3回目のメモリ不足のあと）：種類 bigbrowser（見積もり 7000 MiB）を足した。動いている `heavy.sh` を壊さないよう、ファイルは�
+83:  - 同じ種類の「道具を通したもの（印）」と「道具を通さないもの（名前）」を、大きいほうだけとっていた。hl を道具で1つ、道具の外（S1 の s1
+89:- ブラウザの試験は `tb`（`heavy.sh browser`）、zh は `tz`（`heavy.sh zh`）で走らせます（r99・r100・r101 から）。
+90:- ヘッドレスの試験（`s3_fault_hl.js`・`s3_review_hl.js`・`mode_restore` のヘッドレスなど）は `heavy.sh hl` で走らせます（r101z・r101z3 から）。
+96:- `timeout` は `heavy.sh` の**中**に入れます（`bash heavy.sh hl timeout 3600 node …`）。外に置くと順番待ちの時間も数え、始まってすぐ切れます。
+115:- 動いている heavy.sh を壊さないよう、新しいファイルを作って `mv` で置きかえました。すでに待っていた古い heavy.sh は版2.5 のまま動きます。そ�

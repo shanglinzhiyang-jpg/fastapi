@@ -1,0 +1,5 @@
+[stub] git log --oneline -5
+[stub] git show --stat HEAD~0
+CI4
+計画
+試験基盤

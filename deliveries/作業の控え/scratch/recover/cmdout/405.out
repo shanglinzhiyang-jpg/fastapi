@@ -1,0 +1,4 @@
+48:    this.w.__lv = null; L.prom = this.ev('kmLiveRound')(sc, G, N); L.V = this.w.__lv;
+49:    if (!L.V) { const ok = await L.prom; this._live = null; throw bad('NO_GAME', `試合を始められませんでした（${ok}）`); }
+147:    this.ev('lvFinish')(V); const ok = await L.prom; const res = V.res;
+71697:async function kmLiveRound(sc, g, N) {

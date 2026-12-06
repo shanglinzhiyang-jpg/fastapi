@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps -o pid,ppid,etime,cmd -p 12799 | cut -c1-160; P=$(ps -o ppid= -p 12799 | tr -d ' '); ps -o pid,ppid,etime,cmd -p $P | cut -c1-200; pgrep -fc "^node s1_zh\.js"; echo "rc=$?"; b=$(pgrep -fc "^node s1_zh\.js" 2>/dev/null || echo 0); echo "b=[$b]"

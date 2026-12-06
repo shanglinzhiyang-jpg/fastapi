@@ -1,0 +1,6 @@
+31530:  say(t, col) { this.toast = { text: t, t: 0, col: col || UC.acc }; }
+67488:    if (msg) sc.say(msg, UC.bad); else { sc.say(`${farm[b].n}を一軍に、${up[a].n}を二軍に`); tt.sfx('ok'); }
+68893:    if (msg) sc.say(msg, UC.bad); else { tt.sfx('ok'); sc.say(`${b.n}を一軍に、${a.n}を二軍に`); }
+72283:const kmLkSay = t => { try { if (PT && PT.sc) PT.sc.say(t, UC.bad); } catch (e) { } };
+84875:      if (m <= 0.9 || hn >= 2) { const t = `変化球のキレが${lv7Pct(m)}%に落ちています${cause ? `（${cause.t.replace(/（.*$/, '')}）` : ''}${hn >= 2 ? `。抜け球も${hn}球` : ''}。`; A.say = t + A.say; const pr = A.recs.fin
+135064:{ const _sy = NpbScene.prototype.say; NpbScene.prototype.say = function (t, col) { if (P49.on && typeof t === 'string' && t.startsWith('画面の向き：')) t = '画面の向き：縦画面だけです（このゲームは縦画面専用）';

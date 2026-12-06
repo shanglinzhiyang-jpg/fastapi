@@ -1,0 +1,6 @@
+23
+14:const DAYTX = { n: 0, stop: 0, log: [], pre: null, preFail: null, force: false };
+50:  DAYTX.n++; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift();
+100:{ const _n = soloNext; soloNext = async function (sc, g, N) {
+126:{ const _l = kmLiveRound; kmLiveRound = async function (sc, g, N) {
+133:function daytxInfo() { return { ver: DAYTX_VER, off: daytxOff(), on: typeof window !== 'undefined' && window.__game 

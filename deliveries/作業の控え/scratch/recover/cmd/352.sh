@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; grep -ln "off_hl_equiv" harness/*.js out/r98/*.sh 2>/dev/null; grep -n "off_hl_equiv" out/r98/*.sh | cut -c1-250; grep -n "summary\b\|summary:" work/s2/mods_s2/tm_O53_99_zzzfcommit*.js 2>/dev/null | head -3; grep -ln "const BP4 = \|BP4 = Object.freeze" work/s2/mods_s2/*.js

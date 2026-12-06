@@ -1,0 +1,5 @@
+109642:function bp2Mark() {
+function bp2Mark() {
+  const b4 = typeof BP4_S !== 'undefined' ? BP4_S : null;
+  const b5 = typeof BP5_S !== 'undefined' ? BP5_S : null, b5a = b5 && b5.agg;
+  if (!BP2_S.n && !BP2_S.agg.n && !BP2_S.err && !(b4 && (b4.n || b4.skip || b4.err || b4.noN)) && !(b5a && (b5a.bunt.n || b5a.bunt.err || b5a.bunt.noN || b5a.xp.n))) return { empty: true };

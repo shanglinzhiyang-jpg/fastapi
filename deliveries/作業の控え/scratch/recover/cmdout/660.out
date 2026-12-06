@@ -1,0 +1,9 @@
+27002:  const a=N.ai1035Archive||(N.ai1035Archive=[]),y=N.S.y;
+27004:  const years=[...new Set(a.map(v=>v.y))].sort((x,z)=>z-x);if(years.length>10)N.ai1035Archive=a.filter(v=>v.y>=years[9]);
+28069:    heading('年度集計');if(!(N.ai1035Archive||[]).length)p('保存済みの過年度集計はありません。');else for(const a of N.ai1035Archive)p(a.y+'年　'+a.games+'試合　'+a.pitches+'球　'+a.model+'（年度集計）');
+28119:    const currentYear=N.S?.y,seasons=[...(N.ai1035Archive||[]),...(data?[{y:currentYear,model:data.model,tuning:data.tuning,stat:data.stat}]:[])];
+28158:    const current=yr?data:recent[0],previous=yr?(N.ai1035Archive||[]).filter(v=>v.y===N.S?.y-1&&sameModel(v)):recent.slice(1);
+129340://       dotnpb_log）に残す。セーブデータ本体は重くしない。どの試合を残したかの一覧（小さい）はセーブデータに入る（N.ai1035Arc）
+129359:function alogIdx(N) { N.ai1035Arc = isObj(N.ai1035Arc) ? N.ai1035Arc : {}; const A = N.ai1035Arc; if (!A.id) A.id = 'L' + Date.now().toString(36) + ((hashStr(String(Math.random())) >>> 0) % 1e6).toString(36); A.g = Array.isArray(A.g) ? A.g : []; return 
+129728:  const A = N.ai1035Arc && Array.isArray(N.ai1035Arc.g) ? N.ai1035Arc : { g: [] }; let e = A.g.find(x => x.k === gameId || String(x.round) === String(gameId) || `${x.y}-R-${x.round}` === gameId);
+129735:  F = F || {}; const S = N.S; if (!S) return { items: [] }; const G = typeof apgGames === 'function' ? apgGames(N) : [], items = [], arc = (N.ai1035Arc && N.ai1035Arc.g) || [], sn = t => TEAM[t] ? TEAM[t].short : t;

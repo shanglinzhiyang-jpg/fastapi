@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cat /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/b6koaa9n1.output | tail -n 60; echo ---; ps aux | grep -E "node|chrom" | grep -v grep | awk '{print $2,$3,$10,substr($0, index($0,$11),200)}' | head -20; ls -la $S/work/s1/t/

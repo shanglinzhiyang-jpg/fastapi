@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "1035" $S/root90/build/build.py | head -12 | cut -c1-220; grep -rn "1035\|g1035\|guard" $S/out/r100/*.sh | head -5 | cut -c1-200

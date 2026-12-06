@@ -1,0 +1,2 @@
+dir  c90dcf1059185ea0 headless142 | その版の HTML から headless-build.js で取り出したエンジンと、その時のヘッドレスの道具。写しは作っていない（HTML が残っていれば作り
+file f7a7d9dcbff14a08 out/dot-npb.O57x.html | その版のモジュールのフォルダから rb.sh（build.py）で作った HTML。納品 zip との対応は未確認。保管の写しから戻す

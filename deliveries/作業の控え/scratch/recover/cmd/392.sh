@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; cp ../work/s1/t/zh_a.log ../work/s1/t/zh_a.killed.log; cp ../work/s1/t/zh_a.json ../work/s1/t/zh_a.killed.json 2>/dev/null; (timeout 7200 node s1_zh.js ../headless141a ../work/s1/t/zh_a2 ../work/s1/t/zh_a2.json 30 shadow,physics-v1 > ../work/s1/t/zh_a2.log 2>&1; echo EXIT $? >> ../work/s1/t/zh_a2.log) > /dev/null 2>&1 & echo started

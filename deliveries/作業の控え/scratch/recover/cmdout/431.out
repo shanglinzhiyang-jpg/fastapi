@@ -1,0 +1,7 @@
+[stub] node pq_gen.js skipped
+EXIT 0
+grep: zh_old.log: No such file or directory
+tail: cannot open 'zh_old.log' for reading: No such file or directory
+== zh_old.log  
+== zh_a2.log 0 EXIT 0
+Mem:           16087         821       13244          13        2329       15266

@@ -1,0 +1,37 @@
+README.md
+browser_perf.js
+build_variant.sh
+canvas_qa.js
+qa_diff.js
+same_hl.js
+state_hash.js
+// デザインの試作が試合の結果を変えていないかを、ブラウザで手早くたしかめる。
+// 同じセーブ（ブラウザの形）を読みこみ、1日ごとに乱数（Math.random）を同じ種に入れなおしてから1日すすめ、
+// 成績・順位・選手の能力のハッシュを出す。
+// node state_hash.js <html> <state.json> [日数=6] [画面を描きながら=1]
+// くらべ方：もとの版（O56u）と試作の版で同じハッシュになれば、その日数の試合は同じ。最終の確認はヘッドレスの same_hl.js（シーズン全体）でする。
+// v2（2026-12-04）：v1 は同じ版でも実行ごとにハッシュがちがった（be0d…／3b4d…、描かないときも b48d…／71ee…）。
+//   このゲームの試合の乱数は Math.random で、画面のアニメーション（タイトル画面など）も Math.random を引く。
+//   読みこみまでの時間・1日の間に描いた回数で、試合が引く乱数がずれていた。そこで、1日ごとに種を入れなおす。
+//   また、描いているあいだ（1日と1日の間）に画面が Math.random を何回引いたかを数えて出す（uiRandPerDay）。
+//   1日の処理（G.soloNextDay）は同期の処理なので、その間に画面のアニメーションは割りこめない。
+//   つまり、1日の処理の中で画面の処理が乱数を引くと、ハッシュが変わって見つかる。
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+// dot-npb-design 版：playwright を ① require('playwright')（NODE_PATH を含む）② 環境変数 DOTNPB_PLAYWRIGHT ③ /opt/node-tools/node_modules/playwright の順にさがす
+const { chromium } = (() => { for (const t of ['playwright', process.env.DOTNPB_PLAYWRIGHT, '/opt/node-tools/node_modules/playwright'].filter(Boolean)) { try { return require(t); } catch (e) { } } console.error('playwrig
+// v2b：ゲームの乱数は、読みこみのときの Math.random をとっておいたもの（const baseRandom = Math.random）。
+//   あとから Math.random を入れかえても、ゲームの乱数は変わらない。そこで、ページのスクリプトより前に、
+//   種を入れなおせる・引いた回数を数える Math.random を入れておく（ゲームの乱数も画面の乱数もこの関数になる）。
+async function boot(file) {
+  const b = await chromium.launch({ args: ['--js-flags=--max-old-space-size=6144'] });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push('pageerror: ' + (e.stack || e.message).slice(0, 600)));
+  p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 400)); });
+  await p.addInitScript(() => {
+    let x = 1; window.__rcnt = 0;
+    window.__reseed = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } x = h || 1; };
+    window.__reseed('boot61');
+    Math.random = () => { window.__rcnt++; x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+    window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { };
+  });
+  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 });

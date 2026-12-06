@@ -1,0 +1,5 @@
+harness/bp7_three.js
+harness/off_hl_equiv.js
+out/r98/run.sh
+out/r98/run.sh:27: t eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57v.html $S/headless140 $S/work/eq44/start.json 10 $O/eq10.json 7
+work/s2/mods_s2/tm_O53_99_zzzephys.js

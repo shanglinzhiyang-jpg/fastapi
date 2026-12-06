@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; head -60 $S/work/s2/REPORT_S2_draft.md; echo ----; head -30 $S/work/s2/NOTES_94.md; diff <(ls $S/work/s2/mods_s2) <(ls $S/work/s1/mods_s1); for f in $(ls $S/work/s2/mods_s2); do cmp -s $S/work/s2/mods_s2/$f $S/work/s1/mods_s1/$f 2>/dev/null || echo "changed-in-S2: $f"; done

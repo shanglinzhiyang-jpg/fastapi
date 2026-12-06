@@ -1,0 +1,6 @@
+syntax-ok
+heavy.sh: line 15: [: 0
+0: integer expression expected
+heavy.sh: browser を 1 秒待って始めた
+started-browser
+rc=0

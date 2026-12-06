@@ -1,0 +1,27 @@
+function alogDb() { if (alogDb.p) return alogDb.p; alogDb.p = new Promise((res, rej) => { try { const r = indexedDB.open(ALOG_DB, 1); r.onupgradeneeded = () => { try { r.result.createObjectStore(ALOG_ST); } catch (e) { } }; r.onsuccess = () => res(r.result); r
+async function alogPut(k, v) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readwrite'); tx.objectStore(ALOG_ST).put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () 
+async function alogGetRaw(k) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readonly'), q = tx.objectStore(ALOG_ST).get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+async function alogDel(k) { const db = await alogDb(); return new Promise((res, rej) => { const tx = db.transaction(ALOG_ST, 'readwrite'); tx.objectStore(ALOG_ST).delete(k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); }); }
+const alogPack = s => (typeof window !== 'undefined' && window.DOT_LZ) ? 'lz1:' + window.DOT_LZ.pack(s) : s;
+const alogUnpack = s => (typeof s === 'string' && s.slice(0, 4) === 'lz1:' && window.DOT_LZ) ? window.DOT_LZ.unpack(s.slice(4)) : s;
+async function alogGet(N, e) { if (ALOG_MEM.has(e.k2)) return ALOG_MEM.get(e.k2); let v = null; try { v = await alogGetRaw(e.k2); } catch (er) { v = null; } if (!v) return null; try { const o = JSON.parse(alogUnpack(v.data)); ALOG_MEM.set(e.k2, o); if (ALOG_ME
+const ALOG_Q = [];
+function alogSave(N, meta, rows) {
+  const A = alogIdx(N), k2 = A.id + '|' + meta.key, body = JSON.stringify({ v: ALOG_V, meta, rows }), data = alogPack(body);
+  const e = { k: meta.key, k2, y: meta.y, kind: meta.kind, round: meta.round, day: meta.day, home: meta.home, away: meta.away, score: meta.score, n: rows.length, raw: body.length, size: data.length, st: 'saving', at: Date.now() };
+  const i = A.g.findIndex(x => x.k === meta.key); if (i >= 0) A.g[i] = e; else A.g.push(e);
+  ALOG_MEM.set(k2, { v: ALOG_V, meta, rows }); if (ALOG_MEM.size > 6) ALOG_MEM.delete(ALOG_MEM.keys().next().value);
+  const p = alogPut(k2, { meta, data }).then(() => { e.st = 'ok'; }).catch(er => { e.st = 'fail'; e.err = String((er && er.name) || er); console.warn('[alog] put', er); });
+  ALOG_Q.push(p); if (ALOG_Q.length > 20) ALOG_Q.shift(); return e;
+}
+{
+  const _f = finalFinish; finalFinish = function (g, ctx, H, A, res) {
+    const r = _f.apply(this, arguments);
+    try {
+      const v = g && g.final, N = ctx && ctx.N, S = ctx && ctx.S; if (!v || !N || !S || !v.records || !v.records.length) return r;
+119936:let TM_LIVE = {};           // 試合采配（ライブ）で先に組んだ確定オーダー（球団ID → 記録）
+120015:  else { rec.md = num(ctx.md); TM_LIVE[tid] = rec; tmEv(N, 'confirm-live', { t: tid }); }
+120025:  if (preRes) for (const t of [h, a]) if (TM_LIVE[t]) { cur.conf[t] = TM_LIVE[t]; delete TM_LIVE[t]; }
+132441:var FRN_POOL = null;
+132443:  if (FRN_POOL) return FRN_POOL;
+132486:  FRN_POOL = out;

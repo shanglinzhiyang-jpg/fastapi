@@ -1,0 +1,2 @@
+188:  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：${m}`); } }
+188:  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の�

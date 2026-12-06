@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; sha256sum out/dot-npb.O57y.html | cut -c1-16; time bash work/s3/rb.sh O57y work/s3/mods_s3 headless143 2>&1 | tail -5; grep -c "zzzzz3day\|s3-daytx" headless143/engine.js; grep -c "処理のエラーで止めた" out/dot-npb.O57y.html headless143/engine.js

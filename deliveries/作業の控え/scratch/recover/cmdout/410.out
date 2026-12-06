@@ -1,0 +1,2 @@
+ok
+1:80:      ev(`alogPut = async function (k, v) { return window.__hlLogPut(k, v); }`); ev(`alogGetRaw = async function (k) { return window.__hlLogGet(k); }`); ev(`alogDel = async function (k) { return window.__hlLogDel(k); }`);

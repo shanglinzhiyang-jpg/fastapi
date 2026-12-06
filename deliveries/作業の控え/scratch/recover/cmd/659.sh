@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; (bash heavy.sh browser timeout 2400 node ../work/s3/t/heap_diag.js ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json shadow ../work/s3/t/heap_shadow.json 20 > ../work/s3/t/heap_shadow.log 2>&1; echo EXIT $? >> ../work/s3/t/heap_shadow.log) > /dev/null 2>&1 &
+cd $S/harness && timeout 900 node ../work/s3/t/clock_diag.js ../headless143 ../work/s3/r101_fhl_legacy/base.json ../work/s3/t/clock_diag.json 1 > ../work/s3/t/clock_diag.log 2>&1; echo EXIT $?; head -40 ../work/s3/t/clock_diag.log | cut -c1-250

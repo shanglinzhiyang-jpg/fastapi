@@ -1,0 +1,4 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzcshadow.js:175:function bp2Install() {
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzcshadow.js:203:function bp2Uninstall() { if (!BP2_ORIG) return false; leadResponse = BP2_ORIG; BP2_ORIG = null; return true; }
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzcshadow.js:215:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzftx.js:49:  try { BP2.sync(N); } catch (e) { }

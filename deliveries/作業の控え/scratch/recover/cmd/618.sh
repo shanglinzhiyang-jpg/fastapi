@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+git diff --stat && ls -la deliveries/試験基盤 deliveries/試験基盤/道具 && grep -l "shanglin\|@gmail" -r deliveries/試験基盤 || echo "no-private"

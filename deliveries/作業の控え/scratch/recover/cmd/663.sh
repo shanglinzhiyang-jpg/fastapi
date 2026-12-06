@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -n 96p $S/harness/s3_browser.js; ps aux | grep "s3_browser\|s3_b30\|s2_open" | grep -v grep | awk '{print $2,$12,$13,$14}'

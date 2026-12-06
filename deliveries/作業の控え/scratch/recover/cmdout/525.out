@@ -1,0 +1,2 @@
+93811:  E.Tn(g => { try { cpuForeign(g); } catch (e) { console.error('[cpu] fore
+111921:const DAYTX_WHAT = { '[npb] day': 'プロ野球の1日の処理', '[npb] 

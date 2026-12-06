@@ -73,7 +73,7 @@ const mkBase = async (seed, f, days) => { const H = mk(seed); let r = await run(
       ['前の版（bp-1.0-p6：P6・納品90 の版）', j => { npb(j).bpModeVer = 'bp-1.0-p6'; }, true],
       ['未知の extras（zzz）', j => { npb(j).bpExtras = ['zzz']; }, true],
       ['知っている extras と未知の extras（bunt・steal）', j => { npb(j).bpExtras = ['bunt', 'steal']; }, true],
-      ['未知のモードの名前（physics-v9）', j => { npb(j).bpMode = 'physics-v9'; }, false], // P3 からの決まり：読みこみで警告・modeOk false・試合は legacy で進む（C4 の対象の外。記録だけ）
+      ['未知のモードの名前（physics-v9）', j => { npb(j).bpMode = 'physics-v9'; }, process.env.BP_UNKNOWN === 'stop' ? 'mode' : false], // 修正版 S2（BP_UNKNOWN=stop）：C4 と同じ明示のエラーで止まる（計画 U-6） // P3 からの決まり：読みこみで警告・modeOk false・試合は legacy で進む（C4 の対象の外。記録だけ）
     ];
     const rows = []; let allOk = true;
     for (const [what, edit, strict] of cases) {
@@ -82,11 +82,13 @@ const mkBase = async (seed, f, days) => { const H = mk(seed); let r = await run(
       const a = await run(L, 'advanceGames', { n: 1 }); const b1 = fin(L); const unchanged = same(b0, b1);
       const re = await run(L, 'setPhysicsMode', { mode: 'physics-v1', extras: [] }); const a2 = await run(L, 'advanceGames', { n: 1 });
       const row = { what, load: l.ok, warnings: (l.warnings || []).map(w => String(w).slice(0, 120)), modeOk: s.modeOk, modeError: s.modeError ? String(s.modeError).slice(0, 140) : null, decides: s.decides, adv: a.ok ? 'ok' : { code: a.error && a.error.code, msg: String(a.error && a.error.message).slice(0, 160) }, unchanged, reselect: re.ok, adv2: a2.ok };
-      if (strict) { row.ok = !!(l.ok && s.modeOk === false && !!s.modeError && s.decides === false && a.ok === false && a.error && a.error.code && a.error.message && unchanged && re.ok && a2.ok); allOk = allOk && row.ok; }
+      if (strict === 'mode') { row.okMode = !!(l.ok && (l.warnings || []).some(w => /知らない物理のモード/.test(w)) && s.modeOk === false && /知らない物理のモード/.test(String(s.modeError || '')) && s.decides === false && a.ok === false && a.error && a.error.code && /知らない物理のモード/.test(String(a.error.message)) && unchanged && re.ok && a2.ok); }
+      else if (strict) { row.ok = !!(l.ok && s.modeOk === false && !!s.modeError && s.decides === false && a.ok === false && a.error && a.error.code && a.error.message && unchanged && re.ok && a2.ok); allOk = allOk && row.ok; }
       rows.push(row);
     }
     rec('P7-C4', '未知のモデルの版・前の版（bp-1.0-p6）・未知の extras のセーブ：読みこめるが状態は modeOk:false（理由つき）・物理で決めない。進めると明示のエラー（コードと理由）で止まり、状態・乱数・時計は命令の前のまま。physics-v1 を選びなおすと進められる', allOk, rows.filter(r => 'ok' in r));
-    rec('P7-C4-mode', '参考（記録だけ・合否なし）：未知のモードの名前（physics-v9）のセーブ。P3 からの決まりでは、読みこみで警告し、状態は modeOk:false、試合は legacy の判定で進む', null, rows.filter(r => !('ok' in r)));
+    if (process.env.BP_UNKNOWN === 'stop') { const mr = rows.filter(r => 'okMode' in r); rec('P7-C4-mode', '未知のモードの名前（physics-v9）のセーブ（修正版 S2）：読みこめて警告・modeOk:false（理由つき）・物理で決めない。進めると明示のエラー（コードと理由）で止まり、状態・乱数・時計は命令の前のまま。physics-v1 を選びなおすと進められる', mr.length > 0 && mr.every(r => r.okMode), mr); }
+    else rec('P7-C4-mode', '参考（記録だけ・合否なし）：未知のモードの名前（physics-v9）のセーブ。P3 からの決まりでは、読みこみで警告し、状態は modeOk:false、試合は legacy の判定で進む', null, rows.filter(r => !('ok' in r)));
   } catch (e) { rec('P7-C4', '例外', false, String(e && e.stack || e).slice(0, 800)); }
   // ================= C2-3：年度の更新をまたぐ =================
   if (DO_YEAR) try {

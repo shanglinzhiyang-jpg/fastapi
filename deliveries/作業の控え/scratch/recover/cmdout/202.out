@@ -1,0 +1,4 @@
+['target', 'original_sha256', 'patches', 'modules', 'output', 'output_sha256', 'bytes', 'guards']
+{"outside_factory_identical": true, "final1035_identical": false, "final1035_only_det_pow_rewrites": true, "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"}
+root90/var/O57w/out/manifest.O53.json:2631:  "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+0

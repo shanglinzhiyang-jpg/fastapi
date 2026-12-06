@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ls deliveries/計画/ deliveries/試験基盤/ && grep -n '^#' deliveries/計画/修正版S3_1日の処理の完全な復旧_計画と合格基準.md | head -60

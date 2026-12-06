@@ -1,0 +1,9 @@
+87857:let K68_BUF = [];
+87966:  K68_BUF.push({ ...X, r: num(S.done), mine, sc: num(X.pri) * 10 + (mine ? 25 : 0) + RND() * 6 });
+87969:  const L = K68_BUF.filter(x => x.r === r).sort((a, b) => b.sc - a.sc); K68_BUF = K68_BUF.filter(x => x.r > r);
+88291:critRound = function (N, S, r) { const x = _k68Round(N, S, r); try { if (!(typeof window !== 'undefined' && window.__K68_OFF)) k68Round(N, S, r); else K68_BUF = []; } catch (e) { console.error('[k68] round', e); } return x; };
+88825:  buf: () => K68_BUF.map(x => ({ kind: x.kind, tid: x.tid, pid: x.pid, pri: x.pri, r: x.r })),
+---
+131393:const HM_ITEMS = [
+131520:function hmVolatile() { return { CR_BUF: CR_BUF.map(x => ({ ...x })), K69_BUF: K69_BUF.map(x => ({ ...x })), HRD_Q: HRD_Q.map(x => ({ ...x })), AWX_G: new Map([...AWX_G.entries()].map(([k, g]) 
+131521:function hmVolatileSet(V) { if (!V) return; CR_BUF = (V.CR_BUF || []).map(x => ({ ...x })); K69_BUF = (V.K69_BUF || []).map(x => ({ ...x })); HRD_Q.length = 0; for (const x of V.HRD_Q || []) HR

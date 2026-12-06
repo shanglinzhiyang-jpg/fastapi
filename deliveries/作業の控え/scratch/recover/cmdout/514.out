@@ -1,0 +1,6 @@
+headless-env.js:3:// ・Math.random は種つきの乱数（xorshift）に置きかえる（ブラウザの試験と同じ式。状態をセーブに残して、続きから同じ乱数で進められる）
+headless-env.js:66:/* Math.random・時刻をエンジンの読み込みの前に置きかえる（エンジンは読み込むときに Math.random を覚える） */
+headless-env.js:68:  const saved = { random: Math.random, Date: globalThis.Date, perfNow: performance.now.bind(performance) };
+headless-env.js:69:  w.__glob = { random: w.__rng, Date: saved.Date, perfNow: saved.perfNow }; w.__rawNow = () => Number(process.hrtime.bigint()) / 1e6; /* O57e〜：物理の記録の時間を計る生の時計（どのヘッドレスの時計も進めない。saved.perfNow は2つめ以降のヘッドレスでは1つめの時計になるので使わない） */
+headless-env.js:70:  if (opt && opt.det) { let t = 0; const t0 = 1795000000000; w.__detReset = () => { t = 0; }; w.__detGet = () => t; w.__detSet = v => { t = Number(v) || 0; }; const RD = saved.Date; class FD extends RD { constructor(...a) { if (a.length) super(...a); else super(t0 + Math.floor(t)); } static now() { return t0 + Math.floor(t); } } w.Date = FD; w.__glob.Date = FD; w.__glob.perfNow = () => (t += 0.01); }
+headless-env.js:76:function activate(w) { const g = w.__glob; if (!g) return; Math.random = g.random; globalThis.Date = g.Date; performance.now = g.perfNow; }

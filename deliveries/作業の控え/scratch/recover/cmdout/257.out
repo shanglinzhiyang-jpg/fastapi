@@ -1,0 +1,3 @@
+135621:  if (!BP2_MODES.includes(m)) return { mode: String(m), ok: false, err: `知らない物理のモード「${String(m)}」（この版では legacy・shadow・physics-v1）。結果は legacy のまま進む` };
+135627:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1') bp2Install(); else bp2Uninstall(); return m; }
+135630:  if (!BP2_MODES.includes(mode)) return { ok: false, err: `知らないモード「${String(mode)}」。legacy・shadow・physics-v1 のどれか` };

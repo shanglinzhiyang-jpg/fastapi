@@ -1,0 +1,18 @@
+// バントを物理で決めるか（patch から呼ばれる）。physics-v1 で extras に bunt があるとき true。版やセーブの extras がおかしいときは黙って旧経路にせずエラー
+function bp5BuntOn(ctx) {
+  const N = ctx && ctx.N;
+  if (!N) { if (BP5_S.cur.includes('bunt')) { let kd = ''; try { const c = typeof TM_CUR !== 'undefined' ? TM_CUR : null; kd = c && c.kind ? String(c.kind) : ctx && ctx.kind ? String(ctx.kind) : 'N なし'; } catch (e) { kd = '?'; } BP5_S.agg.bunt.noN++; bp5Inc(BP5_S.agg.bunt.noNKind, kd); } return false; }
+  if (N.bpMode !== 'physics-v1') return false;
+  const x = bp5ExtrasOf(N); if (!x.includes('bunt')) return false;
+  if (typeof BP4_VER === 'undefined' || N.bpModeVer !== BP4_VER.model) throw bp4Err(`このセーブの physics-v1 の版（${N.bpModeVer}）は今の版（${typeof BP4_VER !== 'undefined' ? BP4_VER.model : '?'}）とちがう。黙って今の版で進めない`);
+  const ce = bp5Check(N); if (ce) throw bp4Err(ce);
+  return true;
+}
+// ---- バントの接触（打者の側の項：bnt・bunter・x_bunt と、投球のコース・速さ。旧方式の送りバント・セーフティ・スクイズの式で打者の側にあった項） ----
+// 守備の側の項（投手の pfd・チームの bfd・F.shift の bunt／in）は、野手の位置・反応へ（tm_O53_99_zzzdplay.js の bp5BuntAlign・bp5BuntKin）。
+const BP5_KG = Object.freeze({
+  v0: { sac: 9.0, safety: 10.0, squeeze: 9.5 }, // 転がす球の速さの中心（m/s）。良いバントは本塁から 9〜15 m で止まる
+  sdV0: 2.4, sdVk: 0.7, vLo: 4, vHi: 18,       // 速さのずれ（上手なほど小さい）
+  th0: -12, sdTh: 5, thLo: -35, thHi: 4,        // 打ち出しの角度（ゴロ）
+  aim: 24, aimSafety: 27, sdPh0: 8, sdPhK: 2.5, phLim: 38, // ねらう方向（ライン寄り。一塁側が正）・ずれ。フェアの中に収める（±45° がファウルライン）
+  pop0: 0.07, popK: 0.04, popOZ: 0.06, popLo: 0.02, popHi: 0.3, // 小飛球の割合

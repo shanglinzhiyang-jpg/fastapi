@@ -1,0 +1,6 @@
+7292:  E.Tn(morningHook);
+93808:  E.Tn(morningHook);
+93809:  E.Tn(g => { try { kmDaily(g); } catch (e) { console.error('[km] daily', e); } });
+93810:  E.Tn(g => { try { cpuFront(g); } catch (e) { console.error('[cpu] front', e); } });
+93811:  E.Tn(g => { try { cpuForeign(g); } catch (e) { console.error('[cpu] foreign', e); } });
+93812:  E.Tn(g => { try { farmSim(g); } catch (e) { console.error('[farm] sim', e); } });

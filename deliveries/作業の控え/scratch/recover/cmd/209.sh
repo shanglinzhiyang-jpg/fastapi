@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -n 134364,134400p $S/out/dot-npb.O57v.html | cut -c1-240 | head -30; ps aux | grep "node s1_" | grep -v grep | wc -l; ls $S/work/s1/t/

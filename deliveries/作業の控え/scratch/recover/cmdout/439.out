@@ -1,0 +1,4 @@
+  if (!g.soloNextDay) return;
+//      ゲームの試合の進め方（soloNextDay）は変えない（読むだけの関数） ----
+    sleep() { this.soloNextDay(); return Promise.resolve(); }
+    soloNextDay() {

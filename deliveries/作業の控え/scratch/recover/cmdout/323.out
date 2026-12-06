@@ -1,0 +1,31 @@
+-rw-r--r-- 1 root root 566 Dec  6 10:47 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r98/p61/three/eq.json
+{
+ "days": 3,
+ "seed": 71,
+ "msBrowser": 10649,
+ "msHeadless": 1,
+ "same": true,
+ "diff": [],
+ "browser": {
+  "day": 5,
+  "done": 9,
+  "st": "44d08d24702ce98b",
+  "bs": "dea7fdb295a92c9c",
+  "ps": "a08363f473eddd2a",
+  "log": "7ba6a91b1864526e",
+  "hrp": "9c5d9207bec4c0a0",
+  "apa": "6ad92615f59acbbc"
+ },
+ "headless": {
+  "day": 5,
+  "done": 9,
+  "st": "44d08d24702ce98b",
+  "bs": "dea7fdb295a92c9c",
+  "ps": "a08363f473eddd2a",
+  "log": "7ba6a91b1864526e",
+  "hrp": "9c5d9207bec4c0a0",
+  "apa": "6ad92615f59acbbc"
+ },
+ "headlessErrors": [],
+ "browserErrors": []
+}

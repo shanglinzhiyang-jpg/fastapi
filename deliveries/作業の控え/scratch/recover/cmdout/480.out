@@ -1,0 +1,21 @@
+== o1d_md76
+run_all.next.sh run_all.sh run_all_O10.sh run_all_O10b.sh run_all_O10c.sh 
+== s0.browser
+bp7_three.js 
+== set_final
+
+== eq44/start
+
+== ob8.json
+ob8_hl.js ob8_ui.js 
+== trk/browser
+
+== r47.save
+r47_hl.js 
+== r46.save
+r46_hl.js 
+== r48_old.save
+r48_hl.js 
+== old_O57d
+bp2_api.js bp4_commit.js 
+OFF:$T/base_leg/cur.json,../out/r98/r47.save.json,../out/r98/r46.save.json,../out/r98/r48_old.save.json,../out/r98/bp4_tmp/old_O57d.json,../out/r98/bp4_tmp/phys_d3.json,../out/r98/bp4_tmp/shadow_O57e.json,../work/bp10/r98save/old_physics-v1.json,$T/base_leg/cur.json,$T/dr_140/p/cur.json

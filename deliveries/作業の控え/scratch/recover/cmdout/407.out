@@ -1,0 +1,41 @@
+  /* 記憶だけを戻す（hmLoad）。セーブを開く処理（openNPB）は、ほかのデータの整え直しもするので、同じエンジンの巻きもどしでは呼ばない（新しいエンジンで再開するときだけ open=true） */
+  _restoreAll(snap, open) { const G = this.G; G.state = JSON.parse(snap.st); G.stack = []; G.morningNotes = []; if (snap.hm) { try { if (open) this.API.openNPB(G); else this.ev('hmLoad')(G); } catch (e) { this.errors.push('restore memory ' + e); } const N = this._N(); if (N && N.__hm) delete N.__hm;
+  async run(req) {
+    this._act(); const t0 = process.hrtime.bigint(), id = req.requestId || null;
+    if (id && this.requests.has(id)) return { ok: false, requestId: id, error: { code: 'DUPLICATE', message: `requestId ${id} はもう実行済み` } };
+    const A = req.args || {}; let out;
+    /* 状態を変える命令は、始める前の状態を覚えておき、エラーになったら元にもどす（途中まで進んだ状態を残さない） */
+    const snap = WRITE_CMDS.has(req.command) && req.command !== 'newSeason' && this._N() ? this._snapAll() : null;
+    const ce0 = console.error; this._fatal = null;
+    if (snap) console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && /^\[(npb\] day|mgr\] one|live\] round)/.test(m)) this._fatal = m.slice(0, 300); return ce0.apply(console, a); };
+    try {
+      switch (req.command) {
+        case 'newSeason': out = this.newSeason(A); break; case 'loadSave': out = this.loadSave(A.path || req.save); break; case 'exportSave': out = this.exportSave(A.path || req.save); break;
+        case 'getState': out = this.getState(); break; case 'setLineup': out = this.setLineup(A.team, A.lineup, A); break; case 'setPolicy': out = this.setPolicy(A.team, A.policy || A); break;
+        case 'advanceGames': out = this.advanceGames(A.n, A.stop); break; case 'advanceMonth': out = this.advanceMonth(); break; case 'advanceTo': out = this.advanceTo(A.date); break; case 'finishSeason': out = this.finishSeason(); break;
+        case 'advanceUntilDecision': out = this.advanceUntilDecision(); break; case 'applyDecision': out = this.applyDecision(A.action || A); break;
+        case 'getRoster': out = this.getRoster(A.team); break; case 'getPlayerStats': out = this.getPlayerStats(A); break; case 'getTeamStats': out = this.getTeamStats(A); break; case 'getPitchLog': out = await this.getPitchLog(A.gameId); break; case 'getGameHighlights': out = this.getGameHighlights
+        case 'getFanVotes': out = this.getFanVotes(A); break; case 'getBody': out = this.getBody(A); break; case 'setPhysicsMode': out = this.setPhysicsMode(A); break; case 'getPhysicsStatus': out = this.getPhysicsStatus(); break; case 'setPhysicsTrace': out = this.setPhysicsTrace(A); break; case 'g
+        default: throw new HeadlessError('BAD_COMMAND', `命令 ${req.command} はありません`);
+      }
+      this._chkFatal();
+    } catch (e) {
+      let rolledBack = false;
+      if (snap) { try { this._restoreAll(snap); rolledBack = true; } catch (e2) { this.errors.push('rollback ' + e2); } }
+      return { ok: false, requestId: id, command: req.command, error: { code: e.code || 'ERROR', message: String(e.message || e) }, stateUnchanged: snap ? rolledBack : true, engineErrors: this.errors.slice(-5) };
+    } finally { console.error = ce0; this._fatal = null; }
+    if (id) this.requests.set(id, true);
+  _act() { activate(this.w); }
+  _day() { this._act(); const G = this.G; G.soloNextDay(); G.morningNotes = []; this._chkFatal(); }
+  /* O52〜：1日の処理・1節の処理がエンジンの中で失敗したとき、エンジンは記録して先へ進む（ゲームの画面ではそのまま続ける）。ヘッドレスの更新の命令では、その日の途中までの状態を残さないように、命令のエラ�
+  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：${m}`); } }
+  /* 1試合（1節）だけ進める（区切り7）：その日にまだ2節以上残っているときは、ゲームの「次の試合へ ▶」と同じ処理（kmPlayOne）で1節だけ。
+     その日の最後の節は、ゲームの「次の日へ」と同じ処理（1日を進める）。どちらも自分の球団の試合は1つ（雨で中止の節は0） */
+  _stepGame() { this._act(); const G = this.G, N = this._need(); let pend = 0; try { pend = num(this.ev('kmPending')(G, N)); } catch (e) { pend = 0; }
+    /* 修正33：ダブルヘッダーがオフのときの予備日の振替試合（自分の球団）は、残りが1つでも「次の試合へ」と同じ1試合の処理 */
+    let free = false; if (pend === 1) { try { free = !!this.ev('dhMyFreeDue')(N, N.S); } catch (e) { free = false; } }
+    if (pend >= 2 || free) { const sc = { queue: [], say() { } }; this.ev('kmPlayOne')(sc, G, N); G.morningNotes = []; this._chkFatal(); return 'round'; }
+    this._day(); return 'day'; }
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzephys.js:25:function bp4Err(msg) { const e = new Error('BP3_COMMIT：' + msg); e.code = 'B
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzftx.js:93:{ const _e = bp4Err; bp4Err = function (msg) { const e = _e.apply(this, argument
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzjdblfix.js:13:{ const _e = bp4Err; bp4Err = function (msg) { const e = _e.apply(this, argu

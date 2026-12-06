@@ -1,0 +1,9 @@
+71223:function kmLiveGame(sc, g, N) {
+71697:async function kmLiveRound(sc, g, N) {
+2:  return new Promise(resolve => {
+3:    const S = N.S, my = N.mgr.team, r = S.done, rmd = roundMd(S, r);
+5:    if (!pair || typeof mkGameCtx !== 'function') return resolve(null);
+11:      sc, g, N, S, ctx, h, a, my, side: h === my ? 'H' : 'A', dh, ump: UMP_CUR, round: r, rmd, resolve,
+16:      log: [], last: null, anim: null, flash: null, banner: null, done: false, res: null, step: 'pa', wait: 0, today: {}, autoPlay: false, apT: 0, apWait: 34,
+28:  V.openStrategy=null;if(typeof document!=='undefined')document.getElementById('npb-live-strategy')?.remove();if(res&&V.N?.ai1035Checkpoint?.base?.r===V.round)delete V.N.ai1035Checkpoint;V.resolve(res);
+30:function lvWP(V) { const d = V.hs - V.as, wh = V.done ? (d > 0 ? 1 : d < 0 ? 0 : 0.5) : clamp(weHome(V.inn, V.bottom, Math.min(2, V.outs), bitsOf(V.bases), d), 0.01, 0.99); return V.h === V.my ? wh : 1 - wh; }

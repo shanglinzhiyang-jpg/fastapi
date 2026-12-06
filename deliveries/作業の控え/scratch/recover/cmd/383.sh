@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+J=~/.claude/projects/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064.jsonl; LC_ALL=C grep -o 'node pq_gen.js [^"]\{0,120\}' $J | sort | uniq -c | head; LC_ALL=C grep -o '{\\"y0\\":2004,[^}]\{0,200\}}' $J | head -3

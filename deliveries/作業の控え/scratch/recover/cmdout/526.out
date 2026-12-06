@@ -1,0 +1,6 @@
+  E.Tn(g => { try { cpuForeign(g); } catch (e) { console.error('[cpu] foreign', e); } });
+43134:function cpuForeign(g) {
+11:    const R = (() => { try { return kmPowRanks(N, tid); } catch (e) { return null; } })(); if (!R) continue;
+16:    p.team = tid; p.fr = 1; p.yrs = 0; p.joinY = N.S ? N.S.y : 0; N.L.players[p.id] = p; (isP ? T.fp : T.fb).push(p.id); try { assignNumber(N.L, tid, p); } catch (e) { }
+18:    try { newsPush(S, `【新外国人】${t.short}、${p.n}（${isP ? (p.role === 'SP' ? '先発投手' : '救援投手') : POSN[p.pos] || '野手'}）を獲得。${inj.length >= 2 ? '故障者続
+28:  let O = []; try { O = kmOrder(N, dh); } catch (e) { }

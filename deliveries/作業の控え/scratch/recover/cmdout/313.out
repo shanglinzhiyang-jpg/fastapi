@@ -1,0 +1,11 @@
+15:const fp = async file => { const H = new DotHeadless({ seed: SEED, det: true, quiet: true }); const l = await H.run({ command: 'loadSave', args: { path: file } }); if (!l.ok) return { err: JSON.stringify(l.error) }; const N = H._N(), S = N.S || {}
+19:(async () => {
+4:// ・physics-v1 はブラウザの画面から選ぶ所がない（P7）ので、開発者用の入口（window.__bp2.setMode）で選ぶ
+18:(async () => {
+28:  const evA = src => p.evaluate(async s => { const r = await window.__tmEval(s); return r === undefined ? null : JSON.parse(JSON.stringify(r)); }, src);
+31:    const has = await p.evaluate(() => ({ bp2: !!(window.__bp2 && window.__bp2.setMode), bp4: !!(window.__bp4 && window.__bp4.inject), tx: !!(window.__bp4tx && window.__bp4tx.info), headless: !!window.__HEADLESS }));
+32:    T('BP4-UI1', 'ブラウザ版（縦画面）が起動し、物理の比較（__bp2）・単一コミット（__bp4）・トランザクション（__bp4tx）の入口がある。起動のエラーなし', has.bp2 && has.bp4 && has.tx && !has.h
+37:    const m0 = await p.evaluate(() => { const N = window.__game.state.npb; return { mode: window.__bp2.modeOf(N).mode, inSave: 'bpMode' in N, on: window.__bp4tx.info().on }; });
+40:    const sm = await p.evaluate(() => window.__bp2.setMode(window.__game.state.npb, 'physics-v1'));
+65:    const v5 = await evA(`(async function(){ const G = window.__game, N = G.state.npb, sc = G.ui(); if (!sc) return { err: '画面がない' }; const q0 = sc.queue ? sc.queue.length : -1, d0 = N.S.done, l0 = N.lastDay, day0 = G.state.day, n0 = BP4
+78:    const back = await p.evaluate(() => { const r = window.__bp2.setMode(window.__game.state.npb, 'legacy'); return { ok: r.ok, inSave: 'bpMode' in window.__game.state.npb, on: window.__bp4tx.info().on }; });

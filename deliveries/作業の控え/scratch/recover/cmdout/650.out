@@ -1,0 +1,2 @@
+135688:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: bp2SetMode, sync: bp2Sync, installed: bp2Installed, summary: bp2Summary, log: bp2Log, reset: bp2Reset, mark: bp2Mark, rollback: bp2Rollback, setTrace: bp2SetTrace });
+136679:  try { if (snap.bpm) BP2.rollback(snap.bpm); } catch (e) { console.warn('[bp4tx] physics log', e); }

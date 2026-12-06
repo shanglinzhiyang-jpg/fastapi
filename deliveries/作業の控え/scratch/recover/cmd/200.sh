@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; for n in O57v O57wa O57wb O57w; do python3 -c "import json;j=json.load(open('root90/var/$n/out/manifest.O53.json'));print('$n',j.get('final1035_sha256','?')[:16],j.get('final1035_rule',j.get('final1035','')) if 0 else '')"; done

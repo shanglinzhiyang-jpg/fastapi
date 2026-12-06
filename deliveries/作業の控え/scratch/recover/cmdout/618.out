@@ -1,0 +1,18 @@
+[stub] git diff --stat
+deliveries/試験基盤:
+total 52
+drwxr-xr-x 3 root root  4096 Dec  6 21:56 .
+drwxr-xr-x 5 root root  4096 Dec  6 21:56 ..
+-rw-r--r-- 1 root root 17970 Dec  6 22:04 MANIFEST.json
+-rw-r--r-- 1 root root 16708 Dec  6 21:56 試験の入力の保護と重い試験の制限.md
+drwxr-xr-x 2 root root  4096 Dec  6 21:56 道具
+
+deliveries/試験基盤/道具:
+total 28
+drwxr-xr-x 2 root root 4096 Dec  6 21:56 .
+drwxr-xr-x 3 root root 4096 Dec  6 21:56 ..
+-rw-r--r-- 1 root root 2398 Dec  6 22:04 heavy.sh
+-rw-r--r-- 1 root root 4797 Dec  6 22:04 inputs_protect.js
+-rw-r--r-- 1 root root 2716 Dec  6 22:04 inputs_scan.js
+-rw-r--r-- 1 root root 1073 Dec  6 22:04 safe_rm.sh
+no-private

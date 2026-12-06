@@ -1,0 +1,19 @@
+134378:function plogStore(N) { N.plog = isObj(N.plog) ? N.plog : { v: PLOG_V, y: {} }; const L = N.plog; L.y = isObj(L.y) ? L.y : {}; return L; }
+134379:function plogYear(N, y) { const L = plogStore(N), k = String(y); let Y = L.y[k]; if (!isObj(Y)) Y = L.y[k] = { id: [], tp: [], rk: [], g: [], n: 0, on: null }; for (const f of ['id', 'tp', 'rk'
+134382:function plogIx(Y, f) { let M = PLOG_IX.get(Y); if (!M) { M = {}; PLOG_IX.set(Y, M); } let m = M[f]; if (!m || m.size !== Y[f].length) { m = new Map(); Y[f].forEach((v, i) => m.set(v, i)); M[f]
+134383:function plogCode(Y, f, v, max) { const m = plogIx(Y, f); let i = m.get(v); if (i == null) { if (Y[f].length > max) return -1; i = Y[f].length; Y[f].push(v); m.set(v, i); } return i; }
+134387:function plogPaHead(Y, x) {
+134394:function plogPitchCode(Y, x) {
+134401:function plogSegs(s) { const out = []; let i = s.indexOf('.'); while (i >= 0) { const j = s.indexOf('.', i + 1); out.push([i, plogR(s, i + 7, 2)]); i = j; } return out; }
+134440:function plogCols(N, y) {
+134463:function plogYears(N) { const L = isObj(N && N.plog) ? N.plog : null; if (!L || !isObj(L.y)) return []; return Object.keys(L.y).filter(k => isObj(L.y[k]) && num(L.y[k].n) > 0).map(Number).sort(
+134465:function plogRow(C, i) {
+134610:function plogPrep(C) {
+134623:function plogPred(N, C, f) {
+134653:function plogCount(C, pred, mode) {
+134670:function plogGrid(parent, R, metric, side) {
+134679:function plogSel(bar, label, opts, val, on, icon) {
+134697:function plogCss(dlg) { if (dlg && !dlg.querySelector('style[data-zpl]')) { const s = document.createElement('style'); s.dataset.zpl = '1'; s.textContent = PLOG_CSS; dlg.append(s); } }
+134704:function plogAnalysis(N, dlg, pane) {
+134714:function plogDraw(N, box) {
+134793:function plogCatcher(N, box, p, yPick, fallback) {

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; grep -n "Date.now" s1_meas.js s1_stat.js s1_zh.js | cut -c1-120; grep -n "Date.now *=\|Date = \|performance.now *=" ../headless140/headless-env.js | head -5 | cut -c1-200

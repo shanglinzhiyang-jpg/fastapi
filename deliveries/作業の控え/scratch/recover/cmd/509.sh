@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -o ".\{0,120\}__tmEval.\{0,160\}" $S/out/dot-npb.O57y.html | head -3; grep -o "window.__bp2 = .\{0,200\}" $S/out/dot-npb.O57y.html | head -2; grep -n "__TM_TEST" $S/harness/s2_open.js | head -3

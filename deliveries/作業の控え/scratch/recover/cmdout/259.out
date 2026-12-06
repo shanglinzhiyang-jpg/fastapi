@@ -1,0 +1,7 @@
+135627:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1') bp2Install(); else bp2Uninstall(); retur
+135638:  bp2Sync(N);
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/bp2_api.js:54:    const raw = JSON.parse(fs.readFileSync(f0, 'utf8')); (raw.state || raw).npb.bpMode = 'physics
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/bp2_api.js:58:    T('BP2-A10', '知らないモード（physics-v9）が入ったセーブ：読みこむとき
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/p7_b.js:52:    ['知らないモード', 'physics', { set: 'physics-v9' }, 'BAD_ARGS'],
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/p7_c.js:76:      ['未知のモードの名前（physics-v9）', j => { npb(j).bpMode = 'physics-v9'; }, false]
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/p7_c.js:89:    rec('P7-C4-mode', '参考（記録だけ・合否なし）：未知のモードの名前（physi

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/headless143/engine.js; sed -n 7288,7294p $F | cut -c1-200; sed -n 93800,93808p $F | cut -c1-200; grep -n "Tn *(\|Tn(f)\|\.Tn = \|Tn: " $F | head -5 | cut -c1-200

@@ -1,0 +1,5 @@
+ok
+off_hl_equiv.js:3://   物理が実際に決めた打球の数（BP4 decided）と包みの有無を両方で出し、physics-v1 の状態では「両方 0 よ�
+off_hl_equiv.js:29:  const physOk = mode !== 'physics-v1' ? null : !!(decB > 0 && decH > 0 && decB === decH);
+off_hl_equiv.js:30:  const R = { days: n, seed, msBrowser: msB, msHeadless: msH, same: diff.length === 0, diff, phys, physOk, browser: Object.fromEntries(keys.m
+bp7_three.js:45:  T('BP7-53', `BP-139：ブラウザ（ゲームの HTML・Chromium）とヘッドレスで、同じ physics-v1 の状態から ${DAYS} 日の�

@@ -1,0 +1,6 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/r101s3; node -e '
+const fs=require("fs");
+for (const m of ["legacy","shadow","physics-v1"]) { const R=JSON.parse(fs.readFileSync("fhl_"+m+".json","utf8")); const c={}; for (const r of R){ const k=r.id.split(" ")[0].replace(/\[.*\]/,""); const kind = /明示のエラー/.test(r.d)?"fatal":/受けとめ/.test(r.d)?"non":"other"; const key=k+":"+kind+":"+r.st; c[key]=(c[key]||0)+1;} console.log(m, JSON.stringify(c)); 
+ const tags={}; for (const r of R){ const msg=(r.v&&r.v.msg)||""; const t=(/：(\[[^\]]+\] *[a-z]*)/.exec(msg)||[])[1]; if(t) tags[t]=(tags[t]||0)+1; const lg=(r.v&&r.v.logged)||[]; for(const l of lg){const tt=(/^(\[[^\]]+\] *[a-z]*)/.exec(l)||[])[1]; if(tt) tags["swallowed "+tt]=(tags["swallowed "+tt]||0)+1;} } console.log("  tags", JSON.stringify(tags)); }
+'; cat s2_h1.log | head -5 | cut -c1-300; grep -E "^SUMMARY" s2_mode.log

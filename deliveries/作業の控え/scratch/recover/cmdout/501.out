@@ -1,0 +1,22 @@
+  };
+  P.liveStatus = function () { const L = this._live; if (!L) return { ok: true, active: false }; return { ok: true, active: true, pa: L.pa, decision: L.pending || null, journal: L.journal.length, notify: L.notify }; };
+  P.liveStart = async function (opt = {}) {
+    const G = this.G, N = this._need(); if (this._live) throw bad('LIVE_ACTIVE', '試合采配の途中です（liveCommand で続ける・liveAbort でやめる）');
+    if (!this.ev('kmOn')(N)) throw bad('NOT_MANAGER', '監督モードではないので、試合采配はできません');
+    const notify = parseNotify(opt.notify || DEF_NOTIFY), plan = opt.plan || null, rngMode = rngOpt(opt.rng, 'same');
+    if (plan) { if (plan.lim !== undefined && !LIMS.includes(num(plan.lim))) throw bad('BAD_ARGS', `plan.lim（先発の降板ライン）は ${LIMS.join('・')}（0＝制限なし）`); if (plan.off !== undefined && !OFFS.includes(plan.off || null)) throw bad('BAD_ARGS', `plan.off（攻撃方針）は small・kyoda・kidou・nu
+    const pre = this._snapAll(); let rd;
+    try { rd = opt.noAdvance ? { ready: num(this.ev('kmPending')(G, N)) >= 1 && this.ev('S_hasMyGame')(N), pend: num(this.ev('kmPending')(G, N)), steps: 0 } : this._liveReady(); } catch (e) { this._restoreAll(pre); throw e; }
+    if (!rd.ready) { this._restoreAll(pre); }
+    if (!rd.ready) throw bad('NO_GAME', rd.why === 'NOT_REGULAR_SEASON' ? '公式戦の期間ではありません' : '自分の試合が見つかりません');
+    const base = this._snapAll();
+    const r = await this._liveBegin({ base, pre, notify, plan, suggest: !!opt.suggest, pend: rd.pend, journal: [], replay: null, advanced: rd.steps, startSeed: rngMode === 'same' ? null : rngMode === 'fresh' ? newSeed() : rngMode });
+    return rngMode === 'same' ? r : { ...r, rng: { mode: rngMode === 'fresh' ? 'fresh' : 'seed', reseeds: (this._live && this._live.reseeds) || null } };
+  };
+161:  P._liveFail = function (msg) { const L = this._live; let restored = false; try { if (L && (L.pre || L.base)) { this._restoreAll(L.pre || L.base); restored = true; } } catch (e) { } this._live = null; throw bad('LIVE_FAILED', `${msg}（試合采配を始める前の状態にもどした：${restored}）`); };
+162-  P.liveAbort = function () { const L = this._live; if (!L) return { ok: true, aborted: false }; this._restoreAll(L.pre || L.base); this._live = null; return { ok: true, aborted: true, note: '試合の前の状態にもどした' }; };
+163-  /* 途中再開のための記録（試合の前の状態・通知の条件・指示の記録・いまの場面の指紋） */
+164-  P.liveExport = function () { const L = this._live; if (!L) throw bad('NO_LIVE', '試合采配の途中ではありません'); const { vol, ...base } = L.base; /* vol（記事の候補などの、このエンジンの中だけのもの）は書き出さない。記憶はセーブと同じ写し（__hm）で戻す */ return
+165-  /* 修正13：イニング単位。liveInnings：この試合で通ったイニングの頭（表・裏の最初の打席）の一覧。
+166-     liveRestoreInning（{ inning, half: 'top'|'bottom', rng }）：試合の前の状態から、指示の記録をそのイニングの頭の打席の前まで作りなおして、そこで止まる
+167-     （そのあとの指示の記録は捨てる。乱数は既定で新しい種＝rng: 'fresh'、'same' で前と同じ、数でその種） */

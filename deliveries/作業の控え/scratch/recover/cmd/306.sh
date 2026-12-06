@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; sed -e 's#work/s1/build_#work/s2/build_#; s#work/s1/hlbuild_#work/s2/hlbuild_#; s#\.\./work/s1/hlbuild_#../work/s2/hlbuild_#; s#headless140 && tar#headless141 \&\& tar#; s#雛形は headless140＝納品93#雛形は headless141＝S1#' work/s1/rb.sh > work/s2/rb.sh; grep -n "headless14\|work/s" work/s2/rb.sh; (timeout 3600 bash work/s2/rb.sh O57x work/s2/mods_s2 headless142 > work/s2/rb_O57x.out 2>&1; echo EXIT $? >> work/s2/rb_O57x.out) > /dev/null 2>&1 &
+echo started

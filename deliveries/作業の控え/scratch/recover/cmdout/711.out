@@ -1,0 +1,12 @@
+136647:const BP4TXF = { force: false, halt: false, depth: 0, cur: null, n: 0, log: [] };
+136688:  const rec = { where: tx.where, at: new Date().toISOString(), cause: tx.fail.tag, msg: tx.fail.msg, day: g.state.day, y: S ? S.y : null, done: S ? S.done : null, lastDay: N ? N.lastDay : null, hmRestored: hm ? hm.restored : null, halt: BP4TXF.depth > 0
+136690:  if (BP4TXF.depth > 0) BP4TXF.halt = true; // 「次の日へ」の操作の残りは進めない
+136732:  if (BP4TXF.halt && BP4TXF.depth > 0) return bp4TxEmpty(); // 同じ操作の中で、失敗のあとの日は進めない
+136737:  if (BP4TXF.halt && BP4TXF.depth > 0 && bp4TxOn(g)) return true; // 失敗のあと：何もしないで「済んだ」と返す（呼んだ側は自動の試合へ進まない）
+136750:  BP4TXF.depth++; if (BP4TXF.depth === 1) BP4TXF.halt = false;
+136751:  try { return await _n.apply(this, arguments); } finally { BP4TXF.depth--; if (!BP4TXF.depth) BP4TXF.halt = false; }
+136753:{ const _s = soloStop; soloStop = function (N) { if (BP4TXF.halt && BP4TXF.depth > 0) return true; return _s.apply(this, arguments); }; }
+136754:function bp4TxInfo() { return { ver: BP4TX_VER, on: typeof window !== 'undefined' && window.__game ? bp4TxOn(window.__game) : false, n: BP4TXF.n, log: BP4TXF.log.map(x => ({ ...x })), halt: BP4TXF.halt, depth: BP4TXF.depth, covers: ['advance（1日の�
+137954:  if (BP4TXF.depth > 0) BP4TXF.halt = true; // 「次の日へ」の1週間・1か月の残りは進めない（soloStop が止める）
+137997:  if (chk) { if (pre) { try { bp4TxRestore(g, pre); } catch (e) { } } daytxStop(g, '1日の処理', chk, null); if (BP4TXF.depth > 0) BP4TXF.halt = true; return; }
+138022:  if (BP4TXF.halt && BP4TXF.depth > 0) return true; // 同じ操作の中で、エラーのあとは進めない

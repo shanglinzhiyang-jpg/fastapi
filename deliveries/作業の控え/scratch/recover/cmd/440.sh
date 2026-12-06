@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out; n=$(grep -n "^    soloNextDay() {" dot-npb.O57x.html | head -1 | cut -d: -f1); echo $n; sed -n "$((n-3)),$((n+30))p" dot-npb.O57x.html | cut -c1-300; grep -n "Tn(\|E.Tn\|\.Tn =" dot-npb.O57x.html | head -5 | cut -c1-200

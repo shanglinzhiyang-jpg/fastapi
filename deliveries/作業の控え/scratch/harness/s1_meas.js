@@ -2,6 +2,7 @@
 // node --expose-gc s1_meas.js <headlessDir> <workDir> <out.json> <policy> [seasons=1] [mode=legacy] [seed=41]
 //   policy：P0（修正前の版のいまの方式。O57v のヘッドレスで使う）・P1（丸めない鍵＋全件削除）・P2（丸めない鍵＋LRU）・P3（丸めない鍵＋上限なし。比べるためだけ）
 //   P0c / P1t など末尾に t をつけると、数える差しこみをしない（時間だけ）
+const __ms = () => Number(process.hrtime.bigint() / 1000000n); // ヘッドレスの中では Date.now が止まった時計になるので、実際の時間は hrtime で測る
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const [hdir, wdir, outF, polA, seasA, modeA, seedA] = process.argv.slice(2), HD = path.resolve(hdir);
 const POL = polA.replace(/t$/, ''), TIME_ONLY = /t$/.test(polA), SEAS = +(seasA || 1), MODE = modeA || 'legacy', SEED = +(seedA || 41);
@@ -24,17 +25,17 @@ const heap = () => { if (global.gc) { global.gc(); global.gc(); } return process
   else { const m = { P1: ['clear', 3000], P2: ['lru', 3000], P3: ['none', 3000] }[POL]; if (!m) throw new Error('policy?');
     H().ev(`zs1Clear(); ZS1.off = false; ZS1.mode = '${m[0]}'; ZS1.cap = ${m[1]}; zs1Reset();`); }
   const st = () => { try { if (POL === 'P0') { const C = TIME_ONLY ? null : H().ev('zoneHot.C'); return { ...(C || {}), size: Object.keys(H().ev('ZH_CACHE')).length }; } return H().ev('zs1Stats()'); } catch (e) { return { err: String(e) }; } };
-  const t00 = Date.now();
+  const t00 = __ms();
   for (let s = 0; s < SEAS; s++) {
-    let n = 0, t0 = Date.now(), days = 0; const d0 = H()._N().S && H()._N().S.day;
+    let n = 0, t0 = __ms(), days = 0; const d0 = H()._N().S && H()._N().S.day;
     do { r = await D.run('advance', { save, mode: 'continuous', until: 'season-end', report: 'none' }); n++; } while (r.ok && r.stopReason !== 'season-end' && n < 40);
     if (!r.ok) throw new Error('advance ' + JSON.stringify(r.error));
-    const tSeason = Date.now() - t0;
+    const tSeason = __ms() - t0;
     const N = H()._N(); out.steps.push({ s, what: 'season', ms: tSeason, y: N.S.y, cmds: n, zs: st(), heap: heap() }); put();
-    if (s < SEAS - 1 || SEAS > 1) { let k = 0; t0 = Date.now(); let x; for (; k < 40; k++) { x = await D.run('offseason', { save, mode: 'continuous', _: ['advance'], until: 'opening' }); if (!x.ok || /opening/.test(String(x.stopReason || ''))) break; }
-      out.steps.push({ s, what: 'offseason', ms: Date.now() - t0, y: H()._N().S.y, cmds: k + 1, zs: st(), heap: heap() }); put(); }
+    if (s < SEAS - 1 || SEAS > 1) { let k = 0; t0 = __ms(); let x; for (; k < 40; k++) { x = await D.run('offseason', { save, mode: 'continuous', _: ['advance'], until: 'opening' }); if (!x.ok || /opening/.test(String(x.stopReason || ''))) break; }
+      out.steps.push({ s, what: 'offseason', ms: __ms() - t0, y: H()._N().S.y, cmds: k + 1, zs: st(), heap: heap() }); put(); }
   }
-  out.totalMs = Date.now() - t00; out.sameEngine = H() === eng0; out.stats = D.stats;
+  out.totalMs = __ms() - t00; out.sameEngine = H() === eng0; out.stats = D.stats;
   // キャッシュのメモリ：GC のあとのヒープと、キャッシュを全部消して GC したあとのヒープの差
   const hA = heap(); if (POL === 'P0') H().ev('for (const q in ZH_CACHE) delete ZH_CACHE[q]'); else H().ev('zs1Clear()'); const hB = heap();
   out.cacheBytes = hA - hB; out.heapEnd = hA;

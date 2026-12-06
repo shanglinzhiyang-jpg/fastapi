@@ -1,0 +1,19 @@
+// これまでのセーブの前の処理（beforeSave）は、SNS のまだ書いていない返信をその場で書き（ゲームの乱数を使った）、重複よけの記録をまとめていた。
+// そのため、セーブしたかどうか・何回セーブしたかで、そのあとの乱数と試合が変わっていた。この版から：
+//   ・セーブの前：記憶の写し（__hm）と、重複よけの記録（sns.uqb）を、セーブに入れるためだけに一時的に書く。返信は書かない（返信は試合のあと・1日の終わりに書く）
+//   ・セーブのあと（afterSave。ブラウザ版は書き出しの直後に自動で）：一時的に書いたものを元に戻す。ゲームの状態・乱数・時計は、セーブの前とまったく同じ
+let SV_UNDO = null;
+function svBefore(st) {
+  if (!st || !st.npb) return; svAfter(st); const N = st.npb, U = [];
+  U.push(['hm', Object.prototype.hasOwnProperty.call(N, '__hm'), N.__hm]); N.__hm = hmSnap(st);
+  try { const Z = N.sns; if (Z && SNS_UQ_RT.z === Z && SNS_UQ_RT.dirty) { U.push(['uq', Z, Object.prototype.hasOwnProperty.call(Z, 'uqb'), Z.uqb, SNS_UQ_RT.dirty]); snsUqFlush(Z); } } catch (e) { console.error('[save] uq', e); }
+  SV_UNDO = { N, U }; try { Promise.resolve().then(() => svAfter(st)); } catch (e) { }
+}
+function svAfter(st) {
+  const X = SV_UNDO; if (!X) return; SV_UNDO = null;
+  for (const u of X.U.reverse()) { try {
+    if (u[0] === 'hm') { if (u[1]) X.N.__hm = u[2]; else delete X.N.__hm; }
+    else if (u[0] === 'uq') { const Z = u[1]; if (u[2]) Z.uqb = u[3]; else delete Z.uqb; SNS_UQ_RT.dirty = u[4]; }
+  } catch (e) { console.error('[save] undo', e); } }
+  const _svBefore0 = svBefore; svBefore = function (st) { const r = _svBefore0.apply(this, arguments); try { const N = st && st.npb; if (N && N.__hm && typeof N.__hm === 'object') N.__hm.offRec = 1; } catch (e) { } return r; };
+131438:function hmSave(st) { svBefore(st); }

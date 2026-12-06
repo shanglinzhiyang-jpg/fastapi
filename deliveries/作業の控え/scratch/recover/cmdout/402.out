@@ -1,0 +1,7 @@
+51:    if (L.V.pre) return this._liveFail('試合前の作戦ボードが終わりません');
+78:      const e = V.cur; if (!e) return this._liveFail('試合の場面がありません');
+83:      if (L.replay && L.replay.length && L.replay[0][0] === L.pa) { const [, cmd] = L.replay.shift(); if (L.suggest) this._liveSuggest(e); /* もとの試合と同じところで案を計算する（案の計算はゲームの承認制と同じ試合の模擬をするので、同じにしておく） */ this._liveApply(cmd); const er = this._livePump(lvCm
+86:      const er = this._livePump(lvCmdFor(V, e)); if (er) return this._liveFail('試合の処理の途中でエラー：' + String(er.message || er));
+88:    return this._liveFail('試合が終わりません');
+94:    const er = this._livePump(this.ev('lvCmdFor')(V, e)); if (er) return this._liveFail('試合の処理の途中でエラー：' + String(er.message || er)); return this._liveRun();
+148:    if (!ok || !res) return this._liveFail('試合の記録に失敗しました');

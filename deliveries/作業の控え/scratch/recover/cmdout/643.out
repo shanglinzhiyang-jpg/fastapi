@@ -1,0 +1,21 @@
+134 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s3/mods_s3/tm_O53_99_zzzzz3day.js
+29:  DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift();
+43:  const hook = function (...a) { try { if (BP4TXF.cur === tx && !tx.fail && typeof a[0] === 'string' && DAYTX_TAG.test(a[0])) tx.fail = { tag: (/^\[[^\]]+\]\s*[^\s]*(?:\s(?:dispatch))?/.exec(a[0]) || [a[0]])[0].slice(
+44:  console.error = hook; BP4TXF.cur = tx; tx.end = () => { if (console.error === hook) console.error = ce; if (BP4TXF.cur === tx) BP4TXF.cur = null; };
+47:function daytxDone(g, tx, snap) {
+48:  const hm = bp4TxRestore(g, snap), N = daytxN(g), S = N && N.S;
+50:  DAYTX.n++; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift();
+63:  if (BP4TXF.cur) return call(); // 外側でもう取っておいた
+64:  const snap = pre || bp4TxSnap(g), tx = daytxStart(where); let r;
+67:  return onFail(daytxDone(g, tx, snap));
+70:  if (BP4TXF.cur) return call();
+71:  const snap = bp4TxSnap(g), tx = daytxStart(where); let r;
+74:  return onFail(daytxDone(g, tx, snap));
+78:const daytxMark = (tag, e) => { try { const tx = BP4TXF.cur; if (tx && tx.daytx && !tx.fail) tx.fail = { tag, msg: String(e && e.message || e).slice(0, 240) }; } catch (x) { } try { if (daytxHL()) console.error(tag, e
+85:  if (!daytxOn(g) || BP4TXF.cur) return _ap.apply(this, arguments);
+86:  DAYTX.pre = { day: g.state.day, snap: bp4TxSnap(g) }; DAYTX.preFail = null;
+92:  const pre = DAYTX.pre && g.state && DAYTX.pre.day === g.state.day ? DAYTX.pre.snap : null, pf = DAYTX.preFail; DAYTX.pre = null; DAYTX.preFail = null;
+105:  try { const L = DAYTX.log[DAYTX.log.length - 1]; if (DAYTX.n > n0 && L && L.kind === 'rollback' && L.where === '1日の処理' && sc && sc.say) { const d = dateOf(g, g.state.day); sc.say(`処理のエラーで止�
+111:  const N = daytxN(g), pend = !!(N && g.state && (N.lastDay == null || !Number.isFinite(N.lastDay) || N.lastDay < Number(g.state.day)));
+112:  if (pend && !BP4TXF.cur) { const chk = daytxCheck(g); if (chk) { daytxStop(g, 'プロ野球の1日の処理', chk, null); return { games: [], farm: [], notes: [], toasts: [] }; } }
+113:  if (!pend || !daytxOn(g) || BP4TXF.cur) return _a.apply(this, arguments);

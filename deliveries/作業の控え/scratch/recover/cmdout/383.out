@@ -1,0 +1,13 @@
+      2 node pq_gen.js ../headless106 ../out/r76/pq_state.json > ../out/r76/pq_gen.log 2>&1; echo EXIT $? >> ../out/r76/pq_gen.log) > /dev/null
+      2 node pq_gen.js ../headless106 ../out/r76/pq_state.json > ../out/r76/pq_gen.log 2>&1; echo EXIT $? >> ../out/r7\n429 12:49 RUN  cat >> $
+      2 node pq_gen.js ../headless106 ../out/r76/pq_state.json > ../out/r76/pq_gen.log 2>&1; echo EXIT \\$? >> ../out/r76/pq_gen.log\
+      2 node pq_gen.js ../headless106 ../out/r76/pq_state.json > ../out/r76/pq_gen.log 2>&1; echo EXIT \\\\$? >> ../out/r76/pq_gen.log\\\n     
+      1 node pq_gen.js ../headless106 ../out/r76/pq_state.json` → out/r76/pq_gen.log.\n  - Expected output, matching the original: `{\
+      2 node pq_gen.js ../headless106 ../out/r76/pq_state.json（出力 {\
+      6 node pq_gen.js ../headless106 ../out/r76/pq_state.json（出力 {\\\
+      2 node pq_gen.js ../headless106 ../out/r76/pq_state.json（出力 {\\\n483 13:05 ../cache/o1d_md76.json save \
+      2 node pq_gen.js <headless> <out state.json>\\nconst path = require('path');\\nconst { DotHeadless: D } = require(path.resolve(process.ar
+      6 node pq_gen.js <headless> <out state.json>\nconst path = require('path');\nconst { DotHeadless: D } = require(path.resolve(process.argv
+{\"y0\":2004,\"pre\":{\"eff\":95,\"pendY\":0}
+{\"y0\":2004,\"pre\":{\"eff\":95,\"pendY\":0}
+{\"y0\":2004,\"y\":2005,\"done\":12,\"adv\":true,\"years\":[\"2004\",\"2005\"],\"recent\":3}

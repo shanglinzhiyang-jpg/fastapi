@@ -1,0 +1,14 @@
+1013:/* the league mark (round 3 fix 2): whole glyphs (it fits the card's height), right-anchored behind the crest stack at a low
+2681:/* residual fixes: on a 360-wide phone role ear + OVR chip + 適性 mark (≈92px) are wider than the IN half (87px), and the
+2682:   mark was clipped under the chamfer (「適性(」). The IN line wraps instead: the mark takes a second line, whole */
+18805:          (hasLg ? '<span class="mark logo">' + UI.leagueLogo(id, { dark: false, onLight: true, size: 44, mark: true }) + '</span>' : '<span class="mark"><span class="disp">' + esc(m.mk) + '</span></span>') +
+18909:        body: ph('クラブを選択', 'CHOOSE CLUB', L.clubs.length + ' CLUBS · 監督をつとめるクラブ', '<span class="lgside">' + UI.leagueLogo(lg, { size: 44, mark: true }) + '</span>') +
+19633:        '<div class="lg">' + UI.leagueLogo(lg, { size: 22, mark: true }) + esc(fmt.lgName(lg)) + '</div>' + (UI.lgdTag ? UI.lgdTag(G, cid) : '') + '</div></div>';
+22552:    var ctxB = me ? '<div class="fw-octx"><span class="lg">' + UI.leagueLogo(R.lg, { size: 20, mark: true }) + '</span><span class="tx fit">第' + R.round + '節終了時点の順位</span>' +
+22732:        '<div class="meta"><span class="tag paper">シーズン終了</span><span class="lgm">' + UI.leagueLogo(lg, { size: 18, mark: true }) + '</span><span>' + esc(lgName(lg)) + ' ' + esc(sn) + ' · 全' + L.rounds + '節</span></div></div>';
+35606:  const sp = charSpec('uni', { jersey: o.road ? shade(col, 0.72) : '#f4f2ec', trim: col, capCol: col, num, mark: TEAM_ACC[tid] || null, ...o });
+35617:  if (me.st === 'mlb' && me.mlb) { const c = MLB_COL[me.mlb.t] || '#0a2a5c'; return charSpec('uni', { ...base, trim: c, capCol: c, num: me.num, mark: '#ffffff' }); }
+131520:function hmVolatile() { return { CR_BUF: CR_BUF.map(x => ({ ...x })), K69_BUF: K69_BUF.map(x => ({ ...x })), HRD_Q: HRD_Q.map(x => ({ ...x })), AWX_G: new Map([...AWX_G.entries()].map(([k, g]) 
+132034:function ilsNewJ(V, from) { return { v: 1, inputs: [], cks: [], pa: 0, half: null, rep: false, baseJ: from ? from.baseJ : JSON.stringify(ilsNoSave(V.N)), vol0: from ? from.vol0 : (typeof hmVola
+132071:function ilsTx(V) { return { nJ: JSON.stringify(ilsNoSave(V.N)), vol: typeof hmVolatile === 'function' ? hmVolatile() : null, ump: UMP_CUR, keep: { it: V.it, ctx: V.ctx, home: V.home, away: V.a
+132085:  const curJ = JSON.stringify(ilsNoSave(N)), vol1 = typeof hmVolatile === 'function' ? hmVolatile() : null;

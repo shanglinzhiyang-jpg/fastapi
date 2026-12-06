@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57y.html; grep -n "function start(\|const start = \|async function start" $F | tail -5 | cut -c1-200; n=$(grep -n "  function start(\|  async function start(" $F | tail -1 | cut -d: -f1); sed -n "${n},$((n+10))p" $F | cut -c1-300; grep -n "s2_open\|M-2\|start(" $S/harness/s2_mode.js | head -5 | cut -c1-200; grep -ln "__solo.start\|\.start(s" $S/harness/*.js | head

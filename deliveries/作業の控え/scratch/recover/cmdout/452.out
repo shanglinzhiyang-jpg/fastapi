@@ -1,0 +1,7 @@
+26029:function NPB_factory(E){"use strict";
+5
+119612:  if (!g.soloNextDay) return;
+119619:    g.soloNextDay(); n++;
+130976://      ゲームの試合の進め方（soloNextDay）は変えない（読むだけの関数） ----
+138179:    sleep() { this.soloNextDay(); return Promise.resolve(); }
+138192:    soloNextDay() {

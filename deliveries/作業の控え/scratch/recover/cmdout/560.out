@@ -1,0 +1,4 @@
+== \[npb\] crit
+4079:  try { if (kind === 'R' && typeof critGame === 'functi
+== \[mgr\]'
+685:  if (typeof mgrPrep === 'function') { try { const r = m

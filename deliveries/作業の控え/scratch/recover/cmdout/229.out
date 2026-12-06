@@ -1,0 +1,140 @@
+31:| E1 | メニューに「物理エンジン」のタイル（遊び方の前）。開くと「物理エンジン（試験版）」：legacy・shadow・physics-v1、追加プレー（bunt・doubleoff）、既知の差、物理の分析、試合の画面の打球の値の ON・OFF。モードを選ぶ前に確認の窓（試験版であること・版 bp-1.1・セーブに入ること・既知の差の全項目と出典）→「〜にしますか」で する／やめる | tm_O53_99_zzzzp7ui.js |
+58:| E1 | P7-E1-1〜7 | **合格**（7/7） | 既定は legacy。確認の窓（試験版・bp-1.1・セーブに入る・既知の差の全項目）。選んだ結果がヘッドレスの getPhysicsStatus と同じ。表示の ON・OFF は localStorage だけ |
+6:## 書きなおしの記録（2026-12-06。P7 のコード・試験は、まだ1つも作っていない・走らせていない）
+12:## 0. 守ること
+18:## 1. やること
+20:### A. ヘッドレス・コマンドライン
+24:### B. AI DIRECT COMMAND
+28:### C. 保存
+34:### D. エラー復旧
+38:### E. ブラウザの画面
+44:### F. 説明・対応の表
+47:## 2. 合格の基準
+62:## 3. 対象外（P7 でしない）
+C23_CAUSE.md
+P7_PLAN.md
+P7_REPORT.md
+P7_REPORT_top.md
+a2
+a2.log
+a2_pre.log
+a2_run1.log
+after_chain.out
+after_chain.sh
+b
+b.json
+b.log
+b1smoke
+b_pre.log
+b_run1.json
+b_run1.log
+b_run2.json
+b_run2.log
+b_run3.json
+b_run3.log
+b_run4.json
+b_run4.log
+br_chain.done
+br_chain.out
+br_chain.sh
+build_O57v.log
+build_O57v0.log
+c
+c.json
+c.log
+c23
+c_pre.json
+c_pre.log
+canvas_qa_p7_v_before_review.js
+d.json
+d.log
+d_pre.json
+d_pre.log
+d_run1.json
+d_run1.log
+dbg
+dot-npb.O57v.0a6da8e3.html
+dot-npb.O57v.e86e07bb.html
+e
+e.json
+e.log
+e4.json
+e4.log
+e4_pre.json
+e4_pre.log
+e_run3.json
+e_run3.log
+e_s
+e_s.json
+e_s.log
+fill93.py
+hl_chain.done
+hl_chain.out
+hl_chain.sh
+hl_v0
+hlbuild_headless140.log
+hlbuild_v0.log
+idx93.txt
+interim93.py
+ledger
+mk_tables.py
+mods_v
+mods_v0
+offtests93.tsv
+p7_e_v1.js
+p7_e_v2.js
+p7_e_v3.js
+p7_e_v4.js
+p7_e_v5_before_review.js
+p7ui_v1_before_wrap.js
+p7ui_v2_before_review.js
+pack93.log
+pack93.sh
+pack93_1.log
+perf
+perf2
+perf2_chain.done
+perf2_chain.log
+perf2_chain.sh
+perf_chain.done
+perf_chain.out
+perf_chain.sh
+perf_pool.py
+perfinv
+prog93.md
+qa
+qa_quick
+qa_quick.log
+qab_chain.done
+qab_chain.out
+qab_chain.sh
+quick_a.jpg
+quick_b.jpg
+quick_c.jpg
+r98map
+r98save
+rb.sh
+rb_e2.log
+rb_e3.log
+rep_decide.md
+rep_design.md
+rep_fails.md
+rep_notdone.md
+rep_results.md
+rep_same.md
+rep_sec5_add.md
+rep_sec5_test_add.md
+rep_summary.md
+rep_vals.txt
+review
+run_0a6
+run_e86
+same_hl.log
+sh
+sh2_chain.done
+sh2_chain.out
+sh2_chain.sh
+sh3_chain.done
+sh3_chain.out
+sh3_chain.sh
+物理P7_中間報告.md

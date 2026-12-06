@@ -1,0 +1,6 @@
+15:const daytxOff = () => { try { return typeof window !== 'undefined' && !!window.__DAYTX_OFF; } catch (e) { return false; } };
+19:const daytxOn = g => !daytxOff() && (!daytxHL() || DAYTX.force) && !!daytxN(g);
+13:const [htmlA, htmlB, physF, outF, daysA, modesA] = process.argv.slice(2);
+35:async function run30(file, off, M, stJ) {
+46:  }, { j: stJ, D: DAYS });
+53:  const physJ = fs.readFileSync(physF, 'utf8');

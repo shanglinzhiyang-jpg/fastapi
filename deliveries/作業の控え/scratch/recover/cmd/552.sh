@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+ps aux --sort=-%mem | grep -E "node|chrom" | grep -v grep | awk '{printf "%s %s %.1fG %s ", $2, $3, $6/1048576, $10; for(i=11;i<=16;i++) printf "%s ", $i; print ""}' | head -12; uptime; free -g | sed -n 2p

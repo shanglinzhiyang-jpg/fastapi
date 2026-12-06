@@ -1,0 +1,6 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/s2/t; rm -rf u2b && mkdir u2b && cp mode_w/bad_1.json u2b/cur.json; cd $S/harness; timeout 600 node -e "
+const {AiDirect}=require('../headless142/ai-direct.js');const fs=require('fs');const f='../work/s2/t/u2b/cur.json';
+(async()=>{const j0=JSON.parse(fs.readFileSync(f));const x=await new AiDirect({save:f,mode:'continuous',diag:()=>{}}).run('advance',{save:f,mode:'continuous',days:1,report:'none'});
+const j1=JSON.parse(fs.readFileSync(f));const n0=j0.state.npb,n1=j1.state.npb;
+console.log(JSON.stringify({ok:x.ok,stop:x.stopReason,err:x.error,keys:Object.keys(x).slice(0,30),warn:(x.warnings||[]).slice(0,3),errors:(x.errors||[]).slice(0,3),done:[n0.S.done,n1.S.done],lastDay:[n0.lastDay,n1.lastDay],day:[j0.state.day,j1.state.day],mode:[n0.bpMode,n1.bpMode],rng:[j0.meta.rng,j1.meta.rng]}).slice(0,1500));process.exit(0)})().catch(e=>{console.error(e);process.exit(1)})" 2>&1 | tail -3

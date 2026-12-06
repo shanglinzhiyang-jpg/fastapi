@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57w.html; sed -n 138156,138168p $F | cut -c1-250; python3 -c "
+import json;j=json.load(open('$S/out/r98/p61/three/s0.browser.json'));n=j['npb'] if 'npb' in j else j['state']['npb'];print(n.get('bpMode'),n.get('bpModeVer'),n.get('bpExtras'),n['S']['done'],j.get('day'),n.get('lastDay'))"

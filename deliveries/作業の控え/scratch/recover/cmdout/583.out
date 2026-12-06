@@ -1,0 +1,4 @@
+136702:  const tx = { where, fail: null }, ce = console.error;
+136704:  console.error = hook; BP4TXF.cur = tx; tx.end = () => { if (console.error === hook) console.error = ce; if (BP4TXF.cur === tx) BP4TXF.cur = null; };
+137945:  const tx = { where, fail: null, daytx: true }, ce = console.error;
+137947:  console.error = hook; BP4TXF.cur = tx; tx.end = () => { if (console.error === hook) console.error = ce; if (BP4TXF.cur === tx) BP4TXF.cur = null; };

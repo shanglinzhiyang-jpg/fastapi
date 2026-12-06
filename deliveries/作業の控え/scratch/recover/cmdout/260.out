@@ -1,0 +1,50 @@
+    await adv(O, 3); await adv(Hn, 3);
+    T('BP2-A09', 'O57d（物理の項目がない古い版）のセーブ：新しい版で読みこめて legacy になり、物理の警告は出ない。続けて3日進めると古い版と同じ結果', ld.ok && s.mode === 'legacy' && s.inSave === false && !ld.warnings.some(w => /物理/.test(w)) && st(O) === st(Hn), { mode: s.mode, warnings: ld.warnings, old: st(O), new: st(Hn) }); }
+  // A10 知らないモードが入ったセーブ
+  { const B0 = await mk(); await adv(B0, 2); const f0 = path.join(tmp, 'base.json'); await B0.run({ command: 'exportSave', args: { path: f0 } });
+    const raw = JSON.parse(fs.readFileSync(f0, 'utf8')); (raw.state || raw).npb.bpMode = 'physics-v9'; const fU = path.join(tmp, 'unknown.json'); fs.writeFileSync(fU, JSON.stringify(raw));
+    const Hu = new DotHeadless({ seed: SEED, quiet: true }); const ld = await Hu.run({ command: 'loadSave', args: { path: fU } }); const s = await Hu.run({ command: 'getPhysicsStatus' });
+    const Hb = new DotHeadless({ seed: SEED, quiet: true }); await Hb.run({ command: 'loadSave', args: { path: f0 } });
+    await adv(Hu, 3); await adv(Hb, 3);
+    T('BP2-A10', '知らないモード（physics-v9）が入ったセーブ：読みこむときに警告を出し、記録はせず legacy と同じ結果で進む（勝手に別のモードにしない・セーブの値は書きかえない）', ld.ok && ld.warnings.some(w => /知らない物理のモード/.test(w)) && s.modeOk === false && s.recording === false && Hu._N().bpMode === 'physics-
+  // A11 新しいペナントで包みが外れる（shadow のあとで newSeason）
+  { const H = await mk(); await H.run({ command: 'setPhysicsMode', args: { mode: 'shadow' } }); const B = H.ev('BP2'); const i1 = B.installed(); await H.run({ command: 'newSeason', args: CFG }); const s = await H.run({ command: 'getPhysicsStatus' });
+    T('BP2-A11', 'shadow のあとで新しいペナントを始めると legacy になり、包みが外れる', i1 === true && s.mode === 'legacy' && !B.installed(), { before: i1, mode: s.mode, installed: B.installed() }); }
+  // A12 書きこみの命令の取り消し（エラーで元にもどる）とモードの同期
+----
+    f0 = path.join(wdir, 'c3_0.json'); await mkBase(25, f0, 2);
+    const W = mk(25); const fa = path.join(wdir, 'c3_a.json'), fb = path.join(wdir, 'c3_b.json'); fs.copyFileSync(f0, fa); let cur = fa, nxt = fb; const t0 = Date.now();
+    for (let i = 0; i < 100; i++) { const l = await run(W, 'loadSave', { path: cur }); if (!l.ok) throw new Error('load ' + i + ' ' + JSON.stringify(l.error)); const e = await run(W, 'exportSave', { path: nxt }); if (!e.ok) throw new Error('export ' + i); [cur, nxt] = [nxt, cur]; }
+    const bytesSame = h(fs.readFileSync(cur)) === h(fs.readFileSync(f0));
+    const X = mk(25); await run(X, 'loadSave', { path: f0 }); const ax = await run(X, 'advanceGames', { n: 3 }); const Y = mk(25); await run(Y, 'loadSave', { path: cur }); const ay = await run(Y, 'advanceGames', { n: 3 });
+    rec('P7-C3', '同じ physics-v1 のセーブを 100 回 書き出し・読みこみ（同じエンジンで交互）したあとのセーブで3日進めた結果が、最初のセーブで3日進めた結果と同じ（セーブの中身・乱数・時計）。100 回のあとのファイルも
+      !!(ax.ok && ay.ok && same(fin(X), fin(Y)) && decided(Y) > 0), { fileSameAfter100: bytesSame, sec: (Date.now() - t0) / 1000, first: fin(X), after100: fin(Y) });
+  } catch (e) { rec('P7-C3', '例外', false, String(e && e.stack || e).slice(0, 800)); }
+  // ================= C4 =================
+  try {
+    const src = JSON.parse(fs.readFileSync(f0, 'utf8')), npb = j => (j.state || j).npb;
+    const cases = [
+      ['未知のモデルの版（bp-9.9）', j => { npb(j).bpModeVer = 'bp-9.9'; }, true],
+      ['前の版（bp-1.0-p6：P6・納品90 の版）', j => { npb(j).bpModeVer = 'bp-1.0-p6'; }, true],
+      ['未知の extras（zzz）', j => { npb(j).bpExtras = ['zzz']; }, true],
+      ['知っている extras と未知の extras（bunt・steal）', j => { npb(j).bpExtras = ['bunt', 'steal']; }, true],
+      ['未知のモードの名前（physics-v9）', j => { npb(j).bpMode = 'physics-v9'; }, false], // P3 からの決まり：読みこみで警告・modeOk false・試合は legacy で進む（C4 の対象の外。記録だけ）
+    ];
+    const rows = []; let allOk = true;
+    for (const [what, edit, strict] of cases) {
+      const j = JSON.parse(JSON.stringify(src)); edit(j); const f = path.join(wdir, 'c4_' + rows.length + '.json'); fs.writeFileSync(f, JSON.stringify(j));
+      const L = mk(25); const l = await run(L, 'loadSave', { path: f }); const s = await run(L, 'getPhysicsStatus'); const b0 = fin(L);
+      const a = await run(L, 'advanceGames', { n: 1 }); const b1 = fin(L); const unchanged = same(b0, b1);
+      const re = await run(L, 'setPhysicsMode', { mode: 'physics-v1', extras: [] }); const a2 = await run(L, 'advanceGames', { n: 1 });
+      const row = { what, load: l.ok, warnings: (l.warnings || []).map(w => String(w).slice(0, 120)), modeOk: s.modeOk, modeError: s.modeError ? String(s.modeError).slice(0, 140) : null, decides: s.decides, adv: a.ok ? 'ok' : { code: a.error && a.error.code, msg: String(a.error && a.error.message).s
+      if (strict) { row.ok = !!(l.ok && s.modeOk === false && !!s.modeError && s.decides === false && a.ok === false && a.error && a.error.code && a.error.message && unchanged && re.ok && a2.ok); allOk = allOk && row.ok; }
+      rows.push(row);
+    }
+    rec('P7-C4', '未知のモデルの版・前の版（bp-1.0-p6）・未知の extras のセーブ：読みこめるが状態は modeOk:false（理由つき）・物理で決めない。進めると明示のエラー（コードと理由）で止まり、状態・乱数・時計は命令の前の
+    rec('P7-C4-mode', '参考（記録だけ・合否なし）：未知のモードの名前（physics-v9）のセーブ。P3 からの決まりでは、読みこみで警告し、状態は modeOk:false、試合は legacy の判定で進む', null, rows.filter(r => !('ok' in r)));
+  } catch (e) { rec('P7-C4', '例外', false, String(e && e.stack || e).slice(0, 800)); }
+  // ================= C2-3：年度の更新をまたぐ =================
+  if (DO_YEAR) try {
+    // AI DIRECT（コマンドラインと同じ処理）で、physics-v1 の1シーズンを終わりまで → オフ → 次の年の開幕 → 2日。
+    // (U) 常駐（エンジンを使いまわす・読みなおさない）と、(P) コマンドごとにセーブから読みなおす（年度の更新をまたぐ保存と再開）で、最後のセーブが同じか
+    const base = path.join(wdir, 'y', 'base', 'cur.json'); fs.mkdirSync(path.dirname(base), { recursive: true });

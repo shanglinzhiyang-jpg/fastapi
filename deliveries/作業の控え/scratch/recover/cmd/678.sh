@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+pgrep -af "laneB2.sh|laneB3.sh" | cut -c1-120; pkill -f "laneB2.sh"; pkill -f "laneB3.sh"; sleep 1; pgrep -af "laneB2.sh|laneB3.sh" || echo stopped

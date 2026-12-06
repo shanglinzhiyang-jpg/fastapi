@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; mkdir -p $S/out/r99; for f in go.sh run.sh p61.sh; do sed -e 's/O57v/O57w/g' -e 's/headless140/headless141/g' -e 's#out/r98#out/r99#g' -e 's/r98/r99/g' -e 's/O57u/O57v/g' -e 's/r97/r98/g' $S/out/r98/$f > $S/out/r99/$f; done; diff <(sed -n 1,200p $S/out/r98/run.sh) $S/out/r99/run.sh | head -40; grep -n "ledger" $S/out/r99/go.sh

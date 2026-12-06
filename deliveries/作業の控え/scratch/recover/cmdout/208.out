@@ -1,0 +1,12 @@
+OK
+75853:function snsPaper(N, S, tid, o) { try { if (typeof crPost !== 'function') return null; const art = crPost(N, S, Object.assign({ tid, mine: 1, pri: 8, good: 0, sub: '', paras: [] }, o)); if (art)
+75931:try { if (typeof window !== 'undefined' && window.__sns) Object.assign(window.__sns, { lv: N => num(snsSt(N).lv), pr: N => snsPrList(N, 8), lvCalc: N => snsLvCalc(N, N.S, snsTeam(N), snsSt(N)), 
+134364://  ・この版から：公式戦のすべての試合（自分の球団の試合も、他球団どうしの試合も）の、すべての投球を1球ずつ記録する（N.plog）。
+134378:function plogStore(N) { N.plog = isObj(N.plog) ? N.plog : { v: PLOG_V, y: {} }; const L = N.plog; L.y = isObj(L.y) ? L.y : {}; return L; }
+134437:{ const _kd = kmDaily; kmDaily = function (g) { const r = _kd.apply(this, arguments); try { const N = (g && g.state && g.state.npb) || CUR_N; if (N && N.L && N.S && isObj(N.plog)) { const y0 = 
+== zh_a
+tail: cannot open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/zh_a.log' for reading: No such file or directory
+== zh_old
+tail: cannot open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/zh_old.log' for reading: No such file or directory
+== base_leg
+tail: cannot open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/base_leg.log' for reading: No such file or directory

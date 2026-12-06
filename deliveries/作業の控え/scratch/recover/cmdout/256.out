@@ -1,0 +1,4 @@
+135176:const BP_MODES = Object.freeze(['legacy', 'shadow', 'physics-v1']);
+135179:function bpCfgCheck(over) {
+135195:function bpConfig(over) { const r = bpCfgCheck(over); if (!r.ok) { const e = new Error('BP設定の誤り：' + r.errs.join('／')); e.bpErrs = r.errs; throw e; } return Object.freeze({ ver: BP_VER.model, values: r.cfg, hash: bpHash({ v: BP_VER, c: r.cf
+135412:const BP = Object.freeze({ VER: BP_VER, COVERAGE: BP_COVERAGE, D: BP_D, BASE: BP_BASE, U: bpU, PARAM: BP_PARAM, MODES: BP_MODES, STREAMS: BP_STREAMS, cfgCheck: bpCfgCheck, config: bpConfig, CFG0: BP_CFG0, hash: bpHash, rng: bpRng, launch: bpLaunch, acc:

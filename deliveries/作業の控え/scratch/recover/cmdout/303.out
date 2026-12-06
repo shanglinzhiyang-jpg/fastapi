@@ -1,0 +1,32 @@
+grep: dr_141.log: No such file or directory
+dr_141: 
+tail: cannot open 'dr_141.log' for reading: No such file or directory
+grep: dr_141_sh.log: No such file or directory
+dr_141_sh: 
+tail: cannot open 'dr_141_sh.log' for reading: No such file or directory
+grep: dr_141_ph.log: No such file or directory
+dr_141_ph: 
+tail: cannot open 'dr_141_ph.log' for reading: No such file or directory
+cut: z7_ph.log: No such file or directory
+[stub] nohup skipped: ../work/s1/q2.sh
+CACHE_PRINCIPLES.md
+S1_PLAN.md
+S1_REFS.md
+build_O57w.log
+build_O57wa.log
+build_O57wb.log
+chain_base.sh
+hlbuild_O57w.log
+hlbuild_O57wa.log
+hlbuild_O57wb.log
+mods_a
+mods_b
+mods_s1
+q2.out
+q2.sh
+q3.out
+q3.sh
+rb.sh
+src
+t
+zoneHot_O57v.txt

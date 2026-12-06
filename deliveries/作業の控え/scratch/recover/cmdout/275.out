@@ -1,0 +1,11 @@
+#!/bin/bash
+# P7 最後の版（パネルの折り返しの直しのあと）：ヘッドレスの試験を順に走らせなおす
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; W=../work/bp10
+r() { local n=$1; shift; timeout 5400 "$@" > $W/$n.log 2>&1; echo "EXIT $?" >> $W/$n.log; }
+r a2 node p7_a2.js ../headless140 ../headless139 $W/a2 41 3
+r e4 node p7_e4.js ../headless140 $W/e4.json
+r b node p7_b.js ../headless140 $W/b $W/b.json
+r d node p7_d.js ../headless140 $W/d.json
+r c node p7_c.js ../headless140 $W/c $W/c.json
+r same_hl node same_hl.js ../headless140 $W/hl_v0
+echo HL-CHAIN-DONE > $W/hl_chain.done

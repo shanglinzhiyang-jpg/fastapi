@@ -1,0 +1,2 @@
+78:    const self = this, ev = this.ev;
+365:    const ev = k => this.ev(k), S = N.S, past = (Array.isArray(K.scenPast) ? K.scenPast : []).map(x => ({ key: x.key, title: x.title, status: x.st, revenge: !!x.rv, startYear: x.y0, endYear: x.end, team: x.tid }));

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57v.html; grep -n "BP_MODES\|bpCfgCheck\|function bpConfig\|bpLoadCheck\|bpWarn" $F | head -30 | cut -c1-260

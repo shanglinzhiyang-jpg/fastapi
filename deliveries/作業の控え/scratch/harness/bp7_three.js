@@ -42,7 +42,7 @@ const node = (args) => { const r = cp.spawnSync(process.execPath, args, { encodi
   // (e) ブラウザ
   const eq = path.join(wdir, 'eq.json'); const re = cp.spawnSync(process.execPath, [path.join(__dirname, 'off_hl_equiv.js'), path.resolve(html), HD, path.join(wdir, 's0.browser.json'), String(DAYS), eq, String(SEED)], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 1500000 });
   let E = null; try { E = JSON.parse(fs.readFileSync(eq, 'utf8')); } catch (e) { E = { err: String(re.stderr).slice(-600) }; }
-  T('BP7-53', `BP-139：ブラウザ（ゲームの HTML・Chromium）とヘッドレスで、同じ physics-v1 の状態から ${DAYS} 日の確定した状態（順位・打撃・投球・試合の記録・本塁打・打席）が同じ`, !!(E && E.same), E && { same: E.same, diff: E.diff, msBrowser: E.msBrowser, msHeadless: E.msHeadless, browser: E.browser, headless: E.headless, err: E.err });
+  T('BP7-53', `BP-139：ブラウザ（ゲームの HTML・Chromium）とヘッドレスで、同じ physics-v1 の状態から ${DAYS} 日の確定した状態（順位・打撃・投球・試合の記録・本塁打・打席）が同じ。修正版 S2：両方で物理が決めた打球の数が 0 より大きく同じ（物理を本当に試す）`, !!(E && E.same && E.physOk === true), E && { same: E.same, physOk: E.physOk, phys: E.phys, diff: E.diff, msBrowser: E.msBrowser, msHeadless: E.msHeadless, browser: E.browser, headless: E.headless, err: E.err });
   // コマンドラインで setPhysicsMode だけを実行したとき、セーブに残るか（P7 の確認の材料）
   const L0 = path.join(wdir, 'l', 'cur.json'); { const H = new DotHeadless({ seed: SEED, det: true, quiet: true }); await H.run({ command: 'newSeason', args: { team: 'G' } }); await H.run({ command: 'exportSave', args: { path: L0 } }); }
   const inL = path.join(wdir, 'l.cmd.json'); fs.writeFileSync(inL, JSON.stringify({ save: L0, seed: SEED, commands: [{ command: 'setPhysicsMode', args: { mode: 'physics-v1' } }] }));

@@ -1,0 +1,32 @@
+AI_DIRECT_COMMAND.md
+README.md
+ai-analytics.js
+ai-dev.js
+ai-direct.js
+ai-manager.mjs
+ai-offseason.js
+ai-physics.js
+ai-roster.js
+ai-server.mjs
+ai-team.js
+engine.js
+headless-api.js
+headless-build.js
+headless-cli.mjs
+headless-env.js
+headless-live.js
+pdb.js
+samples
+schemas
+49:  constructor(o = {}) { this.save = path.resolve(o.save || 'saves/current.json'); this.mode = o.mode === 'continuous' ? 'continuous' : 'canonical'; this.diag = o.diag || (m => process.stderr.write(`[ai-direct] ${m}\n`)); this._locked = false; this.resident = !!o.resident; this._cache = null; this.stats = { loaded: 0, reused: 0, dropped: 0, discardedOnError: 0 }; }
+75:  _keep(H, fileSha) { if (this.resident) this._cache = { sha: fileSha, H, fp: this._fpH(H) }; }
+78:    if (this.resident && own && this._cache) { const C = this._cache; if (sha(fs.readFileSync(file)) === C.sha && this._fpH(C.H) === C.fp) { this.stats.reused++; return C.H; } this._cache = null; this.stats.dropped++; }
+114:    } catch (e) { if (this._cache) { this._cache = null; this.stats.discardedOnError++; } return this.fail(cmd, args, e); }
+146:      ts = ms(); const H = this.open(this.save); t.load += ms() - ts; this._cache = null; /* この先はメモリのエンジンが試合の途中になるので、ふつうのコマンドには使わない */
+49:  constructor(o = {}) { this.save = path.resolve(o.save || 'saves/current.json'); this.mode = o.mode === 'continuous' ? 'continuous' : 'canonical'; this.diag = o.diag || (m => process.stderr.write(`[ai-direct] ${m}\n`)); this._locked = false; this.resident = !!o.resident; this._cache = null; this.stats = { loaded: 0, reused: 0, dropped: 0, discardedOnError: 0 }; }
+72:  /* 常駐（resident）のとき：読みこんだエンジンを次のコマンドでも使う。使うのは、ディスクのセーブが最後に確定（または読みこみ）したものとまったく同じで、
+75:  _keep(H, fileSha) { if (this.resident) this._cache = { sha: fileSha, H, fp: this._fpH(H) }; }
+78:    if (this.resident && own && this._cache) { const C = this._cache; if (sha(fs.readFileSync(file)) === C.sha && this._fpH(C.H) === C.fp) { this.stats.reused++; return C.H; } this._cache = null; this.stats.dropped++; }
+79:    const meta = this.metaOf(file); const H = new DotHeadless({ seed: meta.seed == null ? 1 : meta.seed, logDir: this.P.logs, quiet: true }); H.loadSave(file); if (this.resident) this.stats.loaded++;
+80:    if (this.resident && own) this._keep(H, sha(fs.readFileSync(file)));
+171:    const txt = JSON.stringify(X); writeAtomic(LP, txt); this._liveMem = this.resident ? { H, sha: sha(txt) } : null;

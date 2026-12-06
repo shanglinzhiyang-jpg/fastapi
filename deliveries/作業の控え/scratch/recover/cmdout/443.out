@@ -1,0 +1,42 @@
+async function morningHook(g) {
+  try {
+    if (!g || !g.state) return;
+    let N = getN(g, false);
+    if (!N && inHSClub(g)) { N = getN(g, true); g.morningNotes = (g.morningNotes || []).concat(['（野球部の仲間から、スマホの「プロ野球」アプリをすすめられた。ポジションを決めて練習すれば、プロも夢じゃない�
+    if (!N) return;
+    const out = advance(g);
+    if (out) deliverMorning(g, N, out);
+  } catch (e) { console.error('[npb] morning', e); }
+}
+async function openNPB(g) {
+  if (!g || !g.state) return null;
+  if (g.auto && !g.auto.npbui) return null;
+  const first = !isObj(g.state.npb);
+  const N = getN(g, true); if (!N) return null;
+  loadNpbFont();
+  const out = advance(g) || { games: [], farm: [], notes: [], toasts: [] };
+  const q = [];
+  if (first) q.push({ title: 'プロ野球', text: ['プロ野球12球団のシーズンが、毎日自動で進んでいく。', '試合はすべて自動進行。あなたは結果と成績を見守るだけ。', '', 'プロ野球選手をめざすなら、�
+  const sum = summary(g, N, out); if (sum) q.push({ title: '試合結果', text: sum.split('\n').slice(1) });
+  for (const t of out.notes) { const ls = String(t).split('\n'); const m = /^【(.+)】$/.exec(ls[0]); q.push(m ? { title: m[1], text: ls.slice(1) } : { title: 'おしらせ', text: ls }); }
+  tt.sfx('ok');
+  if (Array.isArray(N.evq) && N.evq.length && !(N.opt && N.opt.ev === 'off')) { g._npbEvPlaying = 1; try { await playEvents(g, N); } finally { g._npbEvPlaying = 0; } }
+  return new Promise(res => { const sc = new NpbScene(g, res, q); g.push(sc); });
+}
+function iconHD(c, x, y) {
+  try { if (E.lo) E.lo(c, x, y, '#1f7a46'); else { c.fillStyle = '#1f7a46'; c.fillRect(x, y, 32, 32); } } catch (e) { }
+  c.fillStyle = '#c69a5a'; c.fillRect(x + 6, y + 22, 20, 5); c.fillStyle = '#e7c48a'; c.fillRect(x + 7, y + 22, 18, 1);
+  const cx = x + 16, cy = y + 13;
+  c.fillStyle = '#20252f'; for (let s = -9; s <= 9; s++) { const w = Math.round(Math.sqrt(81 - s * s)); c.fillRect(cx - w - 1, cy + s, w * 2 + 2, 1); }
+  c.fillStyle = '#ffffff'; for (let s = -8; s <= 8; s++) { const w = Math.round(Math.sqrt(64 - s * s)); c.fillRect(cx - w, cy + s, w * 2, 1); }
+  c.fillStyle = '#e0303a'; for (let s = -6; s <= 6; s += 2) { const w = Math.round(Math.sqrt(64 - s * s)); c.fillRect(cx - w + 2, cy + s, 1, 1); c.fillRect(cx + w - 3, cy + s, 1, 1); }
+  c.fillStyle = '#ffffff'; c.fillRect(x + 3, y + 3, 2, 2);
+}
+function badge(g) {
+6
+7292:  E.Tn(morningHook);
+93808:  E.Tn(morningHook);
+93809:  E.Tn(g => { try { kmDaily(g); } catch (e) { console.error('[km] daily', e); } });
+93810:  E.Tn(g => { try { cpuFront(g); } catch (e) { console.error('[cpu] front', e); } });
+93811:  E.Tn(g => { try { cpuForeign(g); } catch (e) { console.error('[cpu] foreign', e); } });
+93812:  E.Tn(g => { try { farmSim(g); } catch (e) { console.error('[farm] sim', e); } });

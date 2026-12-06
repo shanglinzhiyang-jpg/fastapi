@@ -1,0 +1,37 @@
+#!/bin/bash
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+echo "r98 start $(date -u +%H:%M:%S)" > $S/out/r98/started.txt
+(cd $S/harness && node bp5_ledger.js ../headless140 $S/work/bp10/ledger > $S/out/r98/ledger.log 2>&1) # MAP-25 が読む台帳（r98map の隣の ledger）を先に作る（r96 で忘れた準備）
+bash $S/out/r98/run.sh & bash $S/out/r98/p61.sh & wait
+echo "r98 end $(date -u +%H:%M:%S)" >> $S/out/r98/started.txt
+aiui.json
+aiui.log
+aiuis
+bp1_unit.json
+bp1_unit.log
+bp3_cov.json
+bp3_cov.log
+bp3_g2004_tmp
+bp3_shadow.json
+bp3_shadow.log
+bp3_unit.json
+bp3_unit.log
+bp4_commit.json
+bp4_commit.log
+bp4_season.json
+bp4_season.log
+bp4_tmp
+bp4_tx.json
+bp4_tx.log
+bp4_ui.json
+bp4_ui.log
+bp4_ui_tx_error.png
+bp5_map.log
+bp5_save.log
+bp5_season.json
+bp5_season.log
+bui.json
+bui.log
+buis
+dbl_ui.json
+447M	/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r98

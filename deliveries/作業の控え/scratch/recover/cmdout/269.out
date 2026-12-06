@@ -1,0 +1,33 @@
+// 物理 P7（C1〜C4）：physics-v1 の保存・復元の試験
+// node p7_c.js <headlessDir> <workDir> <out.json> [year=1]
+// C1（BP-033）：試合の途中（決めた場面で書き出し → 新しいエンジンで作りなおす／イニングの頭にもどす）のあとで最後まで進めた結果が、止めずに進めた結果と同じ
+// C2（BP-034）：日の途中・シーズンの途中・年度の更新をまたぐ保存と再開のあとが、保存しないで続けたときと同じ
+// C3（BP-120）：同じ physics-v1 のセーブを 100 回書き出し・読みこみしても、そのあとのプレーの結果が同じ
+// C4（BP-036・BP-125）：未知のモデルの版・未知の extras・前の版（bp-1.0-p6）のセーブは、明示のエラー（コードと理由）で、状態は変わらない
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const [hdir, wdir, outF, yearA] = process.argv.slice(2), HD = path.resolve(hdir), DO_YEAR = yearA !== '0';
+fs.rmSync(wdir, { recursive: true, force: true }); fs.mkdirSync(wdir, { recursive: true });
+const { DotHeadless } = require(HD + '/headless-api.js'), { AiDirect } = require(HD + '/ai-direct.js');
+const R = []; const rec = (id, d, ok, ev) => { const st = ok === null ? 'INFO' : ok ? 'PASS' : 'FAIL'; R.push({ id, d, st, v: ev }); fs.writeSync(1, `${st} ${id} ${d} ${JSON.stringify(ev).slice(0, 1500)}\n`); fs.writeFileSync(outF, JSON.stringify(R, 
+const h = o => crypto.createHash('sha256').update(typeof o === 'string' || Buffer.isBuffer(o) ? o : JSON.stringify(o)).digest('hex').slice(0, 16);
+const mk = seed => new DotHeadless({ seed, quiet: true });
+const run = (H, c, a) => H.run({ command: c, args: a || {} });
+const fin = H => { const j = JSON.parse(H.saveText()); if (j.state && j.state.npb) delete j.state.npb.ilSave; return { state: h(j.state), rng: j.meta.rng, clock: j.meta.clock }; };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const cmdOf = d => d.side === 'batting' ? { swing: 'power' } : { plan: 'low', ...(d.mustChoosePitcher ? { pit: d.bullpen.find(p => !p.used && !p.current).id } : {}) };
+const start = H => run(H, 'liveStart', { notify: ['every'] });
+async function steps(H, r, n) { for (let i = 0; i < n && r.ok && !r.done; i++) r = await run(H, 'liveCommand', { command: cmdOf(r.decision) }); return r; }
+async function toEnd(H, r) { while (r.ok && !r.done) r = await run(H, 'liveCommand', { command: cmdOf(r.decision) }); return r; }
+const decided = H => { try { H._act(); return H.ev('BP4').summary().decided; } catch (e) { return null; } };
+const mkBase = async (seed, f, days) => { const H = mk(seed); let r = await run(H, 'newSeason', { team: 'G' }); if (!r.ok) throw new Error('newSeason ' + JSON.stringify(r.error));
+  r = await run(H, 'setPhysicsMode', { mode: 'physics-v1' }); if (!r.ok) throw new Error('mode ' + JSON.stringify(r.error));
+  if (days) { r = await run(H, 'advanceGames', { n: days }); if (!r.ok) throw new Error('adv ' + JSON.stringify(r.error)); }
+  r = await run(H, 'exportSave', { path: f }); if (!r.ok) throw new Error('export ' + JSON.stringify(r.error)); return H; };
+(async () => {
+  // ================= C1 =================
+  try {
+    const base = path.join(wdir, 'c1base.json'); await mkBase(21, base, 1);
+    const C = mk(21); await run(C, 'loadSave', { path: base }); let rc = await start(C), stamp3t = null, nDec = 0; const d0 = decided(C);
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/hl_chain.sh:9:r c node p7_c.js ../headless140 $W/c $W/c.json
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/pack93.sh:7:PH=O57v HD=headless140 TESTS="regcmp.py p61_detsave.js p61_perf.js p61_years_mode.js bp7_lib.js bp7_job.js bp7_batch.js bp7_fixed.js bp7_sweep.js bp7_eval.js bp7_acc.js bp7_acc34.js bp7_elast.js bp7_three.js bp7_years.js bp7_perf.js bp7_rel.js bp7_cmp.js bp6_extras.js bp6_equal.js bp6_season.js bp6_live.js bp5_map.js bp5_save.js bp5_season.js bp5_ledger.js bp4_tx.js bp4_ui.js bp4_commit.js bp4_season.js bp3_unit.js bp3_cov.js bp3_shadow.js bp1_unit.js same_hl.js plog_hl.js plog_ui.js plog_season.js sched_mk.js bp2_api.js bp2_shadow.js bp2_ui.js p7_a2.js p7_b.js p7_c.js p7_d.js p7_e.js p7_e4.js canvas_qa_p7.js p7_compose.py qa_diff.js state_hash.js browser_perf.js" bash tools/pack_off_hl.sh 93 $Z > $W/pack93_1.log 2>&1 || true
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/bp10/qab_chain.sh:9:rm -rf $W/qa/ba; python3 p7_compose.py $W/qa/before $W/qa/after $W/qa/ba $T > $W/qa/ba.log 2>&1; echo "EXIT $?" >> $W/qa/ba.log

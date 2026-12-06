@@ -1,0 +1,42 @@
+'use strict';
+// DOT-NPB ヘッドレス：ブラウザの代わりの最小の環境（画面・音・入力は何もしない）。試合の計算に必要なものだけ本物を使う
+// ・Math.random は種つきの乱数（xorshift）に置きかえる（ブラウザの試験と同じ式。状態をセーブに残して、続きから同じ乱数で進められる）
+// ・det: true のときは時刻も固定する（ブラウザの試験の「決まった結果」モードと同じ）
+function makeRng(seed) {
+  let h = 2166136261; for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  let x = h || 1; const f = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; if (f.tr) f.tr(); return x / 4294967296; }; f.tr = null; /* tr：試験で乱数を引いた場所を調べるとき */
+  f.getState = () => x; f.setState = v => { x = (v >>> 0) || 1; }; f.seed = seed; f.initial = h || 1; return f;
+}
+function noop() { }
+function ctx2d() {
+  const store = { canvas: null };
+  return new Proxy(store, {
+    get(t, k) {
+      if (k in t) return t[k];
+      if (k === 'measureText') return s => ({ width: String(s || '').length * 7, actualBoundingBoxAscent: 8, actualBoundingBoxDescent: 2 });
+      if (k === 'getImageData' || k === 'createImageData') return (x, y, w, h) => ({ width: w || 1, height: h || 1, data: new Uint8ClampedArray(Math.max(4, Math.min(4 * 64 * 64, 4 * (w || 1) * (h || 1)))) });
+      if (k === 'createLinearGradient' || k === 'createRadialGradient' || k === 'createConicGradient') return () => ({ addColorStop: noop });
+      if (k === 'createPattern') return () => null;
+      if (k === 'getTransform') return () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+      if (k === 'isPointInPath') return () => false;
+      return noop;
+    },
+    set(t, k, v) { t[k] = v; return true; },
+  });
+}
+function el(tag) {
+  const e = {
+    tagName: String(tag || 'div').toUpperCase(), nodeType: 1, style: {}, dataset: {}, children: [], childNodes: [], attributes: {}, width: 300, height: 150, textContent: '', innerHTML: '', value: '', hidden: false, scrollTop: 0, scrollHeight: 0, offsetParent: null, parentNode: null,
+    classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+    appendChild(c) { this.children.push(c); return c; }, append: noop, prepend: noop, before: noop, after: noop, remove: noop, replaceChildren: noop, insertAdjacentHTML: noop, insertBefore(c) { return c; }, removeChild(c) { return c; },
+    setAttribute(k, v) { this.attributes[k] = String(v); }, getAttribute(k) { return this.attributes[k] == null ? null : this.attributes[k]; }, removeAttribute(k) { delete this.attributes[k]; },
+    addEventListener: noop, removeEventListener: noop, dispatchEvent: () => true, querySelector: () => null, querySelectorAll: () => [], getElementsByTagName: () => [], getElementsByClassName: () => [],
+    getBoundingClientRect: () => ({ x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0 }), focus: noop, blur: noop, click: noop, closest: () => null, contains: () => false, matches: () => false,
+    getContext() { const c = ctx2d(); c.canvas = this; return c; }, toDataURL: () => 'data:,', toBlob: f => f && f(null), cloneNode() { return el(tag); }, showModal: noop, close: noop, scrollIntoView: noop, animate: () => ({ finished: Promise.resolve(), cancel: noop }),
+  };
+  return e;
+}
+function makeWindow(opt) {
+9:const { makeWindow, installGlobals, activate } = require('./headless-env');
+20:    this.w = makeWindow({ seed: this.opt.seed });
+21:    this.saved = installGlobals(this.w, { det: this.opt.det });

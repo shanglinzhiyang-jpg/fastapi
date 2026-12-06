@@ -1,0 +1,6 @@
+3:// ・Math.random は種つきの乱数（xorshift）に置きかえる（ブラウザの試験と同じ式。状態をセーブに残して、続きから同じ乱数で進められる）
+60:    __HEADLESS: 1, __TM_TEST: 1, __rng: rng,
+66:/* Math.random・時刻をエンジンの読み込みの前に置きかえる（エンジンは読み込むときに Math.random を覚える） */
+68:  const saved = { random: Math.random, Date: globalThis.Date, perfNow: performance.now.bind(performance) };
+69:  w.__glob = { random: w.__rng, Date: saved.Date, perfNow: saved.perfNow }; w.__rawNow = () => Number(process.hrtime.bigint()) / 1e6; /* O57e〜：物理の記録の時間を計る生の時計（どのヘッドレス�
+76:function activate(w) { const g = w.__glob; if (!g) return; Math.random = g.random; globalThis.Date = g.Date; performance.now = g.perfNow; }

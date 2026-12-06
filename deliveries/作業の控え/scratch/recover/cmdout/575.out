@@ -1,0 +1,2 @@
+303:  getPhysicsStatus() { const N = this._need(); const B = this._bp2(); let P = null; try { P = this.ev('BP'); } catch (e) { } const m = B.modeOf(N); let P4 = null; try { P4 = this.ev('BP4'); } catch (e) { } let P3 = null; try { P3 = this.ev('BP3'); } catch (e) { } return { ok: true, mode: m.mode,
+312:    this._need(); const B = this._bp2(); let st = null; try { st = this.getPhysicsStatus(); } catch (e) { st = null; }

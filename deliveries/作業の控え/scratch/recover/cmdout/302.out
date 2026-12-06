@@ -1,0 +1,11 @@
+grep: dr_141.log: No such file or directory
+dr_141: 
+tail: cannot open 'dr_141.log' for reading: No such file or directory
+grep: dr_141_sh.log: No such file or directory
+dr_141_sh: 
+tail: cannot open 'dr_141_sh.log' for reading: No such file or directory
+grep: dr_141_ph.log: No such file or directory
+dr_141_ph: 
+tail: cannot open 'dr_141_ph.log' for reading: No such file or directory
+cut: z7_ph.log: No such file or directory
+cat: ../q2.out: No such file or directory

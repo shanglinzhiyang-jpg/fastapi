@@ -1,0 +1,46 @@
+  _day() { this._act(); const G = this.G; this._watchFatal(() => G.soloNextDay()); G.morningNotes = []; this._chkFatal(); }
+  /* 修正版 S2：1日・1節の処理の中のエラーの見はり。命令（run）の書きこみの間は run が見はる。AI DIRECT のように命令の外から _day を呼ぶときは、ここで同じ見はりを入れる
+     （前は見はりがなく、エラーの日は試合をせずに過ぎ、そのままセーブされた）。拾うのは run と同じ文の形のエラーだけ。ログはそのまま出す */
+  _watchFatal(fn) { if (this._fatalOn) return fn(); const ce0 = console.error; this._fatalOn = true;
+    console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && this._fre.test(m)) this._fatal = m.slice(0, 300); return ce0.apply(console, a); };
+    try { return fn(); } finally { console.error = ce0; this._fatalOn = false; } }
+  /* O52〜：1日の処理・1節の処理がエンジンの中で失敗したとき、エンジンは記録して先へ進む（ゲームの画面ではそのまま続ける）。ヘッドレスの更新の命令では、その日の途中までの状態を残さないように、命令のエラーにして全部を元にもどす */
+  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; if (/^\[daytx\] stop/.test(m)) throw new HeadlessError('ENGINE_ERROR', `始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：${m.replace(/^\[daytx\] stop\s*/, '')}`); throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の�
+  /* 1試合（1節）だけ進める（区切り7）：その日にまだ2節以上残っているときは、ゲームの「次の試合へ ▶」と同じ処理（kmPlayOne）で1節だけ。
+     その日の最後の節は、ゲームの「次の日へ」と同じ処理（1日を進める）。どちらも自分の球団の試合は1つ（雨で中止の節は0） */
+  _stepGame() { this._act(); const G = this.G, N = this._need(); let pend = 0; try { pend = num(this.ev('kmPending')(G, N)); } catch (e) { pend = 0; }
+    /* 修正33：ダブルヘッダーがオフのときの予備日の振替試合（自分の球団）は、残りが1つでも「次の試合へ」と同じ1試合の処理 */
+    let free = false; if (pend === 1) { try { free = !!this.ev('dhMyFreeDue')(N, N.S); } catch (e) { free = false; } }
+    if (pend >= 2 || free) { const sc = { queue: [], say() { } }; this._watchFatal(() => this.ev('kmPlayOne')(sc, G, N)); G.morningNotes = []; this._chkFatal(); return 'round'; }
+    this._day(); return 'day'; }
+  /* 自分の球団の試合を n 試合だけ（ちょうど）進める */
+    this._act(); const t0 = process.hrtime.bigint(), id = req.requestId || null;
+    if (id && this.requests.has(id)) return { ok: false, requestId: id, error: { code: 'DUPLICATE', message: `requestId ${id} はもう実行済み` } };
+    const A = req.args || {}; let out;
+    /* 状態を変える命令は、始める前の状態を覚えておき、エラーになったら元にもどす（途中まで進んだ状態を残さない） */
+    const snap = WRITE_CMDS.has(req.command) && req.command !== 'newSeason' && this._N() ? this._snapAll() : null;
+    const ce0 = console.error; this._fatal = null;
+    if (snap) { console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && this._fre.test(m)) this._fatal = m.slice(0, 300); return ce0.apply(console, a); }; this._fatalOn = true; }
+    try {
+      switch (req.command) {
+        case 'newSeason': out = this.newSeason(A); break; case 'loadSave': out = this.loadSave(A.path || req.save); break; case 'exportSave': out = this.exportSave(A.path || req.save); break;
+        case 'getState': out = this.getState(); break; case 'setLineup': out = this.setLineup(A.team, A.lineup, A); break; case 'setPolicy': out = this.setPolicy(A.team, A.policy || A); break;
+        case 'advanceGames': out = this.advanceGames(A.n, A.stop); break; case 'advanceMonth': out = this.advanceMonth(); break; case 'advanceTo': out = this.advanceTo(A.date); break; case 'finishSeason': out = this.finishSeason(); break;
+        case 'advanceUntilDecision': out = this.advanceUntilDecision(); break; case 'applyDecision': out = this.applyDecision(A.action || A); break;
+        case 'getRoster': out = this.getRoster(A.team); break; case 'getPlayerStats': out = this.getPlayerStats(A); break; case 'getTeamStats': out = this.getTeamStats(A); break; case 'getPitchLog': out = await this.getPitchLog(A.gameId); break; case 'getGameHighlights': out = this.getGameHighlights(A); break;
+        case 'getFanVotes': out = this.getFanVotes(A); break; case 'getBody': out = this.getBody(A); break; case 'setPhysicsMode': out = this.setPhysicsMode(A); break; case 'getPhysicsStatus': out = this.getPhysicsStatus(); break; case 'setPhysicsTrace': out = this.setPhysicsTrace(A); break; case 'getPhysicsSummary': out = this.getPhysicsSummary(); break; ca
+        default: throw new HeadlessError('BAD_COMMAND', `命令 ${req.command} はありません`);
+      }
+      this._chkFatal();
+    } catch (e) {
+      let rolledBack = false;
+      if (snap) { try { this._restoreAll(snap); rolledBack = true; } catch (e2) { this.errors.push('rollback ' + e2); } }
+      return { ok: false, requestId: id, command: req.command, error: { code: e.code || 'ERROR', message: String(e.message || e) }, stateUnchanged: snap ? rolledBack : true, engineErrors: this.errors.slice(-5) };
+    } finally { console.error = ce0; this._fatal = null; this._fatalOn = false; }
+    if (id) this.requests.set(id, true);
+    return { requestId: id, command: req.command, engineVersion: ENGINE_VERSION, ms: Number((process.hrtime.bigint() - t0) / 1000000n), ...out };
+  }
+}
+/* O51〜：読むだけの命令（分析・一覧）は、何回実行しても乱数・時計・演出の乱数を変えない。実行の前の値を覚えて、終わったら元に戻す（変わっていたら roChanged に数える） */
+const RO_METHODS = ['getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOf
+DotHeadless.prototype._ro = function (fn) {

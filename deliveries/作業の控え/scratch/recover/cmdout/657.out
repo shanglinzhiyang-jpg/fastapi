@@ -1,0 +1,21 @@
+  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum: r.ms.reduce((a, b) => a + b, 0), heap0: r.heap0, heap1: r.heap1, stLen: r.stLen, notes: r.notes, errNotes: r.errNotes, day: r.day, done: r.done, dtx: r.dtx, tags: B.tags.slice(0, 10), nTags: B.tags.length, errs: B.errs.slice(0, 5) };
+  await B.b.close(); return out;
+}
+const variant = (j, f) => { const o = JSON.parse(j); const N = (o.state || o).npb; f(N); return JSON.stringify(o.state || o); };
+const dif = (a, b) => { const d = sameItems(a.it, b.it); if (a.vol !== b.vol) d.push('エンジンの一時記憶'); if (a.bpm !== b.bpm) d.push('物理の記録'); if (a.rng !== b.rng) d.push('乱数の状態'); if (a.draws !== b.draws) d.push('乱数の数'); return d; };
+(async () => {
+  const physJ = fs.readFileSync(physF, 'utf8');
+  const ST = { 'physics-v1': variant(physJ, N => { delete N.bpExtras; }), shadow: variant(physJ, N => { N.bpMode = 'shadow'; N.bpModeVer = 'bp-1.0-p2'; delete N.bpExtras; }), legacy: variant(physJ, N => { delete N.bpMode; delete N.bpModeVer; delete N.bpExtras; }) };
+  for (const M of MODES) {
+    const X = await run30(htmlA, false, M, ST[M]); console.log(M, 'O57x', JSON.stringify({ ms: X.msMed, draws: X.draws, day: X.day, done: X.done, tags: X.nTags }));
+    const Y = await run30(htmlB, false, M, ST[M]); console.log(M, 'O57y', JSON.stringify({ ms: Y.msMed, draws: Y.draws, day: Y.day, done: Y.done, tags: Y.nTags }));
+    const Z = await run30(htmlB, true, M, ST[M]); console.log(M, 'O57y OFF', JSON.stringify({ ms: Z.msMed, draws: Z.draws, day: Z.day, done: Z.done, tags: Z.nTags }));
+    R.runs[M] = { X, Y, Z }; put();
+    C(`D-1b[${M}]`, `ブラウザでふつうに ${DAYS} 日進めて、1日の処理の止まる印のエラーが 0（直す前の版・直した版）`, X.nTags === 0 && Y.nTags === 0, { before: X.nTags, after: Y.nTags, tags: [...X.tags, ...Y.tags].slice(0, 5), done: [X.done, Y.done] });
+# 修正版 S3 の最終の試験（ブラウザの列。heavy.sh で同時の数を守る）
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; O=$S/out/r101s3
+tb() { n=$1; to=$2; shift 2; echo "==> $n $(date +%T)"; timeout $to bash heavy.sh browser "$@" > $O/$n.log 2>&1; echo "EXIT $n $?"; grep -E "^SUMMARY" $O/$n.log | tail -1; }
+tb s3_browser 7200 node s3_browser.js ../out/dot-npb.O57x.html ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json $O/s3_browser.json legacy,shadow,physics-v1 7
+tb s3_b30 7200 node s3_b30.js ../out/dot-npb.O57x.html ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json $O/s3_b30.json 30
+tb s2_open 3600 node s2_open.js ../out/dot-npb.O57x.html ../out/dot-npb.O57y.html ../out/r98/p61/three/s0.browser.json ../work/trk/browser.json $O/s2_open.json
+echo LANEB_DONE $(date +%T)

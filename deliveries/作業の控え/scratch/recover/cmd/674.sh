@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cat $S/out/r101s3/laneB.log $S/out/r101s3/laneB2.log; cat $S/out/r101s3/laneB2.sh | cut -c1-250; ps aux | grep -E "s3_browser|s2_open|heap_diag|mode_restore" | grep -v grep | awk '{print $2,$12,$13}'

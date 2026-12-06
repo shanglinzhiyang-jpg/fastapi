@@ -1,0 +1,3 @@
+44995:function ptWantN(N) {
+45000:function ptWant(sc) { return !!(sc && sc.ui2 && sc.N && ptWantN(sc.N)); }
+174:  exportBrowserSave(file) { this._need(); const json = this._saveJson(() => JSON.stringify(this.G.state)); const tmp = file + '.tmp'; fs.writeFileSync(tmp, json); fs.renameSync(tmp, file); return { ok: true, file }; }

@@ -1,0 +1,27 @@
+  }
+  if(!q.ibb&&flags.p){const self=ps.duel,success=q.z===d.agreed.z;
+    for(let j=0;j<self.load.length;j++)self.load[j]=clamp(self.load[j]*.95+(j===q.j?.072:0),0,1);
+    self.rhythm=.87*self.rhythm+.13*(success?1:-1);self.miss=.84*self.miss+.16*(success?0:1);
+    self.confidence[q.j]=.89*self.confidence[q.j]+.11*(success?(sw&&q.k==='inplay'?.25:1):-.75);
+  }
+  if(x.trace){
+    q.duel={v:1,flags:(flags.b?1:0)|(flags.p?2:0)|(flags.c?4:0),state:[s.balls,s.strikes,s.n,s.bases,s.outs,s.diff,s.faced,s.side,s.next],score:s.score,
+      intent:pl?[pl.t,pl.band,pl.strength,pl.posture,pl.samples,pl.confidence]:null,seen:v?[v.t,v.u,v.v,v.confidence,v.timing]:null,
+      choice:decision?[decision.take?'take':'swing',decision.p,decision.rv]:x.bunt?['bunt']:null,forced,
+      proposal:d.pitcherTop||null,result:ret.r?.c||null,after:[st.cnt.b,st.cnt.s],actual:[q.t,q.z,q.u,q.v,q.vel],source:[d.source,d.finalSource,d.refusal,d.rejects]};
+  }
+}
+----
+  for(const [cid,r] of Object.entries(g.catchers)){
+    r.aiOuts=r.outs;
+    leadMerge(store.catchers[cid]||(store.catchers[cid]={}),r);
+    const M=S.cst||(S.cst={}), a=M[cid]=padA(M[cid]||[],CST_L);
+    for(const k of ['GS','ER','H','HR','BB','K','BF','W','L','OUT','R'])
+      a[CST[k]]+=r[k==='OUT'?'outs':k.toLowerCase()];
+  }
+  for(const [id,p] of g.pitchers){const entry=store.pitchers[id]||(store.pitchers[id]={n:0,accurate:0,types:{}});
+    entry.n+=p.n;entry.accurate+=p.acc;p.types.forEach((t,j)=>entry.types[t]=num(entry.types[t])+p.seen[j]);}
+  store.coverage+=g.n;store.games[key]=1;
+  if(g.traces.length){store.recent.push({key,report,events:g.traces});if(store.recent.length>2)store.recent.shift();}
+}
+function leadAward(S,ids) {

@@ -1,0 +1,26 @@
+async function openNPB(g) {
+  if (!g || !g.state) return null;
+  if (g.auto && !g.auto.npbui) return null;
+  const first = !isObj(g.state.npb);
+  const N = getN(g, true); if (!N) return null;
+  loadNpbFont();
+  const out = advance(g) || { games: [], farm: [], notes: [], toasts: [] };
+  const q = [];
+  if (first) q.push({ title: 'プロ野球', text: ['プロ野球12球団のシーズンが、毎日自動で進んでいく。', '試合はすべて自動進行。あなたは結果と成績を見守るだけ。', '', 'プロ野球選手をめざすなら、�
+  const sum = summary(g, N, out); if (sum) q.push({ title: '試合結果', text: sum.split('\n').slice(1) });
+  for (const t of out.notes) { const ls = String(t).split('\n'); const m = /^【(.+)】$/.exec(ls[0]); q.push(m ? { title: m[1], text: ls.slice(1) } : { title: 'おしらせ', text: ls }); }
+  tt.sfx('ok');
+  if (Array.isArray(N.evq) && N.evq.length && !(N.opt && N.opt.ev === 'off')) { g._npbEvPlaying = 1; try { await playEvents(g, N); } finally { g._npbEvPlaying = 0; } }
+  return new Promise(res => { const sc = new NpbScene(g, res, q); g.push(sc); });
+}
+function iconHD(c, x, y) {
+  try { if (E.lo) E.lo(c, x, y, '#1f7a46'); else { c.fillStyle = '#1f7a46'; c.fillRect(x, y, 32, 32); } } catch (e) { }
+  c.fillStyle = '#c69a5a'; c.fillRect(x + 6, y + 22, 20, 5); c.fillStyle = '#e7c48a'; c.fillRect(x + 7, y + 22, 18, 1);
+  const cx = x + 16, cy = y + 13;
+  c.fillStyle = '#20252f'; for (let s = -9; s <= 9; s++) { const w = Math.round(Math.sqrt(81 - s * s)); c.fillRect(cx - w - 1, cy + s, w * 2 + 2, 1); }
+  c.fillStyle = '#ffffff'; for (let s = -8; s <= 8; s++) { const w = Math.round(Math.sqrt(64 - s * s)); c.fillRect(cx - w, cy + s, w * 2, 1); }
+  c.fillStyle = '#e0303a'; for (let s = -6; s <= 6; s += 2) { const w = Math.round(Math.sqrt(64 - s * s)); c.fillRect(cx - w + 2, cy + s, 1, 1); c.fillRect(cx + w - 3, cy + s, 1, 1); }
+  c.fillStyle = '#ffffff'; c.fillRect(x + 3, y + 3, 2, 2);
+}
+function badge(g) {
+  try {

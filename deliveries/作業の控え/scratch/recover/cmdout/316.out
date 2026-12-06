@@ -1,0 +1,3 @@
+10:  await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, j);
+11:  await B.p.evaluate(() => window.__TM_DET_RESET());
+13:  const b = await B.p.evaluate(s => eval(s), SNAP); await B.b.close();

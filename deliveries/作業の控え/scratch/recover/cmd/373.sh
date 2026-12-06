@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "argv\|existsSync\|readFileSync" $S/harness/pq_ui.js | cut -c1-250 | head -8; head -5 $S/out/r98/pq_ui.log | cut -c1-200; ls -la --time-style=full-iso $S/out | grep -i "r7\|r8" | head

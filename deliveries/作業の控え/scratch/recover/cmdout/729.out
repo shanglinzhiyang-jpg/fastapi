@@ -1,0 +1,9 @@
+27967:    if(N.ai1035Error)return '試合処理のエラー　'+N.ai1035Error.message;if(!opt.pitchEngine)return '従来の打席判定で停止中';if(!duelFlags(N))return '三者AIは明示OFF';
+71294:    let out; try { out = it.next(val); } catch (e) { console.error('[live] sim', e); V.done=true;V.res=null;V.N.ai1035Error={model:AI1035.engine,game:V.round,message:String(e.message),at:[V.inn,V.cnt?.n]};V.sc?.say?.('試合処理を停止しました　
+72556:    let out; try { out = it.next(val); } catch (e) { console.error('[live] sim', e); V.done=true;V.res=null;V.N.ai1035Error={model:AI1035.engine,game:V.round,message:String(e.message),at:[V.inn,V.cnt?.n]};V.sc?.say?.('試合処理を停止しました　
+73174:    let out; try { out = it.next(val); } catch (e) { console.error('[live] sim', e); V.done=true;V.res=null;V.N.ai1035Error={model:AI1035.engine,game:V.round,message:String(e.message),at:[V.inn,V.cnt?.n]};V.sc?.say?.('試合処理を停止しました　
+71294:    let out; try { out = it.next(val); } catch (e) { console.error('[live] sim', e); V.done=true;V.res=null;V.N.ai1035Error={model:AI1035.engine,game:V.round,message:String(e.message),at:[V.inn,V.cnt?.n]};V.sc?.say?.('試合処理を停止しました　
+72556:    let out; try { out = it.next(val); } catch (e) { console.error('[live] sim', e); V.done=true;V.res=null;V.N.ai1035Error={model:AI1035.engine,game:V.round,message:String(e.message),at:[V.inn,V.cnt?.n]};V.sc?.say?.('試合処理を停止しました　
+73174:    let out; try { out = it.next(val); } catch (e) { console.error('[live] sim', e); V.done=true;V.res=null;V.N.ai1035Error={model:AI1035.engine,game:V.round,message:String(e.message),at:[V.inn,V.cnt?.n]};V.sc?.say?.('試合処理を停止しました　
+136638://   ・処理の中で、物理の反映の失敗（BP3_COMMIT）か、上の3か所がのみこむエラー（[npb] day・[mgr] one・[live] round・[live] sim）があったら、
+137942:const DAYTX_WHAT = { '[npb] day': 'プロ野球の1日の処理', '[npb] ev dispatch': 'その日のできごとの処理', '[npb] morning': '朝の処理', '[km] daily': '監督の毎日の処理', '[cpu] front': 'CPU球団の編成', '[cpu] foreign': 

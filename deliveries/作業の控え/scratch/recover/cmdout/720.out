@@ -1,0 +1,49 @@
+KM_TPACE CR_DAY CR_GAME RC_BASE K12_LAST KA_RECENT K29_RD TR_PH TR5_PK K68_GAME_BUF0 K69_STAT K69_TA K69_RK K69_FORM HINPA_C HINPA_L HINPA_BLOCK 
+SAI_CUR RQ_PEND K69_RECENT SAI_LRU BALL_CUR U_MEMO TM_FX_NO K69_BUF HRD_Q AWX_G 
+let SV_UNDO = null;
+function svBefore(st) {
+  if (!st || !st.npb) return; svAfter(st); const N = st.npb, U = [];
+  U.push(['hm', Object.prototype.hasOwnProperty.call(N, '__hm'), N.__hm]); N.__hm = hmSnap(st);
+  try { const Z = N.sns; if (Z && SNS_UQ_RT.z === Z && SNS_UQ_RT.dirty) { U.push(['uq', Z, Object.prototype.hasOwnProperty.call(Z, 'uqb'), Z.uqb, SNS_UQ_RT.dirty]); snsUqFlush(Z); } } catch (e) { console.error('[save] uq', e); }
+  SV_UNDO = { N, U }; try { Promise.resolve().then(() => svAfter(st)); } catch (e) { }
+}
+function svAfter(st) {
+  const X = SV_UNDO; if (!X) return; SV_UNDO = null;
+  for (const u of X.U.reverse()) { try {
+    if (u[0] === 'hm') { if (u[1]) X.N.__hm = u[2]; else delete X.N.__hm; }
+    else if (u[0] === 'uq') { const Z = u[1]; if (u[2]) Z.uqb = u[3]; else delete Z.uqb; SNS_UQ_RT.dirty = u[4]; }
+  } catch (e) { console.error('[save] undo', e); } }
+}
+function hmSave(st) { svBefore(st); }
+/* 読みこんだあとの最初の1回：記憶を戻す（同じ N では2回目からは何もしない＝ふだん画面を開きなおしても上書きしない） */
+let HM_LAST_N = null, HM_LAST = null;
+function hmLoad(g) {
+  const st = g && g.state, N = st && st.npb; if (!N || HM_LAST_N === N) return null; HM_LAST_N = N;
+  const M = N.__hm; delete N.__hm; if (!M || M.v !== HM_VER || !M.data) { HM_LAST = { restored: 0, why: M ? 'version' : 'none' }; return HM_LAST; }
+  const now = hmMark(st); if (now.day !== M.day || now.y !== M.y || now.done !== M.done) { HM_LAST = { restored: 0, why: 'mismatch', saved: { day: M.day, y: M.y, done: M.done }, now }; return HM_LAST; }
+  let n = 0; const bad = [];
+  for (const [k, , set] of HM_ITEMS) { if (!(k in M.data)) continue; try { set(hmDec(M.data[k])); n++; } catch (e) { bad.push(k); } }
+  HM_LAST = { restored: n, bad }; return HM_LAST;
+}
+{ const _on = openNPB; openNPB = function (g) { try { hmLoad(g); } catch (e) { console.error('[hm] load', e); } return _on.apply(this, arguments); }; }
+function hmInfo() { return { ver: HM_VER, items: HM_ITEMS.map(x => x[0]), last: HM_LAST }; }
+// ---- SNS の返信の文：あとから（画面を開いたとき・セーブするとき・次の処理のあいまに）作るので、ゲームの乱数を使うと、
+//      セーブや表示のタイミングで試合の結果まで変わっていた。返信を作るときは、投稿ごとに決まる別の乱数を使う（試合の乱数は使わない）。 ----
+{ const _rf = rqFill; rqFill = function (N, P) { const old = baseballRandom; baseballRandom = sRand(hashStr(`rq|${num(N && N.S && N.S.y)}|${P && P.id != null ? P.id : ''}|${P && P.rep ? P.rep.length : 0}`)); try { return _rf.apply(this, arguments); } finally {
+{ const _sw = snsUqSweep; snsUqSweep = function (Z) { const old = baseballRandom; baseballRandom = sRand(hashStr(`uqsw|${Z ? num(Z.uqSw) : 0}|${Z && Z.posts ? Z.posts.length : 0}`)); try { return _sw.apply(this, arguments); } finally { baseballRandom = old; } 
+// ---- いまの試合の要点（SNS の文に使う。SAI.cur）：セーブには試合番号だけを残し、読みこんだときにセーブの中の要点から作りなおす ----
+HM_ITEMS.push(['SAI_CUR', () => (SAI.cur && SAI.cur.gn != null ? { gn: SAI.cur.gn, y: SAI.cur.y, tid: SAI.cur.tid } : null), v => {
+  try { const N = HM_LAST_N, Z = N && N.sns; SAI.cur = v && Z && Z.aig && Z.aig[v.gn] && Z.aig[v.gn].y === v.y ? snsAiRevive(N, Z.aig[v.gn]) : null; } catch (e) { SAI.cur = null; } }]);
+// ===== 乱数の分離：試合の計算の乱数と、演出（記事・ニュース・SNS・新聞）の乱数を分ける =====
+// これまでは、記事・ニュース・SNS の文を作るときも、試合と同じゲームの乱数を使っていた。そのため、どの記事が出たか・文の長さ・重複よけの記憶などで、
+// そのあとの試合の結果まで変わっていた（3日で約1万7千回のうち、約7千回が演出）。この版から：
+//   ・演出の入口（試合の記事 critGame・節の記事 critRound・毎日の記事とニュース critDaily・記事の掲載 crPost・SNS の試合 snsGame・毎日の SNS snsDaily・
+//     SNS の投稿 snsAdd・自分のつぶやき snsTweetDo・ニュース phaseNews）の中では、演出用の乱数（セーブに入る N.fxr。ゲームの乱数とは別の流れ）を使う。
+//   ・あとから書く SNS の返信・重複よけの書きかえは、投稿ごとに決まる乱数（上の rqFill・snsUqSweep）。演出用の乱数も、ゲームの乱数も使わない。
+//   ・演出の入口の中で試合の計算をするもの（球団の空気・信頼など）は乱数を使っていない（確かめた）。
+const FX_M = 2147483647;
+let FX_DEPTH = 0, FX_N = 0; const FX_STACK = [];
+// 演出の入口の中にある試合の計算（試合に出た選手のまれな故障など）は、入口の外の乱数（ゲームの乱数）を使う
+function GRND() { return FX_STACK.length ? (FX_STACK[FX_STACK.length - 1] || baseRandom)() : RND(); }
+function fxSeed(N) { return (hashStr(`fx|${(N.mgr && N.mgr.team) || (N.me && N.me.team) || ''}|${N.S ? num(N.S.y) : 0}|${N.S ? num(N.S.done) : 0}`) % (FX_M - 1)) + 1; }
+function fxRand(N) { return () => { let s = num(N.fxr); if (!(s >= 1 && s < FX_M)) s = fxSeed(N); s = (s * 16807) % FX_M; N.fxr = s; FX_N++; return s / FX_M; }; }

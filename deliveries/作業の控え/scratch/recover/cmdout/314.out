@@ -1,0 +1,4 @@
+6:    H.exportBrowserSave(path.join(wdir, 's0.browser.json')); }
+9:  { const H = new DotHeadless({ seed: SEED, det: true, quiet: true }); await H.run({ command: 'loadSave', args: { path: A } }); const r = await H.run({ command: 'advanceGames', args: { n: DAYS } }); if (!r.ok) throw new Error('a adv ' + JSON.stringify(r.error)); await H.run({ command: 'exportSave'
+25:  const eq = path.join(wdir, 'eq.json'); const re = cp.spawnSync(process.execPath, [path.join(__dirname, 'off_hl_equiv.js'), path.resolve(html), HD, path.join(wdir, 's0.browser.json'), String(DAYS), eq, String(SEED)], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 1500000 });
+27:  T('BP7-53', `BP-139：ブラウザ（ゲームの HTML・Chromium）とヘッドレスで、同じ physics-v1 の状態から ${DAYS} 日の確定した状態（順位・打撃・投球・試合の記録・本塁打・打席）が同じ`, !!(E && E.same), E && { same: E.same, diff: E.diff, msBr

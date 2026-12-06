@@ -1,0 +1,13 @@
+138162:  const HOOKS = [];
+138204:      for (const h of HOOKS) { try { const r = h(this); if (r && r.catch) r.catch(e => console.error('[host] hook', e)); } catch (e) { console.error('[host] hook', e); } }
+138243:    Un: () => { }, Tn: f => { HOOKS.push(f); },
+138258:  window.__solo = { G, E, API, HOOKS, newState, start, loadSave };
+
+7290:  if (!E || !E.Un || !E.Tn) { console.error('[npb] engine hooks missing'); return; }
+7292:  E.Tn(morningHook);
+93807:  if (!E || !E.Tn) { console.error('[solo] engine hooks missing'); return; }
+93808:  E.Tn(morningHook);
+93809:  E.Tn(g => { try { kmDaily(g); } catch (e) { console.error('[km] daily', e); } });
+93810:  E.Tn(g => { try { cpuFront(g); } catch (e) { console.error('[cpu] front', e); } });
+93811:  E.Tn(g => { try { cpuForeign(g); } catch (e) { console.error('[cpu] foreign', e); } });
+93812:  E.Tn(g => { try { farmSim(g); } catch (e) { console.error('[farm] sim', e); } });

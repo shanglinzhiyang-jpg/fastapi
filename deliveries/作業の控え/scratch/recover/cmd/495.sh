@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; sed 's|work/s2/|work/s3/|g; s|# S1：版を組み立て|# S3：版を組み立て|' work/s2/rb.sh > work/s3/rb.sh; grep -c "work/s3" work/s3/rb.sh; mkdir -p headless143 && (cd headless142 && tar cf - --exclude=engine.js --exclude=.ok --exclude='*.pre_s2' .) | (cd headless143 && tar xf -); ls headless143 | head -30; grep -c "npb\\\\\] day|mgr" headless143/headless-api.js

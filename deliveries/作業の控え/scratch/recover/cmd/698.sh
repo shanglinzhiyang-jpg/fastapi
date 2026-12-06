@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; kill 12799 12800 13390 2>/dev/null; sleep 2; pgrep -af "s3_browser" | cut -c1-80 || true; pkill -f "chrome-headless-shell.*" -P 13390 2>/dev/null; ps aux | grep -c "[c]hrome-headless"; cat $S/work/s1/q3b.sh | cut -c1-250

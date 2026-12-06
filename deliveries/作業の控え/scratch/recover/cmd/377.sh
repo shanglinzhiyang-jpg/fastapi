@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+J=~/.claude/projects/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064.jsonl; tail -c 30000000 $J | grep -o 'rm -rf[^"]\{0,300\}' | grep -i "out/r\|r7" | tail -5 | cut -c1-300

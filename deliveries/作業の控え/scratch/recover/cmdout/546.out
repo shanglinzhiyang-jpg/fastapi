@@ -1,0 +1,15 @@
+30c30
+<   try { if (typeof bp4Err === 'function') bp4Err(chk.msg); } catch (e) { } // 理由を BP_LASTERR に残す（ヘッドレスの試合采配の失敗の文が読む）
+---
+>   try { if (typeof BP_LASTERR !== 'undefined' && BP_LASTERR) { BP_LASTERR.n++; BP_LASTERR.msg = ('BP3_COMMIT：' + chk.msg).slice(0, 400); } } catch (e) { } // 理由を BP_LASTERR に残す（ヘッドレスの試合采配の失敗の文が読む）。物理エンジンの数（BP4_S の err）は増やさない＝物理の記録を変えない
+101,102c101,106
+<   if (!daytxOff()) { const chk = daytxCheck(g); if (chk) { daytxStop(g, '「次の日へ」の処理', chk, sc); return; } }
+<   return _n.apply(this, arguments);
+---
+>   if (daytxOff()) return _n.apply(this, arguments);
+>   { const chk = daytxCheck(g); if (chk) { daytxStop(g, '「次の日へ」の処理', chk, sc); return; } }
+>   const n0 = DAYTX.n, r = await _n.apply(this, arguments);
+>   // その日を取り消したとき、「〜日すすんだ・〜の朝になった」のままにしない（監督の1試合は daytxQueue が言う）
+>   try { const L = DAYTX.log[DAYTX.log.length - 1]; if (DAYTX.n > n0 && L && L.kind === 'rollback' && L.where === '1日の処理' && sc && sc.say) { const d = dateOf(g, g.state.day); sc.say(`処理のエラーで止めた（${d.month}月${d.dom}日。エラーの日は取り消した）`, daytxBad()); } } catch (e) { }
+>   return r;
+30451:function dateOf(g, day) {

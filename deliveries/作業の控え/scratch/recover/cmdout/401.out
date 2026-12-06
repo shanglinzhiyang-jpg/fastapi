@@ -1,0 +1,24 @@
+  async run(cmd, args = {}) {
+    const t = { load: 0, simulate: 0, report: 0, save: 0 }, write = WRITE.has(cmd) || (typeof this.isWrite === 'function' && this.isWrite(cmd, args));
+    if (!this['c_' + cmd]) return this.fail(cmd, args, new AdcError('BAD_COMMAND', `コマンド ${cmd} はありません（--help で一覧）`));
+    try {
+      if (write) this.lock();
+      if (write && cmd !== 'game' && cmd !== 'init' && fs.existsSync(this.save + '.live.json')) throw new AdcError('LIVE_ACTIVE', '試合采配の途中です。game で続けるか、game --abort でやめてから実行してください（セーブは試合の前のまま）');
+      const ah = argsHash(cmd, args);
+      if (write && args.requestId) { const M = this.manifest(), R = M && M.requests && M.requests[args.requestId];
+        if (R) { if (R.argsHash !== ah) throw new AdcError('REQUEST_ID_REUSED', `request-id「${args.requestId}」は、別の引数ですでに使われています（revision ${R.revision}）`); const res = JSON.parse(fs.readFileSync(path.join(this.P.results, R.file), 'utf8')); return { ...res, re
+      if (cmd !== 'init' && cmd !== 'schema' && cmd !== 'help') { const I = this.integrity(true); if (!I.ok) throw new AdcError(I.reason === 'NO_SAVE' ? 'NO_SAVE' : 'SAVE_CORRUPT', I.reason === 'NO_SAVE' ? `セーブがありません：${this.save}（init で作る）` : 'セーブとマニフェ�
+        if (write && args.expectedRevision != null && num(args.expectedRevision) !== I.revision) throw new AdcError('REVISION_MISMATCH', `expected-revision ${args.expectedRevision} と、いまの revision ${I.revision} が違うので、何もしなかった`, { revision: I.revision }); }
+      const out = await this['c_' + cmd](args, t);
+      const res = { schemaVersion: SCHEMA_VERSION, ok: true, command: cmd, requestId: args.requestId || null, revision: out.revision != null ? out.revision : (this.I ? this.I.revision : null), mode: this.mode, savePath: this.save, ...out, timingMs: t };
+      if (write && out.changed && args.requestId && out._commit) { /* 結果を確定と一緒に残した */ }
+      delete res._commit; delete res.changed; return res;
+    } catch (e) { if (this._cache) { this._cache = null; this.stats.discardedOnError++; } return this.fail(cmd, args, e); }
+    finally { this.unlock(); }
+  }
+  fail(cmd, args, e) { const code = e instanceof AdcError || e instanceof HeadlessError ? e.code : 'ERROR'; if (!(e instanceof AdcError || e instanceof HeadlessError)) this.diag(String(e && e.stack || e).slice(0, 2000));
+    return { schemaVersion: SCHEMA_VERSION, ok: false, command: cmd, requestId: args.requestId || null, revision: this.I ? this.I.revision : null, savePath: this.save, error: { code, message: String(e && e.message || e), ...(e && e.extra ? { detail: e.extra } : {}) } }; }
+  /* 更新系の確定（結果を request-id と一緒に残す） */
+  /* O52〜：確定の前に、詳細ログ（配球）の書きこみが終わるのを待つ。書き終わると一覧の印（ai1035Arc の st）が「保存中」から「済み」に変わるので、
+     待たないと、セーブの中身が書きこみの速さで変わり、常駐の形ではメモリとセーブが合わなくなる（印は一覧の画面だけが使う。試合には関係しない） */
+headless-live.js:157:  P._liveFail = function (msg) { const L = this._live; let restored = false; try { if (L && (L.pre || L.base)) { this._restoreAll(L.pre || L.base); restored = true; } } catch (e) { } this._live = null; throw bad('LIVE_FAILED', `${msg}（試合采配を始める前の状態にもどした：${restor

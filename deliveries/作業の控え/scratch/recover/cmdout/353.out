@@ -1,0 +1,7 @@
+119612:  if (!g.soloNextDay) return;
+119619:    g.soloNextDay(); n++;
+130976://      ゲームの試合の進め方（soloNextDay）は変えない（読むだけの関数） ----
+138143:    sleep() { this.soloNextDay(); return Promise.resolve(); }
+138156:    soloNextDay() {
+119611:async function soloNext(sc, g, N, days, auto) {
+137043:const BP5_EXTRAS = Object.freeze(['bunt', 'doubleoff']);

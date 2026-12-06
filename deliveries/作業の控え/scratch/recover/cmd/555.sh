@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/headless143/engine.js; grep -n "function bp2Mark" $F | cut -c1-80; n=$(grep -n "function bp2Mark" $F | tail -1 | cut -d: -f1); sed -n "${n},$((n+3))p" $F | cut -c1-900; grep -n "bp2Mark = \|const _m.*bp2Mark" $F | head | cut -c1-400

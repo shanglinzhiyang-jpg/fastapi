@@ -1,0 +1,13 @@
+  try { if (kind === 'R' && typeof critGame === 'function') critGame(N, S, h, a, res, md); } catch (e) { console.error('[npb] crit', e); }
+
+  if (typeof mgrPrep === 'function') { try { const r = mgrPrep(ctx, teamId, dh, opt); if (r) return r; } catch (e) { console.error('[mgr]', e); } }
+
+  const ctx = preRes ? null : mkGameCtx(N, S, h, a, kind, md, round);
+  const dh = typeof ilDH === 'function' ? ilDH(S, h, a) : TEAM[h].lg === 'P';
+  if (!preRes) { try { UMP_CUR = typeof umpPick === 'function' ? umpPick(N, S, h, a, round, kind) : null; } catch (e) { UMP_CUR = null; } ENV_CUR = S.env || null; }
+  const umpUsed = preRes ? null : UMP_CUR;
+  let res; try { res = preRes || simGame(ctx, prepTeam(ctx, h, dh), prepTeam(ctx, a, dh)); } finally { UMP_CUR = null; ENV_CUR = null; }
+  if (res && umpUsed) res.ump = umpUsed.id;
+  try { if (typeof foGame === 'function') foGame(N, S, h, a, res, kind, round); } catch (e) { console.error('[npb] fo game', e); }
+  try { handleGameRecords(N, S, res, md, out); } catch (e) { console.error('[npb] rec', e); }
+  try { npbHrNote(N, S, h, a, res); mgrAfter(N, S, res); } catch (e) { console.error('[npb] mgr', e); }

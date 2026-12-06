@@ -1,0 +1,36 @@
+  /* 采配を入れて、その日（ゲームの1日）の試合まで進める。starters で、その日の試合ごとの先発を指定できる */
+  applyDecision(action = {}) { const N = this._need(); const r = this.ev('hlApplyDecision')(N, action, this.G); if (!r || !r.ok) throw new HeadlessError(r && r.code || 'BAD_DECISION', r && r.error || '采配を適用できません'); this.ev('HL_SPLOG').length = 0; const g0 = this._myGames(N), want = g0 + r.rounds.length, adv = this._advance(N2 => this._myGames(N2) >= want || (!!N2.S && num(N2.S.done) >= num(N2.S.N)), 4); const games = this.ev('hlGamesSince')(this._N(), g0); const N3 = this._N(), left = (N3.mgr && N3.mgr.hlSPQ) || []; if (N3.mgr) N3.mgr.hlSPQ = []; const notPlayed = r.rounds.length - games.length; return { ...adv, ok: true, ...r, games, game: games[0] || null, starterLog: t
+  // ---- 1つの要求を実行（requestId で二重実行を防ぐ） ----
+  /* O52〜：エラーのときの完全な復旧。ゲームの状態だけでなく、エンジンの中の記憶（__hm：セーブに入れるのと同じ写し）・乱数・時計（・演出の乱数はゲームの状態の中）もいっしょに覚えて、
+     失敗したら全部を元にもどす。記憶は「セーブを読みこみ直したとき」と同じ形で戻す（O51 で、読みこみ直しても続けたのと同じ結果になることを確かめた形）。
+     O51 までは、ゲームの状態・乱数・時計だけを戻していたので、失敗した命令の途中で進んだエンジンの中の記憶（記事の候補・調子の補正など）が残り、そのあとの結果が「失敗しなかったとき」と変わることがあった */
+  _hasHm() { try { return typeof this.ev('hmInfo') === 'function' && typeof this.API.beforeSave === 'function'; } catch (e) { return false; } }
+  _snapAll() { const hm = this._hasHm(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null; const st = hm ? this._saveJson(() => JSON.stringify(this.G.state)) : JSON.stringify(this.G.state); let vol = null; try { const f = this.ev('hmVolatile'); if (typeof f === 'function') vol = f(); } catch (e) { vol = null; } let bpm = null; try { const B = this.ev('BP2'); if (B && typeof B.mark === 'function') bpm = B.mark(); } catch (e) { bpm = null; } return { st, rng, clk, meta: this.meta, hm, vol, bpm }; }
+  /* 記憶だけを戻す（hmLoad）。セーブを開く処理（openNPB）は、ほかのデータの整え直しもするので、同じエンジンの巻きもどしでは呼ばない（新しいエンジンで再開するときだけ open=true） */
+  _restoreAll(snap, open) { const G = this.G; G.state = JSON.parse(snap.st); G.stack = []; G.morningNotes = []; if (snap.hm) { try { if (open) this.API.openNPB(G); else this.ev('hmLoad')(G); } catch (e) { this.errors.push('restore memory ' + e); } const N = this._N(); if (N && N.__hm) delete N.__hm; G.stack = []; G.morningNotes = []; } if (snap.vol) { try { this.ev('hmVolatileSet')(snap.vol); } catch (e) { this.errors.push('restore volatile ' + e); } } this.w.__rng.setState(snap.rng); if (snap.clk != null && this.w.__detSet) this.w.__detSet(snap.clk); this.meta = snap.meta; if (snap.bpm) { try { this.ev('BP2').rollback(snap.bpm); } catch (e) { this.errors.push('restore physics log ' + e); } 
+  async run(req) {
+    this._act(); const t0 = process.hrtime.bigint(), id = req.requestId || null;
+    if (id && this.requests.has(id)) return { ok: false, requestId: id, error: { code: 'DUPLICATE', message: `requestId ${id} はもう実行済み` } };
+    const A = req.args || {}; let out;
+    /* 状態を変える命令は、始める前の状態を覚えておき、エラーになったら元にもどす（途中まで進んだ状態を残さない） */
+    const snap = WRITE_CMDS.has(req.command) && req.command !== 'newSeason' && this._N() ? this._snapAll() : null;
+    const ce0 = console.error; this._fatal = null;
+    if (snap) { console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && /^\[(npb\] day|mgr\] one|live\] round)/.test(m)) this._fatal = m.slice(0, 300); return ce0.apply(console, a); }; this._fatalOn = true; }
+    try {
+      switch (req.command) {
+        case 'newSeason': out = this.newSeason(A); break; case 'loadSave': out = this.loadSave(A.path || req.save); break; case 'exportSave': out = this.exportSave(A.path || req.save); break;
+        case 'getState': out = this.getState(); break; case 'setLineup': out = this.setLineup(A.team, A.lineup, A); break; case 'setPolicy': out = this.setPolicy(A.team, A.policy || A); break;
+        case 'advanceGames': out = this.advanceGames(A.n, A.stop); break; case 'advanceMonth': out = this.advanceMonth(); break; case 'advanceTo': out = this.advanceTo(A.date); break; case 'finishSeason': out = this.finishSeason(); break;
+        case 'advanceUntilDecision': out = this.advanceUntilDecision(); break; case 'applyDecision': out = this.applyDecision(A.action || A); break;
+        case 'getRoster': out = this.getRoster(A.team); break; case 'getPlayerStats': out = this.getPlayerStats(A); break; case 'getTeamStats': out = this.getTeamStats(A); break; case 'getPitchLog': out = await this.getPitchLog(A.gameId); break; case 'getGameHighlights': out = this.getGameHighlights(A); break;
+        case 'getFanVotes': out = this.getFanVotes(A); break; case 'getBody': out = this.getBody(A); break; case 'setPhysicsMode': out = this.setPhysicsMode(A); break; case 'getPhysicsStatus': out = this.getPhysicsStatus(); break; case 'setPhysicsTrace': out = this.setPhysicsTrace(A); break; case 'getPhysicsSummary': out = this.getPhysicsSummary(); break; case 'getContactLog': out = this.getContactLog(A); break; case 'getFieldingPhysics': out = this.getFieldingPhysics(A); break; case 'getExtrasLog': out = this.getExtrasLog(A); break; case 'getPhysicsCoverage': out = this.getPhysicsCoverage(); break; case 'getPhysicsCalibration': out = this.getPhysicsCalibration(); break; case 'getScenario': 
+        default: throw new HeadlessError('BAD_COMMAND', `命令 ${req.command} はありません`);
+      }
+      this._chkFatal();
+    } catch (e) {
+      let rolledBack = false;
+      if (snap) { try { this._restoreAll(snap); rolledBack = true; } catch (e2) { this.errors.push('rollback ' + e2); } }
+      return { ok: false, requestId: id, command: req.command, error: { code: e.code || 'ERROR', message: String(e.message || e) }, stateUnchanged: snap ? rolledBack : true, engineErrors: this.errors.slice(-5) };
+    } finally { console.error = ce0; this._fatal = null; this._fatalOn = false; }
+    if (id) this.requests.set(id, true);
+    return { requestId: id, command: req.command, engineVersion: ENGINE_VERSION, ms: Number((process.hrtime.bigint() - t0) / 1000000n), ...out };

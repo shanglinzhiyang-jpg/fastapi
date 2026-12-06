@@ -1,0 +1,6 @@
+h1.log
+mode.log
+mode2.log
+open.log
+u2b
+68: tb s2_open 3600 node s2_open.js ../out/dot-npb.O57w.html $H ../out/r98/p61/three/s0.browser.json ../work/trk/browser.json $O/s2_open.json

@@ -1,0 +1,16 @@
+135627:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1') bp2Install(); else b
+135638:  bp2Sync(N);
+135684:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: 
+135685:try { if (typeof window !== 'undefined' && !window.__HEADLESS) window.__bp2 = BP2; } catch (e) { }
+136674:  try { BP2.sync(N); } catch (e) { }
+136690:    `エラー：${rec.msg}`, 'もう一度進めると、その日をやりなおす。同じエラーが続くときは、物理のモードを legacy にもどす（ヘッドレスの setPhy
+28928:function leadResponse(st,d,q,rates,policy) {
+29546:      } else ret=leadResponse(st,d,q,rates,policy);
+135425:// ・legacy のときは leadResponse を包まない（もとの関数のまま）。shadow・physics-v1 を選んだときだけ包み、legacy に戻
+135434://  ・打撃の方針（旧方式の leadResponse の本塁打の倍率 強振 1.42・軽打 0.6、軽打の接触 +0.012）は、パワー換算・ミ�
+136459:// ・一球の結果（leadResponse）がインプレーのとき、P2 の打球の生成と P3-1 の解決（BP3.resolve）で結果を決めなおす�
+136490:// ---- 一球の結果を決めなおす（leadResponse の包みから呼ばれる。shadow の記録 bp2Record のあと） ----
+136794:  qCon: 0.105, // 1035 の接触の質 quality → BABIP（leadResponse の m.contact の .105×quality）
+136795:  qBrain: 0.002, // 1035 の打者の頭脳（ゲームの設定 batterBrain＝2。初期設定でオン）のときの m.contact の底上げ（leadResp
+136798:  qHr: 1.40, // 1035 の接触の質 quality → 本塁打の倍率 exp(1.40×quality)（leadResponse の power）。物理が自前で持つ部分（ど
+136802:  goNob: 0.06, goSfA: 0.1, goGisei: 0.06, goAdvance: 0.065, // fieldContact のゴロの割合の式・leadResponse の進塁打の構え

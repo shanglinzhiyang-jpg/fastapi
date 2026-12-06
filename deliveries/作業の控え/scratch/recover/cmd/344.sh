@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; grep -n "BP7-53\|off_hl_equiv\|eq10" bp7_three.js | cut -c1-300 | head -20; wc -l off_hl_equiv.js; grep -n "openNPB\|bpMode\|physics\|decided" off_hl_equiv.js | cut -c1-250 | head -20

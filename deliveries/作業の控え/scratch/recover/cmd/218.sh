@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node --check $S/harness/s1_z9.js && echo OK; ls $S/work/bp10/sh/ | head; grep -l "state.json\|stateF" $S/work/bp10/*.sh | head -3; grep -n "state_hash" $S/work/bp10/sh3_chain.sh | head -3 | cut -c1-250

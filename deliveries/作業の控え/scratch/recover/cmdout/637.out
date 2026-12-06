@@ -1,0 +1,59 @@
+3,4c3,4
+< H=../out/dot-npb.O57x.html HD=../headless142 O=$S/out/r100
+< # r100：O57x（修正版 S2：未知のモードの停止・ブラウザで開くときの物理のモードの反映・ヘッドレスのエラーの見はり）の全体の回帰試験。r99（O57w）とくらべる
+---
+> H=../out/dot-npb.O57y.html HD=../headless143 O=$S/out/r101
+> # r101：O57y（修正版 S3：1日の処理を始める前の検査・1日まるごとの取り消し）の全体の回帰試験。r100（O57x）とくらべる。S3 だけの試験（C・B・A・F・E）は out/r101s3（同じ版 c78ad8c193d48f2f）
+30c30
+<  tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57x.html $S/headless142 $S/work/eq44/start.json 10 $O/eq10.json 7
+---
+>  tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57y.html $S/headless143 $S/work/eq44/start.json 10 $O/eq10.json 7
+47,48c47,48
+<  t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r100map 4
+<  t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r100save
+---
+>  t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r101map 4
+>  t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r101save
+66,67c66,67
+<  t s2_mode 3600 node s2_mode.js $HD $S/work/s2/r100_mode $O/s2_mode.json 41
+<  t s2_h1 1800 node s2_h1.js $S/work/s2/r100_h1 $O/s2_h1.json ../headless141,$HD
+---
+>  t s2_mode 3600 node s2_mode.js $HD $S/work/s3/r101r_mode $O/s2_mode.json 41
+>  t s2_h1 1800 node s2_h1.js $S/work/s3/r101r_h1 $O/s2_h1.json ../headless141,$HD
+68a69,70
+>  # モードの復元の再発防止の試験（S2 の計画 8章 M-1〜M-5。legacy・shadow・physics-v1。r101 から毎回）
+>  tb mode_restore 5400 node mode_restore.js $HD $H $S/work/s3/r101r_mr $O/mode_restore.json 41 after
+72c74
+< echo R100-DONE > $O/done.txt
+---
+> echo R101-DONE > $O/done.txt
+2c2
+< # r100（O57x）の P6.1 の追加試験（CE-003・033・035〜039 と、P6 の受入試験 BP-129〜144 のうちヘッドレス・ブラウザで確かめるもの）。run.sh の4本と同時に、5本目として走らせる
+---
+> # r100（O57y）の P6.1 の追加試験（CE-003・033・035〜039 と、P6 の受入試験 BP-129〜144 のうちヘッドレス・ブラウザで確かめるもの）。run.sh の4本と同時に、5本目として走らせる
+4c4
+< cd $S/harness; O=$S/out/r100; mkdir -p $O/p61
+---
+> cd $S/harness; O=$S/out/r101; mkdir -p $O/p61
+9,14c9,14
+< t p61_detsave 1800 node p61_detsave.js ../headless142 ../headless132 $O/p61/detsave
+< t p61_acc 3600 node bp7_acc.js ../headless142 ../headless132 ../work/bp7/fx/set_final.json $O/p61/acc
+< t p61_acc34 2400 node bp7_acc34.js ../headless142 $O/p61/acc34.json
+< t p61_elast 2400 node bp7_elast.js ../headless142 $O/p61/elast.json 102 12
+< tb p61_three 3600 node bp7_three.js ../headless142 ../out/dot-npb.O57x.html $O/p61/three $O/p61/three.json
+< tz p61_years 7200 node --expose-gc --max-old-space-size=7000 bp7_years.js ../headless142 $O/p61/years $O/p61/years.json 3 61
+---
+> t p61_detsave 1800 node p61_detsave.js ../headless143 ../headless132 $O/p61/detsave
+> t p61_acc 3600 node bp7_acc.js ../headless143 ../headless132 ../work/bp7/fx/set_final.json $O/p61/acc
+> t p61_acc34 2400 node bp7_acc34.js ../headless143 $O/p61/acc34.json
+> t p61_elast 2400 node bp7_elast.js ../headless143 $O/p61/elast.json 102 12
+> tb p61_three 3600 node bp7_three.js ../headless143 ../out/dot-npb.O57y.html $O/p61/three $O/p61/three.json
+> tz p61_years 7200 node --expose-gc --max-old-space-size=7000 bp7_years.js ../headless143 $O/p61/years $O/p61/years.json 3 61
+#!/bin/bash
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+echo "r101 start $(date -u +%H:%M:%S)" > $S/out/r101/started.txt
+# 試験の入力の台帳（inputs/MANIFEST.json）を確かめる。無いものは保管の写しから戻す（ログに出す）。中身がちがうものがあれば始めない
+(cd $S/harness && node inputs_protect.js check --restore) > $S/out/r101/inputs_check.log 2>&1 || { echo "inputs check FAILED（inputs_check.log）" >> $S/out/r101/started.txt; exit 1; }
+(cd $S/harness && node bp5_ledger.js ../headless143 $S/work/bp10/ledger > $S/out/r101/ledger.log 2>&1) # MAP-25 が読む台帳（r100map の隣の ledger）を先に作る（r96 で忘れた準備）
+bash $S/out/r101/run.sh & bash $S/out/r101/p61.sh & wait
+echo "r101 end $(date -u +%H:%M:%S)" >> $S/out/r101/started.txt

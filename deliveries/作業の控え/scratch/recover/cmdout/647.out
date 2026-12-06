@@ -1,0 +1,2 @@
+136665:  let bpm = null; try { bpm = BP2.mark(); } catch (e) { bpm = null; }
+136679:  try { if (snap.bpm) BP2.rollback(snap.bpm); } catch (e) { console.warn('[bp4tx] physics log', e); }

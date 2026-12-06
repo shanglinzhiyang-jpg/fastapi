@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -i 's/# r99：O57w（物理 P7：設定の画面・試合の打球の値・分析の画面・AI DIRECT COMMAND の物理）の全体の回帰試験/# r99：O57w（修正版 S1：zoneHot のメモの鍵・ドラフトの記録の写し）の全体の回帰試験/' $S/out/r99/run.sh; sed -n 36,200p $S/out/r99/run.sh | cut -c1-230

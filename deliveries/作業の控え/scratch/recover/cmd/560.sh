@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/headless143/engine.js; for t in "\[npb\] crit" "\[mgr\]'"; do echo "== $t"; grep -n "console.error('$t" $F | head -5 | cut -c1-60; for n in $(grep -n "console.error('$t" $F | head -4 | cut -d: -f1); do sed -n "${n}p" $F | grep -o ".\{240\}console.error('$t.\{40\}" | head -2; done; done

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls -la $S/work/s3/mods_s3/ | awk '{print $5, $9}'; ls $S/work/s2/ | head; ls $S/work/s1/ | head -20

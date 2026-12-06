@@ -1,0 +1,20 @@
+6:// opt.dropMs：エンジンの記憶（__hm）の中の、壁時計で計った時間の欄（キー ms）を比べない（ブラウザの時計は止められない：計画 L3。ヘッドレスは時計を固定するので使わない）
+7:const dropMsKeys = o => JSON.parse(JSON.stringify(o === undefined ? null : o, (k, v) => (k === 'ms' && typeof v === 'number' ? undefined : v)));
+8:function items(st, opt) {
+9:  if (opt && opt.dropMs && st && st.npb && st.npb.__hm) st = { ...st, npb: { ...st.npb, __hm: dropMsKeys(st.npb.__hm) } };
+19:  X['セーブ全体'] = h(st);
+32:module.exports = { h, items, diffKeys, sameItems, dropMsKeys, normMark };
+total 60
+drwxr-xr-x   2 root root  4096 Dec  6 22:04 .
+drwxr-xr-x 235 root root 20480 Dec  6 22:04 ..
+-rw-r--r--   1 root root   128 Dec  6 22:04 laneB.log
+-rw-r--r--   1 root root   877 Dec  6 22:04 laneB.sh
+-rw-r--r--   1 root root   129 Dec  6 22:04 laneB2.log
+-rw-r--r--   1 root root   978 Dec  6 22:04 laneB2.sh
+-rw-r--r--   1 root root   129 Dec  6 22:04 laneB3.log
+-rw-r--r--   1 root root   498 Dec  6 22:04 laneB3.sh
+-rw-r--r--   1 root root   128 Dec  6 22:04 laneH.log
+-rw-r--r--   1 root root   726 Dec  6 22:04 laneH.sh
+[stub] nohup skipped: bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101s3/laneB2.sh
+[stub] nohup skipped: bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101s3/laneB3.sh
+tail: cannot open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/b6zkxbsj7.output' for reading: No such file or directory

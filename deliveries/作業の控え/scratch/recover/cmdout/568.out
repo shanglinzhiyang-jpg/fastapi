@@ -1,0 +1,54 @@
+go.sh
+go.sh.preheavy
+p61.sh
+p61.sh.preheavy
+run.sh
+run.sh.preheavy
+10: tb stand 3000 node stand_ui.js $H ../out/dot-npb.O56n.html $O/stand.json $O/standshots
+11: tb yrv 2000 node yrv_ui.js $H ../out/dot-npb.O56p.html $O/yrv.json $O/yrvshots
+12: tb tip 2000 node tip_ui.js $H ../out/dot-npb.O56m.html $O/tip.json $O/tipshots
+13: tb ob8_ui 2000 node ob8_ui.js $H ../work/ob8/ob8.json $O/ob8_ui.json $O/ob8shots
+14: tb bui 2000 node body_ui.js $H $O/bui.json $O/buis
+15: tb dbl_ui 2000 node dbl_ui.js $H ../out/dot-npb.O56f.html $O/dbl_ui.json $O/dblshots
+16: tb r49_ui 2000 node r49_ui.js $H $O/r49_ui.json $O/r49shots
+18: tb aiui 2000 node off_aiui.js $H ../cache/o1d_md76.json $O/aiui.json $O/aiuis
+19: tb hrbat 2000 node off_hrbat.js $H ../cache/o1d_md76.json $O/hrbat.json $O/hrbs
+20: tb hrp 2000 node off_hrp.js $H ../cache/o1d_md76.json $O/hrp.json $O/hrps
+21: tb hrvenue 2000 node off_hrvenue.js $H ../cache/o1d_md76.json $O/hrvenue.json $O/hrvs
+22: tb plog_ui 2000 node plog_ui.js $H ../cache/o1d_md76.json $O/plog_ui.json $O/plogs
+25: tb kmui 2000 node km_new_ui.js $H $O/kmui.json $O/kmshots
+26: tb f28 2000 node fix28_ui.js $H $O/f28.json $O/f28s
+27: tb dhdbl 3000 node off_dhdbl.js $H $O/dhdbl.json $O/dhshots
+28: tb pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O56t.html $S/out/r76/pq_state.json $O/pq_ui.json $O/pqshots
+29: tb obemb 2000 node obemb_ui.js $H ../out/dot-npb.O56r.html $O/obemb.json $O/obembshots
+30: tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57x.html $S/headless142 $S/work/eq44/start.json 10 $O/eq10.json 7
+31: tb bp4_ui 2000 node bp4_ui.js $H $O/bp4_ui.json $O/bp4_ui_tx_error.png
+34: t r44_hl 1500 node r44_hl.js $HD ../headless108 $O/r44_hl.json $O/w44
+35: t r42_hl 1500 env R42_LATER=大久保博元 node r42_hl.js $HD ../headless106 $O/r42_hl.json $O/w42
+36: t r43_hl 1500 node r43_hl.js $HD ../headless107 $O/r43_hl.json $O/w43
+37: t r46_hl 2400 node r46_hl.js $HD ../headless110 $O/r46_hl.json
+38: t r47_hl 2400 node r47_hl.js $HD ../headless111 $O/r47_hl.json
+39: t r47_real 2400 node r47_real.js $HD $O/r47_real.json
+40: t r48_hl 2400 node r48_hl.js $HD ../headless111 $O/r48_hl.json
+41: t bp4_commit 3000 env BP_MODEL=bp-1.1 node bp4_commit.js $HD ../headless123 ../headless122 ../headless121 $O/bp4_commit.json
+42: t bp4_tx 2000 node bp4_tx.js $HD $O/bp4_tx.json
+43: t bp3_unit 1200 node bp3_unit.js $HD $O/bp3_unit.json
+44: t bp3_cov 1200 node bp3_cov.js $HD $O/bp3_cov.json
+45: t bp1_unit 1200 node bp1_unit.js $HD $O/bp1_unit.json
+46: t bp4_season 3600 node bp4_season.js $HD $O/bp4_season.json G 41
+47: t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r100map 4
+48: t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r100save
+49: t bp3_shadow 3000 node bp3_shadow.js $HD $O/bp3_shadow.json g2004 1
+52: t plog_hl 2400 node plog_hl.js $HD $O/plog_hl.json 30 41 G
+53: t plog_season 3000 node plog_season.js $HD ../headless126 $O/plog_season.json
+54: t bp5_season 5400 node bp5_season.js $HD $O/bp5_season.json G 41
+55: t same_hl 5400 node /home/user/fastapi/.claude/skills/dot-npb-design/scripts/same_hl.js $HD ../headless132
+59: t p7_a2 5400 node p7_a2.js $HD ../headless141 $O/p7/a2 41 3
+60: t p7_e4 3000 node p7_e4.js $HD $O/p7/e4.json
+61: t p7_b 5400 node p7_b.js $HD $O/p7/b $O/p7/b.json
+62: t p7_d 3000 node p7_d.js $HD $O/p7/d.json
+63: t p7_c 5400 env BP_UNKNOWN=stop node p7_c.js $HD $O/p7/c $O/p7/c.json
+65: t bp2_api 2400 env BP_UNKNOWN=stop node bp2_api.js $HD ../headless121 $O/bp2_api.json
+66: t s2_mode 3600 node s2_mode.js $HD $S/work/s2/r100_mode $O/s2_mode.json 41
+67: t s2_h1 1800 node s2_h1.js $S/work/s2/r100_h1 $O/s2_h1.json ../headless141,$HD
+68: tb s2_open 3600 node s2_open.js ../out/dot-npb.O57w.html $H ../out/r98/p61/three/s0.browser.json ../work/trk/browser.json $O/s2_open.json

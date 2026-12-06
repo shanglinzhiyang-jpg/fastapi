@@ -1,0 +1,2 @@
+120824:if (typeof window !== 'undefined' && window.__TM_TEST) window.__tmEval = function (src) { return eval(src); };
+138391:  window.__solo = { G, E, API, HOOKS, newState, start, loadSave };

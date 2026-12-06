@@ -1,0 +1,6 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzcshadow.js:273:try { if (typeof window !== 'undefined' && !window.__HEADLESS) window.__bp2 = BP2; } catch (e) { }
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzftx.js:68:    `エラー：${rec.msg}`, 'もう一度進めると、その日をやりなおす。同じエラーが続くとき�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzoffrec.js:2:// 読みこみ（openNPB）で呼ぶ offRecover(N) は、取引の入れもの（off.tx・off.txOrder）を先に作�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzoffrec.js:9://     読みこみ（openNPB の中）のときだけ読む。physics-v1 の失敗で進める前にもどす処理�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzoffrec.js:16:  // openNPB はもとから async。前に重ねた処理（hmLoad・offRecover）は呼んだその場で同期に�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzoffrec.js:17:  const _openNPB0 = openNPB; openNPB = function (g) { inOpen++; try { return _openNPB0.apply(this, arguments); } fina

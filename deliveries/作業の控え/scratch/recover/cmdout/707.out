@@ -1,0 +1,17 @@
+tm_O53_99_zzzzp7ui.js
+tm_O53_99_zzzzs1dr.js
+tm_O53_99_zzzzs1zh.js
+tm_O53_99_zzzzz2open.js
+tm_O53_99_zzzzz3day.js
+134 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s3/mods_s3/tm_O53_99_zzzzz3day.js
+dot-npb.O57y.html
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/dot-npb.O57y.html
+67214:    if (KM_BATCH) { KM_BATCH.games.push(...out.games.map(e => ({ ...e }))); KM_BATCH.line = st.trim(); }
+67253:let KM_BATCH = null;
+67256:  if (kmOn(N) && days === 1 && !KM_BATCH && kmPlayOne(sc, g, N)) return;
+67257:  if (!kmOn(N) || days <= 1 || KM_BATCH) return _kmSoloNext(sc, g, N, days, auto);
+67258:  const q0 = sc.queue.length; KM_BATCH = { games: [], line: '' };
+67261:    const B = KM_BATCH; KM_BATCH = null;
+71715:  if (kmOn(N) && days === 1 && !KM_BATCH && kmLiveOn(N) && typeof ptWant === 'function' && ptWant(sc)) {
+121076:    if (tmOn0() && N && N.mgr && kmOn(N) && days === 1 && !KM_BATCH && !N.mgr.hold && typeof S_hasMyGame === 'function' && S_hasMyGame(N)) {
+126895:    if (N && N.mgr && kmOn(N) && N.mgr.hold && days === 1 && !KM_BATCH && g && g.state) {

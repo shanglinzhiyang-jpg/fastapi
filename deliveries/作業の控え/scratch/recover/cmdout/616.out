@@ -1,0 +1,7 @@
+      1 lastSave = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
+      2 lastSave ? '' : 'まだ'], ...(kmOn(N) ? [] : [['ev', 'イベント設定', '🎬', soloEvc(N).all ? 'ON' :
+      1 lastSave ? `前回 ${g.lastSave}` : '' }, { label: 'イベント設定', right: soloEvc(N).all ? 'ON' : 
+      2 lastSave ? `前回のセーブ ${g.lastSave}` : 'まだセーブしていない'}${N.mgr ? '' : `　所持金 ${yen(g.state.mone
+      1 lastSave: '' })
+      1 S.at = performance.now()
+      1 S.hot = performance.now() + 450

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls $S/work/bp10/r98* -d; grep -rn "r98" $S/work/bp10/*.sh | head -5 | cut -c1-250; ls $S/out | grep -i "^r9\|reg" | head

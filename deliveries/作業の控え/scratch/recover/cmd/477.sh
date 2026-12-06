@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e 'const j=require(process.argv[1]); for(const r of j.rows) console.log(r.exists?"ok ":"-- ", (r.kind||"").padEnd(4), String(r.size||"").padStart(10), r.path, "|", r.refs[0].slice(0,50))' $S/inputs/scan_r100.json

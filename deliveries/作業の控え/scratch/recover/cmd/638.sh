@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; sed -i 's#r100（O57y）#r101（O57y）#' ../out/r101/p61.sh; node inputs_protect.js list | grep -E "O57x|headless142" | cut -c1-300

@@ -1,0 +1,5 @@
+50c50
+<     if (!L.V) { const ok = await L.prom; this._live = null; throw bad('NO_GAME', `試合を始められませんでした（${ok}）`); }
+---
+>     if (!L.V) { const ok = await L.prom; const why = this._bpErrWhy(L.bpErr0); if (why) return this._liveFail(`試合を始められませんでした（${ok}）` + why); this._live = null; throw ba
+EXIT 0

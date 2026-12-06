@@ -1,0 +1,9 @@
+total 16
+drwxr-xr-x   2 root root 4096 Dec  4 16:25 .
+drwxr-xr-x 129 root root 4096 Dec  6 22:00 ..
+-rw-r--r--   1 root root  978 Dec  4 14:37 probe.js
+-rw-r--r--   1 root root  850 Dec  4 16:25 probe43.js
+harness/p7_e.js
+41549:{"parentUuid":"7dc8f274-5e50-46a2-bb90-5478ce785da4","isSidechain":false,"message":{"model":"claude-opus-5-5","id":"msg_011ChgpVDnRCy9E9C4Ernk2o","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01JgJWfamLF9vdhyTjs6ZPHU","name":"Bash","input":{"command":"S=/tmp/cla
+41613:{"parentUuid":"c0970c8b-e82b-48c5-8ca9-aef9dd8017dc","isSidechain":false,"message":{"model":"claude-opus-5-5","id":"msg_011ChgqdL32rMUN4ai2KQAEL","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01BhGozK9GgM1Jq9UyAW3jL7","name":"Bash","input":{"command":"S=/tmp/cla
+41647:{"parentUuid":"a2dfa516-1cab-47d4-beb7-80f06d0c3a9b","isSidechain":false,"message":{"model":"claude-opus-5-5","id":"msg_011ChgqmEwB6uRpf6JkcZM2z","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01BC8J8zr6brEMiGnZBGgmuN","name":"Workflow","input":{"script":"export 

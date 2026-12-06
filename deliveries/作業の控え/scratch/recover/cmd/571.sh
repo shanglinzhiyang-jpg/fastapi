@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57y.html; sed -n 138330,138392p $F | grep -n "function start\|function loadSave\|const start\|loadSave\s*=\|save()\|localStorage\|function newState\|start(" | cut -c1-260 | head -20

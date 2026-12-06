@@ -1,0 +1,46 @@
+  await p.addInitScript(() => { window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { }; });
+  await p.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await p.waitForTimeout(1500);
+  const ev = src => p.evaluate(s => { const r = window.__tmEval(s); return r === undefined ? null : JSON.parse(JSON.stringify(r)); }, src);
+  const evA = src => p.evaluate(async s => { const r = await window.__tmEval(s); return r === undefined ? null : JSON.parse(JSON.stringify(r)); }, src);
+  const injErr = () => errs.filter(x => /試験の障害注入/.test(x)).length, otherErr = () => errs.filter(x => !/試験の障害注入/.test(x));
+  try {
+    const has = await p.evaluate(() => ({ bp2: !!(window.__bp2 && window.__bp2.setMode), bp4: !!(window.__bp4 && window.__bp4.inject), tx: !!(window.__bp4tx && window.__bp4tx.info), headless: !!window.__HEADLESS }));
+    T('BP4-UI1', 'ブラウザ版（縦画面）が起動し、物理の比較（__bp2）・単一コミット（__bp4）・トランザクション（__bp4tx）の入口がある。起動のエラーなし', has.bp2 && has.bp4 && has.tx && !has.headless && errs.length === 0, { ...has, errs: errs.slice(0, 3) });
+    // 新しい監督のゲーム（巨人）
+    await p.evaluate(() => { const st = { v: 1, solo: 1, name: '検証 監督', day: 1, clock: { min: 420 }, money: 1000000, fame: 0, fans: 0, stamina: 100, maxStamina: 100, life: { stress: 15, hunger: 70 }, profile: { familyName: '検証', givenName: '監督', age: 45, gender: 'm' }, look: { hair: 'short', hairColor: 'black', skin: 'fair' }, flags: {}, route: 'mgr', evInit: 'off', mode: 'mgr', realRoster: true, mgrT
+      const G = window.__game; G.state = st; G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); return true; });
+    await p.waitForTimeout(4000);
+    const m0 = await p.evaluate(() => { const N = window.__game.state.npb; return { mode: window.__bp2.modeOf(N).mode, inSave: 'bpMode' in N, on: window.__bp4tx.info().on }; });
+    T('BP4-UI2', '新しい監督のゲームは legacy（セーブにモードの項目なし）。トランザクションは働かない', m0.mode === 'legacy' && !m0.inSave && m0.on === false, m0);
+    // physics-v1 を選んで3日
+    const sm = await p.evaluate(() => window.__bp2.setMode(window.__game.state.npb, 'physics-v1'));
+    const days = n => p.evaluate(n => { const G = window.__game; for (let i = 0; i < n; i++) { const N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; G.soloNextDay(); G.morningNotes = []; } return G.state.day; }, n);
+    await days(3);
+    const s1 = await p.evaluate(() => { const s = window.__bp4.summary(); return { decided: s.decided, applied: s.applied, foul: s.foul, errors: s.errors, codes: s.codes, legacyRoute: s.legacyRoute && s.legacyRoute.n, on: window.__bp4tx.info().on, txN: window.__bp4tx.info().n }; });
+    const st1 = await ev(STATS);
+    T('BP4-UI3', 'ブラウザでも physics-v1 で3日進む：物理で決めた打球がある・失敗なし・トランザクションは働いている（失敗0）。成績の整合（打席＝打数＋四球＋死球＋犠飛＋犠打、打者と投手の安打・本塁打・四球・死球・三振・得点、チームの得点＝失点、刺殺÷アウト）', sm.ok && s1.decided > 0 && s1.applied > 0 && s1
+      { set: sm.ok, ...s1, stats: { paChk: st1.paChk, bfChk: st1.bfChk, poOut: st1.poOut, PA: st1.t.PA, H: st1.t.H, HR: st1.t.HR, R: st1.t.R, E: st1.e, done: st1.done }, errs: otherErr().slice(0, 3) });
+    // 1日の処理の途中の失敗（障害注入）：進める前と1文字も変わらない（ブラウザの経路そのもの：試験の印 force は使わない）
+    const v4 = await ev(`(function(){ ${CAP} const G = window.__game, st = G.state, N = st.npb, force = BP4TXF.force; let tries = 0, pre, out, l0, d0;
+      for (; tries < 5; tries++) { st.day = num(st.day) + 1; pre = cap(); l0 = N.lastDay; d0 = N.S.done; BP4.inject('commit'); out = advance(G); if (BP4_S.inject === null && BP4TXF.n > 0) break; BP4.inject(null); }
+      const post = cap(), r = { force, tries, same: pre.j === post.j, volSame: pre.vol === post.vol, bpmSame: pre.bpm === post.bpm, mnSame: pre.mn === post.mn, nSame: st.npb === N, lastDay: [l0, N.lastDay], done: [d0, N.S.done], notes: out ? out.notes : null, info: window.__bp4tx.info() };
+      return r; })()`);
+    T('BP4-UI4', 'ブラウザの1日の処理（advance）の途中で物理の反映が失敗すると（障害注入）、ゲームの状態（セーブと同じ中身）・揮発の記録・物理の記録・朝のおしらせが進める前と1文字も変わらず、その日は終わっていない。「物理エンジンのエラー」のおしらせを返す。失敗の記録（__bp4tx.info）に残る（試
+      v4.force === false && v4.same && v4.volSame && v4.bpmSame && v4.mnSame && v4.nSame && v4.lastDay[0] === v4.lastDay[1] && v4.done[0] === v4.done[1] && v4.notes && v4.notes.length === 1 && /物理エンジンのエラー/.test(v4.notes[0]) && v4.info.n === 1 && v4.info.log[0].cause === 'BP3_COMMIT',
+      { ...v4, notes: (v4.notes || []).map(t => t.slice(0, 160)) });
+    // 「次の日へ」（ホームの画面の操作と同じ soloNext）の途中の失敗：画面におしらせが出る・続きは進まない
+    await p.evaluate(() => { const G = window.__game; G.state.day = G.state.day - 1; }); // 上の試験で進めた日付を戻す（日付だけ。NPB の日はまだ終わっていない）
+    // はじめて開いたときの説明（おしらせの窓）が開いたままなので、「とじる」を押して閉じておく（おしらせの列は、窓が閉じているときに出る）
+    const modal = () => p.evaluate(() => { const sc = window.__game.ui(), m = sc && sc.modal; return m ? { kind: m.kind, title: m.title || '', lines: (m.lines || []).slice(0, 8) } : null; });
+    // （そのあとに出るシナリオの難易度などの選択も、いちばん上の選択肢で閉じる。窓の閉じ方は、画面の操作と同じく窓の答え res を返して窓を消す）
+    const closed = [];
+    for (let i = 0; i < 16; i++) { const m = await modal(); if (!m) { await p.waitForTimeout(700); if (!(await modal())) break; continue; } closed.push(m.kind + ':' + m.title);
+      if (m.kind === 'info') await p.mouse.click(206, 864); else await p.evaluate(() => { const sc = window.__game.ui(), m = sc.modal; sc.modal = null; try { m.res(0); } catch (e) { } });
+      await p.waitForTimeout(700); }
+    const m0b = await modal();
+    const v5 = await evA(`(async function(){ const G = window.__game, N = G.state.npb, sc = G.ui(); if (!sc) return { err: '画面がない' }; const q0 = sc.queue ? sc.queue.length : -1, d0 = N.S.done, l0 = N.lastDay, day0 = G.state.day, n0 = BP4TXF.n; BP4.inject('commit');
+      await soloNext(sc, G, N, 7, false); return { q0, queue: (sc.queue || []).map(q => q.title), done: [d0, N.S.done], lastDay: [l0, N.lastDay], day: [day0, G.state.day], n: BP4TXF.n - n0, halt: BP4TXF.halt, depth: BP4TXF.depth, consumed: BP4_S.inject === null }; })()`);
+    let shown = null; for (let i = 0; i < 20; i++) { await p.waitForTimeout(500); const m = await modal(); if (m && m.title === '物理エンジンのエラー') { shown = m; break; } }
+    await p.waitForTimeout(600);
+    if (shot) await p.screenshot({ path: shot });
+    v5.before = m0b; v5.closed = closed; v5.shown = shown;

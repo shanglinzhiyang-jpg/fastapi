@@ -1,0 +1,50 @@
+== K12_LAST 8
+70041:let K12_LAST = {}; // 球団ごとの、いちばん新しい試合（記事に試合経過をつけるため）
+70284:    K12_LAST[tid] = G; X.g++;
+131398:  ['K12_LAST', () => K12_LAST, v => { K12_LAST = v || {}; }],
+== K69_RECENT 7
+93003:let K69_BUF = [], K69_RECENT = [], K69_GN = 0;
+93382:        K69_RECENT.push(G); while (K69_RECENT.length > (typeof window !== 'undefined' && window.__K69_KEEP ? window.__K69_KEEP : 36)) K69_RECENT.shift();
+131491:  K69_RECENT.length = 0; const res = (v && v.res) || []; for (const o of (v && v.list) || []) K69_RECENT.push(Object.assign({}, o, { res: typeof o.res === 'number' ? res[o.res] : o.res })); K69_GN = num(v && v.gn); }]);
+== K69_GN 6
+93003:let K69_BUF = [], K69_RECENT = [], K69_GN = 0;
+131491:  K69_RECENT.length = 0; const res = (v && v.res) || []; for (const o of (v && v.list) || []) K69_RECENT.push(Object.assign({}, o, { res: typeof o.res === 'number' ? res[o.res] : o.res })); K69_GN = num(v && v.gn); }]);
+== KA_RECENT 4
+74143:const KA_RECENT = []; // 最近使った部品（同じ言い回しが続かないように）
+74144:const KA_P = a => { if (!a || !a.length) return ''; let c = a.filter(x => !KA_RECENT.includes(x)); if (!c.length) c = a; const v = c[Math.floor(RND() * c.length)]; KA_RECENT.push(v); if (KA_RECENT.length > 160) KA_RECENT.shi
+131399:  ['KA_RECENT', () => KA_RECENT.map(hmFnEnc), v => { KA_RECENT.length = 0; if (Array.isArray(v)) for (const x of v) KA_RECENT.push(hmFnDec(x)); }],
+== CR_DAY 26
+38633:  try { CR_DAY = day; } catch (e) { }
+38742:let CR_DAY = 0;
+111778:  const cd0 = CR_DAY; if (day) CR_DAY = day;
+111779:  try { if (typeof k82OnTrade === 'function') k82OnTrade(N, S, T); } catch (e) { console.error('[trade] article', e); } finally { CR_DAY = cd0; }
+== APG 4
+129529:const APG = [];
+129530:function apgReg(d) { APG.push(d); AIUI_DESC['apg_' + d.id] = d.desc; AIUI_ART['apg_' + d.id] = d.art || { r: 'ball2', ic: d.icon }; AIUI_VIEW['apg_' + d.id] = () => { }; }
+== K68_COL 4
+88261:const K68_COL = [];
+88658:K68_COL.push(k68StrkCol, k68FeatCol, k68TeamMsCol);
+88822:K68_COL.push(k68CarCol, k68EndCol, k68MiscCol);
+== OB_PERF 3
+76506:const OB_PERF = new Map();
+76539:  OB_PERF.set(v, { s: v.s, tg: tg.join(), r });
+== TM_LIVE 3
+119936:let TM_LIVE = {};           // 試合采配（ライブ）で先に組んだ確定オーダー（球団ID → 記録）
+120015:  else { rec.md = num(ctx.md); TM_LIVE[tid] = rec; tmEv(N, 'confirm-live', { t: tid }); }
+== K68_GAME_BUF0 4
+88287:let K68_GAME_BUF0 = 0; // その試合で critGame がためた候補（CR_BUF）の始まり。1試合の快挙の記事で、同じ内容の候補を外すのに使う
+88289:critGame = function (N, S, h, a, res, md) { const n0 = CR_BUF.length; const r = _k68Game(N, S, h, a, res, md); try { K68_GAME_BUF0 = n0; if (!(typeof window !== 'undefined' && window.__K68_OFF)) k68Game(N, S, h, a, res, md);
+131403:  ['K68_GAME_BUF0', () => K68_GAME_BUF0, v => { K68_GAME_BUF0 = num(v); }],
+== ALOG_Q 2
+129367:const ALOG_Q = [];
+129374:  ALOG_Q.push(p); if (ALOG_Q.length > 20) ALOG_Q.shift(); return e;
+== TV_RND 4
+88925:let TV_RND = null;
+88926:{ const _p = playGame; playGame = function (N, S, h, a, kind, md, round, out, preRes) { const pv = TV_RND; TV_RND = round; try { return _p.apply(this, arguments); } finally { TV_RND = pv; } }; }
+== LV_LG_LAST 3
+131980:let LV_LG_LAST = null;
+131981:{ const _lg = leadGame; leadGame = function (seed) { const g = _lg.apply(this, arguments); LV_LG_LAST = g; return g; }; }
+131982:{ const _sg = simGameGen; simGameGen = function (ctx, home, away, opt) { LV_LG_LAST = null; const it = _sg.apply(this, arguments); try { if (ctx && LV_LG_LAST) Object.defineProperty(ctx, '__lg', { value: LV_LG_LAST, configu
+== FRN_POOL 3
+132441:var FRN_POOL = null;
+132486:  FRN_POOL = out;

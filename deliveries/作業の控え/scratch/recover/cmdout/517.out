@@ -1,0 +1,15 @@
+181:  _day() { this._act(); const G = this.G; this._watchFatal(() => G.soloNextDay()); G.morningNotes = []; this._chkFatal(); }
+182:  /* 修正版 S2：1日・1節の処理の中のエラーの見はり。命令（run）の書きこみの間は run が見はる。AI DIRECT のように命令の外から _day を呼ぶときは、ここで同じ見はりを入れる
+195:    this._day(); return 'day'; }
+203:    while (days < maxDays) { const N = this._N(); if (stop(N, days)) break; this._day(); days++; }
+261:          if (!err) for (let d = 0; d < days; d++) { const S1 = H._N().S; if (!S1 || S1.y !== y0 || S1.done >= S1.N) break; H._day(); }
+14://  ・更新系（init・advance・manage・awards）はロック（.lock）で同時に動かさない。--expected-revision が合わなければ何もしない。
+28:const WRITE = new Set(['init', 'advance', 'manage', 'awards', 'game']);
+48:class AiDirect {
+195:  /* advance：試合数・月末・日付・シーズン終了まで。停止条件つき。1日（日程の3日ぶん・自分の試合2〜3試合）ずつ進む */
+196:  async c_advance(a, t) {
+218:    while (days < maxDays) { reason = check(); if (reason) break; const dNow = H._dateOfDay(H.G.state.day); ts = ms(); if (unitGame) { if (H._stepGame() === 'round') roundSteps++; } else H._day(); t.simulate += ms() - ts; days++; this.keepLineups(H); if (!firstDate) firstDate = dNow; lastDate = (unitGame ? H._dateOfDay(H.G.state.day) : H._dateOfDay(H.G.state.day - 1)) || dNow;
+225:    return this.finish(H, 'advance', a, out, t);
+363:    if (num(S.done) < num(S.N)) throw new AdcError('SEASON_NOT_FINISHED', 'レギュラーシーズンが終わっていません（advance --until season-end を先に）');
+367:    let days = 0; while (days < 200) { const N2 = H._N(); if (num(N2.S.y) !== y0 || N2.S.awardsDone) break; ts = ms(); H._day(); t.simulate += ms() - ts; days++; this.keepLineups(H);
+368:      if (this.mode === 'canonical') { ts = ms(); fs.mkdirSync(this.P.work, { recursive: true }); const f = path.join(this.P.work, `day${days % 2}.json`); await this._settle(H); /* P7：上の advance と同じ */ H.exportSave(f); H = null; this.release(); H = this.open(f); t.load += ms() - ts; } }

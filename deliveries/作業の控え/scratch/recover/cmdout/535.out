@@ -1,0 +1,18 @@
+131425:function svBefore(st) {
+136661:function bp4TxSnap(g) {
+136669:function bp4TxRestore(g, snap) {
+137515:  const _svBefore0 = svBefore; svBefore = function (st) { const r = _svBefore0.apply(this, arguments); try { const N = st && st.npb; if (N && N.__hm && typeof N.__hm === 'object') N.__hm.offRec = 1; } catch (e) { } return r; };
+138035:return { install: soloInstall, beforeSave: st => { try { if (typeof svBefore === 'function') { svBefore(st); return; } } catch (e) { console.error('[save] before', e); } try { if (st && st.npb && st.npb.sns) { rqFillAll(st.npb, 1); snsUqSweep(st.npb.sns); snsUqFlush(st.npb.sns); } } catch (e) { } }, afterSave: st => { try { if (typeof svAfter === 'function') svAfter(st); } catch (e) { console.error('[save] after', e); } }, getN, openNPB, NpbScene, advance, practice, homeActions: (g, N) => homeActions(g, N), acceptOffer, takeTryout, evPush: (N, id, o) => evPush(N, id, o), TEAMS, KM_SPECIAL, KM_META, kmParse, kmVersions: () => kmVersions(), kmMetaLogo: m => kmMetaLogo(m), kmRealStat: p => kmRealStat(p), km: { swap: (N, a, b) => kmSwap(N, a, b), tradeEval: (N, a, b) => kmTradeEval(N, a, b), tradeDo: (N, a, b) => kmTradeDo(N, a, b), frCands: N => kmFrCands(N), frSign: (N, k) => kmFrSign(N, k), setRot: (N, ids) => kmSetRotation(N, ids), order: (N, dh) => kmOrder(N, dh), pow: (N, t) => kmPowRanks(N, t), rows: (g, N) => kmRows(g, N), takeOver: (g, N, t) => kmTakeOver(g, N, t) } };
+function bp4TxSnap(g) {
+  const st = g.state, clk = bp4TxClk(); let json;
+  try { svBefore(st); json = JSON.stringify(st); } finally { try { svAfter(st); } catch (e) { } bp4TxClkSet(clk); }
+  let vol = null; try { vol = hmVolatile(); } catch (e) { vol = null; }
+  let bpm = null; try { bpm = BP2.mark(); } catch (e) { bpm = null; }
+  bp4TxClkSet(clk);
+  return { json, vol, bpm, clk, mn: Array.isArray(g.morningNotes) ? g.morningNotes.slice() : [] };
+}
+function bp4TxRestore(g, snap) {
+  const st = g.state, N = st.npb, P = JSON.parse(snap.json), PN = P.npb;
+  for (const k of Object.keys(st)) delete st[k];
+  for (const k of Object.keys(P)) st[k] = k === 'npb' ? N : P[k];
+  for (const k of Object.keys(N)) delete N[k];

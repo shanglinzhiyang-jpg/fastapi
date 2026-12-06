@@ -1,0 +1,16 @@
+10:const BP2_VER = Object.freeze({ model: 'bp-1.0-p2', gen: 3, schema: 1 }); // gen 3（P6.1）：打球の速さの上のすそを指数の形にし、ミート・バットコントロールを「芯を外した打球」の持ち上げにした（P6.1 の計画・台帳）。gen 2（P6）：打ち�
+11:const BP2_MODES = Object.freeze(['legacy', 'shadow', 'physics-v1']);
+179:    { const N0 = st && st.ctx && st.ctx.N; // S2：未知のモードのセーブは、試合の最初の1球の前に止める（legacy の判定で黙って進めない）
+180:      if (N0 && N0.bpMode != null && !BP2_MODES.includes(N0.bpMode)) { const msg = bp2UnknownMsg(N0.bpMode); throw typeof bp4Err === 'function' ? bp4Err(msg) : new Error('BP3_COMMIT：' + msg); } }
+185:      if (N.bpModeVer !== BP4_VER.model) throw bp4Err(`このセーブの physics-v1 の版（${N.bpModeVer}）は今の版（${BP4_VER.model}）とちがう。黙って今の版で進めない。setPhysicsMode で physics-v1 を選びなおすと今の版になる`);
+205:// S2：未知のモードの理由の文（読みこみの警告・状態・止まったときのエラーで同じ文）
+206:function bp2UnknownMsg(m) { return `知らない物理のモード「${String(m)}」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shado
+209:  if (!BP2_MODES.includes(m)) return { mode: String(m), ok: false, unknown: true, err: bp2UnknownMsg(m) };
+210:  if (m === 'physics-v1' && (typeof BP4_VER === 'undefined' || N.bpModeVer !== BP4_VER.model)) return { mode: m, ok: false, err: `physics-v1 のモデルの版（${N.bpModeVer}）が今の版（${typeof BP4_VER !== 'undefined' ? BP4_VER.model : '?'}）とちがう。黙って今の版で進め�
+214:// physics-v1 は版がちがっても包む（包みの中で、版のちがいをエラーにするため）。S2：未知のモードも包む（包みの中で止めるため）
+222:  const m0 = bp2ModeOf(N), before = m0.mode, verBefore = N.bpModeVer;
+223:  if (mode === 'legacy') { delete N.bpMode; delete N.bpModeVer; } else { N.bpMode = mode; N.bpModeVer = mode === 'physics-v1' ? BP4_VER.model : BP2_VER.model; }
+225:  if (before !== mode || verBefore !== N.bpModeVer || xr.changed) { bp2Reset(); if (typeof bp4Reset === 'function') bp4Reset(); if (typeof bp5Reset === 'function') bp5Reset(); BP2_S.since = { y: bp2Num(N.S && N.S.y, 0), day: bp2Num(N.S && N.S.done, 0) }; }
+227:  return { ok: true, before, mode, extras: xr.extras, model: mode === 'physics-v1' ? BP4_VER.model : BP2_VER.model, note: mode === 'shadow' ? '試合の結果・乱数・成績は legacy と同じ。インプレーの打球ごとに物理の候補を記録する（記録はメモリだけで、�
+231:  return { model: BP2_VER.model, physics: BP.VER.model, cfgHash: BP.CFG0.hash, installed: bp2Installed(), since: BP2_S.since, n: A.n, finite: A.fin, cap: A.cap, errors: BP2_S.err, errLast: BP2_S.errLast,
+272:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: bp2SetMode, sync: bp2Sync, installed: bp2Installed, summary: bp2Summary, log: bp2Log, reset: bp2Reset, 

@@ -1,0 +1,5 @@
+33312:  E.Un('npb', { name: 'プロ野球', color: '#1f7a46', order: 30.3, iconHD, badge, open: g => openNPB(g) });
+33333:    Object.defineProperty(E.Oa.prototype, 'npbScreen', { value: function () { return openNPB(this); }, writable: true, configurable: true });
+33335:  if (typeof window !== 'undefined') window.__npb = { open: () => openNPB(window.__game), advance: () => advance(window.__game), state: () => window.__game && window.__game.state && window.__game.state.npb, getN: (
+119835:  if (typeof window !== 'undefined') window.__npb = { leaders: (lg, k, n) => { const N = getN(window.__game, true); return leaders(N, N.S, lg, k, n || 3).map(r => r.name + ' ' + r.s); }, open: () => openNPB(window
+138338:    try { await API.openNPB(G); } catch (e) { console.error('[host] open', e); }

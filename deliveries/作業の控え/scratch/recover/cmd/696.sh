@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ps -o pid,ppid,etime,cmd -p 13390,13907,13909,13910 | cut -c1-200; for p in 13390 13907; do pp=$(ps -o ppid= -p $p | tr -d ' '); ps -o pid,ppid,cmd -p $pp | cut -c1-200; ppp=$(ps -o ppid= -p $pp | tr -d ' '); ps -o pid,cmd -p $ppp | cut -c1-200; done; cat $S/harness/heavy.sh

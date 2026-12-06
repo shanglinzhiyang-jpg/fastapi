@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57y.html; grep -o "lastSave[^;]\{0,80\}" $F | sort | uniq -c | head; grep -oE "(state|st|G\.state|N|S)\.[A-Za-z_]+ *= *(Date\.now|performance\.now|new Date)[^;]{0,40}" $F | sort | uniq -c | head -30

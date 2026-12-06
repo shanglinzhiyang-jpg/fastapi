@@ -1,0 +1,15 @@
+27809:  const prior=V.N.ai1035Checkpoint;V.N.ai1035Checkpoint=check;
+27811:  catch(err){if(prior)V.N.ai1035Checkpoint=prior;else delete V.N.ai1035Checkpoint;throw err;}
+28181:    if(next&&N.mgr?.team&&!info.live&&!PT.live&&rd<N.S.N){btn(pane,N.ai1035Checkpoint?'途中保存した試合を再開':'次の公式戦を観戦',()=>{leave();sc.act(()=>kmLiveRound(sc,sc.g,N));});}
+31524:  close() { if (this.closed) return; this.closed = true; try { if (typeof ptHide === 'function') ptHide(); } catch (e) { } if (this.modal) { const m = this.modal; this.modal = null; m.res(-1); } this.g.pop(this); this.resolve(null); }
+38571:    if (inp.pressed('b') || inp.pressed('menu')) { tt.sfx('cancel'); this.closed = true; try { if (typeof PT !== 'undefined' && PT.sc === this) ptHide(); } catch (e) { } this.g.pop(this); this.resolve(null); return; }
+38572:    const next = () => { if (P.k === 'lot' && !this.rev) { this.rev = true; tt.sfx('fanfare'); return; } if (this.pg < this.pages.length - 1) { this.pg++; this.rev = false; tt.sfx('cursor'); } else { tt.sfx('cancel'); this.closed = tr
+42637:  close() { if (this.closed) return; this.closed = true; try { if (typeof PT !== 'undefined' && PT.sc === this) ptHide(); } catch (e) { } this.g.pop(this); this.resolve(null); }
+46622:DraftScene.prototype.ptClose = function () { if (this.closed) return; tt.sfx('cancel'); this.closed = true; try { if (PT.sc === this) ptHide(); } catch (e) { } this.g.pop(this); this.resolve(null); };
+71229:    ctx.live = true; ctx.mgrLive = my; S.curMd = rmd;ctx.pitchSeed=N.ai1035Checkpoint?.base?.seed??Math.floor(RND()*0x7fffffff);
+71250:  V.openStrategy=null;if(typeof document!=='undefined')document.getElementById('npb-live-strategy')?.remove();if(res&&V.N?.ai1035Checkpoint?.base?.r===V.round)delete V.N.ai1035Checkpoint;V.resolve(res);
+71719:      if (!ok&&N.ai1035Checkpoint)return;
+72390:  ctx.live = true; ctx.mgrLive = my; S.curMd = rmd;ctx.pitchSeed=N.ai1035Checkpoint?.base?.seed??Math.floor(RND()*0x7fffffff);
+72392:  const [home,away]=N.ai1035Checkpoint?finalJSON(N.ai1035Checkpoint.base.prepared):[prepTeam(ctx,h,dh),prepTeam(ctx,a,dh)];
+72406:  if(N.ai1035Checkpoint){
+72407:    try{finalLoadPitch(V,N.ai1035Checkpoint);finalWatchButton(V);return done;}catch(err){PT.live=null;if(typeof window!=='undefined')window.__lv=null;

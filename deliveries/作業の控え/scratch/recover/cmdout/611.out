@@ -1,0 +1,8 @@
+[stub] nohup skipped: bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101s3/laneB.sh
+99 1.91406MB /bin/sh -c if !
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          12           0           3          14
+tail: cannot open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101s3/fhl_physics-v1.log' for reading: No such file or directory
+MANIFEST.json
+scan_r100.json
+store

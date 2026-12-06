@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/dot-npb.O57y.html; for v in K12_LAST K69_RECENT K69_GN KA_RECENT CR_DAY APG K68_COL OB_PERF TM_LIVE K68_GAME_BUF0 ALOG_Q TV_RND LV_LG_LAST FRN_POOL; do echo "== $v $(grep -c "\b$v\b" $F)"; grep -n "\b$v\b" $F | grep -vE "^[0-9]+:\s*//" | grep -E "$v *(=[^=]|\.push|\.set\(|\.clear|\.length *=|\.splice|\.shift|\.unshift|\[[^]]+\] *=[^=])" | head -4 | cut -c1-230; done

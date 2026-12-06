@@ -1,0 +1,6 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; cat > /tmp/x.js 2>/dev/null; cat > $S/work/s3/t/nf_diag.js <<'EOF'
+const path=require('path');const hd=path.resolve(process.argv[2]);const {DotHeadless}=require(hd+'/headless-api.js');
+(async()=>{const base=process.argv[3];for(const K of process.argv.slice(4).map(Number)){const H=new DotHeadless({seed:41,quiet:true});await H.run({command:'loadSave',args:{path:base}});H.errors.length=0;const f=H.w.__rng;let n=0;const stk=[];f.tr=()=>{if(++n===K){f.tr=null;const e=new Error('S3 試験のエラー K='+K);stk.push(e.stack.split('\n').slice(1,9).map(s=>s.trim().slice(0,110)).join(' | '));throw e;}};const r=await H.run({command:'advanceGames',args:{n:1}});console.log('K',K,'ok',r.ok,'errors',JSON.stringify(H.errors.map(x=>String(x).slice(0,200))));console.log('  stack',stk[0]);}})();
+EOF
+node $S/work/s3/t/nf_diag.js ../headless143 ../work/s3/t/fhl_leg/base.json 638 1275 2>&1 | cut -c1-1200

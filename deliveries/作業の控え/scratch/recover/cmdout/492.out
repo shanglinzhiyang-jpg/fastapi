@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError
+25:   - エラーとみなす印（コードを書く前に `[npb] ev dispatch` を足した：1日の処理の最後のできごとの配りの失敗も、その日の途中の状態を残すため�
+117:5. **R8** `evDispatch` を包み、投げたら今の取り消しに印をつけて投げなおす（`daytxMark('[npb] ev dispatch')`。のみこむ側のふるまいは変えない）。回数を

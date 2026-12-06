@@ -1,0 +1,1 @@
+67256:  if (kmOn(N) && days === 1 && !KM_BATCH && kmPlayOne(sc, g, N)) return;

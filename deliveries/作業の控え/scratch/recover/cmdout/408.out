@@ -1,0 +1,14 @@
+    if (!rd.ready) throw bad('NO_GAME', rd.why === 'NOT_REGULAR_SEASON' ? '公式戦の期間ではありません' : '自分の試合が見つかりません');
+    const base = this._snapAll();
+    const r = await this._liveBegin({ base, pre, notify, plan, suggest: !!opt.suggest, pend: rd.pend, journal: [], replay: null, advanced: rd.steps, startSeed: rngMode === 'same' ? null : rngMode === 'fresh' ? newSeed() : rngMode });
+    return rngMode === 'same' ? r : { ...r, rng: { mode: rngMode === 'fresh' ? 'fresh' : 'seed', reseeds: (this._live && this._live.reseeds) || null } };
+  };
+  P._liveBegin = async function (o) {
+    const G = this.G, N = this._need(), sc = this._liveSc(o.plan);
+    const L = this._live = { ...o, sc, pa: 0, lastE: null, memo: {}, pending: null, journal: o.journal || [] };
+    this.w.__lv = null; L.prom = this.ev('kmLiveRound')(sc, G, N); L.V = this.w.__lv;
+    if (!L.V) { const ok = await L.prom; this._live = null; throw bad('NO_GAME', `試合を始められませんでした（${ok}）`); }
+    for (let i = 0; i < 2000 && L.V.pre && !L.V.done; i++) await new Promise(r => setImmediate(r)); /* 試合前の作戦ボード（非同期）が終わって、最初の打席まで進むのを待つ */
+headless-api.js:0
+headless-live.js:0
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/dot-npb.O57x.html:0

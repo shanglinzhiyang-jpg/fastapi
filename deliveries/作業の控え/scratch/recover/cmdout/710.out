@@ -1,0 +1,63 @@
+function ovsLine(N, p) { const L = ovsRows(N, p); if (!L.length) return ''; const r = L[L.length - 1], a = r.p || r.b; if (!a) return ''; return p.pos === 'P' && r.p ? `${r.y}年 ${r.lg} ${a[Pp.G]}登板 ${a[Pp.W]}勝${a[Pp.L]}敗 防${fmtERA(eraOf(a))}` : r.b ? `${r.y}年 ${r.lg} ${a[B.G]}試合 打率${fmtAvg(avgOf(a))} ${a[B.HR]}本` : ''; }
+// 外国人市場の画面：候補の昨季の成績
+{ const _pg50 = offPage; offPage = function (N) { const P = _pg50.apply(this, arguments); try { const t = P.tabs.find(x => x.label === '外国人市場'); if (t) { const C = kmFrCands(N) || []; t.blocks.push({ t: 'sec', title: '候補の昨季の成績（推定）' }, { t: 'table', head: ['候補', '昨季'], cols: [1.0, 2.6], rows: C.slice(0, 12).map(c => ({ c: [shortName(c), ovsLine(N, c) || '�
+
+
+/* ==== TEAM MANAGEMENT AI 1.0 OFFSEASON 2.0 — O15 / tm_O15_10_holdfix.js ==== */
+// ---------------------------------------------------------------------------------------------
+// 開幕戦と次の試合が自動の試合になる不具合の修正（元のゲームからの不具合）
+//  ・新しく始めた監督モードは、開幕の日（日付の通し番号1）の朝に「開幕を待つ」状態で止まる。元は「次へ」を押すと、この状態を外してすぐに日付を進めたため、
+//    開幕の日の2試合（開幕戦と次の試合）が試合采配の前に自動で行われていた。
+//  ・修正：開幕を待つ状態で「次へ」（1日）を押したら、状態を外し、開幕の日の朝の処理（今季のデータの準備など。試合は行わない）を先に行う。
+//    そのあと、開幕戦・次の試合を1試合ずつ（試合采配がオンなら試合采配で、オフなら1試合ずつ自動で）行う。まとめて進める（1週間・1か月）は元のとおり。
+// ---------------------------------------------------------------------------------------------
+{ const _nh50 = soloNext; soloNext = async function (sc, g, N, days, auto) {
+  try {
+    if (N && N.mgr && kmOn(N) && N.mgr.hold && days === 1 && !KM_BATCH && g && g.state) {
+      try { if (typeof cbOn === 'function' && cbOn(N) && !N.mgr.custom.built) cbFinalize(N); } catch (e) { }
+      N.mgr.hold = 0;
+      if (num(N.lastDay) < num(g.state.day)) await morningHook(g); // 開幕の日の朝の処理（今季のデータ・開幕の準備）。修正により、この日の試合はここでは行わない
+      N.mgr.openFix = { d: num(g.state.day), pend: kmPending(g, N) };
+    }
+  } catch (e) { console.error('[km] opening day', e); }
+  return _nh50.apply(this, arguments);
+}; }
+
+
+/* ==== TEAM MANAGEMENT AI 1.0 OFFSEASON 2.0 — O16 / tm_O16_10_games.js ==== */
+// =============================================================================================
+//  年間の試合数の設定（130試合制など）  O16
+//  ・球場・リーグ設定に「年間の試合数」を追加。既定は「年代に合わせる」（これまでどおり：1996年まで130試合…2015年から143試合）
+//  ・130／135／140／143／144／146試合から選べる。選手の収録年度とは関係なく、リーグの試合数だけを変える
+//  ・開幕前（今季の試合がまだない）なら今季の日程に反映、それ以外は翌年のシーズンから（途中で日程を変えない）
+//  ・交流戦の設定（形式・総試合数の扱い）と組み合わせる：年間の基準の試合数を置きかえ、交流戦の分を追加する設定ならその分を足す
+//  ・日程（ラウンドの割り当て）・規定打席・規定投球回・観客数の見込み・各種の集計は、もともと今季の試合数（S.N）に従う
+// =============================================================================================
+const GM_OPT = [['auto', '年代に合わせる（既定）'], [130, '130試合制'], [135, '135試合制'], [140, '140試合制'], [143, '143試合制'], [144, '144試合制'], [146, '146試合制']];
+----
+  const note = [`【試合前報告】${G ? `${tmDayLabel(tmNextGameDay(N))} ${G.home ? 'vs' : '@'} ${TEAM[opp].short}（相手の先発：${typeof ykOppText === 'function' ? ykOppText(N, oppSP) : (oppSP ? shortName(oppSP) : '未定')}）` : ''}`, ...issues.map(x => `・${x.t}`),
+    `【編成確認】打順：${Array.isArray(U) && U.length ? '固定（' + U.map(o => tmName(N, o.id)).slice(0, 4).join('・') + '…）' : '監督AIにおまかせ'}／先発：${sp ? shortName(sp) : '自動'}／抑え：${K.cl ? tmName(N, K.cl) : '自動'}`,
+    ...(props.length ? ['【コーチ提案】', ...props.map(p => `・${p.role}：${p.t}（${p.why}）`)] : [])].join('\n');
+  for (const x of issues) if (x.diag) x.diag.seen = 1;
+  tmPregameSeen(N, issues);
+  const k = await sc.pick('試合前の確認', [{ label: 'この内容で試合へ', sub: '監督の決定' }, { label: 'チームマネジメントを開く', sub: '起用・休養・会議' }, { label: 'この試合だけ監督AIにまかせる', sub: '固定の打順を使わない（次の試�
+  if (k === 2) { tmLeague(N).aiOnce = tmNextGameDay(N); return 'go'; }
+  return k === 0 ? 'go' : k === 1 ? 'hub' : 'cancel';
+}
+{ const _n = soloNext; soloNext = async function (sc, g, N, days, auto) {
+  try {
+    if (tmOn0() && N && N.mgr && kmOn(N) && days === 1 && !KM_BATCH && !N.mgr.hold && typeof S_hasMyGame === 'function' && S_hasMyGame(N)) {
+      const mode = tmCfg(N).flow || 'simple';
+      if (mode !== 'off') { const iss = tmPregameIssues(N); if (mode === 'full' || iss.some(x => x.imp)) { const r = await tmPregame(sc, g, N, iss); if (r === 'cancel') return; if (r === 'hub') { await tmHub(sc, g, N); return; } } }
+    }
+  } catch (e) { console.error('[tm] pregame', e); }
+  return _n.apply(this, arguments);
+}; }
+// この試合だけ監督AI：固定打順を使わない
+{ const _ap2 = tmKmApplyImpl; tmKmApplyImpl = function (ctx, tid, dh, opt, r) {
+  const N = ctx.N, Z = tmLeague(N), day = TM_CUR ? TM_CUR.day : tmNowDay(N);
+  if (Z.aiOnce != null && day >= Z.aiOnce) { if (day <= Z.aiOnce + 3) { const K = N.mgr, ord = K.ord; K.ord = { dh: null, nodh: null }; try { _ap2.apply(this, arguments); } finally { K.ord = ord; } (r.tmWhy = r.tmWhy || []).push({ k: 'ai', t: 'この試合は監督AIにまかせた（監督の指示
+  return _ap2.apply(this, arguments);
+}; }
+// ---- 首脳陣会議 ----
+async function tmMeeting(sc, g, N) {

@@ -1,0 +1,5 @@
+harness/p7_e.js:11:const [file, hdir, wdir, outF, pqA] = process.argv.slice(2), PQ = fs.readFileSync(path.resolve(pqA || path.join(__dirname, '../out/r76/pq_state.json')), 'utf8'); // 試合のあるセーブ（シーズ
+out/r97/run.sh:25: t pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O56t.html $S/out/r76/pq_state.json $O/pq_ui.json $O/pqshots
+pq11
+/dev/vda        252G   52G   18G  75% /
+21G	out

@@ -1,0 +1,49 @@
+    }
+    try { if (out && out.k === 'inplay' && md === 'shadow') bp2Record(st, d, q, policy, out); }
+    catch (e) { BP2_S.err++; BP2_S.errLast = String(e && e.message || e).slice(0, 200); }
+    return out;
+  };
+  return true;
+}
+function bp2Uninstall() { if (!BP2_ORIG) return false; leadResponse = BP2_ORIG; BP2_ORIG = null; return true; }
+// モードの読み書き（N はセーブのデータ）
+function bp2ModeOf(N) {
+  const m = N && N.bpMode; if (m == null) return { mode: 'legacy', ok: true };
+  if (!BP2_MODES.includes(m)) return { mode: String(m), ok: false, err: `知らない物理のモード「${String(m)}」（この版では legacy・shadow・physics-v1）。結果は legacy のまま進む` };
+  if (m === 'physics-v1' && (typeof BP4_VER === 'undefined' || N.bpModeVer !== BP4_VER.model)) return { mode: m, ok: false, err: `physics-v1 のモデルの版（${N.bpModeVer}）が今の版（${typeof BP4_VER !== 'undefined' ? BP4_VER.model : '?'}）とちがう。黙って今の版で進めないので、インプレーの打
+  if (typeof bp5Check === 'function') { const xe = bp5Check(N); if (xe) return { mode: m, ok: false, err: xe }; }
+  return { mode: m, ok: true };
+}
+// physics-v1 は版がちがっても包む（包みの中で、版のちがいをエラーにするため）
+function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1') bp2Install(); else bp2Uninstall(); return m; }
+function bp2SetMode(N, mode, extras) {
+  if (!N) return { ok: false, err: 'ゲームのデータがない' };
+  if (!BP2_MODES.includes(mode)) return { ok: false, err: `知らないモード「${String(mode)}」。legacy・shadow・physics-v1 のどれか` };
+  if (mode === 'physics-v1' && (typeof BP4_VER === 'undefined' || typeof BP3 === 'undefined')) return { ok: false, err: 'この版には physics-v1 の部品がない' };
+  if (extras !== undefined && typeof bp5Set !== 'function') return { ok: false, err: 'この版には追加プレー（extras）がない' };
+  if (extras !== undefined) { const chk = bp5Set({ bpExtras: N.bpExtras }, mode, extras); if (!chk.ok) return chk; } // P5：書きかえる前に確かめる（断るときは何も変えない）
+  const m0 = bp2ModeOf(N), before = m0.mode, verBefore = N.bpModeVer;
+  if (mode === 'legacy') { delete N.bpMode; delete N.bpModeVer; } else { N.bpMode = mode; N.bpModeVer = mode === 'physics-v1' ? BP4_VER.model : BP2_VER.model; }
+  const xr = typeof bp5Set === 'function' ? bp5Set(N, mode, extras) : { ok: true, extras: [], changed: false };
+  if (before !== mode || verBefore !== N.bpModeVer || xr.changed) { bp2Reset(); if (typeof bp4Reset === 'function') bp4Reset(); if (typeof bp5Reset === 'function') bp5Reset(); BP2_S.since = { y: bp2Num(N.S && N.S.y, 0), day: bp2Num(N.S && N.S.done, 0) }; }
+  bp2Sync(N);
+  return { ok: true, before, mode, extras: xr.extras, model: mode === 'physics-v1' ? BP4_VER.model : BP2_VER.model, note: mode === 'shadow' ? '試合の結果・乱数・成績は legacy と同じ。インプレーの打球ごとに物理の候補を記録する（記録はメモリだけで、セーブには入らない）' : m
+}
+function bp2Summary() {
+  const A = BP2_S.agg, n = Math.max(1, A.n), sd = (s, q) => Math.sqrt(Math.max(0, q / n - (s / n) * (s / n)));
+  return { model: BP2_VER.model, physics: BP.VER.model, cfgHash: BP.CFG0.hash, installed: bp2Installed(), since: BP2_S.since, n: A.n, finite: A.fin, cap: A.cap, errors: BP2_S.err, errLast: BP2_S.errLast,
+    msTotal: +BP2_S.ms.toFixed(1), msPerBall: A.n ? +(BP2_S.ms / A.n).toFixed(3) : null,
+    gen: { vKmhMean: +(A.vSum / n).toFixed(1), vKmhSd: +sd(A.vSum, A.vSq).toFixed(1), thMean: +(A.thSum / n).toFixed(1), thSd: +sd(A.thSum, A.thSq).toFixed(1), phMean: +(A.phSum / n).toFixed(1), carryMean: A.carryN ? +(A.carrySum / A.carryN).toFixed(1) : null, vHist: A.vHist, thHist: A.thHist, phHist: A.phHist },
+    physType: A.physType, physEnd: A.end, legacy: A.legacy, cross: A.cross,
+    hr: { legacy: A.hrLegacy, physics: A.hrPhys, both: A.hrBoth, overBounce: A.overBounce, foulPhysics: A.foulPhys },
+    diff: A.diff, parkQuality: A.parkQ, byKind: A.kind, kindNote: 'R＝公式戦（交流戦をふくむ）。FR＝フレッシュオールスター・FJ＝ファーム日本選手権・KS＝紅白戦・そのほか＝ポストシーズンなど（公式戦の成績には入らない試合）', logKept: BP2_S.log.length, logMax:
+}
+function bp2PlaySummary() {
+135619:function bp2ModeOf(N) {
+135627:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1') bp2Install(); else b
+135634:  const m0 = bp2ModeOf(N), before = m0.mode, verBefore = N.bpModeVer;
+135638:  bp2Sync(N);
+135684:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: 
+137530:  const m = typeof bp2ModeOf === 'function' ? bp2ModeOf(N) : { mode: null }, mode = m && m.mode || null, POS = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'], OF = { LF: 1, CF: 1, RF: 1 }
+137582:  const modeOf = N => { try { return typeof bp2ModeOf === 'function' && N ? bp2ModeOf(N).mode : 'legacy'; } catch (e) { return 'legacy'; } };
+137749:      const st = (() => { try { return bp2ModeOf(N); } catch (e) { return { ok: true }; } })();

@@ -1,0 +1,4 @@
+27050:const FINAL_RULES=[["first_pitch_probe",0,-1,"request",["first","sparse"],["probe"],[["COUNT-01-1","初球で対戦情報が少ない。{pitch}で反応を確かめる。"],["COUNT-01-2","{pitch}で反応を確か�
+82889:`,f))!==-1;){let _=l(e.slice(f,p));f=p+1,_&&(yield _)}}e=e.slice(f)}if(e+=t.decode(),e)for(let u of e.replace(/\r$/,"").split(/\r\n|[\n\r]/)){let f=l(u);f&&(yield f)}}ut();var Ph=Symbol.for("brand.privateNullableHe
+135176:const BP_MODES = Object.freeze(['legacy', 'shadow', 'physics-v1']);
+135412:const BP = Object.freeze({ VER: BP_VER, COVERAGE: BP_COVERAGE, D: BP_D, BASE: BP_BASE, U: bpU, PARAM: BP_PARAM, MODES: BP_MODES, STREAMS: BP_STREAMS, cfgCheck: bpCfgCheck, config: bpConfig, CFG0: BP_CFG0, hash: bp

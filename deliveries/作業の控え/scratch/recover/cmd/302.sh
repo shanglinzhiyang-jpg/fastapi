@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t; for f in dr_141 dr_141_sh dr_141_ph; do echo "$f: $(grep '^{' $f.log | cut -c1-300)"; tail -n1 $f.log; done; cut -c1-500 z7_ph.log; cat ../q2.out

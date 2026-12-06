@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -n 1,30p $S/work/s2/mods_s2/tm_O53_99_zzzoffrec.js | cut -c1-300; F=$S/out/dot-npb.O57w.html; grep -n "^async function openNPB\|^function openNPB\|openNPB = " $F | head

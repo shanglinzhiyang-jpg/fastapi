@@ -1,0 +1,8 @@
+8://    「新しい判断待ちが出たところで止まる」（--until decision）を既定にする。
+40:    const until = String(a.until || (a.days != null ? 'days' : 'decision'));
+41:    if (!/^(decision|opening|days|md:\d+|event:.+|\d{4}-\d{2}-\d{2})$/.test(until)) throw new AdcError('BAD_ARGS', `--until ${until} は使えません（decision・opening・md:N・event:名前・YYYY-MM-DD。--days 
+50:      if (days > 0 && until === 'decision') { const nw = st.pending.filter(x => x.required && !k0.includes(x.key)); if (nw.length) return 'decision'; }
+52:      if (/^md:/.test(until) && days > 0 && md === num(until.slice(3))) return 'md';
+53:      if (/^event:/.test(until) && days > 0 && st.event.includes(until.slice(6)) && st.event !== st0.event) return 'event';
+54:      if (/^\d{4}-/.test(until)) { const d = H._date(); if (!d || d > until) return 'date'; }
+101:    offseason: 'status（判断待ちの一覧と期限・何もしないとどうなるか）｜advance [--until decision|opening|md:N|event:名前|YYYY-MM-DD] [--days N]（既定：新しい判断待ちが出たと

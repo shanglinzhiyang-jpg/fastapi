@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/headless142; sed -n 99,121p ai-direct.js | cut -c1-300; grep -rn "LIVE_FAILED" *.js *.mjs 2>/dev/null | cut -c1-320 | head

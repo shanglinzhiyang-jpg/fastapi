@@ -1,0 +1,16 @@
+124 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s2/mods_s2/tm_O53_99_zzzftx.js
+17:function bp4TxOn(g) {
+30:function bp4TxSnap(g) {
+38:function bp4TxRestore(g, snap) {
+55:function bp4TxDone(g, tx, snap) {
+63:function bp4TxLines(rec) {
+70:function bp4TxStart(where) {
+72:  const hook = function (...a) { try { if (BP4TXF.cur === tx && !tx.fail && typeof a[0] === 'string' && BP4TX_TAG.test(a[0])) tx.fail = { tag: a[0], msg: bp4TxErrMsg(a.slice(1)) }; } catch (e) { } return ce.apply(this, a); };
+77:function bp4TxRun(g, where, call, onFail) {
+93:{ const _e = bp4Err; bp4Err = function (msg) { const e = _e.apply(this, arguments); try { const tx = BP4TXF.cur; if (tx && !tx.fail) tx.fail = { tag: 'BP3_COMMIT', msg: String(e && e.message || msg).slice(0, 240) }; } catch (x)
+99:{ const _a = advance; advance = function (g) {
+105:{ const _k = kmPlayOne; kmPlayOne = function (sc, g, N) {
+112:{ const _l = kmLiveRound; kmLiveRound = async function (sc, g, N) {
+118:{ const _n = soloNext; soloNext = async function () {
+122:{ const _s = soloStop; soloStop = function (N) { if (BP4TXF.halt && BP4TXF.depth > 0) return true; return _s.apply(this, arguments); }; }
+123:function bp4TxInfo() { return { ver: BP4TX_VER, on: typeof window !== 'undefined' && window.__game ? bp4TxOn(window.__game) : false, n: BP4TXF.n, log: BP4TXF.log.map(x => ({ ...x })), halt: BP4TXF.halt, depth: BP4TXF.depth, co

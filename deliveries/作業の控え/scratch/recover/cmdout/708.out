@@ -1,0 +1,81 @@
+}
+
+// ---- 朝のおしらせ（自分の球団の試合） ----
+// 本塁打の号数：「25号」、1試合2本なら「24・25号」（号数のない古い記録は本数だけ）
+function kmHrNo(h) { const k = num(h[1]) || 1, t = num(h[3]); if (t > 0) return k > 1 ? `${t - k + 1}${k > 2 ? '〜' : '・'}${t}号` : `${t}号`; return k > 1 ? `(${k})` : ''; }
+function kmGameLine(N, e) {
+  const my = N.mgr.team, res = e.s[0] > e.s[1] ? '○' : e.s[0] < e.s[1] ? '●' : '△';
+  const op = TEAM[e.o] ? TEAM[e.o].short : '相手';
+  const hr = (e.hr || []).filter(h => h[2]).map(h => `${h[0]}${kmHrNo(h)}`).slice(0, 3);
+  return `${res} ${TEAM[my].short} ${e.s[0]}-${e.s[1]} ${op}${e.k && e.k !== 'R' && KIND_N && KIND_N[e.k] ? `（${KIND_N[e.k]}）` : ''}\n${e.w ? `勝：${e.w}` : ''}${e.l ? `　負：${e.l}` : ''}${e.sv ? `　S：${e.sv}` : ''}${hr.length ? `\n本塁打：${hr.join('、')}` : ''}`;
+}
+const _kmDeliver = deliverMorning;
+deliverMorning = function (g, N, out) {
+  if (!kmOn(N)) return _kmDeliver(g, N, out);
+  const notes = [];
+  if (out.games && out.games.length) {
+    const S = N.S, lg = TEAM[N.mgr.team].lg; let st = '';
+    try { const r = uStand(S, lg).find(x => x.id === N.mgr.team); if (r && S.done < S.N) st = `\n${r.w}勝${r.l}敗${r.t ? r.t + '分' : ''}　${LGS[lg].s1}${r.rank}位${r.rank > 1 && r.gb > 0 ? `（首位と${Number(r.gb).toFixed(1)}差）` : '（首位）'}`; } catch (e) { }
+    // まとめて進めているあいだは、試合をためておいて最後に1つのまとめにする
+    if (KM_BATCH) { KM_BATCH.games.push(...out.games.map(e => ({ ...e }))); KM_BATCH.line = st.trim(); }
+    else {
+    N.mgr.rep = { day: num(g.state.day), games: out.games.map(e => ({ ...e })), line: st.trim() };
+    const ds = out.games.map(e => gDate(e)), ttl = ds.length > 1 && ds[0] !== ds[ds.length - 1] ? `${ds[0]}〜${ds[ds.length - 1]}の試合` : `${ds[0]}の試合`;
+    notes.push(`【${ttl}】\n${KM_REP}\n${out.games.map(e => kmGameLine(N, e)).join('\n')}${st}`);
+    }
+  }
+  for (const t of out.notes || []) if (!/^【(昨日の試合|試合結果)】/.test(t)) notes.push(t);
+  if (notes.length) g.morningNotes = (g.morningNotes || []).concat(notes.slice(0, 6));
+  (out.toasts || []).slice(0, 2).forEach(t => { try { g.notify(t); } catch (e) { } });
+};
+
+// ---- 「次の日へ」は公式戦を1試合ずつ：1つの区切り（3日）に2〜3試合あるので、区切りの最後の1試合までは日付を進めずに1試合だけ行う ----
+function kmPending(g, N) {
+  const S = N && N.S; if (!kmOn(N) || !S || N.mgr.hold || S.done >= S.N) return 0;
+  const day = num(g.state.day), dt = dateOf(g, day); if (dt.year !== S.y || num(N.lastDay) < day) return 0;
+  return Math.max(0, Math.min(S.N, dueRounds(S, mdOf(dt))) - S.done);
+}
+function kmPlayOne(sc, g, N) {
+  if (kmPending(g, N) < 2) return false;
+  const S = N.S, out = { games: [], farm: [], notes: [], toasts: [] }, D = rdMD(S, S.done);
+  CUR_G = g; CUR_N = N; CUR_OUT = out; BALL_CUR = ballOf(S.y);
+  try { playRoundR(g, N, S, out); } catch (e) { console.error('[mgr] one', e); }
+  try { evDispatch(g, N, out.notes); } catch (e) { }
+  deliverMorning(g, N, out);
+  const ms = g.morningNotes || []; g.morningNotes = [];
+  for (const t of ms.slice(-10)) { const ls = String(t).split('\n'), m = /^【(.+)】$/.exec(ls[0]); sc.queue.push(m ? { title: m[1], text: ls.slice(1) } : { title: 'おしらせ', text: ls }); }
+  sc.say(`${D.m}月${D.d}日の試合が終わった`);
+  try { tt.sfx('ok'); } catch (e) { }
+  try { if (g.saveSoon) g.saveSoon(); } catch (e) { }
+  return true;
+}
+// 「次の日へ」ボタンの文字：次が試合なら、その日付
+function kmFabText(g, N) {
+  const p = kmPending(g, N); if (!p) return null;
+  const D = rdMD(N.S, N.S.done); return { t: '次の試合へ ▶', s: `${D.m}月${D.d}日の試合` };
+}
+
+// ---- 1週間・1か月まとめて進むとき：試合のまとめは最後に1つだけ（毎日の分を並べない） ----
+let KM_BATCH = null;
+const _kmSoloNext = soloNext;
+soloNext = async function (sc, g, N, days, auto) {
+  if (kmOn(N) && days === 1 && !KM_BATCH && kmPlayOne(sc, g, N)) return;
+  if (!kmOn(N) || days <= 1 || KM_BATCH) return _kmSoloNext(sc, g, N, days, auto);
+  const q0 = sc.queue.length; KM_BATCH = { games: [], line: '' };
+  try { await _kmSoloNext(sc, g, N, days, auto); }
+  finally {
+    const B = KM_BATCH; KM_BATCH = null;
+    if (B && B.games.length) {
+      const G = B.games, w = G.filter(e => e.s[0] > e.s[1]).length, l = G.filter(e => e.s[0] < e.s[1]).length, d = G.length - w - l;
+      const d0 = gDate(G[0]), d1 = gDate(G[G.length - 1]);
+      N.mgr.rep = { day: num(g.state.day), games: G, line: B.line, week: 1 };
+      sc.queue.splice(q0, 0, { title: d0 === d1 ? `${d0}の試合` : `${d0}〜${d1}の試合`, text: [KM_REP, `${G.length}試合　${w}勝${l}敗${d ? `${d}分` : ''}`, ...G.map(e => kmGameLine(N, e).split('\n')[0]), B.line].filter(Boolean) });
+    }
+  }
+};
+
+// ---- 毎日：けが人・二軍の成長・オーナーの声 ----
+function kmDaily(g) {
+  const N = g.state && g.state.npb; if (!kmOn(N)) return;
+  const K = N.mgr, T = kmT(N), S = N.S; K.injSeen = isObj(K.injSeen) ? K.injSeen : {};
+  for (const id of [...T.bat, ...T.pit]) {

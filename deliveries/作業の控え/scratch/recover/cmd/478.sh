@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/fakerepo/deliveries; for z in dot-npb_72_*.zip dot-npb_73_*.zip dot-npb_93*.zip; do echo "== $z"; unzip -l "$z" 2>/dev/null | awk '{print $1, $4}' | grep -iE "html|headless" | head -5; done; ls | tail -15

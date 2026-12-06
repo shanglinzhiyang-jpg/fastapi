@@ -1,0 +1,5 @@
+33205:  try { evDispatch(g, N, out.notes); } catch (e) { console.error('[npb] ev dispatch', e); }
+36412:function evDispatch(g, N, notes) {
+42856:  renew: (ev) => { const g = window.__game, N = getN(g, true), S = N.S, out = { notes: [], toasts: [], games: [], farm: [] }; if (!N.me) return null; N.me.signedY = null; N.me.joinY = null; ctRe
+67237:  try { evDispatch(g, N, out.notes); } catch (e) { }
+71705:  try { evDispatch(g, N, out.notes); } catch (e) { }

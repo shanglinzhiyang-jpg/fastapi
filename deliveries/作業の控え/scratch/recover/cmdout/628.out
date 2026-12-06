@@ -1,0 +1,2 @@
+./headless-env.js:70:  if (opt && opt.det) { let t = 0; const t0 = 1795000000000; w.__detReset = () => { t = 0; }; w.__detGet = () => t; w.__detSet = v => { t = Number(v) || 0; }; const RD = saved.Date; class FD extends RD { constructor(...a) { if (a.length) super(...a); else super(t0 + Math.floor(t)); } static now() { return t0 + Math.floor(t); } } w.Date = FD; w.__glob.Date = FD; w.__glob.perfNo
+./engine.js:110639:const bp4TxClkSet = c => { try { if (c != null && typeof window !== 'undefined' && typeof window.__detSet === 'function') window.__detSet(c); } catch (e) { } };

@@ -1,0 +1,5 @@
+137899:const BP_LASTERR = { n: 0, msg: null };
+137900:{ const _e = bp4Err; bp4Err = function (msg) { const e = _e.apply(this, arguments); try { BP_LASTERR.n++; BP_LASTERR.msg = String(e && e.message || msg).slice(0, 400); } catch (x) { } return e; }; }
+137933:  try { if (typeof bp4Err === 'function') bp4Err(chk.msg); } catch (e) { } // 理由を BP_LASTERR に残す（ヘッドレスの試合采配の失敗の文が読む）
+48:    L.bpErr0 = this._bpErrN(); /* 修正版 S2：この試合の間に物理の処理が止めた理由を、失敗の文に足すため */
+159:  P._bpErrN = function () { try { const B = this.ev('typeof BP_LASTERR === "undefined" ? null : BP_LASTERR'); return B ? B.n : null; } catch (e) { return null; } };

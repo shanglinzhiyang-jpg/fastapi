@@ -1,0 +1,49 @@
+r98/r47.save.json seed 47 y 2004 done 140 ph undefined mode legacy off false  ver undefined
+r98/r46.save.json seed 46 y 2004 done 23 ph undefined mode legacy off false  ver undefined
+r98/r48_old.save.json seed 48 y 2004 done 23 ph undefined mode legacy off false  ver undefined
+bp4_tmp/old_O57d.json seed 41 y 2004 done 4 ph undefined mode legacy off false  ver undefined
+bp4_tmp/phys_d3.json seed 41 y 2004 done 4 ph undefined mode physics-v1 off false  ver undefined
+bp4_tmp/shadow_O57e.json seed 41 y 2004 done 2 ph undefined mode shadow off false  ver undefined
+r98save/old_physics-v1.json seed 41 y 2004 done 2 ph undefined mode physics-v1 off false  ver undefined
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'work/s1/t/base_leg/cur.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:2:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'work/s1/t/base_leg/cur.json'
+}
+
+Node.js v22.23.5
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'work/s1/t/dr_140/p/cur.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:2:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'work/s1/t/dr_140/p/cur.json'
+}
+
+Node.js v22.23.5

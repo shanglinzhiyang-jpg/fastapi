@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; ls -la $S/work/s2/t/ 2>/dev/null | head; ls -la $S/work/s2/r100_mode/base.json $S/out/r98/p61/three/s0.browser.json $S/work/trk/browser.json $S/out/r76/pq_state.json 2>&1; ls $S/work/s2/

@@ -1,0 +1,23 @@
+   "regen": "回帰試験 r98 の bp7_three.js が作ったもの（BP7-53 のブラウザのセーブ）。同じ版で bp7_three.js を走らせると作られる（同じ中身になるかは未確認）",
+   "usedBy": "s2_open（L-1・U-4 など）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 5374616,
+   "sha256": "5e98a48c1937c42ffdcc764f95c1d45db667bc3a36edcf9bcef0e97ccea5d6b5",
+   "store": "inputs/store/5e98a48c1937c42ffdcc764f95c1d45db667bc3a36edcf9bcef0e97ccea5d6b5.gz"
+  },
+  {
+   "path": "out/r98/r46.save.json",
+   "kind": "save",
+   "regen": "回帰試験 r98 の r46_hl.js（r47_hl・r46_hl・r48_hl）が出力のフォルダに作ったもの",
+   "usedBy": "S1 B-4（s1_b4.js）",
+   "added": "2026-12-06",
+   "type": "file",
+   "size": 8807562,
+   "sha256": "c807a545eb497172b295c31a780721e3662fb954ca86ca352a22cb9fb1a77427",
+   "store": "inputs/store/c807a545eb497172b295c31a780721e3662fb954ca86ca352a22cb9fb1a77427.gz"
+  },
+  {
+   "path": "out/r98/r47.save.json",
+24:    H.exportBrowserSave(path.join(wdir, 's0.browser.json')); }
+43:  const eq = path.join(wdir, 'eq.json'); const re = cp.spawnSync(process.execPath, [path.join(__dirname, 'off_hl_equiv.js'), path.resolve(html), HD, path.join(wdir, 's0.browser.json'), String(DAYS), eq, String(SEED)], { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 1500000 });

@@ -1,0 +1,9 @@
+135627:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1') bp2Install(); else bp2Uninstall(); return m; }
+135638:  bp2Sync(N);
+135684:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: bp2SetMode, sync: bp2Sync, installed: bp
+136674:  try { BP2.sync(N); } catch (e) { }
+137063:function bp5Sync(N) { BP5_S.cur = N && N.bpMode === 'physics-v1' && !bp5Check(N) ? bp5ExtrasOf(N) : []; return BP5_S.cur.slice(); }
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless141/headless-api.js:125:    this._bpSync(); /* O57e〜：新しいペナントは legacy（物理の記録の�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless141/headless-api.js:153:    { const m = this._bpSync(); if (m && !m.ok) warnings.push(m.err); } /* O57e〜：�
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless141/headless-api.js:296:  _bpSync() { let B; try { B = this.ev('BP2'); } catch (e) { B = null; } const N = this
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless141/headless-api.js:409:  _restoreAll(snap, open) { const G = this.G; G.state = JSON.parse(snap.st); G.stack = 

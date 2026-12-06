@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; tail -3 $S/out/r98/pq_ui.log | cut -c1-300; ls $S/out/r76 2>&1 | head -5; find / -name "pq_state.json" -not -path "*/proc/*" 2>/dev/null | head -3

@@ -1,0 +1,59 @@
+    const N = g && g.state && g.state.npb; if (!isObj(N) || !isObj(N.me)) return 0;
+    const me = N.me; let n = 0;
+    if (me.offer) n++;
+    if (me.st === 'pro' && N.S && me.faOpen === N.S.y) n++;
+    if (me.st === 'none' && me.p && me.p.pos && N.S && me.shibou !== N.S.y) { const md = mdOf(dateOf(g, g.state.day)); if (md >= 80 && md <= 96 && shibouOK(g, N).ok) n++; }
+    if (me.st === 'free' && N.S && me.tryY !== N.S.y) { const ok = tryoutOK(g, N); if (ok.ok) n++; }
+    return n;
+  } catch (e) { return 0; }
+}
+function install() {
+  if (!E || !E.Un || !E.Tn) { console.error('[npb] engine hooks missing'); return; }
+  E.Un('npb', { name: 'プロ野球', color: '#1f7a46', order: 30.3, iconHD, badge, open: g => openNPB(g) });
+  E.Tn(morningHook);
+  try { installWorld(); } catch (e) { console.error('[npb] world', e); }
+  try { installSchool(); } catch (e) { console.error('[school] install', e); }
+  try { installMesen(); } catch (e) { console.error('[mesen] install', e); }
+  try { installPhone(); } catch (e) { console.error('[phone] install', e); }
+  try { installHome(); } catch (e) { console.error('[home] install', e); }
+  try { installNewGame(); } catch (e) { console.error('[npx] install', e); }
+  try { installSibling(); } catch (e) { console.error('[sib] install', e); }
+  try { installFamAI(); } catch (e) { console.error('[fai] install', e); }
+...
+  '信頼を失うか、契約が切れて延長されないと退任。ほかの球団からオファーが届くこともある。',
+  '',
+  'イベントは「メニュー → イベント設定」でオン・オフできる。セーブは「次の日へ」のたびに自動でも行う。',
+];
+
+// ---- 起動 ----
+// 文字の大きさ（標準・大きめ・特大）。はじめは「大きめ」
+const SOLO_FS = [[1, '標準'], [1.12, '大きめ'], [1.22, '特大']];
+function soloFS() { let v = 1.12; try { const x = localStorage.getItem('dotnpb_fs'); if (x) v = +x || 1.12; } catch (e) { } return v; }
+function soloSetFS(v) { NPB_FS = v; try { localStorage.setItem('dotnpb_fs', String(v)); } catch (e) { } }
+function soloInstall() {
+  NPB_FS = soloFS();
+  if (!E || !E.Tn) { console.error('[solo] engine hooks missing'); return; }
+  E.Tn(morningHook);
+  E.Tn(g => { try { kmDaily(g); } catch (e) { console.error('[km] daily', e); } });
+  E.Tn(g => { try { cpuFront(g); } catch (e) { console.error('[cpu] front', e); } });
+  E.Tn(g => { try { cpuForeign(g); } catch (e) { console.error('[cpu] foreign', e); } });
+  E.Tn(g => { try { farmSim(g); } catch (e) { console.error('[farm] sim', e); } });
+  try { installLive(); } catch (e) { }
+  if (typeof window !== 'undefined') window.__npb = { leaders: (lg, k, n) => { const N = getN(window.__game, true); return leaders(N, N.S, lg, k, n || 3).map(r => r.name + ' ' + r.s); }, open: () => openNPB(window.__game), advance: () => advance(wind
+}
+
+const finalRolloverImpl=yearRollover;yearRollover=function(g,N,...args){const r=finalRolloverImpl(g,N,...args);finalClearMentors(N);return r;};
+
+/* ==== TEAM MANAGEMENT AI 1.0 v1.5 — P0 / tm_P0_00_core.js ==== */
+// ---------------------------------------------------------------------------------------------
+// TEAM MANAGEMENT AI 1.0（統合強化版 v1.5）— 共通の土台
+//  ・保存先：N.tm（リーグをまたいで残す記録）、N.S.tm（今季の記録）。古いセーブには無いので、読み込み時に作る（互換）
+//  ・成績のデータ契約（第44章）：配列の添字を名前で読む。OUT=0 は「未定義」（null）。内部で丸めない
+//  ・実行メタデータ・イベント監査（第48章）
+// ---------------------------------------------------------------------------------------------
+const TM_VER = 'TM-1.0-v1.5';
+const TM_SCHEMA = 1;
+// 年間投手成績 S.ps[id]（0始まり）と、試合のボックス res.bx[id] の列の意味（第44章：混用禁止）
+const TM_SEASON_P = Object.freeze({ G: Pp.G, GS: Pp.GS, W: Pp.W, L: Pp.L, SV: Pp.SV, HLD: Pp.HLD, OUT: Pp.OUT, H: Pp.H, HR: Pp.HR, BB: Pp.BB, K: Pp.K, R: Pp.R, ER: Pp.ER, BF: Pp.BF, NP: Pp.NP, IR: Pp.IR, IRS: Pp.IRS });
+const TM_SEASON_B = Object.freeze({ G: B.G, GS: B.GS, PA: B.PA, AB: B.AB, H: B.H, D: B.D, T: B.T, HR: B.HR, RBI: B.RBI, R: B.R, BB: B.BB, K: B.K, SB: B.SB, CS: B.CS, HBP: B.HBP, SF: B.SF });
+7244:async function morningHook(g) {

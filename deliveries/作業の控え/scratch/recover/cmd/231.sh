@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work; sed -n 985,1000p bp_spec.txt; sed -n 2335,2360p bp_spec.txt; sed -n 2795,2818p bp_spec.txt; grep -n "BP-1[4-9][0-9]\|BP-20[0-9]" bp_spec.txt | head -40

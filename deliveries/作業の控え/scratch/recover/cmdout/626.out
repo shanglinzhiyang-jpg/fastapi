@@ -1,0 +1,8 @@
+46:      advanceTime(min) { const c = this.state.clock = this.state.clock || { min: 420 }; c.min = Math.min(26 * 60, num(c.min, 420) + num(min)); } clock() { const m = num(this.state.clock && this.state.clock.min, 420); return { total: m, h: Math.floor(m / 60), m: m % 60 }; }
+54:        st.day = num(st.day, 1) + 1; st.clock = { min: 420 };
+115:    const st = { v: 1, solo: 1, name: cfg.name || 'AI 監督', day: 1, clock: { min: 420 }, money: 1000000, fame: 0, fans: 0, stamina: 100, maxStamina: 100, life: { stress: 15, hunger: 70 },
+151:    if (sameSeed && raw.meta.clock != null && this.w.__detSet) this.w.__detSet(raw.meta.clock);
+163:    if (this.w.__detGet && this.w.__detGet() !== clk0) { this.w.__detSet(clk0); this.errors.push('save: clock changed (restored)'); }
+168:    const json = this._saveJson((rng0, clk0) => { meta = { ...(this.meta || {}), engineVersion: ENGINE_VERSION, stateVersion: STATE_VERSION, engine: this.engineMeta, seed: this.opt.seed, rng: rng0, clock: clk0, savedAt: new Date().toISOString(), team: this._myTeam(N), year: N.S ? num(N.S.y) : this._summary(N).year, day: this.G.state.day, /* 開幕前（N.S がまだない）でも書ける */ requests: [...this.requests.keys()].slice(-200) }; return JSON.stringify({ format: 'DOT-NPB headless save', meta, state: this.G.state }); });
+175:  saveText() { this._need(); return this._saveJson((rng0, clk0) => JSON.stringify({ meta: { rng: rng0, clock: clk0 }, state: this.G.state })); }
+254:    const tmp = path.join(require('os').tmpdir(), `dot-hl-cmp-${process.pid}-${Date.now()}.json`), out = [];

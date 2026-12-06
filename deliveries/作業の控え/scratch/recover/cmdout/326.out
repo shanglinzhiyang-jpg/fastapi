@@ -1,0 +1,7 @@
+O57x 57cf74626201c67d
+EXIT 0
+-rw-r--r-- 1 root root 51309978 Dec  6 22:01 out/dot-npb.O57x.html
+tail: option used in invalid context -- 2
+99 0.0 0.0 0:00 /bin/sh -c if ! { [ ! -L /var/lib/ccr-ca-store ] && { [ ! -e /var/lib/ccr-ca-store ] || { [ -d /var/lib/ccr-ca-store ] && [ -O /var/lib/ccr-ca-store ]
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           1          14

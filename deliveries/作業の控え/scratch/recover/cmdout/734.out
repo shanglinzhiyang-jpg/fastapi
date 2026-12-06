@@ -1,0 +1,19 @@
+412:  _snapAll() { const hm = this._hasHm(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null; c
+414:  _restoreAll(snap, open) { const G = this.G; G.state = JSON.parse(snap.st); G.stack = []; G.morningNotes = []; if (
+420:    const snap = WRITE_CMDS.has(req.command) && req.command !== 'newSeason' && this._N() ? this._snapAll() : null;
+436:      if (snap) { try { this._restoreAll(snap); rolledBack = true; } catch (e2) { this.errors.push('rollback ' + e2)
+  _snapAll() { const hm = this._hasHm(), rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null; const st = hm ? this._saveJson(() => JSON.stringify(this.G.state)) : JSON.stringify(this.G.state); let vol = null; try { const f = this.ev('hmVolatile'); if (typeof f === 'function') vol = f(); } catch (e) { vol = null; } let bpm = null; try { const B = this.ev('BP2'); if (B && typeof
+  /* 記憶だけを戻す（hmLoad）。セーブを開く処理（openNPB）は、ほかのデータの整え直しもするので、同じエンジンの巻きもどしでは呼ばない（新しいエンジンで再開するときだけ open=true） */
+  _restoreAll(snap, open) { const G = this.G; G.state = JSON.parse(snap.st); G.stack = []; G.morningNotes = []; if (snap.hm) { try { if (open) this.API.openNPB(G); else this.ev('hmLoad')(G); } catch (e) { this.errors.push('restore memory ' + e); } const N = this._N(); if (N && N.__hm) delete N.__hm; G.stack = []; G.morningNotes = []; } if (snap.vol) { try { this.ev('hmVolatileSet')(snap.vol); } ca
+  async run(req) {
+    this._act(); const t0 = process.hrtime.bigint(), id = req.requestId || null;
+    if (id && this.requests.has(id)) return { ok: false, requestId: id, error: { code: 'DUPLICATE', message: `requestId ${id} はもう実行済み` } };
+    const A = req.args || {}; let out;
+    /* 状態を変える命令は、始める前の状態を覚えておき、エラーになったら元にもどす（途中まで進んだ状態を残さない） */
+    const snap = WRITE_CMDS.has(req.command) && req.command !== 'newSeason' && this._N() ? this._snapAll() : null;
+    const ce0 = console.error; this._fatal = null;
+    if (snap) { console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && this._fre.test(m)) this._fatal = m.slice(0, 300); return ce0.apply(console, a); }; this._fatalOn = true; }
+    try {
+      switch (req.command) {
+        case 'newSeason': out = this.newSeason(A); break; case 'loadSave': out = this.loadSave(A.path || req.save); break; case 'exportSave': out = this.exportSave(A.path || req.save); break;
+        case 'getState': out = this.getState(); break; case 'setLineup': out = this.setLineup(A.team, A.lineup, A); break; case 'setPolicy': out = this.setPolicy(A.team, A.policy || A); break;

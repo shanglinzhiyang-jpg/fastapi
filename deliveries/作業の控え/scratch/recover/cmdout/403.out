@@ -1,0 +1,26 @@
+  P._liveSituation = function (e, why) {
+    const L = this._live, V = L.V, Pp = id => V.ctx.P(id), nm = id => { const p = Pp(id); return p ? p.n : null; }, my = V.my, F = e.F, Bt = e.Bt;
+    const myT = e.side === 'bat' ? Bt : F, oppT = e.side === 'bat' ? F : Bt;
+    const benchOk = (T, used, lineup) => (T.bench || []).filter(id => !(used && used.has(id)) && !lineup.includes(id)).map(id => ({ id, name: nm(id), pos: Pp(id) && Pp(id).pos, bats: Pp(id) && Pp(id).bt, injured: num(Pp(id) && Pp(id).inj) > 0 })).filter(x => x.pos !== 'P');
+    const pen = (myT.T.pen || []).map(id => ({ id, name: nm(id), throws: Pp(id) && Pp(id).th, role: id === myT.T.cl ? 'closer' : id === myT.T.su1 || id === myT.T.su2 ? 'setup' : 'relief', used: myT.used.has(id), current: id === myT.pit, warm: num(V.warm[id]) }));
+    const lu = Bt.lineup, bi = num(e.bi);
+    return { pa: L.pa, why, inning: e.inn, half: e.bottom ? 'bottom' : 'top', side: e.side === 'bat' ? 'batting' : 'fielding', outs: e.outs,
+      bases: e.bases.map((id, k) => id ? { base: k + 1, id, name: nm(id) } : null).filter(Boolean), score: { home: num(e.hs), away: num(e.as), my: V.h === my ? num(e.hs) : num(e.as), opp: V.h === my ? num(e.as) : num(e.hs) },
+      batter: { id: e.bid, name: nm(e.bid), bats: Pp(e.bid) && Pp(e.bid).bt, pos: Pp(e.bid) && Pp(e.bid).pos, order: bi + 1 }, onDeck: [1, 2].map(k => { const id = lu[(bi + k) % lu.length]; return { id, name: nm(id) }; }),
+      pitcher: { id: e.pid, name: nm(e.pid), throws: Pp(e.pid) && Pp(e.pid).th, pitches: num(e.pc), line: e.pl ? { outs: num(e.pl.outs), h: num(e.pl.h), r: num(e.pl.r), er: num(e.pl.er), bb: num(e.pl.bb), k: num(e.pl.k), hr: num(e.pl.hr) } : null },
+      myLineup: myT.lineup.map((id, i) => ({ order: i + 1, id, name: nm(id), pos: myT.T.pos ? myT.T.pos[id] : null })), bench: benchOk(myT.T, myT.phSet, myT.lineup), bullpen: pen,
+      commands: e.side === 'bat' ? { ph: '代打（ベンチの野手のID）', pr: '代走 [[塁 0〜2, ID]]', bunt: BUNTS.filter(Boolean), steal: STEALS.filter(Boolean), swing: SWINGS.filter(Boolean), hr: '進塁打（true）', aim: '狙い球（st・球種・brk）', auto: 'bat・pit・both（最後まで監督AIにまかせる）' }
+        : { pit: '継投（ブルペンのID・次の打者から）', def: '守備交代 [[打順 0〜8, ID]]', ibb: '敬遠（true）', shift: SHIFTS, plan: PLANS.filter(Boolean), pitchout: 'ピッチアウト（true）', auto: 'bat・pit・both' },
+      suggestion: L.suggest ? this._liveSuggest(e) : null, plan: { lim: num(V.plan && V.plan.lim), off: (V.plan && V.plan.off) || null, win: (V.plan && V.plan.win) || [] }, mustChoosePitcher: !!e.needPit, stamp: this._liveStamp(e) };
+  };
+  /* ゲームの「承認制」の監督AIの案（参考）。乱数・時計を動かさない（動いたら元にもどす） */
+  P._liveSuggest = function (e) { const V = this._live.V, N = this._N(), fx = N && N.fxr, rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null; let s = null;
+    try { const f = this.ev('lvPropose'); const r = typeof f === 'function' ? f(V, e) : null; if (r) s = { kind: r.kind, label: r.label, ...(r.id ? { id: r.id } : {}), ...(r.cmd ? { command: r.cmd } : {}) }; } catch (er) { s = null; }
+    if (this._rngState() !== rng) this.w.__rng.setState(rng); if (this.w.__detGet && this.w.__detGet() !== clk) this.w.__detSet(clk); if (N && N.fxr !== fx) N.fxr = fx; return s; };
+  P._liveStamp = function (e) { return [this._live.pa, e.inn, e.bottom ? 1 : 0, e.outs, e.bid, e.pid, num(e.hs), num(e.as), num(e.pc), this._rngState()].join('|'); };
+  P._liveEnd = async function () {
+    const L = this._live, V = L.V, G = this.G;
+    this.ev('lvFinish')(V); const ok = await L.prom; const res = V.res;
+    if (!ok || !res) return this._liveFail('試合の記録に失敗しました');
+    if (L.pend === 1) this._day(); G.morningNotes = [];
+    const N = this._N(), my = V.my, side = V.side === 'H' ? 'home' : 'away', bl = res.bl || res.bg || null, pl = res.pl || res.pg || null;

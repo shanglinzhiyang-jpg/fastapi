@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/s3/mods_s3; grep -n "mark\s*(" *.js | grep -v "bp4TxSnap\|BP2.mark()" | head -10 | cut -c1-300; grep -rn "mark() {\|mark: function\|mark()\s*{" $S/root90/build/*.js 2>/dev/null | head -5 | cut -c1-300

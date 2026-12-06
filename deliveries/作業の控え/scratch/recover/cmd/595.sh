@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -n "sleep\|wait\|exit" $S/harness/heavy.sh | head -10 | cut -c1-200; tail -3 $S/out/r101s3/laneB.log; tail -4 $S/out/r101s3/laneH.log

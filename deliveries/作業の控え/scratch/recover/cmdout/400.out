@@ -1,0 +1,8 @@
+22:let GC = null; try { v8.setFlagsFromString('--expose-gc'); GC = vm.runInNewContext('gc'); } catch (e) { GC = null; }
+52:  manifest() { try { return JSON.parse(fs.readFileSync(this.P.manifest, 'utf8')); } catch (e) { return null; } }
+64:    for (let i = 0; i < 2; i++) { try { const fd = fs.openSync(this.P.lock, 'wx'); fs.writeSync(fd, JSON.stringify({ pid: process.pid, at: new RealDate().toISOString() })); fs.closeSync(fd); this._locked = true; return; } catch (e) {
+90:      const ks = Object.keys(requests).sort((a, b) => requests[a].revision - requests[b].revision); while (ks.length > 200) { const k = ks.shift(); try { fs.rmSync(path.join(P.results, requests[k].file), { force: true }); } catch (e) { } delete re
+99:  async run(cmd, args = {}) {
+114:    } catch (e) { if (this._cache) { this._cache = null; this.stats.discardedOnError++; } return this.fail(cmd, args, e); }
+122:  async _settle(H) { let Q = null; try { Q = H.ev('ALOG_Q'); } catch (e) { Q = null; } if (!Array.isArray(Q)) return; for (let i = 0; i < 3; i++) { try { await Promise.all([...Q]); } catch (e) { } await new Promise(r => setImmediate(r)); } }
+130:  liveRead() { try { return JSON.parse(fs.readFileSync(this.livePath(), 'utf8')); } catch (e) { return null; } }

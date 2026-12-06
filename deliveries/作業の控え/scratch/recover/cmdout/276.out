@@ -1,0 +1,19 @@
+// 物理 P7（A1・A2）の試験：コマンドラインの書きこむ命令の表（A1）と、守備の物理の集計 getFieldingPhysics（A2）。計画 2章の基準（物理XBH のあと bp-1.1 の上に書きなおした版）
+// node p7_a2.js <headless(P7)> <headless(土台)> <outDir> [seed=41] [days=3]
+// P7-A2-1：読むだけ（2回読んで同じ・状態・乱数が変わらない）
+// P7-A2-2：値が記録から数えなおした値と同じ（この道具の中で、記録 BP2_S.log を別に数える）
+// P7-A2-3：刺殺の数と打球のアウトの数の合計が合う（解決の結果の記録どうしの整合。合わない打球は数と例を書く）
+// P7-A2-4：legacy では「記録なし」の理由（byPos が null）
+// P7-EQ：物理の結果を変えない：同じ種・同じ日数で、P7 の版と土台の版の physics-v1 の状態・乱数・成績・物理の集計のハッシュが同じ。打球の記録は、P7 で足した欄（play.fx）を除くと同じ
+// P7-A1-1〜3：コマンドラインで setPhysicsMode だけを実行するとセーブに bpMode・bpModeVer が入る／読むだけの命令ではセーブが変わらない／commands の命令が本体ですべて受けつけられる
+// 物理 P7（D1・D2）：失敗からの復旧と、範囲の外の入力
+// node p7_d.js <headlessDir> <out.json> [seed=41]
+// D1（BP-037）：強制の例外（障害注入）を、接触の生成の直後（gen）・解決の記録のあと（resolve）・捕球と送球のあと（fielded：集計の手前）・成績の反映の途中（apply）で起こす。
+//   P4 からある contact（打球の記録の前）・commit（反映の前）も同じ形で確かめる。
+//   命令はエラー（BP3_COMMIT）で止まり、旧判定に置きかえない。セーブの状態・乱数・時計・物理の集計・物理の記録・成績が命令の前とまったく同じ。注入の印は消えている。
+//   もう一度同じ命令を実行すると、障害のない対照と同じ結果
+// 物理 P7（E4・ヘッドレス）：ヘッドレスの getFieldingPhysics が、ゲームの画面と同じ関数（bp7Fielding）の値を返し、
+// 打者・球場・守備位置の数が、試験が打球の記録（getContactLog と同じ BP2 の記録）から数えなおした値と同じ。読むだけで乱数・セーブが変わらない
+// node p7_e4.js <headlessDir> <out.json> [seed=41] [days=3]
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const [hdir, outF, seedA, daysA] = process.argv.slice(2), SEED = Number(seedA || 41), DAYS = Number(daysA || 3);

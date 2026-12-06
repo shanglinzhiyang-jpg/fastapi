@@ -1,0 +1,14 @@
+47920:  const start = lead ? 1 : 0;
+136252:    const start = r.isB ? 0 : r.from;
+138501:  async function start(st, fresh) {
+  async function start(st, fresh) {
+    hideAll(); FX('stop');
+    G.state = st; G.stack = []; G.morningNotes = [];
+    if (!API) { alert('起動に失敗しました'); return; }
+    if (fresh && st.mode === 'mgr') {
+      const sp = st.special && st.special[st.mgrTeam], nm = verOf(st.mgrTeam, sp || 2004).name, others = Object.entries(st.special || {}).filter(([t]) => t !== st.mgrTeam);
+      if (st.custom) { G.morningNotes.push(`【球団創設】\n「${st.custom.name}」が${TEAM_N[st.custom.slot] ? TEAM_N[st.custom.slot][1] : ''}・リーグに参戦する。あなたは初代監督だ。\nまずは「チーム編成」で、再現チームの選手やOBから選手を選ぼう�
+      const lgN = others.length ? `\nリーグには再現チームも参戦：${others.map(([t, y]) => `${y}年の${shortOf(t, y)}`).join('、')}。` : '';
+      if (!st.custom) G.morningNotes.push(`【監督就任】\n${st.lgYear ? `${st.lgYear}年の${nm}を率いて、${st.lgYear}年のペナントに挑む。` : sp ? `${sp}年の${nm}を率いて、2004年のペナントに挑む。` : `${nm}の監督に就任した。`}${st.lgYear ? '' : lgN}\nあ
+    else if (fresh) { const R = ROUTES[st.route] || ROUTES.hs1; G.morningNotes.push(`【あなたの野球人生がはじまる】\n${R.note}\n「次の日へ」で1日がすすむ。まずは「ポジションを決める」から。`); }
+    try { await API.openNPB(G); } catch (e) { console.error('[host] open', e); }

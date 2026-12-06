@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node --check $S/harness/mode_restore.js && echo OK; grep -n "exportBrowserSave" $S/headless143/headless-api.js | head -2 | cut -c1-200; cat $S/out/r101s3/laneH.log $S/out/r101s3/laneB.log

@@ -1,0 +1,63 @@
+      if (k === 'every') why.push('every');
+      else if (k === 'start' && L.pa === 1) why.push('start');
+      else if (k === 'need-pitcher' && e.needPit) why.push('need-pitcher');
+      else if (k === 'tired' && side === 'pit' && num(e.pc) >= num(v) && once(`t|${e.pid}|${Math.floor((num(e.pc) - num(v)) / 10)}`)) why.push(`tired:${num(e.pc)}`);
+      else if (k === 'runs' && side === 'pit' && e.pl && num(e.pl.r) >= num(v) && once(`r|${e.pid}|${num(e.pl.r)}`)) why.push(`runs:${num(e.pl.r)}`);
+      else if (k === 'late-close' && late && diff <= 2 && (first || e.bases[1] || e.bases[2])) why.push('late-close');
+      else if (k === 'pitcher-spot' && side === 'bat' && e.inn >= 5) { const p = V.ctx.P(e.bid); if (p && p.pos === 'P') why.push('pitcher-spot'); }
+      else if (k === 'risp' && (e.bases[1] || e.bases[2])) why.push('risp');
+      else if (k === 'inning' && first) why.push('inning'); }
+    L.halfKey = `${e.inn}${e.bottom ? 'b' : 't'}`; return [...new Set(why)];
+  };
+  /* 試合の乱数を入れかえる：いまの試合の乱数（エンジンの lvReseed：一球ごとの判定の乱数と打席の見積もり）と、エンジン全体の乱数（従来の打席判定・試合の外の判断） */
+  P._liveReseedApply = function (seed) { const L = this._live, f = this.ev('lvReseed'); if (typeof f !== 'function') throw bad('NOT_SUPPORTED', 'このエンジンには試合の乱数の入れかえがありません（O53 修正12 以降のゲームから作ったエンジンが必要）'); const r = f(L.V, seed); this.w.__rng
+  P._liveReseed = function (seed) { const L = this._live, r = this._liveReseedApply(seed); L.journal.push([L.pa, { _reseed: seed }]); (L.reseeds = L.reseeds || []).push([L.pa, seed]); if (L.pending && L.V.cur) L.pending.stamp = this._liveStamp(L.V.cur); return r; };
+  P._livePump = function (v) { try { this._live.V.pump(v); return null; } catch (e) { return e; } };
+  P._liveRun = async function () {
+    const L = this._live, V = L.V, lvCmdFor = this.ev('lvCmdFor');
+    for (let guard = 0; guard < 20000; guard++) {
+      if (V.done) return this._liveEnd();
+      const e = V.cur; if (!e) return this._liveFail('試合の場面がありません');
+      if (L.lastE !== e) { L.lastE = e; L.pa++; L.why = this._liveWhy(e);
+        const hk = `${e.inn}${e.bottom ? 'b' : 't'}`; if (hk !== L.innKey) { L.innKey = hk; L.innings = L.innings || []; if (!L.innings.some(x => x.pa === L.pa)) L.innings.push({ inning: e.inn, half: e.bottom ? 'bottom' : 'top', pa: L.pa, score: { home: num(e.hs), away: num(e.as) } }); } }
+      if (L.startSeed != null && L.pa === 1 && !(L.replay && L.replay.length)) { const s0 = L.startSeed; L.startSeed = null; this._liveReseed(s0); } /* liveStart の rng：最初の打席の前に入れかえる */
+      if (L.replay && L.replay.length && L.replay[0][0] === L.pa && L.replay[0][1] && L.replay[0][1]._reseed != null) { const [, rc] = L.replay.shift(); this._liveReseedApply(rc._reseed); (L.reseeds = L.reseeds || []).push([L.pa, rc._reseed]); continue; }
+      if (L.replay && L.replay.length && L.replay[0][0] === L.pa) { const [, cmd] = L.replay.shift(); if (L.suggest) this._liveSuggest(e); /* もとの試合と同じところで案を計算する（案の計算はゲームの承認制と同じ試合の模擬をするので、同じにしておく） */ this._liveApply(cmd); con
+      if ((!L.replay || !L.replay.length) && L.stopAt != null && L.pa === L.stopAt) { L.stopAt = null; L.replay = null; L.pending = this._liveSituation(e, ['restore'].concat(L.why || [])); return { ok: true, live: true, done: false, decision: L.pending }; } /* 修正13：イニングの頭から再開したとき、その打席�
+      if ((!L.replay || !L.replay.length) && L.why.length) { L.replay = null; L.pending = this._liveSituation(e, L.why); return { ok: true, live: true, done: false, decision: L.pending }; }
+      const er = this._livePump(lvCmdFor(V, e)); if (er) return this._liveFail('試合の処理の途中でエラー：' + String(er.message || er));
+    }
+    return this._liveFail('試合が終わりません');
+  };
+  P.liveCommand = async function (cmd = {}) {
+    const L = this._live; if (!L || !L.pending) throw bad('NO_LIVE', '判断を待っている試合がありません（liveStart で始める）');
+    const V = L.V, e = V.cur; this._liveCheck(cmd, e);
+    L.journal.push([L.pa, cmd]); L.pending = null; this._liveApply(cmd);
+    const er = this._livePump(this.ev('lvCmdFor')(V, e)); if (er) return this._liveFail('試合の処理の途中でエラー：' + String(er.message || er)); return this._liveRun();
+  };
+  /* 指示を確かめる（だめなら何も変えずにエラー） */
+  P._liveCheck = function (c, e) {
+    const V = this._live.V, my = V.my, side = e.side, F = e.F, Bt = e.Bt, Pp = id => V.ctx.P(id), keys = Object.keys(c);
+    const allowed = ['pit', 'def', 'ibb', 'shift', 'plan', 'pitchout', 'ph', 'pr', 'bunt', 'steal', 'hr', 'swing', 'aim', 'auto', 'notify'];
+    if (c.notify !== undefined) parseNotify(c.notify);
+    for (const k of keys) if (!allowed.includes(k)) throw bad('BAD_ARGS', `指示 ${k} はありません（${allowed.join('・')}）`);
+    const batOnly = ['ph', 'pr', 'bunt', 'steal', 'hr', 'swing', 'aim'], pitOnly = ['pit', 'def', 'ibb', 'shift', 'plan', 'pitchout'];
+    for (const k of keys) { if (side === 'pit' && batOnly.includes(k)) throw bad('NOT_NOW', `${k} は自分の攻撃のときの指示です（いまは守り）`); if (side === 'bat' && pitOnly.includes(k)) throw bad('NOT_NOW', `${k} は自分の守りのときの指示です（いまは攻撃）`); }
+    const benchOk = (T, used, lineup, id) => (T.bench || []).includes(id) && !(used && used.has(id)) && !lineup.includes(id) && Pp(id) && Pp(id).pos !== 'P' && !(num(Pp(id).inj) > 0);
+    if (c.pit != null) { const T = F.T; if (!(T.pen || []).includes(c.pit) || F.used.has(c.pit) || c.pit === F.pit) throw bad('BAD_PLAYER', `${c.pit} は使える救援投手ではありません（ブルペンにいて、まだ投げていない投手）`); }
+    if (c.ph != null && !benchOk(Bt.T, Bt.phSet, Bt.lineup, c.ph)) throw bad('BAD_PLAYER', `${c.ph} は代打に出せません（ベンチにいて、まだ出ていない野手）`);
+    if (c.pr != null) { if (!Array.isArray(c.pr)) throw bad('BAD_ARGS', 'pr は [[塁(0=一塁・1=二塁・2=三塁), 選手], ...]'); const seen = new Set(); for (const [k, id] of c.pr) { if (!e.bases[k]) throw bad('BAD_ARGS', `${num(k) + 1}塁に走者がいません`); if (!benchOk(Bt.T, Bt.phSet, Bt.lineup, id) || seen.has(
+    if (c.def != null) { if (!Array.isArray(c.def)) throw bad('BAD_ARGS', 'def は [[打順(0〜8), 選手], ...]'); for (const [k, id] of c.def) { const old = F.lineup[k], op = Pp(old); if (!op || op.pos === 'P' || !F.T.pos || !F.T.pos[old] || F.T.pos[old] === 'DH') throw bad('BAD_ARGS', `打順 ${num(k) + 1} は守備交代で
+    if (c.shift != null && !SHIFTS.includes(c.shift)) throw bad('BAD_ARGS', `shift は ${SHIFTS.join('・')}`);
+    if (c.plan !== undefined && !PLANS.includes(c.plan)) throw bad('BAD_ARGS', `plan は ${PLANS.filter(Boolean).join('・')}・null`);
+    if (c.steal !== undefined && !STEALS.includes(c.steal)) throw bad('BAD_ARGS', `steal は ${STEALS.filter(Boolean).join('・')}・null`);
+    if (c.bunt !== undefined && !BUNTS.includes(c.bunt)) throw bad('BAD_ARGS', `bunt は ${BUNTS.filter(Boolean).join('・')}・null`);
+    if (c.swing !== undefined && !SWINGS.includes(c.swing)) throw bad('BAD_ARGS', `swing は ${SWINGS.filter(Boolean).join('・')}・null`);
+    if (c.auto != null && !['bat', 'pit', 'both'].includes(c.auto)) throw bad('BAD_ARGS', 'auto は bat・pit・both（その側を最後まで監督AIにまかせる）');
+  };
+  /* 指示をゲームの試合采配の指示（V.cmd・V.auto）に入れる（ゲームの画面で選んだのと同じ） */
+  P._liveApply = function (c) {
+    const V = this._live.V, C = V.cmd;
+188:  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; if (/^\[daytx\] stop/.test(m)) throw new HeadlessError('ENGINE_ERROR', `始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：${m.replace(/^\[daytx\] stop\s*/, '')}`); throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：${m}`); } } /* 修正版 S3：始める前の検査で止めたときは、その文にする */
+`); throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：${m}`); } } /* 修正版 S3：始める前の検査で止めたときは、その文にする */
+14:const WRITE_CMDS = new Set(['advanceExactGames', 'newSeason', 'setLineup', 'setPolicy', 'advanceGames', 'advanceMonth', 'advanceTo', 'finishSeason', 'advanceUntilDecision', 'applyDecision', 'finishPostseason', 'runAwards', 'offseasonAction', 'rosterAction', 'teamAction', 'devAction', 'scenarioSetup', 'scenarioRevenge', 'setPhysicsMode']);

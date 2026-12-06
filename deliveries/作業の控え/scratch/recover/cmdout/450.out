@@ -1,0 +1,12 @@
+// S2：未知のモードの理由の文（読みこみの警告・状態・止まったときのエラーで同じ文）
+function bp2UnknownMsg(m) { return `知らない物理のモード「${String(m)}」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる`; }
+function bp2ModeOf(N) {
+  const m = N && N.bpMode; if (m == null) return { mode: 'legacy', ok: true };
+  if (!BP2_MODES.includes(m)) return { mode: String(m), ok: false, unknown: true, err: bp2UnknownMsg(m) };
+  if (m === 'physics-v1' && (typeof BP4_VER === 'undefined' || N.bpModeVer !== BP4_VER.model)) return { mode: m, ok: false, err: `physics-v1 のモデルの版（${N.bpModeVer}）が今の版（${typeof BP4_VER !== 'undefined' ? BP4_VER.model : '?'}）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる` };
+  if (typeof bp5Check === 'function') { const xe = bp5Check(N); if (xe) return { mode: m, ok: false, err: xe }; }
+  return { mode: m, ok: true };
+}
+// physics-v1 は版がちがっても包む（包みの中で、版のちがいをエラーにするため）。S2：未知のモードも包む（包みの中で止めるため）
+function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1' || m.unknown) bp2Install(); else bp2Uninstall(); return m; }
+function bp2SetMode(N, mode, extras) {

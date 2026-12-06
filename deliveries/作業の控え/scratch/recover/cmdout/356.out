@@ -1,0 +1,11 @@
+tm_O53_99_zzzcshadow.js:273:try { if (typeof window !== 'undefined' && !window.__HEADLESS) window.__bp2 = BP2; } catch (e) { }
+function bp5Check(N) {
+  const x = bp5ExtrasOf(N); if (!x.length) return '';
+  const bad = x.filter(k => !BP5_EXTRAS.includes(k)); if (bad.length) return `知らない追加プレー「${bad.join('・')}」（この版では ${BP5_EXTRAS.join('・')}）。黙って外さずに止める。setPhysicsMode で extras を選びな
+  if (N.bpMode !== 'physics-v1') return `追加プレー（extras）は physics-v1 のときだけ（いまのモード ${N.bpMode == null ? 'legacy' : N.bpMode}）`;
+  return '';
+}
+O57x d7d0ba74c0ad7a32
+EXIT 0
+               total        used        free      shared  buff/cache   available
+Mem:           16087         841       14032          13        1516       15245

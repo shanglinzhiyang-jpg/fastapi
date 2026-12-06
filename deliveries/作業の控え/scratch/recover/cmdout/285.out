@@ -1,0 +1,5 @@
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless141/engine.js:109600:  if (!BP2_MODES.includes(m)) return { mode: String(m), ok: false, err: `知らない物理のモード「${String(m)}」（この版では 
+99:  _need() { const N = this._N(); if (!N) throw new HeadlessError('NO_GAME', 'ゲームが始まっていません（newSeason か loadSave を先に）'); return N; }
+143:  loadSave(file) {
+253:        for (const sd of seeds) { let H = new DotHeadless({ seed: sd, logs: false, quiet: true, enginePath: this.opt.enginePath }); H.loadSave(tmp); let err = null;
+420:        case 'newSeason': out = this.newSeason(A); break; case 'loadSave': out = this.loadSave(A.path || req.save); break; case 'exportSave': out = this.exportSave(A.path || req.save); break;

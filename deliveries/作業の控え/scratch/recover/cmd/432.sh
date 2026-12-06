@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+git status --short | head -5; git log --oneline origin/claude/new-session-z3bet9..HEAD 2>/dev/null | head; for i in 1 2 3 4; do git push -u origin claude/new-session-z3bet9 && break || sleep $((i*2)); done 2>&1 | tail -2

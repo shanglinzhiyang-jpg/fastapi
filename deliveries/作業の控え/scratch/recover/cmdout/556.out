@@ -1,0 +1,7 @@
+  return { b5: b5 && typeof bp5Mark === 'function' ? bp5Mark() : null, n: BP2_S.n, agg: JSON.stringify(BP2_S.agg), err: BP2_S.err, errLast: BP2_S.errLast, ms: BP2_S.ms, b4: b4 ? JSON.stringify({ n: b4.n, foul: b4.foul, apply: b4.apply, skip: b4.skip, skipWhy: b4.skipWhy, codes: b4.codes, err: b4.err, errLast: b4.errLast, noN: b4.noN, noNKind: b4.noNKind }) : null };
+}
+function bp2Rollback(m) {
+  if (!m) return false;
+  const b4 = typeof BP4_S !== 'undefined' ? BP4_S : null;
+  if (m.empty) { BP2_S.log = []; BP2_S.agg = bp2AggNew(); BP2_S.err = 0; BP2_S.errLast = ''; BP2_S.ms = 0; BP2_S.n = 0; if (b4 && typeof bp4Reset === 'function') bp4Reset(); if (typeof bp5Reset === 'function') bp5Reset(); return true; }
+  if (typeof bp5Rollback === 'function') bp5Rollback(m.b5 || null);

@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; mkdir -p $S/out/r76; cd $S/harness; (nice -n 5 timeout 3600 node pq_gen.js ../headless106 ../out/r76/pq_state.json > ../out/r76/pq_gen.log 2>&1; echo EXIT $? >> ../out/r76/pq_gen.log) > /dev/null 2>&1 & echo started

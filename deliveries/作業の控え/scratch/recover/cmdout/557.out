@@ -1,0 +1,8 @@
+function bp2AggNew() { return { n: 0, fin: 0, cap: 0, end: {}, legacy: {}, physType: {}, cross: {}, hrLegacy: 0, hrPhys: 0, hrBoth: 0, foulPhys: 0, overBounce: 0, diff: {}, vSum: 0, vSq: 0, thSum: 0, thSq: 0, phSum: 0, carrySum: 0, carryN: 0, vHist: {}, thHist: {}, phHist: {}, parkQ: {}, kind: {}, play: bp2PlayAggNew() }; }
+// P3-1：1つのプレーの解決（BP3.resolve）の集計。試合の結果には使わない（記録だけ）
+function bp2PlayAggNew() { return { n: 0, ok: 0, err: 0, errLast: '', codes: {}, cross: {}, cls: {}, why: {}, outs: 0, runs: 0, mono: 0, fin: 0, evN: 0, ms: 0, dp: 0, sf: 0, iff: 0, grd: 0, E: 0, A: 0, wild: 0, byKind: {} }; }
+111227:function bp5Mark() { return JSON.stringify({ agg: BP5_S.agg, i: BP5_S.i }); }
+function bp5Mark() { return JSON.stringify({ agg: BP5_S.agg, i: BP5_S.i }); }
+function bp5Rollback(m) { if (!m) { bp5Reset(); return true; } const x = JSON.parse(m); BP5_S.agg = x.agg; BP5_S.log = BP5_S.log.filter(r => r.i < x.i); BP5_S.i = x.i; return true; }
+const BP5_COVERAGE = Object.freeze([
+  { k: 'optin', t: '追加プレー（extras）は physics-v1 を選んだうえで1つずつ選ぶ（setPhysicsMode の args.extras）。既定はどれもオフ。すべてオフなら P4 の physics-v1 と結果・乱数がまったく同じ。legacy・shadow では選べない（断る）。セーブには空でないときだけ N.bpExtras', st: '仕様' },

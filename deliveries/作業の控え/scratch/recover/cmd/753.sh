@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; P=$(pgrep -f "laneH2b.sh"); echo "lane $P"; for p in $P; do pkill -TERM -P $p; done; pkill -TERM -f "heavy.sh hl node s3_fault_hl.js ../headless143"; pkill -TERM -f "node s3_fault_hl.js ../headless143"; kill $P 2>/dev/null; sleep 1; ps -eo pid,args | grep -E "laneH2b|s3_fault_hl|heavy.sh hl" | grep -v grep | cut -c1-120; ls $S/locks/run/

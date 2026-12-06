@@ -1,0 +1,11 @@
+2:// ゲームの「試合采配（監督モード）」と同じ関数（kmLiveRound・kmLiveGame・lvPump・lvCmdFor・lvDecide・lvFinish）をそのまま使う。画面の部分は使わない。
+42:    const r = await this._liveBegin({ base, pre, notify, plan, suggest: !!opt.suggest, pend: rd.pend, journal: [], replay: null, advanced: rd.steps, startSeed: rngMode === 'same' ? null : rngMode === 'fresh' ? newSeed() : rngMode });
+45:  P._liveBegin = async function (o) {
+48:    L.bpErr0 = this._bpErrN(); /* 修正版 S2：この試合の間に物理の処理が止めた理由を、失敗の文に足すため */
+49:    this.w.__lv = null; L.prom = this.ev('kmLiveRound')(sc, G, N); L.V = this.w.__lv;
+78:      if (V.done) return this._liveEnd();
+146:  P._liveEnd = async function () {
+149:    if (!ok || !res) return this._liveFail('試合の記録に失敗しました' + this._bpErrWhy(L.bpErr0));
+159:  P._bpErrN = function () { try { const B = this.ev('typeof BP_LASTERR === "undefined" ? null : BP_LASTERR'); return B ? B.n : null; } catch (e) { return null; } };
+160:  P._bpErrWhy = function (n0) { try { const B = this.ev('typeof BP_LASTERR === "undefined" ? null : BP_LASTERR'); if (B && n0 != null && B.n !== n0 && B.msg) return '：' + B.msg; } catch (e) { } return ''; };
+183:    const r = await this._liveBegin({ base: X.base, notify: X.notify, plan: X.plan || null, suggest: !!X.suggest, pend: X.pend, journal: X.journal.slice(), replay: X.journal.map(x => [x[0], x[1]]), stopAt: X.stopAt != null ? X.stopAt : null });

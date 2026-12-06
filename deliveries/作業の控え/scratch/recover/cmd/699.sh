@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; T=$S/work/s1/t; ls -la --time-style=+%H:%M $T/*.json 2>/dev/null | awk '{print $6, $7, $5}' | tail -15; grep -o '"rss[A-Za-z]*":[0-9.]*\|"heap[A-Za-z]*":[0-9.]*' $T/m_P*.json 2>/dev/null | head -8; free -m | sed -n 2p

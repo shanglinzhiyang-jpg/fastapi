@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+J=~/.claude/projects/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064.jsonl; ls -la $J | awk '{print $5}'; LC_ALL=C grep -o 'rm -r[f]* [^"]\{0,160\}r[0-9][0-9][^"]\{0,60\}' $J | grep -v "work/bp10\|/qa" | grep "r7[0-9]\|out/r\*\|out/r\[" | tail -5 | cut -c1-260

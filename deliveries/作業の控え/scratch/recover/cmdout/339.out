@@ -1,0 +1,9 @@
+131378:// この版から：セーブするとき（beforeSave）に、これらの記憶を state.npb.__hm に書き、読みこんだあとの最初の1回（openNPB）で戻す。
+137494:// 読みこみ（openNPB）で呼ぶ offRecover(N) は、取引の入れもの（off.tx・off.txOrder）を先に作ってから、止まった取引（journal）を調べていた。
+137501://     読みこみ（openNPB の中）のときだけ読む。physics-v1 の失敗で進める前にもどす処理（bp4TxRestore）も hmLoad を呼ぶが、そこでは読まない（前と同じ動き）
+137508:  // openNPB はもとから async。前に重ねた処理（hmLoad・offRecover）は呼んだその場で同期に動くので、その間だけ inOpen を立てる
+137866:return { install: soloInstall, beforeSave: st => { try { if (typeof svBefore === 'function') { svBefore(st); return; } } catch (e) { console.error('[save] before', e); } try { if (st && st.npb && st.npb.sns) { rqFillAll(st.npb, 1); s
+138338:    try { await API.openNPB(G); } catch (e) { console.error('[host] open', e); }
+138343:  // openNPB のあとに積まれた朝のおしらせを、最初の画面に流す
+138220:  let API = null;
+138221:  try { API = NPB_factory(E); API.install(); } catch (e) { console.error('[host] factory', e); }

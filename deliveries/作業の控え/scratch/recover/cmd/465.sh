@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; sed -i 's|pgrep -fc "node s1_zh.js"|pgrep -fc "^node s1_zh\\.js"|' heavy.sh; grep -n pgrep heavy.sh; pgrep -fa "^node s1_zh\.js" | cut -c1-120; timeout 15 bash heavy.sh browser echo started-browser; echo rc=$?; timeout 15 bash heavy.sh zh echo started-zh; echo rc=$?

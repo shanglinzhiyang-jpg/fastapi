@@ -1,0 +1,20 @@
+ t r47_real 2400 node r47_real.js $HD $O/r47_real.json
+ t r48_hl 2400 node r48_hl.js $HD ../headless111 $O/r48_hl.json
+ t bp4_commit 3000 env BP_MODEL=bp-1.1 node bp4_commit.js $HD ../headless123 ../headless122 ../headless121 $O/bp4_commit.json
+ t bp4_tx 2000 node bp4_tx.js $HD $O/bp4_tx.json
+ t bp3_unit 1200 node bp3_unit.js $HD $O/bp3_unit.json
+ t bp3_cov 1200 node bp3_cov.js $HD $O/bp3_cov.json
+ t bp1_unit 1200 node bp1_unit.js $HD $O/bp1_unit.json
+ t bp4_season 3600 node bp4_season.js $HD $O/bp4_season.json G 41
+ t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r99map 4
+ t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r99save
+ t bp3_shadow 3000 node bp3_shadow.js $HD $O/bp3_shadow.json g2004 1
+}
+laneD() {
+ t plog_hl 2400 node plog_hl.js $HD $O/plog_hl.json 30 41 G
+ t plog_season 3000 node plog_season.js $HD ../headless126 $O/plog_season.json
+ t bp5_season 5400 node bp5_season.js $HD $O/bp5_season.json G 41
+ t same_hl 5400 node /home/user/fastapi/.claude/skills/dot-npb-design/scripts/same_hl.js $HD ../headless132
+}
+laneA & laneB & laneC & laneD & wait
+echo R98-DONE > $O/done.txt

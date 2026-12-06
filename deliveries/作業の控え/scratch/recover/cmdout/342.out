@@ -1,0 +1,4 @@
+135635:  if (mode === 'legacy') { delete N.bpMode; delete N.bpModeVer; } else { N.bpMode = mode; N.bpModeVer = mode === 'physics-v1' ? BP4_VER.model : BP2_VER.model; }
+137074:    if (u.length) N.bpExtras = u; else delete N.bpExtras;
+137055:function bp5ExtrasOf(N) { return N && Array.isArray(N.bpExtras) ? N.bpExtras.map(String) : []; }
+137057:function bp5Check(N) {

@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e '
+const R=require(process.argv[1]); for (const r of (Array.isArray(R)?R:R.tests||[])) console.log(r.id, r.st, JSON.stringify(r.v).slice(0,400));' $S/out/r98/p61/three.json 2>&1 | head; ls -la $S/out/r98/p61/three/eq.json; head -c 600 $S/out/r98/p61/three/eq.json

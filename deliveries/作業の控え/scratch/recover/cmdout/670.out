@@ -1,0 +1,18 @@
+== \[farm\] sim
+93812:  E.Tn(g => { try { farmSim(g); } catch (e) { console.error('[farm] sim', e); } });
+== \[km\] daily
+93809:  E.Tn(g => { try { kmDaily(g); } catch (e) { console.error('[km] daily', e); } });
+== \[cpu\] foreign
+93811:  E.Tn(g => { try { cpuForeign(g); } catch (e) { console.error('[cpu] foreign', e); } });
+== \[cpu\] front
+43079:    try { cpuFrontTeam(N, S, t.id, T, day); } catch (e) { console.error('[cpu] front', t.id, e); }
+93810:  E.Tn(g => { try { cpuFront(g); } catch (e) { console.error('[cpu] front', e); } });
+== \[npb\] morning
+7252:  } catch (e) { console.error('[npb] morning', e); }
+== \[npb\] day
+7181:    try { processDay(g, N, d, out); } catch (e) { console.error('[npb] day', d, e); }
+== \[npb\] ev dispatch
+7184:  try { evDispatch(g, N, out.notes); } catch (e) { console.error('[npb] ev dispatch', e); }
+== \[host\] hook
+== \[solo\] auto
+93597:    if (auto) { try { soloAutoPrac(g, N); } catch (e) { console.error('[solo] auto', e); } }

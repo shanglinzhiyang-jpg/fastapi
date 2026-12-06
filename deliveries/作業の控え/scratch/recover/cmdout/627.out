@@ -1,0 +1,43 @@
+// 修正版 S3 の C-1〜C-3（ヘッドレス）：1日の処理の途中でエラーを起こし、命令の前の状態に全部もどるか・やりなおすと対照と同じか
+// node s3_fault_hl.js <hdAfter> <hdBefore> <workDir> <out.json> <mode> [seed=41] [perSpan=3]
+// エラーの起こし方（試験だけ）：ヘッドレスの乱数（Math.random）を包み、命令の中の K 回目に引いたときに例外を投げる。
+// K は、エラーを起こさない回（対照）で毎日の処理（HOOKS）ごとの乱数の範囲を数えて、各範囲の最初・真ん中・最後を選ぶ。
+const fs = require('fs'), path = require('path');
+const [hA, hB, wdir, outF, MODE, seedA, perA] = process.argv.slice(2), SEED = +(seedA || 41), PER = +(perA || 3);
+const { items, diffKeys, sameItems, h, normMark } = require('./s3_lib.js');
+const DA = require(path.resolve(hA) + '/headless-api.js').DotHeadless, DB = require(path.resolve(hB) + '/headless-api.js').DotHeadless;
+const { AiDirect } = require(path.resolve(hA) + '/ai-direct.js');
+fs.rmSync(wdir, { recursive: true, force: true }); fs.mkdirSync(wdir, { recursive: true });
+const R = []; const rec = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok ? 'PASS' : 'FAIL'; R.push({ id, d, st, v }); fs.writeSync(1, `${st} ${id} ${d} ${JSON.stringify(v).slice(0, 600)}\n`); fs.writeFileSync(outF, JSON.stringify(R, null, 1)); };
+const dropMs = o => JSON.parse(JSON.stringify(o, (k, v) => (k === 'ms' ? undefined : v)));
+const phys = H => { try { H._act(); const B = H.ev('BP2'); return h(normMark(B.mark())); } catch (e) { return 'ERR ' + e.message; } };
+const fin = H => { const j = JSON.parse(H.saveText()); if (j.state.npb) delete j.state.npb.ilSave; return { it: items(j.state), rng: j.meta.rng, clock: j.meta.clock, phys: phys(H), st: j.state }; };
+const eqFin = (a, b) => { const d = sameItems(a.it, b.it); if (a.rng !== b.rng) d.push('乱数'); if (a.clock !== b.clock) d.push('時計'); if (a.phys !== b.phys) d.push('物理の記録（状態の外）'); return d; };
+const lite = f => ({ items: f.it, rng: f.rng, clock: f.clock, phys: f.phys });
+// 乱数を包む（数える・K 回目に投げる）
+function arm(H, K) { const f = H.w.__rng, ctr = { n: 0, K, threw: 0 }; f.tr = () => { ctr.n++; if (ctr.K && ctr.n === ctr.K) { ctr.threw = ctr.n; ctr.K = 0; throw new Error('S3 試験のエラー（乱数の ' + ctr.n + ' 回目）'); } }; return { ctr, off: () => { f.tr = null; } }; } /* エンジ�
+// HOOKS の範囲（毎日の処理ごとの乱数の数）
+function spansOn(H, ctr) { const sp = []; H.HOOKS.forEach((f, i) => { H.HOOKS[i] = function () { const s = ctr.n; try { return f.apply(this, arguments); } finally { sp.push({ hook: i, day: H.G.state && H.G.state.day, from: s + 1, to: ctr.n }); } }; }); return sp; }
+const HOOKNAME = ['朝の処理（プロ野球）', '朝の処理（2回目）', '監督の毎日の処理 kmDaily', 'CPU 球団の編成 cpuFront', 'CPU 球団の外国人 cpuForeign', '二軍の試合 farmSim'];
+(async () => {
+  const base = path.join(wdir, 'base.json');
+  { const H = new DA({ seed: SEED, quiet: true }); let r = await H.run({ command: 'newSeason', args: { team: 'G' } }); if (MODE !== 'legacy') r = await H.run({ command: 'setPhysicsMode', args: { mode: MODE } }); r = await H.run({ command: 'advanceGames', args: { n: 2 } }); r = await H.run({ command:
+  const CMDS = [{ nm: '1日', cmd: { command: 'advanceGames', args: { n: 1 } }, max: 8 }, { nm: '1週', cmd: { command: 'advanceGames', args: { n: 6 } }, max: 10 }];
+  let nFatal = 0, nOk = 0, nNon = 0, nNonOk = 0; const fatalPts = [], nonPts = [], sumC = {};
+  for (const CM of CMDS) { const CMD = CM.cmd;
+  // 対照：エラーなし（数えるだけ）
+  const C = new DA({ seed: SEED, quiet: true }); await C.run({ command: 'loadSave', args: { path: base } }); const A0 = arm(C, 0), spans = spansOn(C, A0.ctr);
+  const t0 = Date.now(), cr = await C.run(CMD), cMs = Date.now() - t0; const cTotal = A0.ctr.n; A0.off(); const c1 = fin(C); sumC[CM.nm] = lite(c1);
+  const sp = spans.filter(s => s.to >= s.from);
+  rec(`C-0[${MODE}] ${CM.nm}`, `対照（${MODE}・${CM.nm}）：エラーなし。乱数を引いた数と、毎日の処理ごとの範囲`, cTotal > 0 && cr.ok ? null : false, { ok: cr.ok, ms: cMs, draws: cTotal, outside: cTotal - sp.reduce((a, s) => a + s.to - s.from + 1, 0), spans: sp.slice(0, 
+  // エラーの点：範囲ごとに最初・真ん中・最後。多いときは全体から等間隔に選ぶ（範囲の種類はすべて残す）
+  let all = []; for (const s of sp) { const len = s.to - s.from + 1; for (const k of [...new Set([s.from, s.from + Math.floor(len / 2), s.to])]) all.push({ K: k, hook: s.hook, name: HOOKNAME[s.hook] || String(s.hook), day: s.day }); }
+  let pts = all; if (all.length > CM.max) { const keep = new Map(); for (const p of all) if (!keep.has(p.hook)) keep.set(p.hook, p); const rest = all.filter(p => ![...keep.values()].includes(p)); const need = CM.max - keep.size; pts = [...keep.values()]; for (let i = 0; i < need && rest.length; i++)
+  for (const p of pts) {
+    const H = new DA({ seed: SEED, quiet: true }); await H.run({ command: 'loadSave', args: { path: base } }); const s0 = fin(H); H.errors.length = 0; const A = arm(H, p.K);
+    const r = await H.run(CMD); A.off(); const errs = H.errors.slice(0, 4).map(x => String(x).slice(0, 140)); const s1 = fin(H); const fatal = r.ok === false;
+    let resumeDiff = null; if (fatal) { const r2 = await H.run(CMD); const s2 = fin(H); resumeDiff = r2.ok ? eqFin(s2, c1) : ['やりなおしが ok:false：' + (r2.error && r2.error.message)]; }
+    const B = new DB({ seed: SEED, quiet: true }); await B.run({ command: 'loadSave', args: { path: base } }); const AB = arm(B, p.K); const rb = await B.run(CMD); AB.off(); const b1 = fin(B);
+110637:// （ヘッドレスの決まった時計 __detGet があるときは、取っておく処理で進んだ分を元にもどす。ブラウザには無い）
+110638:const bp4TxClk = () => { try { return typeof window !== 'undefined' && typeof window.__detGet === 'function' ? window.__detGet() : null; } catch (e) { return null; } };
+110639:const bp4TxClkSet = c => { try { if (c != null && typeof window !== 'undefined' && typeof window.__detSet === 'function') window.__detSet(c); } catch (e) { } };

@@ -1,0 +1,40 @@
+138192
+    run(fn) { return Promise.resolve().then(() => fn(this)); }
+    sfx(n) { sfx(n); }
+    // 次の日：体力を回復し、プロ野球の一日を進める
+    soloNextDay() {
+      const st = this.state; if (!st) return;
+      if (st.npb && st.npb.mgr && st.npb.mgr.hold) st.npb.mgr.hold = 0; // 監督モード：開幕の日程を動かす
+      const me = st.npb && st.npb.me, prac = me && me.pracDay === st.day ? num(me.pracN) : 0;
+      st.day = num(st.day, 1) + 1; st.clock = { min: 420 };
+      const L = st.life = st.life || {}, stress = num(L.stress, 20);
+      st.maxStamina = num(st.maxStamina, 100) || 100;
+      st.stamina = Math.round(st.maxStamina * clamp(1 - Math.max(0, stress - 70) / 90, 0.55, 1));
+      L.stress = clamp(stress - (prac === 0 ? 22 : 9), 0, 100); L.hunger = 70; // 練習しなかった日は、しっかり休めてストレスが大きく減る
+      // 高校生のあいだは、毎月はじめにお小遣い
+      const n = (st.day - 1) % 120; if (n % 10 === 0) { const H = lsOf(st).high; if (H && !H.grad) { this.addMoney(5000); } }
+      this.hsTick();
+      for (const h of HOOKS) { try { const r = h(this); if (r && r.catch) r.catch(e => console.error('[host] hook', e)); } catch (e) { console.error('[host] hook', e); } }
+    }
+    // 高校の野球部：毎日の部活と、3年で卒業
+    hsTick() {
+      const st = this.state, H = lsOf(st).high; if (!H || H.grad) return;
+      H.clubN = num(H.clubN) + 1;
+      const fy = 2004 + num(st.yOff) + Math.floor((num(st.day, 1) - 1) / 120);
+      if (fy - num(H.entry, fy) + 1 > 3) { H.grad = true; this.morningNotes.push('【卒業】\n高校を卒業した。白球を追いかけた3年間が終わった。\nこれからの道は、自分で決める。'); }
+    }
+    async save() {
+      if (!this.state) return false;
+      try { if (API && API.beforeSave) API.beforeSave(this.state); } catch (e) { } // SNSの重複なしの記録を書きこんでから保存
+      const json = JSON.stringify(this.state);
+      let ok = false;
+      try { await dbPut('slot1', json); ok = true; try { localStorage.removeItem('dotnpb_slot1'); } catch (e2) { } } catch (e) { console.warn('[host] idb save', e); }
+      if (!ok) { try { localStorage.setItem('dotnpb_slot1', window.DOT_LZ ? window.DOT_LZ.pack(json) : json); ok = true; } catch (e) { console.error('[host] save', e); } }
+      if (ok) { const d = new Date(); this.lastSave = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; try { localStorage.setItem('dotnpb_meta', JSON.stringify(saveMeta(this.state))); } catch (e) { } }
+      return ok;
+    }
+12:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAACFcABEAAAAAOAQAACD8AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFkG4F8HHIGYD9T
+29:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAABmEABEAAAAALMAAABkhAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFkG4MaHIEwBmA/
+31:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAKdYABEAAAABdUQAAKbyAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFkG8YKHIciBmA/
+58:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAk8ABEAAAAAELQAAAjcAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFkG4EAHHIGYD9T
+80:@font-face{font-family:"NPBSans";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAX4ABEAAAAAC2AAAAWYAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFkG4EAHHIGYD9T

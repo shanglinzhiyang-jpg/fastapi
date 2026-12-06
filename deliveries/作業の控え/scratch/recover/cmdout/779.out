@@ -1,0 +1,13 @@
+ok
+run.sh:5:# r101：O57y（修正版 S3：1日の処理を始める前の検査・1日まるごとの取り消し）の全体の回帰試験。r100（O57x）と�
+run.sh:70: # モードの復元の再発防止の試験（S2 の計画 8章 M-1〜M-5。legacy・shadow・physics-v1。r101 から毎回）
+p61.sh:2:# r101（O57y）の P6.1 の追加試験（CE-003・033・035〜039 と、P6 の受入試験 BP-129〜144 のうちヘッドレス・ブラウザで確
+run.sh:4
+p61.sh:4
+SYN_OK
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+cd $S/harness
+H=../out/dot-npb.O57z.html HD=../headless144 O=$S/out/r101z
+# r101z：O57z（修正版 S3 版2：独立した審査の指摘の直し）・headless144 の全体の回帰試験。r100（O57x）とくらべる。S3 だけの試験は out/r101z3
+# r101：O57y（修正版 S3：1日の処理を始める前の検査・1日まるごとの取り消し）の全体の回帰試験。r100（O57x）とくらべる。S3 だけの試験（C・B・A・F�
+t() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh hl timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }   # r101z：ヘッドレスの試験も heavy.sh を通す（2

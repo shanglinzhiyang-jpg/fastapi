@@ -1,0 +1,19 @@
+119826:function soloInstall() {
+135561:      if (N && N.bpMode === 'physics-v1' && typeof bp5Xp === 'function') { const xp = bp5Xp(N); if (xp) I.xp = xp; } // P5：追加プレー（doubleoff）を選んだとき
+135591:function bp2Install() {
+135596:    const N = st && st.ctx && st.ctx.N, md = N ? N.bpMode : null;
+135599:      if (N.bpModeVer !== BP4_VER.model) throw bp4Err(`このセーブの physics-v1 の版（${N.bpModeVer}）は今の版（${BP4_VER.model}）とちがう。黙って今�
+135620:  const m = N && N.bpMode; if (m == null) return { mode: 'legacy', ok: true };
+135622:  if (m === 'physics-v1' && (typeof BP4_VER === 'undefined' || N.bpModeVer !== BP4_VER.model)) return { mode: m, ok: false, err: `physics-v1 のモデルの版（${N.bpModeV
+135627:function bp2Sync(N) { const m = bp2ModeOf(N); BP2_CUR = m.mode; if (typeof bp5Sync === 'function') bp5Sync(N); if ((m.ok && m.mode === 'shadow') || m.mode === 'physics-v1') 
+135634:  const m0 = bp2ModeOf(N), before = m0.mode, verBefore = N.bpModeVer;
+135635:  if (mode === 'legacy') { delete N.bpMode; delete N.bpModeVer; } else { N.bpMode = mode; N.bpModeVer = mode === 'physics-v1' ? BP4_VER.model : BP2_VER.model; }
+135637:  if (before !== mode || verBefore !== N.bpModeVer || xr.changed) { bp2Reset(); if (typeof bp4Reset === 'function') bp4Reset(); if (typeof bp5Reset === 'function') bp5Reset(
+136619:  { k: 'save', t: 'セーブに入るのはモード（bpMode＝physics-v1）とモデルの版（bpModeVer）だけ。版のちがう physics-v1 のセーブは、黙って
+136646:    const N = g && g.state && g.state.npb; if (!N || N.bpMode !== 'physics-v1') return false;
+137060:  if (N.bpMode !== 'physics-v1') return `追加プレー（extras）は physics-v1 のときだけ（いまのモード ${N.bpMode == null ? 'legacy' : N.bpMode}）`;
+137063:function bp5Sync(N) { BP5_S.cur = N && N.bpMode === 'physics-v1' && !bp5Check(N) ? bp5ExtrasOf(N) : []; return BP5_S.cur.slice(); }
+137080:function bp5Xp(N) { if (!N || N.bpMode !== 'physics-v1') return null; const x = bp5ExtrasOf(N); return x.includes('doubleoff') ? { doubleoff: true } : null; }
+137085:  if (N.bpMode !== 'physics-v1') return false;
+137087:  if (typeof BP4_VER === 'undefined' || N.bpModeVer !== BP4_VER.model) throw bp4Err(`このセーブの physics-v1 の版（${N.bpModeVer}）は今の版（${typeof BP4_VER 
+137751:      const k = await sc.pick('物理エンジン（試験版）', items, { idx: Math.max(0, ['legacy', 'shadow', 'physics-v1'].indexOf(m)), note: `いま：${m}${N.bpModeVe

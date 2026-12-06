@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; grep -ln "BP7-53" $S/harness/*.js | head -3; f=$(grep -ln "BP7-53" $S/harness/*.js | head -1); grep -n "BP7-53\|physOk\|__reseed\|setState\|_day()" $f | head -20 | cut -c1-260

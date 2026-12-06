@@ -1,0 +1,34 @@
+go.sh
+p61.sh
+run.sh
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+cd $S/harness
+H=../out/dot-npb.O57y.html HD=../headless143 O=$S/out/r101
+# r101：O57y（修正版 S3：1日の処理を始める前の検査・1日まるごとの取り消し）の全体の回帰試験。r100（O57x）とくらべる。S3 だけの試験（C・B・A・F・E）は out/r101s3（同じ版 c78ad8c193d48f2f�
+t() { local name=$1 to=$2; shift 2; ( timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+# 重い試験の同時実行の制限（harness/heavy.sh）：Chromium の試験は tb、大きなメモリのヘッドレスは tz
+tb() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh browser timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+tz() { local name=$1 to=$2; shift 2; ( bash $S/harness/heavy.sh zh timeout $to "$@" > $O/$name.log 2>&1; echo EXIT $? >> $O/$name.log ); }
+laneA() {
+ tb stand 3000 node stand_ui.js $H ../out/dot-npb.O56n.html $O/stand.json $O/standshots
+ tb yrv 2000 node yrv_ui.js $H ../out/dot-npb.O56p.html $O/yrv.json $O/yrvshots
+ tb tip 2000 node tip_ui.js $H ../out/dot-npb.O56m.html $O/tip.json $O/tipshots
+ tb ob8_ui 2000 node ob8_ui.js $H ../work/ob8/ob8.json $O/ob8_ui.json $O/ob8shots
+ tb bui 2000 node body_ui.js $H $O/bui.json $O/buis
+ tb dbl_ui 2000 node dbl_ui.js $H ../out/dot-npb.O56f.html $O/dbl_ui.json $O/dblshots
+ tb r49_ui 2000 node r49_ui.js $H $O/r49_ui.json $O/r49shots
+ mkdir -p $O/aiuis $O/hrbs $O/hrps $O/hrvs $O/plogs
+ tb aiui 2000 node off_aiui.js $H ../cache/o1d_md76.json $O/aiui.json $O/aiuis
+ tb hrbat 2000 node off_hrbat.js $H ../cache/o1d_md76.json $O/hrbat.json $O/hrbs
+ tb hrp 2000 node off_hrp.js $H ../cache/o1d_md76.json $O/hrp.json $O/hrps
+ tb hrvenue 2000 node off_hrvenue.js $H ../cache/o1d_md76.json $O/hrvenue.json $O/hrvs
+ tb plog_ui 2000 node plog_ui.js $H ../cache/o1d_md76.json $O/plog_ui.json $O/plogs
+}
+laneB() {
+ tb kmui 2000 node km_new_ui.js $H $O/kmui.json $O/kmshots
+ tb f28 2000 node fix28_ui.js $H $O/f28.json $O/f28s
+ tb dhdbl 3000 node off_dhdbl.js $H $O/dhdbl.json $O/dhshots
+ tb pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O56t.html $S/out/r76/pq_state.json $O/pq_ui.json $O/pqshots
+ tb obemb 2000 node obemb_ui.js $H ../out/dot-npb.O56r.html $O/obemb.json $O/obembshots
+ tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57y.html $S/headless143 $S/work/eq44/start.json 10 $O/eq10.json 7
+74 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r101/run.sh

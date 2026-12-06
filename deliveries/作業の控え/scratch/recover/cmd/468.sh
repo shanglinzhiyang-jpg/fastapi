@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/work/s1/t; grep -o '"sameAsOn":[a-z]*' zh_old.log | sort | uniq -c; grep "prewarm-old" zh_old.log | grep -o '"sameAsOn":[a-z]*\|"onRef":{[^}]*}' ; grep -n "prewarm-old\|'old'" $S/harness/s1_zh.js | head -10 | cut -c1-250

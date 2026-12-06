@@ -1,0 +1,5 @@
+literal count 2
+27:      this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval; /* 修正版 S3：命令のエラーとみなす印は、エンジンの�
+185:    console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && this._fre.test(m)) this._f
+422:    if (snap) { console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && this._fre.test
+[stub] node -e (engine/browser) skipped

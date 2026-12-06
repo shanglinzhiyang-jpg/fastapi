@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; free -g | sed -n 2p; timeout 3600 node s3_fault_hl.js ../headless143 ../headless142 ../work/s3/t/fhl_leg ../work/s3/t/fhl_legacy.json legacy 41 3 > ../work/s3/t/fhl_legacy.log 2>&1; echo EXIT $?; grep -E "^(PASS|FAIL|INFO|SUMMARY)" ../work/s3/t/fhl_legacy.log | cut -c1-330

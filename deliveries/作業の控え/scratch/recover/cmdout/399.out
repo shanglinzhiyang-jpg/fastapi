@@ -1,0 +1,48 @@
+181:  _day() { this._act(); const G = this.G; G.soloNextDay(); G.morningNotes = []; this._chkFatal(); }
+183:  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：${m}`); } }
+189:    if (pend >= 2 || free) { const sc = { queue: [], say() { } }; this.ev('kmPlayOne')(sc, G, N); G.morningNotes = []; this._chkFatal(); return 'round'; }
+416:    const ce0 = console.error; this._fatal = null;
+417:    if (snap) console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && /^\[(npb\] day|mgr\] one|live\] round)/.test(m)) this._fatal = m.slice(0, 300); return ce0.apply(console, a); };
+428:      this._chkFatal();
+433:    } finally { console.error = ce0; this._fatal = null; }
+    let ts = ms(); let H = this.open(this.save); t.load += ms() - ts;
+    const N0 = H._need(), my = H._myTeam(N0), start = this.snapshot(H), stopMode = a.stop === 'atMost' ? 'atMost' : 'atLeast';
+    if (start.phase !== 'regularSeason' && start.phase !== 'preseason') throw new AdcError('NOT_REGULAR_SEASON', `いまは ${start.phase} です。レギュラーシーズンでないので進めません（ポストシーズンと表彰は awards）`);
+    const target = a.games != null ? start.games + Math.max(0, Math.floor(num(a.games))) : null, m0 = (H._dateOfDay(H.G.state.day) || '').slice(0, 7); /* 次に遊ぶ日の月 */
+    let dateT = a.date || (a.until && /^\d{4}-\d{2}-\d{2}$|^\d{2}-\d{2}$/.test(a.until) ? a.until : null); if (dateT && dateT.length === 5) dateT = `${m0.slice(0, 4)}-${dateT}`;
+    const maxDays = Math.max(1, Math.min(400, num(a.maxDays, 400)));
+    let days = 0, reason = null, firstDate = null, lastDate = null;
+    const check = () => { const N = H._N(), S = N.S, y = H._y(N), ph = H._phase(N);
+      if (y !== start.year || (ph !== 'regularSeason' && ph !== 'preseason')) return 'season-end';
+      if (S && num(S.done) >= num(S.N)) return 'season-end';
+      if (a.days != null && days >= Math.max(0, Math.floor(num(a.days)))) return 'days';
+      if (target != null) { const g = H._myGames(N); if (g >= target) return 'games'; if (a.unit !== 'game' && stopMode === 'atMost' && g + H.ev('hlDayGames')(N, H.G).length > target) return 'games'; }
+      if (a.until === 'month-end') { const d = H._dateOfDay(H.G.state.day); if (!d || d.slice(0, 7) !== m0) return 'month-end'; }
+      if (dateT) { const d = H._dateOfDay(H.G.state.day); if (!d || d > dateT) return 'date'; }
+      if (days > 0) { const sr = this.stopHit(H, stopOn, start); if (sr) return sr; }
+      return null; };
+    const unitGame = a.unit === 'game'; if (unitGame && a.days != null) throw new AdcError('BAD_ARGS', '--unit game は --games・--until といっしょに使う（--days とは使えない）'); if (a.unit != null && !['game', 'day'].includes(String(a.unit))
+    let roundSteps = 0;
+    while (days < maxDays) { reason = check(); if (reason) break; const dNow = H._dateOfDay(H.G.state.day); ts = ms(); if (unitGame) { if (H._stepGame() === 'round') roundSteps++; } else H._day(); t.simulate += ms() - ts; days++; this.keepLineups(H); if (!firs
+      if (this.mode === 'canonical') { ts = ms(); fs.mkdirSync(this.P.work, { recursive: true }); const f = path.join(this.P.work, `day${days % 2}.json`); H.meta = { ...(H.meta || {}) }; await this._settle(H); /* P7：詳細ログの書きこみを待ってか
+    if (!reason) reason = 'max-days';
+    ts = ms(); const report = a.report === 'none' ? null : this.buildReport(H, start, a.report || 'summary'); t.report += ms() - ts;
+    const N = H._N(), gl = H.ev('hlGamesSince')(N, H._y(N) === start.year ? start.games : 0) || [], gd = gl.map(g => this.roundDate(H, g.round)).filter(Boolean), out = { phase: H._phase(N), stopReason: reason, range: { from: gd[0] || firstDate, to: gd.length ?
+    if (unitGame) { out.unit = 'game'; out.steps = days; out.roundSteps = roundSteps; out.daySteps = days - roundSteps; }
+    if (!days) return { ...out, changed: false, note: '進める日がなかった（停止条件にすでに当てはまる）。セーブは変えていない' };
+    return this.finish(H, 'advance', a, out, t);
+  }
+  advWarnings(a, reason, H, start, target) { const w = []; const g = H._myGames(H._N()) - start.games; if (target != null && reason === 'games' && g !== target - start.games) w.push(`ゲームは1日（日程の3日ぶん）ずつ進むので、${target - star
+  parseStops(s) { const L = []; for (const p of String(s || '').split(',').map(x => x.trim()).filter(Boolean)) { const [k, v] = p.split(':'); if (!['losing-streak', 'win-streak', 'injury', 'fatigue', 'debt'].includes(k)) throw new AdcError('BAD_ARGS', `停止�
+  stopHit(H, L, start) { const N = H._N(), S = N.S, my = H._myTeam(N);
+    for (const [k, v] of L) {
+      if (k === 'losing-streak' && num((S.stk || {})[my]) <= -Math.max(1, num(v, 5))) return `losing-streak（${-num(S.stk[my])}連敗）`;
+      if (k === 'win-streak' && num((S.stk || {})[my]) >= Math.max(1, num(v, 5))) return `win-streak（${num(S.stk[my])}連勝）`;
+      if (k === 'debt') { const r = H._record(N); if (r.losses - r.wins >= Math.max(1, num(v, 10))) return `debt（借金${r.losses - r.wins}）`; }
+      if (k === 'injury') { const nowInj = this.injured(H); const nw = nowInj.filter(x => !start.injured.includes(x.id)); if (nw.length) return `injury（${nw.map(x => x.name).join('・')}）`; }
+      if (k === 'fatigue') { const F = this.fatOf(H, this.activeIds(H)), hit = Object.entries(F).filter(([id, f]) => f[0] >= (v == null ? f[1] : num(v))); if (hit.length) return `fatigue（${hit.map(([id, f]) => `${(N.L.players[id] || {}).n || id} ${f[0]}`).jo
+    } return null; }
+  /* ゲームの疲労度（0〜100・tmFatIdx）と、年齢ごとの基準（72・66・60）。疲労度は能力を下げない。監督AIが休ませる選手を選ぶときに使う */
+  fatOf(H, ids) { try { H.w.__fids = JSON.stringify(ids); return H.ev(`(()=>{ const N = CUR_N, S = N.S, out = {}; for (const id of JSON.parse(window.__fids)) { const p = N.L.players[id]; if (!p || !S) continue; out[id] = [Math.round(tmFatIdx(S, p)), tmFatThr(p
+  activeIds(H) { try { const r = H.getRoster(H._myTeam(H._N())); return [...r.batters, ...r.pitchers].map(x => x.id); } catch (e) { return []; } }
+  injured(H) { try { const r = H.getRoster(H._myTeam(H._N())); return [...r.batters, ...r.pitchers, ...r.farm].filter(x => x.injuredDays > 0).map(x => ({ id: x.id, name: x.name, days: x.injuredDays })); } catch (e) { return []; } }

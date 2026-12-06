@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; free -g | sed -n 2p; grep -c "__DAYTX_OFF" $S/out/dot-npb.O57x.html; cd $S && timeout 1500 bash work/s3/rb.sh O57y work/s3/mods_s3 headless143 2>&1 | tail -5

@@ -1,0 +1,12 @@
+  CUR_G = g; CUR_N = N;
+  const today = num(g.state.day, 1);
+  if (N.lastDay == null || !Number.isFinite(N.lastDay)) N.lastDay = today - 1;
+  if (N.lastDay >= today) return null;
+  const out = { games: [], farm: [], notes: [], toasts: [] };
+  const from = Math.max(N.lastDay + 1, today - 360);
+  for (let d = from; d <= today; d++) {
+    try { processDay(g, N, d, out); } catch (e) { console.error('[npb] day', d, e); }
+    N.lastDay = d;
+  }
+  try { evDispatch(g, N, out.notes); } catch (e) { console.error('[npb] ev dispatch', e); }
+  return out;

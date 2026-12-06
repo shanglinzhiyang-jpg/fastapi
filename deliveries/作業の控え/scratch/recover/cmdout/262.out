@@ -1,0 +1,19 @@
+function bp2Install() {
+  if (BP2_ORIG) return false;
+  const orig = leadResponse; BP2_ORIG = orig;
+  leadResponse = function (st, d, q, rates, policy) {
+    const out = orig.apply(this, arguments);
+    const N = st && st.ctx && st.ctx.N, md = N ? N.bpMode : null;
+    if (md === 'physics-v1' && out && out.k === 'inplay') { // P3-2：物理で結果を決める。失敗は旧判定に置きかえず、エラーで止める
+      if (typeof BP4_VER === 'undefined' || typeof bp4Commit !== 'function') throw new Error('BP3_COMMIT：physics-v1 の部品がない');
+      if (N.bpModeVer !== BP4_VER.model) throw bp4Err(`このセーブの physics-v1 の版（${N.bpModeVer}）は今の版（${BP4_VER.model}）とちがう。黙って今の版で進めない。setPhysicsMode で physics-v1 を選びなおすと今の版になる`);
+      if (typeof bp5Check === 'function') { const xe = bp5Check(N); if (xe) throw bp4Err(xe); } // P5：セーブの追加プレーがおかしいときは、黙って外さずに止める
+      if (out.r && (out.r.solo || out.r.c === 'BUNT' || out.r.mid || out.r.mis)) return bp4Commit(st, out, null);
+      bp4Hit('contact');
+      let rec; try { rec = bp2Record(st, d, q, policy, out); } catch (e) { BP2_S.err++; BP2_S.errLast = String(e && e.message || e).slice(0, 200); throw bp4Err('物理の記録・解決の失敗：' + BP2_S.errLast); }
+      bp4Hit('resolve');
+      return bp4Commit(st, out, rec);
+    }
+    if (!N && BP2_CUR === 'physics-v1' && out && out.k === 'inplay' && typeof BP4_S !== 'undefined') { // P3-2 の対象外（N を持たない試合）。旧経路のまま。数えるだけ
+      let kd = ''; try { const c = typeof TM_CUR !== 'undefined' ? TM_CUR : null; kd = c && c.kind ? String(c.kind) : st.ctx && st.ctx.kind ? String(st.ctx.kind) : st.ctx && st.ctx.me ? 'N なし（自分の選手あり）' : 'N なし'; } catch (e) { kd = '?'; }
+      BP4_S.noN++; BP4_S.noNKind[kd] = (BP4_S.noNKind[kd] || 0) + 1;

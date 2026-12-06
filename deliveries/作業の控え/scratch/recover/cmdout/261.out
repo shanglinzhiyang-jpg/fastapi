@@ -1,0 +1,4 @@
+135590:function bp2Installed() { return !!BP2_ORIG; }
+135591:function bp2Install() {
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/recover/cmd/261.sh: line 2: 135590
+135591: syntax error in expression (error token is "135591")

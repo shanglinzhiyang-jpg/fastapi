@@ -1,0 +1,38 @@
+  opt = opt || {};
+  const rng = makeRng(opt.seed == null ? Date.now() : opt.seed);
+  const mem = new Map(), byId = new Map();
+  const doc = {
+    createElement: el, createElementNS: (ns, t) => el(t), createTextNode: t => ({ nodeType: 3, textContent: String(t) }), createDocumentFragment: () => el('frag'),
+    getElementById: id => { if (!byId.has(id)) byId.set(id, el('div')); return byId.get(id); }, querySelector: () => null, querySelectorAll: () => [], getElementsByTagName: () => [],
+    body: el('body'), head: el('head'), documentElement: el('html'), addEventListener: noop, removeEventListener: noop, activeElement: null, hidden: true, visibilityState: 'hidden',
+    fonts: { load: () => Promise.resolve([]), ready: Promise.resolve(), check: () => true, add: noop }, fullscreenElement: null, cookie: '',
+  };
+  const w = {
+    document: doc, navigator: { userAgent: 'DOT-NPB headless', language: 'ja-JP', languages: ['ja-JP'], maxTouchPoints: 0, onLine: false, vibrate: noop },
+    location: { href: 'headless://dot-npb/', protocol: 'headless:', hash: '', search: '', reload: noop },
+    localStorage: { getItem: k => mem.has(k) ? mem.get(k) : null, setItem: (k, v) => { mem.set(k, String(v)); }, removeItem: k => { mem.delete(k); }, clear: () => mem.clear(), key: i => [...mem.keys()][i] || null, get length() { return mem.size; } },
+    sessionStorage: null, indexedDB: undefined,
+    Image: class { constructor() { this.width = 0; this.height = 0; this.complete = false; this.onload = null; this.onerror = null; } set src(v) { this._src = v; } get src() { return this._src; } },
+    requestAnimationFrame: () => 0, cancelAnimationFrame: noop, getComputedStyle: () => ({ getPropertyValue: () => '' }), matchMedia: () => ({ matches: false, addEventListener: noop, addListener: noop }),
+    MutationObserver: class { observe() { } disconnect() { } takeRecords() { return []; } }, ResizeObserver: class { observe() { } disconnect() { } }, IntersectionObserver: class { observe() { } disconnect() { } },
+    HTMLElement: class { }, HTMLAnchorElement: class { click() { } }, Blob: globalThis.Blob, URL: globalThis.URL,
+    addEventListener: noop, removeEventListener: noop, dispatchEvent: () => true, alert: noop, confirm: () => true, prompt: () => null, open: () => null, scrollTo: noop, setTimeout, clearTimeout, setInterval, clearInterval,
+    innerWidth: 960, innerHeight: 540, devicePixelRatio: 1, screen: { width: 960, height: 540 }, history: { pushState: noop, replaceState: noop, back: noop, state: null },
+    __HEADLESS: 1, __TM_TEST: 1, __rng: rng,
+  };
+  w.window = w; w.self = w; w.globalThis = w;
+  doc.defaultView = w;
+  return w;
+}
+/* Math.random・時刻をエンジンの読み込みの前に置きかえる（エンジンは読み込むときに Math.random を覚える） */
+function installGlobals(w, opt) {
+  const saved = { random: Math.random, Date: globalThis.Date, perfNow: performance.now.bind(performance) };
+  w.__glob = { random: w.__rng, Date: saved.Date, perfNow: saved.perfNow }; w.__rawNow = () => Number(process.hrtime.bigint()) / 1e6; /* O57e〜：物理の記録の時間を計る生の時計（どのヘッドレスの時計も進めない。saved.perfNow は2つめ以降のヘッドレスでは1つめの時計になるので使わない） */
+  if (opt && opt.det) { let t = 0; const t0 = 1795000000000; w.__detReset = () => { t = 0; }; w.__detGet = () => t; w.__detSet = v => { t = Number(v) || 0; }; const RD = saved.Date; class FD extends RD { constructor(...a) { if (a.length) super(...a); else super(t0 + Math.floor(t)); } static now() { return t0 + Math.floor(t); } } w.Date = FD; w.__glob.Date = FD; w.__glob.perfNow = () => (t += 0.01)
+  activate(w);
+  for (const k of ['window', 'document', 'localStorage', 'navigator', 'location', 'requestAnimationFrame', 'Image', 'getComputedStyle', 'matchMedia', 'MutationObserver', 'HTMLElement', 'alert', 'confirm']) if (!(k in globalThis)) globalThis[k] = w[k];
+  return saved;
+}
+/* 1つのプロセスで複数のゲームを動かすとき：命令を実行する前に、そのゲームの乱数・時計を有効にする */
+function activate(w) { const g = w.__glob; if (!g) return; Math.random = g.random; globalThis.Date = g.Date; performance.now = g.perfNow; }
+module.exports = { makeWindow, installGlobals, makeRng, activate };

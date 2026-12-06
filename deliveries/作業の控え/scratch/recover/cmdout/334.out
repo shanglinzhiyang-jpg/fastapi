@@ -1,0 +1,3 @@
+38:      constructor() { Object.assign(this, { stack: [], state: null, canvas: self.w.document.createElement('canvas'), input: { tick() { }, pressed: () => false, repeat: () => false, held: () => false, consume() { } }, map: null, busy: 0, fade: 0, pendingTips
+33277:  if (g.auto && !g.auto.npbui) return null;
+33193:function advance(g) {

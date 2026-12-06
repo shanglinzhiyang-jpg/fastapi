@@ -1,0 +1,47 @@
+      const st = this.state, H = lsOf(st).high; if (!H || H.grad) return;
+      H.clubN = num(H.clubN) + 1;
+      const fy = 2004 + num(st.yOff) + Math.floor((num(st.day, 1) - 1) / 120);
+      if (fy - num(H.entry, fy) + 1 > 3) { H.grad = true; this.morningNotes.push('【卒業】\n高校を卒業した。白球を追いかけた3年間が終わった。\nこれからの道は、自分で決める。'); }
+    }
+    async save() {
+      if (!this.state) return false;
+      try { if (API && API.beforeSave) API.beforeSave(this.state); } catch (e) { } // SNSの重複なしの記録を書きこんでから保存
+      const json = JSON.stringify(this.state);
+      let ok = false;
+      try { await dbPut('slot1', json); ok = true; try { localStorage.removeItem('dotnpb_slot1'); } catch (e2) { } } catch (e) { console.warn('[host] idb save', e); }
+      if (!ok) { try { localStorage.setItem('dotnpb_slot1', window.DOT_LZ ? window.DOT_LZ.pack(json) : json); ok = true; } catch (e) { console.error('[host] save', e); } }
+      if (ok) { const d = new Date(); this.lastSave = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; try { localStorage.setItem('dotnpb_meta', JSON.stringify(saveMeta(this.state))); } catch (e) { } }
+      return ok;
+    }
+    saveSoon() { clearTimeout(this._svT); this._svT = setTimeout(() => { this.save(); }, 400); }
+  }
+
+  // ---- セーブ（IndexedDB。だめなら localStorage） ----
+  const DBN = 'dotnpb', STORE = 'save';
+  function idb() { return new Promise((res, rej) => { try { const r = indexedDB.open(DBN, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
+  async function dbPut(k, v) { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); }); }
+  async function dbGet(k) { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction(STORE, 'readonly'), r = tx.objectStore(STORE).get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+  async function loadSave() { let s = null; try { s = await dbGet('slot1'); } catch (e) { } if (!s) { try { s = localStorage.getItem('dotnpb_slot1'); } catch (e) { } } if (!s) return null; try { return JSON.parse(window.DOT_LZ ? window.DOT_LZ.unpack(s) : s); } catch (e) { return null; } }
+  function saveMeta(st) {
+    const N = st.npb, me = N && N.me, T = { G: '巨人', T: '阪神', D: '中日', YB: '横浜', C: '広島', S: 'ヤクルト', H: 'ダイエー', F: '日本ハム', BW: 'オリックス', Bu: '近鉄', M: 'ロッテ', L: '西武' };
+    const age = st.profile ? st.profile.age + Math.floor((num(st.day, 1) - 1) / 120) : 0, y = 2004 + num(st.yOff) + Math.floor((num(st.day, 1) - 1 + 30) / 120);
+    let where = 'アマチュア'; if (N && N.mgr && N.mgr.team) where = N.mgr.retired ? '元監督（評論家）' : `${T[N.mgr.team] || N.mgr.team}の監督`; else if (me) { if (me.st === 'pro' && me.team) where = (T[me.team] || me.team) + '（プロ）'; else if (me.st === 'mlb') where = 'メジャーリーグ'; else if (me.s
+    return { name: `${st.profile.familyName} ${st.profile.givenName}`, age, y, where };
+  }
+
+  // ---- プロ野球の部分とつなぐ ----
+  const G = new Game();
+  window.__game = G;
+  const E = {
+    Un: () => { }, Tn: f => { HOOKS.push(f); },
+    fl: g => (g && g.state ? lsOf(g.state) : null),
+    er: (g, t, k) => { const ls = lsOf(g.state); ls.hist.push({ d: num(g.state.day, 1), a: E.en(g.state), t: String(t), k: k || 'life' }); if (ls.hist.length > 400) ls.hist.shift(); },
+    Kj: (g, ls, item) => { const w = Math.floor((num(g.state.day, 1) - 1) / 7) + 1; let o = ls.ledger.find(x => x.w === w); if (!o) { o = { w, items: [] }; ls.ledger.push(o); if (ls.ledger.length > 10) ls.ledger.shift(); } o.items.push(item); },
+    wu: (ls, d, m = 1) => { const out = []; for (const k in d) { const v = num(d[k]); if (!v || !(k in ls.stats)) continue; const b = ls.stats[k]; ls.stats[k] = clamp(b + Math.round(v * m), 0, 100); if (ls.stats[k] !== b) out.push(k); } return out; },
+    en: st => (st && st.profile ? num(st.profile.age, 18) + Math.floor((num(st.day, 1) - 1) / 120) : 20),
+    I: v => '¥' + Math.round(num(v)).toLocaleString('ja-JP'),
+    Tlt: v => Math.round(num(v)),
+    Bf: st => (st && st.profile) || { familyName: '', givenName: '' },
+    Mc: d => Math.floor((d - 1) / 7) + 1,
+    tt: { sfx: n => sfx(n) },
+    Oa: Game,

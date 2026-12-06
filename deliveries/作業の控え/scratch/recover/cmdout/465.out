@@ -1,0 +1,10 @@
+9:#   数えるのは、この道具で始めたもの（$L/run の印）と、この道具を通さずに動いている s1_zh.js（pgrep）。
+15:zhn() { local a b; a=$(alive zh); b=$(pgrep -fc "^node s1_zh\.js" 2>/dev/null || echo 0); [ "$b" -gt "$a" ] && echo $b || echo $a; }
+heavy.sh: line 15: [: 0
+0: integer expression expected
+started-browser
+rc=0
+heavy.sh: line 15: [: 0
+0: integer expression expected
+started-zh
+rc=0

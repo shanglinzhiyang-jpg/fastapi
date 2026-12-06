@@ -1,0 +1,3 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e '
+const M=require(process.argv[1]);console.log(Object.keys(M).join(","));for(const e of M.entries)console.log([e.path,e.kind,(e.sha256||e.hash||"").slice(0,16),e.size||"",String(e.regen||"").slice(0,150),String(e.usedBy||"").slice(0,60)].join(" | "));' $S/inputs/MANIFEST.json | head -45; sed -n 1,35p $S/harness/heavy.sh

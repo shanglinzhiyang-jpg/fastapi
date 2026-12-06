@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/out/r101s3; for f in laneB.sh laneB2.sh laneH.sh laneH2.sh; do echo "== $f"; grep -E "^\s*(tb|th|t|tz) |node " $f 2>/dev/null | cut -c1-260; done; ls

@@ -1,0 +1,33 @@
+41211:function kmPlayOne(sc, g, N) {
+41251:function kmDaily(g) {
+43072:function cpuFront(g) {
+43082:function cpuFrontTeam(N, S, tid, T, day) {
+43134:function cpuForeign(g) {
+43185:function farmSim(g) {
+45676:async function kmLiveRound(sc, g, N) {
+function kmPlayOne(sc, g, N) {
+  if (kmPending(g, N) < 2) return false;
+  const S = N.S, out = { games: [], farm: [], notes: [], toasts: [] }, D = rdMD(S, S.done);
+  CUR_G = g; CUR_N = N; CUR_OUT = out; BALL_CUR = ballOf(S.y);
+  try { playRoundR(g, N, S, out); } catch (e) { console.error('[mgr] one', e); }
+  try { evDispatch(g, N, out.notes); } catch (e) { }
+  deliverMorning(g, N, out);
+  const ms = g.morningNotes || []; g.morningNotes = [];
+  for (const t of ms.slice(-10)) { const ls = String(t).split('\n'), m = /^【(.+)】$/.exec(ls[0]); sc.queue.push(m ? { title: m[1], text: ls.slice(1) } : { title: 'おしらせ', text: ls }); }
+  sc.say(`${D.m}月${D.d}日の試合が終わった`);
+  try { tt.sfx('ok'); } catch (e) { }
+  try { if (g.saveSoon) g.saveSoon(); } catch (e) { }
+  return true;
+}
+// 「次の日へ」ボタンの文字：次が試合なら、その日付
+function kmFabText(g, N) {
+  const p = kmPending(g, N); if (!p) return null;
+  const D = rdMD(N.S, N.S.done); return { t: '次の試合へ ▶', s: `${D.m}月${D.d}日の試合` };
+}
+
+// ---- 1週間・1か月まとめて進むとき：試合のまとめは最後に1つだけ（毎日の分を並べない） ----
+let KM_BATCH = null;
+const _kmSoloNext = soloNext;
+soloNext = async function (sc, g, N, days, auto) {
+  if (kmOn(N) && days === 1 && !KM_BATCH && kmPlayOne(sc, g, N)) return;
+  if (!kmOn(N) || days <= 1 || KM_BATCH) return _kmSoloNext(sc, g, N, days, auto);

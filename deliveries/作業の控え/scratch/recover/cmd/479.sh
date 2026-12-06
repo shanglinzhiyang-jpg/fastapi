@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; df -h $S | tail -1; du -sh $S 2>/dev/null; du -sh $S/out $S/work $S/cache 2>/dev/null; ls -d $S/headless* | wc -l

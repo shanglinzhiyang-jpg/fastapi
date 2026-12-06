@@ -1,0 +1,2 @@
+33265:async function morningHook(g) {
+126898:      if (num(N.lastDay) < num(g.state.day)) await morningHook(g); // 開幕の日の朝の処理（今季のデータ・開幕の準備）。修正により、この日の試合はここでは

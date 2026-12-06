@@ -1,0 +1,59 @@
+node:fs:1746
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r76/pq_state.json'
+    at Object.statSync (node:fs:1746:25)
+    at Object.<anonymous> (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/inputs_protect.js:18:96)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r76/pq_state.json'
+}
+
+Node.js v22.23.5
+add cache/o1d_md76.json file 4c791047cdb215ed 8332166
+add out/r98/p61/three/s0.browser.json file 5e98a48c1937c42f 5374616
+add work/bp7/fx/set_final.json file 04188e6e7b5619e3 1076340
+add work/eq44/start.json file f8ae4062d017c72c 1636820
+add work/ob8/ob8.json file 981691c134377fae 241410
+add work/trk/browser.json file 0db30fe3069acb84 8439742
+add out/r98/r47.save.json file 2014fac524185158 14484921
+add out/r98/r46.save.json file c807a545eb497172 8807562
+add out/r98/r48_old.save.json file b67019652c45d8e7 8744752
+add out/r98/bp4_tmp/old_O57d.json file 916b36da96c91b09 6046683
+add out/r98/bp4_tmp/phys_d3.json file 4fcbf3cd8a2b99f6 6269884
+add out/r98/bp4_tmp/shadow_O57e.json file dd72fe14163166a1 4936768
+add work/bp10/r98save/old_physics-v1.json file 6ecbeff7b94fe772 5386036
+add out/dot-npb.O56f.html file 9652c29d9ee35177 50651567
+add out/dot-npb.O56m.html file dd549c7caba14306 50862684
+add out/dot-npb.O56n.html file ed38fc523c0eac8a 50862814
+add out/dot-npb.O56p.html file be7ef455e32f5147 50866361
+add out/dot-npb.O56r.html file 0f0fe9cdb356677d 50868412
+add out/dot-npb.O56t.html file 2a9d1f90067c4c58 50871746
+add out/dot-npb.O57w.html file 595031b387bf8d45 51308411
+add out/dot-npb.O57x.html file f7a7d9dcbff14a08 51313307
+add headless106 dir fc62f09cd4e33394 33
+add headless107 dir ad9347c75619ab79 33
+add headless108 dir 41556b7d8f245b79 33
+add headless110 dir 64d4ad1e0a30dd1a 33
+add headless111 dir 33332d4a479da169 33
+add headless121 dir 1e1557caf22b8b4f 34
+add headless122 dir c8a3922eb48bba09 34
+add headless123 dir 186360ca1c958032 34
+add headless126 dir 89732153d1a4f3aa 34
+add headless132 dir 0e82831a040fd7d8 34
+add headless140 dir 90296add0f4964ca 35
+add headless141 dir 4e626b0625cd1760 35
+add headless141a dir e2d46842de2e3f5b 35
+add headless141b dir af69b846cc2c0275 35
+add headless142 dir c90dcf1059185ea0 37
+INPUTS 36 件：不合格 0（無い 0・ちがう 0）・戻した 0
+211M	/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/inputs

@@ -1,0 +1,12 @@
+(async () => {
+  const base = path.join(wdir, 'base.json');
+  { const H = new DA({ seed: SEED, quiet: true }); let r = await H.run({ command: 'newSeason', args: { team: 'G' } }); if (MODE !== 'legacy') r = await H.run({ command: 'setPhysicsMode', args: { mode:
+  const CMDS = [{ nm: '1日', cmd: { command: 'advanceGames', args: { n: 1 } }, max: 8 }, { nm: '1週', cmd: { command: 'advanceGames', args: { n: 6 } }, max: 10 }];
+  let nFatal = 0, nOk = 0, nNon = 0, nNonOk = 0; const fatalPts = [], nonPts = [], sumC = {};
+  for (const CM of CMDS) { const CMD = CM.cmd;
+  // 対照：エラーなし（数えるだけ）
+  const C = new DA({ seed: SEED, quiet: true }); await C.run({ command: 'loadSave', args: { path: base } }); const A0 = arm(C, 0), spans = spansOn(C, A0.ctr);
+  const t0 = Date.now(), cr = await C.run(CMD), cMs = Date.now() - t0; const cTotal = A0.ctr.n; A0.off(); const c1 = fin(C); sumC[CM.nm] = lite(c1);
+  const sp = spans.filter(s => s.to >= s.from);
+  rec(`C-0[${MODE}] ${CM.nm}`, `対照（${MODE}・${CM.nm}）：エラーなし。乱数を引いた数と、毎日の処理ごとの範囲`, cTotal > 0 && cr.ok ? null : false, { ok: cr.ok, ms: cMs,
+cat: /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/tasks/bqqlt4aql.output: No such file or directory

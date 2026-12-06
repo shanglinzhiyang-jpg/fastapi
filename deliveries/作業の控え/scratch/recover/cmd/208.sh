@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node --check $S/harness/s1_stat.js && echo OK; grep -n "plog.y\[\|plog = \|\.plog\b" $S/out/dot-npb.O57v.html | head -5 | cut -c1-200; for f in zh_a zh_old base_leg; do echo "== $f"; tail -n 4 $S/work/s1/t/$f.log | cut -c1-260; done

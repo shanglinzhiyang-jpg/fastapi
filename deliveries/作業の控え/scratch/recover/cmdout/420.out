@@ -1,0 +1,14 @@
+// BASEBALL PHYSICS 1.0 — P2（shadow）：ヘッドレスの命令・モードの切りかえ・セーブ・古いセーブ・知らないモード・読むだけの命令の試験
+// node bp2_api.js <headless(new)> <headless(old: O57d)> <out.json>
+const path = require('path'), fs = require('fs'), crypto = require('crypto');
+const [hdir, odir, outF] = process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(hdir) + '/headless-api.js');
+54:laneE() {
+55- mkdir -p $O/p7
+56- t p7_a2 5400 node p7_a2.js $HD ../headless141 $O/p7/a2 41 3
+57- t p7_e4 3000 node p7_e4.js $HD $O/p7/e4.json
+58- t p7_b 5400 node p7_b.js $HD $O/p7/b $O/p7/b.json
+59- t p7_d 3000 node p7_d.js $HD $O/p7/d.json
+60- t p7_c 5400 env BP_UNKNOWN=stop node p7_c.js $HD $O/p7/c $O/p7/c.json
+61-}
+62-laneA & laneB & laneC & laneD & wait

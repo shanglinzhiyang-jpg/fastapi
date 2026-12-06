@@ -1,0 +1,36 @@
+== laneB.sh
+#!/bin/bash
+# 修正版 S3 版2（O57z）のブラウザの試験。すべて heavy.sh browser を通す（同時に2つまで・メモリの見積もりの合計）
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; O=$S/out/r101z3
+tb() { local n=$1 to=$2; shift 2; echo "==> $n $(date +%T)"; timeout $to bash heavy.sh browser "$@" > $O/$n.log 2>&1; echo "EXIT $n $?"; grep -E "^SUMMARY" $O/$n.log | tail -1; }
+while [ ! -s $S/work/s3/g/hold.browser.json ]; do sleep 15; done
+tb review_br 7200 node s3_review_br.js ../out/dot-npb.O57y.html ../out/dot-npb.O57z.html ../out/r98/p61/three/s0.browser.json $S/work/s3/g/hold.browser.json $O/review_br.json legacy,shadow,physics-v1
+tb s3_browser 10800 node s3_browser.js ../out/dot-npb.O57x.html ../out/dot-npb.O57z.html ../out/r98/p61/three/s0.browser.json $O/s3_browser.json legacy,shadow,physics-v1 8
+echo LANEB_DONE $(date +%T)
+== laneB2.sh
+#!/bin/bash
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; O=$S/out/r101z3
+tb() { local n=$1 to=$2; shift 2; echo "==> $n $(date +%T)"; timeout $to bash heavy.sh browser "$@" > $O/$n.log 2>&1; echo "EXIT $n $?"; grep -E "^SUMMARY" $O/$n.log | tail -1; }
+tb s3_b30 7200 node s3_b30.js ../out/dot-npb.O57x.html ../out/dot-npb.O57z.html ../out/r98/p61/three/s0.browser.json $O/s3_b30.json 30
+tb mode_restore_before 5400 node mode_restore.js ../headless141 ../out/dot-npb.O57w.html $S/work/s3/z_mrb $O/mode_restore_before.json 41 before
+tb s3_shots 2400 node s3_shots.js ../out/dot-npb.O57z.html ../out/r98/p61/three/s0.browser.json $O/shots $O/s3_shots.json
+echo LANEB2_DONE $(date +%T)
+== laneH.sh
+#!/bin/bash
+# 修正版 S3 版2（O57z・headless144）のヘッドレスの試験。すべて heavy.sh hl を通す
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; O=$S/out/r101z3
+t() { local n=$1 to=$2; shift 2; echo "==> $n $(date +%T)"; timeout $to bash heavy.sh hl "$@" > $O/$n.log 2>&1; echo "EXIT $n $?"; grep -E "^SUMMARY" $O/$n.log | tail -1; }
+mkdir -p $S/work/s3/g
+t holdbase 1200 node s3_holdbase.js ../headless144 $S/work/s3/g/hold.browser.json 41
+for m in legacy shadow physics-v1; do t rhl_$m 5400 node s3_review_hl.js ../headless144 ../headless143 $S/work/s3/z_rhl_$m $O/rhl_$m.json $m 41; done
+for m in legacy shadow physics-v1; do t fhl_$m 5400 node s3_fault_hl.js ../headless144 ../headless142 $S/work/s3/z_fhl_$m $O/fhl_$m.json $m 41; done
+echo LANEH_DONE $(date +%T)
+
+#!/bin/bash
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+echo "r101z start $(date -u +%H:%M:%S)" > $S/out/r101z/started.txt
+# 試験の入力の台帳（inputs/MANIFEST.json）を確かめる。無いものは保管の写しから戻す（ログに出す）。中身がちがうものがあれば始めない
+(cd $S/harness && node inputs_protect.js check --restore) > $S/out/r101z/inputs_check.log 2>&1 || { echo "inputs check FAILED（inputs_check.log）" >> $S/out/r101z/started.txt; exit 1; }
+(cd $S/harness && node bp5_ledger.js ../headless144 $S/work/bp10/ledger > $S/out/r101z/ledger.log 2>&1) # MAP-25 が読む台帳（r100map の隣の ledger）を先に作る（r96 で忘れた準備）
+bash $S/out/r101z/run.sh & bash $S/out/r101z/p61.sh & wait
+echo "r101z end $(date -u +%H:%M:%S)" >> $S/out/r101z/started.txt

@@ -1,0 +1,9 @@
+52:  // A10 知らないモードが入ったセーブ
+58:    T('BP2-A10', '知らないモード（physics-v9）が入ったセーブ：読みこむときに警告を出し、記録はせず legacy と同じ結果で進む（勝手に別のモードにしない・セーブの値は書きかえない）', ld.ok && ld.warnings.some(w => /知らない物理のモード/.test(w)) && s.modeOk === false && s.recording === false && Hu._N().bpMode === 'physics-v9' && st(Hu) === st(Hb), { warnings: ld.warnings, mode: s.mode, modeOk: s.modeOk, recording: s.r
+1:// 物理 P7（C1〜C4）：physics-v1 の保存・復元の試験
+6:// C4（BP-036・BP-125）：未知のモデルの版・未知の extras・前の版（bp-1.0-p6）のセーブは、明示のエラー（コードと理由）で、状態は変わらない
+68:  // ================= C4 =================
+76:      ['未知のモードの名前（physics-v9）', j => { npb(j).bpMode = 'physics-v9'; }, false], // P3 からの決まり：読みこみで警告・modeOk false・試合は legacy で進む（C4 の対象の外。記録だけ）
+88:    rec('P7-C4', '未知のモデルの版・前の版（bp-1.0-p6）・未知の extras のセーブ：読みこめるが状態は modeOk:false（理由つき）・物理で決めない。進めると明示のエラー（コードと理由）で止まり、状態・乱数・時計は命令の前のまま。physics-v1 を選びなおすと進められる', allOk, rows.filter(r => 'ok' in r));
+89:    rec('P7-C4-mode', '参考（記録だけ・合否なし）：未知のモードの名前（physics-v9）のセーブ。P3 からの決まりでは、読みこみで警告し、状態は modeOk:false、試合は legacy の判定で進む', null, rows.filter(r => !('ok' in r)));
+90:  } catch (e) { rec('P7-C4', '例外', false, String(e && e.stack || e).slice(0, 800)); }

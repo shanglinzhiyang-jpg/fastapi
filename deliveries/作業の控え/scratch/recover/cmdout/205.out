@@ -1,0 +1,6 @@
+8:function variant(base, over, root) {
+40:function stats(H) {
+101:function ballMatrix(log) {
+127:function slim(s) {
+132:function pair(cross) {
+145:module.exports = { variant, run, stats, pair, slim };

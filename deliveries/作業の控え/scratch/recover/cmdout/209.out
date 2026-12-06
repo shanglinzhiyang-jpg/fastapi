@@ -1,0 +1,31 @@
+//  ・この版から：公式戦のすべての試合（自分の球団の試合も、他球団どうしの試合も）の、すべての投球を1球ずつ記録する（N.plog）。
+//    1球の記録：球種・コース（13区画）・捕手の要求（球種・コース）・投球前のカウント・投球の結果（と打席の結果）・申告敬遠の印。
+//    打席ごとの記録：投手・捕手・打者・試合の何打席目・回・表裏・アウト・走者・打席の左右・守備側の点差・投手のその試合の投球数。
+//    試合ごとの記録：試合ID・日・ホーム・ビジター。
+//    捕手の要求は、修正46 と同じ（1035 FINAL の一球の記録の req と同じ式。1035 FINAL のコードは変えない）。
+//  ・記録するだけで、試合の進み方・乱数・成績・1035 FINAL の記録は変えない（乱数・時計を使わない）。
+//  ・小さく保つために、1球を5文字・1打席を14文字の文字列にする（名前・球種・結果は年ごとの表の番号）。1シーズンでおよそ2MB。
+//    今季と前の年だけ残す（被本塁打の記録と同じ）。それより前の年は、これまでどおりの集計（N.hrp.pc）だけが残る。
+//  ・同じ試合をやり直したとき（イニングの頭からの復元・試合のやり直し）は、やり直した打席から先の記録を消してから記録しなおす（二重に数えない）。
+// ---------------------------------------------------------------------------------------------
+const PLOG_V = 1;
+const PLOG_A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const PLOG_D = (() => { const m = new Int16Array(128).fill(-1); for (let i = 0; i < 64; i++) m[PLOG_A.charCodeAt(i)] = i; return m; })();
+const PLOG_MAXID = 4095;
+function plogStore(N) { N.plog = isObj(N.plog) ? N.plog : { v: PLOG_V, y: {} }; const L = N.plog; L.y = isObj(L.y) ? L.y : {}; return L; }
+function plogYear(N, y) { const L = plogStore(N), k = String(y); let Y = L.y[k]; if (!isObj(Y)) Y = L.y[k] = { id: [], tp: [], rk: [], g: [], n: 0, on: null }; for (const f of ['id', 'tp', 'rk', 'g']) if (!Array.isArray(Y[f])) Y[f] = []; re
+// 年ごとの表の番号（表は保存されるので、読みこんだあとは索引だけ作りなおす）
+const PLOG_IX = new WeakMap();
+function plogIx(Y, f) { let M = PLOG_IX.get(Y); if (!M) { M = {}; PLOG_IX.set(Y, M); } let m = M[f]; if (!m || m.size !== Y[f].length) { m = new Map(); Y[f].forEach((v, i) => m.set(v, i)); M[f] = m; } return m; }
+function plogCode(Y, f, v, max) { const m = plogIx(Y, f); let i = m.get(v); if (i == null) { if (Y[f].length > max) return -1; i = Y[f].length; Y[f].push(v); m.set(v, i); } return i; }
+const plogC = (v, n) => { let s = ''; for (let i = 0; i < n; i++) { s += PLOG_A[v & 63]; v = Math.floor(v / 64); } return s; };
+const plogR = (s, i, n) => { let v = 0, m = 1; for (let k = 0; k < n; k++) { const c = PLOG_D[s.charCodeAt(i + k)]; v += (c < 0 ? 0 : c) * m; m *= 64; } return v; };
+// 1打席の頭（'.' と13文字）
+function plogPaHead(Y, x) {
+  const ip = plogCode(Y, 'id', x.pid, PLOG_MAXID), ib = plogCode(Y, 'id', x.bid, PLOG_MAXID), ic = x.cid ? plogCode(Y, 'id', x.cid, PLOG_MAXID) : -1;
+  if (ip < 0 || ib < 0 || (x.cid && ic < 0)) return null;
+  const f9 = (x.bot ? 1 : 0) | ((x.outs & 3) << 1) | ((x.run & 7) << 3), f10 = (x.side === 'L' ? 1 : 0) | ((Math.max(-15, Math.min(15, x.diff)) + 16) << 1);
+  return '.' + plogC(ip, 2) + plogC(ic + 1, 2) + plogC(ib, 2) + plogC(Math.min(4095, x.pa), 2) + plogC(Math.min(63, Math.max(0, x.inn)), 1) + plogC(f9, 1) + plogC(f10, 1) + plogC(Math.min(4095, Math.max(0, x.pc)), 2);
+}
+// 1球（5文字）
+0

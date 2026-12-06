@@ -1,0 +1,64 @@
+  P._liveSc = function (plan) { const self = this; return { queue: [], say() { }, toast() { }, info: async () => { }, endModal() { },
+    pick: async (title) => { if (title === '試合前の作戦ボード') { const V = self.w.__lv; if (V && plan) { if (plan.lim !== undefined) V.plan.lim = num(plan.lim); if (plan.off !== undefined) V.plan.off = plan.off || null; if (Array.isArray(plan.win)) V.plan.win = plan.win.slice(0, 3); } return 4; } return -1; } }; };
+  const LIMS = [0, 90, 100, 110, 120], OFFS = [null, 'small', 'kyoda', 'kidou'];
+  /* 自分の試合が次の節になるまで、ゲームのボタンと同じ順に進める（「次の試合へ ▶」：その日に2節以上残っていれば1節、そうでなければ「次の日へ」） */
+  P._liveReady = function (maxSteps = 400) {
+    const G = this.G; let steps = 0;
+    while (steps < maxSteps) { const N = this._need(); if (this._phase(N) !== 'regularSeason') return { ready: false, why: 'NOT_REGULAR_SEASON', steps };
+      const pend = num(this.ev('kmPending')(G, N)); if (pend >= 1 && this.ev('S_hasMyGame')(N)) return { ready: true, pend, steps };
+      if (pend >= 2) this.ev('kmPlayOne')({ queue: [], say() { } }, G, N); else this._day(); G.morningNotes = []; steps++; }
+    return { ready: false, why: 'TOO_FAR', steps };
+  };
+  P.liveStatus = function () { const L = this._live; if (!L) return { ok: true, active: false }; return { ok: true, active: true, pa: L.pa, decision: L.pending || null, journal: L.journal.length, notify: L.notify }; };
+  P.liveStart = async function (opt = {}) {
+    const G = this.G, N = this._need(); if (this._live) throw bad('LIVE_ACTIVE', '試合采配の途中です（liveCommand で続ける・liveAbort でやめる）');
+    if (!this.ev('kmOn')(N)) throw bad('NOT_MANAGER', '監督モードではないので、試合采配はできません');
+    const notify = parseNotify(opt.notify || DEF_NOTIFY), plan = opt.plan || null, rngMode = rngOpt(opt.rng, 'same');
+    if (plan) { if (plan.lim !== undefined && !LIMS.includes(num(plan.lim))) throw bad('BAD_ARGS', `plan.lim（先発の降板ライン）は ${LIMS.join('・')}（0＝制限なし）`); if (plan.off !== undefined && !OFFS.includes(plan.off || null)) throw bad('BAD_ARGS', `plan.off（攻撃方針）は small・kyoda・kidou・null`); if (plan.win !== undefined && (!Array.isArray(plan.win) || plan.
+    const pre = this._snapAll(); let rd;
+    try { rd = opt.noAdvance ? { ready: num(this.ev('kmPending')(G, N)) >= 1 && this.ev('S_hasMyGame')(N), pend: num(this.ev('kmPending')(G, N)), steps: 0 } : this._liveReady(); } catch (e) { this._restoreAll(pre); throw e; }
+    if (!rd.ready) { this._restoreAll(pre); }
+    if (!rd.ready) throw bad('NO_GAME', rd.why === 'NOT_REGULAR_SEASON' ? '公式戦の期間ではありません' : '自分の試合が見つかりません');
+    const base = this._snapAll();
+    const r = await this._liveBegin({ base, pre, notify, plan, suggest: !!opt.suggest, pend: rd.pend, journal: [], replay: null, advanced: rd.steps, startSeed: rngMode === 'same' ? null : rngMode === 'fresh' ? newSeed() : rngMode });
+    return rngMode === 'same' ? r : { ...r, rng: { mode: rngMode === 'fresh' ? 'fresh' : 'seed', reseeds: (this._live && this._live.reseeds) || null } };
+  };
+  P._liveBegin = async function (o) {
+  };
+  /* ゲームの「承認制」の監督AIの案（参考）。乱数・時計を動かさない（動いたら元にもどす） */
+  P._liveSuggest = function (e) { const V = this._live.V, N = this._N(), fx = N && N.fxr, rng = this._rngState(), clk = this.w.__detGet ? this.w.__detGet() : null; let s = null;
+    try { const f = this.ev('lvPropose'); const r = typeof f === 'function' ? f(V, e) : null; if (r) s = { kind: r.kind, label: r.label, ...(r.id ? { id: r.id } : {}), ...(r.cmd ? { command: r.cmd } : {}) }; } catch (er) { s = null; }
+    if (this._rngState() !== rng) this.w.__rng.setState(rng); if (this.w.__detGet && this.w.__detGet() !== clk) this.w.__detSet(clk); if (N && N.fxr !== fx) N.fxr = fx; return s; };
+  P._liveStamp = function (e) { return [this._live.pa, e.inn, e.bottom ? 1 : 0, e.outs, e.bid, e.pid, num(e.hs), num(e.as), num(e.pc), this._rngState()].join('|'); };
+  P._liveEnd = async function () {
+    const L = this._live, V = L.V, G = this.G;
+    this.ev('lvFinish')(V); const ok = await L.prom; const res = V.res;
+    if (!ok || !res) return this._liveFail('試合の記録に失敗しました' + this._bpErrWhy(L.bpErr0));
+    if (L.pend === 1) this._day(); G.morningNotes = [];
+    const N = this._N(), my = V.my, side = V.side === 'H' ? 'home' : 'away', bl = res.bl || res.bg || null, pl = res.pl || res.pg || null;
+    const out = { ok: true, live: true, done: true, game: { round: V.round, home: V.h, away: V.a, score: { home: res.hs, away: res.as }, won: V.side === 'H' ? res.hs > res.as : res.as > res.hs,
+      /* 自分の球団で実際に出た選手（試合の記録の打撃・投球の行から）：指示した代打・継投が本当に使われたかを確かめられる */
+      used: (() => { const mine = id => { const p = V.ctx.P(id); return p && p.team === my; }; return { batters: Object.keys(res.bl || {}).filter(mine), pitchers: Object.keys(res.pl || {}).filter(mine) }; })() }, decisions: L.journal.length, journal: L.journal, date: this._date() };
+    this._live = null; return out;
+  };
+  /* 失敗・やめたとき：この試合采配を始める前の状態にもどす（同じエンジンで始めたときは、自分の試合の日まで進める前の状態。途中再開したエンジンでは、試合の始まりの状態） */
+  /* 修正版 S2：物理の処理を止めたエラー（bp4Err）の最後の理由（物理のモジュールの BP_LASTERR。状態・乱数・セーブの外）。試合の中のエラーはゲームの側でのみこまれるので、理由はここから読む */
+  P._bpErrN = function () { try { const B = this.ev('typeof BP_LASTERR === "undefined" ? null : BP_LASTERR'); return B ? B.n : null; } catch (e) { return null; } };
+  P._bpErrWhy = function (n0) { try { const B = this.ev('typeof BP_LASTERR === "undefined" ? null : BP_LASTERR'); if (B && n0 != null && B.n !== n0 && B.msg) return '：' + B.msg; } catch (e) { } return ''; };
+  P._liveFail = function (msg) { const L = this._live; let restored = false; try { if (L && (L.pre || L.base)) { this._restoreAll(L.pre || L.base); restored = true; } } catch (e) { } this._live = null; throw bad('LIVE_FAILED', `${msg}（試合采配を始める前の状態にもどした：${restored}）`); };
+  P.liveAbort = function () { const L = this._live; if (!L) return { ok: true, aborted: false }; this._restoreAll(L.pre || L.base); this._live = null; return { ok: true, aborted: true, note: '試合の前の状態にもどした' }; };
+  /* 途中再開のための記録（試合の前の状態・通知の条件・指示の記録・いまの場面の指紋） */
+14:const WRITE_CMDS = new Set(['advanceExactGames', 'newSeason', 'setLineup', 'setPolicy', 'advanceGames', 'advanceMonth', 'advanceTo', 'finishSeason', 'advanceUntilDecision', 'applyDecision', 'finishPostseason', 'runAwards', 'offseasonAction', 'rosterAction', 'teamAction', 'devAction', 'scenarioSet
+181:  _day() { this._act(); const G = this.G; this._watchFatal(() => G.soloNextDay()); G.morningNotes = []; this._chkFatal(); }
+184:  _watchFatal(fn) { if (this._fatalOn) return fn(); const ce0 = console.error; this._fatalOn = true;
+188:  _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; if (/^\[daytx\] stop/.test(m)) throw new HeadlessError('ENGINE_ERROR', `始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：${m.replace(/^\[daytx\] stop\s*/, '
+194:    if (pend >= 2 || free) { const sc = { queue: [], say() { } }; this._watchFatal(() => this.ev('kmPlayOne')(sc, G, N)); G.morningNotes = []; this._chkFatal(); return 'round'; }
+195:    this._day(); return 'day'; }
+203:    while (days < maxDays) { const N = this._N(); if (stop(N, days)) break; this._day(); days++; }
+261:          if (!err) for (let d = 0; d < days; d++) { const S1 = H._N().S; if (!S1 || S1.y !== y0 || S1.done >= S1.N) break; H._day(); }
+414:  _restoreAll(snap, open) { const G = this.G; G.state = JSON.parse(snap.st); G.stack = []; G.morningNotes = []; if (snap.hm) { try { if (open) this.API.openNPB(G); else this.ev('hmLoad')(G); } catch (e) { this.errors.push('restore memory ' + e); } const N = this._N(); if (N && N.__hm) delete N._
+420:    const snap = WRITE_CMDS.has(req.command) && req.command !== 'newSeason' && this._N() ? this._snapAll() : null;
+433:      this._chkFatal();
+436:      if (snap) { try { this._restoreAll(snap); rolledBack = true; } catch (e2) { this.errors.push('rollback ' + e2); } }
+455:/* P7（A1）：本体が受けつける命令の一覧（run の case から取る。live の命令もふくむ）と、状態を変える命令の表（WRITE_CMDS）を出す。
+458:module.exports = { DotHeadless, HeadlessError, ENGINE_VERSION, RO_METHODS, COMMANDS, WRITE_CMDS };

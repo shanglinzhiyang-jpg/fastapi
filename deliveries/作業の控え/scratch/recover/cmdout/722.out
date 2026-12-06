@@ -1,0 +1,61 @@
+190 headless-live.js
+// headless-live.js：試合中の判断（継投・代打・代走・守備交代・敬遠・シフト・バント・盗塁・配球）・判断要求の自動通知・試合途中からの再開
+// ゲームの「試合采配（監督モード）」と同じ関数（kmLiveRound・kmLiveGame・lvPump・lvCmdFor・lvDecide・lvFinish）をそのまま使う。画面の部分は使わない。
+// 決めた場面（通知の条件）で止まって、状況と使える指示を返す。指示を受けたら、その打席に送って、次の通知の場面まで進める。
+// 途中再開：試合の前の状態（セーブと同じ写し：ゲームの状態・エンジンの中の記憶・乱数・時計）と、通知の条件と、指示の記録（何打席目に何を指示したか）から、
+//   同じ試合を同じところまで作りなおす（指示以外は、同じ状態からは同じに決まる）。最後に、止まった場面の指紋（打席・回・アウト・打者・投手・点・乱数）を照らし合わせる。
+'use strict';
+const crypto = require('crypto');
+module.exports = function installLive(DotHeadless, HeadlessError) {
+  const P = DotHeadless.prototype, num = v => (Number.isFinite(+v) ? +v : 0);
+  const DEF_NOTIFY = ['need-pitcher', 'tired:100', 'late-close', 'pitcher-spot'];
+  const SHIFTS = ['normal', 'pull', 'in', 'bunt'], PLANS = [null, 'low', 'zone', 'waste', 'brk'], STEALS = [null, 'go', 'dbl', 'no'], BUNTS = [null, 'sac', 'safety', 'squeeze'], SWINGS = [null, 'power', 'contact'];
+  const bad = (code, msg) => new HeadlessError(code, msg);
+  /* 修正12：試合の乱数。same＝もとと同じ（作りなおした場面のまま）・fresh＝新しい種に入れかえる・数＝その種に入れかえる。入れかえは指示の記録に [打席, { _reseed: 種 }] として残す（記録から作りなおすと同じになる） */
+  const rngOpt = (v, def) => { if (v == null || v === '') return def; if (v === 'same') return 'same'; if (v === 'fresh' || v === 'new') return 'fresh'; const n = Number(v); if (Number.isFinite(n) && n >= 0) return Math.floor(n) >>> 0; throw bad('BAD_ARGS', 'rng は same（もとと同じ）・fresh（新しい種）・0 以上の数（その種）'); };
+  const newSeed = () => crypto.randomInt(1, 2147483646);
+  const parseNotify = L => { const out = []; for (const s of (Array.isArray(L) ? L : String(L || '').split(',')).map(x => String(x).trim()).filter(Boolean)) {
+    const [k, v] = s.split(':'); if (!['need-pitcher', 'tired', 'runs', 'late-close', 'pitcher-spot', 'risp', 'inning', 'every', 'start'].includes(k)) throw bad('BAD_ARGS', `通知の条件 ${s} はありません（need-pitcher・tired:球数・runs:失点・late-close・pitcher-spot・risp・inning・every・start）`);
+    out.push(v != null ? `${k}:${num(v)}` : k); } return out; };
+  /* 画面の代わり：試合前の作戦ボードは「この設定で試合開始」を選ぶ（AI の作戦：降板ライン・攻撃方針・勝ちパターンを先に入れる）。ほかの問い合わせは選ばない */
+  P._liveSc = function (plan) { const self = this; return { queue: [], say() { }, toast() { }, info: async () => { }, endModal() { },
+    pick: async (title) => { if (title === '試合前の作戦ボード') { const V = self.w.__lv; if (V && plan) { if (plan.lim !== undefined) V.plan.lim = num(plan.lim); if (plan.off !== undefined) V.plan.off = plan.off || null; if (Array.isArray(plan.win)) V.plan.win = plan.win.slice(0, 3); } return 4; } return -1; } }; };
+  const LIMS = [0, 90, 100, 110, 120], OFFS = [null, 'small', 'kyoda', 'kidou'];
+  /* 自分の試合が次の節になるまで、ゲームのボタンと同じ順に進める（「次の試合へ ▶」：その日に2節以上残っていれば1節、そうでなければ「次の日へ」） */
+  P._liveReady = function (maxSteps = 400) {
+    const G = this.G; let steps = 0;
+    while (steps < maxSteps) { const N = this._need(); if (this._phase(N) !== 'regularSeason') return { ready: false, why: 'NOT_REGULAR_SEASON', steps };
+      const pend = num(this.ev('kmPending')(G, N)); if (pend >= 1 && this.ev('S_hasMyGame')(N)) return { ready: true, pend, steps };
+      if (pend >= 2) this.ev('kmPlayOne')({ queue: [], say() { } }, G, N); else this._day(); G.morningNotes = []; steps++; }
+    return { ready: false, why: 'TOO_FAR', steps };
+  };
+  P.liveStatus = function () { const L = this._live; if (!L) return { ok: true, active: false }; return { ok: true, active: true, pa: L.pa, decision: L.pending || null, journal: L.journal.length, notify: L.notify }; };
+  P.liveStart = async function (opt = {}) {
+    const G = this.G, N = this._need(); if (this._live) throw bad('LIVE_ACTIVE', '試合采配の途中です（liveCommand で続ける・liveAbort でやめる）');
+    if (!this.ev('kmOn')(N)) throw bad('NOT_MANAGER', '監督モードではないので、試合采配はできません');
+    const notify = parseNotify(opt.notify || DEF_NOTIFY), plan = opt.plan || null, rngMode = rngOpt(opt.rng, 'same');
+    if (plan) { if (plan.lim !== undefined && !LIMS.includes(num(plan.lim))) throw bad('BAD_ARGS', `plan.lim（先発の降板ライン）は ${LIMS.join('・')}（0＝制限なし）`); if (plan.off !== undefined && !OFFS.includes(plan.off || null)) throw bad('BAD_ARGS', `plan.off（攻撃方針）は small・kyoda・kidou・null`); if (plan.win !== undefined && (!Array.isArray(plan.win) || plan.
+    const pre = this._snapAll(); let rd;
+    try { rd = opt.noAdvance ? { ready: num(this.ev('kmPending')(G, N)) >= 1 && this.ev('S_hasMyGame')(N), pend: num(this.ev('kmPending')(G, N)), steps: 0 } : this._liveReady(); } catch (e) { this._restoreAll(pre); throw e; }
+    if (!rd.ready) { this._restoreAll(pre); }
+    if (!rd.ready) throw bad('NO_GAME', rd.why === 'NOT_REGULAR_SEASON' ? '公式戦の期間ではありません' : '自分の試合が見つかりません');
+    const base = this._snapAll();
+    const r = await this._liveBegin({ base, pre, notify, plan, suggest: !!opt.suggest, pend: rd.pend, journal: [], replay: null, advanced: rd.steps, startSeed: rngMode === 'same' ? null : rngMode === 'fresh' ? newSeed() : rngMode });
+    return rngMode === 'same' ? r : { ...r, rng: { mode: rngMode === 'fresh' ? 'fresh' : 'seed', reseeds: (this._live && this._live.reseeds) || null } };
+  };
+  P._liveBegin = async function (o) {
+    const G = this.G, N = this._need(), sc = this._liveSc(o.plan);
+    const L = this._live = { ...o, sc, pa: 0, lastE: null, memo: {}, pending: null, journal: o.journal || [] };
+    L.bpErr0 = this._bpErrN(); /* 修正版 S2：この試合の間に物理の処理が止めた理由を、失敗の文に足すため */
+    this.w.__lv = null; L.prom = this.ev('kmLiveRound')(sc, G, N); L.V = this.w.__lv;
+    if (!L.V) { const ok = await L.prom; const why = this._bpErrWhy(L.bpErr0); if (why) return this._liveFail(`試合を始められませんでした（${ok}）` + why); this._live = null; throw bad('NO_GAME', `試合を始められませんでした（${ok}）`); } /* 修正版 S3：始める前の検査で止めたとき（理由があるとき）は、試合采配を始める前の状態にも
+    for (let i = 0; i < 2000 && L.V.pre && !L.V.done; i++) await new Promise(r => setImmediate(r)); /* 試合前の作戦ボード（非同期）が終わって、最初の打席まで進むのを待つ */
+    if (L.V.pre) return this._liveFail('試合前の作戦ボードが終わりません');
+    return this._liveRun();
+  };
+  /* 通知の条件：この打席で判断を求めるか（同じ投手・同じ条件で何度も知らせない） */
+  P._liveWhy = function (e) {
+    const L = this._live, V = L.V, why = [], late = e.inn >= 7, diff = Math.abs(num(e.hs) - num(e.as)), side = e.side, first = L.halfKey !== `${e.inn}${e.bottom ? 'b' : 't'}`;
+    const once = (k) => { if (L.memo[k]) return false; L.memo[k] = 1; return true; };
+    for (const n of L.notify) { const [k, v] = n.split(':');
+      if (k === 'every') why.push('every');

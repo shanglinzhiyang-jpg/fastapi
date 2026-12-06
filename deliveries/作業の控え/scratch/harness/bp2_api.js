@@ -54,8 +54,15 @@ const adv = async (H, n) => { const r = await H.run({ command: 'advanceGames', a
     const raw = JSON.parse(fs.readFileSync(f0, 'utf8')); (raw.state || raw).npb.bpMode = 'physics-v9'; const fU = path.join(tmp, 'unknown.json'); fs.writeFileSync(fU, JSON.stringify(raw));
     const Hu = new DotHeadless({ seed: SEED, quiet: true }); const ld = await Hu.run({ command: 'loadSave', args: { path: fU } }); const s = await Hu.run({ command: 'getPhysicsStatus' });
     const Hb = new DotHeadless({ seed: SEED, quiet: true }); await Hb.run({ command: 'loadSave', args: { path: f0 } });
+    if (process.env.BP_UNKNOWN === 'stop') { // 修正版 S2（計画 U-6。走らせる前に書きかえた）：未知のモードは明示のエラーで止まり、選びなおすと再開できる
+      const u0 = st(Hu); const a = await Hu.run({ command: 'advanceGames', args: { n: 3 } }); const u1 = st(Hu);
+      const sm = await Hu.run({ command: 'setPhysicsMode', args: { mode: 'legacy' } }); await adv(Hu, 3); await adv(Hb, 3);
+      T('BP2-A10', '知らないモード（physics-v9）が入ったセーブ（修正版 S2）：読みこめて警告（止まる・選びなおし方）、modeOk:false・記録しない・セーブの値は書きかえない。進めると明示のエラーで止まり状態は前のまま。legacy を選びなおして3日進めると、もとのセーブを3日進めた回と同じ',
+        !!(ld.ok && ld.warnings.some(w => /知らない物理のモード/.test(w) && /止まる/.test(w) && /選びなおす/.test(w)) && s.modeOk === false && s.recording === false && s.decides === false && a.ok === false && a.error && a.error.code && /知らない物理のモード/.test(String(a.error.message)) && u0 === u1 && sm.ok && st(Hu) === st(Hb)),
+        { warnings: ld.warnings, mode: s.mode, modeOk: s.modeOk, recording: s.recording, decides: s.decides, adv: a.ok ? 'ok' : { code: a.error && a.error.code, msg: String(a.error && a.error.message).slice(0, 160) }, unchanged: u0 === u1, reselect: sm.ok, same: st(Hu) === st(Hb) });
+    } else {
     await adv(Hu, 3); await adv(Hb, 3);
-    T('BP2-A10', '知らないモード（physics-v9）が入ったセーブ：読みこむときに警告を出し、記録はせず legacy と同じ結果で進む（勝手に別のモードにしない・セーブの値は書きかえない）', ld.ok && ld.warnings.some(w => /知らない物理のモード/.test(w)) && s.modeOk === false && s.recording === false && Hu._N().bpMode === 'physics-v9' && st(Hu) === st(Hb), { warnings: ld.warnings, mode: s.mode, modeOk: s.modeOk, recording: s.recording, same: st(Hu) === st(Hb) }); }
+    T('BP2-A10', '知らないモード（physics-v9）が入ったセーブ：読みこむときに警告を出し、記録はせず legacy と同じ結果で進む（勝手に別のモードにしない・セーブの値は書きかえない）', ld.ok && ld.warnings.some(w => /知らない物理のモード/.test(w)) && s.modeOk === false && s.recording === false && Hu._N().bpMode === 'physics-v9' && st(Hu) === st(Hb), { warnings: ld.warnings, mode: s.mode, modeOk: s.modeOk, recording: s.recording, same: st(Hu) === st(Hb) }); } }
   // A11 新しいペナントで包みが外れる（shadow のあとで newSeason）
   { const H = await mk(); await H.run({ command: 'setPhysicsMode', args: { mode: 'shadow' } }); const B = H.ev('BP2'); const i1 = B.installed(); await H.run({ command: 'newSeason', args: CFG }); const s = await H.run({ command: 'getPhysicsStatus' });
     T('BP2-A11', 'shadow のあとで新しいペナントを始めると legacy になり、包みが外れる', i1 === true && s.mode === 'legacy' && !B.installed(), { before: i1, mode: s.mode, installed: B.installed() }); }

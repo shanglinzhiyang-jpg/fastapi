@@ -1,0 +1,14 @@
+ t bp5_season 5400 node bp5_season.js $HD $O/bp5_season.json G 41
+ t same_hl 5400 node /home/user/fastapi/.claude/skills/dot-npb-design/scripts/same_hl.js $HD ../headless132
+}
+laneE() {
+ mkdir -p $O/p7
+ t p7_a2 5400 node p7_a2.js $HD ../headless140 $O/p7/a2 41 3
+ t p7_e4 3000 node p7_e4.js $HD $O/p7/e4.json
+ t p7_b 5400 node p7_b.js $HD $O/p7/b $O/p7/b.json
+ t p7_d 3000 node p7_d.js $HD $O/p7/d.json
+ t p7_c 5400 node p7_c.js $HD $O/p7/c $O/p7/c.json
+}
+laneA & laneB & laneC & laneD & wait
+laneE
+echo R99-DONE > $O/done.txt

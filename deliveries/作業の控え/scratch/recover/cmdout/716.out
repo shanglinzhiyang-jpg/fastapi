@@ -1,0 +1,39 @@
+// 日の途中（「次の試合へ ▶」のあと・試合采配の途中）でセーブして読みこみ直すと、その日の前の節の候補が消え、その日の記事の選び方が変わっていた
+// （試合の結果は変わらない。演出の乱数は分けてあるため）。1日の終わりでは K69_BUF は空なので、毎日の終わりのセーブには影響がない。
+// 候補の中の「記事の型」（K69_T の中のもの。文を作る関数をふくむ）は、型の id で残して、読みこむときに同じ型に戻す。
+{ const tIx = () => { const m = new Map(); try { for (const T of K69_T) if (T && T.id != null && !m.has(T.id)) m.set(T.id, T); } catch (e) { } return m; };
+  HM_ITEMS.push(['K69_BUF', () => { const ix = tIx(); return K69_BUF.map(c => { const o = Object.assign({}, c); if (c.t && ix.get(c.t.id) === c.t) o.t = { __tid: c.t.id }; else o.t = c.t ? JSON.parse(JSON.stringify(c.t, (k, v) => typeof v === 'function' ? hmFnEnc(v) : v)) : c.t; return o; }); },
+    v => { const ix = tIx(); K69_BUF = (Array.isArray(v) ? v : []).map(o => Object.assign({}, o, { t: o.t && o.t.__tid != null ? (ix.get(o.t.__tid) || null) : o.t })).filter(o => o.t); }]);
+}
+// 1日・1試合の途中だけ値が入る記憶：
+//   HRD_Q（本塁打の飛距離の受けわたし。前の日の分は捨てる）・AWX_G（試合ごとの表彰の材料。試合の終わりにシーズンの記録に足して消す）
+//   は、ふつうのデータなのでセーブの記憶（__hm）にも入れる。
+//   CR_BUF（節の記事の候補）は、記事を作る関数（その場で作ったもの）を持つのでセーブのファイルには入れられない。
+// ヘッドレスの「エラーのときの完全な復旧」では、命令の前のこれらの値をメモリに覚えておいて、失敗したらそのまま戻す（hmVolatile・hmVolatileSet）。
+//   たとえば試合の途中で失敗したとき、その試合の表彰の材料（AWX_G）が残ったままだと、やり直した試合で二重に数えてしまう。
+HM_ITEMS.push(['HRD_Q', () => HRD_Q.map(x => ({ ...x })), v => { HRD_Q.length = 0; for (const x of Array.isArray(v) ? v : []) HRD_Q.push({ ...x }); }]);
+HM_ITEMS.push(['AWX_G', () => new Map([...AWX_G.entries()].map(([k, g]) => [k, JSON.parse(JSON.stringify(g))])), v => { AWX_G.clear(); const m = v instanceof Map ? v : new Map(Array.isArray(v) ? v : []); for (const [k, g] of m) AWX_G.set(k, g); }]);
+function hmVolatile() { return { CR_BUF: CR_BUF.map(x => ({ ...x })), K69_BUF: K69_BUF.map(x => ({ ...x })), HRD_Q: HRD_Q.map(x => ({ ...x })), AWX_G: new Map([...AWX_G.entries()].map(([k, g]) => [k, JSON.parse(JSON.stringify(g))])) }; }
+function hmVolatileSet(V) { if (!V) return; CR_BUF = (V.CR_BUF || []).map(x => ({ ...x })); K69_BUF = (V.K69_BUF || []).map(x => ({ ...x })); HRD_Q.length = 0; for (const x of V.HRD_Q || []) HRD_Q.push({ ...x }); AWX_G.clear(); for (const [k, g] of V.AWX_G || []) AWX_G.set(k, JSON.parse(JSON.stringify(g))); }
+
+
+/* ==== TEAM MANAGEMENT AI 1.0 OFFSEASON 2.0 — O53 / tm_O53_10_aiuifit.js ==== */
+// ===== O53：AI戦略の画面の大きな見出しが、長いとき右で切れていた（例「スポンサー特別賞・オリジナル賞」）=====
+  const home = G.home, won = k68Won(G), park = G.park || c.park;
+  if (big === 'drama') return K68_P(home ? [`劇的な一打に、${park}は大歓声に包まれた。SNS上にも喜びの声があふれた。`, `${park}のスタンドは総立ちとなり、歓声がしばらく鳴りやまなかった。`] : [`敵地の${park}でも、${c.fan}が陣取るス�
+  if (big === 'feat') return K68_P(home ? [`${park}のスタンドからは、快挙をたたえる大きな拍手が送られた。`, `快挙に、${park}は大きな歓声に包まれた。SNS上にも驚きの声があふれた。`] : [`敵地の${park}でも、${c.fan}から大きな拍手が送
+  if (big) return K68_P(home ? [`${park}のスタンドは総立ちとなり、大きな拍手がしばらく鳴りやまなかった。`, `節目の瞬間、${park}は大歓声に包まれた。SNS上にも祝福の言葉があふれた。`] : [`敵地の${park}でも、${c.fan}が陣取るスタ�
+  if (won) return K68_P([`SNS上には「${K68_P(['さすが', 'おめでとう', 'まだまだ伸ばして', '今年は本物だ', '見に行ってよかった'])}」と祝福の声が並んだ。`, `${c.fan}からは大きな拍手が送られた。`]);
+  return K68_P([`チームは敗れたが、SNS上には「${K68_P(['記録はおめでとう', '個人の記録は立派', '次は勝ちで祝いたい'])}」という声も見られた。`, `試合には敗れたものの、${c.fan}からは節目をたたえる拍手が送られた。`]);
+}
+// ---- 候補をためる・選ぶ ----
+// X：{ kind, tid, pid, pri, sc, fn, big }。sc は並べる順（重さ×10＋自分の球団の加点＋ゆらぎ）
+function k68Cand(N, S, X) {
+  const mine = phMine(N, X.tid) || X.pid === 'ME';
+  K68_BUF.push({ ...X, r: num(S.done), mine, sc: num(X.pri) * 10 + (mine ? 25 : 0) + RND() * 6 });
+}
+function k68Round(N, S, r) {
+  const L = K68_BUF.filter(x => x.r === r).sort((a, b) => b.sc - a.sc); K68_BUF = K68_BUF.filter(x => x.r > r);
+  if (!L.length) return;
+  const K = k68St(N, S), usedK = {}, usedT = {}, usedP = {}; let nB = 0, nS = 0;
+  for (const x of L) {

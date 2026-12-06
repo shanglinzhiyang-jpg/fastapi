@@ -1,0 +1,3 @@
+27:      this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval;
+28:      if (typeof this.ev !== 'function') throw new HeadlessError('ENGINE', 'エンジンの内部を読めません（__tmEval がない）');
+365:    const ev = k => this.ev(k), S = N.S, past = (Array.isArray(K.scenPast) ? K.scenPast : []).map(x => ({ key: x.key, title: x.title, status: x.st, revenge: !!x.rv, startYear: x.y0, endYear: x.end, team: x.tid }));

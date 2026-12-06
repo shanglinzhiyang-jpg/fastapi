@@ -1,0 +1,5 @@
+s3_browser.js:54:const cmp = (a, b) => { const A = { it: IT(a.json), vol: h(a.vol), bpm: hb(a.bpm) }, B = { it: IT(b.json), vol: h(b.vol), bpm: hb(b.bpm) }; con
+s3_browser.js:55:const lite = s => ({ it: IT(s.json), vol: h(s.vol), bpm: hb(s.bpm), rng: s.rng, day: s.day });
+s3_b30.js:47:  const out = { it: items(JSON.parse(r.json), { dropMs: true }), vol: h(r.vol), bpm: hb(r.bpm), draws: r.draws, rng: r.rng, msMed: med(r.ms), msSum
+OK
+{"agg":{"n":1,"play":{"ok":2}},"b5":null}

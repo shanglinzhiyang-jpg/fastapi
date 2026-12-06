@@ -1,0 +1,28 @@
+total 24168
+drwxr-xr-x   4 root root     4096 Dec  6 22:02 .
+drwx------ 156 root root     4096 Dec  6 22:01 ..
+-rw-r--r--   1 root root    60996 Dec  6 07:22 AI_DIRECT_COMMAND.md
+-rw-r--r--   1 root root    68801 Dec  6 06:58 README.md
+-rw-r--r--   1 root root     8586 Dec  6 06:57 ai-analytics.js
+-rw-r--r--   1 root root     5825 Dec  6 06:57 ai-dev.js
+-rw-r--r--   1 root root    67305 Dec  6 07:20 ai-direct.js
+-rw-r--r--   1 root root     2144 Dec  6 06:57 ai-manager.mjs
+-rw-r--r--   1 root root    19223 Dec  6 07:21 ai-offseason.js
+-rw-r--r--   1 root root     9622 Dec  6 07:26 ai-physics.js
+-rw-r--r--   1 root root    10096 Dec  6 06:57 ai-roster.js
+-rw-r--r--   1 root root     4083 Dec  6 06:57 ai-server.mjs
+-rw-r--r--   1 root root    11065 Dec  6 06:57 ai-team.js
+-rw-r--r--   1 root root 24192665 Dec  6 22:02 engine.js
+-rw-r--r--   1 root root    74357 Dec  6 22:02 headless-api.js
+-rw-r--r--   1 root root    73394 Dec  6 22:02 headless-api.js.pre_s2
+-rw-r--r--   1 root root     2338 Dec  6 06:57 headless-build.js
+-rw-r--r--   1 root root     4027 Dec  6 06:58 headless-cli.mjs
+-rw-r--r--   1 root root     7780 Dec  6 06:57 headless-env.js
+-rw-r--r--   1 root root    27464 Dec  6 22:02 headless-live.js
+-rw-r--r--   1 root root    26650 Dec  6 22:02 headless-live.js.pre_s2
+-rw-r--r--   1 root root    22562 Dec  6 06:57 pdb.js
+drwxr-xr-x   2 root root     4096 Dec  6 06:57 samples
+drwxr-xr-x   2 root root     4096 Dec  6 06:57 schemas
+93591:  if (!g.soloNextDay) return;
+93598:    g.soloNextDay(); n++;
+104955://      ゲームの試合の進め方（soloNextDay）は変えない（読むだけの関数） ----

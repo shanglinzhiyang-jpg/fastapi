@@ -1,0 +1,12 @@
+ok
+OK
+28c28,29
+<       if (pend >= 2) this.ev('kmPlayOne')({ queue: [], say() { } }, G, N); else this._day(); G.morningNotes = []; steps++; }
+---
+>       /* 修正版 S3 版2（審査 R2）：「次の試合へ」の1節も、「次の日へ」の1日（_day）と同じに見はる（前は見はらず、
+>       if (pend >= 2) { this._watchFatal(() => this.ev('kmPlayOne')({ queue: [], say() { } }, G, N)); G.morningNotes = []; this._chkFatal(); } else this._day()
+150c151,152
+<     if (L.pend === 1) this._day(); G.morningNotes = [];
+---
+>     /* 修正版 S3 版2（審査 R1）：その日の最後の試合のあとの1日の処理がエラーなら、試合采配を始める前の状態にも�
+>     if (L.pend === 1) { try { this._day(); } catch (e) { G.morningNotes = []; return this._liveFail('試合のあとの、その日の残りの処理がエラ

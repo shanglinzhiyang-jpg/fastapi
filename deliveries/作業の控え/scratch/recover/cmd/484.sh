@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; bash safe_rm.sh ../out/r98 2>&1; bash safe_rm.sh ../out/r76/pq_state.json 2>&1; mkdir -p ../work/s3/tmpx && bash safe_rm.sh ../work/s3/tmpx; sed -n 40,69p $S/out/r100/run.sh | cut -c1-200; cat $S/out/r100/p61.sh | cut -c1-200

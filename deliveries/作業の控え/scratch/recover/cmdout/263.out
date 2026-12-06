@@ -1,0 +1,6 @@
+135594:  leadResponse = function (st, d, q, rates, policy) {
+135617:function bp2Uninstall() { if (!BP2_ORIG) return false; leadResponse = BP2_ORIG; BP2_ORIG = null; return true; }
+135684:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: bp2SetMode, sync: bp2Sync, installed: bp
+135684:const BP2 = Object.freeze({ VER: BP2_VER, MODES: BP2_MODES, GEN: BP2_GEN, COVERAGE: BP2_COVERAGE, generate: bp2Generate, legacyClass: bp2LegacyClass, diff: bp2Diff, modeOf: bp2ModeOf, setMode: 
+136674:  try { BP2.sync(N); } catch (e) { }
+298:  getPhysicsStatus() { const N = this._need(); const B = this._bp2(); let P = null; try { P = this.ev('BP'); } catch (e) { } const m = B.modeOf(N); let P4 = null; try { P4 = this.ev('BP4'); } catc

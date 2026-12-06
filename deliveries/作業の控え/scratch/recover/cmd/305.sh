@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; sed -i 's#^( wait $LA$#( while kill -0 $LA 2>/dev/null; do sleep 20; done#' $S/work/s1/q3b.sh; grep -n "kill -0" $S/work/s1/q3b.sh; ps aux | grep "q3" | grep -v grep | head; chmod +x $S/work/s1/q3b.sh; nohup $S/work/s1/q3b.sh > $S/work/s1/q3b.out 2>&1 & sleep 2; ps aux | grep "s1_stat" | grep -v grep | wc -l

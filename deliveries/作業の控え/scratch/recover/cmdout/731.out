@@ -1,0 +1,44 @@
+headless141/headless-api.js 31e005e6e727
+headless142/headless-api.js 4962f9ec53e9
+headless143/headless-api.js b8660d310c33
+headless141/headless-live.js 85ecb150a009
+headless142/headless-live.js 6bd289502636
+headless143/headless-live.js 823898c43578
+27c27
+<       this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval;
+---
+>       this.API = eng.NPB_factory(E); this.API.install(); this.ev = this.w.__tmEval; /* 修正版 S3：命令のエラーとみなす印は、エンジンの一覧（DAYTX_TAG：毎日の処理のの
+185c185
+<     console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && /^\[(npb\] day|mgr\] one|live\] round)/.test(m)) this._fatal = m.sli
+---
+>     console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && this._fre.test(m)) this._fatal = m.slice(0, 300); return ce0.apply(c
+188c188
+<   _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; throw new HeadlessError('ENGINE_ERROR', `ゲームの処理の途中でエラーになったので、命令の前の状�
+---
+>   _chkFatal() { if (this._fatal) { const m = this._fatal; this._fatal = null; if (/^\[daytx\] stop/.test(m)) throw new HeadlessError('ENGINE_ERROR', `始める前の検査で止めた（日付・練
+422c422
+<     if (snap) { console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && /^\[(npb\] day|mgr\] one|live\] round)/.test(m)) this._f
+---
+>     if (snap) { console.error = (...a) => { const m = a.map(x => x && x.stack ? String(x.message) : String(x)).join(' '); if (!this._fatal && this._fre.test(m)) this._fatal = m.slice(0, 300); return
+AI_DIRECT_COMMAND.md
+README.md
+ai-analytics.js
+ai-dev.js
+ai-direct.js
+ai-manager.mjs
+ai-offseason.js
+ai-physics.js
+ai-roster.js
+ai-server.mjs
+ai-team.js
+engine.js
+headless-api.js
+headless-api.js.pre_s3
+headless-build.js
+headless-cli.mjs
+headless-env.js
+headless-live.js
+headless-live.js.pre_s3
+pdb.js
+samples
+schemas

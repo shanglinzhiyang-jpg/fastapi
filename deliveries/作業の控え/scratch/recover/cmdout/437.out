@@ -1,0 +1,19 @@
+93598:    g.soloNextDay(); n++;
+47:      sleep() { this.soloNextDay(); return Promise.resolve(); } eat() { this.addNeed('hunger', 40); }
+50:      soloNextDay() {
+181:  _day() { this._act(); const G = this.G; this._watchFatal(() => G.soloNextDay()); G.morningNotes = []; this._chkFatal(); }
+41233:const _kmSoloNext = soloNext;
+41234:soloNext = async function (sc, g, N, days, auto) {
+41373:  if (id === 'solo_month') { await soloNext(sc, g, N, 30, false); return true; }
+45692:const _lvSoloNext = soloNext;
+45693:soloNext = async function (sc, g, N, days, auto) {
+51580:{ const _n = soloNext; soloNext = async function (sc, g, N) { try { if (cbOn(N) && !N.mgr.custom.built) { cbFinalize(N); if (sc && sc.say) sc.say('足りない選手を補充して、チームを編成した'); } } catch (e) { console.error('[cb] auto', e); } return _n.apply(this, arguments); }; }
+93590:async function soloNext(sc, g, N, days, auto) {
+93696:  if (id === 'solo_next') { await soloNext(sc, g, N, 1, false); return; }
+93697:  if (id === 'solo_week') { await soloNext(sc, g, N, 7, true); return; }
+93721:  ptHit(x2, y, w2, h, () => { if (sc.busy || sc.modal) return; tt.sfx('ok'); sc.act(() => soloNext(sc, sc.g, N, 7, true)); });
+93729:  ptHit(x1, y, w1, h, () => { if (sc.busy || sc.modal) return; tt.sfx('ok'); sc.act(() => soloNext(sc, sc.g, N, 1, false)); });
+95053:{ const _n = soloNext; soloNext = async function (sc, g, N, days, auto) {
+99984:{ const _n11 = soloNext; soloNext = async function (sc, g, N, days, auto) {
+100872:{ const _nh50 = soloNext; soloNext = async function (sc, g, N, days, auto) {
+110728:{ const _n = soloNext; soloNext = async function () {

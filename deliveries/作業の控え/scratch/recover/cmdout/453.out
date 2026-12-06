@@ -1,0 +1,10 @@
+7:<title>ドット 野球&amp;サッカー</title>
+535:/* ---- 野球&サッカー：タイトルのモード切りかえ ---- */
+565:      <div class="w-main w-two" data-t="野球&amp;サッカー"><span class="face">野球&amp;サッカー</span></div>
+569:    <div class="modesw" id="modeSw"><button data-m="bb" class="on"><span>⚾</span>プロ野球</button><button data-m="soc"><span>⚽</span>サッカー</button></div>
+583:   ドット 野球&サッカー — SOCCER MODE  (direction C "broadcast graphics")
+5627:/* サッカー：詳細能力と特殊能力（soc_ui_attr.js） */
+5692:/* サッカー：レジェンド選手（soc_ui_lgp.js）と専用特殊能力のチップ */
+5879:/* サッカー：監督キャリア（.cr-*）・年間表彰（.aw-*）・クラブの歴史（.hs-*）— soc_ui_career.js */
+33771:  try { await g.sleep({ away: true, sleepStress: 18 }); } catch (e) { console.error('[npb] hotel', e); }
+33971:    if (k === 1) { if (!g.spend(2000)) return g.say('お金が足りない…。'); await g.say(['個室のリクライニングシートで、横になった。', '（ホテルほどは疲れ�

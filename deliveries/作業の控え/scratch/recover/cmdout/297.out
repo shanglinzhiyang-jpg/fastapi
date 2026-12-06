@@ -1,0 +1,12 @@
+16:  const m = typeof bp2ModeOf === 'function' ? bp2ModeOf(N) : { mode: null }, mode = m && m.mode || null, POS = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF'], OF = { LF: 1, CF: 1, RF: 1 };
+68:  const modeOf = N => { try { return typeof bp2ModeOf === 'function' && N ? bp2ModeOf(N).mode : 'legacy'; } catch (e) { return 'legacy'; } };
+80:    const N = V && V.N, m = modeOf(N); if (m !== 'shadow' && m !== 'physics-v1') return { rec: null, why: 'legacy（物理の記録をしない）' };
+96:    const N = V && V.N, m = modeOf(N); if (m !== 'shadow' && m !== 'physics-v1') return y; // legacy では何も描かない（前と同じ画面）
+142:  const fieldingOf = N => { const key = [modeOf(N), typeof BP2_S !== 'undefined' && BP2_S ? BP2_S.n : -1, typeof BP2_S !== 'undefined' && BP2_S && BP2_S.log ? BP2_S.log.length : -1, typeof BP2_S !== 'undefined' && BP2_S ? BP2_S.trace : 
+213:    const k = await sc.pick(`${mode} にしますか`, [{ label: `${mode} にする（セーブに入る）`, sub: mode === 'legacy' ? '物理を使わない。いつでも選びなおせる' : '試験版。いつでも legacy にもど
+218:    if (!r.ok) { sc.say(`変えられなかった：${String(r.err).slice(0, 80)}`, typeof UC !== 'undefined' ? UC.bad : undefined); return r; }
+224:      const m = modeOf(N), ex = Array.isArray(N.bpExtras) ? N.bpExtras : [], ck = v => v === m ? '✓' : '';
+235:      const st = (() => { try { return bp2ModeOf(N); } catch (e) { return { ok: true }; } })();
+237:      const k = await sc.pick('物理エンジン（試験版）', items, { idx: Math.max(0, ['legacy', 'shadow', 'physics-v1'].indexOf(m)), note: `いま：${m}${N.bpModeVer ? '（' + N.bpModeVer + '）' : ''}${st && st.ok === false ? 
+239:      if (k <= 2) { const mode = ['legacy', 'shadow', 'physics-v1'][k]; if (mode === m && (st.ok !== false)) { sc.say(`いまも ${mode}`); continue; } if (await p7Confirm(sc, N, mode)) p7Set(sc, N, mode, undefined); continue; }
+257:        ['bp7', '物理エンジン', '⚾', modeOf(N)], ['help', '遊び方', '📖', '']];

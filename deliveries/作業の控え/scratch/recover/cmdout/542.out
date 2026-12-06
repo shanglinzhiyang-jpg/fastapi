@@ -1,0 +1,4 @@
+headless-live.js:48:    L.bpErr0 = this._bpErrN(); /* 修正版 S2：この試合の間に物理の処理が止めた理由を、失敗の文に足すため */
+headless-live.js:50:    if (!L.V) { const ok = await L.prom; const why = this._bpErrWhy(L.bpErr0); if (why) return this._liveFail(`試合を始められませんでした（${ok}）` + why); this._live = null; throw bad('NO_GAME', `試合を始められませんでした（${ok}）`); } /* 修正版 S3：始める前の検査で止めたとき（理由があるとき）は、試合采配を始め�
+headless-live.js:149:    if (!ok || !res) return this._liveFail('試合の記録に失敗しました' + this._bpErrWhy(L.bpErr0));
+headless-live.js:160:  P._bpErrWhy = function (n0) { try { const B = this.ev('typeof BP_LASTERR === "undefined" ? null : BP_LASTERR'); if (B && n0 != null && B.n !== n0 && B.msg) return '：' + B.msg; } catch (e) { } return ''; };

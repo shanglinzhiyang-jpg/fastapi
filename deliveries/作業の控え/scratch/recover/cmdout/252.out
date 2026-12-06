@@ -1,0 +1,8 @@
+               total        used        free      shared  buff/cache   available
+Mem:           16087         720       14668          13         996       15366
+grep: /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/zh_a.log: No such file or directory
+grep: /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/zh_old.log: No such file or directory
+2:// node s1_zh.js <headlessDir> <workDir> <out.json> [days=30] [modes=legacy,shadow,physics-v1] [old=0]
+5:const [hdir, wdir, outF, daysA, modesA, oldA] = process.argv.slice(2), HD = path.resolve(hdir);
+6:const DAYS = +(daysA || 30), MODES = (modesA || 'legacy,shadow,physics-v1').split(','), OLD = oldA === '1';
+39:  for (const mode of MODES) {

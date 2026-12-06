@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; node -e 'const R=require(process.argv[1]);console.log(JSON.stringify(R.runs.legacy&&R.runs.legacy.errs,null,1).slice(0,2500));console.log(JSON.stringify(R.errsA).slice(0,800))' $S/out/r101s3/s3_browser.json

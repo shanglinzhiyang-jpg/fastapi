@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/headless142; grep -n "soloNextDay\s*[=(:]\|soloNextDay()\s*{\|function soloNextDay\|soloNextDay =" engine.js | head; grep -n "soloNextDay" headless-api.js | head; grep -n "soloNext\b\|soloNext =" engine.js | head -20

@@ -1,0 +1,19 @@
+run.sh:3:H=../out/dot-npb.O57x.html HD=../headless142 O=$S/out/r100
+run.sh:4:# r100：O57x（修正版 S2：未知のモードの停止・ブラウザで開くときの物理のモードの反映・ヘッドレスのエラーの見はり）の全体の回帰試験。r
+run.sh:27: t eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57x.html $S/headless142 $S/work/eq44/start.json 10 $O/eq10.json 7
+run.sh:44: t bp5_map 1200 env BP_MODEL=bp-1.1 BP_MAP_MODEL=bp-1.1 node bp5_map.js $HD $S/work/bp10/r100map 4
+run.sh:45: t bp5_save 1200 node bp5_save.js $HD ../headless132 $S/work/bp10/r100save
+run.sh:56: t p7_a2 5400 node p7_a2.js $HD ../headless141 $O/p7/a2 41 3
+run.sh:60: t p7_c 5400 env BP_UNKNOWN=stop node p7_c.js $HD $O/p7/c $O/p7/c.json
+go.sh:3:echo "r100 start $(date -u +%H:%M:%S)" > $S/out/r100/started.txt
+go.sh:4:(cd $S/harness && node bp5_ledger.js ../headless142 $S/work/bp10/ledger > $S/out/r100/ledger.log 2>&1) # MAP-25 が読む台帳（r100map の隣の ledger）を先に作る（r96 で忘れた�
+go.sh:5:bash $S/out/r100/run.sh & bash $S/out/r100/p61.sh & wait
+go.sh:6:echo "r100 end $(date -u +%H:%M:%S)" >> $S/out/r100/started.txt
+p61.sh:2:# r99（O57x）の P6.1 の追加試験（CE-003・033・035〜039 と、P6 の受入試験 BP-129〜144 のうちヘッドレス・ブラウザで確かめるもの）。run.sh の4本と同
+p61.sh:4:cd $S/harness; O=$S/out/r100; mkdir -p $O/p61
+p61.sh:6:t p61_detsave 1800 node p61_detsave.js ../headless142 ../headless132 $O/p61/detsave
+p61.sh:7:t p61_acc 3600 node bp7_acc.js ../headless142 ../headless132 ../work/bp7/fx/set_final.json $O/p61/acc
+p61.sh:8:t p61_acc34 2400 node bp7_acc34.js ../headless142 $O/p61/acc34.json
+p61.sh:9:t p61_elast 2400 node bp7_elast.js ../headless142 $O/p61/elast.json 102 12
+p61.sh:10:t p61_three 3600 node bp7_three.js ../headless142 ../out/dot-npb.O57x.html $O/p61/three $O/p61/three.json
+p61.sh:11:t p61_years 7200 node --expose-gc --max-old-space-size=7000 bp7_years.js ../headless142 $O/p61/years $O/p61/years.json 3 61

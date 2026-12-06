@@ -1,0 +1,6 @@
+headless-api.js:26:      this.HOOKS = []; this.G = this._makeGame(); this.w.__game = this.G; const E = this._makeE();
+headless-api.js:59:        for (const h of self.HOOKS) { try { const r = h(this); if (r && r.catch) r.catch(e => self.errors.push('hook ' + e)); } catch (e) { self.errors.push('hook ' + (e && e.stack || e)); } }
+headless-api.js:68:    const E = { Un: () => { }, Tn: f => { self.HOOKS.push(f); }, fl: g => (g && g.state ? lsOf(g.state) : null),
+137944:const DAYTX_WHAT = { '[npb] day': 'プロ野球の1日の処理', '[npb] ev dispatch': 'その日のできごとの処理', '[npb] morning': '朝の処理', '[km] daily': '監督の毎日の処
+137986:  const w = function () { if (daytxOff()) return f.apply(this, arguments); try { const r = f.apply(this, arguments); if (r && typeof r.then === 'function') r.then(null, e => daytxMark('[host] h
+138372:      for (const h of HOOKS) { try { const r = h(this); if (r && r.catch) r.catch(e => console.error('[host] hook', e)); } catch (e) { console.error('[host] hook', e); } }

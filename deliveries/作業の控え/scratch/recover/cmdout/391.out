@@ -1,0 +1,6 @@
+2:// node s1_zh.js <headlessDir> <workDir> <out.json> [days=30] [modes=legacy,shadow,physics-v1] [old=0]
+3://   old=1：修正前の版（ZS1 が無い。O57v）で、生成順序・削除の時点を変えると結果が変わるか（Z-12。合否はつけない）
+5:const [hdir, wdir, outF, daysA, modesA, oldA] = process.argv.slice(2), HD = path.resolve(hdir);
+6:const DAYS = +(daysA || 30), MODES = (modesA || 'legacy,shadow,physics-v1').split(','), OLD = oldA === '1';
+grep: ../work/s1/t/zh_a.log: No such file or directory
+grep: ../work/s1/t/zh_a.log: No such file or directory

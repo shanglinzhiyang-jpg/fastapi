@@ -1,0 +1,16 @@
+// ヘッドレス版とブラウザ版（通常の画面）の一致：同じセーブ・同じ乱数・同じ采配で、N日進めた結果がまったく同じか
+// 修正版 S2（2026-12-06）：それぞれ本当の読みこみの道すじで開く（ブラウザは openNPB だけ、ヘッドレスは loadSave と同じく openNPB のあとで物理のモードを反映 _bpSync）。
+//   物理が実際に決めた打球の数（BP4 decided）と包みの有無を両方で出し、physics-v1 の状態では「両方 0 より大きく同じ」を physOk とする（前は両方 legacy の比べ合いでも一致と出た）
+// node off_hl_equiv.js <html> <headlessDir> <state.json> <days> <out.json> [seed]
+const { boot, days } = require('./lib'); const fs = require('fs'); const crypto = require('crypto');
+const SNAP = `(()=>{ const N=window.__game.state.npb, S=N.S; const h=o=>JSON.stringify(o); return { day: window.__game.state.day, done:S.done, st:h(S.st), bs:h(S.bs), ps:h(S.ps), log:h((S.log||[]).map(e=>[e.r,e.s,e.ls,e.w,e.l,e.sv])), hrp:h((N.hrp&&N.hrp.y)||{}), apa:h(S.apa||{}), rng: window.Math.r
+const hash = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
+(async () => {
+  const [html, hdir, st, nd, out, seedA] = process.argv.slice(2); const seed = seedA ? +seedA : 7, n = +nd, j = fs.readFileSync(st, 'utf8');
+  // ブラウザ版（決まった結果のモード）
+  const B = await boot(html, { seed, det: true });
+  await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, j);
+3://   物理が実際に決めた打球の数（BP4 decided）と包みの有無を両方で出し、physics-v1 の状態では「両方 0 より大きく同じ」を physOk とする（前は両方 legacy の比べ合いでも一致と出た）
+29:  const physOk = mode !== 'physics-v1' ? null : !!(decB > 0 && decH > 0 && decB === decH);
+30:  const R = { days: n, seed, msBrowser: msB, msHeadless: msH, same: diff.length === 0, diff, phys, physOk, browser: Object.fromEntries(keys.map(k => [k, k === 'day' || k === 'done' ? b[k] : hash(b[k])])), headless: Object.fromEntries(keys.map(k => [k, k === 'day' || k === 'done' ? h[k] : hash(h[k
+32:  console.log(JSON.stringify(R)); fs.writeFileSync(out, JSON.stringify(R, null, 1)); process.exit(0);

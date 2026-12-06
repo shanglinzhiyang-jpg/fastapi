@@ -1,0 +1,3 @@
+84:      const row = { what, load: l.ok, warnings: (l.warnings || []).map(w => String(w).slice(0, 120)), modeOk: s.modeOk, modeError: s.modeError ? String(s.modeError).slice(0, 140) : null, decides: s
+85:      if (strict) { row.ok = !!(l.ok && s.modeOk === false && !!s.modeError && s.decides === false && a.ok === false && a.error && a.error.code && a.error.message && unchanged && re.ok && a2.ok); a
+102:    const seq = async (getD, save) => { const log = []; let x, k = 0, ph = null; for (; k < 40; k++) { x = await getD().run('offseason', { save, mode: 'continuous', _: ['advance'], until: 'opening

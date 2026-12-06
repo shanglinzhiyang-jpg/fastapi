@@ -1,0 +1,2 @@
+kill(){ for a in "$@"; do [ "$a" = "-0" ] && return 1; done; echo "[stub] kill $*" >&2; return 0; }
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S/harness; for k in o1d_md76 s0.browser set_final eq44/start ob8.json trk/browser r47.save r46.save r48_old.save old_O57d; do echo "== $k"; grep -l "$k" *.js *.sh 2>/dev/null | head -5 | tr '\n' ' '; echo; done; grep -o 'OFF:[^"]*' $S/work/s1/q3b.sh

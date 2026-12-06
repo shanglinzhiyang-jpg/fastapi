@@ -1,0 +1,7 @@
+21:    async save() {
+26:      try { await dbPut('slot1', json); ok = true; try { localStorage.removeItem('dotnpb_slot1'); } catch (e2) { } } catch (e) { console.warn('[host] idb save', e); }
+27:      if (!ok) { try { localStorage.setItem('dotnpb_slot1', window.DOT_LZ ? window.DOT_LZ.pack(json) : json); ok = true; } catch (e) { console.error('[host] save', e); } }
+28:      if (ok) { const d = new Date(); this.lastSave = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; try { localStorage.setItem('dotnpb_meta', JSON.stringify(saveMeta(this.state))); } catch (e) { } }
+31:    saveSoon() { clearTimeout(this._svT); this._svT = setTimeout(() => { this.save(); }, 400); }
+34:  // ---- セーブ（IndexedDB。だめなら localStorage） ----
+39:  async function loadSave() { let s = null; try { s = await dbGet('slot1'); } catch (e) { } if (!s) { try { s = localStorage.getItem('dotnpb_slot1'); } catch (e) { } } if (!s) return null; try { return JSON.parse(window.DOT_LZ ? window.DOT_LZ.unpack(s) : s)
