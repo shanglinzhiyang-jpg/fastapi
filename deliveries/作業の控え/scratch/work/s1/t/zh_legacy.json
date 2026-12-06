@@ -205,5 +205,187 @@
    },
    "sameAsOn": true
   }
+ },
+ {
+  "id": "Z-5[legacy] clear1",
+  "d": "上限 1・clear",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "mode": "clear",
+     "cap": 1,
+     "off": false,
+     "size": 1,
+     "calls": 33529,
+     "hit": 1,
+     "miss": 33528,
+     "purge": 33527,
+     "evict": 0,
+     "peak": 1,
+     "hitRate": 0.00002982492767455039
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-5[legacy] clear10",
+  "d": "上限 10・clear",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "mode": "clear",
+     "cap": 10,
+     "off": false,
+     "size": 4,
+     "calls": 33529,
+     "hit": 35,
+     "miss": 33494,
+     "purge": 3349,
+     "evict": 0,
+     "peak": 10,
+     "hitRate": 0.0010438724686092635
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-5[legacy] clear100",
+  "d": "上限 100・clear",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "mode": "clear",
+     "cap": 100,
+     "off": false,
+     "size": 30,
+     "calls": 33529,
+     "hit": 24199,
+     "miss": 9330,
+     "purge": 93,
+     "evict": 0,
+     "peak": 100,
+     "hitRate": 0.7217334247964449
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-5[legacy] clear3000",
+  "d": "上限 3000・clear",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "mode": "clear",
+     "cap": 3000,
+     "off": false,
+     "size": 285,
+     "calls": 33529,
+     "hit": 33244,
+     "miss": 285,
+     "purge": 0,
+     "evict": 0,
+     "peak": 285,
+     "hitRate": 0.9914998956127531
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-5[legacy] lru1",
+  "d": "上限 1・lru",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "mode": "lru",
+     "cap": 1,
+     "off": false,
+     "size": 1,
+     "calls": 33529,
+     "hit": 1,
+     "miss": 33528,
+     "purge": 0,
+     "evict": 33527,
+     "peak": 1,
+     "hitRate": 0.00002982492767455039
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-5[legacy] lru10",
+  "d": "上限 10・lru",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "mode": "lru",
+     "cap": 10,
+     "off": false,
+     "size": 10,
+     "calls": 33529,
+     "hit": 122,
+     "miss": 33407,
+     "purge": 0,
+     "evict": 33397,
+     "peak": 10,
+     "hitRate": 0.0036386411762951475
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-5[legacy] lru100",
+  "d": "上限 100・lru",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "mode": "lru",
+     "cap": 100,
+     "off": false,
+     "size": 100,
+     "calls": 33529,
+     "hit": 25771,
+     "miss": 7758,
+     "purge": 0,
+     "evict": 7658,
+     "peak": 100,
+     "hitRate": 0.7686182111008381
+    }
+   }
+  }
  }
 ]

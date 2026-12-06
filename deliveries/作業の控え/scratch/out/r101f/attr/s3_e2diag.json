@@ -1,0 +1,132 @@
+{
+ "html": "dot-npb.O57z3.html",
+ "mode": "shadow",
+ "days": 30,
+ "runs": [
+  {
+   "i": 0,
+   "s3": "あり",
+   "heap0": 130.1,
+   "heap1": 262.2,
+   "heap2": 219.2,
+   "heap3": 216.2,
+   "sizes": {
+    "daytxLog": 0,
+    "daytxPre": false,
+    "bp4txLog": 0,
+    "bp4txCur": false,
+    "bp2Log": 20000,
+    "bp2AggJ": 3469,
+    "bp5Log": 0,
+    "k68": 0,
+    "kmb": null,
+    "arc": 72,
+    "stJ": 10241964,
+    "mn": 0
+   },
+   "msMed": 2868.4000000003725,
+   "draws": 68062,
+   "done": 72
+  },
+  {
+   "i": 0,
+   "s3": "なし（__DAYTX_OFF）",
+   "heap0": 130.1,
+   "heap1": 247.7,
+   "heap2": 218.2,
+   "heap3": 215.9,
+   "sizes": {
+    "daytxLog": 0,
+    "daytxPre": false,
+    "bp4txLog": 0,
+    "bp4txCur": false,
+    "bp2Log": 20000,
+    "bp2AggJ": 3468,
+    "bp5Log": 0,
+    "k68": 0,
+    "kmb": null,
+    "arc": 72,
+    "stJ": 10241964,
+    "mn": 0
+   },
+   "msMed": 2606.9000000003725,
+   "draws": 68062,
+   "done": 72
+  },
+  {
+   "i": 1,
+   "s3": "なし（__DAYTX_OFF）",
+   "heap0": 130.1,
+   "heap1": 249.4,
+   "heap2": 218.6,
+   "heap3": 216,
+   "sizes": {
+    "daytxLog": 0,
+    "daytxPre": false,
+    "bp4txLog": 0,
+    "bp4txCur": false,
+    "bp2Log": 20000,
+    "bp2AggJ": 3468,
+    "bp5Log": 0,
+    "k68": 0,
+    "kmb": null,
+    "arc": 72,
+    "stJ": 10241964,
+    "mn": 0
+   },
+   "msMed": 2609.199999999255,
+   "draws": 68062,
+   "done": 72
+  },
+  {
+   "i": 1,
+   "s3": "あり",
+   "heap0": 130.1,
+   "heap1": 260.8,
+   "heap2": 219.8,
+   "heap3": 216.1,
+   "sizes": {
+    "daytxLog": 0,
+    "daytxPre": false,
+    "bp4txLog": 0,
+    "bp4txCur": false,
+    "bp2Log": 20000,
+    "bp2AggJ": 3469,
+    "bp5Log": 0,
+    "k68": 0,
+    "kmb": null,
+    "arc": 72,
+    "stJ": 10241964,
+    "mn": 0
+   },
+   "msMed": 2726.9000000003725,
+   "draws": 68062,
+   "done": 72
+  },
+  {
+   "i": 2,
+   "s3": "あり",
+   "heap0": 130.1,
+   "heap1": 263.7,
+   "heap2": 219.5,
+   "heap3": 216.1,
+   "sizes": {
+    "daytxLog": 0,
+    "daytxPre": false,
+    "bp4txLog": 0,
+    "bp4txCur": false,
+    "bp2Log": 20000,
+    "bp2AggJ": 3469,
+    "bp5Log": 0,
+    "k68": 0,
+    "kmb": null,
+    "arc": 72,
+    "stJ": 10241964,
+    "mn": 0
+   },
+   "msMed": 2920.399999999441,
+   "draws": 68062,
+   "done": 72
+  }
+ ]
+}
