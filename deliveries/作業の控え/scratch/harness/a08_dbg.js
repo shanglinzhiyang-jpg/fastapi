@@ -1,0 +1,5 @@
+const { boot, newMgrGame, days } = require('./lib');
+(async () => { const { p, ev } = await boot(process.argv[2]); await newMgrGame(p, { team: 'T', league: { T: 1987 } }); await days(p, 12);
+  const r = await ev(`(()=>{ const N=CUR_N,me=N.mgr.team,out=[]; for (const ot of ['G','D','YB','C','S']) { const OT=N.L.teams[ot], MT=N.L.teams[me]; const star=[...OT.bat,...OT.pit].map(id=>N.L.players[id]).filter(p=>p&&!(p.inj>0)).sort((a,b)=>ovrOf(b)-ovrOf(a))[0]; const ours=[...MT.bat,...MT.pit].map(id=>N.L.players[id]).filter(p=>p&&p.id!=='ME'&&!(p.inj>0)).sort((a,b)=>ovrOf(b)-ovrOf(a)); const give=[ours[0],ours[2]]; const r=trEval(N,me,ot,give,[star]); const J=tmTradeJudge(N,ot,give,[star],me);
+    out.push({ ot, star: shortName(star)+'('+trKey(star)+','+Math.round(ovrOf(star))+','+star.age+')', give: give.map(p=>shortName(p)+'('+trKey(p)+','+Math.round(ovrOf(p))+','+p.age+')'), ok: r.ok, ratio: J.ratio.toFixed(3), need: J.need.toFixed(3), why: J.why, gv: give.map(p=>Math.round(tmAssetVal(N,p,ot))), sv: Math.round(tmAssetVal(N,star,ot)), mode: tmTeamMode(N,ot) }); } return out; })()`);
+  console.log(JSON.stringify(r, null, 1).slice(0, 4000)); process.exit(0); })();

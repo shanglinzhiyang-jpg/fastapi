@@ -1,0 +1,45 @@
+// 練習生制度。node off_rsh.js <html> <md100.json> <out.json> [shotDir]
+const { boot, newMgrGame, days } = require('./lib'); const fs = require('fs');
+const R = {}; let OUT; const rec = (id, status, ev) => { R[id] = { status, evidence: ev }; console.log(id, status, JSON.stringify(ev).slice(0, 900)); fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); };
+const SC = `(picks, log) => { let i = 0; return { async pick(t, o, opt) { log.push({ t, n: o.length, items: o.map(x => x.label + (x.right ? '：' + x.right : '') + (x.sub ? '｜' + x.sub : '')) }); return picks[i++]; }, say(s) { log.push({ say: s }); }, async info(t, L) { log.push({ info: t, L }); } }; }`;
+async function load(file, json, seed) { const B = await boot(file, { seed }); await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, json); await B.p.waitForTimeout(400); return B; }
+(async () => {
+  const [file, s100, out, dir] = process.argv.slice(2); OUT = out;
+  const A = await boot(file, { seed: 211 }); await A.p.setViewportSize({ width: 390, height: 844 }); await newMgrGame(A.p, { team: 'T', league: { T: 2004 } });
+  // 既定はなし（これまでどおり）。設定で「あり（5人まで）」に
+  const r1 = await A.p.evaluate(async (SC) => { const ev = window.__tmEval, N = ev('CUR_N'), sc0 = window.__game.stack[window.__game.stack.length - 1], hub = () => ev('tmHubItems')(sc0, window.__game, N).map(x => x.lab).includes('練習生');
+    const v0 = ev('rshVal')(N), h0 = hub(); const log = []; await ev('npbStadiumMenu')(eval(SC)([15, 1, -1], log), window.__game, N); return { v0, h0, v1: ev('rshVal')(N), h1: hub(), menu: log[0].items, info: log.filter(x => x.info).map(x => x.L.join('')) }; }, SC);
+  rec('RSH-CFG', r1.v0 === 'off' && !r1.h0 && r1.v1 === 5 && r1.h1 && r1.menu.some(s => /練習生制度/.test(s)) ? 'PASS' : 'FAIL', r1);
+  // 募集（画面の流れ）：支配下・リーグの選手に入らない。手当を台帳で払う。5人まで
+  const r2 = await A.p.evaluate(async (SC) => { const ev = window.__tmEval, N = ev('CUR_N'), me = N.mgr.team, money0 = Number(N.mgr.money), n0 = ev('offRosterN')(N, me), np0 = Object.keys(N.L.players).length; const log = [];
+    await ev('rshMenu')(eval(SC)([1, 0, 3], log), N); const L = ev('rshOf')(N, me); const id = L[0] && L[0][0]; const T = N.L.teams[me];
+    for (let i = 0; i < 4; i++) ev('rshAdd')(N, me, ev('rshGen')(N), true); const sixth = ev('rshAdd')(N, me, ev('rshGen')(N), true);
+    return { n: ev('rshOf')(N, me).length, inLeague: !!N.L.players[id], inTeam: [...T.bat, ...T.pit, ...(T.fb || []), ...(T.fp || [])].includes(id), roster: [n0, ev('offRosterN')(N, me)], np: [np0, Object.keys(N.L.players).length], money: [money0, Number(N.mgr.money)], paid: Object.keys(ev('offFin')(N, me).paid).filter(k => /rsh:/.test(k)).length, sixth, info: log.filter(x => x.info).map(x => x.L.join('')) }; }, SC);
+  rec('RSH-ADD', r2.n === 5 && !r2.inLeague && !r2.inTeam && r2.roster[0] === r2.roster[1] && r2.np[0] === r2.np[1] && r2.money[1] === r2.money[0] - 5 * 2.4e6 && r2.paid === 5 && !r2.sixth.ok && /5人まで/.test(r2.sixth.why) ? 'PASS' : 'FAIL', r2);
+  if (dir) { await A.p.evaluate(() => { const G = window.__game, sc = G.stack[G.stack.length - 1]; sc.modal = null; window.__tmEval('rshMenu')(sc, window.__tmEval('CUR_N')); }); await A.p.waitForTimeout(700); await A.p.screenshot({ path: `${dir}/rsh_menu.png` }); await A.p.evaluate(() => { const G = window.__game, sc = G.stack[G.stack.length - 1]; sc.modal = null; }); }
+  // 公式戦に出ない・練習で伸びる（2か月ほど進める）
+  const o0 = await A.ev(`rshOf(CUR_N, CUR_N.mgr.team).map(([id,e])=>[id, Math.round(ovrOf(e.p)*10)/10])`);
+  await A.ev(`(()=>{ CUR_N.mgr.liveOff = true; return 1; })()`); await days(A.p, 24);
+  const r3 = await A.ev(`(()=>{ const N=CUR_N,S=N.S,ids=${JSON.stringify(o0.map(x => x[0]))}; const now=rshOf(N,N.mgr.team).map(([id,e])=>[id, Math.round(ovrOf(e.p)*10)/10]); const inStats=ids.filter(id=>S.bs[id]||S.ps[id]); const TG=tmSeason(N).games; let inGames=0; for(const g of Object.values(TG)) for(const t of Object.keys(g.x||{})) for(const r of [...(g.x[t].st||[]),...(g.x[t].subs||[]),...(g.x[t].pit||[])]) if(ids.includes(r[0])) inGames++; return { md:S.curMd, done:S.done, before:${JSON.stringify(o0)}, now, inStats: inStats.length, inGames, gm: rshStore(N).gm }; })()`);
+  const sum = a => a.reduce((s, x) => s + x[1], 0);
+  rec('RSH-NOGAME-GROW', r3.done > 0 && r3.inStats === 0 && r3.inGames === 0 && sum(r3.now) > sum(r3.before) ? 'PASS' : 'FAIL', r3);
+  // 契約：支配下登録（画面の流れ）。育成の制度がない年（2004年）は育成契約できない。7月末を過ぎると支配下登録できない
+  const r4 = await A.p.evaluate(async (SC) => { const ev = window.__tmEval, N = ev('CUR_N'), me = N.mgr.team, S = N.S; let freed = null; const full0 = ev('offRosterN')(N, me); const full = full0 >= 70 ? ev('rshSign')(N, ev('rshOf')(N, me)[0][0], 'sh') : null; if (ev('offRosterN')(N, me) >= 70) { const T0 = N.L.teams[me]; const k = (T0.fb || []).length ? 'fb' : 'fp'; freed = T0[k].filter(id => id !== 'ME' && N.L.players[id] && !N.L.players[id].ikusei).pop(); T0[k] = T0[k].filter(id => id !== freed); N.L.players[freed].team = null; } /* 支配下が満員なら、二軍の1人を外して枠をあける */ const n0 = ev('offRosterN')(N, me); const L0 = ev('rshOf')(N, me), [pid, e] = L0[0], log = [];
+    await ev('rshMenu')(eval(SC)([0, 0, 0, 3], log), N); const nid = Object.keys(N.L.players).find(id => N.L.players[id].rshFrom != null && N.L.players[id].n === e.p.n); const p = N.L.players[nid], T = N.L.teams[me]; const c = ev('offCon')(N, nid, false);
+    const ikOn = ev('offIkOn')(N), [pid2] = ev('rshOf')(N, me)[0]; const ik = ev('rshSign')(N, pid2, 'ik'); const ikP = ik.ok ? N.L.players[ik.id] : null; const [pid3] = ev('rshOf')(N, me)[0]; const md0 = S.curMd; S.curMd = 75; const late = ev('rshSign')(N, pid3, 'sh'); S.curMd = md0; /* 育成契約は育成の制度がある年だけ（規則の設定による：現代型なら2004年もある） */
+    return { full0, full, freed, n0, n1: ev('offRosterN')(N, me), nid, team: p && p.team, inFarm: [...(T.fb || []), ...(T.fp || [])].includes(nid), num: p && p.num, con: c && c.yrs, hx: (p && p.hx || []).slice(-1), left: ev('rshOf')(N, me).length, ikOn, ik, ikP: ikP ? { ikusei: ikP.ikusei, team: ikP.team } : null, late, info: log.filter(x => x.info).map(x => x.L.join('')) }; }, SC);
+  rec('RSH-SIGN', (r4.full0 < 70 || (r4.full && !r4.full.ok && /70人/.test(r4.full.why))) && r4.nid && r4.team === 'T' && r4.inFarm && r4.n1 === r4.n0 + 1 && r4.num >= 1 && r4.num <= 99 && r4.con && Object.values(r4.con).some(x => x.how === '練習生から契約') && /練習生から支配下登録/.test(JSON.stringify(r4.hx)) && (r4.ikOn ? (r4.ik.ok && r4.ikP && r4.ikP.ikusei && r4.ikP.team === 'T' && r4.left === 3) : (!r4.ik.ok && /育成の制度がない/.test(r4.ik.why) && r4.left === 4)) && !r4.late.ok && /7月末/.test(r4.late.why) ? 'PASS' : 'FAIL', r4);
+  // オフ（md100）：CPUの球団の補充と支配下登録、年度替わり（1歳とる・3年／26歳で終える）
+  const B = await load(file, fs.readFileSync(s100, 'utf8'), 212);
+  const r5 = await B.ev(`(()=>{ const N=CUR_N,S=N.S,me=N.mgr.team; npbCfg(N).rsh=5; const K=rshStore(N); const strong=rshGen(N); for(const k of ['con','pow','eye','fld','arm','ctl','brk','sta']) if(strong[k]!=null) strong[k]=80; strong.vel=150; rshAdd(N,'G',strong,false); const sid=strong.id, n0=offRosterN(N,'G'); K.cpuY=0; rshCpu(N); const per={}; for(const t of TEAMS) per[t.id]=rshOf(N,t.id).length; const signed=!K.p[sid]; const np=Object.values(N.L.players).find(p=>p.rshFrom!=null&&p.n===strong.n&&p.team==='G'); const again=JSON.stringify(per); rshCpu(N); const per2={}; for(const t of TEAMS) per2[t.id]=rshOf(N,t.id).length; return { md:S.curMd, per, same: JSON.stringify(per2)===again, signed, np: np?{ id:np.id, team:np.team, ovr:Math.round(ovrOf(np)) }:null, n0, n1: offRosterN(N,'G'), mine: per[me] }; })()`);
+  rec('RSH-CPU', r5.mine === 0 && Object.entries(r5.per).filter(([t]) => t !== 'T').every(([, n]) => n >= 1 && n <= 5) && r5.signed && r5.np && r5.n1 === r5.n0 + 1 && r5.same ? 'PASS' : 'FAIL', r5);
+  const r6a = await B.ev(`(()=>{ const N=CUR_N,K=rshStore(N),L=Object.entries(K.p); const [a]=L[0], [b]=L[1], [c]=L[2]; K.p[a].yrs=2; K.p[b].p.age=25; K.p[b].yrs=0; K.p[c].p.age=19; K.p[c].yrs=0; return { a, b, c, ageC: K.p[c].p.age, y: ninYear(N) }; })()`);
+  for (let i = 0; i < 12; i++) { await days(B.p, 4); const y = await B.ev(`ninYear(CUR_N)`); if (y > r6a.y) break; }
+  const r6 = await B.ev(`(()=>{ const N=CUR_N,K=rshStore(N); return { y: ninYear(N), a: !!K.p['${r6a.a}'], b: !!K.p['${r6a.b}'], c: K.p['${r6a.c}'] ? { age: K.p['${r6a.c}'].p.age, yrs: K.p['${r6a.c}'].yrs } : null, log: K.log.slice(-4) }; })()`);
+  rec('RSH-ROLLOVER', r6.y === r6a.y + 1 && !r6.a && !r6.b && r6.c && r6.c.age === r6a.ageC + 1 && r6.c.yrs === 1 ? 'PASS' : 'FAIL', { before: r6a, after: r6 });
+  const json = await B.p.evaluate(() => JSON.stringify(window.__game.state)); const n0 = await B.ev(`Object.keys(rshStore(CUR_N).p).length`);
+  const C = await load(file, json, 213); const n1 = await C.ev(`Object.keys(rshStore(CUR_N).p).length`);
+  rec('RSH-SAVE', n0 > 0 && n1 === n0 ? 'PASS' : 'FAIL', { n0, n1 });
+  rec('PAGE-ERR', A.errs.length + B.errs.length + C.errs.length === 0 ? 'PASS' : 'FAIL', A.errs.concat(B.errs, C.errs).slice(0, 3));
+  process.exit(0);
+})();

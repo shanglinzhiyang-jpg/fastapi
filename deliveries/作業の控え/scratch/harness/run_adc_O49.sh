@@ -1,0 +1,17 @@
+#!/bin/bash
+# 区切り1〜5の AI DIRECT COMMAND の試験を O49 のエンジンで流し直す（暫定18）
+cd "$(dirname "$0")"; O=${1:-../out/adc49}; H=../out/dot-npb.O49.html; HD=../headless49
+rm -rf $O; mkdir -p $O; echo start > $O/start.txt
+(timeout 3000 node off_headless.js $HD $O/hlw $O/headless.json > $O/headless.log 2>&1) &
+(timeout 7000 node off_aidc.js $HD $O/aidcw $O/aidc.json full > $O/aidc.log 2>&1) &
+(timeout 7000 node off_adoff.js $HD $O/adoffw $O/adoff.json > $O/adoff.log 2>&1; timeout 3000 node off_adoff_sel.js $HD $O/adoffw/seasonEnd/cur.json $O/adselw $O/adsel.json > $O/adsel.log 2>&1) &
+(timeout 3000 node off_adoff_eq.js $H $HD ../cache/adc_md104.json $O/adoff_eq.json > $O/adoff_eq.log 2>&1; timeout 3000 node off_adros_eq.js $H $HD ../cache/adc_apr.json $O/adros_eq.json > $O/adros_eq.log 2>&1) &
+(timeout 7000 node off_adros.js $HD $O/adrosw $O/adros.json > $O/adros.log 2>&1) &
+(timeout 5000 node off_adteam.js $HD ../headless47 ../cache/adc_apr.json $O/adteamw $O/adteam.json 20 > $O/adteam.log 2>&1; timeout 1500 node off_adteam_eq.js $H $HD $O/adteamw/a/cur.json $O/adteam_eq.json 6 > $O/adteam_eq.log 2>&1) &
+wait
+{
+echo "headless: $(grep -oE "^(PASS|FAIL|INFO) HL-[0-9a-z]+" $O/headless.log | tr "\n" " ")"
+echo "ADC: $(cat $O/aidc.log $O/adoff.log $O/adsel.log $O/adros.log $O/adteam.log 2>/dev/null | grep -o "^[A-Z]*-[A-Z0-9-]* [A-Z]*" | tr "\n" " ")"
+echo "EQ: $(grep -o '"same":[a-z]*' $O/adoff_eq.log | head -1) $(grep -o '"same":[a-z]*' $O/adros_eq.log | head -1) $(grep -o '"same":[a-z]*' $O/adteam_eq.log | head -1)"
+} > $O/summary.txt
+echo done > $O/done.txt

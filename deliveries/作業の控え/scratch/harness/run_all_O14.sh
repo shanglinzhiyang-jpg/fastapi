@@ -1,0 +1,74 @@
+#!/bin/bash
+# Full suite on the O1 build. ./run_all_o1.sh <outdir>
+PH=${2:-O1}; H=../out/dot-npb.$PH.html; O=$1; mkdir -p $O
+(node off_p1b.js $H ../cache/o1b_md100.json $O/p1b.json > $O/p1b.log 2>&1) &
+(node off_p1c.js $H ../cache/o1b_md100.json $O/p1c.json > $O/p1c.log 2>&1) &
+(timeout 3000 node off_p1d.js $H ../cache/o1d_md76.json $O/p1d.json > $O/p1d.log 2>&1) &
+(timeout 3000 node off_p2a.js $H ../cache/o1d_md76.json $O/p2a.json > $O/p2a.log 2>&1) &
+(node off_p1a.js $H ../cache/o1_md105.json $O/p1a.json > $O/p1a.log 2>&1) &
+(node off_roll.js $H ../cache/o1_md105.json $O/roll.json > $O/roll.log 2>&1) &
+case "$PH" in O4|O5|O6|O7|O8|O9|O10|O11|O12|O13|O14) (timeout 3600 node off_p2c.js $H ../cache/o1d_md76.json ../cache/o1b_md100.json $O/p2c.json > $O/p2c.log 2>&1) & ;; esac
+[ "$PH" != "O2" ] && (timeout 3000 node off_p2b.js $H ../cache/o1b_md100.json $O/p2b.json > $O/p2b.log 2>&1) &
+(node off_p0.js $H $O/off_p0.json > $O/off_p0.log 2>&1) &
+(node scen_p0.js $H $O/scen_p0.json ../out/dot-npb.BASE.html > $O/scen_p0.log 2>&1) &
+wait
+(node fd_scen.js $H $O/fd_scen.json $O ../build > $O/fd_scen.log 2>&1) &
+(node ui_test.js $H $O > $O/ui.log 2>&1) &
+(node off_compat1.js ../out/dot-npb.O0.html $H > $O/compat.log 2>&1) &
+(node off_flow1.js $H ../cache/o1_md105.json $O/flow1.json > $O/flow1.log 2>&1) &
+(node off_flow1b.js $H ../cache/o1b_md100.json $O/flow1b.json $O > $O/flow1b.log 2>&1) &
+(node off_flow1c.js $H ../cache/o1b_md100.json $O/flow1c.json $O > $O/flow1c.log 2>&1) &
+(node off_p1c_ovs.js $H ../cache/o1b_md100.json $O/ovs.json > $O/ovs.log 2>&1) &
+(node off_flow1d.js $H ../cache/o1d_md76.json $O/flow1d.json $O > $O/flow1d.log 2>&1) &
+(node off_flow2a.js $H ../cache/o1d_md76.json $O/flow2a.json $O > $O/flow2a.log 2>&1) &
+case "$PH" in O6|O7|O8|O9|O10|O11|O12|O13|O14) (timeout 3600 node off_p2d.js $H ../cache/o1b_md100.json ../cache/o1d_md76.json $O/p2d.json $O > $O/p2d.log 2>&1) & ;; esac
+case "$PH" in O5|O6|O7|O8|O9|O10|O11|O12|O13|O14) (timeout 3000 node off_p2c3.js $H ../cache/o1d_md76.json $O/p2c3.json $O > $O/p2c3.log 2>&1) & ;; esac
+case "$PH" in O4|O5|O6|O7|O8|O9|O10|O11|O12|O13|O14) (node off_flow2c.js $H ../cache/o1d_md76.json $O/flow2c.json $O > $O/flow2c.log 2>&1) & ;; esac
+[ "$PH" != "O2" ] && (node off_flow2b.js $H ../cache/o1b_md100.json $O/flow2b.json $O > $O/flow2b.log 2>&1) &
+wait
+(timeout 3500 node off_intl1.js $H $O/intl_A.json $O A > $O/intl_A.log 2>&1) &
+(timeout 3500 node off_intl1.js $H $O/intl_B.json $O B > $O/intl_B.log 2>&1) &
+(timeout 3500 node off_intl1.js $H $O/intl_C.json $O C > $O/intl_C.log 2>&1) &
+(timeout 3500 node off_intl1.js $H $O/intl_D.json $O D > $O/intl_D.log 2>&1) &
+(node off_ovs.js $H ../cache/o1b_md100.json $O/ovs2.json $O > $O/ovs2.log 2>&1) &
+(node off_fj.js $H ../cache/o1d_md76.json $O/fj.json > $O/fj.log 2>&1) &
+(node off_p3c1.js $H ../cache/o1d_md76.json $O/p3c1.json $O > $O/p3c1.log 2>&1) &
+(node off_p3c2.js $H ../cache/o1d_md76.json $O/p3c2.json $O > $O/p3c2.log 2>&1) &
+(node off_p3b2.js $H ../cache/o1d_md76.json $O/p3b2.json $O > $O/p3b2.log 2>&1) &
+(node off_p3b3.js $H ../cache/o1d_md76.json $O/p3b3.json $O > $O/p3b3.log 2>&1) &
+(node off_p3b1.js $H ../cache/o1d_md76.json $O/p3b1.json $O > $O/p3b1.log 2>&1) &
+(node off_p3a2.js $H ../cache/o1b_md100.json $O/p3a2.json $O > $O/p3a2.log 2>&1) &
+(node off_p3a1.js $H ../cache/o1b_md100.json $O/p3a1.json $O > $O/p3a1.log 2>&1) &
+(node off_hrp.js $H ../cache/o1d_md76.json $O/hrp.json $O > $O/hrp.log 2>&1) &
+for t in il_p0 il_p1 il_p2 il_p3 il_fix; do (node $t.js $H $O/$t.json > $O/$t.log 2>&1) & done
+(node off_p0.js $H $O/off_p0_2.json > $O/off_p0_2.log 2>&1) &
+wait
+{
+echo "INTL: $(cat $O/intl_*.log 2>/dev/null | grep -o "^[A-Za-z0-9-]* [A-Z]*" | tr "\n" " ")"
+echo "OVS: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/ovs2.log 2>/dev/null | tr "\n" " ")"
+echo "FJ: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/fj.log 2>/dev/null | tr "\n" " ")"
+echo "P3c1: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/p3c1.log 2>/dev/null | tr "\n" " ")"
+echo "P3c2: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/p3c2.log 2>/dev/null | tr "\n" " ")"
+echo "P3b2: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/p3b2.log 2>/dev/null | tr "\n" " ")"
+echo "P3b3: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/p3b3.log 2>/dev/null | tr "\n" " ")"
+echo "P3b1: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/p3b1.log 2>/dev/null | tr "\n" " ")"
+echo "P3a2: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/p3a2.log 2>/dev/null | tr "\n" " ")"
+echo "P3a1: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/p3a1.log 2>/dev/null | tr "\n" " ")"
+echo "HRP: $(grep -o "^[A-Za-z0-9-]* [A-Z]*" $O/hrp.log 2>/dev/null | tr "\n" " ")"
+echo "P2d: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p2d.log 2>/dev/null | tr '\n' ' ')"
+echo "P2c: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p2c.log 2>/dev/null | tr '\n' ' ') $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p2c3.log 2>/dev/null | tr '\n' ' ')"
+echo "P2b: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p2b.log 2>/dev/null | tr '\n' ' ')"
+echo "P2a: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p2a.log | tr '\n' ' ') $(grep -o '^OFF-ROLL [A-Z]*' $O/roll.log)"
+echo "P1d: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p1d.log | tr '\n' ' ')"
+echo "P1c: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p1c.log | tr '\n' ' ')"
+echo "P1b: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p1b.log | grep -v '^bid' | tr '\n' ' ')"
+echo "P1a: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/p1a.log | grep -v '^setup' | tr '\n' ' ')"
+echo "P0#1: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/off_p0.log | tr '\n' ' ') $(grep 'OFF-REAL' $O/off_p0.log | grep -o '"err":\[[^]]*\]')"
+echo "P0#2: $(grep -o '^[A-Za-z0-9-]* [A-Z]*' $O/off_p0_2.log | tr '\n' ' ') $(grep 'OFF-REAL' $O/off_p0_2.log | grep -o '"err":\[[^]]*\]')"
+echo "scen: $(grep -c ' PASS ' $O/scen_p0.log) pass; $(grep -v ' PASS ' $O/scen_p0.log | cut -c1-40 | tr '\n' '|')"
+echo "fd: $(grep -c ' PASS ' $O/fd_scen.log) pass"
+echo "il: $(cat $O/il_p*.log $O/il_fix.log 2>/dev/null | grep -c ' PASS ') pass, $(cat $O/il_p*.log $O/il_fix.log 2>/dev/null | grep -c ' FAIL ') fail"
+node -e "const r=require('$O/ui_test.json'); console.log('ui visited', r.walk.visited, 'errs', JSON.stringify(r.pageErrors))"
+echo "compat: $(cut -c1-15 $O/compat.log)  flow1: $(cut -c1-5 $O/flow1.log)  flow1b: $(cut -c1-5 $O/flow1b.log)  flow1c: $(cut -c1-5 $O/flow1c.log)  ovsFA: $(cut -c1-5 $O/ovs.log)  flow1d: $(cut -c1-5 $O/flow1d.log)  flow2a: $(cut -c1-5 $O/flow2a.log)  flow2b: $(cut -c1-5 $O/flow2b.log 2>/dev/null)  flow2c: $(cut -c1-5 $O/flow2c.log 2>/dev/null)"
+} > $O/SUMMARY.txt
+cat $O/SUMMARY.txt

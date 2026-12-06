@@ -1,0 +1,11 @@
+const { DotHeadless } = require('../headless/headless-api.js');
+const H = new DotHeadless({ seed: 11 }); H.newSeason({ team: 'T', year: 1995, luckyZone: true, games: 130 }); for (let i = 0; i < 6; i++) H._day();
+const f = __dirname + '/../out/hl/resdiag.json'; H.exportSave(f);
+const H2 = new DotHeadless({ seed: 11 }); H2.loadSave(f);
+const norm = s => s.split('\n').slice(2, 9).map(l => l.replace(/\(.*[\/\\]/, '(').replace(/:\d+\)$/, ')').replace(/^\s+at /, '').replace(/ \(engine\.js:\d+\)/, '')).join(' < ');
+const tA = [], tB = []; H.w.__rng.tr = () => { if (tA.length < 200000) tA.push(new Error().stack); }; H2.w.__rng.tr = () => { if (tB.length < 200000) tB.push(new Error().stack); };
+H._act(); H._day(); H2._act(); H2._day();
+console.log('draws', tA.length, tB.length);
+let i = 0; while (i < Math.min(tA.length, tB.length) && norm(tA[i]) === norm(tB[i])) i++;
+console.log('first diff at', i); console.log('A:', norm(tA[i] || '')); console.log('B:', norm(tB[i] || '')); console.log('A-1:', norm(tA[i - 1] || ''));
+process.exit(0);

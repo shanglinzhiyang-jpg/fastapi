@@ -1,0 +1,3 @@
+const { boot, newMgrGame, days } = require('./lib');
+(async () => { const { p, ev } = await boot(process.argv[2], { seed: 5 }); await newMgrGame(p, { team: 'T', league: { T: 1987 } }); await days(p, 12);
+  console.log(JSON.stringify(await ev(`(()=>{ const N=CUR_N,me=N.mgr.team,MT=N.L.teams[me],ot='C'; const all=[...MT.bat,...MT.pit,...MT.fb,...MT.fp].map(id=>N.L.players[id]).filter(p=>p&&p.id!=='ME'); const v=all.map(p=>[shortName(p),trKey(p),Math.round(ovrOf(p)),p.age,Math.round(tmAssetVal(N,p,ot)),Math.round(kmTV(p))]).sort((a,b)=>b[4]-a[4]).slice(0,10); return { TR_W, top: v }; })()`))); process.exit(0); })();

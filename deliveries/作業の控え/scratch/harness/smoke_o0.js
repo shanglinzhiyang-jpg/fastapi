@@ -1,0 +1,2 @@
+const { boot, newMgrGame, days } = require('./lib');
+(async () => { const [file] = process.argv.slice(2); const { b, p, errs, ev } = await boot(file); await newMgrGame(p, { team: 'T', league: { T: 1987 } }); await days(p, 12); const r = await ev(`(()=>{ const N=CUR_N; const a=offAudit(N); return { mig:a.mig, ok:a.ok, err:a.err, reg:a.reg, tabs:offPage(N).tabs.map(t=>t.label), lines:richLines(offPage(N)).length, rs:offRuleSet(N,N.S.y).label }; })()`); console.log(JSON.stringify(r).slice(0, 900), 'errs', JSON.stringify(errs.slice(0, 4))); await b.close(); })();

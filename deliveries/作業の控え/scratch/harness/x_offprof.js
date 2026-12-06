@@ -1,0 +1,10 @@
+const path = require('path'); const [hdir, file] = process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(hdir) + '/headless-api.js');
+const H = new DotHeadless({ seed: 7, quiet: true }); H.loadSave(file);
+require('fs').writeSync(1, 'loaded\n'); const T = (lab, code) => { const t = Date.now(); let r; try { r = H.ev(code); } catch (e) { r = 'ERR ' + e.message; } require('fs').writeSync(1, lab + ' ' + (Date.now() - t) + 'ms ' + JSON.stringify(r).slice(0, 200) + '\n'); };
+T('ask1', `offFaAsk(CUR_N, 'p75') && 1`);
+T('ask2', `offFaAsk(CUR_N, 'p75') && 1`);
+T('budget', `offFaBudget(CUR_N, num(CUR_N.S.y), tmMyTeam(CUR_N)).amt`);
+T('free', `offFree(CUR_N, tmMyTeam(CUR_N))`);
+T('falist', `JSON.stringify(hlOffList(CUR_N,'fa',{limit:3})).length`);
+process.exit(0);

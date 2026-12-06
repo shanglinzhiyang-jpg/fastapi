@@ -1,0 +1,8 @@
+// A suspended regular: the DH-order proposal must not include him and must apply. node probe_susp.js <html>
+const { boot, newMgrGame, days } = require('./lib');
+(async () => { const B = await boot(process.argv[2], { seed: 4 }); await newMgrGame(B.p, { team: 'T', league: { T: 1987 } });
+  await B.ev(`(()=>{ const N=CUR_N||window.__game.state.npb; Object.assign(ilCfg(N), { mode:'18', total:'keep' }); return 1; })()`); await days(B.p, 1);
+  await B.ev(`(()=>{ const N=CUR_N,K=N.mgr; K.ord={ dh:null, nodh:kmAutoOrder(N,K.team,false) }; kmSetRotation(N,kmRotation(N)); return 1; })()`);
+  const Rg = await B.ev(`ilRange(CUR_N.S)`); for (let i = 0; i < 60; i++) { const d = await B.ev(`CUR_N.S.done`); if (d >= Rg.iS - 3) break; await days(B.p, 1); }
+  const r = await B.ev(`(()=>{ const N=CUR_N,T=N.L.teams[N.mgr.team]; const o=kmAutoOrder(N,N.mgr.team,true); const star=N.L.players[(o.find(q=>tmName(N,q.id)==='北村')||o[0]).id]; star.susp=3; const L=tmProposals(N).filter(x=>x.act.type==='ilOrder'&&x.act.dh); const inc=L.map(x=>x.act.ord.some(q=>q.id===star.id)); const bad=L.map(x=>x.act.ord.filter(q=>!kmOk(N,T,q.id)).map(q=>[tmName(N,q.id),q.pos,T.bat.includes(q.id),N.L.players[q.id].inj,N.L.players[q.id].susp])); const res=L.map(pr=>tmDecide(N,pr,'adopt')); window.__R=res; return { star:tmName(N,star.id), proposals:L.length, includesSuspended:inc, results:res.map(r=>r.st||(r.applied?'applied':'fail')), raw:res.map(r=>r.st+':'+(r.stWhy||'')), ord:L.map(x=>x.act.ord.map(q=>tmName(N,q.id)+q.pos)), bad, dhOrd:(N.mgr.ord.dh||[]).length, dhHasStar:(N.mgr.ord.dh||[]).some(q=>q.id===star.id) }; })()`);
+  console.log(JSON.stringify(r)); process.exit(0); })();

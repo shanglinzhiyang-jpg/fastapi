@@ -1,0 +1,4 @@
+const { boot, days } = require('./lib'); const fs = require('fs');
+(async () => { const [f, st] = process.argv.slice(2); const j = fs.readFileSync(st, 'utf8'); const out = [];
+  for (let k = 0; k < 2; k++) { const B = await boot(f, { seed: 77 }); await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, j); await B.p.waitForTimeout(300); await days(B.p, 1); out.push(await B.ev(`(()=>{ let hr=0; for (const a of Object.values(CUR_N.S.ps||{})) hr+=num(a&&a[Pp.HR]); return [CUR_N.S.done, hr, JSON.stringify(CUR_N.S.st).length, JSON.stringify(CUR_N.S.st).slice(0,80)]; })()`)); await B.b.close(); }
+  console.log(JSON.stringify(out), out[0][1] === out[1][1] && out[0][3] === out[1][3] ? 'DETERMINISTIC' : 'NOT-DETERMINISTIC'); process.exit(0); })();

@@ -1,0 +1,15 @@
+const { boot } = require('./lib'); const fs = require('fs');
+const [html, save, dir] = process.argv.slice(2); const st = (() => { const j = JSON.parse(fs.readFileSync(save, 'utf8')); return JSON.stringify(j.state || j); })();
+(async () => { const B = await boot(html, { seed: 7 }); await B.p.setViewportSize({ width: 390, height: 844 });
+  await B.p.evaluate(s => { const G = window.__game; G.state = JSON.parse(s); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); for (const id of ['title', 'tbg', 'flash']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; } }, st); await B.p.waitForTimeout(1500);
+  const show = async (name, fn) => { await B.p.evaluate(fn); await B.p.waitForTimeout(900); await B.p.screenshot({ path: `${dir}/${name}.png` }); await B.p.evaluate(() => { const sc = window.__game.stack[window.__game.stack.length - 1]; try { sc.endModal(-1); } catch (e) { } }); await B.p.waitForTimeout(400); };
+  await show('ils_menu', () => { const ev = window.__tmEval, sc = window.__game.stack[window.__game.stack.length - 1]; const V = { ilJ: { cks: new Array(16).fill(0) }, done: false };
+    const items = [{ label: '攻撃の指示をすべて見る', sub: '使えない指示は、理由が出る' }, { label: 'オーダー表・ボックススコア' }, { label: 'ベンチ・ブルペン' }, { label: '攻撃はおまかせにする' }, { label: '守備はおまかせにする' }, { label: 'おまかせで試合終了まで', right: '監督AIが采配' }, { label: '進め方・ルール・設定', right: '自分で全部', sub: '承認制／重要場面で止まる／マイ采配ルール／固定／速さ' }, { label: '采配ガイド' }, ...ev('ilsMenuItems')(V), { label: '次の試合から試合采配をしない' }, { label: 'とじる' }];
+    sc.pick('采配メニュー', items, { note: '残りリクエスト 2回　マウンドへ 3回　タイム 2回　●＝この打席だけ　◆＝続く指示' }); });
+  await show('ils_list', () => { const sc = window.__game.stack[window.__game.stack.length - 1], T = window.__tmEval('TEAM'); const cks = []; for (let i = 1; i <= 9; i++) for (const b of [false, true]) cks.push({ inn: i, bottom: b, hs: Math.min(i, 5), as: Math.max(0, i - 3) });
+    const items = cks.slice(0, 16).map(ck => ({ label: `${ck.inn}回${ck.bottom ? '裏' : '表'}の頭`, right: `${T.BW.short} ${ck.as} - ${ck.hs} ${T.H.short}` })).reverse(); items.push({ label: 'もどる' });
+    sc.pick('イニングのセーブ・やり直し', items, { note: 'イニングの表と裏の頭で、自動で記録している。やり直すと、試合の前の状態から記録をそのイニングの頭まで作りなおす（成績・記録もそのときにもどる）。\nセーブ中：3回表の頭' }); });
+  await show('ils_sub', () => { const sc = window.__game.stack[window.__game.stack.length - 1];
+    sc.pick('3回表の頭', [{ label: 'ここからやり直す', sub: 'このあとの結果は新しい乱数で決まる' }, { label: 'ここからやり直す（同じ乱数）', sub: '前と同じ采配なら、前と同じ結果になる' }, { label: 'ここでセーブする', sub: 'セーブには試合の前の状態とこのイニングの頭までの記録を書く。読みこみ直して試合采配を始めると、ここから再開' }, { label: 'もどる' }]); });
+  console.log('errs', JSON.stringify(B.errs.slice(0, 3))); await B.b.close(); process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,7 @@
+const { boot, newMgrGame, days } = require('./lib');
+(async () => { const out = []; for (const seed of [1, 2, 3, 4, 5, 6]) { const { p, ev } = await boot(process.argv[2], { seed }); await newMgrGame(p, { team: 'T', league: { T: 1987 } }); await days(p, 12);
+  out.push(await ev(`(()=>{ const N=CUR_N,me=N.mgr.team; let rej=0,n=0,orig=0,bal=0; const pr=[],bl=[]; for (const ot of ['G','D','YB','C','S']) { const OT=N.L.teams[ot], MT=N.L.teams[me]; const star=[...OT.bat,...OT.pit].map(id=>N.L.players[id]).filter(p=>p&&!(p.inj>0)).sort((a,b)=>ovrOf(b)-ovrOf(a))[0];
+    const pros=[...MT.bat,...MT.pit,...MT.fb,...MT.fp].map(id=>N.L.players[id]).filter(p=>p&&p.id!=='ME'&&num(p.age)<=25).sort((a,b)=>kmTV(b)-kmTV(a)).slice(0,2); const r=trEval(N,me,ot,pros,[star]); const r0=_tmTrEval0(N,me,ot,pros,[star]); n++; if(!r.ok) rej++; if(r0.ok) orig++; pr.push(shortName(star)+':'+(r.tm?r.tm.ratio+'/'+r.tm.need:'')+(r.ok?'○':'×'));
+    const ours=[...MT.bat,...MT.pit].map(id=>N.L.players[id]).filter(p=>p&&p.id!=='ME'&&!(p.inj>0)).sort((a,b)=>ovrOf(b)-ovrOf(a)); const b2=trEval(N,me,ot,[ours[0],ours[2]],[star]); if(b2.ok) bal++; bl.push(shortName(star)+':'+(b2.tm?b2.tm.ratio+'/'+b2.tm.need:'')+(b2.ok?'○':'×')); }
+    return { seed: ${seed}, rej, n, orig, bal, pass: rej/n>=0.8 && orig>=n-1 && bal>=1, pr: pr.join(' '), bl: bl.join(' ') }; })()`)); }
+  console.log(JSON.stringify(out, null, 1)); process.exit(0); })();

@@ -1,0 +1,11 @@
+const path=require('path'),fs=require('fs'); const [hd, save]=process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(hd)+'/headless-api.js');
+const diff=(a,b,p,out)=>{ if(out.length>20)return; if(JSON.stringify(a)===JSON.stringify(b))return; if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[k],b[k],p+'.'+k,out);} else out.push([p,String(JSON.stringify(a)).slice(0,60),String(JSON.stringify(b)).slice(0,60)]); };
+const cmdOf=d=>d.side==='batting'?{swing:'power'}:{plan:'low',...(d.mustChoosePitcher?{pit:d.bullpen.find(p=>!p.used&&!p.current).id}:{})};
+(async()=>{ const B=new DotHeadless({seed:11,quiet:true}); B.loadSave(save); let r=await B.run({command:'liveStart',args:{notify:['every']}}); const V=B._live.V; const base=JSON.parse(V.ilJ.baseJ);
+ for(let i=0;i<70&&r.ok&&!r.done;i++) r=await B.run({command:'liveCommand',args:{command:cmdOf(r.decision)}});
+ const k=V.ilJ.cks.findIndex(c=>c.inn===3&&!c.bottom); await B.ev('ilsSave')(V,k); const j=JSON.parse(B.saveText()); const P=j.state.npb.ilSave; delete j.state.npb.ilSave;
+ const o=[]; diff(base, j.state.npb, 'N', o); console.log('saved vs base', JSON.stringify(o));
+ const sz=x=>JSON.stringify(x).length; console.log('sizes total', sz(j), 'ilSave', sz(P), 'prepared', sz(P.prepared), 'cks', sz(P.cks), 'inputs', sz(P.inputs), 'ump', sz(P.ump), 'fjBase', sz(P.fjBase));
+ console.log('fields keys big', Object.entries(P.cks[0].fields).map(([k,v])=>[k,sz(v)]).sort((a,b)=>b[1]-a[1]).slice(0,6));
+ process.exit(0)})().catch(e=>{console.log(e.stack);process.exit(1)});

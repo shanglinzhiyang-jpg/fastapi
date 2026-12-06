@@ -1,0 +1,6 @@
+const { boot, days } = require('./lib'); const fs = require('fs');
+(async () => { const [file, st] = process.argv.slice(2); const B = await boot(file, { seed: 71 });
+  await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, fs.readFileSync(st, 'utf8')); await B.p.waitForTimeout(300); await days(B.p, 1);
+  const r = await B.ev(`(()=>{ const N=CUR_N, y=N.S.y, my=N.mgr.team; const ids=TEAMS.map(t=>t.id).filter(t=>t!==my); const from=ids[0], to=ids[1], third=ids[2]; const C0=offCompCases(N); const fa=N.L.teams[from].bat.find(id=>!Object.values(C0).some(c=>c.pid===id)); const c=offCompOpen(N,fa,from,to,{ rank:'B', re:false, sal0:1e8 }); const st0=c.st; const x=offCompCands(N,c.id)[0];
+    const z=N.L.teams[third].bat.find(id=>N.L.players[id].pos!=='C'&&!offCompExempt(N,c,id))||N.L.teams[third].bat[5]; const t0=N.L.players[x].team; const r=offTradeExec(N,to,third,[x],[z],0,null); const t1=N.L.players[x].team; const sel=offCompSelect(N,c.id,'選手',x); return { st0, rule:c.rule, x, t0, t1, r, sel:{ ok:sel.ok, why:sel.why, dup:sel.dup }, st:c.st, cselBefore:null }; })()`);
+  console.log(JSON.stringify(r)); await B.b.close(); })();

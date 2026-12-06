@@ -1,0 +1,10 @@
+const path=require('path'); const [hd, save]=process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(hd)+'/headless-api.js');
+(async()=>{ const H=new DotHeadless({seed:7,quiet:true}); H.loadSave(save);
+ let r=await H.run({command:'liveStart',args:{notify:['every']}}); const v0=JSON.stringify(H.ev('hmVolatile')()); const hm0=H.ev('typeof HM_ITEMS!=="undefined"?HM_ITEMS.map(x=>x[0]||x.k||x):null');
+ const g0=JSON.stringify(H.ev('(()=>{try{return {hl:HL_LU.by, sp:HL_SPLOG.length}}catch(e){return null}})()'));
+ for(let i=0;i<45 && r.ok && !r.done;i++) r=await H.run({command:'liveCommand',args:{command:{}}});
+ const v1=JSON.stringify(H.ev('hmVolatile')()); const o0=JSON.parse(v0), o1=JSON.parse(v1);
+ console.log('vol keys', Object.keys(o1), 'changed', Object.keys(o1).filter(k=>JSON.stringify(o0[k])!==JSON.stringify(o1[k])));
+ console.log('HM items', JSON.stringify(hm0).slice(0,400));
+ process.exit(0); })().catch(e=>{console.log('ERR',e.stack);process.exit(1)});

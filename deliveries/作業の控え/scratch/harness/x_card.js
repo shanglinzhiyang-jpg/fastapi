@@ -1,0 +1,6 @@
+const fs=require('fs');const {boot}=require('./lib');const [html,save,out]=process.argv.slice(2);(async()=>{const B=await boot(html,{seed:7});const j=JSON.stringify((r=>r.state||r)(JSON.parse(fs.readFileSync(save,'utf8'))));
+const r=await B.p.evaluate(async j=>{const ev=window.__tmEval,G=window.__game;G.state=JSON.parse(j);G.stack=[];G.morningNotes=[];ev('openNPB')(G);const N=G.state.npb,S=N.S;const my=N.mgr.team;
+const L=(S.log||[]).filter(e=>e&&e.k==='R'&&(e.h===my||e.o===my||JSON.stringify(e).includes('"'+my+'"')));let e=L.find(x=>Array.isArray(x.s)&&Math.max(...x.s)>=10)||L[L.length-1];
+const TEAM=ev('TEAM');const keep={};for(const t of Object.keys(TEAM)){keep[t]=TEAM[t].short;TEAM[t].short='ソフトバンク';}
+const cv=document.createElement('canvas');cv.width=2*380;cv.height=2*240;const c=cv.getContext('2d');c.scale(2,2);c.fillStyle='#101626';c.fillRect(0,0,380,240);let err=null;try{ev('kmGameCard')(c,N,e,10,10,356,{});}catch(x){err=String(x.stack).slice(0,300);}for(const t of Object.keys(TEAM))TEAM[t].short=keep[t];
+return {err,s:e&&e.s,img:cv.toDataURL('image/png')};},j);fs.writeFileSync(out,Buffer.from(r.img.split(',')[1],'base64'));delete r.img;console.log(JSON.stringify(r));await B.b.close();process.exit(0);})().catch(e=>{console.log('ERR',e.stack);process.exit(1);});

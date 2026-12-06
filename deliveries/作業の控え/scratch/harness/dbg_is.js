@@ -1,0 +1,4 @@
+const path = require('path'); const mk = dir => { const { DotHeadless } = require(path.resolve(dir) + '/headless-api.js'); return new DotHeadless({ seed: 11, quiet: true }); };
+const cmdOf = d => d.side === 'batting' ? { swing: 'power' } : { plan: 'low', ...(d.mustChoosePitcher ? { pit: d.bullpen.find(p => !p.used && !p.current).id } : {}) };
+(async () => { for (const d of process.argv.slice(3)) { const A = mk(d); A.loadSave(process.argv[2]); let r = await A.run({ command: 'liveStart', args: { notify: ['every'] } }); let n = 0; for (; n < 70 && r.ok && !r.done; n++) r = await A.run({ command: 'liveCommand', args: { command: cmdOf(r.decision) } });
+  console.log(d, 'n', n, 'ok', r.ok, 'done', r.done, 'live', !!A._live, JSON.stringify(r.error || '').slice(0, 300), r.decision && r.decision.inning); } process.exit(0); })();

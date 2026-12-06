@@ -1,0 +1,8 @@
+const { boot } = require('./lib'); const fs = require('fs');
+const [html, save] = process.argv.slice(2); const stJ = (() => { const j = JSON.parse(fs.readFileSync(save, 'utf8')); return JSON.stringify(j.state || j); })();
+(async () => { console.log('boot'); const B = await boot(html, { seed: 7 }); console.log('booted');
+  const r = await B.p.evaluate(s => { const G = window.__game, ev = window.__tmEval; G.state = JSON.parse(s); G.stack = []; G.morningNotes = []; ev('openNPB')(G); const N = G.state.npb, Z = N.mgr.scen; return { setup: Z.setup, ch: (Z.ch || []).length, stack: G.stack.length }; }, stJ); console.log(JSON.stringify(r));
+  const r2 = await B.p.evaluate(() => { const G = window.__game, ev = window.__tmEval, N = G.state.npb, Z = N.mgr.scen; try { ev('k15Finalize')(N, Z, 'normal', null); } catch (e) { return String(e); } return { ch: Z.ch.length, st: Z.st }; }); console.log(JSON.stringify(r2));
+  const r3 = await Promise.race([B.p.evaluate(async () => { const G = window.__game, ev = window.__tmEval, N = G.state.npb, Z = N.mgr.scen; Z.ch[0].st = 'fail'; Z.st = 'fail'; Z.end = N.S.y; const sc = G.stack[G.stack.length - 1], log = [];
+    sc.pick = async (t, it) => { log.push(t); return /失敗に終わった/.test(t) ? 0 : -1; }; sc.info = async (t) => { log.push('info:' + t); }; const pr = ev('k13Page')(sc, N); await new Promise(r => setTimeout(r, 2000)); return { log, modal: sc.modal && (sc.modal.kind || sc.modal.title || Object.keys(sc.modal)), st: Z.st }; }), new Promise(r => setTimeout(() => r('TIMEOUT'), 30000))]);
+  console.log(JSON.stringify(r3)); await B.b.close(); process.exit(0); })();

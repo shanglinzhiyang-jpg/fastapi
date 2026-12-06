@@ -1,0 +1,16 @@
+function zoneHot(id, b) {
+  const key = id + '|' + Math.round(num(b.pow) / 10) + '|' + Math.round(num(b.con) / 10) + '|' + (b.bt || 'R');
+  if (ZH_CACHE[key]) return ZH_CACHE[key];
+  const R = sRand(hashStr(String(id)) + 77), lhb = b.bt === 'L', inC = lhb ? 2 : 0, outC = lhb ? 0 : 2;
+  const pw = (num(b.pow) - 50) / 50, cn = (num(b.con) - 50) / 50;
+  const h = [];
+  for (let z = 0; z < ZN; z++) {
+    let v = 1;
+    if (z < 9) { const row = Math.floor(z / 3), col = z % 3; if (z === 4) v += 0.18; if (col === inC) v += 0.12 * pw; if (row === 0) v += 0.1 * pw; if (col === outC) v += 0.1 * cn - 0.06; if (row === 2) v -= 0.08 - 0.06 * cn; if (row === 2 && col === outC) v -= 0.1; }
+    else v = 0.55 + 0.1 * cn;
+    v += (R() - 0.5) * 0.34;
+    h.push(clamp(v, 0.45, 1.6));
+  }
+  if (Object.keys(ZH_CACHE).length > 3000) for (const k in ZH_CACHE) delete ZH_CACHE[k];
+  return (ZH_CACHE[key] = h);
+}

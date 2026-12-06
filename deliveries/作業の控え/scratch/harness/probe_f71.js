@@ -1,0 +1,8 @@
+const { boot, days } = require('./lib'); const fs = require('fs');
+(async () => { const [file, st, seed, off] = process.argv.slice(2); const B = await boot(file, { seed: +seed });
+  if (off) await B.p.addInitScript(() => { window.__TM_OFF = 1; });
+  await B.p.evaluate(j => { const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, fs.readFileSync(st, 'utf8')); await B.p.waitForTimeout(300);
+  const cnt = `(()=>{ const N=CUR_N||window.__game.state.npb; const o={}; for (const t in N.L.teams) { const T=N.L.teams[t]; o[t]=[...T.bat,...T.pit,...(T.fb||[]),...(T.fp||[])].filter(x=>x!=='ME').length; } return { y:N.S.y, md:N.S.curMd, o }; })()`;
+  let last = null, did1 = 0, did2 = 0; for (let i = 0; i < 400; i++) { const s = await B.ev(cnt); const fst = await B.ev(`offFaY(CUR_N||window.__game.state.npb,(CUR_N||window.__game.state.npb).S.y).st`); if (!did1 && fst === '資格確定') { did1 = 1; await B.ev(`(()=>{ const N=CUR_N, y=N.S.y, F=offFaY(N,y), my=N.mgr.team; for (const [id,e] of Object.entries(F.elig)) if (e.team===my) { const K=offFaAsk(N,id); if (K) offFaStayOffer(N,id,K.A.offer,2); } })()`); } if (!did2 && s.y === 2004 && s.md >= 108) { did2 = 1; await B.ev(`(()=>{ const N=CUR_N; for (const r of offRenList(N)) offRenAuto(N,r.id); })()`); } const k = JSON.stringify(s.o); if (k !== last) { console.log(s.y, s.md, k); last = k; } if (s.y >= 2005 && s.md >= 31) break; await days(B.p, 1); }
+  const r = await B.ev(`(()=>{ const N=CUR_N, o=offCfg(N); return (o.regLog||[]).filter(e=>e[3]==='F'||e[4]==='F').slice(-40).map(e=>[tmDayLabel(e[0]),e[2],e[3],e[4],e[5],e[6]]); })()`); console.log(JSON.stringify(r));
+  await B.b.close(); })();

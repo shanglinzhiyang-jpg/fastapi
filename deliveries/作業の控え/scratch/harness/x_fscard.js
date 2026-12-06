@@ -1,0 +1,6 @@
+const { boot } = require('./lib'); const fs = require('fs');
+const [html, save, outp, wheel] = process.argv.slice(2); const st = (j => JSON.stringify(j.state || j))(JSON.parse(fs.readFileSync(save, 'utf8')));
+(async () => { const B = await boot(html, { seed: 7 }); await B.p.setViewportSize({ width: 390, height: 844 });
+  await B.p.evaluate(s => { const G = window.__game; G.state = JSON.parse(s); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); for (const id of ['title', 'tbg', 'flash']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; } }, st); await B.p.waitForTimeout(1500);
+  await B.p.evaluate(async () => { const ev = window.__tmEval, G = window.__game, sc = G.stack[G.stack.length - 1], N = G.state.npb, S = N.S; const id = Object.keys(S.farm).find(id => N.L.players[id] && N.L.players[id].pos !== 'P' && (S.farm[id].b || []).length >= 17 && S.farm[id].b[1] > 150 && !(S.bs[id] && S.bs[id][1] > 0)); ev('ptOpenCard')(sc, N, id)(); });
+  await B.p.waitForTimeout(900); await B.p.mouse.move(195, 600); await B.p.mouse.wheel(0, +wheel); await B.p.waitForTimeout(900); await B.p.screenshot({ path: outp }); console.log(JSON.stringify(B.errs.slice(0, 2))); await B.b.close(); process.exit(0); })();

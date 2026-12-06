@@ -1,0 +1,12 @@
+const path = require('path');
+const [hdir, save] = process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(hdir) + '/headless-api.js');
+const mk = () => new DotHeadless({ seed: 7, quiet: true });
+const inst = H => { H.w.__rq = []; H.ev(`(()=>{ const f0 = rqFill; rqFill = function (N, P) { try { if (P && P.rep && P.rep.some(r => r.pend)) window.__rq.push([P.id, P.rep.filter(r => r.pend).length, String(new Error().stack).split('\\n').slice(2, 5).map(s => s.trim().replace(/\\(.*/, '')).join('<')]); } catch (e) { } return f0.apply(this, arguments); }; return 1; })()`); };
+const A = mk(); A.loadSave(save); A._day(); const tmp = path.join(path.dirname(path.resolve(save)), 'rqo_mid.json'); A.exportSave(tmp);
+const B = mk(); B.loadSave(tmp); console.log('pend A', JSON.stringify(A.ev('RQ.pend.map(P=>P.id)')), 'B', JSON.stringify(B.ev('RQ.pend.map(P=>P.id)')), 'dirty', A.ev('RQ.dirty'), B.ev('RQ.dirty'));
+console.log('pendingInState A', JSON.stringify(A._N().sns.posts.filter(P => P.rep && P.rep.some(r => r.pend)).map(P => P.id)), 'B', JSON.stringify(B._N().sns.posts.filter(P => P.rep && P.rep.some(r => r.pend)).map(P => P.id)));
+inst(A); inst(B); A._day(); B._day();
+const a = A.w.__rq, b = B.w.__rq; let i = 0; while (i < a.length && i < b.length && JSON.stringify(a[i].slice(0, 2)) === JSON.stringify(b[i].slice(0, 2))) i++;
+console.log('fills', a.length, b.length, 'firstDiff', i); console.log('A', JSON.stringify(a.slice(Math.max(0, i - 1), i + 3))); console.log('B', JSON.stringify(b.slice(Math.max(0, i - 1), i + 3)));
+process.exit(0);
