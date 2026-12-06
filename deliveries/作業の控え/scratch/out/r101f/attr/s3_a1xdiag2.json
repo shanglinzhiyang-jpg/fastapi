@@ -1,0 +1,321 @@
+{
+ "html": "dot-npb.O57z3.html",
+ "cases": [
+  {
+   "vk": "legacy（有効・対照）",
+   "open": {
+    "noPend": {
+     "draws": 0,
+     "lastDay": 2,
+     "day": 2,
+     "sc": {
+      "n": 1,
+      "name": "NpbScene",
+      "queue": [],
+      "modal": "{\"kind\":\"pick\",\"title\":\"シナリオ「巨人、王者の責務」の難易度\",\"items\":[{\"label\":\"NORMAL\",\"right\":\"おすすめ\",\"sub\":\"史実なみの目標。報酬は標準\"},{\"label\":\"HARD\",\"right\":\"\",\"sub\":\"目標が一段きびしい。報酬1.6倍\"},{\"label\":\"LEGEND\",\"right\":\"\",\"sub\":\"歴代級の目標。最終章に日本一が加わる。報酬2.5倍\"}],\"idx\":0,\"note\":\"戦力はリーグ屈指。巨人のファンが求",
+      "notes": []
+     },
+     "notes": [],
+     "nNotes": 0
+    },
+    "pend": {
+     "draws": 0,
+     "lastDay": 2,
+     "lastDayInSave": 2,
+     "day": 2,
+     "sc": {
+      "n": 1,
+      "name": "NpbScene",
+      "queue": [],
+      "modal": "{\"kind\":\"pick\",\"title\":\"シナリオ「巨人、王者の責務」の難易度\",\"items\":[{\"label\":\"NORMAL\",\"right\":\"おすすめ\",\"sub\":\"史実なみの目標。報酬は標準\"},{\"label\":\"HARD\",\"right\":\"\",\"sub\":\"目標が一段きびしい。報酬1.6倍\"},{\"label\":\"LEGEND\",\"right\":\"\",\"sub\":\"歴代級の目標。最終章に日本一が加わる。報酬2.5倍\"}],\"idx\":0,\"note\":\"戦力はリーグ屈指。巨人のファンが求",
+      "notes": []
+     },
+     "notes": [],
+     "nNotes": 0
+    }
+   },
+   "noPendSelf": {
+    "items": [],
+    "paths": []
+   },
+   "pendVsNoPend": {
+    "items": [
+     "一軍の成績",
+     "練習・経験値・疲労・体",
+     "エンジンの記憶（__hm）",
+     "セーブ全体"
+    ],
+    "paths": [],
+    "all": [
+     "state.npb.S.news.55 null | {\"md\":31,\"t\":\"【キャプテン】巨人、キャプテンに小久保を指名　「チー",
+     "state.npb.S.k92.G.ct 47.07441575 | 47.0848230275",
+     "state.npb.S.k92.T.ct 57.065698499999996 | 57.200706045",
+     "state.npb.S.k92.D.ct 69.0681435 | 69.202066695",
+     "state.npb.S.k92.C.ct 65.057972 | 65.04378884",
+     "state.npb.S.k92.S.ct 57.0493575 | 57.046258275",
+     "state.npb.S.k92.H.ct 48.056286 | 48.22622742",
+     "state.npb.S.k92.F.ct 44.05124525 | 44.1255771425",
+     "state.npb.S.k92.Bu.ct 50.063333 | 50.06299001",
+     "state.npb.S.k92.M.ct 70.063792375 | 70.02069497875",
+     "state.npb.S.k92.L.ct 46.060165 | 46.16474905",
+     "state.npb.fxr 508293793 | 412356823",
+     "state.npb.crit.today.k.k89cap null | 1",
+     "state.npb.crit.today.ng 5 | 6",
+     "state.npb.crit.cnt.2004:G:k89cap null | 1",
+     "state.npb.crit.serial 44 | 45",
+     "state.npb.papers.0.id \"2004-2-44\" | \"2004-2-45\"",
+     "state.npb.papers.0.kind \"k92elect\" | \"k89cap\"",
+     "state.npb.papers.0.tag \"選手会\" | \"キャプテン\"",
+     "state.npb.papers.0.pid \"p10\" | \"p6\"",
+     "state.npb.papers.0.head \"高橋が選手会長に当選　巨人選手会\" | \"巨人、キャプテンに小久保を指名　「チームのために」\"",
+     "state.npb.papers.0.paras.0 \"巨人の選手会が役員選挙を行い、高橋由伸が選手会長に選ばれた。70人の会員による | \"巨人は開幕を前に、小久保裕紀内野手（33）を今季のキャプテンに指名した。\"",
+     "state.npb.papers.0.paras.1 \"ほかに岡島秀樹（20票）、仁志敏久（13票）が票を集めた。\" | \"33歳のベテランで、チームの浮き沈みを知る一人。打線の主軸としても欠かせない存",
+     "state.npb.papers.0.paras.2 \"あわせて決まった役員は、副会長：岡島秀樹、理事：清原和博、理事：二岡智宏、書記 | \"AI監督は「彼を中心に、一つになって戦いたい」と期待を込めた。\"",
+     "state.npb.papers.0.paras.3 \"高橋は「若手もベテランも、気持ちよくプレーできる環境をつくりたい」と抱負を語っ | \"小久保は「一人ひとりが力を出せるチームにしたい」と述べた。\"",
+     "state.npb.papers.0.paras.4 null | \"G党からは「小久保キャプテン、頼んだ」という声が上がっている。\"",
+     "state.npb.papers.0.paras.5 null | \"キャプテンとして迎える開幕が、まもなくやってくる。\"",
+     "state.npb.papers.0.from \"ドット報知\" | \"ドットスポーツ\"",
+     "state.npb.papers.0.facts.2 \"高橋 由伸　打率.300、0打点\" | \"小久保 裕紀　打率.143、1打点\"",
+     "state.npb.papers.0.media \"local\" | \"sports\"",
+     "state.npb.papers.1.id \"2004-2-43\" | \"2004-2-44\"",
+     "state.npb.papers.1.kind \"k92vote\" | \"k92elect\"",
+     "state.npb.papers.1.tag \"キャプテン\" | \"選手会\"",
+     "state.npb.papers.1.tid \"M\" | \"G\"",
+     "state.npb.papers.1.pid \"p688\" | \"p10\"",
+     "state.npb.papers.1.head \"ロッテ、選手間投票でキャプテンに堀\" | \"高橋が選手会長に当選　巨人選手会\"",
+     "state.npb.papers.1.paras.0 \"ロッテは今季のキャプテンを、選手間の投票で決めた。一軍の26人が投票し、堀幸一 | \"巨人の選手会が役員選挙を行い、高橋由伸が選手会長に選ばれた。70人の会員による",
+     "state.npb.papers.1.paras.1 \"次いで井上純（2票）、サブロー（2票）。\" | \"ほかに岡島秀樹（20票）、仁志敏久（13票）が票を集めた。\"",
+     "state.npb.papers.1.paras.2 \"仲間から選ばれたという重みが、チームをまとめる力になる。\" | \"あわせて決まった役員は、副会長：岡島秀樹、理事：清原和博、理事：二岡智宏、書記",
+     "state.npb.papers.1.paras.3 \"堀は「投票してくれた仲間のためにも、先頭に立つ」と話した。\" | \"高橋は「若手もベテランも、気持ちよくプレーできる環境をつくりたい」と抱負を語っ"
+    ]
+   },
+   "afterDismiss": {
+    "modals": [
+     {
+      "kind": "pick",
+      "title": "シナリオ「巨人、王者の責務」の難易度"
+     }
+    ],
+    "busy": 1,
+    "items": [
+     "一軍の成績",
+     "練習・経験値・疲労・体",
+     "エンジンの記憶（__hm）",
+     "セーブ全体"
+    ],
+    "all": [
+     "state.npb.S.news.55 null | {\"md\":31,\"t\":\"【キャプテン】巨人、キャプテンに小久保を指名　「チー",
+     "state.npb.S.k92.G.ct 47.07441575 | 47.0848230275",
+     "state.npb.S.k92.T.ct 57.065698499999996 | 57.200706045",
+     "state.npb.S.k92.D.ct 69.0681435 | 69.202066695",
+     "state.npb.S.k92.C.ct 65.057972 | 65.04378884",
+     "state.npb.S.k92.S.ct 57.0493575 | 57.046258275",
+     "state.npb.S.k92.H.ct 48.056286 | 48.22622742",
+     "state.npb.S.k92.F.ct 44.05124525 | 44.1255771425",
+     "state.npb.S.k92.Bu.ct 50.063333 | 50.06299001",
+     "state.npb.S.k92.M.ct 70.063792375 | 70.02069497875",
+     "state.npb.S.k92.L.ct 46.060165 | 46.16474905",
+     "state.npb.fxr 508293793 | 412356823",
+     "state.npb.crit.today.k.k89cap null | 1",
+     "state.npb.crit.today.ng 5 | 6",
+     "state.npb.crit.cnt.2004:G:k89cap null | 1",
+     "state.npb.crit.serial 44 | 45",
+     "state.npb.papers.0.id \"2004-2-44\" | \"2004-2-45\"",
+     "state.npb.papers.0.kind \"k92elect\" | \"k89cap\"",
+     "state.npb.papers.0.tag \"選手会\" | \"キャプテン\"",
+     "state.npb.papers.0.pid \"p10\" | \"p6\"",
+     "state.npb.papers.0.head \"高橋が選手会長に当選　巨人選手会\" | \"巨人、キャプテンに小久保を指名　「チームのために」\"",
+     "state.npb.papers.0.paras.0 \"巨人の選手会が役員選挙を行い、高橋由伸が選手会長に選ばれた。70人の会員による | \"巨人は開幕を前に、小久保裕紀内野手（33）を今季のキャプテンに指名した。\"",
+     "state.npb.papers.0.paras.1 \"ほかに岡島秀樹（20票）、仁志敏久（13票）が票を集めた。\" | \"33歳のベテランで、チームの浮き沈みを知る一人。打線の主軸としても欠かせない存",
+     "state.npb.papers.0.paras.2 \"あわせて決まった役員は、副会長：岡島秀樹、理事：清原和博、理事：二岡智宏、書記 | \"AI監督は「彼を中心に、一つになって戦いたい」と期待を込めた。\"",
+     "state.npb.papers.0.paras.3 \"高橋は「若手もベテランも、気持ちよくプレーできる環境をつくりたい」と抱負を語っ | \"小久保は「一人ひとりが力を出せるチームにしたい」と述べた。\"",
+     "state.npb.papers.0.paras.4 null | \"G党からは「小久保キャプテン、頼んだ」という声が上がっている。\"",
+     "state.npb.papers.0.paras.5 null | \"キャプテンとして迎える開幕が、まもなくやってくる。\"",
+     "state.npb.papers.0.from \"ドット報知\" | \"ドットスポーツ\"",
+     "state.npb.papers.0.facts.2 \"高橋 由伸　打率.300、0打点\" | \"小久保 裕紀　打率.143、1打点\"",
+     "state.npb.papers.0.media \"local\" | \"sports\"",
+     "state.npb.papers.1.id \"2004-2-43\" | \"2004-2-44\"",
+     "state.npb.papers.1.kind \"k92vote\" | \"k92elect\"",
+     "state.npb.papers.1.tag \"キャプテン\" | \"選手会\"",
+     "state.npb.papers.1.tid \"M\" | \"G\"",
+     "state.npb.papers.1.pid \"p688\" | \"p10\"",
+     "state.npb.papers.1.head \"ロッテ、選手間投票でキャプテンに堀\" | \"高橋が選手会長に当選　巨人選手会\"",
+     "state.npb.papers.1.paras.0 \"ロッテは今季のキャプテンを、選手間の投票で決めた。一軍の26人が投票し、堀幸一 | \"巨人の選手会が役員選挙を行い、高橋由伸が選手会長に選ばれた。70人の会員による",
+     "state.npb.papers.1.paras.1 \"次いで井上純（2票）、サブロー（2票）。\" | \"ほかに岡島秀樹（20票）、仁志敏久（13票）が票を集めた。\"",
+     "state.npb.papers.1.paras.2 \"仲間から選ばれたという重みが、チームをまとめる力になる。\" | \"あわせて決まった役員は、副会長：岡島秀樹、理事：清原和博、理事：二岡智宏、書記",
+     "state.npb.papers.1.paras.3 \"堀は「投票してくれた仲間のためにも、先頭に立つ」と話した。\" | \"高橋は「若手もベテランも、気持ちよくプレーできる環境をつくりたい」と抱負を語っ"
+    ]
+   }
+  },
+  {
+   "vk": "physics-v9",
+   "open": {
+    "noPend": {
+     "draws": 0,
+     "lastDay": 2,
+     "day": 2,
+     "sc": {
+      "n": 1,
+      "name": "NpbScene",
+      "queue": [],
+      "modal": "{\"kind\":\"pick\",\"title\":\"シナリオ「巨人、王者の責務」の難易度\",\"items\":[{\"label\":\"NORMAL\",\"right\":\"おすすめ\",\"sub\":\"史実なみの目標。報酬は標準\"},{\"label\":\"HARD\",\"right\":\"\",\"sub\":\"目標が一段きびしい。報酬1.6倍\"},{\"label\":\"LEGEND\",\"right\":\"\",\"sub\":\"歴代級の目標。最終章に日本一が加わる。報酬2.5倍\"}],\"idx\":0,\"note\":\"戦力はリーグ屈指。巨人のファンが求",
+      "notes": []
+     },
+     "notes": [],
+     "nNotes": 0
+    },
+    "pend": {
+     "draws": 0,
+     "lastDay": 1,
+     "lastDayInSave": 1,
+     "day": 2,
+     "sc": {
+      "n": 1,
+      "name": "NpbScene",
+      "queue": [],
+      "modal": "{\"kind\":\"info\",\"title\":\"物理エンジンの設定\",\"lines\":[\"プロ野球の1日の処理の前に止めた：このセーブの物理エンジンの設定は、この版では使えない。\",\"日付・練習・試合・二軍・成績・乱数は、何も進めていない。\",\"理由：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physic",
+      "notes": []
+     },
+     "notes": [],
+     "nNotes": 0
+    }
+   },
+   "noPendSelf": {
+    "items": [],
+    "paths": []
+   },
+   "pendVsNoPend": {
+    "items": [
+     "全選手",
+     "セーブ全体"
+    ],
+    "paths": [
+     "state.mgr.scen.busy 1 | null"
+    ],
+    "all": [
+     "state.npb.mgr.scen.busy 1 | null"
+    ]
+   },
+   "afterDismiss": {
+    "modals": [
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     }
+    ],
+    "items": [
+     "全選手",
+     "セーブ全体"
+    ],
+    "all": [
+     "state.npb.mgr.scen.busy 1 | null"
+    ]
+   }
+  },
+  {
+   "vk": "版 bp-9.9",
+   "open": {
+    "noPend": {
+     "draws": 0,
+     "lastDay": 2,
+     "day": 2,
+     "sc": {
+      "n": 1,
+      "name": "NpbScene",
+      "queue": [],
+      "modal": "{\"kind\":\"pick\",\"title\":\"シナリオ「巨人、王者の責務」の難易度\",\"items\":[{\"label\":\"NORMAL\",\"right\":\"おすすめ\",\"sub\":\"史実なみの目標。報酬は標準\"},{\"label\":\"HARD\",\"right\":\"\",\"sub\":\"目標が一段きびしい。報酬1.6倍\"},{\"label\":\"LEGEND\",\"right\":\"\",\"sub\":\"歴代級の目標。最終章に日本一が加わる。報酬2.5倍\"}],\"idx\":0,\"note\":\"戦力はリーグ屈指。巨人のファンが求",
+      "notes": []
+     },
+     "notes": [],
+     "nNotes": 0
+    },
+    "pend": {
+     "draws": 0,
+     "lastDay": 1,
+     "lastDayInSave": 1,
+     "day": 2,
+     "sc": {
+      "n": 1,
+      "name": "NpbScene",
+      "queue": [],
+      "modal": "{\"kind\":\"info\",\"title\":\"物理エンジンの設定\",\"lines\":[\"プロ野球の1日の処理の前に止めた：このセーブの物理エンジンの設定は、この版では使えない。\",\"日付・練習・試合・二軍・成績・乱数は、何も進めていない。\",\"理由：physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる\",\"メニューの「物理エンジン」で le",
+      "notes": []
+     },
+     "notes": [],
+     "nNotes": 0
+    }
+   },
+   "noPendSelf": {
+    "items": [],
+    "paths": []
+   },
+   "pendVsNoPend": {
+    "items": [
+     "全選手",
+     "セーブ全体"
+    ],
+    "paths": [
+     "state.mgr.scen.busy 1 | null"
+    ],
+    "all": [
+     "state.npb.mgr.scen.busy 1 | null"
+    ]
+   },
+   "afterDismiss": {
+    "modals": [
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     },
+     {
+      "kind": "info",
+      "title": "物理エンジンの設定"
+     }
+    ],
+    "items": [
+     "全選手",
+     "セーブ全体"
+    ],
+    "all": [
+     "state.npb.mgr.scen.busy 1 | null"
+    ]
+   }
+  }
+ ]
+}

@@ -1,1 +1,1 @@
-[stub] setsid skipped: nohup bash -c echo "==> a3diag $(date +%T)"; bash heavy.sh hl timeout 1800 node s3_a3diag.js ../headless146 ../work/s3/f_hla3 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1
+==> s3_a3hdiag 23:49:42

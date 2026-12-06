@@ -7,3 +7,9 @@ EXIT st_141a_ph 0
 ==> st_141a_sh 23:31:46
 EXIT st_141a_sh 0
 ==> st_140_ph 23:35:31
+EXIT st_140_ph 0
+==> st_140_sh 23:39:24
+EXIT st_140_sh 0
+==> st3_141_legacy_r1 23:43:25
+EXIT st3_141_legacy_r1 0
+==> st3_141_shadow_r1 23:45:41

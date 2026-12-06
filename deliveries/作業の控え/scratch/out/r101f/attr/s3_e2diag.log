@@ -6,3 +6,6 @@ heavy.sh: browser を 1845 秒待って始めた
 {"i":1,"s3":"なし（__DAYTX_OFF）","heap0":130.1,"heap1":249.4,"heap2":218.6,"heap3":216,"sizes":{"daytxLog":0,"daytxPre":false,"bp4txLog":0,"bp4txCur":false,"bp2Log":20000,"bp2AggJ":3468,"bp5Log":0,"k68":0,"kmb":null,"arc":72,"stJ":10241964,"mn":0},"msMed":2609.199999999255,"draws":68062,"done":72}
 {"i":1,"s3":"あり","heap0":130.1,"heap1":260.8,"heap2":219.8,"heap3":216.1,"sizes":{"daytxLog":0,"daytxPre":false,"bp4txLog":0,"bp4txCur":false,"bp2Log":20000,"bp2AggJ":3469,"bp5Log":0,"k68":0,"kmb":null,"arc":72,"stJ":10241964,"mn":0},"msMed":2726.9000000003725,"draws":68062,"done":72}
 {"i":2,"s3":"あり","heap0":130.1,"heap1":263.7,"heap2":219.5,"heap3":216.1,"sizes":{"daytxLog":0,"daytxPre":false,"bp4txLog":0,"bp4txCur":false,"bp2Log":20000,"bp2AggJ":3469,"bp5Log":0,"k68":0,"kmb":null,"arc":72,"stJ":10241964,"mn":0},"msMed":2920.399999999441,"draws":68062,"done":72}
+{"i":2,"s3":"なし（__DAYTX_OFF）","heap0":130.2,"heap1":247.9,"heap2":218.7,"heap3":216,"sizes":{"daytxLog":0,"daytxPre":false,"bp4txLog":0,"bp4txCur":false,"bp2Log":20000,"bp2AggJ":3469,"bp5Log":0,"k68":0,"kmb":null,"arc":72,"stJ":10241964,"mn":0},"msMed":2870.9000000003725,"draws":68062,"done":72}
+HEAP2 {"on":[219.2,219.8,219.5],"off":[218.2,218.6,218.7]}
+DONE
