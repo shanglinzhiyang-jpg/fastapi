@@ -104,6 +104,7 @@ out/ci4d/ci4d_d.out:EXIT c2shotD390_try3 0
 out/ci4d/ci4d_d.out:対象の場面（最初のサインが投手・首振りあり） MISS
 out/ci4d/ci4d_go.out:CI4D_BUILD_DONE 11:30:41
 out/ci4d/ci4d_go.out:EXIT factmap 0
+out/ci4d/ci4d_p1.out:CI4D_P1_DONE 13:14:48
 out/ci4e/ci4e_a.out:CI4E_A_DONE 12:33:18
 out/ci4e/ci4e_a.out:D-T4 PASS
 out/ci4e/ci4e_a.out:D-T5 PASS
@@ -136,6 +137,9 @@ out/ci4e/ci4e_go.out:EXIT factmap 0
 out/ci4e/ci4e_r3.out:CI4E_R3_DONE 12:39:37
 out/ci4e/ci4e_r3.out:EXIT ui3_O57zd4 0
 out/ci4e/ci4e_r3.out:EXIT ui3_O57ze1 0
+out/ci4e/ci4e_t8.out:CI4E_T8_DONE 13:11:24
+out/ci4e/ci4e_t8.out:D-T8 PASS
+out/ci4e/ci4e_t8.out:EXIT t8_cmp 0
 out/ci4e2/ci4e2_go.out:==> wait CI4E_P1_DONE 12:59:56
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
@@ -192,7 +196,9 @@ out/r105/p61_done.txt:P61-DONE
 out/r105/started.txt:r105 end 11:28:02
 out/r105/started.txt:r105 start 09:58:38
 out/r106/bp5_map.log:EXIT 1
+out/r106/done.txt:R101-DONE
 out/r106/p61_done.txt:P61-DONE
+out/r106/started.txt:r106 end 13:09:29
 out/r106/started.txt:r106 start 11:31:59
 out/r107/wait_go.out:==> wait r106 end・CI4E_P1_DONE 12:41:37
 out/r99/bp5_map.log:EXIT 1

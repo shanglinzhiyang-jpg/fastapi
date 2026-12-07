@@ -1,3 +1,20 @@
 heavy.sh: bigbrowser を 1 秒待って始めた
 PASS M-1[legacy] ヘッドレス：legacy で2日 → 保存 → 別のヘッドレスで読みこみ：モードが同じ・modeOk・包みの有無（legacy は外れ、shadow・physics-v1 は入る）。読みこんで3日 ＝ 保存しないで5日（状態・乱数・時計） {"load":true,"mode":"legacy","modeOk":true,"installed":false,"adv":true,"diff":[]}
 PASS M-1[shadow] ヘッドレス：shadow で2日 → 保存 → 別のヘッドレスで読みこみ：モードが同じ・modeOk・包みの有無（legacy は外れ、shadow・physics-v1 は入る）。読みこんで3日 ＝ 保存しないで5日（状態・乱数・時計） {"load":true,"mode":"shadow","modeOk":true,"installed":true,"adv":true,"diff":[]}
+PASS M-1[physics-v1] ヘッドレス：physics-v1 で2日 → 保存 → 別のヘッドレスで読みこみ：モードが同じ・modeOk・包みの有無（legacy は外れ、shadow・physics-v1 は入る）。読みこんで3日 ＝ 保存しないで5日（状態・乱数・時計） {"load":true,"mode":"physics-v1","modeOk":true,"installed":true,"adv":true,"diff":[]}
+PASS M-2[legacy] ブラウザ：legacy の2日目のセーブをホストの start で開いて1日：包みの有無が M-1 と同じ・モードが正しい {"open":{"inst":false,"mode":"legacy","modeOk":true,"bpMode":null,"dec":0,"n":0,"ex":[]},"after":{"dec":0,"n":0},"draws":2020}
+PASS M-3[legacy] ブラウザ：G.save → ページを開きなおして loadSave → start で1日：モード・包みが保存の前と同じ。同じ乱数で、保存しないで続けた回と状態が同じ {"saved":true,"loaded":true,"before":{"inst":false,"mode":"legacy"},"after":{"inst":false,"mode":"legacy"},"diff":[],"draws":[2685,2685]}
+PASS M-2[shadow] ブラウザ：shadow の2日目のセーブをホストの start で開いて1日：包みの有無が M-1 と同じ・モードが正しい・物理の候補の記録が 0 より大きい {"open":{"inst":true,"mode":"shadow","modeOk":true,"bpMode":"shadow","dec":0,"n":0,"ex":[]},"after":{"dec":0,"n":672},"draws":2020}
+FAIL M-3[shadow] ブラウザ：G.save → ページを開きなおして loadSave → start で1日：モード・包みが保存の前と同じ。同じ乱数で、保存しないで続けた回と状態が同じ {"saved":true,"loaded":true,"before":{"inst":true,"mode":"shadow"},"after":{"inst":true,"mode":"shadow"},"diff":["物理の記録"],"draws":[2685,2685]}
+PASS M-2[physics-v1] ブラウザ：physics-v1 の2日目のセーブをホストの start で開いて1日：包みの有無が M-1 と同じ・モードが正しい・物理が決めた打球が 0 より大きい {"open":{"inst":true,"mode":"physics-v1","modeOk":true,"bpMode":"physics-v1","dec":0,"n":0,"ex":[]},"after":{"dec":712,"n":712},"draws":2042}
+FAIL M-3[physics-v1] ブラウザ：G.save → ページを開きなおして loadSave → start で1日：モード・包みが保存の前と同じ。同じ乱数で、保存しないで続けた回と状態が同じ {"saved":true,"loaded":true,"before":{"inst":true,"mode":"physics-v1"},"after":{"inst":true,"mode":"physics-v1"},"diff":["物理の記録"],"draws":[2685,2685]}
+PASS M-2[shadow=legacy] ブラウザ：shadow の1日の結果（日付・選手・一軍と二軍の成績・練習・乱数）が legacy と同じ {"diff":[],"draws":[2020,2020]}
+FAIL M-4[physics-v1（追加プレー bunt）→legacy] ブラウザ：同じページで physics-v1（追加プレー bunt） のあとに legacy を開く：あとのモードだけが効く（包み・追加の処理が残らない）。あとのセーブだけを開いた回と状態が同じ {"first":{"inst":true,"mode":"physics-v1","ex":["bunt"]},"then":{"inst":false,"mode":"legacy","ex":[]},"fresh":{"inst":false,"mode":"legacy","ex":[]},"diff":["物理の記録"]}
+FAIL M-4[shadow→legacy] ブラウザ：同じページで shadow のあとに legacy を開く：あとのモードだけが効く（包み・追加の処理が残らない）。あとのセーブだけを開いた回と状態が同じ {"first":{"inst":true,"mode":"shadow","ex":[]},"then":{"inst":false,"mode":"legacy","ex":[]},"fresh":{"inst":false,"mode":"legacy","ex":[]},"diff":["物理の記録"]}
+PASS M-4[legacy→physics-v1] ブラウザ：同じページで legacy のあとに physics-v1 を開く：あとのモードだけが効く（包み・追加の処理が残らない）。あとのセーブだけを開いた回と状態が同じ {"first":{"inst":false,"mode":"legacy","ex":[]},"then":{"inst":true,"mode":"physics-v1","ex":[]},"fresh":{"inst":true,"mode":"physics-v1","ex":[]},"diff":[]}
+PASS M-4[legacy→shadow] ブラウザ：同じページで legacy のあとに shadow を開く：あとのモードだけが効く（包み・追加の処理が残らない）。あとのセーブだけを開いた回と状態が同じ {"first":{"inst":false,"mode":"legacy","ex":[]},"then":{"inst":true,"mode":"shadow","ex":[]},"fresh":{"inst":true,"mode":"shadow","ex":[]},"diff":[]}
+PASS M-5[legacy] ブラウザとヘッドレスで同じ legacy のセーブを1日：状態が同じ {"same":true,"diff":[],"phys":{"mode":"legacy","browser":{"inst":false,"decided":0},"headless":{"inst":false,"decided":0}},"physOk":null}
+PASS M-5[shadow] ブラウザとヘッドレスで同じ shadow のセーブを1日：状態が同じ {"same":true,"diff":[],"phys":{"mode":"shadow","browser":{"inst":true,"decided":0},"headless":{"inst":true,"decided":0}},"physOk":null}
+PASS M-5[physics-v1] ブラウザとヘッドレスで同じ physics-v1 のセーブを1日：物理が決めた打球の数が両方 0 より大きく同じ（physOk） {"same":true,"diff":[],"phys":{"mode":"physics-v1","browser":{"inst":true,"decided":691},"headless":{"inst":true,"decided":691}},"physOk":true}
+SUMMARY pass 13 fail 4
+EXIT 0
