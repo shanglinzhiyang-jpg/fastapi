@@ -13,6 +13,7 @@ out/ci4/ci4_c8go.out:S1 time-only ended; build start 06:32:58
 out/ci4/ci4_c8ui.out:CI4_C8UI_DONE 06:34:46
 out/ci4/ci4_c9a.out:CI4_C9A_DONE 07:52:58
 out/ci4/ci4_c9b.out:CI4_C9B_DONE 07:57:55
+out/ci4/ci4_c9d.out:CI4_C9D_DONE 08:01:14
 out/ci4/ci4_c9d_try1.out:CI4_C9D_DONE 07:43:38
 out/ci4/ci4_final2.out:CI4_FINAL2_DONE 23:23:47
 out/ci4/ci4_k4v3.out:CI4_K4V3_DONE 05:19:45

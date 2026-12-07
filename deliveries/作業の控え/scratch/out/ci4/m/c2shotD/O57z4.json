@@ -158,6 +158,74 @@
     }
    },
    "reviewsDeclined": 0
+  },
+  {
+   "vp": "320x640",
+   "scenes": {
+    "D": {
+     "step": 75,
+     "probe": {
+      "side": "bat",
+      "pi": 0,
+      "done": false,
+      "autoPit": false,
+      "hand": "L",
+      "batter": "阿部 慎之助",
+      "pitcher": "井川 慶",
+      "path": "none",
+      "pitchOf": {
+       "fromLast": true,
+       "batter": "ペタジーニ",
+       "pitcher": "井川 慶",
+       "hand": "L"
+      }
+     },
+     "shots": [
+      "O57z4_D_320x640_0.png",
+      "O57z4_D_320x640_1.png",
+      "O57z4_D_320x640_2.png",
+      "O57z4_D_320x640_3.png",
+      "O57z4_D_320x640_4.png"
+     ]
+    }
+   },
+   "errs": [],
+   "steps": 75,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "球界シナリオ「球界再編の年」"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 3,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 4,
+     "lv": true,
+     "title": "試合前の作戦ボード"
+    },
+    {
+     "k": 5,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "scenarioLate": "球界シナリオ「球界再編の年」",
+   "reopened": 4,
+   "reviewsDeclined": 0
   }
  ]
 }
