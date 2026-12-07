@@ -262,3 +262,12 @@
 - 08:26 **継投のあとの打席で、画面の投手の名前が前の投手のまま**（CI4 の前からある。O57zc9・O57z4 で同じ）：ci4_reliefprobe.js（out/ci4/m/rprobe）。42 球目に継投でシコースキーを選ぶと、次の打席（赤星）の 43〜45 球目は、打席の記録 V.cur.pid＝木佐貫・e.pc 25 のまま、F.pit＝シコースキー・F.pc 0→1→2、V.sw.pid＝シコースキー、投げた球の記録はシコースキーに増える。次の打者（片岡）から名前も合う。原因：打席の始まりに打席の記録（pid＝F.pit）を出したあとで指示（cmd.pit）を受け、changePitcher する（打席の記録は書きかえない）。CI4 の配球の段の値は1球ごとの判断（V.sw）から読むので U-2 の判定は変わらない。U-2 に渡した場面 D の表の「投手：木佐貫」は打席の記録の名前で、実際はシコースキー。08:08 に利用者に「投げていたのは木佐貫と上原」と書いたのはまちがい（訂正する）。別の直し版で扱う。
 - 08:26 r103 が 08:18:35 に終わった。regcmp（r102→r103）：同じ 810・変わった 10。BP4-UI4〜6 不合格→合格（S3.1 の直し）、P7-EQ-phys 不合格→合格（道具の直し 05:49）、BP4-UI3 合格→不合格（前からの不具合：盗塁のリクエストがくつがえったときの守備の記録。poOut 1.0009）。ほかの不合格 29 は同じ。納品95の報告の K-6 を更新し、95・95a を詰めなおした（08:25）。
 - 08:27 この版（O57zc9・headless152i）の全体の回帰試験 r104 を始めた（台本は r103 の置きかえ。比べる相手は r103）。
+
+## 2026-12-07 08:42 直し版 RL1（継投のあと、最初の打者の打席で前の投手が出る不具合）
+- 計画と合格の基準を先に書いた：work/rl/RL_PLAN.md（RL-1〜RL-10）。版 O57zd1・headless152j（O57zc9 ＋ モジュール tm_O53_99_zzzzzz5relief.js）。
+- 直し方：lvPump と finalLoadPitch を外から包み、そのあとで、打席の知らせ（V.cur）の pid・pc・pl を守備の投手 F.pit に合わせる（表示だけ。新しいキーなし）。
+- 調べたこと：lvPump は元の HTML にあり、1035 の区間（AI1035〜simGameGen）の外。innsave は cur・lastE を保存しない。1035 の途中保存（finalViewKeys）にも無い。lvCmdFor・lvStopHere は V.sw が無いときだけ V.cur で呼ばれる。
+- RL-1：ビルドはガードの拒否・警告なし（rl_go.out）。O57zc9→O57zd1 の HTML の差は足した 26 行だけ（モジュールの行と、ビルドが足す見出しのコメント1行）。
+- 試験の列：out/rl/rl_a.sh（ヘッドレス：same_hl・quick・off_innsave・x_ils1〜5）と out/rl/rl_b.sh（ブラウザ：rl_probe の前後・途中保存・canvas_qa・state_hash・ci4_real・ci4_ui）。比べる道具 out/rl/rl_cmp.py。
+- 道具：harness/rl_probe.js（ci4_reliefprobe.js の写しに写真・試合の最後まで・途中保存を足した）。ci4_reliefprobe.js の1行目の説明（C2_SCENES）も直した（直す前の控え harness/ci4_reliefprobe.js.bak_0837）。
+- 見張りを watch3.sh に切りかえた（RL の列を足した写し）。

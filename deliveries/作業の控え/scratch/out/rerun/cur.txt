@@ -75,6 +75,7 @@ out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE
 out/r99/started.txt:r99 end 06:15:38
 out/r99/started.txt:r99 start 23:02:19
+out/rl/rl_go.out:RL_BUILD_DONE 08:38:00
 out/s31/laneS31.out:LANE_S31_DONE 03:28:50
 out/s31/laneSX.out:EXIT s3_x6 1
 out/s31/laneSX.out:LANE_SX_DONE 02:59:08
