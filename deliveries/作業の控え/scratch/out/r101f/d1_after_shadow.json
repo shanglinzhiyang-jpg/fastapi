@@ -47,10 +47,67 @@
    "done": 93,
    "day": 41,
    "sec": -1609855
+  },
+  {
+   "label": "advanceMonth4",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 116,
+   "day": 51,
+   "sec": -1609855
+  },
+  {
+   "label": "advanceMonth5",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 140,
+   "day": 61,
+   "sec": -1609855
+  },
+  {
+   "label": "finishSeason",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 140,
+   "day": 61,
+   "sec": -1609855
+  },
+  {
+   "label": "finishPostseason",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 140,
+   "day": 75,
+   "sec": -1609855
+  },
+  {
+   "label": "offseason days 16",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2005,
+   "done": 0,
+   "day": 91,
+   "sec": -1609855
+  },
+  {
+   "label": "nextSeason 5 games",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2005,
+   "done": 7,
+   "day": 124,
+   "sec": -1609855
   }
  ],
  "tags": {},
  "fatal": {},
  "fatalSamples": [],
- "hookErr": 0
+ "hookErr": 0,
+ "total": 0,
+ "sec": -1609855,
+ "fatalTotal": 0
 }

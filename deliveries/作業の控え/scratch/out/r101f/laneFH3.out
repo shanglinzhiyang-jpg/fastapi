@@ -7,3 +7,5 @@ SUMMARY pass 2 fail 0
 ==> d1_after_legacy 00:13:58
 EXIT d1_after_legacy 0
 ==> d1_after_shadow 01:37:46
+EXIT d1_after_shadow 0
+==> d1_after_physics-v1 02:21:32
