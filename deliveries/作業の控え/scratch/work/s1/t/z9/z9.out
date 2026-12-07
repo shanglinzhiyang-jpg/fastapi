@@ -17,3 +17,6 @@ EXIT z9_O57w_ph_ui 0
 EXIT z9_O57w_ph_old 0
 {"file":"dot-npb.O57w.html","days":6,"pre":"old","nPre":820,"hash":"ee3f1fa2c9821d1a","simRandPerDay":[2055,2689,2012,2046,2645,2034],"errors":[]}
 ==> z9_O57v_leg_none 04:28:16
+EXIT z9_O57v_leg_none 0
+{"file":"dot-npb.O57v.html","days":6,"pre":"none","nPre":0,"hash":"d085dd18a77e6571","simRandPerDay":[2684,2013,2158,2911,2011,2120],"errors":[]}
+==> z9_O57v_leg_old 05:05:30

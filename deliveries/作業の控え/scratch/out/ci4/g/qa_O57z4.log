@@ -1,2 +1,11 @@
 heavy.sh: browser を待つ（見積もりの合計 11200 MiB＋2600／上限 13500・空き 11938 MiB・browser 0 big 0 zh 0 meas 1 hl 1）
 heavy.sh: line 60: /proc/11238/cmdline: No such file or directory
+heavy.sh: line 60: /proc/12972/cmdline: No such file or directory
+heavy.sh: line 60: /proc/12973/cmdline: No such file or directory
+heavy.sh: browser を 1906 秒待って始めた
+canvas_qa dot-npb.O57z4.html viewports 390x844,360x780,320x640 screens live,catcher,card
+23s measured live_390x844 {"contrast:B":1,"contrast:C":2,"tap_size:C":16}
+27s measured live_trk_390x844 {"contrast:C":1,"tap_size:C":29}
+32s measured catcher_list_390x844 {"text_size:C":6,"tap_size:C":5}
+37s measured catcher_detail_390x844 {"text_size:C":6,"tap_size:C":3}
+42s measured card_390x844 {"contrast:C":1,"tap_size:C":9,"idle:D":1}
