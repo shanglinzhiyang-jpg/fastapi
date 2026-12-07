@@ -1,3 +1,6 @@
 heavy.sh: browser を待つ（見積もりの合計 12000 MiB＋2600／上限 13500・空き 9848 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
 heavy.sh: line 60: /proc/19568/cmdline: No such file or directory
 heavy.sh: line 60: /proc/19569/cmdline: No such file or directory
+heavy.sh: browser を 1869 秒待って始めた
+INFO X6D[legacy] 写し {"kept":[9.6,9.7,9.7],"garbage":[1.8,1.7,1.7],"back":[9.6,9.7,9.7],"lenMB":4.8,"errs":[]}
+INFO X6D[legacy] 1日 {"riseOn":62,"riseOff":43.3,"keptOn":2.6,"keptOff":2.2,"risesOn":[55.3,45.7,68.3,80.3,55.7,75.2],"risesOff":[45.2,34.3,51,35,51.5,41.4],"dtx":{"n":0,"stop":0},"day":14}

@@ -1,1 +1,7 @@
 heavy.sh: browser を待つ（見積もりの合計 12000 MiB＋2600／上限 13500・空き 9821 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+heavy.sh: browser を 1898 秒待って始めた
+PASS P-1 {"firsts":[188,54,75,54],"redraws":[3,33],"rows":[27,39,22,30]}
+PASS U-1a {"bad":[]}
+INFO U-1b {"390:plog":[10.56,"TH：球数"],"390:plog_c":[10.56,"TH：球数"],"390:bat":[10.56,"TH：捕手"],"390:aud":[10.56,"TH：検査"],"390:dict":[10.56,"TH：項目"],"360:plog":[10.56,"TH：球数"],"360:plog_c":[10.56,"TH：球数"],"360:bat":[10.56,"TH：捕手"],"360:aud":[10.56,"TH：検査"],"360:dict":[10.56,"TH：項目"],"320:plog":[10.56,"TH：球数"],"320:plog_c":[10.56,"TH：球数"],"320:bat":[10.56,"TH：捕手"],"320:aud":[10.56,"TH：検査"],"320:dict":[10.56,"TH：項目"]}
+PASS ERR []
+SUMMARY pass 3 fail 0
