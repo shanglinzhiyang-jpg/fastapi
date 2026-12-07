@@ -1,0 +1,11 @@
+{
+  "save": "season.json",
+  "commands": [
+    { "command": "advanceGames", "args": { "n": 10 } },
+    { "command": "getRecent", "args": { "player": "p79", "games": "5,10,20" } },
+    { "command": "getRecent", "args": { "team": "T", "players": true } },
+    { "command": "getSplits", "args": { "player": "p106", "by": "type,course,count" } },
+    { "command": "searchPitches", "args": { "team": "G", "count": "3-2", "type": "fk", "limit": 20 } },
+    { "command": "searchPitches", "args": { "result": "hr", "limit": 50 } }
+  ]
+}

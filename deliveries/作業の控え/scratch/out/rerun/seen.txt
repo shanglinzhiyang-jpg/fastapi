@@ -304,7 +304,44 @@ out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotD_390x844_try2 0
 out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotD_390x844_try3 0
 out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotD_try1 0
 out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotF 0
+out/ci4g1/a/own2_152t.log:CI4_OWN2_DONE
+out/ci4g1/a/own2_152t.log:FAIL G-T4a {"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけで、そのときは次の球のサインはまだ作られていない）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む","missing":["投球の前で止まれない"]}
+out/ci4g1/a/own2_152t.log:UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+out/ci4g1/a/own2_152t.log:UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+out/ci4g1/a/own3_152t.log:CI4_OWN3_DONE
+out/ci4g1/a/own3_152t.log:FAIL I-T6 {"missing":["`v`（答えの形の版）"],"stillThere":[],"secChars":2127}
+out/ci4g1/a/own4_152s.log:CI4_OWN4_DONE
+out/ci4g1/a/own4_152s.log:FAIL J-T4 {"missing":["`exception:'MANUAL'`","判断の監査が無い球","`risk` が null","その球の最初のサイン","`ag` と同じ","専用の欄は記録に無い","答えの形の見分けには使えない","先に NO_GAME・NOT_MY_TEAM が返ることがある","数の型"],"stillThere":["行の `req` は捕手リードAIの要求（第1候補）で、最初のサインと同じとはかぎらない","答えの形の版","NOT_READY（getOwnBatterySign。いつも）"],"secChars":1782}
+out/ci4g1/a/own4_152s.log:FAIL J-T6a {"key":"2005/R/34/11/YB/G","n650":true,"n600":false,"none":null,"null":null,"x":null,"s650":true,"empty":null,"space":false,"true":false,"arr":false,"nan":null,"inf":null,"r599none":false}
+out/ci4g1/a/own4_152s.log:FAIL J-T7 {"headChars":1670,"old":true,"b3":false,"b4":false}
 out/ci4g1/a/own4_152t.log:CI4_OWN4_DONE
+out/ci4g1/a/own_152t.log:CI4_OWN_DONE
+out/ci4g1/a/own_152t.log:FAIL F-T10a {"ok":false,"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけで、そのときは次の球のサインはまだ作られていない）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む"}
+out/ci4g1/ci4g1_a.out:CI4G1_A_DONE 16:13:12
+out/ci4g1/ci4g1_a.out:CI4_OWN2_DONE
+out/ci4g1/ci4g1_a.out:CI4_OWN3_DONE
+out/ci4g1/ci4g1_a.out:CI4_OWN4_DONE
+out/ci4g1/ci4g1_a.out:CI4_OWN_DONE
+out/ci4g1/ci4g1_a.out:E-T2(b) PASS
+out/ci4g1/ci4g1_a.out:EXIT fix2_152t 0
+out/ci4g1/ci4g1_a.out:EXIT fix2_cmp 0
+out/ci4g1/ci4g1_a.out:EXIT memo_152t 0
+out/ci4g1/ci4g1_a.out:EXIT memo_cmp 0
+out/ci4g1/ci4g1_a.out:EXIT own2_152t 0
+out/ci4g1/ci4g1_a.out:EXIT own3_152t 0
+out/ci4g1/ci4g1_a.out:EXIT own4_152s 0
+out/ci4g1/ci4g1_a.out:EXIT own4_cmp 0
+out/ci4g1/ci4g1_a.out:EXIT own_152t 0
+out/ci4g1/ci4g1_a.out:EXIT qcmp22 0
+out/ci4g1/ci4g1_a.out:EXIT quick 0
+out/ci4g1/ci4g1_a.out:EXIT same_hl 0
+out/ci4g1/ci4g1_b.out:CI4G1_B_DONE 16:13:47
+out/ci4g1/ci4g1_b.out:EXIT qa_O57ze7 0
+out/ci4g1/ci4g1_b.out:EXIT qa_diff 0
+out/ci4g1/ci4g1_b.out:EXIT real 0
+out/ci4g1/ci4g1_b.out:EXIT real_cmp 0
+out/ci4g1/ci4g1_b.out:EXIT sh_O57ze7_d0 0
+out/ci4g1/ci4g1_b.out:EXIT sh_O57ze7_d1 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -372,6 +409,8 @@ out/r107/started.txt:r107 start 13:22:38
 out/r107/wait_go.out:==> wait r106 end・CI4E_P1_DONE 12:41:37
 out/r107/wait_go.out:R107-DONE 15:09:03
 out/r107/wait_go.out:r107 start 13:22:38
+out/r108/bp5_map.log:EXIT 1
+out/r108/p61_done.txt:P61-DONE
 out/r108/started.txt:r108 start 15:09:28
 out/r108/wait_go.out:r108 start 15:09:28
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE 14:21:50
