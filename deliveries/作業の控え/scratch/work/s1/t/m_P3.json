@@ -1,0 +1,93 @@
+{
+ "policy": "P3",
+ "timeOnly": false,
+ "seasons": 3,
+ "mode": "legacy",
+ "seed": 41,
+ "steps": [
+  {
+   "s": 0,
+   "what": "season",
+   "ms": 90210,
+   "y": 2004,
+   "cmds": 1,
+   "zs": {
+    "mode": "none",
+    "cap": 3000,
+    "off": false,
+    "size": 398,
+    "calls": 67935,
+    "hit": 67537,
+    "miss": 398,
+    "purge": 0,
+    "evict": 0,
+    "peak": 398,
+    "hitRate": 0.9941414587473321
+   },
+   "heap": 207613376
+  },
+  {
+   "s": 0,
+   "what": "offseason",
+   "ms": 9439,
+   "y": 2005,
+   "cmds": 1,
+   "zs": {
+    "mode": "none",
+    "cap": 3000,
+    "off": false,
+    "size": 711,
+    "calls": 71614,
+    "hit": 70903,
+    "miss": 711,
+    "purge": 0,
+    "evict": 0,
+    "peak": 711,
+    "hitRate": 0.9900717736755383
+   },
+   "heap": 215121048
+  },
+  {
+   "s": 1,
+   "what": "season",
+   "ms": 103623,
+   "y": 2005,
+   "cmds": 1,
+   "zs": {
+    "mode": "none",
+    "cap": 3000,
+    "off": false,
+    "size": 866,
+    "calls": 140510,
+    "hit": 139644,
+    "miss": 866,
+    "purge": 0,
+    "evict": 0,
+    "peak": 866,
+    "hitRate": 0.9938367375987475
+   },
+   "heap": 217588656
+  },
+  {
+   "s": 1,
+   "what": "offseason",
+   "ms": 11548,
+   "y": 2006,
+   "cmds": 1,
+   "zs": {
+    "mode": "none",
+    "cap": 3000,
+    "off": false,
+    "size": 1191,
+    "calls": 144189,
+    "hit": 142998,
+    "miss": 1191,
+    "purge": 0,
+    "evict": 0,
+    "peak": 1191,
+    "hitRate": 0.9917400079062897
+   },
+   "heap": 214942104
+  }
+ ]
+}
