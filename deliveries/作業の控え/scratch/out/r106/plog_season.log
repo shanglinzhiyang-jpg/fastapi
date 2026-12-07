@@ -1,2 +1,5 @@
 heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 12355 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
 heavy.sh: hl を 38 秒待って始めた
+PASS PLOG-S1 1シーズン（2004年巨人・種31・公式戦を最後まで）：一球記録の総数＝公式戦の投球数・記録の大きさ・読む時間 {"done":140,"games":840,"hrp":269836,"bytes":2290904,"json":2358734,"saveJson":12960183,"ids":396,"tp":8,"rk":["inplay/FO","inplay/GO","strike/","foul/","ball/","ball/BB","strike/K","inplay/LO","swing/","inplay/1B","inplay/BUNT","swing/K","inplay/2B","hbp/HBP","inplay/HR","inplay/3B","inplay/ROE","foul/K"],"full":0,"redo":0,"np":269836,"nFilt":3669,"msDecode":45.5,"msCountAll":19.5,"msCountFilt":7.6}
+INFO PLOG-S2 参考（INFO）：シーズンを進める時間（記録あり＝headless127・記録なし＝headless126・同じ種）。順位と乱数の状態が同じ {"secNew":159.3,"secOld":150.8,"ratio":1.056,"sameStandingsAndRng":true}
+EXIT 0

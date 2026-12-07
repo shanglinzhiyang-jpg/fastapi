@@ -1,0 +1,41 @@
+{
+ "R": [
+  {
+   "id": "BP7-04",
+   "d": "BP-143：physics-v1 を legacy にもどしたあと、旧経路で3日進む（失敗 0）。セーブに物理のモードが残らない。同じセーブを読みこんで legacy で進めたものと状態が同じ（読みこみで足される空の欄は除いて比べる。legacy だけの対照も同じ扱い）。もどしたあとは物理は結果を決めない",
+   "st": "PASS",
+   "v": {
+    "physToLegacy": {
+     "fails": [
+      0,
+      0
+     ],
+     "status": {
+      "mode": "legacy",
+      "inSave": false,
+      "decides": false
+     },
+     "sameRaw": true,
+     "sameNorm": true,
+     "rng": true,
+     "season": true
+    },
+    "legacyOnly": {
+     "fails": [
+      0,
+      0
+     ],
+     "status": {
+      "mode": "legacy",
+      "inSave": false,
+      "decides": false
+     },
+     "sameRaw": true,
+     "sameNorm": true,
+     "rng": true,
+     "season": true
+    }
+   }
+  }
+ ]
+}

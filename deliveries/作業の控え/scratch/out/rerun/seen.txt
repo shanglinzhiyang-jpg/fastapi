@@ -80,6 +80,10 @@ out/ci4c/ci4c_go.out:EXIT factmap 0
 out/ci4c/ci4c_sh2.out:CI4C_SH2_DONE 10:57:07
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_2 0
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_3 0
+out/ci4d/ci4d_a.out:EXIT same_hl 0
+out/ci4d/ci4d_b.out:EXIT c2shot2_O57zd4 0
+out/ci4d/ci4d_b.out:EXIT c2shot360_O57zd4 0
+out/ci4d/ci4d_b.out:EXIT c2shotD_O57zd4 0
 out/ci4d/ci4d_go.out:CI4D_BUILD_DONE 11:30:41
 out/ci4d/ci4d_go.out:EXIT factmap 0
 out/r100/bp5_map.log:EXIT 1
