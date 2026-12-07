@@ -1,0 +1,5673 @@
+{
+ "summary": {
+  "file": "dot-npb.O57zf7.html",
+  "names": 200,
+  "counts": {
+   "INJ_PN_F": 102,
+   "INJ_PN_P": 86,
+   "INJ_SEV_F": 15,
+   "INJ_SEV_P": 13,
+   "PN_INJ": 10,
+   "CR_INJ": 70,
+   "なし": 1
+  },
+  "tplId": "p2",
+  "tplKeys": [
+   "align",
+   "cols",
+   "empty",
+   "head",
+   "injBrk",
+   "rh",
+   "t"
+  ],
+  "injBrk": 1,
+  "a_lost": 0,
+  "b_wrap358": [],
+  "c_badCut328": [],
+  "wrapped328": [
+   "死球による右手の甲の|骨折",
+   "死球による左手の甲の|骨折",
+   "自打球による右足の甲の|骨折",
+   "自打球による左足の甲の|骨折",
+   "自打球による右すねの|打撲",
+   "自打球による左すねの|打撲",
+   "右ハムストリングの|部分断裂",
+   "左ハムストリングの|部分断裂",
+   "打球直撃による右すねの|打撲",
+   "打球直撃による左すねの|打撲",
+   "打球直撃による右手の|骨折",
+   "打球直撃による左手の|骨折",
+   "右太もも裏の重度の|肉離れ",
+   "左太もも裏の重度の|肉離れ",
+   "自打球による右足の甲の|打撲",
+   "右足首のねんざ|（靱帯損傷）"
+  ],
+  "u1NoFit328": [],
+  "errors": [],
+  "pass": {
+   "a": true,
+   "b": true,
+   "c": true,
+   "err": true
+  }
+ },
+ "rows": [
+  {
+   "nm": "右太もも裏の肉離れ",
+   "w": 358,
+   "lines": [
+    "右太もも裏の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太もも裏の肉離れ",
+   "w": 328,
+   "lines": [
+    "右太もも裏の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太もも裏の肉離れ",
+   "w": 358,
+   "lines": [
+    "左太もも裏の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太もも裏の肉離れ",
+   "w": 328,
+   "lines": [
+    "左太もも裏の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太もも裏の張り",
+   "w": 358,
+   "lines": [
+    "右太もも裏の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太もも裏の張り",
+   "w": 328,
+   "lines": [
+    "右太もも裏の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太もも裏の張り",
+   "w": 358,
+   "lines": [
+    "左太もも裏の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太もも裏の張り",
+   "w": 328,
+   "lines": [
+    "左太もも裏の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太ももの肉離れ",
+   "w": 358,
+   "lines": [
+    "右太ももの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太ももの肉離れ",
+   "w": 328,
+   "lines": [
+    "右太ももの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太ももの肉離れ",
+   "w": 358,
+   "lines": [
+    "左太ももの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太ももの肉離れ",
+   "w": 328,
+   "lines": [
+    "左太ももの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太ももの張り",
+   "w": 358,
+   "lines": [
+    "右太ももの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太ももの張り",
+   "w": 328,
+   "lines": [
+    "右太ももの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太ももの張り",
+   "w": 358,
+   "lines": [
+    "左太ももの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太ももの張り",
+   "w": 328,
+   "lines": [
+    "左太ももの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ふくらはぎの肉離れ",
+   "w": 358,
+   "lines": [
+    "右ふくらはぎの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ふくらはぎの肉離れ",
+   "w": 328,
+   "lines": [
+    "右ふくらはぎの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ふくらはぎの肉離れ",
+   "w": 358,
+   "lines": [
+    "左ふくらはぎの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ふくらはぎの肉離れ",
+   "w": 328,
+   "lines": [
+    "左ふくらはぎの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ふくらはぎの張り",
+   "w": 358,
+   "lines": [
+    "右ふくらはぎの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ふくらはぎの張り",
+   "w": 328,
+   "lines": [
+    "右ふくらはぎの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ふくらはぎの張り",
+   "w": 358,
+   "lines": [
+    "左ふくらはぎの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ふくらはぎの張り",
+   "w": 328,
+   "lines": [
+    "左ふくらはぎの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首のねんざ",
+   "w": 358,
+   "lines": [
+    "右足首のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首のねんざ",
+   "w": 328,
+   "lines": [
+    "右足首のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首のねんざ",
+   "w": 358,
+   "lines": [
+    "左足首のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首のねんざ",
+   "w": 328,
+   "lines": [
+    "左足首のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首の靱帯損傷",
+   "w": 358,
+   "lines": [
+    "右足首の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首の靱帯損傷",
+   "w": 328,
+   "lines": [
+    "右足首の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首の靱帯損傷",
+   "w": 358,
+   "lines": [
+    "左足首の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首の靱帯損傷",
+   "w": 328,
+   "lines": [
+    "左足首の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの炎症",
+   "w": 358,
+   "lines": [
+    "右ひざの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの炎症",
+   "w": 328,
+   "lines": [
+    "右ひざの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの炎症",
+   "w": 358,
+   "lines": [
+    "左ひざの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの炎症",
+   "w": 328,
+   "lines": [
+    "左ひざの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの打撲",
+   "w": 358,
+   "lines": [
+    "右ひざの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの打撲",
+   "w": 328,
+   "lines": [
+    "右ひざの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの打撲",
+   "w": 358,
+   "lines": [
+    "左ひざの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの打撲",
+   "w": 328,
+   "lines": [
+    "左ひざの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの痛み",
+   "w": 358,
+   "lines": [
+    "右ひざの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの痛み",
+   "w": 328,
+   "lines": [
+    "右ひざの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの痛み",
+   "w": 358,
+   "lines": [
+    "左ひざの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの痛み",
+   "w": 328,
+   "lines": [
+    "左ひざの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰痛",
+   "w": 358,
+   "lines": [
+    "腰痛"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 181.8,
+   "full": 29,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰痛",
+   "w": 328,
+   "lines": [
+    "腰痛"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 158,
+   "full": 29,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰の張り",
+   "w": 358,
+   "lines": [
+    "腰の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 188,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰の張り",
+   "w": 328,
+   "lines": [
+    "腰の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 164.2,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ぎっくり腰",
+   "w": 358,
+   "lines": [
+    "ぎっくり腰"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ぎっくり腰",
+   "w": 328,
+   "lines": [
+    "ぎっくり腰"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰椎の椎間板ヘルニア",
+   "w": 358,
+   "lines": [
+    "腰椎の椎間板ヘルニア"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰椎の椎間板ヘルニア",
+   "w": 328,
+   "lines": [
+    "腰椎の椎間板ヘルニア"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "背中の張り",
+   "w": 358,
+   "lines": [
+    "背中の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "背中の張り",
+   "w": 328,
+   "lines": [
+    "背中の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "背中の痛み",
+   "w": 358,
+   "lines": [
+    "背中の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "背中の痛み",
+   "w": 328,
+   "lines": [
+    "背中の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右わき腹の肉離れ",
+   "w": 358,
+   "lines": [
+    "右わき腹の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右わき腹の肉離れ",
+   "w": 328,
+   "lines": [
+    "右わき腹の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左わき腹の肉離れ",
+   "w": 358,
+   "lines": [
+    "左わき腹の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左わき腹の肉離れ",
+   "w": 328,
+   "lines": [
+    "左わき腹の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右わき腹の痛み",
+   "w": 358,
+   "lines": [
+    "右わき腹の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右わき腹の痛み",
+   "w": 328,
+   "lines": [
+    "右わき腹の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左わき腹の痛み",
+   "w": 358,
+   "lines": [
+    "左わき腹の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左わき腹の痛み",
+   "w": 328,
+   "lines": [
+    "左わき腹の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肋骨の骨折",
+   "w": 358,
+   "lines": [
+    "右肋骨の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肋骨の骨折",
+   "w": 328,
+   "lines": [
+    "右肋骨の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肋骨の骨折",
+   "w": 358,
+   "lines": [
+    "左肋骨の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肋骨の骨折",
+   "w": 328,
+   "lines": [
+    "左肋骨の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肋骨の打撲",
+   "w": 358,
+   "lines": [
+    "右肋骨の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肋骨の打撲",
+   "w": 328,
+   "lines": [
+    "右肋骨の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肋骨の打撲",
+   "w": 358,
+   "lines": [
+    "左肋骨の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肋骨の打撲",
+   "w": 328,
+   "lines": [
+    "左肋骨の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の骨折",
+   "w": 358,
+   "lines": [
+    "右手首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の骨折",
+   "w": 328,
+   "lines": [
+    "右手首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の骨折",
+   "w": 358,
+   "lines": [
+    "左手首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の骨折",
+   "w": 328,
+   "lines": [
+    "左手首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の炎症",
+   "w": 358,
+   "lines": [
+    "右手首の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の炎症",
+   "w": 328,
+   "lines": [
+    "右手首の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の炎症",
+   "w": 358,
+   "lines": [
+    "左手首の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の炎症",
+   "w": 328,
+   "lines": [
+    "左手首の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の腱鞘炎",
+   "w": 358,
+   "lines": [
+    "右手首の腱鞘炎"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の腱鞘炎",
+   "w": 328,
+   "lines": [
+    "右手首の腱鞘炎"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の腱鞘炎",
+   "w": 358,
+   "lines": [
+    "左手首の腱鞘炎"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の腱鞘炎",
+   "w": 328,
+   "lines": [
+    "左手首の腱鞘炎"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "死球による右手首の打撲",
+   "w": 358,
+   "lines": [
+    "死球による右手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "死球による右手首の打撲",
+   "w": 328,
+   "lines": [
+    "死球による右手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "死球による左手首の打撲",
+   "w": 358,
+   "lines": [
+    "死球による左手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "死球による左手首の打撲",
+   "w": 328,
+   "lines": [
+    "死球による左手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "死球による右手の甲の骨折",
+   "w": 358,
+   "lines": [
+    "死球による右手の甲の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "死球による右手の甲の骨折",
+   "w": 328,
+   "lines": [
+    "死球による右手の甲の",
+    "骨折"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "死球による左手の甲の骨折",
+   "w": 358,
+   "lines": [
+    "死球による左手の甲の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "死球による左手の甲の骨折",
+   "w": 328,
+   "lines": [
+    "死球による左手の甲の",
+    "骨折"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "右手の指の骨折",
+   "w": 358,
+   "lines": [
+    "右手の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指の骨折",
+   "w": 328,
+   "lines": [
+    "右手の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指の骨折",
+   "w": 358,
+   "lines": [
+    "左手の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指の骨折",
+   "w": 328,
+   "lines": [
+    "左手の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右親指の靱帯損傷",
+   "w": 358,
+   "lines": [
+    "右親指の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右親指の靱帯損傷",
+   "w": 328,
+   "lines": [
+    "右親指の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左親指の靱帯損傷",
+   "w": 358,
+   "lines": [
+    "左親指の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左親指の靱帯損傷",
+   "w": 328,
+   "lines": [
+    "左親指の靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指のねんざ",
+   "w": 358,
+   "lines": [
+    "右手の指のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指のねんざ",
+   "w": 328,
+   "lines": [
+    "右手の指のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指のねんざ",
+   "w": 358,
+   "lines": [
+    "左手の指のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指のねんざ",
+   "w": 328,
+   "lines": [
+    "左手の指のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の脱臼",
+   "w": 358,
+   "lines": [
+    "右肩の脱臼"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の脱臼",
+   "w": 328,
+   "lines": [
+    "右肩の脱臼"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の脱臼",
+   "w": 358,
+   "lines": [
+    "左肩の脱臼"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の脱臼",
+   "w": 328,
+   "lines": [
+    "左肩の脱臼"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の炎症",
+   "w": 358,
+   "lines": [
+    "右肩の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の炎症",
+   "w": 328,
+   "lines": [
+    "右肩の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の炎症",
+   "w": 358,
+   "lines": [
+    "左肩の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の炎症",
+   "w": 328,
+   "lines": [
+    "左肩の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの炎症",
+   "w": 358,
+   "lines": [
+    "右ひじの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの炎症",
+   "w": 328,
+   "lines": [
+    "右ひじの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの炎症",
+   "w": 358,
+   "lines": [
+    "左ひじの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの炎症",
+   "w": 328,
+   "lines": [
+    "左ひじの炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "首の寝違え",
+   "w": 358,
+   "lines": [
+    "首の寝違え"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "首の寝違え",
+   "w": 328,
+   "lines": [
+    "首の寝違え"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "首の痛み",
+   "w": 358,
+   "lines": [
+    "首の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 188,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "首の痛み",
+   "w": 328,
+   "lines": [
+    "首の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 164.2,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右股関節の痛み",
+   "w": 358,
+   "lines": [
+    "右股関節の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右股関節の痛み",
+   "w": 328,
+   "lines": [
+    "右股関節の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左股関節の痛み",
+   "w": 358,
+   "lines": [
+    "左股関節の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左股関節の痛み",
+   "w": 328,
+   "lines": [
+    "左股関節の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右内転筋の肉離れ",
+   "w": 358,
+   "lines": [
+    "右内転筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右内転筋の肉離れ",
+   "w": 328,
+   "lines": [
+    "右内転筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左内転筋の肉離れ",
+   "w": 358,
+   "lines": [
+    "左内転筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左内転筋の肉離れ",
+   "w": 328,
+   "lines": [
+    "左内転筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "自打球による右足の甲の骨折",
+   "w": 358,
+   "lines": [
+    "自打球による右足の甲の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "自打球による右足の甲の骨折",
+   "w": 328,
+   "lines": [
+    "自打球による右足の甲の",
+    "骨折"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "自打球による左足の甲の骨折",
+   "w": 358,
+   "lines": [
+    "自打球による左足の甲の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "自打球による左足の甲の骨折",
+   "w": 328,
+   "lines": [
+    "自打球による左足の甲の",
+    "骨折"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "自打球による右すねの打撲",
+   "w": 358,
+   "lines": [
+    "自打球による右すねの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "自打球による右すねの打撲",
+   "w": 328,
+   "lines": [
+    "自打球による右すねの",
+    "打撲"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "自打球による左すねの打撲",
+   "w": 358,
+   "lines": [
+    "自打球による左すねの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "自打球による左すねの打撲",
+   "w": 328,
+   "lines": [
+    "自打球による左すねの",
+    "打撲"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "右かかとの痛み",
+   "w": 358,
+   "lines": [
+    "右かかとの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右かかとの痛み",
+   "w": 328,
+   "lines": [
+    "右かかとの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左かかとの痛み",
+   "w": 358,
+   "lines": [
+    "左かかとの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左かかとの痛み",
+   "w": 328,
+   "lines": [
+    "左かかとの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足の指の骨折",
+   "w": 358,
+   "lines": [
+    "右足の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足の指の骨折",
+   "w": 328,
+   "lines": [
+    "右足の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足の指の骨折",
+   "w": 358,
+   "lines": [
+    "左足の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足の指の骨折",
+   "w": 328,
+   "lines": [
+    "左足の指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "頭部への死球",
+   "w": 358,
+   "lines": [
+    "頭部への死球"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "頭部への死球",
+   "w": 328,
+   "lines": [
+    "頭部への死球"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "顔面への死球",
+   "w": 358,
+   "lines": [
+    "顔面への死球"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "顔面への死球",
+   "w": 328,
+   "lines": [
+    "顔面への死球"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "胸の打撲",
+   "w": 358,
+   "lines": [
+    "胸の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 188,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "胸の打撲",
+   "w": 328,
+   "lines": [
+    "胸の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 164.2,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右アキレス腱の炎症",
+   "w": 358,
+   "lines": [
+    "右アキレス腱の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右アキレス腱の炎症",
+   "w": 328,
+   "lines": [
+    "右アキレス腱の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左アキレス腱の炎症",
+   "w": 358,
+   "lines": [
+    "左アキレス腱の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左アキレス腱の炎症",
+   "w": 328,
+   "lines": [
+    "左アキレス腱の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの半月板の炎症",
+   "w": 358,
+   "lines": [
+    "右ひざの半月板の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの半月板の炎症",
+   "w": 328,
+   "lines": [
+    "右ひざの半月板の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの半月板の炎症",
+   "w": 358,
+   "lines": [
+    "左ひざの半月板の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの半月板の炎症",
+   "w": 328,
+   "lines": [
+    "左ひざの半月板の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首の捻挫（再発）",
+   "w": 358,
+   "lines": [
+    "右足首の捻挫（再発）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首の捻挫（再発）",
+   "w": 328,
+   "lines": [
+    "右足首の捻挫（再発）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首の捻挫（再発）",
+   "w": 358,
+   "lines": [
+    "左足首の捻挫（再発）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首の捻挫（再発）",
+   "w": 328,
+   "lines": [
+    "左足首の捻挫（再発）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太ももの打撲",
+   "w": 358,
+   "lines": [
+    "右太ももの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太ももの打撲",
+   "w": 328,
+   "lines": [
+    "右太ももの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太ももの打撲",
+   "w": 358,
+   "lines": [
+    "左太ももの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太ももの打撲",
+   "w": 328,
+   "lines": [
+    "左太ももの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ハムストリングの部分断裂",
+   "w": 358,
+   "lines": [
+    "右ハムストリングの部分断裂"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ハムストリングの部分断裂",
+   "w": 328,
+   "lines": [
+    "右ハムストリングの",
+    "部分断裂"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "左ハムストリングの部分断裂",
+   "w": 358,
+   "lines": [
+    "左ハムストリングの部分断裂"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ハムストリングの部分断裂",
+   "w": 328,
+   "lines": [
+    "左ハムストリングの",
+    "部分断裂"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "右肩の打撲",
+   "w": 358,
+   "lines": [
+    "右肩の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の打撲",
+   "w": 328,
+   "lines": [
+    "右肩の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の打撲",
+   "w": 358,
+   "lines": [
+    "左肩の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の打撲",
+   "w": 328,
+   "lines": [
+    "左肩の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの打撲（死球）",
+   "w": 358,
+   "lines": [
+    "右ひじの打撲（死球）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの打撲（死球）",
+   "w": 328,
+   "lines": [
+    "右ひじの打撲（死球）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの打撲（死球）",
+   "w": 358,
+   "lines": [
+    "左ひじの打撲（死球）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの打撲（死球）",
+   "w": 328,
+   "lines": [
+    "左ひじの打撲（死球）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の痛み",
+   "w": 358,
+   "lines": [
+    "右手首の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の痛み",
+   "w": 328,
+   "lines": [
+    "右手首の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の痛み",
+   "w": 358,
+   "lines": [
+    "左手首の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の痛み",
+   "w": 328,
+   "lines": [
+    "左手首の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足の裏の痛み",
+   "w": 358,
+   "lines": [
+    "右足の裏の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足の裏の痛み",
+   "w": 328,
+   "lines": [
+    "右足の裏の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足の裏の痛み",
+   "w": 358,
+   "lines": [
+    "左足の裏の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足の裏の痛み",
+   "w": 328,
+   "lines": [
+    "左足の裏の痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右すねの疲労骨折",
+   "w": 358,
+   "lines": [
+    "右すねの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右すねの疲労骨折",
+   "w": 328,
+   "lines": [
+    "右すねの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左すねの疲労骨折",
+   "w": 358,
+   "lines": [
+    "左すねの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左すねの疲労骨折",
+   "w": 328,
+   "lines": [
+    "左すねの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰の打撲",
+   "w": 358,
+   "lines": [
+    "腰の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 188,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "腰の打撲",
+   "w": 328,
+   "lines": [
+    "腰の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 164.2,
+   "full": 58,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右わき腹の張り",
+   "w": 358,
+   "lines": [
+    "右わき腹の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右わき腹の張り",
+   "w": 328,
+   "lines": [
+    "右わき腹の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左わき腹の張り",
+   "w": 358,
+   "lines": [
+    "左わき腹の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左わき腹の張り",
+   "w": 328,
+   "lines": [
+    "左わき腹の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "インフルエンザ",
+   "w": 358,
+   "lines": [
+    "インフルエンザ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "インフルエンザ",
+   "w": 328,
+   "lines": [
+    "インフルエンザ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "急性胃腸炎",
+   "w": 358,
+   "lines": [
+    "急性胃腸炎"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "急性胃腸炎",
+   "w": 328,
+   "lines": [
+    "急性胃腸炎"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "発熱（体調不良）",
+   "w": 358,
+   "lines": [
+    "発熱（体調不良）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "発熱（体調不良）",
+   "w": 328,
+   "lines": [
+    "発熱（体調不良）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "虫垂炎（手術）",
+   "w": 358,
+   "lines": [
+    "虫垂炎（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "虫垂炎（手術）",
+   "w": 328,
+   "lines": [
+    "虫垂炎（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の違和感",
+   "w": 358,
+   "lines": [
+    "右肩の違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の違和感",
+   "w": 328,
+   "lines": [
+    "右肩の違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の違和感",
+   "w": 358,
+   "lines": [
+    "左肩の違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の違和感",
+   "w": 328,
+   "lines": [
+    "左肩の違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の張り",
+   "w": 358,
+   "lines": [
+    "右肩の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の張り",
+   "w": 328,
+   "lines": [
+    "右肩の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の張り",
+   "w": 358,
+   "lines": [
+    "左肩の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の張り",
+   "w": 328,
+   "lines": [
+    "左肩の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩のインピンジメント",
+   "w": 358,
+   "lines": [
+    "右肩のインピンジメント"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩のインピンジメント",
+   "w": 328,
+   "lines": [
+    "右肩のインピンジメント"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩のインピンジメント",
+   "w": 358,
+   "lines": [
+    "左肩のインピンジメント"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩のインピンジメント",
+   "w": 328,
+   "lines": [
+    "左肩のインピンジメント"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの張り",
+   "w": 358,
+   "lines": [
+    "右ひじの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの張り",
+   "w": 328,
+   "lines": [
+    "右ひじの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの張り",
+   "w": 358,
+   "lines": [
+    "左ひじの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの張り",
+   "w": 328,
+   "lines": [
+    "左ひじの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの違和感",
+   "w": 358,
+   "lines": [
+    "右ひじの違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの違和感",
+   "w": 328,
+   "lines": [
+    "右ひじの違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの違和感",
+   "w": 358,
+   "lines": [
+    "左ひじの違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの違和感",
+   "w": 328,
+   "lines": [
+    "左ひじの違和感"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの靱帯の部分損傷",
+   "w": 358,
+   "lines": [
+    "右ひじの靱帯の部分損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの靱帯の部分損傷",
+   "w": 328,
+   "lines": [
+    "右ひじの靱帯の部分損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの靱帯の部分損傷",
+   "w": 358,
+   "lines": [
+    "左ひじの靱帯の部分損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの靱帯の部分損傷",
+   "w": 328,
+   "lines": [
+    "左ひじの靱帯の部分損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの遊離軟骨",
+   "w": 358,
+   "lines": [
+    "右ひじの遊離軟骨"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの遊離軟骨",
+   "w": 328,
+   "lines": [
+    "右ひじの遊離軟骨"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの遊離軟骨",
+   "w": 358,
+   "lines": [
+    "左ひじの遊離軟骨"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの遊離軟骨",
+   "w": 328,
+   "lines": [
+    "左ひじの遊離軟骨"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右前腕の張り",
+   "w": 358,
+   "lines": [
+    "右前腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右前腕の張り",
+   "w": 328,
+   "lines": [
+    "右前腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左前腕の張り",
+   "w": 358,
+   "lines": [
+    "左前腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左前腕の張り",
+   "w": 328,
+   "lines": [
+    "左前腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右前腕の肉離れ",
+   "w": 358,
+   "lines": [
+    "右前腕の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右前腕の肉離れ",
+   "w": 328,
+   "lines": [
+    "右前腕の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左前腕の肉離れ",
+   "w": 358,
+   "lines": [
+    "左前腕の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左前腕の肉離れ",
+   "w": 328,
+   "lines": [
+    "左前腕の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指のまめ",
+   "w": 358,
+   "lines": [
+    "右手の指のまめ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指のまめ",
+   "w": 328,
+   "lines": [
+    "右手の指のまめ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指のまめ",
+   "w": 358,
+   "lines": [
+    "左手の指のまめ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指のまめ",
+   "w": 328,
+   "lines": [
+    "左手の指のまめ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指の爪の割れ",
+   "w": 358,
+   "lines": [
+    "右手の指の爪の割れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指の爪の割れ",
+   "w": 328,
+   "lines": [
+    "右手の指の爪の割れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指の爪の割れ",
+   "w": 358,
+   "lines": [
+    "左手の指の爪の割れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指の爪の割れ",
+   "w": 328,
+   "lines": [
+    "左手の指の爪の割れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指の血行障害",
+   "w": 358,
+   "lines": [
+    "右手の指の血行障害"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指の血行障害",
+   "w": 328,
+   "lines": [
+    "右手の指の血行障害"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指の血行障害",
+   "w": 358,
+   "lines": [
+    "左手の指の血行障害"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指の血行障害",
+   "w": 328,
+   "lines": [
+    "左手の指の血行障害"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の疲労",
+   "w": 358,
+   "lines": [
+    "右肩の疲労"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の疲労",
+   "w": 328,
+   "lines": [
+    "右肩の疲労"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の疲労",
+   "w": 358,
+   "lines": [
+    "左肩の疲労"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の疲労",
+   "w": 328,
+   "lines": [
+    "左肩の疲労"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の筋肉の張り",
+   "w": 358,
+   "lines": [
+    "右肩の筋肉の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の筋肉の張り",
+   "w": 328,
+   "lines": [
+    "右肩の筋肉の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の筋肉の張り",
+   "w": 358,
+   "lines": [
+    "左肩の筋肉の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の筋肉の張り",
+   "w": 328,
+   "lines": [
+    "左肩の筋肉の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の関節の炎症",
+   "w": 358,
+   "lines": [
+    "右肩の関節の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の関節の炎症",
+   "w": 328,
+   "lines": [
+    "右肩の関節の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の関節の炎症",
+   "w": 358,
+   "lines": [
+    "左肩の関節の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の関節の炎症",
+   "w": 328,
+   "lines": [
+    "左肩の関節の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの神経の炎症",
+   "w": 358,
+   "lines": [
+    "右ひじの神経の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの神経の炎症",
+   "w": 328,
+   "lines": [
+    "右ひじの神経の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの神経の炎症",
+   "w": 358,
+   "lines": [
+    "左ひじの神経の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの神経の炎症",
+   "w": 328,
+   "lines": [
+    "左ひじの神経の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの痛み",
+   "w": 358,
+   "lines": [
+    "右ひじの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの痛み",
+   "w": 328,
+   "lines": [
+    "右ひじの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの痛み",
+   "w": 358,
+   "lines": [
+    "左ひじの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの痛み",
+   "w": 328,
+   "lines": [
+    "左ひじの痛み"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの骨のとげ",
+   "w": 358,
+   "lines": [
+    "右ひじの骨のとげ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの骨のとげ",
+   "w": 328,
+   "lines": [
+    "右ひじの骨のとげ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの骨のとげ",
+   "w": 358,
+   "lines": [
+    "左ひじの骨のとげ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの骨のとげ",
+   "w": 328,
+   "lines": [
+    "左ひじの骨のとげ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右前腕の炎症",
+   "w": 358,
+   "lines": [
+    "右前腕の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右前腕の炎症",
+   "w": 328,
+   "lines": [
+    "右前腕の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左前腕の炎症",
+   "w": 358,
+   "lines": [
+    "左前腕の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左前腕の炎症",
+   "w": 328,
+   "lines": [
+    "左前腕の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右上腕の張り",
+   "w": 358,
+   "lines": [
+    "右上腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右上腕の張り",
+   "w": 328,
+   "lines": [
+    "右上腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左上腕の張り",
+   "w": 358,
+   "lines": [
+    "左上腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左上腕の張り",
+   "w": 328,
+   "lines": [
+    "左上腕の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右上腕二頭筋の炎症",
+   "w": 358,
+   "lines": [
+    "右上腕二頭筋の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右上腕二頭筋の炎症",
+   "w": 328,
+   "lines": [
+    "右上腕二頭筋の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左上腕二頭筋の炎症",
+   "w": 358,
+   "lines": [
+    "左上腕二頭筋の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左上腕二頭筋の炎症",
+   "w": 328,
+   "lines": [
+    "左上腕二頭筋の炎症"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指のしびれ",
+   "w": 358,
+   "lines": [
+    "右手の指のしびれ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手の指のしびれ",
+   "w": 328,
+   "lines": [
+    "右手の指のしびれ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指のしびれ",
+   "w": 358,
+   "lines": [
+    "左手の指のしびれ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の指のしびれ",
+   "w": 328,
+   "lines": [
+    "左手の指のしびれ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩甲骨まわりの張り",
+   "w": 358,
+   "lines": [
+    "右肩甲骨まわりの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩甲骨まわりの張り",
+   "w": 328,
+   "lines": [
+    "右肩甲骨まわりの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩甲骨まわりの張り",
+   "w": 358,
+   "lines": [
+    "左肩甲骨まわりの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩甲骨まわりの張り",
+   "w": 328,
+   "lines": [
+    "左肩甲骨まわりの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右広背筋の肉離れ",
+   "w": 358,
+   "lines": [
+    "右広背筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右広背筋の肉離れ",
+   "w": 328,
+   "lines": [
+    "右広背筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左広背筋の肉離れ",
+   "w": 358,
+   "lines": [
+    "左広背筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左広背筋の肉離れ",
+   "w": 328,
+   "lines": [
+    "左広背筋の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肋骨の疲労骨折",
+   "w": 358,
+   "lines": [
+    "右肋骨の疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肋骨の疲労骨折",
+   "w": 328,
+   "lines": [
+    "右肋骨の疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肋骨の疲労骨折",
+   "w": 358,
+   "lines": [
+    "左肋骨の疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肋骨の疲労骨折",
+   "w": 328,
+   "lines": [
+    "左肋骨の疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右股関節の張り",
+   "w": 358,
+   "lines": [
+    "右股関節の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右股関節の張り",
+   "w": 328,
+   "lines": [
+    "右股関節の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左股関節の張り",
+   "w": 358,
+   "lines": [
+    "左股関節の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左股関節の張り",
+   "w": 328,
+   "lines": [
+    "左股関節の張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "打球直撃による右すねの打撲",
+   "w": 358,
+   "lines": [
+    "打球直撃による右すねの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "打球直撃による右すねの打撲",
+   "w": 328,
+   "lines": [
+    "打球直撃による右すねの",
+    "打撲"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "打球直撃による左すねの打撲",
+   "w": 358,
+   "lines": [
+    "打球直撃による左すねの打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "打球直撃による左すねの打撲",
+   "w": 328,
+   "lines": [
+    "打球直撃による左すねの",
+    "打撲"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "打球直撃による右手の骨折",
+   "w": 358,
+   "lines": [
+    "打球直撃による右手の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "打球直撃による右手の骨折",
+   "w": 328,
+   "lines": [
+    "打球直撃による右手の",
+    "骨折"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "打球直撃による左手の骨折",
+   "w": 358,
+   "lines": [
+    "打球直撃による左手の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "打球直撃による左手の骨折",
+   "w": 328,
+   "lines": [
+    "打球直撃による左手の",
+    "骨折"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "右ひざの前十字靱帯損傷",
+   "w": 358,
+   "lines": [
+    "右ひざの前十字靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの前十字靱帯損傷",
+   "w": 328,
+   "lines": [
+    "右ひざの前十字靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの前十字靱帯損傷",
+   "w": 358,
+   "lines": [
+    "左ひざの前十字靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの前十字靱帯損傷",
+   "w": 328,
+   "lines": [
+    "左ひざの前十字靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの半月板損傷",
+   "w": 358,
+   "lines": [
+    "右ひざの半月板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの半月板損傷",
+   "w": 328,
+   "lines": [
+    "右ひざの半月板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの半月板損傷",
+   "w": 358,
+   "lines": [
+    "左ひざの半月板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの半月板損傷",
+   "w": 328,
+   "lines": [
+    "左ひざの半月板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首の骨折",
+   "w": 358,
+   "lines": [
+    "右足首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首の骨折",
+   "w": 328,
+   "lines": [
+    "右足首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首の骨折",
+   "w": 358,
+   "lines": [
+    "左足首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左足首の骨折",
+   "w": 328,
+   "lines": [
+    "左足首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の骨折（手術）",
+   "w": 358,
+   "lines": [
+    "右手首の骨折（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の骨折（手術）",
+   "w": 328,
+   "lines": [
+    "右手首の骨折（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の骨折（手術）",
+   "w": 358,
+   "lines": [
+    "左手首の骨折（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の骨折（手術）",
+   "w": 328,
+   "lines": [
+    "左手首の骨折（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 145,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "椎間板ヘルニア（手術）",
+   "w": 358,
+   "lines": [
+    "椎間板ヘルニア（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "椎間板ヘルニア（手術）",
+   "w": 328,
+   "lines": [
+    "椎間板ヘルニア（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の脱臼（手術）",
+   "w": 358,
+   "lines": [
+    "右肩の脱臼（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の脱臼（手術）",
+   "w": 328,
+   "lines": [
+    "右肩の脱臼（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の脱臼（手術）",
+   "w": 358,
+   "lines": [
+    "左肩の脱臼（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の脱臼（手術）",
+   "w": 328,
+   "lines": [
+    "左肩の脱臼（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太もも裏の重度の肉離れ",
+   "w": 358,
+   "lines": [
+    "右太もも裏の重度の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右太もも裏の重度の肉離れ",
+   "w": 328,
+   "lines": [
+    "右太もも裏の重度の",
+    "肉離れ"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "左太もも裏の重度の肉離れ",
+   "w": 358,
+   "lines": [
+    "左太もも裏の重度の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左太もも裏の重度の肉離れ",
+   "w": 328,
+   "lines": [
+    "左太もも裏の重度の",
+    "肉離れ"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "右ひざの靱帯損傷",
+   "w": 358,
+   "lines": [
+    "右ひざの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひざの靱帯損傷",
+   "w": 328,
+   "lines": [
+    "右ひざの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの靱帯損傷",
+   "w": 358,
+   "lines": [
+    "左ひざの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひざの靱帯損傷",
+   "w": 328,
+   "lines": [
+    "左ひざの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの靱帯損傷",
+   "w": 358,
+   "lines": [
+    "右ひじの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの靱帯損傷",
+   "w": 328,
+   "lines": [
+    "右ひじの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの靱帯損傷",
+   "w": 358,
+   "lines": [
+    "左ひじの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの靱帯損傷",
+   "w": 328,
+   "lines": [
+    "左ひじの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の関節唇損傷",
+   "w": 358,
+   "lines": [
+    "右肩の関節唇損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の関節唇損傷",
+   "w": 328,
+   "lines": [
+    "右肩の関節唇損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の関節唇損傷",
+   "w": 358,
+   "lines": [
+    "左肩の関節唇損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の関節唇損傷",
+   "w": 328,
+   "lines": [
+    "左肩の関節唇損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の腱板損傷",
+   "w": 358,
+   "lines": [
+    "右肩の腱板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右肩の腱板損傷",
+   "w": 328,
+   "lines": [
+    "右肩の腱板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の腱板損傷",
+   "w": 358,
+   "lines": [
+    "左肩の腱板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左肩の腱板損傷",
+   "w": 328,
+   "lines": [
+    "左肩の腱板損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの疲労骨折",
+   "w": 358,
+   "lines": [
+    "右ひじの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの疲労骨折",
+   "w": 328,
+   "lines": [
+    "右ひじの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの疲労骨折",
+   "w": 358,
+   "lines": [
+    "左ひじの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの疲労骨折",
+   "w": 328,
+   "lines": [
+    "左ひじの疲労骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの遊離軟骨（手術）",
+   "w": 358,
+   "lines": [
+    "右ひじの遊離軟骨（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじの遊離軟骨（手術）",
+   "w": 328,
+   "lines": [
+    "右ひじの遊離軟骨（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの遊離軟骨（手術）",
+   "w": 358,
+   "lines": [
+    "左ひじの遊離軟骨（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左ひじの遊離軟骨（手術）",
+   "w": 328,
+   "lines": [
+    "左ひじの遊離軟骨（手術）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 174,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "太ももの肉離れ",
+   "w": 358,
+   "lines": [
+    "太ももの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "太ももの肉離れ",
+   "w": 328,
+   "lines": [
+    "太ももの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ひじの張り",
+   "w": 358,
+   "lines": [
+    "ひじの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ひじの張り",
+   "w": 328,
+   "lines": [
+    "ひじの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "足首のねんざ",
+   "w": 358,
+   "lines": [
+    "足首のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "足首のねんざ",
+   "w": 328,
+   "lines": [
+    "足首のねんざ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "わき腹の肉離れ",
+   "w": 358,
+   "lines": [
+    "わき腹の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "わき腹の肉離れ",
+   "w": 328,
+   "lines": [
+    "わき腹の肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "手首の骨折",
+   "w": 358,
+   "lines": [
+    "手首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 191.3,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "手首の骨折",
+   "w": 328,
+   "lines": [
+    "手首の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 167.5,
+   "full": 72.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ひざの靱帯損傷",
+   "w": 358,
+   "lines": [
+    "ひざの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ひざの靱帯損傷",
+   "w": 328,
+   "lines": [
+    "ひざの靱帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ハムストリングの肉離れ",
+   "w": 358,
+   "lines": [
+    "ハムストリングの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ハムストリングの肉離れ",
+   "w": 328,
+   "lines": [
+    "ハムストリングの肉離れ"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ふくらはぎの張り",
+   "w": 358,
+   "lines": [
+    "ふくらはぎの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "ふくらはぎの張り",
+   "w": 328,
+   "lines": [
+    "ふくらはぎの張り"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 116,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の打撲",
+   "w": 358,
+   "lines": [
+    "右手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手首の打撲",
+   "w": 328,
+   "lines": [
+    "右手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の打撲",
+   "w": 358,
+   "lines": [
+    "左手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手首の打撲",
+   "w": 328,
+   "lines": [
+    "左手首の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 87,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "自打球による右足の甲の打撲",
+   "w": 358,
+   "lines": [
+    "自打球による右足の甲の打撲"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "自打球による右足の甲の打撲",
+   "w": 328,
+   "lines": [
+    "自打球による右足の甲の",
+    "打撲"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "右足首のねんざ（靱帯損傷）",
+   "w": 358,
+   "lines": [
+    "右足首のねんざ（靱帯損傷）"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右足首のねんざ（靱帯損傷）",
+   "w": 328,
+   "lines": [
+    "右足首のねんざ",
+    "（靱帯損傷）"
+   ],
+   "joined": true,
+   "wrapped": true,
+   "badCuts": [],
+   "aw": 170,
+   "full": 188.5,
+   "u1Fit": true,
+   "rh": 62
+  },
+  {
+   "nm": "右手人さし指の骨折",
+   "w": 358,
+   "lines": [
+    "右手人さし指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右手人さし指の骨折",
+   "w": 328,
+   "lines": [
+    "右手人さし指の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじのじん帯損傷",
+   "w": 358,
+   "lines": [
+    "右ひじのじん帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "右ひじのじん帯損傷",
+   "w": 328,
+   "lines": [
+    "右ひじのじん帯損傷"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 130.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の甲の骨折",
+   "w": 358,
+   "lines": [
+    "左手の甲の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左手の甲の骨折",
+   "w": 328,
+   "lines": [
+    "左手の甲の骨折"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左アキレス腱の部分断裂",
+   "w": 358,
+   "lines": [
+    "左アキレス腱の部分断裂"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "左アキレス腱の部分断裂",
+   "w": 328,
+   "lines": [
+    "左アキレス腱の部分断裂"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 159.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "名前の記録なし",
+   "w": 358,
+   "lines": [
+    "名前の記録なし"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 193.8,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  },
+  {
+   "nm": "名前の記録なし",
+   "w": 328,
+   "lines": [
+    "名前の記録なし"
+   ],
+   "joined": true,
+   "wrapped": false,
+   "badCuts": [],
+   "aw": 170,
+   "full": 101.5,
+   "u1Fit": true,
+   "rh": 46
+  }
+ ]
+}
