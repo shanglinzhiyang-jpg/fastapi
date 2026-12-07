@@ -2,7 +2,7 @@
 // 計画：deliveries/CI4/第3段/CI4_S3_1_PLAN.md §2（基準は試験の前に決めた）。書いた時刻はファイルの保存の時刻を見ること。
 // node --expose-gc s31_t2.js <headlessDir> <out.json> [--years 2004,2011] [--save <dir>]
 //   ・same_hl と同じ始め方（2004 巨人 種21・2011 日本ハム 種22）で1シーズン（legacy）。
-//   ・足した欄（N.plog.y[年] の xv・xt、N.plog.y[年].g[i] の x・xo・xb）を除いたセーブの hash、すべての試合の G.s・年の表（id・tp・rk）の hash、
+//   ・足した欄（N.plog.y[年] の xv・xt、N.plog.y[年].g[i] の x・xo・xb・xs）を除いたセーブの hash、すべての試合の G.s・年の表（id・tp・rk）の hash、
 //     状態・乱数・時計・1035 の記録の hash、足した欄の数え（x の長さ＝4×(n−xo) かどうか）、N.plog とセーブの大きさ（JSON・gzip）、時間。
 //   ・前の版（足した欄が無い）でも同じに回る（足した欄が無いときは 0 と数える）。
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
@@ -17,7 +17,7 @@ const R = { hd: path.basename(path.resolve(hd)), cond: { engineSha256: shaF(path
 const put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
 const stH = H => { const N = H._N(), S = N.S || {}; return hh([S.st, S.bs, S.ps, S.done, Object.values(N.L.players).map(p => [p.n, p.con, p.pow, p.ctl, p.team, p.inj, p.tr]), H._rngState()]); };
 // 足した欄を除く JSON（年の物と試合の物を集めておき、その物のキーだけを外す）
-const ADD_Y = new Set(['xv', 'xt']), ADD_G = new Set(['x', 'xo', 'xb']);
+const ADD_Y = new Set(['xv', 'xt']), ADD_G = new Set(['x', 'xo', 'xb', 'xs']);
 function stripJSON(root, N) {
   const ys = new Set(), gs = new Set(), L = N && N.plog;
   if (L && L.y && typeof L.y === 'object') for (const k of Object.keys(L.y)) { const Y = L.y[k]; if (Y && typeof Y === 'object') { ys.add(Y); if (Array.isArray(Y.g)) for (const G of Y.g) if (G && typeof G === 'object') gs.add(G); } }
@@ -32,7 +32,7 @@ function plogStats(N) {
     for (const G of Y.g) {
       games++; pitches += G.n || 0; gsAll.push([k, G.g, G.d, G.h, G.a, G.p, G.n, G.s]);
       if (G.xb) { xb++; continue; }
-      if (typeof G.x === 'string') { withX++; xLen += G.x.length; const xo = G.xo || 0; if (xo > 0) xo0++; xPitches += G.x.length / 4; if (G.x.length !== 4 * ((G.n || 0) - xo)) bad++; }
+      if (typeof G.x === 'string') { withX++; xLen += G.x.length; const xo = G.xo || 0; if (xo > 0) xo0++; xPitches += G.x.length / 4; if (G.x.length !== 4 * ((G.n || 0) - xo) || (G.xs != null && G.xs !== (G.s || '').length)) bad++; }
     }
     tabs.push([k, Y.id, Y.tp, Y.rk, Y.n, Y.on, Y.full || null, Y.redo || null, Y.nocur || null]);
     out.years[k] = { games, pitches, n: Y.n, withX, xb, xLen, xPitches, lenBad: bad, startedMid: xo0, xv: Y.xv === undefined ? null : Y.xv, xt: Array.isArray(Y.xt) ? Y.xt.slice() : null };
