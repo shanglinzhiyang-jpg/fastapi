@@ -1,0 +1,12 @@
+134849c134849,134853
+< //  ・第2段.2b-2（2026-12-07）：own の答えの source の文を正確にし（全球団で共通の直近3試合・確定したサインだけ・試合の途中の球は入らない）、
+---
+> //  ・第2段.2c-1：球跡タブ・分析タブの画面の直し（凡例を行の頭の印に・合意の枠・十字の位置・行の名前と折り返し・表の左の列）。ヘッドレスの答えは同じ。
+> //  ・第2段.2b-4：cut は、行が600以上で pitches が数の型（number）で有限のときだけ真偽を出し、ほかは null（I-T11 の指摘4）。この注の言い方も直した（指摘3）。
+> //  ・第2段.2b-3：own の答えの source の文を「記録が詳しく残った試合の直近3つ（列は全球団で1つ。ふつうは自分の球団の試合だけが詳しく残る）」に直し、
+> //    cut は行が600以上で pitches が無い古い記録のとき null にした（G-T14 の指摘）。
+> //  ・第2段.2b-2（2026-12-07）：own の答えの source の文を足し（確定したサインだけ・試合の途中の球は入らない。記録の範囲の言い方は 2b-3 で直した）、
+135416c135420
+<     out.games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, score: g.score, n: rows.length, cut: all.length < 600 ? false : Number.isFinite(Number(g.pitches)) && g.pitches !== null && g.pitches !== '' ? Number(g.pitches) > all.length : null, rows });   // cut：600球の上限で行が切れた（第2段.2b-2。pitches そのものは返さない）。第2段.2b-3：行が600以上で pitches が数でない（古い記録）ときは null（分からない）
+---
+>     out.games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, score: g.score, n: rows.length, cut: all.length < 600 ? false : typeof g.pitches === 'number' && Number.isFinite(g.pitches) ? g.pitches > all.length : null, rows });   /* 第2段.2b-4：数の型で有限のときだけ（文字・真偽・配列などは null） */   // cut：600球の上限で行が切れた（第2段.2b-2。pitches そのものは返さない）。第2段.2b-3：行が600以上で pitches が数でない（古い記録）ときは null（分からない）

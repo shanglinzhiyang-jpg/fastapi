@@ -1,0 +1,18 @@
+PASS F-T4a {"my":"G","rows":514,"notMine":0}
+PASS F-T4b {"answer":514,"rows":514,"expect":514,"sameRows":true}
+PASS F-T4c {"oppRows":0,"oppTeams":["YB","C"]}
+PASS F-T4d {"answer":444,"expect":444}
+PASS F-T4e {"badKeys":[]}
+PASS F-T5a {"opp":"YB","ok":false,"code":"NOT_MY_TEAM"}
+PASS F-T5b {"a":"e176d2f9cb6c4640","b":"e176d2f9cb6c4640"}
+FAIL F-T10a {"ok":false,"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけで、そのときは次の球のサインはまだ作られていない）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む"}
+PASS F-T10b {"before":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"}}
+PASS F-T10c {"code":"NOT_MY_TEAM"}
+PASS F-T8 {"before":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"roChanged":0,"differentAnswers":0}
+PASS F-T9 {"first":"8396e41c8f40145c","again":"8396e41c8f40145c","ai":["9fd9f5746413febc","9fd9f5746413febc"]}
+PASS F-T11a {"inCOMMANDS":[true,true],"inRO":[true,true]}
+PASS F-T8z {"start":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"end":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"roChanged":0}
+PASS F-T6 {"removedMine":3,"removedOpp":2,"held":5,"heldBefore":0,"total":511,"expectTotal":511,"expect6":511}
+PASS F-T7a {"advance":true,"recent":[["H","L",325],["F","M",350],["BW","Bu",350]],"otherGames":3,"expect":3,"games":[]}
+PASS F-T7b {"team":null,"games":0,"total":0}
+CI4_OWN_DONE

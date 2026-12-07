@@ -1,0 +1,6 @@
+命令 ['getBatteryTable:C', 'getBatteryTable:X', 'getCenterStats', 'getCountTable', 'getLeadDictionary', 'getReasonAudit', 'load']
+除いた ms の数 12 12
+版 v（元） {'getLeadDictionary': 'ci4-s2-1', 'getReasonAudit': 'ci4-s2-1', 'getCenterStats': 'ci4-s2-1', 'getCountTable': 'ci4-s2-1', 'getBatteryTable:C': 'ci4-s2-1', 'getBatteryTable:X': 'ci4-s2-1'}
+版 v（新） {'getLeadDictionary': 'ci4-s2-1', 'getReasonAudit': 'ci4-s2-1', 'getCenterStats': 'ci4-s2-1', 'getCountTable': 'ci4-s2-1', 'getBatteryTable:C': 'ci4-s2-1', 'getBatteryTable:X': 'ci4-s2-1'}
+ちがう所 0
+E-T2(b) PASS

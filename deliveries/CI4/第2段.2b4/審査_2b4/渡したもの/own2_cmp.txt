@@ -1,0 +1,2 @@
+152r {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 152t {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
