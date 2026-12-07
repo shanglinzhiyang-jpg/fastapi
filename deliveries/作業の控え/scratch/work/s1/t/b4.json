@@ -160,6 +160,560 @@
     }
    },
    "path": "3日"
+  },
+  {
+   "name": "r98/r47.save.json",
+   "made": null,
+   "src": {
+    "state": "bac4de7c6d291c45",
+    "stateNoDr": "8f4a917260984afb",
+    "plog": "b7cccb9746f42d48",
+    "rng": 3450355702,
+    "clock": 34.82000000000164,
+    "y": 2004,
+    "done": 140,
+    "bytes": 14484921
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "opening",
+       null
+      ],
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "53ac09ad907b50f3",
+      "stateNoDr": "bc254f51f4e353b0",
+      "plog": "36b821002a74270f",
+      "rng": 803689587,
+      "clock": 37.020000000001204,
+      "y": 2005,
+      "done": 4,
+      "bytes": 13013567
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "opening",
+       null
+      ],
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "067856fb668e501d",
+      "stateNoDr": "bc254f51f4e353b0",
+      "plog": "36b821002a74270f",
+      "rng": 803689587,
+      "clock": 37.020000000001204,
+      "y": 2005,
+      "done": 4,
+      "bytes": 13008381
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "opening",
+       null
+      ],
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "067856fb668e501d",
+      "stateNoDr": "bc254f51f4e353b0",
+      "plog": "36b821002a74270f",
+      "rng": 803689587,
+      "clock": 37.020000000001204,
+      "y": 2005,
+      "done": 4,
+      "bytes": 13008380
+     }
+    }
+   },
+   "path": "offseason→opening→2日"
+  },
+  {
+   "name": "r98/r46.save.json",
+   "made": null,
+   "src": {
+    "state": "2fe6f3a64e6e09d4",
+    "stateNoDr": "a2390c510a36d4da",
+    "plog": "983f709f5105b1f2",
+    "rng": 1349331852,
+    "clock": 5.739999999999922,
+    "y": 2004,
+    "done": 23,
+    "bytes": 8807562
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "afa7653a3542867e",
+      "stateNoDr": "4650387854ffaf9b",
+      "plog": "bd2340042d9d0986",
+      "rng": 1460158397,
+      "clock": 7.479999999999885,
+      "y": 2004,
+      "done": 30,
+      "bytes": 9113628
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "afa7653a3542867e",
+      "stateNoDr": "4650387854ffaf9b",
+      "plog": "bd2340042d9d0986",
+      "rng": 1460158397,
+      "clock": 7.479999999999885,
+      "y": 2004,
+      "done": 30,
+      "bytes": 9113629
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "afa7653a3542867e",
+      "stateNoDr": "4650387854ffaf9b",
+      "plog": "bd2340042d9d0986",
+      "rng": 1460158397,
+      "clock": 7.479999999999885,
+      "y": 2004,
+      "done": 30,
+      "bytes": 9113628
+     }
+    }
+   },
+   "path": "3日"
+  },
+  {
+   "name": "r98/r48_old.save.json",
+   "made": null,
+   "src": {
+    "state": "f1a49096e7a26c95",
+    "stateNoDr": "bbf04deaa513023f",
+    "plog": "74234e98afe7498f",
+    "rng": 1974185326,
+    "clock": 5.739999999999922,
+    "y": 2004,
+    "done": 23,
+    "bytes": 8744752
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "71736e0561221b25",
+      "stateNoDr": "838058609d77721f",
+      "plog": "5655f905bafad522",
+      "rng": 616077156,
+      "clock": 7.479999999999885,
+      "y": 2004,
+      "done": 30,
+      "bytes": 8631157
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "71736e0561221b25",
+      "stateNoDr": "838058609d77721f",
+      "plog": "5655f905bafad522",
+      "rng": 616077156,
+      "clock": 7.479999999999885,
+      "y": 2004,
+      "done": 30,
+      "bytes": 8631158
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "71736e0561221b25",
+      "stateNoDr": "838058609d77721f",
+      "plog": "5655f905bafad522",
+      "rng": 616077156,
+      "clock": 7.479999999999885,
+      "y": 2004,
+      "done": 30,
+      "bytes": 8631157
+     }
+    }
+   },
+   "path": "3日"
+  },
+  {
+   "name": "bp4_tmp/old_O57d.json",
+   "made": null,
+   "src": {
+    "state": "96ba1336aa5ac119",
+    "stateNoDr": "3fb7a42d96d4b2cb",
+    "plog": "74234e98afe7498f",
+    "rng": 646018146,
+    "clock": 1.0200000000000007,
+    "y": 2004,
+    "done": 4,
+    "bytes": 6046683
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "a57b5fd1e8025cad",
+      "stateNoDr": "17c538dbd34cb52c",
+      "plog": "789f56c55be980db",
+      "rng": 1439394723,
+      "clock": 2.679999999999987,
+      "y": 2004,
+      "done": 11,
+      "bytes": 7711638
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "a57b5fd1e8025cad",
+      "stateNoDr": "17c538dbd34cb52c",
+      "plog": "789f56c55be980db",
+      "rng": 1439394723,
+      "clock": 2.679999999999987,
+      "y": 2004,
+      "done": 11,
+      "bytes": 7711639
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "a57b5fd1e8025cad",
+      "stateNoDr": "17c538dbd34cb52c",
+      "plog": "789f56c55be980db",
+      "rng": 1439394723,
+      "clock": 2.679999999999987,
+      "y": 2004,
+      "done": 11,
+      "bytes": 7711638
+     }
+    }
+   },
+   "path": "3日"
+  },
+  {
+   "name": "bp4_tmp/phys_d3.json",
+   "made": null,
+   "src": {
+    "state": "0c914cba2bf028db",
+    "stateNoDr": "f55d3422e8b9d094",
+    "plog": "18e3e177445e9835",
+    "rng": 646018146,
+    "clock": 0.9800000000000006,
+    "y": 2004,
+    "done": 4,
+    "bytes": 6269884
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "59e593d31c3553ad",
+      "stateNoDr": "09a0b667ceef18c0",
+      "plog": "b0e77a536229c241",
+      "rng": 420034345,
+      "clock": 2.759999999999985,
+      "y": 2004,
+      "done": 11,
+      "bytes": 7485927
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "59e593d31c3553ad",
+      "stateNoDr": "09a0b667ceef18c0",
+      "plog": "b0e77a536229c241",
+      "rng": 420034345,
+      "clock": 2.759999999999985,
+      "y": 2004,
+      "done": 11,
+      "bytes": 7485928
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "59e593d31c3553ad",
+      "stateNoDr": "09a0b667ceef18c0",
+      "plog": "b0e77a536229c241",
+      "rng": 420034345,
+      "clock": 2.759999999999985,
+      "y": 2004,
+      "done": 11,
+      "bytes": 7485927
+     }
+    }
+   },
+   "path": "3日"
+  },
+  {
+   "name": "bp4_tmp/shadow_O57e.json",
+   "made": null,
+   "src": {
+    "state": "f94d132e855b5016",
+    "stateNoDr": "f973ba56d1a3dfa2",
+    "plog": "74234e98afe7498f",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002,
+    "y": 2004,
+    "done": 2,
+    "bytes": 4936768
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "587fa3a04e451453",
+      "stateNoDr": "f6a98fbf9f4c470a",
+      "plog": "827b65a0bb525f38",
+      "rng": 1251422606,
+      "clock": 2.1399999999999983,
+      "y": 2004,
+      "done": 9,
+      "bytes": 7379853
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "587fa3a04e451453",
+      "stateNoDr": "f6a98fbf9f4c470a",
+      "plog": "827b65a0bb525f38",
+      "rng": 1251422606,
+      "clock": 2.1399999999999983,
+      "y": 2004,
+      "done": 9,
+      "bytes": 7379854
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "587fa3a04e451453",
+      "stateNoDr": "f6a98fbf9f4c470a",
+      "plog": "827b65a0bb525f38",
+      "rng": 1251422606,
+      "clock": 2.1399999999999983,
+      "y": 2004,
+      "done": 9,
+      "bytes": 7379853
+     }
+    }
+   },
+   "path": "3日"
+  },
+  {
+   "name": "r98save/old_physics-v1.json",
+   "made": null,
+   "src": {
+    "state": "851d3c2553638d37",
+    "stateNoDr": "1e10b41d8e10d4a9",
+    "plog": "ab15cf496c82db1c",
+    "rng": 766632586,
+    "clock": 0.5200000000000002,
+    "y": 2004,
+    "done": 2,
+    "bytes": 5386036
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "55f41853d7e380d2",
+      "stateNoDr": "6e427e2e84d437c6",
+      "plog": "5eb7ae21b01c4d45",
+      "rng": 1141396498,
+      "clock": 0.5200000000000002,
+      "y": 2004,
+      "done": 2,
+      "bytes": 5403547
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "55f41853d7e380d2",
+      "stateNoDr": "6e427e2e84d437c6",
+      "plog": "5eb7ae21b01c4d45",
+      "rng": 1141396498,
+      "clock": 0.5200000000000002,
+      "y": 2004,
+      "done": 2,
+      "bytes": 5403548
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "55f41853d7e380d2",
+      "stateNoDr": "6e427e2e84d437c6",
+      "plog": "5eb7ae21b01c4d45",
+      "rng": 1141396498,
+      "clock": 0.5200000000000002,
+      "y": 2004,
+      "done": 2,
+      "bytes": 5403547
+     }
+    }
+   },
+   "path": "3日"
   }
  ]
 }
