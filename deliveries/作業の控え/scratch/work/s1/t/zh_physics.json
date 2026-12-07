@@ -205,5 +205,31 @@
    },
    "sameAsOn": true
   }
+ },
+ {
+  "id": "Z-5[physics-v1] clear1",
+  "d": "上限 1・clear",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "clear",
+     "cap": 1,
+     "off": false,
+     "size": 1,
+     "calls": 33701,
+     "hit": 0,
+     "miss": 33701,
+     "purge": 33700,
+     "evict": 0,
+     "peak": 1,
+     "hitRate": 0
+    }
+   }
+  }
  }
 ]
