@@ -169,8 +169,26 @@ out/ci4c/ci4c_go.out:EXIT factmap 0
 out/ci4c/ci4c_sh2.out:CI4C_SH2_DONE 10:57:07
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_2 0
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_3 0
+out/ci4c2/ci4c2_a.out:CI4C2_A_DONE 21:11:40
+out/ci4c2/ci4c2_a.out:EXIT fix2_152x 0
+out/ci4c2/ci4c2_a.out:EXIT fix2_cmp 0
+out/ci4c2/ci4c2_a.out:EXIT memo_152x 0
+out/ci4c2/ci4c2_a.out:EXIT memo_cmp 0
+out/ci4c2/ci4c2_a.out:EXIT qcmp22 0
+out/ci4c2/ci4c2_a.out:EXIT quick 0
 out/ci4c2/ci4c2_a.out:EXIT same_hl 0
-out/ci4c2/ci4c2_go.out:（注）b の列は ui8 版1を止めて 20:47:19 に版2で別に始めなおした。ここの CI4C2_ALL_DONE は a の列だけの終わり。
+out/ci4c2/ci4c2_a.out:EXIT shA_152w 0
+out/ci4c2/ci4c2_a.out:EXIT shA_152x 0
+out/ci4c2/ci4c2_a.out:EXIT shA_cmp 0
+out/ci4c2/ci4c2_b.out:EXIT judge 0
+out/ci4c2/ci4c2_b.out:EXIT sh_O57zf3_d1 0 end=21:13:57
+out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_1 0 end=21:03:09
+out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_2 0 end=21:10:20
+out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf4_1 0 end=21:08:43
+out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf4_2 0 end=21:12:15
+out/ci4c2/ci4c2_b.out:FAIL L-T7(a) {'390_all': True, '390_ai': False, '320_all': True, '320_ai': False}
+out/ci4c2/ci4c2_go.out: 版1を止めて 20:47:19 に版2で別に始めなおした。ここの CI4C2_ALL_DONE は a の列だけの終わり。
+out/ci4c2/ci4c2_go.out:CI4C2_ALL_DONE 21:11:40
 out/ci4d/ci4d_a.out:B-T3 FAIL
 out/ci4d/ci4d_a.out:CI4D_A_DONE 12:00:17
 out/ci4d/ci4d_a.out:EXIT audcmp 0
@@ -515,6 +533,7 @@ out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE 14:21:5
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE・CI4H1_PERF2_DONE 17:08:20
 out/r109/wait_go.out:R109-DONE 18:58:06
 out/r109/wait_go.out:r109 start 17:24:50
+out/r110/p61_done.txt:P61-DONE
 out/r110/started.txt:r110 start 20:23:48
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE 18:15:33
@@ -585,6 +604,16 @@ out/s31/laneSX6r.out:LANE_SX6R_DONE 03:30:59
 out/s31/laneX1b.out:LANE_X1B_DONE 02:31:16
 out/s31/laneX1c.out:LANE_X1C_DONE 02:34:20
 out/s31/laneX6D.out:LANE_X6D_DONE 04:08:59
+out/s31t/s31_a.out:EXIT t4_legacy 0 end=21:05:01 others_end=[6]
+out/s31t/s31_a.out:EXIT t4_phys 0 end=21:10:44 others_end=[5]
+out/s31t/s31_a.out:EXIT t4_shadow 0 end=21:09:14 others_end=[5]
+out/s31t/s31_a.out:EXIT t5 0 end=21:11:27 others_end=[5]
+out/s31t/s31_a.out:EXIT t6 0 end=21:12:14 others_end=[4]
+out/s31t/s31_b.out:EXIT t3_O57zf4_d0 0 end=21:10:56 others_end=[9]
+out/s31t/s31_b.out:EXIT t3_O57zf4_d1_c1 0 end=21:05:29 others_end=[7]
+out/s31t/s31_b.out:EXIT t3_O57zf4_d1_c2 0 end=21:09:00 others_end=[6]
+out/s31t/s31_b.out:EXIT t3_O57zf5_d0 0 end=21:12:16 others_end=[5]
+out/s31t/s31_b.out:EXIT t3_O57zf5_d1 0 end=21:10:04 others_end=[5]
 work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54
