@@ -29,6 +29,8 @@ out/ci4/p3.out:CI4_P3_DONE 03:11:52
 out/ci4/ui.out:UI_DONE 00:01:32
 out/ci4a2/build.out:EXIT patch_hl7 0
 out/ci4a2/build.out:EXIT rbc 0
+out/ci4a2/ci4a2_a.out:EXIT shA_152v 0
+out/ci4a2/ci4a2_a.out:EXIT shA_cmp 0
 out/ci4b/ci4b_a.out:B-T3 PASS
 out/ci4b/ci4b_a.out:EXIT audcmp 0
 out/ci4b/ci4b_a.out:EXIT quick 0
@@ -432,6 +434,7 @@ out/r108/started.txt:r108 end 16:54:53
 out/r108/started.txt:r108 start 15:09:28
 out/r108/wait_go.out:R108-DONE 16:54:53
 out/r108/wait_go.out:r108 start 15:09:28
+out/r109/p61_done.txt:P61-DONE
 out/r109/started.txt:r109 start 17:24:50
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE 14:21:50
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE・CI4H1_PERF2_DONE 17:08:20
