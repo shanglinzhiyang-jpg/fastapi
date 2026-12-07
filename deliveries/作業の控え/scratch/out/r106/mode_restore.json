@@ -1,0 +1,35 @@
+{
+ "label": "after",
+ "headless": "headless152m",
+ "html": "dot-npb.O57zd4.html",
+ "checks": [
+  {
+   "id": "M-1[legacy]",
+   "d": "ヘッドレス：legacy で2日 → 保存 → 別のヘッドレスで読みこみ：モードが同じ・modeOk・包みの有無（legacy は外れ、shadow・physics-v1 は入る）。読みこんで3日 ＝ 保存しないで5日（状態・乱数・時計）",
+   "st": "PASS",
+   "ok": true,
+   "v": {
+    "load": true,
+    "mode": "legacy",
+    "modeOk": true,
+    "installed": false,
+    "adv": true,
+    "diff": []
+   }
+  },
+  {
+   "id": "M-1[shadow]",
+   "d": "ヘッドレス：shadow で2日 → 保存 → 別のヘッドレスで読みこみ：モードが同じ・modeOk・包みの有無（legacy は外れ、shadow・physics-v1 は入る）。読みこんで3日 ＝ 保存しないで5日（状態・乱数・時計）",
+   "st": "PASS",
+   "ok": true,
+   "v": {
+    "load": true,
+    "mode": "shadow",
+    "modeOk": true,
+    "installed": true,
+    "adv": true,
+    "diff": []
+   }
+  }
+ ]
+}

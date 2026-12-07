@@ -136,6 +136,7 @@ out/ci4e/ci4e_go.out:EXIT factmap 0
 out/ci4e/ci4e_r3.out:CI4E_R3_DONE 12:39:37
 out/ci4e/ci4e_r3.out:EXIT ui3_O57zd4 0
 out/ci4e/ci4e_r3.out:EXIT ui3_O57ze1 0
+out/ci4e2/ci4e2_go.out:==> wait CI4E_P1_DONE 12:59:56
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE

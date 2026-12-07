@@ -1,0 +1,14 @@
+PASS BP2-A01 新しいペナントは legacy：セーブに物理の項目がない・包んでいない（もとの関数のまま）・記録しない {"mode":"legacy","inSave":false,"recording":false,"installed":false}
+FAIL BP2-A02 physics-v1（まだ作っていない）は NOT_SUPPORTED、知らないモード・モードなしは BAD_ARGS で断り、状態・乱数・時計が1つも変わらない {"b":"BAD_ARGS","c":"BAD_ARGS","same":false}
+PASS BP2-A03 読むだけの命令（getPhysicsStatus・getPhysicsSummary・getContactLog・getPhysicsCoverage）を3回ずつ：セーブの状態・乱数・時計・物理の記録が変わらない {"calls":12,"same":true}
+PASS BP2-A04 記録の読み方：onlyDiff は全体の一部（野手が要る「未評価」だけの打球を除く）、batter で打者をしぼる、limit は1〜1000に丸める、offset で続きを読む {"total":630,"onlyDiff":311,"batter":["p354",8],"limit0":1,"limitBig":630}
+FAIL BP2-A05 まだできていないこと（ファウル・バント・野手・ブラウザの画面）を getPhysicsCoverage がはっきり返す。打球の生成の係数は仮の値と書く {"shadow":["path:一部","foul:未対応","bunt:未対応（shadow）","fielder:記録のみ（shadow）・結果に使う（physics-v1）","save:仕様","map:写像（P4）","browser:未対応（P7）"],"physicsN":11}
+PASS BP2-A06 shadow のセーブ：セーブに入るのはモードの2項目だけ（記録は入らない）。読みこむと shadow にもどり記録を始める（記録はからから始まる） {"bpMode":"shadow","ver":"bp-1.0-p2","loaded":true,"mode":"shadow","recording":true,"n":0,"warnings":[]}
+PASS BP2-A07 legacy にもどす：包みを外して元の関数にもどり、セーブから物理の項目が消える {"mode":"legacy","installed":false,"inSave":false}
+PASS BP2-A08 シーズンの途中で shadow→legacy に切りかえても、ずっと legacy のときと試合の結果・乱数・時計が同じ（同じプロセスにヘッドレスが2つあっても、shadow の時間の計測がもう1つの時計を進めない） {"x":"5ebec3d859f1e447","y":"5ebec3d859f1e447","clk":[1.7200000000000013,1.7200000000000013]}
+PASS BP2-A09 O57d（物理の項目がない古い版）のセーブ：新しい版で読みこめて legacy になり、物理の警告は出ない。続けて3日進めると古い版と同じ結果 {"mode":"legacy","warnings":["セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）"],"old":"5ebec3d859f1e447","new":"5ebec3d859f1e447"}
+PASS BP2-A10 知らないモード（physics-v9）が入ったセーブ（修正版 S2）：読みこめて警告（止まる・選びなおし方）、modeOk:false・記録しない・セーブの値は書きかえない。進めると明示のエラーで止まり状態は前のまま。legacy を選びなおして3日進めると、もとのセーブを3日進めた回と同じ {"warnings":["知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる"],"mode":"physics-v9","modeOk":false,"recording":false,"decides":false,"adv":{"code":"ENGINE_ERROR","msg":"始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で leg"},"unchanged":true,"reselect":true,"same":true}
+PASS BP2-A11 shadow のあとで新しいペナントを始めると legacy になり、包みが外れる {"before":true,"mode":"legacy","installed":false}
+PASS BP2-A12 書きこみの命令（打順の変更）がエラーで元にもどったあとも、モードと包みの状態が合っている（shadow のまま記録を続ける） {"cmdOk":false,"err":"NOT_MY_TEAM","rolledBack":true,"mode":"shadow","installed":true,"n":[630,1306]}
+10/12 PASS
+EXIT 0
