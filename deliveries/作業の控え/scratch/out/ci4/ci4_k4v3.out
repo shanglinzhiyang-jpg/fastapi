@@ -7,3 +7,9 @@ EXIT k4v3_shadow_headless152d 0
 ==> k4v3_shadow_headless147 05:11:04
 EXIT k4v3_shadow_headless147 0
 ==> k4v3_physics-v1_headless152d 05:14:54
+EXIT k4v3_physics-v1_headless152d 0
+==> k4v3_physics-v1_headless147 05:18:12
+EXIT k4v3_physics-v1_headless147 0
+EXIT k4v3cmp 0
+SUMMARY pass 3 fail 0
+CI4_K4V3_DONE 05:19:45
