@@ -8,3 +8,12 @@ P-2 off 3 med 1956.4 heap 177000000
 P-2 on 3 med 1793.2 heap 177000000
 P-2 on 4 med 2167.8 heap 167000000
 P-2 off 4 med 2015.1 heap 167000000
+P-2 off 5 med 2202.3 heap 167000000
+P-2 on 5 med 2061.6 heap 167000000
+P-2 on 6 med 1965.3 heap 167000000
+P-2 off 6 med 2148.9 heap 167000000
+P-2 off 7 med 1814.6 heap 167000000
+P-2 on 7 med 1943.3 heap 167000000
+PASS P-2a {"msOn":1861.1,"msOff":1870,"ratio":0.9952}
+PASS P-2b {"onMB":159.3,"offMB":159.3,"diffMB":0}
+SUMMARY pass 2 fail 0

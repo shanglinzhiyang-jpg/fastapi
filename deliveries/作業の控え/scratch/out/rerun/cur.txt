@@ -13,6 +13,7 @@ out/ci4/ci4_c8ui.out:CI4_C8UI_DONE 06:34:46
 out/ci4/ci4_final2.out:CI4_FINAL2_DONE 23:23:47
 out/ci4/ci4_k4v3.out:CI4_K4V3_DONE 05:19:45
 out/ci4/ci4_k6.out:CI4_K6_DONE 01:01:15
+out/ci4/ci4_p2diag.out:CI4_P2DIAG_DONE 07:03:56
 out/ci4/ci4_s31a.out:CI4_S31A_DONE 05:39:16
 out/ci4/ci4_s31b.out:CI4_S31B_DONE 05:07:57
 out/ci4/ci4_u1qa.out:CI4_U1QA_DONE 05:13:14
