@@ -100,17 +100,40 @@ out/ci4d/ci4d_b.out:EXIT real 0
 out/ci4d/ci4d_b.out:EXIT sh_O57zd4_d0 0
 out/ci4d/ci4d_b.out:EXIT sh_O57zd4_d1 0
 out/ci4d/ci4d_b.out:EXIT ui 0
+out/ci4d/ci4d_d.out:CI4D_D_DONE 12:26:09
 out/ci4d/ci4d_d.out:EXIT c2shotD390_try1 0
+out/ci4d/ci4d_d.out:EXIT c2shotD390_try2 0
+out/ci4d/ci4d_d.out:EXIT c2shotD390_try3 0
 out/ci4d/ci4d_d.out:対象の場面（最初のサインが投手・首振りあり） MISS
 out/ci4d/ci4d_go.out:CI4D_BUILD_DONE 11:30:41
 out/ci4d/ci4d_go.out:EXIT factmap 0
+out/ci4e/ci4e_a.out:CI4E_A_DONE 12:33:18
 out/ci4e/ci4e_a.out:D-T4 PASS
 out/ci4e/ci4e_a.out:D-T5 PASS
 out/ci4e/ci4e_a.out:D-T6 PASS
 out/ci4e/ci4e_a.out:D-T7 PASS
+out/ci4e/ci4e_a.out:EXIT audcmp2 0
+out/ci4e/ci4e_a.out:EXIT deep_152m 0
 out/ci4e/ci4e_a.out:EXIT deep_152n 0
+out/ci4e/ci4e_a.out:EXIT deep_cmp 0
+out/ci4e/ci4e_a.out:EXIT fix_152n 0
+out/ci4e/ci4e_a.out:EXIT fix_cmp 0
+out/ci4e/ci4e_a.out:EXIT memo_152n 0
+out/ci4e/ci4e_a.out:EXIT quick 0
+out/ci4e/ci4e_a.out:EXIT same_hl 0
+out/ci4e/ci4e_b.out:CI4E_B_DONE 12:33:37
+out/ci4e/ci4e_b.out:EXIT qa_O57ze1 0
+out/ci4e/ci4e_b.out:EXIT qa_diff 0
+out/ci4e/ci4e_b.out:EXIT real 0
+out/ci4e/ci4e_b.out:EXIT sh_O57ze1_d0 0
+out/ci4e/ci4e_b.out:EXIT sh_O57ze1_d1 0
 out/ci4e/ci4e_b.out:EXIT ui2 0
+out/ci4e/ci4e_b2.out:CI4E_B2_DONE 12:25:38
+out/ci4e/ci4e_b2.out:EXIT ui2_st 0
+out/ci4e/ci4e_c.out:CI4E_C_DONE 12:33:29
+out/ci4e/ci4e_c.out:D-T13 PASS
 out/ci4e/ci4e_c.out:EXIT fix2_152n 0
+out/ci4e/ci4e_c.out:EXIT fix2_cmp 0
 out/ci4e/ci4e_go.out:CI4E_BUILD_DONE 11:56:05
 out/ci4e/ci4e_go.out:EXIT factmap 0
 out/r100/bp5_map.log:EXIT 1
@@ -167,6 +190,7 @@ out/r105/done.txt:R101-DONE
 out/r105/p61_done.txt:P61-DONE
 out/r105/started.txt:r105 end 11:28:02
 out/r105/started.txt:r105 start 09:58:38
+out/r106/bp5_map.log:EXIT 1
 out/r106/p61_done.txt:P61-DONE
 out/r106/started.txt:r106 start 11:31:59
 out/r99/bp5_map.log:EXIT 1

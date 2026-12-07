@@ -1,0 +1,408 @@
+{
+ "R": [
+  {
+   "id": "BP4-01",
+   "d": "既定は legacy（新しいペナント：セーブに物理の項目がない・包まない・物理で決めない）。O57d（物理なし）のセーブは legacy で読めて、続けて3日進めると O57d・O57f と同じ結果。P2（O57e）・P3-1（O57f）の shadow のセーブは shadow のまま読めて、物理で決めず、続けて3日進めると元の版と同じ結果",
+   "st": "PASS",
+   "v": {
+    "newSeason": {
+     "mode": "legacy",
+     "inSave": false,
+     "decides": false,
+     "installed": false
+    },
+    "O57d": {
+     "load": true,
+     "mode": "legacy",
+     "warnings": [
+      "セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）"
+     ],
+     "sameAs123": true,
+     "sameAsO57d": true
+    },
+    "shadow": {
+     "O57e": {
+      "ver": "bp-1.0-p2",
+      "load": true,
+      "mode": "shadow",
+      "modeOk": true,
+      "rec": true,
+      "decides": false,
+      "same": true,
+      "decided": 0,
+      "warn": []
+     },
+     "O57f": {
+      "ver": "bp-1.0-p2",
+      "load": true,
+      "mode": "shadow",
+      "modeOk": true,
+      "rec": true,
+      "decides": false,
+      "same": true,
+      "decided": 0,
+      "warn": []
+     }
+    }
+   }
+  },
+  {
+   "id": "BP4-02",
+   "d": "physics-v1 は選んだときだけ（setPhysicsMode）。選ぶと物理で決める（decides）。セーブに入るのはモード（bpMode）と版（bpModeVer）の2項目だけで、物理の解決の中身は入らない（P4 から：本塁打の記録の値の出どころの印 phys:1 は成績の記録として入る。その数を書く）。読むだけの命令を3回ずつ読んでも状態・乱数・時計・物理の数が変わらない。セーブを読みこむと physics-v1 にもどる",
+   "st": "PASS",
+   "v": {
+    "set": {
+     "ok": true,
+     "before": "legacy",
+     "model": "bp-1.1"
+    },
+    "status": {
+     "decides": true,
+     "saveVer": "bp-1.1",
+     "commitModel": "bp-1.1"
+    },
+    "save": {
+     "bpMode": "physics-v1",
+     "bpModeVer": "bp-1.1",
+     "leak": [],
+     "bytes": 4866850,
+     "hrRecPhysFlag": 22
+    },
+    "readOnlySame": true,
+    "reload": {
+     "mode": "physics-v1",
+     "decides": true
+    }
+   }
+  },
+  {
+   "id": "BP4-03",
+   "d": "同じ種・同じ操作なら、physics-v1 の結果（成績・順位・乱数・時計・物理で決めた打球の数と内訳）が同じ。3日でセーブして読みこみ、続けて3日進めても、セーブしないで3日＋3日進めたときと同じ結果（advanceGames は1日単位で進むので、6日を1回の命令と3日＋3日は止まる場所がちがうことがある。それは比べない）",
+   "st": "PASS",
+   "v": {
+    "x": "40ea34680a60f90f",
+    "y": "40ea34680a60f90f",
+    "clk": [
+     1.7200000000000013,
+     1.7200000000000013
+    ],
+    "decided": [
+     2419,
+     2419
+    ],
+    "noSave3plus3": "40ea34680a60f90f",
+    "reload3plus3": "40ea34680a60f90f"
+   }
+  },
+  {
+   "id": "BP4-04",
+   "d": "物理で決めた打球の数＝ファウルにした数＋打席の終わりに反映した数。反映の関数（bp3Apply）の呼び出しの数＝反映した数で、失敗は0。物理の記録（getPhysicsSummary の play）の内訳と反映の内訳が同じ。結果の文字に空・undefined がない",
+   "st": "PASS",
+   "v": {
+    "decided": 2419,
+    "foul": 89,
+    "applied": 2330,
+    "skipped": 0,
+    "errors": 0,
+    "applyCalls": 2330,
+    "applyThrow": 0,
+    "codes": {
+     "1B": 498,
+     "FO": 822,
+     "1B内": 46,
+     "GO": 527,
+     "HR": 90,
+     "FOUL": 89,
+     "FC": 72,
+     "2B": 118,
+     "LO": 119,
+     "3B": 19,
+     "ROE": 19
+    },
+    "playCodes": {
+     "1B": 498,
+     "FO": 822,
+     "1B内": 46,
+     "GO": 527,
+     "HR": 90,
+     "FOUL": 89,
+     "FC": 72,
+     "2B": 118,
+     "LO": 119,
+     "3B": 19,
+     "ROE": 19
+    },
+    "texts": 52,
+    "badTxt": [],
+    "sampleTxt": [
+     "中安",
+     "左飛",
+     "左安",
+     "右安",
+     "三安",
+     "三ゴロ",
+     "右飛",
+     "遊ゴロ",
+     "投ゴロ",
+     "右本",
+     "中本",
+     "左本",
+     "投併",
+     "中飛",
+     "遊併",
+     "二ゴロ",
+     "二併",
+     "中2",
+     "二飛",
+     "遊安",
+     "一ゴロ",
+     "一安",
+     "二直",
+     "右3",
+     "投直",
+     "遊飛",
+     "右2",
+     "三直",
+     "中犠飛",
+     "投失"
+    ]
+   }
+  },
+  {
+   "id": "BP4-05",
+   "d": "二重の判定がない：physics-v1 の試合（ゲームのデータ N がある試合）で、旧判定のインプレーの打球の処理（守備の担当の抽選・走者の進塁・併殺・失策の抽選の switch の、インプレーの打球の分かれ：ゴロ・フライ・ライナー・安打・内野安打・長打・失策）を1回も通らない（三振は switch の中だが、インプレーではないので数えない）。走者のアウトの記録（fdKill）も旧判定の場所から呼ばれない。打球の種類（bbTypeOf）・バレル（brlP）の抽選を物理の打球でしない。対照の legacy では switch を通る（数える仕組みが動いている）",
+   "st": "PASS",
+   "v": {
+    "switchInPhysGames": 0,
+    "switchKinds": {},
+    "killInSwitch": 0,
+    "bbTypeOfOnPhys": 0,
+    "brlPOnPhys": 0,
+    "skipped": 0,
+    "legacyControlSwitch": 2231,
+    "legacyKinds": {
+     "FO": 499,
+     "GO": 733,
+     "1B": 504,
+     "LO": 295,
+     "E": 27,
+     "XBH": 127,
+     "INF": 46
+    },
+    "lines": [
+     3814,
+     3910
+    ]
+   }
+  },
+  {
+   "id": "BP4-06",
+   "d": "physics-v1 で6日のあとの成績の整合：打席＝打数＋四球＋死球＋犠飛＋犠打、打者の打席＝投手の対戦打者、打者と投手の安打・本塁打・四球・死球・三振・得点が同じ、打者の得点の合計＝チームの得点＝チームの失点、打点≦得点、刺殺÷アウト＝0.995〜1.0005（対照の legacy の値も記録）",
+   "st": "PASS",
+   "v": {
+    "phys": {
+     "t": {
+      "PA": 3291,
+      "AB": 2905,
+      "BB": 314,
+      "HBP": 28,
+      "SF": 23,
+      "SH": 21,
+      "H": 771,
+      "HR": 90,
+      "R": 361,
+      "RBI": 344,
+      "K": 594
+     },
+     "p": {
+      "H": 771,
+      "HR": 90,
+      "BB": 314,
+      "HBP": 28,
+      "R": 361,
+      "K": 594,
+      "OUT": 2253,
+      "BF": 3291
+     },
+     "rs": 361,
+     "ra": 361,
+     "paChk": 0,
+     "bfChk": 0,
+     "po": 2252,
+     "as": 677,
+     "e": 35,
+     "poOut": 0.9996
+    },
+    "legacy": {
+     "paChk": 0,
+     "bfChk": 0,
+     "poOut": 0.9982,
+     "H": 759,
+     "HR": 82,
+     "R": 367,
+     "E": 29,
+     "PA": 3197
+    }
+   }
+  },
+  {
+   "id": "BP4-07",
+   "d": "障害の注入（打球の記録の前・解決のあと・反映の途中）：命令はエラー（BP3_COMMIT）で止まり、旧判定に置きかえない。セーブの状態・乱数・時計・物理の数・記録が命令の前と同じにもどる。もう一度同じ命令を実行すると、障害のない対照と同じ結果になる",
+   "st": "PASS",
+   "v": {
+    "contact": {
+     "failed": true,
+     "code": "ENGINE_ERROR",
+     "hasBP3": true,
+     "point": true,
+     "stateUnchanged": true,
+     "back": true,
+     "injLeft": null,
+     "rerunOk": true,
+     "sameAsControl": true,
+     "decided": [
+      1361,
+      1361
+     ],
+     "msg": "{\"code\":\"ENGINE_ERROR\",\"message\":\"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：試験の障害注入（contact）\"}"
+    },
+    "resolve": {
+     "failed": true,
+     "code": "ENGINE_ERROR",
+     "hasBP3": true,
+     "point": true,
+     "stateUnchanged": true,
+     "back": true,
+     "injLeft": null,
+     "rerunOk": true,
+     "sameAsControl": true,
+     "decided": [
+      1361,
+      1361
+     ],
+     "msg": "{\"code\":\"ENGINE_ERROR\",\"message\":\"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：試験の障害注入（resolve）\"}"
+    },
+    "commit": {
+     "failed": true,
+     "code": "ENGINE_ERROR",
+     "hasBP3": true,
+     "point": true,
+     "stateUnchanged": true,
+     "back": true,
+     "injLeft": null,
+     "rerunOk": true,
+     "sameAsControl": true,
+     "decided": [
+      1361,
+      1361
+     ],
+     "msg": "{\"code\":\"ENGINE_ERROR\",\"message\":\"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：試験の障害注入（commit）\"}"
+    }
+   }
+  },
+  {
+   "id": "BP4-08",
+   "d": "版のちがう physics-v1 のセーブ：読みこむときに警告を出し、状態は「版がちがう」（物理で決めない）。進めるとエラー（BP3_COMMIT）で止まり、状態は命令の前のまま（セーブの版も黙って書きかえない）。physics-v1 を選びなおすと今の版になり、進められる",
+   "st": "FAIL",
+   "v": {
+    "warnings": [
+     "physics-v1 のモデルの版（bp-1.0-p3-1x）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    ],
+    "status": {
+     "mode": "physics-v1",
+     "modeOk": false,
+     "decides": false
+    },
+    "adv": {
+     "ok": false,
+     "err": "{\"code\":\"ENGINE_ERROR\",\"message\":\"始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-1.0-p3-1x）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる\"}",
+     "stateUnchanged": true,
+     "back": true
+    },
+    "reselect": {
+     "ok": true,
+     "saveVer": "bp-1.1",
+     "advOk": true
+    }
+   }
+  },
+  {
+   "id": "BP4-09",
+   "d": "physics-v1 から legacy にもどす：包みを外し、セーブから物理の項目が消える。それより後の試合は旧判定（switch を通る・物理で決めない）。それまでの成績はそのまま残り、増えていく。もどしたあとのセーブを読みこんで進めても、続けたときと同じ結果",
+   "st": "PASS",
+   "v": {
+    "set": {
+     "ok": true,
+     "before": "physics-v1"
+    },
+    "installed": false,
+    "inSave": false,
+    "switchAfter": 1691,
+    "decidedAfter": 0,
+    "PA": [
+     1838,
+     3310
+    ],
+    "reloadSame": true
+   }
+  },
+  {
+   "id": "BP4-10",
+   "d": "この版（O57g）でも shadow は legacy と同じ結果（成績・順位・乱数・時計）。shadow は記録する（記録の数・解決の数がある）が、物理で決めない（decided＝0）",
+   "st": "PASS",
+   "v": {
+    "legacy": "910a154ed39b404b",
+    "shadow": "910a154ed39b404b",
+    "clk": [
+     1.0200000000000007,
+     1.0200000000000007
+    ],
+    "n": 1306,
+    "playN": 1306,
+    "decided": 0
+   }
+  },
+  {
+   "id": "BP4-11",
+   "d": "getPhysicsCoverage の commit：モデルの版と、選び方・対象の経路・成績・守備・特殊能力・ファウル・文字・エラー・セーブ・係数の10項目を、状態（仕様・一部・未対応・仮）つきで返す。対象の経路には「N を持たない試合は旧経路」と書く。読んでも状態・乱数・時計が変わらない",
+   "st": "PASS",
+   "v": {
+    "model": "bp-1.1",
+    "items": [
+     "optin：仕様",
+     "path：一部",
+     "stats：一部（P4）",
+     "fielding：一部（P4）",
+     "abilities：写像（P4）",
+     "hrrec：物理（P4）",
+     "foul：仮",
+     "text：一部",
+     "error：仕様",
+     "save：仕様",
+     "calib：一部（P6）",
+     "era：既知の差"
+    ]
+   }
+  },
+  {
+   "id": "BP4-12",
+   "d": "physics-v1 のセーブでも、ゲームのデータ（N）を持たない試合（交流試合など）は旧経路で決める（P3-2 の対象外）。その数を状態（commit.legacyRoute）に出し、実際の数（その試合のインプレーの打球の数）と同じ。公式戦など N のある試合のインプレーの打球は、すべて物理で決める（N のある試合でインプレーになった打球の数＝反映した数＋対象外の数。物理のファウルはインプレーにならない）",
+   "st": "PASS",
+   "v": {
+    "legacyRoute": 128,
+    "byKind": {
+     "N なし": 128
+    },
+    "counted": 128,
+    "switchInNoN": 123,
+    "decided": 2419,
+    "applied": 2330,
+    "inplayN": 2330,
+    "skipped": 0
+   }
+  }
+ ],
+ "pass": 11,
+ "fail": 1,
+ "sec": 251
+}
