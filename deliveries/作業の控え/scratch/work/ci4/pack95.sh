@@ -34,7 +34,7 @@ for d in u2 u2b u2c; do [ -f $W/$d/data_c2.md ] && cp $W/$d/data_c2.md $P/審査
 # 結果：出す版の k と全体の回帰試験 r103（写真・大きいセーブ・写しは入れない）、前の版の f・g・h・i・j は経過として JSON・ログだけ
 copyres() { local src=$1 dst=$2; mkdir -p $dst; (cd $src && find . -type f \( -name '*.json' -o -name '*.log' -o -name '*.out' -o -name '*.md' -o -name '*.diff' -o -name '*.sh' -o -name '*.txt' \) -size -3M ! -path '*_tmp/*' ! -path '*/bp4_tmp/*' ! -name '*.save.json' ! -name '*state*.json' ! -name '*.in.json' -print0 | xargs -0 -I{} cp --parents {} $S/$dst/) || true; }
 copyres $K $P/結果/k
-[ -d out/r103 ] && copyres out/r103 $P/結果/r103
+if grep -q 'r103 end' out/r103/started.txt 2>/dev/null; then copyres out/r103 $P/結果/r103; else mkdir -p $P/結果/r103; cp out/r103/*.sh out/r103/started.txt $P/結果/r103/ 2>/dev/null || true; printf '%s\n' "全体の回帰試験 r103（O57zc8・headless152h）は、この zip を作った時点（$(date +%H:%M)）で実行中でした。結果はまだありません（報告 §3.1 の K-6 は未確認）。終わったら結果を足した版を出します。" > $P/結果/r103/実行中.txt; fi
 for b in f g h_O57zc5_stopped i j; do [ -d out/ci4/$b ] && copyres out/ci4/$b $P/結果/経過_$b; done
 cp out/ci4/*.sh $P/結果/ 2>/dev/null || true; cp out/ci4/*.out $P/結果/ 2>/dev/null || true
 cp out/rerun/NOTES.md $P/結果/試験の進め方の記録.md
