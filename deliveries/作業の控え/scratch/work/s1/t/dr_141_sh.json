@@ -1,0 +1,160 @@
+{
+ "hdir": "../headless141",
+ "base": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/base_sh/cur.json",
+ "days": 2,
+ "opening": {
+  "alias": {
+   "objects": 112922,
+   "shared": 2,
+   "groups": {
+    "state.npb.tm.off.<id>.arc.<id>.hx.<n> == state.npb.L.players.<id>.hx.<n>": 1,
+    "state.npb.<id>.sale.<n> == state.npb.tm.sale.done.<n>": 1
+   },
+   "ex": [
+    [
+     "state.npb.tm.off.p2.arc.p15.hx.0",
+     "state.npb.L.players.p15.hx.0"
+    ],
+    [
+     "state.npb.p6.sale.0",
+     "state.npb.tm.sale.done.0"
+    ]
+   ]
+  },
+  "dr": "021392b7f9bdff59",
+  "save": {
+   "state": "74f5641bed0a7bb7",
+   "stateNoDr": "ca3c4bc5ef90e495",
+   "dr": "021392b7f9bdff59",
+   "plog": "85a1e8df32468a78",
+   "rng": 3174580512,
+   "clock": 36.0200000000014,
+   "y": 2005,
+   "bytes": 10004519
+  },
+  "joined": 92,
+  "joinedSameObject": 0
+ },
+ "after": {
+  "alias": {
+   "objects": 159802,
+   "shared": 333,
+   "groups": {
+    "state.npb.tm.off.<id>.arc.<id>.hx.<n> == state.npb.L.players.<id>.hx.<n>": 1,
+    "state.npb.S.log.<n>.s == state.npb.mgr.rep.games.<n>.s": 2,
+    "state.npb.S.log.<n>.ls == state.npb.mgr.rep.games.<n>.ls": 2,
+    "state.npb.S.log.<n>.hi == state.npb.mgr.rep.games.<n>.hi": 2,
+    "state.npb.S.log.<n>.hr == state.npb.mgr.rep.games.<n>.hr": 2,
+    "state.npb.S.log.<n>.bx == state.npb.mgr.rep.games.<n>.bx": 2,
+    "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.G.reasons": 2,
+    "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.G.effective": 2,
+    "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.G.needsWork": 2,
+    "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.G.refusals": 2,
+    "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.G.failure": 2,
+    "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.S.reasons": 1,
+    "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.S.effective": 1,
+    "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.S.needsWork": 1,
+    "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.S.refusals": 1,
+    "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.S.failure": 1,
+    "state.npb.S.leadV2.recent.<n>.events.<n>.<n>.proposal == state.npb.S.leadV2.recent.<n>.events.<n>.<n>.proposal": 298,
+    "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.T.reasons": 1,
+    "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.T.effective": 1,
+    "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.T.needsWork": 1,
+    "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.T.refusals": 1,
+    "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.T.failure": 1,
+    "state.npb.papers.<n>.score.ls.<n> == state.npb.mgr.rep.games.<n>.ls.<n>": 2,
+    "state.npb.<id>.sale.<n> == state.npb.tm.sale.done.<n>": 1,
+    "state.npb.bd.ev.<n>.rk == state.npb.bd.P.<id>.inj.rk": 1
+   },
+   "ex": [
+    [
+     "state.npb.tm.off.p2.arc.p15.hx.0",
+     "state.npb.L.players.p15.hx.0"
+    ],
+    [
+     "state.npb.S.log.2.s",
+     "state.npb.mgr.rep.games.0.s"
+    ],
+    [
+     "state.npb.S.log.2.ls",
+     "state.npb.mgr.rep.games.0.ls"
+    ],
+    [
+     "state.npb.S.log.2.hi",
+     "state.npb.mgr.rep.games.0.hi"
+    ],
+    [
+     "state.npb.S.log.2.hr",
+     "state.npb.mgr.rep.games.0.hr"
+    ],
+    [
+     "state.npb.S.log.2.bx",
+     "state.npb.mgr.rep.games.0.bx"
+    ]
+   ]
+  },
+  "dr": "021392b7f9bdff59",
+  "save": {
+   "state": "4624541a2ea82869",
+   "stateNoDr": "9be0ef20d56348c3",
+   "dr": "021392b7f9bdff59",
+   "plog": "aa5c6e4c1c6b4a5e",
+   "rng": 4258744193,
+   "clock": 37.020000000001204,
+   "y": 2005,
+   "bytes": 12839044
+  },
+  "recordChangedAfterOpening": 0,
+  "exChanged": [],
+  "s1dr": {
+   "cut": 98,
+   "calls": 107
+  }
+ },
+ "logU": [
+  [
+   true,
+   "opening"
+  ],
+  [
+   true,
+   "days"
+  ]
+ ],
+ "openingP": {
+  "state": "74f5641bed0a7bb7",
+  "stateNoDr": "ca3c4bc5ef90e495",
+  "dr": "021392b7f9bdff59",
+  "plog": "85a1e8df32468a78",
+  "rng": 3174580512,
+  "clock": 36.0200000000014,
+  "y": 2005,
+  "bytes": 10004519
+ },
+ "afterP": {
+  "state": "4624541a2ea82869",
+  "stateNoDr": "9be0ef20d56348c3",
+  "dr": "021392b7f9bdff59",
+  "plog": "aa5c6e4c1c6b4a5e",
+  "rng": 4258744193,
+  "clock": 37.020000000001204,
+  "y": 2005,
+  "bytes": 12839044
+ },
+ "logP": [
+  [
+   true,
+   "opening"
+  ],
+  [
+   true,
+   "days"
+  ]
+ ],
+ "UvsP": {
+  "state": true,
+  "dr": true,
+  "stateNoDr": true,
+  "rng": true
+ }
+}

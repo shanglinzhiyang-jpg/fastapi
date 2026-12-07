@@ -1,0 +1,87 @@
+{
+ "hd": "headless147",
+ "mode": "shadow",
+ "games": 3,
+ "cmds": {
+  "getPitchLog{\"gameId\":\"@last1\"}": {
+   "ok": true,
+   "err": null,
+   "h": "5e393b1ebe536293",
+   "len": 352266,
+   "rows": 302
+  },
+  "getPitchLog{\"gameId\":\"@last2\"}": {
+   "ok": true,
+   "err": null,
+   "h": "6b8c049f4ed7ed25",
+   "len": 379026,
+   "rows": 316
+  },
+  "searchPitches{}": {
+   "ok": true,
+   "err": null,
+   "h": "a86056a9eb316df3",
+   "len": 35992,
+   "rows": 50
+  },
+  "searchPitches{\"team\":\"G\",\"limit\":200}": {
+   "ok": true,
+   "err": null,
+   "h": "45e52ee36941936d",
+   "len": 127849,
+   "rows": 200
+  },
+  "getCatcherAnalysis{}": {
+   "ok": true,
+   "err": null,
+   "h": "fc88c94497584b86",
+   "len": 68540
+  },
+  "getSplits{}": {
+   "ok": true,
+   "err": null,
+   "h": "917e4cea3910565f",
+   "len": 11947
+  },
+  "getRecent{}": {
+   "ok": true,
+   "err": null,
+   "h": "ba2e84d841a0e2a4",
+   "len": 1367
+  },
+  "getGameHighlights{}": {
+   "ok": true,
+   "err": null,
+   "h": "e9aa734dc519ad1d",
+   "len": 1114
+  },
+  "getState{}": {
+   "ok": true,
+   "err": null,
+   "h": "70bc9d415030d1ed",
+   "len": 1060
+  },
+  "getTeamStats{}": {
+   "ok": true,
+   "err": null,
+   "h": "ef41599b90729826",
+   "len": 2785
+  }
+ },
+ "setMode": {
+  "ok": true,
+  "err": null
+ },
+ "phys": "shadow",
+ "adv": {
+  "ok": true,
+  "err": null
+ },
+ "keys": [
+  "2004/R/32/6/G/D",
+  "2004/R/32/5/T/G"
+ ],
+ "arcN": 7,
+ "save": "b1deeffa59523f6b",
+ "rng": "2111298591"
+}

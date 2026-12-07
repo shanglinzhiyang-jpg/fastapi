@@ -120,5 +120,41 @@
    true,
    "days"
   ]
- ]
+ ],
+ "openingP": {
+  "state": "e1336de21ca940ee",
+  "stateNoDr": "70c18f6f48f95b71",
+  "dr": "021392b7f9bdff59",
+  "plog": "85a1e8df32468a78",
+  "rng": 3174580512,
+  "clock": 36.0200000000014,
+  "y": 2005,
+  "bytes": 10004477
+ },
+ "afterP": {
+  "state": "c5a81144a83f85a4",
+  "stateNoDr": "b5a71232219fb9ad",
+  "dr": "021392b7f9bdff59",
+  "plog": "aa5c6e4c1c6b4a5e",
+  "rng": 4258744193,
+  "clock": 37.020000000001204,
+  "y": 2005,
+  "bytes": 12839002
+ },
+ "logP": [
+  [
+   true,
+   "opening"
+  ],
+  [
+   true,
+   "days"
+  ]
+ ],
+ "UvsP": {
+  "state": true,
+  "dr": true,
+  "stateNoDr": true,
+  "rng": true
+ }
 }

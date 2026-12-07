@@ -3,3 +3,5 @@ heavy.sh: line 60: /proc/26653/cmdline: No such file or directory
 heavy.sh: line 60: /proc/26683/cmdline: No such file or directory
 heavy.sh: line 60: /proc/26685/cmdline: No such file or directory
 heavy.sh: hl を 258 秒待って始めた
+{"opening":{"shared":2,"joined":92,"same":0},"after":{"shared":333,"changed":0},"UvsP":{"state":true,"dr":true,"stateNoDr":true,"rng":true}}
+EXIT 0

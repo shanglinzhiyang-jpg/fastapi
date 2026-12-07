@@ -1,3 +1,11 @@
 ==> qa_O57z4 04:34:54
 EXIT qa_O57z4 0
 ==> qa_O57zc4 05:08:48
+EXIT qa_O57zc4 0
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+CI4_U1QA_DONE 05:13:14

@@ -1,6 +1,7 @@
 path	bytes	sha256_16
 out/ci4/g/k4v3_legacy_headless147.in.json	5374573	7b5d0e91e43e3e85
 out/ci4/g/k4v3_legacy_headless152d.in.json	5374573	7b5d0e91e43e3e85
+out/ci4/g/k4v3_shadow_headless147.in.json	5374573	7b5d0e91e43e3e85
 out/ci4/g/k4v3_shadow_headless152d.in.json	5374573	7b5d0e91e43e3e85
 out/r100/aborted_2300/r42_headless106_42.json	7045743	3a45fcb30e8465a1
 out/r100/aborted_2300/r42_headless142_42.json	6993713	1a0a0f6e6b9731b7
@@ -9,6 +10,13 @@ out/r100/aborted_2300/r43_headless142_43.json	6895137	269687ea548c6ee5
 out/r100/aborted_2300/r44_headless108_44.json	6849934	3585ac956ebde820
 out/r100/aborted_2300/r44_headless142_44.json	6969469	5185a923d5c143c0
 out/r100/aborted_2300/r46.save.json	8807562	07e1bde4b126c0ba
+out/r100/bp4_tmp/back_legacy.json	7186378	418b244cbdb7e30c
+out/r100/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
+out/r100/bp4_tmp/phys.json	5134438	67d5dcb25be585f7
+out/r100/bp4_tmp/phys_d3.json	6269884	64d1989ae20ff0e7
+out/r100/bp4_tmp/phys_oldver.json	5134444	ec578e00a3aed8f2
+out/r100/bp4_tmp/shadow_O57e.json	4936768	dd72fe14163166a1
+out/r100/bp4_tmp/shadow_O57f.json	4936768	b9872bcb907178e9
 out/r100/p61/acc/p5_phys.save.json	5278106	2da744b2adf2bea0
 out/r100/p61/acc/p6_off.save.json	7327437	ecb3e08ff604a4e7
 out/r100/p61/acc/trace_false.save.json	9039294	7b54f51000ecb83b
@@ -92,6 +100,10 @@ out/r99/aborted_2300/r43_headless141_43.json	6895137	f35a73fa62c82a06
 out/r99/aborted_2300/r44_headless108_44.json	6849934	3585ac956ebde820
 out/r99/aborted_2300/r44_headless141_44.json	6969469	04bb1019f5534d29
 out/r99/aborted_2300/r46.save.json	8807562	9affa27445674e09
+out/r99/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
+out/r99/bp4_tmp/phys.json	5134438	4ac14d4a09c938b4
+out/r99/bp4_tmp/shadow_O57e.json	4936768	dd72fe14163166a1
+out/r99/bp4_tmp/shadow_O57f.json	4936768	b9872bcb907178e9
 out/r99/p61/acc/p5_phys.save.json	5278106	2da744b2adf2bea0
 out/r99/p61/acc/p6_off.save.json	7327437	888c75880e8c282a
 out/r99/p61/acc/trace_false.save.json	9039294	822c61dcdb544378
@@ -115,6 +127,8 @@ out/r99/r46.save.json	8807562	9affa27445674e09
 out/r99/r46_old.save.json	8130343	26fd42b9f736023b
 out/r99/r47.save.json	14484921	77ea880bf7d39ac9
 out/r99/r47_fail.save.json	14484441	8f3e631d01b46068
+out/r99/r48.save.json	10075984	1035e259119e27d0
+out/r99/r48_old.save.json	8744752	b67019652c45d8e7
 out/r99/w42/r42_headless106_42.json	7045743	3a45fcb30e8465a1
 out/r99/w42/r42_headless141_42.json	6993713	f7b41c8450081fd6
 out/r99/w43/r43_headless107_43.json	6778492	7276697595c2531a
@@ -136,8 +150,10 @@ work/s1/t/base_ph/cur.json	14511864	4d109789da613274
 work/s1/t/base_sh/cur.json	14630188	85142c889f59321e
 work/s1/t/dr_140/p/cur.json	12844595	6340f56d1edf4c47
 work/s1/t/dr_140/u/cur.json	12849978	4eee463cc400a638
-work/s1/t/dr_141/p/cur.json	14630146	476462d5f737b935
+work/s1/t/dr_141/p/cur.json	12839002	ced7091c7f4fd920
 work/s1/t/dr_141/u/cur.json	12839002	ced7091c7f4fd920
+work/s1/t/dr_141_sh/p/cur.json	12839044	1df67fba2b376eaa
+work/s1/t/dr_141_sh/u/cur.json	12839044	1df67fba2b376eaa
 work/s1/t/dr_141a/p/cur.json	12844596	c601d5f95202c851
 work/s1/t/dr_141a/u/cur.json	12849979	f2725192a5430b81
 work/s1/t/dr_141b/p/cur.json	12839003	37cf58210d3730fe
