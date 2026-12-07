@@ -274,6 +274,97 @@
     },
     "diff": []
    }
+  },
+  {
+   "id": "M-4[legacy→shadow]",
+   "d": "ブラウザ：同じページで legacy のあとに shadow を開く：あとのモードだけが効く（包み・追加の処理が残らない）。あとのセーブだけを開いた回と状態が同じ",
+   "st": "PASS",
+   "ok": true,
+   "v": {
+    "first": {
+     "inst": false,
+     "mode": "legacy",
+     "ex": []
+    },
+    "then": {
+     "inst": true,
+     "mode": "shadow",
+     "ex": []
+    },
+    "fresh": {
+     "inst": true,
+     "mode": "shadow",
+     "ex": []
+    },
+    "diff": []
+   }
+  },
+  {
+   "id": "M-5[legacy]",
+   "d": "ブラウザとヘッドレスで同じ legacy のセーブを1日：状態が同じ",
+   "st": "PASS",
+   "ok": true,
+   "v": {
+    "same": true,
+    "diff": [],
+    "phys": {
+     "mode": "legacy",
+     "browser": {
+      "inst": false,
+      "decided": 0
+     },
+     "headless": {
+      "inst": false,
+      "decided": 0
+     }
+    },
+    "physOk": null
+   }
+  },
+  {
+   "id": "M-5[shadow]",
+   "d": "ブラウザとヘッドレスで同じ shadow のセーブを1日：状態が同じ",
+   "st": "PASS",
+   "ok": true,
+   "v": {
+    "same": true,
+    "diff": [],
+    "phys": {
+     "mode": "shadow",
+     "browser": {
+      "inst": true,
+      "decided": 0
+     },
+     "headless": {
+      "inst": true,
+      "decided": 0
+     }
+    },
+    "physOk": null
+   }
+  },
+  {
+   "id": "M-5[physics-v1]",
+   "d": "ブラウザとヘッドレスで同じ physics-v1 のセーブを1日：物理が決めた打球の数が両方 0 より大きく同じ（physOk）",
+   "st": "PASS",
+   "ok": true,
+   "v": {
+    "same": true,
+    "diff": [],
+    "phys": {
+     "mode": "physics-v1",
+     "browser": {
+      "inst": true,
+      "decided": 691
+     },
+     "headless": {
+      "inst": true,
+      "decided": 691
+     }
+    },
+    "physOk": true
+   }
   }
- ]
+ ],
+ "errs": []
 }

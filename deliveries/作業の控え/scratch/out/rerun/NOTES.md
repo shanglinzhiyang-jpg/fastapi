@@ -7,3 +7,4 @@
   (1) msTotal・msPerBall・play.msTotal・play.msPerBall：物理の計算にかかった時間（壁の時計の時間。physics-v9→physics-v1、版 bp-9.9→shadow）。
   (2) since（集計を始めた時点）：setPhysicsMode でモードか版が変わると bp2Reset のあとに今の日付が入る（engine の bp2 のモードの設定）。悪いセーブから選びなおす道はモードが変わるので since が入り、最初からそのモードのセーブ（base_legacy→legacy）は変わらないので null（physics-v9→legacy）。
   版 bp-9.9→legacy は差 0（どちらの道もモードが変わる）。状態・乱数・時計・試合の結果は A-3h でも一致していた。基準は変えずに不合格5のまま報告し、原因と次の対策を書く。残り2つの場面は s3_a3hdiag2（A3H_ALL=1）で見る。
+- 02:10 mode_restore（O57x）合格13・不合格4（M-3 shadow・physics-v1、M-4 physics-v1(bunt)→legacy・shadow→legacy）。どれも「物理の記録」だけがちがい、モード・包み・乱数の数は同じ。最終版 O57z3 の mode_restore は r102 の中で順番待ち。物理の記録のどこがちがうかを laneMRD（mode_restore_bpdiag.js、診断）で見る。

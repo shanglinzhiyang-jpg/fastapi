@@ -2,3 +2,6 @@
 EXIT mode_restore_O57w 0
 SUMMARY (before・INFO) okFalse 4 of 17
 ==> mode_restore_O57x 23:59:00
+EXIT mode_restore_O57x 0
+SUMMARY pass 13 fail 4
+LANE_MR_DONE 01:58:43

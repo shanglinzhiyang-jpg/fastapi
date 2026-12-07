@@ -39,3 +39,16 @@ B legacy d 480 3 1883
 B legacy w 99 4 4632
 B legacy w 297 4 4386
 B legacy w 495 4 4669
+B legacy w 608 4 4632
+B shadow d 44 3 2040
+B shadow d 131 3 2040
+B shadow d 218 3 2071
+B shadow d 306 3 2040
+B shadow d 393 3 1809
+B shadow d 480 3 1883
+B shadow w 99 4 4632
+B shadow w 297 4 4386
+B shadow w 495 4 4669
+B shadow w 608 4 4632
+B physics-v1 d 44 3 2071
+B physics-v1 d 130 3 2071

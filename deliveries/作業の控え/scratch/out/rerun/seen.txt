@@ -18,6 +18,7 @@ out/r101f/laneFB2.out:LANE_FB2_DONE 00:20:41
 out/r101f/laneFB2r.out:LANE_FB2R_DONE 00:53:11
 out/r101f/laneFH2.out:LANE_FH2_DONE 00:33:24
 out/r101f/laneG4.out:LANE_G4B_DONE 23:26:27
+out/r101f/laneMR.out:LANE_MR_DONE 01:58:43
 out/r101f/laneRF.out:LANE_RF_DONE 23:09:41
 out/r101f/laneWK.out:LANE_WK_DONE 23:37:52
 out/r102/started.txt:r102 start 22:55:16
