@@ -1,6 +1,7 @@
 // CI4 第2段.2c-2（ブラウザ、読むだけ）：ci4k_ui8.js ＝ ci4k_ui7.js の写しに、L-T7・L-T8 のための値を足した物（計画 CI4_S2_2c2_PLAN.md §4.6）。
-//   足したもの：表ごとに、表の箱のすぐ前に案内「表は横に動かせます（左の列は固定）→」（p.ci4-scroll）があるか（hint）、左の列のセル（見出しもふくむ）の position が全部 sticky か（sticky）、
-//   横に動く表を右へ 80px 動かしたときに左の列のセルが表の箱の左に止まっているか（hold：セルの左 − 箱の左 が 1px 以内。測ったあと元の位置にもどす）。縦 320 で、横に動く表を右の端まで動かした写真を1枚ずつ（scr_<表>_<番号>.png）。
+//   足したもの：表ごとに、表の箱のすぐ前に案内「表は横に動かせます（左の列は固定）→」（p.ci4-scroll）があるか（hint）、左の列の本文のセル（td。止める CSS は td だけに当たる）の position が全部 sticky か（sticky。見出し th の position は thSticky に並べるだけ）、
+//   横に動く表を右へ 80px 動かしたときに左の列の本文のセルが表の箱の左に止まっているか（hold：セルの左 − 箱の左 の最大。測ったあと元の位置にもどす）。縦 320 で、横に動く表を右の端まで動かした写真を1枚ずつ（scr_<画面>_<表>_<番号>.png。全体の写真の前に撮る）。
+//   版2（試験の前の直し）：版1（ci4k_ui8.v1.js）は見出しまで sticky を数え（見出しは前の版から止めていない）、横に動かした写真が撮れなかった（全体の写真のあとに探して見つからなかった）。
 //   日の進め方・ほかの値・写真は ci4k_ui7.js と同じ。
 // 元：CI4 第2段.2c-2（ブラウザ、読むだけ）：分析タブの CI4 の表の左の列を、1セルずつ測る。ci4k_ui6.js（日の進め方は state_hash.js と同じ：読みこみと1日ごとに Math.random の種を入れなおす）の写しに、次を足した。
 //   表ごと：表の箱（.aiui-tbl）の class（ci4-short1・ci4-wide1 があるか）、横に動く表か（scrollWidth > clientWidth＋2）、左の列の幅 colW、
@@ -51,9 +52,9 @@ const R = { html: path.basename(file), data: {} }; const put = () => fs.writeFil
           return o; });
         const headNeed = Math.round(needs[0] * 10) / 10, cls = box ? box.className : '', scroll = box ? box.scrollWidth > box.clientWidth + 2 : null;
         const prev = box ? box.previousElementSibling : null, hint = !!(prev && prev.classList.contains('ci4-scroll') && /表は横に動かせます/.test(prev.textContent));
-        const sticky = first.every(c => getComputedStyle(c).position === 'sticky'); let hold = null;
-        if (box && scroll) { const s0 = box.scrollLeft; box.scrollLeft = s0 + 80; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const bl = box.getBoundingClientRect().left; hold = { moved: box.scrollLeft - s0, d: Math.round(Math.max(...first.map(c => Math.abs(c.getBoundingClientRect().left - bl))) * 10) / 10 }; box.scrollLeft = s0; await new Promise(r => requestAnimationFrame(r)); }
-        out.push({ id, table: ti, hint, sticky, hold, cls, short1: /\bci4-short1\b/.test(cls), wide1: /\bci4-wide1\b/.test(cls), scroll, colW: Math.round(colW * 10) / 10, headNeed, slack2, cells, contentW, slack, padLR, minW: cs0.minWidth, firstTexts, cellHash, head: (rows[0].children[0] || {}).textContent || '', firstW: w, tableW: Math.round(tb.getBoundingClientRect().width), rows: bodyFirst.length, minFont: fonts.length ? Math.min(...fonts) : null, nwCells: bodyFirst.filter(td => td.querySelector('.ci4-nw')).length, short: n, split, ex });
+        const sticky = bodyFirst.length > 0 && bodyFirst.every(c => getComputedStyle(c).position === 'sticky'), thSticky = first.filter(c => c.tagName === 'TH').map(c => getComputedStyle(c).position); let hold = null;
+        if (box && scroll) { const s0 = box.scrollLeft; box.scrollLeft = s0 + 80; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const bl = box.getBoundingClientRect().left; hold = { moved: box.scrollLeft - s0, d: Math.round(Math.max(...bodyFirst.map(c => Math.abs(c.getBoundingClientRect().left - bl))) * 10) / 10 }; box.dataset.l8 = id + '_' + ti; box.scrollLeft = s0; await new Promise(r => requestAnimationFrame(r)); }
+        out.push({ id, table: ti, hint, sticky, thSticky, hold, cls, short1: /\bci4-short1\b/.test(cls), wide1: /\bci4-wide1\b/.test(cls), scroll, colW: Math.round(colW * 10) / 10, headNeed, slack2, cells, contentW, slack, padLR, minW: cs0.minWidth, firstTexts, cellHash, head: (rows[0].children[0] || {}).textContent || '', firstW: w, tableW: Math.round(tb.getBoundingClientRect().width), rows: bodyFirst.length, minFont: fonts.length ? Math.min(...fonts) : null, nwCells: bodyFirst.filter(td => td.querySelector('.ci4-nw')).length, short: n, split, ex });
         ti++; } }
     return out; });
   const shot = async (name, w) => { const h = await P.evaluate(() => { const d = document.querySelector('#npb-ai-strategy'), m = d.querySelector('main'); d.style.height = 'auto'; m.style.height = 'auto'; m.style.overflow = 'visible'; return Math.ceil(d.scrollHeight); });
@@ -62,9 +63,10 @@ const R = { html: path.basename(file), data: {} }; const put = () => fs.writeFil
     await P.setViewportSize({ width: w, height: 844 }); await open(); const okC = await card('配球分析'); await W(400); const okS = await src(v); await W(300);
     const m = await measure(); R.data[`${w}_${v}`] = { card: okC, src: okS, tables: m }; put();
     console.log(w, v, 'tables', m.length, JSON.stringify(m.map(x => [x.id, x.table, x.short1 ? 'S' : '-', x.firstW, x.slack2, x.minFont, x.split, x.cellHash])).slice(0, 600));
+    if (w === 320) { const ids = await P.evaluate(() => [...document.querySelectorAll('#npb-ai-strategy .aiui-tbl[data-l8]')].map(b => b.dataset.l8));
+      for (const k of ids) { const el = await P.$(`#npb-ai-strategy .aiui-tbl[data-l8="${k}"]`); if (!el) continue; await el.evaluate(b => { b.scrollIntoView({ block: 'center' }); b.scrollLeft = b.scrollWidth; }); await W(250); await el.screenshot({ path: `${dir}/scr_${v}_${k}.png` }); await el.evaluate(b => { b.scrollLeft = 0; }); } R.data[`${w}_${v}`].scrShots = ids; put(); }
+    await P.evaluate(() => document.querySelectorAll('#npb-ai-strategy .aiui-tbl[data-l8]').forEach(b => b.removeAttribute('data-l8')));
     await shot(`an_${w}_${v}`, w);
-    if (w === 320) { const ids = await P.evaluate(() => { const o = []; [...document.querySelectorAll('#npb-ai-strategy .ci4-det')].forEach(det => { let ti = 0; det.querySelectorAll('table').forEach(tb => { const box = tb.closest('.aiui-tbl'); if (box && box.scrollWidth > box.clientWidth + 2) { box.dataset.l8 = det.dataset.ci4 + '_' + ti; o.push(box.dataset.l8); } ti++; }); }); return o; });
-      for (const k of ids) { const el = await P.$(`#npb-ai-strategy .aiui-tbl[data-l8="${k}"]`); if (!el) continue; await el.evaluate(b => { b.scrollIntoView({ block: 'center' }); b.scrollLeft = b.scrollWidth; }); await W(250); await el.screenshot({ path: `${dir}/scr_${v}_${k}.png` }); await el.evaluate(b => { b.scrollLeft = 0; delete b.dataset.l8; }); } R.data[`${w}_${v}`].scrShots = ids; put(); }
   }
   R.errs = errs.slice(0, 10); put(); await b.close(); console.log('CI4K_UI8_DONE errs', errs.length);
 })().catch(e => { console.error('ERR', e.stack); R.err = String(e.stack); put(); process.exit(1); });
