@@ -8,3 +8,6 @@ SUMMARY {"pass":19,"fail":0}
 EXIT zh_physics 0
 SUMMARY {"pass":19,"fail":0}
 ==> zh_old 03:05:05
+EXIT zh_old 0
+SUMMARY {"pass":0,"fail":0}
+S1_LANE_B_DONE 04:21:12

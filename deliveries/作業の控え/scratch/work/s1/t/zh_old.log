@@ -16,3 +16,10 @@ INFO Z-12[shadow] prewarm-old 開始前に全選手の値を先に作る（old�
 INFO T[shadow] 時間 {"sec":0}
 INFO Z-12[physics-v1] every7 7 回呼ぶごとに全部消す {"x":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0","zs":{"size":4}},"sameAsOn":true}
 INFO Z-12[physics-v1] every997 997 回呼ぶごとに全部消す {"x":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0","zs":{"size":135}},"sameAsOn":true}
+INFO Z-12[physics-v1] day 毎日の初めに全部消す {"x":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0","zs":{"size":166}},"sameAsOn":true}
+INFO Z-12[physics-v1] prewarm-fwd 開始前に全選手の値を先に作る（fwd） {"x":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0","zs":{"size":849}},"sameAsOn":true}
+INFO Z-12[physics-v1] prewarm-rev 開始前に全選手の値を先に作る（rev） {"x":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0","zs":{"size":849}},"sameAsOn":true}
+INFO Z-12[physics-v1] prewarm-old 開始前に全選手の値を先に作る（old） {"x":{"state":"fd9365d39ca1a4dd","rng":1150782992,"clock":17.419999999999924,"plog":"43e56aa367211e3e","zs":{"size":980}},"sameAsOn":false}
+INFO T[physics-v1] 時間 {"sec":0}
+SUMMARY {"pass":0,"fail":0}
+EXIT 0

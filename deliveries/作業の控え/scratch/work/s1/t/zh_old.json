@@ -252,5 +252,81 @@
    },
    "sameAsOn": true
   }
+ },
+ {
+  "id": "Z-12[physics-v1] day",
+  "d": "毎日の初めに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "size": 166
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[physics-v1] prewarm-fwd",
+  "d": "開始前に全選手の値を先に作る（fwd）",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "size": 849
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[physics-v1] prewarm-rev",
+  "d": "開始前に全選手の値を先に作る（rev）",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "size": 849
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[physics-v1] prewarm-old",
+  "d": "開始前に全選手の値を先に作る（old）",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "fd9365d39ca1a4dd",
+    "rng": 1150782992,
+    "clock": 17.419999999999924,
+    "plog": "43e56aa367211e3e",
+    "zs": {
+     "size": 980
+    }
+   },
+   "sameAsOn": false
+  }
+ },
+ {
+  "id": "T[physics-v1]",
+  "d": "時間",
+  "st": "INFO",
+  "v": {
+   "sec": 0
+  }
  }
 ]

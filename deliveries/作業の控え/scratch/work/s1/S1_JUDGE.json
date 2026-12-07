@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T03:38:28.923Z",
+ "made": "2026-12-07T04:22:02.705Z",
  "scratch": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad",
  "plan": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/S1_PLAN.md",
  "note": "読むだけの判定。結果が無いものは未確認（PASS を推測しない）。基準は計画の3章・4章のまま",
@@ -8,8 +8,8 @@
   "base_sh": "EXIT 0",
   "base_ph": "EXIT 0",
   "z7_a": "EXIT 0",
-  "dr_140": "待ち",
-  "dr_141b": "なし",
+  "dr_140": "EXIT 0",
+  "dr_141b": "実行中",
   "dr_141a": "なし",
   "dr_141": "なし",
   "dr_141_sh": "なし",
@@ -27,7 +27,7 @@
   "zh_legacy": "EXIT 0",
   "zh_shadow": "EXIT 0",
   "zh_physics": "EXIT 0",
-  "zh_old": "実行中",
+  "zh_old": "EXIT 0",
   "st_140_leg": "EXIT 0",
   "st_141a_leg": "EXIT 0",
   "st_141a_ph": "EXIT 0",
@@ -44,7 +44,7 @@
   "m_P0": "EXIT 0",
   "m_P1": "EXIT 0",
   "m_P2": "EXIT 0",
-  "m_P3": "待ち",
+  "m_P3": "実行中",
   "eq10_141": "EXIT 0",
   "t_P0_1": "なし",
   "t_P1_1": "なし",
@@ -56,8 +56,8 @@
   "z9/O57w_leg_ui": "EXIT 0",
   "z9/O57w_leg_old": "EXIT 0",
   "z9/O57w_ph_none": "EXIT 0",
-  "z9/O57w_ph_ui": "実行中",
-  "z9/O57w_ph_old": "なし",
+  "z9/O57w_ph_ui": "EXIT 0",
+  "z9/O57w_ph_old": "実行中",
   "z9/O57v_leg_none": "なし",
   "z9/O57v_leg_old": "なし"
  },
@@ -688,7 +688,7 @@
   {
    "id": "Z-9[physics-v1]",
    "st": "未確認",
-   "d": "画面が先に呼ぶ／呼ばない（ブラウザ・O57w）：O57w_ph_ui.out 結果の行が無い（途中か失敗）（実行中）・O57w_ph_old.out ファイルが無い（なし）",
+   "d": "画面が先に呼ぶ／呼ばない（ブラウザ・O57w）：O57w_ph_old.out 結果の行が無い（途中か失敗）（実行中）",
    "v": null
   },
   {
@@ -778,21 +778,96 @@
   },
   {
    "id": "Z-12[legacy]",
-   "st": "未確認",
-   "d": "直す前の版（O57v・合否なし）：zh_old.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "INFO",
+   "d": "直す前の版で 消す時点・作る順を変える（合否なし。計画の Z-4・Z-5 のうち、道具は 消す時点 と 作る順 を行う）：キャッシュありと結果がちがう回 1/6（prewarm-old）＝直す理由の記録",
+   "v": [
+    [
+     "every7",
+     true
+    ],
+    [
+     "every997",
+     true
+    ],
+    [
+     "day",
+     true
+    ],
+    [
+     "prewarm-fwd",
+     true
+    ],
+    [
+     "prewarm-rev",
+     true
+    ],
+    [
+     "prewarm-old",
+     false
+    ]
+   ]
   },
   {
    "id": "Z-12[shadow]",
-   "st": "未確認",
-   "d": "直す前の版（O57v・合否なし）：zh_old.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "INFO",
+   "d": "直す前の版で 消す時点・作る順を変える（合否なし。計画の Z-4・Z-5 のうち、道具は 消す時点 と 作る順 を行う）：キャッシュありと結果がちがう回 1/6（prewarm-old）＝直す理由の記録",
+   "v": [
+    [
+     "every7",
+     true
+    ],
+    [
+     "every997",
+     true
+    ],
+    [
+     "day",
+     true
+    ],
+    [
+     "prewarm-fwd",
+     true
+    ],
+    [
+     "prewarm-rev",
+     true
+    ],
+    [
+     "prewarm-old",
+     false
+    ]
+   ]
   },
   {
    "id": "Z-12[physics-v1]",
-   "st": "未確認",
-   "d": "直す前の版（O57v・合否なし）：zh_old.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "INFO",
+   "d": "直す前の版で 消す時点・作る順を変える（合否なし。計画の Z-4・Z-5 のうち、道具は 消す時点 と 作る順 を行う）：キャッシュありと結果がちがう回 1/6（prewarm-old）＝直す理由の記録",
+   "v": [
+    [
+     "every7",
+     true
+    ],
+    [
+     "every997",
+     true
+    ],
+    [
+     "day",
+     true
+    ],
+    [
+     "prewarm-fwd",
+     true
+    ],
+    [
+     "prewarm-rev",
+     true
+    ],
+    [
+     "prewarm-old",
+     false
+    ]
+   ]
   },
   {
    "id": "成績の変化[legacy]",
@@ -1196,7 +1271,7 @@
   {
    "id": "測定[P3]",
    "st": "未確認",
-   "d": "キャッシュの方式 P3 の測定（3シーズン・数える）：m_P3.json：ファイルが無い（待ち）",
+   "d": "キャッシュの方式 P3 の測定（3シーズン・数える）：m_P3.json：ファイルが無い（実行中）",
    "v": null
   },
   {
@@ -1219,19 +1294,19 @@
   {
    "id": "B-0",
    "st": "未確認",
-   "d": "共有の全数（S1B）：dr_141b.json：ファイルが無い（なし）",
+   "d": "共有の全数（S1B）：dr_141b.json：ファイルが無い（実行中）",
    "v": null
   },
   {
    "id": "B-1",
    "st": "未確認",
-   "d": "記録した時点の値が残る（S1B）：dr_141b.json：ファイルが無い（なし）",
+   "d": "記録した時点の値が残る（S1B）：dr_141b.json：ファイルが無い（実行中）",
    "v": null
   },
   {
    "id": "B-2[legacy]",
    "st": "未確認",
-   "d": "O57v と S1B（オフをまたぐ2年）：dr_140.json：ファイルが無い（待ち）・dr_141b.json：ファイルが無い（なし）",
+   "d": "O57v と S1B（オフをまたぐ2年）：dr_141b.json：ファイルが無い（実行中）",
    "v": null
   },
   {
@@ -1249,7 +1324,7 @@
   {
    "id": "B-3",
    "st": "未確認",
-   "d": "常駐と読みなおし（S1B）：dr_141b.json：ファイルが無い（なし）",
+   "d": "常駐と読みなおし（S1B）：dr_141b.json：ファイルが無い（実行中）",
    "v": null
   },
   {
@@ -1267,7 +1342,7 @@
   {
    "id": "B-5",
    "st": "未確認",
-   "d": "セーブの大きさ：legacy の dr_140・dr_141b がまだ無い（待ち・なし）",
+   "d": "セーブの大きさ：legacy の dr_140・dr_141b がまだ無い（EXIT 0・実行中）",
    "v": [
     {
      "m": "legacy",
@@ -1382,11 +1457,10 @@
   {
    "id": "S-4",
    "st": "未確認",
-   "d": "全体の回帰試験 r99：まだ途中（終わった 21/51・done.txt／p61_done.txt がまだ）。いまの時点の差 474 件（終わってから判定）",
+   "d": "全体の回帰試験 r99：まだ途中（終わった 25/51・done.txt／p61_done.txt がまだ）。いまの時点の差 423 件（終わってから判定）",
    "v": {
-    "終わった": "21/51",
+    "終わった": "25/51",
     "まだ": [
-     "bui",
      "dbl_ui",
      "r49_ui",
      "aiui",
@@ -1394,13 +1468,35 @@
      "hrp",
      "hrvenue",
      "plog_ui",
-     "eq10",
      "bp4_ui",
-     "r47_hl",
-     "r47_real"
+     "r47_real",
+     "r48_hl",
+     "bp4_commit",
+     "bp4_tx"
     ],
-    "同じ合否": 234,
+    "同じ合否": 281,
     "差": [
+     [
+      "合否が変わった",
+      "out/r99",
+      "p61/three.json::BP7-53",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "合否が変わった",
+      "out/r99",
+      "p61/three/eq.json::same",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "合否が変わった",
+      "out/r99",
+      "p61_three.log::BP7-53",
+      "PASS",
+      "FAIL"
+     ],
      [
       "r99 に無い",
       "out/r99",
@@ -1562,31 +1658,21 @@
       "out/r99",
       "bp1_unit.json::BP-054",
       "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp1_unit.json::BP-055",
-      "一部"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp1_unit.json::BP-056",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp1_unit.json::BP-057",
-      "未実装"
      ]
     ],
     "前からの不合格": [
+     "out/r99::bui.json::UI-02",
+     "out/r99::bui.json::UI-03",
+     "out/r99::bui.json::UI-05",
+     "out/r99::bui.log::UI-02",
+     "out/r99::bui.log::UI-03",
+     "out/r99::bui.log::UI-05",
      "out/r99::r44_hl.json::R44-坂田遼",
      "out/r99::r44_hl.log::R44-坂田遼",
      "out/r99::r46_hl.json::R46-05",
-     "out/r99::r46_hl.log::R46-05"
+     "out/r99::r46_hl.log::R46-05",
+     "out/r99::r47_hl.json::R47-09",
+     "out/r99::r47_hl.log::R47-09"
     ],
     "r99だけの合格": 80
    }
@@ -1661,7 +1747,7 @@
      "tMed": null
     },
     "P3": {
-     "なし": "m_P3.json：ファイルが無い（待ち）"
+     "なし": "m_P3.json：ファイルが無い（実行中）"
     }
    }
   },
@@ -1704,7 +1790,7 @@
   "Z-9参考": "未確認",
   "Z-10": "PASS",
   "Z-11": "PASS",
-  "Z-12": "未確認",
+  "Z-12": "INFO",
   "成績の変化": "INFO",
   "測定": "未確認",
   "4章": "未確認",
