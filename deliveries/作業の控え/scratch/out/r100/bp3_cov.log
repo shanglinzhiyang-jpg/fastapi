@@ -1,0 +1,5 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 12726 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 11 秒待って始めた
+PASS BP3-A05 P3-1 の前提でのカバレッジ：ファウル・バント・ブラウザの画面は「未対応」、野手は「記録のみ（P3-1）」、P3-1 の解決（play）の未対応・簡略・仮の一覧があり、「試合の結果に使わない（commit：仕様）」「係数は仮（calib）」と書く。打球の生成の係数は仮の値と書く。読んでも状態・乱数が変わらない {"shadow":["path:一部","foul:未対応","bunt:未対応（shadow）","fielder:記録のみ（shadow）・結果に使う（physics-v1）","save:仕様","map:写像（P4）","browser:未対応（P7）"],"play":["commit:仕様","bunt:未対応","steal:未対応","doubleoff:未対応","rundown:一部","reverse:未対応","collide:簡略","ballout:簡略","appeal:未対応","review:未対応","fatigue:未対応","calib:校正（P6）","move:一部（P6）","wall:簡略（P6）","sf:既知の差（P6）","rbi:簡略"],"playModel":"bp-1.1"}
+1/1 PASS
+EXIT 0

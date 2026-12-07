@@ -1,1 +1,68 @@
 heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 13533 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 98 秒待って始めた
+PASS BP3-LOAD エンジンの中に BP3 がある（組み立てたエンジンのもの）・版 bp-1.1 {"model":"bp-1.1","schema":1}
+PASS BP-C62-01 62章 強い三遊間ゴロ：遊撃を三遊間へ寄せると、遊撃が届く所が早く・余裕が大きくなり、担当が遊撃に変わる（ほかは同じ入力） {"std":{"code":"1B","prim":"LF","mode":"ground","outs":0,"runs":[],"bases":["B",null,null],"flags":[],"E":[],"ok":true,"err":""},"moved":{"code":"GO","prim":"SS","mode":"ground","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"marginStd":0,"marginMoved":0.177}
+PASS BP-066 初めの守備位置：遊撃を三遊間へ寄せると三遊間は守れるが、反対の二遊間よりのゴロでは遊撃の余裕が減る（穴ができる） {"midStd":0.152,"midMoved":0,"resStd":{"code":"GO","prim":"SS","mode":"ground","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"resMoved":{"code":"1B","prim":"CF","mode":"ground","outs":0,"runs":[],"bases":["B",null,null],"flags":[],"E":[],"ok":true,"err":""}}
+PASS BP-C62-02 62章 内野正面の弱いゴロ：打者の走力だけを上げると、一塁に着く時刻が早くなり、一塁でアウトにできる見込みが下がる {"tSlow":4.885,"tFast":3.865,"pOutSlow":1,"pOutFast":0.996,"slow":{"code":"GO","prim":"P","mode":"ground","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"fast":{"code":"GO","prim":"P","mode":"ground","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""}}
+PASS BP-081 打者の走力だけを変えると一塁に着く時刻が変わる（走力25→95で早くなる。3.8〜5.0秒の範囲） {"tSlow":4.885,"tFast":3.865}
+PASS BP-C62-03 62章 右中間の飛球：中堅の反応が速く右翼が遅いと中堅が、逆なら右翼が担当する（同じ打球） {"L":{"v":38,"th":30,"ph":14,"back":2000},"cfFast":{"code":"FO","prim":"CF","mode":"air","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"rfFast":{"code":"FO","prim":"RF","mode":"air","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"pCatchA":0.9509,"pCatchB":0.9749}
+PASS BP-C62-04 62章 フェンス直撃：同じ打球で、壁が低い（1m）と越えて本塁打、高い（8m）と壁に当たって場内に残る（本塁打にしない） {"L":{"v":45,"th":26,"ph":-8,"back":1800},"low":{"code":"HR","prim":null,"mode":null,"outs":0,"runs":["B"],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"high":{"code":"FO","prim":"CF","mode":"air","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"wall":{"t":4.5362,"x":-15.89,"y":113.064,"z":1.852,"h":8,"dist":114.18}}
+PASS BP-C62-05 62章 外野の単打・二塁走者：外野手の肩が弱い（20）と二塁走者は本塁へ、強い（95）と三塁で止まる（同じ打球・同じ走者） {"L":{"v":28,"th":12,"ph":0,"back":800},"weakArm":{"code":"1B","prim":"CF","mode":"ground","outs":0,"runs":["R2"],"bases":[null,"B",null],"flags":["throwErr","wild","err"],"E":["CF"],"ok":true,"err":""},"strongArm":{"code":"1B","prim":"CF","mode":"ground","outs":0,"runs":[],"bases":["B",null,"R2"],"flags":[],"E":[],"ok":true,"err":""}}
+PASS BP-C62-06 62章 内野安打の候補：遊撃の一塁への送球がずれる（1.7m・受け手が補える範囲）と、一塁手が補う時間がかかって受ける時刻が遅れ、アウトが内野安打に変わる（ずれ0ではアウト） {"L":{"v":30,"th":-6,"ph":-24,"back":-500},"straight":{"code":"GO","prim":"SS","mode":"ground","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"off":{"code":"1B","prim":"SS","mode":"ground","outs":0,"runs":[],"bases":["B",null,null],"flags":["inf"],"E":[],"ok":true,"err":""},"rcvA":{"t":4206,"type":"receive","actor":"1B","base":1,"cause":"送球を受けた"},"rcvB":{"t":4382,"type":"receive","actor":"1B","base":1,"cause":"それた送球を受けた"}}
+PASS BP-C62-07 62章 浅い飛球・三塁走者：浅い飛球では三塁走者は走らず、深い飛球では捕球のあと（捕球の時刻＋反応）に走り出して本塁へ。送球は捕球のあと。時刻はいつも増える {"deep":{"code":"FO","prim":"LF","mode":"air","outs":1,"runs":["R3"],"bases":[null,null,null],"flags":["sf"],"E":[],"ok":true,"err":""},"catchT":4280,"tagDepartMin":4400,"r3T":8491,"sf":true,"shallow":{"code":"FO","prim":"SS","mode":"air","outs":1,"runs":[],"bases":[null,null,"R3"],"flags":[],"E":[],"ok":true,"err":""}}
+PASS BP-088 タッチアップの基準の時刻は捕球が確定した時刻（その前には走り出さない） {"deep":{"code":"FO","prim":"LF","mode":"air","outs":1,"runs":["R3"],"bases":[null,null,null],"flags":["sf"],"E":[],"ok":true,"err":""},"catchT":4280,"tagDepartMin":4400,"r3T":8491,"sf":true,"shallow":{"code":"FO","prim":"SS","mode":"air","outs":1,"runs":[],"bases":[null,null,"R3"],"flags":[],"E":[],"ok":true,"err":""}}
+PASS BP-C62-08 62章 一塁走者・二遊間ゴロ：二塁のフォースアウト → 二塁に入った野手が一塁へ送球 → 一塁でアウト（併殺）。時刻の順と送球した人がつながる {"s":{"code":"GO","prim":"SS","mode":"ground","outs":2,"runs":[],"bases":[null,null,null],"flags":["dp"],"E":[],"ok":true,"err":""},"out2":{"t":2415,"type":"out","who":"R1","id":"R1","base":2,"how":"force","by":"2B","cause":"二塁でフォースアウト"},"throw2":{"t":2765,"type":"throw","actor":"2B","base":1,"cause":"一塁へ送球"},"out1":{"t":3872,"type":"out","who":"B","id":"B","base":1,"how":"force","by":"1B","cause":"一塁でフォースアウト"},"dp":["SS","2B","1B"]}
+PASS BP-C62-09 62章 打球処理中の落球：普通に捕れる飛球を落とすと、同じ野手が拾いなおし（落ちた時刻より後）、失策（ROE・安打にしない）。むずかしい球を落としても失策にしない {"easy":{"code":"ROE","prim":"LF","mode":"air","outs":0,"runs":[],"bases":["B","R1",null],"flags":["err"],"E":["LF"],"ok":true,"err":"","drop":{"t":4160,"type":"drop","actor":"LF","id":"LF","cause":"普通に捕れる球を落とした"},"secure":{"t":5765,"type":"secure","actor":"LF","id":"LF","cause":"落とした球を拾った"}},"hard":{"code":"1B","prim":"LF","mode":"air","outs":0,"runs":[],"bases":["B",null,null],"flags":[],"E":[],"ok":true,"err":"","why":"難しい球で捕れなかった"}}
+PASS BP-072 捕れない（むずかしい）球に、普通の努力の失策を記録しない {"code":"1B","prim":"LF","mode":"air","outs":0,"runs":[],"bases":["B",null,null],"flags":[],"E":[],"ok":true,"err":"","why":"難しい球で捕れなかった"}
+PASS BP-073 はじいた・落とした球を拾いなおすとき、球を持つのは1人だけ（落とした人と拾った人が同じ・拾ったのは1回） {"drop":[{"t":4160,"type":"drop","actor":"LF","id":"LF","cause":"普通に捕れる球を落とした"}],"secure":[{"t":5765,"type":"secure","actor":"LF","id":"LF","cause":"落とした球を拾った"}]}
+PASS BP-C62-10 62章 二死・複数走者：第三アウトが打者の一塁到達前のアウトなら得点なし、走者のタッチアウト（タイムプレー）でその前に生還していれば得点 {"forceB":{"runs":[],"third":{"who":"B","how":"force","t":4000},"notes":["3つめのアウトがフォースアウト・一塁に着く前の打者のアウト・飛球の捕球なので、そのプレーの得点は無効"]},"tagPlay":{"runs":[{"who":"R3","id":"R3","t":3000,"rbi":true}],"third":{"who":"R1","how":"tag","t":4000}}}
+PASS BP-091 第三アウト（タッチアウト 4.000秒）の 1ms 前の生還は得点、1ms 後の生還は得点にならない {"before1ms":[{"who":"R3","id":"R3","t":3999,"rbi":true}],"after1ms":[],"voidAfter":[{"t":4001,"type":"run","who":"R3","id":"R3","base":4,"void":true}]}
+PASS BP-092 第三アウトがフォースアウトなら、その前に生還した走者の得点も無効 {"runs":[],"notes":["3つめのアウトがフォースアウト・一塁に着く前の打者のアウト・飛球の捕球なので、そのプレーの得点は無効"]}
+PASS BP-094 三重殺：時刻の順に3つのアウトを数え、3つめのあとの生還は数えない（できごとに void の印） {"outs":[{"who":"R2","id":"R2","base":3,"how":"force","t":2000},{"who":"R1","id":"R1","base":2,"how":"force","t":2800},{"who":"B","id":"B","base":1,"how":"force","t":3900}],"runs":[]}
+PASS BP-090 二死の飛球の捕球が第三アウト：三塁走者は生還を数えない（得点0・回が終わる） {"code":"FO","prim":"CF","mode":"air","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""}
+PASS BP3-IFF 内野フライ：一・二塁・0アウトの高い内野フライは宣告（宣告は捕球より前）。2アウトや一塁だけでは宣告しない。落としても打者はアウト、走者は進まなくてよい {"a":{"code":"FO","prim":"SS","mode":"air","outs":1,"runs":[],"bases":["R1","R2",null],"flags":["iff"],"E":[],"ok":true,"err":""},"twoOut":{"code":"FO","prim":"SS","mode":"air","outs":1,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""},"r1only":{"code":"FO","prim":"SS","mode":"air","outs":1,"runs":[],"bases":["R1",null,null],"flags":[],"E":[],"ok":true,"err":""},"dropped":{"code":"FO","prim":"SS","mode":"air","outs":1,"runs":[],"bases":["R1","R2",null],"flags":["iff"],"E":[],"ok":true,"err":""}}
+PASS BP-104 内野フライの宣告と実際の捕球は別のできごと（宣告→捕球、落としたときは宣告→落球→打者アウト） {"declared":{"t":4260,"type":"iff","actor":"SS","cause":"内野フライの宣告"},"caught":{"t":5260,"type":"catch","actor":"SS","id":"SS","cause":"popup"},"dropEvents":[{"t":0,"type":"contact","actor":"B","cause":"打球"},{"t":4260,"type":"iff","actor":"SS","cause":"内野フライの宣告"},{"t":5260,"type":"drop","actor":"SS","id":"SS","cause":"普通に捕れる球を落とした"},{"t":5260,"type":"out","who":"B","id":"B","base":0,"how":"iff","by":"SS","cause":"内野フライ（落としても打者アウト）"}]}
+PASS BP3-GRD エンタイトルツーベース：跳ねてフェンスを越えた打球は 2B（規則）。打者と走者は2つの塁（一塁走者は三塁へ・得点にしない）。本塁打にしない（BP-058） {"L":{"v":44,"th":14,"ph":-35,"back":1500},"code":"2B","prim":null,"mode":null,"outs":0,"runs":[],"bases":[null,"B","R1"],"flags":["grd"],"E":[],"ok":true,"err":""}
+PASS BP3-HR 本塁打：満塁で4点、全員の打点。塁は空。アウトは増えない {"code":"HR","prim":null,"mode":null,"outs":0,"runs":["R3","R2","R1","B"],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""}
+PASS BP3-FOUL ファウル：ファウルの飛球を捕ればアウト（FO）、落とせばファウル（アウトなし・走者そのまま）、だれも届かないファウルはファウル {"caught":{"code":"FO","prim":"3B","mode":"air","outs":1,"runs":[],"bases":["R1",null,null],"flags":[],"E":[],"ok":true,"err":""},"dropped":{"code":"FOUL","prim":"3B","mode":"air","outs":0,"runs":[],"bases":[null,null,null],"flags":["foulDrop"],"E":[],"ok":true,"err":""},"noReach":{"code":"FOUL","prim":null,"mode":null,"outs":0,"runs":[],"bases":[null,null,null],"flags":[],"E":[],"ok":true,"err":""}}
+PASS BP-065 同じ打球で反応時間だけを 0.15秒短くすると、飛球では捕れる所の余裕が 0.15秒大きくなり、ゴロでは捕れる時刻が遅くならない {"react":0.6,"flyMarginA":2.876,"flyMarginB":3.026,"gndTA":1.804,"gndTB":1.754}
+PASS BP-067 指名打者を守備（担当・カバー・中継）に入れない：守備の割り当ては投手＋8人で、指名打者がいない {"P":"p1","2B":"x1","SS":"x2","3B":"x3","1B":"x8","C":"x9","CF":"a","RF":"b","LF":"c"}
+PASS BP-068 守備交代：打順の選手が入れかわると、新しい選手の ID を使い、前の選手の ID を使わない（試合の状態からの読み取り） {"P":"p1","2B":"x1","SS":"x2","3B":"x3","1B":"x8","C":"x9","CF":"z","RF":"b","LF":"c"}
+PASS BP-069 野手の並びの順を入れかえても、同じ担当・同じ結果（同点は位置の優先の規則で決める） {"a":{"code":"GO","prim":"SS","mode":"ground","outs":2,"runs":[],"bases":[null,null,null],"flags":["dp"],"E":[],"ok":true,"err":""},"b":{"code":"GO","prim":"SS","mode":"ground","outs":2,"runs":[],"bases":[null,null,null],"flags":["dp"],"E":[],"ok":true,"err":""}}
+対象外（P3-1） BP-070 主担当が変わったあと前の担当が瞬間移動しない "P3-1 は野手の動きを時刻の式で計算するだけで、画面の動き（野手の位置の連続な表示）はない。表示は P7"
+PASS BP-071 捕った時刻と最初に地面に落ちた時刻で、飛球（落ちる前）とワンバウンド（落ちたあと）を区別する（格子の打球すべて） {"n":76,"air":32,"ground":44,"bad":[]}
+PASS BP-074 飛びこんで捕ったあとは起き上がる時間（0.35秒）だけ送球が遅れる {"tRelNormal":1.92,"tRelDive":2.27}
+PASS BP-075 肩力だけを上げると送球の飛ぶ時間が短くなる（同じ所・同じ塁） {"arm30":1.379,"arm90":1.043}
+PASS BP-078 中継の送球：一つめの区間＋中継の持ちかえ＋二つめの区間＝全体の時間（一致）。中継は直接より早いときだけ（深い所 103m は中継、近い所 58m は直接） {"deep":{"relay":{"pos":"SS","id":"SS","d1":41.036569057366385,"d2":61.554853586049575,"mid":[-42,45]},"tRel":5.15,"tArr":9.179685633318416,"directWouldBe":9.65794130556014},"near":{"dist":58.309518948453,"relay":null}}
+PASS BP-076 受け手のいない塁への送球でアウトにしない：送球でのアウトはいつも、その塁で受けた（悪送球でない）あと（自分でベースを踏んだときをのぞく） {"n":600,"bad":[]}
+PASS BP-080 投げなかったプレーに補殺を記録しない {"n":600,"bad":[]}
+PASS BP-077 送球のずれ：小さい（0.5m）は普通に受ける、中くらい（1.6m）は受け手が補って受ける時刻が遅れる、大きい（3.0m）は悪送球（失策・アウトなし）。補うのと悪送球を区別 {"small":{"t":3464,"type":"receive","actor":"1B","base":1,"cause":"送球を受けた"},"mid":{"t":3618,"type":"receive","actor":"1B","base":1,"cause":"それた送球を受けた"},"wild":{"t":3464,"type":"receive","actor":"1B","base":1,"cause":"悪送球（受け手が捕れない）"},"wildRes":{"code":"ROE","prim":"SS","mode":"ground","outs":0,"runs":[],"bases":[null,"B",null],"flags":["throwErr","wild","err"],"E":["SS"],"ok":true,"err":""}}
+PASS BP-079 捕球の成功・はじいた（取りなおし）・送球を受けられない（悪送球）を別の理由で書く {"causes":["ゴロを捕った","難しいゴロをはじいた","悪送球（受け手が捕れない）"],"note":"持ちかえの失敗は別の事象としては作っていない（はじいたと同じ扱い）"}
+PASS BP-082 リードの差（3.6m と 1.0m）が同じ塁間の所要時間に出る（リードが大きいほど早く着く） {"lead36":3.852,"lead10":4.169}
+PASS BP-083 走者は反応の時刻より前に走らない（着く時刻はいつも走り出す時刻より後） {"n":48,"bad":[]}
+PASS BP-084 後ろの走者が前の走者を追いこさない・同じ塁に2人いない・アウトは3つまで（格子の打球125×走者4×アウト3＝1500件） {"n":1500,"bad":[]}
+PASS BP-085 フォースがなくなったあと（打者が先にアウト）に、塁を踏むだけで走者をアウトにしない {"n":450,"bad":[]}
+対象外（P3-1：簡略） BP-086 一塁の駆けぬけ "打者は一塁に着いた時点で一塁にとどまる（駆けぬけてからの戻り・アウトは扱わない）。COVERAGE に書く"
+PASS BP-087 捕球のとき：タッチアップしない走者は元の塁に戻る（帰塁）。タッチアップは別に判定する {"code":"FO","prim":"CF","mode":"air","outs":1,"runs":[],"bases":["R1","R2",null],"flags":[],"E":[],"ok":true,"err":"","note":"ライナーで飛び出した走者の併殺は未対応（COVERAGE doubleoff）"}
+一部 BP-089 落球のあとの走者が使った帰塁の時間を保つ "飛球のとき、一・二塁走者はハーフウェイ（深い飛球）で待ち、落ちるのが分かった時刻から走り出す（12章）。落球のあとの「戻る途中」の時間の持ちこしは作っていない"
+対象外（P3-1） BP-093 サヨナラ本塁打とサヨナラ安打の記録の区別 "試合の終わりと記録は P3-2（コミット）・P4"
+PASS BP-107 野手選択（二塁でフォースアウト・打者は一塁に生きる）を安打にしない：FC・安打の塁0 {"code":"FC","prim":"P","mode":"ground","outs":1,"runs":[],"bases":["B",null,null],"flags":[],"E":[],"ok":true,"err":""}
+PASS BP-106 安打のあとの悪送球の進塁は安打の種類と別：打者は悪送球で二塁へ進んでも、記録は単打（1B）・失策が1つ {"code":"1B","prim":"CF","mode":"ground","outs":0,"runs":["R2"],"bases":[null,"B",null],"flags":["throwErr","wild","err"],"E":["CF"],"ok":true,"err":""}
+PASS BP-110 刺殺の数とアウトのできごとの数が同じ（格子の打球すべて） {"n":300,"bad":[]}
+対象外（P3-1） BP-108 走者の責任投手の ID "責任投手は試合の状態の側。P3-2 のコミットで既存の経路のまま使う"
+対象外（P3-1） BP-109 得点した走者の数・チームの得点・投手の失点の照合 "P3-2（コミット）で試す"
+PASS BP-114 99を超える能力・負の能力・欠けた能力・NaN・極端な打球（0.5m/s・70m/s・真上・真下）でも有限の時刻を返し、例外を出さない（108件） {"n":108,"bad":[]}
+PASS BP3-DET 決定的：同じ入力（同じ乱数の材料）を2回解決すると、結果の JSON がまったく同じ {"n":12}
+PASS BP3-NOMUT 入力を書きかえない：解決の前後で入力の JSON が同じ。深く凍らせた入力でも同じ結果（書きこもうとしない） {"mutated":false,"frozenOk":true}
+PASS BP3-KEY 乱数の材料（key）がちがえば、物理専用の乱数の値もちがう（同じ材料なら同じ） {"a":0.8918,"b":0.8902}
+PASS BP3-NORNG 試合の乱数を使わない：600回解決しても試合の乱数の状態が同じ・Math.random を呼ばない {"n":600,"sameRng":true,"mathRandomCalls":0}
+PASS BP3-SWEEP 格子の打球 3024 件（速さ6×角度9×方向7×走者4×アウト2）：例外・エラー・時刻の逆転・数でない時刻がない。人数の保存（打者＋走者＝アウト＋生還＋塁、回が終わらないとき）。ファウルでアウト・得点なし。最初のできごとは打球（1つ） {"n":3024,"codes":{"1B内":129,"GO":742,"FC":121,"FO":832,"1B":415,"2B":385,"LO":90,"3B":38,"2B規":16,"HR":256},"bad":[]}
+PASS BP-118 詳しい記録の ON/OFF で結果が同じ：bpFly に trace（刻みごとの時刻・位置）を渡しても渡さなくても、返す結果の JSON が同じ（36の打球） {"n":36}
+PASS（上の試験に含む） BP-113 能力を一つだけ変えた固定入力の比較 "62章 2（打者の走力）・5（外野手の肩）・BP-075（肩）・BP-081（走力）・BP-065（反応）で、一つだけ変えて差を確かめた"
+対象外（P3-1） BP-125 知らないモデルの版で明示のエラー "版を読む側（コミット・ログの読み取り）は P3-2。P3-1 の結果には ver（bp-1.0-p3a）を入れている"
+対象外（EXT・P5） BP-C62-EXT1 62章 EXT スクイズ "バント・スクイズは作っていない（COVERAGE bunt）"
+対象外（EXT） BP-C62-EXT2 62章 EXT リクエスト "リクエストは作っていない（COVERAGE review）"
+PASS BP3-RNG-ALL この試験のあいだ、試合の乱数の状態が変わらない null
+
+SUMMARY pass=54 fail=0 other=9 total=63
+EXIT 0

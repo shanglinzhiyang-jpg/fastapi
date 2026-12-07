@@ -1,3 +1,6 @@
 heavy.sh: browser を待つ（見積もりの合計 8000 MiB＋2600／上限 13500・空き 13247 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
 heavy.sh: browser を 62 秒待って始めた
 O57z4 390x844 {"state":{"side":"pit","lead":true,"auto":false,"done":false,"pi":1,"seq":1},"lead":{"initial":{"t":"sh","z":0},"agreed":{"t":"sh","z":0},"pitcherTop":{"t":"st","z":9},"candidates":4},"errs":0}
+O57z4 360x780 {"state":{"side":"pit","lead":true,"auto":false,"done":false,"pi":1,"seq":1},"lead":{"initial":{"t":"sh","z":0},"agreed":{"t":"sh","z":0},"pitcherTop":{"t":"st","z":9},"candidates":4},"errs":0}
+O57z4 320x640 {"state":{"side":"pit","lead":true,"auto":false,"done":false,"pi":1,"seq":1},"lead":{"initial":{"t":"sh","z":0},"agreed":{"t":"sh","z":0},"pitcherTop":{"t":"st","z":9},"candidates":4},"errs":0}
+DONE O57z4

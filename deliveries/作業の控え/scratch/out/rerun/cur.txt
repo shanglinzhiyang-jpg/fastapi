@@ -1,5 +1,6 @@
 OOM:[ 3399.511778] Memory cgroup out of memory: Killed process 10885 (grep) total-vm:13650872kB, anon-rss:12389276kB, file-rss:1784kB, shmem-rss:0kB, UID:0 pgtables:26760kB oom_score_adj:0
 OOM:[ 4791.957975] Memory cgroup out of memory: Killed process 6911 (chrome-headless) total-vm:1518742548kB, anon-rss:1344360kB, file-rss:2048kB, shmem-rss:7048kB, UID:0 pgtables:6496kB oom_score_adj:300
+out/ci4/ci4_c2shot.out:CI4_C2SHOT_DONE 05:21:05
 out/ci4/ci4_final2.out:CI4_FINAL2_DONE 23:23:47
 out/ci4/ci4_k4v3.out:CI4_K4V3_DONE 05:19:45
 out/ci4/ci4_k6.out:CI4_K6_DONE 01:01:15

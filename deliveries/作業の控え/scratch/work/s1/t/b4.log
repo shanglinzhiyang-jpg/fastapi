@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 13157 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 6 秒待って始めた
+off_md10(base_leg) {"headless140":{"st":"7158b0f429f0b24d","nd":"58d7daab1e008904","rng":3564301894},"headless141b":{"st":"7158b0f429f0b24d","nd":"58d7daab1e008904","rng":3564301894},"headless141":{"st":"7158b0f429f0b24d","nd":"58d7daab1e008904","rng":3564301894}}
+off_md40(base_leg) {"headless140":{"st":"75e2d6868f7d4ea8","nd":"ab11de845925c838","rng":1027105525},"headless141b":{"st":"75e2d6868f7d4ea8","nd":"ab11de845925c838","rng":1027105525},"headless141":{"st":"75e2d6868f7d4ea8","nd":"ab11de845925c838","rng":1027105525}}

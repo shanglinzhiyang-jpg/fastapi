@@ -150,6 +150,15 @@ out/s31/bp4_tmp/shadow_O57f.json	4936768	b9872bcb907178e9
 recover/ops.json	5883333	798dc12778abe23f
 work/ci4/in/real_2004_G_O57wa.json	14574535	d6b127953a06492c
 work/regen/tw/cur.json	14574535	d6b127953a06492c
+work/s1/t/b4w/mk_md10/cur.json	9814038	b7fb9d34c4d2269d
+work/s1/t/b4w/mk_md40/cur.json	10010070	7ad46d8f95772551
+work/s1/t/b4w/off_md10_base_leg_/headless140/cur.json	9823182	cd1afd542572a01a
+work/s1/t/b4w/off_md10_base_leg_/headless141/cur.json	9823182	473509874c3202c8
+work/s1/t/b4w/off_md10_base_leg_/headless141b/cur.json	9823183	ed2a75c914b99e28
+work/s1/t/b4w/off_md40_base_leg_/headless140/cur.json	13438049	92da4b230828cf5a
+work/s1/t/b4w/off_md40_base_leg_/headless141/cur.json	13438049	1202b3d3d161ee1a
+work/s1/t/b4w/off_md40_base_leg_/headless141b/cur.json	13438050	40012fd61bcc8b6e
+work/s1/t/b4w/r98_r47.save.json/headless140/cur.json	13013567	8dbf61e35c15534a
 work/s1/t/base_leg/cur.json	14630146	476462d5f737b935
 work/s1/t/base_ph/cur.json	14511864	4d109789da613274
 work/s1/t/base_sh/cur.json	14630188	85142c889f59321e
@@ -171,6 +180,8 @@ work/s1/t/mw_P2/cur.json	15037865	e80bbdf3942d218b
 work/s1/t/mw_P3/cur.json	15037865	e80bbdf3942d218b
 work/s1/t/z7_a/off/cur.json	12849979	f2725192a5430b81
 work/s1/t/z7_a/on/cur.json	12849979	f2725192a5430b81
+work/s1/t/z7_ph/off/cur.json	12992971	ddfd5fec46fb8a36
+work/s1/t/z7_ph/on/cur.json	12992971	ddfd5fec46fb8a36
 work/s3/f_fhl_legacy/ad_a1/cur.json	5122303	bedeed191e1d9885
 work/s3/f_fhl_legacy/ad_a1274/cur.json	5122303	bedeed191e1d9885
 work/s3/f_fhl_legacy/ad_a1275/cur.json	6721012	91a54cbb5380b343
