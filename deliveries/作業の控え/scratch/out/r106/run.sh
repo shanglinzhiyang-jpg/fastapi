@@ -1,7 +1,8 @@
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
 cd $S/harness
-H=../out/dot-npb.O57zd3.html HD=../headless152l O=$S/out/r106
-# r106：CI4 第1段.2 の版 O57zd3・headless152l（O57zd1 ＋ CI4 のモジュールの直し。途中の版 O57zd2・headless152k では回さず O57zd3 に置きかえた）の全体の回帰試験。r105（O57zd1）と比べる。台本は r105 のものを、版の名前と結果の場所だけ置きかえた（書いた時刻はファイルの保存の時刻を見ること）。
+H=../out/dot-npb.O57zd4.html HD=../headless152m O=$S/out/r106
+# 2026-12-07 11時半すぎ：CI4 第1段.3 の版 O57zd4・headless152m に置きかえた（O57zd3 ＋ 画面の行の名前・単位・折り返しの直し。計画 work/ci4d/CI4_S1_3_PLAN.md の C-T10）。O57zd3 では回さない（途中の版）。時刻はファイルの保存の時刻を見ること。
+# r106：CI4 第1段.2 の版 O57zd3・headless152l（O57zd1 ＋ CI4 のモジュールの直し。途中の版 O57zd2・headless152k では回さず O57zd3 に置きかえた）の全体の回帰試験。r105（O57zd1）と比べる。台本は r105 のものを、版の名前と結果の場所だけ置きかえた（書いた時刻はファイルの保存の時刻を見ること）。（← 置きかえる前の説明。いまは上の行の O57zd4）
 # （次の行は r104 の台本の説明を、置きかえる前のまま写したもの）
 # r104（2026-12-07 08:27）：CI4 第1段.1 の版 O57zc9・headless152i（O57zc8 の CI4 のモジュールの画面の部分だけを直した版）の全体の回帰試験。台本は r103 のもので、版の名前・結果の場所（r103→r104）だけ置きかえた。比べる相手は r103。
 # （次の行は r103 の台本の説明を、置きかえる前のまま写したもの）
@@ -35,7 +36,7 @@ laneB() {
  tb dhdbl 3000 node off_dhdbl.js $H $O/dhdbl.json $O/dhshots
  tb pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O56t.html $S/out/r76/pq_state.json $O/pq_ui.json $O/pqshots
  tb obemb 2000 node obemb_ui.js $H ../out/dot-npb.O56r.html $O/obemb.json $O/obembshots
- tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57zd3.html $S/headless152l $S/work/eq44/start.json 10 $O/eq10.json 7
+ tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57zd4.html $S/headless152m $S/work/eq44/start.json 10 $O/eq10.json 7
  tb bp4_ui 2000 node bp4_ui.js $H $O/bp4_ui.json $O/bp4_ui_tx_error.png
 }
 laneC() {

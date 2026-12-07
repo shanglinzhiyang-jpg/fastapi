@@ -77,6 +77,8 @@ out/ci4c/ci4c_go.out:EXIT factmap 0
 out/ci4c/ci4c_sh2.out:CI4C_SH2_DONE 10:57:07
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_2 0
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_3 0
+out/ci4d/ci4d_go.out:CI4D_BUILD_DONE 11:30:41
+out/ci4d/ci4d_go.out:EXIT factmap 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -127,8 +129,11 @@ out/r104/started.txt:r104 end 09:57:47（resume.sh のあと）
 out/r104/started.txt:r104 resume start 09:04:07（再起動のあとの続き。resume.sh）
 out/r104/started.txt:r104 start 08:27:54
 out/r105/bp5_map.log:EXIT 1
+out/r105/done.txt:R101-DONE
 out/r105/p61_done.txt:P61-DONE
+out/r105/started.txt:r105 end 11:28:02
 out/r105/started.txt:r105 start 09:58:38
+out/r106/started.txt:r106 start 11:31:59
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE
