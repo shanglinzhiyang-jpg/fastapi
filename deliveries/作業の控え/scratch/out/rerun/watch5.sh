@@ -1,0 +1,23 @@
+#!/bin/bash
+# 試験のやりなおしの見はり：新しく出た「EXIT（0 以外）」「_DONE」「OOM」を1行ずつ出す（既に出したものは seen に記録）
+# 2026-12-07 CI4 O57zc8 の組み立ての印（CI4_C8_・BUILD_FAIL・HL_FAIL・BUILD_WARN・k5 の失敗）も出す（watch.sh の写し）
+# 2026-12-07 06:57 r103（O57zc8 の全体の回帰試験）を足した
+# 2026-12-07 08:28 r104（O57zc9 の全体の回帰試験）を足した
+# watch3.sh：watch2.sh の写しに、直し版 RL1 の列（out/rl/*.out、RL_ の印）を足した。書いた時刻はファイルの保存の時刻を見ること。
+# watch4.sh：watch3.sh の写しに、r105（O57zd1 の全体の回帰試験）と、RL1 の列の「EXIT 名前 0」（終わった試験）を足した（再起動のあと）。
+# watch5.sh：watch4.sh の写しに、CI4 第1段.2 の列（out/ci4b/*.out：EXIT・DIFF・B-T の合否・WAIT）と r106 を足した。書いた時刻はファイルの保存の時刻を見ること。
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; SEEN=$S/out/rerun/seen.txt; touch $SEEN
+while true; do
+  {
+    grep -aH -E "^EXIT [^ ]+ [1-9][0-9]*$|_DONE|^EXIT inputs|^r10[0-9a-z]* (start|end)|^R10[0-9]-DONE|^P61-DONE|S1ALL_DONE|time-only|CI4_C8_|BUILD_FAIL|HL_FAIL|BUILD_WARN|EXIT k5 [1-9]|RL_[A-Z_]*|^x_ils[0-9]+ DIFF|DIFF$|B-T[0-9]+ (PASS|FAIL)|^WAIT|は版でちがう" \
+      $S/out/r101f/*.out $S/out/s31/*.out $S/out/ci4/*.out $S/out/rl/*.out $S/out/ci4b/*.out $S/work/s1/s1all.out $S/work/s1/t/lane*.out 2>/dev/null
+    for r in r99 r100 r102 r103 r104 r105 r106; do for f in $S/out/$r/*.log $S/out/$r/p61/*.log; do [ -f "$f" ] || continue; l=$(tail -1 "$f"); case "$l" in "EXIT 0") ;; EXIT*) echo "$f:$l";; esac; done
+      for f in $S/out/$r/started.txt $S/out/$r/done.txt $S/out/$r/p61_done.txt; do [ -f "$f" ] && sed "s#^#$f:#" "$f"; done; done
+    for f in $S/work/s1/t/*.log; do l=$(tail -1 "$f" 2>/dev/null); case "$l" in "EXIT 0"|"") ;; EXIT*) echo "$f:$l";; esac; done
+    grep -aH -E "^EXIT [^ ]+ 0$" $S/out/rl/*.out $S/out/ci4b/*.out 2>/dev/null
+    dmesg 2>/dev/null | grep -i "killed process" | sed 's/^/OOM:/'
+  } | sed "s#$S/##" | sort -u > $S/out/rerun/cur.txt
+  comm -13 $SEEN $S/out/rerun/cur.txt | while read -r l; do echo "$l" | cut -c1-220; done
+  sort -u $SEEN $S/out/rerun/cur.txt -o $SEEN
+  sleep 60
+done

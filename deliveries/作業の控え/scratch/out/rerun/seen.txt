@@ -27,6 +27,8 @@ out/ci4/ci4_u1qa.out:CI4_U1QA_DONE 05:13:14
 out/ci4/memo2.out:MEMO2_DONE 02:30:52
 out/ci4/p3.out:CI4_P3_DONE 03:11:52
 out/ci4/ui.out:UI_DONE 00:01:32
+out/ci4b/ci4b_go.out:CI4B_BUILD_DONE 10:02:39
+out/ci4b/ci4b_go.out:EXIT factmap 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -96,6 +98,10 @@ out/rl/rl_a2.out:EXIT x_ils4_headless152j 0
 out/rl/rl_a2.out:EXIT x_ils5_headless152i 1
 out/rl/rl_a2.out:EXIT x_ils5_headless152j 1
 out/rl/rl_a2.out:RL_A_DONE 09:20:36
+out/rl/rl_a2.out:x_ils1 DIFF
+out/rl/rl_a2.out:x_ils2 DIFF
+out/rl/rl_a2.out:x_ils3 DIFF
+out/rl/rl_a2.out:x_ils4 DIFF
 out/rl/rl_b.out:EXIT probe_O57zc9 0
 out/rl/rl_b.out:EXIT probe_O57zd1 0
 out/rl/rl_b.out:EXIT qa_O57zd1 0
