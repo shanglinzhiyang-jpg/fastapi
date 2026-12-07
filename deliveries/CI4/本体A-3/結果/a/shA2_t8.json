@@ -1,0 +1,218 @@
+{
+ "hd": "headless152w",
+ "checks": [
+  {
+   "id": "A2-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "hd": "headless152w",
+    "ref": null,
+    "parts": [
+     "t8ab",
+     "t8c",
+     "t8d",
+     "t8e",
+     "t8h"
+    ],
+    "engineSha256": "019a216a78b06343e91f7b395f6d21afe5a672448c1ce88720a447789148b703",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A2-T8a",
+   "d": "shadow のセーブ A で2日進めて記録があるあと、shadow のセーブ B（別の日）を loadSave → すぐ summary.n 0・records 0・since null。B で1日進めた記録の試合は、新しいエンジンで B を開いて1日進めた記録の試合と同じで、A の試合をふくまない",
+   "st": "PASS",
+   "v": {
+    "aTotal": 3730,
+    "afterLoad": {
+     "n": 0,
+     "total": 0,
+     "since": null,
+     "seen": 0
+    },
+    "afterDay": {
+     "total": 3749,
+     "n": 3749,
+     "games": [
+      "2004-R-7-BW-H-g46",
+      "2004-R-7-C-S-g45",
+      "2004-R-7-F-Bu-g47",
+      "2004-R-7-G-D-g43",
+      "2004-R-7-L-M-g48",
+      "2004-R-7-YB-T-g44",
+      "2004-R-8-BW-H-g52",
+      "2004-R-8-C-S-g51",
+      "2004-R-8-F-Bu-g53",
+      "2004-R-8-G-D-g49",
+      "2004-R-8-L-M-g54",
+      "2004-R-8-YB-T-g50"
+     ]
+    },
+    "ref": {
+     "n": 3749,
+     "games": [
+      "2004-R-7-BW-H-g46",
+      "2004-R-7-C-S-g45",
+      "2004-R-7-F-Bu-g47",
+      "2004-R-7-G-D-g43",
+      "2004-R-7-L-M-g48",
+      "2004-R-7-YB-T-g44",
+      "2004-R-8-BW-H-g52",
+      "2004-R-8-C-S-g51",
+      "2004-R-8-F-Bu-g53",
+      "2004-R-8-G-D-g49",
+      "2004-R-8-L-M-g54",
+      "2004-R-8-YB-T-g50"
+     ]
+    },
+    "overlapA": []
+   }
+  },
+  {
+   "id": "A2-T8b",
+   "d": "newSeason のあとも summary.n 0・records 0",
+   "st": "PASS",
+   "v": {
+    "n": 0,
+    "total": 0,
+    "seen": 0,
+    "games": 0
+   }
+  },
+  {
+   "id": "A2-T8c",
+   "d": "命令の途中の失敗：毎日の処理の1つ（二軍の処理 farmDay）を2日目に投げるように包み、advanceGames（3試合）が失敗して状態がもどったあと、getCi4Shadow（limit 500 の全部のページ）と要約が命令の前と同じ（JSON が同じ）",
+   "st": "PASS",
+   "v": {
+    "adv": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処理）",
+     "stateUnchanged": true
+    },
+    "inject": {
+     "calls": 2,
+     "threw": 1
+    },
+    "sameState": true,
+    "day": [
+     2,
+     2
+    ],
+    "total": [
+     3730,
+     3730
+    ],
+    "n": [
+     3730,
+     3730
+    ],
+    "same": true
+   }
+  },
+  {
+   "id": "A2-T8d",
+   "d": "liveStart → 打席を進める → liveAbort のあと、記録と要約（全部のページ）が liveStart の前と同じ。（数を出すだけ）CI4 の印の大きさ",
+   "st": "PASS",
+   "v": {
+    "pre": 3730,
+    "mid": 3792,
+    "midN": 3792,
+    "post": 3730,
+    "same": true,
+    "markBytes": 965,
+    "liveExportBytes": 5693525,
+    "liveExportHasCi4m": true,
+    "abort": true
+   }
+  },
+  {
+   "id": "A2-T8e",
+   "d": "liveRestoreInning（2回表の頭から、rng same）を使って試合を終えたあと：その試合の鍵の記録の数＝最後の試合の入れ物で元の leadCommit が戻った回数、同じ1球の鍵の記録 0（rebuilt は書くだけ）",
+   "st": "PASS",
+   "v": {
+    "gid": "k:2004/R/31/2/G/S",
+    "records": 258,
+    "lastObjReturns": 258,
+    "objsForGid": [
+     84,
+     258
+    ],
+    "dup": 0,
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "dupKey": 0,
+    "err": 0,
+    "hookAlive": true,
+    "restored": {
+     "inning": 2,
+     "half": "top"
+    },
+    "steps": [
+     21,
+     57
+    ]
+   }
+  },
+  {
+   "id": "A2-T8h",
+   "d": "ゲームの側の ilsRestore(V, 2)（試合采配の途中で、3つ目のイニングの頭から作りなおす。rng same）を使って試合を終えたあと：その試合の鍵の記録の数＝最後の試合の入れ物で元の leadCommit が戻った回数・同じ1球の鍵の記録 0・rebuilt ≥ 1・rebuiltDrop ≥ 1",
+   "st": "PASS",
+   "v": {
+    "gid": "k:2004/R/31/2/G/S",
+    "records": 258,
+    "lastObjReturns": 258,
+    "objsForGid": [
+     84,
+     258
+    ],
+    "liveRecsBeforeRestore": 84,
+    "liveRecsAfterRestore": 55,
+    "dup": 0,
+    "rebuilt": [
+     0,
+     1,
+     1
+    ],
+    "rebuiltDrop": 84,
+    "dupKey": 0,
+    "err": 0,
+    "restored": {
+     "ok": true,
+     "inn": 2,
+     "bottom": false,
+     "seed": null
+    },
+    "totalBefore": 3814,
+    "totalMid": 3785,
+    "steps": [
+     21,
+     57
+    ]
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "hd": "headless152w",
+   "ref": null,
+   "parts": [
+    "t8ab",
+    "t8c",
+    "t8d",
+    "t8e",
+    "t8h"
+   ],
+   "engineSha256": "019a216a78b06343e91f7b395f6d21afe5a672448c1ce88720a447789148b703",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "node": "v22.23.5"
+  }
+ },
+ "summary": {
+  "PASS": 7
+ }
+}

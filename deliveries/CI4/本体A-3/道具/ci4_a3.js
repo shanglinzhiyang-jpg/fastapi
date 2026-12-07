@@ -86,14 +86,16 @@ const startLive = async H => { let ls = await run(H, 'liveStart', { notify: ['ev
     if (ls.ok === false || ls.done) C('A3-T5c', 'liveRestoreInning の前とあと', 'UNV', { why: '試合采配を始められなかった', ls: ls.ok === false ? ls.error : 'done' });
     else {
       const inn = () => { try { return (H._live && H._live.innings || []).length; } catch (e) { return 0; } };
-      const t1 = await liveTo(H, () => inn() >= 5, 300); const W1 = hookOf(H), liveG = W1.list[W1.list.length - 1]; const ri = await run(H, 'liveRestoreInning', { inning: 2, half: 'top', rng: 'same' });
+      const t1 = await liveTo(H, () => inn() >= 5, 300); /* 版2 */ const W1 = hookOf(H), liveG = W1.list[W1.list.length - 1]; const ri = await run(H, 'liveRestoreInning', { inning: 2, half: 'top', rng: 'same' });
       const t2 = ri.ok === false ? null : await liveTo(H, null, 600); const P1 = await readAll(H);
-      const liveGid = liveG && (liveG.gid || null), pre = P0.records.filter(r => r.gid !== liveGid), post = P1.records.filter(r => r.gid !== liveGid);
+      // 版2：ヘッドレスの試合采配の試合は TM_CUR が無く、記録の gid は 'k:'＋1035 の試合の鍵になる（F1）。版1 は gid が null のまま比べて、試合采配の試合とその日のほかの試合を「前からの記録」に数えた（道具の誤り）。
+      //   前からの記録（liveStart の前に読んだ P0 の鍵）だけを、あとの記録から鍵で取り出して比べる。その日のほかの試合の新しい記録は比べない。
+      const liveGid = liveG ? (liveG.gid || (liveG.key != null ? 'k:' + liveG.key : null)) : null, preKeys = new Set(P0.records.map(r => r.key)), pre = P0.records, post = P1.records.filter(r => preKeys.has(r.key));
       const done = t2 && t2.r && t2.r.done;
-      R.data.t5c = { liveGid, before: { total: P0.total, other: pre.length, dropped: P0.summary.dropped }, after: { total: P1.total, other: post.length, dropped: P1.summary.dropped, live: P1.records.length - post.length }, dup: dupOf(P1.records), done: !!done };
+      R.data.t5c = { tool: 2, liveGid, before: { total: P0.total, kept: pre.length, dropped: P0.summary.dropped }, after: { total: P1.total, kept: post.length, dropped: P1.summary.dropped, live: P1.records.filter(r => r.gid === liveGid).length, otherNew: P1.records.length - post.length - P1.records.filter(r => r.gid === liveGid).length }, dup: dupOf(P1.records), done: !!done };
       if (ri.ok === false || !done) C('A3-T5c', 'liveRestoreInning の前とあと', 'UNV', { why: ri.ok === false ? 'liveRestoreInning が失敗した' : '試合が終わらなかった', ri: ri.ok === false ? ri.error : 'ok' });
       else C('A3-T5c', 'liveRestoreInning（2回表の頭から、rng same）で試合を終えたあと：試合采配の試合でない記録が前と JSON で同じ・dropped が同じ・記録の鍵の重なり 0',
-        pre.length > 0 && JSON.stringify(pre) === JSON.stringify(post) && P0.summary.dropped === P1.summary.dropped && dupOf(P1.records) === 0, R.data.t5c);
+        pre.length > 0 && liveGid != null && R.data.t5c.after.live > 0 && JSON.stringify(pre) === JSON.stringify(post) && P0.summary.dropped === P1.summary.dropped && dupOf(P1.records) === 0, R.data.t5c);
     }
   }
   // ================= A3-T8：pitchout（M6 の cons の道） =================
