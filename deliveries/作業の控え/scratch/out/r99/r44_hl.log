@@ -1,1 +1,9 @@
 heavy.sh: hl を待つ（見積もりの合計 12000 MiB＋4000／上限 13500・空き 6305 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+heavy.sh: hl を 6327 秒待って始めた
+大久保の弾道 前pwr 新mid
+PASS R44-00 西武2010・巨人1993の再現チームでペナントを始められる {"new":{"L":"L2010","G":"G1993"},"old":{"L":"L2010","G":"G1993"}}
+FAIL R44-坂田遼 2010西武 坂田遼：pow 76→56・trt arc→hi（前の値もご依頼と同じ。名簿のほかの能力は前と同じ。セーブして読みこんでも同じ） {"bad":["trt: 前pwr(期待arc) 新hi(期待hi)"],"otherRoster":[],"loadBad":[],"derivedChanged":["avk 28→30","dpA 53→52","men 66→64","calm 57→55","rec 39→37","ofa 61→60","clu 69→67"],"new":{"con":48,"pow":56,"eye":66,"spd":51,"fld":59,"arm":61,"avk":30,"dpA":52,"men":64,"calm":55,"adp":57,"ldr":40,"dil":60,"rec":37,"dur":35,"ofa":60,"thr":54,"run":49,"stl":45,"clu":67,"trt":"hi","sub":"[]","sub2B":false},"old":{"con":48,"pow":76,"eye":66,"spd":51,"fld":59,"arm":61,"avk":28,"dpA":53,"men":66,"calm":57,"adp":57,"ldr":40,"dil":60,"rec":39,"dur":35,"ofa":61,"thr":54,"run":49,"stl":45,"clu":69,"trt":"pwr","sub":"[]","sub2B":false}}
+PASS R44-大久保博元 1993巨人 大久保博元：pow 77→61（前の値もご依頼と同じ。名簿のほかの能力は前と同じ。セーブして読みこんでも同じ） {"bad":[],"otherRoster":[],"loadBad":[],"derivedChanged":["avk 45→46","men 40→39","calm 80→79","rec 57→56","ofa 61→60","thr 59→58","clu 47→45"],"new":{"con":52,"pow":61,"eye":54,"spd":54,"fld":56,"arm":61,"avk":46,"dpA":42,"men":39,"calm":79,"adp":53,"ldr":55,"dil":41,"rec":56,"dur":36,"ofa":60,"thr":58,"run":44,"stl":44,"clu":45,"trt":"mid","sub":"[[\"1B\",1]]","sub2B":false},"old":{"con":52,"pow":77,"eye":54,"spd":54,"fld":56,"arm":61,"avk":45,"dpA":42,"men":40,"calm":80,"adp":53,"ldr":55,"dil":41,"rec":57,"dur":36,"ofa":61,"thr":59,"run":44,"stl":44,"clu":47,"trt":"pwr","sub":"[[\"1B\",1]]","sub2B":false}}
+PASS R44-OTHERS 2球団のほかの選手の、名簿から決まる能力と弾道は前の版と同じ（ちがうのは直した2人だけ）。5試合・セーブ・読みこみでエラーがない {"players":139,"changed":["大久保博元","坂田遼"],"games":true,"load":true,"errs":[]}
+3/4 PASS
+EXIT 0

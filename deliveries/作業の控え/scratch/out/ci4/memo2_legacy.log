@@ -1,1 +1,8 @@
 heavy.sh: hl を待つ（見積もりの合計 5200 MiB＋4000／上限 13500・空き 12970 MiB・browser 2 big 0 zh 0 meas 0 hl 0）
+heavy.sh: hl を 5690 秒待って始めた
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"0e4602d59598934e","rng":"853045410","clk":"7.439999999999886"},"after":{"save":"0e4602d59598934e","rng":"853045410","clk":"7.439999999999886"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":18,"n":23}
+INFO P-1h {"offMs":402.9,"on1Ms":312.2,"on2Ms":71.6,"memo":{"off":false,"max":256,"n":42,"hit":58,"miss":140,"purge":70,"skip":24,"rec":{"audit":{"n":2,"keyLen":1703806},"repeat":{"n":2,"keyLen":1703540}}}}
+SUMMARY pass 4 fail 0

@@ -1,3 +1,6 @@
 ==> s3_idle2 22:55:11
 EXIT s3_idle2 0
 ==> s3_browser 22:56:45
+EXIT s3_browser 0
+SUMMARY pass 66 fail 44
+==> s3_g9 00:46:11
