@@ -1,0 +1,28 @@
+3a4,5
+> // 本体A-3（直しの版。計画 deliveries/CI4/本体A-3/CI4_BODY_A3_PLAN.md）：審査 A2-T14 の N1（試合の鍵に試合ID を足す。紅白戦は年/種類/日/回/本拠/相手の鍵が
+> //   その年の全試合で同じになり、前の試合を作りなおしとみなして消していた）・1球の鍵にも試合ID・N2（reset の回の番号 gen で、印のあとに reset が入った巻きもどしは記録を消す）。
+48,49c50,51
+<     owner: new WeakMap(), tok: null, curMode: 'legacy', gseq: 0, inst: null };
+<   const reset = () => { ST.ring = []; ST.keys = new Map(); ST.gk = new Map(); ST.live = 0; ST.sum = freshSum(); ST.lastErr = null; ST.since = null; };
+---
+>     owner: new WeakMap(), tok: null, curMode: 'legacy', gseq: 0, inst: null, gen: 0 };
+>   const reset = () => { ST.gen++; ST.ring = []; ST.keys = new Map(); ST.gk = new Map(); ST.live = 0; ST.sum = freshSum(); ST.lastErr = null; ST.since = null; };
+90c92
+<   const mark = () => ({ ci4m: 1, inst: instOf(), clock: ST.clock, live: ST.live, sum: packSum(ST.sum), lastErr: ST.lastErr, since: ST.since ? Object.assign({}, ST.since) : null, curMode: ST.curMode });
+---
+>   const mark = () => ({ ci4m: 1, inst: instOf(), gen: ST.gen, clock: ST.clock, live: ST.live, sum: packSum(ST.sum), lastErr: ST.lastErr, since: ST.since ? Object.assign({}, ST.since) : null, curMode: ST.curMode });
+93c95,96
+<     if (!m || m.ci4m !== 1 || m.inst !== ST.inst || !(m.clock <= ST.clock)) { reset(); bindTo(N); return { ok: true, restored: false }; }
+---
+>     // 本体A-3 F3：印のあとで reset が入った（gen がちがう）ときも使わない（要約だけもどって記録が 0、とならないように）
+>     if (!m || m.ci4m !== 1 || m.inst !== ST.inst || m.gen !== ST.gen || !(m.clock <= ST.clock)) { reset(); bindTo(N); return { ok: true, restored: false }; }
+238c241,243
+<       const gk = fin && fin.key != null && fin.key !== '' ? 'k:' + String(fin.key) : cur && cur.gid ? 'g:' + String(cur.gid) : 's:' + (++ST.gseq);
+---
+>       // 本体A-3 F1：1035 の試合の鍵（年/種類/日/回/本拠/相手）は紅白戦などで別の試合でも同じになるので、試合ID（TM_CUR.gid）を足す。作りなおしは gid も鍵も同じ
+>       const fk = fin && fin.key != null && fin.key !== '' ? 'k:' + String(fin.key) : '', gd = cur && cur.gid ? String(cur.gid) : '';
+>       const gk = fk || gd ? fk + (gd ? '#' + gd : '') : 's:' + (++ST.gseq);
+254c259
+<     const key = d && d.audit && d.audit.id != null && d.audit.id !== '' ? 'a:' + String(d.audit.id) : ['x', G.gk, nm(st.pa, ''), n, st.cid || '', st.p ? st.p.id : '', st.b ? st.b.id : ''].join(':');
+---
+>     const key = d && d.audit && d.audit.id != null && d.audit.id !== '' ? 'a:' + (G.gid ? G.gid + '|' : '') + String(d.audit.id) : ['x', G.gk, nm(st.pa, ''), n, st.cid || '', st.p ? st.p.id : '', st.b ? st.b.id : ''].join(':');
