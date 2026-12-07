@@ -1,2 +1,4 @@
 heavy.sh: zh を待つ（見積もりの合計 3800 MiB＋8600／上限 13500・空き 11594 MiB・browser 1 big 0 zh 0 meas 0 hl 0）
 heavy.sh: zh を 4844 秒待って始めた
+PASS Z-2[shadow] キャッシュなし（正本）とあり：30日 {"ref":{"state":"ae3efb5caf711167","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"mode":"clear","cap":3000,"off":true,"size":0,"calls":33529,"hit":0,"miss":33529,"purge":0,"evict":0,"peak":0,"hitRate":0}},"on":{"state":"ae3efb5caf711167","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"mode":"clear","cap":3000,"off":false,"size":285,"calls":33529,"hit":33244,"miss":285,"purge":0,"evict":0,"peak":285,"hitRate":0.9914998956127531}}}
+PASS Z-3[shadow] every7 7 回呼ぶごとに全部消す {"x":{"state":"ae3efb5caf711167","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"mode":"clear","cap":3000,"off":false,"size":7,"calls":33529,"hit":2,"miss":33527,"purge":0,"evict":0,"peak":7,"hitRate":0.00005964985534910078}},"sameAsOn":true}

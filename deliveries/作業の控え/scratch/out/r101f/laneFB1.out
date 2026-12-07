@@ -4,3 +4,5 @@ EXIT s3_idle2 0
 EXIT s3_browser 0
 SUMMARY pass 66 fail 44
 ==> s3_g9 00:46:11
+EXIT s3_g9 0
+==> s3_shots 01:08:35

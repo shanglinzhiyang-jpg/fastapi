@@ -23,3 +23,6 @@ EXIT st3_141_shadow_r2 0
 ==> st3_141_physics_r2 00:50:38
 EXIT st3_141_physics_r2 0
 ==> z11_season 00:57:06
+EXIT z11_season 0
+SUMMARY pass 3 fail 0
+S1_LANE_C_DONE 01:09:12
