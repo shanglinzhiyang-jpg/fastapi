@@ -1,0 +1,6 @@
+{
+  "save": "kurose1995.json",
+  "command": "applyDecision",
+  "requestId": "h95-006",
+  "args": { "action": { "starters": ["p106", "p107"], "lineup": ["p75", "p74", "p76", "p77", "p78", "p79", "p80", "p81", "p72"] } }
+}
