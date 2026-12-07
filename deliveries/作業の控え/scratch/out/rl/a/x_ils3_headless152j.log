@@ -1,0 +1,12 @@
+snap keys [
+  'st',  'rng',
+  'clk', 'meta',
+  'hm',  'vol',
+  'bpm'
+]
+rng diff
+clk same
+meta []
+hm same
+vol [ 'HRD_Q' ]
+bpm []

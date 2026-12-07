@@ -6,7 +6,7 @@ S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
 PH=O57zd1; HD=headless152j; W=work/rl; R=out/rl
 Z=dot-npb_97_直し版RL1_継投のあとの投手の表示.zip
 cp root90/var/$PH/out/manifest.O53.json out/manifest.$PH.json
-CI4T="ci4_c2shot.js ci4_c2shot2.js ci4_c2shotR.js ci4_reliefprobe.js rl_probe.js ci4_c2probe.js ci4_fix.js ci4_k1.js ci4_k2.js ci4_k34.js ci4_k4v3.js ci4_ledger.js ci4_memo.js ci4_p2diag.js ci4_p3.js ci4_prof.js ci4_quick.js ci4_real.js ci4_ui.js x_ils1.js x_ils2.js x_ils3.js x_ils4.js x_ils5.js off_innsave.js"
+CI4T="ci4_c2shot.js ci4_c2shot2.js ci4_c2shotR.js ci4_reliefprobe.js rl_probe.js ci4_c2probe.js ci4_fix.js ci4_k1.js ci4_k2.js ci4_k34.js ci4_k4v3.js ci4_ledger.js ci4_memo.js ci4_p2diag.js ci4_p3.js ci4_prof.js ci4_quick.js ci4_real.js ci4_ui.js x_ils1.js x_ils2.js x_ils3.js x_ils4.js x_ils5.js x_ils6.js off_innsave.js"
 PH=$PH HD=$HD TESTS="lib.js same_hl.js state_hash.js s3_lib.js heavy.sh inputs_protect.js inputs_scan.js safe_rm.sh mode_restore.js $CI4T" bash tools/pack_off_hl.sh 97 $Z > $W/pack97_1.log 2>&1 || true
 D=out/off/97
 [ -f $D/dot-npb.html ] || { echo "pack failed"; tail -5 $W/pack97_1.log; exit 1; }
@@ -22,7 +22,7 @@ cp $W/RL1_REPORT_draft.md $P/直し版RL1_報告.md
 cp $W/RL_PLAN.md $P/直し版RL1_計画.md
 cp $W/tm_O53_99_zzzzzz5relief.js $P/ソース/
 cp $R/diff_O57zc9_O57zd1.diff $P/ソース/HTMLの差_O57zc9_O57zd1.diff
-cp $R/rl_go.sh $R/rl_a.sh $R/rl_b.sh $R/rl_c.sh $R/rl_a2.sh $R/rl_b2.sh $R/rl_c2.sh $R/rl_cmp.py harness/rl_probe.js $P/道具/
+cp $R/rl_go.sh $R/rl_a.sh $R/rl_b.sh $R/rl_c.sh $R/rl_a2.sh $R/rl_b2.sh $R/rl_c2.sh $R/rl_d.sh $R/rl_e.sh $R/rl_e2.sh $W/x_ils6_prep.js $W/x_ils6_prep.js.v1_noilsave $R/rl_cmp.py harness/rl_probe.js $P/道具/
 cp $R/*.out $P/結果/ 2>/dev/null || true
 copyres() { local src=$1 dst=$2; mkdir -p $dst; (cd $src && find . -type f \( -name '*.json' -o -name '*.log' -o -name '*.out' -o -name '*.md' -o -name '*.diff' -o -name '*.sh' -o -name '*.txt' \) -size -3M ! -path '*_tmp/*' ! -path './a/w_is/*' ! -name '*.save.json' ! -name '*state*.json' ! -name '*.in.json' -print0 | xargs -0 -I{} cp --parents {} $S/$dst/) || true; }
 copyres $R $P/結果

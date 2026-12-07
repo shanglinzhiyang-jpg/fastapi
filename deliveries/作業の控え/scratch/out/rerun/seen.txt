@@ -70,6 +70,8 @@ out/r103/done.txt:R101-DONE
 out/r103/p61_done.txt:P61-DONE
 out/r103/started.txt:r103 end 08:18:35
 out/r103/started.txt:r103 start 06:57:29
+out/r104/bp5_map.log:EXIT 1
+out/r104/p61_done.txt:P61-DONE
 out/r104/started.txt:r104 resume start 09:04:07（再起動のあとの続き。resume.sh）
 out/r104/started.txt:r104 start 08:27:54
 out/r99/bp5_map.log:EXIT 1
@@ -84,6 +86,13 @@ out/rl/rl_a2.out:EXIT x_ils1_headless152i 0
 out/rl/rl_a2.out:EXIT x_ils1_headless152j 0
 out/rl/rl_a2.out:EXIT x_ils2_headless152i 0
 out/rl/rl_a2.out:EXIT x_ils2_headless152j 0
+out/rl/rl_a2.out:EXIT x_ils3_headless152i 0
+out/rl/rl_a2.out:EXIT x_ils3_headless152j 0
+out/rl/rl_a2.out:EXIT x_ils4_headless152i 0
+out/rl/rl_a2.out:EXIT x_ils4_headless152j 0
+out/rl/rl_a2.out:EXIT x_ils5_headless152i 1
+out/rl/rl_a2.out:EXIT x_ils5_headless152j 1
+out/rl/rl_a2.out:RL_A_DONE 09:20:36
 out/rl/rl_b.out:EXIT probe_O57zc9 0
 out/rl/rl_b.out:EXIT probe_O57zd1 0
 out/rl/rl_b.out:EXIT qa_O57zd1 0
@@ -102,6 +111,19 @@ out/rl/rl_c.out:EXIT adv_O57zc9 0
 out/rl/rl_c2.out:EXIT adv_O57zd1 0
 out/rl/rl_c2.out:EXIT adv_cmp 0
 out/rl/rl_c2.out:RL_C_DONE 09:10:18
+out/rl/rl_d.out:EXIT sh_O57zc9_d1_2 0
+out/rl/rl_d.out:EXIT sh_O57zc9_d1_3 0
+out/rl/rl_d.out:EXIT sh_O57zd1_d1_2 0
+out/rl/rl_d.out:EXIT sh_O57zd1_d1_3 0
+out/rl/rl_d.out:RL_D_DONE 09:21:59
+out/rl/rl_e.out:EXIT prep_headless152i 0
+out/rl/rl_e.out:EXIT prep_headless152j 0
+out/rl/rl_e.out:EXIT x_ils6_headless152i 0
+out/rl/rl_e.out:EXIT x_ils6_headless152j 0
+out/rl/rl_e.out:RL_E_DONE 09:26:23
+out/rl/rl_e2.out:EXIT prep_headless152i 0
+out/rl/rl_e2.out:EXIT prep_headless152j 0
+out/rl/rl_e2.out:EXIT x_ils6_headless152i 0
 out/rl/rl_go.out:RL_BUILD_DONE 08:38:00
 out/s31/laneS31.out:LANE_S31_DONE 03:28:50
 out/s31/laneSX.out:EXIT s3_x6 1

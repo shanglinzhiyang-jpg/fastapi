@@ -9,3 +9,17 @@ EXIT x_ils2_headless152i 0
 EXIT x_ils2_headless152j 0
 x_ils2 DIFF
 ==> x_ils3_headless152i 09:17:17
+EXIT x_ils3_headless152i 0
+==> x_ils3_headless152j 09:20:03
+EXIT x_ils3_headless152j 0
+x_ils3 DIFF
+==> x_ils4_headless152i 09:20:05
+EXIT x_ils4_headless152i 0
+==> x_ils4_headless152j 09:20:14
+EXIT x_ils4_headless152j 0
+x_ils4 DIFF
+==> x_ils5_headless152i 09:20:24
+EXIT x_ils5_headless152i 1
+==> x_ils5_headless152j 09:20:30
+EXIT x_ils5_headless152j 1
+x_ils5 same

@@ -1,0 +1,5 @@
+cks 1t@1 1b@76 2t@119 2b@168 3t@209 3b@292 4t@355 4b@459 5t@506 off undefined
+A done { home: 2, away: 5 } inputs 1164
+restore {"ok":true,"inn":2,"bottom":false,"seed":null} cur 2 false 0 S changed true
+B done { home: 2, away: 5 } same final false
+my game same: log true bs true ps true used true
