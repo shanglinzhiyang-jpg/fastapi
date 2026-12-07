@@ -4,3 +4,5 @@ EXIT k3 0
 EXIT k34cmp 0
 SUMMARY pass 3 fail 1
 ==> k1_legacy_headless152d 04:11:32
+EXIT k1_legacy_headless152d 0
+==> k1_legacy_headless147 04:54:13

@@ -5,6 +5,7 @@ out/ci4/ci4_k6.out:CI4_K6_DONE 01:01:15
 out/ci4/memo2.out:MEMO2_DONE 02:30:52
 out/ci4/p3.out:CI4_P3_DONE 03:11:52
 out/ci4/ui.out:UI_DONE 00:01:32
+out/r100/p61_done.txt:P61-DONE
 out/r100/started.txt:r100 start 23:02:17
 out/r101f/final.out:r101f end 03:26:56
 out/r101f/final.out:r101f start 22:55:10
