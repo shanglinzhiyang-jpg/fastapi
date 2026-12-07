@@ -1,1 +1,8 @@
 ==> quick 07:23:31
+EXIT quick 0
+==> fix 07:32:42
+EXIT fix 0
+SUMMARY pass 29 fail 0 unverified 1
+==> k1_legacy_headless152i 07:36:03
+EXIT k1_legacy_headless152i 0
+==> k1_shadow_headless152i 07:37:54

@@ -59,6 +59,7 @@ out/r102/done.txt:R101-DONE
 out/r102/p61_done.txt:P61-DONE
 out/r102/started.txt:r102 end 06:14:48
 out/r102/started.txt:r102 start 22:55:16
+out/r103/p61_done.txt:P61-DONE
 out/r103/started.txt:r103 start 06:57:29
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE

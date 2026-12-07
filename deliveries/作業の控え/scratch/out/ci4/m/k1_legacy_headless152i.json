@@ -1,0 +1,41 @@
+{
+ "hd": "headless152i",
+ "mode": "legacy",
+ "seed": 31,
+ "ms": -1628963977,
+ "log": [
+  [
+   "newSeason",
+   true,
+   null
+  ],
+  [
+   "finishSeason",
+   true,
+   null
+  ],
+  [
+   "finishPostseason",
+   true,
+   null
+  ]
+ ],
+ "y": 2004,
+ "done": 140,
+ "N": 140,
+ "bpMode": "legacy",
+ "h": {
+  "save": "70560f0c60c481c0",
+  "saveLen": 14258204,
+  "rng": "2337680150",
+  "clock": "35.100000000001586",
+  "stats": "c0324d9a4d2cb471",
+  "players": "c4e633b281cdd27d",
+  "ai1035": "180539ed0db5a694",
+  "recent": "93f115ce8e5fd083",
+  "plog": "1abc532a616c9d49",
+  "keys": "9f7b4ed79084fc41"
+ },
+ "errors": [],
+ "roChanged": 0
+}
