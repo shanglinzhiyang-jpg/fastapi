@@ -149,7 +149,11 @@ out/ci4e/ci4e_r3.out:EXIT ui3_O57ze1 0
 out/ci4e/ci4e_t8.out:CI4E_T8_DONE 13:11:24
 out/ci4e/ci4e_t8.out:D-T8 PASS
 out/ci4e/ci4e_t8.out:EXIT t8_cmp 0
+out/ci4e2/ci4e2_a.out:CI4E2_A_DONE 13:56:01
 out/ci4e2/ci4e2_a.out:E-T2(b) PASS
+out/ci4e2/ci4e2_a.out:EXIT fix2_152o 0
+out/ci4e2/ci4e2_a.out:EXIT fix2_cmp 0
+out/ci4e2/ci4e2_a.out:EXIT memo_152o 0
 out/ci4e2/ci4e2_a.out:EXIT qcmp22 0
 out/ci4e2/ci4e2_a.out:EXIT quick 0
 out/ci4e2/ci4e2_a.out:EXIT same_hl 0
@@ -163,10 +167,22 @@ out/ci4e2/ci4e2_c.out:CI4E2_C_DONE 13:45:44
 out/ci4e2/ci4e2_c.out:EXIT ui4_O57ze1 0
 out/ci4e2/ci4e2_c.out:EXIT ui4_O57ze2 0
 out/ci4e2/ci4e2_go.out:==> wait CI4E_P1_DONE 12:59:56
+out/ci4e2/ci4e2_go.out:CI4E2_ALL_DONE 13:56:01
 out/ci4e2/ci4e2_go.out:ci4e2 start 13:22:26
+out/ci4e2/ci4e2_s.out:320x640 対象の場面（最初のサインが投手・首振りあり） HIT
+out/ci4e2/ci4e2_s.out:390x844 対象の場面（最初のサインが投手・首振りあり） MISS
+out/ci4e2/ci4e2_s.out:CI4E2_S_DONE 13:54:52
+out/ci4e2/ci4e2_s.out:E-T4 PASS 対象 15 不合格 0
+out/ci4e2/ci4e2_s.out:E-T5 PASS 対象 5 不合格 0
+out/ci4e2/ci4e2_s.out:E-T6 PASS 新（O57ze2） 0 ／比べる用：元（O57zd4） 1 写真 15 15
+out/ci4e2/ci4e2_s.out:E-T7 PASS 対象 15 不合格 0
 out/ci4e2/ci4e2_s.out:EXIT c2shot2_O57ze2 0
 out/ci4e2/ci4e2_s.out:EXIT c2shot360_O57ze2 0
+out/ci4e2/ci4e2_s.out:EXIT c2shotD_390x844_try2 0
+out/ci4e2/ci4e2_s.out:EXIT c2shotD_390x844_try3 0
+out/ci4e2/ci4e2_s.out:EXIT c2shotD_try1 0
 out/ci4e2/ci4e2_s.out:EXIT c2shotF_O57ze2 0
+out/ci4e2/ci4e2_s.out:EXIT ct22 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
