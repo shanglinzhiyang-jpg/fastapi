@@ -1,0 +1,20 @@
+{
+ "hdir": "../headless142",
+ "mode": "shadow",
+ "seed": 41,
+ "steps": [
+  {
+   "label": "newSeason",
+   "errs": 0,
+   "fatal": 0,
+   "y": null,
+   "done": null,
+   "day": 1,
+   "sec": -1604860
+  }
+ ],
+ "tags": {},
+ "fatal": {},
+ "fatalSamples": [],
+ "hookErr": 0
+}
