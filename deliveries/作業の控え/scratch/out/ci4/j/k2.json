@@ -1,0 +1,689 @@
+{
+ "on": "dot-npb.O57zc7.html",
+ "off": "dot-npb.O57z4.html",
+ "days": 10,
+ "runs": {
+  "legacy": [
+   {
+    "html": "dot-npb.O57zc7.html",
+    "open": true,
+    "ci4": true,
+    "draws": [
+     2041,
+     2563,
+     1994,
+     2135,
+     2657,
+     2169,
+     2071,
+     2736,
+     2067,
+     1971
+    ],
+    "ms": [
+     2863.4,
+     2381.4,
+     1615.3,
+     1879.4,
+     2499.9,
+     1775.2,
+     1740,
+     3702.6,
+     1624.5,
+     1114.2
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:14",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:15",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:18",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:20",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:20",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:24",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:26",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:26",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:26",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:27",
+       "aud:22",
+       "dict:30"
+      ]
+     }
+    ],
+    "errs": []
+   },
+   {
+    "html": "dot-npb.O57zc7.html",
+    "open": false,
+    "ci4": true,
+    "draws": [
+     2041,
+     2563,
+     1994,
+     2135,
+     2657,
+     2169,
+     2071,
+     2736,
+     2067,
+     1971
+    ],
+    "ms": [
+     2310.6,
+     1681.8,
+     1064.8,
+     1799.4,
+     1977.9,
+     1734.1,
+     1564,
+     3313.7,
+     1720.5,
+     1233.3
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [],
+    "errs": []
+   },
+   {
+    "html": "dot-npb.O57z4.html",
+    "open": true,
+    "ci4": false,
+    "draws": [
+     2041,
+     2563,
+     1994,
+     2135,
+     2657,
+     2169,
+     2071,
+     2736,
+     2067,
+     1971
+    ],
+    "ms": [
+     2496.9,
+     2189,
+     1227.2,
+     1444.3,
+     1773,
+     1441.1,
+     1653.5,
+     2944,
+     1558.3,
+     1619.9
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     }
+    ],
+    "errs": []
+   },
+   {
+    "html": "dot-npb.O57z4.html",
+    "open": false,
+    "ci4": false,
+    "draws": [
+     2041,
+     2563,
+     1994,
+     2135,
+     2657,
+     2169,
+     2071,
+     2736,
+     2067,
+     1971
+    ],
+    "ms": [
+     2234.1,
+     1742.9,
+     1238.8,
+     1667.6,
+     1680.6,
+     2119.1,
+     1248.4,
+     2594,
+     1445,
+     1109.6
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [],
+    "errs": []
+   }
+  ],
+  "shadow": [
+   {
+    "html": "dot-npb.O57zc7.html",
+    "open": true,
+    "ci4": true,
+    "draws": [
+     2092,
+     2677,
+     2059,
+     2090,
+     2705,
+     1929,
+     2125,
+     2733,
+     2080,
+     2040
+    ],
+    "ms": [
+     3643.8,
+     3841.9,
+     2061,
+     2636.9,
+     3571.7,
+     1509.5,
+     2019.7,
+     4559.2,
+     2346.6,
+     1949
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:14",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:15",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:20",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:23",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:24",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:25",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:27",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:29",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:29",
+       "aud:22",
+       "dict:30"
+      ]
+     },
+     {
+      "draws": 0,
+      "opened": [
+       "plog:27",
+       "bat:29",
+       "aud:22",
+       "dict:30"
+      ]
+     }
+    ],
+    "errs": []
+   },
+   {
+    "html": "dot-npb.O57zc7.html",
+    "open": false,
+    "ci4": true,
+    "draws": [
+     2092,
+     2677,
+     2059,
+     2090,
+     2705,
+     1929,
+     2125,
+     2733,
+     2080,
+     2040
+    ],
+    "ms": [
+     3371.2,
+     2964.7,
+     1942.2,
+     2140.8,
+     3148.3,
+     1651,
+     2015.2,
+     3971.3,
+     2143.1,
+     1973.9
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [],
+    "errs": []
+   },
+   {
+    "html": "dot-npb.O57z4.html",
+    "open": true,
+    "ci4": false,
+    "draws": [
+     2092,
+     2677,
+     2059,
+     2090,
+     2705,
+     1929,
+     2125,
+     2733,
+     2080,
+     2040
+    ],
+    "ms": [
+     3130,
+     3044.2,
+     2156.8,
+     2230.9,
+     3113,
+     2048.1,
+     1864.8,
+     4342,
+     2245.2,
+     2338.6
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     },
+     {
+      "draws": 0,
+      "opened": []
+     }
+    ],
+    "errs": []
+   },
+   {
+    "html": "dot-npb.O57z4.html",
+    "open": false,
+    "ci4": false,
+    "draws": [
+     2092,
+     2677,
+     2059,
+     2090,
+     2705,
+     1929,
+     2125,
+     2733,
+     2080,
+     2040
+    ],
+    "ms": [
+     3009.2,
+     2846.4,
+     1947.2,
+     2137.4,
+     3127.9,
+     1579.4,
+     1974.5,
+     4037,
+     2446.7,
+     2696.2
+    ],
+    "left": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "opens": [],
+    "errs": []
+   }
+  ]
+ },
+ "p2": [],
+ "checks": [
+  {
+   "id": "K-2[legacy]",
+   "d": "ブラウザ：CI4 あり／なし × 欄を毎日開いて閉じる／開かない の4つの回、legacy × 10 日：毎日の状態のハッシュ・乱数の数がすべて一致。欄を開いて閉じる間に Math.random を引かない（0 回）",
+   "st": "PASS",
+   "v": {
+    "diffs": [],
+    "openDraws": [
+     0
+    ],
+    "openErr": [],
+    "ci4Opened": true,
+    "ci4Flag": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "arcNotSaved": 0,
+    "errs": [],
+    "dayDraws": [
+     2041,
+     2563,
+     1994,
+     2135,
+     2657,
+     2169,
+     2071,
+     2736,
+     2067,
+     1971
+    ]
+   }
+  },
+  {
+   "id": "K-2[shadow]",
+   "d": "ブラウザ：CI4 あり／なし × 欄を毎日開いて閉じる／開かない の4つの回、shadow × 10 日：毎日の状態のハッシュ・乱数の数がすべて一致。欄を開いて閉じる間に Math.random を引かない（0 回）",
+   "st": "PASS",
+   "v": {
+    "diffs": [],
+    "openDraws": [
+     0
+    ],
+    "openErr": [],
+    "ci4Opened": true,
+    "ci4Flag": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "arcNotSaved": 0,
+    "errs": [],
+    "dayDraws": [
+     2092,
+     2677,
+     2059,
+     2090,
+     2705,
+     1929,
+     2125,
+     2733,
+     2080,
+     2040
+    ]
+   }
+  }
+ ],
+ "err": "page.evaluate: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --js-flags=--max-old-space-size=4096 --expose-gc --user-data-dir=/tmp/playwright_chromiumdev_profile-WC4AGz --remote-debugging-pipe --no-startup-window\n<launched> pid=4288\n[pid=4288][err] [1207/062219.496941:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=4288][err] [1207/062219.497003:WARNING:dbus/object_proxy.cc:439] Failed to connect to NameOwnerChanged signal for object: /org/freedesktop/portal/desktop\n[pid=4288][err] [1207/062219.497107:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=4288][err] [1207/062219.497160:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=4288][err] [1207/062219.502827:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=4288][err] [1207/062219.502884:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=4288][err] [1207/062219.503054:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=4288][err] [1207/062219.503128:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=4288][err] [1207/062219.507211:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=4288][err] [1207/062219.507653:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=4288][err] [1207/062219.507740:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:209] Floss manager service not available, cannot set Floss enable/disable.\n[pid=4288][err] [1207/062219.508250:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=4288][err] [1207/062219.531452:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices\n[pid=4288][err] [1207/062219.540933:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.\n[pid=4288] <gracefully close start>\n[pid=4288] <forcefully close>\n[pid=4288] <kill>\n[pid=4288] <will force kill>\n    at day (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_k2.js:37:26)\n    at session (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_k2.js:43:21)\n    at async /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_k2.js:52:47"
+}

@@ -8,3 +8,11 @@ EXIT k3 0
 EXIT k34cmp 0
 SUMMARY pass 3 fail 1
 ==> k1_legacy_headless152g 06:07:31
+EXIT k1_legacy_headless152g 0
+==> k1_shadow_headless152g 06:09:54
+EXIT k1_shadow_headless152g 0
+==> k1_physics-v1_headless152g 06:17:16
+EXIT k1_physics-v1_headless152g 0
+EXIT k1cmp 0
+SUMMARY pass 3 fail 0
+==> k6_same_hl 06:20:32

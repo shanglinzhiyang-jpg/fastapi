@@ -77,5 +77,177 @@
     "clock": 1.7600000000000013
    }
   }
+ },
+ {
+  "id": "P7-C3",
+  "d": "同じ physics-v1 のセーブを 100 回 書き出し・読みこみ（同じエンジンで交互）したあとのセーブで3日進めた結果が、最初のセーブで3日進めた結果と同じ（セーブの中身・乱数・時計）。100 回のあとのファイルも記録する",
+  "st": "PASS",
+  "v": {
+   "fileSameAfter100": true,
+   "sec": 0.001,
+   "first": {
+    "state": "10a68a95482cc127",
+    "rng": 691063120,
+    "clock": 1.7200000000000013
+   },
+   "after100": {
+    "state": "10a68a95482cc127",
+    "rng": 691063120,
+    "clock": 1.7200000000000013
+   }
+  }
+ },
+ {
+  "id": "P7-C4",
+  "d": "未知のモデルの版・前の版（bp-1.0-p6）・未知の extras のセーブ：読みこめるが状態は modeOk:false（理由つき）・物理で決めない。進めると明示のエラー（コードと理由）で止まり、状態・乱数・時計は命令の前のまま。physics-v1 を選びなおすと進められる",
+  "st": "PASS",
+  "v": [
+   {
+    "what": "未知のモデルの版（bp-9.9）",
+    "load": true,
+    "warnings": [
+     "physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    ],
+    "modeOk": false,
+    "modeError": "physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：このセーブの physics-v1 の版（bp-9.9）は今の版（bp-1.1）とちがう。黙って今の版で進めない。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   },
+   {
+    "what": "前の版（bp-1.0-p6：P6・納品90 の版）",
+    "load": true,
+    "warnings": [
+     "physics-v1 のモデルの版（bp-1.0-p6）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    ],
+    "modeOk": false,
+    "modeError": "physics-v1 のモデルの版（bp-1.0-p6）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：このセーブの physics-v1 の版（bp-1.0-p6）は今の版（bp-1.1）とちがう。黙って今の版で進めない。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   },
+   {
+    "what": "未知の extras（zzz）",
+    "load": true,
+    "warnings": [
+     "知らない追加プレー「zzz」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    ],
+    "modeOk": false,
+    "modeError": "知らない追加プレー「zzz」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない追加プレー「zzz」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   },
+   {
+    "what": "知っている extras と未知の extras（bunt・steal）",
+    "load": true,
+    "warnings": [
+     "知らない追加プレー「steal」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    ],
+    "modeOk": false,
+    "modeError": "知らない追加プレー「steal」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない追加プレー「steal」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "id": "P7-C4-mode",
+  "d": "参考（記録だけ・合否なし）：未知のモードの名前（physics-v9）のセーブ。P3 からの決まりでは、読みこみで警告し、状態は modeOk:false、試合は legacy の判定で進む",
+  "st": "INFO",
+  "v": [
+   {
+    "what": "未知のモードの名前（physics-v9）",
+    "load": true,
+    "warnings": [
+     "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。結果は legacy のまま進む"
+    ],
+    "modeOk": false,
+    "modeError": "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。結果は legacy のまま進む",
+    "decides": false,
+    "adv": "ok",
+    "unchanged": false,
+    "reselect": true,
+    "adv2": true
+   }
+  ]
+ },
+ {
+  "id": "P7-C2-3",
+  "d": "年度の更新をまたぐ：physics-v1 のシーズンの終わり → オフ → 次の年の開幕 → 2日を、(U) 常駐（エンジンを使いまわす）と (P) コマンドごとにセーブから読みなおす形で行い、最後のセーブ（状態・乱数・時計）が同じ。次の年も physics-v1・bp-1.1 のまま",
+  "st": "PASS",
+  "v": {
+   "resident": {
+    "state": "754a414fe0951810",
+    "rng": 286946287,
+    "clock": 37.020000000001204,
+    "y": 2005,
+    "bpMode": "physics-v1",
+    "bpModeVer": "bp-1.1"
+   },
+   "reload": {
+    "state": "754a414fe0951810",
+    "rng": 286946287,
+    "clock": 37.020000000001204,
+    "y": 2005,
+    "bpMode": "physics-v1",
+    "bpModeVer": "bp-1.1"
+   },
+   "residentStats": {
+    "loaded": 1,
+    "reused": 1,
+    "dropped": 0,
+    "discardedOnError": 0
+   },
+   "steps": [
+    2,
+    2
+   ],
+   "lastU": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ],
+   "lastP": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ]
+  }
  }
 ]

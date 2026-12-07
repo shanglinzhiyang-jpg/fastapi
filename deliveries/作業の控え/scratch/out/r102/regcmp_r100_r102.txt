@@ -1,0 +1,119 @@
+== main A {'FAIL': 29, 'INFO': 26, 'PASS': 811, '一部': 3, '対象外（EXT・P5）': 1, '対象外（EXT）': 1, '対象外（P1）': 1, '対象外（P3-1）': 5, '対象外（P3-1：簡略）': 1, '未実装': 1, '記録': 1} B {'FAIL': 36, 'INFO': 26, 'PASS': 744, '一部': 3, '対象外（EXT・P5）': 1, '対象外（EXT）': 1, '対象外（P1）': 1, '対象外（P3-1）': 5, '対象外（P3-1：簡略）': 1, '未実装': 1, '記録': 1}
+  同じ 786 ・合否が変わった 12 ・Aだけ 82 ・Bだけ 22
+  変化 ['bp4_commit.json::BP4-08', 'PASS', 'FAIL']
+  変化 ['bp4_commit.log::BP4-08', 'PASS', 'FAIL']
+  変化 ['bp4_ui.json::BP4-UI4', 'PASS', 'FAIL']
+  変化 ['bp4_ui.json::BP4-UI5', 'PASS', 'FAIL']
+  変化 ['bp4_ui.json::BP4-UI6', 'PASS', 'FAIL']
+  変化 ['bp4_ui.log::BP4-UI4', 'PASS', 'FAIL']
+  変化 ['bp4_ui.log::BP4-UI5', 'PASS', 'FAIL']
+  変化 ['bp4_ui.log::BP4-UI6', 'PASS', 'FAIL']
+  変化 ['s2_open.json::U-4b[直した版]', 'FAIL', 'PASS']
+  変化 ['s2_open.json::U-4c[直した版]', 'FAIL', 'PASS']
+  変化 ['s2_open.log::U-4b', 'FAIL', 'PASS']
+  変化 ['s2_open.log::U-4c', 'FAIL', 'PASS']
+  Aだけ ['aborted_2300/p61_detsave.log::CE-003', 'PASS']
+  Aだけ ['aborted_2300/p61_detsave.log::CE-037-legacy', 'PASS']
+  Aだけ ['aborted_2300/p61_detsave.log::CE-037-physics-v1', 'PASS']
+  Aだけ ['aborted_2300/p61_detsave.log::CE-037-shadow', 'PASS']
+  Aだけ ['aborted_2300/p61_detsave.log::CE-037-unknown', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-01', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-02', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-03', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-04', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-05', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-06', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-07', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.json::PLOG-08', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-01', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-02', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-03', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-04', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-05', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-06', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-07', 'PASS']
+  Aだけ ['aborted_2300/plog_hl.log::PLOG-08', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-00', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-OTHERS', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-TRT', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-今宮健太', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-佐藤龍世', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-岩本貴裕', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-木村昇吾', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-源田壮亮', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-王柏融', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-緒方耕一', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-荒木貴裕', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-西川愛也', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.json::R42-野村大樹', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.log::R42-00', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.log::R42-OTHERS', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.log::R42-TRT', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.log::R42-今宮健太', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.log::R42-佐藤龍世', 'PASS']
+  Aだけ ['aborted_2300/r42_hl.log::R42-岩本貴裕', 'PASS']
+  Bだけ ['mode_restore.json::M-1[legacy]', 'PASS']
+  Bだけ ['mode_restore.json::M-1[physics-v1]', 'PASS']
+  Bだけ ['mode_restore.json::M-1[shadow]', 'PASS']
+  Bだけ ['mode_restore.json::M-2[legacy]', 'PASS']
+  Bだけ ['mode_restore.json::M-2[physics-v1]', 'PASS']
+  Bだけ ['mode_restore.json::M-2[shadow=legacy]', 'PASS']
+  Bだけ ['mode_restore.json::M-2[shadow]', 'PASS']
+  Bだけ ['mode_restore.json::M-3[legacy]', 'PASS']
+  Bだけ ['mode_restore.json::M-3[physics-v1]', 'FAIL']
+  Bだけ ['mode_restore.json::M-3[shadow]', 'FAIL']
+  Bだけ ['mode_restore.json::M-4[legacy→physics-v1]', 'PASS']
+  Bだけ ['mode_restore.json::M-4[legacy→shadow]', 'PASS']
+  Bだけ ['mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]', 'FAIL']
+  Bだけ ['mode_restore.json::M-4[shadow→legacy]', 'FAIL']
+  Bだけ ['mode_restore.json::M-5[legacy]', 'PASS']
+  Bだけ ['mode_restore.json::M-5[physics-v1]', 'PASS']
+  Bだけ ['mode_restore.json::M-5[shadow]', 'PASS']
+  Bだけ ['mode_restore.log::M-1', 'PASS']
+  Bだけ ['mode_restore.log::M-2', 'PASS']
+  Bだけ ['mode_restore.log::M-3', 'FAIL']
+  Bだけ ['mode_restore.log::M-4', 'PASS']
+  Bだけ ['mode_restore.log::M-5', 'PASS']
+  EXIT ['aborted_2300/p61_detsave.log', '0', None]
+  EXIT ['aborted_2300/plog_hl.log', '0', None]
+  EXIT ['aborted_2300/r42_hl.log', '0', None]
+  EXIT ['aborted_2300/r43_hl.log', '0', None]
+  EXIT ['aborted_2300/r44_hl.log', '0', None]
+  EXIT ['mode_restore.log', None, '0']
+  Bの不合格 36
+    bp2_api.json::BP2-A02
+    bp2_api.json::BP2-A05
+    bp2_api.log::BP2-A02
+    bp2_api.log::BP2-A05
+    bp4_commit.json::BP4-08
+    bp4_commit.log::BP4-08
+    bp4_ui.json::BP4-UI4
+    bp4_ui.json::BP4-UI5
+    bp4_ui.json::BP4-UI6
+    bp4_ui.log::BP4-UI4
+    bp4_ui.log::BP4-UI5
+    bp4_ui.log::BP4-UI6
+    bp5_map.log::MAP-13
+    bui.json::UI-02
+    bui.json::UI-03
+    bui.json::UI-05
+    bui.log::UI-02
+    bui.log::UI-03
+    bui.log::UI-05
+    mode_restore.json::M-3[physics-v1]
+    mode_restore.json::M-3[shadow]
+    mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]
+    mode_restore.json::M-4[shadow→legacy]
+    mode_restore.log::M-3
+    p7/a2/p7_a2.json::P7-EQ-phys
+    p7_a2.log::P7-EQ-phys
+    r44_hl.json::R44-坂田遼
+    r44_hl.log::R44-坂田遼
+    r46_hl.json::R46-05
+    r46_hl.log::R46-05
+    r47_hl.json::R47-09
+    r47_hl.log::R47-09
+    s2_open.json::L-1[直す前]
+    s2_open.json::L-2[直す前]
+    s2_open.json::U-4a[直した版]
+    s2_open.log::U-4a

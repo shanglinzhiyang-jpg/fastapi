@@ -9,7 +9,7 @@
 | A-1 | ブラウザ：未知のモード4種と版のちがいのセーブで5つの操作 | s3_browser.json：PASS 24・FAIL 5 | **不合格** |
 | A-2 | ヘッドレス：同じセーブで4つの命令 | s3_hl_a.json：PASS 21・INFO 1 | 合格 |
 | A-3 | 選びなおして再開（ブラウザ・ヘッドレス） | s3_browser.json：PASS 3<br>s3_hl_a3.json：PASS 1・FAIL 5 | **不合格** |
-| A-4 | S2 の U-4a・U-4b・U-4c を S3 の版で | 結果なし：s2_open.json | **未確認（結果なし）** |
+| A-4 | S2 の U-4a・U-4b・U-4c を S3 の版で | s2_open.json：PASS 2・FAIL 1 | **不合格** |
 | B-1 | 3モード×エラーの点（1日と1週間） | s3_browser.json：PASS 39・FAIL 36・INFO 24 | **不合格** |
 | B-2 | 復旧のあと1日（対照と同じ）。B-1・B-1d と同じ行の中で判定（分けて数えられない。3日は X-7） | s3_browser.json：PASS 36・FAIL 36・INFO 24 | **不合格** |
 | B-3 | ブラウザの乱数（記録だけ） | s3_browser.json：INFO 3 | 記録（合否なし） |
@@ -20,7 +20,8 @@
 | C-2 | AI DIRECT の advance でエラー | fhl_legacy.json：PASS 4<br>fhl_shadow.json：PASS 4<br>fhl_physics-v1.json：PASS 5 | 合格 |
 | C-3 | 復旧のあとエラーを外して同じ命令。C-1・C-1d の各行の中で一緒に判定 | fhl_legacy.json：PASS 34<br>fhl_shadow.json：PASS 34<br>fhl_physics-v1.json：PASS 34 | 合格 |
 | D-1 | ふつうに遊んでエラーの印が出ない。ブラウザ 30日（この行）。ヘッドレス1シーズンは 3.2 の D-1 の表 | s3_b30.json：PASS 3 | 合格 |
-| D-2 | S3 の版の全体の回帰試験と本物のペナント | — | **未確認**（下の文） |
+| D-2 | S3 の版の全体の回帰試験と本物のペナント（r100 と r102 の比べ：3.2 の D-2 の行。この表は自動で数えられないので未確認と出る） | — | **未確認**（下の文） |
+| mode_restore | モードの復元の再発防止（ブラウザ・ヘッドレス、legacy・shadow・physics-v1） | mode_restore.json：PASS 13・FAIL 4 | **不合格** |
 | D-3 | __DAYTX_OFF の S3 の版が S2 と同じ | s3_b30.json：PASS 3 | 合格 |
 | D-4 | 1035 FINAL の区間・セーブのキー・サッカー | s3_hl_a.json：PASS 1 | 合格 |
 | E-1 | ブラウザの1日の時間（増えた分 ≦ 25%） | s3_b30.json：PASS 3 | 合格 |
@@ -71,6 +72,7 @@
 - A-3h[physics-v9→physics-v1]
 - A-3h[版 bp-9.9→shadow]
 - A-3h[版 bp-9.9→physics-v1]
+- U-4a[直した版]
 - B-1[legacy] 1週間 K=1
 - B-1[legacy] 1週間 K=2
 - B-1[legacy] 1週間 K=1213
@@ -110,6 +112,10 @@
 - B-4[legacy]
 - B-4[shadow]
 - B-4[physics-v1]
+- M-3[shadow]
+- M-3[physics-v1]
+- M-4[physics-v1（追加プレー bunt）→legacy]
+- M-4[shadow→legacy]
 - G-4[legacy] 直した版 deliverMorning
 - G-4[shadow] 直した版 deliverMorning
 - G-4[shadow] 直した版 playRoundR

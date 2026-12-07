@@ -15,11 +15,12 @@
 | レビューの指摘・ヘッドレス physics-v1 | 12 | 4 | 0 | 8 |  |
 | 故障を入れる・ヘッドレス legacy | 41 | 38 | 0 | 3 |  |
 | 故障を入れる・ヘッドレス shadow | 41 | 38 | 0 | 3 |  |
-| 故障を入れる・ヘッドレス physics-v1 | **未確認（結果なし）** | | | | |
+| 故障を入れる・ヘッドレス physics-v1 | 42 | 39 | 0 | 3 |  |
 | E-3（s3_e3） | 2 | 2 | 0 | 0 |  |
 | bp4 の記録（s3_bp4rec） | 0 | 0 | 0 | 0 |  |
 | モードの復元 O57w（直す前） | 17 | 0 | 0 | 17 |  |
 | モードの復元 O57x（S2） | 17 | 13 | 4 | 0 |  |
+| モードの復元 O57z3（r102） | 17 | 13 | 4 | 0 |  |
 
 ### A ヘッドレスの日次（s3_hl_a）（s3_hl_a.json）
 - 合計 23：PASS 22・INFO 1
@@ -223,7 +224,15 @@
 | C-SUM | 0 | 0 | 1 |  |
 
 ### 故障を入れる・ヘッドレス physics-v1（fhl_physics-v1.json）
-- **未確認（結果なし）**：ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpa…
+- 合計 42：PASS 39・INFO 3
+
+| 項目 | PASS | FAIL | INFO | ほか |
+|---|---|---|---|---|
+| C-0 | 0 | 0 | 2 |  |
+| C-1 | 16 | 0 | 0 |  |
+| C-1d | 18 | 0 | 0 |  |
+| C-2 | 5 | 0 | 0 |  |
+| C-SUM | 0 | 0 | 1 |  |
 
 ### E-3（s3_e3）（s3_e3.json）
 - 合計 2：PASS 2
@@ -250,6 +259,26 @@
 | M-5 | 0 | 0 | 3 |  |
 
 ### モードの復元 O57x（S2）（mode_restore_O57x.json）
+- 合計 17：PASS 13・FAIL 4
+
+| 項目 | PASS | FAIL | INFO | ほか |
+|---|---|---|---|---|
+| M-1 | 3 | 0 | 0 |  |
+| M-2 | 4 | 0 | 0 |  |
+| M-3 | 1 | 2 | 0 |  |
+| M-4 | 2 | 2 | 0 |  |
+| M-5 | 3 | 0 | 0 |  |
+
+不合格・その他：
+
+| id | 内容 | 値（先頭） |
+|---|---|---|
+| M-3[shadow] | ブラウザ：G.save → ページを開きなおして loadSave → start で1日：モード・包みが保存の前と同じ。同じ乱数で、保存しないで続けた回と状態が同じ | {"saved":true,"loaded":true,"before":{"inst":true,"mode":"shadow"},"after":{"inst":true,"mode":"shadow"},"diff":["物理の記録"],"draws":[2685,2685]} |
+| M-3[physics-v1] | ブラウザ：G.save → ページを開きなおして loadSave → start で1日：モード・包みが保存の前と同じ。同じ乱数で、保存しないで続けた回と状態が同じ | {"saved":true,"loaded":true,"before":{"inst":true,"mode":"physics-v1"},"after":{"inst":true,"mode":"physics-v1"},"diff":["物理の記録"],"draws":[2685,2685]} |
+| M-4[physics-v1（追加プレー bunt）→legacy] | ブラウザ：同じページで physics-v1（追加プレー bunt） のあとに legacy を開く：あとのモードだけが効く（包み・追加の処理が残らない）。あとのセーブだけを開いた回と状態が同じ | {"first":{"inst":true,"mode":"physics-v1","ex":["bunt"]},"then":{"inst":false,"mode":"legacy","ex":[]},"fresh":{"inst":false,"mode":"legacy","ex":[]},"diff":["物理の記録"]} |
+| M-4[shadow→legacy] | ブラウザ：同じページで shadow のあとに legacy を開く：あとのモードだけが効く（包み・追加の処理が残らない）。あとのセーブだけを開いた回と状態が同じ | {"first":{"inst":true,"mode":"shadow","ex":[]},"then":{"inst":false,"mode":"legacy","ex":[]},"fresh":{"inst":false,"mode":"legacy","ex":[]},"diff":["物理の記録"]} |
+
+### モードの復元 O57z3（r102）（mode_restore.json）
 - 合計 17：PASS 13・FAIL 4
 
 | 項目 | PASS | FAIL | INFO | ほか |

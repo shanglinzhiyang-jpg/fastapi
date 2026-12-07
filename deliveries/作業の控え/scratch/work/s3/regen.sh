@@ -1,5 +1,6 @@
 #!/bin/bash
 # 復旧後（2026-12-06 23時）：S3 の報告の自動の表を、新しく測った結果の JSON だけから作る（判定は各試験の JSON の st のまま。s3_tables.js）。
+# 2026-12-07 06:18 r102 の mode_restore を t_final に足した。
 # 前の回の S3_REPORT_results.md・S3_REPORT_s31.md・S3_REPORT_s12.md の数字は使わない（消えた回の値）。
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; F=$S/out/r101f; G=$S/out/s31; W=$S/work/s3; mkdir -p $W/rep
 cd $S/harness
@@ -10,7 +11,8 @@ node s3_tables.js $W/rep/t_final.md \
   "レビューの指摘・ヘッドレス legacy=$F/rhl_legacy.json" "レビューの指摘・ヘッドレス shadow=$F/rhl_shadow.json" "レビューの指摘・ヘッドレス physics-v1=$F/rhl_physics-v1.json" \
   "故障を入れる・ヘッドレス legacy=$F/fhl_legacy.json" "故障を入れる・ヘッドレス shadow=$F/fhl_shadow.json" "故障を入れる・ヘッドレス physics-v1=$F/fhl_physics-v1.json" \
   "E-3（s3_e3）=$F/s3_e3.json" "bp4 の記録（s3_bp4rec）=$F/attr/s3_bp4rec.json" \
-  "モードの復元 O57w（直す前）=$F/attr/mode_restore_O57w.json" "モードの復元 O57x（S2）=$F/attr/mode_restore_O57x.json"
+  "モードの復元 O57w（直す前）=$F/attr/mode_restore_O57w.json" "モードの復元 O57x（S2）=$F/attr/mode_restore_O57x.json" \
+  "モードの復元 O57z3（r102）=$S/out/r102/mode_restore.json"
 node s3_tables.js $W/rep/t_attr.md \
   "A-1x 診断=$F/attr/s3_a1xdiag2.json" "B-4 診断=$F/attr/s3_b4diag.json" "E-2 診断=$F/attr/s3_e2diag.json" "G-4 診断=$F/attr/s3_g4diag.json" \
   "1週間の診断=$F/attr/s3_wkdiag.json" "P7-EQ の診断=$F/attr/p7_eqfx.json" "A-3h 診断=$F/attr/s3_a3hdiag.json" \
