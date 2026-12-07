@@ -1,4 +1,4 @@
 variant B1K0: +28 modules (root=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90 target=O53)
-{"output": "dot-npb.O53.html", "output_sha256": "79e1a208fc6bd59748daa993cbee468be074fcab70590d269b21db542afd6822", "bytes": 51525818}
+{"output": "dot-npb.O53.html", "output_sha256": "7da8ff4aeb1a91eddcfdcd47ccb834897da9bbe9620f326138f6947ff785e787", "bytes": 51525887}
 patches=281 modules=162
-79e1a208fc6bd59748daa993cbee468be074fcab70590d269b21db542afd6822  /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90/var/B1K0/out/dot-npb.B1K0.html
+7da8ff4aeb1a91eddcfdcd47ccb834897da9bbe9620f326138f6947ff785e787  /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90/var/B1K0/out/dot-npb.B1K0.html

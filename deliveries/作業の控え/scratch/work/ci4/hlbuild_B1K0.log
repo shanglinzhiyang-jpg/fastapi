@@ -1,7 +1,7 @@
 {
  "ok": true,
  "engine": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/hl_b1k0/engine.js",
- "bytes": 20222299,
+ "bytes": 20222342,
  "source": "dot-npb.B1K0.html",
- "sha256": "79e1a208fc6bd59748daa993cbee468be074fcab70590d269b21db542afd6822"
+ "sha256": "7da8ff4aeb1a91eddcfdcd47ccb834897da9bbe9620f326138f6947ff785e787"
 }
