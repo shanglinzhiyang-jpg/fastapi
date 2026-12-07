@@ -41,6 +41,12 @@ out/ci4b/ci4b_f.out:EXIT c2shotF_O57zd1 0
 out/ci4b/ci4b_f.out:EXIT c2shotF_O57zd2 0
 out/ci4b/ci4b_go.out:CI4B_BUILD_DONE 10:02:39
 out/ci4b/ci4b_go.out:EXIT factmap 0
+out/ci4c/ci4c_a.out:B-T3 PASS
+out/ci4c/ci4c_a.out:EXIT audcmp 0
+out/ci4c/ci4c_a.out:EXIT quick 0
+out/ci4c/ci4c_b.out:EXIT c2shot2_O57zd3 0
+out/ci4c/ci4c_f.out:CI4C_F_DONE 10:35:19
+out/ci4c/ci4c_f.out:EXIT c2shotF_O57zd3 0
 out/ci4c/ci4c_go.out:CI4C_BUILD_DONE 10:31:24
 out/ci4c/ci4c_go.out:EXIT factmap 0
 out/r100/bp5_map.log:EXIT 1
@@ -92,6 +98,7 @@ out/r104/p61_done.txt:P61-DONE
 out/r104/started.txt:r104 end 09:57:47（resume.sh のあと）
 out/r104/started.txt:r104 resume start 09:04:07（再起動のあとの続き。resume.sh）
 out/r104/started.txt:r104 start 08:27:54
+out/r105/p61_done.txt:P61-DONE
 out/r105/started.txt:r105 start 09:58:38
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE

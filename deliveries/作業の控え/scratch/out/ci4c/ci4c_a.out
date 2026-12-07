@@ -1,1 +1,7 @@
 ==> quick 10:32:49
+EXIT quick 0
+EXIT audcmp 0
+stage.manual（新しい確かめ）：n 3・不合格 0
+印のついた行：前 21 → 後 0
+B-T3 PASS
+==> same_hl 10:35:26
