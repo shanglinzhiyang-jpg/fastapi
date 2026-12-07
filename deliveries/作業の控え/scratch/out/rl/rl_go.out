@@ -1,0 +1,8 @@
+build start 08:37:41
+PATCHED /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152j/headless-api.js
+O57zd1 b1fe520f64960d65
+EXIT diff_html 1 lines=26 del=0 add=26
+added_nonblank 24 not_in_module 1
+  EXTRA /* ==== TEAM MANAGEMENT AI 1.0 OFFSEASON 2.0 — O53 / tm_O53_99_zzzzzz5relief.js ==== */
+"output_sha256": "b1fe520f64960d65eb1bc4b0459f492994ba96fc591dc5f6a428981d21e5f146"
+RL_BUILD_DONE 08:38:00

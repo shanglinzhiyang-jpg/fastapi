@@ -70,12 +70,24 @@ out/r103/done.txt:R101-DONE
 out/r103/p61_done.txt:P61-DONE
 out/r103/started.txt:r103 end 08:18:35
 out/r103/started.txt:r103 start 06:57:29
+out/r104/started.txt:r104 resume start 09:04:07（再起動のあとの続き。resume.sh）
 out/r104/started.txt:r104 start 08:27:54
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE
 out/r99/started.txt:r99 end 06:15:38
 out/r99/started.txt:r99 start 23:02:19
+out/rl/rl_a.out:EXIT quick 0
+out/rl/rl_a.out:EXIT same_hl 0
+out/rl/rl_b.out:EXIT probe_O57zc9 0
+out/rl/rl_b.out:EXIT probe_O57zd1 0
+out/rl/rl_b.out:EXIT qa_O57zd1 0
+out/rl/rl_b.out:EXIT qa_diff 0
+out/rl/rl_b.out:EXIT rl_cmp 0
+out/rl/rl_b.out:EXIT saveload_O57zc9 0
+out/rl/rl_b.out:EXIT saveload_O57zd1 0
+out/rl/rl_b.out:EXIT sh_O57zc9_d1 0
+out/rl/rl_c.out:EXIT adv_O57zc9 0
 out/rl/rl_go.out:RL_BUILD_DONE 08:38:00
 out/s31/laneS31.out:LANE_S31_DONE 03:28:50
 out/s31/laneSX.out:EXIT s3_x6 1

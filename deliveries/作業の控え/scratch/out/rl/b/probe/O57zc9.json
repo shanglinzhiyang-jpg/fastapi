@@ -1,0 +1,2596 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 200,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {
+    "R1": {
+     "step": 43,
+     "probe": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "シコースキー",
+      "Fpc": 0,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       0,
+       null
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     },
+     "shots": [
+      "O57zc9_R1_390x844_0.png",
+      "O57zc9_R1_390x844_1.png",
+      "O57zc9_R1_390x844_2.png",
+      "O57zc9_R1_390x844_3.png",
+      "O57zc9_R1_390x844_4.png"
+     ]
+    },
+    "R3": {
+     "step": 45,
+     "probe": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "シコースキー",
+      "Fpc": 2,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 2,
+      "cnt": [
+       1,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 1.170050453653893,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       2,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     },
+     "shots": [
+      "O57zc9_R3_390x844_0.png",
+      "O57zc9_R3_390x844_1.png",
+      "O57zc9_R3_390x844_2.png",
+      "O57zc9_R3_390x844_3.png",
+      "O57zc9_R3_390x844_4.png"
+     ]
+    }
+   },
+   "errs": [],
+   "steps": 73,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "球界シナリオ「球界再編の年」"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 3,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 4,
+     "lv": true,
+     "title": "試合前の作戦ボード"
+    },
+    {
+     "k": 5,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "scenarioLate": "球界シナリオ「球界再編の年」",
+   "reopened": 4,
+   "relief": {
+    "at": 42,
+    "state": {
+     "side": "pit",
+     "auto": false,
+     "inn": 3,
+     "bottom": false,
+     "pitcher": "木佐貫 洋"
+    },
+    "modal": {
+     "title": "継投：次の投手",
+     "items": [
+      "久保 裕也",
+      "シコースキー",
+      "前田 幸長",
+      "岡島 秀樹",
+      "中村 隼人",
+      "ランデル",
+      "佐藤 宏志"
+     ]
+    },
+    "idx": 1,
+    "label": "シコースキー",
+    "after": {
+     "cmdPit": "p48",
+     "name": "シコースキー"
+    }
+   },
+   "rtrace": [
+    {
+     "k": 42,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "木佐貫 洋",
+      "Fpc": 25,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       25,
+       "st"
+      ],
+      "cmdPit": "シコースキー",
+      "lead": null
+     }
+    },
+    {
+     "k": 43,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "シコースキー",
+      "Fpc": 0,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       0,
+       null
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 44,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "シコースキー",
+      "Fpc": 1,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 1,
+      "cnt": [
+       1,
+       0
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.43027424542556564,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       1,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 45,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "シコースキー",
+      "Fpc": 2,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 2,
+      "cnt": [
+       1,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 1.170050453653893,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       2,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 46,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 3,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       3,
+       "st"
+      ],
+      "logF": [
+       3,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 47,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 3,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       3,
+       "st"
+      ],
+      "logF": [
+       3,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 48,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 4,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 1,
+      "cnt": [
+       0,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.7522937236480084,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       4,
+       "st"
+      ],
+      "logF": [
+       4,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 49,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 5,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 2,
+      "cnt": [
+       0,
+       2
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.7792802021451425,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       5,
+       "st"
+      ],
+      "logF": [
+       5,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 50,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 6,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 3,
+      "cnt": [
+       0,
+       2
+      ],
+      "lastQ": {
+       "t": "fk",
+       "kmh": 0.40445736364204743,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       6,
+       "fk"
+      ],
+      "logF": [
+       6,
+       "fk"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 51,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 7,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 4,
+      "cnt": [
+       0,
+       2
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.42037499857293187,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       7,
+       "st"
+      ],
+      "logF": [
+       7,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 52,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 8,
+      "ePc": 8,
+      "bat": "関本 健太郎",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       8,
+       "ch"
+      ],
+      "logF": [
+       8,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 53,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 8,
+      "ePc": 8,
+      "bat": "関本 健太郎",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       8,
+       "ch"
+      ],
+      "logF": [
+       8,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 54,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 39,
+      "ePc": 39,
+      "bat": "ペタジーニ",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       39,
+       "st"
+      ],
+      "logF": [
+       39,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 55,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 40,
+      "ePc": 39,
+      "bat": "ペタジーニ",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       0,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.9771786521553228,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       40,
+       "st"
+      ],
+      "logF": [
+       40,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 56,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 41,
+      "ePc": 41,
+      "bat": "阿部 慎之助",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       41,
+       "ch"
+      ],
+      "logF": [
+       41,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 57,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 42,
+      "ePc": 41,
+      "bat": "阿部 慎之助",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       1,
+       0
+      ],
+      "lastQ": {
+       "t": "cv",
+       "kmh": -0.19976302211782726,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       42,
+       "cv"
+      ],
+      "logF": [
+       42,
+       "cv"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 58,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 43,
+      "ePc": 41,
+      "bat": "阿部 慎之助",
+      "swPid": "井川 慶",
+      "pi": 2,
+      "cnt": [
+       2,
+       0
+      ],
+      "lastQ": {
+       "t": "sk",
+       "kmh": 0.5427156384379521,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       43,
+       "sk"
+      ],
+      "logF": [
+       43,
+       "sk"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 59,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 44,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       44,
+       "ch"
+      ],
+      "logF": [
+       44,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 60,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 45,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       1,
+       0
+      ],
+      "lastQ": {
+       "t": "sk",
+       "kmh": 0.3236808167086149,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       45,
+       "sk"
+      ],
+      "logF": [
+       45,
+       "sk"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 61,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 46,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 2,
+      "cnt": [
+       1,
+       1
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": 0.716073092736669,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       46,
+       "sl"
+      ],
+      "logF": [
+       46,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 62,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 47,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 3,
+      "cnt": [
+       2,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.694246122043935,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       47,
+       "st"
+      ],
+      "logF": [
+       47,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 63,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 48,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 4,
+      "cnt": [
+       3,
+       1
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": 1.0142043622892336,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       48,
+       "sl"
+      ],
+      "logF": [
+       48,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 64,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 49,
+      "ePc": 49,
+      "bat": "高橋 由伸",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       49,
+       "cv"
+      ],
+      "logF": [
+       49,
+       "cv"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 65,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 50,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       50,
+       "sl"
+      ],
+      "logF": [
+       50,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 66,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 51,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       0,
+       1
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": 0.4364353316275458,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       51,
+       "sl"
+      ],
+      "logF": [
+       51,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 67,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 52,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 2,
+      "cnt": [
+       1,
+       1
+      ],
+      "lastQ": {
+       "t": "ch",
+       "kmh": 1.0509666745092525,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       52,
+       "ch"
+      ],
+      "logF": [
+       52,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 68,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 53,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 3,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "cv",
+       "kmh": 0.18495285601846112,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       53,
+       "cv"
+      ],
+      "logF": [
+       53,
+       "cv"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 69,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 54,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 4,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.9141979086770468,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       54,
+       "st"
+      ],
+      "logF": [
+       54,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 70,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 55,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 5,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "ch",
+       "kmh": 0.6098345416766755,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       55,
+       "ch"
+      ],
+      "logF": [
+       55,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 71,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 56,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 6,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "sk",
+       "kmh": 0.5044010868114734,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       56,
+       "sk"
+      ],
+      "logF": [
+       56,
+       "sk"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 72,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 57,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 7,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "ch",
+       "kmh": 0.7702155189365492,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       57,
+       "ch"
+      ],
+      "logF": [
+       57,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    },
+    {
+     "k": 73,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 58,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 8,
+      "cnt": [
+       2,
+       2
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": -0.10093459372542898,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       58,
+       "sl"
+      ],
+      "logF": [
+       58,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null
+     }
+    }
+   ],
+   "end": "relief+30",
+   "fin": {
+    "done": true,
+    "n": 1,
+    "hs": 7,
+    "as": 5,
+    "ls": [
+     [
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "pitch": {
+     "木佐貫 洋": {
+      "outs": 6,
+      "h": 3,
+      "r": 2,
+      "er": 2,
+      "bb": 0,
+      "k": 3,
+      "hr": 2,
+      "bf": 9,
+      "pc": 0,
+      "np": 25,
+      "wp": 0,
+      "hbp": 0,
+      "entry": 0,
+      "exit": 0,
+      "st": true,
+      "swi": 18,
+      "whf": 6,
+      "gb": 2,
+      "fb": 3,
+      "ld": 1,
+      "ir": 0,
+      "irs": 0,
+      "svo": 0,
+      "bs": 0,
+      "wpa": -0.09363512181042866,
+      "re24": -1.0380000000000003,
+      "li": 9.109994769929541,
+      "wli": -0.09813488649345561,
+      "rab": 3,
+      "rh": 0,
+      "brl": 2,
+      "xab": 9,
+      "x3b": 1,
+      "lpa": 5,
+      "lab": 5,
+      "lh": 1,
+      "ltb": 3,
+      "lopa": 2,
+      "loob": 2,
+      "lk": 2,
+      "oab": 3,
+      "rpa": 4,
+      "rab2": 4,
+      "rk": 1,
+      "lr": 3,
+      "rh2": 2,
+      "rhr": 2,
+      "rtb": 8
+     },
+     "井川 慶": {
+      "outs": 18,
+      "h": 7,
+      "r": 3,
+      "er": 3,
+      "bb": 0,
+      "k": 5,
+      "hr": 3,
+      "bf": 25,
+      "pc": 0,
+      "np": 115,
+      "wp": 0,
+      "hbp": 0,
+      "entry": 0,
+      "exit": 1,
+      "st": true,
+      "swi": 75,
+      "whf": 6,
+      "gb": 6,
+      "fb": 11,
+      "ld": 3,
+      "ir": 0,
+      "irs": 0,
+      "svo": 0,
+      "bs": 0,
+      "wpa": -0.00789663002468921,
+      "re24": -0.11400000000000021,
+      "li": 29.436059043489177,
+      "wli": -0.013210891440366326,
+      "rab": 5,
+      "rh": 1,
+      "brl": 6,
+      "lr": 13,
+      "xab": 25,
+      "lpa": 12,
+      "lab": 12,
+      "lh": 5,
+      "lhr": 3,
+      "ltb": 14,
+      "lopa": 6,
+      "loob": 2,
+      "x2b": 1,
+      "rpa": 13,
+      "rab2": 13,
+      "rh2": 2,
+      "rtb": 3,
+      "oab": 8,
+      "rk": 4,
+      "oh": 1,
+      "lk": 1
+     },
+     "シコースキー": {
+      "outs": 10,
+      "h": 1,
+      "r": 0,
+      "er": 0,
+      "bb": 1,
+      "k": 4,
+      "hr": 0,
+      "bf": 12,
+      "pc": 0,
+      "np": 49,
+      "wp": 0,
+      "hbp": 0,
+      "entry": 0,
+      "exit": 1,
+      "st": false,
+      "swi": 25,
+      "whf": 1,
+      "gb": 2,
+      "fb": 2,
+      "ld": 3,
+      "ir": 0,
+      "irs": 0,
+      "svo": 0,
+      "bs": 0,
+      "wpa": 0.22728136102279622,
+      "re24": 1.8249999999999997,
+      "li": 15.100491673540484,
+      "wli": 0.1806182919008708,
+      "rab": 2,
+      "rh": 0,
+      "brl": 1,
+      "xab": 11,
+      "lpa": 7,
+      "lab": 6,
+      "lopa": 4,
+      "lk": 3,
+      "rpa": 5,
+      "rab2": 5,
+      "rh2": 1,
+      "rtb": 1,
+      "oab": 2,
+      "lbb": 1,
+      "rk": 1
+     },
+     "久保 裕也": {
+      "outs": 6,
+      "h": 6,
+      "r": 2,
+      "er": 2,
+      "bb": 2,
+      "k": 2,
+      "hr": 0,
+      "bf": 14,
+      "pc": 0,
+      "np": 54,
+      "wp": 0,
+      "hbp": 0,
+      "entry": 1,
+      "exit": 3,
+      "st": false,
+      "swi": 25,
+      "whf": 1,
+      "gb": 3,
+      "fb": 4,
+      "ld": 3,
+      "ir": 0,
+      "irs": 0,
+      "svo": 0,
+      "bs": 0,
+      "wpa": -0.21017504454757385,
+      "re24": -1.2930000000000001,
+      "li": 19.126189434463967,
+      "wli": -0.14183891482202082,
+      "rab": 8,
+      "rh": 3,
+      "brl": 0,
+      "xab": 12,
+      "lpa": 6,
+      "lab": 5,
+      "lh": 2,
+      "ltb": 2,
+      "rpa": 8,
+      "rab2": 7,
+      "rh2": 4,
+      "rtb": 5,
+      "oab": 9,
+      "oh": 4,
+      "rk": 1,
+      "x2b": 1,
+      "lopa": 2,
+      "loob": 1,
+      "lbb": 1,
+      "lr": 4,
+      "lk": 1,
+      "rbb": 1
+     },
+     "牧野 塁": {
+      "outs": 2,
+      "h": 3,
+      "r": 3,
+      "er": 3,
+      "bb": 0,
+      "k": 0,
+      "hr": 1,
+      "bf": 5,
+      "pc": 0,
+      "np": 26,
+      "wp": 0,
+      "hbp": 0,
+      "entry": 1,
+      "exit": -2,
+      "st": false,
+      "swi": 20,
+      "whf": 2,
+      "gb": 0,
+      "fb": 1,
+      "ld": 3,
+      "ir": 0,
+      "irs": 0,
+      "svo": 1,
+      "bs": 1,
+      "wpa": -0.49239065948970173,
+      "re24": -2.9669999999999996,
+      "li": 7.3830248021668785,
+      "wli": -0.25742846691501226,
+      "rab": 2,
+      "rh": 1,
+      "brl": 2,
+      "xab": 5,
+      "lpa": 4,
+      "lab": 4,
+      "lh": 3,
+      "ltb": 7,
+      "lopa": 1,
+      "loob": 1,
+      "rpa": 1,
+      "rab2": 1,
+      "oab": 4,
+      "lr": 2,
+      "x2b": 1,
+      "oh": 2,
+      "lhr": 1
+     },
+     "金澤 健人": {
+      "outs": 1,
+      "h": 1,
+      "r": 1,
+      "er": 1,
+      "bb": 0,
+      "k": 0,
+      "hr": 1,
+      "bf": 2,
+      "pc": 0,
+      "np": 4,
+      "wp": 0,
+      "hbp": 0,
+      "entry": -2,
+      "exit": -3,
+      "st": false,
+      "swi": 3,
+      "whf": 0,
+      "gb": 1,
+      "fb": 1,
+      "ld": 0,
+      "ir": 0,
+      "irs": 0,
+      "svo": 0,
+      "bs": 0,
+      "wpa": -0.08130829813290752,
+      "re24": -0.902,
+      "li": 1.7944491272642114,
+      "wli": -0.06823152883733676,
+      "rab": 0,
+      "rh": 0,
+      "brl": 1,
+      "lr": 0,
+      "xab": 2,
+      "rpa": 1,
+      "rab2": 1,
+      "rh2": 1,
+      "rhr": 1,
+      "rtb": 4,
+      "lpa": 1,
+      "lab": 1
+     },
+     "岡島 秀樹": {
+      "outs": 5,
+      "h": 3,
+      "r": 1,
+      "er": 1,
+      "bb": 0,
+      "k": 2,
+      "hr": 0,
+      "bf": 8,
+      "pc": 0,
+      "np": 32,
+      "wp": 0,
+      "hbp": 0,
+      "entry": 3,
+      "exit": 2,
+      "st": false,
+      "swi": 16,
+      "whf": 4,
+      "gb": 1,
+      "fb": 2,
+      "ld": 3,
+      "ir": 1,
+      "irs": 0,
+      "svo": 1,
+      "bs": 0,
+      "wpa": 0.06021320869606761,
+      "re24": -0.009999999999999953,
+      "li": 4.493901565277161,
+      "wli": -0.17322822230886792,
+      "rab": 4,
+      "rh": 1,
+      "brl": 1,
+      "xab": 8,
+      "rpa": 4,
+      "rab2": 4,
+      "oab": 7,
+      "lpa": 4,
+      "lab": 4,
+      "lk": 1,
+      "x2b": 1,
+      "lh": 1,
+      "ltb": 2,
+      "lopa": 1,
+      "loob": 1,
+      "rk": 1,
+      "lr": 4,
+      "rh2": 2,
+      "rtb": 2,
+      "oh": 2
+     },
+     "藤川 球児": {
+      "outs": 3,
+      "h": 0,
+      "r": 0,
+      "er": 0,
+      "bb": 0,
+      "k": 1,
+      "hr": 0,
+      "bf": 3,
+      "pc": 0,
+      "np": 6,
+      "wp": 0,
+      "hbp": 0,
+      "entry": -3,
+      "exit": -2,
+      "st": false,
+      "swi": 4,
+      "whf": 1,
+      "gb": 1,
+      "fb": 0,
+      "ld": 1,
+      "ir": 0,
+      "irs": 0,
+      "svo": 0,
+      "bs": 0,
+      "wpa": -0.004904405256618727,
+      "re24": 0.481,
+      "li": 0.89542537120858,
+      "wli": -0.016403028615553792,
+      "rab": 0,
+      "rh": 0,
+      "brl": 0,
+      "xab": 3,
+      "rpa": 2,
+      "rab2": 2,
+      "lopa": 1,
+      "rk": 1,
+      "lpa": 1,
+      "lab": 1
+     }
+    },
+    "log": [
+     "9回表終了　阪神 5 - 7 巨人",
+     "9回表　藤本　セカンドライナー",
+     "9回表　矢野　レフト前ヒット",
+     "9回表　今岡　センター前ヒット（1点）",
+     "9回表　桧山　レフトフライ",
+     "9回表　関本　見逃し三振",
+     "9回表　片岡　レフトへツーベース",
+     "8回裏終了　阪神 4 - 7 巨人",
+     "8回裏　川中　セカンドゴロ",
+     "8回裏　二岡　見逃し三振",
+     "8回裏　仁志　サードライナー",
+     "8回表終了　阪神 4 - 7 巨人",
+     "8回表　赤星　見逃し三振",
+     "8回表　野口　レフトフライ",
+     "8回表　立川　フォアボール",
+     "8回表　藤本　ショートゴロ",
+     "7回裏終了　阪神 4 - 7 巨人",
+     "7回裏　高橋　セカンドゴロ",
+     "7回裏　小久保　センターへホームラン！（1点）",
+     "7回裏　阿部　センターへホームラン！（2点）",
+     "7回裏　ペタジーニ　ショートライナー",
+     "7回裏　ローズ　レフトへツーベース（1点）",
+     "7回裏　久保　バント失敗（併殺を免れる）",
+     "7回裏　川中　レフト前ヒット",
+     "7回表終了　阪神 4 - 3 巨人",
+     "7回表　矢野　ライトフライ",
+     "7回表　今岡　レフト前ヒット（1点）",
+     "7回表　桧山　見逃し三振",
+     "7回表　関本　センター前ヒット（1点）",
+     "7回表　片岡　サードゴロ",
+     "7回表　赤星　フォアボール",
+     "7回表　アリアス　レフトへツーベース",
+     "6回裏終了　阪神 2 - 3 巨人",
+     "6回裏　二岡　見逃し三振",
+     "6回裏　仁志　レフトフライ",
+     "6回裏　高橋　見逃し三振",
+     "6回表終了　阪神 2 - 3 巨人",
+     "6回表　立川　見逃し三振",
+     "6回表　藤本　内野安打（ショート）",
+     "6回表　矢野　レフトフライ"
+    ]
+   },
+   "reviewsDeclined": 0
+  }
+ ]
+}

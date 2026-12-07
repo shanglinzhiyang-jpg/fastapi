@@ -1,0 +1,297 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 200,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 44,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "球界シナリオ「球界再編の年」"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 3,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 4,
+     "lv": true,
+     "title": "試合前の作戦ボード"
+    },
+    {
+     "k": 5,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "scenarioLate": "球界シナリオ「球界再編の年」",
+   "reopened": 4,
+   "relief": {
+    "at": 42,
+    "state": {
+     "side": "pit",
+     "auto": false,
+     "inn": 3,
+     "bottom": false,
+     "pitcher": "木佐貫 洋"
+    },
+    "modal": {
+     "title": "継投：次の投手",
+     "items": [
+      "久保 裕也",
+      "シコースキー",
+      "前田 幸長",
+      "岡島 秀樹",
+      "中村 隼人",
+      "ランデル",
+      "佐藤 宏志"
+     ]
+    },
+    "idx": 1,
+    "label": "シコースキー",
+    "after": {
+     "cmdPit": "p48",
+     "name": "シコースキー"
+    }
+   },
+   "rtrace": [
+    {
+     "k": 42,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "木佐貫 洋",
+      "Fpc": 25,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       25,
+       "st"
+      ],
+      "cmdPit": "シコースキー",
+      "lead": null
+     }
+    },
+    {
+     "k": 43,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "シコースキー",
+      "Fpc": 0,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       0,
+       null
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    },
+    {
+     "k": 44,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "シコースキー",
+      "Fpc": 1,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 1,
+      "cnt": [
+       1,
+       0
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.43027424542556564,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       1,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      }
+     }
+    }
+   ],
+   "saveload": {
+    "before": {
+     "curPid": "木佐貫 洋",
+     "curPc": 25,
+     "Fpit": "シコースキー",
+     "Fpc": 1,
+     "swPid": "シコースキー",
+     "lead": true,
+     "pi": 1,
+     "cnt": [
+      1,
+      0
+     ],
+     "sameObj": true
+    },
+    "saved": true,
+    "loaded": true,
+    "after": {
+     "curPid": "木佐貫 洋",
+     "curPc": 25,
+     "Fpit": "シコースキー",
+     "Fpc": 1,
+     "swPid": "シコースキー",
+     "lead": true,
+     "pi": 1,
+     "cnt": [
+      1,
+      0
+     ],
+     "sameObj": true
+    }
+   },
+   "end": "saveload",
+   "reviewsDeclined": 0
+  }
+ ]
+}

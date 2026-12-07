@@ -271,3 +271,12 @@
 - 試験の列：out/rl/rl_a.sh（ヘッドレス：same_hl・quick・off_innsave・x_ils1〜5）と out/rl/rl_b.sh（ブラウザ：rl_probe の前後・途中保存・canvas_qa・state_hash・ci4_real・ci4_ui）。比べる道具 out/rl/rl_cmp.py。
 - 道具：harness/rl_probe.js（ci4_reliefprobe.js の写しに写真・試合の最後まで・途中保存を足した）。ci4_reliefprobe.js の1行目の説明（C2_SCENES）も直した（直す前の控え harness/ci4_reliefprobe.js.bak_0837）。
 - 見張りを watch3.sh に切りかえた（RL の列を足した写し）。
+
+## 2026-12-07 コンテナの再起動（08時55分ごろ）と測りなおし（この節を書いた時刻 09:05）
+- 再起動で止まったもの：r104（O57zc9 の全体の回帰試験）・RL1 の3つの列（rl_a の off_innsave の途中、rl_b の state_hash sh_O57zc9_d0 の途中、rl_c の adv_O57zd1 の途中）・見張り（watch3）。ファイルは残った。
+- heavy.sh の古い印（run/browser.28947・run/zh.23459・wait/29801・315・32387・3798）は、その番号の処理が無いのを確かめてから out/rerun/stale_0859/ に動かした（消していない）。
+- 自動の控え（自動.sh）は動いていた（ps が日本語の名前を「?」で出すので、見つからないと思った）。2つ重なっていたので1つ止めた。控え.sh の写す場所に out/r103・r104・r105・work/rl・out/rl が入っていなかったので足した（直す前の写し out/rerun/控え.sh.bak_*）。
+- 再起動の前に終わっていたもの（回しなおさない）：r104 の 26 本（EXIT 0）。RL1 の same_hl（SAME-ALL PASS）・quick・probe と saveload の前後・rl_cmp・canvas_qa・qa_diff（QA-DIFF PASS）・sh_O57zc9_d1・adv_O57zc9。
+- r104 の続き：out/r104/resume.sh（run.sh・p61.sh と同じコマンドで、止まった3本 r49_ui・bp4_commit・p61_years と、始まっていなかった 23 本だけ）。止まった記録は *.interrupted_0859 の名前で残した（r49_ui.log・r49shots・bp4_commit.log・p61_years.log・p61/years）。started.txt に「r104 resume start」を足した。
+- RL1 の続き：out/rl/rl_a2.sh（innsave・x_ils1〜5）・rl_b2.sh（state_hash の残り3本・比べ・ci4_real・ci4_ui）・rl_c2.sh（adv_O57zd1・比べ）。止まった記録は a/innsave.log・b/sh_O57zc9_d0.log・c/adv_O57zd1.log に .interrupted_0859 をつけて残した。
+- 見張り：out/rerun/watch4.sh（watch3 の写しに r105 と RL の列の終わった試験を足した）。

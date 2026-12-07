@@ -1,0 +1,36 @@
+==> probe_O57zc9 08:41:26
+EXIT probe_O57zc9 0
+DONE O57zc9
+==> saveload_O57zc9 08:44:04
+EXIT saveload_O57zc9 0
+DONE O57zc9
+==> probe_O57zd1 08:45:02
+EXIT probe_O57zd1 0
+DONE O57zd1
+==> saveload_O57zd1 08:46:25
+EXIT saveload_O57zd1 0
+DONE O57zd1
+EXIT rl_cmp 0
+  前の版 段43：ePid 木佐貫 洋 Fpit シコースキー ePc 25 logE [25, 'st'] logF [0, None]
+  後の版 段43：ePid シコースキー Fpit シコースキー ePc 0 logE [0, None] logF [0, None]
+  前の版 段44：ePid 木佐貫 洋 Fpit シコースキー ePc 25 logE [25, 'st'] logF [1, 'st']
+  後の版 段44：ePid シコースキー Fpit シコースキー ePc 0 logE [1, 'st'] logF [1, 'st']
+  前の版 段45：ePid 木佐貫 洋 Fpit シコースキー ePc 25 logE [25, 'st'] logF [2, 'st']
+  後の版 段45：ePid シコースキー Fpit シコースキー ePc 0 logE [2, 'st'] logF [2, 'st']
+RL-3 PASS  段の数 前 32・後 32、ちがう所 []。試合を最後まで進めた結果が同じ：True（前 5-7・後 5-7、投手 8 人、試合の単位で 1 回）。記録をやめるまでの段の数が同じ：True。画面の誤り 前 0・後 0
+途中保存 前の版: {"before": {"curPid": "木佐貫 洋", "curPc": 25, "Fpit": "シコースキー", "Fpc": 1, "swPid": "シコースキー", "lead": true, "pi": 1, "cnt": [1, 0], "sameObj": true}, "saved": true, "loaded": true, "after": {"curPid": "木佐貫 洋", "curPc": 25, "Fpit": "シコースキー", "Fpc": 1, "swPid": "シコースキー", "lead": true, "pi": 1, "cnt": [1, 0], "sameObj": true}}
+途中保存 後の版: {"before": {"curPid": "シコースキー", "curPc": 0, "Fpit": "シコースキー", "Fpc": 1, "swPid": "シコースキー", "lead": true, "pi": 1, "cnt": [1, 0], "sameObj": true}, "saved": true, "loaded": true, "after": {"curPid": "シコースキー", "curPc": 0, "Fpit": "シコースキー", "Fpc": 1, "swPid": "シコースキー", "lead": true, "pi": 1, "cnt": [1, 0], "sameObj": true}}
+RL-10 PASS  後の版：保存 True・戻す True、戻したあと V.cur の投手 シコースキー・守備の投手 シコースキー・次の球の投手 シコースキー
+写真 前: {'R1': ['O57zc9_R1_390x844_0.png', 'O57zc9_R1_390x844_1.png', 'O57zc9_R1_390x844_2.png', 'O57zc9_R1_390x844_3.png', 'O57zc9_R1_390x844_4.png'], 'R3': ['O57zc9_R3_390x844_0.png', 'O57zc9_R3_390x844_1.png', 'O57zc9_R3_390x844_2.png', 'O57zc9_R3_390x844_3.png', 'O57zc9_R3_390x844_4.png']} ／後: {'R1': ['O57zd1_R1_390x844_0.png', 'O57zd1_R1_390x844_1.png', 'O57zd1_R1_390x844_2.png', 'O57zd1_R1_390x844_3.png', 'O57zd1_R1_390x844_4.png'], 'R3': ['O57zd1_R3_390x844_0.png', 'O57zd1_R3_390x844_1.png', 'O57zd1_R3_390x844_2.png', 'O57zd1_R3_390x844_3.png', 'O57zd1_R3_390x844_4.png']}
+SUMMARY RL-2=PASS RL-3=PASS RL-10=PASS
+==> qa_O57zd1 08:47:22
+EXIT qa_O57zd1 0
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> sh_O57zc9_d1 08:49:26
+EXIT sh_O57zc9_d1 0
+==> sh_O57zc9_d0 08:52:25

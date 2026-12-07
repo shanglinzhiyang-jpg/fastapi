@@ -1,0 +1,2 @@
+r104 start 08:27:54
+r104 resume start 09:04:07（再起動のあとの続き。resume.sh）

@@ -1,0 +1,132 @@
+{
+ "R": [
+  {
+   "id": "CE-003",
+   "d": "同じ種の physics-v1 を2回：状態・乱数・成績・物理の集計（打球の結果の数・反映）が同じ。途中（2試合）でセーブ・読みこみをはさんだ回：状態・乱数・成績が同じ・読みこんだあとの打球の結果の数が通しの回の後半と同じ",
+   "st": "PASS",
+   "v": {
+    "A": {
+     "st": "cb276c272e1706d0",
+     "rng": 2108943075,
+     "stats": "0f514fa005fd329f",
+     "commit": "3572ba2fa81e698c"
+    },
+    "B": {
+     "st": "cb276c272e1706d0",
+     "rng": 2108943075,
+     "stats": "0f514fa005fd329f",
+     "commit": "3572ba2fa81e698c"
+    },
+    "C": {
+     "st": "cb276c272e1706d0",
+     "rng": 2108943075,
+     "stats": "0f514fa005fd329f",
+     "commit": "1e0ad6d803a30798"
+    },
+    "aggA": 1413,
+    "aggB": 1413,
+    "tailA": {
+     "2B": 31,
+     "FO": 248,
+     "GO": 147,
+     "HR": 27,
+     "FOUL": 23,
+     "1B": 149,
+     "LO": 49,
+     "1B内": 16,
+     "FC": 24,
+     "3B": 8,
+     "ROE": 6
+    },
+    "aggC": {
+     "LO": 49,
+     "1B": 149,
+     "FO": 248,
+     "GO": 147,
+     "HR": 27,
+     "2B": 31,
+     "FC": 24,
+     "ROE": 6,
+     "1B内": 16,
+     "FOUL": 23,
+     "3B": 8
+    },
+    "note": "物理の打球の記録はメモリだけ（セーブに入らない）。反映の数（commit）は読みこみで0から数えなおすので C は比べない",
+    "commitC": "1e0ad6d803a30798"
+   }
+  },
+  {
+   "id": "CE-037-legacy",
+   "d": "P6 の版（bp-1.0-p2）の legacy のセーブ：新しい版で読めて、P6 の版で同じセーブを3試合進めた結果と状態・乱数が同じ",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "adv": true,
+    "same": true,
+    "mode": "legacy",
+    "saveVer": null
+   }
+  },
+  {
+   "id": "CE-037-shadow",
+   "d": "P6 の版（bp-1.0-p2）の shadow のセーブ：新しい版で読めて、P6 の版で同じセーブを3試合進めた結果と状態・乱数が同じ",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "adv": true,
+    "same": true,
+    "mode": "shadow",
+    "saveVer": "bp-1.0-p2"
+   }
+  },
+  {
+   "id": "CE-037-physics-v1",
+   "d": "P6 の版（bp-1.0-p6）の physics-v1 のセーブ：読める・「版がちがう」（物理で決めない）・進めると明示のエラーで止まり状態が前のまま・選びなおすと bp-1.1・新しいセーブの版が bp-1.1",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "warn": [
+     "physics-v1 のモデルの版（bp-1.0-p6）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    ],
+    "status": {
+     "ok": false,
+     "ver": "bp-1.0-p6"
+    },
+    "adv": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-1.0-p6）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる",
+     "back": true
+    },
+    "reselect": {
+     "ok": true,
+     "ver": "bp-1.1",
+     "adv": true
+    },
+    "savedVer": "bp-1.1"
+   }
+  },
+  {
+   "id": "CE-037-unknown",
+   "d": "未知の版（bp-9.9-unknown）の physics-v1 のセーブ：「版がちがう」・進めると明示のエラーで止まり状態が前のまま（黙って新しい版や旧方式で進めない）",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "warn": [
+     "physics-v1 のモデルの版（bp-9.9-unknown）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    ],
+    "status": {
+     "ok": false,
+     "ver": "bp-9.9-unknown"
+    },
+    "adv": {
+     "ok": false,
+     "code": "ENGINE_ERROR"
+    },
+    "back": true
+   }
+  }
+ ],
+ "pass": 5,
+ "fail": 0
+}
