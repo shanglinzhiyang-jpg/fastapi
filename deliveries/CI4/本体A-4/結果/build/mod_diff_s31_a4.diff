@@ -1,0 +1,67 @@
+3a4,7
+> // 本体A-4（直しの版。計画 deliveries/CI4/本体A-4/CI4_BODY_A4_PLAN.md）：審査 A2-T14 の軽 N3〜N6 と、本体A-3 の A3-T8（監督の指示の球の数）・A3-T9（文）の直し。
+> //   D2：legacy の試合の印（ST.lastLegacy）は入れ物を強く持たない（WeakRef。無い環境では今と同じ）。
+> //   D3：N の無い試合の種類（noNKind）を球団の id で分ける（INTL・EX。ほかは '?'）。
+> //   D6：1球の分け方を指示の中身で決める（配球サイン・ウエスト＝cons、申告敬遠・監督の1球＝manual、どちらでもない source:'M'＝manual と manualOther）。
+27c31
+< function ci4mUnknownMsg(m) { return `知らない CI4（捕手の新しい評価）のモード「${String(m)}」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定の「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる`; }
+---
+> function ci4mUnknownMsg(m) { return `知らない CI4（捕手の新しい評価）のモード「${String(m)}」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる`; }
+43c47
+<   const freshSum = () => ({ seen: 0, n: 0, err: 0, manual: 0, cons: 0, consReqN: 0, consSameReq: 0, reqN: 0, sameReq: 0, sameType: 0, sameZone: 0, agrN: 0, sameAgr: 0, d12: 0, nodes: 0,
+---
+>   const freshSum = () => ({ seen: 0, n: 0, err: 0, manual: 0, manualOther: 0, cons: 0, consReqN: 0, consSameReq: 0, reqN: 0, sameReq: 0, sameType: 0, sameZone: 0, agrN: 0, sameAgr: 0, d12: 0, nodes: 0,
+61c65
+<     if (x.manual) S.manual += sg;
+---
+>     if (x.manual) { S.manual += sg; if (x.mo) S.manualOther += sg; }   // 本体A-4 D6
+132c136
+<       cons: !!(policy && (policy.sign || policy.pitchout || policy.manualBall || policy.issued)) };
+---
+>       cons: !!(policy && (policy.sign != null || policy.pitchout)), man: !!(policy && policy.manualBall) };   // 本体A-4 D6：配球サイン（区画 0 もふくむ）・ウエスト＝cons、監督の1球＝man
+225a230,234
+>   // 本体A-4 D3：N の無い試合（ctx に N が無い）の種類。TM_CUR・ctx に種類があればそれ。無いときは 1035 の試合の鍵（finalStart が
+>   //   [年, 種類, 日, 回, 本拠の id, 相手の id] で作る）の球団の id だけを見る：'JPN'（japanTeam の日本代表）＝INTL、'XA'・'XB'（exMatch の2チーム）＝EX。ほかは '?'（真値は読まない）
+>   const noNKindOf = st => { const k = kindOf(st); if (k !== '?') return k; try { const f = st && st.g && st.g.final, p = f && f.key != null ? String(f.key).split('/') : []; if (p.length < 2) return '?'; const h = p[p.length - 2], a = p[p.length - 1]; if (h === 'JPN' || a === 'JPN') return 'INTL'; if (h === 'XA' || h === 'XB' || a === 'XA' || a === 'XB') return 'EX'; return '?'; } catch (e) { return '?'; } };
+>   // 本体A-4 D2：legacy の試合の印は入れ物を強く持たない（WeakRef。無い環境では今と同じに入れ物を持つ）。生きているあいだの一致は今と同じ
+>   const llHas = g => { const r = ST.lastLegacy; if (!r) return false; return typeof WeakRef === 'function' && r instanceof WeakRef ? r.deref() === g : r === g; };
+228c237
+<     if (g === ST.lastLegacy) return null;                       // M8：legacy の試合は WeakMap に入れない
+---
+>     if (llHas(g)) return null;                       // M8：legacy の試合は WeakMap に入れない
+233c242
+<         if (ST.curMode === 'shadow') { const k = kindOf(st); ST.sum.noN++; ST.sum.noNKind[k] = (ST.sum.noNKind[k] || 0) + 1; }
+---
+>         if (ST.curMode === 'shadow') { const k = noNKindOf(st); ST.sum.noN++; ST.sum.noNKind[k] = (ST.sum.noNKind[k] || 0) + 1; }
+239c248
+<       if (m.mode !== 'shadow') { ST.lastLegacy = g; return null; }
+---
+>       if (m.mode !== 'shadow') { ST.lastLegacy = typeof WeakRef === 'function' ? new WeakRef(g) : g; return null; }   // 本体A-4 D2
+254c263
+<     const ini = idOf(d && d.initial, nT), agr = idOf(d && d.agreed, nT), manual = !!(d && d.source === 'M'), cons = !manual && !!v.cons;
+---
+>     const ini = idOf(d && d.initial, nT), agr = idOf(d && d.agreed, nT), ibbD = !!(d && d.reason === 'ibb'), cons = !ibbD && !v.man && !!v.cons, manual = ibbD || v.man || (!cons && !!(d && d.source === 'M')), mo = manual && !ibbD && !v.man;   // 本体A-4 D6：1035 は配球サイン・ウエストの球も source:'M' にするので、出どころではなく指示の中身で分ける
+261c270
+<       x: { manual, cons, req, best: R.best, best1: R.best1, agr, dq: req >= 0 ? R.q2[req] - R.q2[R.best] : 0, dqA: agr >= 0 ? R.q2[agr] - R.q2[R.best] : 0, nodes: R.nodes, us },
+---
+>       x: { manual, mo, cons, req, best: R.best, best1: R.best1, agr, dq: req >= 0 ? R.q2[req] - R.q2[R.best] : 0, dqA: agr >= 0 ? R.q2[agr] - R.q2[R.best] : 0, nodes: R.nodes, us },
+307c316
+<   const ci4StopLines = (where, chk) => [`${where}の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。`, '日付・練習・試合・二軍・成績・乱数は、何も進めていない。', `理由：${chk.msg}`, '設定の「プレーの設定」を開くと legacy にもどせる（ヘッドレスは setCi4Mode で legacy か shadow を選びなおす）。'];
+---
+>   const ci4StopLines = (where, chk) => [`${where}の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。`, '日付・練習・試合・二軍・成績・乱数は、何も進めていない。', `理由：${chk.msg}`];   // 本体A-4 D4(b)：もどし方の案内は理由の文（chk.msg）の中に1回だけ
+343c352
+<           const k = await sc.pick('CI4（捕手の新しい評価）のモード', [{ label: 'legacy にもどす', sub: 'いまの捕手リードAI（1035 FINAL）だけで進める' }, { label: 'そのまま', sub: 'このままでは試合を進められない' }], { note: m0.err });
+---
+>           const k = await sc.pick('CI4（捕手の新しい評価）のモード', [{ label: 'legacy にもどす', sub: 'いまの捕手リードAI（1035 FINAL）だけで進める' }, { label: 'そのまま', sub: 'このままでは試合を進められない' }], { note: String(m0.err).split('。ブラウザは')[0] + '。' });   // 本体A-4 D4(b)：この窓は「プレーの設定」を開いたときに出るので、開く案内は出さない
+359c368
+<     return { model: CI4SH_VER.model, depth: CI4SH_VER.depth, configHash: CFG_HASH, since: ST.since, seen: S.seen, n: S.n, err: S.err, lastErr: ST.lastErr, manual: S.manual,
+---
+>     return { model: CI4SH_VER.model, depth: CI4SH_VER.depth, configHash: CFG_HASH, since: ST.since, seen: S.seen, n: S.n, err: S.err, lastErr: ST.lastErr, manual: S.manual, manualOther: S.manualOther,
+365c374
+<       coverage: { evaluated: S.n, noN: S.noN, noNKind: cp(S.noNKind), byKind: cp(S.byKind), manual: S.manual, cons: S.cons, rebuilt: S.rebuilt, rebuiltDrop: S.rebuiltDrop, dupKey: S.dupKey,
+---
+>       coverage: { evaluated: S.n, noN: S.noN, noNKind: cp(S.noNKind), byKind: cp(S.byKind), manual: S.manual, manualOther: S.manualOther, cons: S.cons, rebuilt: S.rebuilt, rebuiltDrop: S.rebuiltDrop, dupKey: S.dupKey,
+385c394
+<         note: 'shadow の記録（メモリだけ・セーブに入らない。別のセーブを開くと消え、命令・1日の取り消しでもどる）。c は値−RE（小さいほど捕手によい）。dq＝1035 の要求の値−shadow の最良の値（同じ shadow の型で比べた差）。第A段は数を出すだけで、どちらがよいかは言わない' };
+---
+>         note: 'shadow の記録（メモリだけ・セーブに入らない。別のセーブを開くと消え、命令・1日の取り消しでもどる。ただし写しのあとで別のセーブを開いて記録が消えたときは、もどさずに空のまま〔要約も 0〕）。c は値−RE（小さいほど捕手によい）。dq＝1035 の要求の値−shadow の最良の値（同じ shadow の型で比べた差）。第A段は数を出すだけで、どちらがよいかは言わない' };
