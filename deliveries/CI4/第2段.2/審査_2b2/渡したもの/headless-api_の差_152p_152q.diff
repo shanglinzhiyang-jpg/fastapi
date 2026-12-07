@@ -1,0 +1,14 @@
+--- headless152p/headless-api.js	2026-12-07 14:16:19.525072350 +0000
++++ headless152q/headless-api.js	2026-12-07 14:38:40.181120296 +0000
+@@ -245,8 +245,9 @@
+   getBatteryTable(a = {}) { return this._ci4('battery', a); }
+   /* CI4 第2段.2b（読むだけ）：自分の球団だけのサインの履歴（候補9）。自分の球団は _myTeam(N)（呼び出し側の申告で決めない：仕様 第126章） */
+   _ci4own(a) { const N = this._need(), my = this._myTeam(N); if (a && a.team != null && a.team !== my) throw new HeadlessError('NOT_MY_TEAM', 'サインを読めるのは自分の球団だけ'); return N; }
+-  getOwnSignHistory(a = {}) { this._ci4own(a); return this._ci4('own', a); }
+-  getOwnBatterySign(a = {}) { this._ci4own(a); throw new HeadlessError('NOT_READY', 'ヘッドレスは投球の前で止まれないので未対応（試合は1試合単位で進む）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む'); }
++  /* 第2段.2b-2：_ci4 と同じ形で呼ぶが、本体の NOT_MY_TEAM はそのまま、own の枝が無い古いエンジンは NOT_AVAILABLE にする（前はどちらも BAD_ARGS） */
++  getOwnSignHistory(a = {}) { const N = this._ci4own(a); let f; try { f = this.ev('hlCi4'); } catch (e) { f = null; } if (typeof f !== 'function') throw new HeadlessError('NOT_AVAILABLE', 'このエンジンには CI4 の配球の監査がない（CI4 第1段から）'); const r = f(N, 'own', a || {}); if (r && r.error) { if (r.code === 'NOT_MY_TEAM') throw new HeadlessError('NOT_MY_TEAM', r.error); if (r.error === 'unknown own') throw new HeadlessError('NOT_AVAILABLE', 'このエンジンには自分の球団のサインの履歴が無い（CI4 第2段.2b から）'); throw new HeadlessError('BAD_ARGS', r.error); } return { ok: true, ...r }; }
++  getOwnBatterySign(a = {}) { this._ci4own(a); throw new HeadlessError('NOT_READY', '未対応：ヘッドレスは投球の前で止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけ）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む'); }
+   getGameHighlights(filter = {}) { const N = this._need(); return { ok: true, ...this.ev('hlHighlights')(N, filter) }; }
+   /* 年間表彰：ゲームの流れ（ポストシーズンのあと）で一度だけ決まる。決まっていなければ、そこまで進める。2回目は決まったものを返す（二重に表彰しない） */
+   runAwards() { const N = this._need(), y0 = num(N.S.y); let r = this.ev('hlRunAwards')(N); if (r.status === 'notFinished') throw new HeadlessError('NOT_FINISHED', 'レギュラーシーズンが終わっていません（finishSeason を先に）'); if (r.status === 'waitingPostseason') { this.finishPostseason(); const N2 = this._N(); const A = (N2.H || []).find(a => a && a.y === y0) || null; return { ok: true, status: A ? 'done' : 'notFound', alreadyDone: false, awards: A }; } return { ok: true, ...r }; }
