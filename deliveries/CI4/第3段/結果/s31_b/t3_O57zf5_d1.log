@@ -1,0 +1,3 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 12763 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 23 秒待って始めた
+{"file":"dot-npb.O57zf5.html","days":6,"draw":1,"hash":"97664683db270c43","hashX":"24eb90691a2d6e98","perDayX":["5f33f834af404f9a:9936197","894510acbbcda38d:9833431","a9b2c34ea40004a7:9811673","9d93ec1f758fc26e:9934862","e4fc2e0118dccbea:10119744","a8341d4dab24ce39:10194787"],"simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[43,371,19,351,23,28],"plog":{"2005":{"games":84,"withX":84,"lenBad":0,"xb":0}},"errors":[]}

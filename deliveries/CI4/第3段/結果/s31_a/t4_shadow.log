@@ -1,0 +1,6 @@
+heavy.sh: hl を待つ（見積もりの合計 8600 MiB＋4000／上限 13500・空き 12921 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: hl を 210 秒待って始めた
+PASS S3-T4a {"hasX":true,"plogGames":180,"pdbGames":180,"gMatched":180,"gUnmatched":0,"plogPitches":57597,"pdbPitches":57597,"compared":57597,"hx1":57597,"hx0":0,"eq":{"at":57597,"az":57597,"it":57597,"iz":57597,"src":57597,"rej":57597},"bad":[]}
+PASS S3-T4b {"hasX":true,"recentGames":3,"matched":3,"compared":946,"eq":{"ag":946,"src":946,"rej":946},"bad":[]}
+PASS S3-T4c {"hasX":true,"ibb":32,"ibbWithX":32,"ibbSrcM":32}
+S31T4_DONE

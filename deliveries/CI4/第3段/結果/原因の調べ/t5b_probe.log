@@ -1,0 +1,13 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 11327 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 93 秒待って始めた
+gid0 (前の試合) 2004-R-1-G-S-g7 Y.g 12 hp {"n":0,"gids":{}}
+gid at inn4 2004-R-1-G-S-g7 Y.g 13
+old at inn4 G [{"i":6,"n":349,"p":91,"sl":3019,"x":"undef"}] hp {"n":131,"gids":{"nocur":131}} decision [4,"top"]
+save keys meta,state
+new after load G [{"i":6,"n":349,"p":91,"sl":3019,"x":"undef"}]
+new after liveStart G [{"i":6,"n":349,"p":91,"sl":3019,"x":"undef"}] hp {"n":88,"gids":{"nocur":88}} decision [3,"top",0]
+new step 0 G [{"i":6,"n":349,"p":91,"sl":3019,"x":"undef"}] hp {"n":96,"gids":{"nocur":96}} [3,"top",0]
+new step 1 G [{"i":6,"n":349,"p":91,"sl":3019,"x":"undef"}] hp {"n":102,"gids":{"nocur":102}} [3,"top",1]
+new step 2 G [{"i":6,"n":349,"p":91,"sl":3019,"x":"undef"}] hp {"n":102,"gids":{"nocur":102}} [3,"top",1]
+new end G [{"i":6,"n":349,"p":91,"sl":3019,"x":"undef"}] hp {"n":1948,"gids":{"nocur":351,"2004-R-2-T-C-g14":300,"2004-R-2-D-YB-g15":259,"2004-R-2-L-H-g16":383,"2004-R-2-M-F-g17":373,"2004-R-2-Bu-BW-g18":282}} done true
+T5B_PROBE_DONE

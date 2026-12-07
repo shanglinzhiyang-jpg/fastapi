@@ -1,0 +1,4 @@
+heavy.sh: hl を 1 秒待って始めた
+RUN 2004 136072ms state 90a335555f932f53 saveX cef0dbf1d691a151 gs b757d7f8daa13b58 plog 2343345B withX 0/840 bad0
+RUN 2011 136758ms state 6167011f47ce4d99 saveX 691b842eb3f08733 gs 7d7375a6da9b44fa plog 2285519B withX 0/864 bad0
+S31T2_DONE

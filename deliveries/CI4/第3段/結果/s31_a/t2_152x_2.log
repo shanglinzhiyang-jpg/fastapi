@@ -1,0 +1,5 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 7438 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 17 秒待って始めた
+RUN 2004 139529ms state 90a335555f932f53 saveX cef0dbf1d691a151 gs b757d7f8daa13b58 plog 2343345B withX 0/840 bad0
+RUN 2011 145542ms state 6167011f47ce4d99 saveX 691b842eb3f08733 gs 7d7375a6da9b44fa plog 2285519B withX 0/864 bad0
+S31T2_DONE

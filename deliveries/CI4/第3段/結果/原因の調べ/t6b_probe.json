@@ -1,0 +1,565 @@
+{
+ "paths": {
+  "refO": {
+   "done": true,
+   "err": 0,
+   "q1": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": null
+    }
+   ],
+   "q2": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": null
+    }
+   ],
+   "n1": 5474,
+   "n2": 7002
+  },
+  "refN": {
+   "done": true,
+   "err": 0,
+   "q1": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": 1404
+    }
+   ],
+   "q2": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": 1404
+    }
+   ],
+   "n1": 5474,
+   "n2": 7002
+  },
+  "oo": {
+   "k": 4,
+   "at": [
+    3,
+    "top",
+    0
+   ],
+   "done": true,
+   "err": 0,
+   "qAt4": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 131,
+     "sl": 1103,
+     "x": null
+    }
+   ],
+   "q1": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": null
+    }
+   ],
+   "q2": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": null
+    }
+   ],
+   "n1": 5687,
+   "n2": 7533
+  },
+  "nn": {
+   "k": 4,
+   "at": [
+    3,
+    "top",
+    0
+   ],
+   "done": true,
+   "err": 0,
+   "qAt4": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 131,
+     "sl": 1103,
+     "x": 524
+    }
+   ],
+   "q1": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": 1404
+    }
+   ],
+   "q2": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": 1404
+    }
+   ],
+   "n1": 5687,
+   "n2": 7533
+  },
+  "no": {
+   "k": 4,
+   "at": [
+    3,
+    "top",
+    0
+   ],
+   "done": true,
+   "err": 0,
+   "qAt4": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 131,
+     "sl": 1103,
+     "x": 524
+    }
+   ],
+   "q1": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": null
+    }
+   ],
+   "q2": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": null
+    }
+   ],
+   "n1": 5687,
+   "n2": 7533
+  },
+  "on": {
+   "k": 4,
+   "at": [
+    3,
+    "top",
+    0
+   ],
+   "done": true,
+   "err": 0,
+   "qAt4": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 131,
+     "sl": 1103,
+     "x": null
+    }
+   ],
+   "q1": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": 1404
+    }
+   ],
+   "q2": [
+    {
+     "g": "2004-?-2",
+     "d": null,
+     "h": null,
+     "a": null,
+     "n": 351,
+     "sl": 3029,
+     "x": 1404
+    }
+   ],
+   "n1": 5687,
+   "n2": 7533
+  }
+ },
+ "liveRowSample": [
+  {
+   "g": "2004-?-2",
+   "d": null,
+   "h": null,
+   "a": null,
+   "bat": null,
+   "fld": null,
+   "pid": "p45",
+   "cid": "p2",
+   "bid": "p350",
+   "pa": 1,
+   "inn": 1,
+   "bottom": 0,
+   "outs": 0,
+   "run": 0,
+   "side": "R",
+   "diff": 0,
+   "pc": 0,
+   "t": "sh",
+   "z": 8,
+   "rt": "sh",
+   "rz": 8,
+   "k": "strike",
+   "c": "",
+   "b": 0,
+   "s": 0,
+   "ibb": 0,
+   "hx": 1,
+   "at": "sh",
+   "az": 8,
+   "it": "sh",
+   "iz": 8,
+   "src": "C",
+   "rej": 1
+  },
+  {
+   "g": "2004-?-2",
+   "d": null,
+   "h": null,
+   "a": null,
+   "bat": null,
+   "fld": null,
+   "pid": "p45",
+   "cid": "p2",
+   "bid": "p350",
+   "pa": 1,
+   "inn": 1,
+   "bottom": 0,
+   "outs": 0,
+   "run": 0,
+   "side": "R",
+   "diff": 0,
+   "pc": 0,
+   "t": "st",
+   "z": 11,
+   "rt": "st",
+   "rz": 11,
+   "k": "ball",
+   "c": "",
+   "b": 0,
+   "s": 1,
+   "ibb": 0,
+   "hx": 1,
+   "at": "st",
+   "az": 11,
+   "it": "st",
+   "iz": 11,
+   "src": "C",
+   "rej": 0
+  }
+ ],
+ "liveRowsHaveTeam": {
+  "refN": 0,
+  "refNn": 351
+ },
+ "cmp": {
+  "refO_vs_refN": {
+   "live": true,
+   "liveN": [
+    351,
+    351
+   ],
+   "day1": true,
+   "day2": true,
+   "diff2": null,
+   "diffLive": null
+  },
+  "oo_vs_refO": {
+   "live": true,
+   "liveN": [
+    351,
+    351
+   ],
+   "day1": false,
+   "day2": false,
+   "diff2": {
+    "i": 4090,
+    "a": [
+     "2004-R-2-T-C-g14",
+     721533,
+     "T",
+     "C",
+     "p111",
+     "p72",
+     "p285",
+     1,
+     1,
+     0,
+     0,
+     0,
+     "L",
+     0,
+     0,
+     "st",
+     10,
+     "st",
+     6,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ],
+    "b": [
+     "2004-R-2-T-C-g14",
+     721533,
+     "T",
+     "C",
+     "p111",
+     "p72",
+     "p285",
+     1,
+     1,
+     0,
+     0,
+     0,
+     "L",
+     0,
+     0,
+     "sk",
+     9,
+     "sk",
+     6,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ]
+   },
+   "diffLive": null
+  },
+  "nn_vs_refN": {
+   "live": true,
+   "liveN": [
+    351,
+    351
+   ],
+   "day1": false,
+   "day2": false,
+   "diff2": {
+    "i": 4090,
+    "a": [
+     "2004-R-2-T-C-g14",
+     721533,
+     "T",
+     "C",
+     "p111",
+     "p72",
+     "p285",
+     1,
+     1,
+     0,
+     0,
+     0,
+     "L",
+     0,
+     0,
+     "st",
+     10,
+     "st",
+     6,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ],
+    "b": [
+     "2004-R-2-T-C-g14",
+     721533,
+     "T",
+     "C",
+     "p111",
+     "p72",
+     "p285",
+     1,
+     1,
+     0,
+     0,
+     0,
+     "L",
+     0,
+     0,
+     "sk",
+     9,
+     "sk",
+     6,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ]
+   },
+   "diffLive": null
+  },
+  "nn_vs_oo": {
+   "live": true,
+   "liveN": [
+    351,
+    351
+   ],
+   "day1": true,
+   "day2": true,
+   "diff2": null,
+   "diffLive": null
+  },
+  "no_vs_refO": {
+   "live": true,
+   "liveN": [
+    351,
+    351
+   ],
+   "day1": false,
+   "day2": false,
+   "diff2": {
+    "i": 4090,
+    "a": [
+     "2004-R-2-T-C-g14",
+     721533,
+     "T",
+     "C",
+     "p111",
+     "p72",
+     "p285",
+     1,
+     1,
+     0,
+     0,
+     0,
+     "L",
+     0,
+     0,
+     "st",
+     10,
+     "st",
+     6,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ],
+    "b": [
+     "2004-R-2-T-C-g14",
+     721533,
+     "T",
+     "C",
+     "p111",
+     "p72",
+     "p285",
+     1,
+     1,
+     0,
+     0,
+     0,
+     "L",
+     0,
+     0,
+     "sk",
+     9,
+     "sk",
+     6,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ]
+   },
+   "diffLive": null
+  },
+  "no_vs_oo": {
+   "live": true,
+   "liveN": [
+    351,
+    351
+   ],
+   "day1": true,
+   "day2": true,
+   "diff2": null,
+   "diffLive": null
+  },
+  "on_vs_oo": {
+   "live": true,
+   "liveN": [
+    351,
+    351
+   ],
+   "day1": true,
+   "day2": true,
+   "diff2": null,
+   "diffLive": null
+  }
+ },
+ "liveAdd": {
+  "refN": 351,
+  "nn": 351,
+  "on": 351,
+  "onN": 351,
+  "onSameAddAsRefN": true,
+  "nnSameAddAsRefN": true
+ }
+}

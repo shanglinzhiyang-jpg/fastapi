@@ -1,0 +1,211 @@
+{
+ "hd": "headless152y",
+ "steps": [
+  {
+   "name": "end2004",
+   "y": 2004,
+   "done": 140,
+   "years": {
+    "2004": {
+     "games": 840,
+     "withX": 840,
+     "xb": 0,
+     "lenBad": 0,
+     "xChars": 1070668,
+     "n": 267667,
+     "xv": 1,
+     "xtLen": 8,
+     "hash": "2578b83c4efe001a"
+    }
+   },
+   "engineErrors": 0
+  },
+  {
+   "name": "enter2005",
+   "y": 2005,
+   "done": 0,
+   "years": {
+    "2004": {
+     "games": 840,
+     "withX": 840,
+     "xb": 0,
+     "lenBad": 0,
+     "xChars": 1070668,
+     "n": 267667,
+     "xv": 1,
+     "xtLen": 8,
+     "hash": "2578b83c4efe001a"
+    }
+   },
+   "engineErrors": 0,
+   "days": 16
+  },
+  {
+   "name": "end2005",
+   "y": 2005,
+   "done": 146,
+   "years": {
+    "2004": {
+     "games": 840,
+     "withX": 840,
+     "xb": 0,
+     "lenBad": 0,
+     "xChars": 1070668,
+     "n": 267667,
+     "xv": 1,
+     "xtLen": 8,
+     "hash": "2578b83c4efe001a"
+    },
+    "2005": {
+     "games": 876,
+     "withX": 876,
+     "xb": 0,
+     "lenBad": 0,
+     "xChars": 1103468,
+     "n": 275867,
+     "xv": 1,
+     "xtLen": 8,
+     "hash": "23befde0619bdb12"
+    }
+   },
+   "engineErrors": 0,
+   "size": {
+    "plog": 6961724,
+    "plogX": 4758308,
+    "added": 2203416,
+    "plogGz": 3426175,
+    "plogXGz": 2447088
+   }
+  },
+  {
+   "name": "enter2006",
+   "y": 2006,
+   "done": 0,
+   "years": {
+    "2005": {
+     "games": 876,
+     "withX": 876,
+     "xb": 0,
+     "lenBad": 0,
+     "xChars": 1103468,
+     "n": 275867,
+     "xv": 1,
+     "xtLen": 8,
+     "hash": "23befde0619bdb12"
+    }
+   },
+   "engineErrors": 0,
+   "days": 16
+  },
+  {
+   "name": "games2006",
+   "y": 2006,
+   "done": 4,
+   "years": {
+    "2005": {
+     "games": 876,
+     "withX": 876,
+     "xb": 0,
+     "lenBad": 0,
+     "xChars": 1103468,
+     "n": 275867,
+     "xv": 1,
+     "xtLen": 8,
+     "hash": "23befde0619bdb12"
+    },
+    "2006": {
+     "games": 24,
+     "withX": 24,
+     "xb": 0,
+     "lenBad": 0,
+     "xChars": 29260,
+     "n": 7315,
+     "xv": 1,
+     "xtLen": 8,
+     "hash": "c4e7b2c26e3afac1"
+    }
+   },
+   "engineErrors": 0
+  }
+ ],
+ "checks": [
+  {
+   "id": "S3-T9b-1",
+   "d": "2006 年に入って3試合進めたとき、2004 の年が N.plog.y に無い（G.x ごと消える）",
+   "st": "PASS",
+   "v": {
+    "yearsNow": [
+     "2005",
+     "2006"
+    ],
+    "had2004": [
+     840,
+     840
+    ]
+   }
+  },
+  {
+   "id": "S3-T9b-2",
+   "d": "2005 の年は残り、x の長さの誤り 0",
+   "st": "PASS",
+   "v": {
+    "games": 876,
+    "withX": 876,
+    "xb": 0,
+    "lenBad": 0,
+    "xChars": 1103468,
+    "n": 275867,
+    "xv": 1,
+    "xtLen": 8,
+    "hash": "23befde0619bdb12"
+   }
+  },
+  {
+   "id": "S3-T9b-3",
+   "d": "2006 の試合に x があり、長さの誤り 0",
+   "st": "PASS",
+   "v": {
+    "games": 24,
+    "withX": 24,
+    "xb": 0,
+    "lenBad": 0,
+    "xChars": 29260,
+    "n": 7315,
+    "xv": 1,
+    "xtLen": 8,
+    "hash": "c4e7b2c26e3afac1"
+   }
+  },
+  {
+   "id": "S3-T9b-4",
+   "d": "エンジンの誤り 0",
+   "st": "PASS",
+   "v": {
+    "engineErrors": 0,
+    "errs": []
+   }
+  },
+  {
+   "id": "S3-T9b-参考",
+   "d": "参考（判定に使わない）：2005 年に入ったとき 2004 が残り、2005 の終わりの 2005 の年の物の hash が 2006 に入ったあとも同じ",
+   "st": "INFO",
+   "v": {
+    "kept2004InEnter2005": true,
+    "y2005hashEnd": "23befde0619bdb12",
+    "y2005hashAfter": "23befde0619bdb12"
+   }
+  },
+  {
+   "id": "S3-T7-2年",
+   "d": "今年と前の年（2004・2005）を持つときの N.plog の増えた分（全部 − 足した欄を除いた物）",
+   "st": "INFO",
+   "v": {
+    "plog": 6961724,
+    "plogX": 4758308,
+    "added": 2203416,
+    "plogGz": 3426175,
+    "plogXGz": 2447088
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "hd": "headless152x",
+ "cond": {
+  "engineSha256": "50c927dd1bb93723f79820d95ac19560f76c18006bcfa5db0c11425576a17845",
+  "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+  "years": [
+   "2004",
+   "2011"
+  ],
+  "node": "v22.23.5"
+ },
+ "runs": [
+  {
+   "y": "2004",
+   "lbl": "2004年 巨人 1シーズン",
+   "ok": true,
+   "err": null,
+   "ms": 136072,
+   "done": 140,
+   "state": "90a335555f932f53",
+   "rng": 3813372631,
+   "clock": 34.82000000000164,
+   "ai1035": "2d4ecffd6ed88549",
+   "saveX": "cef0dbf1d691a151",
+   "plogX": "0d18ef3fde6f60c4",
+   "saveFull": "cef0dbf1d691a151",
+   "plog": {
+    "years": {
+     "2004": {
+      "games": 840,
+      "pitches": 267667,
+      "n": 267667,
+      "withX": 0,
+      "xb": 0,
+      "xLen": 0,
+      "xPitches": 0,
+      "lenBad": 0,
+      "startedMid": 0,
+      "xv": null,
+      "xt": null
+     }
+    },
+    "gsHash": "b757d7f8daa13b58",
+    "tables": "0ef452a962b5dcc3",
+    "games": 840
+   },
+   "size": {
+    "save": 13519446,
+    "saveGz": 3531805,
+    "plog": 2343345,
+    "plogGz": 1207266,
+    "plogX": 2343345
+   },
+   "engineErrors": 0
+  },
+  {
+   "y": "2011",
+   "lbl": "2011年 日本ハム 1シーズン",
+   "ok": true,
+   "err": null,
+   "ms": 136758,
+   "done": 144,
+   "state": "6167011f47ce4d99",
+   "rng": 4074149307,
+   "clock": 35.78000000000145,
+   "ai1035": "c04216d99b31dd1b",
+   "saveX": "691b842eb3f08733",
+   "plogX": "ce895494d0beb7aa",
+   "saveFull": "691b842eb3f08733",
+   "plog": {
+    "years": {
+     "2011": {
+      "games": 864,
+      "pitches": 259190,
+      "n": 259190,
+      "withX": 0,
+      "xb": 0,
+      "xLen": 0,
+      "xPitches": 0,
+      "lenBad": 0,
+      "startedMid": 0,
+      "xv": null,
+      "xt": null
+     }
+    },
+    "gsHash": "7d7375a6da9b44fa",
+    "tables": "786a8dd9adea2e18",
+    "games": 864
+   },
+   "size": {
+    "save": 13678821,
+    "saveGz": 3557180,
+    "plog": 2285519,
+    "plogGz": 1169777,
+    "plogX": 2285519
+   },
+   "engineErrors": 0
+  }
+ ]
+}

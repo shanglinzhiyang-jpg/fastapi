@@ -1,0 +1,118 @@
+{
+ "hd": "headless152y",
+ "cond": {
+  "engineSha256": "152fa2ad78549d724d15d98839f0a026fe2b64de14ab1b6f26c4214a618306d4",
+  "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+  "years": [
+   "2004",
+   "2011"
+  ],
+  "node": "v22.23.5"
+ },
+ "runs": [
+  {
+   "y": "2004",
+   "lbl": "2004年 巨人 1シーズン",
+   "ok": true,
+   "err": null,
+   "ms": 124506,
+   "done": 140,
+   "state": "90a335555f932f53",
+   "rng": 3813372631,
+   "clock": 34.82000000000164,
+   "ai1035": "2d4ecffd6ed88549",
+   "saveX": "cef0dbf1d691a151",
+   "plogX": "0d18ef3fde6f60c4",
+   "saveFull": "c55ca36d62f689a2",
+   "plog": {
+    "years": {
+     "2004": {
+      "games": 840,
+      "pitches": 267667,
+      "n": 267667,
+      "withX": 840,
+      "xb": 0,
+      "xLen": 1070668,
+      "xPitches": 267667,
+      "lenBad": 0,
+      "startedMid": 0,
+      "xv": 1,
+      "xt": [
+       "st",
+       "fk",
+       "cv",
+       "sl",
+       "ct",
+       "sh",
+       "ch",
+       "sk"
+      ]
+     }
+    },
+    "gsHash": "b757d7f8daa13b58",
+    "tables": "0ef452a962b5dcc3",
+    "games": 840
+   },
+   "size": {
+    "save": 14604448,
+    "saveGz": 4015747,
+    "plog": 3428347,
+    "plogGz": 1691368,
+    "plogX": 2343345
+   },
+   "engineErrors": 0
+  },
+  {
+   "y": "2011",
+   "lbl": "2011年 日本ハム 1シーズン",
+   "ok": true,
+   "err": null,
+   "ms": 127852,
+   "done": 144,
+   "state": "6167011f47ce4d99",
+   "rng": 4074149307,
+   "clock": 35.78000000000145,
+   "ai1035": "c04216d99b31dd1b",
+   "saveX": "691b842eb3f08733",
+   "plogX": "ce895494d0beb7aa",
+   "saveFull": "7ac7bb377ed4b19d",
+   "plog": {
+    "years": {
+     "2011": {
+      "games": 864,
+      "pitches": 259190,
+      "n": 259190,
+      "withX": 864,
+      "xb": 0,
+      "xLen": 1036760,
+      "xPitches": 259190,
+      "lenBad": 0,
+      "startedMid": 0,
+      "xv": 1,
+      "xt": [
+       "st",
+       "sl",
+       "sk",
+       "sh",
+       "fk",
+       "ct",
+       "cv",
+       "ch"
+      ]
+     }
+    },
+    "gsHash": "7d7375a6da9b44fa",
+    "tables": "786a8dd9adea2e18",
+    "games": 864
+   },
+   "size": {
+    "save": 14730323,
+    "saveGz": 4027161,
+    "plog": 3337021,
+    "plogGz": 1639439,
+    "plogX": 2285519
+   },
+   "engineErrors": 0
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 10826 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 7 秒待って始めた
+STEP end2004 y 2004 {"2004":[840,840,0]}
+STEP enter2005 y 2005 {"2004":[840,840,0]}
+STEP end2005 y 2005 {"2004":[840,840,0],"2005":[876,876,0]}
+STEP enter2006 y 2006 {"2005":[876,876,0]}
+STEP games2006 y 2006 {"2005":[876,876,0],"2006":[24,24,0]}
+PASS S3-T9b-1 2006 年に入って3試合進めたとき、2004 の年が N.plog.y に無い（G.x ごと消える） {"yearsNow":["2005","2006"],"had2004":[840,840]}
+PASS S3-T9b-2 2005 の年は残り、x の長さの誤り 0 {"games":876,"withX":876,"xb":0,"lenBad":0,"xChars":1103468,"n":275867,"xv":1,"xtLen":8,"hash":"23befde0619bdb12"}
+PASS S3-T9b-3 2006 の試合に x があり、長さの誤り 0 {"games":24,"withX":24,"xb":0,"lenBad":0,"xChars":29260,"n":7315,"xv":1,"xtLen":8,"hash":"c4e7b2c26e3afac1"}
+PASS S3-T9b-4 エンジンの誤り 0 {"engineErrors":0,"errs":[]}
+INFO S3-T9b-参考 参考（判定に使わない）：2005 年に入ったとき 2004 が残り、2005 の終わりの 2005 の年の物の hash が 2006 に入ったあとも同じ {"kept2004InEnter2005":true,"y2005hashEnd":"23befde0619bdb12","y2005hashAfter":"23befde0619bdb12"}
+INFO S3-T7-2年 今年と前の年（2004・2005）を持つときの N.plog の増えた分（全部 − 足した欄を除いた物） {"plog":6961724,"plogX":4758308,"added":2203416,"plogGz":3426175,"plogXGz":2447088}
+S31T9B_DONE

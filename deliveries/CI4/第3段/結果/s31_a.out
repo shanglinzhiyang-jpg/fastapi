@@ -1,0 +1,63 @@
+==> t4_legacy 20:54:15 others=[5]
+EXIT t4_legacy 0 end=21:05:01 others_end=[6]
+PASS S3-T4a {"hasX":true,"plogGames":180,"pdbGames":180,"gMatched":180,"gUnmatched":0,"plogPitches":57597,"pdbPitches":57597,"compared":57597,"hx1":57597,"hx0":0,"eq":{"at":57597,"az":57597,"it":57597,"iz":57597,"src":57
+PASS S3-T4b {"hasX":true,"recentGames":3,"matched":3,"compared":946,"eq":{"ag":946,"src":946,"rej":946},"bad":[]}
+PASS S3-T4c {"hasX":true,"ibb":32,"ibbWithX":32,"ibbSrcM":32}
+S31T4_DONE
+==> t4_shadow 21:05:01 others=[6]
+EXIT t4_shadow 0 end=21:09:14 others_end=[5]
+PASS S3-T4a {"hasX":true,"plogGames":180,"pdbGames":180,"gMatched":180,"gUnmatched":0,"plogPitches":57597,"pdbPitches":57597,"compared":57597,"hx1":57597,"hx0":0,"eq":{"at":57597,"az":57597,"it":57597,"iz":57597,"src":57
+PASS S3-T4b {"hasX":true,"recentGames":3,"matched":3,"compared":946,"eq":{"ag":946,"src":946,"rej":946},"bad":[]}
+PASS S3-T4c {"hasX":true,"ibb":32,"ibbWithX":32,"ibbSrcM":32}
+S31T4_DONE
+==> t4_phys 21:09:14 others=[5]
+EXIT t4_phys 0 end=21:10:44 others_end=[5]
+PASS S3-T4a {"hasX":true,"plogGames":179,"pdbGames":179,"gMatched":179,"gUnmatched":0,"plogPitches":59229,"pdbPitches":59229,"compared":59229,"hx1":59229,"hx0":0,"eq":{"at":59229,"az":59229,"it":59229,"iz":59229,"src":59
+PASS S3-T4b {"hasX":true,"recentGames":3,"matched":3,"compared":1111,"eq":{"ag":1111,"src":1111,"rej":1111},"bad":[]}
+PASS S3-T4c {"hasX":true,"ibb":24,"ibbWithX":24,"ibbSrcM":24}
+S31T4_DONE
+==> t5 21:10:44 others=[5]
+EXIT t5 0 end=21:11:27 others_end=[5]
+PASS S3-T5a1 {"err":null,"k":4,"done":true,"G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":1396,"xo":null,"xs":3019,"xb":0},"n":349,"sameAll":true,"diff":null}
+PASS S3-T5a2 {"ri":"ok","G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":1396,"xo":null,"xs":3019,"xb":0},"n":349,"sameAll":true,"diff":null}
+FAIL S3-T5b {"hasIl1":true,"k":4,"resumedAt":[3,"top",0],"G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":null,"xo":null,"xs":null,"xb":0},"n":349,"sameAll":false,"sameBase":true,"diff":{"i":0,"a":{"g":"2004-R-1-G-S-g7",
+FAIL S3-T6b-mid {"hasIl2":true,"resumed2":[3,"top",0],"doneOld":true,"errors":{"old":0,"oldOnly":0},"cols":{"np":7533,"na":1889},"live":{"G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":1396,"xo":null,"xs":3019,"xb":0},"
+PASS S3-T5c {"xbGame":{"gi":0,"n":313,"hx0":313},"addedGame":{"gi":1,"n":347,"hx0":347},"othersN":3080,"othersSame":true}
+S31T5_DONE
+==> t6 21:11:27 others=[5]
+EXIT t6 0 end=21:12:14 others_end=[4]
+PASS S3-T6a {"atLoad":{"n":7076,"sameBase":true,"hx0":7076,"diff":null},"afterAdv":{"n":12586,"sameBase":true,"oldHx0":7076,"oldN":7076,"newHx1":5510,"newN":5510,"diff":null}}
+PASS S3-T6b1 {"newVsOldAtN":true,"atLoad":true,"afterAdv":true,"diff":null,"errors":{"old":0,"oldFromNew":0},"cols":{"np":12586,"na":3137},"loadWarnings":["セーブを作ったエンジンと、いまのエンジンが�
+PASS S3-T6b2 {"n":12586,"keepN":7076,"keepSame":true,"keepHx1":7076,"laterN":5510,"laterHx0":5510,"baseSame":true}
+S31T6_DONE
+==> t9b 21:12:14 others=[4]
+EXIT t9b 0 end=21:17:10 others_end=[3]
+PASS S3-T9b-1 2006 年に入って3試合進めたとき、2004 の年が N.plog.y に無い（G.x ごと消える） {"yearsNow":["2005","2006"],"had2004":[840,840]}
+PASS S3-T9b-2 2005 の年は残り、x の長さの誤り 0 {"games":876,"withX":876,"xb":0,"lenBad":0,"xChars":1103468,"n":275867,"xv":1,"xtLen":8,"hash":"23befde0619bdb12"}
+PASS S3-T9b-3 2006 の試合に x があり、長さの誤り 0 {"games":24,"withX":24,"xb":0,"lenBad":0,"xChars":29260,"n":7315,"xv":1,"xtLen":8,"hash":"c4e7b2c26e3afac1"}
+PASS S3-T9b-4 エンジンの誤り 0 {"engineErrors":0,"errs":[]}
+S31T9B_DONE
+==> same_hl 21:17:10 others=[3]
+EXIT same_hl 0 end=21:25:58 others_end=[5]
+SAME-ALL PASS
+==> t2_152x_1 21:25:58 others=[5]
+EXIT t2_152x_1 0 end=21:30:38 others_end=[5]
+RUN 2004 136072ms state 90a335555f932f53 saveX cef0dbf1d691a151 gs b757d7f8daa13b58 plog 2343345B withX 0/840 bad0
+RUN 2011 136758ms state 6167011f47ce4d99 saveX 691b842eb3f08733 gs 7d7375a6da9b44fa plog 2285519B withX 0/864 bad0
+S31T2_DONE
+==> t2_152y_1 21:30:38 others=[5]
+EXIT t2_152y_1 0 end=21:39:43 others_end=[4]
+RUN 2004 113801ms state 90a335555f932f53 saveX cef0dbf1d691a151 gs b757d7f8daa13b58 plog 3428347B withX 840/840 bad0
+RUN 2011 123197ms state 6167011f47ce4d99 saveX 691b842eb3f08733 gs 7d7375a6da9b44fa plog 3337021B withX 864/864 bad0
+S31T2_DONE
+==> t2_152x_2 21:39:43 others=[4]
+EXIT t2_152x_2 0 end=21:44:51 others_end=[4]
+RUN 2004 139529ms state 90a335555f932f53 saveX cef0dbf1d691a151 gs b757d7f8daa13b58 plog 2343345B withX 0/840 bad0
+RUN 2011 145542ms state 6167011f47ce4d99 saveX 691b842eb3f08733 gs 7d7375a6da9b44fa plog 2285519B withX 0/864 bad0
+S31T2_DONE
+==> t2_152y_2 21:44:51 others=[4]
+EXIT t2_152y_2 0 end=21:50:13 others_end=[4]
+RUN 2004 124506ms state 90a335555f932f53 saveX cef0dbf1d691a151 gs b757d7f8daa13b58 plog 3428347B withX 840/840 bad0
+RUN 2011 127852ms state 6167011f47ce4d99 saveX 691b842eb3f08733 gs 7d7375a6da9b44fa plog 3337021B withX 864/864 bad0
+S31T2_DONE
+S31_A_DONE 21:50:13
