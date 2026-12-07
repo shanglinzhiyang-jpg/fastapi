@@ -1,4 +1,4 @@
-// ci4k_ui9.js：CI4 第2段.2c-3 の M-T4・M-T5 の道具。ci4k_ui8.js（版2）の写しに、表ごとの止める列の本文のセルの背景の色（bgFirst・bgOdd・bgEven）と、全部が不透明か（opaque）を足しただけ（mk_ui9.py で作った）。
+// ci4k_ui9.js（版2：写真の撮り方だけ直した。測る値は版1と同じ）：CI4 第2段.2c-3 の M-T4・M-T5 の道具。ci4k_ui8.js（版2）の写しに、表ごとの止める列の本文のセルの背景の色（bgFirst・bgOdd・bgEven）と、全部が不透明か（opaque）を足しただけ（mk_ui9.py で作った）。
 // CI4 第2段.2c-2（ブラウザ、読むだけ）：ci4k_ui8.js ＝ ci4k_ui7.js の写しに、L-T7・L-T8 のための値を足した物（計画 CI4_S2_2c2_PLAN.md §4.6）。
 //   足したもの：表ごとに、表の箱のすぐ前に案内「表は横に動かせます（左の列は固定）→」（p.ci4-scroll）があるか（hint）、左の列の本文のセル（td。止める CSS は td だけに当たる）の position が全部 sticky か（sticky。見出し th の position は thSticky に並べるだけ）、
 //   横に動く表を右へ 80px 動かしたときに左の列の本文のセルが表の箱の左に止まっているか（hold：セルの左 − 箱の左 の最大。測ったあと元の位置にもどす）。縦 320 で、横に動く表を右の端まで動かした写真を1枚ずつ（scr_<画面>_<表>_<番号>.png。全体の写真の前に撮る）。
@@ -60,8 +60,13 @@ const R = { html: path.basename(file), data: {} }; const put = () => fs.writeFil
         out.push({ id, table: ti, hint, sticky, thSticky, hold, cls, bgFirst, opaque, bgOdd, bgEven, short1: /\bci4-short1\b/.test(cls), wide1: /\bci4-wide1\b/.test(cls), scroll, colW: Math.round(colW * 10) / 10, headNeed, slack2, cells, contentW, slack, padLR, minW: cs0.minWidth, firstTexts, cellHash, head: (rows[0].children[0] || {}).textContent || '', firstW: w, tableW: Math.round(tb.getBoundingClientRect().width), rows: bodyFirst.length, minFont: fonts.length ? Math.min(...fonts) : null, nwCells: bodyFirst.filter(td => td.querySelector('.ci4-nw')).length, short: n, split, ex });
         ti++; } }
     return out; });
-  const shot = async (name, w) => { const h = await P.evaluate(() => { const d = document.querySelector('#npb-ai-strategy'), m = d.querySelector('main'); d.style.height = 'auto'; m.style.height = 'auto'; m.style.overflow = 'visible'; return Math.ceil(d.scrollHeight); });
-    await P.setViewportSize({ width: w, height: Math.min(Math.max(h, 844), 16000) }); await W(300); await P.screenshot({ path: `${dir}/${name}.png`, fullPage: true }); await P.setViewportSize({ width: w, height: 844 }); };
+  // 版2（2.2c-2 の L-T10 の指摘3）：main の overflow を visible にすると、表の最小幅で欄の幅が広がり、本当の画面の幅ではなくなっていた。
+  // ゲームの CSS は変えずに、画面の縦だけを「欄の外の高さ＋main の中身の高さ」にして撮る。撮る前に欄の幅・はみ出しを shotFit に書く（写真の確かめ）。
+  const shot = async (name, w) => { const h = await P.evaluate(() => { const d = document.querySelector('#npb-ai-strategy'), m = d.querySelector('main'); return Math.ceil(d.getBoundingClientRect().height - m.clientHeight + m.scrollHeight) + 4; });
+    await P.setViewportSize({ width: w, height: Math.min(Math.max(h, 844), 16000) }); await W(300);
+    const fit = await P.evaluate(w => { const d = document.querySelector('#npb-ai-strategy'), m = d.querySelector('main'); return { w, dialogW: Math.round(d.getBoundingClientRect().width * 10) / 10, docW: document.documentElement.scrollWidth, mainOverY: m.scrollHeight - m.clientHeight, mainOverX: m.scrollWidth - m.clientWidth }; }, w);
+    (R.shotFit = R.shotFit || {})[name] = fit; put(); console.log('shotFit', name, JSON.stringify(fit));
+    await P.screenshot({ path: `${dir}/${name}.png`, fullPage: true }); await P.setViewportSize({ width: w, height: 844 }); };
   for (const w of [390, 320]) for (const v of ['all', 'ai']) {
     await P.setViewportSize({ width: w, height: 844 }); await open(); const okC = await card('配球分析'); await W(400); const okS = await src(v); await W(300);
     const m = await measure(); R.data[`${w}_${v}`] = { card: okC, src: okS, tables: m }; put();
