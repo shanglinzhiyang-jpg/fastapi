@@ -1,1 +1,19 @@
 heavy.sh: browser を待つ（見積もりの合計 8600 MiB＋2600／上限 13500・空き 9806 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: browser を 2136 秒待って始めた
+legacy dot-npb.O57zc4.html 開く draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open 0,0,0,0,0,0,0,0,0,0 [ 'plog:27', 'bat:14', 'aud:22', 'dict:30' ] 
+legacy dot-npb.O57zc4.html 開かない draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open   
+legacy dot-npb.O57z4.html 開く draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open 0,0,0,0,0,0,0,0,0,0 [] 
+legacy dot-npb.O57z4.html 開かない draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open   
+PASS K-2[legacy] {"diffs":[],"openDraws":[0],"openErr":[],"ci4Opened":true,"ci4Flag":[true,true,false,false],"arcNotSaved":0,"errs":[],"dayDraws":[2041,2563,1994,2135,2657,2169,2071,2736,2067,1971]}
+shadow dot-npb.O57zc4.html 開く draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open 0,0,0,0,0,0,0,0,0,0 [ 'plog:27', 'bat:14', 'aud:22', 'dict:30' ] 
+shadow dot-npb.O57zc4.html 開かない draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open   
+shadow dot-npb.O57z4.html 開く draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open 0,0,0,0,0,0,0,0,0,0 [] 
+shadow dot-npb.O57z4.html 開かない draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open   
+PASS K-2[shadow] {"diffs":[],"openDraws":[0],"openErr":[],"ci4Opened":true,"ci4Flag":[true,true,false,false],"arcNotSaved":0,"errs":[],"dayDraws":[2092,2677,2059,2090,2705,1929,2125,2733,2080,2040]}
+physics-v1 dot-npb.O57zc4.html 開く draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open 0,0,0,0,0,0,0,0,0,0 [ 'plog:27', 'bat:14', 'aud:22', 'dict:30' ] 
+physics-v1 dot-npb.O57zc4.html 開かない draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open   
+physics-v1 dot-npb.O57z4.html 開く draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open 0,0,0,0,0,0,0,0,0,0 [] 
+physics-v1 dot-npb.O57z4.html 開かない draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open   
+PASS K-2[physics-v1] {"diffs":[],"openDraws":[0],"openErr":[],"ci4Opened":true,"ci4Flag":[true,true,false,false],"arcNotSaved":0,"errs":[],"dayDraws":[2045,2657,2013,1993,2727,1986,2087,2667,2039,2019]}
+P-2 on 0 med 1585.9 heap 167000000
+P-2 off 0 med 1953.6 heap 167000000

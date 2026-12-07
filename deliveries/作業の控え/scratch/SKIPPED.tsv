@@ -24,6 +24,7 @@ out/r100/p61/three/c/cur.json	7331855	0e85452621aadc6e
 out/r100/p61/three/d/cur.json	7331855	0e85452621aadc6e
 out/r100/p61/three/s0.browser.json	5374616	5e98a48c1937c42f
 out/r100/p61/three/s0.json	5375151	5df6e56fe7cb0a7d
+out/r100/p61/years/pv.json	14962854	aac3439178ef08c4
 out/r100/r46.save.json	8807562	07e1bde4b126c0ba
 out/r100/r46_old.save.json	8130343	26fd42b9f736023b
 out/r100/r47.save.json	14484921	f7d54e3ad2ef0dd5
@@ -64,6 +65,8 @@ out/r102/r46.save.json	8807563	144d24a50aae8def
 out/r102/r46_old.save.json	8130343	26fd42b9f736023b
 out/r102/r47.save.json	14484922	35877ef4c7142e89
 out/r102/r47_fail.save.json	14484442	92bb1ab430b1a3c8
+out/r102/r48.save.json	10075985	89e7f2f2a52542c7
+out/r102/r48_old.save.json	8744752	b67019652c45d8e7
 out/r102/w42/r42_headless106_42.json	7045743	3a45fcb30e8465a1
 out/r102/w42/r42_headless146_42.json	6993714	347e9cbcd189bb66
 out/r102/w43/r43_headless107_43.json	6778492	7276697595c2531a

@@ -1,1 +1,2 @@
 heavy.sh: browser を待つ（見積もりの合計 11200 MiB＋2600／上限 13500・空き 11938 MiB・browser 0 big 0 zh 0 meas 1 hl 1）
+heavy.sh: line 60: /proc/11238/cmdline: No such file or directory
