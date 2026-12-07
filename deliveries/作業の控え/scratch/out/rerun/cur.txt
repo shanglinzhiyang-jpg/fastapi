@@ -24,6 +24,10 @@ out/ci4/ci4_u1qa.out:CI4_U1QA_DONE 05:13:14
 out/ci4/memo2.out:MEMO2_DONE 02:30:52
 out/ci4/p3.out:CI4_P3_DONE 03:11:52
 out/ci4/ui.out:UI_DONE 00:01:32
+out/ci4b/ci4b_a.out:B-T3 PASS
+out/ci4b/ci4b_a.out:EXIT audcmp 0
+out/ci4b/ci4b_a.out:EXIT quick 0
+out/ci4b/ci4b_b.out:EXIT c2shot2_O57zd1 0
 out/ci4b/ci4b_go.out:CI4B_BUILD_DONE 10:02:39
 out/ci4b/ci4b_go.out:EXIT factmap 0
 out/r100/bp5_map.log:EXIT 1

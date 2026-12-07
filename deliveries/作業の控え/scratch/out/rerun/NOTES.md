@@ -285,3 +285,8 @@
 - r104（O57zc9、resume.sh の続きをふくむ）は 09:57:47 に終わった（started.txt）。regcmp（r103 と比べる）：同じ 818・合否が変わった 2（BP4-UI3 の json と log、不合格→合格）・片方だけ 0。結果は out/r104/regcmp_r103_r104.txt。
 - BP4-UI3 は前から分かっている盗塁の取り消しの守備記録の不具合の試験（別の直しで扱う）。r102 合格→r103 不合格→r104 合格。
 - r105（O57zd1）を 09:58:38 に始めた（out/r105/go.sh）。
+
+## CI4 第1段.2（O57zd2・headless152k）の試験（この節を書いた時刻 10:12）
+- ビルド 10:02（out/ci4b/ci4b_go.out）：B-T1・B-T2 合格。試験の列 a（ヘッドレス）・b（ブラウザ）を 10:04 に開始。見はりは watch5.sh（watch4.sh に out/ci4b と r106 を足した写し）。
+- B-T3 合格（out/ci4b/a/audcmp.txt）。
+- B-T7 の B-2 の行（作戦・手動の球）の写真：場面 A〜D には forced の球が出ない（2004年の3試合で forced は 961 球中 3 球）。利用者が球跡タブの配球サインをタップしたのと同じ処理を1回だけ行う写しの道具 work/ci4b/ci4_c2shotF.js を書き、列 f（out/ci4b/ci4b_f.sh）を 10:11 に開始。元の道具 harness/ci4_c2shot2.js は変えていない。
