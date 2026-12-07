@@ -1,0 +1,142 @@
+{
+ "summary": {
+  "file": "dot-npb.O57zf1.html",
+  "bytes": 51494102,
+  "runs": 3,
+  "bootReadyMs": 2391,
+  "loadEventMs": 2334,
+  "loadStateMs": 92,
+  "saveMs": 295,
+  "dayMs": 2889,
+  "frameMedianMs": 33.3,
+  "heapLoadedMB": 119.9,
+  "heapAfterDaysMB": 356.7,
+  "listenersAfterDays": 127,
+  "errors": []
+ },
+ "runs": [
+  {
+   "run": 0,
+   "loadEventMs": 2321,
+   "bootReadyMs": 2343,
+   "heapTitle": {
+    "usedMB": 68.9,
+    "totalMB": 81.7,
+    "nodes": 2201,
+    "listeners": 81
+   },
+   "loadStateMs": 92,
+   "heapLoaded": {
+    "usedMB": 107.9,
+    "totalMB": 172.5,
+    "nodes": 2125,
+    "listeners": 88
+   },
+   "saveMs": [
+    326,
+    280,
+    287
+   ],
+   "dayMs": [
+    2813,
+    3729,
+    2680,
+    3988,
+    2650
+   ],
+   "frameMs": {
+    "median": 33.3,
+    "max": 50
+   },
+   "heapAfterDays": {
+    "usedMB": 356.7,
+    "totalMB": 399.9,
+    "nodes": 2124,
+    "listeners": 127
+   },
+   "errors": []
+  },
+  {
+   "run": 1,
+   "loadEventMs": 2595,
+   "bootReadyMs": 2637,
+   "heapTitle": {
+    "usedMB": 70.2,
+    "totalMB": 81.2,
+    "nodes": 2201,
+    "listeners": 81
+   },
+   "loadStateMs": 133,
+   "heapLoaded": {
+    "usedMB": 128.9,
+    "totalMB": 172.7,
+    "nodes": 2125,
+    "listeners": 88
+   },
+   "saveMs": [
+    347,
+    329,
+    295
+   ],
+   "dayMs": [
+    3018,
+    2992,
+    1588,
+    3159,
+    2835
+   ],
+   "frameMs": {
+    "median": 33.3,
+    "max": 50.1
+   },
+   "heapAfterDays": {
+    "usedMB": 348.8,
+    "totalMB": 392.3,
+    "nodes": 2124,
+    "listeners": 127
+   },
+   "errors": []
+  },
+  {
+   "run": 2,
+   "loadEventMs": 2334,
+   "bootReadyMs": 2391,
+   "heapTitle": {
+    "usedMB": 69.6,
+    "totalMB": 81.5,
+    "nodes": 2201,
+    "listeners": 81
+   },
+   "loadStateMs": 90,
+   "heapLoaded": {
+    "usedMB": 119.9,
+    "totalMB": 172.7,
+    "nodes": 2125,
+    "listeners": 88
+   },
+   "saveMs": [
+    312,
+    257,
+    267
+   ],
+   "dayMs": [
+    3249,
+    2889,
+    2096,
+    3679,
+    2881
+   ],
+   "frameMs": {
+    "median": 33.4,
+    "max": 50
+   },
+   "heapAfterDays": {
+    "usedMB": 358,
+    "totalMB": 414.3,
+    "nodes": 2124,
+    "listeners": 127
+   },
+   "errors": []
+  }
+ ]
+}
