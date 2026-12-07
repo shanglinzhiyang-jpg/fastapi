@@ -3,6 +3,7 @@
 // K-3：        node ci4_k34.js k3 <headlessDir(CI4 あり)> <save> <out.json> … 新しい読む命令を 100 回ずつ。状態・乱数・時計・セーブの文字が変わらない。返した値を書きかえても内部が変わらない
 // 比べる：     node ci4_k34.js cmp <out.json> <k4_with.json> <k4_without.json> <k3.json>
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const __hrms = () => Number(process.hrtime.bigint()) / 1e6; // 版3（2026-12-07）：ヘッドレスは Date を試験用の時計に替えるので、時間は替えられていない hrtime で測る（P-3 の測り方の直し。基準は同じ）
 const hash = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
 const [cmd] = process.argv.slice(2);
 const boot = async (hd, save) => { const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js'); const H = new DotHeadless({ seed: 41, quiet: true }); const r = await H.run({ command: 'loadSave', args: { path: path.resolve(save) } }); if (r.ok === false) throw new Error('loadSave ' + JSON.stringify(r.error)); return H; };
@@ -23,12 +24,12 @@ const K3CMDS = [['getLeadDictionary', {}], ['getReasonAudit', {}], ['getReasonAu
   if (cmd === 'k3') {
     const [, hd, save, outF] = process.argv.slice(2); const H = await boot(hd, save); const f0 = fp(H), out = { hd: path.basename(hd), f0, cmds: {} };
     for (const [c, a] of K3CMDS) {
-      const k = c + JSON.stringify(a), r0 = await H.run({ command: c, args: a }), h0 = hash(stable(r0)); let same = 0, t0 = Date.now(), maxMs = 0;
+      const k = c + JSON.stringify(a), r0 = await H.run({ command: c, args: a }), h0 = hash(stable(r0)); let same = 0, t0 = __hrms(), maxMs = 0;
       // 返した値を書きかえる（配列・物を壊す）
       const wreck = o => { if (!o || typeof o !== 'object') return; for (const kk of Object.keys(o)) { const v = o[kk]; if (Array.isArray(v)) { v.length = 0; v.push('X'); } else if (v && typeof v === 'object') { wreck(v); o[kk + '_x'] = 1; } else o[kk] = 'X'; } };
       wreck(r0);
-      for (let i = 0; i < 100; i++) { const t = Date.now(); const r = await H.run({ command: c, args: a }); maxMs = Math.max(maxMs, Date.now() - t); if (hash(stable(r)) === h0) same++; if (i % 25 === 0) wreck(r); }
-      const f = fp(H); out.cmds[k] = { ok: r0.ok !== false, same100: same, avgMs: Math.round((Date.now() - t0) / 100), maxMs, fpSame: f.save === f0.save && f.rng === f0.rng && f.clock === f0.clock };
+      for (let i = 0; i < 100; i++) { const t = __hrms(); const r = await H.run({ command: c, args: a }); maxMs = Math.max(maxMs, __hrms() - t); if (hash(stable(r)) === h0) same++; if (i % 25 === 0) wreck(r); }
+      const f = fp(H); out.cmds[k] = { ok: r0.ok !== false, same100: same, avgMs: Math.round((__hrms() - t0) / 100), maxMs, fpSame: f.save === f0.save && f.rng === f0.rng && f.clock === f0.clock };
       console.log(k, JSON.stringify(out.cmds[k]));
     }
     out.f1 = fp(H); out.roChanged = H.roChanged || 0; fs.writeFileSync(outF, JSON.stringify(out, null, 1)); console.log('roChanged', out.roChanged); process.exit(0);

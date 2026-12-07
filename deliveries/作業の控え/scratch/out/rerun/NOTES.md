@@ -76,3 +76,4 @@
 - 入れたもの（新しい結果）：K-2 合格（f/k2.json 23:23）・K-6 合格（same_hl SAME-ALL PASS・eq10 同じ）・P-2 合格（比 0.94・ヒープ差 0）・C1-a/b/c・C2-a〜d・C3・C4・C5・C6-b 合格・C6-a は 17 合格・1 未確認（CI-265 の条件 zoneOnly・pitchOnly は本物の記録に例なし）・本物の記録の C6 の数（手動の3球だけ通らない）。
 - P-3：quick.json の時間がすべて 0 ms。ヘッドレス（headless-env.js の det）は Date と performance.now を試験用の時計に替えるので、道具の Date.now() が進まない。測り方が無効 → 未確認にもどし、process.hrtime で測りなおす（ci4_p3.js・out/ci4/p3.sh、先着順）。
 - 同じ問題の確かめ：S1 の時間（s1_meas.js）・CI4 の P-1h（ci4_memo.js）・S3 の E-3（s3_e3.js）は hrtime で測っていて正しい。d1_tags.js の sec（負の値）は同じ原因と考えられる（判定には使っていない）。
+- 03:15 ci4_k34.js（K-3・K-4・P-3）も Date.now() で時間を測っていた。k4_152c・k4_146・k3 はまだ始まっていない（heavy.sh の待ち）ので、時間を測る4か所を process.hrtime に直した（版3。前の版は work/ci4/ci4_k34.v2.bak）。判定の条件は同じ。
