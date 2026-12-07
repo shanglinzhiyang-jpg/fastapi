@@ -5,6 +5,7 @@ out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
 out/ci4/ci4_final2.out:CI4_FINAL2_DONE 23:23:47
 out/ci4/ci4_k4v3.out:CI4_K4V3_DONE 05:19:45
 out/ci4/ci4_k6.out:CI4_K6_DONE 01:01:15
+out/ci4/ci4_s31a.out:CI4_S31A_DONE 05:39:16
 out/ci4/ci4_s31b.out:CI4_S31B_DONE 05:07:57
 out/ci4/ci4_u1qa.out:CI4_U1QA_DONE 05:13:14
 out/ci4/memo2.out:MEMO2_DONE 02:30:52
