@@ -1,0 +1,35 @@
+('O57ze5', 1) days [[304, 403, 317], [265, 324, 303]]
+('O57ze5', 2) days [[304, 403, 317], [265, 324, 303]]
+('O57ze6', 1) days [[304, 403, 317], [265, 324, 303]]
+('O57ze6', 2) days [[304, 403, 317], [265, 324, 303]]
+同じ版 ze5 days same cellHash same 28 / 28
+同じ版 ze6 days same cellHash same 28 / 28
+ze5-ze6 days same cellHash same 28 / 28
+390_all ('plog', 0)  firstW 69.4 -> 67.3 contentW 58.8 -> 56.7 slack 4.2 -> 4.2 minW 35.904px short 13 split 0 -> 0 font 11.84 -> 11.52 hash same
+390_all ('plog', 1) 投球前 firstW 54.5 -> 54.5 contentW 31.7 -> 31.7 slack 16.4 -> 16.4 minW 35.904px short 12 split 0 -> 0 font 11.84 -> 11.52 hash same
+390_all ('bat', 0) 捕手 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 24 split 0 -> 0 font 11.84 -> 11.52 hash same
+390_all ('aud', 0) 検査 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+390_all ('aud', 1) 条件 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+390_all ('dict', 0) 項目 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 4 split 0 -> 0 font 11.84 -> 11.52 hash same
+390_all ('dict', 1) よく使われた規則（辞書の最初の文面） firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+390_all ('dict', 2) ものさし firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 2 split 0 -> 0 font 11.84 -> 11.52 hash same
+390_ai ('bat', 0) 捕手 firstW 83.1 -> 82.1 contentW 72.5 -> 71.5 slack 4.2 -> 4.2 minW 35.904px short 24 split 0 -> 0 font 11.84 -> 11.52 hash same
+390_ai ('aud', 0) 検査 firstW 137.2 -> 137.2 contentW 124.2 -> 124.2 slack 6.6 -> 6.6 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+390_ai ('aud', 1) 条件 firstW 64.1 -> 64.1 contentW 49.5 -> 49.5 slack 8.2 -> 8.2 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+390_ai ('dict', 0) 項目 firstW 172.8 -> 172.8 contentW 153.8 -> 153.8 slack 12.6 -> 12.6 minW 35.904px short 4 split 0 -> 0 font 11.84 -> 11.52 hash same
+390_ai ('dict', 1) よく使われた規則（辞書の最初の文面） firstW 278.8 -> 278.8 contentW 260.2 -> 260.2 slack 12.2 -> 12.2 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+390_ai ('dict', 2) ものさし firstW 76.7 -> 75.8 contentW 59.2 -> 59.2 slack 11.1 -> 10.2 minW 35.904px short 2 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_all ('plog', 0)  firstW 69.4 -> 67.3 contentW 58.8 -> 56.7 slack 4.2 -> 4.2 minW 35.904px short 13 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_all ('plog', 1) 投球前 firstW 54.5 -> 54.5 contentW 31.7 -> 31.7 slack 16.4 -> 16.4 minW 35.904px short 12 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_all ('bat', 0) 捕手 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 24 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_all ('aud', 0) 検査 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+320_all ('aud', 1) 条件 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+320_all ('dict', 0) 項目 firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 4 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_all ('dict', 1) よく使われた規則（辞書の最初の文面） firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+320_all ('dict', 2) ものさし firstW 0 -> 0 contentW 0 -> 0 slack -6.4 -> -6.4 minW 35.904px short 2 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_ai ('bat', 0) 捕手 firstW 83.1 -> 82.1 contentW 72.5 -> 71.5 slack 4.2 -> 4.2 minW 35.904px short 24 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_ai ('aud', 0) 検査 firstW 105.8 -> 105.8 contentW 94.6 -> 94.6 slack 4.8 -> 4.8 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+320_ai ('aud', 1) 条件 firstW 54.8 -> 54.8 contentW 42.5 -> 42.5 slack 5.9 -> 5.9 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+320_ai ('dict', 0) 項目 firstW 136.6 -> 136.6 contentW 124.2 -> 124.2 slack 6 -> 6 minW 35.904px short 4 split 0 -> 0 font 11.84 -> 11.52 hash same
+320_ai ('dict', 1) よく使われた規則（辞書の最初の文面） firstW 220.4 -> 220.4 contentW 201.1 -> 201.1 slack 12.9 -> 12.9 minW 35.904px short 0 split 0 -> 0 font 11.84 -> 11.84 hash same
+320_ai ('dict', 2) ものさし firstW 59.9 -> 58.7 contentW 47.3 -> 47.3 slack 6.2 -> 5 minW 35.904px short 2 split 0 -> 0 font 11.84 -> 11.52 hash same
