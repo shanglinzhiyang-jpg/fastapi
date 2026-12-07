@@ -1,0 +1,123 @@
+[
+ {
+  "id": "C-0[physics-v1] 1日",
+  "d": "対照（physics-v1・1日）：エラーなし。乱数を引いた数と、毎日の処理ごとの範囲",
+  "st": "INFO",
+  "v": {
+   "ok": true,
+   "ms": 1,
+   "draws": 2046,
+   "outside": 0,
+   "spans": [
+    {
+     "hook": 0,
+     "day": 3,
+     "from": 1,
+     "to": 1236,
+     "name": "朝の処理（プロ野球の1日）"
+    },
+    {
+     "hook": 4,
+     "day": 3,
+     "from": 1237,
+     "to": 2046,
+     "name": "二軍の試合 farmSim"
+    }
+   ],
+   "nSpans": 2
+  }
+ },
+ {
+  "id": "C-1[physics-v1] 1日 K=1",
+  "d": "朝の処理（プロ野球の1日）（3日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（乱数の 1 回目）",
+   "threw": 1,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[physics-v1] 1日 K=619",
+  "d": "朝の処理（プロ野球の1日）（3日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（乱数の 619 回目）",
+   "threw": 619,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[physics-v1] 1日 K=1236",
+  "d": "朝の処理（プロ野球の1日）（3日目）の途中でエラー → 明示のエラー・命令の前と一致（C-1）・やりなおすと対照と同じ（C-3）",
+  "st": "PASS",
+  "v": {
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（乱数の 1236 回目）",
+   "threw": 1236,
+   "diffItems": [],
+   "diffKeys": [],
+   "resumeDiff": [],
+   "before": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "sameAsStart": true
+   }
+  }
+ },
+ {
+  "id": "C-1[physics-v1] 1日 K=1237",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 1237,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1[physics-v1] 1日 K=1642",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 1642,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ },
+ {
+  "id": "C-1[physics-v1] 1日 K=2046",
+  "d": "二軍の試合 farmSim（3日目）の途中でエラー → エンジンの中で受けとめて先へ進んだ（毎日の処理の外へ出ていない）。S2 の版と同じ結果か（B-4 と同じ考え）",
+  "st": "PASS",
+  "v": {
+   "threw": 2046,
+   "ok": true,
+   "sameAsBefore": true,
+   "diffItems": [],
+   "beforeOk": true,
+   "logged": []
+  }
+ }
+]

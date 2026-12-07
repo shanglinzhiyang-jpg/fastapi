@@ -1,0 +1,129 @@
+{
+ "checks": [
+  {
+   "id": "P-3",
+   "d": "ヘッドレスの新しい命令（1シーズン分の記録）1回 1 秒以下（替えられていない時計で測る）",
+   "st": "PASS",
+   "v": {
+    "loadMs": 301.4,
+    "rows": [
+     [
+      "getLeadDictionary",
+      [
+       15.3,
+       17.3,
+       8.6
+      ],
+      true
+     ],
+     [
+      "getReasonAudit",
+      [
+       61.1,
+       11.7,
+       9.2
+      ],
+      true
+     ],
+     [
+      "getCenterStats",
+      [
+       128.5,
+       0.6,
+       0.3
+      ],
+      true
+     ],
+     [
+      "getCountTable",
+      [
+       96.7,
+       1,
+       0.2
+      ],
+      true
+     ],
+     [
+      "getBatteryTable:C",
+      [
+       14,
+       0.9,
+       0.8
+      ],
+      true
+     ],
+     [
+      "getBatteryTable:X",
+      [
+       36.1,
+       5.2,
+       5.2
+      ],
+      true
+     ]
+    ]
+   }
+  }
+ ],
+ "hd": "../headless152c",
+ "save": "real_2004_G_O57wa.json",
+ "clock": "process.hrtime.bigint",
+ "loadMs": 301.4,
+ "loadOk": true,
+ "rows": [
+  [
+   "getLeadDictionary",
+   [
+    15.3,
+    17.3,
+    8.6
+   ],
+   true
+  ],
+  [
+   "getReasonAudit",
+   [
+    61.1,
+    11.7,
+    9.2
+   ],
+   true
+  ],
+  [
+   "getCenterStats",
+   [
+    128.5,
+    0.6,
+    0.3
+   ],
+   true
+  ],
+  [
+   "getCountTable",
+   [
+    96.7,
+    1,
+    0.2
+   ],
+   true
+  ],
+  [
+   "getBatteryTable:C",
+   [
+    14,
+    0.9,
+    0.8
+   ],
+   true
+  ],
+  [
+   "getBatteryTable:X",
+   [
+    36.1,
+    5.2,
+    5.2
+   ],
+   true
+  ]
+ ]
+}
