@@ -32,7 +32,7 @@ def where(fn): return os.path.dirname(fn) if os.path.isabs(fn) else F
 def rows(fn):
   try: d = json.load(open(os.path.join(F, fn), encoding='utf-8'))
   except Exception: return None
-  return (d.get('checks') or d.get('R') or []) if isinstance(d, dict) else d
+  return (d.get('checks') or d.get('R') or d.get('pairs') or []) if isinstance(d, dict) else d  # k1.json は pairs（2026-12-07 05:36）
 def head(i): return re.split(r'[\[ ]', i)[0]
 def judge(srcs, match=None):
   c, ev, miss = collections.Counter(), [], []
