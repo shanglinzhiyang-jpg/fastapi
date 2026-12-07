@@ -4,6 +4,8 @@
 //       その試合の点・投手ごとの成績の行（ctx.__pg）・試合の記録の文（V.log の40行）を run.fin に書く（版のあいだで同じかを比べるため）。
 //   (3) RL_SAVELOAD=1 のとき（RL-10）、継投のあと2段目（次の球の確定前）で 1035 の一球の途中保存（finalSavePitch）をして、
 //       すぐ同じ画面で戻し（finalLoadPitch）、戻す前と後の V.cur の投手などを run.saveload に書いて終わる。
+//   (4) RL_ADV=1 のとき、継投のあとの各段で、ヘッドコーチの助言（lv6AdviceRaw：画面のボタン「ヘッド『…』」と相談の画面が使う）と、
+//       采配のボタンの一覧（lvCmdList の id と名前）を tr.adv・tr.cmds に書く（版のあいだで、継投の打席の助言がどう変わるかを見るため）。
 //   それ以外の手順・引数は ci4_reliefprobe.js と同じ。合否はここでは決めない（rl_cmp.py で比べる）。
 // 2026-12-07 08:18 調べ用の写し（ci4_c2shotR.js から）：試合采配の「継投」で投手を選んだあと、次の打席で、打席の記録（V.cur）の投手と、守備の投手（F.pit）・球数・投げた球の記録が食いちがうかを、1球ずつ記録する。写真は撮らない（C2_SCENES に無い場面の名前 X を入れる。空にすると既定の A,B,C,D になって写真を撮り、場面がそろうと止まる）。合否なし。
 //   使い方：C2_SCENES=X C2_RELIEF=シコースキー,前田 C2_RINN=3 node ci4_reliefprobe.js <html> <state.json> <outDir> <名前> with "" 390x844 1 200
@@ -93,7 +95,7 @@ const sceneOf = s => {
     const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: DPR }); const p = await ctx.newPage(); p.setDefaultTimeout(120000);
     p.on('pageerror', e => run.errs.push('pageerror: ' + (e.stack || e.message).slice(0, 300)));
     p.on('console', m => { if (m.type() === 'error') run.errs.push('console: ' + m.text().slice(0, 200)); });
-    await p.addInitScript(INIT); await p.goto('file://' + path.resolve(html), { waitUntil: 'load', timeout: 300000 }); await p.waitForTimeout(2500);
+    await p.addInitScript(INIT); if (process.env.RL_ADV === '1') await p.addInitScript(() => { window.__rlAdv = 1; }); await p.goto('file://' + path.resolve(html), { waitUntil: 'load', timeout: 300000 }); await p.waitForTimeout(2500);
     const W = ms => p.waitForTimeout(ms || 600);
     await p.evaluate(j => { for (const id of ['title', 'newgame']) { const e = document.getElementById(id); if (e) e.classList.add('hide'); } try { window.__TitleFX.stop(); } catch (e) { } window.__cqaReseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, stJ); await W(3000);
     await p.evaluate(() => { const G = window.__game; while (G.stack.length > 1 && G.stack.at(-1).constructor.name !== 'NpbScene') G.stack.pop(); const sc = G.stack.at(-1); if (sc.modal && sc.endModal) { try { sc.endModal(-1); } catch (e) { } } sc.modal = null; if (sc.queue) sc.queue.length = 0; sc.busy = 0; G.morningNotes = []; const k = window.__tmEval('TABS').findIndex(t => t.id === 'home'); sc.setTab(k); });
@@ -142,7 +144,9 @@ const sceneOf = s => {
           const lg = id => { try { const L = ev('lv7Log')(V, id); return [L.length, L.length ? (L[L.length - 1].t || null) : null]; } catch (x) { return null; } }; const q = V.seq && V.pi ? V.seq[V.pi - 1] : null;
           return { kind: e.kind, side: e.side, inn: V.inn, ePid: P(e.pid), Fpit: e.F ? P(e.F.pit) : null, Fpc: e.F ? e.F.pc : null, ePc: e.pc, bat: P(e.bid), swPid: V.sw ? P(V.sw.pid) : null, pi: V.pi, cnt: V.cnt ? [V.cnt.b, V.cnt.s] : null,
             lastQ: q ? { t: q.t, kmh: q.kmh != null ? q.kmh : (q.v != null ? q.v : null), pid: q.pid ? P(q.pid) : null, keys: Object.keys(q).slice(0, 40) } : null, logE: lg(e.pid), logF: e.F ? lg(e.F.pit) : null, cmdPit: P(V.cmd && V.cmd.pit),
-            lead: V.leadCall ? { keys: Object.keys(V.leadCall).slice(0, 30), pid: V.leadCall.pid ? P(V.leadCall.pid) : null, p: V.leadCall.p && V.leadCall.p.n ? V.leadCall.p.n : null } : null }; });
+            lead: V.leadCall ? { keys: Object.keys(V.leadCall).slice(0, 30), pid: V.leadCall.pid ? P(V.leadCall.pid) : null, p: V.leadCall.p && V.leadCall.p.n ? V.leadCall.p.n : null } : null,
+            adv: window.__rlAdv ? (() => { try { const A = ev('lv6AdviceRaw')(V); return A ? { top: A.top ? { label: A.top.label || null, chip: A.top.chip || null, d: A.top.d != null ? A.top.d : null, kind: A.top.kind || null } : null, strong: !!A.strong, say: A.say || null, recs: (A.recs || []).map(r => ({ kind: r.kind || null, label: r.label || null, why: r.why || null, d: r.d != null ? r.d : null })) } : null; } catch (x) { return 'ERR ' + String(x).slice(0, 200); } })() : undefined,
+            cmds: window.__rlAdv ? (() => { try { return ev('lvCmdList')(V).map(x => `${x.id}:${x.label}${x.on ? '(on)' : ''}${x.dis ? '(dis)' : ''}`); } catch (x) { return 'ERR ' + String(x).slice(0, 200); } })() : undefined }; });
         (run.rtrace = run.rtrace || []).push({ k: run.steps, tr }); put();
         if (process.env.RL_SHOT === '1' && (run.steps - run.relief.at === 1 || run.steps - run.relief.at === 3)) await shoot('R' + (run.steps - run.relief.at), tr);
         if (process.env.RL_SAVELOAD === '1' && run.steps - run.relief.at === 2) {

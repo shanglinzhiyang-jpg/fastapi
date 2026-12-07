@@ -1,6 +1,7 @@
 set -e
 # 納品96：CATCHER INTELLIGENCE 4.0 第1段.1（U-2 の見なおし2回目の指摘①②⑧を直した版）。版は O57zc9・headless152i（O57z4 ＋ CI4 のモジュール1つ）。
 # 書いた時刻はファイルの保存の時刻を見ること（手で時刻を書かない）。pack95.sh の写しから、版の名前・結果の場所・第1段.1 の書類を変えた。
+# 直し（このファイルの保存の時刻）：r104 が終わっていたら、その結果を CI4第1段.1/結果/r104 に入れる（前は「まだ始めていません」を書くだけだった）。
 # 写真を入れると GitHub の1ファイル 100MB の上限を超えるので、写真は納品96a（dot-npb_96a_CI4第1段.1_写真.zip）に分ける。
 # 使い方：bash work/ci4/pack96.sh
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S
@@ -38,7 +39,8 @@ copyres() { local src=$1 dst=$2; mkdir -p $dst; (cd $src && find . -type f \( -n
 copyres $M $P/結果/m
 cp out/ci4/ci4_c9*.sh out/ci4/ci4_c9*.out $P/結果/ 2>/dev/null || true
 cp out/rerun/NOTES.md $P/結果/試験の進め方の記録.md
-printf '%s\n' "この版の全体の回帰試験（r104）は、この zip を作った時点（$(date +%H:%M)）ではまだ始めていません（納品95の版の r103 が終わってから入れます）。" > $P/結果/全体の回帰試験はまだ.txt
+if grep -q 'r104 end' out/r104/started.txt 2>/dev/null; then mkdir -p $P/結果/r104; (cd out/r104 && find . -type f \( -name '*.json' -o -name '*.log' -o -name '*.out' -o -name '*.md' -o -name '*.txt' -o -name '*.sh' \) -size -3M ! -name '*.save.json' ! -name '*state*.json' ! -name '*.in.json' -print0 | xargs -0 -I{} cp --parents {} $S/$P/結果/r104/) || true
+else printf '%s\n' "この版の全体の回帰試験（r104）は、この zip を作った時点（$(date +%H:%M)）でまだ実行中でした。" > $P/結果/全体の回帰試験はまだ.txt; fi
 printf '%s\n' 'CI4 第1段.1 の写真は、納品96a（deliveries/dot-npb_96a_CI4第1段.1_写真.zip）にあります。' > $P/結果/写真はこちら.txt
 cat > $D/はじめに読んでください.txt <<'EOF2'
 納品96：CATCHER INTELLIGENCE 4.0 第1段.1（見なおしの指摘を直した版）
