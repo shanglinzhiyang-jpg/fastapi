@@ -7,3 +7,8 @@ PASS P7-A2-4 legacy では物理の記録がないので、byPos が null で理
 PASS P7-EQ-phys physics-v1・巨人・種41・3日：P7 の版（headless141）と土台の版（headless141）で、状態・乱数・成績・物理の集計のハッシュが同じ。打球の記録は P7 で足した欄 play.fx を除くと同じ {"state":["a1076c450a04879e","a1076c450a04879e"],"rng":[507597811,507597811],"stats":["4f44bd185d56a9b9","4f44bd185d56a9b9"],"summary":["9a4318f3e6314c18","9a4318f3e6314c18"],"logN":[1470,1470],"logSameWithoutFx":true,"logSameFull":true,"oldHasFx":true}
 PASS P7-EQ-legacy legacy・巨人・種41・3日：P7 の版と土台の版で、状態・乱数・成績のハッシュが同じ {"state":["545faf5817f08611","545faf5817f08611"],"rng":[646018146,646018146],"stats":["09c6e7f7b63244f9","09c6e7f7b63244f9"]}
 PASS P7-EQ-shadow shadow・巨人・種41・3日：P7 の版と土台の版で、状態・乱数・成績のハッシュが同じ {"state":["080cc214a2c661b0","080cc214a2c661b0"],"rng":[646018146,646018146],"stats":["09c6e7f7b63244f9","09c6e7f7b63244f9"]}
+PASS P7-A1-1 コマンドラインで setPhysicsMode だけを実行すると、セーブに bpMode・bpModeVer が入る（前の版はセーブされなかった：BP7-54） {"before":{"bpMode":null},"after":{"bpMode":"physics-v1","bpModeVer":"bp-1.1"},"saved":true}
+PASS P7-A1-2 読むだけの命令（getState・getPhysicsStatus・getPhysicsSummary・getPhysicsCoverage・getFieldingPhysics・getContactLog）だけを実行しても、セーブが変わらない（同じバイト列） {"ok":true,"same":true,"bad":[]}
+PASS P7-A1-3 commands の一覧の命令が、本体ですべて受けつけられる（BAD_COMMAND にならない）。本体の命令がすべて一覧にある {"n":60,"notAccepted":[],"notListed":[],"writeCmds":["advanceExactGames","newSeason","setLineup","setPolicy","advanceGames","advanceMonth","advanceTo","finishSeason","advanceUntilDecision","applyDecision","finishPostseason","runAwards","offseasonAction","rosterAction","teamAction","devAction","scenarioSetup","scenarioRevenge","setPhysicsMode"]}
+SUMMARY {"pass":10,"fail":0}
+EXIT 0

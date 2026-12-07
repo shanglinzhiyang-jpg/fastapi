@@ -32,6 +32,10 @@ const PROBE = `(function(){
   const d = e && e.side === 'pit' ? V.leadCall : null, histShown = !d && own && last && last.call;
   const dec = p => { if (!p) return null; const t = Array.isArray(p) ? p[0] : p.t, z = Array.isArray(p) ? p[1] : p.z; return { t, z, text: (PT_N[t] || t) + '・' + lvCourse(z, hand) }; };
   const out = { side: e && e.side, pi: V.pi || 0, done: !!V.done, autoPit: !!(V.auto && V.auto.pit), hand, batter: bt && bt.n, pitcher: pit.n, path: d ? 'lead' : histShown ? 'hist' : 'none' };
+  // 2026-12-07 05:53 足した：段の元が直前の打席（V.last）のとき、その球を受けた打者・投げた投手と、その左右で換算した値（O57zc5 の画面の式）。上の hand（いまの打者の左右、前の式）も残す
+  const fromLast = !!(!d && !(V.seq && V.pi) && V.last && V.last.seq), pb = fromLast ? V.ctx.P(V.last.bid) : bt, pp = fromLast ? (V.ctx.P(V.last.pid) || {}) : pit, pitchHand = pb ? leadSide(pb, pp) : 'R';
+  const decP = p => { if (!p) return null; const t = Array.isArray(p) ? p[0] : p.t, z = Array.isArray(p) ? p[1] : p.z; return { t, z, text: (PT_N[t] || t) + '・' + lvCourse(z, pitchHand) }; };
+  out.pitchOf = { fromLast, batter: pb && pb.n, pitcher: pp.n, hand: pitchHand };
   if (d) {
     const a = d.audit || null;
     let aud = null; try { aud = (typeof CI4_AUD !== 'undefined' && a) ? CI4_AUD.get(a) || null : null; } catch (x) { aud = null; }
@@ -46,6 +50,8 @@ const PROBE = `(function(){
         reason: (Array.isArray(t.reason) ? t.reason : []).map(r => ({ text: r.text, phase: r.phase || null, ca: r.ca ? dec(r.ca) : null })) } : null };
   }
   try { if (typeof ci4LeadRows === 'function' && (d || histShown)) { const L = ci4LeadRows(d, d ? null : (last && last.final1035) || null, last, hand); out.rows = L && { rows: L.rows, why: L.why, hasAudit: L.hasAudit, refusal: L.refusal }; } } catch (x) { out.rowsErr = String(x).slice(0, 200); }
+  if (histShown) { const t2 = last.final1035 || null; out.histP = { call: decP(last.call), agreed: decP(last.agreed), final1035: t2 ? { req: decP(t2.req), ag: decP(t2.ag), prop: decP(t2.prop), actual: Array.isArray(t2.actual) ? decP(t2.actual) : null } : null }; }
+  try { if (typeof ci4LeadRows === 'function' && (d || histShown)) { const L = ci4LeadRows(d, d ? null : (last && last.final1035) || null, last, pitchHand); out.rowsPitch = L && { rows: L.rows }; } } catch (x) { out.rowsPitchErr = String(x).slice(0, 200); }
   return out;
 })()`;
 const sceneOf = s => {

@@ -1,0 +1,364 @@
+[
+ {
+  "id": "S2-CTL",
+  "d": "対照：土台のセーブで最初からそのモードを選んで1日（U-3 の比べる相手）",
+  "st": "INFO",
+  "v": {
+   "legacy": {
+    "set": true,
+    "adv": true,
+    "fin": {
+     "state": "0893ef2f0c2d0e9f",
+     "rng": 646018146,
+     "clock": 1.0200000000000007
+    }
+   },
+   "shadow": {
+    "set": true,
+    "adv": true,
+    "fin": {
+     "state": "b5db302040023074",
+     "rng": 646018146,
+     "clock": 1.0200000000000007
+    }
+   },
+   "physics-v1": {
+    "set": true,
+    "adv": true,
+    "fin": {
+     "state": "d0e48850fdacb39a",
+     "rng": 646018146,
+     "clock": 1.0200000000000007
+    }
+   }
+  }
+ },
+ {
+  "id": "U-1",
+  "d": "physics-v9：読みこめる・警告に「止まる」と選びなおし方・modeOk:false・decides:false・bpMode は書きかわらない",
+  "st": "PASS",
+  "v": {
+   "load": true,
+   "warning": "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "modeOk": false,
+   "decides": false,
+   "modeError": "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "bpMode": "physics-v9"
+  }
+ },
+ {
+  "id": "U-2a",
+  "d": "physics-v9：advanceGames 1日は明示のエラーで止まり、状態・乱数・時計が命令の前と同じ",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを",
+   "before": {
+    "state": "260be28906f153e0",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   },
+   "after": {
+    "state": "260be28906f153e0",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   }
+  }
+ },
+ {
+  "id": "U-2b",
+  "d": "physics-v9：AI DIRECT の advance 1日は明示のエラーで止まり、セーブのファイルが変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを",
+   "fileSame": true
+  }
+ },
+ {
+  "id": "U-2c",
+  "d": "physics-v9：試合采配（liveStart から1球）は明示のエラーで止まり、セーブの状態・乱数・時計が変わらない",
+  "st": "PASS",
+  "v": {
+   "liveStart": "ok",
+   "liveCommand": {
+    "code": "LIVE_FAILED",
+    "msg": "試合の記録に失敗しました：BP3_COMMIT：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態にもどした：tr"
+   },
+   "same": true
+  }
+ },
+ {
+  "id": "U-3",
+  "d": "physics-v9：止まったあとで legacy・shadow・physics-v1 を選びなおすと1日進み、最初からそのモードを選んだ回と同じ",
+  "st": "PASS",
+  "v": {
+   "legacy": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "shadow": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "physics-v1": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   }
+  }
+ },
+ {
+  "id": "U-1",
+  "d": "PHYSICS-V1：読みこめる・警告に「止まる」と選びなおし方・modeOk:false・decides:false・bpMode は書きかわらない",
+  "st": "PASS",
+  "v": {
+   "load": true,
+   "warning": "知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "modeOk": false,
+   "decides": false,
+   "modeError": "知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "bpMode": "PHYSICS-V1"
+  }
+ },
+ {
+  "id": "U-2a",
+  "d": "PHYSICS-V1：advanceGames 1日は明示のエラーで止まり、状態・乱数・時計が命令の前と同じ",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを",
+   "before": {
+    "state": "f292d7ef64b61c92",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   },
+   "after": {
+    "state": "f292d7ef64b61c92",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   }
+  }
+ },
+ {
+  "id": "U-2b",
+  "d": "PHYSICS-V1：AI DIRECT の advance 1日は明示のエラーで止まり、セーブのファイルが変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを",
+   "fileSame": true
+  }
+ },
+ {
+  "id": "U-2c",
+  "d": "PHYSICS-V1：試合采配（liveStart から1球）は明示のエラーで止まり、セーブの状態・乱数・時計が変わらない",
+  "st": "PASS",
+  "v": {
+   "liveStart": "ok",
+   "liveCommand": {
+    "code": "LIVE_FAILED",
+    "msg": "試合の記録に失敗しました：BP3_COMMIT：知らない物理のモード「PHYSICS-V1」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態にもどした：tr"
+   },
+   "same": true
+  }
+ },
+ {
+  "id": "U-3",
+  "d": "PHYSICS-V1：止まったあとで legacy・shadow・physics-v1 を選びなおすと1日進み、最初からそのモードを選んだ回と同じ",
+  "st": "PASS",
+  "v": {
+   "legacy": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "shadow": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "physics-v1": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   }
+  }
+ },
+ {
+  "id": "U-1",
+  "d": "空の文字：読みこめる・警告に「止まる」と選びなおし方・modeOk:false・decides:false・bpMode は書きかわらない",
+  "st": "PASS",
+  "v": {
+   "load": true,
+   "warning": "知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "modeOk": false,
+   "decides": false,
+   "modeError": "知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "bpMode": ""
+  }
+ },
+ {
+  "id": "U-2a",
+  "d": "空の文字：advanceGames 1日は明示のエラーで止まり、状態・乱数・時計が命令の前と同じ",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開でき",
+   "before": {
+    "state": "82dc78818b111824",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   },
+   "after": {
+    "state": "82dc78818b111824",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   }
+  }
+ },
+ {
+  "id": "U-2b",
+  "d": "空の文字：AI DIRECT の advance 1日は明示のエラーで止まり、セーブのファイルが変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開でき",
+   "fileSame": true
+  }
+ },
+ {
+  "id": "U-2c",
+  "d": "空の文字：試合采配（liveStart から1球）は明示のエラーで止まり、セーブの状態・乱数・時計が変わらない",
+  "st": "PASS",
+  "v": {
+   "liveStart": "ok",
+   "liveCommand": {
+    "code": "LIVE_FAILED",
+    "msg": "試合の記録に失敗しました：BP3_COMMIT：知らない物理のモード「」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態にもどした：true）"
+   },
+   "same": true
+  }
+ },
+ {
+  "id": "U-3",
+  "d": "空の文字：止まったあとで legacy・shadow・physics-v1 を選びなおすと1日進み、最初からそのモードを選んだ回と同じ",
+  "st": "PASS",
+  "v": {
+   "legacy": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "shadow": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "physics-v1": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   }
+  }
+ },
+ {
+  "id": "U-1",
+  "d": "数 2：読みこめる・警告に「止まる」と選びなおし方・modeOk:false・decides:false・bpMode は書きかわらない",
+  "st": "PASS",
+  "v": {
+   "load": true,
+   "warning": "知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "modeOk": false,
+   "decides": false,
+   "modeError": "知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる",
+   "bpMode": 2
+  }
+ },
+ {
+  "id": "U-2a",
+  "d": "数 2：advanceGames 1日は明示のエラーで止まり、状態・乱数・時計が命令の前と同じ",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開で",
+   "before": {
+    "state": "3c3f7edd844ed15b",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   },
+   "after": {
+    "state": "3c3f7edd844ed15b",
+    "rng": 1890699158,
+    "clock": 0.5200000000000002
+   }
+  }
+ },
+ {
+  "id": "U-2b",
+  "d": "数 2：AI DIRECT の advance 1日は明示のエラーで止まり、セーブのファイルが変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": false,
+   "code": "ENGINE_ERROR",
+   "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開で",
+   "fileSame": true
+  }
+ },
+ {
+  "id": "U-2c",
+  "d": "数 2：試合采配（liveStart から1球）は明示のエラーで止まり、セーブの状態・乱数・時計が変わらない",
+  "st": "PASS",
+  "v": {
+   "liveStart": "ok",
+   "liveCommand": {
+    "code": "LIVE_FAILED",
+    "msg": "試合の記録に失敗しました：BP3_COMMIT：知らない物理のモード「2」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる（試合采配を始める前の状態にもどした：true）"
+   },
+   "same": true
+  }
+ },
+ {
+  "id": "U-3",
+  "d": "数 2：止まったあとで legacy・shadow・physics-v1 を選びなおすと1日進み、最初からそのモードを選んだ回と同じ",
+  "st": "PASS",
+  "v": {
+   "legacy": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "shadow": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   },
+   "physics-v1": {
+    "stoppedFirst": true,
+    "set": true,
+    "adv": true,
+    "sameAsControl": true
+   }
+  }
+ }
+]

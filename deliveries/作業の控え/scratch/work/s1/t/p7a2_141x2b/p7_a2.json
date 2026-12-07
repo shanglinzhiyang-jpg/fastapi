@@ -1,0 +1,244 @@
+{
+ "R": [
+  {
+   "id": "P7-A2-1",
+   "d": "physics-v1・巨人・種41・3日：getFieldingPhysics を2回読んで同じ。読んでも状態・乱数が変わらない",
+   "st": "PASS",
+   "v": {
+    "ok": true,
+    "n": 1470,
+    "same": true,
+    "stateSame": true,
+    "rngSame": true,
+    "roChanged": 0
+   }
+  },
+  {
+   "id": "P7-A2-2",
+   "d": "守備位置ごとの機会・刺殺・補殺・失策・反応の時間の平均が、記録を別に数えなおした値と同じ",
+   "st": "PASS",
+   "v": {
+    "n": 1470,
+    "apiN": 1470,
+    "diffs": [],
+    "sample": {
+     "SS": {
+      "chances": 180,
+      "PO": 63,
+      "A": 133,
+      "E": 4,
+      "throwE": 4,
+      "DP": 22,
+      "outsOnBall": 162,
+      "hitsOnBall": 15,
+      "reactAvg": 0.296,
+      "reactWhy": null,
+      "byMargin": {
+       "<0": {
+        "n": 0,
+        "ok": 0,
+        "rate": null
+       },
+       "0〜0.3": {
+        "n": 149,
+        "ok": 132,
+        "rate": 0.8859
+       },
+       "0.3〜0.8": {
+        "n": 6,
+        "ok": 5,
+        "rate": 0.8333
+       },
+       "0.8以上": {
+        "n": 25,
+        "ok": 25,
+        "rate": 1
+       }
+      }
+     },
+     "CF": {
+      "chances": 421,
+      "PO": 215,
+      "A": 0,
+      "E": 4,
+      "throwE": 3,
+      "DP": 0,
+      "outsOnBall": 215,
+      "hitsOnBall": 205,
+      "reactAvg": 0.611,
+      "reactWhy": null,
+      "byMargin": {
+       "<0": {
+        "n": 0,
+        "ok": 0,
+        "rate": null
+       },
+       "0〜0.3": {
+        "n": 218,
+        "ok": 28,
+        "rate": 0.1284
+       },
+       "0.3〜0.8": {
+        "n": 32,
+        "ok": 24,
+        "rate": 0.75
+       },
+       "0.8以上": {
+        "n": 171,
+        "ok": 161,
+        "rate": 0.9415
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "P7-A2-3",
+   "d": "打球ごとの刺殺の数（解決の結果の credits.PO）と、その打球のアウトの数が合う（合計と打球ごと）",
+   "st": "PASS",
+   "v": {
+    "poSum": 906,
+    "outSum": 906,
+    "nMismatch": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "P7-A2-4",
+   "d": "legacy では物理の記録がないので、byPos が null で理由がある（値を作らない）",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "reason": "legacy では物理の打球の記録がない（shadow・physics-v1 を選ぶと記録する）",
+    "byPos": null
+   }
+  },
+  {
+   "id": "P7-EQ-phys",
+   "d": "physics-v1・巨人・種41・3日：P7 の版（headless141）と土台の版（headless141）で、状態・乱数・成績・物理の集計のハッシュが同じ。打球の記録は P7 で足した欄 play.fx を除くと同じ",
+   "st": "PASS",
+   "v": {
+    "state": [
+     "a1076c450a04879e",
+     "a1076c450a04879e"
+    ],
+    "rng": [
+     507597811,
+     507597811
+    ],
+    "stats": [
+     "4f44bd185d56a9b9",
+     "4f44bd185d56a9b9"
+    ],
+    "summary": [
+     "9a4318f3e6314c18",
+     "9a4318f3e6314c18"
+    ],
+    "logN": [
+     1470,
+     1470
+    ],
+    "logSameWithoutFx": true,
+    "logSameFull": true,
+    "oldHasFx": true
+   }
+  },
+  {
+   "id": "P7-EQ-legacy",
+   "d": "legacy・巨人・種41・3日：P7 の版と土台の版で、状態・乱数・成績のハッシュが同じ",
+   "st": "PASS",
+   "v": {
+    "state": [
+     "545faf5817f08611",
+     "545faf5817f08611"
+    ],
+    "rng": [
+     646018146,
+     646018146
+    ],
+    "stats": [
+     "09c6e7f7b63244f9",
+     "09c6e7f7b63244f9"
+    ]
+   }
+  },
+  {
+   "id": "P7-EQ-shadow",
+   "d": "shadow・巨人・種41・3日：P7 の版と土台の版で、状態・乱数・成績のハッシュが同じ",
+   "st": "PASS",
+   "v": {
+    "state": [
+     "080cc214a2c661b0",
+     "080cc214a2c661b0"
+    ],
+    "rng": [
+     646018146,
+     646018146
+    ],
+    "stats": [
+     "09c6e7f7b63244f9",
+     "09c6e7f7b63244f9"
+    ]
+   }
+  },
+  {
+   "id": "P7-A1-1",
+   "d": "コマンドラインで setPhysicsMode だけを実行すると、セーブに bpMode・bpModeVer が入る（前の版はセーブされなかった：BP7-54）",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "bpMode": null
+    },
+    "after": {
+     "bpMode": "physics-v1",
+     "bpModeVer": "bp-1.1"
+    },
+    "saved": true
+   }
+  },
+  {
+   "id": "P7-A1-2",
+   "d": "読むだけの命令（getState・getPhysicsStatus・getPhysicsSummary・getPhysicsCoverage・getFieldingPhysics・getContactLog）だけを実行しても、セーブが変わらない（同じバイト列）",
+   "st": "PASS",
+   "v": {
+    "ok": true,
+    "same": true,
+    "bad": []
+   }
+  },
+  {
+   "id": "P7-A1-3",
+   "d": "commands の一覧の命令が、本体ですべて受けつけられる（BAD_COMMAND にならない）。本体の命令がすべて一覧にある",
+   "st": "PASS",
+   "v": {
+    "n": 60,
+    "notAccepted": [],
+    "notListed": [],
+    "writeCmds": [
+     "advanceExactGames",
+     "newSeason",
+     "setLineup",
+     "setPolicy",
+     "advanceGames",
+     "advanceMonth",
+     "advanceTo",
+     "finishSeason",
+     "advanceUntilDecision",
+     "applyDecision",
+     "finishPostseason",
+     "runAwards",
+     "offseasonAction",
+     "rosterAction",
+     "teamAction",
+     "devAction",
+     "scenarioSetup",
+     "scenarioRevenge",
+     "setPhysicsMode"
+    ]
+   }
+  }
+ ],
+ "pass": 10,
+ "fail": 0
+}

@@ -7,9 +7,11 @@
 # python3 -I ci4_ledger.py <出力の tsv> <出力の md>
 import json, os, re, sys, collections
 S = '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad'
-F = S + '/out/ci4/f'
-G = S + '/out/ci4/g'
-VER = {F: 'O57zc3・headless152c', G: 'O57zc4・headless152d'}
+# 2026-12-07 05:53 U-2 の結論 fix を受けて作りなおした版で、計画の試験をすべて測りなおす。台帳はその結果だけで読む（版は1つ）。
+# 2026-12-07 06:05 出す版は O57zc7・headless152g（O57zc5 は分析タブの表の直し方がまちがっていたので止め、zc6 を経て zc7 にした）。結果は out/ci4/j。
+F = S + '/out/ci4/j'
+G = F
+VER = {F: 'O57zc7・headless152g'}
 LED = '/home/user/fastapi/deliveries/CI4/CI4_TEST_LEDGER.tsv'
 # 計画の試験 → (台帳の項目, [(結果のファイル, ID の頭)])
 T = {

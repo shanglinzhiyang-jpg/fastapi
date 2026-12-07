@@ -10,9 +10,15 @@ const CI4_CSS = `#npb-ai-strategy .ci4-ci{display:block;font-size:.68rem;line-he
 #npb-ai-strategy .ci4-bad{color:#ff9a8a;font-weight:800}
 #npb-ai-strategy .ci4-ok{color:#5cff8a;font-weight:800}
 #npb-ai-strategy .ci4-ex{font-size:.74rem;color:#dfe8ff;margin:.15rem 0;padding:.25rem .4rem;border-left:3px solid #8a6a1f;background:#0e1a38;border-radius:4px}
-#npb-ai-strategy .ci4-body .aiui-tbl table{width:100%;table-layout:auto}
-#npb-ai-strategy .ci4-body .aiui-tbl th,#npb-ai-strategy .ci4-body .aiui-tbl td,#npb-ai-strategy .ci4-body .aiui-tbl td:first-child{white-space:normal;overflow-wrap:anywhere;word-break:normal}
-#npb-ai-strategy .ci4-body .aiui-tbl .ci4-ci{white-space:normal}`;
+#npb-ai-strategy .ci4-body .aiui-tbl{overflow-x:auto}
+#npb-ai-strategy .ci4-body .aiui-tbl table{width:auto;min-width:100%}
+#npb-ai-strategy .ci4-body .aiui-tbl th{white-space:normal;overflow-wrap:normal;word-break:normal;min-width:3.4em}
+#npb-ai-strategy .ci4-body .aiui-tbl td{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#npb-ai-strategy .ci4-body .aiui-tbl td:first-child,#npb-ai-strategy .ci4-body .aiui-tbl td.ci4-txt{white-space:normal;overflow-wrap:anywhere;min-width:4.6em;max-width:10em;text-align:left}
+#npb-ai-strategy .ci4-body .aiui-tbl td:first-child{position:sticky;left:0;z-index:1;background:#101a33}
+#npb-ai-strategy .ci4-body .aiui-tbl .ci4-ci{white-space:normal;overflow-wrap:normal;word-break:normal}
+#npb-ai-strategy .ci4-body .aiui-tbl.ci4-wide1 td:first-child{min-width:7em}
+#npb-ai-strategy .ci4-scroll{margin:.15rem 0;font-size:.7rem;color:#9fb0d8;text-align:right}`;
 function ci4Css(root) { try { if (root && !root.querySelector('style[data-ci4]')) { const s = document.createElement('style'); s.dataset.ci4 = '1'; s.textContent = CI4_CSS; root.append(s); } } catch (e) { } }
 const ci4Esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ci4P1 = v => (v * 100).toFixed(1) + '%';
@@ -20,10 +26,21 @@ const ci4P1 = v => (v * 100).toFixed(1) + '%';
 const ci4Cell = r => !r || !r.n ? '—<small class="ci4-ci">分母 0</small>' : `${ci4P1(r.rate)}<small class="ci4-ci">${r.k.toLocaleString()}/${r.n.toLocaleString()}・幅 ${ci4P1(r.ci[0])}〜${ci4P1(r.ci[1])}</small>`;
 const ci4Form = (on, why) => on ? `<span class="ci4-form">形成中</span><small class="ci4-ci">${ci4Esc(why)}</small>` : '';
 function ci4Defs(parent, list) { const ul = aiuiE('ul', 'ci4-def', parent); for (const [k, v] of list) { const li = aiuiE('li', null, ul); aiuiE('b', null, li, k + '：'); li.append(document.createTextNode(v)); } return ul; }
+// 表の幅（U-2 の指摘4）：数字は折らない。長い文のセル（対応する項目など）と左の列だけ折り返す。幅に収まらない表には「横に動かせます」の1行（左の列は止まる）
+function ci4TblFit(body) {
+  try {
+    for (const w of body.querySelectorAll('.aiui-tbl')) {
+      for (const tr of w.querySelectorAll('tbody tr')) Array.from(tr.children).forEach((td, j) => { const f = td.firstChild; if (j && f && f.nodeType === 3 && f.nodeValue.length > 14) td.classList.add('ci4-txt'); });
+      if (w.querySelector('td.ci4-txt')) w.classList.add('ci4-wide1');
+      const p = w.previousElementSibling, has = p && p.classList.contains('ci4-scroll');
+      if (!has && w.clientWidth > 0 && w.scrollWidth > w.clientWidth + 2) w.before(aiuiE('p', 'ci4-scroll', null, '表は横に動かせます（左の列は固定）→'));
+    }
+  } catch (e) { }
+}
 function ci4Lazy(parent, id, title, draw) {
   const det = aiuiE('details', 'zpl-det ci4-det', parent); det.dataset.ci4 = id; det.open = !!CI4_UI.open[id];
   aiuiE('summary', null, det, title); const body = aiuiE('div', 'ci4-body', det);
-  const run = () => { body.replaceChildren(); try { draw(body, run); } catch (e) { console.error('[ci4] ' + id, e); aiuiE('p', 'aiui-note', body, '集計できませんでした（' + String(e && e.message || e) + '）。記録は変えていません。'); } };
+  const run = () => { body.replaceChildren(); try { draw(body, run); ci4TblFit(body); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => ci4TblFit(body)); } catch (e) { console.error('[ci4] ' + id, e); aiuiE('p', 'aiui-note', body, '集計できませんでした（' + String(e && e.message || e) + '）。記録は変えていません。'); } };
   det.ontoggle = () => { CI4_UI.open[id] = det.open; if (det.open && !body.childElementCount) run(); };
   if (det.open) run(); return det;
 }

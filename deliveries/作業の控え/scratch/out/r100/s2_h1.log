@@ -1,0 +1,4 @@
+heavy.sh: hl を 1 秒待って始めた
+FAIL H-1[headless141] {"hd":"headless141","ok":true,"fileSame":false,"done":[2,2],"lastDay":[2,3],"gamesPlayed":0,"pass":false}
+PASS H-1[headless142] {"hd":"headless142","ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：このセーブの physics-v1 の版（bp-9.9）は今の版（bp-1.1）とちがう。黙って今の版で進めない。setPhysicsMode で physics-v1 を選びなおすと今の版になる","fileSame":true,"done":[2,2],"lastDay":[2,2],"pass":true}
+EXIT 0

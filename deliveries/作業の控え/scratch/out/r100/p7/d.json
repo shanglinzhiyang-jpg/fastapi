@@ -434,5 +434,307 @@
     "errs": {}
    }
   ]
+ },
+ {
+  "id": "P7-D2-3",
+  "d": "physics-v1 で、全部の選手の能力を範囲の外（150・0・−30・NaN・Infinity・文字・欠け）にして3日進める：成績（打者・投手・守備・順位）と物理の記録に NaN・Infinity が入らない。または、明示のエラー（コードと理由）で止まって状態が命令の前のまま",
+  "st": "PASS",
+  "v": [
+   {
+    "val": ">99（150）",
+    "abilitiesSet": 59523,
+    "ok": true,
+    "msg": null,
+    "sameAsBefore": false,
+    "ex": null,
+    "hasS": true,
+    "nonFinite": [],
+    "numbers": 97140,
+    "done": 4,
+    "decided": 1747,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     1747,
+     1747
+    ],
+    "pass": true
+   },
+   {
+    "val": "0",
+    "abilitiesSet": 59523,
+    "ok": true,
+    "msg": null,
+    "sameAsBefore": false,
+    "ex": null,
+    "hasS": true,
+    "nonFinite": [],
+    "numbers": 102862,
+    "done": 4,
+    "decided": 2432,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     2432,
+     2432
+    ],
+    "pass": true
+   },
+   {
+    "val": "負（−30）",
+    "abilitiesSet": 59523,
+    "ok": true,
+    "msg": null,
+    "sameAsBefore": false,
+    "ex": null,
+    "hasS": true,
+    "nonFinite": [],
+    "numbers": 101788,
+    "done": 4,
+    "decided": 3779,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     3779,
+     3779
+    ],
+    "pass": true
+   },
+   {
+    "val": "NaN",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "Infinity",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "文字（\"80\"）",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "欠け（削除）",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   }
+  ]
+ },
+ {
+  "id": "P7-D2-3L",
+  "d": "参考（合否なし）：同じ変更を legacy で3日（旧判定のふるまいの記録。この段階では旧判定は変えない）",
+  "st": "INFO",
+  "v": [
+   {
+    "val": ">99（150）",
+    "abilitiesSet": 59523,
+    "ok": true,
+    "msg": null,
+    "sameAsBefore": false,
+    "ex": null,
+    "hasS": true,
+    "nonFinite": [],
+    "numbers": 21700,
+    "done": 4,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "0",
+    "abilitiesSet": 59523,
+    "ok": true,
+    "msg": null,
+    "sameAsBefore": false,
+    "ex": null,
+    "hasS": true,
+    "nonFinite": [],
+    "numbers": 23565,
+    "done": 4,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "負（−30）",
+    "abilitiesSet": 59523,
+    "ok": true,
+    "msg": null,
+    "sameAsBefore": false,
+    "ex": null,
+    "hasS": true,
+    "nonFinite": [],
+    "numbers": 23448,
+    "done": 4,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "NaN",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "Infinity",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "文字（\"80\"）",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   },
+   {
+    "val": "欠け（削除）",
+    "abilitiesSet": 59523,
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 Cannot read properties of undefined (reading 'z')",
+    "stateUnchanged": true,
+    "sameAsBefore": true,
+    "ex": null,
+    "hasS": false,
+    "nonFinite": [],
+    "numbers": 0,
+    "decided": 0,
+    "errors": 0,
+    "bp2err": 0,
+    "bp2fin": [
+     0,
+     0
+    ],
+    "pass": true
+   }
+  ]
  }
 ]

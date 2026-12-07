@@ -1,0 +1,165 @@
+{
+ "R": [
+  {
+   "id": "BP2-A01",
+   "d": "新しいペナントは legacy：セーブに物理の項目がない・包んでいない（もとの関数のまま）・記録しない",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "inSave": false,
+    "recording": false,
+    "installed": false
+   }
+  },
+  {
+   "id": "BP2-A02",
+   "d": "physics-v1（まだ作っていない）は NOT_SUPPORTED、知らないモード・モードなしは BAD_ARGS で断り、状態・乱数・時計が1つも変わらない",
+   "st": "FAIL",
+   "v": {
+    "b": "BAD_ARGS",
+    "c": "BAD_ARGS",
+    "same": false
+   }
+  },
+  {
+   "id": "BP2-A03",
+   "d": "読むだけの命令（getPhysicsStatus・getPhysicsSummary・getContactLog・getPhysicsCoverage）を3回ずつ：セーブの状態・乱数・時計・物理の記録が変わらない",
+   "st": "PASS",
+   "v": {
+    "calls": 12,
+    "same": true
+   }
+  },
+  {
+   "id": "BP2-A04",
+   "d": "記録の読み方：onlyDiff は全体の一部（野手が要る「未評価」だけの打球を除く）、batter で打者をしぼる、limit は1〜1000に丸める、offset で続きを読む",
+   "st": "PASS",
+   "v": {
+    "total": 630,
+    "onlyDiff": 311,
+    "batter": [
+     "p354",
+     8
+    ],
+    "limit0": 1,
+    "limitBig": 630
+   }
+  },
+  {
+   "id": "BP2-A05",
+   "d": "まだできていないこと（ファウル・バント・野手・ブラウザの画面）を getPhysicsCoverage がはっきり返す。打球の生成の係数は仮の値と書く",
+   "st": "FAIL",
+   "v": {
+    "shadow": [
+     "path:一部",
+     "foul:未対応",
+     "bunt:未対応（shadow）",
+     "fielder:記録のみ（shadow）・結果に使う（physics-v1）",
+     "save:仕様",
+     "map:写像（P4）",
+     "browser:未対応（P7）"
+    ],
+    "physicsN": 11
+   }
+  },
+  {
+   "id": "BP2-A06",
+   "d": "shadow のセーブ：セーブに入るのはモードの2項目だけ（記録は入らない）。読みこむと shadow にもどり記録を始める（記録はからから始まる）",
+   "st": "PASS",
+   "v": {
+    "bpMode": "shadow",
+    "ver": "bp-1.0-p2",
+    "loaded": true,
+    "mode": "shadow",
+    "recording": true,
+    "n": 0,
+    "warnings": []
+   }
+  },
+  {
+   "id": "BP2-A07",
+   "d": "legacy にもどす：包みを外して元の関数にもどり、セーブから物理の項目が消える",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "installed": false,
+    "inSave": false
+   }
+  },
+  {
+   "id": "BP2-A08",
+   "d": "シーズンの途中で shadow→legacy に切りかえても、ずっと legacy のときと試合の結果・乱数・時計が同じ（同じプロセスにヘッドレスが2つあっても、shadow の時間の計測がもう1つの時計を進めない）",
+   "st": "PASS",
+   "v": {
+    "x": "5ebec3d859f1e447",
+    "y": "5ebec3d859f1e447",
+    "clk": [
+     1.7200000000000013,
+     1.7200000000000013
+    ]
+   }
+  },
+  {
+   "id": "BP2-A09",
+   "d": "O57d（物理の項目がない古い版）のセーブ：新しい版で読みこめて legacy になり、物理の警告は出ない。続けて3日進めると古い版と同じ結果",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "warnings": [
+     "セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）"
+    ],
+    "old": "5ebec3d859f1e447",
+    "new": "5ebec3d859f1e447"
+   }
+  },
+  {
+   "id": "BP2-A10",
+   "d": "知らないモード（physics-v9）が入ったセーブ（修正版 S2）：読みこめて警告（止まる・選びなおし方）、modeOk:false・記録しない・セーブの値は書きかえない。進めると明示のエラーで止まり状態は前のまま。legacy を選びなおして3日進めると、もとのセーブを3日進めた回と同じ",
+   "st": "PASS",
+   "v": {
+    "warnings": [
+     "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる"
+    ],
+    "mode": "physics-v9",
+    "modeOk": false,
+    "recording": false,
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 BP3_COMMIT：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhys"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "same": true
+   }
+  },
+  {
+   "id": "BP2-A11",
+   "d": "shadow のあとで新しいペナントを始めると legacy になり、包みが外れる",
+   "st": "PASS",
+   "v": {
+    "before": true,
+    "mode": "legacy",
+    "installed": false
+   }
+  },
+  {
+   "id": "BP2-A12",
+   "d": "書きこみの命令（打順の変更）がエラーで元にもどったあとも、モードと包みの状態が合っている（shadow のまま記録を続ける）",
+   "st": "PASS",
+   "v": {
+    "cmdOk": false,
+    "err": "NOT_MY_TEAM",
+    "rolledBack": true,
+    "mode": "shadow",
+    "installed": true,
+    "n": [
+     630,
+     1306
+    ]
+   }
+  }
+ ],
+ "pass": 10,
+ "fail": 2
+}

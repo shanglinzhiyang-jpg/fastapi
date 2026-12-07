@@ -1,0 +1,356 @@
+[
+ {
+  "id": "P7-B1-0",
+  "d": "読むだけの physics：いまのモード（legacy）を返し、セーブが変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": true,
+   "mode": "legacy",
+   "readOnly": true,
+   "saveSame": true,
+   "revision": [
+    1,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P7-B1-1",
+  "d": "physics --set physics-v1 --extras doubleoff：セーブに入り、revision が1つ進む。セーブを読んだヘッドレスの getPhysicsStatus と同じ",
+  "st": "PASS",
+  "v": {
+   "ok": true,
+   "revision": [
+    1,
+    2,
+    2
+   ],
+   "result": {
+    "mode": "physics-v1",
+    "saveVer": "bp-1.1",
+    "extras": [
+     "doubleoff"
+    ]
+   },
+   "headless": {
+    "mode": "physics-v1",
+    "saveVer": "bp-1.1",
+    "extras": [
+     "doubleoff"
+    ],
+    "decides": true
+   },
+   "saveKeys": [
+    "format",
+    "meta",
+    "state"
+   ]
+  }
+ },
+ {
+  "id": "P7-B1-2",
+  "d": "同じ request-id の再送：前の結果を返し（replayed）、revision もセーブも変わらない（二重に進まない）",
+  "st": "PASS",
+  "v": {
+   "ok": true,
+   "replayed": true,
+   "revision": [
+    2,
+    2,
+    2
+   ],
+   "saveSame": true
+  }
+ },
+ {
+  "id": "P7-B1-3",
+  "d": "まちがった操作（request-id の再利用・expected-revision の違い・知らないモード・extras のまちがい・--dry-run・--set の値なし・--mode に物理のモード・コマンドラインの --trace・知らない part）は、コードと理由のある明示のエラーで、セーブは1バイトも変わらない",
+  "st": "PASS",
+  "v": [
+   {
+    "what": "request-id を別の引数で使う",
+    "code": "REQUEST_ID_REUSED",
+    "want": "REQUEST_ID_REUSED",
+    "saveSame": true,
+    "msg": "request-id「p-1」は、別の引数ですでに使われています（revision 2）"
+   },
+   {
+    "what": "expected-revision が違う",
+    "code": "REVISION_MISMATCH",
+    "want": "REVISION_MISMATCH",
+    "saveSame": true,
+    "msg": "expected-revision 1 と、いまの revision 2 が違うので、何もしなかった"
+   },
+   {
+    "what": "知らないモード",
+    "code": "BAD_ARGS",
+    "want": "BAD_ARGS",
+    "saveSame": true,
+    "msg": "--set は legacy・shadow・physics-v1 のどれか（「physics-v9」は知らない）"
+   },
+   {
+    "what": "shadow に extras",
+    "code": "BAD_ARGS",
+    "want": "BAD_ARGS",
+    "saveSame": true,
+    "msg": "追加プレー（extras）は physics-v1 のときだけ選べる"
+   },
+   {
+    "what": "知らない extras",
+    "code": "BAD_ARGS",
+    "want": "BAD_ARGS",
+    "saveSame": true,
+    "msg": "知らない追加プレー「steal」。bunt・doubleoff のどれか"
+   },
+   {
+    "what": "--dry-run",
+    "code": "BAD_ARGS",
+    "want": "BAD_ARGS",
+    "saveSame": true,
+    "msg": "--dry-run は使えません"
+   },
+   {
+    "what": "--set に値がない",
+    "code": "BAD_ARGS",
+    "want": "BAD_ARGS",
+    "saveSame": true,
+    "msg": "--set のあとに legacy・shadow・physics-v1 のどれかを書く"
+   },
+   {
+    "what": "物理のモードを --mode で書く（--mode は進め方）",
+    "code": "BAD_ARGS",
+    "want": "BAD_ARGS",
+    "saveSame": true,
+    "msg": "物理のモードは --set physics-v1 で選ぶ（--mode は全部のコマンドで進め方〈canonical・continuous〉の意味）"
+   },
+   {
+    "what": "コマンドラインで --trace",
+    "code": "NOT_SUPPORTED",
+    "want": "NOT_SUPPORTED",
+    "saveSame": true,
+    "msg": "--trace（打球ごとの記録の切りかえ）はメモリだけの設定で、セーブに入らない。1回ずつ起動するコマンドラインでは次のコマンドに残らないので、常駐（ai-se"
+   },
+   {
+    "what": "report の知らない part",
+    "code": "BAD_ARGS",
+    "want": "BAD_ARGS",
+    "saveSame": true,
+    "msg": "--part の zzz はありません（status・summary・fielding・coverage・ledger・all）"
+   }
+  ]
+ },
+ {
+  "id": "P7-B1-4",
+  "d": "report --type physics --part all：5つの部分（状態・集計・守備・対応の表・台帳）が、同じセーブを読んだヘッドレスの命令の値と同じ。セーブ・revision は変わらない",
+  "st": "PASS",
+  "v": {
+   "ok": true,
+   "cmp": {
+    "status": true,
+    "coverage": true,
+    "ledger": true,
+    "summary": true,
+    "fielding": true
+   },
+   "saveSame": true,
+   "warnings": [],
+   "memoryNote": "集計（summary）と打球ごとの記録（fielding）はメモリだけで、セーブに入らない。1回ずつ起動するコマンドラインでは、セーブを読んだあとに進めた分がないので空。canonical では1日ごとに（最後の日のあとも）セーブから読みなおすので、advance のあとは空。常駐の continuous では、エンジンを使いまわしている間の分。summary.since・n と fielding.n で範囲を確かめる",
+   "fieldingN": 0
+  }
+ },
+ {
+  "id": "P7-B1-5",
+  "d": "常駐で physics --trace off：revision・セーブは変わらない。canonical の1日ごとの読みなおしのあとも off のまま（記録は空で、理由がある）。continuous で off のあいだは記録がなく、on にもどすと次の日の打球を記録する",
+  "st": "PASS",
+  "v": {
+   "canonical": {
+    "trace1": {
+     "on": false,
+     "logKept": 0,
+     "persisted": false,
+     "note": "記録を残さない。今までの記録も消した（試合の結果・集計は変わらない）"
+    },
+    "saveSameAfterTrace": true,
+    "revision": [
+     2,
+     2
+    ],
+    "traceAfterAdvance": false,
+    "fielding": {
+     "byPos": null,
+     "reason": "打球ごとの記録が切ってある（setPhysicsTrace で on にすると、そのあとの打球を記録する）"
+    }
+   },
+   "continuous": {
+    "offReason": "打球ごとの記録が切ってある（setPhysicsTrace で on にすると、そのあとの打球を記録する）",
+    "afterOnN": 724
+   },
+   "err": []
+  }
+ },
+ {
+  "id": "P7-B2-1",
+  "d": "canonical：同じ操作の列（physics-v1 を選ぶ → 3日進める → 参照 → 同じ request-id の再送 → 順位）を、コマンドライン（1回ずつ起動）と常駐で実行して、セーブ（ファイルのハッシュ・状態・乱数・時計・revision）と、すべての結果（時間・セーブの場所をのぞく）が同じ",
+  "st": "PASS",
+  "v": {
+   "cli": {
+    "file": "0aa7e7f77d511609",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "resident": {
+    "file": "0aa7e7f77d511609",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "results": [
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "advance",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report standings",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    }
+   ],
+   "errs": ""
+  }
+ },
+ {
+  "id": "P7-B2-2",
+  "d": "continuous：同じ操作の列（physics-v1 を選ぶ → 3日進める → 参照 → 同じ request-id の再送 → 順位）を、コマンドライン（1回ずつ起動）と常駐で実行して、セーブ（ファイルのハッシュ・状態・乱数・時計・revision）と、すべての結果（時間・セーブの場所をのぞく）が同じ",
+  "st": "PASS",
+  "v": {
+   "cli": {
+    "file": "0aa7e7f77d511609",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "resident": {
+    "file": "0aa7e7f77d511609",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "results": [
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "advance",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report standings",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    }
+   ],
+   "errs": ""
+  }
+ },
+ {
+  "id": "P7-B2-3",
+  "d": "canonical（1日ごとに読みなおす）と continuous（続けて進める）で、physics-v1 の3日のあとのセーブ（状態・乱数・時計）が同じ（説明書のとおり：O51 から、読みなおしても続けても結果は同じ）",
+  "st": "PASS",
+  "v": {
+   "canonical": {
+    "file": "0aa7e7f77d511609",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "continuous": {
+    "file": "0aa7e7f77d511609",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   }
+  }
+ }
+]
