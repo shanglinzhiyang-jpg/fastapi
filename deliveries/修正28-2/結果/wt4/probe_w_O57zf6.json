@@ -1,0 +1,60 @@
+{
+ "file": "dot-npb.O57zf6.html",
+ "runs": [
+  {
+   "viewport": 390,
+   "canvas": {
+    "w": 1280,
+    "h": 720,
+    "cssW": 390
+   },
+   "calls": 46,
+   "widths": [
+    362
+   ],
+   "lines": [
+    [
+     "左ハムストリングの部分断裂"
+    ]
+   ],
+   "dpr": 1
+  },
+  {
+   "viewport": 360,
+   "canvas": {
+    "w": 1280,
+    "h": 720,
+    "cssW": 360
+   },
+   "calls": 52,
+   "widths": [
+    362
+   ],
+   "lines": [
+    [
+     "左ハムストリングの部分断裂"
+    ]
+   ],
+   "dpr": 1
+  },
+  {
+   "viewport": 320,
+   "canvas": {
+    "w": 1280,
+    "h": 720,
+    "cssW": 320
+   },
+   "calls": 50,
+   "widths": [
+    362
+   ],
+   "lines": [
+    [
+     "左ハムストリングの部分断裂"
+    ]
+   ],
+   "dpr": 1
+  }
+ ],
+ "errors": []
+}

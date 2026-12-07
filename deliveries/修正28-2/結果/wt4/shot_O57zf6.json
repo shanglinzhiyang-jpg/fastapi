@@ -1,0 +1,78 @@
+{
+ "file": "dot-npb.O57zf6.html",
+ "advancedDays": 17,
+ "pick": {
+  "id": "p361",
+  "name": "野口 祥順",
+  "team": "S",
+  "row": 0,
+  "what": "左ハムストリングの部分断裂",
+  "rows": 1,
+  "done": 53
+ },
+ "shots": [
+  {
+   "w": 390,
+   "file": "inj_390.png",
+   "page": {
+    "pg": 8,
+    "modal": true,
+    "kind": "card"
+   },
+   "scroll": {
+    "max": 2250
+   },
+   "layout": {
+    "tableW": 358,
+    "lines": [
+     [
+      "左ハムストリングの部分断裂"
+     ]
+    ]
+   }
+  },
+  {
+   "w": 360,
+   "file": "inj_360.png",
+   "page": {
+    "pg": 8,
+    "modal": true,
+    "kind": "card"
+   },
+   "scroll": {
+    "max": 2179.666666666667
+   },
+   "layout": {
+    "tableW": 328,
+    "lines": [
+     [
+      "左ハムストリングの部分断",
+      "裂"
+     ]
+    ]
+   }
+  },
+  {
+   "w": 320,
+   "file": "inj_320.png",
+   "page": {
+    "pg": 8,
+    "modal": true,
+    "kind": "card"
+   },
+   "scroll": {
+    "max": 2065.375
+   },
+   "layout": {
+    "tableW": 288,
+    "lines": [
+     [
+      "左ハムストリングの部",
+      "分断裂"
+     ]
+    ]
+   }
+  }
+ ],
+ "errors": []
+}
