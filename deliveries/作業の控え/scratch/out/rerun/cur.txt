@@ -226,6 +226,20 @@ out/ci4e4/ci4e4_c.out:EXIT own2_g8c 0
 out/ci4e4/ci4e4_c.out:EXIT own2_oldeng2 0
 out/ci4e4/ci4e4_go.out:CI4E4_ALL_DONE 14:53:04
 out/ci4e4/ci4e4_go.out:ci4e4 start 14:42:39
+out/ci4e5/ci4e5_a.out:CI4_OWN2_DONE
+out/ci4e5/ci4e5_a.out:CI4_OWN_DONE
+out/ci4e5/ci4e5_a.out:EXIT own2_152r 0
+out/ci4e5/ci4e5_a.out:EXIT own3_152r 0
+out/ci4e5/ci4e5_a.out:EXIT own_152r 0
+out/ci4e5/ci4e5_a.out:FAIL F-T10a {"ok":false,"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止ま�
+out/ci4e5/ci4e5_a.out:FAIL G-T4a {"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（�
+out/ci4e5/ci4e5_a.out:UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+out/ci4e5/ci4e5_a.out:UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+out/ci4e5/ci4e5_b.out:EXIT qa_O57ze5 0
+out/ci4e5/ci4e5_b.out:EXIT qa_diff 0
+out/ci4e5/ci4e5_b.out:EXIT sh_O57ze5_d0 0
+out/ci4e5/ci4e5_b.out:EXIT sh_O57ze5_d1 0
+out/ci4e5/ci4e5_go.out:ci4e5 start 15:01:40
 out/r101f/final.out:r101f end 03:26:56
 out/r101f/final.out:r101f start 22:55:10
 out/r101f/laneA1X.out:LANE_A1X_DONE 23:38:43
