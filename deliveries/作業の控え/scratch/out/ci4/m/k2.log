@@ -1,0 +1,13 @@
+legacy dot-npb.O57zc9.html 開く draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open 0,0,0,0,0,0,0,0,0,0 [ 'plog:27', 'bat:14', 'aud:22', 'dict:30' ] 
+legacy dot-npb.O57zc9.html 開かない draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open   
+legacy dot-npb.O57z4.html 開く draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open 0,0,0,0,0,0,0,0,0,0 [] 
+legacy dot-npb.O57z4.html 開かない draws 2041,2563,1994,2135,2657,2169,2071,2736,2067,1971 open   
+PASS K-2[legacy] {"diffs":[],"openDraws":[0],"openErr":[],"ci4Opened":true,"ci4Flag":[true,true,false,false],"arcNotSaved":0,"errs":[],"dayDraws":[2041,2563,1994,2135,2657,2169,2071,2736,2067,1971]}
+shadow dot-npb.O57zc9.html 開く draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open 0,0,0,0,0,0,0,0,0,0 [ 'plog:27', 'bat:14', 'aud:22', 'dict:30' ] 
+shadow dot-npb.O57zc9.html 開かない draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open   
+shadow dot-npb.O57z4.html 開く draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open 0,0,0,0,0,0,0,0,0,0 [] 
+shadow dot-npb.O57z4.html 開かない draws 2092,2677,2059,2090,2705,1929,2125,2733,2080,2040 open   
+PASS K-2[shadow] {"diffs":[],"openDraws":[0],"openErr":[],"ci4Opened":true,"ci4Flag":[true,true,false,false],"arcNotSaved":0,"errs":[],"dayDraws":[2092,2677,2059,2090,2705,1929,2125,2733,2080,2040]}
+physics-v1 dot-npb.O57zc9.html 開く draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open 0,0,0,0,0,0,0,0,0,0 [ 'plog:27', 'bat:14', 'aud:22', 'dict:30' ] 
+physics-v1 dot-npb.O57zc9.html 開かない draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open   
+physics-v1 dot-npb.O57z4.html 開く draws 2045,2657,2013,1993,2727,1986,2087,2667,2039,2019 open 0,0,0,0,0,0,0,0,0,0 [] 

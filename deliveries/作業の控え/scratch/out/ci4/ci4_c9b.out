@@ -1,3 +1,19 @@
 ==> c2shot2_O57zc9 07:23:33
 EXIT c2shot2_O57zc9 0
 ==> c2shot360_O57zc9 07:37:47
+EXIT c2shot360_O57zc9 0
+==> ui 07:40:20
+EXIT ui 0
+SUMMARY pass 3 fail 0
+==> qa_O57zc9 07:41:54
+EXIT qa_O57zc9 0
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> real 07:43:59
+EXIT real 0
+SUMMARY pass 11 fail 0
+==> k2 07:44:01

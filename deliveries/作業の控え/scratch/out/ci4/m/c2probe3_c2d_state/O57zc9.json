@@ -1,0 +1,67 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 3,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 4,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "m": {
+      "title": "球界シナリオ「球界再編の年」",
+      "items": [
+       "あり・史実モード",
+       "あり・IFモード",
+       "なし"
+      ]
+     },
+     "pre": "true/1"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "m": null,
+     "pre": "true/1"
+    }
+   ],
+   "afterStart": {
+    "pre": "true",
+    "busy": 1,
+    "modal": null
+   },
+   "trace": [
+    {
+     "k": 0,
+     "st": {
+      "pre": "true",
+      "t": 161,
+      "pi": 0,
+      "seqN": null,
+      "busy": 1,
+      "review": false,
+      "modal": null,
+      "banner": null,
+      "keys": 72,
+      "side": null,
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": null,
+      "mine": null
+     }
+    }
+   ]
+  }
+ ]
+}

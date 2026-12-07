@@ -1,0 +1,813 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 30,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 31,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "試合采配の使い方（はじめに）"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": "試合前の作戦ボード"
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "afterStart": {
+    "pre": "false",
+    "busy": 0,
+    "modal": null
+   },
+   "trace": [
+    {
+     "k": 0,
+     "st": {
+      "pre": "false",
+      "t": 321,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 1,
+     "st": {
+      "pre": "false",
+      "t": 321,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 2,
+     "st": {
+      "pre": "false",
+      "t": 321,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 3,
+     "st": {
+      "pre": "false",
+      "t": 321,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 4,
+     "st": {
+      "pre": "false",
+      "t": 321,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 5,
+     "st": {
+      "pre": "false",
+      "t": 323,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 6,
+     "st": {
+      "pre": "false",
+      "t": 323,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 7,
+     "st": {
+      "pre": "false",
+      "t": 323,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 8,
+     "st": {
+      "pre": "false",
+      "t": 323,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 9,
+     "st": {
+      "pre": "false",
+      "t": 323,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 10,
+     "st": {
+      "pre": "false",
+      "t": 324,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 11,
+     "st": {
+      "pre": "false",
+      "t": 324,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 12,
+     "st": {
+      "pre": "false",
+      "t": 324,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 13,
+     "st": {
+      "pre": "false",
+      "t": 324,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 14,
+     "st": {
+      "pre": "false",
+      "t": 324,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 15,
+     "st": {
+      "pre": "false",
+      "t": 325,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 16,
+     "st": {
+      "pre": "false",
+      "t": 325,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 17,
+     "st": {
+      "pre": "false",
+      "t": 325,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 18,
+     "st": {
+      "pre": "false",
+      "t": 325,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 19,
+     "st": {
+      "pre": "false",
+      "t": 325,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 20,
+     "st": {
+      "pre": "false",
+      "t": 326,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 21,
+     "st": {
+      "pre": "false",
+      "t": 326,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 22,
+     "st": {
+      "pre": "false",
+      "t": 326,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 23,
+     "st": {
+      "pre": "false",
+      "t": 326,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 24,
+     "st": {
+      "pre": "false",
+      "t": 326,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 25,
+     "st": {
+      "pre": "false",
+      "t": 327,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 26,
+     "st": {
+      "pre": "false",
+      "t": 327,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 27,
+     "st": {
+      "pre": "false",
+      "t": 327,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 28,
+     "st": {
+      "pre": "false",
+      "t": 327,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 29,
+     "st": {
+      "pre": "false",
+      "t": 327,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    },
+    {
+     "k": 30,
+     "st": {
+      "pre": "false",
+      "t": 328,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": true,
+      "modal": null,
+      "banner": "デッドボール",
+      "keys": 93,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "上原 浩治",
+      "mine": null
+     }
+    }
+   ]
+  }
+ ]
+}

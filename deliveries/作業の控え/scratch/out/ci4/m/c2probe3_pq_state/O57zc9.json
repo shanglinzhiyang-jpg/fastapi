@@ -1,0 +1,154 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 3,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 4,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "m": {
+      "title": "試合采配の使い方（はじめに）",
+      "items": []
+     },
+     "pre": "true/1"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "m": {
+      "title": "試合前の作戦ボード",
+      "items": [
+       "先発の降板ライン",
+       "攻撃方針",
+       "勝ちパターン",
+       "進め方・ルール",
+       "この設定で試合開始",
+       "次から作戦ボードを出さない"
+      ]
+     },
+     "pre": "true/1"
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "m": null,
+     "pre": "false/0"
+    }
+   ],
+   "afterStart": {
+    "pre": "false",
+    "busy": 0,
+    "modal": null
+   },
+   "trace": [
+    {
+     "k": 0,
+     "st": {
+      "pre": "false",
+      "t": 424,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 95,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "シャープ",
+      "mine": null
+     }
+    },
+    {
+     "k": 1,
+     "st": {
+      "pre": "false",
+      "t": 425,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 95,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "シャープ",
+      "mine": null
+     }
+    },
+    {
+     "k": 2,
+     "st": {
+      "pre": "false",
+      "t": 426,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 95,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "シャープ",
+      "mine": null
+     }
+    },
+    {
+     "k": 3,
+     "st": {
+      "pre": "false",
+      "t": 437,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 95,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "シャープ",
+      "mine": null
+     }
+    }
+   ]
+  }
+ ]
+}

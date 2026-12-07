@@ -1,0 +1,4 @@
+PASS K-1[legacy] {"id":"K-1[legacy]","st":"PASS","with":"headless152i","without":"headless147","done":[140,140],"N":140,"bpMode":["legacy","legacy"],"diff":[],"ms":[-1628963977,-1620134020],"save":["70560f0c60c481c0","70560f0c60c481c0"],"errs":[[],[]],"err":[null,null]}
+PASS K-1[shadow] {"id":"K-1[shadow]","st":"PASS","with":"headless152i","without":"headless147","done":[140,140],"N":140,"bpMode":["shadow","shadow"],"diff":[],"ms":[-1629075069,-1620727888],"save":["02ca9d5de00db37f","02ca9d5de00db37f"],"errs":[[],[]],"err":[null,null]}
+PASS K-1[physics-v1] {"id":"K-1[physics-v1]","st":"PASS","with":"headless152i","without":"headless147","done":[140,140],"N":140,"bpMode":["physics-v1","physics-v1"],"diff":[],"ms":[-1629287228,-1621235671],"save":["9714bfad3f71ed7e","9714bfad3f71ed7e"],"errs":[[],[]],"err":[null,null]}
+SUMMARY pass 3 fail 0

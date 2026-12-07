@@ -1,0 +1,117 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 400,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 0,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "球界シナリオ「球界再編の年」"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 3,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 4,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 5,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 6,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 7,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 8,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 9,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 10,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 11,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 12,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 13,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 14,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 15,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 16,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 17,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 18,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 19,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "error": "live did not start (V.pre)"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 12,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 13,
+   "trace": [
+    {
+     "k": 0,
+     "st": {
+      "pre": "true",
+      "t": 160,
+      "pi": 0,
+      "seqN": null,
+      "busy": 1,
+      "review": false,
+      "modal": null,
+      "banner": null,
+      "keys": 72,
+      "side": null,
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": null,
+      "mine": null
+     }
+    },
+    {
+     "k": 5,
+     "st": {
+      "pre": "true",
+      "t": 161,
+      "pi": 0,
+      "seqN": null,
+      "busy": 1,
+      "review": false,
+      "modal": null,
+      "banner": null,
+      "keys": 72,
+      "side": null,
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": null,
+      "mine": null
+     }
+    },
+    {
+     "k": 10,
+     "st": {
+      "pre": "true",
+      "t": 162,
+      "pi": 0,
+      "seqN": null,
+      "busy": 1,
+      "review": false,
+      "modal": null,
+      "banner": null,
+      "keys": 72,
+      "side": null,
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 1,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": null,
+      "mine": null
+     }
+    }
+   ]
+  }
+ ]
+}

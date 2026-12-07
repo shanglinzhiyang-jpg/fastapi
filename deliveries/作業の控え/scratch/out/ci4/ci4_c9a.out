@@ -6,3 +6,12 @@ SUMMARY pass 29 fail 0 unverified 1
 ==> k1_legacy_headless152i 07:36:03
 EXIT k1_legacy_headless152i 0
 ==> k1_shadow_headless152i 07:37:54
+EXIT k1_shadow_headless152i 0
+==> k1_physics-v1_headless152i 07:41:26
+EXIT k1_physics-v1_headless152i 0
+EXIT k1cmp 0
+SUMMARY pass 3 fail 0
+==> k6_same_hl 07:45:08
+EXIT k6_same_hl 0
+SAME-ALL PASS
+CI4_C9A_DONE 07:52:58
