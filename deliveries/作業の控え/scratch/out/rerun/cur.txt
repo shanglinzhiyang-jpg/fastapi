@@ -169,6 +169,9 @@ out/ci4c/ci4c_go.out:EXIT factmap 0
 out/ci4c/ci4c_sh2.out:CI4C_SH2_DONE 10:57:07
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_2 0
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_3 0
+out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_1 0 end=20:42:54
+out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_2 143 end=20:44:07
+out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf4_1 0 end=20:43:46
 out/ci4d/ci4d_a.out:B-T3 FAIL
 out/ci4d/ci4d_a.out:CI4D_A_DONE 12:00:17
 out/ci4d/ci4d_a.out:EXIT audcmp 0
@@ -446,10 +449,16 @@ out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_2 0
 out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_3 0
 out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_4 0
 out/lane2/lane2.out:==> pre3 20:23:21
+out/lane2/lane2.out:==> s31_t2 20:34:05
 out/lane2/lane2.out:==> s31_t4 20:23:58
+out/lane2/lane2.out:==> s31_t5 20:31:57
 out/lane2/lane2.out:==> s31_t6 20:26:03
 out/lane2/lane2.out:EXIT pre3 0 20:23:58
+out/lane2/lane2.out:EXIT s31_t2 0 20:41:58
 out/lane2/lane2.out:EXIT s31_t4 0 20:26:03
+out/lane2/lane2.out:EXIT s31_t5 0 20:34:05
+out/lane2/lane2.out:EXIT s31_t6 0 20:31:57
+out/lane2/lane2.out:LANE2_DONE 20:41:58
 out/r101f/final.out:r101f end 03:26:56
 out/r101f/final.out:r101f start 22:55:10
 out/r101f/laneA1X.out:LANE_A1X_DONE 23:38:43

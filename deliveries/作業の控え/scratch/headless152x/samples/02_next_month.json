@@ -1,0 +1,8 @@
+{
+  "save": "kurose1995.json",
+  "commands": [
+    { "command": "advanceMonth", "requestId": "h95-004" },
+    { "command": "getState" },
+    { "command": "getTeamStats", "args": { "team": "T" } }
+  ]
+}
