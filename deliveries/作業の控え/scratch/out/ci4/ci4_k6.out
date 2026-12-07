@@ -2,3 +2,5 @@
 EXIT k6_same_hl 0
 SAME-ALL PASS
 ==> k6_eq10 23:18:42
+EXIT k6_eq10 0
+CI4_K6_DONE 01:01:15

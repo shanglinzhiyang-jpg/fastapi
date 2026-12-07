@@ -1,0 +1,54 @@
+[
+ {
+  "id": "Z-11[legacy] 1シーズン",
+  "d": "1シーズン（newSeason → finishSeason、140/140 試合）のあと、キャッシュの全部の値＝正本の計算（書きかえられていない）",
+  "st": "PASS",
+  "v": {
+   "n": 392,
+   "bad": 0,
+   "ex": [],
+   "done": 140,
+   "total": 140,
+   "zs": {
+    "mode": "none",
+    "cap": 1000000000,
+    "off": false,
+    "size": 392,
+    "calls": 68060,
+    "hit": 67668,
+    "miss": 392,
+    "purge": 0,
+    "evict": 0,
+    "peak": 392,
+    "hitRate": 0.9942403761387012
+   },
+   "sec": 136
+  }
+ },
+ {
+  "id": "Z-11[shadow] 1シーズン",
+  "d": "1シーズン（newSeason → finishSeason、140/140 試合）のあと、キャッシュの全部の値＝正本の計算（書きかえられていない）",
+  "st": "PASS",
+  "v": {
+   "n": 392,
+   "bad": 0,
+   "ex": [],
+   "done": 140,
+   "total": 140,
+   "zs": {
+    "mode": "none",
+    "cap": 1000000000,
+    "off": false,
+    "size": 392,
+    "calls": 68060,
+    "hit": 67668,
+    "miss": 392,
+    "purge": 0,
+    "evict": 0,
+    "peak": 392,
+    "hitRate": 0.9942403761387012
+   },
+   "sec": 223
+  }
+ }
+]

@@ -1,0 +1,4 @@
+heavy.sh: stat を待つ（見積もりの合計 10600 MiB＋1200／上限 13500・空き 8488 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: stat を 103 秒待って始めた
+PASS Z-11[legacy] 1シーズン 1シーズン（newSeason → finishSeason、140/140 試合）のあと、キャッシュの全部の値＝正本の計算（書きかえられていない） {"n":392,"bad":0,"ex":[],"done":140,"total":140,"zs":{"mode":"none","cap":1000000000,"off":false,"size":392,"calls":68060,"hit":67668,"miss":392,"purge":0,"evict":0,"peak":392,"hitRate":0.9942403761387012},"sec":136}
+PASS Z-11[shadow] 1シーズン 1シーズン（newSeason → finishSeason、140/140 試合）のあと、キャッシュの全部の値＝正本の計算（書きかえられていない） {"n":392,"bad":0,"ex":[],"done":140,"total":140,"zs":{"mode":"none","cap":1000000000,"off":false,"size":392,"calls":68060,"hit":67668,"miss":392,"purge":0,"evict":0,"peak":392,"hitRate":0.9942403761387012},"sec":223}

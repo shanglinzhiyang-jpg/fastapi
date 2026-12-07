@@ -2,3 +2,6 @@
 EXIT rhl_legacy 0
 SUMMARY pass 4 fail 0 info 8
 ==> rhl_shadow 23:04:12
+EXIT rhl_shadow 0
+SUMMARY pass 4 fail 0 info 8
+==> rhl_physics-v1 00:58:48

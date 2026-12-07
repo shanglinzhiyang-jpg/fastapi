@@ -1,1 +1,6 @@
 heavy.sh: browser を待つ（見積もりの合計 7800 MiB＋2600／上限 13500・空き 11804 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: browser を 1094 秒待って始めた
+PASS G-9[legacy] 直した版 {"fired":1,"pDays":3,"said":"3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）","arc0":2,"nErr":4,"nCtl":4,"stErr":["ok"],"stCtl":["ok"],"firstDiff":-1,"arcrel":{"ver":"s3-arc-1","n":1,"relinked":2,"left":0,"off":false},"errs":[]}
+INFO G-9[legacy] 直した版・__ARCREL_OFF {"fired":1,"pDays":3,"said":"3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）","arc0":2,"nErr":4,"nCtl":4,"stErr":["ok","saving"],"stCtl":["ok"],"firstDiff":2,"arcrel":{"ver":"s3-arc-1","n":0,"relinked":0,"left":0,"off":true},"errs":[]}
+INFO G-9[legacy] 直す前の版 {"fired":1,"pDays":3,"said":"3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）","arc0":2,"nErr":4,"nCtl":4,"stErr":["ok","saving"],"stCtl":["ok"],"firstDiff":2,"arcrel":null,"errs":[]}
+PASS G-9[shadow] 直した版 {"fired":1,"pDays":3,"said":"3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）","arc0":2,"nErr":4,"nCtl":4,"stErr":["ok"],"stCtl":["ok"],"firstDiff":-1,"arcrel":{"ver":"s3-arc-1","n":1,"relinked":2,"left":0,"off":false},"errs":[]}
