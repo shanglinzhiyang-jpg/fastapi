@@ -172,9 +172,11 @@ out/ci4c/ci4c_go.out:EXIT factmap 0
 out/ci4c/ci4c_sh2.out:CI4C_SH2_DONE 10:57:07
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_2 0
 out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_3 0
+out/ci4c2/ci4c2_a.out:EXIT same_hl 0
 out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_1 0 end=20:42:54
 out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_2 143 end=20:44:07
 out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf4_1 0 end=20:43:46
+out/ci4c2/ci4c2_go.out:（注）b の列は ui8 版1を止めて 20:47:19 に版2で別に始めなおした。ここの CI4C2_ALL_DONE は a の列だけの終わり。
 out/ci4d/ci4d_a.out:B-T3 FAIL
 out/ci4d/ci4d_a.out:CI4D_A_DONE 12:00:17
 out/ci4d/ci4d_a.out:EXIT audcmp 0
