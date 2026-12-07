@@ -12,3 +12,14 @@ legacy A 4 {"ok":true,"err":null,"wallMs":30946.883657,"cpuMs":31632.519,"day":1
 legacy B 4 {"ok":true,"err":null,"wallMs":31929.517523,"cpuMs":31857.872,"day":15}
 PASS E-3[legacy] {"cpuMedMs":{"A":31491,"B":31070},"cpuRatio":1.0136,"wallMedMs":{"A":30998,"B":30419},"wallRatio":1.019,"sameDay":[15],"allOk":true}
 physics-v1 A 0 {"ok":true,"err":null,"wallMs":57162.206818,"cpuMs":53429.867,"day":14}
+physics-v1 B 0 {"ok":true,"err":null,"wallMs":57222.407546,"cpuMs":53207.203,"day":14}
+physics-v1 B 1 {"ok":true,"err":null,"wallMs":59310.056038,"cpuMs":55655.455,"day":14}
+physics-v1 A 1 {"ok":true,"err":null,"wallMs":54855.41071,"cpuMs":52386.658,"day":14}
+physics-v1 A 2 {"ok":true,"err":null,"wallMs":54333.235454,"cpuMs":52006.386,"day":14}
+physics-v1 B 2 {"ok":true,"err":null,"wallMs":55504.675577,"cpuMs":52200.98,"day":14}
+physics-v1 B 3 {"ok":true,"err":null,"wallMs":56168.263303,"cpuMs":53377.224,"day":14}
+physics-v1 A 3 {"ok":true,"err":null,"wallMs":53678.248059,"cpuMs":50994.565,"day":14}
+physics-v1 A 4 {"ok":true,"err":null,"wallMs":55325.845189,"cpuMs":53221.237,"day":14}
+physics-v1 B 4 {"ok":true,"err":null,"wallMs":53440.582485,"cpuMs":51833.832,"day":14}
+PASS E-3[physics-v1] {"cpuMedMs":{"A":52387,"B":53207},"cpuRatio":0.9846,"wallMedMs":{"A":54855,"B":56168},"wallRatio":0.9766,"sameDay":[14],"allOk":true}
+SUMMARY pass 2 fail 0

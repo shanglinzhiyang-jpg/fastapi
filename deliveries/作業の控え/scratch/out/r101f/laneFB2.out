@@ -1,3 +1,6 @@
 ==> review_br 22:55:11
 EXIT review_br 1
 ==> s3_b30 22:59:51
+EXIT s3_b30 0
+SUMMARY pass 15 fail 0
+LANE_FB2_DONE 00:20:41

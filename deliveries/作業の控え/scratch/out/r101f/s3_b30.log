@@ -3,3 +3,26 @@ heavy.sh: line 60: /proc/24801/cmdline: No such file or directory
 heavy.sh: browser を 3753 秒待って始めた
 legacy O57x {"ms":2415.800000000745,"draws":68062,"day":32,"done":72,"tags":0}
 legacy O57y {"ms":2742,"draws":68062,"day":32,"done":72,"tags":0}
+legacy O57y OFF {"ms":2972.699999999255,"draws":68062,"day":32,"done":72,"tags":0}
+PASS D-1b[legacy] ブラウザでふつうに 30 日進めて、1日の処理の止まる印のエラーが 0（直す前の版・直した版） {"before":0,"after":0,"tags":[],"done":[72,72]}
+PASS B-6[legacy] エラーなしの 30 日：直した版の結果（状態の項目・一時記憶・物理の記録・乱数）が直す前の版と同じ。取り消しは 0 {"diff":[],"draws":[68062,68062],"dtx":{"n":0,"stop":0,"on":true,"off":false},"errNotes":0}
+PASS D-3[legacy] __DAYTX_OFF の直した版も直す前の版と同じ {"diff":[],"dtx":{"n":0,"stop":0,"on":false,"off":true}}
+PASS E-1[legacy] S3 で足した時間（1日の中央値の差）が、1日の中央値の 25% 以下 {"onMed":2742,"offMed":2972.7,"beforeMed":2415.8,"addMs":-230.7,"ratio":-0.078}
+PASS E-2[legacy] 30 日のあとのヒープ（2秒と保存の終わりを待って gc のあと：M4）が、包みなしより +10% 以内（gc 直後の値・1日の写しの大きさ＝状態の JSON の長さも記録） {"heapOnMB":168.4,"heapOffMB":171.3,"heapBeforeMB":171.8,"ratio":0.983,"atOnce":{"on":191,"off":205.7,"before":204.3},"waited":[2944,2064,3869],"left":[0,0,0],"stateJsonMB":4.49}
+shadow O57x {"ms":3591,"draws":68062,"day":32,"done":72,"tags":0}
+shadow O57y {"ms":3758.699999999255,"draws":68062,"day":32,"done":72,"tags":0}
+shadow O57y OFF {"ms":3654.0999999996275,"draws":68062,"day":32,"done":72,"tags":0}
+PASS D-1b[shadow] ブラウザでふつうに 30 日進めて、1日の処理の止まる印のエラーが 0（直す前の版・直した版） {"before":0,"after":0,"tags":[],"done":[72,72]}
+PASS B-6[shadow] エラーなしの 30 日：直した版の結果（状態の項目・一時記憶・物理の記録・乱数）が直す前の版と同じ。取り消しは 0 {"diff":[],"draws":[68062,68062],"dtx":{"n":0,"stop":0,"on":true,"off":false},"errNotes":0}
+PASS D-3[shadow] __DAYTX_OFF の直した版も直す前の版と同じ {"diff":[],"dtx":{"n":0,"stop":0,"on":false,"off":true}}
+PASS E-1[shadow] S3 で足した時間（1日の中央値の差）が、1日の中央値の 25% 以下 {"onMed":3758.7,"offMed":3654.1,"beforeMed":3591,"addMs":104.6,"ratio":0.029}
+PASS E-2[shadow] 30 日のあとのヒープ（2秒と保存の終わりを待って gc のあと：M4）が、包みなしより +10% 以内（gc 直後の値・1日の写しの大きさ＝状態の JSON の長さも記録） {"heapOnMB":219.8,"heapOffMB":217.8,"heapBeforeMB":219.1,"ratio":1.009,"atOnce":{"on":259.7,"off":255.2,"before":253.3},"waited":[4262,3954,2540],"left":[0,0,0],"stateJsonMB":4.49}
+physics-v1 O57x {"ms":4021.5,"draws":68216,"day":32,"done":72,"tags":0}
+physics-v1 O57y {"ms":3572.800000000745,"draws":68216,"day":32,"done":72,"tags":0}
+physics-v1 O57y OFF {"ms":3878.4000000003725,"draws":68216,"day":32,"done":72,"tags":0}
+PASS D-1b[physics-v1] ブラウザでふつうに 30 日進めて、1日の処理の止まる印のエラーが 0（直す前の版・直した版） {"before":0,"after":0,"tags":[],"done":[72,72]}
+PASS B-6[physics-v1] エラーなしの 30 日：直した版の結果（状態の項目・一時記憶・物理の記録・乱数）が直す前の版と同じ。取り消しは 0 {"diff":[],"draws":[68216,68216],"dtx":{"n":0,"stop":0,"on":true,"off":false},"errNotes":0}
+PASS D-3[physics-v1] __DAYTX_OFF の直した版も直す前の版と同じ {"diff":[],"dtx":{"n":0,"stop":0,"on":false,"off":true}}
+PASS E-1[physics-v1] S3 で足した時間（1日の中央値の差）が、1日の中央値の 25% 以下 {"onMed":3572.8,"offMed":3878.4,"beforeMed":4021.5,"addMs":-305.6,"ratio":-0.079}
+PASS E-2[physics-v1] 30 日のあとのヒープ（2秒と保存の終わりを待って gc のあと：M4）が、包みなしより +10% 以内（gc 直後の値・1日の写しの大きさ＝状態の JSON の長さも記録） {"heapOnMB":220.7,"heapOffMB":220.4,"heapBeforeMB":221.6,"ratio":1.001,"atOnce":{"on":260,"off":262.4,"before":263.9},"waited":[3432,3656,3187],"left":[0,0,0],"stateJsonMB":4.49}
+SUMMARY pass 15 fail 0

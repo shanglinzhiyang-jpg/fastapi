@@ -2,3 +2,6 @@
 EXIT s3_hl_a 0
 SUMMARY pass 22 fail 0
 ==> s3_e3 23:08:59
+EXIT s3_e3 0
+SUMMARY pass 2 fail 0
+==> d1_after_legacy 00:13:58
