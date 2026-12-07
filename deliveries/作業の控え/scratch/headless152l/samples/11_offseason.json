@@ -1,0 +1,9 @@
+{
+  "save": "offseason.json",
+  "commands": [
+    { "command": "getOffseason" },
+    { "command": "getOffseasonList", "args": { "what": "renewal", "limit": 10 } },
+    { "command": "offseasonAction", "args": { "type": "renew.offer", "case": "p75", "salary": 155000000, "years": 2 } },
+    { "command": "offseasonAction", "args": { "type": "renew.offerAll" } }
+  ]
+}

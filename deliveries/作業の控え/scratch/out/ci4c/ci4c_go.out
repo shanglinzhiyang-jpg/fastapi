@@ -1,0 +1,15 @@
+build start 10:31:01
+modules 26 changed ['tm_O53_99_zzci4a.js']
+PATCHED /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152l/headless-api.js
+O57zd3 8ca90571162db11e
+EXIT diff_html 1 lines=209 del=34 add=175
+deleted 34 added 175 not_from_module 0
+EXIT diff_zd2_zd3 1 lines=4
+< const CI4_V = 'ci4-s1-2'; // CI4 第1段.2（O57zd2）
+> const CI4_V = 'ci4-s1-2b'; // CI4 第1段.2 O57zd3：B-8(a) の折り返しの続き（wrapT） // CI4 第1段.2（O57
+<         if(shown){let y2=Math.max(ly,ry)+8;const NOHEAD='。、，．・：；！？）」』】〉》ー…',BRK='、
+>         if(shown){let y2=Math.max(ly,ry)+8;const NOHEAD='。、，．・：；！？）」』】〉》ー…',BRK='、
+EXIT factmap 0
+同じ 77 ・ちがう 29
+"output_sha256": "8ca90571162db11e54cc0996db91d0790616b48c4d72ad907aee8293c2c799aa"
+CI4C_BUILD_DONE 10:31:24

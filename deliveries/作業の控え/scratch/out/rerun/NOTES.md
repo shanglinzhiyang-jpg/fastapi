@@ -290,3 +290,9 @@
 - ビルド 10:02（out/ci4b/ci4b_go.out）：B-T1・B-T2 合格。試験の列 a（ヘッドレス）・b（ブラウザ）を 10:04 に開始。見はりは watch5.sh（watch4.sh に out/ci4b と r106 を足した写し）。
 - B-T3 合格（out/ci4b/a/audcmp.txt）。
 - B-T7 の B-2 の行（作戦・手動の球）の写真：場面 A〜D には forced の球が出ない（2004年の3試合で forced は 961 球中 3 球）。利用者が球跡タブの配球サインをタップしたのと同じ処理を1回だけ行う写しの道具 work/ci4b/ci4_c2shotF.js を書き、列 f（out/ci4b/ci4b_f.sh）を 10:11 に開始。元の道具 harness/ci4_c2shot2.js は変えていない。
+
+### CI4 第1段.2：O57zd2 の試験を止めて O57zd3 に（この行を書いた時刻 10:34）
+- O57zd2 の写真で、B-8(a)（語の途中の改行）の直しが足りない所が2つ残っていた（「できるた／め、」「得意／球」」。U-2 の3回目の指摘 8 が挙げていたもの）。区切りの字が近くに無いとき、ひらがなから漢字・カタカナに変わる所か、開きかっこの前で切るように wrapT を直した版 O57zd3・headless152l（work/ci4b/mods_d3）を作った。
+- O57zd2 の列 a・b は 10:29 に止めた（out/ci4b/ci4b_*.out の STOPPED_FOR_O57zd3）。O57zd2 の結果（B-T1〜B-T4 合格、写真）は out/ci4b に記録として残す。
+- O57zd3 のビルドは 10:31:24 に終わった（out/ci4c/ci4c_go.out）。モジュール以外の差 0、O57zd2 との差は CI4_V と wrapT の2行だけ、factmap は O57zd2 と同じ（同じ 77・ちがう 29）。
+- 試験 B-T1〜B-T10 は O57zd3 でやりなおす（列 out/ci4c/ci4c_a・b・f、10:32 に始めた）。基準は変えない（計画 §4 の追記）。r106 は O57zd3・headless152l で回す（out/r106 の台本を書きかえた。元は work/ci4b/r106_bak_zd2_*）。

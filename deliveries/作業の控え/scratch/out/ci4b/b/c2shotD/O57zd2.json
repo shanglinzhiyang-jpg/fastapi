@@ -1,0 +1,15 @@
+{
+ "html": "dot-npb.O57zd2.html",
+ "name": "O57zd2",
+ "role": "with",
+ "maxPitch": 400,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 0
+  }
+ ],
+ "err": "page.waitForTimeout: Target page, context or browser has been closed\n    at W (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_c2shotR.js:88:23)\n    at /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_c2shotR.js:94:41"
+}

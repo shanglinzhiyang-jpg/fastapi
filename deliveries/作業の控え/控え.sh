@@ -22,7 +22,7 @@ MAX = 3*1024*1024
 EXT = ('.js','.mjs','.sh','.md','.tsv','.json','.txt','.log','.py','.csv','.out','.err')
 # 写す場所（S からの相対）。glob 可。
 ROOTS = ['work/s1','work/s2','work/s3','work/ci4','work/bp10/mods_v','work/eq44','work/regen','harness','recover','NOTES.md','*.md','work/*.sh','work/*.md',
-         'out/r99','out/r102','out/r103','out/r104','out/r105','out/r106','work/rl','out/rl','work/ci4b','out/ci4b','out/rerun','out/r100','out/r101*','out/s31','out/ci4','out/r76/*.log','inputs/MANIFEST.json','review_s2s3']
+         'out/r99','out/r102','out/r103','out/r104','out/r105','out/r106','work/rl','out/rl','work/ci4b','out/ci4b','out/ci4c','out/rerun','out/r100','out/r101*','out/s31','out/ci4','out/r76/*.log','inputs/MANIFEST.json','review_s2s3']
 SKIP_SUB = ('/replay_quarantine/', '/cmdout/')
 HL_GLOBS = ['headless14[1-9]*','headless15*','headless16*']
 SKIP_DIRS = {'node_modules','.git'}
