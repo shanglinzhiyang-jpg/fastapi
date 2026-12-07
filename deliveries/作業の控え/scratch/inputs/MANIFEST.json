@@ -393,6 +393,17 @@
    "store": "inputs/store/f8ae4062d017c72c90ff7e3723c358ef033639231a80a16199aad7c600f6d3e4.gz"
   },
   {
+   "path": "work/f512/in/season_r47.save.json",
+   "kind": "save",
+   "regen": "out/r110/r47.save.json の写し（回帰 r110 の項目 r47 が書いた1シーズン分のセーブ）。無くなったら回帰の r47 をもう一度回して写す",
+   "usedBy": "修正51-2 F512-T10",
+   "added": "2026-12-07",
+   "type": "file",
+   "size": 14484923,
+   "sha256": "3c917dba00dc48c491bdebe8a6c70fef07854992ef4066646278a523cc7983be",
+   "store": "inputs/store/3c917dba00dc48c491bdebe8a6c70fef07854992ef4066646278a523cc7983be.gz"
+  },
+  {
    "path": "work/ob8/ob8.json",
    "kind": "data",
    "regen": "ob8_hl.js が作る（OB の試験の記録）",
