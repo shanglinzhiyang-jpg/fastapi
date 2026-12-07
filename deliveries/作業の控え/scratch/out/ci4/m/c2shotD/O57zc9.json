@@ -8,13 +8,69 @@
    "vp": "390x844",
    "scenes": {},
    "errs": [],
-   "steps": 401
-  },
-  {
-   "vp": "320x640",
-   "scenes": {},
-   "errs": [],
-   "steps": 401
+   "steps": 42,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "球界シナリオ「球界再編の年」"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 3,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 4,
+     "lv": true,
+     "title": "試合前の作戦ボード"
+    },
+    {
+     "k": 5,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "scenarioLate": "球界シナリオ「球界再編の年」",
+   "reopened": 4,
+   "relief": {
+    "at": 42,
+    "state": {
+     "side": "pit",
+     "auto": false,
+     "inn": 3,
+     "bottom": false,
+     "pitcher": "木佐貫 洋"
+    },
+    "modal": {
+     "title": "継投：次の投手",
+     "items": [
+      "久保 裕也",
+      "シコースキー",
+      "前田 幸長",
+      "岡島 秀樹",
+      "中村 隼人",
+      "ランデル",
+      "佐藤 宏志"
+     ]
+    },
+    "idx": 1,
+    "label": "シコースキー",
+    "after": {
+     "cmdPit": "p48",
+     "name": "シコースキー"
+    }
+   }
   }
  ]
 }

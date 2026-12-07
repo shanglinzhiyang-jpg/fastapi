@@ -95,10 +95,15 @@ const sceneOf = s => {
     const modalInfo = () => p.evaluate(() => { const m = window.__game.stack.at(-1).modal; if (!m) return null; return { title: String(m.title || ''), items: (m.items || []).map(i => i && (i.label || i)).slice(0, 12) }; });
     // 07:55 直した：試合の前に「球界シナリオ」を選ぶ画面が出るセーブがある（2004年巨人）。前は1つ目を選んですぐ先へ進み、作戦ボードを待たなかったので、試合が始まらないまま（V.pre が真のまま）だった。
     //   シナリオの画面では「なし」を選び（シナリオの出来事を足さない）、試合が始まる（V.pre が偽になる）まで画面を処理する。始まらなければ run.error に書く。
+    let stall = 0;
     for (let k = 0; k < 20; k++) { const lv = await p.evaluate(() => !!window.__lv); const m = await modalInfo(); (run.startModals = run.startModals || []).push({ k, lv, title: m ? m.title : null });
-      if (!m) { const pre = await p.evaluate(() => window.__lv ? !!window.__lv.pre : true); if (lv && !pre) break; await W(1500); continue; }
+      if (!m) { const pre = await p.evaluate(() => window.__lv ? !!window.__lv.pre : true); if (lv && !pre) break;
+        // 08:08 足した：シナリオの画面が試合采配の画面より先に出て、試合采配の作戦ボードが出ないまま止まったときは、試合采配をもう一度開く（利用者が開きなおすのと同じ）。1回だけ。
+        stall = (stall || 0) + 1; if (run.scenarioLate && stall >= 3 && !run.reopened) { await p.evaluate(() => { const ev = window.__tmEval, G = window.__game, sc = G.stack.at(-1), N = G.state.npb; window.__lvP = ev('kmLiveRound')(sc, G, N); }); run.reopened = run.startModals.length; stall = 0; await W(2500); continue; }
+        await W(1500); continue; }
+      stall = 0;
       if (m.title === '試合前の作戦ボード') { const idx = Math.max(0, m.items.findIndex(t => /試合開始/.test(String(t)))); await p.evaluate(i => window.__game.stack.at(-1).endModal(i), idx); }
-      else if (/球界シナリオ/.test(m.title)) { const idx = m.items.findIndex(t => String(t) === 'なし'); await p.evaluate(i => window.__game.stack.at(-1).endModal(i), idx >= 0 ? idx : -1); }
+      else if (/球界シナリオ/.test(m.title)) { run.scenarioLate = m.title; const idx = m.items.findIndex(t => String(t) === 'なし'); await p.evaluate(i => window.__game.stack.at(-1).endModal(i), idx >= 0 ? idx : -1); }
       else await p.evaluate(() => window.__game.stack.at(-1).endModal(0)); await W(1500); }
     if (!(await p.evaluate(() => !!window.__lv && !window.__lv.pre))) { run.error = 'live did not start (V.pre)'; put(); await ctx.close(); continue; }
     run.afterStart = await p.evaluate(() => { const V = window.__lv, m = window.__game.stack.at(-1).modal; return { pre: String(V.pre), busy: V.busyPick || 0, modal: m ? String(m.title || '') : null }; });

@@ -1,12 +1,2 @@
 state same as k/
-==> c2shotD_O57zc9 07:26:03
-EXIT c2shotD_O57zc9 0
-O57zc9 390x844 {"relief":null,"steps":401,"scenes":{},"errs":0,"end":null}
-O57zc9 320x640 {"relief":null,"steps":401,"scenes":{},"errs":0,"end":null}
-DONE O57zc9
-==> c2shotD_O57z4 07:42:56
-EXIT c2shotD_O57z4 0
-O57z4 390x844 {"relief":null,"steps":0,"scenes":{},"errs":0,"end":null}
-O57z4 320x640 {"relief":null,"steps":0,"scenes":{},"errs":0,"end":null}
-DONE O57z4
-CI4_C9D_DONE 07:43:38
+==> c2shotD_O57zc9 07:56:44

@@ -1,0 +1,1130 @@
+{
+ "html": "dot-npb.O57zc9.html",
+ "name": "O57zc9",
+ "role": "with",
+ "maxPitch": 60,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 61,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "球界シナリオ「球界再編の年」"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 3,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 4,
+     "lv": true,
+     "title": "試合前の作戦ボード"
+    },
+    {
+     "k": 5,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "scenarioLate": "球界シナリオ「球界再編の年」",
+   "reopened": 4,
+   "afterStart": {
+    "pre": "false",
+    "busy": 0,
+    "modal": null
+   },
+   "trace": [
+    {
+     "k": 0,
+     "st": {
+      "pre": "false",
+      "t": 365,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 1,
+     "st": {
+      "pre": "false",
+      "t": 366,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 2,
+     "st": {
+      "pre": "false",
+      "t": 367,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 3,
+     "st": {
+      "pre": "false",
+      "t": 368,
+      "pi": 2,
+      "seqN": 2,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 4,
+     "st": {
+      "pre": "false",
+      "t": 380,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 5,
+     "st": {
+      "pre": "false",
+      "t": 392,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 6,
+     "st": {
+      "pre": "false",
+      "t": 405,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 7,
+     "st": {
+      "pre": "false",
+      "t": 417,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 8,
+     "st": {
+      "pre": "false",
+      "t": 430,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 9,
+     "st": {
+      "pre": "false",
+      "t": 442,
+      "pi": 2,
+      "seqN": 2,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 10,
+     "st": {
+      "pre": "false",
+      "t": 454,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 11,
+     "st": {
+      "pre": "false",
+      "t": 467,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 12,
+     "st": {
+      "pre": "false",
+      "t": 479,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 13,
+     "st": {
+      "pre": "false",
+      "t": 492,
+      "pi": 2,
+      "seqN": 2,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 14,
+     "st": {
+      "pre": "false",
+      "t": 504,
+      "pi": 3,
+      "seqN": 3,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 15,
+     "st": {
+      "pre": "false",
+      "t": 517,
+      "pi": 4,
+      "seqN": 4,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "三振！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 16,
+     "st": {
+      "pre": "false",
+      "t": 529,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 17,
+     "st": {
+      "pre": "false",
+      "t": 542,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 18,
+     "st": {
+      "pre": "false",
+      "t": 555,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 20,
+     "st": {
+      "pre": "false",
+      "t": 579,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "bat",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "井川 慶",
+      "mine": null
+     }
+    },
+    {
+     "k": 25,
+     "st": {
+      "pre": "false",
+      "t": 640,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ヒット！",
+      "keys": 97,
+      "side": "bat",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "井川 慶",
+      "mine": null
+     }
+    },
+    {
+     "k": 30,
+     "st": {
+      "pre": "false",
+      "t": 704,
+      "pi": 5,
+      "seqN": 5,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ヒット！",
+      "keys": 97,
+      "side": "bat",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "井川 慶",
+      "mine": null
+     }
+    },
+    {
+     "k": 35,
+     "st": {
+      "pre": "false",
+      "t": 728,
+      "pi": 10,
+      "seqN": 10,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ヒット！",
+      "keys": 97,
+      "side": "bat",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "井川 慶",
+      "mine": null
+     }
+    },
+    {
+     "k": 40,
+     "st": {
+      "pre": "false",
+      "t": 756,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "bat",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 2,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "井川 慶",
+      "mine": null
+     }
+    },
+    {
+     "k": 42,
+     "st": {
+      "pre": "false",
+      "t": 781,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 43,
+     "st": {
+      "pre": "false",
+      "t": 793,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 44,
+     "st": {
+      "pre": "false",
+      "t": 807,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 45,
+     "st": {
+      "pre": "false",
+      "t": 819,
+      "pi": 2,
+      "seqN": 2,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "スリーアウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 46,
+     "st": {
+      "pre": "false",
+      "t": 831,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 47,
+     "st": {
+      "pre": "false",
+      "t": 844,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 48,
+     "st": {
+      "pre": "false",
+      "t": 856,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 49,
+     "st": {
+      "pre": "false",
+      "t": 868,
+      "pi": 2,
+      "seqN": 2,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 50,
+     "st": {
+      "pre": "false",
+      "t": 881,
+      "pi": 3,
+      "seqN": 3,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 51,
+     "st": {
+      "pre": "false",
+      "t": 893,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 52,
+     "st": {
+      "pre": "false",
+      "t": 906,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 53,
+     "st": {
+      "pre": "false",
+      "t": 918,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ホームラン！！　1点！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 54,
+     "st": {
+      "pre": "false",
+      "t": 931,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 55,
+     "st": {
+      "pre": "false",
+      "t": 945,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 56,
+     "st": {
+      "pre": "false",
+      "t": 957,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "アウト",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 57,
+     "st": {
+      "pre": "false",
+      "t": 969,
+      "pi": 0,
+      "seqN": null,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ヒット！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 58,
+     "st": {
+      "pre": "false",
+      "t": 982,
+      "pi": 0,
+      "seqN": 0,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ヒット！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 59,
+     "st": {
+      "pre": "false",
+      "t": 994,
+      "pi": 1,
+      "seqN": 1,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ヒット！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    },
+    {
+     "k": 60,
+     "st": {
+      "pre": "false",
+      "t": 1007,
+      "pi": 2,
+      "seqN": 2,
+      "busy": 0,
+      "review": false,
+      "modal": null,
+      "banner": "ヒット！",
+      "keys": 97,
+      "side": "pit",
+      "auto": "{\"bat\":false,\"pit\":false}",
+      "inn": 3,
+      "innKeys": [
+       "inn",
+       "bottom",
+       "autoPlay"
+      ],
+      "done": false,
+      "pitcher": "木佐貫 洋",
+      "mine": null
+     }
+    }
+   ]
+  }
+ ]
+}

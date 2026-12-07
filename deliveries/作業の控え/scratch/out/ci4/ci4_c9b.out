@@ -17,3 +17,6 @@ QA-DIFF PASS
 EXIT real 0
 SUMMARY pass 11 fail 0
 ==> k2 07:44:01
+EXIT k2 0
+SUMMARY pass 5 fail 0
+==> k6_eq10 07:57:14
