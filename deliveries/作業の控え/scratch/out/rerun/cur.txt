@@ -58,6 +58,25 @@ out/ci4a2/ci4a2_b.out:EXIT sh_O57zf2sh_d1 0
 out/ci4a2/ci4a2_b.out:EXIT ui_O57zf2 0
 out/ci4a2/ci4a2_b.out:EXIT ui_cmp 0
 out/ci4a2/ci4a2_c.out:==> wait R109-DONE・CI4A2_A_DONE・CI4A2_B_DONE 18:15:34
+out/ci4a2/ci4a2_c.out:EXIT perf_O57ze7_1 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57ze7_2 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57ze7_3 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57ze7_4 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57zf2_1 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57zf2_2 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57zf2_3 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57zf2sh_1 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57zf2sh_2 0
+out/ci4a2/ci4a2_c.out:EXIT perf_O57zf2sh_3 0
+out/ci4a2/ci4a2_c.out:EXIT shB 0
+out/ci4a2/ci4a2_c.out:EXIT shB_cmp 0
+out/ci4a3/a3_t2_152v.log:CI4A3_DONE
+out/ci4a3/a3_t2_152v.log:EXIT 0
+out/ci4a3/a3_t2_152v.log:FAIL A3-T2 {"kinds":[["2004-KS-G-1","2004/KS//0/RED/WHT",358],["2004-KS-G-2","2004/KS//0/RED/WHT",330],["2004-KS-T-1","2004/KS//0/RED/WHT",289]],"sumN":977,"live":289,"games":1,"rebuilt":2,"rebuiltDrop":688,"ksN":289,"dupKey":0,"keyDup":0,"configHash":"43ac6556"}
+out/ci4a3/a3_t2_152w.log:CI4A3_DONE
+out/ci4a3/a3_t2_152w.log:EXIT 0
+out/ci4a3/build.out:EXIT rbc 0
+out/ci4a3/diag2011_152v.log:EXIT 0
 out/ci4b/ci4b_a.out:B-T3 PASS
 out/ci4b/ci4b_a.out:EXIT audcmp 0
 out/ci4b/ci4b_a.out:EXIT quick 0
@@ -446,7 +465,9 @@ out/r109/wait_go.out:R109-DONE 18:58:06
 out/r109/wait_go.out:r109 start 17:24:50
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE 18:15:33
+out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE・CI4A3_A_DONE 19:25:52（待ちの台本の版2）
 out/r110/wait_go.out:（18:2x 待ち合わせを止めて、CI4A2_C_DONE も待つように直して始めなおした）
+out/r110/wait_go.out:（版1の待ち wait_go.sh を止めた。本体A-3 の列の終わり CI4A3_A_DONE も待つ版2 wait_go2.sh で始めなおす。始めた時刻は次の行）
 out/r111/wait_go.out:==> wait R110-DONE・CI4E5_ALL_DONE 16:44:15
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15
 out/rl/rl_a.out:EXIT quick 0
