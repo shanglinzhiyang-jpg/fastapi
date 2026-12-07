@@ -1,0 +1,34 @@
+1c1
+< /* DOT-NPB エンジン（ヘッドレス用・自動生成）。もとのゲーム: dot-npb.O57zf7.html sha256 ae9c11cdd6b775a6ecaa3a2ff3706309ce2a841de5ebf5a84a9ed96e5a534f4b */
+---
+> /* DOT-NPB エンジン（ヘッドレス用・自動生成）。もとのゲーム: dot-npb.O57zf8.html sha256 2d3499f7c73d6b8258827b16556840b208f22886b494e33ec8b5fbe726a26843 */
+108855a108856
+> //  ・第2段.2c-3：分析タブの表で、隠れていた表が見えるようになったときにも「横に動かせます」の案内を付けなおす（ResizeObserver。無い環境では今のまま）。偶数の行の止める列を不透明の色（#172139）にして、横に動かしたとき下の文字が透けないようにする。表示する文字は同じ。
+109677a109679
+> #npb-ai-strategy.aiui .ci4-body .aiui-tbl tbody tr:nth-child(even) td:first-child{background:#172139}
+109698a109701,109719
+> /* CI4 第2段.2c-3（N1）：ci4TblFit が見た表の箱を ResizeObserver 1つで見る（同じ箱は1回だけ）。箱の大きさが変わったとき（隠れていた表が見えるようになったときをふくむ）、
+>    箱が文書の中にあり幅が 0 より大きければ、横に動くなら前に案内が無いときだけ案内を足し、横に動かないなら前の案内を外す。文書から外れた箱は見るのをやめる。
+>    ResizeObserver か WeakSet が無い環境（ヘッドレスなど）では何もしない。 */
+> const CI4_RO_SEEN = typeof WeakSet === 'function' ? new WeakSet() : null; let CI4_RO = null;
+> function ci4HintSync(w) {
+>   try {
+>     if (!w) return; if (!w.isConnected) { if (CI4_RO) CI4_RO.unobserve(w); return; }
+>     if (!(w.clientWidth > 0)) return;
+>     const p = w.previousElementSibling, has = !!(p && p.classList.contains('ci4-scroll')), over = w.scrollWidth > w.clientWidth + 2;
+>     if (over && !has) w.before(aiuiE('p', 'ci4-scroll', null, '表は横に動かせます（左の列は固定）→')); else if (!over && has) p.remove();
+>   } catch (e) { }
+> }
+> function ci4HintWatch(w) {
+>   try {
+>     if (!w || !CI4_RO_SEEN || typeof ResizeObserver !== 'function' || CI4_RO_SEEN.has(w)) return;
+>     if (!CI4_RO) CI4_RO = new ResizeObserver(es => { for (const e of es) ci4HintSync(e.target); });
+>     CI4_RO_SEEN.add(w); CI4_RO.observe(w);
+>   } catch (e) { }
+> }
+109712a109734
+>       ci4HintWatch(w); // CI4 第2段.2c-3（N1）
+113592c113614
+< return { NPB_factory, meta: {"source":"dot-npb.O57zf7.html","sha256":"ae9c11cdd6b775a6ecaa3a2ff3706309ce2a841de5ebf5a84a9ed96e5a534f4b","engineBytes":20143151} };
+---
+> return { NPB_factory, meta: {"source":"dot-npb.O57zf8.html","sha256":"2d3499f7c73d6b8258827b16556840b208f22886b494e33ec8b5fbe726a26843","engineBytes":20144509} };
