@@ -487,12 +487,19 @@ safe('S-2[C1〜C4]', () => {
   const sts = arr.map(x => normSt(x.st) || '未確認'); let s = agg(sts.filter(x => x !== 'INFO')); if (s !== 'FAIL' && (miss.length || L.exit === null)) s = '未確認';
   C('S-2[C1〜C4]', s, `P7 の保存・復元（C1〜C4、S1・r99）：${sts.filter(x => x === 'PASS').length} 合格・${sts.filter(x => x === 'FAIL').length} 不合格${miss.length ? '・まだ無い：' + miss.join('・') : ''}${L.exit === null ? '・まだ途中' : ''}`, arr.map(x => [x.id, x.st]));
 });
+// S-2[EQ]（2026-12-07 05:39 書きなおし）：計画の基準は「EQ の基準のハッシュは S1 で変わるので、S1 の版どうしで2回動かして同じこと」。
+//   その結果（work/s1/laneG.sh の p7a2_141x2：p7_a2.js に headless141 を2つ渡す）で判定する。r99 の p7_a2（S1 と O57v の比べ）は参考に書く。
 safe('S-2[EQ]', () => {
-  const r = rj(path.join(R99, 'p7', 'a2', 'p7_a2.json'), MARK.r99); if (!r.ok) return C('S-2[EQ]', '未確認', `r99/p7/a2/p7_a2.json：${r.why}。S1 の版どうしを2回動かす EQ の結果ファイルは、いまの台本に無い`);
-  const eq = p7arr(r).filter(x => x && /^P7-EQ-/.test(String(x.id))), sts = eq.map(x => normSt(x.st) || '未確認');
-  if (eq.length < 3) return C('S-2[EQ]', '未確認', `P7-EQ が ${eq.length}/3 しか無い`, eq.map(x => [x.id, x.st]));
-  if (sts.every(x => x === 'PASS')) return C('S-2[EQ]', 'PASS', 'P7-EQ（legacy・shadow・phys）：S1 と O57v で同じハッシュ（合格のまま）', eq.map(x => [x.id, x.st]));
-  C('S-2[EQ]', '未確認', `P7-EQ は S1 と O57v でちがう（${eq.filter((x, i) => sts[i] !== 'PASS').map(x => x.id).join('・')}）。計画では基準のハッシュが S1 で変わるので「S1 の版どうしで2回動かして同じ」で見るが、その結果ファイルは無い（S-3 の st3 は別の手順）`, eq.map(x => [x.id, x.st]));
+  const eqOf = r => { const eq = p7arr(r).filter(x => x && /^P7-EQ-/.test(String(x.id))); return { eq, sts: eq.map(x => normSt(x.st) || '未確認') }; };
+  const r = rj(path.join(R99, 'p7', 'a2', 'p7_a2.json'), MARK.r99), ref = r.ok ? eqOf(r) : null;
+  const refTxt = ref ? `参考：r99 の S1 と O57v の比べ ${ref.eq.map((x, i) => x.id + ' ' + ref.sts[i]).join('・') || 'EQ の行なし'}` : `参考：r99/p7/a2/p7_a2.json ${r.why}`;
+  const g = rj(path.join(T, 'p7a2_141x2', 'p7_a2.json'), MARK.t);
+  if (!g.ok) return C('S-2[EQ]', '未確認', `S1 の版どうしの2回（p7a2_141x2/p7_a2.json）：${g.why}（${runSt('p7a2_141x2')}）。${refTxt}`);
+  const { eq, sts } = eqOf(g);
+  if (eq.length < 3) return C('S-2[EQ]', '未確認', `S1 の版どうしの2回：P7-EQ が ${eq.length}/3 しか無い。${refTxt}`, eq.map(x => [x.id, x.st]));
+  if (sts.some(x => x === 'FAIL')) return C('S-2[EQ]', 'FAIL', `S1 の版どうしの2回で P7-EQ がちがう（${eq.filter((x, i) => sts[i] === 'FAIL').map(x => x.id).join('・')}）。${refTxt}`, eq.map(x => [x.id, x.st]));
+  if (sts.every(x => x === 'PASS')) return C('S-2[EQ]', 'PASS', `P7-EQ（legacy・shadow・phys）：S1 の版（headless141）どうしを同じ種 41・3日で2回動かして同じハッシュ。${refTxt}`, eq.map(x => [x.id, x.st]));
+  C('S-2[EQ]', '未確認', `S1 の版どうしの2回：P7-EQ に合格でも不合格でもない行がある。${refTxt}`, eq.map(x => [x.id, x.st]));
 });
 safe('S-2[E4]', () => {
   const r = rj(path.join(R99, 'p7', 'e4.json'), MARK.r99); if (!r.ok) return C('S-2[E4]', '未確認', `r99/p7/e4.json：${r.why}（E1〜E3 は画面の試験なので、ヘッドレスの部分は E4）`);
@@ -564,7 +571,18 @@ safe('S-5[same_hl]', () => {
   if (!m) return C('S-5[same_hl]', '未確認', `same_hl_141_140.log に SAME-ALL の行がまだ無い（${PROG.same_hl_141_140}）`, seasons);
   C('S-5[same_hl]', m[1], `same_hl（headless141＝S1 と headless140＝O57v、1シーズン×2）：SAME-ALL ${m[1]}${m[1] === 'FAIL' ? '。計画の字のとおり不合格とする（S1 は zoneHot の値を変えるので、エンジンどうしの差が出うる。意図した差かは人が確かめる）' : ''}`, seasons);
 });
-safe('S-5[描く・描かない]', () => C('S-5[描く・描かない]', '未確認', 'state_hash（描く・描かないで同じ）の結果ファイルが、いまの台本（s1all.sh・r99）に無い'));
+// S-5[描く・描かない]（2026-12-07 05:39 書きなおし）：work/s1/laneG.sh の state_hash.js（O57w、6日、描く 1／描かない 0）。ハッシュが同じなら合格。uiRandPerDay は記録だけ。
+safe('S-5[描く・描かない]', () => {
+  const one = n => { const L = rlog(path.join(T, n + '.log'), MARK.t); if (!L.exists || L.stale) return { miss: L.exists ? '今回より前のログ' : 'ログなし' };
+    const line = L.txt.split('\n').reverse().find(x => /^\{.*"hash"/.test(x.trim())); if (!line) return { miss: `結果の行なし（${runSt(n)}）` };
+    try { return { o: JSON.parse(line), exit: L.exit }; } catch (e) { return { miss: '結果の行が読めない' }; } };
+  const d1 = one('sh_141_d1'), d0 = one('sh_141_d0');
+  if (d1.miss || d0.miss) return C('S-5[描く・描かない]', '未確認', `state_hash（O57w・6日）：描く ${d1.miss || 'あり'}・描かない ${d0.miss || 'あり'}`);
+  const errs = [...(d1.o.errors || []), ...(d0.o.errors || [])], v = { draw1: d1.o, draw0: d0.o };
+  if (errs.length || d1.exit !== 0 || d0.exit !== 0) return C('S-5[描く・描かない]', '未確認', `state_hash にエラー・0 でない EXIT（描く EXIT ${d1.exit}・描かない EXIT ${d0.exit}）`, v);
+  const same = d1.o.hash === d0.o.hash;
+  C('S-5[描く・描かない]', same ? 'PASS' : 'FAIL', `state_hash（O57w・${d1.o.days}日、1日ごとに同じ種）：描く ${d1.o.hash}・描かない ${d0.o.hash}（${same ? '同じ' : 'ちがう'}）。simRandPerDay 描く ${J(d1.o.simRandPerDay)}・描かない ${J(d0.o.simRandPerDay)}、uiRandPerDay（記録だけ）${J(d1.o.uiRandPerDay)}`, v);
+});
 // S-6：メモリと性能の目安
 safe('S-6', () => {
   const rows = {}; for (const p of ['P0', 'P1', 'P2', 'P3']) { const x = ME[p]; rows[p] = x.ok ? { heap1: x.s1 && x.s1.heap, heapN: x.sN && x.sN.heap, seasons: `${x.nSeasons}/${x.seasons}`, cacheBytes: x.cacheBytes, saveBytes: x.saveBytes, tMed: TM[p] ? TM[p].med : null } : { なし: x.why }; }

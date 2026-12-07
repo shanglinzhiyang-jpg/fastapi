@@ -13,6 +13,7 @@ out/r100/aborted_2300/r44_headless108_44.json	6849934	3585ac956ebde820
 out/r100/aborted_2300/r44_headless142_44.json	6969469	5185a923d5c143c0
 out/r100/aborted_2300/r46.save.json	8807562	07e1bde4b126c0ba
 out/r100/bp3_g2004_tmp/legacy.json	14253651	6e55f9d3c9bc0a30
+out/r100/bp3_g2004_tmp/shadow1.json	14253693	acdb7fb5817648e3
 out/r100/bp4_tmp/back_legacy.json	7186378	418b244cbdb7e30c
 out/r100/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
 out/r100/bp4_tmp/phys.json	5134438	67d5dcb25be585f7
@@ -59,6 +60,7 @@ out/r101f/attr/bp4_tmp/phys_oldver.json	5134444	68768a9412756516
 out/r101f/attr/bp4_tmp/shadow_O57e.json	4936768	dd72fe14163166a1
 out/r101f/attr/bp4_tmp/shadow_O57f.json	4936768	b9872bcb907178e9
 out/r102/bp3_g2004_tmp/legacy.json	14253652	ba27b8aa8e11b46f
+out/r102/bp3_g2004_tmp/shadow1.json	14253694	ea7b0345e2b1922a
 out/r102/bp4_tmp/back_legacy.json	7186379	0f2d60515cf7d6d2
 out/r102/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
 out/r102/bp4_tmp/phys.json	5134439	8b858362d9b40cfb
@@ -189,6 +191,8 @@ work/s1/t/b4w/r98save_old_physics-v1.json/headless141/cur.json	5403547	87d45b742
 work/s1/t/b4w/r98save_old_physics-v1.json/headless141b/cur.json	5403548	7964cd45f979d3d6
 work/s1/t/b6_140/p/cur.json	12831170	e6680231608c6362
 work/s1/t/b6_140/u/cur.json	12849979	12b25df56e54c1d2
+work/s1/t/b6_141/p/cur.json	15296793	7927c6b61e2cb4dc
+work/s1/t/b6_141/u/cur.json	12839003	ad33742ac1d97d73
 work/s1/t/b6_141b/p/cur.json	12829382	1a09ac39b4101ef8
 work/s1/t/b6_141b/u/cur.json	12839004	c2c04409d339655e
 work/s1/t/base_leg/cur.json	14630146	476462d5f737b935

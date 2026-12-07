@@ -18,3 +18,6 @@ EXIT k1_physics-v1_headless147 0
 EXIT k1cmp 0
 SUMMARY pass 3 fail 0
 ==> k6_same_hl 05:30:38
+EXIT k6_same_hl 0
+SAME-ALL PASS
+CI4_S31A_DONE 05:39:16
