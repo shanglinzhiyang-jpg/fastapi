@@ -1,0 +1,74 @@
+[
+ {
+  "id": "Z-2[physics-v1]",
+  "d": "キャッシュなし（正本）とあり：30日",
+  "st": "PASS",
+  "v": {
+   "ref": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "clear",
+     "cap": 3000,
+     "off": true,
+     "size": 0,
+     "calls": 33701,
+     "hit": 0,
+     "miss": 33701,
+     "purge": 0,
+     "evict": 0,
+     "peak": 0,
+     "hitRate": 0
+    }
+   },
+   "on": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "clear",
+     "cap": 3000,
+     "off": false,
+     "size": 289,
+     "calls": 33701,
+     "hit": 33412,
+     "miss": 289,
+     "purge": 0,
+     "evict": 0,
+     "peak": 289,
+     "hitRate": 0.9914245868075131
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-3[physics-v1] every7",
+  "d": "7 回呼ぶごとに全部消す",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "clear",
+     "cap": 3000,
+     "off": false,
+     "size": 4,
+     "calls": 33701,
+     "hit": 3,
+     "miss": 33698,
+     "purge": 0,
+     "evict": 0,
+     "peak": 7,
+     "hitRate": 0.00008901813002581526
+    }
+   },
+   "sameAsOn": true
+  }
+ }
+]
