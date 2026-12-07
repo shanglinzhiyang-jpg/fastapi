@@ -1,0 +1,86 @@
+[
+ {
+  "y": 2004,
+  "cfg": {
+   "team": "G"
+  },
+  "ok": true,
+  "error": null,
+  "info": {
+   "teams": 12,
+   "players": 820,
+   "games": null
+  }
+ },
+ {
+  "y": 2011,
+  "cfg": {
+   "team": "F",
+   "leagueYear": 2011
+  },
+  "ok": true,
+  "error": null,
+  "info": {
+   "teams": 12,
+   "players": 829,
+   "games": null
+  }
+ },
+ {
+  "y": 2007,
+  "cfg": {
+   "team": "G",
+   "leagueYear": 2007
+  },
+  "ok": true,
+  "error": null,
+  "info": {
+   "teams": 12,
+   "players": 815,
+   "games": null
+  }
+ },
+ {
+  "y": 2013,
+  "cfg": {
+   "team": "G",
+   "leagueYear": 2013
+  },
+  "ok": true,
+  "error": null,
+  "info": {
+   "teams": 12,
+   "players": 821,
+   "games": null
+  }
+ },
+ {
+  "y": 2007,
+  "cfg": {
+   "team": "S",
+   "leagueYear": 2007
+  },
+  "ok": true,
+  "error": null,
+  "info": {
+   "teams": 12,
+   "players": 815,
+   "games": null
+  }
+ },
+ {
+  "y": 2013,
+  "cfg": {
+   "team": "E",
+   "leagueYear": 2013
+  },
+  "ok": false,
+  "error": {
+   "code": "BAD_TEAM",
+   "message": "球団 E はありません（G・T・D・YB・C・S・H・L・F・M・Bu・BW）"
+  },
+  "info": {
+   "err": "Cannot read properties of null (reading 'S')"
+  }
+ }
+]
