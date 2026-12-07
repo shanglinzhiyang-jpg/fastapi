@@ -192,6 +192,9 @@ out/ci4c2/ci4c2_b.out:EXIT sh_O57zf3_d1 0 end=21:13:57
 out/ci4c2/ci4c2_b.out:EXIT sh_O57zf4_d0 0 end=21:15:25
 out/ci4c2/ci4c2_b.out:EXIT sh_O57zf4_d1 0 end=21:14:57
 out/ci4c2/ci4c2_b.out:EXIT ui4_O57zf3_1 0 end=21:27:08
+out/ci4c2/ci4c2_b.out:EXIT ui4_O57zf3_2 0 end=21:35:39
+out/ci4c2/ci4c2_b.out:EXIT ui4_O57zf4_1 1 end=21:31:23
+out/ci4c2/ci4c2_b.out:EXIT ui4_O57zf4_2 0 end=21:40:18
 out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_1 0 end=21:03:09
 out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf3_2 0 end=21:10:20
 out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf4_1 0 end=21:08:43
@@ -199,6 +202,8 @@ out/ci4c2/ci4c2_b.out:EXIT ui8_O57zf4_2 0 end=21:12:15
 out/ci4c2/ci4c2_b.out:FAIL L-T7(a) {'390_all': True, '390_ai': False, '320_all': True, '320_ai': False}
 out/ci4c2/ci4c2_go.out: 版1を止めて 20:47:19 に版2で別に始めなおした。ここの CI4C2_ALL_DONE は a の列だけの終わり。
 out/ci4c2/ci4c2_go.out:CI4C2_ALL_DONE 21:11:40
+out/ci4c3/ci4c3_a.out:WAIT f282_lane 21:34:36
+out/ci4c3/ci4c3_b.out:WAIT ci4a4_b/f282 21:34:36
 out/ci4d/ci4d_a.out:B-T3 FAIL
 out/ci4d/ci4d_a.out:CI4D_A_DONE 12:00:17
 out/ci4d/ci4d_a.out:EXIT audcmp 0
@@ -476,11 +481,17 @@ out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_2 0
 out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_3 0
 out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_4 0
 out/f282/f282_lane.out:EXIT compose 0
+out/f282/f282_lane.out:EXIT qa_O57zf6 0 end=21:42:04 others_end=[3]
+out/f282/f282_lane.out:EXIT qa_O57zf7 0 end=21:44:21 others_end=[3]
+out/f282/f282_lane.out:EXIT qa_diff 0
+out/f282/f282_lane.out:EXIT same_hl 0 end=21:39:51 others_end=[4]
 out/f282/f282_lane.out:EXIT sh_O57zf6_d0 0 end=21:24:58 others_end=[5]
 out/f282/f282_lane.out:EXIT sh_O57zf6_d1 0 end=21:23:10 others_end=[4]
+out/f282/f282_lane.out:EXIT sh_O57zf7_d0 0 end=21:29:50 others_end=[5]
 out/f282/f282_lane.out:EXIT sh_O57zf7_d1 0 end=21:27:41 others_end=[4]
 out/f282/f282_lane.out:EXIT shot_O57zf6 0 end=21:20:31 others_end=[4]
 out/f282/f282_lane.out:EXIT shot_O57zf7 0 end=21:21:51 others_end=[4]
+out/f282/f282_lane.out:F282_DONE 21:44:21
 out/lane2/lane2.out:==> pre3 20:23:21
 out/lane2/lane2.out:==> s31_t2 20:34:05
 out/lane2/lane2.out:==> s31_t4 20:23:58
@@ -622,6 +633,9 @@ out/s31/laneX1b.out:LANE_X1B_DONE 02:31:16
 out/s31/laneX1c.out:LANE_X1C_DONE 02:34:20
 out/s31/laneX6D.out:LANE_X6D_DONE 04:08:59
 out/s31t/s31_a.out:EXIT same_hl 0 end=21:25:58 others_end=[5]
+out/s31t/s31_a.out:EXIT t2_152x_1 0 end=21:30:38 others_end=[5]
+out/s31t/s31_a.out:EXIT t2_152x_2 0 end=21:44:51 others_end=[4]
+out/s31t/s31_a.out:EXIT t2_152y_1 0 end=21:39:43 others_end=[4]
 out/s31t/s31_a.out:EXIT t4_legacy 0 end=21:05:01 others_end=[6]
 out/s31t/s31_a.out:EXIT t4_phys 0 end=21:10:44 others_end=[5]
 out/s31t/s31_a.out:EXIT t4_shadow 0 end=21:09:14 others_end=[5]
@@ -635,6 +649,7 @@ out/s31t/s31_b.out:EXIT perf_O57zf4_4 0 end=21:29:16 others_end=[5]
 out/s31t/s31_b.out:EXIT perf_O57zf5_1 0 end=21:19:16 others_end=[4]
 out/s31t/s31_b.out:EXIT perf_O57zf5_2 0 end=21:22:39 others_end=[4]
 out/s31t/s31_b.out:EXIT perf_O57zf5_3 0 end=21:27:36 others_end=[4]
+out/s31t/s31_b.out:EXIT perf_O57zf5_4 0 end=21:32:25 others_end=[4]
 out/s31t/s31_b.out:EXIT qa_O57zf4 0 end=21:14:27 others_end=[3]
 out/s31t/s31_b.out:EXIT qa_O57zf5 0 end=21:16:38 others_end=[3]
 out/s31t/s31_b.out:EXIT qa_diff 0
@@ -643,6 +658,7 @@ out/s31t/s31_b.out:EXIT t3_O57zf4_d1_c1 0 end=21:05:29 others_end=[7]
 out/s31t/s31_b.out:EXIT t3_O57zf4_d1_c2 0 end=21:09:00 others_end=[6]
 out/s31t/s31_b.out:EXIT t3_O57zf5_d0 0 end=21:12:16 others_end=[5]
 out/s31t/s31_b.out:EXIT t3_O57zf5_d1 0 end=21:10:04 others_end=[5]
+out/s31t/s31_b.out:S31_B_DONE 21:32:25
 work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54
