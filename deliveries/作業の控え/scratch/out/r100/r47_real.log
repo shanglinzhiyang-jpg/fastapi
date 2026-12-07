@@ -1,1 +1,5 @@
 heavy.sh: hl を待つ（見積もりの合計 8600 MiB＋4000／上限 13500・空き 11434 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: hl を 2179 秒待って始めた
+setup true 阪神、どん底からの再建 [["Aクラス入り",1],["勝率5割",1],["首位を取る",1],["リーグ制覇",2],["日本一",2]]
+2004 シーズン後 {"rec":{"wins":66,"losses":68,"draws":6},"status":"run","active":true,"ch":[["Aクラス入り","fail"],["Aクラス入り","run"],["勝率5割","lock"],["首位を取る","lock"],["リーグ制覇","lock"],["日本一","lock"]],"revenge":{"available":false,"whyNot":"シナリオは進行中（失敗に終わっていない）","state":null},"out":null}
+→ 2005年へ（16日） {"status":"run","active":true,"ch":[["Aクラス入り","fail"],["Aクラス入り","run"],["勝率5割","lock"],["首位を取る","lock"],["リーグ制覇","lock"],["日本一","lock"]],"revenge":{"available":false,"whyNot":"シナリオは進行中（失敗に終わっていない）","state":null}}
