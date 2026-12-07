@@ -253,13 +253,52 @@ out/ci4e5/ci4e5_c.out:CI4E5_C_DONE 15:09:16
 out/ci4e5/ci4e5_c.out:EXIT own2_g8c 0
 out/ci4e5/ci4e5_go.out:CI4E5_ALL_DONE 15:29:32
 out/ci4e5/ci4e5_go.out:ci4e5 start 15:01:40
+out/ci4f1/ci4f1_a.out:CI4F1_A_DONE 15:51:54
+out/ci4f1/ci4f1_a.out:CI4_OWN2_DONE
+out/ci4f1/ci4f1_a.out:E-T2(b) PASS
+out/ci4f1/ci4f1_a.out:EXIT fix2_152s 0
+out/ci4f1/ci4f1_a.out:EXIT fix2_cmp 0
+out/ci4f1/ci4f1_a.out:EXIT memo_152s 0
+out/ci4f1/ci4f1_a.out:EXIT memo_cmp 0
+out/ci4f1/ci4f1_a.out:EXIT own2_152s 0
+out/ci4f1/ci4f1_a.out:EXIT own2_cmp 0
+out/ci4f1/ci4f1_a.out:EXIT qcmp22 0
+out/ci4f1/ci4f1_a.out:EXIT quick 0
+out/ci4f1/ci4f1_a.out:EXIT same_hl 0
+out/ci4f1/ci4f1_a.out:H-T2(c) PASS
+out/ci4f1/ci4f1_b.out:CI4F_UI5_DONE errs 0
+out/ci4f1/ci4f1_b.out:EXIT perf_O57ze5_1 0
+out/ci4f1/ci4f1_b.out:EXIT perf_O57ze5_2 0
+out/ci4f1/ci4f1_b.out:EXIT perf_O57ze6_1 0
+out/ci4f1/ci4f1_b.out:EXIT perf_O57ze6_2 0
+out/ci4f1/ci4f1_b.out:EXIT qa_O57ze6 0
+out/ci4f1/ci4f1_b.out:EXIT qa_diff 0
+out/ci4f1/ci4f1_b.out:EXIT real 0
+out/ci4f1/ci4f1_b.out:EXIT real_cmp 0
 out/ci4f1/ci4f1_b.out:EXIT sh_O57ze6_d0 0
 out/ci4f1/ci4f1_b.out:EXIT sh_O57ze6_d1 0
+out/ci4f1/ci4f1_b.out:EXIT ui5_O57ze5 0
+out/ci4f1/ci4f1_b.out:EXIT ui5_O57ze6 0
+out/ci4f1/ci4f1_s_O57ze5.out:320x640 対象の場面（最初のサインが投手・首振りあり） HIT
+out/ci4f1/ci4f1_s_O57ze5.out:390x844 対象の場面（最初のサインが投手・首振りあり） HIT
+out/ci4f1/ci4f1_s_O57ze5.out:CI4F1_S_DONE O57ze5 15:47:04
 out/ci4f1/ci4f1_s_O57ze5.out:EXIT O57ze5_c2shot2 0
 out/ci4f1/ci4f1_s_O57ze5.out:EXIT O57ze5_c2shot360 0
+out/ci4f1/ci4f1_s_O57ze5.out:EXIT O57ze5_c2shot412 0
+out/ci4f1/ci4f1_s_O57ze5.out:EXIT O57ze5_c2shotD_try1 0
+out/ci4f1/ci4f1_s_O57ze5.out:EXIT O57ze5_c2shotF 0
+out/ci4f1/ci4f1_s_O57ze6.out:320x640 対象の場面（最初のサインが投手・首振りあり） HIT
+out/ci4f1/ci4f1_s_O57ze6.out:390x844 対象の場面（最初のサインが投手・首振りあり） HIT
+out/ci4f1/ci4f1_s_O57ze6.out:390x844 対象の場面（最初のサインが投手・首振りあり） MISS
+out/ci4f1/ci4f1_s_O57ze6.out:CI4F1_S_DONE O57ze6 15:49:29
 out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shot2 0
 out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shot360 0
 out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shot412 0
+out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotD_390x844_try2 0
+out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotD_390x844_try3 0
+out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotD_try1 0
+out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shotF 0
+out/ci4g1/a/own4_152t.log:CI4_OWN4_DONE
 out/r101f/final.out:r101f end 03:26:56
 out/r101f/final.out:r101f start 22:55:10
 out/r101f/laneA1X.out:LANE_A1X_DONE 23:38:43
