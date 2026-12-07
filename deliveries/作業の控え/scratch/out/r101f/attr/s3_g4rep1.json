@@ -257,6 +257,141 @@
      }
     }
    ]
+  },
+  {
+   "M": "legacy",
+   "ctlWhy": {
+    "rawSame": true,
+    "canonSame": true,
+    "order": [],
+    "valuePaths": []
+   },
+   "ctlSelf": [
+    "npb.tm",
+    "npb.ai1035Arc",
+    "npb.__hm"
+   ],
+   "ctlSelfPaths": [
+    "state.npb.tm.run.startSave \"smxcmmmkl\" | \"smxcmmrl0\"",
+    "state.npb.tm.run.at 1796609028549 | 1796609035044",
+    "state.npb.ai1035Arc.id \"Lmxcmmmw02g6w\" | \"Lmxcmmrvf2g6w\"",
+    "state.npb.ai1035Arc.g.0.k2 \"Lmxcmmmw02g6w|2004/R/30/0/G/S\" | \"Lmxcmmrvf2g6w|2004/R/30/0/G/S\"",
+    "state.npb.ai1035Arc.g.0.at 1796609029185 | 1796609035576",
+    "state.npb.__hm.data.K69_STAT.ms 94.99999999813735 | 66.00000000186265"
+   ],
+   "cases": [
+    {
+     "fn": "processDay",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [
+      "セーブ全体"
+     ],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxcmmxne\" | \"smxcmmmkl\"",
+      "state.npb.tm.run.at 1796609042906 | 1796609028549",
+      "state.npb.ai1035Arc.id \"Lmxcmmxwe2g6w\" | \"Lmxcmmmw02g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxcmmxwe2g6w|2004/R/30/0/G/S\" | \"Lmxcmmmw02g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796609043376 | 1796609029185",
+      "state.npb.__hm.data.K69_STAT.ms 66.00000000186265 | 94.99999999813735"
+     ],
+     "whyResume": {
+      "rawSame": false,
+      "canonSame": true,
+      "order": [
+       "state.npb 順番：[\"tm\",\"tv\",\"k92\",\"S\",\"env0\"] | [\"tm\",\"k92\",\"tv\",\"S\",\"env0\"]",
+       "state.npb.tm 順番：[\"off\",\"dna\",\"il\",\"intl\",\"biz\"] | [\"off\",\"il\",\"dna\",\"intl\",\"biz\"]"
+      ],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "playRoundR",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [
+      "セーブ全体"
+     ],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxcmn58q\" | \"smxcmmmkl\"",
+      "state.npb.tm.run.at 1796609052746 | 1796609028549",
+      "state.npb.ai1035Arc.id \"Lmxcmn5fh2g6w\" | \"Lmxcmmmw02g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxcmn5fh2g6w|2004/R/30/0/G/S\" | \"Lmxcmmmw02g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796609053208 | 1796609029185",
+      "state.npb.__hm.data.K69_STAT.ms 66.20000000484288 | 94.99999999813735"
+     ],
+     "whyResume": {
+      "rawSame": false,
+      "canonSame": true,
+      "order": [
+       "state.npb 順番：[\"tm\",\"tv\",\"k92\",\"S\",\"env0\"] | [\"tm\",\"k92\",\"tv\",\"S\",\"env0\"]",
+       "state.npb.tm 順番：[\"off\",\"dna\",\"il\",\"intl\",\"biz\"] | [\"off\",\"il\",\"dna\",\"intl\",\"biz\"]"
+      ],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "deliverMorning",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [
+      "セーブ全体"
+     ],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxcmnc2x\" | \"smxcmmmkl\"",
+      "state.npb.tm.run.at 1796609061609 | 1796609028549",
+      "state.npb.ai1035Arc.id \"Lmxcmncf72g6w\" | \"Lmxcmmmw02g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxcmncf72g6w|2004/R/30/0/G/S\" | \"Lmxcmmmw02g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796609062351 | 1796609029185",
+      "state.npb.__hm.data.K69_STAT.ms 47.500000001862645 | 94.99999999813735"
+     ],
+     "whyResume": {
+      "rawSame": false,
+      "canonSame": true,
+      "order": [
+       "state.npb 順番：[\"tm\",\"tv\",\"k92\",\"S\",\"env0\"] | [\"tm\",\"k92\",\"tv\",\"S\",\"env0\"]",
+       "state.npb.tm 順番：[\"off\",\"dna\",\"il\",\"intl\",\"biz\"] | [\"off\",\"il\",\"dna\",\"intl\",\"biz\"]"
+      ],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    }
+   ]
   }
  ]
 }

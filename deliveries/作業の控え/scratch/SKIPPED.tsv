@@ -54,6 +54,8 @@ out/r99/aborted_2300/r44_headless141_44.json	6969469	04bb1019f5534d29
 out/r99/aborted_2300/r46.save.json	8807562	9affa27445674e09
 out/r99/p61/acc/p5_phys.save.json	5278106	2da744b2adf2bea0
 out/r99/p61/acc/p6_off.save.json	7327437	888c75880e8c282a
+out/r99/p61/acc/trace_false.save.json	9039294	822c61dcdb544378
+out/r99/p61/acc/trace_true.save.json	9039294	822c61dcdb544378
 out/r99/p61/detsave/ce003_mid.json	5380049	a0cedc9f099a166d
 out/r99/p61/detsave/p61_physics.json	6575645	4c3754ad5496f825
 out/r99/p61/detsave/p6_legacy.json	4970505	f57a94d168c11448
@@ -112,6 +114,10 @@ work/s3/f_rhl_legacy/base.json	5122303	bedeed191e1d9885
 work/s3/f_rhl_legacy/g1_0.json	6166630	eea913afbe731898
 work/s3/f_rhl_legacy/g2.json	9742148	772bf5989d6c5c99
 work/s3/f_rhl_legacy/g2x.json	9742170	9edc2a61149a77a8
+work/s3/f_rhl_physics-v1/base.json	5515011	22099c20539d6458
+work/s3/f_rhl_physics-v1/g1_0.json	6936984	2c994317031dc0a6
+work/s3/f_rhl_physics-v1/g2.json	9764598	8e12c99cbcd84859
+work/s3/f_rhl_physics-v1/g2x.json	9764598	9d0390321e712254
 work/s3/f_rhl_shadow/base.json	5122345	7f3f0c9a4d8d4592
 work/s3/f_rhl_shadow/g1_0.json	6166672	12f8902ea9199842
 work/s3/f_rhl_shadow/g2.json	9742190	11c334a7c4a969bb

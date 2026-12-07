@@ -1,1 +1,5 @@
 heavy.sh: browser を待つ（見積もりの合計 7800 MiB＋2600／上限 13500・空き 11199 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/26869/cmdline: No such file or directory
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/26925/cmdline: No such file or directory
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/26929/cmdline: No such file or directory
+heavy.sh: browser を 3894 秒待って始めた
