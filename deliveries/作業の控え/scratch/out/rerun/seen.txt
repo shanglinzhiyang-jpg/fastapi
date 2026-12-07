@@ -30,6 +30,9 @@ out/ci4/ui.out:UI_DONE 00:01:32
 out/ci4a2/a2ui_v2.out:CI4A2_UIV2_DONE 18:26:32
 out/ci4a2/a2ui_v2.out:EXIT a2ui_v2 143
 out/ci4a2/a2ui_v2.out:EXIT ui_cmp2 0
+out/ci4a2/a2ui_v3.out:CI4A2_UIV3_DONE 18:33:57
+out/ci4a2/a2ui_v3.out:EXIT a2ui_v3 0
+out/ci4a2/a2ui_v3.out:EXIT ui_cmp3 0
 out/ci4a2/build.out:EXIT patch_hl7 0
 out/ci4a2/build.out:EXIT rbc 0
 out/ci4a2/ci4a2_a.out:CI4A2_A_DONE 18:25:52
