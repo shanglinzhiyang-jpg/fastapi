@@ -1,0 +1,57 @@
+{
+ "R": [
+  {
+   "id": "PLOG-S1",
+   "d": "1シーズン（2004年巨人・種31・公式戦を最後まで）：一球記録の総数＝公式戦の投球数・記録の大きさ・読む時間",
+   "st": "PASS",
+   "v": {
+    "done": 140,
+    "games": 840,
+    "hrp": 269836,
+    "bytes": 2290904,
+    "json": 2358734,
+    "saveJson": 12960183,
+    "ids": 396,
+    "tp": 8,
+    "rk": [
+     "inplay/FO",
+     "inplay/GO",
+     "strike/",
+     "foul/",
+     "ball/",
+     "ball/BB",
+     "strike/K",
+     "inplay/LO",
+     "swing/",
+     "inplay/1B",
+     "inplay/BUNT",
+     "swing/K",
+     "inplay/2B",
+     "hbp/HBP",
+     "inplay/HR",
+     "inplay/3B",
+     "inplay/ROE",
+     "foul/K"
+    ],
+    "full": 0,
+    "redo": 0,
+    "np": 269836,
+    "nFilt": 3669,
+    "msDecode": 59.3,
+    "msCountAll": 21.8,
+    "msCountFilt": 19.4
+   }
+  },
+  {
+   "id": "PLOG-S2",
+   "d": "参考（INFO）：シーズンを進める時間（記録あり＝headless127・記録なし＝headless126・同じ種）。順位と乱数の状態が同じ",
+   "st": "INFO",
+   "v": {
+    "secNew": 136.6,
+    "secOld": 145.4,
+    "ratio": 0.939,
+    "sameStandingsAndRng": true
+   }
+  }
+ ]
+}
