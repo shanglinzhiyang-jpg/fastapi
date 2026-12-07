@@ -10,3 +10,10 @@ FAIL X-6[legacy] 最大 30 日のあいだの JS のヒープの最大（毎日�
 PASS X-6[legacy] 30日のあと 30 日のあとのヒープ（M4 の測り方）の中央値が、包みなしの中央値の +10% 以内（3 回ずつ交互） {"heapOnMB":171.9,"heapOffMB":173.4,"ratio":0.992,"on":[171.7,171.9,172.8],"off":[172.4,192.7,173.4],"left":[0,0,0,0,0,0]}
 shadow on {"peak":742.3,"heap2":220.1,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}
 shadow off {"peak":484.5,"heap2":220.6,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
+shadow off {"peak":713.8,"heap2":221.8,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
+shadow on {"peak":809.9,"heap2":220.5,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}
+shadow on {"peak":691.8,"heap2":244.2,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}
+shadow off {"peak":695.7,"heap2":227,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
+FAIL X-6[shadow] 最大 30 日のあいだの JS のヒープの最大（毎日の処理のあとと1日の終わり、gc しない）の中央値が、包みなし＋状態の JSON の長さ×3 以下（3 回ずつ交互） {"peakOnMB":742.3,"peakOffMB":695.7,"limitMB":709.2,"stateJsonMB":4.5,"peaksOn":[742.3,809.9,691.8],"peaksOff":[484.5,713.8,695.7],"samples":180}
+PASS X-6[shadow] 30日のあと 30 日のあとのヒープ（M4 の測り方）の中央値が、包みなしの中央値の +10% 以内（3 回ずつ交互） {"heapOnMB":220.5,"heapOffMB":221.8,"ratio":0.994,"on":[220.1,220.5,244.2],"off":[220.6,221.8,227],"left":[0,0,0,0,0,0]}
+physics-v1 on {"peak":766.3,"heap2":252,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}

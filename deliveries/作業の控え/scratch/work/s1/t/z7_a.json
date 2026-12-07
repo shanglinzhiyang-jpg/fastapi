@@ -1,0 +1,87 @@
+{
+ "hdir": "../headless141a",
+ "base": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/t/base_leg/cur.json",
+ "days": 2,
+ "runs": {
+  "off": {
+   "fp": {
+    "state": "dfd6bba3acb91932",
+    "plog": "aa5c6e4c1c6b4a5e",
+    "rng": 4258744193,
+    "clock": 37.020000000001204,
+    "y": 2005
+   },
+   "zs": {
+    "mode": "clear",
+    "cap": 3000,
+    "off": true,
+    "size": 0,
+    "calls": 5596,
+    "hit": 0,
+    "miss": 5596,
+    "purge": 0,
+    "evict": 0,
+    "peak": 0,
+    "hitRate": 0
+   },
+   "sameEngine": true,
+   "log": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ],
+   "stats": {
+    "loaded": 1,
+    "reused": 2,
+    "dropped": 0,
+    "discardedOnError": 0
+   }
+  },
+  "on": {
+   "fp": {
+    "state": "dfd6bba3acb91932",
+    "plog": "aa5c6e4c1c6b4a5e",
+    "rng": 4258744193,
+    "clock": 37.020000000001204,
+    "y": 2005
+   },
+   "zs": {
+    "mode": "clear",
+    "cap": 3000,
+    "off": false,
+    "size": 420,
+    "calls": 5596,
+    "hit": 5176,
+    "miss": 420,
+    "purge": 0,
+    "evict": 0,
+    "peak": 420,
+    "hitRate": 0.9249463902787706
+   },
+   "sameEngine": true,
+   "log": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ],
+   "stats": {
+    "loaded": 1,
+    "reused": 2,
+    "dropped": 0,
+    "discardedOnError": 0
+   }
+  }
+ },
+ "same": true,
+ "pass": true
+}

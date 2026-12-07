@@ -1,1 +1,4 @@
 heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 10719 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 3770 秒待って始めた
+PASS Z-7 {"off":{"state":"dfd6bba3acb91932","plog":"aa5c6e4c1c6b4a5e","rng":4258744193,"clock":37.020000000001204,"y":2005},"on":{"state":"dfd6bba3acb91932","plog":"aa5c6e4c1c6b4a5e","rng":4258744193,"clock":37.020000000001204,"y":2005},"zsOff":{"mode":"clear","cap":3000,"off":true,"size":0,"calls":5596,"hit":0,"miss":5596,"purge":0,"evict":0,"peak":0,"hitRate":0},"zsOn":{"mode":"clear","cap":3000,"off":false,"size":420,"calls":5596,"hit":5176,"miss":420,"purge":0,"evict":0,"peak":420,"hitRate":0.9249463902787706}}
+EXIT 0
