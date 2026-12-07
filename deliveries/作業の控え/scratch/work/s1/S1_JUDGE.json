@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T04:40:07.516Z",
+ "made": "2026-12-07T05:11:16.105Z",
  "scratch": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad",
  "plan": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/S1_PLAN.md",
  "note": "読むだけの判定。結果が無いものは未確認（PASS を推測しない）。基準は計画の3章・4章のまま",
@@ -10,8 +10,8 @@
   "z7_a": "EXIT 0",
   "dr_140": "EXIT 0",
   "dr_141b": "EXIT 0",
-  "dr_141a": "待ち",
-  "dr_141": "なし",
+  "dr_141a": "EXIT 0",
+  "dr_141": "実行中",
   "dr_141_sh": "なし",
   "dr_141_ph": "なし",
   "z7_ph": "なし",
@@ -58,8 +58,8 @@
   "z9/O57w_ph_none": "EXIT 0",
   "z9/O57w_ph_ui": "EXIT 0",
   "z9/O57w_ph_old": "EXIT 0",
-  "z9/O57v_leg_none": "実行中",
-  "z9/O57v_leg_old": "なし"
+  "z9/O57v_leg_none": "EXIT 0",
+  "z9/O57v_leg_old": "EXIT 0"
  },
  "checks": [
   {
@@ -632,9 +632,24 @@
   },
   {
    "id": "Z-8",
-   "st": "未確認",
-   "d": "常駐とセーブ再開（S1A）：dr_141a.json：ファイルが無い（待ち）",
-   "v": null
+   "st": "PASS",
+   "d": "常駐（U）とコマンドごとの読みなおし（P）、年度の更新をまたぐ（S1A・headless141a）：試合の記録・乱数・時計・ドラフトの記録を除いた state（成績をふくむ）が同じ。state の全体はちがう（ドラフトの記録の p・later の分。S1-B で直す分）",
+   "v": {
+    "U": {
+     "state": "dfd6bba3acb91932",
+     "rng": 4258744193,
+     "clock": 37.020000000001204,
+     "plog": "aa5c6e4c1c6b4a5e",
+     "stateNoDr": "b5a71232219fb9ad"
+    },
+    "P": {
+     "state": "424445972a1c92a8",
+     "rng": 4258744193,
+     "clock": 37.020000000001204,
+     "plog": "aa5c6e4c1c6b4a5e",
+     "stateNoDr": "b5a71232219fb9ad"
+    }
+   }
   },
   {
    "id": "Z-9[legacy]",
@@ -736,9 +751,36 @@
   },
   {
    "id": "Z-9参考[O57v]",
-   "st": "未確認",
-   "d": "直す前の版（合否なし）：none 結果の行が無い（途中か失敗）・old ファイルが無い",
-   "v": null
+   "st": "INFO",
+   "d": "直す前の版 O57v で none と old（合否なし）：ハッシュがちがう（直す前は、画面が古い能力で先に作ると結果が変わる）",
+   "v": [
+    {
+     "pre": "none",
+     "nPre": 0,
+     "hash": "d085dd18a77e6571",
+     "sim": [
+      2684,
+      2013,
+      2158,
+      2911,
+      2011,
+      2120
+     ]
+    },
+    {
+     "pre": "old",
+     "nPre": 819,
+     "hash": "57daadcf9feeedf8",
+     "sim": [
+      2726,
+      2048,
+      1971,
+      2840,
+      2015,
+      2185
+     ]
+    }
+   ]
   },
   {
    "id": "Z-10",
@@ -1449,7 +1491,18 @@
       }
      }
     },
-    "S1": null
+    "S1": {
+     "opening": {
+      "all": 2,
+      "dr": 0,
+      "other": 2,
+      "others": {
+       "state.npb.tm.off.<id>.arc.<id>.hx.<n> == state.npb.L.players.<id>.hx.<n>": 1,
+       "state.npb.<id>.sale.<n> == state.npb.tm.sale.done.<n>": 1
+      }
+     },
+     "after": null
+    }
    }
   },
   {
@@ -1602,7 +1655,7 @@
   {
    "id": "S-1[legacy]",
    "st": "未確認",
-   "d": "年度の更新をまたぐ 常駐と読みなおし（S1・P7-C2-3 と同じ手順）：dr_141.json：ファイルが無い（なし）",
+   "d": "年度の更新をまたぐ 常駐と読みなおし（S1・P7-C2-3 と同じ手順）：dr_141.json：まだ途中（実行中）",
    "v": null
   },
   {
@@ -1692,24 +1745,24 @@
   {
    "id": "S-4",
    "st": "未確認",
-   "d": "全体の回帰試験 r99：まだ途中（終わった 27/51・done.txt／p61_done.txt がまだ）。いまの時点の差 397 件（終わってから判定）",
+   "d": "全体の回帰試験 r99：まだ途中（終わった 31/51・done.txt／p61_done.txt がまだ）。いまの時点の差 342 件（終わってから判定）",
    "v": {
-    "終わった": "27/51",
+    "終わった": "31/51",
     "まだ": [
-     "r49_ui",
-     "aiui",
      "hrbat",
      "hrp",
      "hrvenue",
      "plog_ui",
-     "r47_real",
      "r48_hl",
      "bp4_commit",
      "bp4_tx",
      "bp3_unit",
-     "bp3_cov"
+     "bp3_cov",
+     "bp1_unit",
+     "bp4_season",
+     "bp5_map"
     ],
-    "同じ合否": 305,
+    "同じ合否": 356,
     "差": [
      [
       "合否が変わった",
@@ -1731,78 +1784,6 @@
       "p61_three.log::BP7-53",
       "PASS",
       "FAIL"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-ANALYSIS",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-HOME",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-HRP",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-LOG",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-OFF",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-OTHER",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-PAIR",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-ROSTER",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-STUDY",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-TRAIN",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::AIUI-WIDE",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "aiui.json::PAGE-ERR",
-      "PASS"
      ],
      [
       "r99 に無い",
@@ -1892,6 +1873,78 @@
       "r99 に無い",
       "out/r99",
       "bp1_unit.json::BP-054",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-055",
+      "一部"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-056",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-057",
+      "未実装"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-058",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-059",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-060",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-061",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-062",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-063",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP-064",
+      "一部"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP1-CFGHASH",
+      "PASS"
+     ],
+     [
+      "r99 に無い",
+      "out/r99",
+      "bp1_unit.json::BP1-NOHOOK",
       "PASS"
      ]
     ],
@@ -2025,9 +2078,9 @@
   "Z-5": "PASS",
   "Z-6": "PASS",
   "Z-7": "未確認",
-  "Z-8": "未確認",
+  "Z-8": "PASS",
   "Z-9": "PASS",
-  "Z-9参考": "未確認",
+  "Z-9参考": "INFO",
   "Z-10": "PASS",
   "Z-11": "PASS",
   "Z-12": "INFO",

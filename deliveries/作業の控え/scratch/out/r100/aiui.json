@@ -106,5 +106,79 @@
    "opened": "矢野 輝弘",
    "trainP": "投手戦略"
   }
+ },
+ "AIUI-ANALYSIS": {
+  "status": "PASS",
+  "evidence": {
+   "a": {
+    "n": 1001,
+    "match": "（534／1001球）",
+    "sum": 5,
+    "checks": 5,
+    "cells": 13
+   },
+   "b": {
+    "n": 558,
+    "match": "（292／558球）",
+    "sum": 5,
+    "checks": 5,
+    "cells": 13
+   },
+   "side": true
+  }
+ },
+ "AIUI-STUDY": {
+  "status": "PASS",
+  "evidence": {
+   "tbl": 6,
+   "hiddenP": 6,
+   "btns": 6,
+   "next": "次の対戦：読売ジャイアンツ"
+  }
+ },
+ "AIUI-HRP": {
+  "status": "PASS",
+  "evidence": {
+   "tiles": [
+    "0",
+    "0",
+    "—"
+   ],
+   "R": 0,
+   "n": 0,
+   "rate": "—",
+   "years": 1,
+   "tables": 5,
+   "seq": null,
+   "nav": "配球分析",
+   "open": true
+  }
+ },
+ "AIUI-OTHER": {
+  "status": "PASS",
+  "evidence": {
+   "AI評価": {
+    "lead": true,
+    "lights": true,
+    "page": "rank"
+   },
+   "AI設定": {
+    "lead": true,
+    "lights": true,
+    "page": "settings"
+   }
+  }
+ },
+ "AIUI-OFF": {
+  "status": "PASS",
+  "evidence": {
+   "aiui": false,
+   "cards": 19,
+   "expCards": 19
+  }
+ },
+ "PAGE-ERR": {
+  "status": "PASS",
+  "evidence": []
  }
 }

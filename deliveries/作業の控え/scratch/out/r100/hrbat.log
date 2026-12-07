@@ -1,0 +1,6 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 11218 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 163 秒待って始めた
+HRB-SEEN PASS {"note":"打者が見た球の数（この版から）：投手が投げた球の数と同じだけ増え、球種別・カウント別の合計が全体と一致する","pitched":19205,"seen":19205,"batters":203,"bad":0}
+HRB-TEAM PASS {"note":"自分のチームの本塁打の数＝自分のチームの試合結果の本塁打の数（打者のチームは試合と表裏から決める）","team":"T","mine":6,"fromLog":6,"games":10,"curTeam":6}
+HRB-SINCE PASS {"note":"見た球を数え始めた日を残し、それより前の本塁打と、1球の記録がない本塁打は率に入れない（本塁打の数には入る）","bDay":721671,"label":"8/22","same":true,"before":false,"noPitch":false}
+HRB-KIND PASS {"gyaku":"逆転","kachi":"勝ち越し","dou":"同点","sayo":"サヨナラ","man":"満塁・逆転","tsui":"追加点","first":"勝ち越し・初球","p1":"引っぱり","p2":"引っぱり","p3":"流し打ち","p4":"センター"}
