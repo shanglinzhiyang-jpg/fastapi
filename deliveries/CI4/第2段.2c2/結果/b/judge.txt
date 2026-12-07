@@ -1,0 +1,19 @@
+PASS L-T4 {'days': [[304, 403, 317], [265, 324, 303]], 'daysSame': True, 'tables': 28, 'hashNotSame': []}
+PASS L-T5(a) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(c) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(d) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(e) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+None L-T5 値 {'390_all': {'plog0': [67.3, 67.3, -1, 'S'], 'plog1': [54.5, 39, -1, 'S']}, '390_ai': {'bat0': [82.1, 67.8, -1, 'S'], 'aud0': [137.2, 137.2, 1.4, '-'], 'aud1': [64.1, 64.1, 3.1, '-'], 'dict0': [172.8, 172.8, 7.5, '-'], 'dict1': [278.8, 278.8, 6.9, '-'], 'dict2': [75.8, 75.8, 5, '-']}, '320_all': {'plog0': [67.3, 67.3, -1, 'S'], 'plog1': [54.5, 39, -1, 'S']}, '320_ai': {'bat0': [82.1, 67.8, -1, 'S'], 'aud0': [105.8, 105.8, -0.4, '-'], 'aud1': [54.8, 54.8, 0.7, '-'], 'dict0': [136.6, 136.6, 0.8, '-'], 'dict1': [220.4, 220.4, 7.7, '-'], 'dict2': [58.7, 58.7, -0.3, '-']}}
+PASS L-T5 2回目の組と同じ判定 {'sameVisible': {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}}
+PASS L-T6(a) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(c) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(d) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(e) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+None L-T6 値 {'390_all': {'forms': 0, 'formsBelow': 0, 'minFont': 11.52}, '390_ai': {'forms': 8, 'formsBelow': 8, 'minFont': 11.52}, '320_all': {'forms': 0, 'formsBelow': 0, 'minFont': 11.52}, '320_ai': {'forms': 8, 'formsBelow': 8, 'minFont': 11.52}}
+FAIL L-T7(a) {'390_all': True, '390_ai': False, '320_all': True, '320_ai': False}
+PASS L-T7(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+None L-T7 値（この版） {'390_all': {'scroll': ['plog0', 'plog1'], 'hint': ['plog0', 'plog1'], 'hold': {'plog0': {'moved': 80, 'd': 0}, 'plog1': {'moved': 80, 'd': 0}}}, '390_ai': {'scroll': ['bat0'], 'hint': [], 'hold': {'bat0': {'moved': 80, 'd': 0}}}, '320_all': {'scroll': ['plog0', 'plog1'], 'hint': ['plog0', 'plog1'], 'hold': {'plog0': {'moved': 80, 'd': 0}, 'plog1': {'moved': 80, 'd': 0}}}, '320_ai': {'scroll': ['bat0'], 'hint': [], 'hold': {'bat0': {'moved': 80, 'd': 0}}}}
+None L-T7 参考（前の版） {'390_all': {'a': True, 'b': True, 'scroll': ['plog0', 'plog1'], 'hint': ['plog0', 'plog1']}, '390_ai': {'a': False, 'b': True, 'scroll': ['bat0'], 'hint': []}, '320_all': {'a': True, 'b': True, 'scroll': ['plog0', 'plog1'], 'hint': ['plog0', 'plog1']}, '320_ai': {'a': False, 'b': True, 'scroll': ['bat0'], 'hint': []}}
+JUDGE_C2_DONE

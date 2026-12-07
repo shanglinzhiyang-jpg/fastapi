@@ -1,0 +1,18 @@
+heavy.sh: browser を 1 秒待って始めた
+canvas_qa dot-npb.O57zf3.html viewports 390x844,360x780,320x640 screens live,catcher,card
+25s measured live_390x844 {"contrast:B":1,"contrast:C":2,"tap_size:C":16}
+28s measured live_trk_390x844 {"contrast:C":1,"tap_size:C":29}
+34s measured catcher_list_390x844 {"text_size:C":6,"tap_size:C":5}
+39s measured catcher_detail_390x844 {"text_size:C":6,"tap_size:C":3}
+44s measured card_390x844 {"contrast:C":1,"tap_size:C":9,"idle:D":1}
+68s measured live_360x780 {"text_size:C":10,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":17}
+72s measured live_trk_360x780 {"text_size:C":4,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":26,"tap_size:B":4}
+77s measured catcher_list_360x780 {"text_size:C":6,"tap_size:C":5}
+82s measured catcher_detail_360x780 {"text_size:C":6,"tap_size:C":3}
+87s measured card_360x780 {"contrast:C":1,"text_size:C":3,"pixel:D":1,"tap_size:C":9,"idle:D":1}
+111s measured live_320x640 {"text_size:C":38,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":22,"tap_size:B":1}
+115s measured live_trk_320x640 {"text_size:C":13,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":27,"tap_size:B":2}
+120s measured catcher_list_320x640 {"text_clip:B":3,"text_size:C":5,"tap_size:C":5}
+125s measured catcher_detail_320x640 {"text_clip:B":1,"text_size:C":5,"tap_size:C":3}
+130s measured card_320x640 {"contrast:C":1,"text_size:C":12,"pixel:D":1,"tap_size:C":11,"idle:D":1}
+done 130s {"text_clip":{"A":0,"B":4,"C":0,"D":0},"text_overflow":{"A":0,"B":0,"C":0,"D":0},"text_overlap":{"A":0,"B":0,"C":0,"D":0},"overdraw":{"A":0,"B":0,"C":0,"D":0},"tap_size":{"A":0,"B":7,"C":190,"D":0},"tap_overlap":{"A":0,"B":0,"C":0,"D":0},"tap_offscreen":{"A":0,"B":0,"C":0,"D":0},"pixel":{"A":0,"B":0,"C":2,"D":8},"contrast":{"A":0,"B":3,"C":12,"D":0},"text_size":{"A":0,"B":0,"C":114,"D":0},"idle":{"A":0,"B":0,"C":0,"D":3}}
