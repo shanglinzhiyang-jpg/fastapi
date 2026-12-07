@@ -4,3 +4,8 @@ O57zd1 390x844 {"sign":{"step":2,"z":0},"steps":3,"scenes":{"F":2,"G":3},"errs":
 O57zd1 320x640 {"sign":{"step":2,"z":0},"steps":3,"scenes":{"F":2,"G":3},"errs":0,"end":null}
 DONE O57zd1
 ==> c2shotF_O57zd2 10:16:54
+EXIT c2shotF_O57zd2 0
+O57zd2 390x844 {"sign":{"step":2,"z":0},"steps":3,"scenes":{"F":2,"G":3},"errs":0,"end":null}
+O57zd2 320x640 {"sign":{"step":2,"z":0},"steps":3,"scenes":{"F":2,"G":3},"errs":0,"end":null}
+DONE O57zd2
+CI4B_F_DONE 10:22:33

@@ -1,2 +1,5 @@
 heavy.sh: browser を待つ（見積もりの合計 8000 MiB＋2600／上限 13500・空き 12813 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
 heavy.sh: browser を 368 秒待って始めた
+O57zd1 390x844 {"relief":{"at":73,"label":"シコースキー","after":{"cmdPit":"p48","name":"シコースキー"}},"steps":75,"scenes":{"D":75},"errs":0,"end":null}
+O57zd1 320x640 {"relief":{"at":42,"label":"シコースキー","after":{"cmdPit":"p48","name":"シコースキー"}},"steps":45,"scenes":{"D":45},"errs":0,"end":null}
+DONE O57zd1

@@ -5,3 +5,6 @@ stage.manual（新しい確かめ）：n 3・不合格 0
 印のついた行：前 21 → 後 0
 B-T3 PASS
 ==> same_hl 10:08:05
+EXIT same_hl 0
+SAME-ALL PASS
+==> innsave 10:20:59

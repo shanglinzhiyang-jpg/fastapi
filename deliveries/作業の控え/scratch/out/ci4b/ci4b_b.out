@@ -7,3 +7,7 @@ EXIT c2shot360_O57zd1 0
 O57zd1 360x780 {"steps":248,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":"done"}
 DONE O57zd1
 ==> c2shotD_O57zd1 10:12:52
+EXIT c2shotD_O57zd1 0
+O57zd1 320x640 {"relief":{"at":42,"label":"シコースキー","after":{"cmdPit":"p48","name":"シコースキー"}},"steps":45,"scenes":{"D":45},"errs":0,"end":null}
+DONE O57zd1
+==> c2shot2_O57zd2 10:21:18
