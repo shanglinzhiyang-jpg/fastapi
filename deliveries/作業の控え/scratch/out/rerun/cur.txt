@@ -122,11 +122,29 @@ out/ci4a4b/ci4a4_a.out:EXIT exp_152y_1 0 end=21:51:30 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT exp_152y_2 0 end=21:52:33 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT exp_152z_1 0 end=21:52:59 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT exp_152z_2 0 end=21:54:33 others_end=[3]
+out/ci4a4b/ci4a4_a.out:EXIT fix2_152y 0 end=22:10:47 others_end=[1]
+out/ci4a4b/ci4a4_a.out:EXIT fix2_152z 0 end=22:14:00 others_end=[6]
+out/ci4a4b/ci4a4_a.out:EXIT memo_152y 0 end=22:10:54 others_end=[1]
+out/ci4a4b/ci4a4_a.out:EXIT own2_152y 0 end=22:12:02 others_end=[6]
+out/ci4a4b/ci4a4_a.out:EXIT qcmp22 0
+out/ci4a4b/ci4a4_a.out:EXIT quick_152y 0 end=22:10:26 others_end=[2]
+out/ci4a4b/ci4a4_a.out:EXIT quick_152z 0 end=22:10:45 others_end=[1]
+out/ci4a4b/ci4a4_a.out:EXIT same_hl 0 end=22:09:17 others_end=[2]
 out/ci4a4b/ci4a4_a.out:EXIT t4_152y 0 end=21:56:37 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT t4_152z 0 end=21:57:17 others_end=[3]
+out/ci4a4b/ci4a4_a.out:EXIT t5_152z 0 end=22:00:09 others_end=[2]
 out/ci4a4b/ci4a4_b.out:EXIT perf_ze7_1 0 end=21:55:45 others_end=[3]
+out/ci4a4b/ci4a4_b.out:EXIT perf_ze7_2 0 end=22:05:44 others_end=[2]
+out/ci4a4b/ci4a4_b.out:EXIT perf_ze7_3 0 end=22:12:00 others_end=[6]
+out/ci4a4b/ci4a4_b.out:EXIT perf_ze7b_1 0 end=22:00:10 others_end=[2]
+out/ci4a4b/ci4a4_b.out:EXIT perf_ze7b_2 0 end=22:04:17 others_end=[3]
+out/ci4a4b/ci4a4_b.out:EXIT perf_ze7b_3 0 end=22:10:24 others_end=[2]
 out/ci4a4b/ci4a4_b.out:EXIT perf_zf6_1 0 end=21:57:10 others_end=[3]
+out/ci4a4b/ci4a4_b.out:EXIT perf_zf6_2 0 end=22:01:22 others_end=[3]
+out/ci4a4b/ci4a4_b.out:EXIT perf_zf6_3 0 end=22:15:14 others_end=[7]
 out/ci4a4b/ci4a4_b.out:EXIT perf_zf6sh_1 0 end=21:58:47 others_end=[3]
+out/ci4a4b/ci4a4_b.out:EXIT perf_zf6sh_2 0 end=22:03:08 others_end=[2]
+out/ci4a4b/ci4a4_b.out:EXIT perf_zf6sh_3 0 end=22:07:02 others_end=[2]
 out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf5 0 end=21:52:53 others_end=[3]
 out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf6 0 end=21:54:23 others_end=[3]
 out/ci4b/ci4b_a.out:B-T3 PASS
@@ -589,17 +607,22 @@ out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE・CI4H1
 out/r109/wait_go.out:R109-DONE 18:58:06
 out/r109/wait_go.out:r109 start 17:24:50
 out/r110/bp5_map.log:EXIT 1
+out/r110/done.txt:R101-DONE
 out/r110/p61_done.txt:P61-DONE
+out/r110/started.txt:r110 end 22:10:42
 out/r110/started.txt:r110 start 20:23:48
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE 18:15:33
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE・CI4A3_A_DONE 19:25:52（待ちの台本の版2）
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE・CI4A3_A_DONE・CI4A2_C2_DONE 19:33:47（待ちの台本の版3）
+out/r110/wait_go.out:R110-DONE 22:10:42
 out/r110/wait_go.out:r110 start 20:23:48
 out/r110/wait_go.out:（18:2x 待ち合わせを止めて、CI4A2_C_DONE も待つように直して始めなおした）
 out/r110/wait_go.out:（版1の待ち wait_go.sh を止めた。本体A-3 の列の終わり CI4A3_A_DONE も待つ版2 wait_go2.sh で始めなおす。始めた時刻は次の行）
 out/r110/wait_go.out:（版2の待ち wait_go2.sh を止めた。A2-T12 のブラウザの測りなおしの終わり CI4A2_C2_DONE も待つ版3 wait_go3.sh で始めなおす。始めた時刻は次の行）
+out/r111/started.txt:r111 start 22:10:50
 out/r111/wait_go.out:==> wait R110-DONE・CI4E5_ALL_DONE 16:44:15
+out/r111/wait_go.out:r111 start 22:10:50
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15
 out/rl/rl_a.out:EXIT quick 0
 out/rl/rl_a.out:EXIT same_hl 0
