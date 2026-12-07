@@ -9,3 +9,5 @@ EXIT d1_after_legacy 0
 ==> d1_after_shadow 01:37:46
 EXIT d1_after_shadow 0
 ==> d1_after_physics-v1 02:21:32
+EXIT d1_after_physics-v1 0
+LANE_FH3_DONE 03:34:36

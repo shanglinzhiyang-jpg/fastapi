@@ -9,3 +9,4 @@ SUMMARY pass 29 fail 0 unverified 1
 ==> k4_152c 02:09:57
 EXIT k4_152c 0
 ==> k4_146 03:01:14
+ci4_final.sh を 03:33 に止めた（k4_146 の待ちの子 5012 は残す。残りは ci4_s31a/b に置きかえ）

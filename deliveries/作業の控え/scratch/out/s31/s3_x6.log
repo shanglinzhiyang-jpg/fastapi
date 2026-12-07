@@ -20,3 +20,8 @@ physics-v1 on {"peak":766.3,"heap2":252,"nS":180,"done":72,"dtx":{"n":0,"stop":0
 physics-v1 off {"peak":799.1,"heap2":220,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
 physics-v1 off {"peak":810.5,"heap2":219.9,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
 physics-v1 on {"peak":814.7,"heap2":220.1,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}
+physics-v1 on {"peak":803.4,"heap2":220,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}
+physics-v1 off {"peak":773.9,"heap2":219.4,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
+PASS X-6[physics-v1] 最大 30 日のあいだの JS のヒープの最大（毎日の処理のあとと1日の終わり、gc しない）の中央値が、包みなし＋状態の JSON の長さ×3 以下（3 回ずつ交互） {"peakOnMB":803.4,"peakOffMB":799.1,"limitMB":812.5,"stateJsonMB":4.5,"peaksOn":[766.3,814.7,803.4],"peaksOff":[799.1,810.5,773.9],"samples":180}
+PASS X-6[physics-v1] 30日のあと 30 日のあとのヒープ（M4 の測り方）の中央値が、包みなしの中央値の +10% 以内（3 回ずつ交互） {"heapOnMB":220.1,"heapOffMB":219.9,"ratio":1.001,"on":[252,220.1,220],"off":[220,219.9,219.4],"left":[0,0,0,0,0,0]}
+SUMMARY pass 4 fail 2

@@ -11,3 +11,6 @@ EXIT bp4_tx 0
 EXIT bp4_commit 0
 11/12 PASS（178 秒）
 ==> same_hl 02:17:52
+EXIT same_hl 0
+SAME-ALL PASS
+LANE_S31_DONE 03:28:50

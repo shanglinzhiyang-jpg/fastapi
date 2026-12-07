@@ -1,3 +1,5 @@
 heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 12836 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/10945/cmdline: No such file or directory
 /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/24213/cmdline: No such file or directory
+heavy.sh: hl を 4176 秒待って始めた
+{"lbl":"2004年 巨人 1シーズン","new":["90a335555f932f53",140],"old":["90a335555f932f53",140],"same":true}
