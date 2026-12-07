@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 12000 MiB＋4000／上限 13500・空き 4175 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+heavy.sh: hl を 247 秒待って始めた
+IDENT headless155 total 19351 got 19351 state 925182209861d357 err 0 act null
+B1_IDENT_DONE

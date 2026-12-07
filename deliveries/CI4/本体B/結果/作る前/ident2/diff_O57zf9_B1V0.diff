@@ -1,0 +1,208 @@
+135922a135923,135924
+> // 本体B-1（計画 deliveries/CI4/本体B/CI4_BODY_B_PLAN.md §1・§7）：記録に実投球の予測（着いた所の反応の6区分 react.act・合意した狙いの6区分 react.agr・着いた球の値 cAct）を足す。
+> //   係数を1つの凍った入れ物 CI4SH_K にまとめる（式の形は v0 と同じ。CI4SH_K0 が v0 の値）。評価は実投球・結果を使わない（実投球は評価のあとで記録の行を選ぶのに読むだけ）。
+135943c135945
+< const CI4SH_VER = Object.freeze({ model: 'ci4s-v0', depth: 2, cap: 20000, plan: 'CI4_BODY_A_PLAN §6・CI4_BODY_A2_PLAN' });
+---
+> const CI4SH_VER = Object.freeze({ model: 'ci4s-v0', depth: 2, cap: 20000, plan: 'CI4_BODY_A_PLAN §6・CI4_BODY_A2_PLAN・CI4_BODY_B_PLAN §1・§7' });
+135945a135948,135950
+> // 本体B-1（§7.3）：係数の入れ物。CI4SH_K0＝v0 の値（縮める重み wb・wp は CI4SH_LG と同じ値）。CI4SH_K＝評価に使う値（校正の種で合わせた値。合わせる前は v0 と同じ）
+> const CI4SH_K0 = Object.freeze({ wb: 200, wp: 300, chase: 0.245, whiffOut: 0.05, whiffIn: -0.014, swingSlope: 0.015, foulOut: 0.033, foulIn: -0.008, calledOut: 0.012, obsW: 0.06, sd0: 0.145, sdCtl: 0.0015, sdFat: 0.12, sdSense: 0.04 });
+> const CI4SH_K = Object.freeze({ wb: 200, wp: 300, chase: 0.245, whiffOut: 0.05, whiffIn: -0.014, swingSlope: 0.015, foulOut: 0.033, foulIn: -0.008, calledOut: 0.012, obsW: 0.06, sd0: 0.145, sdCtl: 0.0015, sdFat: 0.12, sdSense: 0.04 });
+135964c135969
+<     games: 0, noN: 0, noNKind: {}, byKind: {}, rebuilt: 0, rebuiltDrop: 0, dupKey: 0, dropped: 0 });
+---
+>     games: 0, noN: 0, noNKind: {}, byKind: {}, rebuilt: 0, rebuiltDrop: 0, dupKey: 0, dropped: 0, actN: 0, actNull: 0, actMis: 0, agrNull: 0 });   // 本体B-1：実投球の予測を書いた数・書けなかった数
+135975c135980
+<   const CFG_HASH = hashOf(CI4SH_LG, CI4SH_VER);
+---
+>   const CFG_HASH = hashOf(Object.assign({}, CI4SH_LG, { K: CI4SH_K }), CI4SH_VER);   // 本体B-1：係数も鍵に入れる
+135987a135993
+>     if (x.actOk) S.actN += sg; if (x.actNull) S.actNull += sg; if (x.actMis) S.actMis += sg; if (x.agrNull) S.agrNull += sg;   // 本体B-1
+136054,136055c136060,136061
+<   const log5 = (xb, nb, xp, np, lg) => {
+<     const pb = cl((xb + lg * CI4SH_LG.wb) / (nb + CI4SH_LG.wb), 0.001, 0.999), pp = cl((xp + lg * CI4SH_LG.wp) / (np + CI4SH_LG.wp), 0.001, 0.999);
+---
+>   const log5 = (xb, nb, xp, np, lg, K = CI4SH_K) => {
+>     const pb = cl((xb + lg * K.wb) / (nb + K.wb), 0.001, 0.999), pp = cl((xp + lg * K.wp) / (np + K.wp), 0.001, 0.999);
+136058c136064
+<   const model = v => {
+---
+>   const model = (v, K = CI4SH_K) => {
+136060c136066
+<     const walk = log5(b.bb, b.pa, p.bb, p.bf, L.bb), k = log5(b.k, b.pa, p.k, p.bf, L.k), hbp = log5(b.hbp, b.pa, p.hbp, p.bf, L.hbp), hr = log5(b.hr, b.pa, p.hr, p.bf, L.hr);
+---
+>     const walk = log5(b.bb, b.pa, p.bb, p.bf, L.bb, K), k = log5(b.k, b.pa, p.k, p.bf, L.k, K), hbp = log5(b.hbp, b.pa, p.hbp, p.bf, L.hbp, K), hr = log5(b.hr, b.pa, p.hr, p.bf, L.hr, K);
+136062c136068
+<     const babip = log5(Math.max(0, b.h - b.hr), bip, Math.max(0, p.h - p.hr), pip, L.babip);
+---
+>     const babip = log5(Math.max(0, b.h - b.hr), bip, Math.max(0, p.h - p.hr), pip, L.babip, K);
+136082c136088
+<   const execOf = (v, M, j) => {
+---
+>   const execOf = (v, M, j, K = CI4SH_K) => {
+136084c136090
+<     const sd = cl(0.145 - (v.ctl - 50) * 0.0015 + 0.12 * fat - 0.040 * cl(2 * v.sensed[j], -1, 1) + (j ? 0.012 : 0), 0.045, 0.32);
+---
+>     const sd = cl(K.sd0 - (v.ctl - 50) * K.sdCtl + K.sdFat * fat - K.sdSense * cl(2 * v.sensed[j], -1, 1) + (j ? 0.012 : 0), 0.045, 0.32);
+136090,136091c136096,136097
+<   const rowsAt = (v, M, T, b, s) => {
+<     const rates = leadRates(M, b, s), chase = 0.245, zoneShare = cl(1 - rates.ball / (1 - chase), 0.15, 0.94), swingZone = cl(1 - 0.58 * rates.strike / zoneShare, 0.38, 0.97);
+---
+>   const rowsAt = (v, M, T, b, s, K = CI4SH_K) => {
+>     const rates = leadRates(M, b, s), chase = K.chase, zoneShare = cl(1 - rates.ball / (1 - chase), 0.15, 0.94), swingZone = cl(1 - 0.58 * rates.strike / zoneShare, 0.38, 0.97);
+136094,136095c136100,136101
+<     const inp = out => { const sw = cl((out ? chase : swingZone) + (s - 1) * 0.015, 0.03, 0.98), hp = out ? cl(rates.hbp / prior, 0, 0.10) : 0;
+<       return { sw, hp, swing: sw * (1 - hp), take: (1 - sw) * (1 - hp), foul: cl(fq + (out ? 0.033 : -0.008), 0.12, 0.80), called: v.abs ? (out ? 0 : 1) : out ? 0.012 + (v.frame - 50) * 0.00008 : 0.99 }; };
+---
+>     const inp = out => { const sw = cl((out ? chase : swingZone) + (s - 1) * K.swingSlope, 0.03, 0.98), hp = out ? cl(rates.hbp / prior, 0, 0.10) : 0;
+>       return { sw, hp, swing: sw * (1 - hp), take: (1 - sw) * (1 - hp), foul: cl(fq + (out ? K.foulOut : K.foulIn), 0.12, 0.80), called: v.abs ? (out ? 0 : 1) : out ? K.calledOut + (v.frame - 50) * 0.00008 : 0.99 }; };
+136099c136105
+<       const miss = cl(whiff + (o ? 0.05 : -0.014) - 0.06 * obs - v.roleMiss, 0.016, 0.70), inplay = X.swing * (1 - miss) * (1 - X.foul);
+---
+>       const miss = cl(whiff + (o ? K.whiffOut : K.whiffIn) - K.obsW * obs - v.roleMiss, 0.016, 0.70), inplay = X.swing * (1 - miss) * (1 - X.foul);
+136120,136122c136126,136129
+<   const evaluate = v => {
+<     const M = model(v), T = term(v, M), leaf = leafOf(M, T), nT = v.types.length, N = nT * 13, E = [];
+<     for (let j = 0; j < nT; j++) E.push(execOf(v, M, j));
+---
+>   const evaluate = (v, K = CI4SH_K) => {
+>     const M = model(v, K), T = term(v, M), leaf = leafOf(M, T), nT = v.types.length, N = nT * 13, E = [];
+>     for (let j = 0; j < nT; j++) E.push(execOf(v, M, j, K));
+>     let R0 = null;   // 本体B-1：根のカウントの反応の行（混ぜる前）
+136124c136131
+<     const agg = (b, s) => { const key = b * 3 + s; let A = aggM.get(key); if (!A) { A = aggOf(v, rowsAt(v, M, T, b, s), E); aggM.set(key, A); } return A; };
+---
+>     const agg = (b, s) => { const key = b * 3 + s; let A = aggM.get(key); if (!A) { const Rw = rowsAt(v, M, T, b, s, K); if (b === v.b && s === v.s) R0 = Rw; A = aggOf(v, Rw, E); aggM.set(key, A); } return A; };
+136139c136146,136148
+<     return { M, T, E, A0, q2, q1, best: argmin(q2), best1: argmin(q1), nodes, N, re0: T.re0 };
+---
+>     // 本体B-1：深さ2の根の続きの値（深さ1。Q(…,2) の中で計算して覚えた値を読むだけなので、節の数 nodes は変わらない）
+>     const n0 = nodes, cvb = v.b === 3 ? T.walk : V(v.b + 1, v.s, 1), cvs = v.s === 2 ? T.afterOut : V(v.b, v.s + 1, 1), cont = { vb: cvb, vs: cvs, vf: v.s === 2 ? V(v.b, v.s, 1) : cvs }; nodes = n0;
+>     return { M, T, E, A0, R0, cont, q2, q1, best: argmin(q2), best1: argmin(q1), nodes, N, re0: T.re0 };
+136190c136199
+<         react: { best: reactOf(R.A0, R.best).map(r5), req: req >= 0 ? reactOf(R.A0, req).map(r5) : null },
+---
+>         react: { best: reactOf(R.A0, R.best).map(r5), req: req >= 0 ? reactOf(R.A0, req).map(r5) : null, agr: agr >= 0 ? reactOf(R.A0, agr) : null, act: null },   // 本体B-1：agr・act は丸めない（6区分の和を 1 に保つ）
+136193c136202,136203
+<         nodes: R.nodes, us, exc: manual ? 'MANUAL' : null, cons: cons ? 1 : 0, act: null, res: null, end: null, ver: CI4SH_VER.model } };
+---
+>         nodes: R.nodes, us, exc: manual ? 'MANUAL' : null, cons: cons ? 1 : 0, act: null, res: null, end: null, cAct: null, ver: CI4SH_VER.model },
+>       ev: { R0: R.R0, cont: R.cont, re0: R.re0, types: v.types, agrNull: agr < 0 ? 1 : 0 } };   // 本体B-1：after で実投球の行を選ぶための評価の値（記録には入れない）
+136197a136208,136214
+>     // 本体B-1（§7.1）：着いた所（q.j・q.z）の反応の6区分（混ぜる前の行）と、着いた球の値−RE。q.j が球種の表の番号として正しくない・球種の名前が合わないときは null
+>     const ev = x.ev, xs = x.x; x.ev = null; xs.agrNull = ev ? ev.agrNull : 1;   // 要約に足すのは x.x（addE に渡す物）
+>     if (ev && ev.R0) { const j = q && Number.isInteger(q.j) ? q.j : -1, z = q && Number.isInteger(q.z) ? q.z : -1;
+>       if (j >= 0 && j < ev.types.length && z >= 0 && z < 13 && ev.types[j] === String(q.t)) { const k = (j * 13 + z) * 10, R0 = ev.R0, c = ev.cont;
+>         r.react.act = [R0[k], R0[k + 1], R0[k + 2], R0[k + 3], R0[k + 4], R0[k + 5] + R0[k + 6] + R0[k + 7]];
+>         r.cAct = R0[k] * c.vb + (R0[k + 1] + R0[k + 2]) * c.vs + R0[k + 3] * c.vf + R0[k + 9] - ev.re0; xs.actOk = 1; }
+>       else if (j >= 0 && j < ev.types.length && z >= 0 && z < 13) xs.actMis = 1; else xs.actNull = 1; } else xs.actNull = 1;
+136291c136308,136309
+<       records: ST.live, cap: CI4SH_VER.cap, dropped: S.dropped, games: S.games };
+---
+>       records: ST.live, cap: CI4SH_VER.cap, dropped: S.dropped, games: S.games,
+>       act: { n: S.actN, nul: S.actNull, typeMismatch: S.actMis, agrNull: S.agrNull, note: '本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）' } };
+136310a136329,136334
+>     // 本体B-1 B1-4：1つの試合の記録（古い順・最初の lim 件の写し）。画面の「1球の記録」の表が使う
+>     game: (gk, lim) => {
+>       const n = lim == null ? 1000 : Number(lim); if (!Number.isInteger(n) || n < 1 || n > 1000) return { ok: false, code: 'BAD_ARGS', err: 'lim は 1〜1000 の整数' };
+>       if (gk == null || gk === '') return { ok: false, code: 'BAD_ARGS', err: 'gk（recentGames の試合の鍵）が無い' };
+>       const L = liveRecs().filter(e => e.gk === gk); return { ok: true, gk, total: L.length, limit: n, records: cp(L.slice(0, n).map(e => e.rec)) };
+>     },
+136317c136341
+<     _test: { view, evaluate, model, execOf, distOf, rowsAt, aggOf, term, leafOf, scatter, reactOf, hashOf, kindOf }
+---
+>     _test: { view, evaluate, model, execOf, distOf, rowsAt, aggOf, term, leafOf, scatter, reactOf, hashOf, kindOf, K: CI4SH_K, K0: CI4SH_K0 }   // 本体B-1：evaluate(v, K) で係数を渡せる
+136318a136343,136434
+> }
+> 
+> 
+> /* ==== TEAM MANAGEMENT AI 1.0 OFFSEASON 2.0 — O53 / tm_O53_99_zzci4v.js ==== */
+> // ============================================================================================
+> // CI4 本体B-1 B1-4（計画 deliveries/CI4/本体B/CI4_BODY_B_PLAN.md §7.9）：分析タブの「捕手リードAIの保存中の試合」の下に、
+> // たたんだ欄「CI4（新しい評価）：shadow の記録（読むだけ）」を1つ足す。書いた時刻はファイルの保存の時刻を見ること。
+> //  ・読むのは CI4SH_API（status・read・game）だけ。数字は記録の値（割合は記録の数から数えた物）だけ。無い値は「未記録」。理由の文は作らない。
+> //  ・ゲームの状態・記録・乱数・セーブにさわらない（開いた欄・選んだ試合はモジュールの変数。セーブに入れない）。
+> //  ・表は分析タブの既存の部品（aiuiTbl・ci4Lazy・ci4TblFit・ci4MoreBtn・ci4Defs）をそのまま使う。__CI4_OFF のときは足さない。
+> // ============================================================================================
+> {
+>   const V = { mine: 'mine', gk: null };   // 見た目の状態（自分の球団の試合だけか・選んだ試合）。セーブに入れない
+>   const has = () => typeof CI4SH_API !== 'undefined' && CI4SH_API && typeof CI4SH_API.read === 'function';
+>   const myTeam = N => (N && N.mgr && N.mgr.team) || (N && N.me && N.me.team) || null;
+>   // 試合ID（例 2004-R-0-G-S-g1）からホーム・ビジター（形がちがうときは null）
+>   const gidTeams = gid => { const m = String(gid == null ? '' : gid).split('-'); return m.length >= 6 && TEAM[m[3]] && TEAM[m[4]] ? { h: m[3], a: m[4] } : null; };
+>   const gName = g => { const t = gidTeams(g.gid); return t ? `${g.y != null ? g.y + '年 ' : ''}${plogTm(t.h)}－${plogTm(t.a)}` : String(g.gid == null ? '未記録' : g.gid); };
+>   const NA = '未記録';
+>   const pt = t => t == null ? NA : (PT_N[t] || String(t));
+>   const zn = z => Number.isInteger(z) && z >= 0 && z < ZONE_NAME.length ? ZONE_NAME[z] : NA;
+>   const tz = c => c && c.t != null ? `${pt(c.t)}・${zn(c.z)}` : NA;
+>   const f3 = x => typeof x === 'number' && isFinite(x) ? x.toFixed(3) : NA;
+>   const rateCell = (k, n) => n ? `${ci4P1(k / n)}<small class="ci4-ci">${k.toLocaleString()}/${n.toLocaleString()}</small>` : `—<small class="ci4-ci">分母 0</small>`;
+>   const nn = x => typeof x === 'number' && isFinite(x) ? x.toLocaleString() : NA;
+>   function section(N, dlg, pane) {
+>     for (const o of pane.querySelectorAll(':scope>.ci4-v')) o.remove();
+>     if (!has()) return;
+>     ci4Css(dlg || pane); const wrap = aiuiE('div', 'ci4-v', pane); if (typeof PLOG_ST !== 'undefined' && PLOG_ST.src === 'all') wrap.classList.add('zpl-hide');
+>     ci4Lazy(wrap, 'vsh', 'CI4（新しい評価）：shadow の記録（読むだけ）', (body, run) => {
+>       const st = CI4SH_API.status(N), R = CI4SH_API.read({ limit: 1 }), S = R && R.ok ? R.summary : null;
+>       // 1. 説明
+>       const modeJp = st.mode === 'shadow' ? 'shadow（1035 FINAL の配球はそのまま。新しい評価を横で計算して記録する）' : st.mode === 'legacy' ? 'legacy（1035 FINAL だけ。新しい評価は計算しない）' : String(st.mode);
+>       aiuiE('p', 'aiui-note', body, `いまのモード：${modeJp}。評価の型：${st.model}。記録：${nn(S ? S.records : st.records)}球／上限 ${nn(S ? S.cap : null)}球（上限で消えた記録 ${nn(S ? S.dropped : null)}球）。評価の誤り：${nn(S ? S.err : null)}件。`);
+>       aiuiE('p', 'aiui-note', body, 'shadow の記録はメモリだけにあり、セーブに入りません（別のセーブを開くと消えます）。上限をこえると古い球から消えます。');
+>       if (!S || !S.records) {
+>         aiuiE('p', 'aiui-note', body, '記録がありません。shadow は、いまは AI専用ヘッドレスモード（setCi4Mode）でだけ選べます。遊ぶ画面からは選べません。');
+>         defs(body); return;
+>       }
+>       // 2. 全体の要約
+>       const P1 = aiuiPanel(body, '全体の要約（いまある記録の範囲）', 'bars');
+>       aiuiTbl(P1, ['項目', '値'], [
+>         ['計算した球', nn(S.n)],
+>         ['1035 の要求と CI4 の最良が同じ（球種と区画）', rateCell(S.sameReq, S.reqN)],
+>         ['球種が同じ', rateCell(S.sameType, S.reqN)],
+>         ['区画が同じ', rateCell(S.sameZone, S.reqN)],
+>         ['期待失点の差の平均（要求−最良）', f3(S.dqMean)],
+>         ['合意した狙いと CI4 の最良が同じ', rateCell(S.sameAgr, S.agrN)],
+>         ['手動の球（一致から外す）', nn(S.manual)],
+>         ['監督の指示（作戦）の球（一致から外す）', nn(S.cons)],
+>         ['実投球の予測を書いた球', S.act ? `${nn(S.act.n)}<small class="ci4-ci">書けなかった ${nn(S.act.nul + S.act.typeMismatch)}</small>` : NA]
+>       ].map(r => [ci4Esc(r[0]), r[1]]), true);
+>       // 3. 試合ごと
+>       const my = myTeam(N), all = (R.recentGames || []).slice().reverse(), mineOk = V.mine === 'mine' && my,
+>         rows = mineOk ? all.filter(g => { const t = gidTeams(g.gid); return t && (t.h === my || t.a === my); }) : all;
+>       const P2 = aiuiPanel(body, '試合ごと（新しい順・最大 20 試合）', 'list');
+>       const bar = aiuiE('div', 'aifilters aiui-fbar', P2);
+>       plogSel(bar, '試合', [['mine', '自分の球団の試合'], ['all', 'すべての試合']], V.mine, v => { V.mine = v || 'mine'; run(); });
+>       if (V.mine === 'mine' && !my) aiuiE('p', 'aiui-note', P2, '自分の球団が決まっていないので、すべての試合を出しています。');
+>       if (!rows.length) aiuiE('p', 'aiui-note', P2, '記録のある試合がありません（記録の新しい 20 試合の中）。');
+>       else aiuiTbl(P2, ['試合', '球数', '1035 の要求と同じ', '期待失点の差の平均', '手動', '作戦'], rows.map(g => [
+>         `${ci4Esc(gName(g))}<small class="ci4-ci">${ci4Esc(g.gid)}</small>`, nn(g.n), rateCell(g.sameReq, g.reqN), f3(g.dqMean), nn(g.manual), nn(g.cons)]), true);
+>       // 4. 1球の記録
+>       if (rows.length) {
+>         if (!rows.some(g => g.gk === V.gk)) V.gk = rows[0].gk;
+>         const P3 = aiuiPanel(body, '1球の記録（選んだ試合・古い順）', 'target');
+>         const bar2 = aiuiE('div', 'aifilters aiui-fbar', P3);
+>         plogSel(bar2, '試合', rows.map((g, i) => [String(i), `${gName(g)}（${g.n}球）`]), String(rows.findIndex(g => g.gk === V.gk)), v => { const g = rows[Number(v)]; if (g) V.gk = g.gk; run(); });
+>         const Gm = CI4SH_API.game(V.gk, 1000);
+>         if (!Gm || !Gm.ok) aiuiE('p', 'aiui-note', P3, `この試合の記録を読めませんでした（${ci4Esc(Gm && Gm.err || '理由は不明')}）。`);
+>         else {
+>           const L = Gm.records, shown = CI4_UI.more.vsh ? L : L.slice(0, 40);
+>           aiuiTbl(P3, ['回', '打者', 'カウント', '要求', 'CI4 の最良', '実投球', '結果', '差（要求−最良）'], shown.map(r => {
+>             const req = r.exc === 'MANUAL' ? '手動' : tz(r.req), res = r.res ? (PLOG_KN[r.res] || r.res) + (r.end ? '→' + (PLOG_CN[r.end] || r.end) : '') : NA;
+>             return [r.inn != null ? `${r.inn}回${r.bot ? '裏' : '表'}` : NA, ci4Esc(r.bat != null ? plogNm(N, r.bat) : NA), `${r.b}-${r.s}・${r.outs}アウト`,
+>               ci4Esc(req) + (r.cons ? '<small class="ci4-ci">作戦</small>' : ''), ci4Esc(tz(r.best)), ci4Esc(r.act ? tz(r.act) : NA), ci4Esc(res), f3(r.dq)]; }), true);
+>           if (L.length > 40) { aiuiE('p', 'aiui-note', P3, CI4_UI.more.vsh ? `この試合の記録 ${L.length}球を全部出しています。` : `最初の 40球を出しています。ほかに ${L.length - 40}球あります。`); ci4MoreBtn(P3, 'vsh', CI4_UI.more.vsh ? '最初の40球だけにする' : 'すべて出す', run); }
+>           if (Gm.total > L.length) aiuiE('p', 'aiui-note', P3, `この試合の記録は ${Gm.total}球あり、最初の ${L.length}球まで読んでいます。`);
+>         }
+>       }
+>       defs(body);
+>     });
+>   }
+>   function defs(body) {
+>     ci4Defs(body, [['要求', '捕手リードAI（1035 FINAL）が選んだ第1候補の球種と区画'], ['CI4 の最良', 'shadow の評価（深さ2）で、期待失点（値−RE）が一番小さい候補の球種と区画'],
+>       ['実投球', '実際に投げた球種と、着いた区画'], ['差（要求−最良）', '同じ shadow の評価で、要求の期待失点 − 最良の期待失点。0 なら同じ値で、大きいほど shadow の評価では要求が不利'],
+>       ['手動・作戦', '手動で選んだ球と監督の指示の球。1035 の要求と同じかどうかの割合から外す'], ['未記録', 'その値が記録に無い（理由は作りません）']]);
+>   }
+>   if (typeof AIUI_VIEW !== 'undefined' && AIUI_VIEW && typeof AIUI_VIEW.analysis === 'function') {
+>     const _an = AIUI_VIEW.analysis;
+>     AIUI_VIEW.analysis = function (N, sc, dlg, pane, St) { const r = _an.apply(this, arguments); try { if (!CI4_OFF() && pane && typeof document !== 'undefined') section(N, dlg, pane); } catch (e) { console.error('[ci4v] analysis', e); } return r; };
+>   }
