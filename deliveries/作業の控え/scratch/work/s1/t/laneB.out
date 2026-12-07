@@ -2,3 +2,6 @@
 EXIT zh_legacy 0
 SUMMARY {"pass":19,"fail":0}
 ==> zh_shadow 23:42:32
+EXIT zh_shadow 0
+SUMMARY {"pass":19,"fail":0}
+==> zh_physics 01:48:16

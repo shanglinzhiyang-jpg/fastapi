@@ -5,3 +5,5 @@ SUMMARY pass 22 fail 0
 EXIT s3_e3 0
 SUMMARY pass 2 fail 0
 ==> d1_after_legacy 00:13:58
+EXIT d1_after_legacy 0
+==> d1_after_shadow 01:37:46

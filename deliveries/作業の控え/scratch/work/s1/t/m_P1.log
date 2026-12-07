@@ -1,3 +1,4 @@
 heavy.sh: meas を待つ（見積もりの合計 3800 MiB＋7200／上限 13500・空き 12677 MiB・browser 1 big 0 zh 0 meas 0 hl 0）
 heavy.sh: line 60: /proc/3254/cmdline: No such file or directory
 heavy.sh: line 61: /proc/3188/cmdline: No such file or directory
+heavy.sh: meas を 6998 秒待って始めた
