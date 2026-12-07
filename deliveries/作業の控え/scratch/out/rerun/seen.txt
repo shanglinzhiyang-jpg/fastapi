@@ -140,17 +140,25 @@ out/ci4a4b/ci4a4_a.out:EXIT quick_152y 0 end=22:10:26 others_end=[2]
 out/ci4a4b/ci4a4_a.out:EXIT quick_152z 0 end=22:10:45 others_end=[1]
 out/ci4a4b/ci4a4_a.out:EXIT same_hl 0 end=22:09:17 others_end=[2]
 out/ci4a4b/ci4a4_a.out:EXIT shA2_152y 0 end=22:44:19 others_end=[3]
+out/ci4a4b/ci4a4_a.out:EXIT shA2_152z 0 end=23:01:22 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT t4_152y 0 end=21:56:37 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT t4_152z 0 end=21:57:17 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT t5_152z 0 end=22:00:09 others_end=[2]
 out/ci4a4b/ci4a4_b.out:EXIT gc_ze7_1 0 end=22:37:00 others_end=[6]
+out/ci4a4b/ci4a4_b.out:EXIT gc_ze7_2 0 end=23:02:25 others_end=[3]
+out/ci4a4b/ci4a4_b.out:EXIT gc_ze7_3 0 end=23:12:04 others_end=[4]
 out/ci4a4b/ci4a4_b.out:EXIT gc_ze7b_1 0 end=22:40:33 others_end=[6]
 out/ci4a4b/ci4a4_b.out:EXIT gc_ze7b_2 0 end=22:56:04 others_end=[5]
+out/ci4a4b/ci4a4_b.out:EXIT gc_ze7b_3 0 end=23:08:45 others_end=[4]
 out/ci4a4b/ci4a4_b.out:EXIT gc_zf5_1 0 end=22:41:31 others_end=[4]
+out/ci4a4b/ci4a4_b.out:EXIT gc_zf5_2 0 end=23:00:45 others_end=[4]
+out/ci4a4b/ci4a4_b.out:EXIT gc_zf5_3 0 end=23:10:44 others_end=[4]
 out/ci4a4b/ci4a4_b.out:EXIT gc_zf6_1 0 end=22:38:13 others_end=[6]
 out/ci4a4b/ci4a4_b.out:EXIT gc_zf6_2 0 end=22:43:47 others_end=[4]
+out/ci4a4b/ci4a4_b.out:EXIT gc_zf6_3 0 end=23:15:21 others_end=[5]
 out/ci4a4b/ci4a4_b.out:EXIT gc_zf6sh_1 0 end=22:39:27 others_end=[6]
 out/ci4a4b/ci4a4_b.out:EXIT gc_zf6sh_2 0 end=22:44:57 others_end=[3]
+out/ci4a4b/ci4a4_b.out:EXIT gc_zf6sh_3 0 end=23:06:19 others_end=[4]
 out/ci4a4b/ci4a4_b.out:EXIT perf_ze7_1 0 end=21:55:45 others_end=[3]
 out/ci4a4b/ci4a4_b.out:EXIT perf_ze7_2 0 end=22:05:44 others_end=[2]
 out/ci4a4b/ci4a4_b.out:EXIT perf_ze7_3 0 end=22:12:00 others_end=[6]
@@ -191,6 +199,8 @@ out/ci4b/ci4b_f.out:EXIT c2shotF_O57zd1 0
 out/ci4b/ci4b_f.out:EXIT c2shotF_O57zd2 0
 out/ci4b/ci4b_go.out:CI4B_BUILD_DONE 10:02:39
 out/ci4b/ci4b_go.out:EXIT factmap 0
+out/ci4b1/b1cal_lane.out:EXIT cap_2004G_101 0 end=23:11:30 others_end=[4]
+out/ci4b1/b1cal_lane.out:EXIT cap_2004G_102 0 end=23:14:15 others_end=[4]
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0
@@ -572,6 +582,11 @@ out/f282/f282_lane.out:EXIT sh_O57zf7_d1 0 end=21:27:41 others_end=[4]
 out/f282/f282_lane.out:EXIT shot_O57zf6 0 end=21:20:31 others_end=[4]
 out/f282/f282_lane.out:EXIT shot_O57zf7 0 end=21:21:51 others_end=[4]
 out/f282/f282_lane.out:F282_DONE 21:44:21
+out/f512/f512_lane.out:EXIT judge 0 end=23:11:33 others_end=[4]
+out/f512/f512_lane.out:EXIT run_n155 0 end=23:10:55 others_end=[4]
+out/f512/f512_lane.out:EXIT run_o154 143 end=23:09:29 others_end=[4]
+out/f512/f512_lane.out:EXIT t5 0 end=23:15:29 others_end=[5]
+out/f512/f512_lane.out:EXIT t6 0 end=23:12:15 others_end=[4]
 out/lane2/lane2.out:==> pre3 20:23:21
 out/lane2/lane2.out:==> s31_t2 20:34:05
 out/lane2/lane2.out:==> s31_t4 20:23:58
