@@ -47,3 +47,4 @@ out/s31/laneX6D.out:LANE_X6D_DONE 04:08:59
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneB.out:S1_LANE_B_DONE 04:21:12
 work/s1/t/laneC.out:S1_LANE_C_DONE 01:09:12
+work/s1/t/laneD.out:S1_LANE_D_DONE 04:39:08

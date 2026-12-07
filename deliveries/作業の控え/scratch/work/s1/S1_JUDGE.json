@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T04:22:02.705Z",
+ "made": "2026-12-07T04:40:07.516Z",
  "scratch": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad",
  "plan": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/S1_PLAN.md",
  "note": "読むだけの判定。結果が無いものは未確認（PASS を推測しない）。基準は計画の3章・4章のまま",
@@ -9,8 +9,8 @@
   "base_ph": "EXIT 0",
   "z7_a": "EXIT 0",
   "dr_140": "EXIT 0",
-  "dr_141b": "実行中",
-  "dr_141a": "なし",
+  "dr_141b": "EXIT 0",
+  "dr_141a": "待ち",
   "dr_141": "なし",
   "dr_141_sh": "なし",
   "dr_141_ph": "なし",
@@ -44,7 +44,7 @@
   "m_P0": "EXIT 0",
   "m_P1": "EXIT 0",
   "m_P2": "EXIT 0",
-  "m_P3": "実行中",
+  "m_P3": "EXIT 0",
   "eq10_141": "EXIT 0",
   "t_P0_1": "なし",
   "t_P1_1": "なし",
@@ -57,8 +57,8 @@
   "z9/O57w_leg_old": "EXIT 0",
   "z9/O57w_ph_none": "EXIT 0",
   "z9/O57w_ph_ui": "EXIT 0",
-  "z9/O57w_ph_old": "実行中",
-  "z9/O57v_leg_none": "なし",
+  "z9/O57w_ph_old": "EXIT 0",
+  "z9/O57v_leg_none": "実行中",
   "z9/O57v_leg_old": "なし"
  },
  "checks": [
@@ -633,7 +633,7 @@
   {
    "id": "Z-8",
    "st": "未確認",
-   "d": "常駐とセーブ再開（S1A）：dr_141a.json：ファイルが無い（なし）",
+   "d": "常駐とセーブ再開（S1A）：dr_141a.json：ファイルが無い（待ち）",
    "v": null
   },
   {
@@ -687,14 +687,57 @@
   },
   {
    "id": "Z-9[physics-v1]",
-   "st": "未確認",
-   "d": "画面が先に呼ぶ／呼ばない（ブラウザ・O57w）：O57w_ph_old.out 結果の行が無い（途中か失敗）（実行中）",
-   "v": null
+   "st": "PASS",
+   "d": "画面が先に呼ぶ（ui・old）／呼ばない（none）で6日（ブラウザ・O57w）：状態のハッシュが同じ・simRandPerDay が同じ",
+   "v": [
+    {
+     "pre": "none",
+     "nPre": 0,
+     "hash": "ee3f1fa2c9821d1a",
+     "sim": [
+      2055,
+      2689,
+      2012,
+      2046,
+      2645,
+      2034
+     ],
+     "err": 0
+    },
+    {
+     "pre": "ui",
+     "nPre": 820,
+     "hash": "ee3f1fa2c9821d1a",
+     "sim": [
+      2055,
+      2689,
+      2012,
+      2046,
+      2645,
+      2034
+     ],
+     "err": 0
+    },
+    {
+     "pre": "old",
+     "nPre": 820,
+     "hash": "ee3f1fa2c9821d1a",
+     "sim": [
+      2055,
+      2689,
+      2012,
+      2046,
+      2645,
+      2034
+     ],
+     "err": 0
+    }
+   ]
   },
   {
    "id": "Z-9参考[O57v]",
    "st": "未確認",
-   "d": "直す前の版（合否なし）：none ファイルが無い・old ファイルが無い",
+   "d": "直す前の版（合否なし）：none 結果の行が無い（途中か失敗）・old ファイルが無い",
    "v": null
   },
   {
@@ -1270,9 +1313,33 @@
   },
   {
    "id": "測定[P3]",
-   "st": "未確認",
-   "d": "キャッシュの方式 P3 の測定（3シーズン・数える）：m_P3.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "INFO",
+   "d": "P3（丸めない鍵＋上限なし（比べるだけ））：3シーズン終わり。zoneHot の時間の合計は記録なし。RSS は記録なし",
+   "v": {
+    "s1": {
+     "peak": 398,
+     "purge": 0,
+     "evict": 0,
+     "calls": 67935,
+     "hitRate": 0.9941,
+     "miss": 398,
+     "heap": 207613376,
+     "ms": 90210
+    },
+    "sN": {
+     "peak": 1331,
+     "purge": 0,
+     "evict": 0,
+     "calls": 213496,
+     "hitRate": 0.9938,
+     "miss": 1331,
+     "heap": 229516096
+    },
+    "cacheBytes": 407808,
+    "saveBytes": 15037865,
+    "final": "0a0a2b3f361b9ae5",
+    "t": null
+   }
   },
   {
    "id": "4章[方式]",
@@ -1293,21 +1360,154 @@
   },
   {
    "id": "B-0",
-   "st": "未確認",
-   "d": "共有の全数（S1B）：dr_141b.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "PASS",
+   "d": "セーブの木で2つの道筋から届くオブジェクト（S1B・オフのあと／開幕から2日のあと）：ドラフトの記録の共有 0／0。ほかの共有 2／333（直さない。一覧にして報告）",
+   "v": {
+    "S1B": {
+     "opening": {
+      "all": 2,
+      "dr": 0,
+      "other": 2,
+      "others": {
+       "state.npb.tm.off.<id>.arc.<id>.hx.<n> == state.npb.L.players.<id>.hx.<n>": 1,
+       "state.npb.<id>.sale.<n> == state.npb.tm.sale.done.<n>": 1
+      }
+     },
+     "after": {
+      "all": 333,
+      "dr": 0,
+      "other": 333,
+      "others": {
+       "state.npb.tm.off.<id>.arc.<id>.hx.<n> == state.npb.L.players.<id>.hx.<n>": 1,
+       "state.npb.S.log.<n>.s == state.npb.mgr.rep.games.<n>.s": 2,
+       "state.npb.S.log.<n>.ls == state.npb.mgr.rep.games.<n>.ls": 2,
+       "state.npb.S.log.<n>.hi == state.npb.mgr.rep.games.<n>.hi": 2,
+       "state.npb.S.log.<n>.hr == state.npb.mgr.rep.games.<n>.hr": 2,
+       "state.npb.S.log.<n>.bx == state.npb.mgr.rep.games.<n>.bx": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.G.reasons": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.G.effective": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.G.needsWork": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.G.refusals": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.G.failure": 2,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.S.reasons": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.S.effective": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.S.needsWork": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.S.refusals": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.S.failure": 1,
+       "state.npb.S.leadV2.recent.<n>.events.<n>.<n>.proposal == state.npb.S.leadV2.recent.<n>.events.<n>.<n>.proposal": 298,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.T.reasons": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.T.effective": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.T.needsWork": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.T.refusals": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.T.failure": 1,
+       "state.npb.papers.<n>.score.ls.<n> == state.npb.mgr.rep.games.<n>.ls.<n>": 2,
+       "state.npb.<id>.sale.<n> == state.npb.tm.sale.done.<n>": 1,
+       "state.npb.bd.ev.<n>.rk == state.npb.bd.P.<id>.inj.rk": 1
+      }
+     }
+    },
+    "O57v": {
+     "opening": {
+      "all": 100,
+      "dr": 98,
+      "other": 2,
+      "others": {
+       "state.npb.tm.off.<id>.arc.<id>.hx.<n> == state.npb.L.players.<id>.hx.<n>": 1,
+       "state.npb.<id>.sale.<n> == state.npb.tm.sale.done.<n>": 1
+      }
+     },
+     "after": {
+      "all": 431,
+      "dr": 98,
+      "other": 333,
+      "others": {
+       "state.npb.tm.off.<id>.arc.<id>.hx.<n> == state.npb.L.players.<id>.hx.<n>": 1,
+       "state.npb.S.log.<n>.s == state.npb.mgr.rep.games.<n>.s": 2,
+       "state.npb.S.log.<n>.ls == state.npb.mgr.rep.games.<n>.ls": 2,
+       "state.npb.S.log.<n>.hi == state.npb.mgr.rep.games.<n>.hi": 2,
+       "state.npb.S.log.<n>.hr == state.npb.mgr.rep.games.<n>.hr": 2,
+       "state.npb.S.log.<n>.bx == state.npb.mgr.rep.games.<n>.bx": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.G.reasons": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.G.effective": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.G.needsWork": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.G.refusals": 2,
+       "state.npb.S.leadV2.recent.<n>.report.G.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.G.failure": 2,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.S.reasons": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.S.effective": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.S.needsWork": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.S.refusals": 1,
+       "state.npb.S.leadV2.recent.<n>.report.S.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.S.failure": 1,
+       "state.npb.S.leadV2.recent.<n>.events.<n>.<n>.proposal == state.npb.S.leadV2.recent.<n>.events.<n>.<n>.proposal": 298,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.reasons == state.npb.S.leadV2.recent.<n>.report.T.reasons": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.effective == state.npb.S.leadV2.recent.<n>.report.T.effective": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.needsWork == state.npb.S.leadV2.recent.<n>.report.T.needsWork": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.refusals == state.npb.S.leadV2.recent.<n>.report.T.refusals": 1,
+       "state.npb.S.leadV2.recent.<n>.report.T.receivers.<n>.failure == state.npb.S.leadV2.recent.<n>.report.T.failure": 1,
+       "state.npb.papers.<n>.score.ls.<n> == state.npb.mgr.rep.games.<n>.ls.<n>": 2,
+       "state.npb.<id>.sale.<n> == state.npb.tm.sale.done.<n>": 1,
+       "state.npb.bd.ev.<n>.rk == state.npb.bd.P.<id>.inj.rk": 1
+      }
+     }
+    },
+    "S1": null
+   }
   },
   {
    "id": "B-1",
-   "st": "未確認",
-   "d": "記録した時点の値が残る（S1B）：dr_141b.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "PASS",
+   "d": "入団した選手の記録の p（S1B）：入団 92 人・選手と同じオブジェクト 0・開幕から2日のあとで変わった記録 0（開幕の時点の写しと比べる）",
+   "v": {
+    "S1B": {
+     "joined": 92,
+     "sameObject": 0,
+     "changed": 0,
+     "ex": [],
+     "s1dr": {
+      "cut": 98,
+      "calls": 107
+     }
+    },
+    "O57v": {
+     "joined": 92,
+     "sameObject": 92,
+     "changed": 37
+    }
+   }
   },
   {
    "id": "B-2[legacy]",
-   "st": "未確認",
-   "d": "O57v と S1B（オフをまたぐ2年）：dr_141b.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "PASS",
+   "d": "O57v と S1B、同じ種・オフをまたぐ2年：常駐 同じ／読みなおし 同じ（試合の記録・乱数・時計・ドラフトの記録を除いた state）。state の全体：常駐 ちがう・読みなおし ちがう（ちがうのはドラフトの記録の分のはず）",
+   "v": {
+    "U": [
+     {
+      "state": "dfd6bba3acb91932",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     },
+     {
+      "state": "c5a81144a83f85a4",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     }
+    ],
+    "P": [
+     {
+      "state": "424445972a1c92a8",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     },
+     {
+      "state": "c5a81144a83f85a4",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     }
+    ]
+   }
   },
   {
    "id": "B-2[shadow]",
@@ -1323,9 +1523,24 @@
   },
   {
    "id": "B-3",
-   "st": "未確認",
-   "d": "常駐と読みなおし（S1B）：dr_141b.json：ファイルが無い（実行中）",
-   "v": null
+   "st": "PASS",
+   "d": "常駐（U）と読みなおし（P）のドラフトの記録（S1B）：同じ（差が無くなった）。残りの差：なし。参考の O57v のドラフトの記録：ちがう",
+   "v": {
+    "U": {
+     "dr": "021392b7f9bdff59",
+     "state": "c5a81144a83f85a4",
+     "rng": 4258744193,
+     "clock": 37.020000000001204,
+     "plog": "aa5c6e4c1c6b4a5e"
+    },
+    "P": {
+     "dr": "021392b7f9bdff59",
+     "state": "c5a81144a83f85a4",
+     "rng": 4258744193,
+     "clock": 37.020000000001204,
+     "plog": "aa5c6e4c1c6b4a5e"
+    }
+   }
   },
   {
    "id": "B-4",
@@ -1341,22 +1556,42 @@
   },
   {
    "id": "B-5",
-   "st": "未確認",
-   "d": "セーブの大きさ：legacy の dr_140・dr_141b がまだ無い（EXIT 0・実行中）",
-   "v": [
-    {
-     "m": "legacy",
-     "結果": "まだ無い"
-    },
-    {
-     "m": "shadow",
-     "結果": "まだ無い"
-    },
-    {
-     "m": "physics-v1",
-     "結果": "まだ無い"
-    }
-   ]
+   "st": "INFO",
+   "d": "セーブの大きさ（O57v → S1B）：legacy の常駐 -10975 バイト（-0.085%）・読みなおし -5592 バイト（-0.044%）。目安 +1% の中",
+   "v": {
+    "rows": [
+     {
+      "m": "legacy",
+      "開幕": {
+       "O57v": 10010070,
+       "S1B": 10004478,
+       "差": -5592,
+       "pct": -0.056
+      },
+      "常駐": {
+       "O57v": 12849978,
+       "S1B": 12839003,
+       "差": -10975,
+       "pct": -0.085
+      },
+      "読みなおし": {
+       "O57v": 12844595,
+       "S1B": 12839003,
+       "差": -5592,
+       "pct": -0.044
+      }
+     },
+     {
+      "m": "shadow",
+      "結果": "まだ無い"
+     },
+     {
+      "m": "physics-v1",
+      "結果": "まだ無い"
+     }
+    ],
+    "S1対O57v_pct": null
+   }
   },
   {
    "id": "B-6",
@@ -1457,24 +1692,24 @@
   {
    "id": "S-4",
    "st": "未確認",
-   "d": "全体の回帰試験 r99：まだ途中（終わった 25/51・done.txt／p61_done.txt がまだ）。いまの時点の差 423 件（終わってから判定）",
+   "d": "全体の回帰試験 r99：まだ途中（終わった 27/51・done.txt／p61_done.txt がまだ）。いまの時点の差 397 件（終わってから判定）",
    "v": {
-    "終わった": "25/51",
+    "終わった": "27/51",
     "まだ": [
-     "dbl_ui",
      "r49_ui",
      "aiui",
      "hrbat",
      "hrp",
      "hrvenue",
      "plog_ui",
-     "bp4_ui",
      "r47_real",
      "r48_hl",
      "bp4_commit",
-     "bp4_tx"
+     "bp4_tx",
+     "bp3_unit",
+     "bp3_cov"
     ],
-    "同じ合否": 281,
+    "同じ合否": 305,
     "差": [
      [
       "合否が変わった",
@@ -1747,7 +1982,12 @@
      "tMed": null
     },
     "P3": {
-     "なし": "m_P3.json：ファイルが無い（実行中）"
+     "heap1": 207613376,
+     "heapN": 229516096,
+     "seasons": "3/3",
+     "cacheBytes": 407808,
+     "saveBytes": 15037865,
+     "tMed": null
     }
    }
   },
@@ -1786,21 +2026,21 @@
   "Z-6": "PASS",
   "Z-7": "未確認",
   "Z-8": "未確認",
-  "Z-9": "未確認",
+  "Z-9": "PASS",
   "Z-9参考": "未確認",
   "Z-10": "PASS",
   "Z-11": "PASS",
   "Z-12": "INFO",
   "成績の変化": "INFO",
-  "測定": "未確認",
+  "測定": "INFO",
   "4章": "未確認",
-  "B-0": "未確認",
-  "B-1": "未確認",
+  "B-0": "PASS",
+  "B-1": "PASS",
   "B-2": "未確認",
-  "B-3": "未確認",
+  "B-3": "PASS",
   "B-4": "未確認",
   "B-4参考": "未確認",
-  "B-5": "未確認",
+  "B-5": "INFO",
   "B-6": "未確認",
   "S-1": "未確認",
   "S-2": "未確認",
