@@ -388,6 +388,7 @@ out/r108/started.txt:r108 start 15:09:28
 out/r108/wait_go.out:R108-DONE 16:54:53
 out/r108/wait_go.out:r108 start 15:09:28
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE 14:21:50
+out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE・CI4H1_PERF2_DONE 17:08:20
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
 out/r111/wait_go.out:==> wait R110-DONE・CI4E5_ALL_DONE 16:44:15
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15
