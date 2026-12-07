@@ -269,11 +269,14 @@ out/ci4f1/ci4f1_a.out:EXIT qcmp22 0
 out/ci4f1/ci4f1_a.out:EXIT quick 0
 out/ci4f1/ci4f1_a.out:EXIT same_hl 0
 out/ci4f1/ci4f1_a.out:H-T2(c) PASS
+out/ci4f1/ci4f1_b.out:CI4F1_B_DONE 15:59:44
 out/ci4f1/ci4f1_b.out:CI4F_UI5_DONE errs 0
 out/ci4f1/ci4f1_b.out:EXIT perf_O57ze5_1 0
 out/ci4f1/ci4f1_b.out:EXIT perf_O57ze5_2 0
+out/ci4f1/ci4f1_b.out:EXIT perf_O57ze5_3 0
 out/ci4f1/ci4f1_b.out:EXIT perf_O57ze6_1 0
 out/ci4f1/ci4f1_b.out:EXIT perf_O57ze6_2 0
+out/ci4f1/ci4f1_b.out:EXIT perf_O57ze6_3 0
 out/ci4f1/ci4f1_b.out:EXIT qa_O57ze6 0
 out/ci4f1/ci4f1_b.out:EXIT qa_diff 0
 out/ci4f1/ci4f1_b.out:EXIT real 0
