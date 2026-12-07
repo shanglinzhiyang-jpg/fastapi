@@ -1,0 +1,9 @@
+{
+  "save": "kurose1995.json",
+  "commands": [
+    { "command": "getPlayerStats", "args": { "team": "T", "kind": "bat", "minPA": 30, "sort": "OPS", "limit": 9 } },
+    { "command": "getPlayerStats", "args": { "team": "T", "kind": "pit", "minOuts": 30, "sort": "WPA" } },
+    { "command": "getGameHighlights", "args": { "types": ["comebackWin", "walkoff", "grandSlam"] } },
+    { "command": "getRoster", "args": { "team": "T" } }
+  ]
+}
