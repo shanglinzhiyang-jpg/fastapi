@@ -714,6 +714,175 @@
     }
    },
    "path": "3日"
+  },
+  {
+   "name": "base_leg/cur.json",
+   "made": null,
+   "src": {
+    "state": "33ce25ff2aefdcf8",
+    "stateNoDr": "05986366facb6a53",
+    "plog": "85a1e8df32468a78",
+    "rng": 2696829830,
+    "clock": 34.82000000000164,
+    "y": 2004,
+    "done": 140,
+    "bytes": 14630146
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "opening",
+       null
+      ],
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "424445972a1c92a8",
+      "stateNoDr": "b5a71232219fb9ad",
+      "plog": "aa5c6e4c1c6b4a5e",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "y": 2005,
+      "done": 4,
+      "bytes": 12844595
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "opening",
+       null
+      ],
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "c5a81144a83f85a4",
+      "stateNoDr": "b5a71232219fb9ad",
+      "plog": "aa5c6e4c1c6b4a5e",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "y": 2005,
+      "done": 4,
+      "bytes": 12839003
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "opening",
+       null
+      ],
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "c5a81144a83f85a4",
+      "stateNoDr": "b5a71232219fb9ad",
+      "plog": "aa5c6e4c1c6b4a5e",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "y": 2005,
+      "done": 4,
+      "bytes": 12839002
+     }
+    }
+   },
+   "path": "offseason→opening→2日"
+  },
+  {
+   "name": "p/cur.json",
+   "made": null,
+   "src": {
+    "state": "424445972a1c92a8",
+    "stateNoDr": "b5a71232219fb9ad",
+    "plog": "aa5c6e4c1c6b4a5e",
+    "rng": 4258744193,
+    "clock": 37.020000000001204,
+    "y": 2005,
+    "done": 4,
+    "bytes": 12844595
+   },
+   "runs": {
+    "headless140": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "ddd2d825e32d5590",
+      "stateNoDr": "0b047aa55cebf815",
+      "plog": "91689696cfc4e0e8",
+      "rng": 2254275413,
+      "clock": 39.00000000000081,
+      "y": 2005,
+      "done": 12,
+      "bytes": 13598072
+     }
+    },
+    "headless141b": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "ddd2d825e32d5590",
+      "stateNoDr": "0b047aa55cebf815",
+      "plog": "91689696cfc4e0e8",
+      "rng": 2254275413,
+      "clock": 39.00000000000081,
+      "y": 2005,
+      "done": 12,
+      "bytes": 13598073
+     }
+    },
+    "headless141": {
+     "ok": true,
+     "log": [
+      [
+       true,
+       "days",
+       null
+      ]
+     ],
+     "fp": {
+      "state": "ddd2d825e32d5590",
+      "stateNoDr": "0b047aa55cebf815",
+      "plog": "91689696cfc4e0e8",
+      "rng": 2254275413,
+      "clock": 39.00000000000081,
+      "y": 2005,
+      "done": 12,
+      "bytes": 13598072
+     }
+    }
+   },
+   "path": "3日"
   }
  ]
 }

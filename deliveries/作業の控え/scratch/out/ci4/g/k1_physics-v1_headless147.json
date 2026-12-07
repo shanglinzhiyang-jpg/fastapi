@@ -1,0 +1,46 @@
+{
+ "hd": "headless147",
+ "mode": "physics-v1",
+ "seed": 31,
+ "ms": -1621235671,
+ "log": [
+  [
+   "newSeason",
+   true,
+   null
+  ],
+  [
+   "setPhysicsMode",
+   true,
+   null
+  ],
+  [
+   "finishSeason",
+   true,
+   null
+  ],
+  [
+   "finishPostseason",
+   true,
+   null
+  ]
+ ],
+ "y": 2004,
+ "done": 140,
+ "N": 140,
+ "bpMode": "physics-v1",
+ "h": {
+  "save": "9714bfad3f71ed7e",
+  "saveLen": 14634631,
+  "rng": "3172555687",
+  "clock": "35.100000000001586",
+  "stats": "4cf603172886bd76",
+  "players": "59d4a29f040a3d1b",
+  "ai1035": "b8d1571ded716ad9",
+  "recent": "8afce3adee8a819e",
+  "plog": "cb406ae8ac47efd8",
+  "keys": "ebb1774be8862e17"
+ },
+ "errors": [],
+ "roChanged": 0
+}

@@ -150,7 +150,9 @@ out/s31/bp4_tmp/shadow_O57f.json	4936768	b9872bcb907178e9
 recover/ops.json	5883333	798dc12778abe23f
 work/ci4/in/real_2004_G_O57wa.json	14574535	d6b127953a06492c
 work/regen/tw/cur.json	14574535	d6b127953a06492c
-work/s1/t/b4w/base_leg_cur.json/headless140/cur.json	14630146	476462d5f737b935
+work/s1/t/b4w/base_leg_cur.json/headless140/cur.json	12844595	6340f56d1edf4c47
+work/s1/t/b4w/base_leg_cur.json/headless141/cur.json	12839002	ced7091c7f4fd920
+work/s1/t/b4w/base_leg_cur.json/headless141b/cur.json	12839003	37cf58210d3730fe
 work/s1/t/b4w/bp4_tmp_old_O57d.json/headless140/cur.json	7711638	17504e2229c269a8
 work/s1/t/b4w/bp4_tmp_old_O57d.json/headless141/cur.json	7711638	045b5009b9cb0a4c
 work/s1/t/b4w/bp4_tmp_old_O57d.json/headless141b/cur.json	7711639	a7cdc53bd7ac4459
@@ -168,6 +170,9 @@ work/s1/t/b4w/off_md10_base_leg_/headless141b/cur.json	9823183	ed2a75c914b99e28
 work/s1/t/b4w/off_md40_base_leg_/headless140/cur.json	13438049	92da4b230828cf5a
 work/s1/t/b4w/off_md40_base_leg_/headless141/cur.json	13438049	1202b3d3d161ee1a
 work/s1/t/b4w/off_md40_base_leg_/headless141b/cur.json	13438050	40012fd61bcc8b6e
+work/s1/t/b4w/p_cur.json/headless140/cur.json	13598072	176b87aebcf53741
+work/s1/t/b4w/p_cur.json/headless141/cur.json	13598072	9c301d70439040ad
+work/s1/t/b4w/p_cur.json/headless141b/cur.json	13598073	86943843c8a776a5
 work/s1/t/b4w/r98_r46.save.json/headless140/cur.json	9113628	675de5869d32b16f
 work/s1/t/b4w/r98_r46.save.json/headless141/cur.json	9113628	fc2a558b3bedfee6
 work/s1/t/b4w/r98_r46.save.json/headless141b/cur.json	9113629	b08962c8191063d4
@@ -180,6 +185,10 @@ work/s1/t/b4w/r98_r48_old.save.json/headless141b/cur.json	8631158	7a8ea6182f8c4e
 work/s1/t/b4w/r98save_old_physics-v1.json/headless140/cur.json	5403547	f2fbb86e1b965b7d
 work/s1/t/b4w/r98save_old_physics-v1.json/headless141/cur.json	5403547	87d45b7420759fb7
 work/s1/t/b4w/r98save_old_physics-v1.json/headless141b/cur.json	5403548	7964cd45f979d3d6
+work/s1/t/b6_140/p/cur.json	12831170	e6680231608c6362
+work/s1/t/b6_140/u/cur.json	12849979	12b25df56e54c1d2
+work/s1/t/b6_141b/p/cur.json	12829382	1a09ac39b4101ef8
+work/s1/t/b6_141b/u/cur.json	12839004	c2c04409d339655e
 work/s1/t/base_leg/cur.json	14630146	476462d5f737b935
 work/s1/t/base_ph/cur.json	14511864	4d109789da613274
 work/s1/t/base_sh/cur.json	14630188	85142c889f59321e

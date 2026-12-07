@@ -14,3 +14,7 @@ EXIT k1_shadow_headless147 0
 ==> k1_physics-v1_headless152d 05:22:04
 EXIT k1_physics-v1_headless152d 0
 ==> k1_physics-v1_headless147 05:25:42
+EXIT k1_physics-v1_headless147 0
+EXIT k1cmp 0
+SUMMARY pass 3 fail 0
+==> k6_same_hl 05:30:38
