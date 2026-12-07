@@ -36,6 +36,139 @@
      "season": true
     }
    }
+  },
+  {
+   "id": "BP7-03",
+   "d": "BP-140：physics-v1 の途中の障害で、命令はエラー（BP3_COMMIT）で止まり、状態と乱数は命令の前にもどる（注入した経路ごと）。ダブルヘッダーなしの予備日の振替試合（[dbl] free play）の中の障害も同じでなければならない",
+   "st": "PASS",
+   "v": {
+    "dblSwallowed": 0,
+    "dbl": [],
+    "otherOk": 12,
+    "other": 12,
+    "rows": [
+     {
+      "seed": 43,
+      "pre": 2,
+      "pt": "contact",
+      "hit": true,
+      "where": "[npb] day 4",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 43,
+      "pre": 2,
+      "pt": "resolve",
+      "hit": true,
+      "where": "[npb] day 4",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 43,
+      "pre": 2,
+      "pt": "commit",
+      "hit": true,
+      "where": "[npb] day 4",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 43,
+      "pre": 0,
+      "pt": "contact",
+      "hit": true,
+      "where": "[npb] day 2",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 43,
+      "pre": 0,
+      "pt": "resolve",
+      "hit": true,
+      "where": "[npb] day 2",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 43,
+      "pre": 0,
+      "pt": "commit",
+      "hit": true,
+      "where": "[npb] day 2",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 46,
+      "pre": 1,
+      "pt": "contact",
+      "hit": true,
+      "where": "[npb] day 3",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 46,
+      "pre": 1,
+      "pt": "resolve",
+      "hit": true,
+      "where": "[npb] day 3",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 46,
+      "pre": 1,
+      "pt": "commit",
+      "hit": true,
+      "where": "[npb] day 3",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 47,
+      "pre": 3,
+      "pt": "contact",
+      "hit": true,
+      "where": "[npb] day 5",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 47,
+      "pre": 3,
+      "pt": "resolve",
+      "hit": true,
+      "where": "[npb] day 5",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     },
+     {
+      "seed": 47,
+      "pre": 3,
+      "pt": "commit",
+      "hit": true,
+      "where": "[npb] day 5",
+      "failed": true,
+      "bp3": true,
+      "back": true
+     }
+    ]
+   }
   }
  ]
 }

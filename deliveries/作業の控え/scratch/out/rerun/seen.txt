@@ -10,6 +10,7 @@ out/r101f/laneA1X.out:LANE_A1X_DONE 23:38:43
 out/r101f/laneA3D.out:LANE_A3D_DONE 01:31:45
 out/r101f/laneA3D2.out:LANE_A3D2_DONE 02:14:47
 out/r101f/laneA3H.out:LANE_A3H_DONE 23:08:43
+out/r101f/laneAT.out:LANE_AT_DONE 03:01:55
 out/r101f/laneB4.out:EXIT s3_b4diag 1
 out/r101f/laneB4.out:LANE_B4_DONE 23:38:48
 out/r101f/laneB4r.out:LANE_B4R_DONE 02:01:44
