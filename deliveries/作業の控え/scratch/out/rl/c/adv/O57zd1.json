@@ -1,0 +1,2981 @@
+{
+ "html": "dot-npb.O57zd1.html",
+ "name": "O57zd1",
+ "role": "with",
+ "maxPitch": 200,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {},
+   "errs": [],
+   "steps": 73,
+   "startModals": [
+    {
+     "k": 0,
+     "lv": true,
+     "title": "球界シナリオ「球界再編の年」"
+    },
+    {
+     "k": 1,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 2,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 3,
+     "lv": true,
+     "title": null
+    },
+    {
+     "k": 4,
+     "lv": true,
+     "title": "試合前の作戦ボード"
+    },
+    {
+     "k": 5,
+     "lv": true,
+     "title": null
+    }
+   ],
+   "scenarioLate": "球界シナリオ「球界再編の年」",
+   "reopened": 4,
+   "relief": {
+    "at": 42,
+    "state": {
+     "side": "pit",
+     "auto": false,
+     "inn": 3,
+     "bottom": false,
+     "pitcher": "木佐貫 洋"
+    },
+    "modal": {
+     "title": "継投：次の投手",
+     "items": [
+      "久保 裕也",
+      "シコースキー",
+      "前田 幸長",
+      "岡島 秀樹",
+      "中村 隼人",
+      "ランデル",
+      "佐藤 宏志"
+     ]
+    },
+    "idx": 1,
+    "label": "シコースキー",
+    "after": {
+     "cmdPit": "p48",
+     "name": "シコースキー"
+    }
+   },
+   "rtrace": [
+    {
+     "k": 42,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "木佐貫 洋",
+      "Fpit": "木佐貫 洋",
+      "Fpc": 25,
+      "ePc": 25,
+      "bat": "赤星 憲広",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       25,
+       "st"
+      ],
+      "logF": [
+       25,
+       "st"
+      ],
+      "cmdPit": "シコースキー",
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "配球：低めに集める",
+        "chip": "低めに集める",
+        "d": null,
+        "kind": "plan"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "plan",
+         "label": "配球：低めに集める",
+         "why": "赤星は低めが苦手",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「低めに集める」",
+       "pit:継投：シコースキー(on)",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 43,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 0,
+      "ePc": 0,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       0,
+       null
+      ],
+      "logF": [
+       0,
+       null
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        },
+        {
+         "kind": "plan",
+         "label": "配球：低めに集める",
+         "why": "赤星は低めが苦手",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 44,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 1,
+      "ePc": 0,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 1,
+      "cnt": [
+       1,
+       0
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.43027424542556564,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       1,
+       "st"
+      ],
+      "logF": [
+       1,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        },
+        {
+         "kind": "plan",
+         "label": "配球：低めに集める",
+         "why": "赤星は低めが苦手",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 45,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 2,
+      "ePc": 0,
+      "bat": "赤星 憲広",
+      "swPid": "シコースキー",
+      "pi": 2,
+      "cnt": [
+       1,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 1.170050453653893,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       2,
+       "st"
+      ],
+      "logF": [
+       2,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        },
+        {
+         "kind": "plan",
+         "label": "配球：低めに集める",
+         "why": "赤星は低めが苦手",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 46,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 3,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       3,
+       "st"
+      ],
+      "logF": [
+       3,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 47,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 3,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       3,
+       "st"
+      ],
+      "logF": [
+       3,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 48,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 4,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 1,
+      "cnt": [
+       0,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.7522937236480084,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       4,
+       "st"
+      ],
+      "logF": [
+       4,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 49,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 5,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 2,
+      "cnt": [
+       0,
+       2
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.7792802021451425,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       5,
+       "st"
+      ],
+      "logF": [
+       5,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 50,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 6,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 3,
+      "cnt": [
+       0,
+       2
+      ],
+      "lastQ": {
+       "t": "fk",
+       "kmh": 0.40445736364204743,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       6,
+       "fk"
+      ],
+      "logF": [
+       6,
+       "fk"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 51,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 7,
+      "ePc": 3,
+      "bat": "片岡 篤史",
+      "swPid": "シコースキー",
+      "pi": 4,
+      "cnt": [
+       0,
+       2
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.42037499857293187,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       7,
+       "st"
+      ],
+      "logF": [
+       7,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "マウンドへ行く",
+        "chip": "マウンドへ",
+        "d": null,
+        "kind": "visit"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "visit",
+         "label": "マウンドへ行く",
+         "why": "疲れが見える。ひと呼吸おかせる",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「マウンドへ」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 52,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 8,
+      "ePc": 8,
+      "bat": "関本 健太郎",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       8,
+       "ch"
+      ],
+      "logF": [
+       8,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "配球：低めに集める",
+        "chip": "低めに集める",
+        "d": null,
+        "kind": "plan"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "plan",
+         "label": "配球：低めに集める",
+         "why": "関本は低めが苦手",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「低めに集める」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 53,
+     "tr": {
+      "kind": "pa",
+      "side": "pit",
+      "inn": 3,
+      "ePid": "シコースキー",
+      "Fpit": "シコースキー",
+      "Fpc": 8,
+      "ePc": 8,
+      "bat": "関本 健太郎",
+      "swPid": "シコースキー",
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       8,
+       "ch"
+      ],
+      "logF": [
+       8,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": {
+       "keys": [
+        "audit",
+        "initial",
+        "agreed",
+        "source",
+        "finalSource",
+        "rejects",
+        "refusal",
+        "alternate",
+        "reason",
+        "reference",
+        "initialRisk",
+        "agreedRisk",
+        "lr",
+        "sel",
+        "loc",
+        "swingZone",
+        "chase",
+        "seqRuns",
+        "adaptRuns",
+        "planRuns",
+        "style",
+        "sub",
+        "level",
+        "stage",
+        "observed",
+        "candidates",
+        "pitcherTop"
+       ],
+       "pid": null,
+       "p": null
+      },
+      "adv": {
+       "top": {
+        "label": "配球：低めに集める",
+        "chip": "低めに集める",
+        "d": null,
+        "kind": "plan"
+       },
+       "strong": false,
+       "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。",
+       "recs": [
+        {
+         "kind": "plan",
+         "label": "配球：低めに集める",
+         "why": "関本は低めが苦手",
+         "d": null
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「低めに集める」",
+       "pit:継投",
+       "pen:ブルペン",
+       "ibb:敬遠",
+       "plan:配球：おまかせ",
+       "shift:シフト：標準",
+       "pk:牽制(dis)",
+       "quick:クイック(dis)",
+       "pitchout:ウエスト(dis)",
+       "visit:マウンドへ（3）",
+       "def:守備交代",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 54,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 39,
+      "ePc": 39,
+      "bat": "ペタジーニ",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       39,
+       "st"
+      ],
+      "logF": [
+       39,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "流れを見ていきましょう。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント(dis)",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走(dis)",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 55,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 40,
+      "ePc": 39,
+      "bat": "ペタジーニ",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       0,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.9771786521553228,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       40,
+       "st"
+      ],
+      "logF": [
+       40,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "流れを見ていきましょう。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント(dis)",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走(dis)",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 56,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 41,
+      "ePc": 41,
+      "bat": "阿部 慎之助",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       41,
+       "ch"
+      ],
+      "logF": [
+       41,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：強振",
+        "chip": "強振",
+        "d": 0.0057978916582202,
+        "kind": "swing"
+       },
+       "strong": false,
+       "say": "流れを見ていきましょう。おすすめは「打ち方：強振」（勝つ確率+0.6%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：強振",
+         "why": "長打が増え、三振も増える",
+         "d": 0.0057978916582202
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「強振」",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 57,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 42,
+      "ePc": 41,
+      "bat": "阿部 慎之助",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       1,
+       0
+      ],
+      "lastQ": {
+       "t": "cv",
+       "kmh": -0.19976302211782726,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       42,
+       "cv"
+      ],
+      "logF": [
+       42,
+       "cv"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：強振",
+        "chip": "強振",
+        "d": 0.0057978916582202,
+        "kind": "swing"
+       },
+       "strong": false,
+       "say": "流れを見ていきましょう。おすすめは「打ち方：強振」（勝つ確率+0.6%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：強振",
+         "why": "長打が増え、三振も増える",
+         "d": 0.0057978916582202
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「強振」",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 58,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 43,
+      "ePc": 41,
+      "bat": "阿部 慎之助",
+      "swPid": "井川 慶",
+      "pi": 2,
+      "cnt": [
+       2,
+       0
+      ],
+      "lastQ": {
+       "t": "sk",
+       "kmh": 0.5427156384379521,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       43,
+       "sk"
+      ],
+      "logF": [
+       43,
+       "sk"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：強振",
+        "chip": "強振",
+        "d": 0.0057978916582202,
+        "kind": "swing"
+       },
+       "strong": false,
+       "say": "流れを見ていきましょう。おすすめは「打ち方：強振」（勝つ確率+0.6%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：強振",
+         "why": "長打が増え、三振も増える",
+         "d": 0.0057978916582202
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「強振」",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 59,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 44,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       44,
+       "ch"
+      ],
+      "logF": [
+       44,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：初球から",
+        "chip": "初球から",
+        "d": 0.014633649976747432,
+        "kind": "swing"
+       },
+       "strong": true,
+       "say": "得点圏に走者がいます。おすすめは「打ち方：初球から」（勝つ確率+1.5%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：初球から",
+         "why": "甘い初球をたたく。四球は減る",
+         "d": 0.014633649976747432
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「初球から」(on)",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 60,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 45,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       1,
+       0
+      ],
+      "lastQ": {
+       "t": "sk",
+       "kmh": 0.3236808167086149,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       45,
+       "sk"
+      ],
+      "logF": [
+       45,
+       "sk"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：初球から",
+        "chip": "初球から",
+        "d": 0.014633649976747432,
+        "kind": "swing"
+       },
+       "strong": true,
+       "say": "得点圏に走者がいます。おすすめは「打ち方：初球から」（勝つ確率+1.5%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：初球から",
+         "why": "甘い初球をたたく。四球は減る",
+         "d": 0.014633649976747432
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「初球から」(on)",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 61,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 46,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 2,
+      "cnt": [
+       1,
+       1
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": 0.716073092736669,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       46,
+       "sl"
+      ],
+      "logF": [
+       46,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：初球から",
+        "chip": "初球から",
+        "d": 0.014633649976747432,
+        "kind": "swing"
+       },
+       "strong": true,
+       "say": "得点圏に走者がいます。おすすめは「打ち方：初球から」（勝つ確率+1.5%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：初球から",
+         "why": "甘い初球をたたく。四球は減る",
+         "d": 0.014633649976747432
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「初球から」(on)",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 62,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 47,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 3,
+      "cnt": [
+       2,
+       1
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.694246122043935,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       47,
+       "st"
+      ],
+      "logF": [
+       47,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：初球から",
+        "chip": "初球から",
+        "d": 0.014633649976747432,
+        "kind": "swing"
+       },
+       "strong": true,
+       "say": "得点圏に走者がいます。おすすめは「打ち方：初球から」（勝つ確率+1.5%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：初球から",
+         "why": "甘い初球をたたく。四球は減る",
+         "d": 0.014633649976747432
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「初球から」(on)",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 63,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 48,
+      "ePc": 44,
+      "bat": "小久保 裕紀",
+      "swPid": "井川 慶",
+      "pi": 4,
+      "cnt": [
+       3,
+       1
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": 1.0142043622892336,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       48,
+       "sl"
+      ],
+      "logF": [
+       48,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：初球から",
+        "chip": "初球から",
+        "d": 0.014633649976747432,
+        "kind": "swing"
+       },
+       "strong": true,
+       "say": "得点圏に走者がいます。おすすめは「打ち方：初球から」（勝つ確率+1.5%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：初球から",
+         "why": "甘い初球をたたく。四球は減る",
+         "d": 0.014633649976747432
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「初球から」(on)",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:送りバント",
+       "safety:セーフティ",
+       "squeeze:スクイズ(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 64,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 49,
+      "ePc": 49,
+      "bat": "高橋 由伸",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       49,
+       "cv"
+      ],
+      "logF": [
+       49,
+       "cv"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": {
+        "label": "打ち方：右打ち・進塁打",
+        "chip": "右打ち・進塁打",
+        "d": 0.007195904811225784,
+        "kind": "swing"
+       },
+       "strong": false,
+       "say": "得点圏に走者がいます。おすすめは「打ち方：右打ち・進塁打」（勝つ確率+0.7%）。",
+       "recs": [
+        {
+         "kind": "swing",
+         "label": "打ち方：右打ち・進塁打",
+         "why": "逆方向にゴロやライナー。併殺が減り、走者が進みやすい。長打は減る",
+         "d": 0.007195904811225784
+        }
+       ]
+      },
+      "cmds": [
+       "coach:ヘッド「右打ち・進塁打」",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）(dis)",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 65,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 50,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": null,
+      "pi": 0,
+      "cnt": [
+       0,
+       0
+      ],
+      "lastQ": null,
+      "logE": [
+       50,
+       "sl"
+      ],
+      "logF": [
+       50,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 66,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 51,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 1,
+      "cnt": [
+       0,
+       1
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": 0.4364353316275458,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       51,
+       "sl"
+      ],
+      "logF": [
+       51,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 67,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 52,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 2,
+      "cnt": [
+       1,
+       1
+      ],
+      "lastQ": {
+       "t": "ch",
+       "kmh": 1.0509666745092525,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       52,
+       "ch"
+      ],
+      "logF": [
+       52,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 68,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 53,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 3,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "cv",
+       "kmh": 0.18495285601846112,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       53,
+       "cv"
+      ],
+      "logF": [
+       53,
+       "cv"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 69,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 54,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 4,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "st",
+       "kmh": 0.9141979086770468,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "hop",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       54,
+       "st"
+      ],
+      "logF": [
+       54,
+       "st"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 70,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 55,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 5,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "ch",
+       "kmh": 0.6098345416766755,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       55,
+       "ch"
+      ],
+      "logF": [
+       55,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 71,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 56,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 6,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "sk",
+       "kmh": 0.5044010868114734,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       56,
+       "sk"
+      ],
+      "logF": [
+       56,
+       "sk"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 72,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 57,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 7,
+      "cnt": [
+       1,
+       2
+      ],
+      "lastQ": {
+       "t": "ch",
+       "kmh": 0.7702155189365492,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "flight",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       57,
+       "ch"
+      ],
+      "logF": [
+       57,
+       "ch"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    },
+    {
+     "k": 73,
+     "tr": {
+      "kind": "pa",
+      "side": "bat",
+      "inn": 3,
+      "ePid": "井川 慶",
+      "Fpit": "井川 慶",
+      "Fpc": 58,
+      "ePc": 50,
+      "bat": "仁志 敏久",
+      "swPid": "井川 慶",
+      "pi": 8,
+      "cnt": [
+       2,
+       2
+      ],
+      "lastQ": {
+       "t": "sl",
+       "kmh": -0.10093459372542898,
+       "pid": null,
+       "keys": [
+        "t",
+        "j",
+        "z",
+        "u",
+        "v",
+        "vel",
+        "k",
+        "course",
+        "call",
+        "agreed",
+        "reason",
+        "lr",
+        "source",
+        "rejects",
+        "duel",
+        "final1035",
+        "stage",
+        "style",
+        "refusal",
+        "alternate",
+        "finalSource",
+        "evidence",
+        "bx",
+        "by"
+       ]
+      },
+      "logE": [
+       58,
+       "sl"
+      ],
+      "logF": [
+       58,
+       "sl"
+      ],
+      "cmdPit": null,
+      "lead": null,
+      "adv": {
+       "top": null,
+       "strong": false,
+       "say": "得点圏に走者がいます。いまは動かず、このままでいいと思います。",
+       "recs": []
+      },
+      "cmds": [
+       "coach:ヘッドに相談",
+       "swing:打ち方",
+       "aim:狙い球",
+       "sac:バント（2アウト）",
+       "safety:セーフティ",
+       "squeeze:スクイズ（2アウト）",
+       "hr:エンドラン(dis)",
+       "steal:盗塁：自動(dis)",
+       "ph:代打",
+       "pr:代走",
+       "bench:ベンチ",
+       "auto:おまかせ",
+       "time:タイム（2）(dis)",
+       "order:オーダー",
+       "guide:采配ガイド"
+      ]
+     }
+    }
+   ],
+   "end": "relief+30",
+   "reviewsDeclined": 0
+  }
+ ]
+}

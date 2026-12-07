@@ -1,0 +1,182 @@
+{
+ "IS-OFF": {
+  "status": "PASS",
+  "evidence": {
+   "note": "イニングの記録は取るだけ。使わなければ、修正12のエンジンと1試合の試合采配の結果（セーブの中身・乱数）がまったく同じ",
+   "before": {
+    "state": "26f645687d854da3",
+    "rng": 1467575531
+   },
+   "after": {
+    "state": "26f645687d854da3",
+    "rng": 1467575531
+   }
+  }
+ },
+ "IS-REC": {
+  "status": "PASS",
+  "evidence": {
+   "note": "試合采配で50打席進めたところ：ヘッドレスのイニングの頭の一覧と、ゲームのエンジンの記録（表・裏の最初の打席ごと。画面の状態の写しつき）が同じイニングを持つ",
+   "headless": [
+    "1表",
+    "1裏",
+    "2表",
+    "2裏",
+    "3表",
+    "3裏",
+    "4表",
+    "4裏",
+    "5表",
+    "5裏",
+    "6表",
+    "6裏"
+   ],
+   "engine": [
+    "1表",
+    "1裏",
+    "2表",
+    "2裏",
+    "3表",
+    "3裏",
+    "4表",
+    "4裏",
+    "5表",
+    "5裏",
+    "6表",
+    "6裏"
+   ],
+   "inputs": 713
+  }
+ },
+ "IS-RESTORE-SAME": {
+  "status": "PASS",
+  "evidence": {
+   "note": "70打席（5回ごろ）まで進めてから、3回表の頭にもどす（rng: same）→ 止めずに進めたときの3回表の頭と同じ場面（指紋）→ 同じ采配で最後まで進めると、止めずに進めたときと、セーブの中身（全部）・乱数までまったく同じ",
+   "restored": {
+    "inning": 3,
+    "half": "top"
+   },
+   "scene": {
+    "inning": 3,
+    "half": "top",
+    "outs": 0,
+    "score": {
+     "home": 0,
+     "away": 0,
+     "my": 0,
+     "opp": 0
+    }
+   },
+   "sameStamp": true,
+   "final": {
+    "state": "26f645687d854da3",
+    "rng": 1467575531
+   },
+   "uninterrupted": {
+    "state": "26f645687d854da3",
+    "rng": 1467575531
+   },
+   "score": [
+    {
+     "home": 2,
+     "away": 5
+    },
+    {
+     "home": 2,
+     "away": 5
+    }
+   ]
+  }
+ },
+ "IS-RESTORE-FRESH": {
+  "status": "PASS",
+  "evidence": {
+   "note": "3回表の頭にもどす（既定＝そこからの乱数を新しい種）→ 同じ采配でも、止めずに進めたときとちがう結果。もどしたあとの記録を書き出して rng: same で作りなおすと、同じ場面・同じ結果（再現できる）",
+   "seed": 1881262260,
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "uninterrupted": {
+    "home": 2,
+    "away": 5
+   },
+   "reproduced": true
+  }
+ },
+ "IS-ENGINE": {
+  "status": "PASS",
+  "evidence": {
+   "note": "ゲームの画面で使うやり直し（エンジンの ilsRestore）：場面の指紋が合わないときはエラーで、ゲームの状態・場面は何も変わらない。3回表の頭にもどして（同じ乱数）同じ采配で最後まで進めると、自分の試合の記録（スコア・ボックススコア）と出場した選手が、止めずに進めたときと同じ（ほかの球団の試合はエンジン全体の乱数が進んでいるのでちがう：ゲームの画面でも同じ）",
+   "error": "作りなおした場面が、そのイニングの頭と合わない",
+   "unchangedOnError": true,
+   "restored": {
+    "ok": true,
+    "inn": 3,
+    "bottom": false,
+    "seed": null
+   },
+   "myGameSame": true
+  }
+ },
+ "IS-SAVE": {
+  "status": "PASS",
+  "evidence": {
+   "note": "ゲームのセーブ（ilsSave）で書かれる中身：成績は試合の前のまま（試合の途中の成績を書かない）＋3回表の頭までの記録。記録はセーブのときだけ状態に入れる（メモリには残さない）→ 別のエンジンで読みこんで試合采配を始めると3回表の頭（0アウト）から（読みこんだ記録は状態から外す）→ 同じ采配で最後まで進めると、自分の試合の記録が止めずに進めたときと同じ。同じセーブで試合采配をしないで日程を進めると、記録は消え、記録のないセーブから進めたのとまったく同じ（成績が二重にならない）。試合の途中のセーブに記録が入っていたら再開しない",
+   "saveBytes": 8294508,
+   "ilSaveBytes": 97354,
+   "cleanSeason": true,
+   "notInMemory": true,
+   "resumedAt": {
+    "inning": 3,
+    "half": "top",
+    "outs": 0,
+    "score": {
+     "home": 0,
+     "away": 0,
+     "my": 0,
+     "opp": 0
+    }
+   },
+   "takenOut": true,
+   "myGameSame": true,
+   "autoAdvanceSame": true,
+   "dirtyRefused": true,
+   "dirtyFlash": {
+    "t": "セーブしたイニングから再開できない（成績が試合の前の状態ではない（試合の途中のセーブ））。試合の最初から",
+    "n": 300
+   }
+  }
+ },
+ "IS-ADC": {
+  "status": "PASS",
+  "evidence": {
+   "note": "game --innings（通ったイニングの頭の一覧）→ game --restore-inning 2 --half bottom → 2回裏の頭（0アウト）の場面 → 続けられる。まだ通っていない9回は NO_INNING",
+   "innings": [
+    "1表",
+    "1裏",
+    "2表",
+    "2裏",
+    "3表",
+    "3裏",
+    "4表",
+    "4裏",
+    "5表",
+    "5裏"
+   ],
+   "restored": {
+    "inning": 2,
+    "half": "bottom"
+   },
+   "scene": {
+    "inning": 2,
+    "half": "bottom",
+    "outs": 0
+   },
+   "bad": {
+    "code": "NO_INNING",
+    "message": "9回表の頭はまだ通っていません（game --innings で一覧）"
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+== 前 O57zc9 relief 42 シコースキー errs 0
+ 段 42 打席の投手 木佐貫 洋 守備の投手 木佐貫 洋 打者 赤星 憲広
+   助言: {"top": {"label": "配球：低めに集める", "chip": "低めに集める", "d": null, "kind": "plan"}, "strong": false, "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。", "recs": [{"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「低めに集める」', 'pit:継投：シコースキー(on)', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 43 打席の投手 木佐貫 洋 守備の投手 シコースキー 打者 赤星 憲広
+   助言: {"top": {"label": "配球：低めに集める", "chip": "低めに集める", "d": null, "kind": "plan"}, "strong": false, "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。", "recs": [{"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「低めに集める」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 44 打席の投手 木佐貫 洋 守備の投手 シコースキー 打者 赤星 憲広
+   助言: {"top": {"label": "配球：低めに集める", "chip": "低めに集める", "d": null, "kind": "plan"}, "strong": false, "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。", "recs": [{"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「低めに集める」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 45 打席の投手 木佐貫 洋 守備の投手 シコースキー 打者 赤星 憲広
+   助言: {"top": {"label": "配球：低めに集める", "chip": "低めに集める", "d": null, "kind": "plan"}, "strong": false, "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。", "recs": [{"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「低めに集める」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 46 打席の投手 シコースキー 守備の投手 シコースキー 打者 片岡 篤史
+   助言: {"top": {"label": "マウンドへ行く", "chip": "マウンドへ", "d": null, "kind": "visit"}, "strong": false, "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。", "recs": [{"kind": "visit", "label": "マウンドへ行く", "why": "疲れが見える。ひと呼吸おかせる", "d": null}]}
+   ボタン: ['coach:ヘッド「マウンドへ」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 47 打席の投手 シコースキー 守備の投手 シコースキー 打者 片岡 篤史
+   助言: {"top": {"label": "マウンドへ行く", "chip": "マウンドへ", "d": null, "kind": "visit"}, "strong": false, "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。", "recs": [{"kind": "visit", "label": "マウンドへ行く", "why": "疲れが見える。ひと呼吸おかせる", "d": null}]}
+   ボタン: ['coach:ヘッド「マウンドへ」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+== 後 O57zd1 relief 42 シコースキー errs 0
+ 段 42 打席の投手 木佐貫 洋 守備の投手 木佐貫 洋 打者 赤星 憲広
+   助言: {"top": {"label": "配球：低めに集める", "chip": "低めに集める", "d": null, "kind": "plan"}, "strong": false, "say": "落ち着いていきましょう。「配球：低めに集める」を考えてもいいでしょう。", "recs": [{"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「低めに集める」', 'pit:継投：シコースキー(on)', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 43 打席の投手 シコースキー 守備の投手 シコースキー 打者 赤星 憲広
+   助言: {"top": {"label": "マウンドへ行く", "chip": "マウンドへ", "d": null, "kind": "visit"}, "strong": false, "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。", "recs": [{"kind": "visit", "label": "マウンドへ行く", "why": "疲れが見える。ひと呼吸おかせる", "d": null}, {"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「マウンドへ」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 44 打席の投手 シコースキー 守備の投手 シコースキー 打者 赤星 憲広
+   助言: {"top": {"label": "マウンドへ行く", "chip": "マウンドへ", "d": null, "kind": "visit"}, "strong": false, "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。", "recs": [{"kind": "visit", "label": "マウンドへ行く", "why": "疲れが見える。ひと呼吸おかせる", "d": null}, {"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「マウンドへ」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 45 打席の投手 シコースキー 守備の投手 シコースキー 打者 赤星 憲広
+   助言: {"top": {"label": "マウンドへ行く", "chip": "マウンドへ", "d": null, "kind": "visit"}, "strong": false, "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。", "recs": [{"kind": "visit", "label": "マウンドへ行く", "why": "疲れが見える。ひと呼吸おかせる", "d": null}, {"kind": "plan", "label": "配球：低めに集める", "why": "赤星は低めが苦手", "d": null}]}
+   ボタン: ['coach:ヘッド「マウンドへ」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 46 打席の投手 シコースキー 守備の投手 シコースキー 打者 片岡 篤史
+   助言: {"top": {"label": "マウンドへ行く", "chip": "マウンドへ", "d": null, "kind": "visit"}, "strong": false, "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。", "recs": [{"kind": "visit", "label": "マウンドへ行く", "why": "疲れが見える。ひと呼吸おかせる", "d": null}]}
+   ボタン: ['coach:ヘッド「マウンドへ」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+ 段 47 打席の投手 シコースキー 守備の投手 シコースキー 打者 片岡 篤史
+   助言: {"top": {"label": "マウンドへ行く", "chip": "マウンドへ", "d": null, "kind": "visit"}, "strong": false, "say": "落ち着いていきましょう。「マウンドへ行く」を考えてもいいでしょう。", "recs": [{"kind": "visit", "label": "マウンドへ行く", "why": "疲れが見える。ひと呼吸おかせる", "d": null}]}
+   ボタン: ['coach:ヘッド「マウンドへ」', 'pit:継投', 'pen:ブルペン', 'ibb:敬遠', 'plan:配球：おまかせ', 'shift:シフト：標準', 'pk:牽制(dis)', 'quick:クイック(dis)', 'pitchout:ウエスト(dis)', 'visit:マウンドへ（3）', 'def:守備交代', 'bench:ベンチ', 'auto:おまかせ', 'order:オーダー', 'guide:采配ガイド']
+試合の状態（Fpit・Fpc・打者・カウント・球・記録・次の球の投手・1035）が全段で同じ: True

@@ -1,1 +1,14 @@
 ==> innsave 09:04:57
+EXIT innsave 0
+IS-ADC PASS {"note":"game --innings（通ったイニングの頭の一覧）→ game --restore-inning 2 --half bottom → 2回裏の頭（0アウト）の場面 → 続けられる。まだ通って�
+==> x_ils1_headless152i 09:12:10
+EXIT x_ils1_headless152i 0
+==> x_ils1_headless152j 09:14:41
+EXIT x_ils1_headless152j 0
+x_ils1 DIFF
+==> x_ils2_headless152i 09:15:45
+EXIT x_ils2_headless152i 0
+==> x_ils2_headless152j 09:16:44
+EXIT x_ils2_headless152j 0
+x_ils2 DIFF
+==> x_ils3_headless152i 09:17:17
