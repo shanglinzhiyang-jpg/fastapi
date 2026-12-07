@@ -1,5 +1,5 @@
 # CI4 本体A-4：モジュール tm_O53_99_zzci4b.js・ヘッドレスの headless-live.js・README.md に D1・D4・D5・D6（計画 deliveries/CI4/本体A-4/CI4_BODY_A4_PLAN.md §1）を当てる。
-# D2（N4）・D3（N5）は、組み立ての前の監査で中身を決めて計画 §5 に書いてから、この道具に足す（いまは入っていない）。
+# D3（N5）は監査のあとで足した（計画 §5）。D2（N4）は、組み立ての前の監査で中身を決めて計画 §5 に書いてから、この道具に足す（いまは入っていない）。
 # python3 -I fix_a4.py <src モジュール> <dst モジュール> <src headless-live.js> <dst headless-live.js> <src README.md> <dst README.md>
 # 置きかえる文はそれぞれ1回だけ見つかること。コメントを除いた乱数の関数・時計の数が同じこと。書いた時刻はファイルの保存の時刻を見ること。
 import sys, re
@@ -19,6 +19,7 @@ class F:
 M = F(sm)
 M.rep("// 本体A-3（直しの版。計画 deliveries/CI4/本体A-3/CI4_BODY_A3_PLAN.md）：",
       "// 本体A-4（直しの版。計画 deliveries/CI4/本体A-4/CI4_BODY_A4_PLAN.md）：審査 A2-T14 の軽 N3〜N6 と、本体A-3 の A3-T8（監督の指示の球の数）・A3-T9（文）の直し。\n"
+      "//   D3：N の無い試合の種類（noNKind）を球団の id で分ける（INTL・EX。ほかは '?'）。\n"
       "//   D6：1球の分け方を指示の中身で決める（配球サイン・ウエスト＝cons、申告敬遠・監督の1球＝manual、どちらでもない source:'M'＝manual と manualOther）。\n"
       "// 本体A-3（直しの版。計画 deliveries/CI4/本体A-3/CI4_BODY_A3_PLAN.md）：")
 # D4(a)(c)：止まりの文（メニューの「プレーの設定」・乱数の注）
@@ -33,6 +34,13 @@ M.rep("{ note: m0.err });",
 # D5（T9-3）：getCi4Shadow の note
 M.rep("別のセーブを開くと消え、命令・1日の取り消しでもどる）",
       "別のセーブを開くと消え、命令・1日の取り消しでもどる。ただし写しのあとで別のセーブを開いて記録が消えたときは、もどさずに空のまま〔要約も 0〕）")
+# D3（N5）：N の無い試合の種類。TM_CUR・ctx に種類が無いときは、1035 の試合の鍵（finalStart が [年, 種類, 日, 回, 本拠の id, 相手の id] で作る）の球団の id だけを見る
+M.rep("  const before = (st, d, policy) => {",
+      "  // 本体A-4 D3：N の無い試合（ctx に N が無い）の種類。TM_CUR・ctx に種類があればそれ。無いときは 1035 の試合の鍵（finalStart が\n"
+      "  //   [年, 種類, 日, 回, 本拠の id, 相手の id] で作る）の球団の id だけを見る：'JPN'（japanTeam の日本代表）＝INTL、'XA'・'XB'（exMatch の2チーム）＝EX。ほかは '?'（真値は読まない）\n"
+      "  const noNKindOf = st => { const k = kindOf(st); if (k !== '?') return k; try { const f = st && st.g && st.g.final, p = f && f.key != null ? String(f.key).split('/') : []; if (p.length < 2) return '?'; const h = p[p.length - 2], a = p[p.length - 1]; if (h === 'JPN' || a === 'JPN') return 'INTL'; if (h === 'XA' || h === 'XB' || a === 'XA' || a === 'XB') return 'EX'; return '?'; } catch (e) { return '?'; } };\n"
+      "  const before = (st, d, policy) => {")
+M.rep("if (ST.curMode === 'shadow') { const k = kindOf(st); ST.sum.noN++;", "if (ST.curMode === 'shadow') { const k = noNKindOf(st); ST.sum.noN++;")
 # D6：分け方
 M.rep("cons: !!(policy && (policy.sign || policy.pitchout || policy.manualBall || policy.issued)) };",
       "cons: !!(policy && (policy.sign != null || policy.pitchout)), man: !!(policy && policy.manualBall) };   // 本体A-4 D6：配球サイン（区画 0 もふくむ）・ウエスト＝cons、監督の1球＝man")
@@ -60,6 +68,8 @@ D.rep("`key`（1球の鍵＝1035 の判断の番号。無い球は試合・打�
       "`key`（1球の鍵＝試合ID＋1035 の判断の番号。試合ID が無い試合〔ヘッドレスの試合采配など〕は 1035 の判断の番号だけ。判断の番号が無い球は試合・打席・球の番号など）。")
 D.rep("（ブラウザの1日の取り消しも同じ）。新しいエンジンで `liveResume` したときは、前のエンジンの記録は持ちこさない（記録は空から）。",
       "（ブラウザの1日の取り消しも同じ）。ただし、写しを取ったあとで別のセーブを開いて記録が消えたときは、もどさずに空のまま（要約も 0）。`liveExport` で書き出した記録から `liveResume` したときは、同じエンジンでも新しいエンジンでも、shadow の記録は持ちこさない（記録は空から。書き出しに CI4 の記録の印を入れないため）。")
+D.rep("`noNKind`（その種類ごと）",
+      "`noNKind`（その種類ごと。試合の種類〔`KS` 紅白戦・`FJ`・`FR` など〕があればそれ。無い試合は球団の id で、`INTL`＝国際大会〔日本代表の試合〕、`EX`＝交流試合〔日米野球・復興試合・東西対抗など〕。見分けられない試合は `?`）")
 D.rep("`byKind`（試合の種類ごとの計算した球）・`manual`・`cons`・",
       "`byKind`（試合の種類ごとの計算した球）・`manual`・`manualOther`（`manual` のうち、申告敬遠でも監督の1球でもない監督の上書きの球）・`cons`・")
 D.check()
