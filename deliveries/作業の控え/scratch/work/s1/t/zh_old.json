@@ -218,5 +218,39 @@
   "v": {
    "sec": 0
   }
+ },
+ {
+  "id": "Z-12[physics-v1] every7",
+  "d": "7 回呼ぶごとに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "size": 4
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[physics-v1] every997",
+  "d": "997 回呼ぶごとに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "size": 135
+    }
+   },
+   "sameAsOn": true
+  }
  }
 ]

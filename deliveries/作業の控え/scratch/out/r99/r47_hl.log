@@ -1,1 +1,13 @@
 heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 10367 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 1968 秒待って始めた
+PASS R47-01 監督モードで始めると、getScenario で「準備中」・選べる難易度（3つ）とルートが返る。読むだけ（乱数・ゲームの状態が変わらない） {"title":"阪神、どん底からの再建","key":"AUTO_T_2004","status":"準備中（難易度とルートを選ぶ前）","diffs":["normal","hard","legend"],"routes":["grit","att"],"revenge":{"available":false,"whyNot":"シナリオは進行中（失敗に終わっていない）","state":null}}
+PASS R47-02 scenarioSetup：ない難易度・ないルートは BAD_ARGS で断り、シナリオは変わらない。hard＋ルートを選ぶと、ゲームの画面と同じ関数（k15Finalize）で作った章立てとまったく同じになる。2回目は ALREADY_SET {"bad1":{"code":"BAD_ARGS","message":"difficulty は normal / hard / legend のどれか"},"bad2":"route は grit / att のどれか（または省略）","chapters":[[1,"Bクラス脱出へ",1,["4位以内","連敗を4以内に抑える"]],[2,"勝率5割",1,["勝率.530以上"]],[3,"優勝争いへ",1,["2位以内","チーム得点 リーグ2位以内"]],[4,"リーグ制覇",2,["リーグ優勝"]]],"sameAsGame":true,"again":{"code":"ALREADY_SET","message":"難易度とルートはもう決まっている（hard・grit）"}}
+PASS R47-03 進行中のシナリオでは scenarioRevenge は NOT_AVAILABLE（理由つき）、choice のまちがいは BAD_ARGS。どちらも状態は変わらない {"rv0":{"code":"NOT_AVAILABLE","message":"リベンジを選べない：シナリオは進行中（失敗に終わっていない）"},"rvBad":{"code":"BAD_ARGS","message":"choice は \"accept\"（リベンジする）か \"decline\"（シナリオを終える）"}}
+PASS R47-04 （作った失敗の状態）getScenario に「リベンジできる」・期間（翌年〜翌々年）・期限・使う命令が出る。scenarioRevenge accept で、ゲームの関数（scnRvAccept）と同じく「リベンジ」の章（2年・挽回の章の残りの目標）が足され、シナリオは進行中・契約は2年目まで延びる。2回目は断る {"y":2004,"g4":{"available":true,"whyNot":null,"years":[2005,2006],"deadline":"2005年の開幕（最初の試合）まで","effect":"もう2年だけ続投して、失敗した章（古い形のシナリオは期限切れの目標）の残りの目標に挑む。この2年は解任されない（契約も2年目まで延びる）。選ばなければ失敗のまま（監督は続けられる）","commands":[{"command":"scenarioRevenge","args":{"choice":"accept"}},{"command":"scenarioRevenge","args":{"choice":"decline"}}],"state":null},"result":{"years":[2005,2006],"goals":["連敗を4以内に抑える"]},"ch":{"title":"リベンジ","years":2,"goals":1},"contract":[2006,2006],"st":"run","again":"リベンジを選べない：リベンジの2年の途中"}
+PASS R47-05 同じセーブからゲームの関数 scnRvAccept を直接呼んだ結果（シナリオ・契約・記録）と、scenarioRevenge accept の結果がまったく同じ {"rG":true,"sameScen":true}
+PASS R47-06 （作った失敗の状態）decline を選ぶと、失敗のまま（監督は続く）で、そのあとはリベンジを選べない（理由：「リベンジしない」を選んだ） {"dec":{"declined":true},"g6":{"status":"fail","revenge":{"available":false,"whyNot":"2004年に「リベンジしない」を選んだ","state":{"declined":true,"year":2004}}}}
+PASS R47-07 （作った失敗の状態）翌年の開幕を過ぎたら選べない（NOT_AVAILABLE・状態は変わらない）。失敗の理由が「監督を退任した」なら選べない（ゲームの scnRvCan と同じ） {"g7":"2004年の開幕を過ぎた（リベンジを選べるのは開幕まで）","r7":"NOT_AVAILABLE","g8":"失敗の理由が「監督を退任した」なので、リベンジはできない"}
+PASS R47-08 リベンジを選んだあとセーブして読みなおすと、getScenario の結果（リベンジの章・期間）が同じ {"state":{"on":true,"years":[2005,2006],"failedYear":2004,"chosenIn":2004,"result":null}}
+FAIL R47-09 ゲーム本体（ヘッドレスのエンジン engine.js）は前の版と同じファイル。命令を使わずに同じ種で1か月進めた結果も同じ。前の版のヘッドレスには命令がない（BAD_COMMAND） {"eqEng":false,"old":{"code":"BAD_COMMAND","message":"命令 getScenario はありません"}}
+8/9 PASS
+EXIT 0

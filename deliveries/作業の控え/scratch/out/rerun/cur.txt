@@ -42,5 +42,6 @@ out/s31/laneSX.out:LANE_SX_DONE 02:59:08
 out/s31/laneSX6r.out:LANE_SX6R_DONE 03:30:59
 out/s31/laneX1b.out:LANE_X1B_DONE 02:31:16
 out/s31/laneX1c.out:LANE_X1C_DONE 02:34:20
+out/s31/laneX6D.out:LANE_X6D_DONE 04:08:59
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneC.out:S1_LANE_C_DONE 01:09:12
