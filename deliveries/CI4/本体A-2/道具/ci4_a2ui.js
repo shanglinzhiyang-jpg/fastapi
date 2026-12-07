@@ -30,12 +30,30 @@ async function clearModals(p) { for (let i = 0; i < 16; i++) { const m = await m
 const waitModal = async (p, title, n) => { for (let i = 0; i < (n || 25); i++) { const m = await modal(p); if (m && m.title === title) return m; await p.waitForTimeout(400); } return null; };
 const readAll = p => p.evaluate(() => { const A = window.__tmEval('CI4SH_API'); const f = A.read({ limit: 500, offset: 0 }); let recs = f.records.slice(); for (let off = 500; off < f.total; off += 500) recs = recs.concat(A.read({ limit: 500, offset: off }).records); return JSON.parse(JSON.stringify({ summary: f.summary, total: f.total, records: recs })); });
 // 「次の日へ」（soloNext）を1日。say を記録する
-const nextDay = (p, inject) => p.evaluate(async inject => { const G = window.__game, N = G.state.npb, sc = G.ui(); if (!sc) return { err: '画面がない' }; if (N.mgr && N.mgr.hold) N.mgr.hold = 0;
-  if (inject) window.__tmEval(`(() => { const _f = farmDay; window.__a2inj = { threw: 0, recsAtThrow: null }; farmDay = function () { farmDay = _f; window.__a2inj.threw++; try { window.__a2inj.recsAtThrow = CI4SH_API.read({ limit: 1 }).total; } catch (e) { } throw new Error('A2-T8f 試験の注入（二軍の処理）'); }; })()`);
-  const said = []; const _say = sc.say; sc.say = function (t) { said.push(String(t)); return _say.apply(this, arguments); };
-  try { await window.__tmEval('soloNext')(sc, G, N, 1, true); } catch (e) { return { err: String(e.message) }; } finally { sc.say = _say; }
-  const ev = window.__tmEval; let last = null, lastErr = null; try { last = JSON.parse(JSON.stringify(ev('DAYTX.log[DAYTX.log.length - 1] || null'))); } catch (e) { } try { lastErr = ev('typeof BP_LASTERR !== "undefined" && BP_LASTERR ? BP_LASTERR.msg : null'); } catch (e) { }
-  return { said, queue: (sc.queue || []).map(q => q.title), daytxLast: last, lastErr, inj: window.__a2inj || null, mode: N.ci4Mode === undefined ? '(無し)' : N.ci4Mode }; }, !!inject);
+// 版2：soloNext を待たずに始め、終わるまで外から見る。監督の試合の日は「試合前の確認」（sc.pick）が出て答えを待つので、
+//   窓（選択・知らせ）が出たまま soloNext が 1.2 秒より長く終わらないときだけ、項目 0（「試合前の確認」なら「この内容で試合へ」）で答える（答えた窓の種類と題名を記録する）。
+//   版1（ci4_a2ui.v1.js）は soloNext を await したので、legacy にもどしたあとの「次の日へ」で「試合前の確認」を待ったまま止まった（計画 §6）。
+const nextDay = async (p, inject) => {
+  const st = await p.evaluate(inject => { const G = window.__game, N = G.state.npb, sc = G.ui(); if (!sc) return { err: '画面がない' }; if (N.mgr && N.mgr.hold) N.mgr.hold = 0;
+    if (inject) window.__tmEval(`(() => { const _f = farmDay; window.__a2inj = { threw: 0, recsAtThrow: null }; farmDay = function () { farmDay = _f; window.__a2inj.threw++; try { window.__a2inj.recsAtThrow = CI4SH_API.read({ limit: 1 }).total; } catch (e) { } throw new Error('A2-T8f 試験の注入（二軍の処理）'); }; })()`);
+    const said = []; const _say = sc.say; sc.say = function (t) { said.push(String(t)); return _say.apply(this, arguments); };
+    const W = window.__a2nd = { done: 0, r: null };
+    (async () => { let err = null; try { await window.__tmEval('soloNext')(sc, G, N, 1, true); } catch (e) { err = String(e && e.message || e); } finally { sc.say = _say; }
+      const ev = window.__tmEval; let last = null, lastErr = null; try { last = JSON.parse(JSON.stringify(ev('DAYTX.log[DAYTX.log.length - 1] || null'))); } catch (e) { } try { lastErr = ev('typeof BP_LASTERR !== "undefined" && BP_LASTERR ? BP_LASTERR.msg : null'); } catch (e) { }
+      W.r = { said, err, queue: (sc.queue || []).map(q => q.title), daytxLast: last, lastErr, inj: window.__a2inj || null, mode: N.ci4Mode === undefined ? '(無し)' : N.ci4Mode }; W.done = 1; })();
+    return { ok: 1 }; }, !!inject);
+  if (st && st.err) return { err: st.err, said: [], answered: [] };
+  const answered = []; let same = 0, lastT = null;
+  for (let i = 0; i < 900; i++) {
+    if (await p.evaluate(() => window.__a2nd && window.__a2nd.done)) break;
+    const m = await modal(p);
+    if (m) { const t = m.kind + ':' + m.title; same = t === lastT ? same + 1 : 1; lastT = t; if (same >= 3) { answered.push(t); await answer(p, 0); same = 0; lastT = null; } }
+    else { same = 0; lastT = null; }
+    await p.waitForTimeout(400);
+  }
+  const r = await p.evaluate(() => window.__a2nd && window.__a2nd.done ? window.__a2nd.r : null);
+  return r ? Object.assign(r, { answered }) : { err: '「次の日へ」が 6 分で終わらなかった', said: [], answered };
+};
 // 「プレーの設定」を開く（待たずに呼ぶ）。pick を記録する
 const openOpt = p => p.evaluate(() => { const ev = window.__tmEval, G = window.__game, sc = G.ui(); window.__a2pick = []; const prev = sc.pick;
   sc.pick = function (title, items, o) { window.__a2pick.push({ title, items: (items || []).map(x => [x.label, x.right == null ? null : String(x.right)]), note: o && o.note }); return prev.apply(this, arguments); };
@@ -62,7 +80,7 @@ const answer = (p, k) => p.evaluate(k => { const sc = window.__game.ui(), m = sc
     R.data['t10_' + w] = { pick: first, opt };
     C(`A2-T10b[${w}]`, `「プレーの設定」を開くと、先に「${CI4PICK}」の選択（2つ：legacy にもどす・そのまま）が出る。「legacy にもどす」で ci4Mode が無くなり、続けて「プレーの設定」が出る（題名・項目・右の値の比べは列の台本で O57zf1 と）。そのあと「次の日へ」で日付が1日進む（縦 ${w}、写真）`,
       !!m1 && first.title === CI4PICK && JSON.stringify((first.items || []).map(x => x[0])) === JSON.stringify(['legacy にもどす', 'そのまま']) && !!m2 && opt.title === 'プレーの設定' && modeAfter === '(無し)' && d3 === d2 + 1,
-      { pick: first, optTitle: opt.title, optNote: opt.note, modeAfter, day: [d2, d3], next: { said: v2.said, err: v2.err }, files: [path.basename(f2), path.basename(f3)], errs: errs.slice(0, 3) });
+      { pick: first, optTitle: opt.title, optNote: opt.note, modeAfter, day: [d2, d3], next: { said: v2.said, err: v2.err, answered: v2.answered }, files: [path.basename(f2), path.basename(f3)], errs: errs.slice(0, 3) });
     await b.close();
   }
   // legacy・shadow のセーブでは、この選択は出ない
@@ -75,7 +93,7 @@ const answer = (p, k) => p.evaluate(k => { const sc = window.__game.ui(), m = sc
     const P0 = await readAll(p), day0 = await p.evaluate(() => window.__game.state.day);
     const v1 = await nextDay(p, true); await p.waitForTimeout(800); const shown = await waitModal(p, '処理のエラー', 10); await clearModals(p);
     const P1 = await readAll(p), day1 = await p.evaluate(() => window.__game.state.day);
-    R.data.t8f = { first: { said: v0.said, err: v0.err }, inj: v1.inj, daytxLast: v1.daytxLast };
+    R.data.t8f = { first: { said: v0.said, err: v0.err, answered: v0.answered }, inj: v1.inj, daytxLast: v1.daytxLast, answered1: v1.answered };
     if (P0.total === 0) C('A2-T8f', 'ブラウザの1日の取り消しで記録がもどる', 'UNV', { why: '最初の1日で shadow の記録ができなかった', first: v0, errs });
     else C('A2-T8f', 'ブラウザ：1日の取り消し（二軍の処理を1回だけ投げるように包む）のあと、記録（CI4SH_API.read の全部のページ）と要約が取り消しの前と同じで、日付が進んでいない。投げた時には、その日の試合の記録が足されていた',
       v1.inj && v1.inj.threw === 1 && v1.inj.recsAtThrow > P0.total && JSON.stringify(P0) === JSON.stringify(P1) && day1 === day0,

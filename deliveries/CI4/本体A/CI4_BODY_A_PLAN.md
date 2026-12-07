@@ -103,4 +103,7 @@
 - **A-T3・A-T9 の進め方**：年ごとに legacy・shadow・shadow・legacy の順に4回（順番の偏りを消す）。A-T3 は同じ種の legacy と shadow の組で比べ、A-T9 の時間は legacy の2回の平均と shadow の2回の平均の比。セーブの比べ方は `G.state` の JSON から `npb.ci4Mode` だけを除いた hash。
 
 ## 7. 試験の結果を見たあとの追加
-（まだ無い）
+本体A-2（O57zf2／headless152v、計画 `本体A-2/CI4_BODY_A2_PLAN.md` の M10）で書き足した。この版（O57zf1）の作りが計画とちがっていたところ（本体A の独立した審査 A-T12 の指摘6）。
+- **止めの文（§6 の止める所の (1)）**：計画では、止まったときの文の関数 `daytxStopLines` も包む予定だった。この関数は `const` の矢印関数（別のモジュール `tm_O53_99_zzzzz3day.js` の中）で、あとから置きかえられない。そこで O57zf1 は `daytxStop`（1日を止める関数）を包み、CI4 のときはその本体を写して CI4 の文を出した（この写しで `BP_LASTERR` の書きこみが抜けた。A-T12 の指摘4）。本体A-2 の M7(a) で写しをやめ、元の `daytxStop` を呼んでから、文・題名・`BP_LASTERR` だけを CI4 のものにした。
+- **`getCi4Mode` の欄の名前（§6 の命令）**：計画では `mode`・`ok`・`err` と書いたが、作った版と README は `modeOk`（真偽）・`modeError`（誤りの文。正しいときは無い）。この名前のままにする。
+- **legacy でも包む**：監査 `AUDIT_DECISION_PATH.md` §9 の案は「shadow のときだけ包む」だったが、O57zf1 は legacy でも1球ごとの包み（`leadCommit` の前）を通し、legacy の試合でも試合ごとに入れ物を作って `WeakMap` に入れていた（記録・計算はしない。試合の動きは同じ）。本体A-2 でも包みは残す（知らないモードの予備の止め方のため）が、M8 で legacy の試合ではセーブのモードを読むほかは何もしない（`WeakMap` に入れず、いまの試合の入れ物を1つ覚えるだけ）ようにした。
