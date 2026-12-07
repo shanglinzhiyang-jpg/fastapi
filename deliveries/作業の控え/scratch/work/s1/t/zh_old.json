@@ -1,0 +1,36 @@
+[
+ {
+  "id": "Z-12[legacy] every7",
+  "d": "7 回呼ぶごとに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "size": 7
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[legacy] every997",
+  "d": "997 回呼ぶごとに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "size": 124
+    }
+   },
+   "sameAsOn": true
+  }
+ }
+]
