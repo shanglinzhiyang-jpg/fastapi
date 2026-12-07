@@ -1,0 +1,11 @@
+{
+  "save": "season.json",
+  "commands": [
+    { "command": "getDevList", "args": { "what": "players" } },
+    { "command": "devAction", "args": { "type": "dev.focus", "player": "p90", "focus": "pow" } },
+    { "command": "devAction", "args": { "type": "dev.farm", "mode": "young" } },
+    { "command": "getDevList", "args": { "what": "camp", "player": "p90" } },
+    { "command": "getDevList", "args": { "what": "levels" } },
+    { "command": "advanceGames", "args": { "n": 6 } }
+  ]
+}
