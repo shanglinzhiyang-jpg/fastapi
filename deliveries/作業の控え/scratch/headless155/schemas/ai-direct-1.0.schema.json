@@ -1,0 +1,521 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "dot-npb/ai-direct-1.0",
+ "title": "DOT-NPB AI DIRECT COMMAND 1.0 の応答",
+ "description": "ai-manager.mjs が標準出力に返す JSON。すべてのコマンドで共通の外側と、コマンドごとの中身。 区切り2（ツールの版 1.1）で、オフシーズンのコマンド（offseason・draft・fa・compensation・contract・posting・active-draft）を足した。応答の外側は同じ。 区切り3（ツールの版 1.2）で、選手の移動のコマンド（roster・trade・foreign・release・waiver・freeagent・ikusei・retire・plan）を足した。応答の外側は同じ（一覧は list、操作は action・result）。 区切り4（ツールの版 1.3）で、チームの設定のコマンド（bullpen・bench・leaders・staff）を足した。1つのコマンドで複数の設定をするときは actions（行った操作の一覧）と settings（いまの設定）を返す。 区切り5（ツールの版 1.4）で、育成のコマンド（dev・camp・levels）を足した。 区切り6（ツールの版 1.5）で、分析のコマンド（recent・splits・pitches）を足した。中身は report（type：recent・splits・pitches）で、report.coverage に記録がある試合の数と公式戦の数、warnings に使わなかった記録の知らせが入る。読むだけ（readOnly：true）。",
+ "type": "object",
+ "required": [
+  "schemaVersion",
+  "ok",
+  "command"
+ ],
+ "properties": {
+  "schemaVersion": {
+   "const": "1.0"
+  },
+  "ok": {
+   "type": "boolean"
+  },
+  "command": {
+   "type": "string"
+  },
+  "requestId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "revision": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "description": "確定したセーブの番号（更新のたびに1つ増える）"
+  },
+  "mode": {
+   "enum": [
+    "canonical",
+    "continuous"
+   ]
+  },
+  "savePath": {
+   "type": "string"
+  },
+  "phase": {
+   "enum": [
+    "preseason",
+    "regularSeason",
+    "postseason",
+    "offseason"
+   ]
+  },
+  "replayed": {
+   "type": "boolean",
+   "description": "同じ request-id・同じ引数の再送で、確定済みの結果を返したとき true"
+  },
+  "stopReason": {
+   "type": "string",
+   "description": "advance：games・month-end・date・season-end・losing-streak（…）・win-streak（…）・injury（…）・fatigue（…）・debt（…）・max-days。offseason advance：decision（新しい判断待ち）・opening（次の年の開幕の前）・md・event・date・days・regular-season。advance --stop-on decision：decision（…）"
+  },
+  "range": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "to": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "days": {
+     "type": "integer"
+    }
+   }
+  },
+  "gamesPlayed": {
+   "type": "integer",
+   "description": "この実行で進んだ自分の球団の試合数"
+  },
+  "report": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "advance・report・replay・highlights の中身。summary：team・period・standings・players.topBatters/topPitchers・highlights・nextDecisions・warnings。full：summary に standingsAll・games・vsOpponent・fatigue・titleRace・managerHistory・全選手の期間と通算を足す。recent：windows・player（batting/pitching の lastN と試合ごと）または team（record の lastN・games）と players。splits：who・as・total・leagueTotal・by（type・course・zone・count・side・inning・runners ごとの行と league）・pitches（byType・all）。pitches：filters・matched・page・limit・pages・rows（1球ずつ）・summary（all・byType・byZone・byResult・paResults）。分析はどれも coverage つき"
+  },
+  "status": {
+   "type": "object"
+  },
+  "awards": {
+   "type": "object"
+  },
+  "verify": {
+   "type": "object"
+  },
+  "applied": {
+   "type": "array"
+  },
+  "warnings": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "timingMs": {
+   "type": "object",
+   "properties": {
+    "load": {
+     "type": "integer"
+    },
+    "simulate": {
+     "type": "integer"
+    },
+    "report": {
+     "type": "integer"
+    },
+    "save": {
+     "type": "integer"
+    }
+   }
+  },
+  "error": {
+   "type": "object",
+   "required": [
+    "code",
+    "message"
+   ],
+   "properties": {
+    "code": {
+     "enum": [
+      "BAD_COMMAND",
+      "BAD_ARGS",
+      "NO_SAVE",
+      "EXISTS",
+      "SAVE_CORRUPT",
+      "LOCKED",
+      "REVISION_MISMATCH",
+      "REQUEST_ID_REUSED",
+      "NOT_REGULAR_SEASON",
+      "SEASON_NOT_FINISHED",
+      "POSTSEASON_REQUIRED",
+      "NO_PLAYER",
+      "AMBIGUOUS",
+      "NOT_SUPPORTED",
+      "NOT_MY_TEAM",
+      "BAD_LINEUP",
+      "DUP_PLAYER",
+      "OTHER_TEAM",
+      "BAD_POS",
+      "ERROR"
+     ]
+    },
+    "message": {
+     "type": "string"
+    },
+    "detail": {}
+   }
+  },
+  "offseason": {
+   "type": "object",
+   "description": "offseason status・advance、オフの操作の応答：md（オフの日程の段階。10で1か月）・event・today・ruleMode・systems・pending（判断待ち）・calendar",
+   "properties": {
+    "md": {
+     "type": "integer"
+    },
+    "event": {
+     "type": "string"
+    },
+    "pending": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "判断待ち（監督の球団）",
+      "required": [
+       "key",
+       "kind",
+       "title",
+       "required",
+       "deadline",
+       "ifNoAction"
+      ],
+      "properties": {
+       "key": {
+        "type": "string",
+        "description": "同じ案件なら変わらない名前（例 draft:board:2004・renew:ren:2005:p75）"
+       },
+       "kind": {
+        "type": "string",
+        "description": "draft.board・draft.negotiate・fa.stay・fa.market・comp.protect・comp.select・posting.decide・back.offer・renew・adraft.submit・adraft.pref"
+       },
+       "title": {
+        "type": "string"
+       },
+       "required": {
+        "type": "boolean",
+        "description": "true：決めることが求められる。false：してもしなくてもよい"
+       },
+       "deadline": {
+        "type": "object",
+        "description": "day・date（その日に期限の処理）か、md・dateApprox（オフの日程の目安）"
+       },
+       "ifNoAction": {
+        "type": "string",
+        "description": "期限までに何もしなかったときのゲームの処理"
+       },
+       "state": {
+        "type": "object"
+       },
+       "actions": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "command": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "使うコマンドの例"
+       }
+      }
+     }
+    }
+   }
+  },
+  "newDecisions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "description": "判断待ち（監督の球団）",
+    "required": [
+     "key",
+     "kind",
+     "title",
+     "required",
+     "deadline",
+     "ifNoAction"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "description": "同じ案件なら変わらない名前（例 draft:board:2004・renew:ren:2005:p75）"
+     },
+     "kind": {
+      "type": "string",
+      "description": "draft.board・draft.negotiate・fa.stay・fa.market・comp.protect・comp.select・posting.decide・back.offer・renew・adraft.submit・adraft.pref"
+     },
+     "title": {
+      "type": "string"
+     },
+     "required": {
+      "type": "boolean",
+      "description": "true：決めることが求められる。false：してもしなくてもよい"
+     },
+     "deadline": {
+      "type": "object",
+      "description": "day・date（その日に期限の処理）か、md・dateApprox（オフの日程の目安）"
+     },
+     "ifNoAction": {
+      "type": "string",
+      "description": "期限までに何もしなかったときのゲームの処理"
+     },
+     "state": {
+      "type": "object"
+     },
+     "actions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "command": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "使うコマンドの例"
+     }
+    }
+   },
+   "description": "offseason advance：この間に新しく出た判断待ち"
+  },
+  "resolvedWithoutAction": {
+   "type": "array",
+   "description": "offseason advance：操作しないまま期限が来て、ゲームの決まった処理になった判断待ち"
+  },
+  "myMoves": {
+   "type": "array",
+   "description": "offseason advance：自分の球団の選手の移籍・入団・退団（ゲームの登録台帳）"
+  },
+  "passedEvents": {
+   "type": "array",
+   "description": "offseason advance：通りすぎたオフの行事（ドラフト会議・FA・契約更改・現役ドラフト・年度の切り替え・キャンプなど）"
+  },
+  "action": {
+   "type": "string",
+   "description": "操作の種類（draft.board・fa.offer・renew.offer・roster.swap・trade.propose・trade.recs・foreign.sign・release.notify・waiver.post・ikusei.promote・retire.mode など）"
+  },
+  "result": {
+   "description": "オフの操作の結果（ゲームの関数が返したもの）"
+  },
+  "list": {
+   "type": "string",
+   "description": "一覧の種類（draft・fa・compensation・renewal・posting・active-draft・roster・trade-offers・trade-eval・foreign・freeagents・waivers・release・ikusei・retired・plan）"
+  },
+  "actions": {
+   "type": "array",
+   "description": "チームの設定のコマンドで、1回で確定した操作の一覧（action・result）"
+  },
+  "settings": {
+   "type": "object",
+   "description": "チームの新しい設定（win・long・mop・lim・streak・streakAll・multi・lr・catcher・ph・noPh・def・mentor）"
+  }
+ },
+ "$defs": {
+  "batLine": {
+   "type": "object",
+   "properties": {
+    "g": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "pa": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "ab": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "h": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "d": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "t": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "hr": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "rbi": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "bb": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "k": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sb": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "avg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "obp": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "slg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "ops": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "pitLine": {
+   "type": "object",
+   "properties": {
+    "g": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "gs": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "w": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "l": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sv": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "hld": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "outs": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "h": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "hr": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "bb": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "k": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "r": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "er": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "era": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "whip": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "ip": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}
