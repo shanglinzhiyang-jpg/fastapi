@@ -25,6 +25,7 @@ out/r101f/laneG4.out:LANE_G4B_DONE 23:26:27
 out/r101f/laneMR.out:LANE_MR_DONE 01:58:43
 out/r101f/laneRF.out:LANE_RF_DONE 23:09:41
 out/r101f/laneWK.out:LANE_WK_DONE 23:37:52
+out/r101f/laneX1D.out:LANE_X1D_DONE 02:28:28
 out/r102/started.txt:r102 start 22:55:16
 out/r99/started.txt:r99 start 23:02:19
 out/s31/laneSX.out:EXIT s3_x6 1

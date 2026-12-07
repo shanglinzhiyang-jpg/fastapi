@@ -1,0 +1,1307 @@
+{
+ "html": "dot-npb.O57z3.html",
+ "steps": [
+  {
+   "tag": "open直後",
+   "t": 1796610478061,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [
+    "物理エンジンの設定"
+   ],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 0,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち1",
+   "t": 1796610478242,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち2",
+   "t": 1796610478401,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち3",
+   "t": 1796610478561,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち4",
+   "t": 1796610478720,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち5",
+   "t": 1796610478891,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち6",
+   "t": 1796610479044,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち7",
+   "t": 1796610479213,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち8",
+   "t": 1796610479383,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち9",
+   "t": 1796610479543,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち10",
+   "t": 1796610479695,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち11",
+   "t": 1796610479859,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち12",
+   "t": 1796610480021,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち13",
+   "t": 1796610480194,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち14",
+   "t": 1796610480359,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち15",
+   "t": 1796610480511,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち16",
+   "t": 1796610480676,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち17",
+   "t": 1796610480845,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち18",
+   "t": 1796610481014,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち19",
+   "t": 1796610481175,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "待ち20",
+   "t": 1796610481328,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   }
+  },
+  {
+   "tag": "閉じる前1",
+   "t": 1796610481343,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 1,
+    "kind": "info",
+    "title": "物理エンジンの設定"
+   },
+   "busy": 1,
+   "queue": [],
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 0
+   },
+   "did": true
+  },
+  {
+   "tag": "閉じた後1",
+   "t": 1796610482147,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 2,
+    "kind": "pick",
+    "title": "シナリオ「巨人、王者の責務」の難易度"
+   },
+   "busy": 1,
+   "queue": [],
+   "zBusy": 1,
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 1
+   }
+  },
+  {
+   "tag": "閉じる前2",
+   "t": 1796610482161,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 2,
+    "kind": "pick",
+    "title": "シナリオ「巨人、王者の責務」の難易度"
+   },
+   "busy": 1,
+   "queue": [],
+   "zBusy": 1,
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 1
+   },
+   "did": true
+  },
+  {
+   "tag": "閉じた後2",
+   "t": 1796610482977,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 3,
+    "kind": "pick",
+    "title": "ルートを選ぶ"
+   },
+   "busy": 1,
+   "queue": [],
+   "zBusy": 1,
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 2
+   }
+  },
+  {
+   "tag": "閉じる前3",
+   "t": 1796610482992,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 3,
+    "kind": "pick",
+    "title": "ルートを選ぶ"
+   },
+   "busy": 1,
+   "queue": [],
+   "zBusy": 1,
+   "zSetup": true,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 2
+   },
+   "did": true
+  },
+  {
+   "tag": "閉じた後3",
+   "t": 1796610483825,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 4,
+    "kind": "pick",
+    "title": "球界シナリオ「球界再編の年」"
+   },
+   "busy": 1,
+   "queue": [
+    "シナリオ「巨人、王者の責務」"
+   ],
+   "zBusy": 1,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "閉じる前4",
+   "t": 1796610483827,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 4,
+    "kind": "pick",
+    "title": "球界シナリオ「球界再編の年」"
+   },
+   "busy": 1,
+   "queue": [
+    "シナリオ「巨人、王者の責務」"
+   ],
+   "zBusy": 1,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 1,
+    "pick": 3
+   },
+   "did": true
+  },
+  {
+   "tag": "閉じた後4",
+   "t": 1796610484642,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 5,
+    "kind": "info",
+    "title": "シナリオ「巨人、王者の責務」"
+   },
+   "busy": 1,
+   "queue": [
+    "球界シナリオ「球界再編の年」"
+   ],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 2,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "閉じる前5",
+   "t": 1796610484645,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 5,
+    "kind": "info",
+    "title": "シナリオ「巨人、王者の責務」"
+   },
+   "busy": 1,
+   "queue": [
+    "球界シナリオ「球界再編の年」"
+   ],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 2,
+    "pick": 3
+   },
+   "did": true
+  },
+  {
+   "tag": "閉じた後5",
+   "t": 1796610485476,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 6,
+    "kind": "info",
+    "title": "球界シナリオ「球界再編の年」"
+   },
+   "busy": 1,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "閉じる前6",
+   "t": 1796610485478,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": {
+    "id": 6,
+    "kind": "info",
+    "title": "球界シナリオ「球界再編の年」"
+   },
+   "busy": 1,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   },
+   "did": true
+  },
+  {
+   "tag": "閉じた後6",
+   "t": 1796610486295,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "閉じる前7",
+   "t": 1796610486308,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   },
+   "did": false
+  },
+  {
+   "tag": "閉じた後7",
+   "t": 1796610487126,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "閉じる前8",
+   "t": 1796610487144,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   },
+   "did": false
+  },
+  {
+   "tag": "閉じた後8",
+   "t": 1796610487974,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "タップ後1",
+   "t": 1796610488704,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "タップ後2",
+   "t": 1796610489427,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "タップ後3",
+   "t": 1796610490146,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  },
+  {
+   "tag": "タップ後4",
+   "t": 1796610490875,
+   "scene": "NpbScene",
+   "stack": [
+    "NpbScene"
+   ],
+   "modal": null,
+   "busy": 0,
+   "queue": [],
+   "zBusy": 0,
+   "zSetup": false,
+   "mNotes": 0,
+   "daytx": {
+    "n": 0,
+    "stop": 1
+   },
+   "lastDay": 1,
+   "day": 2,
+   "draws": 25850,
+   "cnt": {
+    "adv": 1,
+    "stop": 1,
+    "info": 3,
+    "pick": 3
+   }
+  }
+ ],
+ "vk": "physics-v9",
+ "lastDayInSave": 1,
+ "day": 2,
+ "t0": 1796610477974,
+ "menu": {
+  "hasRows": false,
+  "src": "none",
+  "hits": 0
+ },
+ "calls": {
+  "adv": [
+   {
+    "t": 1796610477973,
+    "day": 2,
+    "lastDay": 1,
+    "stk": "at advance (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:217) <- at openNPB (L33281) <- at openNPB (L123257) <- at openNPB (L127181) <- at openNPB (L131449) <- at openNPB (L131650) <- at openNPB (L137518)"
+   }
+  ],
+  "stop": [
+   {
+    "t": 1796610477973,
+    "where": "プロ野球の1日の処理",
+    "hasSc": false,
+    "stk": "at daytxStop (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:151) <- at advance (L138057) <- at advance (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:237) <- at openNPB (L33281) <- at openNPB (L123257) <- at openNPB (L127181) <- at openNPB (L131449)"
+   }
+  ],
+  "info": [
+   {
+    "t": 1796610478063,
+    "title": "物理エンジンの設定",
+    "replaced": null,
+    "stk": "at P.info (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:273) <- at L31553 <- at NpbScene.act (L31529) <- at NpbScene.update (L31553) <- at Game.update (L138388) <- at proto.update (L36454) <- at frame (L138482)"
+   },
+   {
+    "t": 1796610483829,
+    "title": "シナリオ「巨人、王者の責務」",
+    "replaced": null,
+    "stk": "at P.info (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:273) <- at L31553 <- at NpbScene.act (L31529) <- at NpbScene.update (L31553) <- at Game.update (L138388) <- at proto.update (L36454) <- at frame (L138482)"
+   },
+   {
+    "t": 1796610484666,
+    "title": "球界シナリオ「球界再編の年」",
+    "replaced": null,
+    "stk": "at P.info (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:273) <- at L31553 <- at NpbScene.act (L31529) <- at NpbScene.update (L31553) <- at Game.update (L138388) <- at proto.update (L36454) <- at frame (L138482)"
+   }
+  ],
+  "pick": [
+   {
+    "t": 1796610481348,
+    "title": "シナリオ「巨人、王者の責務」の難易度",
+    "replaced": null,
+    "stk": "at P.pick (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:522) <- at L72019 <- at NpbScene.act (L31529) <- at k13Card (L72017) <- at k13Card (L133685) <- at kmHome (L71119) <- at kmHome (L72277)"
+   },
+   {
+    "t": 1796610482175,
+    "title": "ルートを選ぶ",
+    "replaced": null,
+    "stk": "at P.pick (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:522) <- at L72022 <- at async NpbScene.act (L31529)"
+   },
+   {
+    "t": 1796610483011,
+    "title": "球界シナリオ「球界再編の年」",
+    "replaced": null,
+    "stk": "at P.pick (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:522) <- at k16Setup (L72188) <- at L72025 <- at async NpbScene.act (L31529)"
+   }
+  ],
+  "nAdv": 1,
+  "nStop": 1,
+  "nInfo": 3,
+  "nPick": 3,
+  "draws": 0
+ },
+ "errs": [
+  "error: [daytx] stop プロ野球の1日の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる"
+ ]
+}

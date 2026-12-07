@@ -70,5 +70,59 @@
    },
    "sameAsOn": true
   }
+ },
+ {
+  "id": "Z-3[physics-v1] every997",
+  "d": "997 回呼ぶごとに全部消す",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "clear",
+     "cap": 3000,
+     "off": false,
+     "size": 135,
+     "calls": 33701,
+     "hit": 28681,
+     "miss": 5020,
+     "purge": 0,
+     "evict": 0,
+     "peak": 156,
+     "hitRate": 0.8510429957568024
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-3[physics-v1] day",
+  "d": "毎日の初めに全部消す",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "clear",
+     "cap": 3000,
+     "off": false,
+     "size": 166,
+     "calls": 33701,
+     "hit": 29154,
+     "miss": 4547,
+     "purge": 0,
+     "evict": 0,
+     "peak": 173,
+     "hitRate": 0.8650781875908726
+    }
+   },
+   "sameAsOn": true
+  }
  }
 ]

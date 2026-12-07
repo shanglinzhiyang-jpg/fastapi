@@ -29,9 +29,9 @@
 |---|---|
 | `tm_O53_99_zzzzz3day.js`（新規、`DAYTX_VER s3-daytx-3`） | `daytxCheck`・`daytxStop`（始める前の検査）、`daytxStart`・`daytxDone`・`daytxRun`・`daytxRunAsync`（1日の取り消し）、`soloNext`・`Game.soloNextDay`・`advance`・`kmPlayOne`・`kmLiveRound`・`morningHook`・`E.Tn`（HOOKS の登録）・`evDispatch`・`hmVolatile`／`hmVolatileSet` を外から包む。セーブに新しいキーを足していない（写し・数はモジュールの変数） |
 | `tm_O53_99_zzzzz4arc.js`（新規、`ARCREL_VER s3-arc-1`） | `bp4TxRestore` を外から包む（2.4） |
-| headless/engine.js | 上の2つのモジュールが入った（ビルドが作る。221 行の差は2つのモジュールだけ） |
-| headless/headless-api.js | 命令のエラーの印を `DAYTX_TAG` に（`_fre`）。始める前の検査の停止の文。ホストの代わりの1日で HOOKS のエラーを `[host] hook` でも出す |
-| headless/headless-live.js | `_liveEnd`（R1）・`_liveReady`（R2）・`liveStart` の失敗の理由 |
+| headless/engine.js | 上の2つのモジュールが入った（ビルドが作る）。headless142 → headless146 の差（2026-12-07 に測りなおした）：追加 219 行・消した行 2。内わけは、2つのモジュールの 217 行の追加と、もとの HTML の名前と sha256 を書いた2行（1行目の見出しと、最後の `meta` の行。O57x → O57z3）の書きかえ |
+| headless/headless-api.js | （差：追加 6 行・消した行 5）命令のエラーの印を `DAYTX_TAG` に（`_fre`）。始める前の検査の停止の文。ホストの代わりの1日で HOOKS のエラーを `[host] hook` でも出す |
+| headless/headless-live.js | （差：追加 5 行・消した行 3）`_liveEnd`（R1）・`_liveReady`（R2）・`liveStart` の失敗の理由 |
 - 1035 FINAL：区間は1バイトも変えていない（ビルドのガードが通る）。O57x → O57z3 の HTML の差は行の追加だけ（217 行。消した行・書きかえた行 0）。サッカーの語をふくむ行の変更 0。
 
 ## 4. 限界・ユーザーに決めてほしいこと

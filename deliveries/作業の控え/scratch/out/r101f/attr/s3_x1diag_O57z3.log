@@ -1,1 +1,4 @@
 heavy.sh: browser を待つ（見積もりの合計 12600 MiB＋2600／上限 13500・空き 12043 MiB・browser 0 big 0 zh 1 meas 0 hl 1）
+heavy.sh: browser を 231 秒待って始めた
+DONE {"adv":[{"t":1796610477973,"day":2,"lastDay":1,"stk":"at advance (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:217) <- at openNPB (L33281) <- at openNPB (L123257) <- at openNPB (L127181) <- at openNPB (L131449) <- at openNPB (L131650) <- at openNPB (L137518)"}],"stop":[{"t":1796610477973,"where":"プロ野球の1日の処理","hasSc":false,"stk":"at daytxStop (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:151) <- at advance (L138057) <- at advance (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:237) <- at openNPB (L33281) <- at openNPB (L123257) <- at openNPB (L127181) 
+EXIT x1diag_O57z3 0

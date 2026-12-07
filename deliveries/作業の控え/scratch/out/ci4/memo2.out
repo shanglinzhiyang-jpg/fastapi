@@ -4,3 +4,6 @@ EXIT memo2_legacy 0
 SUMMARY pass 4 fail 0
 EXIT memo2_shadow 0
 SUMMARY pass 4 fail 0
+EXIT memo2_physics-v1 0
+SUMMARY pass 4 fail 0
+MEMO2_DONE 02:30:52

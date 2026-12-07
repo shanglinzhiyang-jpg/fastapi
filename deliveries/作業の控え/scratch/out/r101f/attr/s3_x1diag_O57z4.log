@@ -1,0 +1,3 @@
+heavy.sh: browser を 1 秒待って始めた
+DONE {"adv":[{"t":1796610495465,"day":2,"lastDay":1,"stk":"at advance (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:217) <- at openNPB (L33281) <- at openNPB (L123257) <- at openNPB (L127181) <- at openNPB (L131449) <- at openNPB (L131650) <- at openNPB (L137518)"}],"stop":[{"t":1796610495466,"where":"プロ野球の1日の処理","hasSc":false,"stk":"at daytxStop (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:151) <- at advance (L138060) <- at advance (eval at NPB_factory.window.__tmEval (L94798), <anonymous>:1:237) <- at openNPB (L33281) <- at openNPB (L123257) <- at openNPB (L127181) 
+EXIT x1diag_O57z4 0
