@@ -309,5 +309,57 @@
     }
    }
   }
+ },
+ {
+  "id": "Z-5[physics-v1] lru1",
+  "d": "上限 1・lru",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "lru",
+     "cap": 1,
+     "off": false,
+     "size": 1,
+     "calls": 33701,
+     "hit": 0,
+     "miss": 33701,
+     "purge": 0,
+     "evict": 33700,
+     "peak": 1,
+     "hitRate": 0
+    }
+   }
+  }
+ },
+ {
+  "id": "Z-5[physics-v1] lru10",
+  "d": "上限 10・lru",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "lru",
+     "cap": 10,
+     "off": false,
+     "size": 10,
+     "calls": 33701,
+     "hit": 118,
+     "miss": 33583,
+     "purge": 0,
+     "evict": 33573,
+     "peak": 10,
+     "hitRate": 0.0035013797810154
+    }
+   }
+  }
  }
 ]

@@ -1,0 +1,364 @@
+{
+ "runs": [
+  {
+   "M": "physics-v1",
+   "ctlWhy": {
+    "rawSame": true,
+    "canonSame": true,
+    "order": [],
+    "valuePaths": []
+   },
+   "ctlSelf": [
+    "npb.tm",
+    "npb.ai1035Arc",
+    "npb.__hm"
+   ],
+   "ctlSelfPaths": [
+    "state.npb.tm.run.startSave \"smxco5xj9\" | \"smxco61xp\"",
+    "state.npb.tm.run.at 1796611608837 | 1796611614541",
+    "state.npb.ai1035Arc.id \"Lmxco5xv52g6w\" | \"Lmxco62c92g6w\"",
+    "state.npb.ai1035Arc.g.0.k2 \"Lmxco5xv52g6w|2004/R/30/0/G/S\" | \"Lmxco62c92g6w|2004/R/30/0/G/S\"",
+    "state.npb.ai1035Arc.g.0.at 1796611609409 | 1796611615209",
+    "state.npb.__hm.data.K69_STAT.ms 59.600000005215406 | 33.70000000670552"
+   ],
+   "cases": [
+    {
+     "fn": "processDay",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco675i\" | \"smxco5xj9\"",
+      "state.npb.tm.run.at 1796611621302 | 1796611608837",
+      "state.npb.ai1035Arc.id \"Lmxco67hx2g6w\" | \"Lmxco5xv52g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco67hx2g6w|2004/R/30/0/G/S\" | \"Lmxco5xv52g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611621894 | 1796611609409",
+      "state.npb.__hm.data.K69_STAT.ms 44.30000000074506 | 59.600000005215406"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "playRoundR",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco6d88\" | \"smxco5xj9\"",
+      "state.npb.tm.run.at 1796611629176 | 1796611608837",
+      "state.npb.ai1035Arc.id \"Lmxco6dea2g6w\" | \"Lmxco5xv52g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco6dea2g6w|2004/R/30/0/G/S\" | \"Lmxco5xv52g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611629476 | 1796611609409",
+      "state.npb.__hm.data.K69_STAT.ms 27.30000000447035 | 59.600000005215406"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "deliverMorning",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco6icb\" | \"smxco5xj9\"",
+      "state.npb.tm.run.at 1796611635803 | 1796611608837",
+      "state.npb.ai1035Arc.id \"Lmxco6iok2g6w\" | \"Lmxco5xv52g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco6iok2g6w|2004/R/30/0/G/S\" | \"Lmxco5xv52g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611636373 | 1796611609409",
+      "state.npb.__hm.data.K69_STAT.ms 27.99999999254942 | 59.600000005215406"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    }
+   ]
+  },
+  {
+   "M": "shadow",
+   "ctlWhy": {
+    "rawSame": true,
+    "canonSame": true,
+    "order": [],
+    "valuePaths": []
+   },
+   "ctlSelf": [
+    "npb.tm",
+    "npb.ai1035Arc",
+    "npb.__hm"
+   ],
+   "ctlSelfPaths": [
+    "state.npb.tm.run.startSave \"smxco6q48\" | \"smxco6u49\"",
+    "state.npb.tm.run.at 1796611645880 | 1796611651065",
+    "state.npb.ai1035Arc.id \"Lmxco6qeu2g6w\" | \"Lmxco6udg2g6w\"",
+    "state.npb.ai1035Arc.g.0.k2 \"Lmxco6qeu2g6w|2004/R/30/0/G/S\" | \"Lmxco6udg2g6w|2004/R/30/0/G/S\"",
+    "state.npb.ai1035Arc.g.0.at 1796611646393 | 1796611651476",
+    "state.npb.__hm.data.K69_STAT.ms 47.400000005960464 | 31.50000000372529"
+   ],
+   "cases": [
+    {
+     "fn": "processDay",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco6ytl\" | \"smxco6q48\"",
+      "state.npb.tm.run.at 1796611657161 | 1796611645880",
+      "state.npb.ai1035Arc.id \"Lmxco6z322g6w\" | \"Lmxco6qeu2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco6z322g6w|2004/R/30/0/G/S\" | \"Lmxco6qeu2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611657625 | 1796611646393",
+      "state.npb.__hm.data.K69_STAT.ms 45.69999999925494 | 47.400000005960464"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "playRoundR",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco7585\" | \"smxco6q48\"",
+      "state.npb.tm.run.at 1796611665461 | 1796611645880",
+      "state.npb.ai1035Arc.id \"Lmxco75e62g6w\" | \"Lmxco6qeu2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco75e62g6w|2004/R/30/0/G/S\" | \"Lmxco6qeu2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611665798 | 1796611646393",
+      "state.npb.__hm.data.K69_STAT.ms 25.49999999627471 | 47.400000005960464"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "deliverMorning",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco7abm\" | \"smxco6q48\"",
+      "state.npb.tm.run.at 1796611672066 | 1796611645880",
+      "state.npb.ai1035Arc.id \"Lmxco7akx2g6w\" | \"Lmxco6qeu2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco7akx2g6w|2004/R/30/0/G/S\" | \"Lmxco6qeu2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611672498 | 1796611646393",
+      "state.npb.__hm.data.K69_STAT.ms 49.79999999701977 | 47.400000005960464"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    }
+   ]
+  },
+  {
+   "M": "legacy",
+   "ctlWhy": {
+    "rawSame": true,
+    "canonSame": true,
+    "order": [],
+    "valuePaths": []
+   },
+   "ctlSelf": [
+    "npb.tm",
+    "npb.ai1035Arc",
+    "npb.__hm"
+   ],
+   "ctlSelfPaths": [
+    "state.npb.tm.run.startSave \"smxco7hws\" | \"smxco7l90\"",
+    "state.npb.tm.run.at 1796611681900 | 1796611686228",
+    "state.npb.ai1035Arc.id \"Lmxco7i3e2g6w\" | \"Lmxco7let2g6w\"",
+    "state.npb.ai1035Arc.g.0.k2 \"Lmxco7i3e2g6w|2004/R/30/0/G/S\" | \"Lmxco7let2g6w|2004/R/30/0/G/S\"",
+    "state.npb.ai1035Arc.g.0.at 1796611682280 | 1796611686517",
+    "state.npb.__hm.data.K69_STAT.ms 40.70000000298023 | 32.400000002235174"
+   ],
+   "cases": [
+    {
+     "fn": "processDay",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco7pf9\" | \"smxco7hws\"",
+      "state.npb.tm.run.at 1796611691637 | 1796611681900",
+      "state.npb.ai1035Arc.id \"Lmxco7plt2g6w\" | \"Lmxco7i3e2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco7plt2g6w|2004/R/30/0/G/S\" | \"Lmxco7i3e2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611691999 | 1796611682280",
+      "state.npb.__hm.data.K69_STAT.ms 38.099999997764826 | 40.70000000298023"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "playRoundR",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco7urm\" | \"smxco7hws\"",
+      "state.npb.tm.run.at 1796611698562 | 1796611681900",
+      "state.npb.ai1035Arc.id \"Lmxco7uu62g6w\" | \"Lmxco7i3e2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco7uu62g6w|2004/R/30/0/G/S\" | \"Lmxco7i3e2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611698724 | 1796611682280",
+      "state.npb.__hm.data.K69_STAT.ms 29.50000000745058 | 40.70000000298023"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    },
+    {
+     "fn": "deliverMorning",
+     "fired": 1,
+     "rbKeys": [],
+     "rbPaths": [],
+     "resumeItems": [],
+     "resumeKeys": [
+      "npb.tm",
+      "npb.ai1035Arc",
+      "npb.__hm"
+     ],
+     "resumePaths": [
+      "state.npb.tm.run.startSave \"smxco7ypu\" | \"smxco7hws\"",
+      "state.npb.tm.run.at 1796611703682 | 1796611681900",
+      "state.npb.ai1035Arc.id \"Lmxco7yvb2g6w\" | \"Lmxco7i3e2g6w\"",
+      "state.npb.ai1035Arc.g.0.k2 \"Lmxco7yvb2g6w|2004/R/30/0/G/S\" | \"Lmxco7i3e2g6w|2004/R/30/0/G/S\"",
+      "state.npb.ai1035Arc.g.0.at 1796611703977 | 1796611682280",
+      "state.npb.__hm.data.K69_STAT.ms 31.19999999552965 | 40.70000000298023"
+     ],
+     "whyResume": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     },
+     "whyRb": {
+      "rawSame": true,
+      "canonSame": true,
+      "order": [],
+      "valuePaths": []
+     }
+    }
+   ]
+  }
+ ]
+}

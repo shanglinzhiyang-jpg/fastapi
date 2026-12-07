@@ -27,14 +27,13 @@ cp $HD/headless-api.js $HD/headless-live.js $P/ソース/ヘッドレス/
 diff -u work/s3/mods_s3d/tm_O53_99_zzzzz3day.js work/s3/mods_s3e/tm_O53_99_zzzzz3day.js > $P/ソース/S3.1/S3からの差.diff || true
 [ -f out/s31/d4_O57z3_O57z4.diff ] && cp out/s31/d4_O57z3_O57z4.diff $P/ソース/S3.1/HTMLの差_O57z3_O57z4.diff
 # 結果（大きいセーブと写しは入れない）
-for d in out/r101f out/s31; do [ -d $d ] || continue; b=$(basename $d); mkdir -p $P/結果/$b
+for d in out/r101f out/s31 out/r102; do [ -d $d ] || continue; b=$(basename $d); mkdir -p $P/結果/$b
   (cd $d && find . -type f \( -name '*.json' -o -name '*.log' -o -name '*.out' -o -name '*.md' -o -name '*.png' -o -name '*.diff' -o -name '*.sh' \) -size -3M ! -path '*_tmp/*' ! -path '*/bp4_tmp/*' ! -name '*.save.json' ! -name '*state*.json' -print0 | xargs -0 -I{} cp --parents {} $S/$P/結果/$b/); done
-mkdir -p $P/結果/S2 $P/結果/S1; (cd work/s2/t && find . -type f \( -name '*.json' -o -name '*.log' \) -size -3M -print0 | xargs -0 -I{} cp --parents {} $S/$P/結果/S2/) || true
-cp work/s2/REPORT_S2_draft.md $P/結果/S2/修正版S2_報告_下書き.md 2>/dev/null || true
-(cd work/s1/t && find . -maxdepth 1 -type f \( -name '*.json' -o -name '*.log' \) -size -3M -print0 | xargs -0 -I{} cp {} $S/$P/結果/S1/) || true
-cp work/s1/NOTES_S1_RUNS.md $P/結果/S1/S1_試験の記録.md 2>/dev/null || true
-cp work/s3/rep/tables_r101f.md $P/結果/結果の一覧_r101f.md
-cp out/r101z3/notes.txt $P/結果/試験の進め方の記録.txt
+mkdir -p $P/結果/S1; (cd work/s1/t && find . -maxdepth 1 -type f \( -name '*.json' -o -name '*.log' \) -size -3M -print0 | xargs -0 -I{} cp {} $S/$P/結果/S1/) || true
+# 試験の進め方の記録（2026-12-06 22:55 からの測りなおしの記録）と、作業が消えた件の復旧の記録。消えた回の数字の入ったファイル（work/s2/NOTES_94.md など）は入れない
+cp out/rerun/NOTES.md $P/結果/試験の進め方の記録.md
+cp /home/user/fastapi/deliveries/作業の控え/復旧の記録.md $P/結果/作業が消えた件の復旧の記録.md
+for f in $(find $P -type f); do case "$f" in *NOTES_94*|*tables_r101f*|*r101z3*) echo "消えた回のファイルが入った: $f"; exit 1;; esac; done
 (cd $D && sha256sum dot-npb.html headless/*.js headless/*.mjs > SHA256SUMS.txt)
 rm -f out/off/$Z; (cd $D && zip -q -r -X "../$Z" .)
 ls -la out/off/$Z; du -sh $D $P
