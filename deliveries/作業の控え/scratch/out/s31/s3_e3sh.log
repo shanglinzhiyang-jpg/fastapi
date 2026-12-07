@@ -2,3 +2,13 @@ heavy.sh: hl を待つ（見積もりの合計 13200 MiB＋4000／上限 13500�
 heavy.sh: hl を 2558 秒待って始めた
 shadow A 0 {"ok":true,"err":null,"wallMs":40087.624779,"cpuMs":48127.016,"day":15}
 shadow B 0 {"ok":true,"err":null,"wallMs":39374.981315,"cpuMs":46518.23,"day":15}
+shadow B 1 {"ok":true,"err":null,"wallMs":40664.227602,"cpuMs":48355.832,"day":15}
+shadow A 1 {"ok":true,"err":null,"wallMs":38501.867644,"cpuMs":46258.4,"day":15}
+shadow A 2 {"ok":true,"err":null,"wallMs":41767.725346,"cpuMs":49758.04,"day":15}
+shadow B 2 {"ok":true,"err":null,"wallMs":42158.503008,"cpuMs":50532.847,"day":15}
+shadow B 3 {"ok":true,"err":null,"wallMs":39941.688583,"cpuMs":47595.19,"day":15}
+shadow A 3 {"ok":true,"err":null,"wallMs":41417.514386,"cpuMs":49258.079,"day":15}
+shadow A 4 {"ok":true,"err":null,"wallMs":44095.703852,"cpuMs":52305.701,"day":15}
+shadow B 4 {"ok":true,"err":null,"wallMs":41765.732511,"cpuMs":50270.525,"day":15}
+PASS E-3[shadow] {"cpuMedMs":{"A":49258,"B":48356},"cpuRatio":1.0187,"wallMedMs":{"A":41418,"B":40664},"wallRatio":1.0185,"sameDay":[15],"allOk":true}
+SUMMARY pass 1 fail 0

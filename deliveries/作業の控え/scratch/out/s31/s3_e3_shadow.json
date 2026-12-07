@@ -12,6 +12,34 @@
      "wallMs": 40087.624779,
      "cpuMs": 48127.016,
      "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 38501.867644,
+     "cpuMs": 46258.4,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 41767.725346,
+     "cpuMs": 49758.04,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 41417.514386,
+     "cpuMs": 49258.079,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 44095.703852,
+     "cpuMs": 52305.701,
+     "day": 15
     }
    ],
    "B": [
@@ -21,9 +49,59 @@
      "wallMs": 39374.981315,
      "cpuMs": 46518.23,
      "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 40664.227602,
+     "cpuMs": 48355.832,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 42158.503008,
+     "cpuMs": 50532.847,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 39941.688583,
+     "cpuMs": 47595.19,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 41765.732511,
+     "cpuMs": 50270.525,
+     "day": 15
     }
    ]
   }
  },
- "checks": []
+ "checks": [
+  {
+   "id": "E-3[shadow]",
+   "d": "ヘッドレス：新しいシーズン → advanceGames 30 の時間。S3 の版（headless147）の CPU の時間の中央値が S2 の版（headless142）の ±5% 以内（5 回ずつ、交互に。壁の時計の時間も記録）",
+   "st": "PASS",
+   "v": {
+    "cpuMedMs": {
+     "A": 49258,
+     "B": 48356
+    },
+    "cpuRatio": 1.0187,
+    "wallMedMs": {
+     "A": 41418,
+     "B": 40664
+    },
+    "wallRatio": 1.0185,
+    "sameDay": [
+     15
+    ],
+    "allOk": true
+   }
+  }
+ ]
 }

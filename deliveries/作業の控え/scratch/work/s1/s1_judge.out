@@ -1,6 +1,6 @@
-S1 の判定（読むだけ）  2026-12-07T02:42:39.984Z  スクラッチ：/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+S1 の判定（読むだけ）  2026-12-07T02:55:20.339Z  スクラッチ：/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
 基準：work/s1/S1_PLAN.md の3章・4章（変えていない）。結果が無いものは「未確認（結果なし）」。
-進み具合（s1all.sh の 48 本）：終わった（EXIT 0） 21・待ち 2・なし 24・実行中 1。Z-9 のブラウザ 2/8 本。
+進み具合（s1all.sh の 48 本）：終わった（EXIT 0） 21・待ち 2・なし 24・実行中 1。Z-9 のブラウザ 3/8 本。
 PASS Z-1  純粋さ：キャッシュの値＝正本の計算（ビット単位）。全部の組で同じ（2 回分）  [{"run":"zh_legacy","n":560,"bad":0,"ex":[]},{"run":"zh_shadow","n":560,"bad":0,"ex":[]}]
 PASS Z-2[legacy]  キャッシュなし（正本）とあり（30日）：state・乱数・時計・plog が全部同じ  {"ref":{"state":"6a157d8bcc2e96ae","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473"},"on":{"state":"6a157d8bcc2e96ae","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473"},"hit":33244,"calls":33529}
 PASS Z-3[legacy]  任意の時点で全部消す（7回ごと＝打席の前の間隔・997回ごと＝試合の途中・毎日の初め＝試合の前）：Z-2 のありと全部同じ  [{"v":"every7","st":"PASS","why":"Z-2 のありと同じ"},{"v":"every997","st":"PASS","why":"Z-2 のありと同じ"},{"v":"day","st":"PASS","why":"Z-2 のありと同じ"}]
@@ -15,13 +15,13 @@ PASS Z-6[shadow]  シーズンの途中で pow・con を変える：キャッシ
 PASS Z-2[physics-v1]  キャッシュなし（正本）とあり（30日）：state・乱数・時計・plog が全部同じ  {"ref":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0"},"on":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0"},"hit":33412,"calls":33701}
 PASS Z-3[physics-v1]  任意の時点で全部消す（7回ごと＝打席の前の間隔・997回ごと＝試合の途中・毎日の初め＝試合の前）：Z-2 のありと全部同じ  [{"v":"every7","st":"PASS","why":"Z-2 のありと同じ"},{"v":"every997","st":"PASS","why":"Z-2 のありと同じ"},{"v":"day","st":"PASS","why":"Z-2 のありと同じ"}]
 PASS Z-4[physics-v1]  作る順を変える（開始前に全選手の値を 順・逆順・少し前の能力 で先に作る）：全部 正本と同じ。画面の呼び方（lvZoneHotOf）は Z-9 のブラウザで見る  [{"v":"prewarm-fwd","st":"PASS","why":"正本と同じ"},{"v":"prewarm-rev","st":"PASS","why":"正本と同じ"},{"v":"prewarm-old","st":"PASS","why":"正本と同じ"}]
-未確認（結果なし） Z-5[physics-v1]  容量の上限（1・10・100・3000）×（全件削除・LRU）：比べられない回がある（zh_physics.json にまだ無い（実行中））。参考の上限なし（P3）：まだ無い  {"parts":[["clear1","PASS",1,33700,0,""],["clear10","PASS",10,3366,0,""],["clear100","PASS",100,94,0,""],["clear3000","未確認",null,null,null,"まだ無い"],["lru1","未確認",null,null,null,"まだ無い"],["lru10","未確認",null,null,null,"まだ無い"],["lru100","未確認",null,null,null,"まだ無い"],["lru3000","未確認",null,null,null,"まだ無い"]],"none3000":null}
+PASS Z-5[physics-v1]  容量の上限（1・10・100・3000）×（全件削除・LRU）：全部 正本と同じ。参考の上限なし（P3）：PASS  {"parts":[["clear1","PASS",1,33700,0,""],["clear10","PASS",10,3366,0,""],["clear100","PASS",100,94,0,""],["clear3000","PASS",289,0,0,""],["lru1","PASS",1,0,33700,""],["lru10","PASS",10,0,33573,""],["lru100","PASS",100,0,7216,""],["lru3000","PASS",289,0,0,""]],"none3000":{"st":"PASS","peak":289}}
 未確認（結果なし） Z-6[physics-v1]  能力の変化：zh_physics.json にまだ無い（実行中）
 未確認（結果なし） Z-7[legacy]  年度の更新（S1A）：z7_a.json：ファイルが無い（待ち）
 未確認（結果なし） Z-7[physics-v1]  年度の更新（S1）：z7_ph.json：ファイルが無い（なし）
 未確認（結果なし） Z-8  常駐とセーブ再開（S1A）：dr_141a.json：ファイルが無い（なし）
-未確認（結果なし） Z-9[legacy]  画面が先に呼ぶ／呼ばない（ブラウザ・O57w）：O57w_leg_old.out 結果の行が無い（途中か失敗）（実行中）
-未確認（結果なし） Z-9[physics-v1]  画面が先に呼ぶ／呼ばない（ブラウザ・O57w）：O57w_ph_none.out ファイルが無い（なし）・O57w_ph_ui.out ファイルが無い（なし）・O57w_ph_old.out ファイルが無い（なし）
+PASS Z-9[legacy]  画面が先に呼ぶ（ui・old）／呼ばない（none）で6日（ブラウザ・O57w）：状態のハッシュが同じ・simRandPerDay が同じ  [{"pre":"none","nPre":0,"hash":"d085dd18a77e6571","sim":[2684,2013,2158,2911,2011,2120],"err":0},{"pre":"ui","nPre":819,"hash":"d085dd18a77e6571","sim":[2684,2013,2158,2911,2011,2120],"err":0},{"pre":"old","nPre":819,"hash":"d085dd18a77e6571","sim":[2684,2013,2158,2911,2011,2120],"err":0}]
+未確認（結果なし） Z-9[physics-v1]  画面が先に呼ぶ／呼ばない（ブラウザ・O57w）：O57w_ph_none.out 結果の行が無い（途中か失敗）（実行中）・O57w_ph_ui.out ファイルが無い（なし）・O57w_ph_old.out ファイルが無い（なし）
 未確認（結果なし） Z-9参考[O57v]  直す前の版（合否なし）：none ファイルが無い・old ファイルが無い
 PASS Z-10  1035 FINAL の区間：O57wa・O57wb・O57w の組み立ての検査（区間の sha256 が O57v と同じ・区間の外の工場の部分が同じ・区間の書きかえは決まった pow の分だけ）：3つとも通る  {"O57v":"b5a8d6e3638932e8","rows":[["O57wa","通る",{"outside":true,"onlyDetPow":true,"sha1035":"b5a8d6e3638932e8","headless同じHTML":true}],["O57wb","通る",{"outside":true,"onlyDetPow":true,"sha1035":"b5a8d6e3638932e8","headless同じHTML":true}],["O57w","通る",{"outside":true,"onlyDetPow":true,"sha1035":"b5a8d6e3638932e8","headless同じHTML":true}]]}
 PASS Z-11[legacy]  1シーズン（140/140 試合）のあと、キャッシュの全部の値（392 件）を正本で計算しなおして ちがう 0 件。参考の30日（zh）：285 件中 ちがう 0  {"n":392,"bad":0,"ex":[],"done":140,"total":140,"peak":392}
@@ -37,7 +37,7 @@ INFO 測定[P0]  P0（O57v のいまの方式）：3シーズン終わり。zone
 INFO 測定[P1]  P1（丸めない鍵＋全件削除）：3シーズン終わり。zoneHot の時間の合計は記録なし。RSS は記録なし  {"s1":{"peak":398,"purge":0,"evict":0,"calls":67935,"hitRate":0.9941,"miss":398,"heap":207581736,"ms":105671},"sN":{"peak":1331,"purge":0,"evict":0,"calls":213496,"hitRate":0.9938,"miss":1331,"heap":229025304},"cacheBytes":407808,"saveBytes":15037865,"final":"0a0a2b3f361b9ae5","t":{"ms":[null,null],"med":null}}
 未確認（結果なし） 測定[P2]  キャッシュの方式 P2 の測定（3シーズン・数える）：m_P2.json：ファイルが無い（待ち）。時間だけの回：なし・なし
 未確認（結果なし） 測定[P3]  キャッシュの方式 P3 の測定（3シーズン・数える）：m_P3.json：ファイルが無い（なし）
-未確認（結果なし） 4章[方式]  キャッシュの方式の決め方：規則の前提がまだそろわない（P1：未確認・P2：未確認）。数もまだそろわない。組み立てた方式：P1（ZS1 の既定 mode 'clear'・cap 3000）。時間（t_P1・t_P2 の2回の中央値）P1 なし・P2 なし→1%以上短い：null。再計算（3シーズン）P1 1331・P2 なし→半分以下：null。メモリ（3シーズン）P1 407808・P2 なし→P1 を超えない：null。P1 の最大件数 1331 は上限 3000 に届かない（上限は変えない）。P3 は比べるだけ（採らない）  {"pre":{"P1":"未確認","P2":"未確認"},"pick":null,"built":"P1","manifest":{"O57wa":true,"O57w":true}}
+未確認（結果なし） 4章[方式]  キャッシュの方式の決め方：規則の前提がまだそろわない（P1：未確認・P2：PASS）。数もまだそろわない。組み立てた方式：P1（ZS1 の既定 mode 'clear'・cap 3000）。時間（t_P1・t_P2 の2回の中央値）P1 なし・P2 なし→1%以上短い：null。再計算（3シーズン）P1 1331・P2 なし→半分以下：null。メモリ（3シーズン）P1 407808・P2 なし→P1 を超えない：null。P1 の最大件数 1331 は上限 3000 に届かない（上限は変えない）。P3 は比べるだけ（採らない）  {"pre":{"P1":"未確認","P2":"PASS"},"pick":null,"built":"P1","manifest":{"O57wa":true,"O57w":true}}
 未確認（結果なし） B-0  共有の全数（S1B）：dr_141b.json：ファイルが無い（なし）
 未確認（結果なし） B-1  記録した時点の値が残る（S1B）：dr_141b.json：ファイルが無い（なし）
 未確認（結果なし） B-2[legacy]  O57v と S1B（オフをまたぐ2年）：dr_140.json：ファイルが無い（なし）・dr_141b.json：ファイルが無い（なし）
@@ -57,7 +57,7 @@ INFO 測定[P1]  P1（丸めない鍵＋全件削除）：3シーズン終わり
 PASS S-3[legacy]  同じ種（41）で1シーズンを2回（S1）：成績・試合ごとの配球の記録・投球数・コースの分布・state・乱数が全部同じ（かかった時間 sec は比べない。時計 meta.clock は道具が記録しない）  [{"seed":41,"state":["04d947c04e27f828","04d947c04e27f828"],"rng":[2212132196,2212132196]}]
 PASS S-3[shadow]  同じ種（41）で1シーズンを2回（S1）：成績・試合ごとの配球の記録・投球数・コースの分布・state・乱数が全部同じ（かかった時間 sec は比べない。時計 meta.clock は道具が記録しない）  [{"seed":41,"state":["d9f2a947c2d05257","d9f2a947c2d05257"],"rng":[2212132196,2212132196]}]
 PASS S-3[physics-v1]  同じ種（41）で1シーズンを2回（S1）：成績・試合ごとの配球の記録・投球数・コースの分布・state・乱数が全部同じ（かかった時間 sec は比べない。時計 meta.clock は道具が記録しない）  [{"seed":41,"state":["ee15a0c8452eb06e","ee15a0c8452eb06e"],"rng":[196642074,196642074]}]
-未確認（結果なし） S-4  全体の回帰試験 r99：まだ途中（終わった 12/51・done.txt／p61_done.txt がまだ）。いまの時点の差 566 件（終わってから判定）  {"終わった":"12/51","まだ":["tip","ob8_ui","bui","dbl_ui","r49_ui","aiui","hrbat","hrp","hrvenue","plog_ui","pq_ui","obemb"],"同じ合否":151,"差":[["r99 に無い","out/r99","aiui.json::AIUI-ANALYSIS","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-HOME","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-HRP","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-LOG","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-OFF","PASS"],["r99 に無い","out/r99","ai…
+未確認（結果なし） S-4  全体の回帰試験 r99：まだ途中（終わった 14/51・done.txt／p61_done.txt がまだ）。いまの時点の差 532 件（終わってから判定）  {"終わった":"14/51","まだ":["ob8_ui","bui","dbl_ui","r49_ui","aiui","hrbat","hrp","hrvenue","plog_ui","pq_ui","obemb","eq10"],"同じ合否":183,"差":[["r99 に無い","out/r99","aiui.json::AIUI-ANALYSIS","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-HOME","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-HRP","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-LOG","PASS"],["r99 に無い","out/r99","aiui.json::AIUI-OFF","PASS"],["r99 に無い","out/r99","a…
 PASS S-5[eq10]  ブラウザ（O57w）とヘッドレス（headless141）で同じセーブ・同じ乱数から10日：同じ  {"mode":"legacy","browser":{"day":11,"done":21,"st":"3726fbfd8b8844bc","bs":"468424e6995e51a9","ps":"1f3a98e01a3f83ca","log":"e346b4d4da5b4621","hrp":"113cb6fbd14696de","apa":"6b63591332df33ce"},"headless":{"day":11,"done":21,"st":"3726fbfd8b8844bc","bs":"468424e6995e51a9","ps":"1f3a98e01a3f83ca","log":"e346b4d4da5b4621","hrp":"113cb6fbd14696de","apa":"6b63591332df33ce"}}
 未確認（結果なし） S-5[same_hl]  same_hl_141_140.log：ファイルが無い（なし）
 未確認（結果なし） S-5[描く・描かない]  state_hash（描く・描かないで同じ）の結果ファイルが、いまの台本（s1all.sh・r99）に無い
@@ -65,5 +65,5 @@ INFO S-6  メモリ（MPO-0 へ引き継ぐ。合否なし）：1・3シーズ�
 未確認（結果なし） S-6[時間]  1日の時間 S1 ÷ O57v：時間だけの回が2回ずつそろわない（P1：なし・なし／P0：なし・なし）
 未確認（結果なし） S-6[メモリ]  キャッシュのメモリ（GC のあとのヒープ − 全部消して GC したあと、P1）≤ 1 MB（1,000,000 バイトで判定）：3シーズン 407808・1シーズン・時間の回1 なし・1シーズン・時間の回2 なし  [["3シーズン",407808],["1シーズン・時間の回1",null],["1シーズン・時間の回2",null]]
 ---- まとめ（ID ごと：FAIL が1つでもあれば FAIL、未確認があれば未確認、INFO だけなら INFO）
-Z-1 PASS・Z-2 PASS・Z-3 PASS・Z-4 PASS・Z-5 未確認・Z-6 未確認・Z-7 未確認・Z-8 未確認・Z-9 未確認・Z-9参考 未確認・Z-10 PASS・Z-11 PASS・Z-12 未確認・成績の変化 INFO・測定 未確認・4章 未確認・B-0 未確認・B-1 未確認・B-2 未確認・B-3 未確認・B-4 未確認・B-4参考 未確認・B-5 未確認・B-6 未確認・S-1 未確認・S-2 未確認・S-3 PASS・S-4 未確認・S-5 未確認・S-6 未確認
-行の数：{"PASS":22,"未確認":35,"INFO":6}  ID の数：{"PASS":7,"未確認":22,"INFO":1}
+Z-1 PASS・Z-2 PASS・Z-3 PASS・Z-4 PASS・Z-5 PASS・Z-6 未確認・Z-7 未確認・Z-8 未確認・Z-9 未確認・Z-9参考 未確認・Z-10 PASS・Z-11 PASS・Z-12 未確認・成績の変化 INFO・測定 未確認・4章 未確認・B-0 未確認・B-1 未確認・B-2 未確認・B-3 未確認・B-4 未確認・B-4参考 未確認・B-5 未確認・B-6 未確認・S-1 未確認・S-2 未確認・S-3 PASS・S-4 未確認・S-5 未確認・S-6 未確認
+行の数：{"PASS":24,"未確認":33,"INFO":6}  ID の数：{"PASS":8,"未確認":21,"INFO":1}

@@ -32,6 +32,7 @@ out/r101f/laneX1D.out:LANE_X1D_DONE 02:28:28
 out/r102/started.txt:r102 start 22:55:16
 out/r99/started.txt:r99 start 23:02:19
 out/s31/laneSX.out:EXIT s3_x6 1
+out/s31/laneSX.out:LANE_SX_DONE 02:59:08
 out/s31/laneX1b.out:LANE_X1B_DONE 02:31:16
 out/s31/laneX1c.out:LANE_X1C_DONE 02:34:20
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
