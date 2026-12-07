@@ -88,6 +88,15 @@ out/ci4a3/a3_t2_152w.log:EXIT 0
 out/ci4a3/build.out:EXIT rbc 0
 out/ci4a3/ci4a3_a.out:CI4A3_DONE
 out/ci4a3/ci4a3_a.out:EXIT a3_main 0
+out/ci4a3/ci4a3_a.out:EXIT fix2_152w 0
+out/ci4a3/ci4a3_a.out:EXIT fix2_cmp 0
+out/ci4a3/ci4a3_a.out:EXIT memo_152w 0
+out/ci4a3/ci4a3_a.out:EXIT memo_cmp 0
+out/ci4a3/ci4a3_a.out:EXIT own2_152w 0
+out/ci4a3/ci4a3_a.out:EXIT own2_cmp 0
+out/ci4a3/ci4a3_a.out:EXIT qcmp22 0
+out/ci4a3/ci4a3_a.out:EXIT quick 0
+out/ci4a3/ci4a3_a.out:EXIT same_hl 0
 out/ci4a3/ci4a3_a.out:EXIT shA2_t8 0
 out/ci4a3/ci4a3_a.out:FAIL A3-T5c {"liveGid":null,"before":{"total":3730,"other":3730,"dropped":0},"after":{"total":5524,"other":5524,"dropped":0,"live":0},"dup":0,"done":true}
 out/ci4a3/ci4a3_a.out:FAIL A3-T8 {"sent":12,"rej":0,"sides":{"fielding":34,"batting":38},"done":true,"cons":0,"consRecs":0,"reqAdd":2016,"nonConsWithReq":2016,"sample":[]}
