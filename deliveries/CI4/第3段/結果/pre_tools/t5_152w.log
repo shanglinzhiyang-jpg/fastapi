@@ -1,0 +1,9 @@
+heavy.sh: hl を待つ（見積もりの合計 13200 MiB＋4000／上限 13500・空き 10355 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 107 秒待って始めた
+INFO S3-T5-R {"gid":"2004-R-1-G-S-g7","G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":null,"xo":null,"xs":null,"xb":0},"n":349,"hasX":false}
+UNVERIFIED S3-T5a1 {"err":null,"k":4,"done":true,"G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":null,"xo":null,"xs":null,"xb":0},"n":349,"sameAll":true,"diff":null}
+UNVERIFIED S3-T5a2 {"ri":"ok","G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":null,"xo":null,"xs":null,"xb":0},"n":349,"sameAll":true,"diff":null}
+UNVERIFIED S3-T5b {"hasIl1":true,"k":4,"resumedAt":[3,"top",0],"G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":null,"xo":null,"xs":null,"xb":0},"n":349,"sameAll":true,"sameBase":true,"diff":null}
+UNVERIFIED S3-T6b-mid {"hasIl2":true,"resumed2":[3,"top",0],"doneOld":true,"errors":{"old":0,"oldOnly":0},"cols":{"np":7533,"na":1889},"live":{"G":{"g":"2004-R-1-G-S-g7","n":349,"sl":3019,"x":null,"xo":null,"xs":null,"xb":0},"n":349,"hx0":0},"earlierN":3739,"f0nN":3739,"earlierSameAdd":true,"baseSame":false,"baseSameInOld":false,"diff":{"i":4090,"a":["2004-R-2-T-C-g14",721533,"T","C","p111","p72","p285",1,1,0,0,0,"L",0,0,"st",10,"st",6,"ball","",0,0,0],"b":["2004-R-2-T-C-g14",721533,"T","C","p111","p72","p285",1,1,0,0,0,"L",0,0,"sk",9,"sk",6,"ball","",0,0,0]},"xbGames":0}
+UNVERIFIED S3-T5c {"hasX":false}
+S31T5_DONE

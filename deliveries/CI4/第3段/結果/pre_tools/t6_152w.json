@@ -1,0 +1,63 @@
+{
+ "hdNew": "headless152w",
+ "hdOld": "headless152w",
+ "n": 3,
+ "checks": [
+  {
+   "id": "S3-T6a",
+   "d": "前の版のセーブ（足した欄なし）を新しい版で開く：いまの列が前の版で読んだ値と同じ・前の試合は hx 0。新しい版で進めた値のいまの列が、前の版で進めた値と同じ・新しい試合は hx 1",
+   "st": "FAIL",
+   "v": {
+    "atLoad": {
+     "n": 7076,
+     "sameBase": true,
+     "hx0": 0,
+     "diff": null
+    },
+    "afterAdv": {
+     "n": 12586,
+     "sameBase": true,
+     "oldHx0": 0,
+     "oldN": 7076,
+     "newHx1": 0,
+     "newN": 5510,
+     "diff": null
+    }
+   }
+  },
+  {
+   "id": "S3-T6b1",
+   "d": "新しい版のセーブ（足した値あり）を前の版で開いて進める：誤りが増えない、前の版の読みこみ（plogCols）が動く、いまの列が前の版だけで進めた値と同じ",
+   "st": "PASS",
+   "v": {
+    "newVsOldAtN": true,
+    "atLoad": true,
+    "afterAdv": true,
+    "diff": null,
+    "errors": {
+     "old": 0,
+     "oldFromNew": 0
+    },
+    "cols": {
+     "np": 12586,
+     "na": 3137
+    },
+    "loadWarnings": []
+   }
+  },
+  {
+   "id": "S3-T6b2",
+   "d": "前の版で進めたセーブを新しい版で開く：新しい版で書いた試合の足した値は残る（hx 1・同じ値）、前の版で進めた試合は hx 0、いまの列は前の版だけで進めた値と同じ",
+   "st": "FAIL",
+   "v": {
+    "n": 12586,
+    "keepN": 7076,
+    "keepSame": false,
+    "keepHx1": 0,
+    "laterN": 5510,
+    "laterHx0": 0,
+    "baseSame": true
+   }
+  }
+ ]
+}
