@@ -8,3 +8,6 @@ SUMMARY pass 4 fail 0 info 8
 EXIT rhl_physics-v1 0
 SUMMARY pass 4 fail 0 info 8
 ==> fhl_physics-v1 02:14:04
+EXIT fhl_physics-v1 0
+SUMMARY pass 39 fail 0
+LANE_FH1_DONE 03:26:56

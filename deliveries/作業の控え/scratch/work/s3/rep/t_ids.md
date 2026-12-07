@@ -16,9 +16,9 @@
 | B-4 | エラーの印がつかなかった回が S2 と同じ | s3_browser.json：FAIL 3・INFO 3 | **不合格** |
 | B-5 | kmPlayOne・kmLiveRound のエラー（legacy・shadow）。ブラウザで届く起こし方が無い（計画 7.7）。ヘッドレスの kmPlayOne は G-2a | — | **未確認**（下の文） |
 | B-6 | エラーなしの30日が S2 と同じ | s3_b30.json：PASS 3 | 合格 |
-| C-1 | ヘッドレスの advanceGames でエラーの点（3モード） | fhl_legacy.json：PASS 34<br>fhl_shadow.json：PASS 34<br>結果なし：fhl_physics-v1.json | **未確認（一部の結果なし）** |
-| C-2 | AI DIRECT の advance でエラー | fhl_legacy.json：PASS 4<br>fhl_shadow.json：PASS 4<br>結果なし：fhl_physics-v1.json | **未確認（一部の結果なし）** |
-| C-3 | 復旧のあとエラーを外して同じ命令。C-1・C-1d の各行の中で一緒に判定 | fhl_legacy.json：PASS 34<br>fhl_shadow.json：PASS 34<br>結果なし：fhl_physics-v1.json | **未確認（一部の結果なし）** |
+| C-1 | ヘッドレスの advanceGames でエラーの点（3モード） | fhl_legacy.json：PASS 34<br>fhl_shadow.json：PASS 34<br>fhl_physics-v1.json：PASS 34 | 合格 |
+| C-2 | AI DIRECT の advance でエラー | fhl_legacy.json：PASS 4<br>fhl_shadow.json：PASS 4<br>fhl_physics-v1.json：PASS 5 | 合格 |
+| C-3 | 復旧のあとエラーを外して同じ命令。C-1・C-1d の各行の中で一緒に判定 | fhl_legacy.json：PASS 34<br>fhl_shadow.json：PASS 34<br>fhl_physics-v1.json：PASS 34 | 合格 |
 | D-1 | ふつうに遊んでエラーの印が出ない。ブラウザ 30日（この行）。ヘッドレス1シーズンは 3.2 の D-1 の表 | s3_b30.json：PASS 3 | 合格 |
 | D-2 | S3 の版の全体の回帰試験と本物のペナント | — | **未確認**（下の文） |
 | D-3 | __DAYTX_OFF の S3 の版が S2 と同じ | s3_b30.json：PASS 3 | 合格 |
@@ -46,7 +46,7 @@
 | X-1 版3 | X-1 と同じ基準。道具だけ直した：窓の本文 lines も読む（O57z4・O57z3） | s3_x1c_O57z4.json：PASS 1<br>s3_x1c_O57z3.json：PASS 1 | 合格 |
 | X-2 | B-1 の1週間を、対照を直して | s3_x.json：PASS 24 | 合格 |
 | X-3 | B-1d の1日 HOOK:last を、期待の印 [host] hook で | s3_x.json：PASS 3 | 合格 |
-| X-6 | E-2 の30日のあいだのヒープの最大 | 結果なし：s3_x6.json | **未確認（結果なし）** |
+| X-6 | E-2 の30日のあいだのヒープの最大 | s3_x6.json：PASS 2・FAIL 2 | **不合格** |
 | X-7 | B-2 の3日（1日の取り消しのあと） | s3_x.json：PASS 36 | 合格 |
 | X-8 | E-3 の shadow | s3_e3_shadow.json：PASS 1 | 合格 |
 
@@ -117,4 +117,6 @@
 - G-4[physics-v1] 直した版 deliverMorning
 - G-4[physics-v1] 直した版 playRoundR
 - X-1[legacy・physics-v9・プロ野球を開く（残りの日あり）]
+- X-6[legacy] 最大
+- X-6[shadow] 最大
 - BP4-08
