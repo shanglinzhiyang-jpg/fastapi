@@ -1,2 +1,4 @@
 heavy.sh: hl を待つ（見積もりの合計 13200 MiB＋4000／上限 13500・空き 7585 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
 heavy.sh: hl を 2558 秒待って始めた
+shadow A 0 {"ok":true,"err":null,"wallMs":40087.624779,"cpuMs":48127.016,"day":15}
+shadow B 0 {"ok":true,"err":null,"wallMs":39374.981315,"cpuMs":46518.23,"day":15}

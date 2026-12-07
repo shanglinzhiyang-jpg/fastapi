@@ -48,7 +48,7 @@
 | X-3 | B-1d の1日 HOOK:last を、期待の印 [host] hook で | s3_x.json：PASS 3 | 合格 |
 | X-6 | E-2 の30日のあいだのヒープの最大 | 結果なし：s3_x6.json | **未確認（結果なし）** |
 | X-7 | B-2 の3日（1日の取り消しのあと） | s3_x.json：PASS 36 | 合格 |
-| X-8 | E-3 の shadow | 結果なし：s3_e3_shadow.json | **未確認（結果なし）** |
+| X-8 | E-3 の shadow | s3_e3_shadow.json：その ID の行なし | **未確認（その ID の行なし）** |
 
 ### S3.1（計画 7.6。O57z4・headless147）
 

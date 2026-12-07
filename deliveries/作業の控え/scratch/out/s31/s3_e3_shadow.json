@@ -1,0 +1,29 @@
+{
+ "hA": "headless147",
+ "hB": "headless142",
+ "pairs": 5,
+ "games": 30,
+ "runs": {
+  "shadow": {
+   "A": [
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 40087.624779,
+     "cpuMs": 48127.016,
+     "day": 15
+    }
+   ],
+   "B": [
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 39374.981315,
+     "cpuMs": 46518.23,
+     "day": 15
+    }
+   ]
+  }
+ },
+ "checks": []
+}

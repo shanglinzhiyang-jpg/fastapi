@@ -6,7 +6,7 @@ PH=${PH:?PH}; HD=${HD:?HD}
 Z=dot-npb_94_修正版S3_1日の処理の完全な復旧.zip
 W=work/s3
 cp root90/var/$PH/out/manifest.O53.json out/manifest.$PH.json
-PH=$PH HD=$HD TESTS="lib.js same_hl.js state_hash.js bp4_tx.js bp4_ui.js bp4_commit.js bp2_api.js p7_a2.js p7_b.js p7_c.js p7_d.js p7_e4.js d1_tags.js s2_open.js s2_mode.js s2_h1.js s2_u4diag.js mode_restore.js s3_lib.js s3_browser.js s3_hl_a.js s3_hl_a3.js s3_fault_hl.js s3_review_hl.js s3_review_br.js s3_b30.js s3_e3.js s3_g9.js s3_shots.js s3_idle.js s3_31.js s3_bp4rec.js s3_tables.js s3_a1xdiag.js s3_b4diag.js s3_g4diag.js s3_e2diag.js s3_wkdiag.js p7_eqfx.js heavy.sh inputs_protect.js inputs_scan.js safe_rm.sh" bash tools/pack_off_hl.sh 94 $Z > $W/pack94_1.log 2>&1 || true
+PH=$PH HD=$HD TESTS="lib.js same_hl.js state_hash.js bp4_tx.js bp4_ui.js bp4_commit.js bp2_api.js p7_a2.js p7_b.js p7_c.js p7_d.js p7_e4.js d1_tags.js s2_open.js s2_mode.js s2_h1.js s2_u4diag.js mode_restore.js s3_lib.js s3_browser.js s3_hl_a.js s3_hl_a3.js s3_fault_hl.js s3_review_hl.js s3_review_br.js s3_b30.js s3_e3.js s3_g9.js s3_shots.js s3_idle.js s3_31.js s3_bp4rec.js s3_tables.js s3_a1xdiag.js s3_b4diag.js s3_g4diag.js s3_e2diag.js s3_wkdiag.js p7_eqfx.js s3_x.js s3_x1b.js s3_x1c.js s3_x6.js s3_x1diag.js s3_a3hdiag.js mode_restore_bpdiag.js regcmp.py heavy.sh inputs_protect.js inputs_scan.js safe_rm.sh" bash tools/pack_off_hl.sh 94 $Z > $W/pack94_1.log 2>&1 || true
 D=out/off/94
 [ -f $D/dot-npb.html ] || { echo "pack failed"; tail -5 $W/pack94_1.log; exit 1; }
 cp $HD/ai-physics.js $D/headless/
@@ -18,6 +18,7 @@ P=$D/修正版S1_S2_S3; mkdir -p $P/計画 $P/ソース/S1 $P/ソース/S2 $P/�
 cp $W/S3_REPORT.md $P/修正版S3_報告.md
 for f in S1_計画と合格基準.md 修正版S2_未知のモードの停止_計画と合格基準.md 修正版S3_1日の処理の完全な復旧_計画と合格基準.md; do cp "/home/user/fastapi/deliveries/計画/$f" $P/計画/; done
 cp -r /home/user/fastapi/deliveries/試験基盤/. $P/試験基盤/
+mkdir -p $P/報告の道具; cp work/s3/s3_idtable.py work/s3/regen.sh work/s3/assemble.sh $P/報告の道具/   # 報告の表は結果の JSON から自動で作った（基準は数えるだけ）
 cp work/s1/mods_s1/tm_O53_99_zzzzs1zh.js work/s1/mods_s1/tm_O53_99_zzzzs1dr.js $P/ソース/S1/
 cp work/s2/mods_s2/tm_O53_99_zzzcshadow.js work/s2/mods_s2/tm_O53_99_zzzftx.js work/s2/mods_s2/tm_O53_99_zzzzz2open.js $P/ソース/S2/
 cp work/s3/mods_s3d/tm_O53_99_zzzzz3day.js work/s3/mods_s3d/tm_O53_99_zzzzz4arc.js $P/ソース/S3/
