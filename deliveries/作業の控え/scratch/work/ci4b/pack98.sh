@@ -28,7 +28,7 @@ cp $R/diff_O57zd2_O57zd3.diff $P/ソース/HTMLの差_O57zd2_O57zd3.diff
 diff -u work/rl/mods_d1/tm_O53_99_zzci4a.js $W/mods_d3/tm_O53_99_zzci4a.js > $P/ソース/モジュールの差_O57zd1_O57zd3.diff || true
 diff -u $W/mods_d2/tm_O53_99_zzci4a.js $W/mods_d3/tm_O53_99_zzci4a.js > $P/ソース/モジュールの差_O57zd2_O57zd3.diff || true
 cp work/ci4/build_O57zd3.log $P/結果/build_O57zd3.log; cp work/ci4/build_O57zd2.log $P/結果/build_O57zd2.log
-cp $W/factmap.py $W/audcmp.py $W/ci4_real2.js $W/fontprobe.js $W/fontshot.js $W/fontmeasure.js $W/ci4_c2shotF.js $W/u2e_dataF.py $W/ba.py $W/u2e_pack.sh $W/u2e_fix.py $W/pack98.sh $R/ci4c_go.sh $R/ci4c_a.sh $R/ci4c_b.sh $R/ci4c_f.sh $R2/ci4b_go.sh $R2/ci4b_a.sh $R2/ci4b_b.sh $R2/ci4b_f.sh $P/道具/
+cp $W/factmap.py $W/audcmp.py $W/ci4_real2.js $W/fontprobe.js $W/fontshot.js $W/fontmeasure.js $W/ci4_c2shotF.js $W/u2e_dataF.py $W/ba.py $W/u2e_pack.sh $W/u2e_fix.py $W/pack98.sh $R/ci4c_go.sh $R/ci4c_a.sh $R/ci4c_b.sh $R/ci4c_f.sh $R/ci4c_d1re.sh $R/ci4c_sh2.sh $R2/ci4b_go.sh $R2/ci4b_a.sh $R2/ci4b_b.sh $R2/ci4b_f.sh $P/道具/
 [ -f out/r106/run.sh ] && cp out/r106/go.sh out/r106/run.sh out/r106/p61.sh $P/道具/ 2>/dev/null || true
 # 審査（U-2 の4回目）：審査役の返事（そのまま）と渡した指示
 if [ -f $W/review/U-2_見なおし4回目_O57zd3.md ]; then cp $W/review/U-2_見なおし4回目_O57zd3.md $P/審査/; else printf '%s\n' "U-2 の4回目の審査の返事は、この zip を作った時点（$(date +%H:%M)）でまだありませんでした（報告を見ること）。" > $P/審査/審査はまだ.txt; fi
@@ -55,8 +55,8 @@ EOF2
 rm -f out/off/$Z; (cd $D && zip -q -r -X "../$Z" .)
 # 納品98a：写真
 DA=out/off/98a; rm -rf $DA; mkdir -p $DA
-for d in c2shot2 c2shot2_360 c2shotD c2shotF shots qa_O57zd3 ba; do [ -d $R/b/$d ] && { mkdir -p $DA/$d; (cd $R/b/$d && find . -type f \( -name '*.png' -o -name '*.json' \) -size -3M -print0 | xargs -0 -I{} cp --parents {} $S/$DA/$d/); }; done
-printf '%s\n' '納品98（CI4 第1段.2、O57zd3）の写真です。報告は納品98の CI4第1段.2/CI4第1段.2_報告.md。' 'c2shot2・c2shot2_360・c2shotD：生中継の球跡タブの配球の段（場面 A・B・C・D）。c2shotF：配球サインをタップしたあとの作戦・手動の球（場面 F・G）。名前は <版>_<場面>_<幅>_<0〜4>.png。O57zd1 が前、O57zd3 が後。' 'ba：前と後を並べた写真。shots：ci4_ui の写真。qa_O57zd3：canvas_qa の写真。' 'O57zd2_途中_ba：途中の版 O57zd2 と O57zd1 を並べた写真（記録）。' > $DA/はじめに読んでください.txt
+for d in c2shot2 c2shot2_360 c2shotD c2shotD_zd1re c2shotF shots qa_O57zd3 ba; do [ -d $R/b/$d ] && { mkdir -p $DA/$d; (cd $R/b/$d && find . -type f \( -name '*.png' -o -name '*.json' \) -size -3M -print0 | xargs -0 -I{} cp --parents {} $S/$DA/$d/); }; done
+printf '%s\n' '納品98（CI4 第1段.2、O57zd3）の写真です。報告は納品98の CI4第1段.2/CI4第1段.2_報告.md。' 'c2shot2・c2shot2_360・c2shotD：生中継の球跡タブの配球の段（場面 A・B・C・D）。c2shotF：配球サインをタップしたあとの作戦・手動の球（場面 F・G）。名前は <版>_<場面>_<幅>_<0〜4>.png。O57zd1 が前、O57zd3 が後。' 'c2shotD_zd1re：場面 D の O57zd1 の縦 390 の撮りなおし（記録）。c2shotD の O57zd1 の縦 390 は、セーブを開いたあとに出る「球界シナリオ」の画面が道具の待つ時間の中に出たため、別の場面（上原のあとの継投）になった。撮りなおしても同じだった。場面 D の前と後は縦 320 で比べる（報告の §2.5）。' 'ba：前と後を並べた写真。shots：ci4_ui の写真。qa_O57zd3：canvas_qa の写真。' 'O57zd2_途中_ba：途中の版 O57zd2 と O57zd1 を並べた写真（記録）。' > $DA/はじめに読んでください.txt
 [ -d $R2/b/ba ] && { mkdir -p $DA/O57zd2_途中_ba; cp $R2/b/ba/*.png $DA/O57zd2_途中_ba/; }
 rm -f out/off/$ZA; (cd $DA && zip -q -r -X "../$ZA" .)
 ls -la out/off/$Z out/off/$ZA; du -sh $D $P $DA

@@ -5,3 +5,45 @@ stage.manual（新しい確かめ）：n 3・不合格 0
 印のついた行：前 21 → 後 0
 B-T3 PASS
 ==> same_hl 10:35:26
+EXIT same_hl 0
+SAME-ALL PASS
+==> innsave 10:52:20
+EXIT innsave 0
+IS-ADC PASS {"note":"game --innings（通ったイニングの頭の一覧）→ game --restore-inning 2 --half bottom → 2回裏の頭（0アウト）の場面 → 続けられる。まだ通って�
+==> x_ils1_headless152j 10:54:14
+EXIT x_ils1_headless152j 0
+==> x_ils1_headless152l 10:54:17
+EXIT x_ils1_headless152l 0
+x_ils1 same
+==> x_ils2_headless152j 10:54:20
+EXIT x_ils2_headless152j 0
+==> x_ils2_headless152l 10:54:22
+EXIT x_ils2_headless152l 0
+x_ils2 same
+==> x_ils3_headless152j 10:54:23
+EXIT x_ils3_headless152j 0
+==> x_ils3_headless152l 10:54:26
+EXIT x_ils3_headless152l 0
+x_ils3 same
+==> x_ils4_headless152j 10:54:30
+EXIT x_ils4_headless152j 0
+==> x_ils4_headless152l 10:54:43
+EXIT x_ils4_headless152l 0
+x_ils4 same
+==> x_ils5_headless152j 10:54:54
+EXIT x_ils5_headless152j 1
+==> x_ils5_headless152l 10:54:59
+EXIT x_ils5_headless152l 1
+x_ils5 same
+==> x6prep_headless152j 10:55:05
+EXIT x6prep_headless152j 0
+==> x_ils6_headless152j 10:55:11
+EXIT x_ils6_headless152j 0
+==> x6prep_headless152l 10:55:24
+EXIT x6prep_headless152l 0
+==> x_ils6_headless152l 10:55:29
+EXIT x_ils6_headless152l 0
+x6prep same
+x_ils6 same
+f（イニングのセーブ入り）は両方の版でバイトまで同じ
+CI4C_A_DONE 10:55:41

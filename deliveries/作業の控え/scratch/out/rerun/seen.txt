@@ -42,13 +42,44 @@ out/ci4b/ci4b_f.out:EXIT c2shotF_O57zd2 0
 out/ci4b/ci4b_go.out:CI4B_BUILD_DONE 10:02:39
 out/ci4b/ci4b_go.out:EXIT factmap 0
 out/ci4c/ci4c_a.out:B-T3 PASS
+out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0
+out/ci4c/ci4c_a.out:EXIT innsave 0
 out/ci4c/ci4c_a.out:EXIT quick 0
+out/ci4c/ci4c_a.out:EXIT same_hl 0
+out/ci4c/ci4c_a.out:EXIT x6prep_headless152j 0
+out/ci4c/ci4c_a.out:EXIT x6prep_headless152l 0
+out/ci4c/ci4c_a.out:EXIT x_ils1_headless152j 0
+out/ci4c/ci4c_a.out:EXIT x_ils1_headless152l 0
+out/ci4c/ci4c_a.out:EXIT x_ils2_headless152j 0
+out/ci4c/ci4c_a.out:EXIT x_ils2_headless152l 0
+out/ci4c/ci4c_a.out:EXIT x_ils3_headless152j 0
+out/ci4c/ci4c_a.out:EXIT x_ils3_headless152l 0
+out/ci4c/ci4c_a.out:EXIT x_ils4_headless152j 0
+out/ci4c/ci4c_a.out:EXIT x_ils4_headless152l 0
+out/ci4c/ci4c_a.out:EXIT x_ils5_headless152j 1
+out/ci4c/ci4c_a.out:EXIT x_ils5_headless152l 1
+out/ci4c/ci4c_a.out:EXIT x_ils6_headless152j 0
+out/ci4c/ci4c_a.out:EXIT x_ils6_headless152l 0
+out/ci4c/ci4c_b.out:CI4C_B_DONE 10:57:10
 out/ci4c/ci4c_b.out:EXIT c2shot2_O57zd3 0
+out/ci4c/ci4c_b.out:EXIT c2shot360_O57zd3 0
+out/ci4c/ci4c_b.out:EXIT c2shotD_O57zd3 0
+out/ci4c/ci4c_b.out:EXIT qa_O57zd3 0
+out/ci4c/ci4c_b.out:EXIT qa_diff 0
+out/ci4c/ci4c_b.out:EXIT real 0
+out/ci4c/ci4c_b.out:EXIT sh_O57zd3_d0 0
+out/ci4c/ci4c_b.out:EXIT sh_O57zd3_d1 0
+out/ci4c/ci4c_b.out:EXIT ui 0
+out/ci4c/ci4c_d1re.out:CI4C_D1RE_DONE 10:55:39
+out/ci4c/ci4c_d1re.out:EXIT c2shotD_zd1re 0
 out/ci4c/ci4c_f.out:CI4C_F_DONE 10:35:19
 out/ci4c/ci4c_f.out:EXIT c2shotF_O57zd3 0
 out/ci4c/ci4c_go.out:CI4C_BUILD_DONE 10:31:24
 out/ci4c/ci4c_go.out:EXIT factmap 0
+out/ci4c/ci4c_sh2.out:CI4C_SH2_DONE 10:57:07
+out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_2 0
+out/ci4c/ci4c_sh2.out:EXIT sh_O57zd3_d1_3 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -98,6 +129,7 @@ out/r104/p61_done.txt:P61-DONE
 out/r104/started.txt:r104 end 09:57:47（resume.sh のあと）
 out/r104/started.txt:r104 resume start 09:04:07（再起動のあとの続き。resume.sh）
 out/r104/started.txt:r104 start 08:27:54
+out/r105/bp5_map.log:EXIT 1
 out/r105/p61_done.txt:P61-DONE
 out/r105/started.txt:r105 start 09:58:38
 out/r99/bp5_map.log:EXIT 1

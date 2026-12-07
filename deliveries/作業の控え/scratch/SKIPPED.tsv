@@ -9,6 +9,11 @@ out/ci4/k/c2d_state.json	16874208	7c64ac85e5680837
 out/ci4/k/k4v3_legacy_headless152h.in.json	5374573	7b5d0e91e43e3e85
 out/ci4/k/k4v3_physics-v1_headless152h.in.json	5374573	7b5d0e91e43e3e85
 out/ci4/k/k4v3_shadow_headless152h.in.json	5374573	7b5d0e91e43e3e85
+out/ci4c/a/w_is/adc.json	8462506	02fc1ae7ee519d58
+out/ci4c/a/w_is/adc.json.live.json	10225921	d08a24e4e6840da2
+out/ci4c/a/w_is/ils.json	8968568	896fc2ef0daf33e3
+out/ci4c/a/w_is/ils_dirty.json	8973855	3d5b9c1efa13c31e
+out/ci4c/a/w_is/ils_noilsave.json	8862476	553d06a2db508b10
 out/r100/aborted_2300/r42_headless106_42.json	7045743	3a45fcb30e8465a1
 out/r100/aborted_2300/r42_headless142_42.json	6993713	1a0a0f6e6b9731b7
 out/r100/aborted_2300/r43_headless107_43.json	6778492	7276697595c2531a
@@ -316,6 +321,7 @@ out/r104/w43/r43_headless107_43.json	6778492	7276697595c2531a
 out/r104/w43/r43_headless152i_43.json	6895139	d6089050e7c0b6ff
 out/r104/w44/r44_headless108_44.json	6849934	3585ac956ebde820
 out/r104/w44/r44_headless152i_44.json	6969471	4629717d4b6e840b
+out/r105/bp3_g2004_tmp/legacy.json	14253653	dc0f75c7522dfd58
 out/r105/bp4_tmp/back_legacy.json	7186380	d9b28fbe1d6286cf
 out/r105/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
 out/r105/bp4_tmp/phys.json	5134440	280201167afa8244
