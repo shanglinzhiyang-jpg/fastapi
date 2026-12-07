@@ -179,4 +179,4 @@ const C = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok === 'UNV' ? '
     return;
   }
   throw new Error('mode ' + mode);
-})().catch(e => { console.error('ERR', e && e.stack || e); C('ERROR', '道具の誤り', false, String(e && e.message || e)); process.exit(1); });
+})().then(() => { put(); process.exit(0); }).catch(e => { console.error('ERR', e && e.stack || e); C('ERROR', '道具の誤り', false, String(e && e.message || e)); process.exit(1); });   // 版2：終わったら止める（版1は RUN_DONE のあとヘッドレスの時計で終わらず、時間切れまで待った）

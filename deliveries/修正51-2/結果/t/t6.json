@@ -1,0 +1,50 @@
+{
+ "mode": "t6",
+ "checks": [
+  {
+   "id": "F512-T6a",
+   "d": "前の版のセーブ（仮の ID あり）を開いて advanceGames 1：仮の ID 0・付けなおした G が S.tm.games と同じ・s・n・x は同じ・被本塁打の4つの ID 0",
+   "st": "PASS",
+   "v": {
+    "tmpBefore": 1,
+    "hrFbBefore": 3,
+    "tmpAfter": 0,
+    "hrFbAfter": 0,
+    "fix": [
+     {
+      "i": 12,
+      "before": "2004-?-2",
+      "after": "2004-R-2-G-S-g13",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "F512-T6b",
+   "d": "同じセーブを 154 で進めたセーブと、付けなおした所のほかは同じ",
+   "st": "PASS",
+   "v": {
+    "diffs": 7,
+    "allowed": 7,
+    "bad": [],
+    "rngSame": true,
+    "clockSame": true,
+    "truncated": false
+   }
+  },
+  {
+   "id": "F512-T6c",
+   "d": "仮の ID が無いセーブでは、154 と 155 で advanceGames 1 したセーブが全部同じ",
+   "st": "PASS",
+   "v": {
+    "diffs": 0,
+    "allowed": 0,
+    "bad": [],
+    "rngSame": true,
+    "clockSame": true,
+    "truncated": false
+   }
+  }
+ ]
+}

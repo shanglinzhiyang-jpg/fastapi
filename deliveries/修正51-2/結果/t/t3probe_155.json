@@ -1,0 +1,39 @@
+{
+ "hd": "headless155",
+ "save": "n155_e.json",
+ "y": "2004",
+ "my": "G",
+ "nHr": 105,
+ "cnt": {
+  "regular|bat=opp|null": 82,
+  "regular|bat=my|text": 5,
+  "live|bat=opp|null": 8,
+  "live|bat=my|text": 10
+ },
+ "ex": {
+  "regular|bat=opp|null": {
+   "g": "2004-R-0-G-S-g1",
+   "bot": 0,
+   "team": "S",
+   "text": null
+  },
+  "regular|bat=my|text": {
+   "g": "2004-R-0-G-S-g1",
+   "bot": 1,
+   "team": "G",
+   "text": "勝ち（巨人 3－2 ヤクルト）・勝利投手 シコースキー"
+  },
+  "live|bat=opp|null": {
+   "g": "2004-R-2-G-S-g13",
+   "bot": 0,
+   "team": "S",
+   "text": null
+  },
+  "live|bat=my|text": {
+   "g": "2004-R-2-G-S-g13",
+   "bot": 1,
+   "team": "G",
+   "text": "負け（巨人 2－11 ヤクルト）・勝利投手 藤井"
+  }
+ }
+}
