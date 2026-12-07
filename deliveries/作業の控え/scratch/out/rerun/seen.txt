@@ -5,6 +5,8 @@ out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
 out/ci4/ci4_c6ui.out:CI4_C6UI_DONE 06:01:24
 out/ci4/ci4_c7ui.out:CI4_C7UI_DONE 06:04:50
 out/ci4/ci4_c8a.out:CI4_C8A_DONE 06:50:19
+out/ci4/ci4_c8b.out:CI4_C8B_DONE 06:53:44
+out/ci4/ci4_c8d.out:CI4_C8D_DONE 06:53
 out/ci4/ci4_c8go.out:CI4_C8_LAUNCHED 06:33:24
 out/ci4/ci4_c8go.out:S1 time-only ended; build start 06:32:58
 out/ci4/ci4_c8ui.out:CI4_C8UI_DONE 06:34:46
@@ -55,6 +57,7 @@ out/r102/done.txt:R101-DONE
 out/r102/p61_done.txt:P61-DONE
 out/r102/started.txt:r102 end 06:14:48
 out/r102/started.txt:r102 start 22:55:16
+out/r103/started.txt:r103 start 06:57:29
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE
