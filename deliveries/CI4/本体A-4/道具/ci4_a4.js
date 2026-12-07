@@ -1,5 +1,5 @@
 // CI4 本体A-4 の試験の道具（ヘッドレス）。計画：deliveries/CI4/本体A-4/CI4_BODY_A4_PLAN.md §2・§5（基準は試験の前に決めた）。書いた時刻はファイルの保存の時刻を見ること。
-// node ci4_a4.js <headlessDir> <out.json> [--seed 31] [--parts export,t3,t5,t6b] [--exp <書き出しの JSON>]
+// node [--expose-gc] ci4_a4.js <headlessDir> <out.json> [--seed 31] [--parts export,t3,t5,t6b,t4,t9b] [--exp <書き出しの JSON>]（t4 は --expose-gc が要る）
 //   export：A4-T2 の片方。legacy のペナント（2004 巨人）で1試合進め、試合采配を始めて 30 回の指示 → liveExport を --exp に書く（別のプロセスで2回回し、外で比べる）。
 //   t3    ：A4-T3(a)(b)。shadow で試合采配の途中に liveExport → (a) 新しいエンジンで liveResume、(b) 同じエンジンで liveResume。
 //           どちらも、再開した直後の記録に、試合采配の前の試合の記録が無いか（記録は空から。この試合の作りなおした球だけ）。試合の終わりの状態の hash（前の版と外で比べる）。
@@ -7,13 +7,18 @@
 //           ctx に N の無い試合で leadCommit が呼ばれた回数を数える（球団の id は見ない。モジュールと別の道）。noNKind と比べる。
 //   t6b   ：A4-T6b。試合采配の守備で、ウエスト（pitchout）・配球サイン（区画 0 と 5。ヘッドレスに命令が無いので、ブラウザの画面と同じく V.cmd.sign に入れ、指示のあとで消す）・申告敬遠（ibb）。
 //           cons・manual・manualOther の数と、サインの指示の間にできた記録が全部 cons か。manual＋cons の和は前の版と外で比べる。
+//   t4    ：A4-T4(a)（計画 §5 の訂正のあと）。試験の包みが leadCommit の最後の試合の入れ物（st.g）・ctx・N を、エンジンの中の WeakRef にだけ取る（強く持たない）。
+//           legacy の1日のあと、shadow の1日（t4a は同じセーブ、t4b は newSeason のあと）を進めて gc()。前の legacy の試合の入れ物（t4b は前のセーブの N も）が放されるか。
+//   t9b   ：A4-T9b（計画 §5、審査 A3-T12 の L4）。(a) shadow で1試合 → _snapAll → 1試合 → _restoreAll（書く命令の失敗のもどしと同じ道）→ 1試合：
+//           もどした記録が写しの時と同じ、そのあとの1試合で記録が消えず、写しの時の記録＋その試合の球（写しのあとに進めた1試合の記録と同じ鍵）。
+//           (b) shadow で1試合 → 書き出し → _snapAll → loadSave（記録が消える）→ _restoreAll：記録・要約が 0、そのあとの1試合で記録がその試合の球だけ（(a) の2試合目と同じ鍵）。
 //   ・どの実行も newSeason から。試験の包みは元の関数を必ず呼び、引数と戻り値を変えない。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), hd = a[0], outF = a[1], opt = k => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : null; };
 const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
 const R = { hd: path.basename(path.resolve(hd)), checks: [], data: {} }, put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
 const C = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok === 'UNV' ? 'UNVERIFIED' : ok ? 'PASS' : 'FAIL'; R.checks.push({ id, d, st, v }); console.log(st, id, JSON.stringify(v).slice(0, 700)); put(); };
-const seed = +(opt('seed') || 31), PARTS = (opt('parts') || 'export,t3,t5,t6b').split(','), has = p => PARTS.includes(p);
+const seed = +(opt('seed') || 31), PARTS = (opt('parts') || 'export,t3,t5,t6b,t4,t9b').split(','), has = p => PARTS.includes(p);
 const run = (H, command, args) => H.run({ command, args: args || {} });
 const ecode = r => r && r.ok === false && r.error ? r.error.code : null;
 const hh = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
@@ -100,6 +105,65 @@ const stateHash = H => hh(H.saveText());
       else C('A4-T6b', '守備でウエスト・配球サイン（区画 0 と 5）・申告敬遠：cons ≥ 1、cons の球の記録は cons 1 で exc 無し、サインの指示の間にできた記録は全部 cons（区画 0 もふくむ）、reqN の増え＝cons でも manual でもなく要求のある球の数。申告敬遠があれば manual ≥ 1。manual＋cons の和は前の版と外で比べる',
         v.cons >= 1 && v.consRecs === v.cons && v.consRecsExc === 0 && v.signRecs > 0 && v.signNonCons === 0 && v.signZ0 > 0 && reqAdd === nonCons && (!sent.ibb || v.manual >= 1), v);
     }
+  }
+  // ================= A4-T4(a)：legacy の試合の入れ物を放すか（計画 §5 の訂正のあと） =================
+  //   1日の最後の試合の入れ物は、CI4 の外でも次の試合まで持たれる（道具の確かめで分かった）。そこで、legacy の日のあとに legacy でない試合を1日進め、
+  //   CI4 の外の持ち手が新しい試合に移ったあとで、前の legacy の試合の入れ物（と、その試合の N）が放されるかを見る。
+  //   t4a：同じセーブで shadow にして1日。t4b：同じエンジンで newSeason（別のセーブ）→ shadow にして1日（前のセーブの N も放されるか）。
+  if (has('t4')) {
+    if (typeof global.gc !== 'function') C('A4-T4a', 'legacy の試合の入れ物を放す', 'UNV', { why: 'node を --expose-gc で回していない' });
+    else {
+      const tick = () => new Promise(r => setImmediate(r));
+      const hook = H => H.ev(`(function(){ if (window.__A4W) return; const W = window.__A4W = { g: null, ctx: null, N: null, n: 0, take: true }; const lc = leadCommit;
+        leadCommit = function (st) { try { W.n++; if (W.take && st && st.g && typeof st.g === 'object' && (!W.g || W.g.deref() !== st.g)) { W.g = new WeakRef(st.g); W.ctx = st.ctx ? new WeakRef(st.ctx) : null; W.N = st.ctx && st.ctx.N ? new WeakRef(st.ctx.N) : null; } } catch (e) { } return lc.apply(this, arguments); }; })()`);
+      const alive = H => JSON.parse(H.ev(`JSON.stringify({ g: !!(window.__A4W.g && window.__A4W.g.deref()), ctx: !!(window.__A4W.ctx && window.__A4W.ctx.deref()), N: !!(window.__A4W.N && window.__A4W.N.deref()), n: window.__A4W.n })`));
+      const gc3 = async () => { for (let i = 0; i < 3; i++) { await tick(); global.gc(); } await tick(); };
+      for (const vv of ['t4a', 't4b']) {
+        let H = await fresh(); hook(H);
+        const r1 = await run(H, 'advanceGames', { n: 1 }); H.ev('window.__A4W.take = false');
+        await gc3(); const a0 = alive(H);                       // legacy の日のすぐあと（CI4 の外の持ち手もまだ持つ見こみ）
+        if (vv === 't4b') { const ns = await run(H, 'newSeason', { team: 'G' }); if (ns.ok === false) throw new Error('newSeason2'); }
+        await shadowOn(H); const r2 = await run(H, 'advanceGames', { n: 1 });
+        await gc3(); const a1 = alive(H);
+        const v = { adv1: r1.ok !== false, adv2: r2.ok !== false, afterLegacyDay: a0, afterShadowDay: a1 };
+        R.data[vv] = v;
+        if (vv === 't4a') C('A4-T4a', 'legacy で1日 → 同じセーブで shadow にして1日 → gc()：前の legacy の日の最後の試合の入れ物が放される（この版で合格。前の版は値を並べるだけ）', v.adv1 && v.adv2 && a1.g === false, v);
+        else C('A4-T4a2', 'legacy で1日 → 同じエンジンで newSeason（別のセーブ）→ shadow にして1日 → gc()：前のセーブの最後の legacy の試合の入れ物と、その試合の N（前のセーブ）が放される（この版で合格。前の版は値を並べるだけ）', v.adv1 && v.adv2 && a1.g === false && a1.N === false, v);
+        H = null; await gc3();
+      }
+    }
+  }
+  // ================= A4-T9b：本当の巻きもどしの道（審査 A3-T12 の L4） =================
+  if (has('t9b')) {
+    const proj = rs => rs.map(r => r.key);
+    const tick = () => new Promise(r => setImmediate(r));
+    // (a) 記録が消えない巻きもどし
+    let H = await fresh(); await shadowOn(H); await run(H, 'advanceGames', { n: 1 });
+    const R0 = await readAll(H); const snap = H._snapAll();
+    await run(H, 'advanceGames', { n: 1 }); const R1 = await readAll(H);
+    H._restoreAll(snap); const R2 = await readAll(H);
+    await run(H, 'advanceGames', { n: 1 }); const R3 = await readAll(H);
+    const g2 = proj(R1.records).slice(R0.total);
+    const va = { r0: R0.total, r1: R1.total, r2: R2.total, r3: R3.total, n0: R0.summary.n, n2: R2.summary.n, n3: R3.summary.n, n1: R1.summary.n,
+      restoredSame: JSON.stringify(R2.records) === JSON.stringify(R0.records), prefixKept: JSON.stringify(R3.records.slice(0, R0.total)) === JSON.stringify(R0.records),
+      sameKeysAsR1: JSON.stringify(proj(R3.records)) === JSON.stringify(proj(R1.records)), game2: g2.length, dropped: [R0.summary.dropped, R3.summary.dropped] };
+    R.data.t9b_a = va;
+    C('A4-T9b(a)', 'shadow：1試合 → _snapAll → 1試合 → _restoreAll（書く命令の失敗のもどしの道）→ 1試合。もどした記録が写しの時と同じ、そのあとの1試合で記録が消えず（前の記録がそのまま頭に残る）、鍵の並びが写しのあとに進めた2試合ぶんと同じ、要約の n もそろう',
+      R0.total > 0 && g2.length > 0 && va.restoredSame && R2.summary.n === R0.summary.n && va.prefixKept && va.sameKeysAsR1 && R3.total === R1.total && R3.summary.n === R1.summary.n, va);
+    H = null;
+    // (b) 記録が消える巻きもどし（写しのあとで別のセーブを開いた）
+    const fx = outF.replace(/\.json$/, '') + '_t9b_save.json';
+    H = await fresh(); await shadowOn(H); await run(H, 'advanceGames', { n: 1 });
+    const Q0 = await readAll(H); await run(H, 'exportSave', { path: fx }); const snap2 = H._snapAll();
+    const lo = await run(H, 'loadSave', { path: fx }); const Qa = await readAll(H);
+    H._restoreAll(snap2); const Q1 = await readAll(H);
+    await run(H, 'advanceGames', { n: 1 }); const Q2 = await readAll(H);
+    const vb = { load: lo.ok !== false, q0: Q0.total, afterLoad: Qa.total, afterRestore: Q1.total, n1: Q1.summary.n, q2: Q2.total, n2: Q2.summary.n,
+      sameKeysAsGame2: JSON.stringify(proj(Q2.records)) === JSON.stringify(g2), sameAsA: Q0.total === R0.total };
+    R.data.t9b_b = vb;
+    C('A4-T9b(b)', 'shadow：1試合 → 書き出し → _snapAll → loadSave（記録が消える）→ _restoreAll：記録・要約が 0（もどさない）、そのあとの1試合で記録がその試合の球だけ（(a) の2試合目と同じ鍵）・要約の n もその数',
+      lo.ok !== false && Q0.total > 0 && Qa.total === 0 && Q1.total === 0 && Q1.summary.n === 0 && vb.sameKeysAsGame2 && Q2.total === g2.length && Q2.summary.n === Q2.total, vb);
+    try { fs.unlinkSync(fx); } catch (e) { }
   }
   put(); console.log('CI4A4_DONE'); process.exit(0);
 })().catch(e => { console.error('ERR', e && e.stack || e); R.err = String(e && e.stack || e).slice(0, 800); put(); process.exit(1); });

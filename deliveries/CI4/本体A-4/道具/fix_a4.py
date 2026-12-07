@@ -1,5 +1,5 @@
 # CI4 本体A-4：モジュール tm_O53_99_zzci4b.js・ヘッドレスの headless-live.js・README.md に D1・D4・D5・D6（計画 deliveries/CI4/本体A-4/CI4_BODY_A4_PLAN.md §1）を当てる。
-# D3（N5）は監査のあとで足した（計画 §5）。D2（N4）は、組み立ての前の監査で中身を決めて計画 §5 に書いてから、この道具に足す（いまは入っていない）。
+# D3（N5）は監査のあとで足した（計画 §5）。D2（N4）・D5b（審査 A3-T12 の L1〜L3 の文）は、A2-T12 の測りなおしと審査 A3-T12 のあとで中身を決めて計画 §5 に書き、足した。
 # python3 -I fix_a4.py <src モジュール> <dst モジュール> <src headless-live.js> <dst headless-live.js> <src README.md> <dst README.md>
 # 置きかえる文はそれぞれ1回だけ見つかること。コメントを除いた乱数の関数・時計の数が同じこと。書いた時刻はファイルの保存の時刻を見ること。
 import sys, re
@@ -19,6 +19,7 @@ class F:
 M = F(sm)
 M.rep("// 本体A-3（直しの版。計画 deliveries/CI4/本体A-3/CI4_BODY_A3_PLAN.md）：",
       "// 本体A-4（直しの版。計画 deliveries/CI4/本体A-4/CI4_BODY_A4_PLAN.md）：審査 A2-T14 の軽 N3〜N6 と、本体A-3 の A3-T8（監督の指示の球の数）・A3-T9（文）の直し。\n"
+      "//   D2：legacy の試合の印（ST.lastLegacy）は入れ物を強く持たない（WeakRef。無い環境では今と同じ）。\n"
       "//   D3：N の無い試合の種類（noNKind）を球団の id で分ける（INTL・EX。ほかは '?'）。\n"
       "//   D6：1球の分け方を指示の中身で決める（配球サイン・ウエスト＝cons、申告敬遠・監督の1球＝manual、どちらでもない source:'M'＝manual と manualOther）。\n"
       "// 本体A-3（直しの版。計画 deliveries/CI4/本体A-3/CI4_BODY_A3_PLAN.md）：")
@@ -41,6 +42,13 @@ M.rep("  const before = (st, d, policy) => {",
       "  const noNKindOf = st => { const k = kindOf(st); if (k !== '?') return k; try { const f = st && st.g && st.g.final, p = f && f.key != null ? String(f.key).split('/') : []; if (p.length < 2) return '?'; const h = p[p.length - 2], a = p[p.length - 1]; if (h === 'JPN' || a === 'JPN') return 'INTL'; if (h === 'XA' || h === 'XB' || a === 'XA' || a === 'XB') return 'EX'; return '?'; } catch (e) { return '?'; } };\n"
       "  const before = (st, d, policy) => {")
 M.rep("if (ST.curMode === 'shadow') { const k = kindOf(st); ST.sum.noN++;", "if (ST.curMode === 'shadow') { const k = noNKindOf(st); ST.sum.noN++;")
+# D2（N4）：ST.lastLegacy に入れ物ではなく WeakRef を入れる（D3 のあとに当てる。D3 の挿しこみの文の最後が before の頭）
+M.rep("  const before = (st, d, policy) => {",
+      "  // 本体A-4 D2：legacy の試合の印は入れ物を強く持たない（WeakRef。無い環境では今と同じに入れ物を持つ）。生きているあいだの一致は今と同じ\n"
+      "  const llHas = g => { const r = ST.lastLegacy; if (!r) return false; return typeof WeakRef === 'function' && r instanceof WeakRef ? r.deref() === g : r === g; };\n"
+      "  const before = (st, d, policy) => {")
+M.rep("    if (g === ST.lastLegacy) return null;", "    if (llHas(g)) return null;")
+M.rep("if (m.mode !== 'shadow') { ST.lastLegacy = g; return null; }", "if (m.mode !== 'shadow') { ST.lastLegacy = typeof WeakRef === 'function' ? new WeakRef(g) : g; return null; }   // 本体A-4 D2")
 # D6：分け方
 M.rep("cons: !!(policy && (policy.sign || policy.pitchout || policy.manualBall || policy.issued)) };",
       "cons: !!(policy && (policy.sign != null || policy.pitchout)), man: !!(policy && policy.manualBall) };   // 本体A-4 D6：配球サイン（区画 0 もふくむ）・ウエスト＝cons、監督の1球＝man")
@@ -72,6 +80,11 @@ D.rep("`noNKind`（その種類ごと）",
       "`noNKind`（その種類ごと。試合の種類〔`KS` 紅白戦・`FJ`・`FR` など〕があればそれ。無い試合は球団の id で、`INTL`＝国際大会〔日本代表の試合〕、`EX`＝交流試合〔日米野球・復興試合・東西対抗など〕。見分けられない試合は `?`）")
 D.rep("`byKind`（試合の種類ごとの計算した球）・`manual`・`cons`・",
       "`byKind`（試合の種類ごとの計算した球）・`manual`・`manualOther`（`manual` のうち、申告敬遠でも監督の1球でもない監督の上書きの球）・`cons`・")
+# D5b（審査 A3-T12 の L1・L2・L3）：記録が消える時・作りなおし
+D.rep("（`loadSave`・`newSeason`・ブラウザでセーブを開く。同じセーブを開きなおしただけでは消えない）、モードを変えたとき（`setCi4Mode`）、`reset` のとき。",
+      "（`loadSave`・`newSeason`・ブラウザでセーブを読みこむ。記録は読みこんだデータの入れ物ごとに持つので、同じセーブのファイルでも読みこみなおすと消える〔ヘッドレスの `loadSave` は毎回読みこみなおす〕。ブラウザでプロ野球の画面を開きなおしただけ〔読みこみなおしていない〕では消えない）、モードを変えたとき（`setCi4Mode`）、`reset` のとき。ブラウザの 1035 の画面で「乱数をそろえて比較」を押したときも消える（比較はセーブの写しで試合を回すので、別のセーブとみなす。比較の球は記録しない）。")
+D.rep("- **作りなおし**：同じセーブの中で同じ試合を作りなおしたとき",
+      "- **作りなおし**：試合は 1035 の試合の鍵と試合ID で見分ける。試合ID の無い試合（試合采配の試合など）は 1035 の試合の鍵だけで見分け、同じ鍵で試合ID の無い試合がもう一度来たら作りなおしとみなす。同じセーブの中で同じ試合を作りなおしたとき")
 D.check()
 
 open(dm, 'w', encoding='utf-8').write(M.s); open(dl, 'w', encoding='utf-8').write(L.s); open(dr, 'w', encoding='utf-8').write(D.s)
