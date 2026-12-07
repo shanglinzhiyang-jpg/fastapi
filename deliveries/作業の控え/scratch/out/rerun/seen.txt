@@ -136,6 +136,9 @@ out/ci4e/ci4e_c.out:EXIT fix2_152n 0
 out/ci4e/ci4e_c.out:EXIT fix2_cmp 0
 out/ci4e/ci4e_go.out:CI4E_BUILD_DONE 11:56:05
 out/ci4e/ci4e_go.out:EXIT factmap 0
+out/ci4e/ci4e_r3.out:CI4E_R3_DONE 12:39:37
+out/ci4e/ci4e_r3.out:EXIT ui3_O57zd4 0
+out/ci4e/ci4e_r3.out:EXIT ui3_O57ze1 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -193,6 +196,7 @@ out/r105/started.txt:r105 start 09:58:38
 out/r106/bp5_map.log:EXIT 1
 out/r106/p61_done.txt:P61-DONE
 out/r106/started.txt:r106 start 11:31:59
+out/r107/wait_go.out:==> wait r106 end・CI4E_P1_DONE 12:41:37
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE

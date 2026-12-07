@@ -394,6 +394,9 @@ out/r105/w43/r43_headless107_43.json	6778492	7276697595c2531a
 out/r105/w43/r43_headless152j_43.json	6895139	036fcb8713d6b9c9
 out/r105/w44/r44_headless108_44.json	6849934	3585ac956ebde820
 out/r105/w44/r44_headless152j_44.json	6969471	4046155a4da94433
+out/r106/bp3_g2004_tmp/legacy.json	14253653	879d475a73a4a62e
+out/r106/bp3_g2004_tmp/shadow1.json	14253695	e555ca097846856d
+out/r106/bp3_g2004_tmp/shadow2.json	14253695	e555ca097846856d
 out/r106/bp4_tmp/back_legacy.json	7186380	bc555be2b3e1ca00
 out/r106/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
 out/r106/bp4_tmp/phys.json	5134440	c0873a797b5b5a73
@@ -420,6 +423,16 @@ out/r106/p61/three/d/cur.json	7331857	f5240cdb1f1067f7
 out/r106/p61/three/s0.browser.json	5374616	5e98a48c1937c42f
 out/r106/p61/three/s0.json	5375153	f490a850658f8e1b
 out/r106/p61/years/pv.json	14962856	b158f3cd22bec037
+out/r106/p7/b/b1t/cur.json	6649480	9b31b77a7fb5ce28
+out/r106/p7/b/b1t/cur.json.work/day0.json	6649480	dd00d33c0516dd13
+out/r106/p7/b/b1t/cur.json.work/day1.json	5286611	3979a90367a786f5
+out/r106/p7/b/b1u/cur.json	6649480	11f09e4b83e85396
+out/r106/p7/b/b2canonical/a/cur.json	6779061	667ebf860ffd3e03
+out/r106/p7/b/b2canonical/a/cur.json.work/day0.json	6695384	94c60c46809ce542
+out/r106/p7/b/b2canonical/a/cur.json.work/day1.json	6779061	f74d717d835539c8
+out/r106/p7/b/b2canonical/b/cur.json	6779061	667ebf860ffd3e03
+out/r106/p7/b/b2canonical/b/cur.json.work/day0.json	6695384	94c60c46809ce542
+out/r106/p7/b/b2canonical/b/cur.json.work/day1.json	6779061	f74d717d835539c8
 out/r106/r46.save.json	8807564	45a3be14500e42d1
 out/r106/r46_old.save.json	8130343	26fd42b9f736023b
 out/r106/r47.save.json	14484923	985ed9bc7773f187
