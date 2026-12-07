@@ -1,0 +1,12 @@
+==> a2ui_v2 18:24:06
+Terminated
+EXIT a2ui_v2 143
+PASS A2-T10a[390] {"day":[126,126],"shown":{"kind":"info","title":"CI4（捕手の新しい評価）の設定","lines":["「次の日へ」の処理の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。","日付・練習・試合・�
+EXIT ui_cmp2 0
+A5 O57zf1→O57zf2 ('legacy', 320) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('legacy', 390) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('shadow', 320) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('shadow', 390) 題名・項目・右の値・説明の文 same PASS
+A2-T10 プレーの設定 390 記録なし FAIL
+A2-T10 プレーの設定 320 記録なし FAIL
+CI4A2_UIV2_DONE 18:26:32

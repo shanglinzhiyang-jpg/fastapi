@@ -1,0 +1,17 @@
+==> a2ui_v3 18:32:37
+EXIT a2ui_v3 0
+PASS A2-T10a[390] {"day":[126,126],"shown":{"kind":"info","title":"CI4（捕手の新しい評価）の設定","lines":["「次の日へ」の処理の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。","日付・練習・試合・�
+PASS A2-T10b[390] {"pick":{"title":"CI4（捕手の新しい評価）のモード","items":[["legacy にもどす",null],["そのまま",null]],"note":"知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められ
+PASS A2-T10a[320] {"day":[126,126],"shown":{"kind":"info","title":"CI4（捕手の新しい評価）の設定","lines":["「次の日へ」の処理の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。","日付・練習・試合・�
+PASS A2-T10b[320] {"pick":{"title":"CI4（捕手の新しい評価）のモード","items":[["legacy にもどす",null],["そのまま",null]],"note":"知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められ
+PASS A2-T10c [{"mode":"legacy","first":"プレーの設定","shown":true,"n":1,"errs":[]},{"mode":"shadow","first":"プレーの設定","shown":true,"n":1,"errs":[]}]
+PASS A2-T8f {"total":[4029,4029],"recsAtThrow":5927,"n":[4029,4029],"same":true,"day":[127,127],"notes":["【処理のエラー】"],"daytxLast":{"kind":"rollback","where":"1日の処理","at":"2026-12-07T18:33:53.426Z","cause":"[npb] day","msg":"A2-T8f 試験の注入（二軍の処理）","day":12
+SUMMARY {"PASS":6}
+EXIT ui_cmp3 0
+A5 O57zf1→O57zf2 ('legacy', 320) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('legacy', 390) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('shadow', 320) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('shadow', 390) 題名・項目・右の値・説明の文 same PASS
+A2-T10 legacy にもどしたあとの「プレーの設定」 390 O57zf1 の legacy と 題名・項目・右の値・説明の文 same PASS
+A2-T10 legacy にもどしたあとの「プレーの設定」 320 O57zf1 の legacy と 題名・項目・右の値・説明の文 same PASS
+CI4A2_UIV3_DONE 18:33:57
