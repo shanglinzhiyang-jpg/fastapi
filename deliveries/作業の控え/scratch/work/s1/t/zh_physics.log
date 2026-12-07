@@ -17,3 +17,8 @@ PASS Z-5[physics-v1] lru100 上限 100・lru {"x":{"state":"13b6085d8d9fea3a","r
 PASS Z-5[physics-v1] lru3000 上限 3000・lru {"x":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0","zs":{"mode":"lru","cap":3000,"off":false,"size":289,"calls":33701,"hit":33412,"miss":289,"purge":0,"evict":0,"peak":289,"hitRate":0.9914245868075131}}}
 PASS Z-5[physics-v1] none3000 上限 3000・none {"x":{"state":"13b6085d8d9fea3a","rng":1150782992,"clock":17.379999999999917,"plog":"30758f243f0f68e0","zs":{"mode":"none","cap":3000,"off":false,"size":289,"calls":33701,"hit":33412,"miss":289,"purge":0,"evict":0,"peak":289,"hitRate":0.9914245868075131}}}
 PASS Z-6[physics-v1] 途中で能力を変える：キャッシュなし・あり・先に作る＋消すで同じ。変えたあとの値が正本と同じ {"m0":{"state":"7164bdb2cbd5aaba","rng":1516382874,"clock":17.419999999999924,"plog":"526d20bbd0863425","zs":{"mode":"clear","cap":3000,"off":true,"size":0,"calls":33756,"hit":0,"miss":33756,"purge":0,"evict":0,"peak":0,"hitRate":0}},"m1":{"state":"7164bdb2cbd5aaba","rng":1516382874,"clock":17.419999999999924,"plog":"526d20bbd0863425","zs":{"mode":"clear","cap":3000,"off":false,"size":413,"calls":33756,"hit":33343,"miss":413,"purge":0,"evict":0,"peak":413,"hitRate":0.9877651380495319},"check":{"n":823,"bad":0}},"m2":{"state":"7164bdb2cbd5aaba","rng":1516382874,"clock":17.419999999999924,"plog":"526d20bbd0863425","zs":{"mode":"clear","cap":3000,"off":false,"size":138,"calls":34576,"hit":28836,"miss":5740,"purge":0,"evict":0,"peak":836,"hitRate":0.8339888940305414}}}
+PASS Z-11[physics-v1] 30日のあと、キャッシュの全部の値＝正本の計算（書きかえられていない） {"n":289,"bad":0}
+INFO T[physics-v1] 時間 {"sec":0}
+PASS Z-1 純粋さ：キャッシュの値＝正本（ビット単位）、同じ丸めの区間のちがう能力は別の値 {"n":560,"bad":0,"ex":[]}
+SUMMARY {"pass":19,"fail":0}
+EXIT 0

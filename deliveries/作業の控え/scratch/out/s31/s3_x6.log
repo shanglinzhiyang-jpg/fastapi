@@ -1,2 +1,6 @@
 heavy.sh: browser を待つ（見積もりの合計 12000 MiB＋2600／上限 13500・空き 9349 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
 heavy.sh: browser を 3089 秒待って始めた
+legacy on {"peak":666,"heap2":171.7,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}
+legacy off {"peak":488.1,"heap2":172.4,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
+legacy off {"peak":439.7,"heap2":192.7,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":true},"left":0}
+legacy on {"peak":706.1,"heap2":171.9,"nS":180,"done":72,"dtx":{"n":0,"stop":0,"off":false},"left":0}

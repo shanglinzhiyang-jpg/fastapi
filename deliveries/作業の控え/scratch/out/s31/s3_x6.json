@@ -1,0 +1,83 @@
+{
+ "html": "dot-npb.O57z4.html",
+ "days": 30,
+ "reps": 3,
+ "runs": {
+  "legacy": {
+   "on": [
+    {
+     "heap0": 136406405,
+     "peak": 698337892,
+     "nS": 180,
+     "heap2": 180046649,
+     "left": 0,
+     "stLen": 4705783,
+     "day": 32,
+     "done": 72,
+     "dtx": {
+      "n": 0,
+      "stop": 0,
+      "off": false
+     },
+     "endMax": 698337924,
+     "errs": []
+    },
+    {
+     "heap0": 136425167,
+     "peak": 740374218,
+     "nS": 180,
+     "heap2": 180295897,
+     "left": 0,
+     "stLen": 4705783,
+     "day": 32,
+     "done": 72,
+     "dtx": {
+      "n": 0,
+      "stop": 0,
+      "off": false
+     },
+     "endMax": 740374250,
+     "errs": []
+    }
+   ],
+   "off": [
+    {
+     "heap0": 136434518,
+     "peak": 511846885,
+     "nS": 180,
+     "heap2": 180728910,
+     "left": 0,
+     "stLen": 4705783,
+     "day": 32,
+     "done": 72,
+     "dtx": {
+      "n": 0,
+      "stop": 0,
+      "off": true
+     },
+     "endMax": 511846917,
+     "errs": []
+    },
+    {
+     "heap0": 136331255,
+     "peak": 461033310,
+     "nS": 180,
+     "heap2": 202011847,
+     "left": 0,
+     "stLen": 4705783,
+     "day": 32,
+     "done": 72,
+     "dtx": {
+      "n": 0,
+      "stop": 0,
+      "off": true
+     },
+     "endMax": 461033342,
+     "errs": []
+    }
+   ]
+  }
+ },
+ "checks": [],
+ "ver": "bp-1.0-p2"
+}

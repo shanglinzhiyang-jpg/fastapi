@@ -5,3 +5,6 @@ SUMMARY {"pass":19,"fail":0}
 EXIT zh_shadow 0
 SUMMARY {"pass":19,"fail":0}
 ==> zh_physics 01:48:16
+EXIT zh_physics 0
+SUMMARY {"pass":19,"fail":0}
+==> zh_old 03:05:05
