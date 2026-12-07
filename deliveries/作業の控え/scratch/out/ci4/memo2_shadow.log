@@ -4,3 +4,9 @@ heavy.sh: line 60: /proc/13101/cmdline: No such file or directory
 heavy.sh: line 60: /proc/13109/cmdline: No such file or directory
 heavy.sh: line 60: /proc/16362/cmdline: No such file or directory
 heavy.sh: hl を 3941 秒待って始めた
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"0c2bf88ba4bdd3b4","rng":"853045410","clk":"7.439999999999886"},"after":{"save":"0c2bf88ba4bdd3b4","rng":"853045410","clk":"7.439999999999886"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":18,"n":23}
+INFO P-1h {"offMs":387.8,"on1Ms":271.4,"on2Ms":61.7,"memo":{"off":false,"max":256,"n":42,"hit":58,"miss":140,"purge":70,"skip":24,"rec":{"audit":{"n":2,"keyLen":1703806},"repeat":{"n":2,"keyLen":1703540}}}}
+SUMMARY pass 4 fail 0

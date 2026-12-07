@@ -66,7 +66,7 @@ work/regen/tw/cur.json	14574535	d6b127953a06492c
 work/s1/t/base_leg/cur.json	14630146	476462d5f737b935
 work/s1/t/base_sh/cur.json	14630188	85142c889f59321e
 work/s1/t/mw_P0/cur.json	14976623	25b0ddf4ebaa62e8
-work/s1/t/mw_P1/cur.json	10054173	3b6d880eec21c794
+work/s1/t/mw_P1/cur.json	15037865	e80bbdf3942d218b
 work/s3/f_fhl_legacy/ad_a1/cur.json	5122303	bedeed191e1d9885
 work/s3/f_fhl_legacy/ad_a1274/cur.json	5122303	bedeed191e1d9885
 work/s3/f_fhl_legacy/ad_a1275/cur.json	6721012	91a54cbb5380b343
@@ -118,3 +118,9 @@ work/s3/mr_O57w/s2_physics-v1.browser.json	5514476	508fbfa92ff35070
 work/s3/mr_O57w/s2_physics-v1.json	5515010	d13e21ed0c168b31
 work/s3/mr_O57w/s2_shadow.browser.json	5121809	79e4bfda3bf9f520
 work/s3/mr_O57w/s2_shadow.json	5122344	d00694a76323780c
+work/s3/mr_O57x/s2_legacy.browser.json	5121767	485d672c9ca05fa0
+work/s3/mr_O57x/s2_legacy.json	5122302	f768923d43452767
+work/s3/mr_O57x/s2_physics-v1.browser.json	5514476	508fbfa92ff35070
+work/s3/mr_O57x/s2_physics-v1.json	5515010	b726fde654f82660
+work/s3/mr_O57x/s2_shadow.browser.json	5121809	79e4bfda3bf9f520
+work/s3/mr_O57x/s2_shadow.json	5122344	d620269a5293a6ea
