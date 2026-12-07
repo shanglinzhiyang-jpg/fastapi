@@ -1,0 +1,28 @@
+--- /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4e/mods_e4/tm_O53_99_zzci4a.js	2026-12-07 14:37:41.591460320 +0000
++++ /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4e/mods_e5/tm_O53_99_zzci4a.js	2026-12-07 14:58:47.981309517 +0000
+@@ -557,14 +557,14 @@
+ 
+ // ============================ 第2段.2b（候補9）：自分の球団だけのサインの履歴（読むだけ） ============================
+ // 仕様 第118章：自分の球団かどうかは、試合の守備の球団（行の team）と監督の操作する球団を比べて決める。第126章：呼び出し側の teamId の申告だけで権限を与えない。
+-// 第127章：所有の球団が確定できない行は保留（返さず数だけ）。元は S.ai1035.recent（全球団で共通の直近3試合・記録が詳しく残った試合・各600球まで・確定したサインだけ）。行は記録のまま写す（欄を作らない）。
++// 第127章：所有の球団が確定できない行は保留（返さず数だけ）。元は S.ai1035.recent（記録が詳しく残った試合の直近3つ。列は全球団で1つで、ふつうは自分の球団の試合だけが詳しく残る。各600球まで・確定したサインだけ。第2段.2b-3 で説明を直した）。行は記録のまま写す（欄を作らない）。
+ // 試合の欄は key・y・round・day・home・away・score だけ（その試合の両球団の集計 calls・flags・stat・pitches は返さない）。
+ function ci4MyTeam(N) { return (N && N.mgr && N.mgr.team) || (N && N.me && N.me.team) || null; }
+ function ci4OwnSigns(N, A) {
+   const my = ci4MyTeam(N), S = N && N.S;
+   if (A.team != null && A.team !== my) return { code: 'NOT_MY_TEAM', error: 'サインの履歴を読めるのは自分の球団だけ' };
+   const rec = S && S.ai1035 && Array.isArray(S.ai1035.recent) ? S.ai1035.recent : [];
+-  const out = { v: CI4_V, team: my, source: 'S.ai1035.recent（全球団で共通の直近3試合のうち、記録が詳しく残った試合。各試合600球まで。確定したサインだけで、失効したサインは記録に無い。試合の途中の球は、試合が終わるまで入らない）', games: [], total: 0, excluded: { opponent: 0, otherGames: 0 }, held: { noTeam: 0 } };
++  const out = { v: CI4_V, team: my, source: 'S.ai1035.recent（記録が詳しく残った試合の直近3つ。列は全球団で1つ。ふつうは自分の球団の試合だけが詳しく残る。ai1035Log=\'all\' などでほかの試合も詳しく残ると、自分の試合が押し出される。各試合600球まで。確定したサインだけで、失効したサインは記録に無い。試合の途中の球は、試合が終わるまで入らない）', games: [], total: 0, excluded: { opponent: 0, otherGames: 0 }, held: { noTeam: 0 } };
+   if (A.game != null) { out.gameAsked = A.game; out.gameFound = rec.some(g => g && g.key === A.game); }   // 第2段.2b-2：key の書き間違いと「recent に無い」を区別できるように（自分の球団が出ない試合でも真）
+   if (my == null) return ci4Clone(out);   // 自分の球団が無い（相手の情報を返さない）
+   for (const g of rec) {
+@@ -576,7 +576,7 @@
+       if (r.team !== my) { out.excluded.opponent++; continue; }
+       rows.push(r);
+     }
+-    out.games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, score: g.score, n: rows.length, cut: all.length >= 600 && Number(g.pitches) > all.length, rows });   // cut：600球の上限で行が切れた（第2段.2b-2。pitches そのものは返さない）
++    out.games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, score: g.score, n: rows.length, cut: all.length < 600 ? false : Number.isFinite(Number(g.pitches)) && g.pitches !== null && g.pitches !== '' ? Number(g.pitches) > all.length : null, rows });   // cut：600球の上限で行が切れた（第2段.2b-2。pitches そのものは返さない）。第2段.2b-3：行が600以上で pitches が数でない（古い記録）ときは null（分からない）
+     out.total += rows.length;
+   }
+   return ci4Clone(out);   // 独立した写し（CI-323）

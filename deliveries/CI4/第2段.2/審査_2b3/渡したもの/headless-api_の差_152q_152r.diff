@@ -1,0 +1,5 @@
+250c250,251
+<   getOwnBatterySign(a = {}) { this._ci4own(a); throw new HeadlessError('NOT_READY', '未対応：ヘッドレスは投球の前で止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけ）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む'); }
+---
+>   /* 第2段.2b-3：文を直した（打席の前は初球の前でもあるので、止まれないのは「1球ごとの、サインが決まったあと・投げる前」と書く） */
+>   getOwnBatterySign(a = {}) { this._ci4own(a); throw new HeadlessError('NOT_READY', '未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけで、そのときは次の球のサインはまだ作られていない）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む'); }
