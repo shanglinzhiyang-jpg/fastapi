@@ -1,0 +1,48 @@
+{
+ "hd": "headless152w",
+ "checks": [
+  {
+   "id": "A3-T5c",
+   "d": "liveRestoreInning（2回表の頭から、rng same）で試合を終えたあと：試合采配の試合でない記録が前と JSON で同じ・dropped が同じ・記録の鍵の重なり 0",
+   "st": "PASS",
+   "v": {
+    "tool": 2,
+    "liveGid": "k:2004/R/31/2/G/S",
+    "before": {
+     "total": 3730,
+     "kept": 3730,
+     "dropped": 0
+    },
+    "after": {
+     "total": 5524,
+     "kept": 3730,
+     "dropped": 0,
+     "live": 258,
+     "otherNew": 1536
+    },
+    "dup": 0,
+    "done": true
+   }
+  }
+ ],
+ "data": {
+  "t5c": {
+   "tool": 2,
+   "liveGid": "k:2004/R/31/2/G/S",
+   "before": {
+    "total": 3730,
+    "kept": 3730,
+    "dropped": 0
+   },
+   "after": {
+    "total": 5524,
+    "kept": 3730,
+    "dropped": 0,
+    "live": 258,
+    "otherNew": 1536
+   },
+   "dup": 0,
+   "done": true
+  }
+ }
+}

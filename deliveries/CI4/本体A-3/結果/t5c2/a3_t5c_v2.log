@@ -1,0 +1,4 @@
+heavy.sh: hl を 1 秒待って始めた
+PASS A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":5524,"kept":3730,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
+EXIT a3_t5c_v2 0
