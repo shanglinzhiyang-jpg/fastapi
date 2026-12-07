@@ -169,6 +169,7 @@ out/ci4e2/ci4e2_c.out:EXIT ui4_O57ze2 0
 out/ci4e2/ci4e2_go.out:==> wait CI4E_P1_DONE 12:59:56
 out/ci4e2/ci4e2_go.out:CI4E2_ALL_DONE 13:56:01
 out/ci4e2/ci4e2_go.out:ci4e2 start 13:22:26
+out/ci4e2/ci4e2_p1.out:CI4E2_P1_DONE 17:12:03
 out/ci4e2/ci4e2_s.out:320x640 対象の場面（最初のサインが投手・首振りあり） HIT
 out/ci4e2/ci4e2_s.out:390x844 対象の場面（最初のサインが投手・首振りあり） MISS
 out/ci4e2/ci4e2_s.out:CI4E2_S_DONE 13:54:52
@@ -342,6 +343,19 @@ out/ci4g1/ci4g1_b.out:EXIT real 0
 out/ci4g1/ci4g1_b.out:EXIT real_cmp 0
 out/ci4g1/ci4g1_b.out:EXIT sh_O57ze7_d0 0
 out/ci4g1/ci4g1_b.out:EXIT sh_O57ze7_d1 0
+out/ci4h1/perf2.out:CI4H1_PERF2_DONE 17:24:35
+out/ci4h1/perf2.out:EXIT perf2_O57ze7_1 0
+out/ci4h1/perf2.out:EXIT perf2_O57ze7_2 0
+out/ci4h1/perf2.out:EXIT perf2_O57ze7_3 0
+out/ci4h1/perf2.out:EXIT perf2_O57ze7_4 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1_1 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1_2 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1_3 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1_4 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_1 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_2 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_3 0
+out/ci4h1/perf2.out:EXIT perf2_O57zf1sh_4 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -416,8 +430,10 @@ out/r108/started.txt:r108 end 16:54:53
 out/r108/started.txt:r108 start 15:09:28
 out/r108/wait_go.out:R108-DONE 16:54:53
 out/r108/wait_go.out:r108 start 15:09:28
+out/r109/started.txt:r109 start 17:24:50
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE 14:21:50
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE・CI4H1_PERF2_DONE 17:08:20
+out/r109/wait_go.out:r109 start 17:24:50
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
 out/r111/wait_go.out:==> wait R110-DONE・CI4E5_ALL_DONE 16:44:15
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15
