@@ -178,5 +178,32 @@
    },
    "sameAsOn": true
   }
+ },
+ {
+  "id": "Z-4[physics-v1] prewarm-old",
+  "d": "開始前に全選手の値を先に作る（old）",
+  "st": "PASS",
+  "v": {
+   "x": {
+    "state": "13b6085d8d9fea3a",
+    "rng": 1150782992,
+    "clock": 17.379999999999917,
+    "plog": "30758f243f0f68e0",
+    "zs": {
+     "mode": "clear",
+     "cap": 3000,
+     "off": false,
+     "size": 1109,
+     "calls": 34521,
+     "hit": 33412,
+     "miss": 1109,
+     "purge": 0,
+     "evict": 0,
+     "peak": 1109,
+     "hitRate": 0.9678746270386142
+    }
+   },
+   "sameAsOn": true
+  }
  }
 ]

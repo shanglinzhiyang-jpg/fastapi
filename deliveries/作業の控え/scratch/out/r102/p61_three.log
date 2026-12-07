@@ -1,1 +1,2 @@
 heavy.sh: browser を待つ（見積もりの合計 8000 MiB＋2600／上限 13500・空き 12309 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/2201/cmdline: No such file or directory

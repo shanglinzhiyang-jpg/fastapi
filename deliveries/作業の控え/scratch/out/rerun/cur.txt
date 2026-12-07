@@ -24,6 +24,7 @@ out/r101f/laneFB2r.out:LANE_FB2R_DONE 00:53:11
 out/r101f/laneFH2.out:LANE_FH2_DONE 00:33:24
 out/r101f/laneG4.out:LANE_G4B_DONE 23:26:27
 out/r101f/laneMR.out:LANE_MR_DONE 01:58:43
+out/r101f/laneMRD.out:LANE_MRD_DONE 02:33:56
 out/r101f/laneRF.out:LANE_RF_DONE 23:09:41
 out/r101f/laneWK.out:LANE_WK_DONE 23:37:52
 out/r101f/laneX1D.out:LANE_X1D_DONE 02:28:28
@@ -31,5 +32,6 @@ out/r102/started.txt:r102 start 22:55:16
 out/r99/started.txt:r99 start 23:02:19
 out/s31/laneSX.out:EXIT s3_x6 1
 out/s31/laneX1b.out:LANE_X1B_DONE 02:31:16
+out/s31/laneX1c.out:LANE_X1C_DONE 02:34:20
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneC.out:S1_LANE_C_DONE 01:09:12
