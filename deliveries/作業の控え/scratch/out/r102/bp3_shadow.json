@@ -1,0 +1,7185 @@
+{
+ "case": "g2004",
+ "lbl": "2004年 巨人 1シーズン",
+ "seed": 21,
+ "R": [
+  {
+   "id": "BP3S-ID-g2004",
+   "d": "2004年 巨人 1シーズン（種21）：legacy と shadow で、順位・成績・選手・乱数の状態のハッシュが同じ",
+   "st": "PASS",
+   "v": {
+    "legacy": "90a335555f932f53",
+    "shadow": "90a335555f932f53",
+    "done": [
+     140,
+     140
+    ]
+   }
+  },
+  {
+   "id": "BP3S-RNG-g2004",
+   "d": "2004年 巨人 1シーズン：ゲームの乱数の状態・決まった結果のモードの時計が同じ（shadow はゲームの乱数を1回も引かず、時計も進めない）",
+   "st": "PASS",
+   "v": {
+    "rng": [
+     "3813372631",
+     "3813372631"
+    ],
+    "clk": [
+     34.82000000000164,
+     34.82000000000164
+    ]
+   }
+  },
+  {
+   "id": "BP3S-SAVE-g2004",
+   "d": "2004年 巨人 1シーズン：セーブの中身が、物理のモードの2項目（bpMode・bpModeVer）と保存した時刻を除いて1文字も違わない。legacy のセーブには物理の項目がない",
+   "st": "PASS",
+   "v": {
+    "same": true,
+    "bytes": [
+     13538081,
+     13538081
+    ],
+    "legacyHad": {},
+    "shadowHad": {
+     "bpMode": "shadow",
+     "bpModeVer": "bp-1.0-p2"
+    }
+   }
+  },
+  {
+   "id": "BP3S-FIN-g2004",
+   "d": "2004年 巨人 1シーズン：shadow の記録の打球がすべて有限・上限（時間・回数）で止まった打球なし・記録の失敗なし",
+   "st": "PASS",
+   "v": {
+    "n": 47914,
+    "finite": 47914,
+    "cap": 0,
+    "errors": 0,
+    "errLast": ""
+   }
+  },
+  {
+   "id": "BP3S-HR-g2004",
+   "d": "2004年 巨人 1シーズン：記録した公式戦（試合の種類 R）の旧判定の本塁打の数＝リーグ全体の被本塁打の合計（記録がインプレーの打球をもらさず通っている。公式戦でない試合の打球は別に数える）",
+   "st": "PASS",
+   "v": {
+    "logLegacyHR_R": 1992,
+    "leagueHRallowed": 1992,
+    "leagueHRbat": 1992,
+    "allKinds": {
+     "R": {
+      "n": 47852,
+      "hrLegacy": 1992,
+      "hrPhys": 2158
+     },
+     "FR": {
+      "n": 62,
+      "hrLegacy": 1,
+      "hrPhys": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "BP3S-KIND-g2004",
+   "d": "2004年 巨人 1シーズン：すべての記録に試合の種類がついている（わからない「?」がない）",
+   "st": "PASS",
+   "v": {
+    "kinds": {
+     "R": 47852,
+     "FR": 62
+    },
+    "n": 47914
+   }
+  },
+  {
+   "id": "BP3S-REC-g2004",
+   "d": "2004年 巨人 1シーズン：記録に残った打球（最大2万件）の打球の速さ・角度・方向が決めた範囲の中、乱数の材料（試合の種・表裏・回・投球数・打者・投手）が打球ごとに違う",
+   "st": "PASS",
+   "v": {
+    "kept": 1000,
+    "total": 47914,
+    "outOfRange": 0,
+    "uniqueKeys": 1000
+   }
+  },
+  {
+   "id": "BP3S-DET-g2004",
+   "d": "2004年 巨人 1シーズン：shadow を同じ種でもう1回：試合の結果も、物理の記録（集計・残った記録すべて）も同じ",
+   "st": "PASS",
+   "v": {
+    "h": [
+     "90a335555f932f53",
+     "90a335555f932f53"
+    ],
+    "log": [
+     "cb2b10510c2020d9",
+     "cb2b10510c2020d9"
+    ]
+   }
+  },
+  {
+   "id": "BP3S-PLAY-g2004",
+   "d": "2004年 巨人 1シーズン：記録した打球すべてで P3-1 の解決が動いた（解決の数＝記録の数）。失敗・エラー・時刻の逆転・数でない時刻が0",
+   "st": "PASS",
+   "v": {
+    "n": 47914,
+    "play": {
+     "n": 47914,
+     "ok": 47914,
+     "errors": 0,
+     "errLast": "",
+     "monotonic": 47914,
+     "finite": 47914
+    }
+   }
+  },
+  {
+   "id": "BP3S-REC-g2004",
+   "d": "2004年 巨人 1シーズン：記録に残った打球の解決（最大2万件）：結果の区分が決めたものだけ、同じ塁に2人いない、ファウルでアウト・得点なし、アウトは3つまで。残った記録のすべてに play がある",
+   "st": "PASS",
+   "v": {
+    "codes": {
+     "FO": 14787,
+     "1B": 10100,
+     "HR": 2159,
+     "2B": 2543,
+     "GO": 10780,
+     "LO": 2566,
+     "1B内": 935,
+     "FC": 1592,
+     "3B": 409,
+     "FOUL": 1686,
+     "ROE": 346,
+     "2B規": 11
+    },
+    "unknown": [],
+    "kept": 1000,
+    "withPlay": 1000,
+    "bad": []
+   }
+  },
+  {
+   "id": "BP3S-DIST-g2004",
+   "d": "2004年 巨人 1シーズン：旧判定と物理の解決のくらべ（参考。係数は仮で、合格の条件にしない。校正は P6）",
+   "st": "INFO",
+   "v": {
+    "rates": {
+     "legacyHit": 0.3411,
+     "physHit": 0.3372,
+     "legacyErr": 0.0143,
+     "physErr": 0.0072,
+     "physFoul": 0.0352,
+     "sameClass": 0.5223,
+     "outsPerBall": 0.6474,
+     "runsPerBall": 0.1574,
+     "dp": 1287,
+     "sf": 265,
+     "iff": 75,
+     "grd": 11,
+     "wildThrow": 477,
+     "errorsCredited": 745,
+     "assists": 13026
+    },
+    "cls": {
+     "H>O": 9945,
+     "H>H": 5656,
+     "O>O": 19362,
+     "O>H": 10264,
+     "E>O": 418,
+     "H>F": 628,
+     "E>H": 237,
+     "O>F": 1035,
+     "H>E": 114,
+     "O>E": 225,
+     "E>F": 23,
+     "E>E": 7
+    },
+    "why": {
+     "捕球": 5162,
+     "打球生成": 5409,
+     "記録": 12159,
+     "到達": 8974,
+     "捕球・送球": 949,
+     "走塁": 1872,
+     "到達・送球": 3622
+    },
+    "msPerBall": 1.236,
+    "eventsPerBall": 4.6989
+   }
+  },
+  {
+   "id": "BP3S-TIME-g2004",
+   "d": "2004年 巨人 1シーズン：1シーズンの時間（参考。shadow で増える時間）",
+   "st": "INFO",
+   "v": {
+    "legacy": 101.432325117,
+    "shadow": 209.17138432,
+    "msPerBall": 2.045,
+    "msTotal": 98004.6
+   }
+  }
+ ],
+ "pass": 10,
+ "fail": 0,
+ "summary": {
+  "model": "bp-1.0-p2",
+  "physics": "bp-1.0-p6",
+  "cfgHash": "a5dda0f2",
+  "installed": true,
+  "since": {
+   "y": 0,
+   "day": 0
+  },
+  "n": 47914,
+  "finite": 47914,
+  "cap": 0,
+  "errors": 0,
+  "errLast": "",
+  "msTotal": 98004.6,
+  "msPerBall": 2.045,
+  "gen": {
+   "vKmhMean": 140.1,
+   "vKmhSd": 18.3,
+   "thMean": 13.8,
+   "thSd": 24.5,
+   "phMean": -1.2,
+   "carryMean": 53.8,
+   "vHist": {
+    "60": 1,
+    "70": 10,
+    "80": 66,
+    "90": 380,
+    "100": 1596,
+    "110": 4172,
+    "120": 7841,
+    "130": 10388,
+    "140": 10186,
+    "150": 6912,
+    "160": 3498,
+    "170": 1617,
+    "180": 698,
+    "190": 549
+   },
+   "thHist": {
+    "0": 7368,
+    "10": 8112,
+    "20": 7301,
+    "30": 5418,
+    "40": 3345,
+    "50": 1735,
+    "60": 873,
+    "70": 350,
+    "80": 232,
+    "-30": 2068,
+    "-20": 3592,
+    "-10": 5594,
+    "-60": 222,
+    "-40": 1045,
+    "-70": 152,
+    "-50": 507
+   },
+   "phHist": {
+    "0": 11347,
+    "15": 7392,
+    "30": 3219,
+    "45": 891,
+    "60": 162,
+    "75": 24,
+    "-15": 11464,
+    "-30": 8251,
+    "-45": 3808,
+    "-60": 1113,
+    "-90": 37,
+    "-75": 206
+   }
+  },
+  "physType": {
+   "PU": 3190,
+   "LD": 11947,
+   "FB": 12229,
+   "GB": 20548
+  },
+  "physEnd": {
+   "stop": 42540,
+   "over_bounce": 1397,
+   "over": 2159,
+   "dead": 440,
+   "foul": 1378
+  },
+  "legacy": {
+   "1B内": 1038,
+   "HR": 1993,
+   "GO": 15276,
+   "LO": 5813,
+   "ROE": 685,
+   "FO": 9797,
+   "1B": 10403,
+   "2B": 2629,
+   "3B": 280
+  },
+  "cross": {
+   "GB>PU": 907,
+   "HR>LD": 464,
+   "GB>FB": 3339,
+   "LD>LD": 1346,
+   "E>FB": 142,
+   "GB>LD": 3743,
+   "FB>LD": 2244,
+   "FB>HR": 480,
+   "H>LD": 3094,
+   "FB>PU": 648,
+   "LD>GB": 2318,
+   "LD>FB": 1268,
+   "H>GB": 5546,
+   "GB>GB": 7153,
+   "H>FB": 2692,
+   "FB>FB": 2200,
+   "E>LD": 154,
+   "HR>GB": 627,
+   "FB>GB": 3843,
+   "H>PU": 797,
+   "GB>HR": 597,
+   "H>HR": 630,
+   "LD>PU": 444,
+   "E>GB": 283,
+   "H>FOUL": 553,
+   "E>HR": 34,
+   "HR>FB": 462,
+   "GB>FOUL": 575,
+   "LD>FOUL": 192,
+   "FB>FOUL": 382,
+   "LD>HR": 245,
+   "HR>HR": 173,
+   "HR>PU": 176,
+   "E>FOUL": 25,
+   "E>PU": 47,
+   "HR>FOUL": 91
+  },
+  "hr": {
+   "legacy": 1993,
+   "physics": 2159,
+   "both": 173,
+   "overBounce": 1397,
+   "foulPhysics": 1818
+  },
+  "diff": {
+   "打球生成": 25323,
+   "規則": 1397
+  },
+  "parkQuality": {
+   "wiki": 39907,
+   "wiki-era-mismatch": 7945,
+   "assumed-standard": 62
+  },
+  "byKind": {
+   "R": {
+    "n": 47852,
+    "hrLegacy": 1992,
+    "hrPhys": 2158
+   },
+   "FR": {
+    "n": 62,
+    "hrLegacy": 1,
+    "hrPhys": 1
+   }
+  },
+  "kindNote": "R＝公式戦（交流戦をふくむ）。FR＝フレッシュオールスター・FJ＝ファーム日本選手権・KS＝紅白戦・そのほか＝ポストシーズンなど（公式戦の成績には入らない試合）",
+  "logKept": 20000,
+  "logMax": 20000,
+  "trace": true,
+  "play": {
+   "model": "bp-1.1",
+   "n": 47914,
+   "ok": 47914,
+   "errors": 0,
+   "errLast": "",
+   "monotonic": 47914,
+   "finite": 47914,
+   "msTotal": 59238.5,
+   "msPerBall": 1.236,
+   "eventsPerBall": 4.6989,
+   "codes": {
+    "FO": 14787,
+    "1B": 10100,
+    "HR": 2159,
+    "2B": 2543,
+    "GO": 10780,
+    "LO": 2566,
+    "1B内": 935,
+    "FC": 1592,
+    "3B": 409,
+    "FOUL": 1686,
+    "ROE": 346,
+    "2B規": 11
+   },
+   "cross": {
+    "1B内>FO": 289,
+    "HR>1B": 359,
+    "GO>FO": 4487,
+    "LO>1B": 1273,
+    "ROE>FO": 205,
+    "GO>1B": 3233,
+    "FO>FO": 3187,
+    "FO>HR": 480,
+    "1B>2B": 545,
+    "FO>1B": 2054,
+    "LO>FO": 1888,
+    "1B>GO": 2376,
+    "GO>GO": 3717,
+    "GO>LO": 820,
+    "1B>FO": 3148,
+    "1B>LO": 552,
+    "2B>FO": 776,
+    "ROE>LO": 34,
+    "1B>1B": 2177,
+    "HR>2B": 164,
+    "LO>1B内": 103,
+    "FO>1B内": 143,
+    "2B>FC": 86,
+    "1B>FC": 348,
+    "2B>GO": 562,
+    "GO>3B": 125,
+    "LO>GO": 1250,
+    "1B内>1B": 223,
+    "FO>FC": 285,
+    "2B>2B": 164,
+    "FO>GO": 2127,
+    "GO>HR": 565,
+    "HR>FC": 39,
+    "HR>GO": 286,
+    "1B>HR": 470,
+    "1B内>LO": 54,
+    "GO>2B": 777,
+    "2B>1B": 573,
+    "FO>LO": 555,
+    "ROE>FC": 20,
+    "GO>1B内": 352,
+    "LO>2B": 289,
+    "LO>3B": 59,
+    "1B>FOUL": 411,
+    "1B内>2B": 62,
+    "ROE>1B": 148,
+    "ROE>HR": 34,
+    "HR>FO": 730,
+    "FO>2B": 488,
+    "GO>FOUL": 505,
+    "HR>LO": 106,
+    "LO>FOUL": 179,
+    "3B>1B": 60,
+    "LO>LO": 299,
+    "GO>FC": 570,
+    "1B内>GO": 246,
+    "1B>1B内": 210,
+    "2B>HR": 143,
+    "LO>HR": 245,
+    "FO>FOUL": 351,
+    "HR>HR": 173,
+    "1B内>ROE": 9,
+    "2B>LO": 135,
+    "FO>ROE": 52,
+    "3B>GO": 57,
+    "ROE>GO": 159,
+    "1B内>3B": 9,
+    "ROE>FOUL": 23,
+    "1B内>1B内": 38,
+    "LO>FC": 177,
+    "1B>3B": 91,
+    "1B>ROE": 72,
+    "1B内>FOUL": 27,
+    "FO>2B規": 4,
+    "GO>ROE": 122,
+    "3B>HR": 17,
+    "FO>3B": 71,
+    "2B>3B": 20,
+    "2B>FOUL": 98,
+    "HR>1B内": 18,
+    "HR>3B": 24,
+    "HR>FOUL": 83,
+    "1B内>FC": 49,
+    "3B>FOUL": 9,
+    "3B>FO": 77,
+    "HR>ROE": 11,
+    "ROE>1B内": 12,
+    "ROE>2B": 38,
+    "3B>FC": 18,
+    "2B>1B内": 50,
+    "LO>ROE": 51,
+    "1B内>HR": 32,
+    "3B>LO": 11,
+    "ROE>3B": 5,
+    "3B>2B": 16,
+    "ROE>ROE": 7,
+    "GO>2B規": 3,
+    "2B>ROE": 21,
+    "3B>1B内": 9,
+    "3B>ROE": 1,
+    "2B>2B規": 1,
+    "3B>3B": 5,
+    "1B>2B規": 3
+   },
+   "cls": {
+    "H>O": 9945,
+    "H>H": 5656,
+    "O>O": 19362,
+    "O>H": 10264,
+    "E>O": 418,
+    "H>F": 628,
+    "E>H": 237,
+    "O>F": 1035,
+    "H>E": 114,
+    "O>E": 225,
+    "E>F": 23,
+    "E>E": 7
+   },
+   "why": {
+    "捕球": 5162,
+    "打球生成": 5409,
+    "記録": 12159,
+    "到達": 8974,
+    "捕球・送球": 949,
+    "走塁": 1872,
+    "到達・送球": 3622
+   },
+   "byKind": {
+    "R": {
+     "n": 47852,
+     "codes": {
+      "FO": 14771,
+      "1B": 10084,
+      "HR": 2158,
+      "2B": 2538,
+      "GO": 10763,
+      "LO": 2564,
+      "1B内": 935,
+      "FC": 1590,
+      "3B": 408,
+      "FOUL": 1684,
+      "ROE": 346,
+      "2B規": 11
+     }
+    },
+    "FR": {
+     "n": 62,
+     "codes": {
+      "1B": 16,
+      "FO": 16,
+      "GO": 17,
+      "2B": 5,
+      "LO": 2,
+      "FC": 2,
+      "FOUL": 2,
+      "HR": 1,
+      "3B": 1
+     }
+    }
+   },
+   "rates": {
+    "legacyHit": 0.3411,
+    "physHit": 0.3372,
+    "legacyErr": 0.0143,
+    "physErr": 0.0072,
+    "physFoul": 0.0352,
+    "sameClass": 0.5223,
+    "outsPerBall": 0.6474,
+    "runsPerBall": 0.1574,
+    "dp": 1287,
+    "sf": 265,
+    "iff": 75,
+    "grd": 11,
+    "wildThrow": 477,
+    "errorsCredited": 745,
+    "assists": 13026
+   },
+   "note": "shadow では P3-1 の解決は記録だけ（試合の結果・成績・守備記録は旧判定のまま）。physics-v1 では、この解決を結果に使う（summary.commit）。係数の一部は P6 で legacy の総合成績に合わせて校正した（getPhysicsCalibration。ほかは仮）。打球は P2 の生成をそのまま使う（旧判定でインプレーになった打球だけ）"
+  },
+  "commit": {
+   "model": "bp-1.1",
+   "play": "bp-1.1",
+   "decided": 0,
+   "foul": 0,
+   "applied": 0,
+   "skipped": 0,
+   "skipWhy": {},
+   "codes": {},
+   "errors": 0,
+   "errLast": "",
+   "legacyRoute": {
+    "n": 0,
+    "byKind": {},
+    "note": "physics-v1 のセーブでも、ゲームのデータ（N）を持たない試合（交流試合・国際大会・自分の選手の試合など）のインプレーの打球は旧経路で決めた。その数（P3-2 では対象外）"
+   },
+   "note": "physics-v1 で物理が決めたインプレーの打球の数（decided）・ファウルにした数（foul）・打席の終わりに反映した数（applied）。対象外として旧経路にした数（skipped・legacyRoute）。係数はすべて仮（P6 で校正）"
+  },
+  "extras": {
+   "model": "bp-1.0-p5",
+   "extras": [],
+   "names": [
+    "bunt",
+    "doubleoff"
+   ],
+   "bunt": {
+    "n": 0,
+    "byType": {},
+    "kinds": {},
+    "kindsByType": {},
+    "codes": {},
+    "legacyExpected": {},
+    "legacyNote": "legacyP は、物理で決めた同じ場面のバントに旧方式の式をあてはめた成功の確率の平均（くらべるためだけ。結果には使わない）",
+    "outs": 0,
+    "runs": 0,
+    "errors": 0,
+    "errLast": "",
+    "legacyRoute": {
+     "n": 0,
+     "byKind": {}
+    },
+    "gen": {
+     "n": 0,
+     "popRate": null,
+     "vMean": null,
+     "phAbsMean": null,
+     "stopDistMean": null
+    }
+   },
+   "doubleoff": {
+    "n": 0,
+    "plays": 0,
+    "throws": 0,
+    "outs": 0,
+    "wild": 0,
+    "buntPlays": 0
+   },
+   "note": "P5 の追加プレー（physics-v1 で選んだものだけ）。bunt：インプレーになったバントを物理で決めた数（kinds：sh＝犠打・sh_e＝失策がなければアウトの犠打・sh_fc＝先の走者へ投げて失敗の犠打・hit＝バント安打・fc＝野選・out＝打者アウト・pop＝小飛球・roe＝失策）。doubleoff：帰塁を入れて解いた打球の数・帰塁の候補があった数・帰塁の送球・アウト（係数はすべて仮。P6 で校正）"
+  }
+ },
+ "sample": [
+  {
+   "i": 27914,
+   "key": [
+    1716459066,
+    0,
+    7,
+    36,
+    "p838",
+    "p120"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 7,
+   "half": "表",
+   "outs": 1,
+   "bat": "p838",
+   "batN": "ロンバルディ",
+   "pit": "p120",
+   "pitN": "金澤 健人",
+   "side": "L",
+   "pitch": {
+    "t": "sl",
+    "z": 8,
+    "u": 0.81,
+    "v": 0.896,
+    "vel": 132
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 128,
+    "th": -10,
+    "ph": -25.9,
+    "back": 692,
+    "side": 465,
+    "qc": 0.21,
+    "tr": "gnd",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 4.69,
+    "firstLand": {
+     "t": 0.1361,
+     "x": -2.037,
+     "y": 4.229,
+     "dist": 4.69,
+     "phi": -25.71
+    },
+    "stop": {
+     "t": 4.2187,
+     "x": -16.124,
+     "y": 35.185,
+     "dist": 38.7
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0,
+     "z": 0.9
+    },
+    "hang": 0.1361
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [],
+   "play": {
+    "code": "GO",
+    "legacy": "GO",
+    "prim": "3B",
+    "mode": "ground",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "3B",
+       1
+      ]
+     ],
+     "cr": {
+      "PO": [
+       "1B"
+      ],
+      "A": [
+       "3B"
+      ],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 2.209,
+     "m": 0.152,
+     "pc": null,
+     "rt": 0.38,
+     "sec": 2.209
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -22.6556,
+    "dPow": 16.8356,
+    "dTh": 0.288,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.1192,
+    "dReactB": 0.0208,
+    "parts": {
+     "conSit": -2.7848,
+     "babRes": -0.0149,
+     "conBab": -14.8716,
+     "q": -0.0667,
+     "conQ": -6.9993,
+     "conBrain": 2,
+     "powSit": -0.4,
+     "hrRes": 0.2404,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": -0.0933,
+     "pbip": 0.6259,
+     "lnPbip": 0.1675,
+     "lnLeak": 0.1513,
+     "hrLn": 0.4658,
+     "powHr": 17.2356,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0048,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0208,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 0,
+       "ofa": 8,
+       "hnd": 0
+      },
+      "add": {
+       "C": {
+        "rng": -3.75
+       },
+       "1B": {
+        "rng": -3.75
+       },
+       "2B": {
+        "rng": -3.75
+       },
+       "3B": {
+        "rng": -3.75
+       },
+       "SS": {
+        "rng": -3.75
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 8
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.00011058781230608491
+   },
+   "ok": true
+  },
+  {
+   "i": 27915,
+   "key": [
+    1716459066,
+    0,
+    7,
+    4,
+    "p214",
+    "p118"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 7,
+   "half": "表",
+   "outs": 2,
+   "bat": "p214",
+   "batN": "石井 琢朗",
+   "pit": "p118",
+   "pitN": "牧野 塁",
+   "side": "L",
+   "pitch": {
+    "t": "sl",
+    "z": 4,
+    "u": 0.516,
+    "v": 0.458,
+    "vel": 132
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 180.2,
+    "th": 31.1,
+    "ph": 37.4,
+    "back": 1990,
+    "side": -673,
+    "qc": 0.564,
+    "tr": "lo",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": true,
+    "overBounce": false,
+    "end": "over",
+    "carry": null,
+    "firstLand": null,
+    "stop": null,
+    "wall": null,
+    "overAt": {
+     "dist": 103.12,
+     "z": 26.652,
+     "h": 3
+    },
+    "projLand": {
+     "dist": 133.76,
+     "t": 5.68,
+     "est": true
+    },
+    "apex": {
+     "t": 2.66,
+     "z": 32.65
+    },
+    "hang": 3.9079
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [
+    "打球生成：旧判定は本塁打ではない、物理ではフェンスを越える",
+    "打球生成：旧判定はゴロ、物理の角度はFB"
+   ],
+   "play": {
+    "code": "HR",
+    "legacy": "GO",
+    "prim": null,
+    "mode": null,
+    "outs": 0,
+    "runs": [
+     "p214"
+    ],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "打球生成：物理ではフェンスを越える"
+    ],
+    "nEv": 6,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": null,
+     "m": null,
+     "pc": null,
+     "rt": null,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 17.6348,
+    "dPow": -2.9042,
+    "dTh": 0.36,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.1192,
+    "dReactB": -0.0272,
+    "parts": {
+     "conSit": 8.3636,
+     "babRes": -0.021,
+     "conBab": -20.9739,
+     "q": 0.269,
+     "conQ": 28.2451,
+     "conBrain": 2,
+     "powSit": -0.2,
+     "hrRes": -0.2497,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": 0.3766,
+     "pbip": 0.8034,
+     "lnPbip": -0.0821,
+     "lnLeak": -0.1178,
+     "hrLn": -0.0731,
+     "powHr": -2.7042,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0272,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 0,
+       "ofa": 8,
+       "hnd": 0
+      },
+      "add": {
+       "C": {
+        "rng": -3.75
+       },
+       "1B": {
+        "rng": -3.75
+       },
+       "2B": {
+        "rng": -3.75
+       },
+       "3B": {
+        "rng": -3.75
+       },
+       "SS": {
+        "rng": -3.75
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 8
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.0503744171262415
+   },
+   "ok": true
+  },
+  {
+   "i": 27916,
+   "key": [
+    1716459066,
+    1,
+    7,
+    3,
+    "p118",
+    "p254"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 7,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p118",
+   "batN": "牧野 塁",
+   "pit": "p254",
+   "pitN": "門倉 健",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 7,
+    "u": 0.35,
+    "v": 0.69,
+    "vel": 145
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 143.1,
+    "th": -15.4,
+    "ph": -29.6,
+    "back": 536,
+    "side": 532,
+    "qc": 0.318,
+    "tr": "gnd",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 3.16,
+    "firstLand": {
+     "t": 0.0834,
+     "x": -1.554,
+     "y": 2.753,
+     "dist": 3.16,
+     "phi": -29.45
+    },
+    "stop": {
+     "t": 4.8932,
+     "x": -27.408,
+     "y": 53.295,
+     "dist": 59.93
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.6234,
+     "z": 1.32
+    },
+    "hang": 0.0834
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [],
+   "play": {
+    "code": "1B",
+    "legacy": "GO",
+    "prim": "SS",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     "p118",
+     "p81",
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "SS",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 3.913,
+     "m": 0.154,
+     "pc": null,
+     "rt": 0.202,
+     "sec": 3.913
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 10.6701,
+    "dPow": 8.281,
+    "dTh": 0.864,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.0061,
+    "dReactB": -0.0096,
+    "parts": {
+     "conSit": 2.0288,
+     "babRes": 0.0169,
+     "conBab": 16.8844,
+     "q": -0.0976,
+     "conQ": -10.2432,
+     "conBrain": 2,
+     "powSit": -1.73,
+     "hrRes": 0.2936,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": -0.1366,
+     "pbip": 0.6152,
+     "lnPbip": 0.1848,
+     "lnLeak": -0.0713,
+     "hrLn": 0.2706,
+     "powHr": 10.011,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0144,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0096,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0.36,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 23,
+       "hnd": -6
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 23
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.007012232198523809
+   },
+   "ok": true
+  },
+  {
+   "i": 27917,
+   "key": [
+    1716459066,
+    1,
+    7,
+    34,
+    "p79",
+    "p254"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 7,
+   "half": "裏",
+   "outs": 2,
+   "bat": "p79",
+   "batN": "金本 知憲",
+   "pit": "p254",
+   "pitN": "門倉 健",
+   "side": "L",
+   "pitch": {
+    "t": "st",
+    "z": 5,
+    "u": 0.76,
+    "v": 0.609,
+    "vel": 144
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 185.8,
+    "th": 29.4,
+    "ph": -2,
+    "back": 2173,
+    "side": 37,
+    "qc": 0.6,
+    "tr": "arc",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": true,
+    "overBounce": false,
+    "end": "over",
+    "carry": null,
+    "firstLand": null,
+    "stop": null,
+    "wall": null,
+    "overAt": {
+     "dist": 117.32,
+     "z": 21.055,
+     "h": 3
+    },
+    "projLand": {
+     "dist": 139.35,
+     "t": 5.766,
+     "est": true
+    },
+    "apex": {
+     "t": 2.7,
+     "z": 32.797
+    },
+    "hang": 4.4874
+   },
+   "legacy": {
+    "c": "1B",
+    "t": "H"
+   },
+   "diff": [
+    "打球生成：旧判定は本塁打ではない、物理ではフェンスを越える"
+   ],
+   "play": {
+    "code": "HR",
+    "legacy": "1B",
+    "prim": null,
+    "mode": null,
+    "outs": 0,
+    "runs": [
+     "p81",
+     "p78",
+     "p76",
+     "p79"
+    ],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "打球生成：物理ではフェンスを越える"
+    ],
+    "nEv": 12,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": null,
+     "m": null,
+     "pc": null,
+     "rt": null,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 150,
+    "dPow": -0.8599,
+    "dTh": 0.864,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.0061,
+    "dReactB": 0.0016,
+    "parts": {
+     "conSit": 23.3575,
+     "babRes": 0.1235,
+     "conBab": 123.5091,
+     "q": 0.0396,
+     "conQ": 4.1538,
+     "conBrain": 2,
+     "powSit": 26.67,
+     "hrRes": 0.0797,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": 0.0554,
+     "pbip": 0.6544,
+     "lnPbip": 0.1229,
+     "lnLeak": -1.002,
+     "hrLn": -0.7441,
+     "powHr": -27.5299,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0144,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0016,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0.36,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 23,
+       "hnd": -6
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 23
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {
+     "con": 153.02
+    },
+    "why": [],
+    "qArg": 0.006374282281438507
+   },
+   "ok": true
+  },
+  {
+   "i": 27918,
+   "key": [
+    1716459066,
+    0,
+    8,
+    13,
+    "p217",
+    "p118"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 8,
+   "half": "表",
+   "outs": 1,
+   "bat": "p217",
+   "batN": "ウッズ",
+   "pit": "p118",
+   "pitN": "牧野 塁",
+   "side": "R",
+   "pitch": {
+    "t": "sl",
+    "z": 7,
+    "u": 0.418,
+    "v": 0.861,
+    "vel": 134
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 154.1,
+    "th": -18.8,
+    "ph": -25.4,
+    "back": 368,
+    "side": 457,
+    "qc": 0.562,
+    "tr": "arc",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 2.59,
+    "firstLand": {
+     "t": 0.0645,
+     "x": -1.108,
+     "y": 2.342,
+     "dist": 2.59,
+     "phi": -25.32
+    },
+    "stop": {
+     "t": 4.2045,
+     "x": -22.857,
+     "y": 53.697,
+     "dist": 58.36
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.7245,
+     "z": 2.063
+    },
+    "hang": 0.0645
+   },
+   "legacy": {
+    "c": "LO",
+    "t": "LD"
+   },
+   "diff": [
+    "打球生成：旧判定はライナー、物理の角度はGB"
+   ],
+   "play": {
+    "code": "GO",
+    "legacy": "LO",
+    "prim": "SS",
+    "mode": "ground",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "記録：凡打の種類がちがう（旧判定 LO、物理 GO）"
+    ],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "SS",
+       1
+      ]
+     ],
+     "cr": {
+      "PO": [
+       "1B"
+      ],
+      "A": [
+       "SS"
+      ],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 1.817,
+     "m": 0.173,
+     "pc": null,
+     "rt": 0.246,
+     "sec": 1.817
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 13.7231,
+    "dPow": 27.4813,
+    "dTh": 0.36,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.1192,
+    "dReactB": 0.0224,
+    "parts": {
+     "conSit": 8.8484,
+     "babRes": 0,
+     "conBab": -0.0194,
+     "q": 0.0276,
+     "conQ": 2.8942,
+     "conBrain": 2,
+     "powSit": 19.11,
+     "hrRes": -0.0277,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": 0.0386,
+     "pbip": 0.5444,
+     "lnPbip": 0.307,
+     "lnLeak": -0.0917,
+     "hrLn": 0.2263,
+     "powHr": 8.3713,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0224,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 0,
+       "ofa": 8,
+       "hnd": 0
+      },
+      "add": {
+       "C": {
+        "rng": -3.75
+       },
+       "1B": {
+        "rng": -3.75
+       },
+       "2B": {
+        "rng": -3.75
+       },
+       "3B": {
+        "rng": -3.75
+       },
+       "SS": {
+        "rng": -3.75
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 8
+       }
+      },
+      "glove": [],
+      "sub": [
+       "RF"
+      ],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.007375664389943923
+   },
+   "ok": true
+  },
+  {
+   "i": 27919,
+   "key": [
+    1716459066,
+    0,
+    8,
+    15,
+    "p220",
+    "p118"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 8,
+   "half": "表",
+   "outs": 2,
+   "bat": "p220",
+   "batN": "多村 仁",
+   "pit": "p118",
+   "pitN": "牧野 塁",
+   "side": "R",
+   "pitch": {
+    "t": "sl",
+    "z": 1,
+    "u": 0.582,
+    "v": 0.135,
+    "vel": 134
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 163.8,
+    "th": 1.1,
+    "ph": -62.9,
+    "back": 1126,
+    "side": 1133,
+    "qc": 0.487,
+    "tr": "arc",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": false,
+    "over": false,
+    "overBounce": false,
+    "end": "foul",
+    "carry": 28.48,
+    "firstLand": {
+     "t": 0.6895,
+     "x": -25.019,
+     "y": 13.606,
+     "dist": 28.48,
+     "phi": -61.46
+    },
+    "stop": null,
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.14,
+     "z": 0.962
+    },
+    "hang": 0.6895
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [
+    "打球生成：物理ではファウルの方向（旧判定ではファウルの判定は打球の前に済んでいる）"
+   ],
+   "play": {
+    "code": "FOUL",
+    "legacy": "GO",
+    "prim": null,
+    "mode": null,
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "打球生成：物理ではファウル（旧判定はインプレー）"
+    ],
+    "nEv": 2,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": null,
+     "m": null,
+     "pc": null,
+     "rt": null,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 6.2461,
+    "dPow": 32.9885,
+    "dTh": 2.16,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.1192,
+    "dReactB": -0.0112,
+    "parts": {
+     "conSit": 3.1876,
+     "babRes": -0.0129,
+     "conBab": -12.8604,
+     "q": 0.1326,
+     "conQ": 13.9189,
+     "conBrain": 2,
+     "powSit": 19.12,
+     "hrRes": -0.0035,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": 0.1856,
+     "pbip": 0.5853,
+     "lnPbip": 0.2345,
+     "lnLeak": -0.0417,
+     "hrLn": 0.3748,
+     "powHr": 13.8685,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.03,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0112,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 0,
+       "ofa": 8,
+       "hnd": 0
+      },
+      "add": {
+       "C": {
+        "rng": -3.75
+       },
+       "1B": {
+        "rng": -3.75
+       },
+       "2B": {
+        "rng": -3.75
+       },
+       "3B": {
+        "rng": -3.75
+       },
+       "SS": {
+        "rng": -3.75
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 8
+       }
+      },
+      "glove": [],
+      "sub": [
+       "RF"
+      ],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.017716282252832845
+   },
+   "ok": true
+  },
+  {
+   "i": 27920,
+   "key": [
+    1716459066,
+    1,
+    8,
+    0,
+    "p72",
+    "p258"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 8,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p72",
+   "batN": "矢野 輝弘",
+   "pit": "p258",
+   "pitN": "土居 龍太郎",
+   "side": "R",
+   "pitch": {
+    "t": "ct",
+    "z": 12,
+    "u": 1.263,
+    "v": 0.364,
+    "vel": 139
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 131.4,
+    "th": 32.7,
+    "ph": -1.3,
+    "back": 2014,
+    "side": 24,
+    "qc": 0.589,
+    "tr": "mid",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 91.41,
+    "firstLand": {
+     "t": 4.4485,
+     "x": -1.9,
+     "y": 91.392,
+     "dist": 91.41,
+     "phi": -1.19
+    },
+    "stop": {
+     "t": 7.444,
+     "x": -2.279,
+     "y": 112.386,
+     "dist": 112.41
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 2.1,
+     "z": 20.702
+    },
+    "hang": 4.4485
+   },
+   "legacy": {
+    "c": "LO",
+    "t": "LD"
+   },
+   "diff": [
+    "打球生成：旧判定はライナー、物理の角度はFB"
+   ],
+   "play": {
+    "code": "FO",
+    "legacy": "LO",
+    "prim": "CF",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "記録：凡打の種類がちがう（旧判定 LO、物理 FO）"
+    ],
+    "nEv": 3,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "CF"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 4.44,
+     "m": 2.152,
+     "pc": 0.9923,
+     "rt": 0.652,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 45.4272,
+    "dPow": -44.3784,
+    "dTh": 2.016,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.0061,
+    "dReactB": -0.0064,
+    "parts": {
+     "conSit": -0.3061,
+     "babRes": 0.0973,
+     "conBab": 97.2592,
+     "q": -0.5098,
+     "conQ": -53.5259,
+     "conBrain": 2,
+     "powSit": -0.25,
+     "hrRes": -0.1884,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": -0.7137,
+     "pbip": 0.7305,
+     "lnPbip": 0.0129,
+     "lnLeak": -0.3035,
+     "hrLn": -1.1927,
+     "powHr": -44.1284,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.03,
+     "goNob": -0.0036,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0064,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0.36,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 23,
+       "hnd": -6
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 23
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.04406484864937102
+   },
+   "ok": true
+  },
+  {
+   "i": 27921,
+   "key": [
+    1716459066,
+    0,
+    9,
+    3,
+    "p215",
+    "p119"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 9,
+   "half": "表",
+   "outs": 1,
+   "bat": "p215",
+   "batN": "内川 聖一",
+   "pit": "p119",
+   "pitN": "藤川 球児",
+   "side": "R",
+   "pitch": {
+    "t": "sl",
+    "z": 11,
+    "u": -0.29,
+    "v": 0.636,
+    "vel": 138
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 167.7,
+    "th": 27.9,
+    "ph": -27.7,
+    "back": 1910,
+    "side": 499,
+    "qc": 0.41,
+    "tr": "mid",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": true,
+    "overBounce": false,
+    "end": "over",
+    "carry": null,
+    "firstLand": null,
+    "stop": null,
+    "wall": null,
+    "overAt": {
+     "dist": 114.3,
+     "z": 7.758,
+     "h": 3
+    },
+    "projLand": {
+     "dist": 122.51,
+     "t": 5.017,
+     "est": true
+    },
+    "apex": {
+     "t": 2.36,
+     "z": 25.132
+    },
+    "hang": 4.5487
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [
+    "打球生成：旧判定は本塁打ではない、物理ではフェンスを越える",
+    "打球生成：旧判定はゴロ、物理の角度はFB"
+   ],
+   "play": {
+    "code": "HR",
+    "legacy": "GO",
+    "prim": null,
+    "mode": null,
+    "outs": 0,
+    "runs": [
+     "p215"
+    ],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "打球生成：物理ではフェンスを越える"
+    ],
+    "nEv": 6,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": null,
+     "m": null,
+     "pc": null,
+     "rt": null,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -114.4118,
+    "dPow": 5.4672,
+    "dTh": 0.936,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.1192,
+    "dReactB": -0.016,
+    "parts": {
+     "conSit": 24.3254,
+     "babRes": -0.0871,
+     "conBab": -87.1055,
+     "q": -0.5108,
+     "conQ": -53.6317,
+     "conBrain": 2,
+     "powSit": 8.26,
+     "hrRes": -0.0813,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": -0.7151,
+     "pbip": 0.7728,
+     "lnPbip": -0.0433,
+     "lnLeak": 0.7643,
+     "hrLn": -0.0755,
+     "powHr": -2.7928,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0156,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.016,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 0,
+       "ofa": 8,
+       "hnd": 0
+      },
+      "add": {
+       "C": {
+        "rng": -3.75
+       },
+       "1B": {
+        "rng": -3.75
+       },
+       "2B": {
+        "rng": -3.75
+       },
+       "3B": {
+        "rng": -3.75
+       },
+       "SS": {
+        "rng": -3.75
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 8
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 8
+       }
+      },
+      "glove": [],
+      "sub": [
+       "C",
+       "RF"
+      ],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.054163978861612054
+   },
+   "ok": true
+  },
+  {
+   "i": 27922,
+   "key": [
+    1716459066,
+    1,
+    9,
+    12,
+    "p119",
+    "p258"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 9,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p119",
+   "batN": "藤川 球児",
+   "pit": "p258",
+   "pitN": "土居 龍太郎",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 8,
+    "u": 0.711,
+    "v": 0.774,
+    "vel": 148
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 144.7,
+    "th": -17.9,
+    "ph": -28.9,
+    "back": 378,
+    "side": 521,
+    "qc": 0.381,
+    "tr": "gnd",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 2.72,
+    "firstLand": {
+     "t": 0.0718,
+     "x": -1.312,
+     "y": 2.382,
+     "dist": 2.72,
+     "phi": -28.84
+    },
+    "stop": {
+     "t": 4.1373,
+     "x": -23.972,
+     "y": 48.086,
+     "dist": 53.73
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.6718,
+     "z": 1.692
+    },
+    "hang": 0.0718
+   },
+   "legacy": {
+    "c": "LO",
+    "t": "LD"
+   },
+   "diff": [
+    "打球生成：旧判定はライナー、物理の角度はGB"
+   ],
+   "play": {
+    "code": "1B内",
+    "legacy": "LO",
+    "prim": "SS",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     "p119",
+     null,
+     null
+    ],
+    "flags": [
+     "inf"
+    ],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "SS",
+       1
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 2.717,
+     "m": 0.155,
+     "pc": null,
+     "rt": 0.306,
+     "sec": 2.717
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -17.2238,
+    "dPow": -11.8311,
+    "dTh": 0.216,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.0061,
+    "dReactB": 0.0256,
+    "parts": {
+     "conSit": -1.5051,
+     "babRes": 0.0201,
+     "conBab": 20.1098,
+     "q": -0.3603,
+     "conQ": -37.8285,
+     "conBrain": 2,
+     "powSit": -0.85,
+     "hrRes": -0.0679,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": -0.5044,
+     "pbip": 0.6303,
+     "lnPbip": 0.1604,
+     "lnLeak": 0.1151,
+     "hrLn": -0.2968,
+     "powHr": -10.9811,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0036,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0256,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0.36,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 23,
+       "hnd": -6
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 23
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.03089413084720493
+   },
+   "ok": true
+  },
+  {
+   "i": 27923,
+   "key": [
+    1716459066,
+    1,
+    9,
+    18,
+    "p842",
+    "p258"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-T-YB-g488",
+   "y": 2004,
+   "day": 81,
+   "home": "T",
+   "park": {
+    "name": "甲子園",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:koshien",
+    "rev": "eb8c9c59"
+   },
+   "inn": 9,
+   "half": "裏",
+   "outs": 2,
+   "bat": "p842",
+   "batN": "セペダ",
+   "pit": "p258",
+   "pitN": "土居 龍太郎",
+   "side": "L",
+   "pitch": {
+    "t": "ch",
+    "z": 4,
+    "u": 0.364,
+    "v": 0.481,
+    "vel": 130
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 157.3,
+    "th": 27.5,
+    "ph": 8.9,
+    "back": 2206,
+    "side": -160,
+    "qc": 0.597,
+    "tr": "pwr",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 114.25,
+    "firstLand": {
+     "t": 4.7932,
+     "x": 15.879,
+     "y": 113.138,
+     "dist": 114.25,
+     "phi": 7.99
+    },
+    "stop": {
+     "t": 6.9286,
+     "x": 13.841,
+     "y": 107.755,
+     "dist": 108.64
+    },
+    "wall": {
+     "dist": 115.92,
+     "h": 3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 2.28,
+     "z": 22.688
+    },
+    "hang": 4.7932
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [
+    "打球生成：旧判定はゴロ、物理の角度はFB"
+   ],
+   "play": {
+    "code": "ROE",
+    "legacy": "GO",
+    "prim": "CF",
+    "mode": "air",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     null,
+     "p842",
+     null
+    ],
+    "flags": [
+     "err"
+    ],
+    "E": [
+     "CF"
+    ],
+    "why": [
+     "捕球・送球：失策のちがい（旧判定 GO、物理 ROE）"
+    ],
+    "nEv": 6,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "CF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [
+       "CF"
+      ],
+      "TE": [],
+      "DP": []
+     },
+     "t": 4.64,
+     "m": 0.696,
+     "pc": 0.991,
+     "rt": 0.553,
+     "sec": 6.117
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 111.9326,
+    "dPow": 2.1139,
+    "dTh": 0.216,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 1.0061,
+    "dReactB": -0.0032,
+    "parts": {
+     "conSit": 7.3641,
+     "babRes": 0.0739,
+     "conBab": 73.8819,
+     "q": 0.2732,
+     "conQ": 28.6866,
+     "conBrain": 2,
+     "powSit": 6.95,
+     "hrRes": 0.2487,
+     "parkHR": 0.8763,
+     "lnPosture": 0,
+     "lnQ": 0.3825,
+     "pbip": 0.7506,
+     "lnPbip": -0.0142,
+     "lnLeak": -0.7477,
+     "hrLn": -0.1307,
+     "powHr": -4.8361,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0036,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0032,
+     "err": {
+      "nXarm": 0,
+      "errP": 1,
+      "foEq": 0.36,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 23,
+       "hnd": -6
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -6
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 23
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 23
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.050936530350281096
+   },
+   "ok": true
+  },
+  {
+   "i": 27924,
+   "key": [
+    36008254,
+    0,
+    1,
+    0,
+    "p285",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "表",
+   "outs": 0,
+   "bat": "p285",
+   "batN": "前田 智徳",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "L",
+   "pitch": {
+    "t": "st",
+    "z": 8,
+    "u": 0.729,
+    "v": 0.696,
+    "vel": 147
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 147.3,
+    "th": 16.8,
+    "ph": 12.5,
+    "back": 1547,
+    "side": -225,
+    "qc": 0.294,
+    "tr": "lnd",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 87.26,
+    "firstLand": {
+     "t": 3.0922,
+     "x": 17.288,
+     "y": 85.529,
+     "dist": 87.26,
+     "phi": 11.43
+    },
+    "stop": {
+     "t": 6.6718,
+     "x": 18.994,
+     "y": 108.106,
+     "dist": 109.76
+    },
+    "wall": {
+     "dist": 113.86,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 1.46,
+     "z": 9.309
+    },
+    "hang": 3.0922
+   },
+   "legacy": {
+    "c": "LO",
+    "t": "LD"
+   },
+   "diff": [],
+   "play": {
+    "code": "1B",
+    "legacy": "LO",
+    "prim": "CF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     "p285",
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 4,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "CF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 3.752,
+     "m": 0.036,
+     "pc": null,
+     "rt": 0.726,
+     "sec": 3.752
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -67.1547,
+    "dPow": 44.2242,
+    "dTh": 0.576,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": 0,
+    "parts": {
+     "conSit": 5.6328,
+     "babRes": -0.0888,
+     "conBab": -88.8311,
+     "q": 0.1337,
+     "conQ": 14.0436,
+     "conBrain": 2,
+     "powSit": 2.91,
+     "hrRes": 0.632,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": 0.1872,
+     "pbip": 0.8608,
+     "lnPbip": -0.1512,
+     "lnLeak": 0.4486,
+     "hrLn": 1.1166,
+     "powHr": 41.3142,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.02730313150325183
+   },
+   "ok": true
+  },
+  {
+   "i": 27925,
+   "key": [
+    36008254,
+    0,
+    1,
+    2,
+    "p279",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "表",
+   "outs": 1,
+   "bat": "p279",
+   "batN": "シーツ",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 6,
+    "u": 0.089,
+    "v": 0.725,
+    "vel": 147
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 153,
+    "th": -7.2,
+    "ph": -31,
+    "back": 716,
+    "side": 557,
+    "qc": 0.5,
+    "tr": "mid",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 6.44,
+    "firstLand": {
+     "t": 0.1561,
+     "x": -3.293,
+     "y": 5.534,
+     "dist": 6.44,
+     "phi": -30.76
+    },
+    "stop": {
+     "t": 8.7414,
+     "x": -50.557,
+     "y": 92.72,
+     "dist": 105.61
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0,
+     "z": 0.9
+    },
+    "hang": 0.1561
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [],
+   "play": {
+    "code": "1B",
+    "legacy": "GO",
+    "prim": "LF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     "p279",
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 4,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "LF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 3.541,
+     "m": 0.156,
+     "pc": null,
+     "rt": 0.647,
+     "sec": 3.541
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -61.9047,
+    "dPow": 39.9259,
+    "dTh": 2.376,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": 0.0064,
+    "parts": {
+     "conSit": -0.6769,
+     "babRes": -0.0534,
+     "conBab": -53.4426,
+     "q": -0.0932,
+     "conQ": -9.7851,
+     "conBrain": 2,
+     "powSit": 3.92,
+     "hrRes": 0.5023,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.1305,
+     "pbip": 0.6133,
+     "lnPbip": 0.1878,
+     "lnLeak": 0.4135,
+     "hrLn": 0.9731,
+     "powHr": 36.0059,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.03,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0064,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.0024280911664778682
+   },
+   "ok": true
+  },
+  {
+   "i": 27926,
+   "key": [
+    36008254,
+    0,
+    1,
+    5,
+    "p280",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "表",
+   "outs": 2,
+   "bat": "p280",
+   "batN": "ラロッカ",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "R",
+   "pitch": {
+    "t": "fk",
+    "z": 6,
+    "u": 0.271,
+    "v": 0.748,
+    "vel": 139
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 150.5,
+    "th": -24.4,
+    "ph": -22.3,
+    "back": -3,
+    "side": 402,
+    "qc": 0.241,
+    "tr": "brl",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 1.95,
+    "firstLand": {
+     "t": 0.0516,
+     "x": -0.739,
+     "y": 1.804,
+     "dist": 1.95,
+     "phi": -22.26
+    },
+    "stop": {
+     "t": 7.0597,
+     "x": -26.416,
+     "y": 76.199,
+     "dist": 80.65
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.7916,
+     "z": 2.893
+    },
+    "hang": 0.0516
+   },
+   "legacy": {
+    "c": "FO",
+    "t": "FB"
+   },
+   "diff": [
+    "打球生成：旧判定はフライ、物理の角度はGB"
+   ],
+   "play": {
+    "code": "GO",
+    "legacy": "FO",
+    "prim": "SS",
+    "mode": "ground",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "記録：凡打の種類がちがう（旧判定 FO、物理 GO）"
+    ],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "SS",
+       1
+      ]
+     ],
+     "cr": {
+      "PO": [
+       "1B"
+      ],
+      "A": [
+       "SS"
+      ],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 1.686,
+     "m": 0.212,
+     "pc": null,
+     "rt": 0.178,
+     "sec": 1.686
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -80.1244,
+    "dPow": 41.9321,
+    "dTh": 0.576,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": 0.008,
+    "parts": {
+     "conSit": 10.1106,
+     "babRes": -0.0985,
+     "conBab": -98.5203,
+     "q": 0.0599,
+     "conQ": 6.2854,
+     "conBrain": 2,
+     "powSit": 18.67,
+     "hrRes": 0.0256,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": 0.0838,
+     "pbip": 0.7519,
+     "lnPbip": -0.0159,
+     "lnLeak": 0.5352,
+     "hrLn": 0.6287,
+     "powHr": 23.2621,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.008,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.009841166815798079
+   },
+   "ok": true
+  },
+  {
+   "i": 27927,
+   "key": [
+    36008254,
+    1,
+    1,
+    0,
+    "p361",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p361",
+   "batN": "野口 祥順",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 3,
+    "u": 0.293,
+    "v": 0.521,
+    "vel": 146
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 152.7,
+    "th": 22.7,
+    "ph": -19.7,
+    "back": 2065,
+    "side": 354,
+    "qc": 0.223,
+    "tr": "mid",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 105.22,
+    "firstLand": {
+     "t": 4.1035,
+     "x": -32.27,
+     "y": 100.145,
+     "dist": 105.22,
+     "phi": -17.86
+    },
+    "stop": {
+     "t": 7.8902,
+     "x": -27.971,
+     "y": 95.449,
+     "dist": 99.46
+    },
+    "wall": {
+     "dist": 112.4,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 1.96,
+     "z": 16.298
+    },
+    "hang": 4.1035
+   },
+   "legacy": {
+    "c": "1B",
+    "t": "H"
+   },
+   "diff": [],
+   "play": {
+    "code": "3B",
+    "legacy": "1B",
+    "prim": "LF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     "p361"
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "走塁：安打の種類がちがう（旧判定 1B、物理 3B）"
+    ],
+    "nEv": 6,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "LF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 5.501,
+     "m": 0.158,
+     "pc": null,
+     "rt": 0.798,
+     "sec": 6.401
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -22.1243,
+    "dPow": 28.2714,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": -0.024,
+    "parts": {
+     "conSit": -0.9302,
+     "babRes": -0.0095,
+     "conBab": -9.4767,
+     "q": -0.1306,
+     "conQ": -13.7174,
+     "conBrain": 2,
+     "powSit": 2.04,
+     "hrRes": 0.5228,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.1829,
+     "pbip": 0.5931,
+     "lnPbip": 0.2213,
+     "lnLeak": 0.1478,
+     "hrLn": 0.709,
+     "powHr": 26.2314,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.024,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.004232250066454278
+   },
+   "ok": true
+  },
+  {
+   "i": 27928,
+   "key": [
+    36008254,
+    1,
+    1,
+    1,
+    "p350",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p350",
+   "batN": "土橋 勝征",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 8,
+    "u": 0.966,
+    "v": 0.856,
+    "vel": 146
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 152.8,
+    "th": 37,
+    "ph": -11.7,
+    "back": 2393,
+    "side": 211,
+    "qc": 0.616,
+    "tr": "lo",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 110.28,
+    "firstLand": {
+     "t": 5.5456,
+     "x": -20.103,
+     "y": 108.431,
+     "dist": 110.28,
+     "phi": -10.5
+    },
+    "stop": {
+     "t": 9.5933,
+     "x": -12.328,
+     "y": 101.51,
+     "dist": 102.26
+    },
+    "wall": {
+     "dist": 114.06,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 2.6,
+     "z": 32.038
+    },
+    "hang": 5.5456
+   },
+   "legacy": {
+    "c": "FO",
+    "t": "FB"
+   },
+   "diff": [],
+   "play": {
+    "code": "FO",
+    "legacy": "FO",
+    "prim": "CF",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     "p361"
+    ],
+    "flags": [],
+    "E": [],
+    "why": [],
+    "nEv": 4,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "CF"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 5.44,
+     "m": 0.939,
+     "pc": 0.993,
+     "rt": 0.636,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 22.5213,
+    "dPow": -17.8016,
+    "dTh": 5.16,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": -0.0016,
+    "parts": {
+     "conSit": 5.5695,
+     "babRes": 0.0416,
+     "conBab": 41.6299,
+     "q": -0.2541,
+     "conQ": -26.6781,
+     "conBrain": 2,
+     "powSit": -1.2,
+     "hrRes": 0.1499,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.3557,
+     "pbip": 0.8117,
+     "lnPbip": -0.0925,
+     "lnLeak": -0.1504,
+     "hrLn": -0.4487,
+     "powHr": -16.6016,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.08,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0016,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.018115696796774848
+   },
+   "ok": true
+  },
+  {
+   "i": 27929,
+   "key": [
+    36008254,
+    1,
+    1,
+    10,
+    "p353",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "裏",
+   "outs": 1,
+   "bat": "p353",
+   "batN": "ラミレス",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "ct",
+    "z": 4,
+    "u": 0.626,
+    "v": 0.614,
+    "vel": 142
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 139.8,
+    "th": 11.9,
+    "ph": -1.6,
+    "back": 1267,
+    "side": 28,
+    "qc": 0.699,
+    "tr": "pwr",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 65.99,
+    "firstLand": {
+     "t": 2.2024,
+     "x": -1.674,
+     "y": 65.969,
+     "dist": 65.99,
+     "phi": -1.45
+    },
+    "stop": {
+     "t": 8.2878,
+     "x": -2.794,
+     "y": 117.117,
+     "dist": 117.15
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 1.02,
+     "z": 4.923
+    },
+    "hang": 2.2024
+   },
+   "legacy": {
+    "c": "FO",
+    "t": "FB"
+   },
+   "diff": [
+    "打球生成：旧判定はフライ、物理の角度はLD"
+   ],
+   "play": {
+    "code": "1B",
+    "legacy": "FO",
+    "prim": "CF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     "p353",
+     "p351",
+     "p361"
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 6,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "CF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 3.241,
+     "m": 0.173,
+     "pc": null,
+     "rt": 0.65,
+     "sec": 3.241
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 139.9054,
+    "dPow": -6.6047,
+    "dTh": 1.86,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": 0.0128,
+    "parts": {
+     "conSit": 25.8339,
+     "babRes": 0.1047,
+     "conBab": 104.6621,
+     "q": 0.0706,
+     "conQ": 7.4095,
+     "conBrain": 2,
+     "powSit": 27.28,
+     "hrRes": -0.0111,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": 0.0988,
+     "pbip": 0.7928,
+     "lnPbip": -0.0689,
+     "lnLeak": -0.9346,
+     "hrLn": -0.9158,
+     "powHr": -33.8847,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.09,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0.065,
+     "react": 0.0128,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.0334269483151839
+   },
+   "ok": true
+  },
+  {
+   "i": 27930,
+   "key": [
+    36008254,
+    1,
+    1,
+    13,
+    "p352",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "裏",
+   "outs": 2,
+   "bat": "p352",
+   "batN": "鈴木 健",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "L",
+   "pitch": {
+    "t": "st",
+    "z": 11,
+    "u": -0.179,
+    "v": 0.555,
+    "vel": 144
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 151.5,
+    "th": 47.5,
+    "ph": -15.1,
+    "back": 2683,
+    "side": 272,
+    "qc": 0.349,
+    "tr": "mid",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": false,
+    "overBounce": true,
+    "end": "over_bounce",
+    "carry": 98.2,
+    "firstLand": {
+     "t": 6.2291,
+     "x": -23.072,
+     "y": 95.447,
+     "dist": 98.2,
+     "phi": -13.59
+    },
+    "stop": null,
+    "wall": null,
+    "overAt": {
+     "dist": 113.17,
+     "z": 5.898,
+     "h": 3.3
+    },
+    "projLand": null,
+    "apex": {
+     "t": 2.9,
+     "z": 42.372
+    },
+    "hang": 6.2291
+   },
+   "legacy": {
+    "c": "1B",
+    "t": "H"
+   },
+   "diff": [
+    "規則：跳ねてからフェンスを越えた（エンタイトルツーベースの候補。裁定は P3）"
+   ],
+   "play": {
+    "code": "FO",
+    "legacy": "1B",
+    "prim": "CF",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "捕球：旧判定は安打、物理ではCFが処理してアウト"
+    ],
+    "nEv": 3,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "CF"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 6.22,
+     "m": 1.634,
+     "pc": 0.993,
+     "rt": 0.621,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -17.6921,
+    "dPow": -23.858,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": 0.0048,
+    "parts": {
+     "conSit": 7.0005,
+     "babRes": 0.0256,
+     "conBab": 25.6297,
+     "q": -0.4983,
+     "conQ": -52.3223,
+     "conBrain": 2,
+     "powSit": 1.29,
+     "hrRes": -0.2215,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.6976,
+     "pbip": 0.6555,
+     "lnPbip": 0.1212,
+     "lnLeak": 0.1182,
+     "hrLn": -0.6797,
+     "powHr": -25.148,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0048,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.04330239076039153
+   },
+   "ok": true
+  },
+  {
+   "i": 27931,
+   "key": [
+    36008254,
+    1,
+    1,
+    14,
+    "p347",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "裏",
+   "outs": 2,
+   "bat": "p347",
+   "batN": "古田 敦也",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 3,
+    "u": 0.271,
+    "v": 0.358,
+    "vel": 146
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 139.2,
+    "th": 36.1,
+    "ph": 30.3,
+    "back": 2748,
+    "side": -545,
+    "qc": 0.594,
+    "tr": "mid",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": false,
+    "overBounce": true,
+    "end": "over_bounce",
+    "carry": 98.99,
+    "firstLand": {
+     "t": 5.0672,
+     "x": 45.993,
+     "y": 87.658,
+     "dist": 98.99,
+     "phi": 27.69
+    },
+    "stop": null,
+    "wall": null,
+    "overAt": {
+     "dist": 107.16,
+     "z": 4.162,
+     "h": 3.3
+    },
+    "projLand": null,
+    "apex": {
+     "t": 2.4,
+     "z": 26.752
+    },
+    "hang": 5.0672
+   },
+   "legacy": {
+    "c": "1B",
+    "t": "H"
+   },
+   "diff": [
+    "規則：跳ねてからフェンスを越えた（エンタイトルツーベースの候補。裁定は P3）"
+   ],
+   "play": {
+    "code": "FO",
+    "legacy": "1B",
+    "prim": "RF",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "捕球：旧判定は安打、物理ではRFが処理してアウト"
+    ],
+    "nEv": 3,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "RF"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 4.94,
+     "m": 1.767,
+     "pc": 0.9929,
+     "rt": 0.646,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 48.1498,
+    "dPow": 12.381,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": 0.0112,
+    "parts": {
+     "conSit": -4.7053,
+     "babRes": 0.0343,
+     "conBab": 34.3245,
+     "q": 0.1574,
+     "conQ": 16.5306,
+     "conBrain": 2,
+     "powSit": 2.82,
+     "hrRes": 0.4164,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": 0.2204,
+     "pbip": 0.7832,
+     "lnPbip": -0.0567,
+     "lnLeak": -0.3216,
+     "hrLn": 0.2584,
+     "powHr": 9.561,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0112,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.025861895086525165
+   },
+   "ok": true
+  },
+  {
+   "i": 27932,
+   "key": [
+    36008254,
+    1,
+    1,
+    21,
+    "p358",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 1,
+   "half": "裏",
+   "outs": 2,
+   "bat": "p358",
+   "batN": "佐藤 真一",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "sl",
+    "z": 1,
+    "u": 0.376,
+    "v": 0.16,
+    "vel": 138
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 138.3,
+    "th": 12.1,
+    "ph": 4.4,
+    "back": 1425,
+    "side": -79,
+    "qc": 0.592,
+    "tr": "lo",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 66.3,
+    "firstLand": {
+     "t": 2.2421,
+     "x": 4.745,
+     "y": 66.132,
+     "dist": 66.3,
+     "phi": 4.1
+    },
+    "stop": {
+     "t": 8.2786,
+     "x": 7.885,
+     "y": 116.403,
+     "dist": 116.67
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 1.04,
+     "z": 5.019
+    },
+    "hang": 2.2421
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [
+    "打球生成：旧判定はゴロ、物理の角度はLD"
+   ],
+   "play": {
+    "code": "1B",
+    "legacy": "GO",
+    "prim": "CF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [
+     "p352"
+    ],
+    "bases": [
+     "p358",
+     "p347",
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 6,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "CF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 3.308,
+     "m": 0.202,
+     "pc": null,
+     "rt": 0.554,
+     "sec": 3.308
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 68.8189,
+    "dPow": -16.5181,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": 0.0096,
+    "parts": {
+     "conSit": -7.2506,
+     "babRes": 0.0717,
+     "conBab": 71.7473,
+     "q": 0.0221,
+     "conQ": 2.3222,
+     "conBrain": 2,
+     "powSit": -2.52,
+     "hrRes": 0.0262,
+     "parkHR": 1.1959,
+     "lnPosture": 0.1655,
+     "lnQ": 0.031,
+     "pbip": 0.8523,
+     "lnPbip": -0.1413,
+     "lnLeak": -0.4597,
+     "hrLn": -0.3783,
+     "powHr": -13.9981,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0096,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.002638838119421875
+   },
+   "ok": true
+  },
+  {
+   "i": 27933,
+   "key": [
+    36008254,
+    0,
+    2,
+    10,
+    "p284",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 2,
+   "half": "表",
+   "outs": 1,
+   "bat": "p284",
+   "batN": "緒方 孝市",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 10,
+    "u": 0.537,
+    "v": 1.293,
+    "vel": 146
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 158.7,
+    "th": 42.8,
+    "ph": -46.3,
+    "back": 2558,
+    "side": 833,
+    "qc": 0.423,
+    "tr": "hi",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": true,
+    "overBounce": false,
+    "end": "over",
+    "carry": null,
+    "firstLand": null,
+    "stop": null,
+    "wall": null,
+    "overAt": {
+     "dist": 98.4,
+     "z": 16.767,
+     "h": 3.3
+    },
+    "projLand": {
+     "dist": 109.64,
+     "t": 6.135,
+     "est": true
+    },
+    "apex": {
+     "t": 2.86,
+     "z": 40.355
+    },
+    "hang": 5.3107
+   },
+   "legacy": {
+    "c": "FO",
+    "t": "FB"
+   },
+   "diff": [
+    "打球生成：旧判定は本塁打ではない、物理ではフェンスを越える"
+   ],
+   "play": {
+    "code": "HR",
+    "legacy": "FO",
+    "prim": null,
+    "mode": null,
+    "outs": 0,
+    "runs": [
+     "p284"
+    ],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "打球生成：物理ではフェンスを越える"
+    ],
+    "nEv": 6,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": null,
+     "m": null,
+     "pc": null,
+     "rt": null,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -119.9864,
+    "dPow": 21.669,
+    "dTh": 0.576,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": 0.0016,
+    "parts": {
+     "conSit": -2.9543,
+     "babRes": -0.0621,
+     "conBab": -62.1464,
+     "q": -0.5418,
+     "conQ": -56.8857,
+     "conBrain": 2,
+     "powSit": 6.89,
+     "hrRes": 0.3006,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.7585,
+     "pbip": 0.6999,
+     "lnPbip": 0.0558,
+     "lnLeak": 0.8015,
+     "hrLn": 0.3994,
+     "powHr": 14.779,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0016,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.04609652444439743
+   },
+   "ok": true
+  },
+  {
+   "i": 27934,
+   "key": [
+    36008254,
+    0,
+    2,
+    11,
+    "p291",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 2,
+   "half": "表",
+   "outs": 2,
+   "bat": "p291",
+   "batN": "東出 輝裕",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "L",
+   "pitch": {
+    "t": "st",
+    "z": 0,
+    "u": 0.125,
+    "v": 0.196,
+    "vel": 147
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 162,
+    "th": 4.5,
+    "ph": -24.9,
+    "back": 1232,
+    "side": 449,
+    "qc": 0.528,
+    "tr": "gnd",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 49.11,
+    "firstLand": {
+     "t": 1.2984,
+     "x": -19.818,
+     "y": 44.939,
+     "dist": 49.11,
+     "phi": -23.8
+    },
+    "stop": {
+     "t": 7.4232,
+     "x": -40.946,
+     "y": 103.954,
+     "dist": 111.73
+    },
+    "wall": {
+     "dist": 112.26,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.54,
+     "z": 1.841
+    },
+    "hang": 1.2984
+   },
+   "legacy": {
+    "c": "LO",
+    "t": "LD"
+   },
+   "diff": [
+    "打球生成：旧判定はライナー、物理の角度はGB"
+   ],
+   "play": {
+    "code": "1B",
+    "legacy": "LO",
+    "prim": "LF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     "p291",
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 4,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "LF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 2.841,
+     "m": 0.151,
+     "pc": null,
+     "rt": 0.63,
+     "sec": 2.841
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -81.2518,
+    "dPow": 33.8644,
+    "dTh": 0.576,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": -0.0256,
+    "parts": {
+     "conSit": -0.2463,
+     "babRes": -0.0813,
+     "conBab": -81.2579,
+     "q": -0.0166,
+     "conQ": -1.7476,
+     "conBrain": 2,
+     "powSit": -1.5,
+     "hrRes": 0.4693,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.0233,
+     "pbip": 0.7648,
+     "lnPbip": -0.033,
+     "lnLeak": 0.5428,
+     "hrLn": 0.9558,
+     "powHr": 35.3644,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0256,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.008040469079195686
+   },
+   "ok": true
+  },
+  {
+   "i": 27935,
+   "key": [
+    36008254,
+    1,
+    2,
+    24,
+    "p354",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 2,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p354",
+   "batN": "稲葉 篤紀",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "L",
+   "pitch": {
+    "t": "st",
+    "z": 7,
+    "u": 0.542,
+    "v": 0.785,
+    "vel": 148
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 145.7,
+    "th": -11.8,
+    "ph": -10.6,
+    "back": 441,
+    "side": 190,
+    "qc": 0.231,
+    "tr": "hi",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 4.1,
+    "firstLand": {
+     "t": 0.1048,
+     "x": -0.747,
+     "y": 4.027,
+     "dist": 4.1,
+     "phi": -10.51
+    },
+    "stop": {
+     "t": 7.21,
+     "x": -13.394,
+     "y": 80.787,
+     "dist": 81.89
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.6048,
+     "z": 1.073
+    },
+    "hang": 0.1048
+   },
+   "legacy": {
+    "c": "ROE",
+    "t": "E"
+   },
+   "diff": [],
+   "play": {
+    "code": "GO",
+    "legacy": "ROE",
+    "prim": "SS",
+    "mode": "ground",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "捕球・送球：失策のちがい（旧判定 ROE、物理 GO）"
+    ],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "SS",
+       1
+      ]
+     ],
+     "cr": {
+      "PO": [
+       "1B"
+      ],
+      "A": [
+       "SS"
+      ],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 1.618,
+     "m": 0.173,
+     "pc": null,
+     "rt": 0.409,
+     "sec": 1.618
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -13.3443,
+    "dPow": 7.3091,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": -0.0016,
+    "parts": {
+     "conSit": 4.0802,
+     "babRes": -0.0144,
+     "conBab": -14.3835,
+     "q": -0.048,
+     "conQ": -5.041,
+     "conBrain": 2,
+     "powSit": 2.91,
+     "hrRes": 0.0816,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.0672,
+     "pbip": 0.7287,
+     "lnPbip": 0.0153,
+     "lnLeak": 0.0891,
+     "hrLn": 0.1189,
+     "powHr": 4.3991,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0016,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.004369435619047858
+   },
+   "ok": true
+  },
+  {
+   "i": 27936,
+   "key": [
+    36008254,
+    1,
+    2,
+    29,
+    "p361",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 2,
+   "half": "裏",
+   "outs": 1,
+   "bat": "p361",
+   "batN": "野口 祥順",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 5,
+    "u": 0.819,
+    "v": 0.521,
+    "vel": 147
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 154.8,
+    "th": 64,
+    "ph": 9.7,
+    "back": 3600,
+    "side": -175,
+    "qc": 0.613,
+    "tr": "mid",
+    "type": "PU"
+   },
+   "phys": {
+    "type": "PU",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 61.49,
+    "firstLand": {
+     "t": 7.0052,
+     "x": 9.52,
+     "y": 60.754,
+     "dist": 61.49,
+     "phi": 8.91
+    },
+    "stop": {
+     "t": 12.9563,
+     "x": 13.711,
+     "y": 89.566,
+     "dist": 90.61
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 3.24,
+     "z": 57.065
+    },
+    "hang": 7.0052
+   },
+   "legacy": {
+    "c": "FO",
+    "t": "FB"
+   },
+   "diff": [],
+   "play": {
+    "code": "FO",
+    "legacy": "FO",
+    "prim": "SS",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     "p354",
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [],
+    "nEv": 3,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "SS"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 6.94,
+     "m": 2.153,
+     "pc": 0.9961,
+     "rt": 0.272,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -16.4273,
+    "dPow": 27.9506,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": -0.024,
+    "parts": {
+     "conSit": 3.3698,
+     "babRes": -0.005,
+     "conBab": -4.9761,
+     "q": -0.1602,
+     "conQ": -16.8211,
+     "conBrain": 2,
+     "powSit": 5.04,
+     "hrRes": 0.5513,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.2243,
+     "pbip": 0.6166,
+     "lnPbip": 0.1824,
+     "lnLeak": 0.1097,
+     "hrLn": 0.6192,
+     "powHr": 22.9106,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.024,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.0078065930881078705
+   },
+   "ok": true
+  },
+  {
+   "i": 27937,
+   "key": [
+    36008254,
+    0,
+    3,
+    16,
+    "p281",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 3,
+   "half": "表",
+   "outs": 0,
+   "bat": "p281",
+   "batN": "野村 謙二郎",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "L",
+   "pitch": {
+    "t": "sl",
+    "z": 8,
+    "u": 0.873,
+    "v": 0.735,
+    "vel": 135
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 156.6,
+    "th": 14.4,
+    "ph": -12.5,
+    "back": 935,
+    "side": 226,
+    "qc": 0.195,
+    "tr": "lo",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 83.67,
+    "firstLand": {
+     "t": 2.6964,
+     "x": -16.449,
+     "y": 82.033,
+     "dist": 83.67,
+     "phi": -11.34
+    },
+    "stop": {
+     "t": 6.2574,
+     "x": -19.097,
+     "y": 109.095,
+     "dist": 110.75
+    },
+    "wall": {
+     "dist": 113.94,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 1.26,
+     "z": 7.483
+    },
+    "hang": 2.6964
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [
+    "打球生成：旧判定はゴロ、物理の角度はLD"
+   ],
+   "play": {
+    "code": "2B",
+    "legacy": "GO",
+    "prim": "CF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     null,
+     "p281",
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "CF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 4.867,
+     "m": 0.16,
+     "pc": null,
+     "rt": 0.664,
+     "sec": 5.767
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -109.3974,
+    "dPow": 19.6265,
+    "dTh": 0.576,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": 0.0032,
+    "parts": {
+     "conSit": 6.7583,
+     "babRes": -0.0893,
+     "conBab": -89.3191,
+     "q": -0.2746,
+     "conQ": -28.8366,
+     "conBrain": 2,
+     "powSit": 2.37,
+     "hrRes": 0.2484,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.3845,
+     "pbip": 0.8413,
+     "lnPbip": -0.1283,
+     "lnLeak": 0.7308,
+     "hrLn": 0.4664,
+     "powHr": 17.2565,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0032,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.024229237042094322
+   },
+   "ok": true
+  },
+  {
+   "i": 27938,
+   "key": [
+    36008254,
+    0,
+    3,
+    22,
+    "p277",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 3,
+   "half": "表",
+   "outs": 1,
+   "bat": "p277",
+   "batN": "石原 慶幸",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 1,
+    "u": 0.391,
+    "v": 0.282,
+    "vel": 147
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 145.1,
+    "th": 15.3,
+    "ph": -20.6,
+    "back": 1645,
+    "side": 371,
+    "qc": 0.509,
+    "tr": "mid",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 82.06,
+    "firstLand": {
+     "t": 2.8627,
+     "x": -26.749,
+     "y": 77.574,
+     "dist": 82.06,
+     "phi": -19.03
+    },
+    "stop": {
+     "t": 6.3829,
+     "x": -34.098,
+     "y": 104.248,
+     "dist": 109.68
+    },
+    "wall": {
+     "dist": 112.34,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 1.36,
+     "z": 7.91
+    },
+    "hang": 2.8627
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [
+    "打球生成：旧判定はゴロ、物理の角度はLD"
+   ],
+   "play": {
+    "code": "1B",
+    "legacy": "GO",
+    "prim": "LF",
+    "mode": "ground",
+    "outs": 0,
+    "runs": [],
+    "bases": [
+     "p277",
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達：旧判定は凡打、物理ではどの野手も間に合わない・送球が間に合わない"
+    ],
+    "nEv": 4,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "LF",
+       2
+      ]
+     ],
+     "cr": {
+      "PO": [],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 3.123,
+     "m": 0.153,
+     "pc": null,
+     "rt": 0.647,
+     "sec": 3.123
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -43.0517,
+    "dPow": 21.4199,
+    "dTh": 0.576,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": 0,
+    "parts": {
+     "conSit": -1.0257,
+     "babRes": -0.0565,
+     "conBab": -56.4776,
+     "q": 0.1186,
+     "conQ": 12.4516,
+     "conBrain": 2,
+     "powSit": -1.38,
+     "hrRes": 0.2338,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": 0.166,
+     "pbip": 0.7946,
+     "lnPbip": -0.0712,
+     "lnLeak": 0.2876,
+     "hrLn": 0.6162,
+     "powHr": 22.7999,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.02103349198103479
+   },
+   "ok": true
+  },
+  {
+   "i": 27939,
+   "key": [
+    36008254,
+    0,
+    3,
+    27,
+    "p316",
+    "p383"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 3,
+   "half": "表",
+   "outs": 2,
+   "bat": "p316",
+   "batN": "河内 貴哉",
+   "pit": "p383",
+   "pitN": "川島 亮",
+   "side": "L",
+   "pitch": {
+    "t": "ct",
+    "z": 2,
+    "u": 0.888,
+    "v": 0.1,
+    "vel": 145
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 136.1,
+    "th": -26.6,
+    "ph": 8.9,
+    "back": -539,
+    "side": -161,
+    "qc": 0.26,
+    "tr": "gnd",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 1.76,
+    "firstLand": {
+     "t": 0.0525,
+     "x": 0.273,
+     "y": 1.741,
+     "dist": 1.76,
+     "phi": 8.91
+    },
+    "stop": {
+     "t": 6.5898,
+     "x": 9.467,
+     "y": 68.426,
+     "dist": 69.08
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.7325,
+     "z": 2.587
+    },
+    "hang": 0.0525
+   },
+   "legacy": {
+    "c": "GO",
+    "t": "GB"
+   },
+   "diff": [],
+   "play": {
+    "code": "GO",
+    "legacy": "GO",
+    "prim": "2B",
+    "mode": "ground",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [
+      [
+       "2B",
+       1
+      ]
+     ],
+     "cr": {
+      "PO": [
+       "1B"
+      ],
+      "A": [
+       "2B"
+      ],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 1.898,
+     "m": 0.183,
+     "pc": null,
+     "rt": 0.342,
+     "sec": 1.898
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -77.0154,
+    "dPow": 42.4737,
+    "dTh": 0.576,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.9916,
+    "dReactB": 0.0096,
+    "parts": {
+     "conSit": 2.5956,
+     "babRes": -0.0791,
+     "conBab": -79.1055,
+     "q": -0.0239,
+     "conQ": -2.5055,
+     "conBrain": 2,
+     "powSit": -1.53,
+     "hrRes": 0.552,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.0334,
+     "pbip": 0.633,
+     "lnPbip": 0.1562,
+     "lnLeak": 0.5145,
+     "hrLn": 1.1893,
+     "powHr": 44.0037,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": 0,
+     "goNob": -0.0096,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0096,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": -0.24,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": 1,
+       "thr": 0,
+       "ofa": 21,
+       "hnd": 8
+      },
+      "add": {
+       "C": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "1B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "2B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "3B": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "SS": {
+        "rng": 1.25,
+        "hnd": 8
+       },
+       "LF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "CF": {
+        "rng": 1.25,
+        "arm": 21
+       },
+       "RF": {
+        "rng": 1.25,
+        "arm": 21
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.001191138658742502
+   },
+   "ok": true
+  },
+  {
+   "i": 27940,
+   "key": [
+    36008254,
+    1,
+    3,
+    51,
+    "p353",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 3,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p353",
+   "batN": "ラミレス",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "st",
+    "z": 0,
+    "u": 0.038,
+    "v": 0.186,
+    "vel": 146
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 145.1,
+    "th": 20,
+    "ph": 24.2,
+    "back": 1983,
+    "side": -436,
+    "qc": 0.599,
+    "tr": "pwr",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 93.44,
+    "firstLand": {
+     "t": 3.5475,
+     "x": 35.309,
+     "y": 86.507,
+     "dist": 93.44,
+     "phi": 22.2
+    },
+    "stop": {
+     "t": 7.1567,
+     "x": 38.636,
+     "y": 97.235,
+     "dist": 104.63
+    },
+    "wall": {
+     "dist": 112.26,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 1.68,
+     "z": 12.158
+    },
+    "hang": 3.5475
+   },
+   "legacy": {
+    "c": "2B",
+    "t": "H"
+   },
+   "diff": [],
+   "play": {
+    "code": "FO",
+    "legacy": "2B",
+    "prim": "RF",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "捕球：旧判定は安打、物理ではRFが処理してアウト"
+    ],
+    "nEv": 3,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "RF"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 3.36,
+     "m": 1.137,
+     "pc": 0.9929,
+     "rt": 0.615,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 142.1346,
+    "dPow": -15.5958,
+    "dTh": 5.76,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": 0.0128,
+    "parts": {
+     "conSit": 9.1939,
+     "babRes": 0.114,
+     "conBab": 113.9753,
+     "q": 0.1616,
+     "conQ": 16.9654,
+     "conBrain": 2,
+     "powSit": 11.6,
+     "hrRes": 0.0196,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": 0.2262,
+     "pbip": 0.7636,
+     "lnPbip": -0.0314,
+     "lnLeak": -0.9495,
+     "hrLn": -0.735,
+     "powHr": -27.1958,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.09,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0128,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.025854943153606043
+   },
+   "ok": true
+  },
+  {
+   "i": 27941,
+   "key": [
+    36008254,
+    1,
+    3,
+    52,
+    "p352",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 3,
+   "half": "裏",
+   "outs": 0,
+   "bat": "p352",
+   "batN": "鈴木 健",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "L",
+   "pitch": {
+    "t": "st",
+    "z": 12,
+    "u": 1.245,
+    "v": 0.332,
+    "vel": 146
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 153,
+    "th": 35.6,
+    "ph": 25.2,
+    "back": 2470,
+    "side": -454,
+    "qc": 0.71,
+    "tr": "mid",
+    "type": "FB"
+   },
+   "phys": {
+    "type": "FB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 111,
+    "firstLand": {
+     "t": 5.4446,
+     "x": 42.79,
+     "y": 102.417,
+     "dist": 111,
+     "phi": 22.68
+    },
+    "stop": {
+     "t": 9.3286,
+     "x": 27.218,
+     "y": 105.706,
+     "dist": 109.15
+    },
+    "wall": {
+     "dist": 112.12,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 2.56,
+     "z": 30.661
+    },
+    "hang": 5.4446
+   },
+   "legacy": {
+    "c": "LO",
+    "t": "LD"
+   },
+   "diff": [
+    "打球生成：旧判定はライナー、物理の角度はFB"
+   ],
+   "play": {
+    "code": "FO",
+    "legacy": "LO",
+    "prim": "RF",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     "p353"
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "記録：凡打の種類がちがう（旧判定 LO、物理 FO）"
+    ],
+    "nEv": 4,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "RF"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 5.32,
+     "m": 0.158,
+     "pc": 0.9804,
+     "rt": 0.705,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 10.6983,
+    "dPow": -16.5152,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": 0.0048,
+    "parts": {
+     "conSit": 6.4005,
+     "babRes": 0.0315,
+     "conBab": 31.5227,
+     "q": -0.2783,
+     "conQ": -29.2249,
+     "conBrain": 2,
+     "powSit": 1.29,
+     "hrRes": -0.1246,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.3897,
+     "pbip": 0.6665,
+     "lnPbip": 0.1045,
+     "lnLeak": -0.0715,
+     "hrLn": -0.4812,
+     "powHr": -17.8052,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0048,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.020573079729205024
+   },
+   "ok": true
+  },
+  {
+   "i": 27942,
+   "key": [
+    36008254,
+    1,
+    3,
+    63,
+    "p358",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 3,
+   "half": "裏",
+   "outs": 2,
+   "bat": "p358",
+   "batN": "佐藤 真一",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "R",
+   "pitch": {
+    "t": "ct",
+    "z": 4,
+    "u": 0.661,
+    "v": 0.52,
+    "vel": 141
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 109.8,
+    "th": 11.6,
+    "ph": -16.1,
+    "back": 1108,
+    "side": 289,
+    "qc": 0.584,
+    "tr": "lo",
+    "type": "LD"
+   },
+   "phys": {
+    "type": "LD",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 42,
+    "firstLand": {
+     "t": 1.6304,
+     "x": -11.028,
+     "y": 40.525,
+     "dist": 42,
+     "phi": -15.22
+    },
+    "stop": {
+     "t": 7.2787,
+     "x": -21.295,
+     "y": 82.872,
+     "dist": 85.56
+    },
+    "wall": null,
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0.74,
+     "z": 3.113
+    },
+    "hang": 1.6304
+   },
+   "legacy": {
+    "c": "1B",
+    "t": "H"
+   },
+   "diff": [],
+   "play": {
+    "code": "FO",
+    "legacy": "1B",
+    "prim": "SS",
+    "mode": "air",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "捕球：旧判定は安打、物理ではSSが処理してアウト"
+    ],
+    "nEv": 3,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "SS"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 1.62,
+     "m": 0.049,
+     "pc": 0.977,
+     "rt": 0.308,
+     "sec": null
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": 76.1076,
+    "dPow": -13.2093,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": 0.0096,
+    "parts": {
+     "conSit": -7.2506,
+     "babRes": 0.0752,
+     "conBab": 75.195,
+     "q": 0.0587,
+     "conQ": 6.1632,
+     "conBrain": 2,
+     "powSit": -2.52,
+     "hrRes": 0.1138,
+     "parkHR": 1.1959,
+     "lnPosture": 0.1655,
+     "lnQ": 0.0822,
+     "pbip": 0.8529,
+     "lnPbip": -0.142,
+     "lnLeak": -0.5084,
+     "hrLn": -0.2889,
+     "powHr": -10.6893,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": 0.0096,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": 0.03107063222378069
+   },
+   "ok": true
+  },
+  {
+   "i": 27943,
+   "key": [
+    36008254,
+    1,
+    3,
+    65,
+    "p354",
+    "p316"
+   ],
+   "kind": "R",
+   "gid": "2004-R-81-S-C-g489",
+   "y": 2004,
+   "day": 81,
+   "home": "S",
+   "park": {
+    "name": "神宮球場",
+    "q": "wiki-era-mismatch",
+    "src": "PK_REAL:jingu",
+    "rev": "d3f7270b"
+   },
+   "inn": 3,
+   "half": "裏",
+   "outs": 2,
+   "bat": "p354",
+   "batN": "稲葉 篤紀",
+   "pit": "p316",
+   "pitN": "河内 貴哉",
+   "side": "L",
+   "pitch": {
+    "t": "sl",
+    "z": 10,
+    "u": 0.477,
+    "v": 1.197,
+    "vel": 134
+   },
+   "swing": "",
+   "gen": {
+    "vKmh": 156.9,
+    "th": -3.8,
+    "ph": 39.7,
+    "back": 807,
+    "side": -715,
+    "qc": 0.13,
+    "tr": "hi",
+    "type": "GB"
+   },
+   "phys": {
+    "type": "GB",
+    "fair": true,
+    "over": false,
+    "overBounce": false,
+    "end": "stop",
+    "carry": 10.36,
+    "firstLand": {
+     "t": 0.2465,
+     "x": 6.567,
+     "y": 8.01,
+     "dist": 10.36,
+     "phi": 39.35
+    },
+    "stop": {
+     "t": 7.478,
+     "x": 58.657,
+     "y": 79.414,
+     "dist": 98.73
+    },
+    "wall": {
+     "dist": 100.37,
+     "h": 3.3
+    },
+    "overAt": null,
+    "projLand": null,
+    "apex": {
+     "t": 0,
+     "z": 0.9
+    },
+    "hang": 0.2465
+   },
+   "legacy": {
+    "c": "1B",
+    "t": "H"
+   },
+   "diff": [],
+   "play": {
+    "code": "GO",
+    "legacy": "1B",
+    "prim": "1B",
+    "mode": "ground",
+    "outs": 1,
+    "runs": [],
+    "bases": [
+     null,
+     null,
+     null
+    ],
+    "flags": [],
+    "E": [],
+    "why": [
+     "到達・送球：旧判定は安打、物理では1Bが処理してアウト"
+    ],
+    "nEv": 5,
+    "ok": true,
+    "err": "",
+    "fx": {
+     "th": [],
+     "cr": {
+      "PO": [
+       "1B"
+      ],
+      "A": [],
+      "E": [],
+      "TE": [],
+      "DP": []
+     },
+     "t": 0.828,
+     "m": 0.193,
+     "pc": null,
+     "rt": 0.203,
+     "sec": 0.828
+    }
+   },
+   "map": {
+    "ok": true,
+    "dCon": -32.5626,
+    "dPow": 1.2996,
+    "dTh": 3.96,
+    "carry": 0,
+    "wind": 0,
+    "errMul": 0.8924,
+    "dReactB": -0.0016,
+    "parts": {
+     "conSit": 7.0802,
+     "babRes": -0.0106,
+     "conBab": -10.5574,
+     "q": -0.2961,
+     "conQ": -31.0854,
+     "conBrain": 2,
+     "powSit": 2.91,
+     "hrRes": 0.1565,
+     "parkHR": 1.1959,
+     "lnPosture": 0,
+     "lnQ": -0.4145,
+     "pbip": 0.7422,
+     "lnPbip": -0.003,
+     "lnLeak": 0.2175,
+     "hrLn": -0.0435,
+     "powHr": -1.6104,
+     "carryEnv": 0,
+     "carryAc": 0,
+     "goA": -0.06,
+     "goNob": -0.006,
+     "goSf": 0,
+     "goAdv": 0,
+     "react": -0.0016,
+     "err": {
+      "nXarm": 0,
+      "errP": 0,
+      "foEq": 0.08,
+      "pkErr": 1,
+      "owa": null
+     },
+     "fld": {
+      "d": {
+       "rng": -3,
+       "thr": 3,
+       "ofa": 13,
+       "hnd": -8
+      },
+      "add": {
+       "C": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "1B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "2B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "3B": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "SS": {
+        "rng": -3.75,
+        "thr": 3,
+        "hnd": -8
+       },
+       "LF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "CF": {
+        "rng": -3.75,
+        "arm": 13
+       },
+       "RF": {
+        "rng": -3.75,
+        "arm": 13
+       }
+      },
+      "glove": [],
+      "sub": [],
+      "nStart": 8
+     }
+    },
+    "clip": {},
+    "why": [],
+    "qArg": -0.029933214683458297
+   },
+   "ok": true
+  }
+ ],
+ "timing": {
+  "legacy": 101.432325117,
+  "shadow": 209.17138432,
+  "msPerBall": 2.045,
+  "msTotal": 98004.6
+ }
+}

@@ -60,3 +60,4 @@ work/s1/t/laneB.out:S1_LANE_B_DONE 04:21:12
 work/s1/t/laneC.out:S1_LANE_C_DONE 01:09:12
 work/s1/t/laneD.out:S1_LANE_D_DONE 04:39:08
 work/s1/t/laneE.out:S1_LANE_E_DONE 05:10:52
+work/s1/t/laneG.out:S1_LANE_G_DONE 05:47:43

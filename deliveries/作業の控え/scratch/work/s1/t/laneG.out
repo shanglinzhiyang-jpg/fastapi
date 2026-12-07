@@ -1,1 +1,8 @@
 ==> p7a2_141x2 05:38:44
+EXIT p7a2_141x2 0
+SUMMARY {"pass":9,"fail":1}
+==> sh_141_d1 05:43:47
+EXIT sh_141_d1 0
+==> sh_141_d0 05:47:18
+EXIT sh_141_d0 0
+S1_LANE_G_DONE 05:47:43

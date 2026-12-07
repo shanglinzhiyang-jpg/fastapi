@@ -493,13 +493,18 @@ safe('S-2[EQ]', () => {
   const eqOf = r => { const eq = p7arr(r).filter(x => x && /^P7-EQ-/.test(String(x.id))); return { eq, sts: eq.map(x => normSt(x.st) || '未確認') }; };
   const r = rj(path.join(R99, 'p7', 'a2', 'p7_a2.json'), MARK.r99), ref = r.ok ? eqOf(r) : null;
   const refTxt = ref ? `参考：r99 の S1 と O57v の比べ ${ref.eq.map((x, i) => x.id + ' ' + ref.sts[i]).join('・') || 'EQ の行なし'}` : `参考：r99/p7/a2/p7_a2.json ${r.why}`;
-  const g = rj(path.join(T, 'p7a2_141x2', 'p7_a2.json'), MARK.t);
-  if (!g.ok) return C('S-2[EQ]', '未確認', `S1 の版どうしの2回（p7a2_141x2/p7_a2.json）：${g.why}（${runSt('p7a2_141x2')}）。${refTxt}`);
+  // 2026-12-07 05:51：1回目（p7a2_141x2）は P7-EQ-phys が FAIL。状態・乱数・成績・物理の集計は同じで、打球の記録の比べだけが道具の誤り（新しい版の側だけ play.fx を除いていた）。
+  //   道具を基準の文どおり（両方の側で fx を除く）に直して同じ引数で測りなおした p7a2_141x2b で判定する。1回目の結果は文に書く（消さない）。
+  const g1 = rj(path.join(T, 'p7a2_141x2', 'p7_a2.json'), MARK.t), first = g1.ok ? eqOf(g1) : null;
+  const firstTxt = first ? `1回目（p7a2_141x2、道具を直す前）：${first.eq.map((x, i) => x.id + ' ' + first.sts[i]).join('・')}（phys の FAIL は打球の記録の比べだけ。道具が片側だけ fx を除いていた）。` : '';
+  const refTxt2 = firstTxt + refTxt;
+  const g = rj(path.join(T, 'p7a2_141x2b', 'p7_a2.json'), MARK.t);
+  if (!g.ok) return C('S-2[EQ]', '未確認', `S1 の版どうしの2回（道具を直した p7a2_141x2b/p7_a2.json）：${g.why}（${runSt('p7a2_141x2b')}）。${refTxt2}`);
   const { eq, sts } = eqOf(g);
-  if (eq.length < 3) return C('S-2[EQ]', '未確認', `S1 の版どうしの2回：P7-EQ が ${eq.length}/3 しか無い。${refTxt}`, eq.map(x => [x.id, x.st]));
-  if (sts.some(x => x === 'FAIL')) return C('S-2[EQ]', 'FAIL', `S1 の版どうしの2回で P7-EQ がちがう（${eq.filter((x, i) => sts[i] === 'FAIL').map(x => x.id).join('・')}）。${refTxt}`, eq.map(x => [x.id, x.st]));
-  if (sts.every(x => x === 'PASS')) return C('S-2[EQ]', 'PASS', `P7-EQ（legacy・shadow・phys）：S1 の版（headless141）どうしを同じ種 41・3日で2回動かして同じハッシュ。${refTxt}`, eq.map(x => [x.id, x.st]));
-  C('S-2[EQ]', '未確認', `S1 の版どうしの2回：P7-EQ に合格でも不合格でもない行がある。${refTxt}`, eq.map(x => [x.id, x.st]));
+  if (eq.length < 3) return C('S-2[EQ]', '未確認', `S1 の版どうしの2回：P7-EQ が ${eq.length}/3 しか無い。${refTxt2}`, eq.map(x => [x.id, x.st]));
+  if (sts.some(x => x === 'FAIL')) return C('S-2[EQ]', 'FAIL', `S1 の版どうしの2回で P7-EQ がちがう（${eq.filter((x, i) => sts[i] === 'FAIL').map(x => x.id).join('・')}）。${refTxt2}`, eq.map(x => [x.id, x.st]));
+  if (sts.every(x => x === 'PASS')) return C('S-2[EQ]', 'PASS', `P7-EQ（legacy・shadow・phys）：S1 の版（headless141）どうしを同じ種 41・3日で2回動かして同じハッシュ。${refTxt2}`, eq.map(x => [x.id, x.st]));
+  C('S-2[EQ]', '未確認', `S1 の版どうしの2回：P7-EQ に合格でも不合格でもない行がある。${refTxt2}`, eq.map(x => [x.id, x.st]));
 });
 safe('S-2[E4]', () => {
   const r = rj(path.join(R99, 'p7', 'e4.json'), MARK.r99); if (!r.ok) return C('S-2[E4]', '未確認', `r99/p7/e4.json：${r.why}（E1〜E3 は画面の試験なので、ヘッドレスの部分は E4）`);

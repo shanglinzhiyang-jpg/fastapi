@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 12313 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 118 秒待って始めた
+{"opening":{"shared":100,"joined":92,"same":92},"after":{"shared":434,"changed":46},"UvsP":{"state":false,"dr":false,"stateNoDr":false,"rng":true}}
+EXIT 0

@@ -47,8 +47,10 @@ const run = async (DH, mode) => { const H = new DH({ seed: SEED, quiet: true });
   const sumH = async X => { const s = await X.run({ command: 'getPhysicsSummary' }); const c = noMs({ ...s }); delete c.requestId; delete c.engineVersion; return hash(JSON.stringify(c.commit || null) + JSON.stringify(c.play || null)); };
   const lo = logOf(O), ln = logOf(H);
   const noFx = r => { const c = JSON.parse(JSON.stringify(r)); if (c.play) delete c.play.fx; return c; };
-  const logSame = lo.length === ln.length && lo.every((r, i) => JSON.stringify(noFx(ln[i])) === JSON.stringify(r));
-  const v = { state: [stHash(O), stHash(H)], rng: [O._rngState(), H._rngState()], stats: [statsHash(O), statsHash(H)], summary: [await sumH(O), await sumH(H)], logN: [lo.length, ln.length], logSameWithoutFx: logSame, oldHasFx: lo.some(r => r && r.play && r.play.fx) };
+  // 2026-12-07 05:48：前は新しい版の側だけ fx を除いて比べていたので、土台の版にも fx があると（S1 で同じ版どうしを比べたとき）必ず食いちがった。基準の文どおり、両方の側で fx を除いて比べる。fx も含めた比べ（logSameFull）も記録する
+  const logSame = lo.length === ln.length && lo.every((r, i) => JSON.stringify(noFx(ln[i])) === JSON.stringify(noFx(r)));
+  const logSameFull = lo.length === ln.length && lo.every((r, i) => JSON.stringify(ln[i]) === JSON.stringify(r));
+  const v = { state: [stHash(O), stHash(H)], rng: [O._rngState(), H._rngState()], stats: [statsHash(O), statsHash(H)], summary: [await sumH(O), await sumH(H)], logN: [lo.length, ln.length], logSameWithoutFx: logSame, logSameFull, oldHasFx: lo.some(r => r && r.play && r.play.fx) };
   T('P7-EQ-phys', `physics-v1・巨人・種${SEED}・${DAYS}日：P7 の版（${path.basename(hNew)}）と土台の版（${path.basename(hOld)}）で、状態・乱数・成績・物理の集計のハッシュが同じ。打球の記録は P7 で足した欄 play.fx を除くと同じ`, v.state[0] === v.state[1] && v.rng[0] === v.rng[1] && v.stats[0] === v.stats[1] && v.summary[0] === v.summary[1] && logSame, v);
   for (const mode of ['legacy', 'shadow']) { const a = await run(DO, mode), b = await run(DN, mode); const w = { state: [stHash(a), stHash(b)], rng: [a._rngState(), b._rngState()], stats: [statsHash(a), statsHash(b)] };
     T('P7-EQ-' + mode, `${mode}・巨人・種${SEED}・${DAYS}日：P7 の版と土台の版で、状態・乱数・成績のハッシュが同じ`, w.state[0] === w.state[1] && w.rng[0] === w.rng[1] && w.stats[0] === w.stats[1], w); }

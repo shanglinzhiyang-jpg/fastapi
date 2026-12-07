@@ -9,8 +9,8 @@ if (typeof lv4TrkTab === 'function') {
       const own=(!e || e.side==='pit') && (V.seq && V.pi ? e && e.side==='pit' : V.last && !V.last.mine);
       const d=e && e.side==='pit'?V.leadCall:null, shown=d || (own && last && last.call ? {initial:last.call,agreed:last.agreed,reason:last.reason,rejects:last.rejects,source:last.source,style:last.style,stage:last.stage,refusal:last.refusal}:null);
       const detail=V.N && V.N.gopt && V.N.gopt.leadDetail===2;
-      const ci4Hand=bt?leadSide(bt,V.ctx.P((e||V.last||{}).pid)||{}):'R', ci4L=shown?ci4LeadRows(d, d?null:(last&&last.final1035)||null, last, ci4Hand):null;
-      const key = `${(e || V.lastE || {}).bid || ''}|${seq.length}|${last ? `${last.t}${last.k}${last.u}${last.v}${last.bx}${last.hang ? 'h' : ''}` : ''}|${inLeft ? 1 : 0}|${myPit ? 1 : 0}|${sign}|${shown?shown.initial.t+shown.initial.z+shown.agreed.t+shown.agreed.z+shown.reason+shown.style+shown.stage+shown.refusal:''}|${detail}|${ci4L?JSON.stringify(ci4L.rows)+ci4L.why.length:''}`;
+      const ci4Last=!d&&!(V.seq&&V.pi)&&V.last&&V.last.seq?V.last:null, ci4B=ci4Last?V.ctx.P(ci4Last.bid):bt, ci4Hand=ci4B?leadSide(ci4B,V.ctx.P((ci4Last||e||V.last||{}).pid)||{}):'R', ci4L=shown?ci4LeadRows(d, d?null:(last&&last.final1035)||null, last, ci4Hand):null;
+      const key = `${(e || V.lastE || {}).bid || ''}|${seq.length}|${last ? `${last.t}${last.k}${last.u}${last.v}${last.bx}${last.hang ? 'h' : ''}` : ''}|${inLeft ? 1 : 0}|${myPit ? 1 : 0}|${sign}|${shown?shown.initial.t+shown.initial.z+shown.agreed.t+shown.agreed.z+shown.reason+shown.style+shown.stage+shown.refusal:''}|${detail}|${ci4L?JSON.stringify(ci4L.rows)+ci4L.why.length:''}|${ci4Last&&ci4L?ci4Last.bid:''}`;
       y = dotPanel(c, V, 'trk', key, cw, y, K => {
         const P = DOT_PAL, W = K.W, zw = 123, zh = 141, r = 24, bx = 8, bw = zw + r * 2 + 8, zx = bx + r + 4, zy = 34 + 20 + r, listX = bx + bw + 8, listW = W - listX - 10, rowH = 40;
         if (!K.dry) K.win(0, 0, W, K.H, '投球コース', myPit ? (sign != null ? 'サイン中（タップで解除）' : '図をタップで配球サイン') : seq.length ? `${seq.length}球` : '', myPit ? NU.gold : null);
@@ -41,7 +41,7 @@ if (typeof lv4TrkTab === 'function') {
         if(shown&&d?.pitcherTop){ly=Math.max(ly,ry)+8;K.text(K.fit((ci4L?'投手の第1希望　':'投手の候補　')+PT_N[d.pitcherTop.t]+'・'+lvCourse(d.pitcherTop.z,bt?leadSide(bt,V.ctx.P(e.pid)):'R'),W-22),10,ly,P.t2);ly+=22;}
         if(shown){let y2=Math.max(ly,ry)+8;const NOHEAD='。、，．・：；！？）」』】〉》ー…',wrapT=(t,w)=>{const out=[];let cur='';for(const ch of Array.from(String(t))){if(cur&&K.tw(cur+ch)>w){if(NOHEAD.includes(ch)&&cur.length>1){const a=Array.from(cur),last=a.pop();out.push(a.join(''));cur=last+ch;}else{out.push(cur);cur=ch;}}else cur+=ch;}if(cur)out.push(cur);return out;};const line=(t,col)=>{for(const part of wrapT(t,W-22)){K.text(part,10,y2,col||P.ink);y2+=21;}};
           const hand=bt?leadSide(bt,V.ctx.P((e||V.last||{}).pid)||{}):'R';
-          if(ci4L){line((d?'次球の':'直近の')+ci4L.rows[0].label+'　'+ci4L.rows[0].v,P.warn);for(const r of ci4L.rows.slice(1))line(r.label+'　'+r.v,r.k==='actual'?P.ink:null);}
+          if(ci4L){if(ci4Last)line('前の打席：'+lvName(V,ci4Last.bid)+'への最後の球',P.t2);line((d?'次球の':'直近の')+ci4L.rows[0].label+'　'+ci4L.rows[0].v,P.warn);for(const r of ci4L.rows.slice(1))line(r.label+'　'+r.v,r.k==='actual'?P.ink:null);}
           else{line((d?'次球':'直近')+'の要求　'+(PT_N[shown.initial.t]||shown.initial.t)+'・'+lvCourse(shown.initial.z,hand),P.warn);
           line('合意　'+(PT_N[shown.agreed.t]||shown.agreed.t)+'・'+lvCourse(shown.agreed.z,hand)+'　首振り'+shown.rejects+'回');}
           const who=e||V.lastE||{},fielding=who.F;

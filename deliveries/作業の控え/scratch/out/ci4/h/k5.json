@@ -1,0 +1,54 @@
+{
+ "id": "K-5",
+ "at": "2026-12-07T05:51",
+ "note": "O57zc5（U-2 の指摘3点を直した版）で測りなおした。土台は O57z4（S3.1、納品 94）",
+ "before": {
+  "html": "dot-npb.O57z4.html",
+  "sha16": "75529570cec205ba"
+ },
+ "after": {
+  "html": "dot-npb.O57zc5.html",
+  "sha16": "79bee138601fe64a"
+ },
+ "checks": [
+  {
+   "id": "K-5a",
+   "d": "ビルドのガード（1035 FINAL の区間・head・tail がバイト単位で同じでないと build.py が止まる）が働いたまま、O57zc5 のビルドが出力まで終わった",
+   "st": "PASS",
+   "v": {
+    "log": "work/ci4/build_O57zc5.log",
+    "last": "patches=281 modules=159",
+    "guardInBuildPy": "root90/var/O57zc5/build/build.py 106行 sys.exit('[build] 1035 FINAL region changed — refused')"
+   }
+  },
+  {
+   "id": "K-5b",
+   "d": "O57z4（CI4 なし）→ O57zc5 の HTML の差は行の追加だけ（消した行・書きかえた行が0）。足した行は CI4 のモジュール tm_O53_99_zzci4a.js（591 行、そのまま続けて）と、ビルドが付ける見出し1行・空行2行だけ",
+   "st": "PASS",
+   "v": {
+    "added": 594,
+    "removed": 0,
+    "hunks": "134836a134837,135430",
+    "module": "work/ci4/mods_c5/tm_O53_99_zzci4a.js",
+    "moduleLinesContiguous": true,
+    "diff": "work/ci4/k5_O57z4_O57zc5.diff"
+   }
+  },
+  {
+   "id": "K-5c",
+   "d": "足した行にサッカーの語（soccer・サッカー）が1つも無い",
+   "st": "PASS",
+   "v": {
+    "soccerHits": 0
+   }
+  },
+  {
+   "id": "K-5d",
+   "d": "セーブのキーが CI4 なしと同じ：静的な確かめでは決めない。K-1 の結果で判定する",
+   "st": "INFO",
+   "v": {
+    "see": "out/ci4/h/k1.json"
+   }
+  }
+ ]
+}

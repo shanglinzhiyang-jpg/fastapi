@@ -9,7 +9,10 @@ const CI4_CSS = `#npb-ai-strategy .ci4-ci{display:block;font-size:.68rem;line-he
 #npb-ai-strategy .ci4-def li{margin:.1rem 0}
 #npb-ai-strategy .ci4-bad{color:#ff9a8a;font-weight:800}
 #npb-ai-strategy .ci4-ok{color:#5cff8a;font-weight:800}
-#npb-ai-strategy .ci4-ex{font-size:.74rem;color:#dfe8ff;margin:.15rem 0;padding:.25rem .4rem;border-left:3px solid #8a6a1f;background:#0e1a38;border-radius:4px}`;
+#npb-ai-strategy .ci4-ex{font-size:.74rem;color:#dfe8ff;margin:.15rem 0;padding:.25rem .4rem;border-left:3px solid #8a6a1f;background:#0e1a38;border-radius:4px}
+#npb-ai-strategy .ci4-body .aiui-tbl table{width:100%;table-layout:auto}
+#npb-ai-strategy .ci4-body .aiui-tbl th,#npb-ai-strategy .ci4-body .aiui-tbl td,#npb-ai-strategy .ci4-body .aiui-tbl td:first-child{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+#npb-ai-strategy .ci4-body .aiui-tbl .ci4-ci{white-space:normal}`;
 function ci4Css(root) { try { if (root && !root.querySelector('style[data-ci4]')) { const s = document.createElement('style'); s.dataset.ci4 = '1'; s.textContent = CI4_CSS; root.append(s); } } catch (e) { } }
 const ci4Esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ci4P1 = v => (v * 100).toFixed(1) + '%';
@@ -93,7 +96,7 @@ function ci4AiSection(N, dlg, pane) {
   // C1
   ci4Lazy(wrap, 'dict', '配球の監査：理由の辞書と文面の反復（読むだけ）', body => {
     const D = ci4DictStats(FINAL_RULES), F = ci4DictFire(FINAL_RULES, book), RP = ci4Repeat(book.recent, {});
-    aiuiTbl(body, ['項目', '数'], [['規則', D.rules], ['文面', D.templates], ['群', D.groups], ['条件の種類', D.conds], ['どの型でも使う規則／型ごとの規則', `${D.style.common}／${D.style.styled}（${D.styles}型）`],
+    aiuiTbl(body, ['項目', '数'], [['規則', D.rules], ['文面', D.templates], ['群', D.groups], ['条件の種類', D.conds], ['どの型でも使う規則／型ごとの規則', `${D.style.common}／${D.style.styled}（${D.style.styles}型）`],
       ['今季に使われた規則', `${F.firedRules}／${F.rules}`], ['今季に使われた文面', `${F.firedTemplates}／${F.templates}`], ['同じ番号の規則・文面', `${D.dupCodes.length}・${D.dupTemplates.length}`], ['辞書に無い番号（記録）', `${F.unknownCodes.length}・${F.unknownTemplates.length}`]].map(r => r.map(String)));
     aiuiE('p', 'aiui-note', body, `今季の使用：捕手リードAIの年の集計（全球団の公式戦 ${F.games.toLocaleString()}試合・理由 ${F.uses.toLocaleString()}件）。手動・作戦・申告敬遠の球は数えていません。`);
     aiuiTbl(body, ['よく使われた規則', '回数'], F.top.map(t => [ci4Esc(t.code), t.n.toLocaleString()]), true);
