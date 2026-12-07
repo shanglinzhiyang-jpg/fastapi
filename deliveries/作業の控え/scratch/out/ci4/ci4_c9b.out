@@ -20,3 +20,5 @@ SUMMARY pass 11 fail 0
 EXIT k2 0
 SUMMARY pass 5 fail 0
 ==> k6_eq10 07:57:14
+EXIT k6_eq10 0
+CI4_C9B_DONE 07:57:55

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 2026-12-07 07:25 O57zc9・headless152i を作り（ビルドのガード・警告なし）、K-5 を測り（O57z4→O57zc9 は計画の基準、O57zc8→O57zc9 は直した所だけかの確かめ）、列（a・b）を入れる。
+# 2026-12-07 07:22 O57zc9・headless152i を作り（ビルドのガード・警告なし）、K-5 を測り（O57z4→O57zc9 は計画の基準、O57zc8→O57zc9 は直した所だけかの確かめ）、列（a・b）を入れる。
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S; H=out/ci4/m; mkdir -p $H
 echo "build start $(date +%T)"
 rm -rf work/ci4/mods_c9 && cp -r work/ci4/mods_c8 work/ci4/mods_c9 && bash work/ci4/build_mod.sh mods_c9 || { echo "CI4_C9_ASSEMBLE_FAIL $(date +%T)"; exit 1; }

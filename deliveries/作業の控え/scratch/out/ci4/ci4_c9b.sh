@@ -1,5 +1,5 @@
 #!/bin/bash
-# 2026-12-07 07:25 O57zc9・headless152i（O57z4＋CI4）。CI4 第1段の直し版（第1段.1）：U-2 の見なおし2回目の指摘①②⑧だけを直した（説明は ci4_c9a.sh）。結果は out/ci4/m。
+# 2026-12-07 07:22 O57zc9・headless152i（O57z4＋CI4）。CI4 第1段の直し版（第1段.1）：U-2 の見なおし2回目の指摘①②⑧だけを直した（説明は ci4_c9a.sh）。結果は out/ci4/m。
 # この列（ブラウザ）：U-1・P-1（ci4_ui.js、分析タブの5つの欄の写真）、球跡タブの写真（ci4_c2shot2.js、場面 A・B・C、縦 390・320 と 360）、
 #   canvas_qa（live・catcher・card、縦 390・360・320、dpr 2）と O57zc8 との差（qa_diff）、C1〜C6 の本物の記録（ci4_real.js）、K-2、K-6 の eq10。
 #   道具・セーブ・引数は O57zc8 の ci4_c8ui.sh・ci4_c8b.sh・ci4_c8e.sh と同じ（版の名前と結果の場所だけ置きかえた）。

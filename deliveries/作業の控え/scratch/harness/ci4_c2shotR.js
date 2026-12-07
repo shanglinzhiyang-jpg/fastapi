@@ -1,8 +1,9 @@
-// CI4 第1段.1（2026-12-07 07:40）：場面 D の写真のための版。ci4_c2shot2.js の写しに、守備のときに試合采配の「継投」の指示（lvPickPitcher → 投手を選ぶ画面）で
+// 時刻について：このファイルのコメントの時刻は、はじめ手で書いていて実際より先の時刻になっていたので、2026-12-07 07:59 に、調べの記録（out/ci4/m/c2probe*）とファイルの保存の時刻から直した（「ごろ」はその前後の記録から決めたもの）。
+// CI4 第1段.1（2026-12-07 07:25 ごろ）：場面 D の写真のための版。ci4_c2shot2.js の写しに、守備のときに試合采配の「継投」の指示（lvPickPitcher → 投手を選ぶ画面）で
 //   投手主導の救援（環境変数 C2_RELIEF に名前、カンマ区切り）を選ぶ手順だけを足した。利用者が「継投」を押して投手を選ぶのと同じ道で、セーブの値は書きかえない。合否なし（写真と記録だけ）。
 //   C2_RINN（既定 3）回以降で、こちらが守っていて守備がおまかせでない最初の球の前に1回だけ選ぶ。選べなかったとき（名前が無い・使えない）はそのまま書く。
 //   without のときも同じ状態・同じ手順で選ぶ（手本の json の relief.at と同じ球の番号で選ぶ）。
-//   07:58 足した：「リクエストする？」（際どい判定のビデオ判定）が出ると試合が止まるので、「しない」（lvReviewDo(V, false)）を選んで進める。選んだ回数は reviewsDeclined に書く。
+//   07:49 ごろ足した：「リクエストする？」（際どい判定のビデオ判定）が出ると試合が止まるので、「しない」（lvReviewDo(V, false)）を選んで進める。選んだ回数は reviewsDeclined に書く。
 // CI4 第1段 U-1・U-2 の写真 版2（2026-12-07 05:24）：球跡タブの「配球の段」（C2）を、要求・最初のサイン・合意が分かれる場面でも写す。合否なし（写真と、画面が読んだ元のデータの表だけ）。
 // 版1（ci4_c2shot.js）の場面は、要求・最初のサイン・合意が全部同じ球だったので、写真では「要求と最初のサインの取りちがえ」が見分けられなかった。
 //   また版1の「描いた文字」は、パネルを絵として覚えておく作り（dotPanel）のせいで、配球の段の文字を拾えていなかった（写真には出ている）。
@@ -87,18 +88,18 @@ const sceneOf = s => {
     const W = ms => p.waitForTimeout(ms || 600);
     await p.evaluate(j => { for (const id of ['title', 'newgame']) { const e = document.getElementById(id); if (e) e.classList.add('hide'); } try { window.__TitleFX.stop(); } catch (e) { } window.__cqaReseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, stJ); await W(3000);
     await p.evaluate(() => { const G = window.__game; while (G.stack.length > 1 && G.stack.at(-1).constructor.name !== 'NpbScene') G.stack.pop(); const sc = G.stack.at(-1); if (sc.modal && sc.endModal) { try { sc.endModal(-1); } catch (e) { } } sc.modal = null; if (sc.queue) sc.queue.length = 0; sc.busy = 0; G.morningNotes = []; const k = window.__tmEval('TABS').findIndex(t => t.id === 'home'); sc.setTab(k); });
-    // 08:02 足した：「球界シナリオ」を選ぶ画面は、セーブを開いたあと少し遅れて出ることがある。試合采配を始めたあとに出ると、作戦ボードが出ず試合が始まらない。
+    // 07:51 ごろ足した：「球界シナリオ」を選ぶ画面は、セーブを開いたあと少し遅れて出ることがある。試合采配を始めたあとに出ると、作戦ボードが出ず試合が始まらない。
     //   そこで試合采配を始める前に約7秒待ち、その画面が出たら「なし」を選ぶ（シナリオの出来事を足さない）。
     const modalInfo0 = () => p.evaluate(() => { const m = window.__game.stack.at(-1).modal; if (!m) return null; return { title: String(m.title || ''), items: (m.items || []).map(i => i && (i.label || i)).slice(0, 12) }; });
     for (let k = 0; k < 6; k++) { await W(1200); const m = await modalInfo0(); if (m && /球界シナリオ/.test(m.title)) { const idx = m.items.findIndex(t => String(t) === 'なし'); await p.evaluate(i => window.__game.stack.at(-1).endModal(i), idx >= 0 ? idx : -1); run.scenario = { title: m.title, chose: idx >= 0 ? 'なし' : 'cancel' }; } }
     await p.evaluate(() => { const ev = window.__tmEval, G = window.__game, sc = G.stack.at(-1), N = G.state.npb; window.__lvP = ev('kmLiveRound')(sc, G, N); }); await W(2500);
     const modalInfo = () => p.evaluate(() => { const m = window.__game.stack.at(-1).modal; if (!m) return null; return { title: String(m.title || ''), items: (m.items || []).map(i => i && (i.label || i)).slice(0, 12) }; });
-    // 07:55 直した：試合の前に「球界シナリオ」を選ぶ画面が出るセーブがある（2004年巨人）。前は1つ目を選んですぐ先へ進み、作戦ボードを待たなかったので、試合が始まらないまま（V.pre が真のまま）だった。
+    // 07:48 ごろ直した：試合の前に「球界シナリオ」を選ぶ画面が出るセーブがある（2004年巨人）。前は1つ目を選んですぐ先へ進み、作戦ボードを待たなかったので、試合が始まらないまま（V.pre が真のまま）だった。
     //   シナリオの画面では「なし」を選び（シナリオの出来事を足さない）、試合が始まる（V.pre が偽になる）まで画面を処理する。始まらなければ run.error に書く。
     let stall = 0;
     for (let k = 0; k < 20; k++) { const lv = await p.evaluate(() => !!window.__lv); const m = await modalInfo(); (run.startModals = run.startModals || []).push({ k, lv, title: m ? m.title : null });
       if (!m) { const pre = await p.evaluate(() => window.__lv ? !!window.__lv.pre : true); if (lv && !pre) break;
-        // 08:08 足した：シナリオの画面が試合采配の画面より先に出て、試合采配の作戦ボードが出ないまま止まったときは、試合采配をもう一度開く（利用者が開きなおすのと同じ）。1回だけ。
+        // 07:54 足した：シナリオの画面が試合采配の画面より先に出て、試合采配の作戦ボードが出ないまま止まったときは、試合采配をもう一度開く（利用者が開きなおすのと同じ）。1回だけ。
         stall = (stall || 0) + 1; if (run.scenarioLate && stall >= 3 && !run.reopened) { await p.evaluate(() => { const ev = window.__tmEval, G = window.__game, sc = G.stack.at(-1), N = G.state.npb; window.__lvP = ev('kmLiveRound')(sc, G, N); }); run.reopened = run.startModals.length; stall = 0; await W(2500); continue; }
         await W(1500); continue; }
       stall = 0;
