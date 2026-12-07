@@ -1,1 +1,4 @@
 heavy.sh: browser を 1 秒待って始めた
+FAIL X-1[legacy・physics-v9・プロ野球を開く（残りの日あり）] 止めた窓に理由と選びなおし方。乱数 0 回。窓を閉じてシナリオの窓が出たあとの写しが、残りの日の無いセーブでシナリオの窓が出たときと同じ（N.lastDay だけ除く） {"pendKept":true,"msgOK":false,"draws":0,"ctlScen":true,"scen":true,"closed":true,"firstKind":"info","diff":[],"msg":"物理エンジンの設定\n","waited":[0,79],"qWait":[0,78]}
+SUMMARY pass 0 fail 1
+EXIT s3_x1b_O57z3 0

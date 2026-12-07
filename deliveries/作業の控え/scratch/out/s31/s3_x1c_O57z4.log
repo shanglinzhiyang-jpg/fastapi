@@ -1,0 +1,5 @@
+heavy.sh: browser を待つ（見積もりの合計 11200 MiB＋2600／上限 13500・空き 11160 MiB・browser 1 big 0 zh 1 meas 0 hl 0）
+heavy.sh: browser を 115 秒待って始めた
+PASS X-1[legacy・physics-v9・プロ野球を開く（残りの日あり）] 止めた窓に理由と選びなおし方。乱数 0 回。窓を閉じてシナリオの窓が出たあとの写しが、残りの日の無いセーブでシナリオの窓が出たときと同じ（N.lastDay だけ除く） {"pendKept":true,"msgOK":true,"draws":0,"ctlScen":true,"scen":true,"closed":true,"firstKind":"info","diff":[],"msg":"物理エンジンの設定\nプロ野球の1日の処理の前に止めた：このセーブの物理エンジンの設定は、この版では使えない。\n日付・練習・試合・二軍・成績・乱数は、何も進めていない。\n理由：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる\nメニューの「物理エンジン」で legacy・shadow・physics-v1 のどれかを選びなおすと、次から進め","waited":[0,78],"qWait":[0,81]}
+SUMMARY pass 1 fail 0
+EXIT s3_x1c_O57z4 0
