@@ -7,13 +7,16 @@ out/r100/started.txt:r100 start 23:02:17
 out/r101f/final.out:r101f start 22:55:10
 out/r101f/laneA1X.out:LANE_A1X_DONE 23:38:43
 out/r101f/laneA3D.out:LANE_A3D_DONE 01:31:45
+out/r101f/laneA3D2.out:LANE_A3D2_DONE 02:14:47
 out/r101f/laneA3H.out:LANE_A3H_DONE 23:08:43
 out/r101f/laneB4.out:EXIT s3_b4diag 1
 out/r101f/laneB4.out:LANE_B4_DONE 23:38:48
 out/r101f/laneB4r.out:LANE_B4R_DONE 02:01:44
+out/r101f/laneD1B.out:LANE_D1B_DONE 02:13:44
 out/r101f/laneDX.out:LANE_DX_DONE 23:24:59
 out/r101f/laneE2.out:LANE_E2_DONE 23:36:56
 out/r101f/laneEQ.out:LANE_EQ_DONE 23:59:43
+out/r101f/laneFB1.out:LANE_FB1_DONE 02:09:20
 out/r101f/laneFB2.out:EXIT review_br 1
 out/r101f/laneFB2.out:LANE_FB2_DONE 00:20:41
 out/r101f/laneFB2r.out:LANE_FB2R_DONE 00:53:11
@@ -24,4 +27,5 @@ out/r101f/laneRF.out:LANE_RF_DONE 23:09:41
 out/r101f/laneWK.out:LANE_WK_DONE 23:37:52
 out/r102/started.txt:r102 start 22:55:16
 out/r99/started.txt:r99 start 23:02:19
+out/s31/laneSX.out:EXIT s3_x6 1
 work/s1/t/laneC.out:S1_LANE_C_DONE 01:09:12

@@ -168,5 +168,56 @@
    "diffItems": [],
    "resumeDiff": []
   }
+ },
+ {
+  "id": "G-5h[physics-v1] 直す前の版",
+  "d": "記事の候補（K68_BUF）がたまった節の途中でエラー → 明示のエラー・K68_BUF を含めて命令の前と一致・やりなおすと対照と同じ",
+  "st": "INFO",
+  "v": {
+   "r": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 S3 試験のエラー（記事の候補のあと）",
+    "stateUnchanged": true
+   },
+   "k68Before": "[]",
+   "k68After": "[[\"k68_car\",\"T\",\"p72\",5,2,55.36917142074982]]",
+   "diffItems": [
+    "記事の候補 K68_BUF"
+   ],
+   "resumeDiff": [
+    "一軍の成績",
+    "エンジンの記憶（__hm）",
+    "セーブ全体"
+   ]
+  }
+ },
+ {
+  "id": "G-6h[physics-v1] 直した版",
+  "d": "kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（40回まで。注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す）",
+  "st": "INFO",
+  "v": {
+   "ok": true,
+   "err": {
+    "ok": true,
+    "msg": ""
+   },
+   "tries": 40,
+   "me": true
+  }
+ },
+ {
+  "id": "G-6h[physics-v1] 直す前の版",
+  "d": "kmPlayOne の中で evDispatch が見出しのある知らせを配らなかった（40回まで。注入が届かない。監督モードで N.me が無いと evDispatch はすぐ返す）",
+  "st": "INFO",
+  "v": {
+   "ok": true,
+   "err": {
+    "ok": true,
+    "msg": ""
+   },
+   "tries": 40,
+   "me": true
+  }
  }
 ]

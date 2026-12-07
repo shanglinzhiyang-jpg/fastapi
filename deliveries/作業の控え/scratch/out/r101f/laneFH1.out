@@ -5,3 +5,6 @@ SUMMARY pass 4 fail 0 info 8
 EXIT rhl_shadow 0
 SUMMARY pass 4 fail 0 info 8
 ==> rhl_physics-v1 00:58:48
+EXIT rhl_physics-v1 0
+SUMMARY pass 4 fail 0 info 8
+==> fhl_physics-v1 02:14:04

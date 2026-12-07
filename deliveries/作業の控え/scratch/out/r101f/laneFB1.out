@@ -6,3 +6,6 @@ SUMMARY pass 66 fail 44
 ==> s3_g9 00:46:11
 EXIT s3_g9 0
 ==> s3_shots 01:08:35
+EXIT s3_shots 0
+SUMMARY pass 4 fail 0
+LANE_FB1_DONE 02:09:20

@@ -1,0 +1,10 @@
+heavy.sh: browser を待つ（見積もりの合計 8600 MiB＋2600／上限 13500・空き 10694 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: line 60: /proc/29506/cmdline: No such file or directory
+heavy.sh: line 60: /proc/29511/cmdline: No such file or directory
+heavy.sh: line 60: /proc/17763/cmdline: No such file or directory
+heavy.sh: browser を 2486 秒待って始めた
+ERR page.evaluate: TypeError: window.__tmEval is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:14)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/s3_x6.js:45:24

@@ -1,0 +1,133 @@
+[
+ {
+  "case": "physics-v9→legacy",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 1,
+  "diff": [
+   {
+    "path": ".since",
+    "bad": "{\"y\":2004,\"day\":2}",
+    "good": "null"
+   }
+  ]
+ },
+ {
+  "case": "physics-v9→physics-v1",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 4,
+  "diff": [
+   {
+    "path": ".msTotal",
+    "bad": "1772.4",
+    "good": "1716"
+   },
+   {
+    "path": ".msPerBall",
+    "bad": "2.468",
+    "good": "2.39"
+   },
+   {
+    "path": ".play.msTotal",
+    "bad": "1099",
+    "good": "1113.3"
+   },
+   {
+    "path": ".play.msPerBall",
+    "bad": "1.531",
+    "good": "1.551"
+   }
+  ]
+ },
+ {
+  "case": "版 bp-9.9→legacy",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 0,
+  "diff": []
+ },
+ {
+  "case": "版 bp-9.9→shadow",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 4,
+  "diff": [
+   {
+    "path": ".msTotal",
+    "bad": "1519.6",
+    "good": "1356.4"
+   },
+   {
+    "path": ".msPerBall",
+    "bad": "2.209",
+    "good": "1.971"
+   },
+   {
+    "path": ".play.msTotal",
+    "bad": "977.9",
+    "good": "893.6"
+   },
+   {
+    "path": ".play.msPerBall",
+    "bad": "1.421",
+    "good": "1.299"
+   }
+  ]
+ },
+ {
+  "case": "physics-v9→shadow",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 4,
+  "diff": [
+   {
+    "path": ".msTotal",
+    "bad": "1337.4",
+    "good": "1234.8"
+   },
+   {
+    "path": ".msPerBall",
+    "bad": "1.884",
+    "good": "1.739"
+   },
+   {
+    "path": ".play.msTotal",
+    "bad": "877.5",
+    "good": "811.7"
+   },
+   {
+    "path": ".play.msPerBall",
+    "bad": "1.236",
+    "good": "1.143"
+   }
+  ]
+ },
+ {
+  "case": "版 bp-9.9→physics-v1",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 5,
+  "diff": [
+   {
+    "path": ".since",
+    "bad": "{\"y\":2004,\"day\":2}",
+    "good": "null"
+   },
+   {
+    "path": ".msTotal",
+    "bad": "1335.5",
+    "good": "1388.6"
+   },
+   {
+    "path": ".msPerBall",
+    "bad": "1.84",
+    "good": "1.913"
+   },
+   {
+    "path": ".play.msTotal",
+    "bad": "879.4",
+    "good": "895.3"
+   },
+   {
+    "path": ".play.msPerBall",
+    "bad": "1.211",
+    "good": "1.233"
+   }
+  ]
+ }
+]

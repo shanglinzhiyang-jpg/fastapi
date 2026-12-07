@@ -3,3 +3,5 @@ EXIT d1_before_legacy 0
 ==> d1_before_shadow 23:06:30
 EXIT d1_before_shadow 0
 ==> d1_before_physics-v1 00:58:55
+EXIT d1_before_physics-v1 0
+LANE_D1B_DONE 02:13:44

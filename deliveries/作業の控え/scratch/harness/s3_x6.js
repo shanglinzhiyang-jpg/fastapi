@@ -1,4 +1,5 @@
 // 修正版 S3 の補いの試験 X-6（計画 7.7.1、コードの前に書いた基準のとおり）：E-2 のブラウザのメモリ。2026-12-06。
+// 版2（2026-12-07 02:30 道具の直し。基準は変えない）：版の名前を読むページに __TM_TEST を立てていなかったので、__tmEval が無く始まる前に止まった（EXIT 1、02:09）。立ててから開く。
 // node s3_x6.js <html> <physics-v1 の状態.json> <out.json> [days=30] [modes=legacy,shadow,physics-v1] [reps=3]
 // ・S3 あり（on）／window.__DAYTX_OFF=1（off）を、毎回新しいブラウザで交互に（on off off on on off）reps 回ずつ。
 // ・30日のあいだ：毎日の処理（window.__solo.HOOKS の1つずつ）のあとと、1日の終わりに JS のヒープ（performance.memory.usedJSHeapSize、gc しない）を記録し、最大を取る。
@@ -41,7 +42,7 @@ async function run(off, stJ) {
 const variant = (j, f) => { const o = JSON.parse(j); const N = (o.state || o).npb; f(N); return JSON.stringify(o.state || o); };
 (async () => {
   const physJ = fs.readFileSync(physF, 'utf8');
-  const vb = await chromium.launch(); const vp = await (await vb.newContext()).newPage(); await vp.goto('file://' + path.resolve(html), { waitUntil: 'load', timeout: 180000 }); await vp.waitForTimeout(800);
+  const vb = await chromium.launch(); const vp = await (await vb.newContext()).newPage(); await vp.addInitScript(() => { window.__TM_TEST = 1; }); await vp.goto('file://' + path.resolve(html), { waitUntil: 'load', timeout: 180000 }); await vp.waitForTimeout(800);
   const ver = await vp.evaluate(() => window.__tmEval('BP2_VER').model); await vb.close(); R.ver = ver;
   const ST = { 'physics-v1': variant(physJ, N => { delete N.bpExtras; }), shadow: variant(physJ, N => { N.bpMode = 'shadow'; N.bpModeVer = ver; delete N.bpExtras; }), legacy: variant(physJ, N => { delete N.bpMode; delete N.bpModeVer; delete N.bpExtras; }) };
   const ORDER = [false, true, true, false]; // on off off on を繰り返す

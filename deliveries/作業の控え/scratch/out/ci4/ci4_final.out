@@ -4,3 +4,6 @@ EXIT quick 0
 EXIT real 0
 SUMMARY pass 11 fail 0
 ==> fix 00:58:53
+EXIT fix 0
+SUMMARY pass 29 fail 0 unverified 1
+==> k4_152c 02:09:57

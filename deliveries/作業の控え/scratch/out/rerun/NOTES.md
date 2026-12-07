@@ -13,3 +13,18 @@
   B-1d 1日 HOOK:last（3）＝状態もやりなおしも一致、期待の印のちがい。A-1x（5）＝ s3_b4diag：mgr.scen.busy 1 と null だけ。
   計画 7.7（commit a074d5a、19:23 にコードの前に記録）のとおり、O57z3 の不合格は不合格のまま報告し、比べる点を直した補いの試験 X-1〜X-8（s3_x・s3_x6・s3_e3 shadow、O57z4）の結果を別に書く。
   確かめ：やりなおしの結果（66・44）は、消える前の 18:52 の記録と同じ数（版と道具が同じに復旧できた印。報告の数は今回の測りなおしの値を使う）。
+- 02:30 s3_x6（X-6、O57z4）が EXIT 1：版の名前を読むページに __TM_TEST を立てていない道具の誤り（ゲームは __TM_TEST のときだけ __tmEval を作る）。s3_x6.js 版2で直し、laneSX6r.sh でやりなおす（前の log は s3_x6.notm_0209.log）。
+
+## 02:20 X-1/A-1x 診断（s3_x1diag.js、合否なし）を列に入れた
+- a1xdiag2：残りの日ありで開くと「物理エンジンの設定」の窓が出る（文は正しい）。閉じても6回とも同じ題の窓。scen.busy=1（対照は null）。
+- X-1（O57z4）：開いた直後の読みで窓なし、閉じてから5秒シナリオの窓なし。
+- 診断：advance・daytxStop・NpbScene.info/pick を包んで数え、呼び出し元の行を残す。endModal を8回、実タップを4回。O57z3 と O57z4。
+
+## 02:15 A-3h 診断 v2（6つすべて：A3H_ALL=1）attr/s3_a3hdiag2.json
+- 6つとも止めた理由は ENGINE_ERROR。違いは getPhysicsSummary の中だけ：
+  - physics-v9→legacy：.since（{y:2004,day:2} と null）だけ
+  - physics-v9→physics-v1・版 bp-9.9→shadow・physics-v9→shadow：msTotal・msPerBall・play.msTotal・play.msPerBall（計算にかかった実時間）だけ
+  - 版 bp-9.9→physics-v1：.since と実時間の4つ
+  - 版 bp-9.9→legacy：違いなし（s3_hl_a3 の PASS 1 と合う）
+- s3_hl_a3 の FAIL 5 は、この5つと同じ。状態・乱数・日付・成績の違いは無い（s3_a3hdiag v1 と同じ結論）。
+- 報告：FAIL 5 のまま。原因＝比べ方が実時間と「モードを変えた日」の印を比べている（基準は変えない）。次の対策＝比べる前に実時間の欄を外す道具の直し（M の続き）と、since を選びなおしの道で消すかどうかの判断（ゲーム側の変更は凍結の外か確認してから）。

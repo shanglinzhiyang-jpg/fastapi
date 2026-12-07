@@ -2,3 +2,5 @@
 EXIT s3_x 0
 SUMMARY pass 63 fail 1
 ==> s3_x6 01:27:58
+EXIT s3_x6 1
+==> s3_e3sh 02:09:28

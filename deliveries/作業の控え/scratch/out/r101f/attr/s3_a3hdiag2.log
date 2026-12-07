@@ -1,1 +1,26 @@
 heavy.sh: hl を待つ（見積もりの合計 12600 MiB＋4000／上限 13500・空き 8266 MiB・browser 0 big 0 zh 1 meas 0 hl 1）
+heavy.sh: hl を 2441 秒待って始めた
+physics-v9→legacy diffs 1
+   .since bad= {"y":2004,"day":2} good= null
+physics-v9→physics-v1 diffs 4
+   .msTotal bad= 1772.4 good= 1716
+   .msPerBall bad= 2.468 good= 2.39
+   .play.msTotal bad= 1099 good= 1113.3
+   .play.msPerBall bad= 1.531 good= 1.551
+版 bp-9.9→legacy diffs 0
+版 bp-9.9→shadow diffs 4
+   .msTotal bad= 1519.6 good= 1356.4
+   .msPerBall bad= 2.209 good= 1.971
+   .play.msTotal bad= 977.9 good= 893.6
+   .play.msPerBall bad= 1.421 good= 1.299
+physics-v9→shadow diffs 4
+   .msTotal bad= 1337.4 good= 1234.8
+   .msPerBall bad= 1.884 good= 1.739
+   .play.msTotal bad= 877.5 good= 811.7
+   .play.msPerBall bad= 1.236 good= 1.143
+版 bp-9.9→physics-v1 diffs 5
+   .since bad= {"y":2004,"day":2} good= null
+   .msTotal bad= 1335.5 good= 1388.6
+   .msPerBall bad= 1.84 good= 1.913
+   .play.msTotal bad= 879.4 good= 895.3
+   .play.msPerBall bad= 1.211 good= 1.233

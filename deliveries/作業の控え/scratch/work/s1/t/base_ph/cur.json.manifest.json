@@ -1,0 +1,18 @@
+{
+ "schemaVersion": "1.0",
+ "tool": "ai-direct-command-1.14",
+ "revision": 2,
+ "sha256": "4927087e4226cb3927534049def4ef669483c70d86687b1f9b5e385835483b52",
+ "savedAt": "2026-12-07T02:13:49.413Z",
+ "engine": {
+  "source": "dot-npb.O57v.html",
+  "sha256": "ecb1798aa717a1424e30847053e8ed0fc3fb6d15fbe2424762d4a9cfd5f062c4",
+  "engineBytes": 19975930
+ },
+ "engineVersion": "1.0.0",
+ "team": "G",
+ "year": null,
+ "date": "2004-04-01",
+ "phase": "preseason",
+ "requests": {}
+}

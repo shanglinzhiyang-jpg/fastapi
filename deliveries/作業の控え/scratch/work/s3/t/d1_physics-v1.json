@@ -1,0 +1,113 @@
+{
+ "hdir": "../headless142",
+ "mode": "physics-v1",
+ "seed": 41,
+ "steps": [
+  {
+   "label": "newSeason",
+   "errs": 0,
+   "fatal": 0,
+   "y": null,
+   "done": null,
+   "day": 1,
+   "sec": -1609398
+  },
+  {
+   "label": "advanceMonth0",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 23,
+   "day": 11,
+   "sec": -1609398
+  },
+  {
+   "label": "advanceMonth1",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 46,
+   "day": 21,
+   "sec": -1609398
+  },
+  {
+   "label": "advanceMonth2",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 70,
+   "day": 31,
+   "sec": -1609398
+  },
+  {
+   "label": "advanceMonth3",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 93,
+   "day": 41,
+   "sec": -1609398
+  },
+  {
+   "label": "advanceMonth4",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 116,
+   "day": 51,
+   "sec": -1609398
+  },
+  {
+   "label": "advanceMonth5",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 140,
+   "day": 61,
+   "sec": -1609398
+  },
+  {
+   "label": "finishSeason",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 140,
+   "day": 61,
+   "sec": -1609398
+  },
+  {
+   "label": "finishPostseason",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 140,
+   "day": 75,
+   "sec": -1609398
+  },
+  {
+   "label": "offseason days 16",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2005,
+   "done": 0,
+   "day": 91,
+   "sec": -1609398
+  },
+  {
+   "label": "nextSeason 5 games",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2005,
+   "done": 7,
+   "day": 124,
+   "sec": -1609398
+  }
+ ],
+ "tags": {},
+ "fatal": {},
+ "fatalSamples": [],
+ "hookErr": 0,
+ "total": 0,
+ "sec": -1609398,
+ "fatalTotal": 0
+}
