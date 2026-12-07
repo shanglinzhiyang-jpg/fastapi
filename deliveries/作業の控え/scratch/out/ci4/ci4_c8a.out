@@ -1,0 +1,14 @@
+==> quick 06:33:23
+EXIT quick 0
+==> fix 06:33:25
+EXIT fix 0
+SUMMARY pass 29 fail 0 unverified 1
+==> k3 06:33:27
+EXIT k3 0
+EXIT k34cmp 0
+SUMMARY pass 3 fail 1
+==> k1_legacy_headless152h 06:33:34
+EXIT k1_legacy_headless152h 0
+==> k1_shadow_headless152h 06:35:12
+EXIT k1_shadow_headless152h 0
+==> k1_physics-v1_headless152h 06:38:19

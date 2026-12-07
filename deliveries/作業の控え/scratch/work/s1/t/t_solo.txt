@@ -1,1 +1,2 @@
 S1 time-only start 06:22:54（ほかの重い試験なし）
+S1 time-only end 06:32:50

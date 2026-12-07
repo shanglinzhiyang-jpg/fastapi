@@ -1,0 +1,101 @@
+{
+ "checks": [
+  {
+   "id": "K-4",
+   "d": "既存の読む命令の出力が CI4 あり・なしで同じ（10 個）",
+   "st": "FAIL",
+   "v": {
+    "diff": [],
+    "okAll": false,
+    "errs": [
+     [
+      "getPitchLog{\"gameId\":\"@recent0\"}",
+      "NO_LOG"
+     ],
+     [
+      "getPitchLog{\"gameId\":\"@recentLast\"}",
+      "NO_LOG"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "K-4b",
+   "d": "読みこんだ直後のセーブの文字・乱数・時計が CI4 あり・なしで同じ（K-5 のセーブのキーをふくむ）",
+   "st": "PASS",
+   "v": {
+    "with": {
+     "save": "f760013471b8ed01",
+     "rng": "2212132196",
+     "clock": "34.82000000000164"
+    },
+    "without": {
+     "save": "f760013471b8ed01",
+     "rng": "2212132196",
+     "clock": "34.82000000000164"
+    }
+   }
+  },
+  {
+   "id": "K-3",
+   "d": "新しい読む命令を 100 回ずつ（返した値を書きかえながら）：毎回同じ値・セーブの文字・乱数・時計が変わらない・roChanged 0",
+   "st": "PASS",
+   "v": {
+    "bad": [],
+    "roChanged": 0,
+    "n": 10
+   }
+  },
+  {
+   "id": "P-3",
+   "d": "新しい読む命令 1 回 1 秒以下（100 回の最大）",
+   "st": "PASS",
+   "v": {
+    "getLeadDictionary{}": [
+     8,
+     13.249726999551058
+    ],
+    "getReasonAudit{}": [
+     8,
+     9.817908000200987
+    ],
+    "getReasonAudit{\"detail\":true}": [
+     8,
+     8.625803999602795
+    ],
+    "getCenterStats{\"by\":\"team\"}": [
+     1,
+     0.25499000027775764
+    ],
+    "getCenterStats{\"by\":\"count\"}": [
+     1,
+     0.15687499940395355
+    ],
+    "getCountTable{}": [
+     1,
+     0.13546700030565262
+    ],
+    "getBatteryTable{\"kind\":\"C\"}": [
+     2,
+     6.0831210017204285
+    ],
+    "getBatteryTable{\"kind\":\"P\"}": [
+     3,
+     7.036239996552467
+    ],
+    "getBatteryTable{\"kind\":\"X\"}": [
+     6,
+     6.068478997796774
+    ],
+    "getBatteryTable{\"kind\":\"T\"}": [
+     1,
+     2.9458150006830692
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "pass": 3,
+  "fail": 1
+ }
+}

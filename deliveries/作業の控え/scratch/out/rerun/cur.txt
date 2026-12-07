@@ -4,6 +4,9 @@ out/ci4/ci4_c2shot.out:CI4_C2SHOT_DONE 05:21:05
 out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
 out/ci4/ci4_c6ui.out:CI4_C6UI_DONE 06:01:24
 out/ci4/ci4_c7ui.out:CI4_C7UI_DONE 06:04:50
+out/ci4/ci4_c8go.out:CI4_C8_LAUNCHED 06:33:24
+out/ci4/ci4_c8go.out:S1 time-only ended; build start 06:32:58
+out/ci4/ci4_c8ui.out:CI4_C8UI_DONE 06:34:46
 out/ci4/ci4_final2.out:CI4_FINAL2_DONE 23:23:47
 out/ci4/ci4_k4v3.out:CI4_K4V3_DONE 05:19:45
 out/ci4/ci4_k6.out:CI4_K6_DONE 01:01:15
@@ -63,6 +66,7 @@ out/s31/laneSX6r.out:LANE_SX6R_DONE 03:30:59
 out/s31/laneX1b.out:LANE_X1B_DONE 02:31:16
 out/s31/laneX1c.out:LANE_X1C_DONE 02:34:20
 out/s31/laneX6D.out:LANE_X6D_DONE 04:08:59
+work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54
 work/s1/t/laneB.out:S1_LANE_B_DONE 04:21:12

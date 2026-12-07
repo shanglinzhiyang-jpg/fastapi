@@ -1,0 +1,10 @@
+{
+  "commands": [
+    { "command": "newSeason", "args": { "team": "T" } },
+    { "command": "getScenario" },
+    { "command": "scenarioSetup", "args": { "difficulty": "hard", "route": "grit" } },
+    { "command": "finishSeason" },
+    { "command": "finishPostseason" },
+    { "command": "getScenario" }
+  ]
+}

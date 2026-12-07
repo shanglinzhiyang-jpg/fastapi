@@ -1,0 +1,58 @@
+{
+ "id": "K-5",
+ "at": "2026-12-07T06:33",
+ "before": {
+  "html": "dot-npb.O57z4.html",
+  "sha16": "75529570cec205ba"
+ },
+ "after": {
+  "html": "dot-npb.O57zc8.html",
+  "sha16": "feae187a835a5593"
+ },
+ "checks": [
+  {
+   "id": "K-5a",
+   "d": "ビルドのガード（1035 FINAL の区間・head・tail がバイト単位で同じでないと build.py が止まる）が働いたまま、O57zc8 のビルドが出力まで終わった（拒否・警告なし）",
+   "st": "PASS",
+   "v": {
+    "log": "work/ci4/build_O57zc8.log"
+   }
+  },
+  {
+   "id": "K-5b",
+   "d": "O57z4（CI4 なし）→ O57zc8 の HTML の差は行の追加だけ（消した行・書きかえた行が0）。足した行は CI4 のモジュール（そのまま続けて）と、ビルドが付ける見出し1行・空行2行だけ",
+   "st": "PASS",
+   "v": {
+    "added": 621,
+    "removed": 0,
+    "hunks": [
+     "134836a134837,135457"
+    ],
+    "moduleLines": 618,
+    "moduleLinesContiguous": true,
+    "otherLines": [
+     "/* ==== TEAM MANAGEMENT AI 1.0 OFFSEASON 2.0 — O53 / tm_O53_99_zzci4a.js ==== */",
+     "",
+     ""
+    ],
+    "diff": "work/ci4/k5_O57z4_O57zc8.diff"
+   }
+  },
+  {
+   "id": "K-5c",
+   "d": "足した行にサッカーの語（soccer・サッカー）が1つも無い",
+   "st": "PASS",
+   "v": {
+    "soccerHits": 0
+   }
+  },
+  {
+   "id": "K-5d",
+   "d": "セーブのキーが CI4 なしと同じ：静的な確かめでは決めない。K-1 の結果で判定する",
+   "st": "INFO",
+   "v": {
+    "see": "k1.json"
+   }
+  }
+ ]
+}

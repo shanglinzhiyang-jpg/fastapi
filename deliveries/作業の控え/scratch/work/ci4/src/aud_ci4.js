@@ -104,7 +104,9 @@ function ci4AiSection(N, dlg, pane) {
     const A = ci4Audit(N, {});
     aiuiE('p', 'aiui-note', body, `${A.games}試合・${A.rows.toLocaleString()}球・理由 ${A.reasons.toLocaleString()}件を検査しました。範囲：${A.scope}。理由の文面は変えていません（検査に通らない理由があっても、印を付けるだけです）。`);
     aiuiTbl(body, ['検査', '対象', '通らない', '記録で決まらない', '対応する項目'], A.checks.map(c => [ci4Esc(c.label), c.n.toLocaleString(), c.fail ? `<span class="ci4-bad">${c.fail}</span>` : '<span class="ci4-ok">0</span>', c.skip ? c.skip.toLocaleString() : '—', ci4Esc(c.ci.join('・'))]), true);
-    for (const c of A.checks) for (const x of c.ex) aiuiE('p', 'ci4-ex', body, `${c.label}：${x.text || x.code || ''}（${x.why}・記録 ${x.row}）`);
+    // 2026-12-07 06:24 U-2 の見なおし 指摘3・8：札は通らない例の最初の8件まで。省いた件数を書く。見出しは「通らない例」とし、検査の名前を（）に入れる（あるべき状態の文が違反の見出しに読めたため）。
+    for (const c of A.checks) { for (const x of c.ex) aiuiE('p', 'ci4-ex', body, `通らない例（${c.label}）：${x.text || x.code || ''}（${x.why}・記録 ${x.row}）`);
+      if (c.fail > c.ex.length) aiuiE('p', 'aiui-note', body, `「${c.label}」の通らない ${c.fail}件のうち、上に出したのは最初の ${c.ex.length}件です（ほか ${c.fail - c.ex.length}件。ヘッドレスの getReasonAudit ですべて読めます）。`); }
     const cs = A.conds.filter(c => c.n + c.skip > 0), bad = cs.filter(c => c.fail), top = cs.filter(c => !c.fail).slice(0, 12);
     const P = aiuiPanel(body, '規則の条件（記録で決まるものだけ）', 'list');
     aiuiTbl(P, ['条件', '確かめた', '成り立たない', '記録で決まらない', '項目'], [...bad, ...top].map(c => [ci4Esc(c.cond), c.n.toLocaleString(), c.fail ? `<span class="ci4-bad">${c.fail}</span>` : '0', c.skip.toLocaleString(), ci4Esc(c.ci || '—')]), true);

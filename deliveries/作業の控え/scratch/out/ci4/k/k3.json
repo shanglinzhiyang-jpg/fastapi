@@ -1,0 +1,86 @@
+{
+ "hd": "headless152h",
+ "f0": {
+  "save": "f760013471b8ed01",
+  "rng": "2212132196",
+  "clock": "34.82000000000164"
+ },
+ "cmds": {
+  "getLeadDictionary{}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 8,
+   "maxMs": 13.249726999551058,
+   "fpSame": true
+  },
+  "getReasonAudit{}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 8,
+   "maxMs": 9.817908000200987,
+   "fpSame": true
+  },
+  "getReasonAudit{\"detail\":true}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 8,
+   "maxMs": 8.625803999602795,
+   "fpSame": true
+  },
+  "getCenterStats{\"by\":\"team\"}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 1,
+   "maxMs": 0.25499000027775764,
+   "fpSame": true
+  },
+  "getCenterStats{\"by\":\"count\"}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 1,
+   "maxMs": 0.15687499940395355,
+   "fpSame": true
+  },
+  "getCountTable{}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 1,
+   "maxMs": 0.13546700030565262,
+   "fpSame": true
+  },
+  "getBatteryTable{\"kind\":\"C\"}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 2,
+   "maxMs": 6.0831210017204285,
+   "fpSame": true
+  },
+  "getBatteryTable{\"kind\":\"P\"}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 3,
+   "maxMs": 7.036239996552467,
+   "fpSame": true
+  },
+  "getBatteryTable{\"kind\":\"X\"}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 6,
+   "maxMs": 6.068478997796774,
+   "fpSame": true
+  },
+  "getBatteryTable{\"kind\":\"T\"}": {
+   "ok": true,
+   "same100": 100,
+   "avgMs": 1,
+   "maxMs": 2.9458150006830692,
+   "fpSame": true
+  }
+ },
+ "f1": {
+  "save": "f760013471b8ed01",
+  "rng": "2212132196",
+  "clock": "34.82000000000164"
+ },
+ "roChanged": 0
+}

@@ -1,0 +1,8 @@
+S1 time-only ended; build start 06:32:58
+PATCHED /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152h/headless-api.js
+O57zc8 feae187a835a5593
+EXIT k5 0
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4/k5.py:20: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M')
+{"K-5a": "PASS", "K-5b": "PASS", "K-5c": "PASS", "K-5d": "INFO"} 621 0 ['134836a134837,135457'] 618
+CI4_C8_LAUNCHED 06:33:24

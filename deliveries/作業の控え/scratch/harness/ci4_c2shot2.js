@@ -6,6 +6,8 @@
 //    A＝こちらが守っていて次の球の判断がある（版1と同じ）
 //    B＝次の球の判断で、捕手の要求（1035 の第1候補）と最初のサインがちがう、または首振りがある、または最初のサインが捕手でない
 //    C＝次の球の判断が無く、直前の球の記録（final1035）から段を描く場面（実投球の行が出る）
+//    D＝（06:25 足した。U-2 の見なおし 指摘2）捕手の要求と最初のサインの値がちがう、または最初のサインが捕手でない（B は首振りだけでも選ばれ、3場面とも要求＝最初のサイン＝合意で取りちがえを見分けられなかった）。
+//      次の球の判断（lead）なら監査の要求と initial、直前の球（hist）なら final1035 の要求と記録のサイン（call）を比べる。
 //   with モード（CI4 あり）で場面の球の番号を決め、without モード（CI4 なし）は同じ番号で写す（同じ乱数なので同じ試合になるはず。場面の判断の値も記録して確かめる）。
 //   写真は上から 350 ずつ下へ5枚。各場面に、画面が読んだ元のデータ（V.leadCall・監査の記録・直前の球の final1035）と、ci4LeadRows が作った段（CI4 ありだけ）を記録する。
 // node ci4_c2shot2.js <html> <state.json> <outDir> <名前> [with|without=with] [手本の json（without のとき）] [390x844,320x640] [dpr=2] [球の上限=240]
@@ -14,6 +16,7 @@ const { chromium } = require('playwright');
 const [html, stF, outDir, name, roleA, refF, vpA, dprA, maxA] = process.argv.slice(2);
 const ROLE = roleA || 'with', VPS = (vpA || '390x844,320x640').split(',').map(s => { const [w, h] = s.split('x').map(Number); return { w, h }; });
 const DPR = +(dprA || 2), MAXP = +(maxA || 240); fs.mkdirSync(outDir, { recursive: true });
+const SCN = (process.env.C2_SCENES || 'A,B,C,D').split(',');   // 写す場面（06:25 D を足した）
 const REF = ROLE === 'without' ? JSON.parse(fs.readFileSync(refF, 'utf8')) : null;
 const R = { html: path.basename(html), name, role: ROLE, maxPitch: MAXP, runs: [] }; const outF = path.join(outDir, name + '.json'); const put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
 function INIT() {
@@ -61,6 +64,9 @@ const sceneOf = s => {
   if (s.path === 'lead' && s.lead) { const L = s.lead, q = L.auditPz && L.auditPz.req, f = L.initial;
     if ((q && f && (q.t !== f.t || q.z !== f.z)) || (L.rejects | 0) > 0 || (L.source && L.source !== 'C')) r.push('B'); }
   if (s.path === 'hist') r.push('C');
+  { const df = (a, b) => !!(a && b && (a.t !== b.t || a.z !== b.z));
+    if (s.path === 'lead' && s.lead && (df(s.lead.auditPz && s.lead.auditPz.req, s.lead.initial) || (s.lead.source && s.lead.source !== 'C'))) r.push('D');
+    if (s.path === 'hist' && s.hist && s.hist.final1035 && (df(s.hist.final1035.req, s.hist.call) || ((s.hist.final1035.lead || s.hist.final1035.source || s.hist.source) && (s.hist.final1035.lead || s.hist.final1035.source || s.hist.source) !== 'C'))) r.push('D'); }
   return r;
 };
 (async () => {
@@ -95,8 +101,8 @@ const sceneOf = s => {
       const s = await p.evaluate(src => { const sc = window.__game.stack.at(-1); if (sc.modal) { try { sc.endModal(-1); } catch (e) { } } return window.__tmEval(src); }, PROBE);
       if (!s || s.done) { run.end = s ? 'done' : 'no live'; break; }
       if (REF) { for (const sc of Object.keys(want || {})) if (!run.scenes[sc] && want[sc].step === run.steps) await shoot(sc, s); }
-      else for (const sc of sceneOf(s)) if (!run.scenes[sc]) await shoot(sc, s);
-      if (REF ? Object.keys(want || {}).every(sc => run.scenes[sc]) : ['A', 'B', 'C'].every(sc => run.scenes[sc])) break;
+      else for (const sc of sceneOf(s)) if (SCN.includes(sc) && !run.scenes[sc]) await shoot(sc, s);
+      if (REF ? Object.keys(want || {}).every(sc => run.scenes[sc]) : SCN.every(sc => run.scenes[sc])) break;
       await p.evaluate(() => { const V = window.__lv; if (V && !V.done) window.__tmEval('lvStep')(V, 'pitch'); }); await W(450); run.steps++;
     }
     put(); await ctx.close();

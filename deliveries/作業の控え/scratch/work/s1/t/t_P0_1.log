@@ -1,0 +1,2 @@
+{"policy":"P0","timeOnly":true,"seasons":1,"mode":"legacy","seed":41,"steps":[{"s":0,"what":"season","ms":95445,"y":2004,"cmds":1,"zs":{"size":398},"heap":207631616}],"totalMs":95653,"sameEngine":true,"stats":{"loaded":0,"reused":1,"dropped":0,"discardedOnError":0},"cacheBytes":109696,"heapEnd":207417864,"final":{"state":"04d947c04e27f828","rng":2212132196,"clock":34.82000000000164,"saveBytes":14574534}}
+EXIT 0
