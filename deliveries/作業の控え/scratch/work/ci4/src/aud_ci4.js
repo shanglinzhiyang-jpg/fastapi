@@ -63,7 +63,7 @@ function ci4PlogSection(N, box) {
     const rowOf = (name, r) => [ci4Esc(name), r.n.toLocaleString(), ci4Cell(r.req), ci4Cell(r.actual), ci4Cell(r.offToCenter), ci4Cell(r.centerMissed), ci4Cell(r.threeBallWalk), ci4Form(r.forming, `要求 ${r.req.n}球＜${min}球`)];
     const shown = R.rows.slice(0, 40);
     aiuiTbl(P1, ['', '球数', '要求が中央', '実投球が中央', '中央以外の要求→中央へ', '中央の要求→中央を外れた', '3ボールになった打席→四球', ''], [rowOf('全体', R.all), ...shown.map(r => rowOf(ci4Who(N, CI4_UI.by === 'team' ? 'T' : CI4_UI.by, r.key), r))], true);
-    if (R.rows.length > shown.length) aiuiE('p', 'aiui-note', P1, `球数の多い順に ${shown.length}行を出しています。ほかに ${R.rows.length - shown.length}行あります（ヘッドレスの getCenterStats ですべて読めます）。`);
+    if (R.rows.length > shown.length) aiuiE('p', 'aiui-note', P1, `球数の多い順に ${shown.length}行を出しています。ほかに ${R.rows.length - shown.length}行あります（AI専用ヘッドレスモードで、すべて読めます）。`);
     ci4Defs(P1, [['要求が中央', '要求の区画が真ん中 ÷ 要求の記録がある球'], ['実投球が中央', '実際の投球の区画が真ん中 ÷ コースの記録がある球'], ['中央以外の要求→中央へ', '要求が真ん中以外で、実投球が真ん中に入った球 ÷ 要求が真ん中以外で、両方の記録がある球（逆球・抜け球の目安）'],
       ['中央の要求→中央を外れた', '要求が真ん中で、実投球が真ん中でなかった球 ÷ 要求が真ん中で、両方の記録がある球'], ['3ボールになった打席→四球', '投球前に3ボールになり、結果まで記録された打席のうち四球で終わった打席（申告敬遠の打席を除く）'],
       ['幅', '95%の幅（Wilson）。球数が少ないと幅が広くなります'], ['形成中', `要求の球が ${min}球に届かない行。比べるには少なすぎるため、印を付けて順位は付けません`]]);
@@ -92,11 +92,11 @@ function ci4AiSection(N, dlg, pane) {
     const bar = aiuiE('div', 'aifilters aiui-fbar', body);
     plogSel(bar, '単位', [['C', '捕手'], ['P', '投手'], ['X', 'バッテリー（捕手×投手）'], ['T', '守備球団']], CI4_UI.kind, v => { CI4_UI.kind = v || 'C'; run(); });
     const B = ci4Battery(N, CI4_UI.kind), shown = B.rows.slice(0, 40), K = B.kind;
-    aiuiE('p', 'aiui-note', body, `首振り・合意は捕手リードAIの年の集計（${ci4Esc(num(S.y))}年・全球団の公式戦・調整 ${ci4Esc(B.tuning || '未記録')}）、要求の達成は全試合の一球の記録（${B.plogYear != null ? B.plogYear + '年' : '記録なし'}）から数えます。2つは数える球の範囲がちがいます（下の定義）。物理エンジンのモードは記録に無いため分けていません。`);
+    aiuiE('p', 'aiui-note', body, `首振り・合意は捕手リードAIの年の集計（${ci4Esc(num(S.y))}年・全球団の公式戦・調整の版 ${ci4Esc(B.tuning || '未記録')}）、要求の達成は全試合の一球の記録（${B.plogYear != null ? B.plogYear + '年' : '記録なし'}）から数えます。2つは数える球の範囲がちがいます（下の定義）。物理エンジンのモードは記録に無いため分けていません。`);
     if (!B.rows.length) { aiuiE('p', 'aiui-note', body, 'この単位の記録がありません。'); return; }
     aiuiTbl(body, [K === 'C' ? '捕手' : K === 'P' ? '投手' : K === 'X' ? 'バッテリー' : '守備球団', '球数', '首振り率', ...(K === 'X' ? ['首振りなし'] : []), '合意区画どおり', '要求どおり', '要求の区画どおり', ''], shown.map(r => [
       ci4Esc(ci4Who(N, K, r.id)), r.n.toLocaleString(), ci4Cell(r.shake), ...(K === 'X' ? [ci4Cell(r.noShake)] : []), ci4Cell(r.agreedZone), ci4Cell(r.reqTZ), ci4Cell(r.reqZ), ci4Form(r.forming, `球数 ${r.n}＜${B.min}`)]), true);
-    if (B.rows.length > shown.length) aiuiE('p', 'aiui-note', body, `球数の多い順に ${shown.length}行を出しています。ほかに ${B.rows.length - shown.length}行あります（ヘッドレスの getBatteryTable ですべて読めます）。`);
+    if (B.rows.length > shown.length) aiuiE('p', 'aiui-note', body, `球数の多い順に ${shown.length}行を出しています。ほかに ${B.rows.length - shown.length}行あります（AI専用ヘッドレスモードで、すべて読めます）。`);
     ci4Defs(body, [...B.def.filter(d => K === 'X' || d[0] !== '首振りなし'), ['形成中', `球数が ${B.min}球に届かない行（順位を付けない）`]]);
   });
   // C6
@@ -104,13 +104,14 @@ function ci4AiSection(N, dlg, pane) {
     const A = ci4Audit(N, {});
     aiuiE('p', 'aiui-note', body, `${A.games}試合・${A.rows.toLocaleString()}球・理由 ${A.reasons.toLocaleString()}件を検査しました。範囲：${A.scope}。理由の文面は変えていません（検査に通らない理由があっても、印を付けるだけです）。`);
     aiuiTbl(body, ['検査', '対象', '通らない', '記録で決まらない', '対応する項目'], A.checks.map(c => [ci4Esc(c.label), c.n.toLocaleString(), c.fail ? `<span class="ci4-bad">${c.fail}</span>` : '<span class="ci4-ok">0</span>', c.skip ? c.skip.toLocaleString() : '—', ci4Esc(c.ci.join('・'))]), true);
+    // 2026-12-07 07:22 U-2 の見なおし2回目 指摘⑧：利用者に意味の分からない言葉（ヘッドレスの命令の名前・「記録」の後の番号・「調整」）を、「AI専用ヘッドレスモード」「記録の番号」「調整の版」にした（値は同じ）。
     // 2026-12-07 06:24 U-2 の見なおし 指摘3・8：札は通らない例の最初の8件まで。省いた件数を書く。見出しは「通らない例」とし、検査の名前を（）に入れる（あるべき状態の文が違反の見出しに読めたため）。
-    for (const c of A.checks) { for (const x of c.ex) aiuiE('p', 'ci4-ex', body, `通らない例（${c.label}）：${x.text || x.code || ''}（${x.why}・記録 ${x.row}）`);
-      if (c.fail > c.ex.length) aiuiE('p', 'aiui-note', body, `「${c.label}」の通らない ${c.fail}件のうち、上に出したのは最初の ${c.ex.length}件です（ほか ${c.fail - c.ex.length}件。ヘッドレスの getReasonAudit ですべて読めます）。`); }
+    for (const c of A.checks) { for (const x of c.ex) aiuiE('p', 'ci4-ex', body, `通らない例（${c.label}）：${x.text || x.code || ''}（${x.why}。記録の番号 ${x.row}）`);
+      if (c.fail > c.ex.length) aiuiE('p', 'aiui-note', body, `「${c.label}」の通らない ${c.fail}件のうち、上に出したのは最初の ${c.ex.length}件です（ほか ${c.fail - c.ex.length}件。AI専用ヘッドレスモードで、すべて読めます）。`); }
     const cs = A.conds.filter(c => c.n + c.skip > 0), bad = cs.filter(c => c.fail), top = cs.filter(c => !c.fail).slice(0, 12);
     const P = aiuiPanel(body, '規則の条件（記録で決まるものだけ）', 'list');
     aiuiTbl(P, ['条件', '確かめた', '成り立たない', '記録で決まらない', '項目'], [...bad, ...top].map(c => [ci4Esc(c.cond), c.n.toLocaleString(), c.fail ? `<span class="ci4-bad">${c.fail}</span>` : '0', c.skip.toLocaleString(), ci4Esc(c.ci || '—')]), true);
-    aiuiE('p', 'aiui-note', P, `使われた条件 ${cs.length}種のうち、成り立たなかったもの ${bad.length}種と、確かめた数の多いもの ${top.length}種を出しています（ほか ${cs.length - bad.length - top.length}種。ヘッドレスの getReasonAudit ですべて読めます）。判断のときの事実のうち記録に残らないもの（打者の読み・疲れの内訳など）は「記録で決まらない」に数え、合否を付けません。`);
+    aiuiE('p', 'aiui-note', P, `使われた条件 ${cs.length}種のうち、成り立たなかったもの ${bad.length}種と、確かめた数の多いもの ${top.length}種を出しています（ほか ${cs.length - bad.length - top.length}種。AI専用ヘッドレスモードで、すべて読めます）。判断のときの事実のうち記録に残らないもの（打者の読み・疲れの内訳など）は「記録で決まらない」に数え、合否を付けません。`);
   });
   // C1
   ci4Lazy(wrap, 'dict', '配球の監査：理由の辞書と文面の反復（読むだけ）', body => {

@@ -1,0 +1,4 @@
+part core (控えなし：O57zc8 から変えていない)
+part memo (控えなし：O57zc8 から変えていない)
+part trk changed
+part aud changed
