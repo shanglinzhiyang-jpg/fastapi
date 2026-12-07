@@ -2,3 +2,6 @@
 EXIT fhl_legacy 0
 SUMMARY pass 38 fail 0
 ==> fhl_shadow 23:06:34
+EXIT fhl_shadow 0
+SUMMARY pass 38 fail 0
+LANE_FH2_DONE 00:33:24
