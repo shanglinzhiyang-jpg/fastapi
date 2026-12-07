@@ -242,6 +242,7 @@ out/r106/done.txt:R101-DONE
 out/r106/p61_done.txt:P61-DONE
 out/r106/started.txt:r106 end 13:09:29
 out/r106/started.txt:r106 start 11:31:59
+out/r107/p61_done.txt:P61-DONE
 out/r107/started.txt:r107 start 13:22:38
 out/r107/wait_go.out:==> wait r106 end・CI4E_P1_DONE 12:41:37
 out/r107/wait_go.out:r107 start 13:22:38

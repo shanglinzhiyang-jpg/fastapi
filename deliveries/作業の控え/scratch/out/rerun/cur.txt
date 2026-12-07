@@ -218,17 +218,6 @@ out/r102/done.txt:R101-DONE
 out/r102/p61_done.txt:P61-DONE
 out/r102/started.txt:r102 end 06:14:48
 out/r102/started.txt:r102 start 22:55:16
-out/r103/bp5_map.log:EXIT 1
-out/r103/done.txt:R101-DONE
-out/r103/p61_done.txt:P61-DONE
-out/r103/started.txt:r103 end 08:18:35
-out/r103/started.txt:r103 start 06:57:29
-out/r104/bp5_map.log:EXIT 1
-out/r104/done.txt:R101-DONE
-out/r104/p61_done.txt:P61-DONE
-out/r104/started.txt:r104 end 09:57:47（resume.sh のあと）
-out/r104/started.txt:r104 resume start 09:04:07（再起動のあとの続き。resume.sh）
-out/r104/started.txt:r104 start 08:27:54
 out/r105/bp5_map.log:EXIT 1
 out/r105/done.txt:R101-DONE
 out/r105/p61_done.txt:P61-DONE
@@ -239,6 +228,7 @@ out/r106/done.txt:R101-DONE
 out/r106/p61_done.txt:P61-DONE
 out/r106/started.txt:r106 end 13:09:29
 out/r106/started.txt:r106 start 11:31:59
+out/r107/p61_done.txt:P61-DONE
 out/r107/started.txt:r107 start 13:22:38
 out/r107/wait_go.out:==> wait r106 end・CI4E_P1_DONE 12:41:37
 out/r107/wait_go.out:r107 start 13:22:38
