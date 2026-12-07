@@ -1,0 +1,64 @@
+{
+ "html": "dot-npb.O57zf9.html",
+ "save": "b1ui_shadow.json",
+ "days": 2,
+ "steps": [
+  {
+   "name": "wait",
+   "nDiff": 5,
+   "diffs": [
+    {
+     "p": "state.npb.ai1035Arc.g.4.st",
+     "a": "\"saving\"",
+     "b": "\"ok\""
+    },
+    {
+     "p": "state.npb.ai1035Arc.g.5.st",
+     "a": "\"saving\"",
+     "b": "\"ok\""
+    },
+    {
+     "p": "state.npb.ai1035Arc.g.6.st",
+     "a": "\"saving\"",
+     "b": "\"ok\""
+    },
+    {
+     "p": "state.npb.ai1035Arc.g.7.st",
+     "a": "\"saving\"",
+     "b": "\"ok\""
+    },
+    {
+     "p": "state.npb.ai1035Arc.g.8.st",
+     "a": "\"saving\"",
+     "b": "\"ok\""
+    }
+   ]
+  },
+  {
+   "name": "finalCenter",
+   "nDiff": 0,
+   "diffs": []
+  },
+  {
+   "name": "card配球分析",
+   "nDiff": 0,
+   "diffs": []
+  },
+  {
+   "name": "src_ai",
+   "nDiff": 0,
+   "diffs": []
+  },
+  {
+   "name": "expand_vsh",
+   "nDiff": 0,
+   "diffs": []
+  },
+  {
+   "name": "reopen",
+   "nDiff": 0,
+   "diffs": []
+  }
+ ],
+ "errs": []
+}

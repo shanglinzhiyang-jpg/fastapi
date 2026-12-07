@@ -19,6 +19,9 @@ const INIT = () => { window.__TM_TEST = 1; window.confirm = () => true; window.a
     await P.goto('file://' + path.resolve(file), { waitUntil: 'load', timeout: 180000 }); await P.waitForTimeout(1200);
     await P.evaluate(j => { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, stJ); await P.waitForTimeout(300);
     for (let d = 0; d < days; d++) await P.evaluate(d => { const G = window.__game, N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; window.__reseed('day' + d); G.soloNextDay(); G.morningNotes = []; }, d);
+    // 版3：日を進めたあと、捕手リードの記録の保存（ai1035Arc.g の st が 'saving'）が終わるまで待ってから測る（最大 15 秒。待った時間と残りを書く）。
+    // 版2 では、この保存が hash0 のあとに終わって状態 A のハッシュが変わった（b1ui_hashprobe.js で、タブを開く各段の差は 0 と確かめた）
+    st.arcWait = await P.evaluate(async () => { const t0 = performance.now(); const left = () => { const N = window.__game.state.npb, A = N && N.ai1035Arc, g = A && A.g; return g ? Object.values(g).filter(e => e && e.st === 'saving').length : 0; }; while (left() && performance.now() - t0 < 15000) await new Promise(r => setTimeout(r, 100)); return { ms: Math.round(performance.now() - t0), saving: left() }; });
     const W = ms => P.waitForTimeout(ms || 250);
     const hash = () => P.evaluate(() => { const s = JSON.stringify(window.__game.state); let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16) + ':' + s.length; });
     const open = () => P.evaluate(async () => { const d0 = document.querySelector('#npb-ai-strategy'); if (d0) d0.remove(); const ev = window.__tmEval, G = window.__game, sc = G.stack[G.stack.length - 1]; ev('finalCenter')(sc, ev('CUR_N')); await new Promise(r => setTimeout(r, 300)); });
@@ -86,7 +89,7 @@ const INIT = () => { window.__TM_TEST = 1; window.confirm = () => true; window.a
       st.hash1 = await hash(); st.hashSame = st.hash0 === st.hash1;
     } catch (e) { st.toolError = String(e && e.stack || e).slice(0, 800); }
     st.errs = errs.slice(0, 20); st.nErr = errs.length; put(); await ctx.close();
-    console.log('B1UI', key, JSON.stringify({ found: st.check && st.check.found, records: st.check && st.check.records, misN: st.check && st.check.misN, n: st.check && st.check.n, more: st.more, allGames: st.allGames, hashSame: st.hashSame, nErr: st.nErr, toolError: st.toolError ? 'yes' : undefined }));
+    console.log('B1UI', key, JSON.stringify({ found: st.check && st.check.found, records: st.check && st.check.records, misN: st.check && st.check.misN, n: st.check && st.check.n, more: st.more, allGames: st.allGames, hashSame: st.hashSame, arcWait: st.arcWait, nErr: st.nErr, toolError: st.toolError ? 'yes' : undefined }));
   };
   await run('A', shF, DAYS); await run('B', shF, 0); await run('C', lgF, 0);
   put(); console.log('B1UI_DONE'); await b.close();

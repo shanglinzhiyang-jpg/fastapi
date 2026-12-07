@@ -3,6 +3,7 @@
 // 前の版（O57zf8）でも同じ手順で回し、前の版では仮の ID が残ること（＝不具合がブラウザでも起きること）を対照として見る。
 // 使い方（harness で）：node ../work/f512/f512_br.js <html> <out.json> [seed=21] [days=2]
 // 書いた時刻はファイルの保存の時刻を見ること
+// 版2：お知らせの選択肢はオブジェクト（{label, right, sub}）なので、label の文字で「試合開始」を探す（版1は String(物) で '[object Object]' になり、試合が始まらなかった）。
 const fs = require('fs'), path = require('path');
 const { boot, newMgrGame, days } = require(path.resolve(__dirname, '../../harness/lib.js'));
 const [html, out, seedA, daysA] = process.argv.slice(2);
@@ -36,7 +37,7 @@ const SNAP = () => {
     await W(2500);
     let started = false;
     for (let k = 0; k < 240; k++) {
-      const st = await p.evaluate(() => { const sc = window.__game.stack.at(-1), m = sc && sc.modal; return { lv: !!window.__lv, done: window.__lvDone, m: m ? { title: String(m.title || ''), items: (m.items || []).map(t => String(t).slice(0, 40)) } : null }; });
+      const st = await p.evaluate(() => { const sc = window.__game.stack.at(-1), m = sc && sc.modal; return { lv: !!window.__lv, done: window.__lvDone, m: m ? { title: String(m.title || ''), items: (m.items || []).map(t => (t && typeof t === 'object' ? String(t.label == null ? '' : t.label) : String(t)).slice(0, 40)) } : null }; });
       if (st.lv) started = true;
       if (st.done) { R.lvDone = st.done; break; }
       if (st.m) {

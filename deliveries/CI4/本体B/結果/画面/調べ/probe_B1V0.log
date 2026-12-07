@@ -1,0 +1,8 @@
+heavy.sh: browser を待つ（見積もりの合計 13200 MiB＋2600／上限 13500・空き 9459 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 65 秒待って始めた
+PROBE dot-npb.B1V0.html wait:5 finalCenter:0 card配球分析:0 src_ai:0 expand_vsh:0 reopen:0 errs 0
+   wait state.npb.ai1035Arc.g.4.st "saving" -> "ok"
+   wait state.npb.ai1035Arc.g.5.st "saving" -> "ok"
+   wait state.npb.ai1035Arc.g.6.st "saving" -> "ok"
+   wait state.npb.ai1035Arc.g.7.st "saving" -> "ok"
+   wait state.npb.ai1035Arc.g.8.st "saving" -> "ok"

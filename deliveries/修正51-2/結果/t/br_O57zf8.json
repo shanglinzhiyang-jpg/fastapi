@@ -1,0 +1,2836 @@
+{
+ "html": "dot-npb.O57zf8.html",
+ "seed": 21,
+ "days": 2,
+ "modals": [
+  {
+   "k": 0,
+   "title": "試合采配の使い方（はじめに）",
+   "items": []
+  },
+  {
+   "k": 1,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 2,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 3,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 4,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 5,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 6,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 7,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 8,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 9,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 10,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 11,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 12,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 13,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 14,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 15,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 16,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 17,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 18,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 19,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 20,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 21,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 22,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 23,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 24,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 25,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 26,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 27,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 28,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 29,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 30,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 31,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 32,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 33,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 34,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 35,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 36,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 37,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 38,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 39,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 40,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 41,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 42,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 43,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 44,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 45,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 46,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 47,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 48,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 49,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 50,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 51,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 52,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 53,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 54,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 55,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 56,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 57,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 58,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 59,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 60,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 61,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 62,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 63,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 64,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 65,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 66,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 67,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 68,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 69,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 70,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 71,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 72,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 73,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 74,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 75,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 76,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 77,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 78,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 79,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 80,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 81,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 82,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 83,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 84,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 85,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 86,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 87,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 88,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 89,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 90,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 91,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 92,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 93,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 94,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 95,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 96,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 97,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 98,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 99,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 100,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 101,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 102,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 103,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 104,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 105,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 106,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 107,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 108,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 109,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 110,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 111,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 112,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 113,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 114,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 115,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 116,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 117,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 118,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 119,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 120,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 121,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 122,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 123,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 124,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 125,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 126,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 127,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 128,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 129,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 130,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 131,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 132,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 133,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 134,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 135,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 136,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 137,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 138,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 139,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 140,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 141,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 142,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 143,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 144,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 145,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 146,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 147,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 148,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 149,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 150,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 151,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 152,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 153,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 154,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 155,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 156,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 157,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 158,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 159,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 160,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 161,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 162,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 163,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 164,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 165,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 166,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 167,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 168,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 169,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 170,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 171,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 172,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 173,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 174,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 175,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 176,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 177,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 178,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 179,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 180,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 181,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 182,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 183,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 184,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 185,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 186,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 187,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 188,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 189,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 190,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 191,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 192,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 193,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 194,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 195,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 196,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 197,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 198,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 199,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 200,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 201,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 202,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 203,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 204,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 205,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 206,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 207,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 208,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 209,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 210,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 211,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 212,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 213,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 214,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 215,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 216,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 217,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 218,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 219,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 220,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 221,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 222,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 223,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 224,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 225,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 226,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 227,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 228,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 229,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 230,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 231,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 232,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 233,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 234,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 235,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 236,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 237,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 238,
+   "title": "先発の降板ライン",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "k": 239,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]",
+    "[object Object]"
+   ]
+  },
+  {
+   "after": 0,
+   "title": "先発の降板ライン"
+  },
+  {
+   "after": 1,
+   "title": "試合前の作戦ボード"
+  },
+  {
+   "after": 2,
+   "title": "先発の降板ライン"
+  },
+  {
+   "after": 3,
+   "title": "試合前の作戦ボード"
+  },
+  {
+   "after": 4,
+   "title": "先発の降板ライン"
+  },
+  {
+   "after": 5,
+   "title": "試合前の作戦ボード"
+  },
+  {
+   "after": 6,
+   "title": "先発の降板ライン"
+  },
+  {
+   "after": 7,
+   "title": "試合前の作戦ボード"
+  },
+  {
+   "after": 8,
+   "title": "先発の降板ライン"
+  },
+  {
+   "after": 9,
+   "title": "試合前の作戦ボード"
+  }
+ ],
+ "steps": 0,
+ "dayAfter": 3,
+ "before": {
+  "y": "2004",
+  "done": 4,
+  "day": 3,
+  "nG": 24,
+  "tmp": [],
+  "live": [],
+  "liveG": [],
+  "nHr": 56,
+  "hrFb": [],
+  "hrLive": [],
+  "onDay": 721530
+ },
+ "started": true,
+ "lvErr": null,
+ "after": {
+  "y": "2004",
+  "done": 4,
+  "day": 3,
+  "nG": 24,
+  "tmp": [],
+  "live": [],
+  "liveG": [],
+  "nHr": 56,
+  "hrFb": [],
+  "hrLive": [],
+  "onDay": 721530
+ },
+ "liveNew": [],
+ "errs": [],
+ "nErr": 0,
+ "verdict": "UNVERIFIED",
+ "why": "started=true lvDone=undefined liveNew=0"
+}
