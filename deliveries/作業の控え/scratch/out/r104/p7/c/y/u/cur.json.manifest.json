@@ -1,9 +1,9 @@
 {
  "schemaVersion": "1.0",
  "tool": "ai-direct-command-1.14",
- "revision": 3,
- "sha256": "1f9974e836858b72e6993e5bd421130c25ae419adbfb1620546e7c98750981df",
- "savedAt": "2026-12-07T09:49:07.320Z",
+ "revision": 5,
+ "sha256": "f1b5669e92bb4f075a20c6154eb1aca6317e9de2e6e5e611f81d617aceca03c5",
+ "savedAt": "2026-12-07T09:49:45.231Z",
  "engine": {
   "source": "dot-npb.O57zc9.html",
   "sha256": "19c42f88a23bc62166d249849cd66daa741e1016a597d12fa15be916a34534ab",
@@ -11,8 +11,8 @@
  },
  "engineVersion": "1.0.0",
  "team": "G",
- "year": 2004,
- "date": "2004-10-01",
- "phase": "offseason",
+ "year": 2005,
+ "date": "2005-04-07",
+ "phase": "regularSeason",
  "requests": {}
 }

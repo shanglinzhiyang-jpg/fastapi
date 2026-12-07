@@ -280,3 +280,8 @@
 - r104 の続き：out/r104/resume.sh（run.sh・p61.sh と同じコマンドで、止まった3本 r49_ui・bp4_commit・p61_years と、始まっていなかった 23 本だけ）。止まった記録は *.interrupted_0859 の名前で残した（r49_ui.log・r49shots・bp4_commit.log・p61_years.log・p61/years）。started.txt に「r104 resume start」を足した。
 - RL1 の続き：out/rl/rl_a2.sh（innsave・x_ils1〜5）・rl_b2.sh（state_hash の残り3本・比べ・ci4_real・ci4_ui）・rl_c2.sh（adv_O57zd1・比べ）。止まった記録は a/innsave.log・b/sh_O57zc9_d0.log・c/adv_O57zd1.log に .interrupted_0859 をつけて残した。
 - 見張り：out/rerun/watch4.sh（watch3 の写しに r105 と RL の列の終わった試験を足した）。
+
+## r104 の終わり（09:59 に書いた）
+- r104（O57zc9、resume.sh の続きをふくむ）は 09:57:47 に終わった（started.txt）。regcmp（r103 と比べる）：同じ 818・合否が変わった 2（BP4-UI3 の json と log、不合格→合格）・片方だけ 0。結果は out/r104/regcmp_r103_r104.txt。
+- BP4-UI3 は前から分かっている盗塁の取り消しの守備記録の不具合の試験（別の直しで扱う）。r102 合格→r103 不合格→r104 合格。
+- r105（O57zd1）を 09:58:38 に始めた（out/r105/go.sh）。
