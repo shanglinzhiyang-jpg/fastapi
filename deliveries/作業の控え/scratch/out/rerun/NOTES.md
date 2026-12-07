@@ -107,4 +107,4 @@
 
 ## 2026-12-07 03:28 C の physics-v1（fhl_physics-v1）合格
 - laneFH1 が終わった（03:26:56）。fhl_physics-v1：39 合格・0 不合格（C-1 16・C-1d 18・C-2 5。止まる点 26 すべて元と同じ、止まらない点 8 は対照と同じ）。legacy・shadow は各 38 合格（止まる点 25・止まらない点 9）。→ C-1〜C-3 は3モードとも合格。報告の C の行に書いた。
-- r101f の final.out は 03:26:56 に end と書いたが、laneFH3（d1_after_physics-v1、D-1 のヘッドレスの physics-v1）はまだ動いている（final は FH1 までを待つ台本）。
+- r101f の final.out は 03:26:56 に end と書いたが、laneFH3（d1_after_physics-v1、D-1 のヘッドレスの physics-v1）はまだ動いている（final.sh は自分で起こした6つの列 FH1・FH2・FB1・FB2・RF・D1B だけを待つ。laneFH3 は別の台本 laneFH3.sh。確かめた）。
