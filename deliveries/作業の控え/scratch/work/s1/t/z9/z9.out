@@ -5,3 +5,6 @@ EXIT z9_O57w_leg_none 0
 EXIT z9_O57w_leg_ui 0
 {"file":"dot-npb.O57w.html","days":6,"pre":"ui","nPre":819,"hash":"d085dd18a77e6571","simRandPerDay":[2684,2013,2158,2911,2011,2120],"errors":[]}
 ==> z9_O57w_leg_old 02:07:25
+EXIT z9_O57w_leg_old 0
+{"file":"dot-npb.O57w.html","days":6,"pre":"old","nPre":819,"hash":"d085dd18a77e6571","simRandPerDay":[2684,2013,2158,2911,2011,2120],"errors":[]}
+==> z9_O57w_ph_none 02:50:57
