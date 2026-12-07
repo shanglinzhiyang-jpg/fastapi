@@ -1,0 +1,1 @@
+ほかに渡したもの（この納品の別の場所にある物）：tm_O53_99_zzci4b.js（道具/）、diff・hlapi・readme の差（結果/）、AUDIT_DECISION_PATH.md・CI4_BODY_A_PLAN.md（この納品の頭）、dot-npb.O57zf1.html・headless-api.js（次の納品の HTML・ヘッドレス）、A5 の写真（結果/b/shots）。

@@ -1,0 +1,1 @@
+写真は photos_c2（O57ze5・O57ze6 の場面の写真 170 枚）と photos_analysis（8 枚）。作業場所 work/ci4f/review7/data/ にある。O57ze6 側の写真は 結果/写真/pairs にも並べてある。

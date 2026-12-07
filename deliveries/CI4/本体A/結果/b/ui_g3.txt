@@ -1,0 +1,2 @@
+A5-G3 ('legacy', 320) 題名 same 項目 same 説明の文で足した所 '\n捕手の新しい評価（CI4）：legacy' PASS
+A5-G3 ('legacy', 390) 題名 same 項目 same 説明の文で足した所 '\n捕手の新しい評価（CI4）：legacy' PASS
