@@ -4,6 +4,7 @@
 // node ci4_own.js <headlessDir> <out.json> --save <save.json> --oldeng     （F-T11 の後半：新しい headless-api.js と古いエンジンの組み合わせ）
 //   ・期待の値は、道具が S.ai1035.recent（記録）から別に数える（命令の答えを使わない）。
 //   ・版2（2026-12-07）：終わりに process.exit を足した（検査の中身は同じ）。
+//   ・版3（2026-12-07、第2段.2b-2 の G-T11）：--keys cut,… で、F-T4e の「試合の欄」に足してよい名前を渡せるようにした（渡さなければ版2と同じ）。
 //   ・F-T6・F-T7 は記録や設定を書きかえるので、ほかの検査のあと・別の実行で行い、セーブしない（捨てる）。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), hd = a[0], outF = a[1], opt = k => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : null; }, flag = k => a.includes('--' + k);
@@ -13,7 +14,7 @@ const body = r => { if (!r || typeof r !== 'object' || Array.isArray(r)) return 
 const R = { hd: path.basename(hd), save: opt('save') ? path.basename(opt('save')) : null, checks: [], data: {} }, put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
 const C = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok === 'UNV' ? 'UNVERIFIED' : ok ? 'PASS' : 'FAIL'; R.checks.push({ id, d, st, v }); console.log(st, id, JSON.stringify(v).slice(0, 700)); put(); };
 const cp = o => JSON.parse(JSON.stringify(o));
-const GAME_KEYS = ['key', 'y', 'round', 'day', 'home', 'away', 'score', 'n', 'rows'];
+const GAME_KEYS = ['key', 'y', 'round', 'day', 'home', 'away', 'score', 'n', 'rows'].concat(String(opt('keys') || '').split(',').filter(Boolean));
 async function open(seed) {
   const H = new DotHeadless({ seed, quiet: true });
   const r = await H.run({ command: 'loadSave', args: { path: path.resolve(opt('save')) } }); if (r.ok === false) throw new Error('loadSave ' + JSON.stringify(r.error));

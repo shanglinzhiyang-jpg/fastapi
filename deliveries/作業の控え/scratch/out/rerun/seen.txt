@@ -202,6 +202,33 @@ out/ci4e3/ci4e3_b.out:EXIT sh_O57ze3_d0 0
 out/ci4e3/ci4e3_b.out:EXIT sh_O57ze3_d1 0
 out/ci4e3/ci4e3_go.out:CI4E3_ALL_DONE 14:34:21
 out/ci4e3/ci4e3_go.out:ci4e3 start 14:18:24
+out/ci4e4/ci4e4_a.out:CI4E4_A_DONE 14:53:04
+out/ci4e4/ci4e4_a.out:CI4_OWN2_DONE
+out/ci4e4/ci4e4_a.out:CI4_OWN_DONE
+out/ci4e4/ci4e4_a.out:E-T2(b) PASS
+out/ci4e4/ci4e4_a.out:EXIT fix2_152q 0
+out/ci4e4/ci4e4_a.out:EXIT fix2_cmp 0
+out/ci4e4/ci4e4_a.out:EXIT memo_152q 0
+out/ci4e4/ci4e4_a.out:EXIT own2_152q 0
+out/ci4e4/ci4e4_a.out:EXIT own2_oldeng 0
+out/ci4e4/ci4e4_a.out:EXIT own_152q 0
+out/ci4e4/ci4e4_a.out:EXIT qcmp22 0
+out/ci4e4/ci4e4_a.out:EXIT quick 0
+out/ci4e4/ci4e4_a.out:EXIT same_hl 0
+out/ci4e4/ci4e4_a.out:FAIL G-T5d {"ok":true,"hasGames":true}
+out/ci4e4/ci4e4_a.out:UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+out/ci4e4/ci4e4_a.out:UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+out/ci4e4/ci4e4_b.out:CI4E4_B_DONE 14:53:03
+out/ci4e4/ci4e4_b.out:EXIT qa_O57ze4 0
+out/ci4e4/ci4e4_b.out:EXIT qa_diff 0
+out/ci4e4/ci4e4_b.out:EXIT real 0
+out/ci4e4/ci4e4_b.out:EXIT sh_O57ze4_d0 0
+out/ci4e4/ci4e4_b.out:EXIT sh_O57ze4_d1 0
+out/ci4e4/ci4e4_c.out:CI4E4_C_DONE 14:46:18
+out/ci4e4/ci4e4_c.out:EXIT own2_g8c 0
+out/ci4e4/ci4e4_c.out:EXIT own2_oldeng2 0
+out/ci4e4/ci4e4_go.out:CI4E4_ALL_DONE 14:53:04
+out/ci4e4/ci4e4_go.out:ci4e4 start 14:42:39
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -267,6 +294,7 @@ out/r107/started.txt:r107 start 13:22:38
 out/r107/wait_go.out:==> wait r106 end・CI4E_P1_DONE 12:41:37
 out/r107/wait_go.out:r107 start 13:22:38
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE 14:21:50
+out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE
