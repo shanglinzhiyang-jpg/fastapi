@@ -3,6 +3,7 @@
 // node ci4_own.js <headlessDir> <out.json> --save <save.json> [--games 2] [--seed 31]
 // node ci4_own.js <headlessDir> <out.json> --save <save.json> --oldeng     （F-T11 の後半：新しい headless-api.js と古いエンジンの組み合わせ）
 //   ・期待の値は、道具が S.ai1035.recent（記録）から別に数える（命令の答えを使わない）。
+//   ・版2（2026-12-07）：終わりに process.exit を足した（検査の中身は同じ）。
 //   ・F-T6・F-T7 は記録や設定を書きかえるので、ほかの検査のあと・別の実行で行い、セーブしない（捨てる）。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), hd = a[0], outF = a[1], opt = k => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : null; }, flag = k => a.includes('--' + k);
@@ -34,7 +35,7 @@ function expect(N, my) {
   if (flag('oldeng')) {   // F-T11 の後半
     const H = await open(seed); const r = await H.run({ command: 'getOwnSignHistory', args: {} });
     C('F-T11b', '古いエンジン（hlCi4 に own が無い）では誤りで、答えを作らない', r.ok === false && ['NOT_AVAILABLE', 'BAD_ARGS'].includes(r.error && r.error.code) && !('games' in r), { ok: r.ok, code: r.error && r.error.code, msg: r.error && String(r.error.message).slice(0, 80) });
-    console.log('CI4_OWN_DONE'); return;
+    console.log('CI4_OWN_DONE'); process.exit(process.exitCode || 0);
   }
   const H = await open(seed); const N = () => H._need(), my = H._myTeam(N());
   R.data.my = my; R.data.recent = ((N().S.ai1035 || {}).recent || []).map(g => ({ key: g.key, home: g.home, away: g.away, rows: (g.rows || []).length }));
@@ -89,5 +90,5 @@ function expect(N, my) {
     if (N2.mgr) N2.mgr.team = null; if (N2.me) N2.me.team = null;
     const r7b = H2.getOwnSignHistory({});
     C('F-T7b', '自分の球団を無しにすると、試合 0・球 0', r7b.team === null && r7b.games.length === 0 && r7b.total === 0, { team: r7b.team, games: r7b.games.length, total: r7b.total }); }
-  console.log('CI4_OWN_DONE');
-})().catch(e => { C('ERR', '道具の誤り', false, String(e && e.stack || e).slice(0, 600)); console.log('CI4_OWN_DONE'); process.exitCode = 1; });
+  console.log('CI4_OWN_DONE'); process.exit(process.exitCode || 0);   // 版2：ヘッドレスを開いたままだと Node が終わらない（1回目の own_152p で、検査がすべて終わったあとも残った）ので、明示的に終える
+})().catch(e => { C('ERR', '道具の誤り', false, String(e && e.stack || e).slice(0, 600)); console.log('CI4_OWN_DONE'); process.exit(1); });
