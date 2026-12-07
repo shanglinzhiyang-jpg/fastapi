@@ -1,2 +1,6 @@
 k4_146 終わり 03:36:42
 ==> k3 03:36:42
+EXIT k3 0
+EXIT k34cmp 0
+SUMMARY pass 3 fail 1
+==> k1_legacy_headless152d 04:11:32

@@ -1,0 +1,5 @@
+FAIL K-4 {"diff":[],"okAll":false,"errs":[["getPitchLog{\"gameId\":\"@recent0\"}","NO_LOG"],["getPitchLog{\"gameId\":\"@recentLast\"}","NO_LOG"]]}
+PASS K-4b {"with":{"save":"f760013471b8ed01","rng":"2212132196","clock":"34.82000000000164"},"without":{"save":"f760013471b8ed01","rng":"2212132196","clock":"34.82000000000164"}}
+PASS K-3 {"bad":[],"roChanged":0,"n":10}
+PASS P-3 {"getLeadDictionary{}":[8,13.01741299778223],"getReasonAudit{}":[8,14.871807999908924],"getReasonAudit{\"detail\":true}":[8,7.885134000331163],"getCenterStats{\"by\":\"team\"}":[1,0.18028200045228004],"getCenterStats{\"by\":\"count\"}":[1,0.12990599870681763],"getCountTable{}":[1,0.11193300038576126],"getBatteryTable{\"kind\":\"C\"}":[2,1.928863998502493],"getBatteryTable{\"kind\":\"P\"}":[3,2.923668999224901],"getBatteryTable{\"kind\":\"X\"}":[6,5.220993001013994],"getBatteryTable{\"kind\":\"T\"}":[2,3.0120870023965836]}
+SUMMARY pass 3 fail 1
