@@ -5,6 +5,7 @@
 //   ・期待の値は、道具が S.ai1035.recent（記録）から別に数える（命令の答えを使わない）。
 //   ・記録や設定を書きかえる検査（G-T5c・G-T7・G-T9b・G-T8）は、それぞれ別に開いた実行で行い、セーブしない（捨てる）。
 //   ・G-T9b は**作った記録**（本物の試合の行を写して 600 行にし、pitches を書きかえる）の試験。
+//   ・版2（2026-12-07、計画 §5）：--oldeng に --id G-T5d-2 を渡せるようにした（検査の名前だけ）。--g8c で G-T13 と G-T8c（'all' で1つ・元にもどして1つ、を混ざるまで 12 回まで）だけを行う。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), hd = a[0], outF = a[1], opt = k => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : null; }, flag = k => a.includes('--' + k);
 const API = require(path.resolve(hd) + '/headless-api.js'), { DotHeadless } = API;
@@ -38,7 +39,25 @@ const isErr = (r, code) => r && r.ok === false && r.error && r.error.code === co
   C('G-T13', '出力に種・セーブ・エンジンと headless-api.js の sha256・ヘッドレスのフォルダを書いた', !!(R.data.cond.saveSha256 && R.data.cond.engineSha256 && R.data.cond.apiSha256), R.data.cond);
   if (flag('oldeng')) {   // G-T5d
     const H = await open(); const r = await own(H, {});
-    C('G-T5d', '古いエンジン（hlCi4 に own が無い）では誤り NOT_AVAILABLE で、答えを作らない', isErr(r, 'NOT_AVAILABLE'), { ok: r.ok, code: r.error && r.error.code, msg: r.error && r.error.message, hasGames: 'games' in r });
+    C(opt('id') || 'G-T5d', '古いエンジン（hlCi4 に own が無い）では誤り NOT_AVAILABLE で、答えを作らない', isErr(r, 'NOT_AVAILABLE'), { ok: r.ok, code: r.error && r.error.code, msg: r.error && r.error.message, hasGames: 'games' in r });
+    console.log('CI4_OWN2_DONE'); process.exit(process.exitCode || 0);
+  }
+  if (flag('g8c')) {   // G-T8c（計画 §5）
+    const H3 = await open(); const N3 = H3._need(), my3 = H3._myTeam(N3), had = Object.prototype.hasOwnProperty.call(N3, 'ai1035Log'), orig = N3.ai1035Log;
+    const recent = () => (N3.S.ai1035 || {}).recent || [], mixed = () => recent().some(g => isOwn(g, my3)) && recent().some(g => g && !isOwn(g, my3));
+    const recSum = () => recent().map(g => [g.key, g.home, g.away, (g.rows || []).length]); const tries = []; let ok = false;
+    for (let i = 0; i < 12 && !ok; i++) {
+      N3.ai1035Log = 'all'; const s1 = await H3.run({ command: 'advanceGames', args: { n: 1 } });
+      if (had) N3.ai1035Log = orig; else delete N3.ai1035Log; const s2 = await H3.run({ command: 'advanceGames', args: { n: 1 } });
+      tries.push({ i, a: s1.ok !== false, b: s2.ok !== false, got: [s1.gamesAdvanced, s2.gamesAdvanced], recent: recSum() }); ok = mixed();
+      if (s1.ok === false || s2.ok === false) break; }
+    R.data.g8c = tries;
+    if (ok) { const E8 = expect(N3, my3), r = await own(H3, {}), rows = (r.games || []).flatMap(g => g.rows || []);
+      C('G-T8c', "'all' で1つ・元にもどして1つ進めて混ざった recent で1回呼ぶ：返す試合は自分の試合だけ・excluded.otherGames が数えた数と同じ・行はすべて自分の球団", r.ok !== false && E8.games.length >= 1 && E8.otherGames >= 1 && r.games.length === E8.games.length && r.games.every(g => isOwn(g, my3)) && r.excluded.otherGames === E8.otherGames && rows.every(x => x.team === my3) && r.total === E8.total,
+        { tries: tries.length, recent: recSum(), games: (r.games || []).map(g => g.key), otherGames: r.excluded && r.excluded.otherGames, expectOther: E8.otherGames, total: r.total, expectTotal: E8.total });
+      const other = recent().find(g => g && !isOwn(g, my3)), ro = await own(H3, { game: other.key });
+      C('G-T8c2', 'ほかの試合の key を game に渡す → gameFound 真・試合 0・excluded.otherGames 1', ro.ok !== false && ro.gameFound === true && ro.games.length === 0 && ro.excluded.otherGames === 1, { key: other.key, gameFound: ro.gameFound, games: ro.games && ro.games.length, otherGames: ro.excluded && ro.excluded.otherGames });
+    } else C('G-T8c', '12 回くり返しても混ざらなかった（未確認）', 'UNV', { tries });
     console.log('CI4_OWN2_DONE'); process.exit(process.exitCode || 0);
   }
   const H = await open(); const N = () => H._need(), my = H._myTeam(N());
