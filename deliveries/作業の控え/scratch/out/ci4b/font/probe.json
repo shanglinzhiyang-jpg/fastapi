@@ -1,0 +1,47 @@
+{
+ "案": {
+  "inDot": true,
+  "inkSerif": 144,
+  "inkMono": 144
+ },
+ "代": {
+  "inDot": true,
+  "inkSerif": 77,
+  "inkMono": 77
+ },
+ "対": {
+  "inDot": true,
+  "inkSerif": 87,
+  "inkMono": 87
+ },
+ "投": {
+  "inDot": true,
+  "inkSerif": 109,
+  "inkMono": 109
+ },
+ "手": {
+  "inDot": true,
+  "inkSerif": 85,
+  "inkMono": 85
+ },
+ "希": {
+  "inDot": true,
+  "inkSerif": 109,
+  "inkMono": 109
+ },
+ "望": {
+  "inDot": true,
+  "inkSerif": 140,
+  "inkMono": 140
+ },
+ "首": {
+  "inDot": true,
+  "inkSerif": 131,
+  "inkMono": 131
+ },
+ "振": {
+  "inDot": true,
+  "inkSerif": 132,
+  "inkMono": 132
+ }
+}

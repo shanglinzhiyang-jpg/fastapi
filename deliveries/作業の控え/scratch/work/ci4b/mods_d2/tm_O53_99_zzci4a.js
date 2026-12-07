@@ -132,11 +132,11 @@ function ci4Count12(C, f) {
 // 1035 の年の集計（S.ai1035.stat：全球団の公式戦）と、全試合の一球の記録（N.plog の要求と実投球）を、定義と分母をつけて1つの表にする
 // 2026-12-07 06:24 U-2 の見なおし 指摘8：定義の文から開発用の名前（S.ai1035.stat・shake÷n・miss÷n・N.plog・finalFacts）を外した。数え方は変えていない。
 const CI4_BAT_DEF = [
-  ['球数', '1035 の年の集計の球数（手動・作戦・申告敬遠の球をふくむ全投球）'],
+  ['球数', '捕手リードAIの年の集計の球数（手動・作戦・申告敬遠の球をふくむ全投球）'],
   ['首振り率', '首振りが1回以上あった球 ÷ 全投球（捕手リードAIの年の集計）'],
-  ['首振りなし', '首振りなしで合意した球 ÷ 1035 が判断した球（手動・作戦を除く。組の行だけ：same÷diagN）'],
+  ['首振りなし', '首振りなしで合意した球 ÷ 捕手リードAIが判断した球（手動・作戦を除く。組の行だけ）'],
   ['合意区画どおり', '実投球の区画が合意の区画と同じだった球 ÷ 全投球（＝1 − 合意の区画から外れた球 ÷ 全投球）'],
-  ['要求どおり', '捕手の要求（1035 の第1候補）と実投球の球種・区画がどちらも同じ ÷ 要求の記録がある球（申告敬遠を除く。全試合の一球の記録）'],
+  ['要求どおり', '捕手の要求（捕手リードAIの第1候補）と実投球の球種・区画がどちらも同じ ÷ 要求の記録がある球（申告敬遠を除く。全試合の一球の記録）'],
   ['要求の区画どおり', '捕手の要求の区画と実投球の区画が同じ ÷ 要求の記録がある球（同上）']];
 // 要求の達成（一球の記録の部分）：C と単位 K だけで決まる（P-1 のメモの対象。memo_ci4.js）。[鍵, { n, tz, z }] の並び
 function ci4BatPlog(C, K) {
@@ -164,7 +164,7 @@ function ci4Battery(N, kind, y) {
 const CI4_CHECKS = {
   'stage.request': { ci: ['CI-264', 'CI-267'], label: '要求の理由：捕手がサインを出した球だけ・理由の候補＝記録の捕手の要求' },
   'stage.agreement': { ci: ['CI-264', 'CI-265'], label: '合意の理由：首振りがあった球だけ・理由の候補＝記録の合意' },
-  'stage.manual': { ci: ['CI-267'], label: '申告敬遠・手動の球に自動の理由が無い。作戦で決めた球（1035 は判断の理由を記録する）は、画面で捕手の判断と分けて出す' },
+  'stage.manual': { ci: ['CI-267'], label: '申告敬遠・手動の球に自動の理由が無い。作戦で決めた球（捕手リードAIは判断の理由を記録する）は、画面で捕手の判断と分けて出す' },
   'text.slots': { ci: ['CI-206', 'CI-207', 'CI-248', 'CI-253'], label: '文面の差し込み（球種・コース・前の球・投手）が記録と一致（前の球は実投球）' },
   'group.dup': { ci: ['CI-270'], label: '同じ球の同じ段階で、同じ群の理由を重ねない・同じ規則を重ねない' },
   'compare': { ci: ['CI-271'], label: '比べた候補がある（候補とちがう・寄与が正）' },
@@ -289,6 +289,8 @@ const CI4_COND_JP = {
   rejectQuality: '投手の案に変えた（理由：球種の不調）',
   rejectRead: '投手の案に変えた（理由：観測した打者の反応）' };
 const ci4CondJp = c => CI4_COND_JP[c] || c;
+// 通らない例の理由（検査が記録する why）を画面の言葉にする。ヘッドレスの出力（why）は変えない（条件の名前のまま）。
+const ci4WhyJp = w => String(w || '').replace(/^条件が記録と合わない（(.*)）$/, (_, t) => '条件が記録と合わない（' + t.split('・').map(ci4CondJp).join('・') + '）').replace('前の球が記録に無いのに {prevPitch} の文面', '前の球が記録に無いのに、前の球を書く文面');
 // 記録の番号（年/R/日/試合/先攻/後攻:打席:球:…）を、画面では「チームの試合・打席・球」の言葉で出す
 const ci4RowJp = r => { const a = String(r || '').split(':'), g = (a[0] || '').split('/'); if (g.length < 6 || !a[1]) return '記録の場所 不明'; const tm = t => typeof plogTm === 'function' ? plogTm(t) : t; return `${g[0]}年 ${tm(g[4])}－${tm(g[5])}の試合・${a[1]}打席目の${a[2]}球目`; };
 const CI4_MORE = '（ほかの行は、AI専用ヘッドレスモード（画面を出さずに記録を読むモード）で読めます）';
@@ -561,12 +563,11 @@ if (typeof lv4TrkTab === 'function') {
       y = dotPanel(c, V, 'trk', key, cw, y, K => {
         const P = DOT_PAL, W = K.W, zw = 123, zh = 141, r = 24, bx = 8, bw = zw + r * 2 + 8, zx = bx + r + 4, zy = 34 + 20 + r, listX = bx + bw + 8, listW = W - listX - 10, rowH = 40;
         if (!K.dry) K.win(0, 0, W, K.H, '投球コース', myPit ? (sign != null ? 'サイン中（タップで解除）' : '図をタップで配球サイン') : seq.length ? `${seq.length}球` : '', myPit ? NU.gold : null);
-        K.text('高め', zx + zw / 2, 34, P.t2, { align: 'center' }); K.text(`◀${inLeft ? '内' : '外'}`, bx + 2, 34, P.t3); K.text(`${inLeft ? '外' : '内'}▶`, bx + bw - 2, 34, P.t3, { align: 'right' });
+        K.text('高め', zx + zw / 2, 34, P.t2, { align: 'center' }); /* CI4 第1段.2 B-3（U-2 の3回目の指摘1）：前の打者への球の点を、今の打者の向きの図に出すとき（配球サインを選ぶとき）は、上の内外の文字に「※」を付けて注意の色にし、説明（※点＝…／※色・内外＝…）を図のすぐ下（低めの下）に出す。図の位置・大きさ・タップの範囲は変えない */ const zMk = zNote ? '※' : '', zInk = zNote ? P.warn : P.t3; K.text(`◀${inLeft ? '内' : '外'}${zMk}`, bx + 2, 34, zInk); K.text(`${zMk}${inLeft ? '外' : '内'}▶`, bx + bw - 2, 34, zInk, { align: 'right' });
         dotZone(K, V, zE, zx, zy, zw, zh, r, { nums: true, fade: seq.length ? 0.6 : 1 });
         K.text('低め', zx + zw / 2, zy + zh + r + 4, P.t2, { align: 'center' });
-        let ly = zy + zh + r + 26; K.text('赤＝得意', bx + 4, ly, '#e86060'); K.text('青緑＝苦手', bx + bw - 2, ly, '#3fb7b7', { align: 'right' }); ly += 20;
+        let ly = zy + zh + r + 26; if (zNote) { K.text(K.fit('※点＝' + lvName(V, zNote.bid) + 'への球', bw - 4), bx + 4, ly, P.warn, { size: 16 }); ly += 20; K.text(K.fit('※色・内外＝' + lvName(V, e.bid) + 'から', bw - 4), bx + 4, ly, P.warn, { size: 16 }); ly += 22; } K.text('赤＝得意', bx + 4, ly, '#e86060'); K.text('青緑＝苦手', bx + bw - 2, ly, '#3fb7b7', { align: 'right' }); ly += 20;
         K.ring(bx + 8, ly + 8, '#aab6d6', 2); K.line(bx + 12, ly + 8, bx + 30, ly + 8, '#aab6d6', 2, 2); K.text('直球ならここ→実際', bx + 36, ly, P.t3, { size: 16 }); ly += 22;
-        if (zNote) { K.text(K.fit('点＝' + lvName(V, zNote.bid) + 'への球', bw - 4), bx + 4, ly, P.warn, { size: 16 }); ly += 20; K.text(K.fit('色・内外＝' + lvName(V, e.bid) + 'から', bw - 4), bx + 4, ly, P.warn, { size: 16 }); ly += 22; }
         if (sign != null) { const s = sign; let rx, ry, rw, rh; if (s < 9) { rx = zx + (s % 3) * zw / 3; ry = zy + Math.floor(s / 3) * zh / 3; rw = zw / 3; rh = zh / 3; } else if (s === 9) { rx = zx; ry = zy - r; rw = zw; rh = r; } else if (s === 10) { rx = zx; ry = zy + zh; rw = zw; rh = r; } else if (s === 11) { rx = zx - r; ry = zy; rw = r; rh = zh; } else { rx = zx + zw; ry = zy; rw = r; rh = zh; }
           for (let k = 0; k < 3; k++) K.box(Math.round(rx) + k, Math.round(ry) + k, Math.round(rw) - k * 2, Math.round(rh) - k * 2, NU.gold); }
         if(shown) {
@@ -582,16 +583,16 @@ if (typeof lv4TrkTab === 'function') {
         seq.forEach((q, i) => { const col = dotPitchCol(q), tcol = LV6_COL[q.t] || P.t2, lastP = i === seq.length - 1;
           K.ball(listX + 7, ry + 8, col, 7); K.text(String(i + 1), listX + 8, ry + 2, '#0a1020', { size: 12, align: 'center' });
           const res = q.ibb ? '敬遠' : (LV5_K2 && LV5_K2[q.k]) || DOT_K[q.k] || '', rw = K.tw(res) + 4;
-          K.text(K.fit(`${LV6_AB[q.t] || PT_N[q.t] || q.t} ${q.vel}`, listW - 20 - rw), listX + 18, ry, lastP ? P.ink : P.t2); K.text(res, listX + listW, ry, lastP ? col : P.t3, { align: 'right' });
+          /* CI4 第1段.2 B-8(b)：球種の名前が「…」で切れないよう、入らないときは 名前＋球速 → 空白なし → 名前だけ（球速を出さない）の順で短くする */{ const qn = LV6_AB[q.t] || PT_N[q.t] || q.t, room = listW - 20 - rw; let qt = `${qn} ${q.vel}`; if (K.tw(qt) > room) qt = `${qn}${q.vel}`; if (K.tw(qt) > room) qt = qn; K.text(K.fit(qt, room), listX + 18, ry, lastP ? P.ink : P.t2); } K.text(res, listX + listW, ry, lastP ? col : P.t3, { align: 'right' });
           K.rect(listX + 18, ry + 21, 3, 13, tcol); K.text(K.fit(lv6BrkT(q, false), listW - 26), listX + 25, ry + 19, tcol); ry += rowH; });
         if(e?.side==='bat'&&V.duelAim){const a=V.duelAim;ly=Math.max(ly,ry)+8;
           K.text(K.fit('自分の狙い　'+PT_N[a.t]+'・'+DUEL_GROUP[a.band],W-22),10,ly,P.warn);ly+=22;}
         if(shown&&d?.pitcherTop){ly=Math.max(ly,ry)+8;K.text(K.fit((ci4L?'投手の第1希望　':'投手の候補　')+PT_N[d.pitcherTop.t]+'・'+lvCourse(d.pitcherTop.z,bt?leadSide(bt,V.ctx.P(e.pid)):'R'),W-22),10,ly,P.t2);ly+=22;}
-        if(shown){let y2=Math.max(ly,ry)+8;const NOHEAD='。、，．・：；！？）」』】〉》ー…',wrapT=(t,w)=>{const out=[];let cur='';for(const ch of Array.from(String(t))){if(cur&&K.tw(cur+ch)>w){if(NOHEAD.includes(ch)&&cur.length>1){const a=Array.from(cur),last=a.pop();out.push(a.join(''));cur=last+ch;}else{out.push(cur);cur=ch;}}else cur+=ch;}if(cur)out.push(cur);return out;};const line=(t,col)=>{for(const part of wrapT(t,W-22)){K.text(part,10,y2,col||P.ink);y2+=21;}};const lineKV=(a,b,col)=>{if(K.tw(a+'　'+b)<=W-22)line(a+'　'+b,col);else{line(a,col);line('　'+b,col);}};const ci4Ref=ci4L?(ci4L.refusal||shown.refusal||null):null;
+        if(shown){let y2=Math.max(ly,ry)+8;const NOHEAD='。、，．・：；！？）」』】〉》ー…',BRK='、。・／　）」』】〉》：；！？ ',/* CI4 第1段.2 B-8(a)：行があふれるとき、行の終わりの8文字の中に区切り（、。・／など）があれば、そのあとで折り返す（語の途中で切らない） */wrapT=(t,w,sz)=>{const out=[];let cur='';for(const ch of Array.from(String(t))){if(cur&&K.tw(cur+ch,sz)>w){const ca=Array.from(cur);let bp=-1;for(let i=ca.length-1;i>=Math.max(1,ca.length-8);i--){if(BRK.includes(ca[i])){bp=i;break;}}if(bp>=0&&bp<ca.length-1){out.push(ca.slice(0,bp+1).join(''));cur=ca.slice(bp+1).join('')+ch;}else if(NOHEAD.includes(ch)&&cur.length>1){const a=Array.from(cur),last=a.pop();out.push(a.join(''));cur=last+ch;}else{out.push(cur);cur=ch;}}else cur+=ch;}if(cur)out.push(cur);return out;};/* CI4 第1段.2 B-6：行の字の大きさ sz（省くと前と同じ 16・行の高さ 21） */const line=(t,col,sz)=>{for(const part of wrapT(t,W-22,sz)){K.text(part,10,y2,col||P.ink,sz?{size:sz}:undefined);y2+=sz?sz+5:21;}};const lineKV=(a,b,col,sz)=>{if(K.tw(a+'　'+b,sz)<=W-22)line(a+'　'+b,col,sz);else{line(a,col,sz);line('　'+b,col,sz);}};const ci4Ref=ci4L?(ci4L.refusal||shown.refusal||null):null;
           const hand=bt?leadSide(bt,V.ctx.P((e||V.last||{}).pid)||{}):'R';
           const who=e||V.lastE||{},fielding=who.F,batRow=pre=>{if(who.pid&&fielding){const catcher=leadCatcher(V.ctx,fielding);line(pre+lvName(V,who.pid)+' × '+(catcher?lvName(V,catcher):'捕手')+'　'+num(fielding.pc)+'球　'+num(V.cnt?.b)+'－'+num(V.cnt?.s),P.t2);}},nowFirst=!!(ci4L&&ci4Last);
           if(nowFirst)batRow('いま　');
-          if(ci4L){if(ci4Last)line('前の打席：'+lvName(V,ci4Last.bid)+'への最後の球',P.t2);lineKV((d?'次球の':'直近の')+ci4L.rows[0].label,ci4L.rows[0].v,P.warn);for(const r of ci4L.rows.slice(1)){lineKV(r.label,r.v,r.k==='actual'?P.ink:null);if(r.k==='alt'&&ci4Ref&&LEAD_REJECT[ci4Ref])lineKV('首振りの理由',LEAD_REJECT[ci4Ref],P.t2);}}
+          if(ci4L){if(ci4Last)line('前の打席：'+lvName(V,ci4Last.bid)+'への最後の球',P.t2);lineKV((d?'次球の':'直近の')+ci4L.rows[0].label,ci4L.rows[0].v,P.warn);for(const r of ci4L.rows.slice(1)){/* B-6：「投手の代案」の行は、16 ドットでは「案」の字が詰まって読めないので 20 で描く（out/ci4b/font/daian_sizes_x3.png） */lineKV(r.label,r.v,r.k==='actual'?P.ink:null,r.k==='alt'?20:undefined);if(r.k==='alt'&&ci4Ref&&LEAD_REJECT[ci4Ref])lineKV('首振りの理由',LEAD_REJECT[ci4Ref],P.t2);}}
           else{line((d?'次球':'直近')+'の要求　'+(PT_N[shown.initial.t]||shown.initial.t)+'・'+lvCourse(shown.initial.z,hand),P.warn);
           line('合意　'+(PT_N[shown.agreed.t]||shown.agreed.t)+'・'+lvCourse(shown.agreed.z,hand)+'　首振り'+shown.rejects+'回');}
           if(!nowFirst)batRow('');
@@ -682,7 +683,7 @@ function ci4PlogSection(N, box) {
   const f0 = PLOG_ST.f || {}, f = {}; for (const k of ['team', 'c', 'p']) if (f0[k]) f[k] = f0[k];
   const used = [f.team ? `守備球団 ${plogTm(f.team)}` : null, f.c ? `捕手 ${plogNm(N, f.c)}` : null, f.p ? `投手 ${plogNm(N, f.p)}` : null].filter(Boolean), other = Object.keys(f0).filter(k => !['team', 'c', 'p'].includes(k) && f0[k]);
   ci4Lazy(box, 'plog', '配球の監査：中央・12カウント（全試合の一球の記録・読むだけ）', body => {
-    aiuiE('p', 'aiui-note', body, `${y}年の公式戦の全試合の一球の記録から数えています。上の絞り込みのうち「守備球団・捕手・投手」だけを使います（いま：${used.length ? used.join('・') : '条件なし'}${other.length ? `。ほかの${other.length}つの条件はここでは使いません` : ''}）。「要求」は捕手の要求（捕手リードAIが選んだ第1候補）です。申告敬遠の球は除きます。自分の球団の試合で監督が球種・コースを指定した球（手動・作戦）は、一球の記録では区別できないため、「要求」に混ざることがあります。物理エンジンのモード（legacy・shadow・physics-v1）は一球の記録に無いため、モード別には分けられません（モードを切りかえたシーズンでは、四球など結果を使う値が混ざります）。`);
+    aiuiE('p', 'aiui-note', body, `${y}年の公式戦の全試合の一球の記録から数えています。上の絞り込みのうち「守備球団・捕手・投手」だけを使います（いま：${used.length ? used.join('・') : '条件なし'}${other.length ? `。ほかの${other.length}つの条件はここでは使いません` : ''}）。「要求」は捕手の要求（捕手リードAIが選んだ第1候補）です。申告敬遠の球は除きます。自分の球団の試合で監督が球種・コースを指定した球（手動・作戦）は、一球の記録では区別できないため、「要求」に混ざることがあります。打球の判定のしかた（設定の物理エンジンの「従来の判定」「比べるだけ」「物理で決める」）は一球の記録に無いため、判定のしかたごとには分けられません（判定のしかたを切りかえたシーズンでは、四球など結果を使う値が混ざります）。`);
     // C3 中央
     const P1 = aiuiPanel(body, '中央（真ん中の区画）の要求と実投球', 'target');
     const bar = aiuiE('div', 'aifilters aiui-fbar', P1);
@@ -735,7 +736,7 @@ function ci4AiSection(N, dlg, pane) {
     aiuiTbl(body, ['検査', '対象', '通らない', '記録で決まらない'], A.checks.map(c => [ci4Esc(c.label), c.n.toLocaleString(), c.fail ? `<span class="ci4-bad">${c.fail}</span>` : '<span class="ci4-ok">0</span>', c.skip ? c.skip.toLocaleString() : '—']), true);
     // 2026-12-07 07:22 U-2 の見なおし2回目 指摘⑧：利用者に意味の分からない言葉（ヘッドレスの命令の名前・「記録」の後の番号・「調整」）を、「AI専用ヘッドレスモード」「記録の番号」「調整の版」にした（値は同じ）。
     // 2026-12-07 06:24 U-2 の見なおし 指摘3・8：札は通らない例の最初の8件まで。省いた件数を書く。見出しは「通らない例」とし、検査の名前を（）に入れる（あるべき状態の文が違反の見出しに読めたため）。
-    for (const c of A.checks) { for (const x of c.ex) aiuiE('p', 'ci4-ex', body, `通らない例（${c.label}）：${x.text || (x.code ? ci4RuleJp(x.code) : '')}（${x.whyJp || x.why}。${ci4RowJp(x.row)}）`);
+    for (const c of A.checks) { for (const x of c.ex) aiuiE('p', 'ci4-ex', body, `通らない例（${c.label}）：${x.text || (x.code ? ci4RuleJp(x.code) : '')}（${ci4WhyJp(x.why)}。${ci4RowJp(x.row)}）`);
       if (c.fail > c.ex.length) aiuiE('p', 'aiui-note', body, `「${c.label}」の通らない ${c.fail}件のうち、上に出したのは最初の ${c.ex.length}件です（ほか ${c.fail - c.ex.length}件）${CI4_MORE}。`); }
     const cs = A.conds.filter(c => c.n + c.skip > 0), bad = cs.filter(c => c.fail), top = cs.filter(c => !c.fail).slice(0, 12);
     const P = aiuiPanel(body, '規則の条件（記録で決まるものだけ）', 'list');

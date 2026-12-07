@@ -124,6 +124,8 @@ out/rl/rl_e.out:RL_E_DONE 09:26:23
 out/rl/rl_e2.out:EXIT prep_headless152i 0
 out/rl/rl_e2.out:EXIT prep_headless152j 0
 out/rl/rl_e2.out:EXIT x_ils6_headless152i 0
+out/rl/rl_e2.out:EXIT x_ils6_headless152j 0
+out/rl/rl_e2.out:RL_E2_DONE 09:27:06
 out/rl/rl_go.out:RL_BUILD_DONE 08:38:00
 out/s31/laneS31.out:LANE_S31_DONE 03:28:50
 out/s31/laneSX.out:EXIT s3_x6 1
