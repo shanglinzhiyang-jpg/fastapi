@@ -61,6 +61,10 @@ function accOut(A) {
   }
   // 指標を集める
   const seen = new Set(), act = Acc(), agr = Acc(), byCnt = {}, pa = new Map(); let nRec = 0, dup = 0, actNull = 0, agrNull = 0, resBad = 0, dropped0 = 0, loops = 0, myGames = 0;
+  // 版2（確かめの種を回す前に足した）：B1-T4 の数。react.act・react.agr のある記録ごとに、6区分の和と 1 の差の最大・値の最小・最大・はずれの数（和の差 > 1e-9、値 < 0、値 > 1、有限でない）
+  const T4 = { act: { n: 0, sumDevMax: 0, min: Infinity, max: -Infinity, bad: 0, ex: [] }, agr: { n: 0, sumDevMax: 0, min: Infinity, max: -Infinity, bad: 0, ex: [] } };
+  const t4 = (o, p, key) => { if (!Array.isArray(p) || p.length !== 6) { o.bad++; if (o.ex.length < 5) o.ex.push({ key, why: 'len' }); return; } o.n++; let s = 0, b = 0; for (const x of p) { if (!Number.isFinite(x)) b = 1; s += x; if (x < o.min) o.min = x; if (x > o.max) o.max = x; if (x < 0 || x > 1) b = 1; }
+    const d = Math.abs(s - 1); if (!(d <= 1e-9)) b = 1; if (d > o.sumDevMax || !Number.isFinite(d)) o.sumDevMax = d; if (b) { o.bad++; if (o.ex.length < 5) o.ex.push({ key, p, sum: s }); } };
   let lastN = 0, gapSuspect = 0;
   const readNew = async () => {
     const f = must(await run(H, 'getCi4Shadow', { limit: 1 }), 'getCi4Shadow'), total = f.total, add = f.summary.n - lastN; lastN = f.summary.n;
@@ -72,6 +76,7 @@ function accOut(A) {
       if (first && off > 0 && r.records.length && !seen.has(r.records[0].key)) gapSuspect++; first = false;
       for (const x of r.records) {
         if (seen.has(x.key)) { dup++; continue; } seen.add(x.key); nRec++;
+        if (x.react && x.react.act != null) t4(T4.act, x.react.act, x.key); if (x.react && x.react.agr != null) t4(T4.agr, x.react.agr, x.key);   // 版2：B1-T4（結果の印にかかわらず、書いた予測すべて）
         const k = CLS[x.res];
         if (k == null) { resBad++; } else {
           if (x.react && Array.isArray(x.react.act)) { accAdd(act, x.react.act, k); const ck = `${x.b}-${x.s}`, B = byCnt[ck] || (byCnt[ck] = { n: 0, p: [0, 0, 0, 0, 0, 0], y: [0, 0, 0, 0, 0, 0] }); B.n++; let s = 0; for (const p of x.react.act) s += Math.max(0, p); x.react.act.forEach((p, c) => { B.p[c] += Math.max(0, p) / (s || 1); }); B.y[k]++; } else actNull++;
@@ -102,7 +107,7 @@ function accOut(A) {
   if (cap) { await new Promise(res => { cap.ws.on('finish', res); cap.gz.end(); }); }
   const N = H._N(), S = N.S || {};
   const out = { hd: path.basename(path.resolve(hd)), team, year, seed, games, loops, myGames, model: sum.model, configHash: sum.configHash,
-    records: { read: nRec, dup, gapSuspect, dropped: sum.dropped, droppedSeenAtLastRead: dropped0, resBad, actNull, agrNull, summaryN: sum.n, summaryAct: sum.act || null, err: sum.err, lastErr: sum.lastErr || null },
+    t4: T4, records: { read: nRec, dup, gapSuspect, dropped: sum.dropped, droppedSeenAtLastRead: dropped0, resBad, actNull, agrNull, summaryN: sum.n, summaryAct: sum.act || null, err: sum.err, lastErr: sum.lastErr || null },
     act: accOut(act), agr: accOut(agr), byCount: cnt,
     pa: { n: pn, noModel: paNoM, noEnd: paNoEnd, pred: pn ? { walk: pw / pn, k: pk / pn, hr: ph / pn } : null, actual: pn ? { walk: ew / pn, k: ek / pn, hr: eh / pn } : null },
     capture: capF ? { file: path.basename(capF), every, seen: capSeen, written: capN, skipIbb: capSkipIbb, err: capErr } : null,

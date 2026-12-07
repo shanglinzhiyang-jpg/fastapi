@@ -7,7 +7,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
 const [file, shF, lgF, outF, dir, daysA] = process.argv.slice(2); fs.mkdirSync(dir, { recursive: true });
 if (!file || !shF || !lgF || !outF) { console.error('usage: node ci4_b1ui.js <html> <shadowSave> <legacySave> <out.json> <shotDir> [days]'); process.exit(2); }
 const DAYS = +(daysA || 2), R = { html: path.basename(file), days: DAYS, states: {} }; const put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
-const INIT = () => { let x = 1; window.__reseed = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } x = h || 1; }; window.__reseed('boot61'); Math.random = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; };
+const INIT = () => { window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { }; /* 版2（本番の前の試し）：__TM_TEST を入れる（無いと __tmEval が無い） */ let x = 1; window.__reseed = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } x = h || 1; }; window.__reseed('boot61'); Math.random = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; };
 (async () => {
   const b = await chromium.launch({ args: ['--js-flags=--max-old-space-size=6144'] });
   const run = async (key, saveF, days) => {

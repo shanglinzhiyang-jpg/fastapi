@@ -1,0 +1,22 @@
+==> cap_2004G_101 23:07:22 others=[4]
+EXIT cap_2004G_101 0 end=23:11:30 others_end=[4]
+CAL hl_b1k0 G 2004 101 rec 268420 dropped 249249 act 1.0897 ece 0.0182 agr 1.3818 cap 67067 state 8181d72a4765c299 161s
+CI4_CAL_DONE
+==> cap_2004G_102 23:11:30 others=[7]
+EXIT cap_2004G_102 0 end=23:14:15 others_end=[4]
+CAL hl_b1k0 G 2004 102 rec 268233 dropped 248248 act 1.0932 ece 0.0186 agr 1.3809 cap 67027 state e1f87f0d08070dc9 153s
+CI4_CAL_DONE
+==> cap_2011F_101 23:14:15 others=[4]
+EXIT cap_2011F_101 0 end=23:18:06 others_end=[5]
+CAL hl_b1k0 F 2011 101 rec 257937 dropped 238238 act 1.1011 ece 0.0196 agr 1.3803 cap 64467 state e75f7d99473b8eb5 153s
+CI4_CAL_DONE
+==> cap_2011F_102 23:18:06 others=[5]
+EXIT cap_2011F_102 0 end=23:21:19 others_end=[5]
+CAL hl_b1k0 F 2011 102 rec 256304 dropped 237237 act 1.1013 ece 0.0197 agr 1.3823 cap 64057 state fe45904849f25b8c 155s
+CI4_CAL_DONE
+==> fit 23:21:19 others=[5]
+EXIT fit 0 end=23:41:23 others_end=[4]
+V0 act 1.096543 agr 1.382704 n 262618 262618 12.943s
+FIT act 1.096543 -> 1.091248 agr 1.382704 -> 1.379347 evals 417 830.848s
+FIT_DONE
+B1CAL_DONE 23:41:23
