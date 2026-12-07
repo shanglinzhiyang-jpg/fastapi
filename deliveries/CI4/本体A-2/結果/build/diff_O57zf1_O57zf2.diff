@@ -1,0 +1,279 @@
+135808a135809
+> // 本体A-2（直しの版。計画 deliveries/CI4/本体A-2/CI4_BODY_A2_PLAN.md）：独立した審査 A-T12 の指摘1〜6 と A-T9 のブラウザの直し（M1〜M9）。
+135811c135812,135814
+< //   st.pitcher の form/stuff/drift/duel・st.heat・seed・st.duel の打者の狙い）。捕手の見え方（ci4shView）に写した値だけで計算する。
+---
+> //   st.pitcher の form/stuff/drift/duel・st.heat・seed・st.duel の打者の狙い）。捕手の見え方（view）に写した値だけで計算する。
+> //   M1：能力（制球・体力・利き腕）は試合の選手の表の素の選手（st.ctx.P）から読む。自分の選手の球で st.p はその日の調子と隠れた補正
+> //   （ctx.me.cond・ctx.me.adj）を足した写しなので読まない。
+135812a135816,135818
+> //   M2：記録は「どのセーブ（N の入れ物）のものか」を持ち、別のセーブを開いたら消す（openNPB を包む。1球の前にも確かめる）。
+> //   M3：取り消しで記録をもどす（mark・rollback。ヘッドレスの命令ごとの写し・ブラウザの1日の写し bp4TxSnap・bp4TxRestore）。
+> //   M4：同じ試合を作りなおしたら（途中保存からの再開・イニングの頭から）、その試合の記録を消して記録しなおす。同じ1球の鍵は新しい方にする。
+135815,135816c135821,135823
+< // ・legacy の試合では、その試合のモードを覚える（WeakMap）ほかは何もしない。
+< // ・知らないモード：1日を始める前の検査（daytxCheck を包む）で止める。止まったときの文は CI4 の文（daytxStop を包む）。予備に、試合の最初の球の前でも止める。
+---
+> // ・legacy の試合では、セーブのモードを読むほかは何もしない（M8：試合を WeakMap に入れない。いまの試合の入れ物を1つ覚えるだけ）。
+> // ・知らないモード：1日を始める前の検査（daytxCheck を包む）で止める。止まったときは元の daytxStop を呼び、文と題名だけを CI4 のものにする（M7）。
+> //   予備に、試合の最初の1球を確定する前（leadCommit の前）でも止める（そこまでに試合の準備と最初の球の判断で引いた乱数は、ブラウザではもどらない）。
+135817a135825
+> //   M7：知らないモードのときだけ、「プレーの設定」の前に別の選択「CI4（捕手の新しい評価）のモード」（legacy にもどす・そのまま）を出す。
+135820c135828
+< const CI4SH_VER = Object.freeze({ model: 'ci4s-v0', depth: 2, cap: 20000, games: 3000, plan: 'CI4_BODY_A_PLAN §6' });
+---
+> const CI4SH_VER = Object.freeze({ model: 'ci4s-v0', depth: 2, cap: 20000, plan: 'CI4_BODY_A_PLAN §6・CI4_BODY_A2_PLAN' });
+135823c135831
+< function ci4mUnknownMsg(m) { return `知らない CI4（捕手の新しい評価）のモード「${String(m)}」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前と、試合の最初の1球の前で止まる）。ヘッドレスの setCi4Mode で legacy か shadow を選びなおすと再開できる`; }
+---
+> function ci4mUnknownMsg(m) { return `知らない CI4（捕手の新しい評価）のモード「${String(m)}」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定の「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる`; }
+135836c135844
+<   // ---- 記録（メモリだけ） ----
+---
+>   // ---- 記録（メモリだけ。どのセーブの記録かを持つ。取り消しでもどす。本体A-2 の M2〜M6） ----
+135839,135842c135847,135855
+<   const freshSum = () => ({ seen: 0, n: 0, err: 0, manual: 0, reqN: 0, sameReq: 0, sameType: 0, sameZone: 0, agrN: 0, sameAgr: 0, d12: 0, nodes: 0,
+<     dq: new Array(DQ.length - 1).fill(0), dqSum: 0, dqAgr: new Array(DQ.length - 1).fill(0), dqAgrSum: 0, tUs: new Uint32Array(TB + 1), tN: 0, tMax: 0 });
+<   const ST = { gm: new WeakMap(), ring: [], head: 0, dropped: 0, sum: freshSum(), games: new Map(), gseq: 0, gn: 0, lastErr: null, since: null };
+<   const reset = () => { ST.ring = []; ST.head = 0; ST.dropped = 0; ST.sum = freshSum(); ST.games = new Map(); ST.lastErr = null; ST.since = null; };
+---
+>   const freshSum = () => ({ seen: 0, n: 0, err: 0, manual: 0, cons: 0, consReqN: 0, consSameReq: 0, reqN: 0, sameReq: 0, sameType: 0, sameZone: 0, agrN: 0, sameAgr: 0, d12: 0, nodes: 0,
+>     dq: new Array(DQ.length - 1).fill(0), dqSum: 0, dqAgr: new Array(DQ.length - 1).fill(0), dqAgrSum: 0, tUs: new Array(TB + 1).fill(0), tN: 0, tMax: 0,
+>     games: 0, noN: 0, noNKind: {}, byKind: {}, rebuilt: 0, rebuiltDrop: 0, dupKey: 0, dropped: 0 });
+>   // 1球の記録は入れ物 e = { t（足した時の記録の時計）, key（1球の鍵）, gk（試合の鍵）, kind（試合の種類）, rec（外に出す記録）, x（要約への足し分）, dead（消した時の記録の時計。生きていれば null） }
+>   // 記録の時計 clock は、足す・消すたびに1つ進む（もどさない）。mark はその値を覚え、rollback は「あとで足した物を消し、あとで消した物を生きかえらせる」
+>   let INSTSEQ = 0;
+>   const ST = { gm: new WeakMap(), lastLegacy: null, ring: [], keys: new Map(), gk: new Map(), live: 0, clock: 0, sum: freshSum(), lastErr: null, since: null,
+>     owner: new WeakMap(), tok: null, curMode: 'legacy', gseq: 0, inst: null };
+>   const reset = () => { ST.ring = []; ST.keys = new Map(); ST.gk = new Map(); ST.live = 0; ST.sum = freshSum(); ST.lastErr = null; ST.since = null; };
+135844a135858,135907
+>   const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
+>   const hashOf = (lg, ver) => fnv(JSON.stringify({ lg, ver }));
+>   const CFG_HASH = hashOf(CI4SH_LG, CI4SH_VER);
+>   // 要約への足し引き（sg は +1 か −1）。手動（MANUAL）と監督の指示（cons）の球は一致の割合・差の分布から外し、別に数える（M6）
+>   const addS = (x, kind, sg) => {
+>     const S = ST.sum; S.n += sg; S.nodes += sg * x.nodes; if (x.best !== x.best1) S.d12 += sg;
+>     const bk = S.byKind[kind] || (S.byKind[kind] = { n: 0, reqN: 0, sameReq: 0 }); bk.n += sg;
+>     if (x.manual) S.manual += sg;
+>     else if (x.cons) { S.cons += sg; if (x.req >= 0) { S.consReqN += sg; if (x.req === x.best) S.consSameReq += sg; } }
+>     else {
+>       if (x.req >= 0) { S.reqN += sg; S.dq[bin(DQ, x.dq)] += sg; S.dqSum += sg * x.dq; if (x.req === x.best) S.sameReq += sg;
+>         if (((x.req / 13) | 0) === ((x.best / 13) | 0)) S.sameType += sg; if (x.req % 13 === x.best % 13) S.sameZone += sg; bk.reqN += sg; if (x.req === x.best) bk.sameReq += sg; }
+>       if (x.agr >= 0) { S.agrN += sg; S.dqAgr[bin(DQ, x.dqA)] += sg; S.dqAgrSum += sg * x.dqA; if (x.agr === x.best) S.sameAgr += sg; }
+>     }
+>     if (x.us != null) { S.tUs[Math.min(TB, Math.floor(x.us / 10))] += sg; S.tN += sg; if (sg > 0 && x.us > S.tMax) S.tMax = x.us; }
+>   };
+>   const gkAdd = (gk, sg) => { const v = (ST.gk.get(gk) || 0) + sg; if (v > 0) ST.gk.set(gk, v); else ST.gk.delete(gk); };
+>   const kill = e => { if (e.dead != null) return; e.dead = ++ST.clock; ST.live--; addS(e.x, e.kind, -1); if (ST.keys.get(e.key) === e) ST.keys.delete(e.key); gkAdd(e.gk, -1); };
+>   // 上限：入れ物（消した物もふくむ）が cap をこえたら、古い方から cap の 5% 多めに捨てる。捨てた生きている記録は dropped に数える（要約には残る）
+>   const evict = () => { const cap = CI4SH_VER.cap; if (ST.ring.length <= cap) return; const out = ST.ring.splice(0, ST.ring.length - cap + Math.floor(cap / 20));
+>     for (const e of out) if (e.dead == null) { ST.live--; ST.sum.dropped++; if (ST.keys.get(e.key) === e) ST.keys.delete(e.key); gkAdd(e.gk, -1); } };
+>   const addE = (key, gk, kind, rec, x) => {
+>     const old = ST.keys.get(key); if (old) { kill(old); ST.sum.dupKey++; }
+>     const e = { t: ++ST.clock, key, gk, kind, rec, x, dead: null }; ST.ring.push(e); ST.keys.set(key, e); gkAdd(gk, 1); ST.live++; addS(x, kind, 1); evict();
+>   };
+>   // 同じ試合の鍵で新しい試合の入れ物が始まった＝作りなおし：その試合の生きている記録を消す（M4）
+>   const dropGame = gk => { let k = 0; for (const e of ST.ring) if (e.dead == null && e.gk === gk) { kill(e); k++; } if (k) { ST.sum.rebuilt++; ST.sum.rebuiltDrop += k; } return k; };
+>   // どのセーブの記録か（M2）。N の入れ物に印を付けない（WeakMap で持つ。セーブに入らない）
+>   const bindTo = N => { if (N && typeof N === 'object') { ST.tok = {}; ST.owner.set(N, ST.tok); ST.curMode = ci4mModeOf(N).mode; } else ST.tok = null; };
+>   const bind = N => {
+>     if (!N || typeof N !== 'object') { if (ST.tok || ST.ring.length || ST.sum.seen || ST.sum.noN) reset(); ST.tok = null; return false; }
+>     if (ST.tok && ST.owner.get(N) === ST.tok) return false;
+>     const had = !!(ST.tok || ST.ring.length || ST.sum.seen || ST.sum.noN); if (had) reset(); bindTo(N); return had;
+>   };
+>   // 取り消しの印（軽い：記録の時計・生きている数・要約の写し）。記録の本体は写さない（M3）
+>   const packSum = S => { const o = Object.assign({}, S); const t = []; for (let i = 0; i <= TB; i++) if (S.tUs[i]) t.push(i, S.tUs[i]); o.tUs = t; return JSON.stringify(o); };
+>   const unpackSum = s => { const o = JSON.parse(s), a = new Array(TB + 1).fill(0); for (let i = 0; i + 1 < o.tUs.length; i += 2) a[o.tUs[i]] = o.tUs[i + 1]; o.tUs = a; return o; };
+>   const instOf = () => { if (!ST.inst) { const t = now(); ST.inst = 'ci4i:' + (t == null ? 'x' : String(t)) + ':' + (++INSTSEQ); } return ST.inst; };
+>   const mark = () => ({ ci4m: 1, inst: instOf(), clock: ST.clock, live: ST.live, sum: packSum(ST.sum), lastErr: ST.lastErr, since: ST.since ? Object.assign({}, ST.since) : null, curMode: ST.curMode });
+>   const rollback = (m, N) => {
+>     // 別のエンジンの印（新しいエンジンでの再開）・形のちがう印・この記録の時計より先の印は使わない：記録を消して、開いているセーブにつなぐ
+>     if (!m || m.ci4m !== 1 || m.inst !== ST.inst || !(m.clock <= ST.clock)) { reset(); bindTo(N); return { ok: true, restored: false }; }
+>     ST.ring = ST.ring.filter(e => e.t <= m.clock);
+>     for (const e of ST.ring) if (e.dead != null && e.dead > m.clock) e.dead = null;
+>     ST.keys = new Map(); ST.gk = new Map(); let live = 0;
+>     for (const e of ST.ring) if (e.dead == null) { ST.keys.set(e.key, e); gkAdd(e.gk, 1); live++; }
+>     ST.sum = unpackSum(m.sum); ST.sum.dropped += Math.max(0, m.live - live); // 印のあとで上限で捨てた分（もどせない）
+>     ST.live = live; ST.lastErr = m.lastErr; ST.since = m.since; bindTo(N); if (m.curMode && !(N && typeof N === 'object')) ST.curMode = m.curMode;
+>     return { ok: true, restored: true };
+>   };
+135858c135921,135923
+<     const p = st.p || {}, b = st.b || {}, ps = st.pitcher, S = st.ctx && st.ctx.S, pair = st.pair || {}, prof = st.prof || {}, fld = prof.field || {};
+---
+>     // M1：能力（ctl・sta・th）は試合の選手の表の素の選手から読む。自分の選手の球の st.p は rat の写し（その日の調子 ctx.me.cond と隠れた補正 ctx.me.adj を足した値）なので読まない
+>     const sp = st.p || {}, cx = st.ctx || {}, me = cx.me && cx.me.p ? cx.me.p : null; let raw = null; try { raw = sp.id != null && typeof cx.P === 'function' ? cx.P(sp.id) : null; } catch (e) { raw = null; }
+>     const p = raw && typeof raw === 'object' ? raw : me && sp.id != null && sp.id === me.id ? me : sp, b = st.b || {}, ps = st.pitcher, S = st.ctx && st.ctx.S, pair = st.pair || {}, prof = st.prof || {}, fld = prof.field || {};
+135962a136028
+>   const kindOf = st => { try { const c = typeof TM_CUR !== 'undefined' ? TM_CUR : null; const k = (c && c.kind) || (st && st.ctx && st.ctx.kind); return k == null || k === '' ? '?' : String(k); } catch (e) { return '?'; } };
+135964a136031
+>     if (g === ST.lastLegacy) return null;                       // M8：legacy の試合は WeakMap に入れない
+135967c136034,136040
+<       const m = ci4mModeOf(st.ctx && st.ctx.N);
+---
+>       const N = st.ctx && st.ctx.N;
+>       if (!N || typeof N !== 'object') {                        // M5：N の無い試合（二軍など）は計算しない。読みこんでいるセーブが shadow のときに数える
+>         if (ST.curMode === 'shadow') { const k = kindOf(st); ST.sum.noN++; ST.sum.noNKind[k] = (ST.sum.noNKind[k] || 0) + 1; }
+>         return null;
+>       }
+>       bind(N);                                                   // M2：別のセーブの記録なら消す
+>       const m = ci4mModeOf(N); ST.curMode = m.mode;
+135969,135970c136042,136045
+<       const cur = typeof TM_CUR !== 'undefined' ? TM_CUR : null, S = st.ctx && st.ctx.S;
+<       G = { mode: m.mode, gid: cur && cur.gid ? String(cur.gid) : 'g' + (++ST.gseq), y: S ? nm(S.y, null) : null, s: null };
+---
+>       if (m.mode !== 'shadow') { ST.lastLegacy = g; return null; }
+>       const fin = g.final, cur = typeof TM_CUR !== 'undefined' ? TM_CUR : null, S = st.ctx.S;
+>       const gk = fin && fin.key != null && fin.key !== '' ? 'k:' + String(fin.key) : cur && cur.gid ? 'g:' + String(cur.gid) : 's:' + (++ST.gseq);
+>       G = { mode: 'shadow', gk, kind: kindOf(st), gid: cur && cur.gid ? String(cur.gid) : null, y: S ? nm(S.y, null) : null };
+135972c136047,136049
+<       if (G.mode === 'shadow') { G.s = { gid: G.gid, y: G.y, n: 0, reqN: 0, sameReq: 0, manual: 0, dqSum: 0, d12: 0 }; ST.games.set(G.gid + '#' + (++ST.gn), G.s); if (ST.games.size > CI4SH_VER.games) ST.games.delete(ST.games.keys().next().value); if (!ST.since) ST.since = { y: G.y, gid: G.gid }; }
+---
+>       const dropped = ST.gk.get(gk) ? dropGame(gk) : 0;          // M4：作りなおし
+>       if (!dropped) ST.sum.games++;
+>       if (!ST.since) ST.since = { y: G.y, gid: G.gid || gk };
+135978c136055
+<     const ini = idOf(d && d.initial, nT), agr = idOf(d && d.agreed, nT), manual = !!(d && d.source === 'M');
+---
+>     const ini = idOf(d && d.initial, nT), agr = idOf(d && d.agreed, nT), manual = !!(d && d.source === 'M'), cons = !manual && !!v.cons;
+135982,135983c136059,136063
+<     return { G, v, R, req, ini, agr, manual, us: t0 != null && t1 != null ? Math.max(0, Math.round((t1 - t0) * 1000)) : null,
+<       rec: { y: G.y, gid: G.gid, inn: nm(st.inn, null), bot: st.bottom ? 1 : 0, pa: nm(st.pa, null), n: nm(st.cnt && st.cnt.n, 0) + 1, b: v.b, s: v.s, outs: v.outs, bit: v.bit,
+---
+>     const n = nm(st.cnt && st.cnt.n, 0) + 1, us = t0 != null && t1 != null ? Math.max(0, Math.round((t1 - t0) * 1000)) : null;
+>     const key = d && d.audit && d.audit.id != null && d.audit.id !== '' ? 'a:' + String(d.audit.id) : ['x', G.gk, nm(st.pa, ''), n, st.cid || '', st.p ? st.p.id : '', st.b ? st.b.id : ''].join(':');
+>     return { G, key, us,
+>       x: { manual, cons, req, best: R.best, best1: R.best1, agr, dq: req >= 0 ? R.q2[req] - R.q2[R.best] : 0, dqA: agr >= 0 ? R.q2[agr] - R.q2[R.best] : 0, nodes: R.nodes, us },
+>       rec: { y: G.y, gid: G.gid || G.gk, kind: G.kind, key, inn: nm(st.inn, null), bot: st.bottom ? 1 : 0, pa: nm(st.pa, null), n, b: v.b, s: v.s, outs: v.outs, bit: v.bit,
+135990c136070
+<         nodes: R.nodes, us: null, exc: manual ? 'MANUAL' : null, cons: v.cons ? 1 : 0, act: null, res: null, end: null, ver: CI4SH_VER.model } };
+---
+>         nodes: R.nodes, us, exc: manual ? 'MANUAL' : null, cons: cons ? 1 : 0, act: null, res: null, end: null, ver: CI4SH_VER.model } };
+135993,136005c136073,136075
+<     const r = x.rec, S = ST.sum, G = x.G;
+<     r.us = x.us; r.act = q ? { t: q.t || null, z: Number.isInteger(q.z) ? q.z : null } : null; r.res = q && q.k ? String(q.k) : null; r.end = ret && ret.r && ret.r.c ? String(ret.r.c) : null;
+<     if (ST.ring.length < CI4SH_VER.cap) ST.ring.push(r); else { ST.ring[ST.head] = r; ST.head = (ST.head + 1) % CI4SH_VER.cap; ST.dropped++; }
+<     S.n++; S.nodes += x.R.nodes; if (x.R.best !== x.R.best1) { S.d12++; if (G.s) G.s.d12++; }
+<     if (G.s) G.s.n++;
+<     if (x.manual) { S.manual++; if (G.s) G.s.manual++; }
+<     else {
+<       const bt = (x.R.best / 13) | 0, bz = x.R.best % 13;
+<       if (x.req >= 0) { S.reqN++; const dq = x.R.q2[x.req] - x.R.q2[x.R.best]; S.dq[bin(DQ, dq)]++; S.dqSum += dq; if (x.req === x.R.best) S.sameReq++; if (((x.req / 13) | 0) === bt) S.sameType++; if (x.req % 13 === bz) S.sameZone++;
+<         if (G.s) { G.s.reqN++; G.s.dqSum += dq; if (x.req === x.R.best) G.s.sameReq++; } }
+<       if (x.agr >= 0) { S.agrN++; const da = x.R.q2[x.agr] - x.R.q2[x.R.best]; S.dqAgr[bin(DQ, da)]++; S.dqAgrSum += da; if (x.agr === x.R.best) S.sameAgr++; }
+<     }
+<     if (x.us != null) { S.tUs[Math.min(TB, Math.floor(x.us / 10))]++; S.tN++; if (x.us > S.tMax) S.tMax = x.us; }
+---
+>     const r = x.rec;
+>     r.act = q ? { t: q.t || null, z: Number.isInteger(q.z) ? q.z : null } : null; r.res = q && q.k ? String(q.k) : null; r.end = ret && ret.r && ret.r.c ? String(ret.r.c) : null;
+>     addE(x.key, x.G.gk, x.G.kind, r, x.x);
+136017a136088,136098
+>   // ---- セーブを開く（M2）：開いたセーブが記録の持ち主とちがえば消す（同じセーブのアプリを開きなおしただけでは消さない） ----
+>   if (typeof openNPB === 'function') {
+>     const _on = openNPB;
+>     openNPB = function (g) { try { const N = g && g.state && g.state.npb; bind(N && typeof N === 'object' ? N : null); } catch (e) { } return _on.apply(this, arguments); };
+>   }
+>   // ---- ブラウザの1日の取り消し（M3）：写しに印を足し、もどしたら記録ももどす（N は同じ入れ物のまま） ----
+>   if (typeof bp4TxSnap === 'function' && typeof bp4TxRestore === 'function') {
+>     const _ts = bp4TxSnap, _tr = bp4TxRestore;
+>     bp4TxSnap = function (g) { const s = _ts.apply(this, arguments); try { if (s && typeof s === 'object') s.ci4m = mark(); } catch (e) { } return s; };
+>     bp4TxRestore = function (g, snap) { const r = _tr.apply(this, arguments); try { if (snap && snap.ci4m) { const N = g && g.state && g.state.npb; rollback(snap.ci4m, N); } } catch (e) { errOf(e); } return r; };
+>   }
+136025a136107,136108
+>   const CI4_STOP_T = 'CI4（捕手の新しい評価）の設定';
+>   const ci4StopLines = (where, chk) => [`${where}の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。`, '日付・練習・試合・二軍・成績・乱数は、何も進めていない。', `理由：${chk.msg}`, '設定の「プレーの設定」を開くと legacy にもどせる（ヘッドレスは setCi4Mode で legacy か shadow を選びなおす）。'];
+136027a136111
+>     // M7：元の daytxStop を呼ぶ（止めた数・記録・BP_LASTERR・console は元のまま）。知らせの題名と文、BP_LASTERR の文、朝の知らせの文だけを CI4 のものに置きかえる
+136030,136035c136114,136121
+<       const rec = { kind: 'stop', where, at: new Date().toISOString(), mode: chk.mode, msg: chk.msg, day: g && g.state ? g.state.day : null, ci4: true };
+<       try { DAYTX.stop++; DAYTX.log.push(rec); if (DAYTX.log.length > 20) DAYTX.log.shift(); } catch (e) { }
+<       try { console.error('[daytx] stop', `${where}：${chk.msg}`); } catch (e) { } // ヘッドレスは命令のエラーにする（状態はもとから変わっていない）
+<       const L = [`${where}の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。`, '日付・練習・試合・二軍・成績・乱数は、何も進めていない。', `理由：${chk.msg}`, 'ヘッドレスの setCi4Mode で legacy か shadow を選びなおすと、次から進められる。'];
+<       if (sc && Array.isArray(sc.queue)) { try { sc.queue.push({ title: 'CI4（捕手の新しい評価）の設定', text: L }); if (sc.say) sc.say('CI4 のモードが使えないので、進めずに止めた'); } catch (e) { } }
+<       else if (g) { try { g.morningNotes = (Array.isArray(g.morningNotes) ? g.morningNotes : []).concat(['【CI4（捕手の新しい評価）の設定】\n' + L.join('\n')]); } catch (e) { } }
+---
+>       const L = ci4StopLines(where, chk), hasQ = !!(sc && Array.isArray(sc.queue));
+>       let said = null; const px = hasQ ? { queue: [], say: function (t, c) { said = [t, c]; } } : null;
+>       const mn0 = g && Array.isArray(g.morningNotes) ? g.morningNotes.length : 0;
+>       const rec = _ds.call(this, g, where, chk, hasQ ? px : sc);
+>       try { if (rec && typeof rec === 'object') rec.ci4 = true; } catch (e) { }
+>       try { if (typeof BP_LASTERR !== 'undefined' && BP_LASTERR) BP_LASTERR.msg = ('CI4_MODE：' + chk.msg).slice(0, 400); } catch (e) { }
+>       if (hasQ) { try { if (px.queue.length) sc.queue.push({ title: CI4_STOP_T, text: L }); if (said && sc.say) sc.say('CI4 のモードが使えないので、進めずに止めた', said[1]); } catch (e) { } }
+>       else if (g && Array.isArray(g.morningNotes) && g.morningNotes.length > mn0) { try { g.morningNotes = g.morningNotes.slice(0, mn0).concat(['【' + CI4_STOP_T + '】\n' + L.join('\n')]); } catch (e) { } }
+136038a136125,136134
+>   // ---- モードを変える（ヘッドレスの setCi4Mode と、ブラウザで知らないモードから legacy にもどすとき） ----
+>   const setModeImpl = (N, mode) => {
+>     if (!N || typeof N !== 'object') return { ok: false, code: 'NO_GAME', err: 'ゲームのデータがない' };
+>     if (typeof mode !== 'string' || !CI4M_MODES.includes(mode)) return { ok: false, code: 'BAD_ARGS', err: `知らないモード「${String(mode)}」。legacy か shadow（${CI4M_LATER.join('・')} はのちの段で、この版では選べない）` };
+>     bind(N);
+>     const before0 = ci4mModeOf(N); if (mode === 'legacy') delete N.ci4Mode; else N.ci4Mode = mode;
+>     if (before0.mode !== mode || !before0.ok) { reset(); bindTo(N); }
+>     ST.curMode = mode;
+>     return { ok: true, before: before0.mode, mode, model: CI4SH_VER.model, note: mode === 'shadow' ? '1球ごとに新しい評価を裏で計算して記録する（記録はメモリだけで、セーブには入らない）。試合の結果・乱数・成績・1035 の判断は legacy と同じになるように作った（本体A の A-T3 で、2004 年・2011 年の1シーズンが同じことを確かめた）。次の試合から効く' : 'いまの 1035 FINAL だけ（新しい評価は計算しない）。次の試合から効く' };
+>   };
+136043a136140,136147
+>       // M7：知らないモードのときだけ、先に別の選択を出す（「プレーの設定」そのものは変えない）
+>       try {
+>         const m0 = ci4mModeOf(N);
+>         if (!m0.ok && N && typeof N === 'object') {
+>           const k = await sc.pick('CI4（捕手の新しい評価）のモード', [{ label: 'legacy にもどす', sub: 'いまの捕手リードAI（1035 FINAL）だけで進める' }, { label: 'そのまま', sub: 'このままでは試合を進められない' }], { note: m0.err });
+>           if (k === 0) { const r = setModeImpl(N, 'legacy'); if (r && r.ok && typeof sc.say === 'function') sc.say('CI4 のモードを legacy にもどした'); }
+>         }
+>       } catch (e) { }
+136053a136158
+>   const cp = o => JSON.parse(JSON.stringify(o));
+136055c136160,136161
+<     return { model: CI4SH_VER.model, depth: CI4SH_VER.depth, since: ST.since, seen: S.seen, n: S.n, err: S.err, lastErr: ST.lastErr, manual: S.manual,
+---
+>     return { model: CI4SH_VER.model, depth: CI4SH_VER.depth, configHash: CFG_HASH, since: ST.since, seen: S.seen, n: S.n, err: S.err, lastErr: ST.lastErr, manual: S.manual,
+>       cons: S.cons, consReqN: S.consReqN, consSameReq: S.consSameReq, consSameReqRate: rate(S.consSameReq, S.consReqN),
+136060,136062c136166,136175
+<       records: ST.ring.length, cap: CI4SH_VER.cap, dropped: ST.dropped, games: ST.games.size };
+<   };
+<   const ordered = () => ST.ring.length < CI4SH_VER.cap ? ST.ring : ST.ring.slice(ST.head).concat(ST.ring.slice(0, ST.head));
+---
+>       coverage: { evaluated: S.n, noN: S.noN, noNKind: cp(S.noNKind), byKind: cp(S.byKind), manual: S.manual, cons: S.cons, rebuilt: S.rebuilt, rebuiltDrop: S.rebuiltDrop, dupKey: S.dupKey,
+>         note: 'evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数' },
+>       records: ST.live, cap: CI4SH_VER.cap, dropped: S.dropped, games: S.games };
+>   };
+>   const liveRecs = () => { const out = []; for (const e of ST.ring) if (e.dead == null) out.push(e); return out; };
+>   const recentGames = L => { const by = new Map(), order = [];
+>     for (let i = L.length - 1; i >= 0; i--) { const e = L[i]; let g = by.get(e.gk);
+>       if (!g) { if (order.length >= 20) continue; g = { gk: e.gk, gid: e.rec.gid, kind: e.kind, y: e.rec.y, n: 0, reqN: 0, sameReq: 0, manual: 0, cons: 0, dqSum: 0, d12: 0 }; by.set(e.gk, g); order.push(g); }
+>       const x = e.x; g.n++; if (x.best !== x.best1) g.d12++; if (x.manual) g.manual++; else if (x.cons) g.cons++; else if (x.req >= 0) { g.reqN++; g.dqSum += x.dq; if (x.req === x.best) g.sameReq++; } }
+>     return order.reverse().map(g => ({ gid: g.gid, gk: g.gk, kind: g.kind, y: g.y, n: g.n, reqN: g.reqN, sameReq: g.sameReq, manual: g.manual, cons: g.cons, dqMean: g.reqN ? r5(g.dqSum / g.reqN) : null, depthChanged: g.d12 })); };
+136064c136177
+<     VER: CI4SH_VER, MODES: CI4M_MODES, LATER: CI4M_LATER,
+---
+>     VER: CI4SH_VER, MODES: CI4M_MODES, LATER: CI4M_LATER, configHash: CFG_HASH,
+136066,136073c136179,136180
+<     setMode: (N, mode) => {
+<       if (!N || typeof N !== 'object') return { ok: false, code: 'NO_GAME', err: 'ゲームのデータがない' };
+<       if (typeof mode !== 'string' || !CI4M_MODES.includes(mode)) return { ok: false, code: 'BAD_ARGS', err: `知らないモード「${String(mode)}」。legacy か shadow（${CI4M_LATER.join('・')} はのちの段で、この版では選べない）` };
+<       const before0 = ci4mModeOf(N); if (mode === 'legacy') delete N.ci4Mode; else N.ci4Mode = mode;
+<       if (before0.mode !== mode || !before0.ok) reset();
+<       return { ok: true, before: before0.mode, mode, model: CI4SH_VER.model, note: mode === 'shadow' ? '試合の結果・乱数・成績・1035 の判断は legacy と同じ。1球ごとに新しい評価を裏で計算して記録する（記録はメモリだけで、セーブには入らない）。次の試合から効く' : 'いまの 1035 FINAL だけ（新しい評価は計算しない）。次の試合から効く' };
+<     },
+<     status: N => { const m = ci4mModeOf(N); return { mode: m.mode, modeOk: m.ok, modeError: m.ok ? undefined : m.err, inSave: !!(N && N.ci4Mode != null), modes: [...CI4M_MODES], later: [...CI4M_LATER], model: CI4SH_VER.model, records: ST.ring.length, games: ST.games.size }; },
+---
+>     setMode: (N, mode) => setModeImpl(N, mode),
+>     status: N => { const m = ci4mModeOf(N); return { mode: m.mode, modeOk: m.ok, modeError: m.ok ? undefined : m.err, inSave: !!(N && N.ci4Mode != null), modes: [...CI4M_MODES], later: [...CI4M_LATER], model: CI4SH_VER.model, configHash: CFG_HASH, records: ST.live, games: ST.sum.games }; },
+136076c136183
+<       const all = ordered(), total = all.length; let off;
+---
+>       const L = liveRecs(), total = L.length; let off;
+136078,136080c136185,136186
+<       const gl = Array.from(ST.games.values()).slice(-20).map(g => ({ gid: g.gid, y: g.y, n: g.n, reqN: g.reqN, sameReq: g.sameReq, manual: g.manual, dqMean: g.reqN ? r5(g.dqSum / g.reqN) : null, depthChanged: g.d12 }));
+<       return { ok: true, summary: summary(), total, offset: off, limit: lim, records: JSON.parse(JSON.stringify(all.slice(off, off + lim))), recentGames: gl,
+<         note: 'shadow の記録（メモリだけ・セーブに入らない）。c は値−RE（小さいほど捕手によい）。dq＝1035 の要求の値−shadow の最良の値（同じ shadow の型で比べた差）。第A段は数を出すだけで、どちらがよいかは言わない' };
+---
+>       return { ok: true, summary: summary(), total, offset: off, limit: lim, records: cp(L.slice(off, off + lim).map(e => e.rec)), recentGames: recentGames(L),
+>         note: 'shadow の記録（メモリだけ・セーブに入らない。別のセーブを開くと消え、命令・1日の取り消しでもどる）。c は値−RE（小さいほど捕手によい）。dq＝1035 の要求の値−shadow の最良の値（同じ shadow の型で比べた差）。第A段は数を出すだけで、どちらがよいかは言わない' };
+136082a136189,136192
+>     // 記録の持ち主・取り消し（ヘッドレスの命令ごとの写し _snapAll・_restoreAll が呼ぶ）
+>     bind: N => ({ ok: true, cleared: bind(N) }),
+>     mark: () => mark(),
+>     rollback: (m, N) => rollback(m, N),
+136084c136194
+<     _test: { view, evaluate, model, execOf, distOf, rowsAt, aggOf, term, leafOf, scatter, reactOf }
+---
+>     _test: { view, evaluate, model, execOf, distOf, rowsAt, aggOf, term, leafOf, scatter, reactOf, hashOf, kindOf }

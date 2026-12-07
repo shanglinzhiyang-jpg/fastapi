@@ -1,0 +1,13 @@
+==> build 17:32:25
+ALREADY
+O57zf2 3833485c0e400949
+EXIT rbc 0
+PATCHED /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152v/headless-api.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152v/README.md
+EXIT patch_hl7 0
+hlapi diff lines 4
+readme diff lines 14
+DIFF_FILE headless-api.js
+html diff lines 222
+"output_sha256": "3833485c0e40094906c19a204774045292f410fe4d29409483d0843460d704ab"
+0
+BUILD_ZF2_DONE 17:32:48
