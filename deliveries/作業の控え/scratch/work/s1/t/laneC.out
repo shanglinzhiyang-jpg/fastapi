@@ -15,3 +15,5 @@ EXIT st3_141_legacy_r1 0
 ==> st3_141_shadow_r1 23:45:41
 EXIT st3_141_shadow_r1 0
 ==> st3_141_physics_r1 23:55:38
+EXIT st3_141_physics_r1 0
+==> st3_141_legacy_r2 23:59:46

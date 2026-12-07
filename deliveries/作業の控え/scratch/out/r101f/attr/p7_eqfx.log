@@ -1,1 +1,3 @@
 heavy.sh: hl を待つ（見積もりの合計 13200 MiB＋4000／上限 13500・空き 6743 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 3805 秒待って始めた
+{"a":"headless146","b":"headless141","seed":41,"days":3,"n":[1470,1470],"fxA":1470,"fxB":1470,"asIs":{"n":0,"first":null},"bothNoFx":{"n":0,"first":null}}

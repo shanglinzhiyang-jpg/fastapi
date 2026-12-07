@@ -1,2 +1,5 @@
 heavy.sh: browser を待つ（見積もりの合計 8000 MiB＋2600／上限 13500・空き 2969 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
 heavy.sh: line 60: /proc/24801/cmdline: No such file or directory
+heavy.sh: browser を 3753 秒待って始めた
+legacy O57x {"ms":2415.800000000745,"draws":68062,"day":32,"done":72,"tags":0}
+legacy O57y {"ms":2742,"draws":68062,"day":32,"done":72,"tags":0}

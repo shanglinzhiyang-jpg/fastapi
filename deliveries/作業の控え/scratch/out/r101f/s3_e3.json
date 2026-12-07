@@ -1,0 +1,119 @@
+{
+ "hA": "headless146",
+ "hB": "headless142",
+ "pairs": 5,
+ "games": 30,
+ "runs": {
+  "legacy": {
+   "A": [
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 32066.818431,
+     "cpuMs": 31454.868,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 29658.536749,
+     "cpuMs": 29667.785,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 30997.512155,
+     "cpuMs": 31491.032,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 31326.346041,
+     "cpuMs": 31823.498,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 30946.883657,
+     "cpuMs": 31632.519,
+     "day": 15
+    }
+   ],
+   "B": [
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 31768.854001,
+     "cpuMs": 31763.873,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 29933.414659,
+     "cpuMs": 29923.641,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 30418.653078,
+     "cpuMs": 31023.622,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 29598.390063,
+     "cpuMs": 31069.554,
+     "day": 15
+    },
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 31929.517523,
+     "cpuMs": 31857.872,
+     "day": 15
+    }
+   ]
+  },
+  "physics-v1": {
+   "A": [
+    {
+     "ok": true,
+     "err": null,
+     "wallMs": 57162.206818,
+     "cpuMs": 53429.867,
+     "day": 14
+    }
+   ],
+   "B": []
+  }
+ },
+ "checks": [
+  {
+   "id": "E-3[legacy]",
+   "d": "ヘッドレス：新しいシーズン → advanceGames 30 の時間。S3 の版（headless146）の CPU の時間の中央値が S2 の版（headless142）の ±5% 以内（5 回ずつ、交互に。壁の時計の時間も記録）",
+   "st": "PASS",
+   "v": {
+    "cpuMedMs": {
+     "A": 31491,
+     "B": 31070
+    },
+    "cpuRatio": 1.0136,
+    "wallMedMs": {
+     "A": 30998,
+     "B": 30419
+    },
+    "wallRatio": 1.019,
+    "sameDay": [
+     15
+    ],
+    "allOk": true
+   }
+  }
+ ]
+}

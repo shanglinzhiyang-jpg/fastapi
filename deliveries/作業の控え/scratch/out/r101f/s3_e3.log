@@ -1,1 +1,14 @@
 heavy.sh: hl を待つ（見積もりの合計 13200 MiB＋4000／上限 13500・空き 10494 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 3001 秒待って始めた
+legacy A 0 {"ok":true,"err":null,"wallMs":32066.818431,"cpuMs":31454.868,"day":15}
+legacy B 0 {"ok":true,"err":null,"wallMs":31768.854001,"cpuMs":31763.873,"day":15}
+legacy B 1 {"ok":true,"err":null,"wallMs":29933.414659,"cpuMs":29923.641,"day":15}
+legacy A 1 {"ok":true,"err":null,"wallMs":29658.536749,"cpuMs":29667.785,"day":15}
+legacy A 2 {"ok":true,"err":null,"wallMs":30997.512155,"cpuMs":31491.032,"day":15}
+legacy B 2 {"ok":true,"err":null,"wallMs":30418.653078,"cpuMs":31023.622,"day":15}
+legacy B 3 {"ok":true,"err":null,"wallMs":29598.390063,"cpuMs":31069.554,"day":15}
+legacy A 3 {"ok":true,"err":null,"wallMs":31326.346041,"cpuMs":31823.498,"day":15}
+legacy A 4 {"ok":true,"err":null,"wallMs":30946.883657,"cpuMs":31632.519,"day":15}
+legacy B 4 {"ok":true,"err":null,"wallMs":31929.517523,"cpuMs":31857.872,"day":15}
+PASS E-3[legacy] {"cpuMedMs":{"A":31491,"B":31070},"cpuRatio":1.0136,"wallMedMs":{"A":30998,"B":30419},"wallRatio":1.019,"sameDay":[15],"allOk":true}
+physics-v1 A 0 {"ok":true,"err":null,"wallMs":57162.206818,"cpuMs":53429.867,"day":14}

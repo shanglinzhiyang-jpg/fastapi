@@ -2,3 +2,6 @@
 EXIT s3_31 0
 SUMMARY pass 4 fail 0
 ==> bp4_ui 22:58:25
+EXIT bp4_ui 0
+7/7 PASS
+==> bp4_tx 00:02:18

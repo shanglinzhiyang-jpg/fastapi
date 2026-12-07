@@ -1,0 +1,20 @@
+{
+ "a": "headless146",
+ "b": "headless141",
+ "seed": 41,
+ "days": 3,
+ "n": [
+  1470,
+  1470
+ ],
+ "fxA": 1470,
+ "fxB": 1470,
+ "asIs": {
+  "n": 0,
+  "first": null
+ },
+ "bothNoFx": {
+  "n": 0,
+  "first": null
+ }
+}
