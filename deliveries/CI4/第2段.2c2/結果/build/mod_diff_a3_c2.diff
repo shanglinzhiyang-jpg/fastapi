@@ -1,0 +1,17 @@
+12a13
+> //  ・第2段.2c-2：分析タブの表で、左の列が6字までの名前（と形成中の印）だけの表は、左の列を中身の幅に合わせる（class ci4-short1。名前と印の間の空白で印を下の行に送れるよう、空白は名前の印の外に置く）。表示する言葉と数字・ヘッドレスの答えは同じ。
+836a838,839
+> #npb-ai-strategy .ci4-body .aiui-tbl.ci4-short1 td:first-child{min-width:0;width:1px}
+> #npb-ai-strategy .ci4-body .aiui-tbl.ci4-short1 th:first-child{min-width:0;white-space:nowrap}
+857c860
+<       for (const tr of w.querySelectorAll('tbody tr')) Array.from(tr.children).forEach((td, j) => { const f = td.firstChild; if (j && f && f.nodeType === 3 && f.nodeValue.length > 14) td.classList.add('ci4-txt'); /* CI4 第2段.2a（U-2 の見なおし5回目の指摘6）：左の列の短い名前（6字まで：球団名・選手名・「同じ打席」など）を途中で折らない。形成中の印など後ろの部品はそのまま。表は横に動かせる（はみ出せば案内が出る）ので情報は消えない。2回目の呼び出しでは最初の子が印の span なので包みなおさない */ if (!j && f && f.nodeType === 3 && f.nodeValue.trim() && Array.from(f.nodeValue.trim()).length <= 6) { const sp = document.createElement('span'); sp.className = 'ci4-nw'; td.insertBefore(sp, f); sp.appendChild(f); } });
+---
+>       for (const tr of w.querySelectorAll('tbody tr')) Array.from(tr.children).forEach((td, j) => { const f = td.firstChild; if (j && f && f.nodeType === 3 && f.nodeValue.length > 14) td.classList.add('ci4-txt'); /* CI4 第2段.2a（U-2 の見なおし5回目の指摘6）：左の列の短い名前（6字まで：球団名・選手名・「同じ打席」など）を途中で折らない。形成中の印など後ろの部品はそのまま。表は横に動かせる（はみ出せば案内が出る）ので情報は消えない。2回目の呼び出しでは最初の子が印の span なので包みなおさない */ if (!j && f && f.nodeType === 3 && f.nodeValue.trim() && Array.from(f.nodeValue.trim()).length <= 6) { const v = f.nodeValue, t = v.trim(), i = v.indexOf(t), a = v.slice(0, i), z = v.slice(i + t.length); const sp = document.createElement('span'); sp.className = 'ci4-nw'; td.insertBefore(sp, f); sp.appendChild(f); f.nodeValue = t; if (a) td.insertBefore(document.createTextNode(a), sp); if (z) sp.after(document.createTextNode(z)); /* CI4 第2段.2c-2（L2）：前後の空白は名前の印の外に置く（印の中の空白では、形成中の印を名前の下の行に送れないため） */ } });
+858a862,868
+>       /* CI4 第2段.2c-2（L1）：本文の行が1つ以上あり、どの行の最初のセルも td で、子が「名前の印 span.ci4-nw（0か1つ）・形成中の印 span.ci4-form（0か1つ、名前の印より後）・空白だけの文字」のほかを持たない表は、左の列を中身の幅に合わせる */
+>       { const rows = w.querySelectorAll('tbody tr'); let short = rows.length > 0;
+>         for (const tr of rows) { const td = tr.children[0]; if (!td || td.tagName !== 'TD') { short = false; break; } let nw = 0, fm = 0;
+>           for (const c of td.childNodes) { if (c.nodeType === 3 && !c.nodeValue.trim()) continue; const sp = c.nodeType === 1 && c.tagName === 'SPAN';
+>             if (sp && c.classList.contains('ci4-nw') && !nw && !fm) { nw = 1; continue; } if (sp && c.classList.contains('ci4-form') && !fm) { fm = 1; continue; } short = false; break; }
+>           if (!short) break; }
+>         w.classList.toggle('ci4-short1', short); }
