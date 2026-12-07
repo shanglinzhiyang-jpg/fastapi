@@ -229,11 +229,13 @@ out/ci4e4/ci4e4_c.out:EXIT own2_g8c 0
 out/ci4e4/ci4e4_c.out:EXIT own2_oldeng2 0
 out/ci4e4/ci4e4_go.out:CI4E4_ALL_DONE 14:53:04
 out/ci4e4/ci4e4_go.out:ci4e4 start 14:42:39
+out/ci4e5/ci4e5_a.out:CI4E5_A_DONE 15:29:32
 out/ci4e5/ci4e5_a.out:CI4_OWN2_DONE
 out/ci4e5/ci4e5_a.out:CI4_OWN_DONE
 out/ci4e5/ci4e5_a.out:E-T2(b) PASS
 out/ci4e5/ci4e5_a.out:EXIT fix2_152r 0
 out/ci4e5/ci4e5_a.out:EXIT fix2_cmp 0
+out/ci4e5/ci4e5_a.out:EXIT memo_152r 0
 out/ci4e5/ci4e5_a.out:EXIT own2_152r 0
 out/ci4e5/ci4e5_a.out:EXIT own3_152r 0
 out/ci4e5/ci4e5_a.out:EXIT own_152r 0
@@ -252,7 +254,15 @@ out/ci4e5/ci4e5_b.out:EXIT sh_O57ze5_d0 0
 out/ci4e5/ci4e5_b.out:EXIT sh_O57ze5_d1 0
 out/ci4e5/ci4e5_c.out:CI4E5_C_DONE 15:09:16
 out/ci4e5/ci4e5_c.out:EXIT own2_g8c 0
+out/ci4e5/ci4e5_go.out:CI4E5_ALL_DONE 15:29:32
 out/ci4e5/ci4e5_go.out:ci4e5 start 15:01:40
+out/ci4f1/ci4f1_b.out:EXIT sh_O57ze6_d0 0
+out/ci4f1/ci4f1_b.out:EXIT sh_O57ze6_d1 0
+out/ci4f1/ci4f1_s_O57ze5.out:EXIT O57ze5_c2shot2 0
+out/ci4f1/ci4f1_s_O57ze5.out:EXIT O57ze5_c2shot360 0
+out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shot2 0
+out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shot360 0
+out/ci4f1/ci4f1_s_O57ze6.out:EXIT O57ze6_c2shot412 0
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
