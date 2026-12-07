@@ -46,7 +46,7 @@
 | X-1 版3 | X-1 と同じ基準。道具だけ直した：窓の本文 lines も読む（O57z4・O57z3） | s3_x1c_O57z4.json：PASS 1<br>s3_x1c_O57z3.json：PASS 1 | 合格 |
 | X-2 | B-1 の1週間を、対照を直して | s3_x.json：PASS 24 | 合格 |
 | X-3 | B-1d の1日 HOOK:last を、期待の印 [host] hook で | s3_x.json：PASS 3 | 合格 |
-| X-6 | E-2 の30日のあいだのヒープの最大 | s3_x6.json：PASS 2・FAIL 2 | **不合格** |
+| X-6 | E-2 の30日のあいだのヒープの最大 | s3_x6.json：PASS 4・FAIL 2 | **不合格** |
 | X-7 | B-2 の3日（1日の取り消しのあと） | s3_x.json：PASS 36 | 合格 |
 | X-8 | E-3 の shadow | s3_e3_shadow.json：PASS 1 | 合格 |
 
