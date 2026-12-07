@@ -19,6 +19,7 @@ out/ci4/ci4_final2.out:CI4_FINAL2_DONE 23:23:47
 out/ci4/ci4_k4v3.out:CI4_K4V3_DONE 05:19:45
 out/ci4/ci4_k6.out:CI4_K6_DONE 01:01:15
 out/ci4/ci4_p2diag.out:CI4_P2DIAG_DONE 07:03:56
+out/ci4/ci4_rprobe.out:CI4_RPROBE_DONE 08:21:25
 out/ci4/ci4_s31a.out:CI4_S31A_DONE 05:39:16
 out/ci4/ci4_s31b.out:CI4_S31B_DONE 05:07:57
 out/ci4/ci4_u1qa.out:CI4_U1QA_DONE 05:13:14
@@ -64,7 +65,9 @@ out/r102/p61_done.txt:P61-DONE
 out/r102/started.txt:r102 end 06:14:48
 out/r102/started.txt:r102 start 22:55:16
 out/r103/bp5_map.log:EXIT 1
+out/r103/done.txt:R101-DONE
 out/r103/p61_done.txt:P61-DONE
+out/r103/started.txt:r103 end 08:18:35
 out/r103/started.txt:r103 start 06:57:29
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
