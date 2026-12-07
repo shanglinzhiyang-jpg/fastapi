@@ -1,0 +1,21 @@
+14c14
+< const WRITE_CMDS = new Set(['advanceExactGames', 'newSeason', 'setLineup', 'setPolicy', 'advanceGames', 'advanceMonth', 'advanceTo', 'finishSeason', 'advanceUntilDecision', 'applyDecision', 'finishPostseason', 'runAwards', 'offseasonAction', 'rosterAction', 'teamAction', 'devAction', 'scenarioSetup', 'scenarioRevenge', 'setPhysicsMode']);
+---
+> const WRITE_CMDS = new Set(['advanceExactGames', 'newSeason', 'setLineup', 'setPolicy', 'advanceGames', 'advanceMonth', 'advanceTo', 'finishSeason', 'advanceUntilDecision', 'applyDecision', 'finishPostseason', 'runAwards', 'offseasonAction', 'rosterAction', 'teamAction', 'devAction', 'scenarioSetup', 'scenarioRevenge', 'setPhysicsMode', 'setCi4Mode']);
+154c154,155
+<     { const m = this._bpSync(); if (m && !m.ok) warnings.push(m.err); } /* O57e〜：セーブの物理のモードに合わせる（項目がない古いセーブは legacy） */
+---
+>     { const m = this._bpSync(); if (m && !m.ok) warnings.push(m.err); }
+>     { try { const C = this.ev('typeof CI4SH_API === "undefined" ? null : CI4SH_API'), N = this._N(); if (C && N) { const m = C.modeOf(N); if (!m.ok) warnings.push(m.err); } } catch (e) { } } /* CI4 本体 第A段：知らない CI4 のモードは警告（進めると1日の前で止まる） */ /* O57e〜：セーブの物理のモードに合わせる（項目がない古いセーブは legacy） */
+251a253,257
+>   /* CI4 本体 第A段〜：CI4 のモード（legacy・shadow）と shadow の記録（新しい捕手の評価を裏で計算した記録。メモリだけでセーブに入らない） */
+>   _ci4sh() { let C; try { C = this.ev('typeof CI4SH_API === "undefined" ? null : CI4SH_API'); } catch (e) { C = null; } if (!C || typeof C.setMode !== 'function') throw new HeadlessError('NOT_SUPPORTED', 'このエンジンには CI4 の shadow がない（CI4 本体 第A段から）'); return C; }
+>   setCi4Mode(A = {}) { const N = this._need(); const C = this._ci4sh(); if (this._live) throw new HeadlessError('NOT_NOW', '試合采配の途中は CI4 のモードを変えられない（試合の境目で変える。liveAbort か試合を終えてから）'); const r = C.setMode(N, A.mode); if (!r.ok) throw new HeadlessError(r.code || 'BAD_ARGS', r.err); return r; }
+>   getCi4Mode() { const N = this._need(); const C = this._ci4sh(); return { ok: true, ...C.status(N) }; }
+>   getCi4Shadow(A = {}) { this._need(); const C = this._ci4sh(); const r = C.read(A || {}); if (!r.ok) throw new HeadlessError(r.code || 'BAD_ARGS', r.err); return r; }
+446a453
+>         case 'setCi4Mode': out = this.setCi4Mode(A); break; case 'getCi4Mode': out = this.getCi4Mode(); break; case 'getCi4Shadow': out = this.getCi4Shadow(A); break;
+460c467
+< const RO_METHODS = ['getOwnSignHistory', 'getOwnBatterySign', 'getLeadDictionary', 'getReasonAudit', 'getCenterStats', 'getCountTable', 'getBatteryTable', 'getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOffseason', 'getOffseasonList', 'getRosterList', 'getTeamList', 'getDevList', 'getRecent', 'getSplits', 'searchPitches', 'getAwards', 'getBody', 'getScenario'];
+---
+> const RO_METHODS = ['getCi4Mode', 'getCi4Shadow', 'getOwnSignHistory', 'getOwnBatterySign', 'getLeadDictionary', 'getReasonAudit', 'getCenterStats', 'getCountTable', 'getBatteryTable', 'getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOffseason', 'getOffseasonList', 'getRosterList', 'getTeamList', 'getDevList', 'getRecent', 'getSplits', 'searchPitches', 'getAwards', 'getBody', 'getScenario'];
