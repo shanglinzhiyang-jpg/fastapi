@@ -1,0 +1,229 @@
+{
+ "hd": "headless152u",
+ "checks": [
+  {
+   "id": "A-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js・README の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "games": 2,
+    "hd": "headless152u",
+    "engineSha256": "1b338884375fe663bcfc8eb12645206bdc1ef94d55a44c424e567246286e25a7",
+    "apiSha256": "179c9c99a44fd5bf3d7c10c25c1600f14d3bedb0288c5a99247dfb4d2dc37d9e",
+    "readmeSha256": "c5696152f620390ffca9b749df1211498edd4f6fbbfb2419e792892dfba17aef",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A-T5a",
+   "d": "newSeason のあと：キーが無く legacy（inSave false・modeOk true）",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "inSave": false,
+    "modeOk": true,
+    "modes": [
+     "legacy",
+     "shadow"
+    ],
+    "later": [
+     "ci4-strategy",
+     "ci4-battery",
+     "ci4-physics"
+    ],
+    "model": "ci4s-v0"
+   }
+  },
+  {
+   "id": "A-T5b",
+   "d": "キーの無いセーブを読む → legacy",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "keyInFile": false
+   }
+  },
+  {
+   "id": "A-T5c",
+   "d": "setCi4Mode に legacy・shadow 以外（のちの段の名前・大文字・空・数・null・真偽・配列・物・無し）→ BAD_ARGS で、セーブも乱数も変わらない",
+   "st": "PASS",
+   "v": {
+    "out": [
+     {
+      "x": "ci4-x",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "ci4-strategy",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "ci4-battery",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "ci4-physics",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "Shadow",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": 3,
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": null,
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": true,
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": [
+       "shadow"
+      ],
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": {
+       "m": "shadow"
+      },
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "(無し)",
+      "ok": false,
+      "code": "BAD_ARGS"
+     }
+    ],
+    "saveSame": true
+   }
+  },
+  {
+   "id": "A-T5d",
+   "d": "shadow を選んで保存 → 読みこむと shadow（セーブのキーは ci4Mode＝\"shadow\" の1つ）。5回読みこんでも同じで、キーが増えない・警告が無い",
+   "st": "PASS",
+   "v": {
+    "set": {
+     "before": "legacy",
+     "mode": "shadow",
+     "model": "ci4s-v0"
+    },
+    "file": "shadow",
+    "load": {
+     "ok": true,
+     "warnings": []
+    },
+    "mode": "shadow",
+    "reps": [
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-T5e",
+   "d": "setCi4Mode legacy → キーを消す（inSave false）",
+   "st": "PASS",
+   "v": {
+    "before": "shadow",
+    "mode": "legacy",
+    "inSave": false
+   }
+  },
+  {
+   "id": "A-T5f",
+   "d": "ci4Mode が null → legacy（警告なし）で、試合を進められる",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "warnings": [],
+    "adv": "ok"
+   }
+  },
+  {
+   "id": "A-ERR",
+   "d": "道具の誤り",
+   "st": "FAIL",
+   "v": "TypeError: Cannot read properties of undefined (reading 'st')\n    at stH (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_shA.js:16:60)\n    at /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_shA.js:50:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "games": 2,
+   "hd": "headless152u",
+   "engineSha256": "1b338884375fe663bcfc8eb12645206bdc1ef94d55a44c424e567246286e25a7",
+   "apiSha256": "179c9c99a44fd5bf3d7c10c25c1600f14d3bedb0288c5a99247dfb4d2dc37d9e",
+   "readmeSha256": "c5696152f620390ffca9b749df1211498edd4f6fbbfb2419e792892dfba17aef",
+   "node": "v22.23.5"
+  }
+ }
+}
