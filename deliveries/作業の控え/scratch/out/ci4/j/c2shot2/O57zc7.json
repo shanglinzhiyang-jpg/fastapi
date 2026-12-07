@@ -1,0 +1,1178 @@
+{
+ "html": "dot-npb.O57zc7.html",
+ "name": "O57zc7",
+ "role": "with",
+ "maxPitch": 240,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {
+    "A": {
+     "step": 2,
+     "probe": {
+      "side": "pit",
+      "pi": 1,
+      "done": false,
+      "autoPit": false,
+      "hand": "L",
+      "batter": "前田 智徳",
+      "pitcher": "シャープ",
+      "path": "lead",
+      "pitchOf": {
+       "fromLast": false,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "lead": {
+       "initial": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "agreed": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "pitcherTop": {
+        "t": "st",
+        "z": 9,
+        "text": "ストレート・高めボール"
+       },
+       "rejects": 0,
+       "source": "C",
+       "reason": "change",
+       "style": 1,
+       "stage": 1,
+       "refusal": null,
+       "candidates": [
+        {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        {
+         "t": "st",
+         "z": 10,
+         "text": "ストレート・低めボール"
+        },
+        {
+         "t": "st",
+         "z": 1,
+         "text": "ストレート・高め"
+        },
+        {
+         "t": "st",
+         "z": 8,
+         "text": "ストレート・低め内角"
+        }
+       ],
+       "audit": {
+        "requested": 26,
+        "initial": 26,
+        "pitcher": 9,
+        "agreed": 26,
+        "reason": [
+         {
+          "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。",
+          "phase": "request",
+          "candidate": 26
+         },
+         {
+          "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。",
+          "phase": "request",
+          "candidate": 26
+         },
+         {
+          "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。",
+          "phase": "request",
+          "candidate": 26
+         }
+        ],
+        "agreement": []
+       },
+       "auditPz": {
+        "req": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "first": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "pitcher": {
+         "t": "st",
+         "z": 9,
+         "text": "ストレート・高めボール"
+        },
+        "agreed": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        }
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        }
+       ],
+       "why": [
+        {
+         "phase": "request",
+         "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。"
+        },
+        {
+         "phase": "request",
+         "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。"
+        },
+        {
+         "phase": "request",
+         "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。"
+        }
+       ],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        }
+       ]
+      }
+     },
+     "shots": [
+      "O57zc7_A_390x844_0.png",
+      "O57zc7_A_390x844_1.png",
+      "O57zc7_A_390x844_2.png",
+      "O57zc7_A_390x844_3.png",
+      "O57zc7_A_390x844_4.png"
+     ]
+    },
+    "C": {
+     "step": 3,
+     "probe": {
+      "side": "pit",
+      "pi": 0,
+      "done": false,
+      "autoPit": false,
+      "hand": "R",
+      "batter": "栗原 健太",
+      "pitcher": "シャープ",
+      "path": "hist",
+      "pitchOf": {
+       "fromLast": true,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "hist": {
+       "call": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め内角"
+       },
+       "agreed": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め内角"
+       },
+       "rejects": 0,
+       "source": "C",
+       "reason": "change",
+       "refusal": null,
+       "final1035": {
+        "req": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角"
+        },
+        "ag": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角"
+        },
+        "prop": {
+         "t": "st",
+         "z": 9,
+         "text": "ストレート・高めボール"
+        },
+        "actual": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角",
+         "kmh": 140
+        },
+        "reject": 0,
+        "lead": "C",
+        "source": "C",
+        "exception": null,
+        "why": null,
+        "reason": [
+         {
+          "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。",
+          "phase": "request",
+          "ca": {
+           "t": "sh",
+           "z": 0,
+           "text": "シュート・高め内角"
+          }
+         },
+         {
+          "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。",
+          "phase": "request",
+          "ca": {
+           "t": "sh",
+           "z": 0,
+           "text": "シュート・高め内角"
+          }
+         },
+         {
+          "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。",
+          "phase": "request",
+          "ca": {
+           "t": "sh",
+           "z": 0,
+           "text": "シュート・高め内角"
+          }
+         }
+        ]
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め内角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "シュート・高め内角　140km/h"
+        }
+       ],
+       "why": [
+        {
+         "phase": "request",
+         "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。"
+        },
+        {
+         "phase": "request",
+         "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。"
+        },
+        {
+         "phase": "request",
+         "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。"
+        }
+       ],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "histP": {
+       "call": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "agreed": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "final1035": {
+        "req": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "ag": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "prop": {
+         "t": "st",
+         "z": 9,
+         "text": "ストレート・高めボール"
+        },
+        "actual": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        }
+       }
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "シュート・高め外角　140km/h"
+        }
+       ]
+      }
+     },
+     "shots": [
+      "O57zc7_C_390x844_0.png",
+      "O57zc7_C_390x844_1.png",
+      "O57zc7_C_390x844_2.png",
+      "O57zc7_C_390x844_3.png",
+      "O57zc7_C_390x844_4.png"
+     ]
+    },
+    "B": {
+     "step": 8,
+     "probe": {
+      "side": "pit",
+      "pi": 2,
+      "done": false,
+      "autoPit": false,
+      "hand": "R",
+      "batter": "新井 貴浩",
+      "pitcher": "シャープ",
+      "path": "lead",
+      "pitchOf": {
+       "fromLast": false,
+       "batter": "新井 貴浩",
+       "pitcher": "シャープ",
+       "hand": "R"
+      },
+      "lead": {
+       "initial": {
+        "t": "sl",
+        "z": 3,
+        "text": "スライダー・内角"
+       },
+       "agreed": {
+        "t": "sl",
+        "z": 3,
+        "text": "スライダー・内角"
+       },
+       "pitcherTop": {
+        "t": "sl",
+        "z": 0,
+        "text": "スライダー・高め内角"
+       },
+       "rejects": 1,
+       "source": "C",
+       "reason": "change",
+       "style": 1,
+       "stage": 1,
+       "refusal": "control",
+       "candidates": [
+        {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        },
+        {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角"
+        },
+        {
+         "t": "st",
+         "z": 5,
+         "text": "ストレート・外角"
+        },
+        {
+         "t": "st",
+         "z": 0,
+         "text": "ストレート・高め内角"
+        }
+       ],
+       "audit": {
+        "requested": 16,
+        "initial": 16,
+        "pitcher": 13,
+        "agreed": 16,
+        "reason": [
+         {
+          "text": "判断材料は「直前の緩い球に泳いだ」。方針は「速度差を維持してタイミングを外す」。",
+          "phase": "request",
+          "candidate": 16
+         },
+         {
+          "text": "判断材料は「シャープのスライダーは得意球」。方針は「球質を生かして勝負する」。",
+          "phase": "request",
+          "candidate": 16
+         },
+         {
+          "text": "投打の左右と球種の相性を比較したため、今回の対戦に適したスライダーを選ぶ。",
+          "phase": "request",
+          "candidate": 16
+         }
+        ],
+        "agreement": [
+         {
+          "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したスライダーで合意する。",
+          "candidate": 16
+         }
+        ]
+       },
+       "auditPz": {
+        "req": {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        },
+        "first": {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        },
+        "pitcher": {
+         "t": "sl",
+         "z": 0,
+         "text": "スライダー・高め内角"
+        },
+        "agreed": {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        }
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "スライダー・内角　首振り1回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "スライダー・高め内角"
+        }
+       ],
+       "why": [
+        {
+         "phase": "agreement",
+         "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したスライダーで合意する。"
+        },
+        {
+         "phase": "request",
+         "text": "判断材料は「直前の緩い球に泳いだ」。方針は「速度差を維持してタイミングを外す」。"
+        },
+        {
+         "phase": "request",
+         "text": "判断材料は「シャープのスライダーは得意球」。方針は「球質を生かして勝負する」。"
+        },
+        {
+         "phase": "request",
+         "text": "投打の左右と球種の相性を比較したため、今回の対戦に適したスライダーを選ぶ。"
+        }
+       ],
+       "hasAudit": true,
+       "refusal": "control"
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "スライダー・内角　首振り1回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "スライダー・高め内角"
+        }
+       ]
+      }
+     },
+     "shots": [
+      "O57zc7_B_390x844_0.png",
+      "O57zc7_B_390x844_1.png",
+      "O57zc7_B_390x844_2.png",
+      "O57zc7_B_390x844_3.png",
+      "O57zc7_B_390x844_4.png"
+     ]
+    }
+   },
+   "errs": [],
+   "steps": 8
+  },
+  {
+   "vp": "320x640",
+   "scenes": {
+    "A": {
+     "step": 2,
+     "probe": {
+      "side": "pit",
+      "pi": 1,
+      "done": false,
+      "autoPit": false,
+      "hand": "L",
+      "batter": "前田 智徳",
+      "pitcher": "シャープ",
+      "path": "lead",
+      "pitchOf": {
+       "fromLast": false,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "lead": {
+       "initial": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "agreed": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "pitcherTop": {
+        "t": "st",
+        "z": 9,
+        "text": "ストレート・高めボール"
+       },
+       "rejects": 0,
+       "source": "C",
+       "reason": "change",
+       "style": 1,
+       "stage": 1,
+       "refusal": null,
+       "candidates": [
+        {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        {
+         "t": "st",
+         "z": 10,
+         "text": "ストレート・低めボール"
+        },
+        {
+         "t": "st",
+         "z": 1,
+         "text": "ストレート・高め"
+        },
+        {
+         "t": "st",
+         "z": 8,
+         "text": "ストレート・低め内角"
+        }
+       ],
+       "audit": {
+        "requested": 26,
+        "initial": 26,
+        "pitcher": 9,
+        "agreed": 26,
+        "reason": [
+         {
+          "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。",
+          "phase": "request",
+          "candidate": 26
+         },
+         {
+          "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。",
+          "phase": "request",
+          "candidate": 26
+         },
+         {
+          "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。",
+          "phase": "request",
+          "candidate": 26
+         }
+        ],
+        "agreement": []
+       },
+       "auditPz": {
+        "req": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "first": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "pitcher": {
+         "t": "st",
+         "z": 9,
+         "text": "ストレート・高めボール"
+        },
+        "agreed": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        }
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        }
+       ],
+       "why": [
+        {
+         "phase": "request",
+         "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。"
+        },
+        {
+         "phase": "request",
+         "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。"
+        },
+        {
+         "phase": "request",
+         "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。"
+        }
+       ],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        }
+       ]
+      }
+     },
+     "shots": [
+      "O57zc7_A_320x640_0.png",
+      "O57zc7_A_320x640_1.png",
+      "O57zc7_A_320x640_2.png",
+      "O57zc7_A_320x640_3.png",
+      "O57zc7_A_320x640_4.png"
+     ]
+    },
+    "C": {
+     "step": 3,
+     "probe": {
+      "side": "pit",
+      "pi": 0,
+      "done": false,
+      "autoPit": false,
+      "hand": "R",
+      "batter": "栗原 健太",
+      "pitcher": "シャープ",
+      "path": "hist",
+      "pitchOf": {
+       "fromLast": true,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "hist": {
+       "call": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め内角"
+       },
+       "agreed": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め内角"
+       },
+       "rejects": 0,
+       "source": "C",
+       "reason": "change",
+       "refusal": null,
+       "final1035": {
+        "req": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角"
+        },
+        "ag": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角"
+        },
+        "prop": {
+         "t": "st",
+         "z": 9,
+         "text": "ストレート・高めボール"
+        },
+        "actual": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角",
+         "kmh": 140
+        },
+        "reject": 0,
+        "lead": "C",
+        "source": "C",
+        "exception": null,
+        "why": null,
+        "reason": [
+         {
+          "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。",
+          "phase": "request",
+          "ca": {
+           "t": "sh",
+           "z": 0,
+           "text": "シュート・高め内角"
+          }
+         },
+         {
+          "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。",
+          "phase": "request",
+          "ca": {
+           "t": "sh",
+           "z": 0,
+           "text": "シュート・高め内角"
+          }
+         },
+         {
+          "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。",
+          "phase": "request",
+          "ca": {
+           "t": "sh",
+           "z": 0,
+           "text": "シュート・高め内角"
+          }
+         }
+        ]
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め内角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "シュート・高め内角　140km/h"
+        }
+       ],
+       "why": [
+        {
+         "phase": "request",
+         "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。"
+        },
+        {
+         "phase": "request",
+         "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。"
+        },
+        {
+         "phase": "request",
+         "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。"
+        }
+       ],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "histP": {
+       "call": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "agreed": {
+        "t": "sh",
+        "z": 0,
+        "text": "シュート・高め外角"
+       },
+       "final1035": {
+        "req": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "ag": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        "prop": {
+         "t": "st",
+         "z": 9,
+         "text": "ストレート・高めボール"
+        },
+        "actual": {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        }
+       }
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "シュート・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "シュート・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "なし"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "シュート・高め外角　140km/h"
+        }
+       ]
+      }
+     },
+     "shots": [
+      "O57zc7_C_320x640_0.png",
+      "O57zc7_C_320x640_1.png",
+      "O57zc7_C_320x640_2.png",
+      "O57zc7_C_320x640_3.png",
+      "O57zc7_C_320x640_4.png"
+     ]
+    },
+    "B": {
+     "step": 8,
+     "probe": {
+      "side": "pit",
+      "pi": 2,
+      "done": false,
+      "autoPit": false,
+      "hand": "R",
+      "batter": "新井 貴浩",
+      "pitcher": "シャープ",
+      "path": "lead",
+      "pitchOf": {
+       "fromLast": false,
+       "batter": "新井 貴浩",
+       "pitcher": "シャープ",
+       "hand": "R"
+      },
+      "lead": {
+       "initial": {
+        "t": "sl",
+        "z": 3,
+        "text": "スライダー・内角"
+       },
+       "agreed": {
+        "t": "sl",
+        "z": 3,
+        "text": "スライダー・内角"
+       },
+       "pitcherTop": {
+        "t": "sl",
+        "z": 0,
+        "text": "スライダー・高め内角"
+       },
+       "rejects": 1,
+       "source": "C",
+       "reason": "change",
+       "style": 1,
+       "stage": 1,
+       "refusal": "control",
+       "candidates": [
+        {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        },
+        {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め内角"
+        },
+        {
+         "t": "st",
+         "z": 5,
+         "text": "ストレート・外角"
+        },
+        {
+         "t": "st",
+         "z": 0,
+         "text": "ストレート・高め内角"
+        }
+       ],
+       "audit": {
+        "requested": 16,
+        "initial": 16,
+        "pitcher": 13,
+        "agreed": 16,
+        "reason": [
+         {
+          "text": "判断材料は「直前の緩い球に泳いだ」。方針は「速度差を維持してタイミングを外す」。",
+          "phase": "request",
+          "candidate": 16
+         },
+         {
+          "text": "判断材料は「シャープのスライダーは得意球」。方針は「球質を生かして勝負する」。",
+          "phase": "request",
+          "candidate": 16
+         },
+         {
+          "text": "投打の左右と球種の相性を比較したため、今回の対戦に適したスライダーを選ぶ。",
+          "phase": "request",
+          "candidate": 16
+         }
+        ],
+        "agreement": [
+         {
+          "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したスライダーで合意する。",
+          "candidate": 16
+         }
+        ]
+       },
+       "auditPz": {
+        "req": {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        },
+        "first": {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        },
+        "pitcher": {
+         "t": "sl",
+         "z": 0,
+         "text": "スライダー・高め内角"
+        },
+        "agreed": {
+         "t": "sl",
+         "z": 3,
+         "text": "スライダー・内角"
+        }
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "スライダー・内角　首振り1回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "スライダー・高め内角"
+        }
+       ],
+       "why": [
+        {
+         "phase": "agreement",
+         "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したスライダーで合意する。"
+        },
+        {
+         "phase": "request",
+         "text": "判断材料は「直前の緩い球に泳いだ」。方針は「速度差を維持してタイミングを外す」。"
+        },
+        {
+         "phase": "request",
+         "text": "判断材料は「シャープのスライダーは得意球」。方針は「球質を生かして勝負する」。"
+        },
+        {
+         "phase": "request",
+         "text": "投打の左右と球種の相性を比較したため、今回の対戦に適したスライダーを選ぶ。"
+        }
+       ],
+       "hasAudit": true,
+       "refusal": "control"
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "スライダー・内角　首振り1回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（1035の第1候補）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（捕手）",
+         "v": "スライダー・内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の対案",
+         "v": "スライダー・高め内角"
+        }
+       ]
+      }
+     },
+     "shots": [
+      "O57zc7_B_320x640_0.png",
+      "O57zc7_B_320x640_1.png",
+      "O57zc7_B_320x640_2.png",
+      "O57zc7_B_320x640_3.png",
+      "O57zc7_B_320x640_4.png"
+     ]
+    }
+   },
+   "errs": [],
+   "steps": 8
+  }
+ ]
+}

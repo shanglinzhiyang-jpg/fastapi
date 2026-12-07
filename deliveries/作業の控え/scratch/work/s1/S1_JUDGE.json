@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T05:39:40.742Z",
+ "made": "2026-12-07T06:06:38.009Z",
  "scratch": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad",
  "plan": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/s1/S1_PLAN.md",
  "note": "読むだけの判定。結果が無いものは未確認（PASS を推測しない）。基準は計画の3章・4章のまま",
@@ -18,12 +18,12 @@
   "b4": "EXIT 0",
   "b6_140": "EXIT 0",
   "b6_141b": "EXIT 0",
-  "b6_141": "実行中",
-  "dr_140_sh": "なし",
-  "dr_141b_sh": "なし",
-  "dr_140_ph": "なし",
-  "dr_141b_ph": "なし",
-  "same_hl_141_140": "なし",
+  "b6_141": "EXIT 0",
+  "dr_140_sh": "EXIT 0",
+  "dr_141b_sh": "EXIT 0",
+  "dr_140_ph": "EXIT 0",
+  "dr_141b_ph": "EXIT 0",
+  "same_hl_141_140": "EXIT 0",
   "zh_legacy": "EXIT 0",
   "zh_shadow": "EXIT 0",
   "zh_physics": "EXIT 0",
@@ -1613,15 +1613,73 @@
   },
   {
    "id": "B-2[shadow]",
-   "st": "未確認",
-   "d": "O57v と S1B（オフをまたぐ2年）：dr_140_sh.json：ファイルが無い（なし）・dr_141b_sh.json：ファイルが無い（なし）",
-   "v": null
+   "st": "PASS",
+   "d": "O57v と S1B、同じ種・オフをまたぐ2年：常駐 同じ／読みなおし 同じ（試合の記録・乱数・時計・ドラフトの記録を除いた state）。state の全体：常駐 ちがう・読みなおし ちがう（ちがうのはドラフトの記録の分のはず）",
+   "v": {
+    "U": [
+     {
+      "state": "8a9991d5cd09656d",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     },
+     {
+      "state": "4624541a2ea82869",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     }
+    ],
+    "P": [
+     {
+      "state": "9dc5472da770cc8b",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     },
+     {
+      "state": "4624541a2ea82869",
+      "rng": 4258744193,
+      "clock": 37.020000000001204,
+      "plog": "aa5c6e4c1c6b4a5e"
+     }
+    ]
+   }
   },
   {
    "id": "B-2[physics-v1]",
-   "st": "未確認",
-   "d": "O57v と S1B（オフをまたぐ2年）：dr_140_ph.json：ファイルが無い（なし）・dr_141b_ph.json：ファイルが無い（なし）",
-   "v": null
+   "st": "PASS",
+   "d": "O57v と S1B、同じ種・オフをまたぐ2年：常駐 同じ／読みなおし 同じ（試合の記録・乱数・時計・ドラフトの記録を除いた state）。state の全体：常駐 ちがう・読みなおし ちがう（ちがうのはドラフトの記録の分のはず）",
+   "v": {
+    "U": [
+     {
+      "state": "bb85f294c67ed12f",
+      "rng": 286946287,
+      "clock": 37.020000000001204,
+      "plog": "c2137d3a90e6c3c1"
+     },
+     {
+      "state": "9b7007ab196abbb7",
+      "rng": 286946287,
+      "clock": 37.020000000001204,
+      "plog": "c2137d3a90e6c3c1"
+     }
+    ],
+    "P": [
+     {
+      "state": "ebbe29250fdd65e8",
+      "rng": 286946287,
+      "clock": 37.020000000001204,
+      "plog": "650f550987c1f1f6"
+     },
+     {
+      "state": "78d853200744da3b",
+      "rng": 286946287,
+      "clock": 37.020000000001204,
+      "plog": "650f550987c1f1f6"
+     }
+    ]
+   }
   },
   {
    "id": "B-3",
@@ -1819,11 +1877,45 @@
      },
      {
       "m": "shadow",
-      "結果": "まだ無い"
+      "開幕": {
+       "O57v": 10010112,
+       "S1B": 10004520,
+       "差": -5592,
+       "pct": -0.056
+      },
+      "常駐": {
+       "O57v": 12850020,
+       "S1B": 12839045,
+       "差": -10975,
+       "pct": -0.085
+      },
+      "読みなおし": {
+       "O57v": 12844637,
+       "S1B": 12839045,
+       "差": -5592,
+       "pct": -0.044
+      }
      },
      {
       "m": "physics-v1",
-      "結果": "まだ無い"
+      "開幕": {
+       "O57v": 10077499,
+       "S1B": 10072168,
+       "差": -5331,
+       "pct": -0.053
+      },
+      "常駐": {
+       "O57v": 13005146,
+       "S1B": 12992887,
+       "差": -12259,
+       "pct": -0.094
+      },
+      "読みなおし": {
+       "O57v": 12998303,
+       "S1B": 12992972,
+       "差": -5331,
+       "pct": -0.041
+      }
      }
     ],
     "S1対O57v_pct": {
@@ -1834,9 +1926,26 @@
   },
   {
    "id": "B-6",
-   "st": "未確認",
-   "d": "ドラフトの画面・命令：b6_141.json まだ途中（実行中）",
-   "v": null
+   "st": "PASS",
+   "d": "ドラフトの画面（offDrTab）・一覧（hlOffList）・命令 draft・元の方式の記録を、止まりごとに O57v と比べる（S1B・S1）：いままでと同じ。ちがうのは、O57v で記録が選手と同じオブジェクトになったあとの、記録の時点の値（常駐と読みなおしで同じ）だけ",
+   "v": {
+    "141": {
+     "st": "PASS",
+     "比べた": 88,
+     "許される差": 0,
+     "説明できない差": [],
+     "問題": [],
+     "例": []
+    },
+    "141b": {
+     "st": "PASS",
+     "比べた": 88,
+     "許される差": 0,
+     "説明できない差": [],
+     "問題": [],
+     "例": []
+    }
+   }
   },
   {
    "id": "S-1[legacy]",
@@ -1903,15 +2012,37 @@
   },
   {
    "id": "S-2[EQ]",
-   "st": "未確認",
-   "d": "S1 の版どうしの2回（p7a2_141x2/p7_a2.json）：ファイルが無い（待ち）。参考：r99/p7/a2/p7_a2.json ファイルが無い",
-   "v": null
+   "st": "PASS",
+   "d": "P7-EQ（legacy・shadow・phys）：S1 の版（headless141）どうしを同じ種 41・3日で2回動かして同じハッシュ。1回目（p7a2_141x2、道具を直す前）：P7-EQ-phys FAIL・P7-EQ-legacy PASS・P7-EQ-shadow PASS（phys の FAIL は打球の記録の比べだけ。道具が片側だけ fx を除いていた）。参考：r99 の S1 と O57v の比べ P7-EQ-phys PASS・P7-EQ-legacy PASS・P7-EQ-shadow PASS",
+   "v": [
+    [
+     "P7-EQ-phys",
+     "PASS"
+    ],
+    [
+     "P7-EQ-legacy",
+     "PASS"
+    ],
+    [
+     "P7-EQ-shadow",
+     "PASS"
+    ]
+   ]
   },
   {
    "id": "S-2[E4]",
-   "st": "未確認",
-   "d": "r99/p7/e4.json：ファイルが無い（E1〜E3 は画面の試験なので、ヘッドレスの部分は E4）",
-   "v": null
+   "st": "PASS",
+   "d": "P7-E4（画面の値と API の値が同じ・ヘッドレス、S1・r99）：2 合格・0 不合格",
+   "v": [
+    [
+     "P7-E4-1",
+     "PASS"
+    ],
+    [
+     "P7-E4-2",
+     "PASS"
+    ]
+   ]
   },
   {
    "id": "S-3[legacy]",
@@ -1970,20 +2101,15 @@
   {
    "id": "S-4",
    "st": "未確認",
-   "d": "全体の回帰試験 r99：まだ途中（終わった 43/51・done.txt／p61_done.txt がまだ）。いまの時点の差 37 件（終わってから判定）",
+   "d": "全体の回帰試験 r99：まだ途中（終わった 48/51・done.txt／p61_done.txt がまだ）。いまの時点の差 13 件（終わってから判定）",
    "v": {
-    "終わった": "43/51",
+    "終わった": "48/51",
     "まだ": [
-     "bp5_save",
-     "bp3_shadow",
-     "p7_a2",
-     "p7_e4",
-     "p7_b",
      "p7_d",
      "p7_c",
      "bp2_api"
     ],
-    "同じ合否": 689,
+    "同じ合否": 717,
     "差": [
      [
       "合否が変わった",
@@ -2007,156 +2133,6 @@
       "FAIL"
      ],
      [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-DET-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-DIST-g2004",
-      "INFO"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-FIN-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-HR-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-ID-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-KIND-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-PLAY-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-REC-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-RNG-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-SAVE-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.json::BP3S-TIME-g2004",
-      "INFO"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-DET-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-DIST-g2004",
-      "INFO"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-FIN-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-HR-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-ID-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-KIND-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-PLAY-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-REC-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-RNG-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-SAVE-g2004",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp3_shadow.log::BP3S-TIME-g2004",
-      "INFO"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp5_save.log::BP5-SAVE-legacy",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp5_save.log::BP5-SAVE-physics-v1",
-      "PASS"
-     ],
-     [
-      "r99 に無い",
-      "out/r99",
-      "bp5_save.log::BP5-SAVE-shadow",
-      "PASS"
-     ],
-     [
       "r99 だけの不合格",
       "out/r99",
       "aborted_2300/r44_hl.json::R44-坂田遼",
@@ -2167,6 +2143,62 @@
       "out/r99",
       "aborted_2300/r44_hl.log::R44-坂田遼",
       "FAIL"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "aborted_2300/p61_detsave.log",
+      null,
+      "0"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "aborted_2300/plog_hl.log",
+      null,
+      "0"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "aborted_2300/r42_hl.log",
+      null,
+      "0"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "aborted_2300/r43_hl.log",
+      null,
+      "0"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "aborted_2300/r44_hl.log",
+      null,
+      "0"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "p7_a2.log",
+      null,
+      "0"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "p7_b.log",
+      null,
+      "0"
+     ],
+     [
+      "EXIT が変わった",
+      "out/r99",
+      "p7_e4.log",
+      null,
+      "0"
      ]
     ],
     "前からの不合格": [
@@ -2185,7 +2217,7 @@
      "out/r99::r47_hl.log::R47-09",
      "work/bp10/r99/map::bp5_map.json::MAP-13"
     ],
-    "r99だけの合格": 80
+    "r99だけの合格": 128
    }
   },
   {
@@ -2218,15 +2250,64 @@
   },
   {
    "id": "S-5[same_hl]",
-   "st": "未確認",
-   "d": "same_hl_141_140.log：ファイルが無い（なし）",
-   "v": null
+   "st": "PASS",
+   "d": "same_hl（headless141＝S1 と headless140＝O57v、1シーズン×2）：SAME-ALL PASS",
+   "v": [
+    [
+     "2004年 巨人 1シーズン",
+     true
+    ],
+    [
+     "2011年 日本ハム 1シーズン",
+     true
+    ]
+   ]
   },
   {
    "id": "S-5[描く・描かない]",
-   "st": "未確認",
-   "d": "state_hash（O57w・6日）：描く ログなし・描かない ログなし",
-   "v": null
+   "st": "PASS",
+   "d": "state_hash（O57w・6日、1日ごとに同じ種）：描く 97664683db270c43・描かない 97664683db270c43（同じ）。simRandPerDay 描く [2048,2718,2045,2137,2659,2045]・描かない [2048,2718,2045,2137,2659,2045]、uiRandPerDay（記録だけ）[471,58,67,68,669,545]",
+   "v": {
+    "draw1": {
+     "file": "dot-npb.O57w.html",
+     "days": 6,
+     "draw": 1,
+     "hash": "97664683db270c43",
+     "simRandPerDay": [
+      2048,
+      2718,
+      2045,
+      2137,
+      2659,
+      2045
+     ],
+     "uiRandPerDay": [
+      471,
+      58,
+      67,
+      68,
+      669,
+      545
+     ],
+     "errors": []
+    },
+    "draw0": {
+     "file": "dot-npb.O57w.html",
+     "days": 6,
+     "draw": 0,
+     "hash": "97664683db270c43",
+     "simRandPerDay": [
+      2048,
+      2718,
+      2045,
+      2137,
+      2659,
+      2045
+     ],
+     "uiRandPerDay": [],
+     "errors": []
+    }
+   }
   },
   {
    "id": "S-6",
@@ -2312,17 +2393,17 @@
   "4章": "PASS",
   "B-0": "PASS",
   "B-1": "PASS",
-  "B-2": "未確認",
+  "B-2": "PASS",
   "B-3": "PASS",
   "B-4": "PASS",
   "B-4参考": "INFO",
   "B-5": "INFO",
-  "B-6": "未確認",
+  "B-6": "PASS",
   "S-1": "PASS",
   "S-2": "未確認",
   "S-3": "PASS",
   "S-4": "未確認",
-  "S-5": "未確認",
+  "S-5": "PASS",
   "S-6": "未確認"
  },
  "policy": {

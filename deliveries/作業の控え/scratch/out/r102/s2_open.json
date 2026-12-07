@@ -1,0 +1,146 @@
+{
+ "before": "dot-npb.O57w.html",
+ "after": "dot-npb.O57z3.html",
+ "runs": {
+  "before": {
+   "file": "dot-npb.O57w.html",
+   "ver": {
+    "bp2": "bp-1.0-p2",
+    "bp4": "bp-1.1"
+   },
+   "P": {
+    "label": "physics-v1",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "modeOf": {
+     "mode": "physics-v1",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "physics-v1",
+    "errs": []
+   },
+   "SH": {
+    "label": "shadow",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "shadow",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "shadow",
+    "errs": []
+   },
+   "LG": {
+    "label": "legacy（物理の項目を消した）",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "legacy",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "(なし)",
+    "errs": []
+   }
+  }
+ },
+ "checks": []
+}

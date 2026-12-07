@@ -1,3 +1,10 @@
 ==> quick 06:05:05
 EXIT quick 0
 ==> fix 06:05:58
+EXIT fix 0
+SUMMARY pass 29 fail 0 unverified 1
+==> k3 06:06:16
+EXIT k3 0
+EXIT k34cmp 0
+SUMMARY pass 3 fail 1
+==> k1_legacy_headless152g 06:07:31

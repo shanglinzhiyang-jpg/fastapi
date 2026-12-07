@@ -1,2 +1,5 @@
 heavy.sh: browser を待つ（見積もりの合計 12000 MiB＋2600／上限 13500・空き 11102 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
 heavy.sh: browser を 51 秒待って始めた
+O57zc7 390x844 {"steps":8,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":null}
+O57zc7 320x640 {"steps":8,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":null}
+DONE O57zc7

@@ -1,0 +1,13 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 11824 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 68 秒待って始めた
+getLeadDictionary{} {"ok":true,"same100":100,"avgMs":8,"maxMs":12.438554998487234,"fpSame":true}
+getReasonAudit{} {"ok":true,"same100":100,"avgMs":10,"maxMs":16.626752000302076,"fpSame":true}
+getReasonAudit{"detail":true} {"ok":true,"same100":100,"avgMs":10,"maxMs":15.083494000136852,"fpSame":true}
+getCenterStats{"by":"team"} {"ok":true,"same100":100,"avgMs":2,"maxMs":0.3118770010769367,"fpSame":true}
+getCenterStats{"by":"count"} {"ok":true,"same100":100,"avgMs":1,"maxMs":3.146042000502348,"fpSame":true}
+getCountTable{} {"ok":true,"same100":100,"avgMs":1,"maxMs":0.13501600176095963,"fpSame":true}
+getBatteryTable{"kind":"C"} {"ok":true,"same100":100,"avgMs":2,"maxMs":5.552485998719931,"fpSame":true}
+getBatteryTable{"kind":"P"} {"ok":true,"same100":100,"avgMs":4,"maxMs":8.28158200159669,"fpSame":true}
+getBatteryTable{"kind":"X"} {"ok":true,"same100":100,"avgMs":7,"maxMs":12.16269899904728,"fpSame":true}
+getBatteryTable{"kind":"T"} {"ok":true,"same100":100,"avgMs":2,"maxMs":4.014906998723745,"fpSame":true}
+roChanged 0
