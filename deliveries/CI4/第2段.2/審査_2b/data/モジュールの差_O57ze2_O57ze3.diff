@@ -1,0 +1,49 @@
+--- work/ci4e/mods_e2/tm_O53_99_zzci4a.js	2026-12-07 12:52:06.814352076 +0000
++++ work/ci4e/mods_e3/tm_O53_99_zzci4a.js	2026-12-07 14:15:40.230066760 +0000
+@@ -9,6 +9,8 @@
+ //  ・C1 理由の辞書の報告と文面の反復の計測　C2 生中継の「要求／最初のサイン／投手の対案／合意／実投球」を分けた表示
+ //    C3 中央の集計　C4 首振り・合意・要求の達成の表　C5 12 カウントの表　C6 理由の構造の検査（検査に通らない理由には印を付けるだけ）
+ //  ・切りかえ：window.__CI4_OFF が真なら、生中継の表示と AI戦略の監査の欄は元のまま（集計の関数・ヘッドレスの命令は読むだけなので残る）。
++//  ・第2段.2b（2026-12-07）：ヘッドレスの読むだけの命令 getOwnSignHistory のための枝 hlCi4(N,'own')。S.ai1035.recent から、自分の球団が守った球の行だけを
++//    独立した写しで返す（自分の球団＝N.mgr.team、無ければ N.me.team。呼び出し側の team は自分の球団と同じときだけ受ける）。画面・検査・既存の答えは同じ。
+ //  ・第2段.2a（2026-12-07）：画面だけの直し。球跡タブの十字の凡例・※の注の折り返し・守る言葉の途中で折らない・リードの型の見出し・分析タブの表の左の列の短い名前を折らない。
+ //    検査・集計・ヘッドレスの答えは同じ（CI4_V は ci4-s2-1 のまま）。
+ //  ・第2段.1（2026-12-07）：finalEvidence（1035 の区間）も「元を先に呼んでから読む」形で包む。記録が詳しく残る試合（st.g.final.detail）だけ、
+@@ -551,10 +553,37 @@
+ function ci4FlagMap(N) { const S = N && N.S, book = S && S.ai1035; if (!book) return new Map(); const c = CI4_FLAG.get(book); const sig = (book.recent || []).map(g => g.key + ':' + (g.rows || []).length).join('|') + '|' + ci4DeepKey();
+   if (c && c.sig === sig) return c.m; const A = ci4Audit(N, {}), m = new Map(A.flagged.map(f => [f.row, f.checks])); CI4_FLAG.set(book, { sig, m, audit: A }); return m; }
+ 
++// ============================ 第2段.2b（候補9）：自分の球団だけのサインの履歴（読むだけ） ============================
++// 仕様 第118章：自分の球団かどうかは、試合の守備の球団（行の team）と監督の操作する球団を比べて決める。第126章：呼び出し側の teamId の申告だけで権限を与えない。
++// 第127章：所有の球団が確定できない行は保留（返さず数だけ）。元は S.ai1035.recent（直近3試合・記録が詳しく残る試合・各600球まで）。行は記録のまま写す（欄を作らない）。
++// 試合の欄は key・y・round・day・home・away・score だけ（その試合の両球団の集計 calls・flags・stat・pitches は返さない）。
++function ci4MyTeam(N) { return (N && N.mgr && N.mgr.team) || (N && N.me && N.me.team) || null; }
++function ci4OwnSigns(N, A) {
++  const my = ci4MyTeam(N), S = N && N.S;
++  if (A.team != null && A.team !== my) return { code: 'NOT_MY_TEAM', error: 'サインの履歴を読めるのは自分の球団だけ' };
++  const rec = S && S.ai1035 && Array.isArray(S.ai1035.recent) ? S.ai1035.recent : [];
++  const out = { v: CI4_V, team: my, source: 'S.ai1035.recent（直近3試合・記録が詳しく残る試合・各600球まで）', games: [], total: 0, excluded: { opponent: 0, otherGames: 0 }, held: { noTeam: 0 } };
++  if (my == null) return out;   // 自分の球団が無い（相手の情報を返さない）
++  for (const g of rec) {
++    if (!g || (A.game != null && g.key !== A.game)) continue;
++    if (g.home !== my && g.away !== my) { out.excluded.otherGames++; continue; }
++    const rows = [];
++    for (const r of (Array.isArray(g.rows) ? g.rows : [])) {
++      if (!r || r.team == null) { out.held.noTeam++; continue; }
++      if (r.team !== my) { out.excluded.opponent++; continue; }
++      rows.push(r);
++    }
++    out.games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, score: g.score, n: rows.length, rows });
++    out.total += rows.length;
++  }
++  return ci4Clone(out);   // 独立した写し（CI-323）
++}
++
+ // ============================ ヘッドレス：読むだけの入口（独立した写しを返す） ============================
+ function hlCi4(N, what, a) {
+   const A = a || {}, S = N && N.S;
+   if (what === 'dict') return ci4Clone({ v: CI4_V, dict: ci4DictStats(FINAL_RULES), fire: ci4DictFire(FINAL_RULES, S && S.ai1035), repeat: ci4Repeat(S && S.ai1035 && S.ai1035.recent, { team: A.team || null }) });
++  if (what === 'own') return ci4OwnSigns(N, A);   // 第2段.2b（候補9）：自分の球団だけのサインの履歴
+   if (what === 'audit') { const r = ci4Clone(ci4Audit(N, { team: A.team || null })); if (!A.detail) r.flagged = r.flagged.slice(0, 50); return r; }   // P-1：写してから切る（メモの値を書きかえない）
+   const ys = typeof plogYears === 'function' ? plogYears(N) : [], y = A.year != null ? +A.year : (ys.includes(num(S && S.y)) ? num(S.y) : ys[0]);
+   const C = y != null && typeof plogCols === 'function' ? plogCols(N, y) : null, f = { team: A.team || null, c: A.catcher || A.c || null, p: A.pitcher || A.p || null };
