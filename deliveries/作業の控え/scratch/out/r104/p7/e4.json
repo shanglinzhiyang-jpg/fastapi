@@ -1,0 +1,37 @@
+{
+ "R": [
+  {
+   "id": "P7-E4-1",
+   "d": "ヘッドレスの getFieldingPhysics の値が、ゲームの画面が使う bp7Fielding（同じ関数）の値と同じ。読むだけでセーブ・乱数が変わらない",
+   "st": "PASS",
+   "v": {
+    "n": 1470,
+    "mode": "physics-v1",
+    "same": true,
+    "stateSame": true
+   }
+  },
+  {
+   "id": "P7-E4-2",
+   "d": "打者（打球の多い順の40人・全体の人数）・球場・守備位置の機会の数が、試験が記録から数えなおした値と同じ（平均は小数1けたの丸めの範囲）",
+   "st": "PASS",
+   "v": {
+    "batters": 40,
+    "battersTotal": [
+     163,
+     163
+    ],
+    "parks": [
+     10,
+     10
+    ],
+    "badB": [],
+    "badK": [],
+    "badC": [],
+    "orderSame": true
+   }
+  }
+ ],
+ "pass": 2,
+ "fail": 0
+}

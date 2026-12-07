@@ -1,0 +1,25 @@
+{
+ "schemaVersion": "1.0",
+ "tool": "ai-direct-command-1.14",
+ "revision": 2,
+ "sha256": "a4dd0ff60d4969c5b0784e82363d4d2964a49cd885af4ca27f3222cbb7a16ec2",
+ "savedAt": "2026-12-07T09:39:49.711Z",
+ "engine": {
+  "source": "dot-npb.O57zc9.html",
+  "sha256": "19c42f88a23bc62166d249849cd66daa741e1016a597d12fa15be916a34534ab",
+  "engineBytes": 20069134
+ },
+ "engineVersion": "1.0.0",
+ "team": "G",
+ "year": null,
+ "date": "2004-04-01",
+ "phase": "preseason",
+ "requests": {
+  "q-1": {
+   "argsHash": "d961645c5ad48359238547f0",
+   "revision": 2,
+   "file": "q-1.json",
+   "command": "physics"
+  }
+ }
+}
