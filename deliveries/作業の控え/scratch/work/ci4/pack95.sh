@@ -1,6 +1,7 @@
 set -e
 # 納品95：CATCHER INTELLIGENCE 4.0 第1段（読むだけの配球の記録と理由の監査）。版は O57zc8・headless152h（S3.1 の O57z4 ＋ CI4 のモジュール1つ）。
 # 写真を入れると GitHub の1ファイル 100MB の上限を超えるので、写真は納品95a（dot-npb_95a_CI4第1段_写真.zip）に分ける。
+# 2026-12-07 08:07 納品95a の README の場面 D の文を訂正した（詰めなおすときに入る）。
 # 使い方：bash work/ci4/pack95.sh   （ゲームの版・ヘッドレス・結果の場所は下に固定）
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S
 PH=O57zc8; HD=headless152h; W=work/ci4; K=out/ci4/k
@@ -52,7 +53,7 @@ rm -f out/off/$Z; (cd $D && zip -q -r -X "../$Z" .)
 DA=out/off/95a; rm -rf $DA; mkdir -p $DA
 for d in c2shot2 c2shot2_360 shots qa_O57zc8; do [ -d $K/$d ] && { mkdir -p $DA/$d; (cd $K/$d && find . -type f \( -name '*.png' -o -name '*.json' \) -size -3M -print0 | xargs -0 -I{} cp --parents {} $S/$DA/$d/); }; done
 [ -d $K/c2shotD ] && { mkdir -p $DA/c2shotD; cp $K/c2shotD/*.json $DA/c2shotD/; }
-printf '%s\n' '納品95（CI4 第1段、O57zc8）の写真です。報告は納品95の CI4第1段/CI4第1段_報告.md。' 'c2shot2・c2shot2_360：生中継の球跡タブの配球の段（O57zc8＝CI4 あり、O57z4＝CI4 なし）。名前は <版>_<場面>_<幅>_<0〜4>.png。' 'shots：分析タブに足した5つの欄。qa_O57zc8：canvas_qa の写真と report.json。c2shotD：場面 D を探した記録（見つからなかった）。' > $DA/README.txt
+printf '%s\n' '納品95（CI4 第1段、O57zc8）の写真です。報告は納品95の CI4第1段/CI4第1段_報告.md。' 'c2shot2・c2shot2_360：生中継の球跡タブの配球の段（O57zc8＝CI4 あり、O57z4＝CI4 なし）。名前は <版>_<場面>_<幅>_<0〜4>.png。' 'shots：分析タブに足した5つの欄。qa_O57zc8：canvas_qa の写真と report.json。c2shotD：場面 D を探した記録。写真の道具の不具合で試合が1球も始まっておらず、場面 D が無いことの根拠にはならない（2026-12-07 08:07 に訂正。報告 §3.3 の U-1）。' > $DA/README.txt
 rm -f out/off/$ZA; (cd $DA && zip -q -r -X "../$ZA" .)
 ls -la out/off/$Z out/off/$ZA; du -sh $D $P $DA
 grep -o "\"output_sha256\": \"[a-f0-9]*\"" out/manifest.$PH.json
