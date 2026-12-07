@@ -32,5 +32,115 @@
    },
    "sameAsOn": true
   }
+ },
+ {
+  "id": "Z-12[legacy] day",
+  "d": "毎日の初めに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "size": 158
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[legacy] prewarm-fwd",
+  "d": "開始前に全選手の値を先に作る（fwd）",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "size": 848
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[legacy] prewarm-rev",
+  "d": "開始前に全選手の値を先に作る（rev）",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "6a157d8bcc2e96ae",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "size": 848
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[legacy] prewarm-old",
+  "d": "開始前に全選手の値を先に作る（old）",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "94ffd4ee856b8dc4",
+    "rng": 843128125,
+    "clock": 17.33999999999991,
+    "plog": "e04c0854903c0cec",
+    "zs": {
+     "size": 981
+    }
+   },
+   "sameAsOn": false
+  }
+ },
+ {
+  "id": "T[legacy]",
+  "d": "時間",
+  "st": "INFO",
+  "v": {
+   "sec": 0
+  }
+ },
+ {
+  "id": "Z-12[shadow] every7",
+  "d": "7 回呼ぶごとに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "ae3efb5caf711167",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "size": 7
+    }
+   },
+   "sameAsOn": true
+  }
+ },
+ {
+  "id": "Z-12[shadow] every997",
+  "d": "997 回呼ぶごとに全部消す",
+  "st": "INFO",
+  "v": {
+   "x": {
+    "state": "ae3efb5caf711167",
+    "rng": 1353287149,
+    "clock": 17.419999999999924,
+    "plog": "bfc047a4ee963473",
+    "zs": {
+     "size": 124
+    }
+   },
+   "sameAsOn": true
+  }
  }
 ]

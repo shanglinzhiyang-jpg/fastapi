@@ -2,3 +2,10 @@ heavy.sh: zh を待つ（見積もりの合計 2600 MiB＋8600／上限 13500・
 heavy.sh: zh を 1916 秒待って始めた
 INFO Z-12[legacy] every7 7 回呼ぶごとに全部消す {"x":{"state":"6a157d8bcc2e96ae","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"size":7}},"sameAsOn":true}
 INFO Z-12[legacy] every997 997 回呼ぶごとに全部消す {"x":{"state":"6a157d8bcc2e96ae","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"size":124}},"sameAsOn":true}
+INFO Z-12[legacy] day 毎日の初めに全部消す {"x":{"state":"6a157d8bcc2e96ae","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"size":158}},"sameAsOn":true}
+INFO Z-12[legacy] prewarm-fwd 開始前に全選手の値を先に作る（fwd） {"x":{"state":"6a157d8bcc2e96ae","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"size":848}},"sameAsOn":true}
+INFO Z-12[legacy] prewarm-rev 開始前に全選手の値を先に作る（rev） {"x":{"state":"6a157d8bcc2e96ae","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"size":848}},"sameAsOn":true}
+INFO Z-12[legacy] prewarm-old 開始前に全選手の値を先に作る（old） {"x":{"state":"94ffd4ee856b8dc4","rng":843128125,"clock":17.33999999999991,"plog":"e04c0854903c0cec","zs":{"size":981}},"sameAsOn":false}
+INFO T[legacy] 時間 {"sec":0}
+INFO Z-12[shadow] every7 7 回呼ぶごとに全部消す {"x":{"state":"ae3efb5caf711167","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"size":7}},"sameAsOn":true}
+INFO Z-12[shadow] every997 997 回呼ぶごとに全部消す {"x":{"state":"ae3efb5caf711167","rng":1353287149,"clock":17.419999999999924,"plog":"bfc047a4ee963473","zs":{"size":124}},"sameAsOn":true}

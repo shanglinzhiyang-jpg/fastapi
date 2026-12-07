@@ -1,1 +1,5 @@
 heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 11398 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 1402 秒待って始めた
+PASS R47-01 監督モードで始めると、getScenario で「準備中」・選べる難易度（3つ）とルートが返る。読むだけ（乱数・ゲームの状態が変わらない） {"title":"阪神、どん底からの再建","key":"AUTO_T_2004","status":"準備中（難易度とルートを選ぶ前）","diffs":["normal","hard","legend"],"routes":["grit","att"],"revenge":{"available":false,"whyNot":"シナリオは進行中（失敗に終わっていない）","state":null}}
+PASS R47-02 scenarioSetup：ない難易度・ないルートは BAD_ARGS で断り、シナリオは変わらない。hard＋ルートを選ぶと、ゲームの画面と同じ関数（k15Finalize）で作った章立てとまったく同じになる。2回目は ALREADY_SET {"bad1":{"code":"BAD_ARGS","message":"difficulty は normal / hard / legend のどれか"},"bad2":"route は grit / att のどれか（または省略）","chapters":[[1,"Bクラス脱出へ",1,["4位以内","連敗を4以内に抑える"]],[2,"勝率5割",1,["勝率.530以上"]],[3,"優勝争いへ",1,["2位以内","チーム得点 リーグ2位以内"]],[4,"リーグ制覇",2,["リーグ優勝"]]],"sameAsGame":true,"again":{"code":"ALREADY_SET","message":"難易度とルートはもう決まっている（hard・grit）"}}
+PASS R47-03 進行中のシナリオでは scenarioRevenge は NOT_AVAILABLE（理由つき）、choice のまちがいは BAD_ARGS。どちらも状態は変わらない {"rv0":{"code":"NOT_AVAILABLE","message":"リベンジを選べない：シナリオは進行中（失敗に終わっていない）"},"rvBad":{"code":"BAD_ARGS","message":"choice は \"accept\"（リベンジする）か \"decline\"（シナリオを終える）"}}
