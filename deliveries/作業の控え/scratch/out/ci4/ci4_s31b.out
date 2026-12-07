@@ -5,3 +5,5 @@ SUMMARY pass 3 fail 0
 EXIT k2 0
 SUMMARY pass 5 fail 0
 ==> k6_eq10 04:54:01
+EXIT k6_eq10 0
+CI4_S31B_DONE 05:07:57

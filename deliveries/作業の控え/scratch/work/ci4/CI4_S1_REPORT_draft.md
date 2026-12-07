@@ -42,7 +42,7 @@ __CI4_SUMMARY__
 | K-3 | 合格 | 作りなおした版で（`g/k34.json`、2026-12-07 04:11、headless152d、2004 年の公式戦 140 試合を終えたセーブ）：新しい読む命令 10 個をそれぞれ 100 回、返した値を書きかえながら呼んで、毎回同じ値・セーブの文字・乱数・時計が変わらない・内部が書きかわった数 0。あわせて `f/real.json` の K-3a（O57zc3）も内部が書きかわった数 0 |
 | K-4 | **不合格**（道具の版2の判定。下の版3を順番待ち） | `f/k4_152c.json` と `f/k4_146.json`（O57zc3 と O57z3、2004 年の公式戦 140 試合を終えたセーブ、`g/k34.json` の K-4）：既存の読む命令 10 個のうち8個（searchPitches 2つ・getCatcherAnalysis・getSplits・getRecent・getGameHighlights・getState・getTeamStats）は出力が同じ。**getPitchLog の2つは CI4 あり・なしの両方で「記録なし」（NO_LOG）になり、一球ログの中身を比べられなかった**。読みこんだ直後のセーブの文字・乱数・時計は同じ（K-4b 合格）。原因：ヘッドレスには一球ログの保存先（ブラウザの IndexedDB）が無いので（`headless-env.js` で `indexedDB: undefined`）、セーブを読みこんだだけでは過去の試合の一球ログを返せない（CI4 の前からの形）。道具は過去の試合の番号を渡していた。次：道具だけを直した版3（`harness/ci4_k4v3.js`。シーズンのはじめのセーブから試合を3つ進め、その最後の2試合の一球ログを含めて比べる。基準は同じ）を、出す版 headless152d となし headless147 の3モードで順番待ち：__K4V3__ |
 | K-5 | 合格 | `f/k5.json`：ガードが通る・追加 591 行（モジュール 588＋見出し1＋空行2）・消した行 0・サッカーのモジュールに変更なし。セーブのキーは K-1・K-4b で比べた |
-| K-6 | 合格（一部は §3.1 の注） | same_hl（headless152c と headless146）：SAME-ALL PASS（`f/k6_same_hl.log`）。eq10（O57zc3 と headless152c、legacy・種 7・10 日）：同じ（差 0。`f/k6_eq10.json`）。ほかの回帰の試験は r101f（O57z3）の結果を使った（CI4 のちがいは読むだけのモジュールだけなので、K-1・K-2 で CI4 あり／なしが同じことを確かめた） |
+| K-6 | 合格（一部は §3.1 の注。作りなおした版の same_hl は順番待ち） | 作りなおした版で：eq10（O57zc4 と headless152d、legacy・種 7・10 日）：同じ（差 0、エラー 0。`g/k6_eq10.json`、2026-12-07 05:07）。same_hl（headless152d と headless147）：__K6SH__。 最初の版で：same_hl（headless152c と headless146）：SAME-ALL PASS（`f/k6_same_hl.log`）。eq10（O57zc3 と headless152c、legacy・種 7・10 日）：同じ（差 0。`f/k6_eq10.json`）。ほかの回帰の試験は r101f（O57z3）の結果を使った（CI4 のちがいは読むだけのモジュールだけなので、K-1・K-2 で CI4 あり／なしが同じことを確かめた） |
 
 ### 3.2 機能ごと
 | ID | 結果 | 値・根拠 |
