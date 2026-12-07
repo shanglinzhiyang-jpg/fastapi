@@ -953,11 +953,407 @@
      4
     ]
    }
+  },
+  {
+   "id": "X-2[physics-v1] 1週間 K=1319",
+   "d": "1週間の途中のエラー：取り消したあとが「エラーの無い1週間を、取り消した日の前の日までで止めた回」（1日目なら押す前）と同じ。やりなおしの1週間（同じ種）のあとも対照と同じ",
+   "st": "PASS",
+   "v": {
+    "rolled": true,
+    "cause": "[npb] day",
+    "pDays": 0,
+    "said": "処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）",
+    "diff": [],
+    "resumeDiff": [],
+    "draws": [
+     4712,
+     4712
+    ],
+    "day": [
+     2,
+     2,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "X-2[physics-v1] 1週間 K=1320",
+   "d": "1週間の途中のエラー：取り消したあとが「エラーの無い1週間を、取り消した日の前の日までで止めた回」（1日目なら押す前）と同じ。やりなおしの1週間（同じ種）のあとも対照と同じ",
+   "st": "PASS",
+   "v": {
+    "rolled": true,
+    "cause": "[npb] day",
+    "pDays": 0,
+    "said": "処理のエラーで止めた（4月4日。エラーの日は取り消した。日付は進めていない）",
+    "diff": [],
+    "resumeDiff": [],
+    "draws": [
+     4712,
+     4712
+    ],
+    "day": [
+     2,
+     2,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "X-2[physics-v1] 1週間 K=2145",
+   "d": "1週間の途中のエラー：取り消したあとが「エラーの無い1週間を、取り消した日の前の日までで止めた回」（1日目なら押す前）と同じ。やりなおしの1週間（同じ種）のあとも対照と同じ",
+   "st": "PASS",
+   "v": {
+    "rolled": true,
+    "cause": "[npb] day",
+    "pDays": 3,
+    "said": "3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）",
+    "diff": [],
+    "resumeDiff": [],
+    "draws": [
+     4655,
+     4655
+    ],
+    "day": [
+     3,
+     3,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-2[physics-v1] 1週間 K=2146",
+   "d": "1週間の途中のエラー：取り消したあとが「エラーの無い1週間を、取り消した日の前の日までで止めた回」（1日目なら押す前）と同じ。やりなおしの1週間（同じ種）のあとも対照と同じ",
+   "st": "PASS",
+   "v": {
+    "rolled": true,
+    "cause": "[npb] day",
+    "pDays": 3,
+    "said": "3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）",
+    "diff": [],
+    "resumeDiff": [],
+    "draws": [
+     4655,
+     4655
+    ],
+    "day": [
+     3,
+     3,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-2[physics-v1] 1週間 K=3962",
+   "d": "1週間の途中のエラー：取り消したあとが「エラーの無い1週間を、取り消した日の前の日までで止めた回」（1日目なら押す前）と同じ。やりなおしの1週間（同じ種）のあとも対照と同じ",
+   "st": "PASS",
+   "v": {
+    "rolled": true,
+    "cause": "[npb] day",
+    "pDays": 3,
+    "said": "3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）",
+    "diff": [],
+    "resumeDiff": [],
+    "draws": [
+     4655,
+     4655
+    ],
+    "day": [
+     3,
+     3,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-2[physics-v1] 1週間 K=3963",
+   "d": "1週間の途中のエラー：取り消したあとが「エラーの無い1週間を、取り消した日の前の日までで止めた回」（1日目なら押す前）と同じ。やりなおしの1週間（同じ種）のあとも対照と同じ",
+   "st": "PASS",
+   "v": {
+    "rolled": true,
+    "cause": "[npb] day",
+    "pDays": 3,
+    "said": "3日すすんで、処理のエラーで止めた（4月7日。エラーの日は取り消した）",
+    "diff": [],
+    "resumeDiff": [],
+    "draws": [
+     4655,
+     4655
+    ],
+    "day": [
+     3,
+     3,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-3[physics-v1] 1日 HOOK:last",
+   "d": "HOOKS の最後が投げる（1日）：記録の印が [host] hook（計画 7.2-8）。状態が前と同じ。やりなおすと対照と同じ",
+   "st": "PASS",
+   "v": {
+    "fired": 1,
+    "cause": "[host] hook",
+    "diff": [],
+    "resumeDiff": [],
+    "draws": [
+     2071,
+     2071
+    ],
+    "notes": [
+     "【処理のエラー】\n1日の処理の途中で、毎日の処理がエラーになった。\nその日の処理（日付・練習・試合・二軍・成績・記録）を全部取り消して、進める前の状態にもどした。日付も進めていない。\nエラー：S3 試験のエラー（毎日の処理 HOOKS[4] のあと）\nもう一度進めると、やりなおす。"
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 K=1",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[npb] day",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 K=2",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[npb] day",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 K=1258",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[npb] day",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 K=1259",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[npb] day",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 processDay",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[npb] day",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 evDispatch",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[npb] ev dispatch",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 deliverMorning",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[npb] morning",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 kmDaily",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[km] daily",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 cpuFront",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[cpu] front",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 cpuFrontTeam",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[cpu] front",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 cpuForeign",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[cpu] foreign",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "X-7[physics-v1] 1日 farmSim",
+   "d": "1日の取り消しのあと、同じ種で3日進めると、対照の3日と同じ（状態の項目・一時記憶・物理の記録・乱数の数）",
+   "st": "PASS",
+   "v": {
+    "fired": true,
+    "rolled": true,
+    "cause": "[farm] sim",
+    "diff": [],
+    "drawsSame": [
+     true,
+     true,
+     true
+    ],
+    "day": [
+     5,
+     5
+    ]
+   }
   }
  ],
  "ver": "bp-1.0-p2",
  "reload": {
-  "n": 67,
-  "ms": 157751
+  "n": 94,
+  "ms": 222057
  }
 }

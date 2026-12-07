@@ -1,0 +1,38 @@
+{
+ "hdir": "../headless146",
+ "mode": "legacy",
+ "seed": 41,
+ "steps": [
+  {
+   "label": "newSeason",
+   "errs": 0,
+   "fatal": 0,
+   "y": null,
+   "done": null,
+   "day": 1,
+   "sec": -1607355
+  },
+  {
+   "label": "advanceMonth0",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 23,
+   "day": 11,
+   "sec": -1607355
+  },
+  {
+   "label": "advanceMonth1",
+   "errs": 0,
+   "fatal": 0,
+   "y": 2004,
+   "done": 46,
+   "day": 21,
+   "sec": -1607355
+  }
+ ],
+ "tags": {},
+ "fatal": {},
+ "fatalSamples": [],
+ "hookErr": 0
+}

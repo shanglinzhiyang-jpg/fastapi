@@ -1,0 +1,74 @@
+[
+ {
+  "case": "physics-v9→legacy",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 1,
+  "diff": [
+   {
+    "path": ".since",
+    "bad": "{\"y\":2004,\"day\":2}",
+    "good": "null"
+   }
+  ]
+ },
+ {
+  "case": "physics-v9→physics-v1",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 4,
+  "diff": [
+   {
+    "path": ".msTotal",
+    "bad": "1470",
+    "good": "1445.3"
+   },
+   {
+    "path": ".msPerBall",
+    "bad": "2.047",
+    "good": "2.013"
+   },
+   {
+    "path": ".play.msTotal",
+    "bad": "950.1",
+    "good": "968.2"
+   },
+   {
+    "path": ".play.msPerBall",
+    "bad": "1.323",
+    "good": "1.348"
+   }
+  ]
+ },
+ {
+  "case": "版 bp-9.9→legacy",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 0,
+  "diff": []
+ },
+ {
+  "case": "版 bp-9.9→shadow",
+  "stopCode": "ENGINE_ERROR",
+  "nDiff": 4,
+  "diff": [
+   {
+    "path": ".msTotal",
+    "bad": "1282",
+    "good": "1346.5"
+   },
+   {
+    "path": ".msPerBall",
+    "bad": "1.863",
+    "good": "1.957"
+   },
+   {
+    "path": ".play.msTotal",
+    "bad": "838.9",
+    "good": "877.2"
+   },
+   {
+    "path": ".play.msPerBall",
+    "bad": "1.219",
+    "good": "1.275"
+   }
+  ]
+ }
+]
