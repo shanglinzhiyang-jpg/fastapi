@@ -28,4 +28,5 @@ out/r101f/laneWK.out:LANE_WK_DONE 23:37:52
 out/r102/started.txt:r102 start 22:55:16
 out/r99/started.txt:r99 start 23:02:19
 out/s31/laneSX.out:EXIT s3_x6 1
+work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneC.out:S1_LANE_C_DONE 01:09:12

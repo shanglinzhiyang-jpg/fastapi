@@ -5,3 +5,7 @@ done true season-end 1
 EXIT base_sh 0
 done true season-end 1
 ==> base_ph 01:31:19
+EXIT base_ph 0
+done true season-end 1
+S1A_BASE_DONE 02:17:31
+==> z7_a 02:17:31

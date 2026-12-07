@@ -8,11 +8,11 @@
 | レビューの指摘・ブラウザ（review_br） | 84 | 27 | 6 | 51 |  |
 | G-9（s3_g9） | 9 | 3 | 0 | 6 |  |
 | B 30日（s3_b30） | 15 | 15 | 0 | 0 |  |
-| 写真（s3_shots） | **未確認（結果なし）** | | | | |
+| 写真（s3_shots） | 4 | 4 | 0 | 0 |  |
 | 何もしない間の乱数（s3_idle2） | 0 | 0 | 0 | 0 |  |
 | レビューの指摘・ヘッドレス legacy | 12 | 4 | 0 | 8 |  |
 | レビューの指摘・ヘッドレス shadow | 12 | 4 | 0 | 8 |  |
-| レビューの指摘・ヘッドレス physics-v1 | **未確認（結果なし）** | | | | |
+| レビューの指摘・ヘッドレス physics-v1 | 12 | 4 | 0 | 8 |  |
 | 故障を入れる・ヘッドレス legacy | 41 | 38 | 0 | 3 |  |
 | 故障を入れる・ヘッドレス shadow | 41 | 38 | 0 | 3 |  |
 | 故障を入れる・ヘッドレス physics-v1 | **未確認（結果なし）** | | | | |
@@ -155,7 +155,11 @@
 | E-2 | 3 | 0 | 0 |  |
 
 ### 写真（s3_shots）（s3_shots.json）
-- **未確認（結果なし）**：ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpa…
+- 合計 4：PASS 4
+
+| 項目 | PASS | FAIL | INFO | ほか |
+|---|---|---|---|---|
+| F-1 | 4 | 0 | 0 |  |
 
 ### 何もしない間の乱数（s3_idle2）（s3_idle2.json）
 - 合計 0：
@@ -186,7 +190,15 @@
 | G-6h | 0 | 0 | 2 |  |
 
 ### レビューの指摘・ヘッドレス physics-v1（rhl_physics-v1.json）
-- **未確認（結果なし）**：ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpa…
+- 合計 12：PASS 4・INFO 8
+
+| 項目 | PASS | FAIL | INFO | ほか |
+|---|---|---|---|---|
+| G-1 | 1 | 0 | 3 |  |
+| G-2a | 1 | 0 | 1 |  |
+| G-2b | 1 | 0 | 1 |  |
+| G-5h | 1 | 0 | 1 |  |
+| G-6h | 0 | 0 | 2 |  |
 
 ### 故障を入れる・ヘッドレス legacy（fhl_legacy.json）
 - 合計 41：PASS 38・INFO 3

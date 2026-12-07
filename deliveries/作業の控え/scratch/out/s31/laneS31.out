@@ -8,3 +8,6 @@ EXIT bp4_ui 0
 EXIT bp4_tx 0
 6/6 PASS
 ==> bp4_commit 01:35:48
+EXIT bp4_commit 0
+11/12 PASS（178 秒）
+==> same_hl 02:17:52
