@@ -41,7 +41,7 @@ copyres $R2 $P/結果/O57zd2_途中
 cp out/rerun/NOTES.md $P/結果/試験の進め方の記録.md
 if grep -q 'r106 end' out/r106/started.txt 2>/dev/null; then mkdir -p $P/結果/r106; (cd out/r106 && find . -type f \( -name '*.json' -o -name '*.log' -o -name '*.out' -o -name '*.md' -o -name '*.txt' -o -name '*.sh' \) -size -3M ! -name '*.save.json' ! -name '*state*.json' ! -name '*.in.json' -print0 | xargs -0 -I{} cp --parents {} $S/$P/結果/r106/) || true
 else printf '%s\n' "この版の全体の回帰試験（r106）は、この zip を作った時点（$(date +%H:%M)）でまだ終わっていませんでした（報告を見ること）。" > $P/結果/全体の回帰試験はまだ.txt; fi
-printf '%s\n' 'CI4 第1段.2 の写真は、納品98a（deliveries/dot-npb_98a_CI4第1段.2_写真.zip）にあります。' > $P/結果/写真はこちら.txt
+printf '%s\n' 'CI4 第1段.2 の写真は、納品98a・98b・98c（deliveries/CI4/dot-npb_98a_CI4第1段.2_写真.zip・dot-npb_98b_CI4第1段.2_写真2.zip・dot-npb_98c_CI4第1段.2_写真3.zip）にあります。' > $P/結果/写真はこちら.txt
 cat > $D/はじめに読んでください.txt <<'EOF2'
 納品98：CATCHER INTELLIGENCE 4.0 第1段.2（理由の検査の誤りと、見なおしの指摘の残りを直した版）
 - 遊ぶ版：dot-npb.html（O57zd3）。納品97（O57zd1、直し版 RL1）の CI4 のモジュールの、理由の検査（事実の名前のずれ）と画面の部分（球跡タブ・分析タブ）だけを直した版です。試合の処理・1035・乱数・セーブの形は変えていません（試験で確かめました。報告を見ること）。
@@ -49,15 +49,22 @@ cat > $D/はじめに読んでください.txt <<'EOF2'
 - 途中の版 O57zd2 の結果は CI4第1段.2/結果/O57zd2_途中 にあります（折り返しの直しが足りなかったため O57zd3 を作りました。報告を見ること）。
 - 報告：CI4第1段.2/CI4第1段.2_報告.md（合格・不合格・未確認をすべて書きました）。計画と合格の基準：CI4第1段.2/CI4第1段.2_計画.md（試験の前に書いたもの）。
 - これまでの書類（CI4 第1段・第1段.1、直し版 RL1 など）も入っています。
-- 写真は納品98a に分けました（GitHub の1ファイル 100MB の上限のため）。
+- 写真は納品98a・98b・98c に分けました（GitHub の1ファイル 100MB の上限のため）。
 EOF2
 (cd $D && sha256sum dot-npb.html headless/*.js headless/*.mjs > SHA256SUMS.txt)
 rm -f out/off/$Z; (cd $D && zip -q -r -X "../$Z" .)
 # 納品98a：写真
 DA=out/off/98a; rm -rf $DA; mkdir -p $DA
 for d in c2shot2 c2shot2_360 c2shotD c2shotD_zd1re c2shotF shots qa_O57zd3 ba; do [ -d $R/b/$d ] && { mkdir -p $DA/$d; (cd $R/b/$d && find . -type f \( -name '*.png' -o -name '*.json' \) -size -3M -print0 | xargs -0 -I{} cp --parents {} $S/$DA/$d/); }; done
-printf '%s\n' '納品98（CI4 第1段.2、O57zd3）の写真です。報告は納品98の CI4第1段.2/CI4第1段.2_報告.md。' 'c2shot2・c2shot2_360・c2shotD：生中継の球跡タブの配球の段（場面 A・B・C・D）。c2shotF：配球サインをタップしたあとの作戦・手動の球（場面 F・G）。名前は <版>_<場面>_<幅>_<0〜4>.png。O57zd1 が前、O57zd3 が後。' 'c2shotD_zd1re：場面 D の O57zd1 の縦 390 の撮りなおし（記録）。c2shotD の O57zd1 の縦 390 は、セーブを開いたあとに出る「球界シナリオ」の画面が道具の待つ時間の中に出たため、別の場面（上原のあとの継投）になった。撮りなおしても同じだった。場面 D の前と後は縦 320 で比べる（報告の §2.5）。' 'ba：前と後を並べた写真。shots：ci4_ui の写真。qa_O57zd3：canvas_qa の写真。' 'O57zd2_途中_ba：途中の版 O57zd2 と O57zd1 を並べた写真（記録）。' > $DA/はじめに読んでください.txt
+printf '%s\n' '納品98（CI4 第1段.2、O57zd3）の写真です。GitHub の1ファイル 100MB の上限のため、98a（c2shot2・c2shot2_360・c2shotD・c2shotD_zd1re）・98b（c2shotF・shots・qa_O57zd3）・98c（ba・O57zd2_途中_ba）の3つの zip に分けました。報告は納品98の CI4第1段.2/CI4第1段.2_報告.md。' 'c2shot2・c2shot2_360・c2shotD：生中継の球跡タブの配球の段（場面 A・B・C・D）。c2shotF：配球サインをタップしたあとの作戦・手動の球（場面 F・G）。名前は <版>_<場面>_<幅>_<0〜4>.png。O57zd1 が前、O57zd3 が後。' 'c2shotD_zd1re：場面 D の O57zd1 の縦 390 の撮りなおし（記録）。c2shotD の O57zd1 の縦 390 は、セーブを開いたあとに出る「球界シナリオ」の画面が道具の待つ時間の中に出たため、別の場面（上原のあとの継投）になった。撮りなおしても同じだった。場面 D の前と後は縦 320 で比べる（報告の §2.5）。' 'ba：前と後を並べた写真。shots：ci4_ui の写真。qa_O57zd3：canvas_qa の写真。' 'O57zd2_途中_ba：途中の版 O57zd2 と O57zd1 を並べた写真（記録）。' > $DA/はじめに読んでください.txt
 [ -d $R2/b/ba ] && { mkdir -p $DA/O57zd2_途中_ba; cp $R2/b/ba/*.png $DA/O57zd2_途中_ba/; }
-rm -f out/off/$ZA; (cd $DA && zip -q -r -X "../$ZA" .)
-ls -la out/off/$Z out/off/$ZA; du -sh $D $P $DA
+# 写真が 100MB を超えるので、3つの zip に分ける（O57zd3 の写真で 209MB になったため。書いた時刻はファイルの保存の時刻を見ること）
+#   98a：球跡タブの場面 A・B・C・D の写真。98b：場面 F・G・分析タブ（shots）・canvas_qa。98c：前と後を並べた写真（ba、O57zd2_途中_ba）。
+ZB=dot-npb_98b_CI4第1段.2_写真2.zip; ZC=dot-npb_98c_CI4第1段.2_写真3.zip
+rm -f out/off/$ZA out/off/$ZB out/off/$ZC
+(cd $DA && zip -q -r -X "../$ZA" はじめに読んでください.txt c2shot2 c2shot2_360 c2shotD c2shotD_zd1re)
+(cd $DA && zip -q -r -X "../$ZB" はじめに読んでください.txt c2shotF shots qa_O57zd3)
+(cd $DA && zip -q -r -X "../$ZC" はじめに読んでください.txt ba O57zd2_途中_ba)
+for z in $ZA $ZB $ZC; do sz=$(stat -c %s out/off/$z); [ $sz -lt 95000000 ] || echo "TOO_BIG $z $sz"; done
+ls -la out/off/$Z out/off/$ZA out/off/$ZB out/off/$ZC; du -sh $D $P $DA
 grep -o "\"output_sha256\": \"[a-f0-9]*\"" out/manifest.$PH.json
