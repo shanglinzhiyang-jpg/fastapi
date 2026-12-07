@@ -1,0 +1,12 @@
+A2-T3 2004 legacy 152u と同じ n 0 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A2-T3 2004 shadow 152u と同じ n 268005 268005 err 0 rebuilt 0 dupKey 0 noN 3439 PASS
+A2-T3 2004 shadow 152u と同じ n 268005 268005 err 0 rebuilt 0 dupKey 0 noN 3439 PASS
+A2-T3 2004 legacy 152u と同じ n 0 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A2-T12 ヘッドレス 2004 shadow/legacy 1.174 (1.5 以内) legacy 152v/152u 0.875 (1.05 以内) ms 152v [121331, 143267, 135085, 115722] 152u [137151, 174107, 166348, 133903] PASS
+A2-T3 2011 legacy 152u と同じ n 0 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A2-T3 2011 shadow 152u と同じ n 259455 258471 err 0 rebuilt 3 dupKey 0 noN 855 FAIL
+A2-T3 2011 shadow 152u と同じ n 259455 258471 err 0 rebuilt 3 dupKey 0 noN 855 FAIL
+A2-T3 2011 legacy 152u と同じ n 0 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A2-T12 ヘッドレス 2011 shadow/legacy 1.299 (1.5 以内) legacy 152v/152u 0.913 (1.05 以内) ms 152v [126036, 168194, 157131, 124360] 152u [141026, 155090, 157469, 133192] PASS
+A2-T3 全体 FAIL
+A2-T12 ヘッドレス 全体 PASS
