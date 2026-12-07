@@ -25,7 +25,7 @@ cp $W/mods_d2/tm_O53_99_zzci4a.js $P/ソース/
 cp $R/diff_O57zd1_O57zd2.diff $P/ソース/HTMLの差_O57zd1_O57zd2.diff
 diff -u work/rl/mods_d1/tm_O53_99_zzci4a.js $W/mods_d2/tm_O53_99_zzci4a.js > $P/ソース/モジュールの差_O57zd1_O57zd2.diff || true
 cp work/ci4/build_O57zd2.log $P/結果/build_O57zd2.log
-cp $W/factmap.py $W/audcmp.py $W/ci4_real2.js $W/fontprobe.js $W/fontshot.js $W/fontmeasure.js $W/ci4_c2shotF.js $W/u2e_pack.sh $W/u2e_fix.py $W/pack98.sh $R/ci4b_go.sh $R/ci4b_a.sh $R/ci4b_b.sh $R/ci4b_f.sh $P/道具/
+cp $W/factmap.py $W/audcmp.py $W/ci4_real2.js $W/fontprobe.js $W/fontshot.js $W/fontmeasure.js $W/ci4_c2shotF.js $W/u2e_dataF.py $W/ba.py $W/u2e_pack.sh $W/u2e_fix.py $W/pack98.sh $R/ci4b_go.sh $R/ci4b_a.sh $R/ci4b_b.sh $R/ci4b_f.sh $P/道具/
 [ -f out/r106/run.sh ] && cp out/r106/go.sh out/r106/run.sh out/r106/p61.sh $P/道具/ 2>/dev/null || true
 # 審査（U-2 の4回目）：審査役の返事（そのまま）と渡した指示
 if [ -f $W/review/U-2_見なおし4回目_O57zd2.md ]; then cp $W/review/U-2_見なおし4回目_O57zd2.md $P/審査/; else printf '%s\n' "U-2 の4回目の審査の返事は、この zip を作った時点（$(date +%H:%M)）でまだありませんでした（報告を見ること）。" > $P/審査/審査はまだ.txt; fi

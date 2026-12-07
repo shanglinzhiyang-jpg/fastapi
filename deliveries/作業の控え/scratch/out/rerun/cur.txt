@@ -28,6 +28,8 @@ out/ci4b/ci4b_a.out:B-T3 PASS
 out/ci4b/ci4b_a.out:EXIT audcmp 0
 out/ci4b/ci4b_a.out:EXIT quick 0
 out/ci4b/ci4b_b.out:EXIT c2shot2_O57zd1 0
+out/ci4b/ci4b_b.out:EXIT c2shot360_O57zd1 0
+out/ci4b/ci4b_f.out:EXIT c2shotF_O57zd1 0
 out/ci4b/ci4b_go.out:CI4B_BUILD_DONE 10:02:39
 out/ci4b/ci4b_go.out:EXIT factmap 0
 out/r100/bp5_map.log:EXIT 1

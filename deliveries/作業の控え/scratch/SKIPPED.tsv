@@ -320,6 +320,8 @@ out/r105/p61/acc/p5_phys.save.json	5278106	2da744b2adf2bea0
 out/r105/p61/acc/p6_off.save.json	7327439	cc636f135ab65578
 out/r105/p61/acc/trace_false.save.json	9039296	b9c789d4e1b4ebde
 out/r105/p61/acc/trace_true.save.json	9039296	b9c789d4e1b4ebde
+out/r105/p61/acc34_off_false.save.json	6951315	abee46583b95694d
+out/r105/p61/acc34_off_true.save.json	7327439	cc636f135ab65578
 out/r105/p61/detsave/ce003_mid.json	5380051	c0b56a8c97d25c2f
 out/r105/p61/detsave/p61_physics.json	6575647	0e0123706baac7ad
 out/r105/p61/detsave/p6_legacy.json	4970505	f57a94d168c11448
@@ -328,6 +330,8 @@ out/r105/p61/detsave/p6_shadow.json	4970547	4f02e7ed939b02c2
 out/r105/p61/detsave/unknown_ver.json	6575655	c009f0b00b5c0a47
 out/r105/r46.save.json	8807564	1e5edb1d2c2dcf3f
 out/r105/r46_old.save.json	8130343	26fd42b9f736023b
+out/r105/r47.save.json	14484923	4c960ce7a3cfca6c
+out/r105/r47_fail.save.json	14484443	220abcb0635e4fb5
 out/r105/w42/r42_headless106_42.json	7045743	3a45fcb30e8465a1
 out/r105/w42/r42_headless152j_42.json	6993715	1706a652762c5bbc
 out/r105/w43/r43_headless107_43.json	6778492	7276697595c2531a
