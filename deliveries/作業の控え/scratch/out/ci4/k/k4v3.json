@@ -1,0 +1,140 @@
+{
+ "checks": [
+  {
+   "id": "K-4v3[legacy]",
+   "d": "既存の読む命令 10 個の出力が CI4 あり（headless152h）・なし（headless147）で同じ。試合を 3 進めたあとの最後の2試合の一球ログ（getPitchLog）を含む。道具の版3（基準は K-4 と同じ）",
+   "st": "PASS",
+   "v": {
+    "diff": [],
+    "okAll": true,
+    "rows": [
+     302,
+     316
+    ],
+    "keys": [
+     "2004/R/32/6/G/D",
+     "2004/R/32/5/T/G"
+    ],
+    "keysB": [
+     "2004/R/32/6/G/D",
+     "2004/R/32/5/T/G"
+    ],
+    "adv": [
+     {
+      "ok": true,
+      "err": null
+     },
+     {
+      "ok": true,
+      "err": null
+     }
+    ],
+    "save": [
+     "411afa4a58c1bd02",
+     "411afa4a58c1bd02"
+    ],
+    "rng": [
+     "2111298591",
+     "2111298591"
+    ],
+    "phys": [
+     "legacy",
+     "legacy"
+    ],
+    "errs": []
+   }
+  },
+  {
+   "id": "K-4v3[shadow]",
+   "d": "既存の読む命令 10 個の出力が CI4 あり（headless152h）・なし（headless147）で同じ。試合を 3 進めたあとの最後の2試合の一球ログ（getPitchLog）を含む。道具の版3（基準は K-4 と同じ）",
+   "st": "PASS",
+   "v": {
+    "diff": [],
+    "okAll": true,
+    "rows": [
+     302,
+     316
+    ],
+    "keys": [
+     "2004/R/32/6/G/D",
+     "2004/R/32/5/T/G"
+    ],
+    "keysB": [
+     "2004/R/32/6/G/D",
+     "2004/R/32/5/T/G"
+    ],
+    "adv": [
+     {
+      "ok": true,
+      "err": null
+     },
+     {
+      "ok": true,
+      "err": null
+     }
+    ],
+    "save": [
+     "b1deeffa59523f6b",
+     "b1deeffa59523f6b"
+    ],
+    "rng": [
+     "2111298591",
+     "2111298591"
+    ],
+    "phys": [
+     "shadow",
+     "shadow"
+    ],
+    "errs": []
+   }
+  },
+  {
+   "id": "K-4v3[physics-v1]",
+   "d": "既存の読む命令 10 個の出力が CI4 あり（headless152h）・なし（headless147）で同じ。試合を 3 進めたあとの最後の2試合の一球ログ（getPitchLog）を含む。道具の版3（基準は K-4 と同じ）",
+   "st": "PASS",
+   "v": {
+    "diff": [],
+    "okAll": true,
+    "rows": [
+     367,
+     339
+    ],
+    "keys": [
+     "2004/R/32/6/G/D",
+     "2004/R/32/5/T/G"
+    ],
+    "keysB": [
+     "2004/R/32/6/G/D",
+     "2004/R/32/5/T/G"
+    ],
+    "adv": [
+     {
+      "ok": true,
+      "err": null
+     },
+     {
+      "ok": true,
+      "err": null
+     }
+    ],
+    "save": [
+     "37fba1a79fb4b562",
+     "37fba1a79fb4b562"
+    ],
+    "rng": [
+     "2145859062",
+     "2145859062"
+    ],
+    "phys": [
+     "physics-v1",
+     "physics-v1"
+    ],
+    "errs": []
+   }
+  }
+ ],
+ "summary": {
+  "pass": 3,
+  "fail": 0
+ }
+}

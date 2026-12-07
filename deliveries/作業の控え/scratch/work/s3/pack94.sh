@@ -12,7 +12,7 @@ D=out/off/94
 cp $HD/ai-physics.js $D/headless/
 # これまでの書類（納品93のものをそのまま）
 cp -r out/off/93/物理P0 out/off/93/物理P1 out/off/93/物理P2 out/off/93/物理P3 out/off/93/物理P4 out/off/93/物理P5 out/off/93/物理P6 out/off/93/物理P6.1 out/off/93/物理XBH out/off/93/物理P7 out/off/93/修正50_51 $D/
-# 2026-12-07 06:50 GitHub の1ファイル 100MB の上限を超えたので（133MB）、納品93までの試験の結果（52MB）はこの zip に入れない。納品93の zip（deliveries/dot-npb_93_物理P7_操作.zip）の「試験の結果」にそのまま入っている
+# 2026-12-07 06:41 GitHub の1ファイル 100MB の上限を超えたので（133MB）、納品93までの試験の結果（52MB）はこの zip に入れない。納品93の zip（deliveries/dot-npb_93_物理P7_操作.zip）の「試験の結果」にそのまま入っている
 mkdir -p $D/試験の結果; printf '%s\n' '納品93までの試験の結果は、納品93の zip（deliveries/dot-npb_93_物理P7_操作.zip）の「試験の結果」のフォルダにあります。' 'この zip は GitHub の1ファイル 100MB の上限に入れるため、同じものを入れていません（中身は変えていません）。' '修正版 S1・S2・S3 の結果は「修正版S1_S2_S3/結果」にあります。' > $D/試験の結果/README.txt
 # 修正版 S1・S2・S3
 P=$D/修正版S1_S2_S3; mkdir -p $P/計画 $P/ソース/S1 $P/ソース/S2 $P/ソース/S3 $P/ソース/S3.1 $P/ソース/ヘッドレス $P/結果 $P/試験基盤
@@ -31,7 +31,7 @@ diff -u work/s3/mods_s3d/tm_O53_99_zzzzz3day.js work/s3/mods_s3e/tm_O53_99_zzzzz
 [ -f out/s31/d4_O57z3_O57z4.diff ] && cp out/s31/d4_O57z3_O57z4.diff $P/ソース/S3.1/HTMLの差_O57z3_O57z4.diff
 # 結果（大きいセーブと写しは入れない）
 for d in out/r101f out/s31 out/r102; do [ -d $d ] || continue; b=$(basename $d); mkdir -p $P/結果/$b
-  NP=(); [ $b = r102 ] && NP=(! -name '*.png')   # 2026-12-07 06:52 r102 の写真（約 35MB、全体の回帰の画面の写真）は入れない（100MB の上限）。判定は JSON・ログにある
+  NP=(); [ $b = r102 ] && NP=(! -name '*.png')   # 2026-12-07 06:42 r102 の写真（約 35MB、全体の回帰の画面の写真）は入れない（100MB の上限）。判定は JSON・ログにある
   (cd $d && find . -type f \( -name '*.json' -o -name '*.log' -o -name '*.out' -o -name '*.md' -o -name '*.png' -o -name '*.diff' -o -name '*.sh' \) -size -3M "${NP[@]}" ! -path '*_tmp/*' ! -path '*/bp4_tmp/*' ! -name '*.save.json' ! -name '*state*.json' -print0 | xargs -0 -I{} cp --parents {} $S/$P/結果/$b/); done
 mkdir -p $P/結果/S1; (cd work/s1/t && find . -maxdepth 1 -type f \( -name '*.json' -o -name '*.log' \) -size -3M -print0 | xargs -0 -I{} cp {} $S/$P/結果/S1/) || true
 cp work/s1/S1_JUDGE.json work/s1/s1_judge.out work/s1/s1_results.py $P/結果/S1/

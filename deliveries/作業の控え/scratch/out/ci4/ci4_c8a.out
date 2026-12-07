@@ -16,3 +16,29 @@ EXIT k1_physics-v1_headless152h 0
 EXIT k1cmp 0
 SUMMARY pass 3 fail 0
 ==> k6_same_hl 06:41:13
+EXIT k6_same_hl 0
+SAME-ALL PASS
+==> k4v3_legacy_headless152h 06:47:42
+EXIT k4v3_legacy_headless152h 0
+==> k4v3_shadow_headless152h 06:47:48
+EXIT k4v3_shadow_headless152h 0
+==> k4v3_physics-v1_headless152h 06:47:57
+EXIT k4v3_physics-v1_headless152h 0
+EXIT k4v3cmp 0
+SUMMARY pass 3 fail 0
+==> p3 06:48:07
+EXIT p3 0
+SUMMARY pass 1 fail 0
+==> memo2_real 06:48:09
+EXIT memo2_real 0
+SUMMARY pass 4 fail 0
+==> memo2_legacy 06:48:15
+EXIT memo2_legacy 0
+SUMMARY pass 4 fail 0
+==> memo2_shadow 06:48:42
+EXIT memo2_shadow 0
+SUMMARY pass 4 fail 0
+==> memo2_physics-v1 06:49:27
+EXIT memo2_physics-v1 0
+SUMMARY pass 4 fail 0
+CI4_C8A_DONE 06:50:19
