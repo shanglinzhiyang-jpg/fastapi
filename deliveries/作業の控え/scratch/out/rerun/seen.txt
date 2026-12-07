@@ -27,10 +27,37 @@ out/ci4/ci4_u1qa.out:CI4_U1QA_DONE 05:13:14
 out/ci4/memo2.out:MEMO2_DONE 02:30:52
 out/ci4/p3.out:CI4_P3_DONE 03:11:52
 out/ci4/ui.out:UI_DONE 00:01:32
+out/ci4a2/a2ui_v2.out:CI4A2_UIV2_DONE 18:26:32
+out/ci4a2/a2ui_v2.out:EXIT a2ui_v2 143
+out/ci4a2/a2ui_v2.out:EXIT ui_cmp2 0
 out/ci4a2/build.out:EXIT patch_hl7 0
 out/ci4a2/build.out:EXIT rbc 0
+out/ci4a2/ci4a2_a.out:CI4A2_A_DONE 18:25:52
+out/ci4a2/ci4a2_a.out:EXIT fix2_152v 0
+out/ci4a2/ci4a2_a.out:EXIT fix2_cmp 0
+out/ci4a2/ci4a2_a.out:EXIT memo_152v 0
+out/ci4a2/ci4a2_a.out:EXIT memo_cmp 0
+out/ci4a2/ci4a2_a.out:EXIT own2_152v 0
+out/ci4a2/ci4a2_a.out:EXIT own2_cmp 0
+out/ci4a2/ci4a2_a.out:EXIT qcmp22 0
+out/ci4a2/ci4a2_a.out:EXIT quick 0
+out/ci4a2/ci4a2_a.out:EXIT same_hl 0
+out/ci4a2/ci4a2_a.out:EXIT season 0
 out/ci4a2/ci4a2_a.out:EXIT shA_152v 0
 out/ci4a2/ci4a2_a.out:EXIT shA_cmp 0
+out/ci4a2/ci4a2_b.out:CI4A2_B_DONE 18:26:16
+out/ci4a2/ci4a2_b.out:EXIT a2ui 1
+out/ci4a2/ci4a2_b.out:EXIT qa_O57zf2 0
+out/ci4a2/ci4a2_b.out:EXIT qa_diff 0
+out/ci4a2/ci4a2_b.out:EXIT real 0
+out/ci4a2/ci4a2_b.out:EXIT real_cmp 0
+out/ci4a2/ci4a2_b.out:EXIT sh_O57zf2_d0 0
+out/ci4a2/ci4a2_b.out:EXIT sh_O57zf2_d1 0
+out/ci4a2/ci4a2_b.out:EXIT sh_O57zf2sh_d0 0
+out/ci4a2/ci4a2_b.out:EXIT sh_O57zf2sh_d1 0
+out/ci4a2/ci4a2_b.out:EXIT ui_O57zf2 0
+out/ci4a2/ci4a2_b.out:EXIT ui_cmp 0
+out/ci4a2/ci4a2_c.out:==> wait R109-DONE・CI4A2_A_DONE・CI4A2_B_DONE 18:15:34
 out/ci4b/ci4b_a.out:B-T3 PASS
 out/ci4b/ci4b_a.out:EXIT audcmp 0
 out/ci4b/ci4b_a.out:EXIT quick 0
@@ -434,12 +461,15 @@ out/r108/started.txt:r108 end 16:54:53
 out/r108/started.txt:r108 start 15:09:28
 out/r108/wait_go.out:R108-DONE 16:54:53
 out/r108/wait_go.out:r108 start 15:09:28
+out/r109/bp5_map.log:EXIT 1
 out/r109/p61_done.txt:P61-DONE
 out/r109/started.txt:r109 start 17:24:50
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE 14:21:50
 out/r109/wait_go.out:==> wait R108-DONE・CI4E2_P1_DONE・CI4E3_ALL_DONE・CI4H1_PERF2_DONE 17:08:20
 out/r109/wait_go.out:r109 start 17:24:50
 out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
+out/r110/wait_go.out:==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE 18:15:33
+out/r110/wait_go.out:（18:2x 待ち合わせを止めて、CI4A2_C_DONE も待つように直して始めなおした）
 out/r111/wait_go.out:==> wait R110-DONE・CI4E5_ALL_DONE 16:44:15
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15
 out/r99/bp5_map.log:EXIT 1
