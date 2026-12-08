@@ -675,6 +675,16 @@ out/ci4b12/t7ref_lane.out:EXIT t7ref_159 0 end=03:43:14
 out/ci4b12/t7ref_lane.out:EXIT t7ref_160 0 end=03:45:49
 out/ci4b13/b13_chain.out:B13CHAIN_DONE 10:40:32
 out/ci4b13/b13_chain.out:B13CHAIN_PRE [B13PRE_RESULT ok=1] 08:56:49
+out/ci4b13/b13_chain2.out:B13CHAIN2_A_END B13T_A_DONE 10:47:42 10:47:49
+out/ci4b13/b13_quiet2.out:B13_Q_HOLD 10:47:51 markers zh.1241 zh.1242
+out/ci4b13/b13_quiet2.out:B13_Q_WAIT quiet=1 waited=0s others=0 10:47:51
+out/ci4b13/b13_quiet2.out:EXIT hl_perf_160_legacy_1 0 end=10:48:12 others_end=[0] load=2.31
+out/ci4b13/b13_quiet2.out:EXIT hl_perf_160_legacy_2 0 end=10:49:46 others_end=[0] load=1.62
+out/ci4b13/b13_quiet2.out:EXIT hl_perf_160_shadow_1 0 end=10:48:59 others_end=[0] load=2.07
+out/ci4b13/b13_quiet2.out:EXIT hl_perf_164_legacy_1 0 end=10:48:33 others_end=[0] load=1.93
+out/ci4b13/b13_quiet2.out:EXIT hl_perf_164_legacy_2 0 end=10:50:06 others_end=[0] load=1.44
+out/ci4b13/b13_quiet2.out:EXIT hl_perf_164_shadow_1 0 end=10:49:26 others_end=[0] load=1.87
+out/ci4b13/b13_quiet2.out:SHA_BEFORE be13316b676a1edf b8511fc04e398eba dc46435f278bf5e4 bb486740f1f553ea 
 out/ci4b13/b13pre_lane.out:B13-T4 PASS
 out/ci4b13/b13pre_lane.out:B13-T5 PASS missing []
 out/ci4b13/b13pre_lane.out:B13-T5(a) PASS
@@ -711,6 +721,8 @@ out/ci4b13/b13pre_lane.out:EXIT val_2013G_401_hl_b1v0 0 end=09:55:02 others_end=
 out/ci4b13/b13pre_lane.out:IDENT_LG_CMP {"a":"id_headless160_2004G_101.json","b":"id_headless164_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb
 out/ci4b13/b13pre_lane.out:IDENT_LG_CMP {"a":"id_headless160_2011F_101.json","b":"id_headless164_2011F_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"72b2375e9564d3f3","allB":"72b237
 out/ci4b13/b13pre_lane.out:LGCHK_OK
+out/ci4b13/b13t_a.out:B13T7R_DONE
+out/ci4b13/b13t_a.out:B13T_A_DONE 10:47:42
 out/ci4b13/b13t_a.out:EXIT a3_160 0 end=09:31:13 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT a3_164 0 end=09:34:34 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT a3_cmp 0
@@ -727,17 +739,22 @@ out/ci4b13/b13t_a.out:EXIT perf_160_legacy_1 0 end=10:23:04 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_legacy_2 0 end=10:24:44 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_legacy_3 0 end=10:26:26 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_legacy_4 0 end=10:37:47 others_end=[4]
+out/ci4b13/b13t_a.out:EXIT perf_160_legacy_5 0 end=10:46:25 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT perf_160_shadow_1 0 end=10:23:54 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_shadow_2 0 end=10:25:34 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_shadow_3 0 end=10:28:55 others_end=[10]
 out/ci4b13/b13t_a.out:EXIT perf_160_shadow_4 0 end=10:42:26 others_end=[4]
+out/ci4b13/b13t_a.out:EXIT perf_160_shadow_5 0 end=10:47:16 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT perf_164_legacy_1 0 end=10:23:26 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_164_legacy_2 0 end=10:25:06 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_164_legacy_3 0 end=10:26:49 others_end=[5]
 out/ci4b13/b13t_a.out:EXIT perf_164_legacy_4 0 end=10:42:00 others_end=[4]
+out/ci4b13/b13t_a.out:EXIT perf_164_legacy_5 0 end=10:46:50 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT perf_164_shadow_1 0 end=10:24:20 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_164_shadow_2 0 end=10:26:04 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_164_shadow_3 0 end=10:35:08 others_end=[5]
+out/ci4b13/b13t_a.out:EXIT perf_164_shadow_4 0 end=10:45:40 others_end=[4]
+out/ci4b13/b13t_a.out:EXIT perf_164_shadow_5 0 end=10:47:42 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT qcmp22 0
 out/ci4b13/b13t_a.out:EXIT quick_164 0 end=09:25:30 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT same_hl 0 end=09:25:28 others_end=[2]

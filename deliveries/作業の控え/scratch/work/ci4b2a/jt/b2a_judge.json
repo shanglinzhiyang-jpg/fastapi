@@ -1,0 +1,96 @@
+[
+ {
+  "id": "T1",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t1_build.json",
+  "info": null
+ },
+ {
+  "id": "T2",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t2_same_hl.log・t2_state.json・t2_shadow.log",
+  "info": null
+ },
+ {
+  "id": "T3",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t3_2004.json・t3_2011.json・t3_ai1.json・t3_ai2.json・t3_ai3.json・t3_ai4.json・t3_phys.json",
+  "info": null
+ },
+ {
+  "id": "T4",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t4_legacy_bias.json・t4_strict_bias.json",
+  "info": null
+ },
+ {
+  "id": "T5",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t5_live.json",
+  "info": null
+ },
+ {
+  "id": "T6",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t3_2004.json",
+  "info": null
+ },
+ {
+  "id": "T7",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t7_a.json・t7_b.json",
+  "info": null
+ },
+ {
+  "id": "T8",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：2004 の legacy／strict・2011 の legacy／strict・2007 の legacy／strict・2013 の legacy／strict",
+  "info": null
+ },
+ {
+  "id": "T9",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：2004 の legacy／strict・2011 の legacy／strict・2007 の legacy／strict・2013 の legacy／strict",
+  "info": null
+ },
+ {
+  "id": "T10",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t10_save.json",
+  "info": null
+ },
+ {
+  "id": "T11",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t11_browser.json",
+  "info": null
+ },
+ {
+  "id": "T12",
+  "st": "PASS",
+  "why": "時間の比 1.05 以下（静かな時間）・メモリ 5 MB 以下",
+  "info": {
+   "quiet": 1,
+   "ratioMedian3": 1.02,
+   "guardMemMB": 1.2
+  }
+ },
+ {
+  "id": "T14",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t14_reg.txt",
+  "info": null
+ },
+ {
+  "id": "T15",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t15_review.txt",
+  "info": null
+ },
+ {
+  "id": "U",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：unit.json",
+  "info": null
+ }
+]

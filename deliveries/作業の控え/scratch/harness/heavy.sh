@@ -28,6 +28,11 @@
 #     ブラウザどうしは、いまのブラウザの数＋自分＋先のもの ≦ 2 のときだけ。メモリの決まり（M1〜M4：見積もり・上限 13500・空き・ブラウザ 2 つまで）は変えない。
 #   この条件では、zh が走っている間に先に始められるのは1つだけ（2つ目は 15000 で上限を超える）で、zh が終われば先のものはすぐ入る。
 #   （動いている heavy.sh を壊さないよう、新しいファイルを作って mv で置きかえる。待っている古い heavy.sh は版2.5 のまま）
+# 版2.7（2026-12-08 10:45）：回帰試験の一時停止。ユーザーの指示「B-2a の開発を優先。いま動いている回帰試験は安全な区切りまで進め、後続の開始を一時停止」。
+#   先祖（8代まで）のどれかが回帰試験の台本（out/r1NN…/run.sh・p61.sh・go.sh・wait_go.sh）を読む bash（コマンドの2つ目の引数がその台本）で、印のファイル $L/pause_reg（環境変数 HEAVY_PAUSE_FILE で別の場所）があるとき、
+#   入らずに待つ（待ちの印 $L/wait/<pid> も消して、ほかの試験の先着順をふさがない。止まりが解けたら、もとの時刻で待ちの印を書きなおす）。動いている試験は止めない（印をとらない）。
+#   印のファイルに「allow <回の名前>」の行があれば、その回は止めない。印のファイルを消せば、待っている回帰試験はそのまま続く（試験の中身・時間の上限は変わらない：timeout は入ったあとに始まる）。
+#   （動いている heavy.sh を壊さないよう、新しいファイルを作って mv で置きかえる。版2.6 のまま待っているものは止まらない）
 # 決まり（この機械：4 CPU・16 GB。cgroup の上限も 16 GB）：
 #   M1 種類ごとの見積もり（ピーク）：browser 2600・zh 8600・meas 7200・hl 4000・stat 1200（MiB）。
 #   M2 動いている重い試験の見積もりの合計＋始めるものの見積もり ≦ 13500 MiB のときだけ始める。
@@ -82,8 +87,16 @@ fifo() { local f p c t u r nb; u=$(used); r=$(( u - $(big) )); nb=$(( $(n_of bro
     if [ $(( u + ${EST[$c]:-0} )) -le $BUDGET ]; then [ $(( u + ${EST[$cls]} + ${EST[$c]:-0} )) -le $BUDGET ] || return 1
     else [ $(( r + ${EST[$cls]} + ${EST[$c]:-0} )) -le $BUDGET ] || return 1; fi; done; return 0; }
 trap 'rm -f $L/wait/$$' EXIT
+PAUSE_F=${HEAVY_PAUSE_FILE:-$L/pause_reg}
+regrun() { local q=$$ i=0 c; while [ $i -lt 8 ]; do q=$(awk '{print $4}' /proc/$q/stat 2>/dev/null); [ -z "$q" ] || [ "$q" -le 1 ] && return 1
+    c=$(tr '\0' '\n' < /proc/$q/cmdline 2>/dev/null | sed -n 2p | grep -oE '/out/r1[0-9][0-9][a-z0-9]*/(run|p61|go|wait_go)\.sh$')   # 2つ目の引数（bash が読む台本）だけを見る
+    [ -n "$c" ] && { c=${c#/out/}; echo ${c%%/*}; return 0; }; i=$((i+1)); done; return 1; }
+RUN=$(regrun); psaid=0
+paused() { [ -n "$RUN" ] && [ -e "$PAUSE_F" ] && ! grep -qx "allow $RUN" "$PAUSE_F" 2>/dev/null; }
 t0=$(date +%s); said=0
 while :; do
+  if paused; then rm -f $L/wait/$$; [ $psaid = 0 ] && { echo "heavy.sh: 回帰試験 $RUN の一時停止（$PAUSE_F）のあいだ待つ $(date +%T)" >&2; psaid=1; }; sleep 15; continue; fi
+  [ $psaid = 1 ] && { echo "$cls $MYT" > $L/wait/$$; echo "heavy.sh: 回帰試験 $RUN の一時停止が解けた $(date +%T)" >&2; psaid=2; }
   exec 9>$L/mutex; flock 9
   if ok && fifo; then touch $L/run/$cls.$$; rm -f $L/wait/$$; flock -u 9; exec 9>&-; break; fi
   flock -u 9; exec 9>&-
