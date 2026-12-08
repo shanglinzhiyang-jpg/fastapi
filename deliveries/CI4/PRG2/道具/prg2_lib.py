@@ -8,7 +8,7 @@ SLOTS_1035 = ('pitch', 'zone', 'pitcher', 'prevPitch', 'finishPitch')
 SLOTS_PRG2 = ('pitch', 'zone', 'agPitch', 'agZone', 'prevPitch', 'count', 'outs', 'runners', 'inning', 'pitcher', 'velDiff', 'finishPitch')
 # 字数を数えるときの差し込みの代表の値（§3.2。いちばん長い球種名・区画名に近い物）
 SLOT_REP = {'pitch': 'チェンジアップ', 'agPitch': 'チェンジアップ', 'prevPitch': 'チェンジアップ', 'finishPitch': 'チェンジアップ',
-            'zone': '外角低め', 'agZone': '外角低め', 'pitcher': '投手名五字', 'count': '2ボール2ストライク', 'outs': '2アウト',
+            'zone': '外角低め', 'agZone': '外角低め', 'pitcher': '投手名五字', 'count': '2ボール2ストライク', 'outs': '二死',
             'runners': '一・三塁', 'inning': '9回裏', 'velDiff': '12キロ'}
 TIERS = {'short': (12, 45), 'standard': (30, 100), 'detail': (60, 220)}
 BANNED = ('最適', '合理的', '必ず', '確実に', '完璧')
