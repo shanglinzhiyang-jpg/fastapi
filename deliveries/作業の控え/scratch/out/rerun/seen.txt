@@ -1420,6 +1420,7 @@ out/m6/m6_lane.out:PASS	M-T5 state_hash d0（ハッシュ・試合の乱数・�
 out/m6/m6_lane.out:PASS	M-T5 state_hash d1（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
 out/prg2/prg0/lane_a.out:PRG0_LANE_A_DONE 17:57:25
 out/prg2/prg0/lane_a2.out:PRG0_LANE_A2_DONE 17:59:01
+out/prg2/prg0/lane_a3.out:PRG0_LANE_A3_DONE 18:19:35
 out/prg2/prg0/lane_b.out:PASS F10_cap600_keeps_record {}
 out/prg2/prg0/lane_b.out:PASS F11_switch_off_keeps_old {"off":true,"alogOff":true,"pref1035":true,"onChanged":true,"onHasPrg2":true}
 out/prg2/prg0/lane_b.out:PASS F12_tiers {"n":957,"bad":0}
