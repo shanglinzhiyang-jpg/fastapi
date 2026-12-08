@@ -19,6 +19,13 @@
   "withinRule": 1350,
   "crossRule": 0
  },
+ "near": {
+  "clusters": 205,
+  "members": 825,
+  "pairs": 1350,
+  "existingPairs": 1350,
+  "newInClusters": 0
+ },
  "rejected": 0,
  "proposed": {
   "meanings": 30,

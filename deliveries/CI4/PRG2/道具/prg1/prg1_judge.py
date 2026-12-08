@@ -176,7 +176,10 @@ else:
         h = open(HTML_NEW, encoding='utf-8').read(); m = open(MOD, encoding='utf-8').read()
         reg = h[h.index('const AI1035 = Object.freeze('): h.index('function simGameGen(ctx, home, away, opt = {}) {')]
         names = set(re.findall(r'\bfunction\s+([A-Za-z_$][\w$]*)\s*\(', reg)) | set(re.findall(r'\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>', reg))
-        names |= set(re.findall(r'[,;]\s*([A-Za-z_$][\w$]*)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>', reg))  # D18：「const a=…,b=z=>…」の2つめ以降も数える（厳しくする向き）
+        # D18：「const a=…,b=z=>…」の2つめ以降も数える（厳しくする向き）。D20：そのうち、行の頭から書いた宣言（区間の一番外の宣言）だけ。字下げした物は関数の中の
+        #       局所の名前で、外から呼べない（O57zh3b の煙の回で、別の物の引数 go〔zzci4r の prg2AlogToggle(P, go, s)〕を 1035 の区間の局所の go と取りちがえた）
+        names |= {m.group(1) for m in re.finditer(r'[,;]\s*([A-Za-z_$][\w$]*)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>', reg)
+                  if not reg[reg.rfind('\n', 0, m.start()) + 1:m.start()][:1].isspace()}
         code = re.sub(r'//[^\n]*', '', m)
         calls = sorted({n for n in names if re.search(r'(?<![\w$.])' + re.escape(n) + r'\s*\(', code)})
         frw = re.findall(r'FINAL_RULES\s*(?:\[[^\]]*\]|\.[\w$]+)*\s*=(?!=)', code)

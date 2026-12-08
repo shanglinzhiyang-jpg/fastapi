@@ -203,20 +203,25 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       for (const [r, L] of reps) { if (L.length < 2) bad.push(['single', r]); const rr = ruleOf(r); if (!L.every(k => ruleOf(k).some(c => rr.includes(c)))) bad.push(['rule', r, L.slice(0, 4)]); }
       return { members: keys.length, clusters: reps.size, build: PRG2_BUILD.near || null, badN: bad.length, bad: bad.slice(0, 10) }; })()`);
   put('U7_near_map', u7.members > 0 && u7.badN === 0 && !!u7.build && u7.build.members === u7.members && u7.build.clusters === u7.clusters, u7);
-  // F14：近い文の組を避ける（D18）。差し込みの無い規則で、組（2つ以上）と組の外の文面がある物を探し、直前の行に組の文面の文と鍵を入れると、組の外を選ぶ（40 行）。
-  //      直前の行に全部の組の鍵を入れると、文字の完全一致だけを避けて選び（今までの選び方）、印 near が立ち、excluded は立たない
-  const f14 = E(`(() => { const X = prg2Index(), o = { found: null, n: 0, bad: [], fb: null };
-      for (const [code, R] of X.rules) { const ts = R.rule[6].map(t => X.tpl.get(t[0]));
-        if (ts.length < 3 || ts.some(T => T.slots.length || PRG2_SKIP_TPL.has(T.id)) || (X.newR.get('R.' + code) || []).length || (X.anchor.get(code) || []).length) continue;
-        const ks = ts.map(T => prg2NK(T.id)), cnt = {}; ks.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; }); const kc = Object.keys(cnt).find(k => cnt[k] >= 2);
-        if (!kc || Object.keys(cnt).length < 2) continue;
-        const mem = ts.filter((T, i) => ks[i] === kc), A = mem[0], B = mem[1]; o.found = { code, A: A.id, B: B.id, n: ts.length, keys: Object.keys(cnt).length };
-        for (let i = 0; i < 40; i++) { const y = prg2Reason({ code, phase: R.rule[3], template: A.id, text: A.text }, 'F14:' + i, new Set([B.text, prg2NK(B.id)]), 'select', null); o.n++;
-          if (!y.ok || prg2NK(y.variantId) === kc || y.near || y.text === B.text) o.bad.push([i, y.variantId, y.near]); }
-        const y2 = prg2Reason({ code, phase: R.rule[3], template: A.id, text: A.text }, 'F14:x', new Set(ts.map(T => prg2NK(T.id))), 'select', null); o.fb = { ok: y2.ok, near: y2.near, excluded: y2.excluded, v: y2.variantId };
+  // F14：近い文の組を避ける（D18。版2：版1は「組の外の既存の文面がある規則」を探したが、既存の規則の文面は、組み立ての近い文の組で規則ごとに1つの組に
+  //      まとまる〔差し込みの無い規則で組の外の既存の文面がある物 0。開発の回し dev_b〕ので探せなかった。計画 D19）。
+  //      新しい R. の文面がある規則で、記録の文面が組（2つ以上）にある物を探す。直前の行に記録の文と組の鍵を入れ、新しい文面の事実が成り立つときは、組の外（新しい文面）を選ぶ（40 行）。
+  //      新しい文面の事実が無いとき（その規則にむすぶ新しい意味が無く、新しい文面は全部 requires を持つ規則）は、記録の文と同じでない組の文面を選び、印 near が立ち、excluded は立たない
+  const f14 = E(`(() => { const X = prg2Index(), L = { pitch: 'カーブ', prevPitch: 'スライダー', zone: lvCourse(0, 'R'), pitcher: '山田 太郎', finishPitch: 'フォーク' }, RS = { count: '2ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
+      const o = { found: null, n: 0, bad: [], fb: null };
+      for (const [mid, vs] of X.newR) { const code = mid.slice(2), R = X.rules.get(code); if (!R || (X.anchor.get(code) || []).length || vs.some(V => !V.req.length)) continue;
+        let T = null; for (const tp of R.rule[6]) { const t = X.tpl.get(tp[0]); if (!PRG2_SKIP_TPL.has(t.id) && t.slots.every(k => L[k] != null)) { T = t; break; } } if (!T) continue;
+        const kc = prg2NK(T.id), mates = R.rule[6].map(t => t[0]).filter(id => prg2NK(id) === kc && !PRG2_SKIP_TPL.has(id)); if (mates.length < 2) continue;
+        const V = vs.find(V => V.slots.every(k => (L[k] != null && T.slots.includes(k)) || RS[k] != null)); if (!V) continue;
+        const lab = {}; for (const k of T.slots) lab[k] = L[k]; const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' };
+        o.found = { code, T: T.id, V: V.id, mates: mates.length, newVariants: vs.length };
+        for (let i = 0; i < 40; i++) { const y = prg2Reason(r, 'F14:' + i, new Set([orig, kc]), 'select', { atoms: new Set(V.req), slots: RS, usedT: new Set(), usedM: new Set() }); o.n++;
+          if (!y.ok || prg2NK(y.variantId) === kc || y.near || y.text === orig) o.bad.push([i, y.variantId, y.near]); }
+        const y2 = prg2Reason(r, 'F14:x', new Set([orig, kc]), 'select', { atoms: new Set(), slots: {}, usedT: new Set(), usedM: new Set() });
+        o.fb = { ok: y2.ok, near: y2.near, excluded: y2.excluded, v: y2.variantId, inCluster: prg2NK(y2.variantId) === kc, sameText: y2.text === orig };
         break; }
       return o; })()`);
-  put('F14_near_dup_avoided', !!f14.found && f14.n === 40 && f14.bad.length === 0 && !!f14.fb && f14.fb.ok && f14.fb.near === true && f14.fb.excluded === false, f14);
+  put('F14_near_dup_avoided', !!f14.found && f14.n === 40 && f14.bad.length === 0 && !!f14.fb && f14.fb.ok && f14.fb.near === true && f14.fb.excluded === false && f14.fb.inCluster && !f14.fb.sameText, f14);
   // A2：行の欄の差し込み
   const a2 = E(`(() => { const z6 = lvCourse(6, 'R'), C = [
       [{ before: [0, 0] }, {}], [{ before: [2, 1], outs: 1, mask: 5, inn: 9, bt: 1, side: 'R', ag: ['sl', 6] }, { count: '2ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '9回裏', agPitch: PT_N.sl, agZone: z6 }],
