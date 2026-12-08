@@ -1,0 +1,4115 @@
+[
+ {
+  "k": 0,
+  "name": "投手の感覚",
+  "atom": "cStyle=0",
+  "rules": [
+   {
+    "code": "ish_confidence",
+    "meaningId": "R.ish_confidence",
+    "phase": "request",
+    "conds": [
+     "knownWeapon"
+    ],
+    "goals": [
+     "quality"
+    ],
+    "templates": [
+     "投手が自信を持つと推定される{pitch}を軸にする。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 1400,
+    "prg1NewTexts": 3,
+    "style": 0
+   },
+   {
+    "code": "ish_low",
+    "meaningId": "R.ish_low",
+    "phase": "request",
+    "conds": [
+     "stable"
+    ],
+    "goals": [
+     "low",
+     "command"
+    ],
+    "templates": [
+     "低めで安定して処理できる球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1023,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_pressure_no_assume",
+    "meaningId": "R.ish_pressure_no_assume",
+    "phase": "request",
+    "conds": [
+     "pressure",
+     "sparse"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "ピンチだけで投手の不調と決めつけず、確認済みの得意球{pitch}で勝負する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 567,
+    "prg1NewTexts": 2,
+    "style": 0
+   },
+   {
+    "code": "ish_miss_recovery_zone",
+    "meaningId": "R.ish_miss_recovery_zone",
+    "phase": "request",
+    "conds": [
+     "repeatedMiss"
+    ],
+    "goals": [
+     "correct"
+    ],
+    "templates": [
+     "投手の制球を立て直すため、外れ方の傾向を踏まえて{zone}へ要求を調整する。"
+    ],
+    "slotsInAllTemplates": [
+     "zone"
+    ],
+    "fired8seasons": 414,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_block_confidence",
+    "meaningId": "R.ish_block_confidence",
+    "phase": "request",
+    "conds": [
+     "goodBlock",
+     "dropWeapon"
+    ],
+    "goals": [
+     "low",
+     "weapon"
+    ],
+    "templates": [
+     "捕球で支えられると判断し、投手が得意とする低めの{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 352,
+    "prg1NewTexts": 2,
+    "style": 0
+   },
+   {
+    "code": "ish_repertoire",
+    "meaningId": "R.ish_repertoire",
+    "phase": "request",
+    "conds": [
+     "knownWeapon"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "投手固有の球種への慣れを生かす。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 174,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_agreement",
+    "meaningId": "R.ish_agreement",
+    "phase": "agreement",
+    "conds": [
+     "agreeAlt"
+    ],
+    "goals": [
+     "alt"
+    ],
+    "templates": [
+     "投手の代案が許容リスク内なら尊重する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 132,
+    "prg1NewTexts": 1,
+    "style": 0
+   },
+   {
+    "code": "ish_agreement_edge",
+    "meaningId": "R.ish_agreement_edge",
+    "phase": "agreement",
+    "conds": [
+     "agreeEdge"
+    ],
+    "goals": [
+     "alt",
+     "edge"
+    ],
+    "templates": [
+     "投手の感覚を尊重しつつ、投げ切れると判断した際の{pitch}で合意する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 117,
+    "prg1NewTexts": 1,
+    "style": 0
+   },
+   {
+    "code": "ish_risk",
+    "meaningId": "R.ish_risk",
+    "phase": "request",
+    "conds": [
+     "repeated"
+    ],
+    "goals": [
+     "newZone"
+    ],
+    "templates": [
+     "安全策が読まれる懸念が高まりコースを変更する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 110,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_trust",
+    "meaningId": "R.ish_trust",
+    "phase": "request",
+    "conds": [
+     "pairKnown"
+    ],
+    "goals": [
+     "command"
+    ],
+    "templates": [
+     "過去の合意傾向を踏まえて要求を調整する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 102,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_recovery",
+    "meaningId": "R.ish_recovery",
+    "phase": "request",
+    "conds": [
+     "miss"
+    ],
+    "goals": [
+     "wield"
+    ],
+    "templates": [
+     "直前の失投を踏まえ投げやすい球でリズムを取り戻す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 26,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_new_battery_calibration",
+    "meaningId": "R.ish_new_battery_calibration",
+    "phase": "request",
+    "conds": [
+     "newPair",
+     "knownWish"
+    ],
+    "goals": [
+     "wish",
+     "command"
+    ],
+    "templates": [
+     "投手の希望と事前の制球情報が一致した{pitch}から組み立てる。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 23,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_pressure",
+    "meaningId": "R.ish_pressure",
+    "phase": "request",
+    "conds": [
+     "pressure"
+    ],
+    "goals": [
+     "wield"
+    ],
+    "templates": [
+     "ピンチでも投手が実行しやすい候補を優先する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 22,
+    "prg1NewTexts": 1,
+    "style": 0
+   },
+   {
+    "code": "ish_unstable",
+    "meaningId": "R.ish_unstable",
+    "phase": "request",
+    "conds": [
+     "wild"
+    ],
+    "goals": [
+     "wield"
+    ],
+    "templates": [
+     "制球が不安定なため無理のない要求に切り替える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 4,
+    "prg1NewTexts": 0,
+    "style": 0
+   },
+   {
+    "code": "ish_confidence_shift",
+    "meaningId": "R.ish_confidence_shift",
+    "phase": "request",
+    "conds": [
+     "weaponLoss"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "得意球の感覚低下を受けて組み立てを変更する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 0
+   }
+  ]
+ },
+ {
+  "k": 1,
+  "name": "早めの勝負",
+  "atom": "cStyle=1",
+  "rules": [
+   {
+    "code": "abe_inside",
+    "meaningId": "R.abe_inside",
+    "phase": "request",
+    "conds": [
+     "opportunity"
+    ],
+    "goals": [
+     "inner"
+    ],
+    "templates": [
+     "内角の勝負機会を評価して{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 19896,
+    "prg1NewTexts": 6,
+    "style": 1
+   },
+   {
+    "code": "abe_02_edge_attack",
+    "meaningId": "R.abe_02_edge_attack",
+    "phase": "request",
+    "conds": [
+     "c02"
+    ],
+    "goals": [
+     "edge",
+     "finish"
+    ],
+    "templates": [
+     "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 2331,
+    "prg1NewTexts": 3,
+    "style": 1
+   },
+   {
+    "code": "abe_finish",
+    "meaningId": "R.abe_finish",
+    "phase": "request",
+    "conds": [
+     "weaponReady"
+    ],
+    "goals": [
+     "weapon",
+     "finish"
+    ],
+    "templates": [
+     "決め球が通用する状態のため早期決着を狙う。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 2299,
+    "prg1NewTexts": 0,
+    "style": 1
+   },
+   {
+    "code": "abe_weak",
+    "meaningId": "R.abe_weak",
+    "phase": "request",
+    "conds": [
+     "weakSeen"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "有効な弱点が見つかったので布石を短縮して勝負する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1987,
+    "prg1NewTexts": 0,
+    "style": 1
+   },
+   {
+    "code": "abe_first",
+    "meaningId": "R.abe_first",
+    "phase": "request",
+    "conds": [
+     "first"
+    ],
+    "goals": [
+     "in"
+    ],
+    "templates": [
+     "初球からストライクを狙い主導権を握る。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1560,
+    "prg1NewTexts": 0,
+    "style": 1
+   },
+   {
+    "code": "abe_01_finish_shortcut",
+    "meaningId": "R.abe_01_finish_shortcut",
+    "phase": "request",
+    "conds": [
+     "c01",
+     "shortcut"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 1506,
+    "prg1NewTexts": 3,
+    "style": 1
+   },
+   {
+    "code": "abe_power_override",
+    "meaningId": "R.abe_power_override",
+    "phase": "request",
+    "conds": [
+     "power",
+     "unsafe"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "早い勝負を優先しても甘い球は要求しない。長打リスクの低い{pitch}へ変更する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 979,
+    "prg1NewTexts": 3,
+    "style": 1
+   },
+   {
+    "code": "abe_no_waste",
+    "meaningId": "R.abe_no_waste",
+    "phase": "request",
+    "conds": [
+     "two"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "無意味な遊び球を減らし打者と勝負する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 952,
+    "prg1NewTexts": 2,
+    "style": 1
+   },
+   {
+    "code": "abe_32_attack_control",
+    "meaningId": "R.abe_32_attack_control",
+    "phase": "request",
+    "conds": [
+     "c32"
+    ],
+    "goals": [
+     "balanced"
+    ],
+    "templates": [
+     "フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 830,
+    "prg1NewTexts": 2,
+    "style": 1
+   },
+   {
+    "code": "abe_lead",
+    "meaningId": "R.abe_lead",
+    "phase": "request",
+    "conds": [
+     "big"
+    ],
+    "goals": [
+     "strike"
+    ],
+    "templates": [
+     "点差と球数を考慮しストライクを先行させる。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 548,
+    "prg1NewTexts": 2,
+    "style": 1
+   },
+   {
+    "code": "abe_ahead",
+    "meaningId": "R.abe_ahead",
+    "phase": "request",
+    "conds": [
+     "ahead"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "先行カウントの優位を生かし{pitch}で早めに追い込む。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 493,
+    "prg1NewTexts": 0,
+    "style": 1
+   },
+   {
+    "code": "abe_take_first_strike",
+    "meaningId": "R.abe_take_first_strike",
+    "phase": "request",
+    "conds": [
+     "c00",
+     "firstTake"
+    ],
+    "goals": [
+     "in",
+     "command"
+    ],
+    "templates": [
+     "初球の見送り傾向を利用して{pitch}で先手を取る。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 458,
+    "prg1NewTexts": 0,
+    "style": 1
+   },
+   {
+    "code": "abe_threeball",
+    "meaningId": "R.abe_threeball",
+    "phase": "request",
+    "conds": [
+     "three"
+    ],
+    "goals": [
+     "in",
+     "command"
+    ],
+    "templates": [
+     "四球で主導権を渡さないよう制球可能な球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 98,
+    "prg1NewTexts": 0,
+    "style": 1
+   },
+   {
+    "code": "abe_correction",
+    "meaningId": "R.abe_correction",
+    "phase": "request",
+    "conds": [
+     "power",
+     "unsafe"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "長打リスクが許容範囲を超えたので攻め方を変更する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 46,
+    "prg1NewTexts": 0,
+    "style": 1
+   },
+   {
+    "code": "abe_whiff",
+    "meaningId": "R.abe_whiff",
+    "phase": "request",
+    "conds": [
+     "whiff"
+    ],
+    "goals": [
+     "same"
+    ],
+    "templates": [
+     "直前の空振りを生かし次球も積極的に攻める。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 39,
+    "prg1NewTexts": 0,
+    "style": 1
+   }
+  ]
+ },
+ {
+  "k": 2,
+  "name": "前球の伏線",
+  "atom": "cStyle=2",
+  "rules": [
+   {
+    "code": "tan_setup",
+    "meaningId": "R.tan_setup",
+    "phase": "request",
+    "conds": [
+     "setup"
+    ],
+    "goals": [
+     "setupShape"
+    ],
+    "templates": [
+     "次の{finishPitch}を生かすために先に異なる軌道を見せる。"
+    ],
+    "slotsInAllTemplates": [
+     "finishPitch"
+    ],
+    "fired8seasons": 12093,
+    "prg1NewTexts": 5,
+    "style": 2
+   },
+   {
+    "code": "tan_tunnel_setup",
+    "meaningId": "R.tan_tunnel_setup",
+    "phase": "request",
+    "conds": [
+     "setup"
+    ],
+    "goals": [
+     "tunnel"
+    ],
+    "templates": [
+     "{finishPitch}との軌道の違いを生かすため、先に{pitch}を見せる。"
+    ],
+    "slotsInAllTemplates": [
+     "finishPitch",
+     "pitch"
+    ],
+    "fired8seasons": 12042,
+    "prg1NewTexts": 4,
+    "style": 2
+   },
+   {
+    "code": "tan_height",
+    "meaningId": "R.tan_height",
+    "phase": "request",
+    "conds": [
+     "last"
+    ],
+    "goals": [
+     "newBand"
+    ],
+    "templates": [
+     "目線の誘導を優先し高さを変える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 8225,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_repeat_break_cycle",
+    "meaningId": "R.tan_repeat_break_cycle",
+    "phase": "request",
+    "conds": [
+     "cycle"
+    ],
+    "goals": [
+     "same"
+    ],
+    "templates": [
+     "球種を交互に使うと思われる可能性を考慮し、あえて{pitch}を続ける。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 2730,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_missed_setup_abort",
+    "meaningId": "R.tan_missed_setup_abort",
+    "phase": "request",
+    "conds": [
+     "missedSetup"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "前球で狙った意識誘導が成立しなかったため、決め球への経路を組み直す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1222,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_deception",
+    "meaningId": "R.tan_deception",
+    "phase": "request",
+    "conds": [
+     "repeated"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "球種予測の偏りを崩す候補を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 516,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_prior_count_reverse",
+    "meaningId": "R.tan_prior_count_reverse",
+    "phase": "request",
+    "conds": [
+     "priorCount"
+    ],
+    "goals": [
+     "priorChange"
+    ],
+    "templates": [
+     "前打席の同じカウントでの配球記憶を踏まえ、異なる{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 399,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_risk",
+    "meaningId": "R.tan_risk",
+    "phase": "request",
+    "conds": [
+     "pressure",
+     "setup"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "布石段階の危険が大きくなったため即時勝負に切り替える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 329,
+    "prg1NewTexts": 2,
+    "style": 2
+   },
+   {
+    "code": "tan_finish",
+    "meaningId": "R.tan_finish",
+    "phase": "request",
+    "conds": [
+     "reached"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "これまでの布石から{finishPitch}へ移行する。"
+    ],
+    "slotsInAllTemplates": [
+     "finishPitch"
+    ],
+    "fired8seasons": 324,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_memory",
+    "meaningId": "R.tan_memory",
+    "phase": "request",
+    "conds": [
+     "prior"
+    ],
+    "goals": [
+     "priorChange"
+    ],
+    "templates": [
+     "前打席の配球記憶を利用して意表を突く。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 257,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_no_setup_high_leverage",
+    "meaningId": "R.tan_no_setup_high_leverage",
+    "phase": "request",
+    "conds": [
+     "pressure",
+     "setup"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "ここでは意識誘導を続けるより目の前のアウトが重要。{pitch}で勝負する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 225,
+    "prg1NewTexts": 1,
+    "style": 2
+   },
+   {
+    "code": "tan_reverse",
+    "meaningId": "R.tan_reverse",
+    "phase": "request",
+    "conds": [
+     "fastRead"
+    ],
+    "goals": [
+     "slow"
+    ],
+    "templates": [
+     "打者の狙いが偏った可能性を利用して逆を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 192,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_cancel",
+    "meaningId": "R.tan_cancel",
+    "phase": "request",
+    "conds": [
+     "abort"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "布石が成立しなかったため計画を組み直す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 71,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_nextpa",
+    "meaningId": "R.tan_nextpa",
+    "phase": "request",
+    "conds": [
+     "prior"
+    ],
+    "goals": [
+     "priorChange"
+    ],
+    "templates": [
+     "次打席への影響も評価して現在の球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 58,
+    "prg1NewTexts": 0,
+    "style": 2
+   },
+   {
+    "code": "tan_repeat",
+    "meaningId": "R.tan_repeat",
+    "phase": "request",
+    "conds": [
+     "setup",
+     "success"
+    ],
+    "goals": [
+     "same"
+    ],
+    "templates": [
+     "あえて同じ球を続け打者の意識を誘導する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 44,
+    "prg1NewTexts": 0,
+    "style": 2
+   }
+  ]
+ },
+ {
+  "k": 3,
+  "name": "弱点分析",
+  "atom": "cStyle=3",
+  "rules": [
+   {
+    "code": "fur_joint_shrink",
+    "meaningId": "R.fur_joint_shrink",
+    "phase": "request",
+    "conds": [
+     "sparse"
+    ],
+    "goals": [
+     "priorBlend"
+    ],
+    "templates": [
+     "球種とコースの組合せは標本が少ないため、過大評価せず{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 11530,
+    "prg1NewTexts": 6,
+    "style": 3
+   },
+   {
+    "code": "fur_pitchweak",
+    "meaningId": "R.fur_pitchweak",
+    "phase": "request",
+    "conds": [
+     "samples"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "球種別の弱点推定から{pitch}を優先する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 552,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_joint",
+    "meaningId": "R.fur_joint",
+    "phase": "request",
+    "conds": [
+     "samples"
+    ],
+    "goals": [
+     "weakJoint"
+    ],
+    "templates": [
+     "球種とコースを組み合わせた弱点を狙う。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 205,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_weakness_conflict",
+    "meaningId": "R.fur_weakness_conflict",
+    "phase": "request",
+    "conds": [
+     "conflict"
+    ],
+    "goals": [
+     "blend"
+    ],
+    "templates": [
+     "事前に苦手とみていた球への対応が改善した可能性。新しい推定に基づき{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 189,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_uncertain",
+    "meaningId": "R.fur_uncertain",
+    "phase": "request",
+    "conds": [
+     "sparse"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "推定の不確実性が高いため危険の小さい観察球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 173,
+    "prg1NewTexts": 2,
+    "style": 3
+   },
+   {
+    "code": "fur_first",
+    "meaningId": "R.fur_first",
+    "phase": "request",
+    "conds": [
+     "first",
+     "weakSeen"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "弱点の確度が高く初球から攻める。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 91,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_zoneweak",
+    "meaningId": "R.fur_zoneweak",
+    "phase": "request",
+    "conds": [
+     "samples"
+    ],
+    "goals": [
+     "weakZone"
+    ],
+    "templates": [
+     "コース別の弱点推定から{zone}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "zone"
+    ],
+    "fired8seasons": 80,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_hot_exception_test",
+    "meaningId": "R.fur_hot_exception_test",
+    "phase": "request",
+    "conds": [
+     "hot",
+     "weakSeen"
+    ],
+    "goals": [
+     "cool",
+     "weak"
+    ],
+    "templates": [
+     "得意コースを避け、投手の球質と打者の苦手球が重なる{pitch}を優先する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 78,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_small",
+    "meaningId": "R.fur_small",
+    "phase": "request",
+    "conds": [
+     "sparse"
+    ],
+    "goals": [
+     "priorBlend"
+    ],
+    "templates": [
+     "標本が少ないため事前分布に寄せて判断する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 61,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_weak_vs_command",
+    "meaningId": "R.fur_weak_vs_command",
+    "phase": "request",
+    "conds": [
+     "weakCommand"
+    ],
+    "goals": [
+     "command"
+    ],
+    "templates": [
+     "打者の弱点でも投げ切れなければ意味がない。実行可能な{pitch}へ変更する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 51,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_newobs",
+    "meaningId": "R.fur_newobs",
+    "phase": "request",
+    "conds": [
+     "whiff"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "直前の反応で弱点推定を更新する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 43,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_counter",
+    "meaningId": "R.fur_counter",
+    "phase": "request",
+    "conds": [
+     "adapted"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "相手が弱点に対応し始めた可能性を考慮する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_matchup",
+    "meaningId": "R.fur_matchup",
+    "phase": "request",
+    "conds": [
+     "samples"
+    ],
+    "goals": [
+     "weak",
+     "quality"
+    ],
+    "templates": [
+     "投手の球質と打者の苦手領域が重なる球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_reject",
+    "meaningId": "R.fur_reject",
+    "phase": "request",
+    "conds": [
+     "lostWeak"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "分析上の優位が低下し別候補を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 3
+   },
+   {
+    "code": "fur_count_split",
+    "meaningId": "R.fur_count_split",
+    "phase": "request",
+    "conds": [
+     "countSample"
+    ],
+    "goals": [
+     "countWeak"
+    ],
+    "templates": [
+     "現在のカウントでの打者の対応傾向を踏まえ、{pitch}を要求する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 3
+   }
+  ]
+ },
+ {
+  "k": 4,
+  "name": "失投幅を見て勝負",
+  "atom": "cStyle=4",
+  "rules": [
+   {
+    "code": "joh_finish",
+    "meaningId": "R.joh_finish",
+    "phase": "request",
+    "conds": [
+     "two"
+    ],
+    "goals": [
+     "weapon",
+     "tail"
+    ],
+    "templates": [
+     "決め球の失投リスクを比較して{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 515,
+    "prg1NewTexts": 1,
+    "style": 4
+   },
+   {
+    "code": "joh_block",
+    "meaningId": "R.joh_block",
+    "phase": "request",
+    "conds": [
+     "runner"
+    ],
+    "goals": [
+     "block"
+    ],
+    "templates": [
+     "後逸リスクを踏まえ捕球可能な候補を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 290,
+    "prg1NewTexts": 1,
+    "style": 4
+   },
+   {
+    "code": "joh_tail_risk",
+    "meaningId": "R.joh_tail_risk",
+    "phase": "request",
+    "conds": [
+     "power"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "平均的な結果だけでなく、甘く抜けた場合の大きな損失も比較して{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 288,
+    "prg1NewTexts": 1,
+    "style": 4
+   },
+   {
+    "code": "joh_margin",
+    "meaningId": "R.joh_margin",
+    "phase": "request",
+    "conds": [
+     "always"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "狙いを外しても長打につながりにくい候補を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 249,
+    "prg1NewTexts": 1,
+    "style": 4
+   },
+   {
+    "code": "joh_miss",
+    "meaningId": "R.joh_miss",
+    "phase": "request",
+    "conds": [
+     "miss"
+    ],
+    "goals": [
+     "correct"
+    ],
+    "templates": [
+     "直前の失投方向を踏まえ要求位置を修正する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 168,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_attack",
+    "meaningId": "R.joh_attack",
+    "phase": "request",
+    "conds": [
+     "ahead"
+    ],
+    "goals": [
+     "in",
+     "tail"
+    ],
+    "templates": [
+     "危険度が許容範囲内のため積極的に勝負する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 148,
+    "prg1NewTexts": 1,
+    "style": 4
+   },
+   {
+    "code": "joh_bias_correct",
+    "meaningId": "R.joh_bias_correct",
+    "phase": "request",
+    "conds": [
+     "directional"
+    ],
+    "goals": [
+     "correct"
+    ],
+    "templates": [
+     "投手の外れ方を踏まえ、失投しても危険が増えにくい{zone}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "zone"
+    ],
+    "fired8seasons": 99,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_block_tail",
+    "meaningId": "R.joh_block_tail",
+    "phase": "request",
+    "conds": [
+     "runner",
+     "badBlock"
+    ],
+    "goals": [
+     "block"
+    ],
+    "templates": [
+     "止められない失投が起きた場合まで考慮し、捕球しやすい{pitch}に変更する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 10,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_zone",
+    "meaningId": "R.joh_zone",
+    "phase": "request",
+    "conds": [
+     "three"
+    ],
+    "goals": [
+     "balanced"
+    ],
+    "templates": [
+     "四球回避と失投リスクの両方を評価する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 9,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_replan",
+    "meaningId": "R.joh_replan",
+    "phase": "request",
+    "conds": [
+     "unstable"
+    ],
+    "goals": [
+     "in",
+     "command"
+    ],
+    "templates": [
+     "球質や制球の悪化を受けて積極策を見直す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 8,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_edge",
+    "meaningId": "R.joh_edge",
+    "phase": "request",
+    "conds": [
+     "stable"
+    ],
+    "goals": [
+     "edge"
+    ],
+    "templates": [
+     "制球が安定しており境界を使う。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 7,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_30_tradeoff",
+    "meaningId": "R.joh_30_tradeoff",
+    "phase": "request",
+    "conds": [
+     "c30"
+    ],
+    "goals": [
+     "balanced"
+    ],
+    "templates": [
+     "四球を避けたいが甘い失投も警戒し、両方の危険が小さい{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 6,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_scatter",
+    "meaningId": "R.joh_scatter",
+    "phase": "request",
+    "conds": [
+     "wild"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "失投分布を評価し中央へのズレが危険な候補を避ける。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 5,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_power",
+    "meaningId": "R.joh_power",
+    "phase": "request",
+    "conds": [
+     "power"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "強打者への甘い失投を警戒し球種を選び直す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 4
+   },
+   {
+    "code": "joh_02_no_center",
+    "meaningId": "R.joh_02_no_center",
+    "phase": "request",
+    "conds": [
+     "c02",
+     "unsafeCenter"
+    ],
+    "goals": [
+     "edge"
+    ],
+    "templates": [
+     "追い込んでいるのに中央の危険を取る必要はない。{pitch}で決着を狙う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 4
+   }
+  ]
+ },
+ {
+  "k": 5,
+  "name": "状況適応",
+  "atom": "cStyle=5",
+  "rules": [
+   {
+    "code": "aik_tie_preference",
+    "meaningId": "R.aik_tie_preference",
+    "phase": "request",
+    "conds": [
+     "tie"
+    ],
+    "goals": [
+     "mode"
+    ],
+    "templates": [
+     "候補間の差が小さいため、現在の配球方針と整合する{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 1957,
+    "prg1NewTexts": 3,
+    "style": 5
+   },
+   {
+    "code": "aik_runner",
+    "meaningId": "R.aik_runner",
+    "phase": "request",
+    "conds": [
+     "runner"
+    ],
+    "goals": [
+     "ground"
+    ],
+    "templates": [
+     "走者状況に合わせて打球目標を変更する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1899,
+    "prg1NewTexts": 2,
+    "style": 5
+   },
+   {
+    "code": "aik_batter",
+    "meaningId": "R.aik_batter",
+    "phase": "request",
+    "conds": [
+     "last"
+    ],
+    "goals": [
+     "response"
+    ],
+    "templates": [
+     "打者の反応に合わせて配球の比重を変える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 335,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_hysteresis_release",
+    "meaningId": "R.aik_hysteresis_release",
+    "phase": "request",
+    "conds": [
+     "modeChanged"
+    ],
+    "goals": [
+     "mode"
+    ],
+    "templates": [
+     "一球の結果ではなく複数の反応を確認したため、配球方針を切り替える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 94,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_balance",
+    "meaningId": "R.aik_balance",
+    "phase": "request",
+    "conds": [
+     "always"
+    ],
+    "goals": [
+     "balanced"
+    ],
+    "templates": [
+     "四球と長打の両リスクが小さい候補を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 55,
+    "prg1NewTexts": 1,
+    "style": 5
+   },
+   {
+    "code": "aik_pitcher",
+    "meaningId": "R.aik_pitcher",
+    "phase": "request",
+    "conds": [
+     "recovery"
+    ],
+    "goals": [
+     "command"
+    ],
+    "templates": [
+     "投手状態の変化を受けて方針を調整する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 24,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_count_switch_02",
+    "meaningId": "R.aik_count_switch_02",
+    "phase": "request",
+    "conds": [
+     "c02",
+     "last"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "追い込んだことで観察の比重を下げ、{pitch}でアウトを狙う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 24,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_reset",
+    "meaningId": "R.aik_reset",
+    "phase": "request",
+    "conds": [
+     "abort"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "既存計画の有効性が低下して組み直す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 21,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_uncertain_stable",
+    "meaningId": "R.aik_uncertain_stable",
+    "phase": "request",
+    "conds": [
+     "conflict",
+     "steady"
+    ],
+    "goals": [
+     "mode"
+    ],
+    "templates": [
+     "判断材料がまだ一致していないため、無理に方針を変えず{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 6,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_aggressive",
+    "meaningId": "R.aik_aggressive",
+    "phase": "request",
+    "conds": [
+     "attack"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "投手有利のため積極策に切り替える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 3,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_hysteresis",
+    "meaningId": "R.aik_hysteresis",
+    "phase": "request",
+    "conds": [
+     "steady"
+    ],
+    "goals": [
+     "mode"
+    ],
+    "templates": [
+     "一球の結果だけで方針を変えず観測を続ける。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 2,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_careful",
+    "meaningId": "R.aik_careful",
+    "phase": "request",
+    "conds": [
+     "caution"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "長打の危険が高まり慎重策へ切り替える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_late",
+    "meaningId": "R.aik_late",
+    "phase": "request",
+    "conds": [
+     "close"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "終盤の点差を踏まえ危険管理を強める。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_finish",
+    "meaningId": "R.aik_finish",
+    "phase": "request",
+    "conds": [
+     "reached"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "候補の利点が揃ったため勝負へ移る。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 5
+   },
+   {
+    "code": "aik_runner_switch",
+    "meaningId": "R.aik_runner_switch",
+    "phase": "request",
+    "conds": [
+     "runnerChanged"
+    ],
+    "goals": [
+     "mode"
+    ],
+    "templates": [
+     "走者の状況が変わったため、今のアウトの取り方に適した{pitch}へ変更する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 5
+   }
+  ]
+ },
+ {
+  "k": 6,
+  "name": "事前スカウト",
+  "atom": "cStyle=6",
+  "rules": [
+   {
+    "code": "hos_pitcher_split",
+    "meaningId": "R.hos_pitcher_split",
+    "phase": "request",
+    "conds": [
+     "similarPitcher"
+    ],
+    "goals": [
+     "split"
+    ],
+    "templates": [
+     "投手の球質が近い対戦データを参考に、{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 923,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_observe",
+    "meaningId": "R.hos_observe",
+    "phase": "request",
+    "conds": [
+     "priorData",
+     "last"
+    ],
+    "goals": [
+     "blend"
+    ],
+    "templates": [
+     "当日の反応を事前評価と比較する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 236,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_prior",
+    "meaningId": "R.hos_prior",
+    "phase": "request",
+    "conds": [
+     "priorData"
+    ],
+    "goals": [
+     "film"
+    ],
+    "templates": [
+     "事前スカウティングで有効とされた{pitch}を試す。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 231,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_recent",
+    "meaningId": "R.hos_recent",
+    "phase": "request",
+    "conds": [
+     "priorData",
+     "samples"
+    ],
+    "goals": [
+     "blend"
+    ],
+    "templates": [
+     "最近の対戦傾向を事前評価へ反映する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 180,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_split",
+    "meaningId": "R.hos_split",
+    "phase": "request",
+    "conds": [
+     "priorData"
+    ],
+    "goals": [
+     "split"
+    ],
+    "templates": [
+     "左右別対戦データを踏まえて要求する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 153,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_missing_detail",
+    "meaningId": "R.hos_missing_detail",
+    "phase": "request",
+    "conds": [
+     "foulUnknown"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "詳しい打球情報はまだ得られていない。確度の高い資料を基準に{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 95,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_shrink",
+    "meaningId": "R.hos_shrink",
+    "phase": "request",
+    "conds": [
+     "priorData",
+     "sparse"
+    ],
+    "goals": [
+     "priorBlend"
+    ],
+    "templates": [
+     "観測数が少ないため過去データを補助に使う。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 31,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_today_disagree",
+    "meaningId": "R.hos_today_disagree",
+    "phase": "request",
+    "conds": [
+     "conflict",
+     "samples"
+    ],
+    "goals": [
+     "blend"
+    ],
+    "templates": [
+     "事前の資料と当日の反応に差があるため、推定を更新して{pitch}を要求する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 24,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_zone",
+    "meaningId": "R.hos_zone",
+    "phase": "request",
+    "conds": [
+     "samples"
+    ],
+    "goals": [
+     "weakZone"
+    ],
+    "templates": [
+     "コース別データの優位を利用する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 22,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_sequence",
+    "meaningId": "R.hos_sequence",
+    "phase": "request",
+    "conds": [
+     "priorSetup"
+    ],
+    "goals": [
+     "priorChange"
+    ],
+    "templates": [
+     "過去の連続配球への反応を参考にする。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 6,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_update",
+    "meaningId": "R.hos_update",
+    "phase": "request",
+    "conds": [
+     "conflict"
+    ],
+    "goals": [
+     "blend"
+    ],
+    "templates": [
+     "事前想定と異なる反応を受け評価を更新する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_decline",
+    "meaningId": "R.hos_decline",
+    "phase": "request",
+    "conds": [
+     "aged"
+    ],
+    "goals": [
+     "blend"
+    ],
+    "templates": [
+     "古いデータの重みを下げて現在の傾向を優先する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_conflict",
+    "meaningId": "R.hos_conflict",
+    "phase": "request",
+    "conds": [
+     "conflict"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "事前情報と当日の観察が矛盾し慎重に候補を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_recency_weight",
+    "meaningId": "R.hos_recency_weight",
+    "phase": "request",
+    "conds": [
+     "aged",
+     "samples"
+    ],
+    "goals": [
+     "blend"
+    ],
+    "templates": [
+     "以前の対戦より直近の観測を重視し、今の打者に有効と推定する{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 6
+   },
+   {
+    "code": "hos_opponent_adjust",
+    "meaningId": "R.hos_opponent_adjust",
+    "phase": "request",
+    "conds": [
+     "prior",
+     "adapted"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "対戦を重ねる中で打者が組み立てに対応した可能性。以前の配球を修正する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 6
+   }
+  ]
+ },
+ {
+  "k": 7,
+  "name": "投手の立て直し",
+  "atom": "cStyle=7",
+  "rules": [
+   {
+    "code": "hid_repeat",
+    "meaningId": "R.hid_repeat",
+    "phase": "request",
+    "conds": [
+     "lastOK"
+    ],
+    "goals": [
+     "same",
+     "command"
+    ],
+    "templates": [
+     "安定して投げられた球を継続する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 637,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_fallback",
+    "meaningId": "R.hid_fallback",
+    "phase": "request",
+    "conds": [
+     "unstable"
+    ],
+    "goals": [
+     "fast"
+    ],
+    "templates": [
+     "難しい球への不安が高く基本球へ戻す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 226,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_young",
+    "meaningId": "R.hid_young",
+    "phase": "request",
+    "conds": [
+     "young"
+    ],
+    "goals": [
+     "wield"
+    ],
+    "templates": [
+     "経験の少ない投手に実行しやすい球を要求する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 217,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_pressure",
+    "meaningId": "R.hid_pressure",
+    "phase": "request",
+    "conds": [
+     "pressure"
+    ],
+    "goals": [
+     "wield"
+    ],
+    "templates": [
+     "ピンチで投手の実行可能性を重視する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 178,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_learn",
+    "meaningId": "R.hid_learn",
+    "phase": "request",
+    "conds": [
+     "stable",
+     "samples"
+    ],
+    "goals": [
+     "edge"
+    ],
+    "templates": [
+     "試合中の成功経験を踏まえて要求範囲を広げる。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 166,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_small_step_edge",
+    "meaningId": "R.hid_small_step_edge",
+    "phase": "request",
+    "conds": [
+     "recovery"
+    ],
+    "goals": [
+     "edge",
+     "command"
+    ],
+    "templates": [
+     "投手の制球が戻りつつあるため、無理のない範囲で際の{pitch}へ広げる。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 164,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_bad_result_good_execution",
+    "meaningId": "R.hid_bad_result_good_execution",
+    "phase": "request",
+    "conds": [
+     "priorGoodHit"
+    ],
+    "goals": [
+     "priorSame"
+    ],
+    "templates": [
+     "安打になっても投球内容は崩れていない。投手の有効球{pitch}を維持する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 147,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_hit",
+    "meaningId": "R.hid_hit",
+    "phase": "request",
+    "conds": [
+     "priorHit"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "被安打後も投手が得意とする球を軸にする。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 110,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_pressure_recovery",
+    "meaningId": "R.hid_pressure_recovery",
+    "phase": "request",
+    "conds": [
+     "pressure",
+     "miss"
+    ],
+    "goals": [
+     "in",
+     "command"
+    ],
+    "templates": [
+     "ピンチでも要求を難しくしすぎず、投げ切れる{pitch}で立て直す。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 97,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_agreement",
+    "meaningId": "R.hid_agreement",
+    "phase": "agreement",
+    "conds": [
+     "agreeAlt"
+    ],
+    "goals": [
+     "alt"
+    ],
+    "templates": [
+     "投手の納得できる代案を比較する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 58,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_3ball_reset",
+    "meaningId": "R.hid_3ball_reset",
+    "phase": "request",
+    "conds": [
+     "three",
+     "unstable"
+    ],
+    "goals": [
+     "fast",
+     "command"
+    ],
+    "templates": [
+     "四球を避けるため、複雑な要求を控えて投げ慣れた{pitch}で立て直す。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 57,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_attack",
+    "meaningId": "R.hid_attack",
+    "phase": "request",
+    "conds": [
+     "recovery"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "制球回復の観測を受けて勝負球を増やす。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 16,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_shake_reduce_load",
+    "meaningId": "R.hid_shake_reduce_load",
+    "phase": "agreement",
+    "conds": [
+     "rejectCommand"
+    ],
+    "goals": [
+     "alt",
+     "command"
+    ],
+    "templates": [
+     "投手が投げにくさを示したため、負担の少ない{pitch}に組み立てを変える。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 11,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_simplify",
+    "meaningId": "R.hid_simplify",
+    "phase": "request",
+    "conds": [
+     "wild"
+    ],
+    "goals": [
+     "wield"
+    ],
+    "templates": [
+     "組み立てを簡潔にして要求の負担を抑える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 7,
+    "prg1NewTexts": 0,
+    "style": 7
+   },
+   {
+    "code": "hid_wild",
+    "meaningId": "R.hid_wild",
+    "phase": "request",
+    "conds": [
+     "wild"
+    ],
+    "goals": [
+     "in",
+     "command"
+    ],
+    "templates": [
+     "ボールが続き制球を立て直す球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 4,
+    "prg1NewTexts": 0,
+    "style": 7
+   }
+  ]
+ },
+ {
+  "k": 8,
+  "name": "次打席への布石",
+  "atom": "cStyle=8",
+  "rules": [
+   {
+    "code": "nom_setup",
+    "meaningId": "R.nom_setup",
+    "phase": "request",
+    "conds": [
+     "setup"
+    ],
+    "goals": [
+     "setupShape"
+    ],
+    "templates": [
+     "将来の勝負球のために異なる軌道を見せる。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1727,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_on_deck_risk",
+    "meaningId": "R.nom_on_deck_risk",
+    "phase": "request",
+    "conds": [
+     "deckDiff"
+    ],
+    "goals": [
+     "deck"
+    ],
+    "templates": [
+     "次打者まで含めて失点を抑えるため、現在の打者との勝負に{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 513,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_lineup",
+    "meaningId": "R.nom_lineup",
+    "phase": "request",
+    "conds": [
+     "always"
+    ],
+    "goals": [
+     "deck"
+    ],
+    "templates": [
+     "次打者との比較から現在の勝負方針を決める。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 500,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_order_turn",
+    "meaningId": "R.nom_order_turn",
+    "phase": "request",
+    "conds": [
+     "orderTurn"
+    ],
+    "goals": [
+     "future"
+    ],
+    "templates": [
+     "打順が一巡し、打線の対応傾向が変化した可能性を配球計画に反映する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 435,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_count",
+    "meaningId": "R.nom_count",
+    "phase": "request",
+    "conds": [
+     "always"
+    ],
+    "goals": [
+     "path"
+    ],
+    "templates": [
+     "カウントの価値と以後の選択肢を比較する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 362,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_next_pa_memory_cost",
+    "meaningId": "R.nom_next_pa_memory_cost",
+    "phase": "request",
+    "conds": [
+     "prior"
+    ],
+    "goals": [
+     "future"
+    ],
+    "templates": [
+     "次の対戦で同じ組み立てを読まれる可能性も考慮して{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 284,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_repeat",
+    "meaningId": "R.nom_repeat",
+    "phase": "request",
+    "conds": [
+     "repeated"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "有効球を見せすぎないよう使用頻度を調整する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 188,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_pitch_usage_budget",
+    "meaningId": "R.nom_pitch_usage_budget",
+    "phase": "request",
+    "conds": [
+     "overuse"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "決め球への慣れを抑えるため、現在も通用する別の{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 64,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_memory",
+    "meaningId": "R.nom_memory",
+    "phase": "request",
+    "conds": [
+     "prior"
+    ],
+    "goals": [
+     "priorChange"
+    ],
+    "templates": [
+     "打者が覚えている配球を利用する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 48,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_uncertain",
+    "meaningId": "R.nom_uncertain",
+    "phase": "request",
+    "conds": [
+     "sparse"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "打者情報の確度に応じて長期計画の比重を変える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 31,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_close",
+    "meaningId": "R.nom_close",
+    "phase": "request",
+    "conds": [
+     "close"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "接戦では長期的な布石より現在のアウトを優先する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 12,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_next",
+    "meaningId": "R.nom_next",
+    "phase": "request",
+    "conds": [
+     "prior"
+    ],
+    "goals": [
+     "future"
+    ],
+    "templates": [
+     "現在の打席だけでなく次の打席の読みを評価する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 6,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_future_cost_cap",
+    "meaningId": "R.nom_future_cost_cap",
+    "phase": "request",
+    "conds": [
+     "unsafePlan"
+    ],
+    "goals": [
+     "safe"
+    ],
+    "templates": [
+     "次打席への布石に価値があっても、今の失点リスクが大きいため{pitch}で勝負する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 1,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_avoid",
+    "meaningId": "R.nom_avoid",
+    "phase": "request",
+    "conds": [
+     "power"
+    ],
+    "goals": [
+     "tail"
+    ],
+    "templates": [
+     "相手の強みと試合全体の失点リスクを考慮する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 8
+   },
+   {
+    "code": "nom_adjust",
+    "meaningId": "R.nom_adjust",
+    "phase": "request",
+    "conds": [
+     "prior",
+     "adapted"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "打順一巡後の適応を受けて計画を更新する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 8
+   }
+  ]
+ },
+ {
+  "k": 9,
+  "name": "有効球の反復",
+  "atom": "cStyle=9",
+  "rules": [
+   {
+    "code": "ito_weak_sample_guard",
+    "meaningId": "R.ito_weak_sample_guard",
+    "phase": "request",
+    "conds": [
+     "sparse"
+    ],
+    "goals": [
+     "priorBlend"
+    ],
+    "templates": [
+     "一球の成功だけで有効球と断定せず、これまでの球質も考慮して{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 5135,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_command",
+    "meaningId": "R.ito_command",
+    "phase": "request",
+    "conds": [
+     "stable"
+    ],
+    "goals": [
+     "same",
+     "command"
+    ],
+    "templates": [
+     "制球が安定している有効球を軸にする。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 954,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_limit",
+    "meaningId": "R.ito_limit",
+    "phase": "request",
+    "conds": [
+     "repeated"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "同球種の予測リスクが高まり配球を変える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 301,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_repeat",
+    "meaningId": "R.ito_repeat",
+    "phase": "request",
+    "conds": [
+     "success"
+    ],
+    "goals": [
+     "same"
+    ],
+    "templates": [
+     "ここまで有効だった{pitch}を継続する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 168,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_pressure",
+    "meaningId": "R.ito_pressure",
+    "phase": "request",
+    "conds": [
+     "pressure",
+     "weakSeen"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "重要場面では有効性が確認できた球を優先する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 94,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_walk",
+    "meaningId": "R.ito_walk",
+    "phase": "request",
+    "conds": [
+     "three"
+    ],
+    "goals": [
+     "in",
+     "command"
+    ],
+    "templates": [
+     "四球を避けるため投げ切れる有効球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 79,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_reuse_location_change",
+    "meaningId": "R.ito_reuse_location_change",
+    "phase": "request",
+    "conds": [
+     "success",
+     "repeatGood"
+    ],
+    "goals": [
+     "same",
+     "newZone"
+    ],
+    "templates": [
+     "有効な{pitch}は残し、コースだけ変えて打者の対応を難しくする。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 44,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_finish",
+    "meaningId": "R.ito_finish",
+    "phase": "request",
+    "conds": [
+     "two",
+     "success"
+    ],
+    "goals": [
+     "same",
+     "finish"
+    ],
+    "templates": [
+     "実績のある決め球を優先する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 42,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_repeat_limit_read",
+    "meaningId": "R.ito_repeat_limit_read",
+    "phase": "request",
+    "conds": [
+     "repeated",
+     "adapted"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "ここまで通用した球でも読まれる危険が増えたため、{pitch}へ切り替える。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 38,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_fatigue",
+    "meaningId": "R.ito_fatigue",
+    "phase": "request",
+    "conds": [
+     "weaponLoss"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "球質低下を考慮し別の有効球へ移る。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 26,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_repeat_same_result_diff",
+    "meaningId": "R.ito_repeat_same_result_diff",
+    "phase": "request",
+    "conds": [
+     "variedSuccess"
+    ],
+    "goals": [
+     "same"
+    ],
+    "templates": [
+     "結果が毎回同じでなくても内容は有効。{pitch}を軸に攻める。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 22,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_endgame_verified",
+    "meaningId": "R.ito_endgame_verified",
+    "phase": "request",
+    "conds": [
+     "close",
+     "confirmed"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "重要な場面で新しい組み立てを試すより、通用している{pitch}を優先する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 15,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_whiff",
+    "meaningId": "R.ito_whiff",
+    "phase": "request",
+    "conds": [
+     "whiff"
+    ],
+    "goals": [
+     "same"
+    ],
+    "templates": [
+     "空振りを奪った球がなお有効と評価する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 2,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_ground",
+    "meaningId": "R.ito_ground",
+    "phase": "request",
+    "conds": [
+     "lastGround"
+    ],
+    "goals": [
+     "same",
+     "low"
+    ],
+    "templates": [
+     "弱い打球を誘った球を再利用する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 9
+   },
+   {
+    "code": "ito_adapt",
+    "meaningId": "R.ito_adapt",
+    "phase": "request",
+    "conds": [
+     "adapted"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "相手の対応が改善したため反復を止める。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 9
+   }
+  ]
+ },
+ {
+  "k": 10,
+  "name": "守備の活用",
+  "atom": "cStyle=10",
+  "rules": [
+   {
+    "code": "yan_pitcher",
+    "meaningId": "R.yan_pitcher",
+    "phase": "request",
+    "conds": [
+     "goodDefense"
+    ],
+    "goals": [
+     "soft"
+    ],
+    "templates": [
+     "投手の持ち味と守備の相性が良い候補を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1070,
+    "prg1NewTexts": 3,
+    "style": 10
+   },
+   {
+    "code": "yan_runner",
+    "meaningId": "R.yan_runner",
+    "phase": "request",
+    "conds": [
+     "runner"
+    ],
+    "goals": [
+     "soft"
+    ],
+    "templates": [
+     "走者の位置に応じて避けたい打球を設定する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1045,
+    "prg1NewTexts": 3,
+    "style": 10
+   },
+   {
+    "code": "yan_ground",
+    "meaningId": "R.yan_ground",
+    "phase": "request",
+    "conds": [
+     "grounder"
+    ],
+    "goals": [
+     "ground",
+     "low"
+    ],
+    "templates": [
+     "投手のゴロ誘導特性を生かして低めを選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 941,
+    "prg1NewTexts": 3,
+    "style": 10
+   },
+   {
+    "code": "yan_weak",
+    "meaningId": "R.yan_weak",
+    "phase": "request",
+    "conds": [
+     "contact"
+    ],
+    "goals": [
+     "soft"
+    ],
+    "templates": [
+     "弱い打球が見込める球を優先する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 581,
+    "prg1NewTexts": 2,
+    "style": 10
+   },
+   {
+    "code": "yan_twoout_no_dp",
+    "meaningId": "R.yan_twoout_no_dp",
+    "phase": "request",
+    "conds": [
+     "twoOut",
+     "firstBase"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "二死のため併殺ではなく、打者をアウトにしやすい{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 544,
+    "prg1NewTexts": 2,
+    "style": 10
+   },
+   {
+    "code": "yan_pitcher_ground_not_forced",
+    "meaningId": "R.yan_pitcher_ground_not_forced",
+    "phase": "request",
+    "conds": [
+     "grounder",
+     "ballsAhead"
+    ],
+    "goals": [
+     "balanced"
+    ],
+    "templates": [
+     "投手の持ち味を生かしたいが、現在はゴロに固執せず{pitch}で勝負する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 58,
+    "prg1NewTexts": 1,
+    "style": 10
+   },
+   {
+    "code": "yan_runner_third_fly_avoid",
+    "meaningId": "R.yan_runner_third_fly_avoid",
+    "phase": "request",
+    "conds": [
+     "third",
+     "beforeTwo"
+    ],
+    "goals": [
+     "whiff"
+    ],
+    "templates": [
+     "犠牲フライを避けたい場面。深い飛球になりにくい{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 54,
+    "prg1NewTexts": 1,
+    "style": 10
+   },
+   {
+    "code": "yan_adjust",
+    "meaningId": "R.yan_adjust",
+    "phase": "request",
+    "conds": [
+     "hardContact"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "強い打球が続き打球目標を変更する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 14,
+    "prg1NewTexts": 0,
+    "style": 10
+   },
+   {
+    "code": "yan_dp",
+    "meaningId": "R.yan_dp",
+    "phase": "request",
+    "conds": [
+     "dp",
+     "goodDefense"
+    ],
+    "goals": [
+     "ground"
+    ],
+    "templates": [
+     "内野守備と併殺機会を評価してゴロを狙う。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 10
+   },
+   {
+    "code": "yan_fly",
+    "meaningId": "R.yan_fly",
+    "phase": "request",
+    "conds": [
+     "flyer",
+     "goodDefense"
+    ],
+    "goals": [
+     "fly"
+    ],
+    "templates": [
+     "飛球型投手の特性と外野守備を考慮する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 10
+   },
+   {
+    "code": "yan_shift",
+    "meaningId": "R.yan_shift",
+    "phase": "request",
+    "conds": [
+     "shift"
+    ],
+    "goals": [
+     "shiftFit"
+    ],
+    "templates": [
+     "守備シフトと整合する打球方向を狙う。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 10
+   },
+   {
+    "code": "yan_k",
+    "meaningId": "R.yan_k",
+    "phase": "request",
+    "conds": [
+     "third",
+     "beforeTwo"
+    ],
+    "goals": [
+     "whiff"
+    ],
+    "templates": [
+     "三振が必要な場面では凡打誘導から切り替える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 10
+   },
+   {
+    "code": "yan_field",
+    "meaningId": "R.yan_field",
+    "phase": "request",
+    "conds": [
+     "weakDefense"
+    ],
+    "goals": [
+     "whiff"
+    ],
+    "templates": [
+     "守備力の弱い方向への打球リスクを避ける。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 10
+   },
+   {
+    "code": "yan_infield_in_contact",
+    "meaningId": "R.yan_infield_in_contact",
+    "phase": "request",
+    "conds": [
+     "inShift"
+    ],
+    "goals": [
+     "soft"
+    ],
+    "templates": [
+     "前進守備で強いゴロが抜ける危険を考慮し、弱い打球または三振を狙う{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 10
+   },
+   {
+    "code": "yan_defense_change",
+    "meaningId": "R.yan_defense_change",
+    "phase": "request",
+    "conds": [
+     "defenseChanged"
+    ],
+    "goals": [
+     "shiftFit"
+    ],
+    "templates": [
+     "守備陣の配置が変わったため、新しい守備に合う打球を見込める{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 10
+   }
+  ]
+ },
+ {
+  "k": 11,
+  "name": "アウトから逆算",
+  "atom": "cStyle=11",
+  "rules": [
+   {
+    "code": "nis_setup",
+    "meaningId": "R.nis_setup",
+    "phase": "request",
+    "conds": [
+     "setup"
+    ],
+    "goals": [
+     "setupShape"
+    ],
+    "templates": [
+     "決め球へつながる候補を逆算して選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1944,
+    "prg1NewTexts": 2,
+    "style": 11
+   },
+   {
+    "code": "nis_route_skip_inefficient",
+    "meaningId": "R.nis_route_skip_inefficient",
+    "phase": "request",
+    "conds": [
+     "shortcut"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "決め球までに余分な一球を挟む利点が小さいため、{pitch}で直接勝負する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 1119,
+    "prg1NewTexts": 2,
+    "style": 11
+   },
+   {
+    "code": "nis_finish",
+    "meaningId": "R.nis_finish",
+    "phase": "request",
+    "conds": [
+     "two"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "打ち取りたい結果から{finishPitch}を先に設定する。"
+    ],
+    "slotsInAllTemplates": [
+     "finishPitch"
+    ],
+    "fired8seasons": 715,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_route",
+    "meaningId": "R.nis_route",
+    "phase": "request",
+    "conds": [
+     "setup"
+    ],
+    "goals": [
+     "path"
+    ],
+    "templates": [
+     "複数の配球経路を比較して安全な経路を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 315,
+    "prg1NewTexts": 2,
+    "style": 11
+   },
+   {
+    "code": "nis_route_miss_dependency",
+    "meaningId": "R.nis_route_miss_dependency",
+    "phase": "request",
+    "conds": [
+     "missedSetup"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "前球が計画した位置に届いていないため、元の決め球へ機械的に進まず{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 211,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_route_02_finish",
+    "meaningId": "R.nis_route_02_finish",
+    "phase": "request",
+    "conds": [
+     "c02"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "三振までの経路を比較し、今のカウントで{pitch}を使う方が有効と判断する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 173,
+    "prg1NewTexts": 1,
+    "style": 11
+   },
+   {
+    "code": "nis_risk",
+    "meaningId": "R.nis_risk",
+    "phase": "request",
+    "conds": [
+     "unsafe"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "布石の危険が大きくなり別の打ち取り方を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 62,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_shorten",
+    "meaningId": "R.nis_shorten",
+    "phase": "request",
+    "conds": [
+     "two"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "早期に目標を達成できるため経路を短縮する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 49,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_count",
+    "meaningId": "R.nis_count",
+    "phase": "request",
+    "conds": [
+     "ahead"
+    ],
+    "goals": [
+     "path"
+    ],
+    "templates": [
+     "目標カウントへ進むための球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 24,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_cancel",
+    "meaningId": "R.nis_cancel",
+    "phase": "request",
+    "conds": [
+     "abort"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "想定したカウントから外れ計画を再構築する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 16,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_chase",
+    "meaningId": "R.nis_chase",
+    "phase": "request",
+    "conds": [
+     "ahead"
+    ],
+    "goals": [
+     "whiff"
+    ],
+    "templates": [
+     "空振りを狙えるカウントへ進める。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 9,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_ground",
+    "meaningId": "R.nis_ground",
+    "phase": "request",
+    "conds": [
+     "dp"
+    ],
+    "goals": [
+     "low",
+     "ground"
+    ],
+    "templates": [
+     "ゴロを誘う終点から配球を組み立てる。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 3,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_alternate",
+    "meaningId": "R.nis_alternate",
+    "phase": "request",
+    "conds": [
+     "weaponLoss"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "決め球が使いにくく代替経路へ移る。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_route_32_rebuild",
+    "meaningId": "R.nis_route_32_rebuild",
+    "phase": "request",
+    "conds": [
+     "c32",
+     "priorOutside"
+    ],
+    "goals": [
+     "in"
+    ],
+    "templates": [
+     "フルカウントになったため、外すことを前提にした経路を破棄して{pitch}へ切り替える。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 11
+   },
+   {
+    "code": "nis_target_changed",
+    "meaningId": "R.nis_target_changed",
+    "phase": "request",
+    "conds": [
+     "runnerChanged"
+    ],
+    "goals": [
+     "path"
+    ],
+    "templates": [
+     "必要なアウトの取り方が変わったため、決め球までの経路を再設計する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 11
+   }
+  ]
+ },
+ {
+  "k": 12,
+  "name": "仮説の更新",
+  "atom": "cStyle=12",
+  "rules": [
+   {
+    "code": "sat_prior",
+    "meaningId": "R.sat_prior",
+    "phase": "request",
+    "conds": [
+     "prior"
+    ],
+    "goals": [
+     "priorBlend"
+    ],
+    "templates": [
+     "前打席の観察を現在の仮説に反映する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1457,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_probe_value_limit",
+    "meaningId": "R.sat_probe_value_limit",
+    "phase": "request",
+    "conds": [
+     "urgent",
+     "investigating"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 1091,
+    "prg1NewTexts": 2,
+    "style": 12
+   },
+   {
+    "code": "sat_test",
+    "meaningId": "R.sat_test",
+    "phase": "request",
+    "conds": [
+     "investigating"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "リスクが許容範囲内の候補で仮説を検証する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 225,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_foul_direction_missing",
+    "meaningId": "R.sat_foul_direction_missing",
+    "phase": "request",
+    "conds": [
+     "foulUnknown"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "ファウルだけでは狙い球を特定できない。安全な{pitch}で追加の反応を確かめる。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 118,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_take",
+    "meaningId": "R.sat_take",
+    "phase": "request",
+    "conds": [
+     "lastTake"
+    ],
+    "goals": [
+     "response"
+    ],
+    "templates": [
+     "見逃しの観測を踏まえ狙いの仮説を修正する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 112,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_foul_direction_known",
+    "meaningId": "R.sat_foul_direction_known",
+    "phase": "request",
+    "conds": [
+     "foulKnown"
+    ],
+    "goals": [
+     "response"
+    ],
+    "templates": [
+     "ファウルの方向を新しい判断材料にし、打者のタイミング仮説を更新して{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 111,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_take_not_proof",
+    "meaningId": "R.sat_take_not_proof",
+    "phase": "request",
+    "conds": [
+     "lastCalled",
+     "sparse"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "見逃しただけで待ち球は断定できない。複数の可能性を残して{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 82,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_confirm",
+    "meaningId": "R.sat_confirm",
+    "phase": "request",
+    "conds": [
+     "confirmed"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "複数の観測が一致し有効球を優先する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 52,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_probe",
+    "meaningId": "R.sat_probe",
+    "phase": "request",
+    "conds": [
+     "sparse"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "打者の狙いを区別できる観察球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 28,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_foul",
+    "meaningId": "R.sat_foul",
+    "phase": "request",
+    "conds": [
+     "foul"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "ファウルの観測を新しい判断材料にする。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 25,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_whiff",
+    "meaningId": "R.sat_whiff",
+    "phase": "request",
+    "conds": [
+     "whiff"
+    ],
+    "goals": [
+     "weak"
+    ],
+    "templates": [
+     "空振りの観測で仮説の確度を更新する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 24,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_uncertain",
+    "meaningId": "R.sat_uncertain",
+    "phase": "request",
+    "conds": [
+     "sparse"
+    ],
+    "goals": [
+     "probe"
+    ],
+    "templates": [
+     "観測数が少なく断定せず複数の可能性を残す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 7,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_conflict",
+    "meaningId": "R.sat_conflict",
+    "phase": "request",
+    "conds": [
+     "conflict"
+    ],
+    "goals": [
+     "change"
+    ],
+    "templates": [
+     "観測が仮説と矛盾し別の組み立てを試す。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 4,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_stop",
+    "meaningId": "R.sat_stop",
+    "phase": "request",
+    "conds": [
+     "confirmed"
+    ],
+    "goals": [
+     "finish"
+    ],
+    "templates": [
+     "十分な観測を得たため観察から勝負へ移る。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 12
+   },
+   {
+    "code": "sat_disconfirm_chase",
+    "meaningId": "R.sat_disconfirm_chase",
+    "phase": "request",
+    "conds": [
+     "chaseRecovered"
+    ],
+    "goals": [
+     "in"
+    ],
+    "templates": [
+     "低めを追うという仮説に反する反応が続いたため、別の{pitch}へ変更する。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 12
+   }
+  ]
+ },
+ {
+  "k": 13,
+  "name": "決め球の活用",
+  "atom": "cStyle=13",
+  "rules": [
+   {
+    "code": "tsu_trajectory",
+    "meaningId": "R.tsu_trajectory",
+    "phase": "request",
+    "conds": [
+     "setup"
+    ],
+    "goals": [
+     "setupShape"
+    ],
+    "templates": [
+     "決め球と異なる軌道を先に見せる。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1709,
+    "prg1NewTexts": 1,
+    "style": 13
+   },
+   {
+    "code": "tsu_weapon",
+    "meaningId": "R.tsu_weapon",
+    "phase": "request",
+    "conds": [
+     "knownWeapon"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "{pitcher}固有の決め球{finishPitch}を軸にする。"
+    ],
+    "slotsInAllTemplates": [
+     "finishPitch",
+     "pitcher"
+    ],
+    "fired8seasons": 1331,
+    "prg1NewTexts": 2,
+    "style": 13
+   },
+   {
+    "code": "tsu_trust",
+    "meaningId": "R.tsu_trust",
+    "phase": "request",
+    "conds": [
+     "pairKnown"
+    ],
+    "goals": [
+     "weapon",
+     "command"
+    ],
+    "templates": [
+     "投手の球種感覚と合意傾向を踏まえて決め球を選ぶ。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 827,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_setup",
+    "meaningId": "R.tsu_setup",
+    "phase": "request",
+    "conds": [
+     "setup"
+    ],
+    "goals": [
+     "strike"
+    ],
+    "templates": [
+     "決め球が通用するためのカウントを作る。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 502,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_comfort",
+    "meaningId": "R.tsu_comfort",
+    "phase": "request",
+    "conds": [
+     "weaponReady"
+    ],
+    "goals": [
+     "weapon",
+     "command"
+    ],
+    "templates": [
+     "投手が決め球を投げ切れる状態か評価する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 261,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_primary_block_tradeoff",
+    "meaningId": "R.tsu_primary_block_tradeoff",
+    "phase": "request",
+    "conds": [
+     "dropWeapon",
+     "runner",
+     "badBlock"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "投手の主武器でも後逸による失点リスクが大きい。代わりに{pitch}を使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 186,
+    "prg1NewTexts": 1,
+    "style": 13
+   },
+   {
+    "code": "tsu_execution_over_reputation",
+    "meaningId": "R.tsu_execution_over_reputation",
+    "phase": "request",
+    "conds": [
+     "weaponLoss"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "普段の決め球でも今日投げ切れないなら無理に使わない。{pitch}へ切り替える。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 170,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_block",
+    "meaningId": "R.tsu_block",
+    "phase": "request",
+    "conds": [
+     "runner",
+     "dropWeapon"
+    ],
+    "goals": [
+     "block"
+    ],
+    "templates": [
+     "落ちる決め球の後逸リスクを評価する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 137,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_new_pitcher_repertoire",
+    "meaningId": "R.tsu_new_pitcher_repertoire",
+    "phase": "request",
+    "conds": [
+     "newPitcher"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "投手交代に合わせて前の決め球計画を破棄し、新しい投手の武器{pitch}を軸にする。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 85,
+    "prg1NewTexts": 1,
+    "style": 13
+   },
+   {
+    "code": "tsu_primary_repeat_quality",
+    "meaningId": "R.tsu_primary_repeat_quality",
+    "phase": "request",
+    "conds": [
+     "weaponReady",
+     "prevWeapon",
+     "whiff"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "投手固有の決め球{pitch}がまだ通用すると評価し、再び使う。"
+    ],
+    "slotsInAllTemplates": [
+     "pitch"
+    ],
+    "fired8seasons": 59,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_secondary_setup",
+    "meaningId": "R.tsu_secondary_setup",
+    "phase": "request",
+    "conds": [
+     "adapted",
+     "secondWeapon"
+    ],
+    "goals": [
+     "secondSetup"
+    ],
+    "templates": [
+     "主武器への意識を利用し、第二の決め球{finishPitch}へつなぐ{pitch}を選ぶ。"
+    ],
+    "slotsInAllTemplates": [
+     "finishPitch",
+     "pitch"
+    ],
+    "fired8seasons": 57,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_finish",
+    "meaningId": "R.tsu_finish",
+    "phase": "request",
+    "conds": [
+     "two",
+     "weaponReady"
+    ],
+    "goals": [
+     "weapon",
+     "finish"
+    ],
+    "templates": [
+     "決め球の有効性が高く勝負に移る。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 33,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_repeat",
+    "meaningId": "R.tsu_repeat",
+    "phase": "request",
+    "conds": [
+     "success",
+     "prevWeapon"
+    ],
+    "goals": [
+     "weapon"
+    ],
+    "templates": [
+     "決め球がまだ読まれていないと推定し再利用する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 8,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_alternate",
+    "meaningId": "R.tsu_alternate",
+    "phase": "request",
+    "conds": [
+     "adapted",
+     "prevWeapon"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "主武器への対応が進み第二の決め球を検討する。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 1,
+    "prg1NewTexts": 0,
+    "style": 13
+   },
+   {
+    "code": "tsu_fatigue",
+    "meaningId": "R.tsu_fatigue",
+    "phase": "request",
+    "conds": [
+     "weaponLoss"
+    ],
+    "goals": [
+     "other"
+    ],
+    "templates": [
+     "決め球の質が低下し別球種へ切り替える。"
+    ],
+    "slotsInAllTemplates": [],
+    "fired8seasons": 0,
+    "prg1NewTexts": 0,
+    "style": 13
+   }
+  ]
+ }
+]

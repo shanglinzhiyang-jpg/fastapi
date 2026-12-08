@@ -1,0 +1,675 @@
+[
+ {
+  "code": "command_good",
+  "meaningId": "R.command_good",
+  "phase": "request",
+  "conds": [
+   "stable"
+  ],
+  "goals": [
+   "edge",
+   "command"
+  ],
+  "templates": [
+   "当日の制球が安定していると推定。境界付近を狙う。",
+   "境界付近を狙う。根拠：当日の制球が安定していると推定。",
+   "状況：当日の制球が安定していると推定／狙い：境界付近を狙う",
+   "判断材料は「当日の制球が安定していると推定」。方針は「境界付近を狙う」。",
+   "着目点：当日の制球が安定していると推定。選択方針：境界付近を狙う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 9627,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "ump_side",
+  "meaningId": "R.ump_side",
+  "phase": "request",
+  "conds": [
+   "umpSide"
+  ],
+  "goals": [
+   "umpEdge"
+  ],
+  "templates": [
+   "{zone}側の境界判定が広い可能性。そのコースを使う。",
+   "そのコースを使う。根拠：{zone}側の境界判定が広い可能性。",
+   "状況：{zone}側の境界判定が広い可能性／狙い：そのコースを使う",
+   "判断材料は「{zone}側の境界判定が広い可能性」。方針は「そのコースを使う」。",
+   "着目点：{zone}側の境界判定が広い可能性。選択方針：そのコースを使う。"
+  ],
+  "slotsInAllTemplates": [
+   "zone"
+  ],
+  "fired8seasons": 6378,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "height_avoid_hot",
+  "meaningId": "R.height_avoid_hot",
+  "phase": "request",
+  "conds": [
+   "hot"
+  ],
+  "goals": [
+   "coolHeight"
+  ],
+  "templates": [
+   "打者の得意な高さを警戒。別の高さを選ぶ。",
+   "別の高さを選ぶ。根拠：打者の得意な高さを警戒。",
+   "状況：打者の得意な高さを警戒／狙い：別の高さを選ぶ",
+   "判断材料は「打者の得意な高さを警戒」。方針は「別の高さを選ぶ」。",
+   "着目点：打者の得意な高さを警戒。選択方針：別の高さを選ぶ。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 6248,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "read_fast",
+  "meaningId": "R.read_fast",
+  "phase": "request",
+  "conds": [
+   "fastRead"
+  ],
+  "goals": [
+   "slow"
+  ],
+  "templates": [
+   "打者が直球を意識している可能性。速度差のある{pitch}を選ぶ。",
+   "速度差のある{pitch}を選ぶ。根拠：打者が直球を意識している可能性。",
+   "状況：打者が直球を意識している可能性／狙い：速度差のある{pitch}を選ぶ",
+   "判断材料は「打者が直球を意識している可能性」。方針は「速度差のある{pitch}を選ぶ」。",
+   "着目点：打者が直球を意識している可能性。選択方針：速度差のある{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 5630,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "ump_tight",
+  "meaningId": "R.ump_tight",
+  "phase": "request",
+  "conds": [
+   "umpTight"
+  ],
+  "goals": [
+   "in"
+  ],
+  "templates": [
+   "境界付近が厳しいと推定。ゾーン内を選ぶ。",
+   "ゾーン内を選ぶ。根拠：境界付近が厳しいと推定。",
+   "状況：境界付近が厳しいと推定／狙い：ゾーン内を選ぶ",
+   "判断材料は「境界付近が厳しいと推定」。方針は「ゾーン内を選ぶ」。",
+   "着目点：境界付近が厳しいと推定。選択方針：ゾーン内を選ぶ。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 4433,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "side_avoid_hot",
+  "meaningId": "R.side_avoid_hot",
+  "phase": "request",
+  "conds": [
+   "hot"
+  ],
+  "goals": [
+   "cool"
+  ],
+  "templates": [
+   "打者の得意な側を警戒。反対側の{zone}を使う。",
+   "反対側の{zone}を使う。根拠：打者の得意な側を警戒。",
+   "状況：打者の得意な側を警戒／狙い：反対側の{zone}を使う",
+   "判断材料は「打者の得意な側を警戒」。方針は「反対側の{zone}を使う」。",
+   "着目点：打者の得意な側を警戒。選択方針：反対側の{zone}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "zone"
+  ],
+  "fired8seasons": 3796,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "read_inside",
+  "meaningId": "R.read_inside",
+  "phase": "request",
+  "conds": [
+   "innerRead"
+  ],
+  "goals": [
+   "outer"
+  ],
+  "templates": [
+   "内角を警戒している可能性。外角を使う。",
+   "外角を使う。根拠：内角を警戒している可能性。",
+   "状況：内角を警戒している可能性／狙い：外角を使う",
+   "判断材料は「内角を警戒している可能性」。方針は「外角を使う」。",
+   "着目点：内角を警戒している可能性。選択方針：外角を使う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 3273,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "setup_cancel",
+  "meaningId": "R.setup_cancel",
+  "phase": "request",
+  "conds": [
+   "abort"
+  ],
+  "goals": [
+   "change"
+  ],
+  "templates": [
+   "打者の反応が想定と異なった。決め球候補を再検討する。",
+   "決め球候補を再検討する。根拠：打者の反応が想定と異なった。",
+   "状況：打者の反応が想定と異なった／狙い：決め球候補を再検討する",
+   "判断材料は「打者の反応が想定と異なった」。方針は「決め球候補を再検討する」。",
+   "着目点：打者の反応が想定と異なった。選択方針：決め球候補を再検討する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 3247,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "ump_low",
+  "meaningId": "R.ump_low",
+  "phase": "request",
+  "conds": [
+   "umpLow"
+  ],
+  "goals": [
+   "low",
+   "edge"
+  ],
+  "templates": [
+   "低め境界の判定が広い可能性。低めの際を利用する。",
+   "低めの際を利用する。根拠：低め境界の判定が広い可能性。",
+   "状況：低め境界の判定が広い可能性／狙い：低めの際を利用する",
+   "判断材料は「低め境界の判定が広い可能性」。方針は「低めの際を利用する」。",
+   "着目点：低め境界の判定が広い可能性。選択方針：低めの際を利用する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 3233,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "read_low",
+  "meaningId": "R.read_low",
+  "phase": "request",
+  "conds": [
+   "lowRead"
+  ],
+  "goals": [
+   "high"
+  ],
+  "templates": [
+   "低めの変化球を警戒している可能性。高さを変える。",
+   "高さを変える。根拠：低めの変化球を警戒している可能性。",
+   "状況：低めの変化球を警戒している可能性／狙い：高さを変える",
+   "判断材料は「低めの変化球を警戒している可能性」。方針は「高さを変える」。",
+   "着目点：低めの変化球を警戒している可能性。選択方針：高さを変える。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 2678,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "best_matchup",
+  "meaningId": "R.best_matchup",
+  "phase": "request",
+  "conds": [
+   "samples"
+  ],
+  "goals": [
+   "weak",
+   "quality"
+  ],
+  "templates": [
+   "{pitch}が打者との相性で優位と推定。有効球を優先する。",
+   "有効球を優先する。根拠：{pitch}が打者との相性で優位と推定。",
+   "状況：{pitch}が打者との相性で優位と推定／狙い：有効球を優先する",
+   "判断材料は「{pitch}が打者との相性で優位と推定」。方針は「有効球を優先する」。",
+   "着目点：{pitch}が打者との相性で優位と推定。選択方針：有効球を優先する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 2572,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "repeat_effective",
+  "meaningId": "R.repeat_effective",
+  "phase": "request",
+  "conds": [
+   "success"
+  ],
+  "goals": [
+   "same"
+  ],
+  "templates": [
+   "同じ球種がなお有効と判断。無理に球種を変えず継続する。",
+   "無理に球種を変えず継続する。根拠：同じ球種がなお有効と判断。",
+   "状況：同じ球種がなお有効と判断／狙い：無理に球種を変えず継続する",
+   "判断材料は「同じ球種がなお有効と判断」。方針は「無理に球種を変えず継続する」。",
+   "着目点：同じ球種がなお有効と判断。選択方針：無理に球種を変えず継続する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 2069,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "safe_no_result_bias",
+  "meaningId": "R.safe_no_result_bias",
+  "phase": "request",
+  "conds": [
+   "priorGoodHit"
+  ],
+  "goals": [
+   "priorSame"
+  ],
+  "templates": [
+   "前打席は安打になったが投球の内容は有効と評価した。結果だけで判断せず{pitch}を再利用する。",
+   "結果だけで判断せず{pitch}を再利用する。判断根拠：前打席は安打になったが投球の内容は有効と評価した。",
+   "前打席は安打になったが投球の内容は有効と評価したため、結果だけで判断せず{pitch}を再利用する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 2056,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "whiff_repeat",
+  "meaningId": "R.whiff_repeat",
+  "phase": "request",
+  "conds": [
+   "whiff"
+  ],
+  "goals": [
+   "same"
+  ],
+  "templates": [
+   "直前の{prevPitch}で空振りを奪った。有効だった球を再度使う。",
+   "有効だった球を再度使う。根拠：直前の{prevPitch}で空振りを奪った。",
+   "状況：直前の{prevPitch}で空振りを奪った／狙い：有効だった球を再度使う",
+   "判断材料は「直前の{prevPitch}で空振りを奪った」。方針は「有効だった球を再度使う」。",
+   "着目点：直前の{prevPitch}で空振りを奪った。選択方針：有効だった球を再度使う。"
+  ],
+  "slotsInAllTemplates": [
+   "prevPitch"
+  ],
+  "fired8seasons": 2043,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "weak_inside",
+  "meaningId": "R.weak_inside",
+  "phase": "request",
+  "conds": [
+   "samples"
+  ],
+  "goals": [
+   "weak",
+   "inner"
+  ],
+  "templates": [
+   "内角への対応が弱いと推定。内角を狙う。",
+   "内角を狙う。根拠：内角への対応が弱いと推定。",
+   "状況：内角への対応が弱いと推定／狙い：内角を狙う",
+   "判断材料は「内角への対応が弱いと推定」。方針は「内角を狙う」。",
+   "着目点：内角への対応が弱いと推定。選択方針：内角を狙う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 1893,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "setup_slow",
+  "meaningId": "R.setup_slow",
+  "phase": "request",
+  "conds": [
+   "setup",
+   "finishFast"
+  ],
+  "goals": [
+   "slow"
+  ],
+  "templates": [
+   "速球を決め球候補に設定。緩い球で速度差を作る。",
+   "緩い球で速度差を作る。根拠：速球を決め球候補に設定。",
+   "状況：速球を決め球候補に設定／狙い：緩い球で速度差を作る",
+   "判断材料は「速球を決め球候補に設定」。方針は「緩い球で速度差を作る」。",
+   "着目点：速球を決め球候補に設定。選択方針：緩い球で速度差を作る。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 1810,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "weak_low",
+  "meaningId": "R.weak_low",
+  "phase": "request",
+  "conds": [
+   "samples"
+  ],
+  "goals": [
+   "weak",
+   "low"
+  ],
+  "templates": [
+   "低めへの対応が弱いと推定。低めの{pitch}を要求する。",
+   "低めの{pitch}を要求する。根拠：低めへの対応が弱いと推定。",
+   "状況：低めへの対応が弱いと推定／狙い：低めの{pitch}を要求する",
+   "判断材料は「低めへの対応が弱いと推定」。方針は「低めの{pitch}を要求する」。",
+   "着目点：低めへの対応が弱いと推定。選択方針：低めの{pitch}を要求する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1780,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "count_00_take_prior",
+  "meaningId": "R.count_00_take_prior",
+  "phase": "request",
+  "conds": [
+   "c00",
+   "firstTake"
+  ],
+  "goals": [
+   "in",
+   "called"
+  ],
+  "templates": [
+   "初球を見送る傾向があると推定。ゾーン内の{pitch}で先行する。",
+   "ゾーン内の{pitch}で先行する。判断根拠：初球を見送る傾向があると推定。",
+   "初球を見送る傾向があると推定。そこで、ゾーン内の{pitch}で先行する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1738,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "recv_ump_high",
+  "meaningId": "R.recv_ump_high",
+  "phase": "request",
+  "conds": [
+   "umpHigh"
+  ],
+  "goals": [
+   "high",
+   "edge"
+  ],
+  "templates": [
+   "高めの境界が取られやすい可能性がある。高めの際で{pitch}を使う。",
+   "高めの際で{pitch}を使う。判断根拠：高めの境界が取られやすい可能性がある。",
+   "高めの境界が取られやすい可能性があるため、高めの際で{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1713,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "command_bad",
+  "meaningId": "R.command_bad",
+  "phase": "request",
+  "conds": [
+   "wild"
+  ],
+  "goals": [
+   "in",
+   "command"
+  ],
+  "templates": [
+   "要求位置からのズレが続いている。投げやすい{zone}を要求する。",
+   "投げやすい{zone}を要求する。根拠：要求位置からのズレが続いている。",
+   "状況：要求位置からのズレが続いている／狙い：投げやすい{zone}を要求する",
+   "判断材料は「要求位置からのズレが続いている」。方針は「投げやすい{zone}を要求する」。",
+   "着目点：要求位置からのズレが続いている。選択方針：投げやすい{zone}を要求する。"
+  ],
+  "slotsInAllTemplates": [
+   "zone"
+  ],
+  "fired8seasons": 1695,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "command_recover",
+  "meaningId": "R.command_recover",
+  "phase": "request",
+  "conds": [
+   "recovery"
+  ],
+  "goals": [
+   "in",
+   "command"
+  ],
+  "templates": [
+   "直前の投球で制球の回復がうかがえる。無理のないコースから勝負する。",
+   "無理のないコースから勝負する。根拠：直前の投球で制球の回復がうかがえる。",
+   "状況：直前の投球で制球の回復がうかがえる／狙い：無理のないコースから勝負する",
+   "判断材料は「直前の投球で制球の回復がうかがえる」。方針は「無理のないコースから勝負する」。",
+   "着目点：直前の投球で制球の回復がうかがえる。選択方針：無理のないコースから勝負する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 1654,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "react_foul_oppo",
+  "meaningId": "R.react_foul_oppo",
+  "phase": "request",
+  "conds": [
+   "foulOppo"
+  ],
+  "goals": [
+   "fast"
+  ],
+  "templates": [
+   "逆方向へのファウルから打点の遅れがうかがえる。打点への対応を難しくする{pitch}を選ぶ。",
+   "打点への対応を難しくする{pitch}を選ぶ。判断根拠：逆方向へのファウルから打点の遅れがうかがえる。",
+   "逆方向へのファウルから打点の遅れがうかがえる。そこで、打点への対応を難しくする{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1647,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "pitch_stamina_vs_quality",
+  "meaningId": "R.pitch_stamina_vs_quality",
+  "phase": "request",
+  "conds": [
+   "tired",
+   "stable"
+  ],
+  "goals": [
+   "quality"
+  ],
+  "templates": [
+   "球数は増えているが有効性の低下はまだ観測されていない。通用している{pitch}を継続する。",
+   "通用している{pitch}を継続する。判断根拠：球数は増えているが有効性の低下はまだ観測されていない。",
+   "球数は増えているが有効性の低下はまだ観測されていないため、通用している{pitch}を継続する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1645,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "weak_high",
+  "meaningId": "R.weak_high",
+  "phase": "request",
+  "conds": [
+   "samples"
+  ],
+  "goals": [
+   "weak",
+   "high"
+  ],
+  "templates": [
+   "高めへの対応が弱いと推定。高めの{pitch}を使う。",
+   "高めの{pitch}を使う。根拠：高めへの対応が弱いと推定。",
+   "状況：高めへの対応が弱いと推定／狙い：高めの{pitch}を使う",
+   "判断材料は「高めへの対応が弱いと推定」。方針は「高めの{pitch}を使う」。",
+   "着目点：高めへの対応が弱いと推定。選択方針：高めの{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1631,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "recv_miss_catch",
+  "meaningId": "R.recv_miss_catch",
+  "phase": "request",
+  "conds": [
+   "wild",
+   "runner"
+  ],
+  "goals": [
+   "block"
+  ],
+  "templates": [
+   "要求から外れた場合の捕球の難しさも考慮した。処理可能性の高い{pitch}を選ぶ。",
+   "処理可能性の高い{pitch}を選ぶ。判断根拠：要求から外れた場合の捕球の難しさも考慮した。",
+   "要求から外れた場合の捕球の難しさも考慮したため、処理可能性の高い{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1624,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "read_break",
+  "meaningId": "R.read_break",
+  "phase": "request",
+  "conds": [
+   "breakRead"
+  ],
+  "goals": [
+   "fast"
+  ],
+  "templates": [
+   "打者が変化球を待っている可能性。直球で勝負する。",
+   "直球で勝負する。根拠：打者が変化球を待っている可能性。",
+   "状況：打者が変化球を待っている可能性／狙い：直球で勝負する",
+   "判断材料は「打者が変化球を待っている可能性」。方針は「直球で勝負する」。",
+   "着目点：打者が変化球を待っている可能性。選択方針：直球で勝負する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 1621,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "best_command",
+  "meaningId": "R.best_command",
+  "phase": "request",
+  "conds": [
+   "stable"
+  ],
+  "goals": [
+   "command"
+  ],
+  "templates": [
+   "{pitch}は制球が安定している。狙ったコースに投げ切ることを優先する。",
+   "狙ったコースに投げ切ることを優先する。根拠：{pitch}は制球が安定している。",
+   "状況：{pitch}は制球が安定している／狙い：狙ったコースに投げ切ることを優先する",
+   "判断材料は「{pitch}は制球が安定している」。方針は「狙ったコースに投げ切ることを優先する」。",
+   "着目点：{pitch}は制球が安定している。選択方針：狙ったコースに投げ切ることを優先する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1568,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "read_outside",
+  "meaningId": "R.read_outside",
+  "phase": "request",
+  "conds": [
+   "outerRead"
+  ],
+  "goals": [
+   "inner"
+  ],
+  "templates": [
+   "外角待ちの可能性。内角へ切り替える。",
+   "内角へ切り替える。根拠：外角待ちの可能性。",
+   "状況：外角待ちの可能性／狙い：内角へ切り替える",
+   "判断材料は「外角待ちの可能性」。方針は「内角へ切り替える」。",
+   "着目点：外角待ちの可能性。選択方針：内角へ切り替える。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 1513,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "weak_outside",
+  "meaningId": "R.weak_outside",
+  "phase": "request",
+  "conds": [
+   "samples"
+  ],
+  "goals": [
+   "weak",
+   "outer"
+  ],
+  "templates": [
+   "外角への対応が弱いと推定。外角の{pitch}を選ぶ。",
+   "外角の{pitch}を選ぶ。根拠：外角への対応が弱いと推定。",
+   "状況：外角への対応が弱いと推定／狙い：外角の{pitch}を選ぶ",
+   "判断材料は「外角への対応が弱いと推定」。方針は「外角の{pitch}を選ぶ」。",
+   "着目点：外角への対応が弱いと推定。選択方針：外角の{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1502,
+  "prg1NewTexts": 0,
+  "style": -1
+ }
+]

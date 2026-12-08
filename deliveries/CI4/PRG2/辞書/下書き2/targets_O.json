@@ -1,0 +1,1054 @@
+[
+ {
+  "code": "bat_zone_sample_sparse",
+  "meaningId": "R.bat_zone_sample_sparse",
+  "phase": "request",
+  "conds": [
+   "sparse"
+  ],
+  "goals": [
+   "priorBlend"
+  ],
+  "templates": [
+   "細かなコース別データの標本が少ない。弱点を断定せず{pitch}を選ぶ。",
+   "弱点を断定せず{pitch}を選ぶ。判断根拠：細かなコース別データの標本が少ない。",
+   "細かなコース別データの標本が少ないため、弱点を断定せず{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 44396,
+  "prg1NewTexts": 6,
+  "style": -1
+ },
+ {
+  "code": "speed_gap",
+  "meaningId": "R.speed_gap",
+  "phase": "request",
+  "conds": [
+   "last"
+  ],
+  "goals": [
+   "gap"
+  ],
+  "templates": [
+   "直前と速度差をつけられる。{pitch}でタイミングをずらす。",
+   "{pitch}でタイミングをずらす。根拠：直前と速度差をつけられる。",
+   "状況：直前と速度差をつけられる／狙い：{pitch}でタイミングをずらす",
+   "判断材料は「直前と速度差をつけられる」。方針は「{pitch}でタイミングをずらす」。",
+   "着目点：直前と速度差をつけられる。選択方針：{pitch}でタイミングをずらす。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 36822,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "safe_unknown_not_claim",
+  "meaningId": "R.safe_unknown_not_claim",
+  "phase": "request",
+  "conds": [
+   "sparse"
+  ],
+  "goals": [
+   "wield"
+  ],
+  "templates": [
+   "打者の狙いを裏付ける情報はまだ不足している。確認できる投手の能力を基準に{pitch}を要求する。",
+   "確認できる投手の能力を基準に{pitch}を要求する。判断根拠：打者の狙いを裏付ける情報はまだ不足している。",
+   "打者の狙いを裏付ける情報はまだ不足しているため、確認できる投手の能力を基準に{pitch}を要求する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 13318,
+  "prg1NewTexts": 6,
+  "style": -1
+ },
+ {
+  "code": "safe_candidate_tie",
+  "meaningId": "R.safe_candidate_tie",
+  "phase": "request",
+  "conds": [
+   "tie"
+  ],
+  "goals": [
+   "styleFit"
+  ],
+  "templates": [
+   "有力候補の期待損失に大きな差がない。捕手の配球方針に沿って{pitch}を選ぶ。",
+   "捕手の配球方針に沿って{pitch}を選ぶ。判断根拠：有力候補の期待損失に大きな差がない。",
+   "有力候補の期待損失に大きな差がないため、捕手の配球方針に沿って{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 12503,
+  "prg1NewTexts": 5,
+  "style": -1
+ },
+ {
+  "code": "inside_to_outside",
+  "meaningId": "R.inside_to_outside",
+  "phase": "request",
+  "conds": [
+   "prevInner"
+  ],
+  "goals": [
+   "outer"
+  ],
+  "templates": [
+   "内角を意識させた後。外角で打点をずらす。",
+   "外角で打点をずらす。根拠：内角を意識させた後。",
+   "状況：内角を意識させた後／狙い：外角で打点をずらす",
+   "判断材料は「内角を意識させた後」。方針は「外角で打点をずらす」。",
+   "着目点：内角を意識させた後。選択方針：外角で打点をずらす。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 11569,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "first_pitch_probe",
+  "meaningId": "R.first_pitch_probe",
+  "phase": "request",
+  "conds": [
+   "first",
+   "sparse"
+  ],
+  "goals": [
+   "probe"
+  ],
+  "templates": [
+   "初球で対戦情報が少ない。{pitch}で反応を確かめる。",
+   "{pitch}で反応を確かめる。根拠：初球で対戦情報が少ない。",
+   "状況：初球で対戦情報が少ない／狙い：{pitch}で反応を確かめる",
+   "判断材料は「初球で対戦情報が少ない」。方針は「{pitch}で反応を確かめる」。",
+   "着目点：初球で対戦情報が少ない。選択方針：{pitch}で反応を確かめる。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 10541,
+  "prg1NewTexts": 4,
+  "style": -1
+ },
+ {
+  "code": "seq_vertical_same_speed",
+  "meaningId": "R.seq_vertical_same_speed",
+  "phase": "request",
+  "conds": [
+   "last"
+  ],
+  "goals": [
+   "sameSpeed",
+   "newBand"
+  ],
+  "templates": [
+   "速度帯を大きく変えずに目線を動かせる。高さの異なる{pitch}を使う。",
+   "高さの異なる{pitch}を使う。判断根拠：速度帯を大きく変えずに目線を動かせる。",
+   "速度帯を大きく変えずに目線を動かせる。そこで、高さの異なる{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 10246,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "low_to_high",
+  "meaningId": "R.low_to_high",
+  "phase": "request",
+  "conds": [
+   "prevLow"
+  ],
+  "goals": [
+   "high"
+  ],
+  "templates": [
+   "低めへの意識が強まった可能性。高めで目線を変える。",
+   "高めで目線を変える。根拠：低めへの意識が強まった可能性。",
+   "状況：低めへの意識が強まった可能性／狙い：高めで目線を変える",
+   "判断材料は「低めへの意識が強まった可能性」。方針は「高めで目線を変える」。",
+   "着目点：低めへの意識が強まった可能性。選択方針：高めで目線を変える。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 10127,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "outside_to_inside",
+  "meaningId": "R.outside_to_inside",
+  "phase": "request",
+  "conds": [
+   "prevOuter"
+  ],
+  "goals": [
+   "inner"
+  ],
+  "templates": [
+   "外角が続いている。内角へ切り替える。",
+   "内角へ切り替える。根拠：外角が続いている。",
+   "状況：外角が続いている／狙い：内角へ切り替える",
+   "判断材料は「外角が続いている」。方針は「内角へ切り替える」。",
+   "着目点：外角が続いている。選択方針：内角へ切り替える。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 9797,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "high_to_low",
+  "meaningId": "R.high_to_low",
+  "phase": "request",
+  "conds": [
+   "prevHigh"
+  ],
+  "goals": [
+   "low"
+  ],
+  "templates": [
+   "高めを見せた後。低めで目線を変える。",
+   "低めで目線を変える。根拠：高めを見せた後。",
+   "状況：高めを見せた後／狙い：低めで目線を変える",
+   "判断材料は「高めを見せた後」。方針は「低めで目線を変える」。",
+   "着目点：高めを見せた後。選択方針：低めで目線を変える。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 9572,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "runner_first_dp",
+  "meaningId": "R.runner_first_dp",
+  "phase": "request",
+  "conds": [
+   "dp"
+  ],
+  "goals": [
+   "low",
+   "ground"
+  ],
+  "templates": [
+   "一塁に走者がいて二死未満。併殺を意識してゴロを狙う。",
+   "併殺を意識してゴロを狙う。根拠：一塁に走者がいて二死未満。",
+   "状況：一塁に走者がいて二死未満／狙い：併殺を意識してゴロを狙う",
+   "判断材料は「一塁に走者がいて二死未満」。方針は「併殺を意識してゴロを狙う」。",
+   "着目点：一塁に走者がいて二死未満。選択方針：併殺を意識してゴロを狙う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 7891,
+  "prg1NewTexts": 4,
+  "style": -1
+ },
+ {
+  "code": "react_foul_unclear",
+  "meaningId": "R.react_foul_unclear",
+  "phase": "request",
+  "conds": [
+   "foulUnknown"
+  ],
+  "goals": [
+   "probe"
+  ],
+  "templates": [
+   "ファウルだけではタイミングを断定できない。危険の小さい{pitch}で反応を確かめる。",
+   "危険の小さい{pitch}で反応を確かめる。判断根拠：ファウルだけではタイミングを断定できない。",
+   "ファウルだけではタイミングを断定できないため、危険の小さい{pitch}で反応を確かめる。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 7873,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "seq_same_pitch_new_height",
+  "meaningId": "R.seq_same_pitch_new_height",
+  "phase": "request",
+  "conds": [
+   "last"
+  ],
+  "goals": [
+   "same",
+   "newBand"
+  ],
+  "templates": [
+   "球種を変えずに打者の目線を動かせる。{pitch}を異なる高さに要求する。",
+   "{pitch}を異なる高さに要求する。判断根拠：球種を変えずに打者の目線を動かせる。",
+   "球種を変えずに打者の目線を動かせる。そこで、{pitch}を異なる高さに要求する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 7759,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "foul_timing",
+  "meaningId": "R.foul_timing",
+  "phase": "request",
+  "conds": [
+   "foul"
+  ],
+  "goals": [
+   "change"
+  ],
+  "templates": [
+   "直前のファウルから対応の改善がうかがえる。球種やコースを変更する。",
+   "球種やコースを変更する。根拠：直前のファウルから対応の改善がうかがえる。",
+   "状況：直前のファウルから対応の改善がうかがえる／狙い：球種やコースを変更する",
+   "判断材料は「直前のファウルから対応の改善がうかがえる」。方針は「球種やコースを変更する」。",
+   "着目点：直前のファウルから対応の改善がうかがえる。選択方針：球種やコースを変更する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 7004,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "pitch_new_reliever_unknown",
+  "meaningId": "R.pitch_new_reliever_unknown",
+  "phase": "request",
+  "conds": [
+   "reliever",
+   "sparse"
+  ],
+  "goals": [
+   "probe"
+  ],
+  "templates": [
+   "交代直後で新しい投手の当日の状態がまだ分からない。制球しやすい{pitch}から状態を確認する。",
+   "制球しやすい{pitch}から状態を確認する。判断根拠：交代直後で新しい投手の当日の状態がまだ分からない。",
+   "交代直後で新しい投手の当日の状態がまだ分からないため、制球しやすい{pitch}から状態を確認する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 6823,
+  "prg1NewTexts": 3,
+  "style": -1
+ },
+ {
+  "code": "one_out_dp",
+  "meaningId": "R.one_out_dp",
+  "phase": "request",
+  "conds": [
+   "oneOut",
+   "dp"
+  ],
+  "goals": [
+   "low",
+   "ground"
+  ],
+  "templates": [
+   "一死一塁で併殺が成立する。低めでゴロを狙う。",
+   "低めでゴロを狙う。根拠：一死一塁で併殺が成立する。",
+   "状況：一死一塁で併殺が成立する／狙い：低めでゴロを狙う",
+   "判断材料は「一死一塁で併殺が成立する」。方針は「低めでゴロを狙う」。",
+   "着目点：一死一塁で併殺が成立する。選択方針：低めでゴロを狙う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 6809,
+  "prg1NewTexts": 4,
+  "style": -1
+ },
+ {
+  "code": "command_pitch_bad",
+  "meaningId": "R.command_pitch_bad",
+  "phase": "request",
+  "conds": [
+   "lastWild"
+  ],
+  "goals": [
+   "change",
+   "command"
+  ],
+  "templates": [
+   "{prevPitch}の制球が不安定。制球しやすい{pitch}へ切り替える。",
+   "制球しやすい{pitch}へ切り替える。根拠：{prevPitch}の制球が不安定。",
+   "状況：{prevPitch}の制球が不安定／狙い：制球しやすい{pitch}へ切り替える",
+   "判断材料は「{prevPitch}の制球が不安定」。方針は「制球しやすい{pitch}へ切り替える」。",
+   "着目点：{prevPitch}の制球が不安定。選択方針：制球しやすい{pitch}へ切り替える。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch",
+   "prevPitch"
+  ],
+  "fired8seasons": 6539,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "read_take",
+  "meaningId": "R.read_take",
+  "phase": "request",
+  "conds": [
+   "takes"
+  ],
+  "goals": [
+   "in",
+   "called"
+  ],
+  "templates": [
+   "見送りを選びやすいと推定。ゾーン内でストライクを狙う。",
+   "ゾーン内でストライクを狙う。根拠：見送りを選びやすいと推定。",
+   "状況：見送りを選びやすいと推定／狙い：ゾーン内でストライクを狙う",
+   "判断材料は「見送りを選びやすいと推定」。方針は「ゾーン内でストライクを狙う」。",
+   "着目点：見送りを選びやすいと推定。選択方針：ゾーン内でストライクを狙う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 5169,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "early_plan",
+  "meaningId": "R.early_plan",
+  "phase": "request",
+  "conds": [
+   "early",
+   "sparse"
+  ],
+  "goals": [
+   "probe"
+  ],
+  "templates": [
+   "序盤で打者との対戦情報が少ない。反応を観察して次の打席へつなげる。",
+   "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。",
+   "状況：序盤で打者との対戦情報が少ない／狙い：反応を観察して次の打席へつなげる",
+   "判断材料は「序盤で打者との対戦情報が少ない」。方針は「反応を観察して次の打席へつなげる」。",
+   "着目点：序盤で打者との対戦情報が少ない。選択方針：反応を観察して次の打席へつなげる。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 4885,
+  "prg1NewTexts": 4,
+  "style": -1
+ },
+ {
+  "code": "seq_same_zone_new_shape",
+  "meaningId": "R.seq_same_zone_new_shape",
+  "phase": "request",
+  "conds": [
+   "last"
+  ],
+  "goals": [
+   "newShape",
+   "sameZone"
+  ],
+  "templates": [
+   "打者が同じコースで異なる軌道に対応する必要がある。同じ側に{pitch}を使う。",
+   "同じ側に{pitch}を使う。判断根拠：打者が同じコースで異なる軌道に対応する必要がある。",
+   "打者が同じコースで異なる軌道に対応する必要があるため、同じ側に{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 4767,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "slider_to_fast",
+  "meaningId": "R.slider_to_fast",
+  "phase": "request",
+  "conds": [
+   "lastSlider"
+  ],
+  "goals": [
+   "fast"
+  ],
+  "templates": [
+   "横の変化を見せた後。直球で軌道を変える。",
+   "直球で軌道を変える。根拠：横の変化を見せた後。",
+   "状況：横の変化を見せた後／狙い：直球で軌道を変える",
+   "判断材料は「横の変化を見せた後」。方針は「直球で軌道を変える」。",
+   "着目点：横の変化を見せた後。選択方針：直球で軌道を変える。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 4379,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "seq_break_direction_reverse",
+  "meaningId": "R.seq_break_direction_reverse",
+  "phase": "request",
+  "conds": [
+   "last"
+  ],
+  "goals": [
+   "oppositeBreak"
+  ],
+  "templates": [
+   "直前とは異なる方向へ変化する見込み。{pitch}で軌道の予測を外す。",
+   "{pitch}で軌道の予測を外す。判断根拠：直前とは異なる方向へ変化する見込み。",
+   "直前とは異なる方向へ変化する見込み。そこで、{pitch}で軌道の予測を外す。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 4358,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "fast_to_change",
+  "meaningId": "R.fast_to_change",
+  "phase": "request",
+  "conds": [
+   "lastFast"
+  ],
+  "goals": [
+   "changeup"
+  ],
+  "templates": [
+   "直球のタイミングを意識させた後。チェンジアップで緩急をつける。",
+   "チェンジアップで緩急をつける。根拠：直球のタイミングを意識させた後。",
+   "状況：直球のタイミングを意識させた後／狙い：チェンジアップで緩急をつける",
+   "判断材料は「直球のタイミングを意識させた後」。方針は「チェンジアップで緩急をつける」。",
+   "着目点：直球のタイミングを意識させた後。選択方針：チェンジアップで緩急をつける。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 4351,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "runner_third_block",
+  "meaningId": "R.runner_third_block",
+  "phase": "request",
+  "conds": [
+   "third"
+  ],
+  "goals": [
+   "block"
+  ],
+  "templates": [
+   "三塁走者がおり後逸リスクが高い。捕球しやすい球を優先する。",
+   "捕球しやすい球を優先する。根拠：三塁走者がおり後逸リスクが高い。",
+   "状況：三塁走者がおり後逸リスクが高い／狙い：捕球しやすい球を優先する",
+   "判断材料は「三塁走者がおり後逸リスクが高い」。方針は「捕球しやすい球を優先する」。",
+   "着目点：三塁走者がおり後逸リスクが高い。選択方針：捕球しやすい球を優先する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 3867,
+  "prg1NewTexts": 4,
+  "style": -1
+ },
+ {
+  "code": "seq_horizontal_same_height",
+  "meaningId": "R.seq_horizontal_same_height",
+  "phase": "request",
+  "conds": [
+   "last"
+  ],
+  "goals": [
+   "sameBand",
+   "newSide"
+  ],
+  "templates": [
+   "高さを維持しながら打点を変えられる。反対側の{zone}を使う。",
+   "反対側の{zone}を使う。判断根拠：高さを維持しながら打点を変えられる。",
+   "高さを維持しながら打点を変えられる。そこで、反対側の{zone}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "zone"
+  ],
+  "fired8seasons": 3767,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "prior_small",
+  "meaningId": "R.prior_small",
+  "phase": "request",
+  "conds": [
+   "prior",
+   "sparse"
+  ],
+  "goals": [
+   "priorBlend"
+  ],
+  "templates": [
+   "過去の対戦情報は少数にとどまる。事前評価と今回の反応を併用する。",
+   "事前評価と今回の反応を併用する。根拠：過去の対戦情報は少数にとどまる。",
+   "状況：過去の対戦情報は少数にとどまる／狙い：事前評価と今回の反応を併用する",
+   "判断材料は「過去の対戦情報は少数にとどまる」。方針は「事前評価と今回の反応を併用する」。",
+   "着目点：過去の対戦情報は少数にとどまる。選択方針：事前評価と今回の反応を併用する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 3676,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "fast_to_fork",
+  "meaningId": "R.fast_to_fork",
+  "phase": "request",
+  "conds": [
+   "lastFast"
+  ],
+  "goals": [
+   "fork"
+  ],
+  "templates": [
+   "直球を意識させた後。フォークで速度と落差を利用する。",
+   "フォークで速度と落差を利用する。根拠：直球を意識させた後。",
+   "状況：直球を意識させた後／狙い：フォークで速度と落差を利用する",
+   "判断材料は「直球を意識させた後」。方針は「フォークで速度と落差を利用する」。",
+   "着目点：直球を意識させた後。選択方針：フォークで速度と落差を利用する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 3535,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "curve_to_fast",
+  "meaningId": "R.curve_to_fast",
+  "phase": "request",
+  "conds": [
+   "lastCurve"
+  ],
+  "goals": [
+   "fast"
+  ],
+  "templates": [
+   "緩いカーブを見せた後。直球で速度差をつける。",
+   "直球で速度差をつける。根拠：緩いカーブを見せた後。",
+   "状況：緩いカーブを見せた後／狙い：直球で速度差をつける",
+   "判断材料は「緩いカーブを見せた後」。方針は「直球で速度差をつける」。",
+   "着目点：緩いカーブを見せた後。選択方針：直球で速度差をつける。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 3032,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "change_to_break",
+  "meaningId": "R.change_to_break",
+  "phase": "request",
+  "conds": [
+   "lastChange"
+  ],
+  "goals": [
+   "breaking"
+  ],
+  "templates": [
+   "緩い球を見せた後。異なる変化方向の{pitch}を使う。",
+   "異なる変化方向の{pitch}を使う。根拠：緩い球を見せた後。",
+   "状況：緩い球を見せた後／狙い：異なる変化方向の{pitch}を使う",
+   "判断材料は「緩い球を見せた後」。方針は「異なる変化方向の{pitch}を使う」。",
+   "着目点：緩い球を見せた後。選択方針：異なる変化方向の{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 2780,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "field_infield",
+  "meaningId": "R.field_infield",
+  "phase": "request",
+  "conds": [
+   "dp",
+   "goodDefense"
+  ],
+  "goals": [
+   "ground"
+  ],
+  "templates": [
+   "内野守備と併殺機会を評価。ゴロを誘いやすい球を使う。",
+   "ゴロを誘いやすい球を使う。根拠：内野守備と併殺機会を評価。",
+   "状況：内野守備と併殺機会を評価／狙い：ゴロを誘いやすい球を使う",
+   "判断材料は「内野守備と併殺機会を評価」。方針は「ゴロを誘いやすい球を使う」。",
+   "着目点：内野守備と併殺機会を評価。選択方針：ゴロを誘いやすい球を使う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 2765,
+  "prg1NewTexts": 3,
+  "style": -1
+ },
+ {
+  "code": "pitch_vertical_miss",
+  "meaningId": "R.pitch_vertical_miss",
+  "phase": "request",
+  "conds": [
+   "verticalMiss"
+  ],
+  "goals": [
+   "correct"
+  ],
+  "templates": [
+   "上下方向の制球のばらつきが大きいと推定。高さの誤差に強い{pitch}を要求する。",
+   "高さの誤差に強い{pitch}を要求する。判断根拠：上下方向の制球のばらつきが大きいと推定。",
+   "上下方向の制球のばらつきが大きいと推定。そこで、高さの誤差に強い{pitch}を要求する。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 2217,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "fork_to_fast",
+  "meaningId": "R.fork_to_fast",
+  "phase": "request",
+  "conds": [
+   "lastFork"
+  ],
+  "goals": [
+   "fast"
+  ],
+  "templates": [
+   "フォークを見せた後。直球でタイミングを変える。",
+   "直球でタイミングを変える。根拠：フォークを見せた後。",
+   "状況：フォークを見せた後／狙い：直球でタイミングを変える",
+   "判断材料は「フォークを見せた後」。方針は「直球でタイミングを変える」。",
+   "着目点：フォークを見せた後。選択方針：直球でタイミングを変える。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 2188,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "take_edge",
+  "meaningId": "R.take_edge",
+  "phase": "request",
+  "conds": [
+   "edgeTake"
+  ],
+  "goals": [
+   "in"
+  ],
+  "templates": [
+   "直前の境界球を見送られた。ゾーン内で勝負する。",
+   "ゾーン内で勝負する。根拠：直前の境界球を見送られた。",
+   "状況：直前の境界球を見送られた／狙い：ゾーン内で勝負する",
+   "判断材料は「直前の境界球を見送られた」。方針は「ゾーン内で勝負する」。",
+   "着目点：直前の境界球を見送られた。選択方針：ゾーン内で勝負する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 2059,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "react_foul_pull",
+  "meaningId": "R.react_foul_pull",
+  "phase": "request",
+  "conds": [
+   "foulPull"
+  ],
+  "goals": [
+   "gap"
+  ],
+  "templates": [
+   "引っ張り側へのファウルから早い打点の可能性を考慮。速度または打点を変える{pitch}を使う。",
+   "速度または打点を変える{pitch}を使う。判断根拠：引っ張り側へのファウルから早い打点の可能性を考慮。",
+   "引っ張り側へのファウルから早い打点の可能性を考慮。そこで、速度または打点を変える{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1858,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "bat_pinch_hitter",
+  "meaningId": "R.bat_pinch_hitter",
+  "phase": "request",
+  "conds": [
+   "pinch",
+   "sparse"
+  ],
+  "goals": [
+   "film"
+  ],
+  "templates": [
+   "代打のため当日の反応はまだ観測できていない。事前評価で有効とされる{pitch}から入る。",
+   "事前評価で有効とされる{pitch}から入る。判断根拠：代打のため当日の反応はまだ観測できていない。",
+   "代打のため当日の反応はまだ観測できていないため、事前評価で有効とされる{pitch}から入る。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1192,
+  "prg1NewTexts": 3,
+  "style": -1
+ },
+ {
+  "code": "run_third_twoouts",
+  "meaningId": "R.run_third_twoouts",
+  "phase": "request",
+  "conds": [
+   "third",
+   "twoOut"
+  ],
+  "goals": [
+   "block",
+   "finish"
+  ],
+  "templates": [
+   "二死三塁では打者をアウトにすればイニングが終わる。後逸にも配慮して{pitch}を選ぶ。",
+   "後逸にも配慮して{pitch}を選ぶ。判断根拠：二死三塁では打者をアウトにすればイニングが終わる。",
+   "二死三塁では打者をアウトにすればイニングが終わる。そこで、後逸にも配慮して{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1163,
+  "prg1NewTexts": 3,
+  "style": -1
+ },
+ {
+  "code": "best_ground",
+  "meaningId": "R.best_ground",
+  "phase": "request",
+  "conds": [
+   "dp"
+  ],
+  "goals": [
+   "low",
+   "ground"
+  ],
+  "templates": [
+   "{pitch}はゴロを誘いやすい。低めで打球を抑える。",
+   "低めで打球を抑える。根拠：{pitch}はゴロを誘いやすい。",
+   "状況：{pitch}はゴロを誘いやすい／狙い：低めで打球を抑える",
+   "判断材料は「{pitch}はゴロを誘いやすい」。方針は「低めで打球を抑える」。",
+   "着目点：{pitch}はゴロを誘いやすい。選択方針：低めで打球を抑える。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 1154,
+  "prg1NewTexts": 3,
+  "style": -1
+ },
+ {
+  "code": "count_32_foul_escape",
+  "meaningId": "R.count_32_foul_escape",
+  "phase": "request",
+  "conds": [
+   "c32",
+   "foul"
+  ],
+  "goals": [
+   "change"
+  ],
+  "templates": [
+   "ファウルで粘られる展開を警戒。ストライクを狙える異なる軌道の{pitch}を使う。",
+   "ストライクを狙える異なる軌道の{pitch}を使う。判断根拠：ファウルで粘られる展開を警戒。",
+   "ファウルで粘られる展開を警戒。そこで、ストライクを狙える異なる軌道の{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 930,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "run_first_third_dp",
+  "meaningId": "R.run_first_third_dp",
+  "phase": "request",
+  "conds": [
+   "firstThird",
+   "dp"
+  ],
+  "goals": [
+   "ground"
+  ],
+  "templates": [
+   "一三塁で併殺によるイニング終了または失点抑制を評価。ゴロが見込める{pitch}を使う。",
+   "ゴロが見込める{pitch}を使う。判断根拠：一三塁で併殺によるイニング終了または失点抑制を評価。",
+   "一三塁で併殺によるイニング終了または失点抑制を評価。そこで、ゴロが見込める{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 545,
+  "prg1NewTexts": 2,
+  "style": -1
+ },
+ {
+  "code": "late_tie",
+  "meaningId": "R.late_tie",
+  "phase": "request",
+  "conds": [
+   "tieLate"
+  ],
+  "goals": [
+   "balanced"
+  ],
+  "templates": [
+   "終盤同点で走者を出したくない。出塁リスクの低い候補を優先する。",
+   "出塁リスクの低い候補を優先する。根拠：終盤同点で走者を出したくない。",
+   "状況：終盤同点で走者を出したくない／狙い：出塁リスクの低い候補を優先する",
+   "判断材料は「終盤同点で走者を出したくない」。方針は「出塁リスクの低い候補を優先する」。",
+   "着目点：終盤同点で走者を出したくない。選択方針：出塁リスクの低い候補を優先する。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 487,
+  "prg1NewTexts": 2,
+  "style": -1
+ },
+ {
+  "code": "one_out_third",
+  "meaningId": "R.one_out_third",
+  "phase": "request",
+  "conds": [
+   "oneOut",
+   "third"
+  ],
+  "goals": [
+   "whiff"
+  ],
+  "templates": [
+   "一死三塁で犠飛を警戒。空振りや浅い打球を狙う。",
+   "空振りや浅い打球を狙う。根拠：一死三塁で犠飛を警戒。",
+   "状況：一死三塁で犠飛を警戒／狙い：空振りや浅い打球を狙う",
+   "判断材料は「一死三塁で犠飛を警戒」。方針は「空振りや浅い打球を狙う」。",
+   "着目点：一死三塁で犠飛を警戒。選択方針：空振りや浅い打球を狙う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 304,
+  "prg1NewTexts": 2,
+  "style": -1
+ },
+ {
+  "code": "runner_loaded",
+  "meaningId": "R.runner_loaded",
+  "phase": "request",
+  "conds": [
+   "loaded"
+  ],
+  "goals": [
+   "in",
+   "command"
+  ],
+  "templates": [
+   "満塁で押し出しを警戒。ストライクを取りやすい球を使う。",
+   "ストライクを取りやすい球を使う。根拠：満塁で押し出しを警戒。",
+   "状況：満塁で押し出しを警戒／狙い：ストライクを取りやすい球を使う",
+   "判断材料は「満塁で押し出しを警戒」。方針は「ストライクを取りやすい球を使う」。",
+   "着目点：満塁で押し出しを警戒。選択方針：ストライクを取りやすい球を使う。"
+  ],
+  "slotsInAllTemplates": [],
+  "fired8seasons": 124,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "runner_third_k",
+  "meaningId": "R.runner_third_k",
+  "phase": "request",
+  "conds": [
+   "third",
+   "beforeTwo"
+  ],
+  "goals": [
+   "whiff"
+  ],
+  "templates": [
+   "三塁走者の生還を防ぎたい。三振を狙える{pitch}を選ぶ。",
+   "三振を狙える{pitch}を選ぶ。根拠：三塁走者の生還を防ぎたい。",
+   "状況：三塁走者の生還を防ぎたい／狙い：三振を狙える{pitch}を選ぶ",
+   "判断材料は「三塁走者の生還を防ぎたい」。方針は「三振を狙える{pitch}を選ぶ」。",
+   "着目点：三塁走者の生還を防ぎたい。選択方針：三振を狙える{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 24,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "run_loaded_threeballs",
+  "meaningId": "R.run_loaded_threeballs",
+  "phase": "request",
+  "conds": [
+   "loaded",
+   "three"
+  ],
+  "goals": [
+   "in",
+   "command"
+  ],
+  "templates": [
+   "次のボールで押し出しになる。制球しやすい{pitch}でストライクを狙う。",
+   "制球しやすい{pitch}でストライクを狙う。判断根拠：次のボールで押し出しになる。",
+   "次のボールで押し出しになる。そこで、制球しやすい{pitch}でストライクを狙う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 6,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "run_loaded_twoouts",
+  "meaningId": "R.run_loaded_twoouts",
+  "phase": "request",
+  "conds": [
+   "loaded",
+   "twoOut"
+  ],
+  "goals": [
+   "balanced"
+  ],
+  "templates": [
+   "満塁だが打者一人を抑えれば終わる。四球と長打を避ける候補として{pitch}を選ぶ。",
+   "四球と長打を避ける候補として{pitch}を選ぶ。判断根拠：満塁だが打者一人を抑えれば終わる。",
+   "満塁だが打者一人を抑えれば終わる。そこで、四球と長打を避ける候補として{pitch}を選ぶ。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 3,
+  "prg1NewTexts": 0,
+  "style": -1
+ },
+ {
+  "code": "field_dp_alignment",
+  "meaningId": "R.field_dp_alignment",
+  "phase": "request",
+  "conds": [
+   "dp",
+   "dpShift"
+  ],
+  "goals": [
+   "ground"
+  ],
+  "templates": [
+   "併殺を狙える守備配置になっている。内野で処理しやすいゴロを見込む{pitch}を使う。",
+   "内野で処理しやすいゴロを見込む{pitch}を使う。判断根拠：併殺を狙える守備配置になっている。",
+   "併殺を狙える守備配置になっているため、内野で処理しやすいゴロを見込む{pitch}を使う。"
+  ],
+  "slotsInAllTemplates": [
+   "pitch"
+  ],
+  "fired8seasons": 0,
+  "prg1NewTexts": 0,
+  "style": -1
+ }
+]
