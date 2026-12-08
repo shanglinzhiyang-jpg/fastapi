@@ -46,3 +46,9 @@
 - headless153〜157 を使う人には、この後退を報告に書く（`liveRestoreInning` のあと shadow の記録が空になる。試合・セーブ・乱数は変わらない）。
 
 ## 5. ここまでに起きたこと
+- 道具の試し（判定に使わない）：`ci4_a5.js` を headless157 で1回（`out/ci4a5/try/`）。A5-T3・A5-T5・A5-T6 が PASS の形、A5-T8 が出ることを確かめた。
+- A5-T1（組み立て）：headless157 と headless158 でちがうファイルは `README.md` と `headless-live.js` だけ（`out/ci4a5/a5t1_files.txt`）。`headless-live.js` の差は 175 行の1行だけ（`liveRestoreInning` に E1 の1文とコメントを足した。`a5t1_live.diff`）。
+- 試験の列 `a5_lane.sh` の1回目（01:01:51）は、最初の入力の確かめ（`inputs_protect.js check`）で止まった（`out/ci4a5/a5_lane_inputsfail.out`）。原因は、ディスクを空けるために私が gzip で圧縮した r98 のセーブ3つ（`r46.save.json`・`r47.save.json`・`r48_old.save.json`）が、守っている入力の一覧に入っていたこと（第3段.2 の計画 §5 で「回帰試験の比べと納品の台本はこれらを読まない」と書いたが、入力の確かめは読む）。gunzip で元にもどし、確かめが「41 件・不合格 0」になってから、列を同じ台本で始めなおした（01:02:24）。基準・台本は変えていない。
+- 本体A-4 の審査（A4-T12）が「`liveRestoreInning` のあとの `liveAbort` でも記録が空になる道がある」とコードを読んで書いたので、**合格の基準の外の追加の確かめ A5-X1** を足した（`道具/ci4_a5x.js`・`道具/a5x_lane.sh`。§2 の表と基準は変えていない）。手順：shadow で1日進めたあと、試合采配を始めて5回まで進め、`liveRestoreInning`（2回の表・rng same）→ 命令 20 → `liveAbort`。記録と要約が `liveStart` の前と JSON で同じかを見る。
+  - headless158：**PASS**。前 3,730 球。やり直しの直前 3,814 → 直後 3,785 → 命令 20 のあと 3,845。`liveAbort` のあと 3,730 球で、記録と要約の hash が前と同じ（77934452298c84f6・f36c656fecda5803）。
+  - headless157（直す前。参考）：**FAIL**。やり直しの直後 55 球（試合采配の前の 3,730 球が消えた）→ 命令 20 のあと 115。`liveAbort` のあと **0 球**。審査役がコードを読んで書いた道（`liveAbort` でも空になる）が、本当に起きることを確かめた。直した 158 では起きない。
