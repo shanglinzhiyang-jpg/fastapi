@@ -1,0 +1,11 @@
+33a34,35
+> // CI4 PRG2 PRG-0（計画 §10 D1）：生中継の試合（ctx.live）の g.final への参照。鍵＝その試合の ctx（WeakMap）。第2段.1 の finalEvidence の包みが置く。読むだけ（PRG2 の球跡タブの文が、同じ試合の前の行を読む）
+> const CI4_LIVE = new WeakMap();
+624a627
+>     try { const s0 = r && r.st; if (s0 && s0.ctx && s0.ctx.live && s0.g && s0.g.final) CI4_LIVE.set(s0.ctx, s0.g.final); } catch (e) { }   // CI4 PRG2 PRG-0 D1：参照を置くだけ（深い検査の切りかえに関係なく）
+747,748c750,751
+<       const ci4Last=!d&&!(V.seq&&V.pi)&&V.last&&V.last.seq?V.last:null, ci4B=ci4Last?V.ctx.P(ci4Last.bid):bt, ci4Hand=ci4B?leadSide(ci4B,V.ctx.P((ci4Last||e||V.last||{}).pid)||{}):'R', ci4L=shown?ci4LeadRows(d, d?null:(last&&last.final1035)||null, last, ci4Hand, d&&myPit?{sign,pitchout:!!(V.sent&&V.sent.pitchout)}:null):null;
+<       const key = `${(e || V.lastE || {}).bid || ''}|${seq.length}|${last ? `${last.t}${last.k}${last.u}${last.v}${last.bx}${last.hang ? 'h' : ''}` : ''}|${inLeft ? 1 : 0}|${myPit ? 1 : 0}|${sign}|${shown?shown.initial.t+shown.initial.z+shown.agreed.t+shown.agreed.z+shown.reason+shown.style+shown.stage+shown.refusal:''}|${detail}|${ci4L?JSON.stringify(ci4L.rows)+ci4L.why.length:''}|${ci4Last&&ci4L?ci4Last.bid:''}|${zFlip?'z'+zLast.bid:''}|${zNote?'n'+zNote.bid:''}`;
+---
+>       const ci4Last=!d&&!(V.seq&&V.pi)&&V.last&&V.last.seq?V.last:null, ci4B=ci4Last?V.ctx.P(ci4Last.bid):bt, ci4Hand=ci4B?leadSide(ci4B,V.ctx.P((ci4Last||e||V.last||{}).pid)||{}):'R', ci4L0=shown?ci4LeadRows(d, d?null:(last&&last.final1035)||null, last, ci4Hand, d&&myPit?{sign,pitchout:!!(V.sent&&V.sent.pitchout)}:null):null, ci4L=ci4L0&&typeof prg2LiveWhy==='function'?prg2LiveWhy(ci4L0, V, d, d?null:(last&&last.final1035)||null):ci4L0; /* CI4 PRG2 PRG-0 D5：理由の文だけを理由の生成 2.0 の文にする（切っているときは同じ物） */
+>       const key = `${(e || V.lastE || {}).bid || ''}|${seq.length}|${last ? `${last.t}${last.k}${last.u}${last.v}${last.bx}${last.hang ? 'h' : ''}` : ''}|${inLeft ? 1 : 0}|${myPit ? 1 : 0}|${sign}|${shown?shown.initial.t+shown.initial.z+shown.agreed.t+shown.agreed.z+shown.reason+shown.style+shown.stage+shown.refusal:''}|${detail}|${ci4L?JSON.stringify(ci4L.rows)+ci4L.why.length+(ci4L.prg2||''):''}|${ci4Last&&ci4L?ci4Last.bid:''}|${zFlip?'z'+zLast.bid:''}|${zNote?'n'+zNote.bid:''}`;

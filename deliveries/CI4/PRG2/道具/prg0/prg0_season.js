@@ -5,6 +5,7 @@
 //    あわせてエンジンの中で D8 の (a)〜(d)・中央・分類・A（mode record で記録の文と同じか）を数える（__prg0chk。読むだけ。ci4Audit を写しで回すときだけ、
 //    写しの理由の物に元の理由の判断のときの事実（CI4_DEEP の値）を引けるようにする。CI4_DEEP は WeakMap で、写しは数えたらすぐ捨てる。記録・セーブは変えない）。
 //    20 試合ごとに：同じ試合を10回作る（メモを消して）・短文／標準／詳細の3つ（P9 のヘッドレスの分）。
+//    gz の1行の rows の要素：[id, 守備の球団, 打席, 球, 打者の左右, forced, exception, 要求, 合意, 投手名, [[意味 ID, 文面 ID, 段, 主体, 全文, 1035 の記録の文, 照らしの成否, 理由, 候補の数, 全部除いた, 確かめの不成立, 確かめの不明]…], 投げる前の場面（before）]
 //  ・--call 0：同じ進め方で、命令を呼ばない（P2 の「呼ぶ／呼ばない」の比べ・P12 の (a)）。
 //  ・終わりに <outPrefix>.json：状態の指紋（セーブの文字の sha256・乱数の状態）・リーグの成績・数・時間。
 //  書いた時刻はファイルの保存の時刻を見ること。
@@ -16,7 +17,7 @@ const run = async (H, command, args) => { const r = await H.run({ command, args:
 const CHK = `window.__prg0chk = function (N, key) {
   const g = (N.S.ai1035.recent || []).find(x => x && x.key === key); if (!g) return null;
   const X = prg2Index(), M = prg2Game(g, 'select'), pname = id => { const p = N && N.L && N.L.players && N.L.players[id]; return p ? p.n : undefined; };
-  const o = { rows: 0, reasons: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 }, cls: { exc: 0, excRows: 0, phase: 0 }, ex: [] };
+  const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 }, cls: { exc: 0, excRows: 0, phase: 0 }, ex: [] };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
   const viewO = { ...g, rows: [] }, viewN = { ...g, rows: [] };
   for (const x of g.rows) {
@@ -29,7 +30,7 @@ const CHK = `window.__prg0chk = function (N, key) {
       o.reasons++; const y = out[j];
       const c0 = { ...r }; const d = CI4_DEEP.get(r); if (d) CI4_DEEP.set(c0, d); ro.push(c0);
       const c1 = { ...r, text: y ? y.text : r.text, template: y ? y.variantId : r.template }; if (d) CI4_DEEP.set(c1, d); rn.push(c1);
-      if (!y) { o.ex.length < 20 && o.ex.push({ k: 'noOut', id: x.id, j }); return; }
+      if (!y) { o.noOut++; o.ex.length < 20 && o.ex.push({ k: 'noOut', id: x.id, j }); return; }
       if (y.meaningId !== 'R.' + r.code) { o.a++; o.ex.length < 20 && o.ex.push({ k: 'a', id: x.id, j }); }
       if ((y.phase === 'agreement') !== (r.phase === 'agreement')) o.cls.phase++;
       const T0 = X.tpl.get(r.template), T1 = X.tpl.get(y.variantId);
@@ -79,7 +80,7 @@ const CHK = `window.__prg0chk = function (N, key) {
   if (call && !has) throw new Error('このエンジンに hlPrg2 が無い（--call 0 で回すこと）');
   if (call) H.ev(CHK);
   const gz = call ? zlib.createGzip({ level: 6 }) : null, ws = call ? fs.createWriteStream(outP + '.games.jsonl.gz') : null; if (gz) gz.pipe(ws);
-  const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 },
+  const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, noOut: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 },
     cls: { exc: 0, excRows: 0, phase: 0, forcedRows: 0, forcedNotM: 0, actorBad: 0 }, ex: [], A: [0, 0], rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] } };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   let lastAdv = null;
@@ -95,7 +96,7 @@ const CHK = `window.__prg0chk = function (N, key) {
       const c0 = hr(), P = await run(H, 'getPitchReasons', { game: g.key, tier: 'standard' }), c1 = hr(); agg.callMs.push(c1 - c0);
       const G = P.games[0]; if (!G) continue;
       const k0 = hr(), C = H.ev('window.__prg0chk')(N, g.key), k1 = hr(); agg.chkMs.push(k1 - k0);
-      agg.games++; agg.rows += C.rows; agg.reasons += C.reasons; agg.a += C.a; agg.b += C.b; agg.bN += C.bN; agg.A[0] += C.A[0]; agg.A[1] += C.A[1];
+      agg.games++; agg.rows += C.rows; agg.reasons += C.reasons; agg.noOut += C.noOut; agg.a += C.a; agg.b += C.b; agg.bN += C.bN; agg.A[0] += C.A[0]; agg.A[1] += C.A[1];
       for (const k of ['pitch', 'zone', 'pitcher']) { agg.c[k][0] += C.c[k][0]; agg.c[k][1] += C.c[k][1]; }
       for (const k of Object.keys(agg.center)) agg.center[k] += C.center[k];
       for (const k of Object.keys(agg.rep)) if (k !== 'ex') agg.rep[k] += C.rep[k] || 0; for (const e of C.rep.ex) if (agg.rep.ex.length < 30) agg.rep.ex.push({ game: g.key, ...e });
@@ -106,7 +107,7 @@ const CHK = `window.__prg0chk = function (N, key) {
       // 主体（forced は M、ほかは要求 C・合意 P）
       const rows = G.rows.map(x => { if (x.forced) agg.cls.forcedRows++;
         for (const y of x.reasons) { const want = x.forced ? 'M' : y.phase === 'agreement' ? 'P' : 'C'; if (y.actor !== want) { agg.cls.actorBad++; if (x.forced) agg.cls.forcedNotM++; } }
-        return [x.id, x.team, x.pa, x.n, x.side, x.forced ? 1 : 0, x.exception, x.req, x.ag, x.pitcher, x.reasons.map(y => [y.meaningId, y.variantId, y.phase, y.actor, y.full, y.orig, y.ok ? 1 : 0, y.why, y.cand, y.excluded ? 1 : 0, y.audit ? y.audit.fail : null, y.audit ? y.audit.skip : null])]; });
+        return [x.id, x.team, x.pa, x.n, x.side, x.forced ? 1 : 0, x.exception, x.req, x.ag, x.pitcher, x.reasons.map(y => [y.meaningId, y.variantId, y.phase, y.actor, y.full, y.orig, y.ok ? 1 : 0, y.why, y.cand, y.excluded ? 1 : 0, y.audit ? y.audit.fail : null, y.audit ? y.audit.skip : null]), x.before || null]; });
       gz.write(JSON.stringify({ key: G.key, y: G.y, round: G.round, day: G.day, home: G.home, away: G.away, rowsAll: G.rowsAll, n: G.n, rows }) + '\n');
       // P9（ヘッドレス）：20 試合ごとに、メモを消して同じ試合を10回・3つの表示の量
       if (agg.games % 20 === 1) {

@@ -12,7 +12,7 @@
 //  ・切りかえ：window.__PRG2_OFF（真なら今までの文）、端末の設定 localStorage['dotnpb_prg2']='1035'（今までの文）。試験だけの A：window.__PRG2_MODE='record'。
 //  ・書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 // =============================================================================================
-const PRG2_V = 'prg2-0';
+const PRG2_V = 'prg2-0.1';  // 0.1（O57zh2a）：メモが試合の記録の行を強く持たない（WeakRef）。0（O57zh2）は直近3試合から落ちた試合の記録までメモが離さず、メモリが基準 8 MB にほぼ届いた（試しの回 7.99 MB）
 /* PRG2-DATA-BEGIN（prg2_build.py が書く。手で直さない） */
 const PRG2_DICT = "prg2-d0";
 const PRG2_BUILD = Object.freeze({"dict":"prg2-d0","existing":{"meanings":415,"variants":1035},"added":{"meanings":0,"variants":0},"invalid":0,"dupRejected":{"exact":0,"slot":0,"order":0,"jaccard":0},"existingDupPairs":{"withinRule":1350,"crossRule":0}});
@@ -21,7 +21,9 @@ const PRG2_NEW_VARIANTS = Object.freeze([]);
 /* PRG2-DATA-END */
 const PRG2_WIN = 8;           // 直前の何球の文を除くか（§3.4）
 const PRG2_MEMO_MAX = 8;      // メモに持つ試合の数（D2）
-const PRG2_MEMO = new Map();  // 試合の鍵 → { key, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
+const PRG2_MEMO = new Map();  // 試合の鍵 → { key, ref（記録の行の WeakRef。無い環境では rows に強く持つ）, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
+const PRG2_WEAK = typeof WeakRef === 'function';
+function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
 const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0 };
 function prg2Off() { try { return typeof window !== 'undefined' && !!window.__PRG2_OFF; } catch (e) { return false; } }
 function prg2Pref() { try { return typeof localStorage !== 'undefined' && localStorage.getItem('dotnpb_prg2') === '1035' ? '1035' : 'new'; } catch (e) { return 'new'; } }
@@ -70,7 +72,7 @@ function prg2Reason(r, rowId, hist, mode) {
   else { cands.sort((a, b) => a.h - b.h || (a.id < b.id ? -1 : 1)); pick = cands.find(x => !hist.has(x.t)) || null; if (!pick) { pick = cands[0]; excluded = true; PRG2_ST.allExcluded++; } }
   if (!pick) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   if (pick.t !== orig) PRG2_ST.changed++; else PRG2_ST.kept++;
-  return { ...base, variantId: pick.id, text: pick.t, ok: true, cand: cands.length, excluded };
+  return { ...base, variantId: pick.id, text: pick.t === orig ? orig : pick.t, ok: true, cand: cands.length, excluded };  // 同じ文は記録の文字をそのまま持つ（メモの大きさ）
 }
 // 1つの行（記録の行か、投げる前の写し）の文。win＝その球団の直前の行の文の集まりの並び
 function prg2RowOut(x, win, mode) {
@@ -82,7 +84,7 @@ function prg2RowOut(x, win, mode) {
 // 試合の行を順に作る（メモ）。g＝{ key, rows }。rows は記録の順（両球団）
 function prg2Game(g, mode) {
   const key = String(g.key) + '|' + mode + '|' + PRG2_DICT; let M = PRG2_MEMO.get(key);
-  if (!M || M.rows !== g.rows || M.n > g.rows.length) { M = { key, rows: g.rows, n: 0, res: new Map(), win: new Map() }; if (PRG2_MEMO.size >= PRG2_MEMO_MAX) PRG2_MEMO.delete(PRG2_MEMO.keys().next().value); PRG2_MEMO.set(key, M); }
+  if (!M || prg2RowsOf(M) !== g.rows || M.n > g.rows.length) { M = { key, rows: PRG2_WEAK ? null : g.rows, ref: PRG2_WEAK ? new WeakRef(g.rows) : null, n: 0, res: new Map(), win: new Map() }; if (PRG2_MEMO.size >= PRG2_MEMO_MAX) PRG2_MEMO.delete(PRG2_MEMO.keys().next().value); PRG2_MEMO.set(key, M); }
   for (; M.n < g.rows.length; M.n++) {
     const x = g.rows[M.n]; if (!x) continue; PRG2_ST.rows++;
     const w = M.win.get(x.team) || []; const out = prg2RowOut(x, w, mode);

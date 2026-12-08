@@ -67,7 +67,8 @@ PYEOF
 diff out/dot-npb.$BN.html out/dot-npb.$NAME.html > $O/diff_html.diff; echo "html diff lines $(grep -c '^[<>]' $O/diff_html.diff)"
 grep -o '"output_sha256": "[a-f0-9]*"' root90/var/$NAME/out/manifest.O53.json
 echo "refused/WARNING $(grep -c 'refused\|WARNING' work/ci4/build_$NAME.log)"
-for f in $(diff -rq $BM $M | grep -o 'tm_[A-Za-z0-9_]*\.js' | sort -u); do diff $BM/$f $M/$f > $O/mods_diff_$f.diff 2>/dev/null || true; done
+# 版2：土台の mods に無いモジュール（root90/build から写した物）は root90/build の物と比べ、新しいモジュールはそのまま写す（版1は空の差を書いていた）
+for f in $(diff -rq $BM $M | grep -o 'tm_[A-Za-z0-9_]*\.js' | sort -u); do if [ -e $BM/$f ]; then diff $BM/$f $M/$f > $O/mods_diff_$f.diff; elif [ -e root90/build/$f ]; then diff root90/build/$f $M/$f > $O/mods_diff_$f.diff; else cp $M/$f $O/$f.new; fi; done
 diff $BHD/README.md $HD/README.md > $O/README_${BHD#headless}_${HD#headless}.diff; diff $BHD/headless-api.js $HD/headless-api.js > $O/headless-api_${BHD#headless}_${HD#headless}.diff
 cp work/ci4/build_$NAME.log work/ci4/hlbuild_$NAME.log $O/ 2>/dev/null
 echo "BUILD_PRG0_DONE $NAME $(date +%T)"

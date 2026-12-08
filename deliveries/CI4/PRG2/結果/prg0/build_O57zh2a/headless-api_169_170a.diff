@@ -1,0 +1,13 @@
+246a247,250
+>   /* CI4 PRG2 PRG-0（読むだけ）：理由の生成 2.0 の文（本体の hlPrg2 が独立した写しを返す。記録・セーブ・乱数を変えない） */
+>   _prg2(what, a) { const N = this._need(); let f; try { f = this.ev('typeof hlPrg2 === "function" ? hlPrg2 : null'); } catch (e) { f = null; } if (typeof f !== 'function') throw new HeadlessError('NOT_AVAILABLE', 'このエンジンには理由の生成 2.0 がない（CI4 PRG2 PRG-0 から）'); const r = f(N, what, a || {}); if (r && r.error) throw new HeadlessError('BAD_ARGS', r.error); return { ok: true, ...r }; }
+>   getPitchReasons(a = {}) { return this._prg2('reasons', a); }
+>   getReasonDictionary(a = {}) { return this._prg2('dict', a); }
+454c458
+<         case 'getOwnSignHistory': out = this.getOwnSignHistory(A); break; case 'getOwnBatterySign': out = this.getOwnBatterySign(A); break;
+---
+>         case 'getOwnSignHistory': out = this.getOwnSignHistory(A); break; case 'getPitchReasons': out = this.getPitchReasons(A); break; case 'getReasonDictionary': out = this.getReasonDictionary(A); break; case 'getOwnBatterySign': out = this.getOwnBatterySign(A); break;
+469c473
+< const RO_METHODS = ['getCi4Mode', 'getCi4Shadow', 'getCi4Guard', 'getOwnSignHistory', 'getOwnBatterySign', 'getLeadDictionary', 'getReasonAudit', 'getCenterStats', 'getCountTable', 'getBatteryTable', 'getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOffseason', 'getOffseasonList', 'getRosterList', 'getTeamList', 'getDevList', 'getRecent', 'getSplits', 'searchPitches', 'getAwards', 'getBody', 'getScenario'];
+---
+> const RO_METHODS = ['getCi4Mode', 'getCi4Shadow', 'getCi4Guard', 'getOwnSignHistory', 'getOwnBatterySign', 'getLeadDictionary', 'getReasonAudit', 'getPitchReasons', 'getReasonDictionary', 'getCenterStats', 'getCountTable', 'getBatteryTable', 'getFieldingPhysics', 'getExtrasLog', 'getPhysicsStatus', 'getPhysicsSummary', 'getContactLog', 'getPhysicsCoverage', 'getPhysicsCalibration', 'getState', 'getRoster', 'getPlayerStats', 'getTeamStats', 'getPitchLog', 'getGameHighlights', 'getCatcherAnalysis', 'getLineupAnalysis', 'compareLineups', 'getSponsorAwards', 'getFanVotes', 'getOffseason', 'getOffseasonList', 'getRosterList', 'getTeamList', 'getDevList', 'getRecent', 'getSplits', 'searchPitches', 'getAwards', 'getBody', 'getScenario'];

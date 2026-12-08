@@ -1,0 +1,7 @@
+125c125,128
+<     for (const x of R) { const b = aiuiE('div', 'hrv-box', P); aiuiE('p', 'hrv-line', b, `${x.phase === 'agreement' ? '合意' : '要求'}：${x.text}`); aiuiE('p', 'aiui-note', b, `選んだ候補 ${x.ca ? alogPt(x.ca[0], x.ca[1], side) : `#${x.candidate}`}・比べた候補 ${x.aa ? alogPt(x.aa[0], x.aa[1], side) : x.alternative >= 0 ? `#${x.alternative}` : 'なし'}・寄与 ${x.delta}・観測時点 ${x.at}球・理由コード ${x.code}・型 ${x.template}・分類 ${x.group}`); } }
+---
+>     /* CI4 PRG2 PRG-0 D5：理由の文を理由の生成 2.0 の文にする（prg2AlogRow。切っているときは null で今までと同じ）。詳しい注に文面 ID・辞書の版・記録の文を足す */
+>     const P2 = R.length && typeof prg2AlogRow === 'function' ? prg2AlogRow(N, s.o, r) : null;
+>     R.forEach((x, j) => { const y = P2 && P2[j] ? P2[j] : null, b = aiuiE('div', 'hrv-box', P); aiuiE('p', 'hrv-line', b, `${x.phase === 'agreement' ? '合意' : '要求'}：${y ? y.text : x.text}`); aiuiE('p', 'aiui-note', b, `選んだ候補 ${x.ca ? alogPt(x.ca[0], x.ca[1], side) : `#${x.candidate}`}・比べた候補 ${x.aa ? alogPt(x.aa[0], x.aa[1], side) : x.alternative >= 0 ? `#${x.alternative}` : 'なし'}・寄与 ${x.delta}・観測時点 ${x.at}球・理由コード ${x.code}・型 ${x.template}・分類 ${x.group}` + (y ? `・文面 ${y.variantId}・辞書 ${PRG2_DICT}${y.text !== y.orig ? `・記録の文：${y.orig}` : ''}${y.ok ? '' : '（記録の文のまま）'}` : '')); });
+>     if (R.length && typeof prg2AlogToggle === 'function') prg2AlogToggle(P, go, s); }
