@@ -187,5 +187,170 @@
    },
    "err": []
   }
+ },
+ {
+  "id": "P7-B2-1",
+  "d": "canonical：同じ操作の列（physics-v1 を選ぶ → 3日進める → 参照 → 同じ request-id の再送 → 順位）を、コマンドライン（1回ずつ起動）と常駐で実行して、セーブ（ファイルのハッシュ・状態・乱数・時計・revision）と、すべての結果（時間・セーブの場所をのぞく）が同じ",
+  "st": "PASS",
+  "v": {
+   "cli": {
+    "file": "76907443b690e14e",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "resident": {
+    "file": "76907443b690e14e",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "results": [
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "advance",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report standings",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    }
+   ],
+   "errs": ""
+  }
+ },
+ {
+  "id": "P7-B2-2",
+  "d": "continuous：同じ操作の列（physics-v1 を選ぶ → 3日進める → 参照 → 同じ request-id の再送 → 順位）を、コマンドライン（1回ずつ起動）と常駐で実行して、セーブ（ファイルのハッシュ・状態・乱数・時計・revision）と、すべての結果（時間・セーブの場所をのぞく）が同じ",
+  "st": "PASS",
+  "v": {
+   "cli": {
+    "file": "76907443b690e14e",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "resident": {
+    "file": "76907443b690e14e",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "results": [
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "advance",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report physics",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "physics physics-v1",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    },
+    {
+     "cmd": "report standings",
+     "ok": [
+      true,
+      true
+     ],
+     "same": true
+    }
+   ],
+   "errs": ""
+  }
+ },
+ {
+  "id": "P7-B2-3",
+  "d": "canonical（1日ごとに読みなおす）と continuous（続けて進める）で、physics-v1 の3日のあとのセーブ（状態・乱数・時計）が同じ（説明書のとおり：O51 から、読みなおしても続けても結果は同じ）",
+  "st": "PASS",
+  "v": {
+   "canonical": {
+    "file": "76907443b690e14e",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   },
+   "continuous": {
+    "file": "76907443b690e14e",
+    "state": "9ee3f86f83e7fd0e",
+    "rng": 808312583,
+    "clock": 1.7600000000000013,
+    "revision": 3
+   }
+  }
  }
 ]

@@ -1,1 +1,12 @@
 heavy.sh: zh を待つ（見積もりの合計 2600 MiB＋8600／上限 13500・空き 14370 MiB・browser 1 big 0 zh 0 meas 0 hl 0）
+heavy.sh: zh を 127 秒待って始めた
+PASS B-COND {"hd":"headless160","engineSha256":"9a876c85a9fad352177e51c37d28acfabec7559a4e81872aaf501bc90e111e93","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"order":["legacy","shadow","shadow","legacy"],"node":"v22.23.5","cpus":4}
+RUN 2004 legacy 98655ms state 90a335555f932f53 save c55ca36d62f689a2 n 0
+RUN 2004 shadow 143441ms state 90a335555f932f53 save c55ca36d62f689a2 n 268005
+RUN 2004 shadow 142437ms state 90a335555f932f53 save c55ca36d62f689a2 n 268005
+RUN 2004 legacy 126607ms state 90a335555f932f53 save c55ca36d62f689a2 n 0
+PASS A-T3-2004 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"90a335555f932f53","save":"c55ca36d62f689a2","ai1035":"2d4ecffd6ed88549","plog":"123ee249877d26d5","done":140,"n":0},"shadow":{"state":"90a335555f932f53","save":"c55ca36d62f689a2","ai1035":"2d4ecffd6ed88549","plog":"123ee249877d26d5","done":140,"n":268005,"err":0},"shadow2n":268005}
+PASS A-T9-2004 {"ms":[["legacy",98655],["shadow",143441],["shadow",142437],["legacy",126607]],"legacyMean":112631,"shadowMean":142939,"ratio":1.269,"perPitchUs":{"n":268005,"median":45,"p99":285,"max":124634,"bin":10},"n":268005,"records":19757,"cap":20000,"dropped":248248,"games":841,"heapMB":[["legacy",1084],["shadow",604],["shadow",485],["legacy",1019]]}
+INFO A-T10-2004 {"n":268005,"manual":108,"reqN":267897,"sameReqRate":0.02794,"sameTypeRate":0.30843,"sameZoneRate":0.08336,"agrN":267897,"sameAgrRate":0.04277,"depthChangedRate":0.05971,"dqEdges":[0,0.0005,0.001,0.002,0.005,0.01,0.02,0.05,0.1],"dq":[75557,25752,37395,44352,27090,32311,24434,888,118],"dqMean":0.00609,"dqAgr":[79520,25079,36502,43550,26569,31736,23961,862,118],"dqAgrMean":0.00597,"nodesPer":205.53237,"since":{"y":2004,"gid":"2004-R-0-G-S-g1"}}
+RUN 2011 legacy 129880ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 0
+RUN 2011 shadow 167059ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 259455
