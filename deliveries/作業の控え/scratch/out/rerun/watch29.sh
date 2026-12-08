@@ -15,7 +15,7 @@
 # watch13.sh：watch12.sh の写しに、CI4 第2段.2b-2 の列（out/ci4e4/*.out、CI4E4_ の印、G-T の合否・UNVERIFIED）と r110（out/r110/wait_go.out）を足した。
 # watch14.sh：watch13.sh の写しに、CI4 第2段.2b-3 の列（out/ci4e5/*.out、CI4E5_ の印、I-T の合否・UNVERIFIED）と r111（out/r111/wait_go.out）を足した。
 # watch15.sh：watch14.sh の写しに、CI4 第2段.2c-1 の列（out/ci4f1/*.out、CI4F1_ の印、H-T の合否・TRK）と r112 を足した。
-# watch29.sh：watch28.sh の写しに、修正51-2 の T4 の3回目（out/f512/t4c_lane.out：EXIT・T4C_DONE・F512・FOUND）と、第3段.2 の列（out/s32/*.out：EXIT・S32_ の印）を足した。
+# watch29.sh：watch28.sh の写しに、修正51-2 の T4 の3回目（out/f512/t4c_lane.out out/f512/t4d_lane.out：EXIT・T4C_DONE・F512・FOUND）と、第3段.2 の列（out/s32/*.out：EXIT・S32_ の印）を足した。
 # watch28.sh：watch27.sh の写しに、本体B-1 の確かめの列（out/ci4b1/b1val_lane.out）・画面の試験（out/ci4b1/ui1/lane.out）と、修正51-2 の試合采配のやりなおし（out/f512/br2_lane.out）を足した。
 # watch27.sh：watch26.sh の写しに、本体B-1 の係数合わせの列（out/ci4b1/b1cal_lane.out：EXIT・B1CAL_ の印・FIT・CHECK）を足した。
 # watch26.sh：watch25.sh の写しに、修正51-2 の列（out/f512/f512_lane.out：EXIT・F512_ の印・REUSE・state_hash）を足した。
@@ -52,7 +52,7 @@ while true; do
     grep -aH -E "^EXIT [^ ]+ [0-9]+|B1VAL_|^CAL |^B1-T|^ERR" $S/out/ci4b1/b1val_lane.out 2>/dev/null
     grep -aH -E "^EXIT |_DONE" $S/out/ci4b1/ui1/lane.out 2>/dev/null
     grep -aH -E "^EXIT |F512_BR|BR[23]_DONE" $S/out/f512/br2_lane.out $S/out/f512/br3_lane.out 2>/dev/null
-    grep -aH -E "^EXIT |T4C_DONE|F512|FAIL|ERROR" $S/out/f512/t4c_lane.out 2>/dev/null
+    grep -aH -E "^EXIT |T4C_DONE|T4D_DONE|T4D_FOUND|F512|FAIL|ERROR" $S/out/f512/t4c_lane.out $S/out/f512/t4d_lane.out 2>/dev/null
     grep -aH -E "^EXIT [^ ]+ [0-9]+|S32_|^EXIT inputs|^(FAIL|UNVERIFIED) S32-T" $S/out/s32/*.out 2>/dev/null
     dmesg 2>/dev/null | grep -i "killed process" | sed 's/^/OOM:/'
   } | sed "s#$S/##" | sort -u > $S/out/rerun/cur.txt

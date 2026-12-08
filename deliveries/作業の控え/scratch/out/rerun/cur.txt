@@ -1,3 +1,4 @@
+OOM:[55663.057298] Memory cgroup out of memory: Killed process 1444 (node) total-vm:9742300kB, anon-rss:8921528kB, file-rss:2252kB, shmem-rss:0kB, UID:0 pgtables:180956kB oom_score_adj:0
 out/ci4/ci4_c2shot.out:CI4_C2SHOT_DONE 05:21:05
 out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
 out/ci4/ci4_c6ui.out:CI4_C6UI_DONE 06:01:24
@@ -136,6 +137,7 @@ out/ci4a4b/ci4a4_a.out:EXIT perf_152y_legacy_1 0 end=23:41:48 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_legacy_2 0 end=23:45:18 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_legacy_3 0 end=23:52:08 others_end=[6]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_legacy_4 0 end=23:59:48 others_end=[7]
+out/ci4a4b/ci4a4_a.out:EXIT perf_152y_legacy_5 0 end=00:24:37 others_end=[15]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_1 0 end=23:44:21 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_2 0 end=23:48:56 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_3 0 end=23:54:45 others_end=[10]
@@ -238,19 +240,29 @@ out/ci4b1/b1cal_lane.out:EXIT cap_2011F_102 0 end=23:21:19 others_end=[5]
 out/ci4b1/b1cal_lane.out:EXIT fit 0 end=23:41:23 others_end=[4]
 out/ci4b1/b1cal_lane.out:FIT act 1.096543 -> 1.091248 agr 1.382704 -> 1.379347 evals 417 830.848s
 out/ci4b1/b1cal_lane.out:FIT_DONE
+out/ci4b1/b1val_lane.out:B1-T4 PASS
+out/ci4b1/b1val_lane.out:B1-T5 FAIL missing []
+out/ci4b1/b1val_lane.out:B1-T5(a) PASS
+out/ci4b1/b1val_lane.out:B1-T5(b) PASS
+out/ci4b1/b1val_lane.out:B1-T5(c) PASS
+out/ci4b1/b1val_lane.out:B1-T5(d) FAIL
+out/ci4b1/b1val_lane.out:B1VAL_DONE 00:27:19
 out/ci4b1/b1val_lane.out:CAL headless156 F 2011 201 rec 259838 dropped 240240 act 1.0941 ece 0.0107 agr 1.3800 cap 0 state 0d5d8723327843e0 160s
 out/ci4b1/b1val_lane.out:CAL headless156 G 2004 201 rec 270894 dropped 251251 act 1.0876 ece 0.0117 agr 1.3789 cap 0 state 26337598269418a8 166s
 out/ci4b1/b1val_lane.out:CAL headless156 G 2007 201 rec 268476 dropped 249249 act 1.0913 ece 0.0107 agr 1.3761 cap 0 state a8e59d3e26e8171b 141s
+out/ci4b1/b1val_lane.out:CAL headless156 G 2013 201 rec 267116 dropped 247247 act 1.0858 ece 0.0120 agr 1.3833 cap 0 state 6205a1803b3c5b19 157s
 out/ci4b1/b1val_lane.out:CAL hl_b1v0 F 2011 201 rec 259838 dropped 240240 act 1.0992 ece 0.0194 agr 1.3834 cap 0 state 0d5d8723327843e0 155s
 out/ci4b1/b1val_lane.out:CAL hl_b1v0 G 2004 201 rec 270894 dropped 251251 act 1.0928 ece 0.0186 agr 1.3819 cap 0 state 26337598269418a8 158s
 out/ci4b1/b1val_lane.out:CAL hl_b1v0 G 2007 201 rec 268476 dropped 249249 act 1.0963 ece 0.0196 agr 1.3790 cap 0 state a8e59d3e26e8171b 144s
 out/ci4b1/b1val_lane.out:CAL hl_b1v0 G 2013 201 rec 267116 dropped 247247 act 1.0905 ece 0.0178 agr 1.3859 cap 0 state 6205a1803b3c5b19 155s
+out/ci4b1/b1val_lane.out:EXIT judge 0
 out/ci4b1/b1val_lane.out:EXIT val_2004G_201_headless156 0 end=23:51:47 others_end=[6]
 out/ci4b1/b1val_lane.out:EXIT val_2004G_201_hl_b1v0 0 end=23:48:22 others_end=[5]
 out/ci4b1/b1val_lane.out:EXIT val_2007G_201_headless156 0 end=00:07:18 others_end=[15]
 out/ci4b1/b1val_lane.out:EXIT val_2007G_201_hl_b1v0 0 end=00:02:26 others_end=[6]
 out/ci4b1/b1val_lane.out:EXIT val_2011F_201_headless156 0 end=23:59:24 others_end=[7]
 out/ci4b1/b1val_lane.out:EXIT val_2011F_201_hl_b1v0 0 end=23:56:16 others_end=[7]
+out/ci4b1/b1val_lane.out:EXIT val_2013G_201_headless156 0 end=00:27:19 others_end=[10]
 out/ci4b1/b1val_lane.out:EXIT val_2013G_201_hl_b1v0 0 end=00:13:18 others_end=[10]
 out/ci4b1/ui1/lane.out:EXIT b1ui_zg1 0
 out/ci4c/ci4c_a.out:B-T3 PASS
@@ -344,8 +356,15 @@ out/ci4c3/ci4c3_a.out:WAIT f282_lane 21:34:36
 out/ci4c3/ci4c3_b.out:EXIT compose 0
 out/ci4c3/ci4c3_b.out:EXIT judge_c2 0
 out/ci4c3/ci4c3_b.out:EXIT judge_c3 0
+out/ci4c3/ci4c3_b.out:EXIT qa_O57zf7 0 end=00:22:29 others_end=[16]
+out/ci4c3/ci4c3_b.out:EXIT qa_O57zf8 0 end=00:26:08 others_end=[13]
+out/ci4c3/ci4c3_b.out:EXIT qa_diff 0
+out/ci4c3/ci4c3_b.out:EXIT real_O57zf7 0 end=00:27:06 others_end=[10]
+out/ci4c3/ci4c3_b.out:EXIT real_O57zf8 0 end=00:28:46 others_end=[9]
+out/ci4c3/ci4c3_b.out:EXIT real_cmp 0
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf7_d0 0 end=00:14:35 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf7_d1 0 end=00:12:49 others_end=[10]
+out/ci4c3/ci4c3_b.out:EXIT sh_O57zf8_d0 0 end=00:18:43 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf8_d1 0 end=00:17:44 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT ui9_O57zf7_1 0 end=00:01:05 others_end=[6]
 out/ci4c3/ci4c3_b.out:EXIT ui9_O57zf7_2 0 end=00:06:58 others_end=[10]
@@ -675,6 +694,8 @@ out/f512/f512_lane.out:F512_BR dot-npb.O57zf9.html UNVERIFIED started=true lvDon
 out/f512/f512_lane.out:F512_DONE 00:00:00
 out/f512/f512_lane.out:state_hash d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
 out/f512/f512_lane.out:state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [37, 15, 43, 60, 42, 565], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [56, 56, 57, 656, 70, 64], 0)
+out/f512/t4c_lane.out:EXIT t4c 137 end=00:24:13
+out/f512/t4c_lane.out:T4C_DONE 00:24:13
 out/lane2/lane2.out:==> pre3 20:23:21
 out/lane2/lane2.out:==> s31_t2 20:34:05
 out/lane2/lane2.out:==> s31_t4 20:23:58
