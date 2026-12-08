@@ -1,0 +1,16 @@
+==> unit 13:06:59 others=[7]
+EXIT unit 0 end=13:08:18 others_end=[8]
+UNIT_PASS 15 
+==> t10_save 13:08:18 others=[8]
+EXIT t10_save 0 end=13:09:55 others_end=[8]
+B2A_T10_FAIL oldBuildStops,oldBuildNoAdvance {"legacyNoKey":true,"strictKey":true,"oldBuildStops":false,"oldBuildNoAdvance":false,"strictToLegacy":true,"tenDaysSame":true,"refuseLive":true,"refuseIlSave":true}
+==> t5_live 13:09:56 others=[8]
+EXIT t5_live 0 end=13:10:30 others_end=[8]
+B2A_T5 {"signCenterN":100,"req":100,"agr":100,"guardSign":100,"guardSignC":100,"planZoneN":109,"planZoneCenter":0,"autoReqCenter":0,"autoAgrCenter":0,"pzPlanN":109,"pzPlanEndC":0,"pzRteN":270,"pzRteC":0,"gPlanEndC":0,"gRteC":0}
+==> t16_cont 13:10:30 others=[8]
+EXIT t16_cont 0 end=13:11:43 others_end=[7]
+B2A2_T16 {"s":{"dec":19773,"copies":19773,"contN":50099,"contCenter":0,"contBadId":0,"rqN":1042574,"rqBad":0,"gCont":19761},"l":{"dec":19864,"copies":0,"gCont":0}}
+==> t17_hl 13:11:43 others=[7]
+EXIT t17_hl 0 end=13:12:05 others_end=[7]
+B2A2_T17HL {"a":[true,"liveAbort のあとの集計が試合采配の前と同じ"],"b":[true,"失敗して状態をもどしたあとの集計が命令の前と同じ"],"c":[false,"rebuilt が増えない・games は増えない・自動の数が 3 回の表の頭の数と同じ（数えなおさ�
+==> t10_diag_headless165_legacy 13:12:05 others=[7]
