@@ -273,6 +273,7 @@ out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf5 0 end=21:52:53 others_end=[3]
 out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf6 0 end=21:54:23 others_end=[3]
 out/ci4a5/a5_b.out:==> go 02:21:23
 out/ci4a5/a5_b.out:==> go 02:30:22
+out/ci4a5/a5_b.out:A5_B_DONE 06:59:34
 out/ci4a5/a5_b.out:EXIT gc_ze7_1 0 end=04:01:07 others_end=[7]
 out/ci4a5/a5_b.out:EXIT gc_ze7_2 0 end=04:38:48 others_end=[7]
 out/ci4a5/a5_b.out:EXIT gc_ze7_3 0 end=05:09:33 others_end=[7]
@@ -290,6 +291,7 @@ out/ci4a5/a5_b.out:EXIT gc_zf5_2 0 end=04:20:07 others_end=[7]
 out/ci4a5/a5_b.out:EXIT gc_zf5_3 0 end=05:01:11 others_end=[7]
 out/ci4a5/a5_b.out:EXIT gc_zf5_4 0 end=05:32:01 others_end=[5]
 out/ci4a5/a5_b.out:EXIT gc_zf5_5 0 end=05:50:41 others_end=[5]
+out/ci4a5/a5_b.out:EXIT gc_zf5_6 0 end=06:59:34 others_end=[6]
 out/ci4a5/a5_b.out:EXIT gc_zf6_1 0 end=04:03:37 others_end=[13]
 out/ci4a5/a5_b.out:EXIT gc_zf6_2 0 end=04:13:25 others_end=[9]
 out/ci4a5/a5_b.out:EXIT gc_zf6_3 0 end=05:23:30 others_end=[9]
@@ -345,6 +347,7 @@ out/ci4a5/a5_lane.out:EXIT quick_158 0 end=02:08:58 others_end=[5]
 out/ci4a5/a5_lane.out:EXIT same_hl 0 end=02:06:53 others_end=[6]
 out/ci4a5/a5_lane_inputsfail.out:A5_LANE_DONE 01:01:51
 out/ci4a5/a5_lane_inputsfail.out:EXIT inputs FAIL
+out/ci4a5/q.out:A5_Q_HOLD 07:08:54 markers zh.29894 zh.29895
 out/ci4a5/try/a5_157.log:CI4A5_DONE
 out/ci4a5/x/a5x_lane.out:A5X_LANE_DONE 01:50:19
 out/ci4a5/x/a5x_lane.out:EXIT x1_157 0 end=01:50:19
@@ -543,6 +546,7 @@ out/ci4b12/b12t_a.out:EXIT perf_160_legacy_4 0 end=06:45:39 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT perf_160_shadow_1 0 end=05:48:45 others_end=[5]
 out/ci4b12/b12t_a.out:EXIT perf_160_shadow_2 0 end=05:52:40 others_end=[5]
 out/ci4b12/b12t_a.out:EXIT perf_160_shadow_3 0 end=06:02:04 others_end=[10]
+out/ci4b12/b12t_a.out:EXIT perf_160_shadow_4 0 end=06:58:04 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT qcmp22 0
 out/ci4b12/b12t_a.out:EXIT quick_160 0 end=03:45:36 others_end=[9]
 out/ci4b12/b12t_a.out:EXIT same_hl 0 end=03:40:55 others_end=[9]
@@ -562,6 +566,7 @@ out/ci4b12/b12t_b.out:EXIT gc_zg2_1 0 end=05:52:22 others_end=[6]
 out/ci4b12/b12t_b.out:EXIT gc_zg2_2 0 end=06:47:35 others_end=[13]
 out/ci4b12/b12t_b.out:EXIT gc_zg2b_1 0 end=06:01:08 others_end=[13]
 out/ci4b12/b12t_b.out:EXIT gc_zg2b_2 0 end=06:44:27 others_end=[7]
+out/ci4b12/b12t_b.out:EXIT gc_zg2b_3 0 end=07:00:44 others_end=[10]
 out/ci4b12/b12t_b.out:EXIT gc_zg3_1 0 end=05:54:37 others_end=[5]
 out/ci4b12/b12t_b.out:EXIT gc_zg3_2 0 end=06:07:37 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT gc_zg3sh_1 0 end=05:58:16 others_end=[12]
@@ -1624,7 +1629,21 @@ out/s34/s34_b.out:EXIT sh_O57zg4_d1 0 end=03:59:38 others_end=[7]
 out/s34/s34_b.out:EXIT ui_O57zg4_1y 0 end=04:02:48 others_end=[8]
 out/s34/s34_b.out:EXIT ui_O57zg4_2y 0 end=04:03:55 others_end=[8]
 out/s34/s34_b.out:S34_B_DONE 05:47:43
+out/s35/q.out:EXIT s35_zg1_1 0 end=06:54:31 others_end=[0] load=2.55
+out/s35/q.out:EXIT s35_zg1_2 0 end=06:55:53 others_end=[0] load=2.08
+out/s35/q.out:EXIT s35_zg1_3 0 end=06:56:26 others_end=[0] load=1.93
+out/s35/q.out:EXIT s35_zg1_4 0 end=06:56:59 others_end=[0] load=1.75
+out/s35/q.out:EXIT s35_zg1b_1 0 end=06:55:04 others_end=[0] load=2.37
+out/s35/q.out:EXIT s35_zg1b_2 0 end=06:55:36 others_end=[0] load=2.19
+out/s35/q.out:EXIT s35_zg1b_3 0 end=06:56:10 others_end=[0] load=1.98
+out/s35/q.out:EXIT s35_zg1b_4 0 end=06:57:33 others_end=[0] load=1.95
+out/s35/q.out:EXIT s35_zg2_1 0 end=06:54:47 others_end=[0] load=2.66
+out/s35/q.out:EXIT s35_zg2_2 0 end=06:55:20 others_end=[0] load=2.33
+out/s35/q.out:EXIT s35_zg2_3 0 end=06:56:43 others_end=[0] load=1.87
+out/s35/q.out:EXIT s35_zg2_4 0 end=06:57:16 others_end=[0] load=2.11
+out/s35/q.out:S35_Q_DONE 06:57:33
 out/s35/q.out:S35_Q_HOLD 06:51:33 markers zh.24295 zh.24296
+out/s35/q.out:S35_Q_RELEASE 06:57:33
 out/s35/q.out:S35_Q_WAIT quiet=1 waited=161s others=0 06:54:14
 out/s35/smoke/smoke_zg2.log:EXIT smoke 0 06:50:44
 out/s35/smoke/smoke_zg2.log:S35_SAVE dot-npb.O57zg2.html {"ms":[733,457],"ret":[true,true],"ls":[false,false],"strMs":[159,135],"errs":[],"ns":2,"ok":true} content1 13873510 9ee6436c652ee8b5 errs 0 haikyu:ok:1266ms ci4p

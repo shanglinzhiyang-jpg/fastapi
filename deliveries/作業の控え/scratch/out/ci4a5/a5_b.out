@@ -164,3 +164,6 @@ SUMMARY {"file":"dot-npb.O57zf6.html","bytes":51516896,"runs":3,"bootReadyMs":28
 EXIT gc_ze7b_6 0 end=06:51:14 others_end=[7]
 SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2865,"loadEventMs":2781,"loadStateMs":143,"saveMs":386,"dayMs":3806,"frameMedianMs":66.6,"heapLoadedMB":122.4,"heapAfterDaysMB":335.3,"listenersAfterDays":127,"heapAfterGCMB":99.1,"e
 ==> gc_zf5_6 06:51:14 others=[7]
+EXIT gc_zf5_6 0 end=06:59:34 others_end=[6]
+SUMMARY {"file":"dot-npb.O57zf5.html","bytes":51514174,"runs":3,"bootReadyMs":2429,"loadEventMs":2351,"loadStateMs":144,"saveMs":355,"dayMs":3342,"frameMedianMs":33.3,"heapLoadedMB":123.5,"heapAfterDaysMB":325.8,"listenersAfterDays":127,"heapAfterGCMB":98.5,"e
+A5_B_DONE 06:59:34

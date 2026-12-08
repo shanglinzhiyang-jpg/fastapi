@@ -183,3 +183,6 @@ PERF {"hd":"headless160","mode":"legacy","ms":27290.004503,"cpuMs":26237.547,"us
 EXIT perf_159_shadow_4 0 end=06:48:45 others_end=[8]
 PERF {"hd":"headless159","mode":"shadow","ms":27041.108846,"cpuMs":33737.071,"userMs":33107.334,"sysMs":629.737,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":305,"max":9633,"bin":10}}
 ==> perf_160_shadow_4 06:48:45 others=[8]
+EXIT perf_160_shadow_4 0 end=06:58:04 others_end=[7]
+PERF {"hd":"headless160","mode":"shadow","ms":26187.952952,"cpuMs":29187.006,"userMs":28651.443,"sysMs":535.563,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":335,"max":8687,"bin":10}}
+==> perf_159_legacy_5 06:58:04 others=[7]

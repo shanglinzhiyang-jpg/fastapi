@@ -122,3 +122,6 @@ SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":29
 EXIT gc_zg3sh_3 0 end=06:52:28 others_end=[7]
 SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":3262,"loadEventMs":3147,"loadStateMs":247,"saveMs":445,"dayMs":4808,"frameMedianMs":50,"heapLoadedMB":121.8,"heapAfterDaysMB":353.7,"listenersAfterDays":127,"heapAfterGCMB":120.3,"er
 ==> gc_zg2b_3 06:52:28 others=[7]
+EXIT gc_zg2b_3 0 end=07:00:44 others_end=[10]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2498,"loadEventMs":2432,"loadStateMs":144,"saveMs":340,"dayMs":3035,"frameMedianMs":33.4,"heapLoadedMB":132.1,"heapAfterDaysMB":328.1,"listenersAfterDays":127,"heapAfterGCMB":99.4,"e
+==> gc_zg2_3 07:00:44 others=[9]

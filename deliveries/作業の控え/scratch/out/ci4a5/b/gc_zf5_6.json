@@ -1,0 +1,161 @@
+{
+ "summary": {
+  "file": "dot-npb.O57zf5.html",
+  "bytes": 51514174,
+  "runs": 3,
+  "bootReadyMs": 2429,
+  "loadEventMs": 2351,
+  "loadStateMs": 144,
+  "saveMs": 355,
+  "dayMs": 3342,
+  "frameMedianMs": 33.3,
+  "heapLoadedMB": 123.5,
+  "heapAfterDaysMB": 325.8,
+  "listenersAfterDays": 127,
+  "heapAfterGCMB": 98.5,
+  "errors": []
+ },
+ "runs": [
+  {
+   "run": 0,
+   "loadEventMs": 2349,
+   "bootReadyMs": 2380,
+   "heapTitle": {
+    "usedMB": 69.8,
+    "totalMB": 81.7,
+    "nodes": 2201,
+    "listeners": 81
+   },
+   "loadStateMs": 231,
+   "heapLoaded": {
+    "usedMB": 123.5,
+    "totalMB": 177.2,
+    "nodes": 2125,
+    "listeners": 88
+   },
+   "saveMs": [
+    370,
+    303,
+    370
+   ],
+   "dayMs": [
+    3829,
+    3591,
+    1839,
+    3582,
+    2908
+   ],
+   "frameMs": {
+    "median": 33.3,
+    "max": 50.1
+   },
+   "heapAfterDays": {
+    "usedMB": 341.7,
+    "totalMB": 379,
+    "nodes": 2124,
+    "listeners": 127
+   },
+   "heapAfterGC": {
+    "usedMB": 98.2,
+    "totalMB": 103.5,
+    "nodes": 2124,
+    "listeners": 88
+   },
+   "errors": []
+  },
+  {
+   "run": 1,
+   "loadEventMs": 2351,
+   "bootReadyMs": 2429,
+   "heapTitle": {
+    "usedMB": 70.3,
+    "totalMB": 82.5,
+    "nodes": 2201,
+    "listeners": 81
+   },
+   "loadStateMs": 144,
+   "heapLoaded": {
+    "usedMB": 114.3,
+    "totalMB": 177,
+    "nodes": 2125,
+    "listeners": 88
+   },
+   "saveMs": [
+    423,
+    281,
+    268
+   ],
+   "dayMs": [
+    3378,
+    3489,
+    2082,
+    3496,
+    2652
+   ],
+   "frameMs": {
+    "median": 33.4,
+    "max": 66.7
+   },
+   "heapAfterDays": {
+    "usedMB": 325.8,
+    "totalMB": 383.3,
+    "nodes": 2124,
+    "listeners": 127
+   },
+   "heapAfterGC": {
+    "usedMB": 99.3,
+    "totalMB": 102.7,
+    "nodes": 2124,
+    "listeners": 88
+   },
+   "errors": []
+  },
+  {
+   "run": 2,
+   "loadEventMs": 2730,
+   "bootReadyMs": 2856,
+   "heapTitle": {
+    "usedMB": 69.8,
+    "totalMB": 82.7,
+    "nodes": 2201,
+    "listeners": 81
+   },
+   "loadStateMs": 140,
+   "heapLoaded": {
+    "usedMB": 129.7,
+    "totalMB": 175.5,
+    "nodes": 2125,
+    "listeners": 88
+   },
+   "saveMs": [
+    301,
+    384,
+    355
+   ],
+   "dayMs": [
+    3342,
+    3281,
+    1918,
+    4063,
+    2510
+   ],
+   "frameMs": {
+    "median": 33.3,
+    "max": 50.1
+   },
+   "heapAfterDays": {
+    "usedMB": 322,
+    "totalMB": 385.6,
+    "nodes": 2124,
+    "listeners": 127
+   },
+   "heapAfterGC": {
+    "usedMB": 98.5,
+    "totalMB": 103.7,
+    "nodes": 2124,
+    "listeners": 88
+   },
+   "errors": []
+  }
+ ]
+}

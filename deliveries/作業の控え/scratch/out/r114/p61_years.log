@@ -1,1 +1,4 @@
 heavy.sh: zh を待つ（見積もりの合計 21200 MiB＋8600／上限 13500・空き 13786 MiB・browser 0 big 0 zh 2 meas 0 hl 1）
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/32118/cmdline: No such file or directory
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/32152/cmdline: No such file or directory
+heavy.sh: zh を 784 秒待って始めた
