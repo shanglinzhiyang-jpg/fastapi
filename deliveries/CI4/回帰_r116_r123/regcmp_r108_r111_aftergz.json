@@ -1,0 +1,71 @@
+{
+ "main": {
+  "A": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r108",
+  "B": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r111",
+  "countA": {
+   "FAIL": 28,
+   "INFO": 26,
+   "PASS": 752,
+   "一部": 3,
+   "対象外（EXT・P5）": 1,
+   "対象外（EXT）": 1,
+   "対象外（P1）": 1,
+   "対象外（P3-1）": 5,
+   "対象外（P3-1：簡略）": 1,
+   "未実装": 1,
+   "記録": 1
+  },
+  "countB": {
+   "FAIL": 28,
+   "INFO": 26,
+   "PASS": 752,
+   "一部": 3,
+   "対象外（EXT・P5）": 1,
+   "対象外（EXT）": 1,
+   "対象外（P1）": 1,
+   "対象外（P3-1）": 5,
+   "対象外（P3-1：簡略）": 1,
+   "未実装": 1,
+   "記録": 1
+  },
+  "items": {
+   "same": 820,
+   "changed": [],
+   "onlyA": [],
+   "onlyB": []
+  },
+  "exit": {
+   "changed": []
+  },
+  "failB": [
+   "bp2_api.json::BP2-A02",
+   "bp2_api.json::BP2-A05",
+   "bp2_api.log::BP2-A02",
+   "bp2_api.log::BP2-A05",
+   "bp4_commit.json::BP4-08",
+   "bp4_commit.log::BP4-08",
+   "bp5_map.log::MAP-13",
+   "bui.json::UI-02",
+   "bui.json::UI-03",
+   "bui.json::UI-05",
+   "bui.log::UI-02",
+   "bui.log::UI-03",
+   "bui.log::UI-05",
+   "mode_restore.json::M-3[physics-v1]",
+   "mode_restore.json::M-3[shadow]",
+   "mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]",
+   "mode_restore.json::M-4[shadow→legacy]",
+   "mode_restore.log::M-3",
+   "r44_hl.json::R44-坂田遼",
+   "r44_hl.log::R44-坂田遼",
+   "r46_hl.json::R46-05",
+   "r46_hl.log::R46-05",
+   "r47_hl.json::R47-09",
+   "r47_hl.log::R47-09",
+   "s2_open.json::L-1[直す前]",
+   "s2_open.json::L-2[直す前]",
+   "s2_open.json::U-4a[直した版]",
+   "s2_open.log::U-4a"
+  ]
+ }
+}
