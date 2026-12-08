@@ -673,6 +673,15 @@ out/ci4b12/build_O57zg3.out:BUILD_B12_DONE O57zg3 03:07:43
 out/ci4b12/build_O57zg3.out:EXIT rbc 0
 out/ci4b12/t7ref_lane.out:EXIT t7ref_159 0 end=03:43:14
 out/ci4b12/t7ref_lane.out:EXIT t7ref_160 0 end=03:45:49
+out/ci4b13/b13pre_lane.out:EXIT id_headless160_2004G_101 0 end=08:38:43 others_end=[4]
+out/ci4b13/b13pre_lane.out:EXIT id_headless164_2004G_101 0 end=08:41:09 others_end=[4]
+out/ci4b13/b13pre_lane.out:EXIT idcmp_2004G_101 0
+out/ci4b13/b13pre_lane.out:IDENT_LG_CMP {"a":"id_headless160_2004G_101.json","b":"id_headless164_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb
+out/ci4b13/build_O57zg5.out:BUILD_B13_DONE O57zg5 08:26:13
+out/ci4b13/build_O57zg5.out:EXIT rbc 0
+out/ci4b13/sameday_lane.out:B13SD_DONE 08:25:46
+out/ci4b13/sameday_lane.out:EXIT sd_2004G_101 0 end=08:23:20
+out/ci4b13/sameday_lane.out:EXIT sd_2011F_101 0 end=08:25:46
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0
@@ -1289,11 +1298,16 @@ out/r113/started.txt:r113 start 02:58:53
 out/r113/wait_go.out:R113-DONE 05:56:28
 out/r113/wait_go.out:r113 start 02:58:53
 out/r114/bp5_map.log:EXIT 1
+out/r114/done.txt:R101-DONE
 out/r114/p61_done.txt:P61-DONE
+out/r114/started.txt:r114 end 08:27:48
 out/r114/started.txt:r114 start 05:56:56
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 02:30:22
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15
+out/r114/wait_go.out:R114-DONE 08:27:48
 out/r114/wait_go.out:r114 start 05:56:56
+out/r115/started.txt:r115 start 08:27:58
+out/r115/wait_go.out:r115 start 08:27:58
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE

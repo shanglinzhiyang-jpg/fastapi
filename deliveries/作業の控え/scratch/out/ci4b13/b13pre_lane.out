@@ -1,0 +1,9 @@
+==> id_headless160_2004G_101 08:36:43 others=[4]
+EXIT id_headless160_2004G_101 0 end=08:38:43 others_end=[4]
+IDENT_LG headless160 ci4s-v2 200 422dbb3fb5a714bb hadLg 200
+==> id_headless164_2004G_101 08:38:43 others=[4]
+EXIT id_headless164_2004G_101 0 end=08:41:09 others_end=[4]
+IDENT_LG headless164 ci4s-v3 200 422dbb3fb5a714bb hadLg 200
+EXIT idcmp_2004G_101 0
+IDENT_LG_CMP {"a":"id_headless160_2004G_101.json","b":"id_headless164_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb3fb5a714bb","same":true}
+==> id_headless160_2011F_101 08:41:09 others=[4]
