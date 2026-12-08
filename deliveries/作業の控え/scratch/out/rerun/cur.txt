@@ -21,6 +21,8 @@ out/b2b5/probe15.log:PROBE {"false|C||risk":5629,"false|P||risk":135,"true|M|MAN
 out/b2b6/a/own6_161.log:CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
 out/b2b6/b6_lane.out:CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
 out/b2b6/b6_lane.out:EXIT own6_161 143 end=02:58:29 others_end=[4]
+out/b2b6/b6_lane.out:EXIT quick_161 0 end=03:15:11 others_end=[7]
+out/b2b6/b6_lane.out:EXIT same_hl 0 end=03:09:27 others_end=[7]
 out/ci4/ci4_c2shot.out:CI4_C2SHOT_DONE 05:21:05
 out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
 out/ci4/ci4_c6ui.out:CI4_C6UI_DONE 06:01:24
@@ -247,12 +249,19 @@ out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf6 0 end=21:54:23 others_end=[3]
 out/ci4a5/a5_b.out:==> go 02:21:23
 out/ci4a5/a5_b.out:==> go 02:30:22
 out/ci4a5/a5_b.out:EXIT perf_ze7_1 0 end=02:39:41 others_end=[5]
+out/ci4a5/a5_b.out:EXIT perf_ze7_2 0 end=03:08:02 others_end=[7]
+out/ci4a5/a5_b.out:EXIT perf_ze7_3 0 end=03:14:38 others_end=[8]
+out/ci4a5/a5_b.out:EXIT perf_ze7_4 0 end=03:18:34 others_end=[9]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_1 0 end=02:53:53 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_2 0 end=03:03:27 others_end=[11]
+out/ci4a5/a5_b.out:EXIT perf_ze7b_3 0 end=03:12:36 others_end=[8]
+out/ci4a5/a5_b.out:EXIT perf_ze7b_4 0 end=03:17:19 others_end=[9]
 out/ci4a5/a5_b.out:EXIT perf_zf6_1 0 end=02:44:43 others_end=[4]
 out/ci4a5/a5_b.out:EXIT perf_zf6_2 0 end=02:54:55 others_end=[5]
+out/ci4a5/a5_b.out:EXIT perf_zf6_3 0 end=03:15:59 others_end=[13]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_1 0 end=02:49:41 others_end=[4]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_2 0 end=03:00:24 others_end=[8]
+out/ci4a5/a5_b.out:EXIT perf_zf6sh_3 0 end=03:10:24 others_end=[10]
 out/ci4a5/a5_lane.out:A5_LANE_DONE 02:14:08
 out/ci4a5/a5_lane.out:CI4A5_DONE
 out/ci4a5/a5_lane.out:EXIT a3_157 0 end=01:16:19 others_end=[8]
@@ -346,10 +355,12 @@ out/ci4b1/t/b1t_a.out:EXIT perf_155_shadow_1 0 end=02:17:50 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_155_shadow_2 0 end=02:19:36 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_155_shadow_3 0 end=02:31:08 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_155_shadow_4 0 end=02:53:02 others_end=[4]
+out/ci4b1/t/b1t_a.out:EXIT perf_155_shadow_5 0 end=03:14:37 others_end=[7]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_legacy_1 0 end=02:17:29 others_end=[2]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_legacy_2 0 end=02:19:04 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_legacy_3 0 end=02:21:31 others_end=[4]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_legacy_4 0 end=02:48:34 others_end=[4]
+out/ci4b1/t/b1t_a.out:EXIT perf_156_legacy_5 0 end=03:08:36 others_end=[7]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_1 0 end=02:18:27 others_end=[2]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_2 0 end=02:20:16 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_3 0 end=02:38:43 others_end=[8]
@@ -421,10 +432,12 @@ out/ci4b1/t/b1t_b.out:EXIT qa_diff 1
 out/ci4b1/t/b1t_b.out:EXIT sh_O57zg1_d0 0 end=23:55:53 others_end=[8]
 out/ci4b1/t/b1t_b.out:EXIT sh_O57zg1_d1 0 end=23:54:19 others_end=[7]
 out/ci4b1/ui1/lane.out:EXIT b1ui_zg1 0
+out/ci4b12/b12cal_lane.out:B12CAL_DONE 03:05:02
 out/ci4b12/b12cal_lane.out:EXIT cap_2004G_101 0 end=02:42:16 others_end=[5]
 out/ci4b12/b12cal_lane.out:EXIT cap_2004G_102 0 end=02:47:16 others_end=[4]
 out/ci4b12/b12cal_lane.out:EXIT cap_2011F_101 0 end=02:52:21 others_end=[5]
 out/ci4b12/b12cal_lane.out:EXIT cap_2011F_102 0 end=02:55:15 others_end=[5]
+out/ci4b12/b12cal_lane.out:EXIT fit 0 end=03:05:02 others_end=[8]
 out/ci4b12/b12pre_lane.out:B12PRE_DONE 02:33:06
 out/ci4b12/b12pre_lane.out:EXIT id157_2004G_101 0 end=02:18:57
 out/ci4b12/b12pre_lane.out:EXIT id157_2011F_101 0 end=02:19:01
@@ -437,8 +450,11 @@ out/ci4b12/b12pre_lane.out:EXIT lg_2011F_101 0 end=02:33:06
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2004G_101.json","b":"idk1_2004G_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"1f8713073e45fae1","allB":"1f8713073e45fae1","same":true}
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2011F_101.json","b":"idk1_2011F_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"779dbcfda101e7b0","allB":"779dbcfda101e7b0","same":true}
 out/ci4b12/b12pre_lane.out:LG_OK
+out/ci4b12/b12val_lane.out:EXIT val_2004G_301_hl_b1v0 0 end=03:18:05 others_end=[14]
 out/ci4b12/build_B12K1.out:BUILD_B12_DONE B12K1 02:15:44
 out/ci4b12/build_B12K1.out:EXIT rbc 0
+out/ci4b12/build_O57zg3.out:BUILD_B12_DONE O57zg3 03:07:43
+out/ci4b12/build_O57zg3.out:EXIT rbc 0
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0

@@ -1,0 +1,5 @@
+==> val_2004G_301_hl_b1v0 03:09:45 others=[8]
+EXIT val_2004G_301_hl_b1v0 0 end=03:18:05 others_end=[14]
+CAL hl_b1v0 G 2004 301 rec 269762 dropped 250250 act 1.0937 ece 0.0192 agr 1.3821 cap 0 state f3c697e412c8a954 171s
+CI4_CAL_DONE
+==> val_2004G_301_headless157 03:18:05 others=[12]

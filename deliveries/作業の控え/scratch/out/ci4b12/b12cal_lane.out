@@ -20,3 +20,8 @@ CAPCMP 2011F_101 B-1 {'rec': '257937', 'cap': '64467', 'state': 'e75f7d99473b8eb
 CAPCMP 2011F_102 B-1 {'rec': '256304', 'cap': '64057', 'state': 'fe45904849f25b8c'} B12K1 {'rec': '256304', 'cap': '64057', 'state': 'fe45904849f25b8c'} SAME
 CAPCMP_ALL SAME
 ==> fit 02:55:15 others=[5]
+EXIT fit 0 end=03:05:02 others_end=[8]
+START act 1.091161 agr 1.379449 22.111s
+FIT act 1.096442 -> 1.091150 agr 1.382680 -> 1.379437 evals 195 376.975s
+FIT_DONE
+B12CAL_DONE 03:05:02

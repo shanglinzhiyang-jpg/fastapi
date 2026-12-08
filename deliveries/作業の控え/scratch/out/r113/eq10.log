@@ -1,0 +1,4 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 8466 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 84 秒待って始めた
+{"days":10,"seed":7,"msBrowser":29009,"msHeadless":5,"same":true,"diff":[],"phys":{"mode":"legacy","browser":{"inst":false,"decided":0},"headless":{"inst":false,"decided":0}},"physOk":null,"browser":{"day":11,"done":21,"st":"3726fbfd8b8844bc","bs":"468424e6995e51a9","ps":"1f3a98e01a3f83ca","log":"e346b4d4da5b4621","hrp":"113cb6fbd14696de","apa":"6b63591332df33ce"},"headless":{"day":11,"done":21,"st":"3726fbfd8b8844bc","bs":"468424e6995e51a9","ps":"1f3a98e01a3f83ca","log":"e346b4d4da5b4621","hrp":"113cb6fbd14696de","apa":"6b63591332df33ce"},"headlessErrors":[],"browserErrors":[]}
+EXIT 0

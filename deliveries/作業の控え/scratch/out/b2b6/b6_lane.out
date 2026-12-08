@@ -7,3 +7,8 @@ PASS B6-T3b {"mark":{"pa":4,"aim":"st","hr":true,"inning":1,"half":"bottom"},"my
 PASS B6-T3c {"rows":5703,"games":37,"i1":[],"i2":[],"forcedOther":22,"tally":{"false|C|":5505,"false|P|":158,"true|M|MANUAL":12,"true|C|":22,"false|C|FORK-HIGH":4,"false|C|CENTER-02":2}}
 CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
 ==> same_hl 02:58:29 others=[4]
+EXIT same_hl 0 end=03:09:27 others_end=[7]
+SAME-ALL PASS
+==> quick_161 03:09:27 others=[11]
+EXIT quick_161 0 end=03:15:11 others_end=[7]
+==> own2_161 03:15:11 others=[7]

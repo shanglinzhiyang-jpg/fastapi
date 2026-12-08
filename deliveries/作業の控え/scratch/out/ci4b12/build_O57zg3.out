@@ -1,0 +1,12 @@
+==> build O57zg3 03:07:14
+PATCH_B12_OK ci4s-v2 K
+SYNTAX OK
+Files work/s32/mods_O57zg2/tm_O53_99_zzci4b.js and work/ci4b12/mods_O57zg3/tm_O53_99_zzci4b.js differ
+ALREADY
+O57zg3 be13316b676a1edf
+EXIT rbc 0
+html diff lines 27 removed 5
+engine diff lines (headless161) 31 removed 7
+"output_sha256": "be13316b676a1edfb7c4902a9977c62516e88a3b840713be01ac9d4901e45b9b"
+refused/WARNING 0
+BUILD_B12_DONE O57zg3 03:07:43
