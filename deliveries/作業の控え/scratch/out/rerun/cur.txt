@@ -1,4 +1,5 @@
 OOM:[55663.057298] Memory cgroup out of memory: Killed process 1444 (node) total-vm:9742300kB, anon-rss:8921528kB, file-rss:2252kB, shmem-rss:0kB, UID:0 pgtables:180956kB oom_score_adj:0
+out/b2b5/probe15.log:PROBE {"false|C||risk":5629,"false|P||risk":135,"true|M|MANUAL|riskNull":12,"true|C||risk":22,"false|C|FORK-HIGH|risk":4,"false|C|CENTER-02|risk":2}
 out/ci4/ci4_c2shot.out:CI4_C2SHOT_DONE 05:21:05
 out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
 out/ci4/ci4_c6ui.out:CI4_C6UI_DONE 06:01:24
@@ -222,6 +223,8 @@ out/ci4a4b/ci4a4_b.out:EXIT perf_zf6sh_5 0 end=22:29:35 others_end=[6]
 out/ci4a4b/ci4a4_b.out:EXIT perf_zf6sh_6 0 end=22:33:39 others_end=[6]
 out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf5 0 end=21:52:53 others_end=[3]
 out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf6 0 end=21:54:23 others_end=[3]
+out/ci4a5/a5_lane_inputsfail.out:A5_LANE_DONE 01:01:51
+out/ci4a5/a5_lane_inputsfail.out:EXIT inputs FAIL
 out/ci4b/ci4b_a.out:B-T3 PASS
 out/ci4b/ci4b_a.out:EXIT audcmp 0
 out/ci4b/ci4b_a.out:EXIT quick 0
@@ -268,6 +271,41 @@ out/ci4b1/b1val_lane.out:EXIT val_2011F_201_headless156 0 end=23:59:24 others_en
 out/ci4b1/b1val_lane.out:EXIT val_2011F_201_hl_b1v0 0 end=23:56:16 others_end=[7]
 out/ci4b1/b1val_lane.out:EXIT val_2013G_201_headless156 0 end=00:27:19 others_end=[10]
 out/ci4b1/b1val_lane.out:EXIT val_2013G_201_hl_b1v0 0 end=00:13:18 others_end=[10]
+out/ci4b1/t/b1t_a.out:EXIT fix2_156 0 end=00:07:24 others_end=[13]
+out/ci4b1/t/b1t_a.out:EXIT fix2_cmp 0
+out/ci4b1/t/b1t_a.out:EXIT memo_156 0 end=00:13:29 others_end=[10]
+out/ci4b1/t/b1t_a.out:EXIT memo_cmp 0
+out/ci4b1/t/b1t_a.out:EXIT n1_155 0 end=00:52:52 others_end=[14]
+out/ci4b1/t/b1t_a.out:EXIT own2_155 0 end=00:28:22 others_end=[9]
+out/ci4b1/t/b1t_a.out:EXIT own2_156 0 end=00:38:41 others_end=[10]
+out/ci4b1/t/b1t_a.out:EXIT own2_cmp 0
+out/ci4b1/t/b1t_a.out:EXIT qcmp22 0
+out/ci4b1/t/b1t_a.out:EXIT quick_156 0 end=00:05:49 others_end=[5]
+out/ci4b1/t/b1t_a.out:EXIT same_hl 0 end=00:03:18 others_end=[6]
+out/ci4b1/t/b1t_a.out:EXIT shA_155 0 end=00:43:17 others_end=[10]
+out/ci4b1/t/b1t_a.out:EXIT shA_156 0 end=00:46:47 others_end=[10]
+out/ci4b1/t/b1t_a.out:EXIT shA_cmp 0
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9_1 0 end=00:04:54 others_end=[6]
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9_2 0 end=00:26:24 others_end=[15]
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9_3 0 end=00:36:49 others_end=[11]
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9_4 0 end=00:45:35 others_end=[10]
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9b_1 0 end=00:14:02 others_end=[16]
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9b_2 0 end=00:23:20 others_end=[11]
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9b_3 0 end=00:30:04 others_end=[9]
+out/ci4b1/t/b1t_b.out:EXIT perf_zf9b_4 0 end=00:42:59 others_end=[13]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1_1 0 end=00:07:16 others_end=[10]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1_2 0 end=00:18:01 others_end=[10]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1_3 0 end=00:40:26 others_end=[10]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1_4 0 end=00:50:24 others_end=[10]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1sh_1 0 end=00:10:42 others_end=[15]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1sh_2 0 end=00:20:19 others_end=[10]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1sh_3 0 end=00:28:39 others_end=[10]
+out/ci4b1/t/b1t_b.out:EXIT perf_zg1sh_4 0 end=00:54:08 others_end=[9]
+out/ci4b1/t/b1t_b.out:EXIT qa_O57zf9 0 end=23:59:37 others_end=[7]
+out/ci4b1/t/b1t_b.out:EXIT qa_O57zg1 0 end=00:02:22 others_end=[7]
+out/ci4b1/t/b1t_b.out:EXIT qa_diff 1
+out/ci4b1/t/b1t_b.out:EXIT sh_O57zg1_d0 0 end=23:55:53 others_end=[8]
+out/ci4b1/t/b1t_b.out:EXIT sh_O57zg1_d1 0 end=23:54:19 others_end=[7]
 out/ci4b1/ui1/lane.out:EXIT b1ui_zg1 0
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
@@ -371,6 +409,7 @@ out/ci4c3/ci4c3_b.out:EXIT sh_O57zf7_d1 0 end=00:12:49 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf8_d0 0 end=00:18:43 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf8_d1 0 end=00:17:44 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT ui4_O57zf7_1 0 end=00:37:38 others_end=[13]
+out/ci4c3/ci4c3_b.out:EXIT ui4_O57zf7_2 0 end=00:52:50 others_end=[13]
 out/ci4c3/ci4c3_b.out:EXIT ui4_O57zf8_1 0 end=00:45:32 others_end=[12]
 out/ci4c3/ci4c3_b.out:EXIT ui9_O57zf7_1 0 end=00:01:05 others_end=[6]
 out/ci4c3/ci4c3_b.out:EXIT ui9_O57zf7_2 0 end=00:06:58 others_end=[10]
@@ -704,8 +743,12 @@ out/f512/t4c_lane.out:EXIT t4c 137 end=00:24:13
 out/f512/t4c_lane.out:T4C_DONE 00:24:13
 out/f512/t4d_lane.out:EXIT t4d_27 0 end=00:37:42
 out/f512/t4d_lane.out:EXIT t4d_28 0 end=00:44:38
+out/f512/t4d_lane.out:EXIT t4d_29 0 end=00:51:22
+out/f512/t4d_lane.out:EXIT t4d_30 0 end=00:56:01
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":27,"days":60,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":28,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":29,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":30,"days":60,"found":false}]}
 out/lane2/lane2.out:==> pre3 20:23:21
 out/lane2/lane2.out:==> s31_t2 20:34:05
 out/lane2/lane2.out:==> s31_t4 20:23:58
@@ -890,15 +933,20 @@ out/s31t/s31_b.out:S31_B_DONE 21:32:25
 out/s32/build.out:BUILD_S32_DONE O57zg2 00:14:57
 out/s32/build.out:EXIT rbc 0
 out/s32/mksave.out:S32_MKSAVE_DONE
+out/s32/s32_a.out:EXIT same_hl 0 end=00:59:31 others_end=[8]
 out/s32/s32_a.out:EXIT t4m_156 0 end=00:45:44 others_end=[11]
 out/s32/s32_a.out:EXIT t4m_157 0 end=00:41:39 others_end=[12]
 out/s32/s32_a.out:S32_T4M_DONE headless156 liveRowsHash d27b4b2eeb8ca1d5
 out/s32/s32_a.out:S32_T4M_DONE headless157 liveRowsHash d27b4b2eeb8ca1d5
 out/s32/s32_b.out:EXIT clockprobe 0 end=00:39:38 others_end=[10]
+out/s32/s32_b.out:EXIT qa_O57zg2 0 end=00:48:53 others_end=[10]
+out/s32/s32_b.out:EXIT qa_diff 0
 out/s32/s32_b.out:EXIT sh_O57zg2_d0 0 end=00:44:05 others_end=[10]
 out/s32/s32_b.out:EXIT sh_O57zg2_d1 0 end=00:41:27 others_end=[11]
+out/s32/s32_b.out:EXIT ui_O57zg2_1y 0 end=00:53:07 others_end=[9]
 out/s32/s32_b.out:S32_CLOCKPROBE dot-npb.O57zf4.html draw 1 AB 2 CD 1 CE 4 clock 1 unexplained 1 cond1 false cond2 false exclude null
 out/s32/s32_b.out:S32_T7_NOEXCL clockprobe の条件が成り立たない（exclude が無い）：S32-T7 は UNVERIFIED
+out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not defined' } errs 0 haikyu:ok:1278ms ci4plog:ok:934ms catcher:ok:2563ms cols [{"y":2004,"np":267667,"hx":267667}]
 work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54
