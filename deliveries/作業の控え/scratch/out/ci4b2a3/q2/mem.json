@@ -1,0 +1,1 @@
+{"hd":"headless169","what":"mem","seed":21,"games":853,"autoN":273377,"jsonMB":0.051,"heapFreedMB":0.188,"heapBeforeMB":1050.892,"heapAfterMB":1050.703,"guardMemMB":0.188,"resetGames":0,"note":"判定は jsonMB と heapFreedMB の大きいほう（guardMemMB）"}

@@ -1,0 +1,23 @@
+B2A_Q_HOLD 20:31:54 markers zh.9584 zh.9585
+B2A_Q_WAIT quiet=1 waited=0s others=0 20:31:54
+==> perf_legacy_1 20:31:54 others=[0] quiet=1 load=1.72
+EXIT perf_legacy_1 0 end=20:32:13 others_end=[0] load=1.63
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":16691.501501,"cpuMs":22716.195,"games":127,"autoN":40990}
+==> perf_strict_1 20:32:13 others=[0] quiet=1 load=1.63
+EXIT perf_strict_1 0 end=20:32:33 others_end=[0] load=1.78
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":19058.498497,"cpuMs":26357.308,"games":128,"autoN":41343}
+==> perf_strict_2 20:32:33 others=[0] quiet=1 load=1.78
+EXIT perf_strict_2 0 end=20:32:53 others_end=[0] load=1.56
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":18348.38821,"cpuMs":25374.821,"games":128,"autoN":41343}
+==> perf_legacy_2 20:32:53 others=[0] quiet=1 load=1.56
+EXIT perf_legacy_2 0 end=20:33:11 others_end=[0] load=1.46
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":16316.513506,"cpuMs":22276.652,"games":127,"autoN":40990}
+==> perf_legacy_3 20:33:11 others=[0] quiet=1 load=1.46
+EXIT perf_legacy_3 0 end=20:33:30 others_end=[0] load=1.33
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":18212.642675,"cpuMs":24937.13,"games":127,"autoN":40990}
+==> perf_strict_3 20:33:30 others=[0] quiet=1 load=1.33
+EXIT perf_strict_3 0 end=20:33:50 others_end=[0] load=1.38
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":18376.546363,"cpuMs":25362.082,"games":128,"autoN":41343}
+B2A_COMPOSE t12 {"ratioMedian3": 1.1170365899746855, "guardMemMB": 0.188}
+B2A_Q_RELEASE 20:33:50
+B2A_Q_DONE 20:33:50
