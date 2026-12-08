@@ -573,5 +573,11 @@ work/s3/r127r_mode/bad_11.json	5137614	19d0cf4115c8b828
 work/s3/r127r_mode/bad_16.json	5137613	7b65374ae475b281
 work/s3/r127r_mode/bad_6.json	5137624	2254b1010e69ff73
 work/s3/r127r_mode/base.json	5137602	30e26ac6df0e9baf
+work/s3/r127r_mr/s2_legacy.browser.json	5137065	bbd279c48df55b08
+work/s3/r127r_mr/s2_legacy.json	5137602	30e26ac6df0e9baf
+work/s3/r127r_mr/s2_physics-v1.browser.json	5532570	ff1ce7627a9dabc6
+work/s3/r127r_mr/s2_physics-v1.json	5533106	fe57865d7992b390
+work/s3/r127r_mr/s2_shadow.browser.json	5137107	f98af19f8579eefe
+work/s3/r127r_mr/s2_shadow.json	5137644	b7f7335f904e29a1
 work/s32/in/s32_1y.json	15285727	758a0134dde5e455
 work/s32/in/s32_2y.json	22432016	04d80379642fd84f

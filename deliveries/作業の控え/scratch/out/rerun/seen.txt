@@ -1574,7 +1574,10 @@ out/r116/wait_go.out:r116 start 10:26:30
 out/r126/started.txt:GZ 94 files 579347729 -> 144342719 bytes
 out/r126/wait_go.out:R126-DONE 13:53:44
 out/r126/wait_go.out:r126 start 12:10:03
+out/r127/started.txt:GZ 94 files 579060471 -> 144057446 bytes
+out/r127/wait_go.out:R127-DONE 15:36:08
 out/r127/wait_go.out:r127 start 13:53:59
+out/r128/wait_go.out:r128 start 15:36:18
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE

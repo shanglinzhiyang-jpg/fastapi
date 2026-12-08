@@ -1519,7 +1519,10 @@ out/r116/wait_go.out:r116 start 10:26:30
 out/r126/started.txt:GZ 94 files 579347729 -> 144342719 bytes
 out/r126/wait_go.out:R126-DONE 13:53:44
 out/r126/wait_go.out:r126 start 12:10:03
+out/r127/started.txt:GZ 94 files 579060471 -> 144057446 bytes
+out/r127/wait_go.out:R127-DONE 15:36:08
 out/r127/wait_go.out:r127 start 13:53:59
+out/r128/wait_go.out:r128 start 15:36:18
 out/rl/rl_a.out:EXIT quick 0
 out/rl/rl_a.out:EXIT same_hl 0
 out/rl/rl_a2.out:EXIT innsave 0
