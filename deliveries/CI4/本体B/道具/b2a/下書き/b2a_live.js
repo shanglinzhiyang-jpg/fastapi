@@ -8,6 +8,10 @@
 const fs = require('fs'), path = require('path');
 const a = process.argv.slice(2), hd = a[0], outF = a[1], opt = (k, d) => { const i = a.indexOf('--' + k); return i > 1 ? a[i + 1] : d; };
 const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
+// 自分の試合が無い日（NO_GAME）は1試合進めてやり直す（本体A-4 の ci4_a4.js の startLive と同じ。3回まで）
+const startLive = async H => { const t = () => H.run({ command: 'liveStart', args: { notify: 'every' } }); let ls = await t();
+  for (let i = 0; i < 3 && (ls.ok === false || ls.done); i++) { if (ls.ok === false && !(ls.error && ls.error.code === 'NO_GAME')) break; await run(H, 'advanceGames', { n: 1 }); ls = await t(); }
+  if (!ls || ls.ok === false) throw new Error('liveStart ' + JSON.stringify(ls && ls.error)); return ls; };
 (async () => {
   const seed = Number(opt('seed', 51)), team = opt('team', 'G'), games = Number(opt('games', 2));
   const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
@@ -15,13 +19,13 @@ const run = async (H, command, args) => { const r = await H.run({ command, args:
   await run(H, 'newSeason', { team }); await run(H, 'setCi4Mode', { mode: 'strict' });
   const rows = []; H.w.__b2aT5 = (st, q, d, policy) => {
     const N = st && st.ctx && st.ctx.N, my = N && N.mgr && N.mgr.team; if (!my || !st.F || !st.F.T || st.F.T.id !== my) return;   // 自分の守りの球だけ
-    const P = policy || {}; rows.push({ sign: P.sign == null ? null : P.sign, plan: P.plan || null, ibb: !!(q && q.ibb), po: !!P.pitchout, mb: !!P.manualBall,
+    const P = policy || {}; rows.push({ sign: P.sign == null ? null : P.sign, plan: P.plan || null, ibb: !!(q && q.ibb) || !!(d && d.reason === 'ibb'),   /* ガードの分け方（zzci4g の cls：敬遠→手で決めた1球→サイン→ピッチアウト→自動）と同じ */ po: !!P.pitchout, mb: !!P.manualBall,
       ini: d && d.initial ? d.initial.z : null, agr: d && d.agreed ? d.agreed.z : null, act: q ? q.z : null });
   };
   H.ev(`{ const _lc = leadCommit; leadCommit = function (st, q, d, ret, policy) { const out = _lc.apply(this, arguments); try { window.__b2aT5 && window.__b2aT5(st, q, d, policy); } catch (e) { } return out; }; }`);
   let phase = 0, played = 0, steps = 0, defPA = { A: 0, B: 0, C: 0 };
   for (let g = 0; g < games; g++) {
-    let r = await run(H, 'liveStart', { notify: 'every' });
+    let r = await startLive(H);
     for (let guard = 0; guard < 2000 && !r.done; guard++) {
       const V = H._live && H._live.V, e = V && V.cur; steps++;
       let cmd = {};

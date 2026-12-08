@@ -39,7 +39,7 @@ const must = async (H, c, a) => { const r = await run(H, c, a); if (!r || r.ok =
     const B2 = mk(hdNew); await must(B2, 'loadSave', { path: f5 }); await must(B2, 'advanceGames', { n: 5 }); const b = B2.saveText();
     R.tenDaysSame = a === b; why.tenDaysSame = { a: hh(a), b: hh(b), dayA: A._N().day, dayB: B2._N().day }; }
   // (6)
-  { const H = mk(hdNew); await must(H, 'newSeason', { team: 'G' }); await must(H, 'setCi4Mode', { mode: 'strict' }); await must(H, 'liveStart', { notify: 'every' });
+  { const H = mk(hdNew); await must(H, 'newSeason', { team: 'G' }); await must(H, 'setCi4Mode', { mode: 'strict' }); { let ls = await run(H, 'liveStart', { notify: 'every' }); for (let i = 0; i < 3 && ls && ls.ok === false && ls.error && ls.error.code === 'NO_GAME'; i++) { await must(H, 'advanceGames', { n: 1 }); ls = await run(H, 'liveStart', { notify: 'every' }); } if (!ls || ls.ok === false || ls.done) throw new Error('liveStart ' + JSON.stringify(ls && ls.error)); }
     const x = await run(H, 'setCi4Mode', { mode: 'legacy' }); const y = await run(H, 'setCi4Mode', { mode: 'shadow' }); await run(H, 'liveAbort', {});
     R.refuseLive = !!(x && x.ok === false && x.error && x.error.code === 'NOT_NOW') && !!(y && y.ok === false && y.error && y.error.code === 'NOT_NOW'); why.refuseLive = { x: x && x.error, y: y && y.error }; }
   // (7)
