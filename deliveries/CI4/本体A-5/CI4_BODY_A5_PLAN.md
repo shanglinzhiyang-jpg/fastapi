@@ -1,0 +1,48 @@
+# CI4 本体A-5（直しの版）：計画
+
+書いた時刻はファイルの保存の時刻を見ること。試験の基準は、試験を回す前にこのファイルに書いた（§2）。あとから基準を変えない。
+
+## 0. 直すもの（どこから来たか）
+- 本体A-4（O57zf6・headless152z）の試験 A4-T3(c)＝A3-T5c が不合格（`本体A-4/CI4_BODY_A4_PLAN.md` §6・`本体A-4/結果/t/judge_a4.txt`）。
+  - `liveRestoreInning`（同じエンジンの中で、イニングの頭から作りなおす）のあと、試合采配の前にあった shadow の記録が 0 になる（前の版 headless152y は 3,730 球とも残った）。
+  - 原因：本体A-4 の直し D1 で `liveExport` が `ci4m`（CI4 の記録の印。同じエンジンの中の巻きもどしだけに使う）を書き出さないようにした。`liveRestoreInning` は中で `liveExportInning` → `liveExport` を使うので、印の無い `base` で `liveResume` → `_restoreAll` → `CI4SH_API.rollback(null)` → 記録を空にする。
+  - README（headless152z〜157 の 380 行）は「`liveResume`／`liveRestoreInning` で写しにもどしたときは、記録と要約も写しを取った時にもどる」と書いていて、コードが README と合っていない。
+  - headless-live.js は headless153〜157 に同じ物が受け継がれている（headless157 の headless-live.js は headless152z とバイト単位で同じ）。だから headless153〜157 にも同じ後退がある。
+- 本体A-4 の A4-T3b・A4-T6b の不合格は、道具の手順・数え方の誤りの疑い（§6 に書いた）。この版で道具を直して測りなおす（基準は本体A-4 の計画のまま）。
+- 本体A-4 の A4-T10b（ブラウザの性能）の不合格は、ほかの重い試験が多いときの測り。この版で測りなおす（基準は本体A-4 の計画のまま）。
+
+## 1. 直すこと（ヘッドレスの `headless-live.js` と `README.md` だけ。ゲームの HTML とエンジンは変えない）
+- **E1**：`liveRestoreInning` だけ、作りなおしに使う `base` に、いまの試合采配の `base` の `ci4m`（試合采配を始めた時の印）を中で足してから `liveResume` を呼ぶ。
+  - `liveExport`・`liveExportInning` の答え（外に出す物）には今までどおり `ci4m` を入れない（本体A-4 の A4-T2「書き出しが2回でバイト単位で同じ」を保つ）。
+  - 印が無いとき（legacy・記録の無い試合采配）は何も足さない（今と同じ）。
+- **E2**：README の 380 行に、`liveExportInning` の答えにも印を入れないことと、`liveRestoreInning` は同じエンジンの中のやり直しなので印を中で渡し、記録を残すことを書き足す。本体A-4〜headless157 では、このとき記録が空になっていたことも書く。
+- 組み立て：headless158 ＝ headless157 の写しに E1・E2 を当てた物。ゲームの HTML は O57zg2 のまま（作りなおさない）。直しの台本 `道具/fix_a5.py`（置きかえは全部1回ずつ。1回でなければ止まる）。
+
+## 2. 試験と合格の基準（この版で回す）
+| 試験 | 何を見る | 合格の基準 |
+|---|---|---|
+| A5-T1 | 組み立て | headless157 と headless158 でちがうファイルは `headless-live.js` と `README.md` だけ（ほかはバイト単位で同じ。engine.js も同じ）。`headless-live.js` の差は `liveRestoreInning` の1行だけ |
+| A5-T2 | E1 の効き目（A4-T3(c)） | `ci4_a3.js --parts t5,t5c`（本体A-3 の道具。本体A-4 と同じ引数）を headless158 で回す：A3-T5c が PASS で、その値（`before`・`after`〔total・kept・dropped・live・otherNew〕・`dup`・`done`・`liveGid`）が headless152y（本体A-4 の列の `a3_152y.json`）と全部同じ。A3-T5 のほかの項目の合否も headless152y と同じ。参考に headless157 でも回す（直す前に起きているか。判定に使わない） |
+| A5-T3 | 書き出しに印が入らない | `ci4_a5.js --parts xi`：shadow で試合采配の途中に (1) `liveExport`、(2) `liveExportInning`、(3) `liveRestoreInning` のあとの `liveExport`・`liveExportInning` のどれの `base` にも `ci4m` の欄が無い。あわせて `ci4_a4.js --parts export` を headless158 で2回（別のプロセス）：2回の書き出しがバイト単位で同じで `ci4m` が無く、headless157 で同じく2回回した書き出しともバイト単位で同じ |
+| A5-T4 | 本体A-4 の直しを壊していない | `ci4_a4.js --parts t3,t9b` を headless158 で：A4-T3a・A4-T9b(a)・A4-T9b(b) が PASS で、A4-T3a の `endHash` が headless157 で同じく回した値と同じ |
+| A5-T5 | A4-T3b の測りなおし（道具の手順を直した） | `ci4_a5.js --parts t3b`：shadow で試合采配の途中に `liveExport` → `liveAbort` → 同じエンジンで `liveResume`：再開した直後の記録に、試合采配の前の試合の記録が無い（README のとおり記録は空から）・試合の終わりまで進められる。headless158 と headless157 で回し、どちらも合格（この直しは `liveRestoreInning` だけなので、この道の答えは変わらない見こみ。2つの版で `pre`・`total` と終わりの状態の hash が同じ） |
+| A5-T6 | A4-T6b の測りなおし（道具の数え方を直した） | `ci4_a5.js --parts t6b`：本体A-4 の A4-T6b と同じ指示の送り方で、サインの指示の間にできた記録を「試合采配の試合の記録」（指示の間の記録にいちばん多く出る `gid`）だけで数える。基準は A4-T6b と同じ：cons ≥ 1、cons の球の記録は cons 1 で exc 無し、サインの指示の間にできた試合采配の試合の記録は全部 cons（区画 0 もふくむ）、reqN の増え＝cons でも manual でもなく要求のある球の数、申告敬遠があれば manual ≥ 1。headless158 で判定し、headless157 の値も並べる（manual＋cons の和が同じ） |
+| A5-T7 | ほかを変えていない | `same_hl.js ../headless158 ../headless157` が SAME-ALL PASS。`ci4_quick`・`ci4_fix2`・`ci4_memo`・`ci4_own2`（第3段.2 の列と同じ引数）の合否が headless157（第3段.2 の列の出力）と同じ・quick のちがう所 0（ms を除く） |
+| A5-T8 | 試合の結果を変えていない | `liveRestoreInning`（rng same）で試合を終えたあとのセーブ（`saveText` の hash）が headless157 と headless158 で同じ（CI4 の記録はセーブに入らないので、印を渡してもセーブは変わらない見こみ）。`ci4_a5.js --parts ri` で出す |
+| A5-T9 | 本体A-4 の A4-T10b の測りなおし（ブラウザ） | 本体A-4 の計画 §5 と同じ測り方・同じ予算（`browser_perf.js` 3回 × O57ze7・O57zf6 legacy・O57zf6 shadow・O57ze7 の2つ目を6周、周ごとに順をずらす。`browser_perf_gc.js` も同じ）。ほかの重い試験が少ないとき（heavy.sh の同時の数を記録する）に回す。判定は本体A-4 の A4-T10b と同じ。この版の HTML は O57zg2 のまま変えていないので、これは本体A-4 の不合格の測りなおし |
+| A5-T10 | 回帰 | ゲームの HTML は変えていない（O57zg2 のまま）。ヘッドレスは A5-T7 の same_hl（2004 巨人・2011 日本ハムの1シーズン）と A5-T2〜T8 で見る。全体の回帰試験（HTML）は第3段.2 の S32-T10 で受ける（同じ HTML） |
+| A5-T11 | 独立した審査 | 作った本人でない審査役が、差分・計画・試験の出力だけで ship／fix を出す |
+
+## 3. 手順
+1. この計画を書く（いまここ）。
+2. 道具 `道具/fix_a5.py`・`道具/ci4_a5.js`・`道具/a5_lane.sh`・`道具/judge_a5.py` を書き、試しに1回だけ道具の動きを確かめる（判定には使わない）。
+3. headless158 を組み立てる（A5-T1）。
+4. 列を回す（heavy.sh で1つずつ）。判定の台本で判定する。
+5. 独立した審査、報告。
+
+## 4. 危ないところ
+- 印を足すと、`liveRestoreInning` のあとの試合采配の `base` に印が入る。そのあとの `liveExport` が印を外すこと（A5-T3 (3)）を確かめる。
+- 印は試合采配を始めた時のもの。`liveRestoreInning` を2回以上続けても、同じ印（試合采配を始めた時）にもどる。A3-T5c はこの道の1回だけを見る。
+- headless153〜157 を使う人には、この後退を報告に書く（`liveRestoreInning` のあと shadow の記録が空になる。試合・セーブ・乱数は変わらない）。
+
+## 5. ここまでに起きたこと
