@@ -1418,6 +1418,8 @@ out/m6/m6_lane.out:PASS	M-T3 unit_s34（UNIT_PASS 17・FAIL 0）	{"last": ["UNIT
 out/m6/m6_lane.out:PASS	M-T4 shadow の評価（lg をそのまま渡して headless160 と同じ。200 場面）	{"a": "id_headless160_2004G_101.json", "b": "id_headless165_2004G_101.json", "nA": 200, "nB": 200, "hadLg
 out/m6/m6_lane.out:PASS	M-T5 state_hash d0（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
 out/m6/m6_lane.out:PASS	M-T5 state_hash d1（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
+out/prg2/prg0/lane_a.out:PRG0_LANE_A_DONE 17:57:25
+out/prg2/prg0/lane_a2.out:PRG0_LANE_A2_DONE 17:59:01
 out/prg2/prg0/lane_b.out:PASS F10_cap600_keeps_record {}
 out/prg2/prg0/lane_b.out:PASS F11_switch_off_keeps_old {"off":true,"alogOff":true,"pref1035":true,"onChanged":true,"onHasPrg2":true}
 out/prg2/prg0/lane_b.out:PASS F12_tiers {"n":957,"bad":0}
