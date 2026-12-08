@@ -1,5 +1,6 @@
 // CI4 PRG2 PRG-1：prg0_ui.js（版2・計画 §10 D12 の直しの入った物）を写した。変えた所：P9-live-before-after に、新しい文面・新しい意味を選んだ行の数・投げる前の写しが無かった数（liveNoFacts）・
 //   例外の数・選ばない文面に戻った数を出し、新しい文面を選んだ行が 0 のときは合格にしない（計画 §10 D13 の追記・D16）。出力の印 PRG0_ を PRG1_ にした。書いた時刻はファイルの保存の時刻を見ること。
+//   版2（計画 §10 D18・PRG-0 の P15 指摘6）：P11-cmd-alog を足した（ヘッドレスの命令 getPitchReasons の入口を通した全文と、詳細ログの一球の頁の文を照らす）。
 // CI4 PRG2 PRG-0：ブラウザの試験（計画 §6 の P2〔表示の入り切り〕・P9〔投げる前と投げたあと・再描画〕・P11〔ブラウザとヘッドレス〕・P13〔写真・1文字だけの行〕、§10 D1・D3・D5）。
 // node prg0_ui.js <html> <headlessDir> <状態.json（ブラウザの形）> <outDir> <out.json> [--livems 900000]
 //  ・3回の生中継（同じ状態・strict・同じ種の Math.random・同じ進め方：自分の守りは1球ずつ lvStep 'pitch'、攻めは 'pa'。球跡タブを開いたまま）：
@@ -195,6 +196,20 @@ async function alogPage(p, key) {
   const al = await alogPage(A.p, A.fin.key); R.data.alog = al;
   const alOk = w => { const x = al[w]; if (!x || x.err) return false; const lines = x.lines.filter(t => /^(要求|合意)：/.test(t)); return lines.length > 0 && x.btn.some(t => /今までの文/.test(t)) && x.notes.some(t => /文面 /.test(t)) && x.switched && x.switched.pref === '1035' && x.switched.btn.some(t => /新しい文/.test(t)) && x.switched.pref2 === 'new'; };
   C('D5-alog-page', '詳細ログの一球の頁：理由の文が出て、詳しい注に文面 ID・辞書の版があり、切りかえのボタンで今までの文（端末の設定 1035）と新しい文にもどせる（縦 390・320、写真）', alOk(390) && alOk(320), { s390: al[390], s320: al[320] });
+  // P11-cmd-alog（計画 §10 D18・PRG-0 の P15 指摘6）：ヘッドレスの命令 getPitchReasons の入口（S.ai1035.recent から取る・game・limit・JSON の写し）を通した全文が、
+  //   ブラウザの詳細ログの一球の頁に出た文（要求／合意の行。頁は記録の全文を出す）と同じ。同じ試合の記録を、ヘッドレスの新しいシーズンの S.ai1035.recent に入れて命令を呼ぶ。
+  let p11c = null; try { const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js'); const H2 = new DotHeadless({ seed: 1, quiet: true });
+    const ns = await H2.run({ command: 'newSeason', args: { team: 'G' } }); if (!ns || ns.ok === false) throw new Error('newSeason ' + JSON.stringify(ns && ns.error));
+    const N2 = H2._N(); N2.S = N2.S || {}; N2.S.ai1035 = N2.S.ai1035 || {}; N2.S.ai1035.recent = [JSON.parse(JSON.stringify(A.fin.game))];
+    const r = await H2.run({ command: 'getPitchReasons', args: { game: A.fin.game.key, limit: 5000 } }); if (!r || r.ok === false) throw new Error('getPitchReasons ' + JSON.stringify(r && r.error));
+    const rows = (r.games && r.games[0] && r.games[0].rows) || [], cmp = {};
+    for (const w of [390, 320]) { const x = al[w]; if (!x || x.err) { cmp[w] = { err: (x && x.err) || '頁なし' }; continue; }
+      const L = x.lines.filter(t => /^(要求|合意)：/.test(t)), hit = rows.find(rw => rw.reasons.length === L.length && rw.reasons.every((y, j) => L[j] === (y.phase === 'agreement' ? '合意' : '要求') + '：' + y.full));
+      cmp[w] = { lines: L.length, hit: hit ? hit.id : null, sample: L.slice(0, 2).map(t => t.slice(0, 60)) }; }
+    p11c = { cmdRows: rows.length, games: (r.games || []).length, cmp, src: r.source && r.source.slice(0, 30) }; } catch (e) { p11c = { err: String(e && e.message || e) }; }
+  R.data.p11cmd = p11c;
+  C('P11-cmd-alog', 'ヘッドレスの命令 getPitchReasons（' + R.hd + '。S.ai1035.recent に同じ試合の記録を入れて呼ぶ）の全文が、ブラウザの詳細ログの一球の頁に出た要求・合意の行と同じ（縦 390・320）',
+    !!(p11c && !p11c.err && p11c.cmdRows > 100 && [390, 320].every(w => p11c.cmp[w] && p11c.cmp[w].lines > 0 && p11c.cmp[w].hit != null)), p11c);
   await A.p.context().close();
   // B：今までの文（__PRG2_OFF）。同じ試合になるか（P2 の表示の入り切り）
   const B = await liveRun(b, 'B', true, false); await B.p.context().close();

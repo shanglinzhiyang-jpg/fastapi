@@ -505,8 +505,9 @@ else:
 # ---- P11 ----
 if UI is None: miss('P11', ['ui.json'])
 else:
-    c = chk(UI, 'P11-browser-headless')
-    put('P11', 'PASS' if c and c.get('st') == 'PASS' else 'FAIL', 'ブラウザのモジュールとヘッドレスの命令が同じ試合の記録で同じ意味 ID・文面 ID・文' if c and c.get('st') == 'PASS' else f'P11-browser-headless：{c and c.get("st")}', c and c.get('v'))
+    c = chk(UI, 'P11-browser-headless'); c2 = chk(UI, 'P11-cmd-alog')   # D18（P15 指摘6）：命令の入口と詳細ログの頁の照らしも要る（厳しくする向き）
+    ok11 = bool(c and c.get('st') == 'PASS' and c2 and c2.get('st') == 'PASS')
+    put('P11', 'PASS' if ok11 else 'FAIL', 'ブラウザのモジュールとヘッドレスの prg2GameText が同じ試合の記録で同じ意味 ID・文面 ID・文、ヘッドレスの命令 getPitchReasons の全文が詳細ログの一球の頁の文と同じ（390・320）' if ok11 else f'P11-browser-headless：{c and c.get("st")}・P11-cmd-alog：{c2 and c2.get("st")}', {'browserHeadless': c and c.get('v'), 'cmdAlog': c2 and c2.get('v')})
 
 # ---- P12 ----
 if P12 is None: miss('P12', ['p12_perf.json'])
