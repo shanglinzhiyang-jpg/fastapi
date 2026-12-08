@@ -846,6 +846,7 @@ out/ci4b2a/lane_b.out:PASS T11d-panel {"n":128,"s390":{"found":true,"open":true,
 out/ci4b2a/pe0.out:B2A_PE0_DONE 12:32:20
 out/ci4b2a/pe0.out:B2A_SEASON headless167 legacy 2004 601 days auto n=0 req=0 agr=0 alt=0 act=0/0 bbPA 0.0802 kPA 0.1795 hrPA 0.0296 era 4.428 rG 4.621 fp 013d34db3f1c1fd6 8977ms
 out/ci4b2a/pe0.out:B2A_SEASON headless167 strict 2004 601 days auto n=0 req=0 agr=0 alt=0 act=0/0 bbPA 0.0802 kPA 0.1795 hrPA 0.0296 era 4.428 rG 4.621 fp 0fcd25c669d0a1b6 8781ms
+out/ci4b2a2/build.out:BUILD_B2A2_DONE b2a2 O57zg9 12:46:21
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0

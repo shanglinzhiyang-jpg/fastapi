@@ -1,0 +1,42 @@
+{
+ "new": "work/ci4b2a2/mods_O57zg9",
+ "base": "work/ci4b2a/mods_O57zg8",
+ "mods": [
+  "tm_O53_99_zzci4b.js",
+  "tm_O53_99_zzci4g.js",
+  "tm_O53_99_zzci4v.js"
+ ],
+ "wrapNew": [
+  "AIUI_VIEW.analysis",
+  "bp4TxRestore",
+  "bp4TxSnap",
+  "daytxCheck",
+  "daytxStop",
+  "duelPitchRank",
+  "finalEligible",
+  "finalForecast",
+  "gOptMenu",
+  "leadCommit",
+  "leadDecision",
+  "leadOptions",
+  "openNPB",
+  "sc.pick"
+ ],
+ "wrapBase": [
+  "AIUI_VIEW.analysis",
+  "bp4TxRestore",
+  "bp4TxSnap",
+  "daytxCheck",
+  "daytxStop",
+  "duelPitchRank",
+  "finalEligible",
+  "finalForecast",
+  "gOptMenu",
+  "leadCommit",
+  "leadDecision",
+  "leadOptions",
+  "openNPB",
+  "sc.pick"
+ ],
+ "same": true
+}

@@ -1,0 +1,12 @@
+{
+  "save": "season.json",
+  "commands": [
+    { "command": "getTeamList", "args": { "what": "bullpen" } },
+    { "command": "teamAction", "args": { "type": "bullpen.win", "p7": "p115", "p8": "p116", "p9": "p112" } },
+    { "command": "teamAction", "args": { "type": "bullpen.limit", "player": "p106", "n": 100 } },
+    { "command": "teamAction", "args": { "type": "bullpen.streak", "player": "all", "n": 2 } },
+    { "command": "teamAction", "args": { "type": "bench.catcher", "main": "p73", "sub": "p72", "every": 5 } },
+    { "command": "getTeamList", "args": { "what": "settings" } },
+    { "command": "advanceGames", "args": { "n": 6 } }
+  ]
+}

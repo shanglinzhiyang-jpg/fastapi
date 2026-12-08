@@ -1,0 +1,165 @@
+{
+ "hd": "headless168",
+ "ver": {
+  "guard": "ci4g-strict-2",
+  "plan": "CI4_BODY_B2a2_PLAN"
+ },
+ "pass": 15,
+ "fail": 0,
+ "results": [
+  {
+   "id": "U1",
+   "st": "PASS",
+   "info": {
+    "best": 7,
+    "top": [
+     7,
+     9,
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "st": "PASS",
+   "info": {
+    "best": 3,
+    "top": [
+     3,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "st": "PASS",
+   "info": {
+    "r": {
+     "best": -1,
+     "top": []
+    },
+    "msg": "CI4 strict：中央以外の候補が無い（候補の値が数でない・壊れたデータ）。中央には戻さない"
+   }
+  },
+  {
+   "id": "U4",
+   "st": "PASS",
+   "info": 0
+  },
+  {
+   "id": "U5",
+   "st": "PASS",
+   "info": {
+    "k": 3,
+    "first": 23,
+    "picks": [
+     23,
+     5,
+     0,
+     1
+    ],
+    "intent": "chase"
+   }
+  },
+  {
+   "id": "U6",
+   "st": "PASS",
+   "info": {
+    "k": 2,
+    "picks": [
+     6,
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "U7",
+   "st": "PASS",
+   "info": {
+    "best": 0,
+    "top": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "U8",
+   "st": "PASS",
+   "info": {
+    "a": 3,
+    "b": -1
+   }
+  },
+  {
+   "id": "U9",
+   "st": "PASS",
+   "info": {
+    "bad": []
+   }
+  },
+  {
+   "id": "U10",
+   "st": "PASS",
+   "info": {
+    "bad": []
+   }
+  },
+  {
+   "id": "U11",
+   "st": "PASS",
+   "info": {
+    "a": true,
+    "b": true,
+    "c": false
+   }
+  },
+  {
+   "id": "U13",
+   "st": "PASS",
+   "info": {
+    "cen": [
+     {
+      "t": "fk",
+      "j": 0,
+      "z": 0,
+      "ci4gMask": 1
+     },
+     {
+      "t": "fk",
+      "j": 1,
+      "z": 0,
+      "ci4gMask": 1
+     }
+    ],
+    "same": true,
+    "MASKZ": 0,
+    "high": true
+   }
+  },
+  {
+   "id": "U14",
+   "st": "PASS",
+   "info": {
+    "bad": []
+   }
+  },
+  {
+   "id": "U15",
+   "st": "PASS",
+   "info": null
+  },
+  {
+   "id": "U12",
+   "st": "PASS",
+   "info": null
+  }
+ ]
+}
