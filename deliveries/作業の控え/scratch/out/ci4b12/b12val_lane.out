@@ -33,3 +33,15 @@ LG_OK
 LGR {"games":865,"lgMin":{"bb":0.06962442345706128,"k":0.17294669213405106,"hbp":0.0070880094506792675,"hr":0.011846819024088942,"babip":0.2858115468409586},"lgMax":{"bb":0.0778688524590164,"k":0.18094978165938866,"hbp":0.011197801503569398,"hr":0.01643996095021152,"babip":0.295},"outOfRange":0,"non
 LGR_OK
 ==> val_2007G_301_hl_b1v0 04:05:57 others=[8]
+EXIT val_2007G_301_hl_b1v0 0 end=04:10:04 others_end=[8]
+CAL hl_b1v0 G 2007 301 rec 266810 dropped 247247 act 1.0940 ece 0.0186 agr 1.3777 cap 0 state 082f75ef5bfd21bc 175s
+CI4_CAL_DONE
+==> val_2007G_301_headless157 04:10:04 others=[8]
+EXIT val_2007G_301_headless157 0 end=04:13:21 others_end=[11]
+CAL headless157 G 2007 301 rec 266810 dropped 247247 act 1.0891 ece 0.0113 agr 1.3750 cap 0 state 082f75ef5bfd21bc 162s
+CI4_CAL_DONE
+==> val_2007G_301_headless160 04:13:21 others=[10]
+EXIT val_2007G_301_headless160 0 end=04:18:03 others_end=[11]
+CAL headless160 G 2007 301 rec 266810 dropped 247247 act 1.0891 ece 0.0114 agr 1.3749 cap 0 state 082f75ef5bfd21bc 167s
+CI4_CAL_DONE
+==> lgr_2007G_301 04:18:03 others=[11]

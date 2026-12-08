@@ -1,0 +1,6 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 12298 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 114 秒待って始めた
+PROG 20 myGames 48 rec 88974 cap 0 56s
+PROG 40 myGames 96 rec 177447 cap 0 113s
+CAL headless160 G 2007 301 rec 266810 dropped 247247 act 1.0891 ece 0.0114 agr 1.3749 cap 0 state 082f75ef5bfd21bc 167s
+CI4_CAL_DONE

@@ -30,6 +30,9 @@ out/b2b6/b6_lane.out:EXIT own5_161 0 end=03:42:54 others_end=[9]
 out/b2b6/b6_lane.out:EXIT own6_161 143 end=02:58:29 others_end=[4]
 out/b2b6/b6_lane.out:EXIT quick_161 0 end=03:15:11 others_end=[7]
 out/b2b6/b6_lane.out:EXIT same_hl 0 end=03:09:27 others_end=[7]
+out/b2b7/a/own7_163.log:CI4B7_DONE 5 PASS 0 FAIL 0 UNVERIFIED
+out/b2b7_lane.out:CI4B7_DONE 5 PASS 0 FAIL 0 UNVERIFIED
+out/b2b7_lane.out:EXIT own7_163 0 end=04:19:32 others_end=[7]
 out/ci4/ci4_c2shot.out:CI4_C2SHOT_DONE 05:21:05
 out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
 out/ci4/ci4_c6ui.out:CI4_C6UI_DONE 06:01:24
@@ -256,8 +259,14 @@ out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf6 0 end=21:54:23 others_end=[3]
 out/ci4a5/a5_b.out:==> go 02:21:23
 out/ci4a5/a5_b.out:==> go 02:30:22
 out/ci4a5/a5_b.out:EXIT gc_ze7_1 0 end=04:01:07 others_end=[7]
+out/ci4a5/a5_b.out:EXIT gc_ze7b_1 0 end=04:08:14 others_end=[13]
+out/ci4a5/a5_b.out:EXIT gc_ze7b_2 0 end=04:17:39 others_end=[8]
+out/ci4a5/a5_b.out:EXIT gc_zf5_1 0 end=04:10:36 others_end=[10]
+out/ci4a5/a5_b.out:EXIT gc_zf5_2 0 end=04:20:07 others_end=[7]
 out/ci4a5/a5_b.out:EXIT gc_zf6_1 0 end=04:03:37 others_end=[13]
+out/ci4a5/a5_b.out:EXIT gc_zf6_2 0 end=04:13:25 others_end=[9]
 out/ci4a5/a5_b.out:EXIT gc_zf6sh_1 0 end=04:06:05 others_end=[8]
+out/ci4a5/a5_b.out:EXIT gc_zf6sh_2 0 end=04:15:49 others_end=[10]
 out/ci4a5/a5_b.out:EXIT perf_ze7_1 0 end=02:39:41 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_ze7_2 0 end=03:08:02 others_end=[7]
 out/ci4a5/a5_b.out:EXIT perf_ze7_3 0 end=03:14:38 others_end=[8]
@@ -472,15 +481,18 @@ out/ci4b12/b12pre_lane.out:EXIT lg_2011F_101 0 end=02:33:06
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2004G_101.json","b":"idk1_2004G_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"1f8713073e45fae1","allB":"1f8713073e45fae1","same":true}
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2011F_101.json","b":"idk1_2011F_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"779dbcfda101e7b0","allB":"779dbcfda101e7b0","same":true}
 out/ci4b12/b12pre_lane.out:LG_OK
+out/ci4b12/b12t_a.out:EXIT a3_159 0 end=04:15:11 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT fix2_160 0 end=03:51:07 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT fix2_cmp 0
 out/ci4b12/b12t_a.out:EXIT memo_160 0 end=03:59:18 others_end=[11]
 out/ci4b12/b12t_a.out:EXIT memo_cmp 0
+out/ci4b12/b12t_a.out:EXIT n1_159 0 end=04:10:18 others_end=[8]
 out/ci4b12/b12t_a.out:EXIT own2_160 0 end=04:00:42 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT own2_cmp 0
 out/ci4b12/b12t_a.out:EXIT qcmp22 0
 out/ci4b12/b12t_a.out:EXIT quick_160 0 end=03:45:36 others_end=[9]
 out/ci4b12/b12t_a.out:EXIT same_hl 0 end=03:40:55 others_end=[9]
+out/ci4b12/b12t_a.out:EXIT shA2_159 0 end=04:18:59 others_end=[8]
 out/ci4b12/b12t_a.out:EXIT shA_159 0 end=04:03:03 others_end=[11]
 out/ci4b12/b12t_a.out:EXIT shA_160 0 end=04:07:00 others_end=[9]
 out/ci4b12/b12t_a.out:EXIT shA_cmp 0
@@ -489,11 +501,17 @@ out/ci4b12/b12t_a.out:EXIT t7r_160 0 end=03:29:06 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT b1ui_zg3 0 end=03:26:49 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT mk_saves 0 end=03:24:43 others_end=[11]
 out/ci4b12/b12t_b.out:EXIT perf_zg2_1 0 end=03:45:28 others_end=[9]
+out/ci4b12/b12t_b.out:EXIT perf_zg2_2 0 end=04:10:15 others_end=[11]
+out/ci4b12/b12t_b.out:EXIT perf_zg2_3 0 end=04:17:28 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT perf_zg2b_1 0 end=04:00:26 others_end=[7]
+out/ci4b12/b12t_b.out:EXIT perf_zg2b_2 0 end=04:07:39 others_end=[10]
+out/ci4b12/b12t_b.out:EXIT perf_zg2b_3 0 end=04:14:50 others_end=[7]
 out/ci4b12/b12t_b.out:EXIT perf_zg3_1 0 end=03:48:32 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT perf_zg3_2 0 end=04:02:32 others_end=[11]
+out/ci4b12/b12t_b.out:EXIT perf_zg3_3 0 end=04:19:12 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT perf_zg3sh_1 0 end=03:56:39 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT perf_zg3sh_2 0 end=04:04:58 others_end=[8]
+out/ci4b12/b12t_b.out:EXIT perf_zg3sh_3 0 end=04:12:23 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT qa_O57zg3 0 end=03:41:51 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT qa_diff 0
 out/ci4b12/b12t_b.out:EXIT sh_O57zg3_d0 0 end=03:32:01 others_end=[13]
@@ -503,6 +521,9 @@ out/ci4b12/b12val_lane.out:EXIT lgr_2011F_301 0 end=04:05:57 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless157 0 end=03:27:44 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless160 0 end=03:31:56 others_end=[12]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_hl_b1v0 0 end=03:18:05 others_end=[14]
+out/ci4b12/b12val_lane.out:EXIT val_2007G_301_headless157 0 end=04:13:21 others_end=[11]
+out/ci4b12/b12val_lane.out:EXIT val_2007G_301_headless160 0 end=04:18:03 others_end=[11]
+out/ci4b12/b12val_lane.out:EXIT val_2007G_301_hl_b1v0 0 end=04:10:04 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2011F_301_headless157 0 end=03:53:23 others_end=[9]
 out/ci4b12/b12val_lane.out:EXIT val_2011F_301_headless160 0 end=04:02:12 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2011F_301_hl_b1v0 0 end=03:45:53 others_end=[8]
@@ -1255,6 +1276,11 @@ out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not 
 out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not defined' } errs 0 haikyu:ok:1278ms ci4plog:ok:934ms catcher:ok:2563ms cols [{"y":2004,"np":267667,"hx":267667}]
 out/s32/shb_rerun.out:EXIT shB_157 0 end=02:52:31
 out/s32/shb_rerun.out:SHB_RERUN_DONE 02:52:31
+out/s33/b/quiet.out:EXIT perf_zg1_1 0 end=04:20:59 others_end=[0] load=3.60
+out/s33/b/quiet.out:EXIT perf_zg1b_1 0 end=04:22:41 others_end=[0] load=2.14
+out/s33/b/quiet.out:EXIT perf_zg2_1 0 end=04:21:50 others_end=[0] load=2.39
+out/s33/b/quiet.out:S33_QUIET_HOLD 04:19:28 markers zh.8599 zh.8600
+out/s33/b/quiet.out:S33_QUIET_WAIT quiet=1 waited=40s others=0 04:20:08
 out/s33/s33_a.out:EXIT mix_zg1_101 0 {"seed":101,"np":2031,"hx1":589,"stale":0,"games":84,"xbGames":18,"switches":120,"redo":500,"ex":[]}
 out/s33/s33_a.out:EXIT mix_zg1_102 0 {"seed":102,"np":1894,"hx1":548,"stale":8,"games":81,"xbGames":18,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk",
 out/s33/s33_a.out:EXIT mix_zg1_103 0 {"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":15,"switches":113,"redo":482,"ex":[]}
@@ -1282,17 +1308,35 @@ out/s33/s33_b.out:EXIT t3_O57zf4_d1_c1 0 end=03:45:09 others_end=[9]
 out/s33/s33_b.out:EXIT t3_O57zf4_d1_c2 0 end=03:47:34 others_end=[8]
 out/s33/s33_b.out:EXIT t3_O57zf5_d0 0 end=04:03:26 others_end=[8]
 out/s33/s33_b.out:EXIT t3_O57zf5_d1 0 end=04:02:10 others_end=[8]
+out/s33/s33_b.out:EXIT t3_O57zg1_d0 0 end=04:08:50 others_end=[8]
 out/s33/s33_b.out:EXIT t3_O57zg1_d1 0 end=04:04:36 others_end=[8]
+out/s33/s33_b.out:EXIT t3_O57zg2_d0 0 end=04:10:49 others_end=[11]
 out/s33/s33_b.out:EXIT t3_O57zg2_d1 0 end=04:06:43 others_end=[8]
+out/s33/s33_b.out:EXIT ui_O57zf4_1y 0 end=04:16:05 others_end=[7]
+out/s33/s33_b.out:EXIT ui_O57zg1_1y 0 end=04:14:11 others_end=[7]
+out/s33/s33_b.out:EXIT ui_O57zg1_2y 0 end=04:19:28 others_end=[8]
+out/s33/s33_b.out:EXIT ui_O57zg2_1y 0 end=04:12:36 others_end=[8]
+out/s33/s33_b.out:EXIT ui_O57zg2_2y 0 end=04:17:46 others_end=[11]
 out/s33/s33_b.out:S33_CLOCKPROBE savingLeft 0 dot-npb.O57zf4.html draw 1 AB 1 CD 0 CE 4 clock 1 unexplained 0 cond1 true cond2 true exclude ["/ai1035Arc/g/#/at"]
+out/s33/s33_b.out:S33_UI dot-npb.O57zf4.html {"ms":[914,604,554],"errs":[],"ok":true} errs 0 haikyu:ok:1282ms ci4plog:ok:876ms catcher:NG:48ms cols [{"y":2004,"np":267667,"hx":null}]
+out/s33/s33_b.out:S33_UI dot-npb.O57zg1.html {"ms":[737,630,560],"errs":[],"ok":true} errs 0 haikyu:ok:1201ms ci4plog:ok:897ms catcher:NG:28ms cols [{"y":2004,"np":267667,"hx":267667}]
+out/s33/s33_b.out:S33_UI dot-npb.O57zg1.html {"ms":[791,637,641],"errs":[],"ok":true} errs 0 haikyu:ok:1224ms ci4plog:ok:875ms catcher:NG:30ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667}]
+out/s33/s33_b.out:S33_UI dot-npb.O57zg2.html {"ms":[1153,1159,911],"errs":[],"ok":true} errs 0 haikyu:ok:1245ms ci4plog:ok:951ms catcher:NG:54ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667
+out/s33/s33_b.out:S33_UI dot-npb.O57zg2.html {"ms":[701,546,537],"errs":[],"ok":true} errs 0 haikyu:ok:1225ms ci4plog:ok:898ms catcher:NG:49ms cols [{"y":2004,"np":267667,"hx":267667}]
 out/s34/build.out:BUILD_S34_DONE O57zg4 03:38:07
 out/s34/build.out:EXIT rbc 0
 out/s34/build.out:FIX_S34_OK 2
+out/s34/ref_lane.out:EXIT ref2_157 0 end=04:13:29
+out/s34/ref_lane.out:EXIT ref2_162 0 end=04:10:24
 out/s34/ref_lane.out:EXIT ref_157 0 end=04:07:06
 out/s34/ref_lane.out:EXIT ref_162 0 end=04:03:08
+out/s34/ref_lane.out:S34_REF2_DONE 04:13:29
 out/s34/ref_lane.out:S34_REF_DONE 04:07:06
 out/s34/s34_a.out:EXIT cache_157 0 end=04:00:50 others_end=[7]
 out/s34/s34_a.out:EXIT cache_162 0 end=03:59:27 others_end=[7]
+out/s34/s34_a.out:EXIT fix2_162 0 end=04:18:11 others_end=[8]
+out/s34/s34_a.out:EXIT quick_162 0 end=04:13:34 others_end=[7]
+out/s34/s34_a.out:EXIT same_hl 0 end=04:12:13 others_end=[12]
 out/s34/s34_a.out:EXIT unit_zg2 0 end=03:51:43
 out/s34/s34_a.out:EXIT unit_zg4 0 end=03:51:43
 out/s34/s34_a.out:S34_CACHE {"hd":"headless157","save":"s32_2y.json","y0":2005,"yearsBefore":[2005,2004],"before":{"cacheKeys":["2004","2005"],"np04":267667,"np05":275867,"bytes04":6558419,"yChars04":3346205,"bytes05":6
@@ -1300,6 +1344,11 @@ out/s34/s34_a.out:S34_CACHE {"hd":"headless162","save":"s32_2y.json","y0":2005,"
 out/s34/s34_a.out:UNIT_FAIL 2
 out/s34/s34_a.out:UNIT_PASS 17
 out/s34/s34_b.out:EXIT perf_zg2_1 0 end=04:06:19 others_end=[8]
+out/s34/s34_b.out:EXIT perf_zg2_2 0 end=04:19:02 others_end=[10]
+out/s34/s34_b.out:EXIT perf_zg2b_1 0 end=04:11:59 others_end=[11]
+out/s34/s34_b.out:EXIT perf_zg2b_2 0 end=04:16:10 others_end=[8]
+out/s34/s34_b.out:EXIT perf_zg4_1 0 end=04:09:09 others_end=[8]
+out/s34/s34_b.out:EXIT perf_zg4_2 0 end=04:13:55 others_end=[7]
 out/s34/s34_b.out:EXIT sh_O57zg4_d0 0 end=04:01:34 others_end=[11]
 out/s34/s34_b.out:EXIT sh_O57zg4_d1 0 end=03:59:38 others_end=[7]
 out/s34/s34_b.out:EXIT ui_O57zg4_1y 0 end=04:02:48 others_end=[8]
