@@ -8,6 +8,9 @@
 #  版3（2026-12-08。O.・R. 担当の下書きの報告の指摘。厳しくする向きだけ。計画 §10 D25）：(7) 前の球の語に「直前の」「ひとつ前」「前の投球」などを足す
 #        （PRG-1 の門の PREV_RX は「前の球・前球・直前の球・1球前・ひとつ前の球」だけで、「直前の投球」「直前のファウル」「ひとつ前とは」が当たらなかった）。
 #        prg2_build.py は変えず、この門を読みこんだ処理の中だけで B.PREV_RX と事実の語の表の前の球の行を広げる（PRG-1 の試験には効かない）。
+#        (8) O. の意味は、むすんだ規則（anchor）のどれについても、その規則の条件から決まらない状況の原子を requires に持つ
+#        （O.・R. の審査の指摘：requires が anchor の規則の条件そのもの〔prevHigh の規則に prevHigh など〕の O. の意味は、規則の言いかえを新しい意味に数えていた）。
+#        requires が空で anchor の規則の条件だけで通る道（4 の後半）もなくした。条件から決まる原子は COND2ATOM と OCOND_IMPLIES の和。
 #  書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 import sys, os, re, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +31,19 @@ NOGROUND = [r'代打', r'両打ち|スイッチ', r'疲労|疲れ|消耗|スタ�
 O_ATOMS = {'prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'prevMissed', 'samePrevTake2', 'newPitcher', 'dpPossible', 'r3', 'loaded', 'three', 'late', 'tie'}
 O_PREFIX = ('prevResult=', 'prevType=')
 O_CONDS = {'last', 'prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'lastFast', 'lastSlider', 'lastCurve', 'lastFork', 'lastChange', 'lastWild',
-           'foul', 'foulUnknown', 'foulPull', 'takes', 'edgeTake', 'verticalMiss', 'sparse', 'reliever', 'dp', 'third', 'loaded', 'tieLate'}   # 版2（S2 担当の指摘）：1035 の条件 tie は「有力候補の期待損失に大きな差がない」（safe_candidate_tie）で同点ではないので外した
+           'foul', 'foulUnknown', 'foulPull', 'takes', 'edgeTake', 'verticalMiss', 'sparse', 'reliever', 'dp', 'third', 'loaded', 'tieLate'}
+# 版3（D25 の8）：1035 の条件 → その条件から決まる（と見なす）状況の原子。厳しくする向きに広めにとる（edgeTake は見送った境界の球なので prevResult の ball・strike の両方）。
+#   takes（見送りを選びやすいという 1035 の推定）と sparse・last は記録の原子を決めない。状況の条件は COND2ATOM（prg2_build）もあわせて使う
+OCOND_IMPLIES = {'prevHigh': {'prevHigh'}, 'prevLow': {'prevLow'}, 'prevInner': {'prevInner'}, 'prevOuter': {'prevOuter'},
+                 'lastFast': {'prevType=st'}, 'lastSlider': {'prevType=sl'}, 'lastCurve': {'prevType=cv'}, 'lastFork': {'prevType=fk', 'prevType=sp'}, 'lastChange': {'prevType=ch'},
+                 'lastWild': {'prevMissed'}, 'verticalMiss': {'prevMissed'}, 'foul': {'prevResult=foul'}, 'foulUnknown': {'prevResult=foul'}, 'foulPull': {'prevResult=foul'},
+                 'edgeTake': {'prevResult=ball', 'prevResult=strike'}, 'reliever': {'newPitcher'}}
+
+
+def o_new_atoms(codes, anchor, req):
+    imp = set()
+    for c in codes[anchor][4] or []: imp |= set(B.COND2ATOM.get(c, [])) | OCOND_IMPLIES.get(c, set())
+    return {a for a in req if (a in O_ATOMS or a.startswith(O_PREFIX)) and a not in imp}   # 版2（S2 担当の指摘）：1035 の条件 tie は「有力候補の期待損失に大きな差がない」（safe_candidate_tie）で同点ではないので外した
 
 
 def split(s):
@@ -52,8 +67,9 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
             rej.append((mid, 'cStyle は S. の意味だけで使える')); continue
         if mid.startswith('O.'):
             okA = any(a in O_ATOMS or a.startswith(O_PREFIX) for a in req)
-            okC = bool(anc) and all(a in codes and set(codes[a][4] or []) & O_CONDS for a in anc)
-            if not (okA or okC): rej.append((mid, 'O. の意味は状況の原子を requires に持つか、anchor の規則がすべて状況の条件を持つ')); continue
+            if not okA: rej.append((mid, 'O. の意味は状況の原子を requires に持つ（版3：anchor の規則の条件だけでは通さない）')); continue
+            same = [a for a in anc if a in codes and not o_new_atoms(codes, a, req)]
+            if same: rej.append((mid, 'O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：' + ','.join(same))); continue
         mm = dict(m); mm['requires'] = ','.join(a for a in req if not a.startswith('cStyle'))
         keepM.append((m, mm))
     byId = {mm['meaningId']: (m, mm) for m, mm in keepM}
@@ -114,7 +130,19 @@ def selftest(engine_js):
         _, okV3, rj3, _ = gate2(R, [], [{'variantId': vid, 'meaningId': 'R.' + r3[0], 'text': txt, 'tier': 'standard', 'requires': ''}])
         assert vid in {i for i, _ in rj3} and not okV3, (vid, rj3)
         got.add(vid.split('.')[0] + '.直前/' + vid.split('/')[-1])
-    print('SELFTEST_OK', len(okM), sorted(got))
+    # 版3（8）：O. の requires が anchor の規則の条件そのものなら落ちる。条件から決まらない原子があれば通る。どれか1つの anchor で決まれば落ちる
+    hl = [r for r in R if list(r[4] or []) == ['prevHigh'] and r[3] == 'request'][0]
+    dpR = [r for r in R if 'dp' in (r[4] or []) and r[3] == 'request'][0]
+    OM = [{'meaningId': 'O.t_same', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': hl[0], 'requires': 'prevHigh', 'forbids': '', 'claimKind': '状況', 'mutex': ''},
+          {'meaningId': 'O.t_new', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': hl[0], 'requires': 'prevHigh,prevResult=swing', 'forbids': '', 'claimKind': '状況', 'mutex': ''},
+          {'meaningId': 'O.t_dp', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': dpR[0], 'requires': 'dpPossible', 'forbids': '', 'claimKind': '状況', 'mutex': ''},
+          {'meaningId': 'O.t_mixanc', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': hl[0] + ',' + dpR[0], 'requires': 'dpPossible', 'forbids': '', 'claimKind': '状況', 'mutex': ''},
+          {'meaningId': 'O.t_empty', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': hl[0], 'requires': '', 'forbids': '', 'claimKind': '状況', 'mutex': ''}]
+    okM4, _, rj4, _ = gate2(R, OM, [])
+    g4 = {i for i, _ in rj4}; ok4 = {m['meaningId'] for m in okM4}
+    assert {'O.t_same', 'O.t_dp', 'O.t_mixanc', 'O.t_empty'} <= g4 and 'O.t_new' in ok4, (rj4, ok4)
+    got |= {'O.t_same', 'O.t_dp', 'O.t_mixanc', 'O.t_empty'}
+    print('SELFTEST_OK', len(okM), sorted(got), 'O.t_new 通過')
 
 
 if __name__ == '__main__':

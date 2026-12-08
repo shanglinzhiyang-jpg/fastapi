@@ -1,0 +1,58 @@
+した事	ID	中身
+書きなおした	S.ish_low/1	{count}。投手の感覚を重んじるリードで、低めで安定して処理できる球を選ぶ。 → {count}。投手の感覚を重んじるリードで、制球が安定しているいまは、低めで扱いやすい球を選ぶ。
+消した	S.ish_low/2	{outs}の場面。投手の感覚を軸にした組み立てとして、低めで安定して扱える球を選んでいく。
+消した	S.ish_low/3	{inning}、投手の感覚型のリードです。低めで安定して処理できる球を選びます。
+消した	S.ish_pinch/1	ピンチを迎えても、投手の感覚を重んじるリード。それだけで投手の不調と決めつけず、確認済みの得意球{pitch}で勝負する。
+消した	S.abe_inside/5	走者{runners}の場面。捕手の持ち味の早めの勝負で、内角の勝負機会を評価し、{pitch}を選ぶ。
+消した	S.abe_weak/4	走者{runners}です。打者に有効な弱点が見つかっているので、早めの勝負を重んじ、布石を短縮して勝負します。
+消した	S.abe_first/4	{inning}、打席の初球です。早めの勝負を重んじる捕手として、先にストライクを取りにいき、主導権を握ります。
+消した	S.tan_setup/5	前の球がボールになって{count}。前球の伏線型のリードとして、次の決め球を生かすため、異なる軌道を先に見せます。
+消した	S.fur_shrink/6	{inning}、弱点分析を軸にした組み立てです。球種とコースの組合せは標本が少ないので、過大評価を避けて{pitch}を選びます。
+消した	S.fur_joint/3	{outs}の場面です。弱点分析を軸にした組み立てとして、球種とコースを掛け合わせた弱点を狙います。
+消した	S.joh_finish/4	{outs}、打者を追い込んでいます。失投幅を見て勝負するリードで、決め球の失投リスクを比べ、{pitch}を選びます。
+消した	S.joh_attack/3	{outs}、ストライクが先行しています。主な型は「失投幅を見て勝負」で、危険度が許容範囲内のため、積極的に勝負します。
+消した	S.aik_tie/6	{outs}の場面です。主な型は状況適応で、候補の差が小さいため、現在の配球方針に合う{pitch}を使います。
+消した	S.aik_runner/5	{outs}、走者{runners}です。状況適応を重んじる捕手として、走者の状況に合わせ、打たせたい打球を切り替えます。
+消した	S.hos_recent/3	走者{runners}の場面です。事前スカウトを軸にした組み立てとして、最近の対戦傾向を事前の評価へ反映させます。
+mutex を足した	S.ish_axis	S.ish_low,S.ish_zone_fix,S.ish_pinch
+mutex を足した	S.ish_low	S.ish_axis,S.ish_zone_fix,S.ish_pinch
+mutex を足した	S.ish_zone_fix	S.ish_axis,S.ish_low,S.ish_pinch
+mutex を足した	S.ish_pinch	S.ish_axis,S.ish_low,S.ish_zone_fix
+mutex を足した	S.abe_inside	S.abe_finish,S.abe_weak,S.abe_first
+mutex を足した	S.abe_finish	S.abe_inside,S.abe_weak,S.abe_first
+mutex を足した	S.abe_weak	S.abe_inside,S.abe_finish,S.abe_first
+mutex を足した	S.abe_first	S.abe_inside,S.abe_finish,S.abe_weak
+mutex を足した	S.tan_setup	S.tan_height,S.tan_reroute,S.tan_cycle
+mutex を足した	S.tan_height	S.tan_setup,S.tan_reroute,S.tan_cycle
+mutex を足した	S.tan_reroute	S.tan_setup,S.tan_height,S.tan_cycle
+mutex を足した	S.tan_cycle	S.tan_setup,S.tan_height,S.tan_reroute
+mutex を足した	S.fur_shrink	S.fur_pitchweak,S.fur_joint,S.fur_update
+mutex を足した	S.fur_pitchweak	S.fur_shrink,S.fur_joint,S.fur_update
+mutex を足した	S.fur_joint	S.fur_shrink,S.fur_pitchweak,S.fur_update
+mutex を足した	S.fur_update	S.fur_shrink,S.fur_pitchweak,S.fur_joint
+mutex を足した	S.joh_finish	S.joh_margin,S.joh_attack,S.joh_miss
+mutex を足した	S.joh_margin	S.joh_finish,S.joh_attack,S.joh_miss
+mutex を足した	S.joh_attack	S.joh_finish,S.joh_margin,S.joh_miss
+mutex を足した	S.joh_miss	S.joh_finish,S.joh_margin,S.joh_attack
+mutex を足した	S.aik_tie	S.aik_runner,S.aik_batter,G.close_call
+mutex を足した	S.aik_runner	S.aik_tie,S.aik_batter
+mutex を足した	S.aik_batter	S.aik_tie,S.aik_runner
+mutex を足した	S.hos_similar	S.hos_prior,S.hos_observe,S.hos_recent
+mutex を足した	S.hos_prior	S.hos_similar,S.hos_observe,S.hos_recent
+mutex を足した	S.hos_observe	S.hos_similar,S.hos_prior,S.hos_recent
+mutex を足した	S.hos_recent	S.hos_similar,S.hos_prior,S.hos_observe
+消した	S.hid_basic/2	{count}。難しい球には不安が大きいとみて、投手の立て直しを重んじ、基本の球へ戻す。
+書きなおした	S.hid_young/2	{count}。経験がまだ少ない投手だからこそ、投手の立て直しを第一に、狙いどおり投げやすい球を要求する。 → {count}。投手の立て直しを重んじるリード。経験の浅い投手なので、狙いどおり投げやすい球を要求する。
+書きなおした	S.hid_young/3	走者{runners}の場面。経験の少ない投手が投げる以上、投手の立て直しを重んじ、実行しやすい球を要求する。 → 走者{runners}の場面。投手の立て直しを重んじる捕手として、経験の少ない投手には実行しやすい球を求める。
+書きなおした	S.hid_pinch/3	投手が投げ切れる球かどうかを第一に考えるのが、ピンチでの投手の立て直し。{outs}の場面で、実行の見込みが高い球を選ぶ。 → {outs}の場面。投手の立て直しを重んじるリードで、ピンチでも投手が投げ切れるかを第一に考え、実行の見込みが高い球を選ぶ。
+消した	S.nom_shape/3	打席の初球から次打席への布石を打つ。将来の勝負球のために、それとは軌道の異なる球を見せる。
+消した	S.nom_shape/4	{outs}の場面。後の勝負球と軌道のちがう球を先に見せるのが、この捕手の次打席への布石だ。
+消した	S.nom_order/4	{outs}の場面。打順が一回りしたので、打線の対応の変化もありうるとみて、次打席への布石型の計画に反映する。
+書きなおした	S.nom_memory/2	この打者への初球。次打席への布石を見すえ、先の対戦で組み立てを読まれないことも考えて{pitch}を選ぶ。 → この打者への初球。次打席への布石を見すえ、次の対戦で組み立てを読まれないことも考えて{pitch}を選ぶ。
+消した	S.ito_guard/4	{outs}。たった一球の結果を有効の証とはせず、これまでの球質と合わせて見るのが、この捕手の有効球の反復。そのうえで{pitch}を求める。
+書きなおした	S.ito_guard/5	走者{runners}の場面。有効球の反復を考えるリードで、一球の成功に頼らず、積み重ねた球質も踏まえて{pitch}を使う。 → 走者{runners}の場面。有効球の反復を考えるリードで、一球の成功に頼らず、これまでに投げてきた球の質も合わせて{pitch}を使う。
+書きなおした	S.ito_limit/3	{outs}の場面。同じ球種を読まれる危険が増したため、有効球の反復をいったん止め、別の配球へ移る。 → {outs}の場面。有効球の反復を重んじるリードでも、同じ球種を読まれる危険が増したので、ここは別の配球へ移る。
+消した	S.yan_twoout/3	{inning}、二死で一塁に走者です。守備の活用の考え方で打者一人を打ち取ることに絞り、アウトにしやすい{pitch}を選びます。
+消した	S.nis_direct/4	走者{runners}です。アウトから逆算し、遠回りする利点が小さいので、{pitch}で直接勝負します。
+書きなおした	S.sat_settle/1	仮説の更新を重んじるリード。追加の観察から得られる材料は少ないと判断し、{pitch}で決着を狙う。 → 仮説の更新を重んじるリード。これ以上観察を続ける利点は小さいと判断し、{pitch}で決着を狙う。
+書きなおした	S.tsu_weapon/1	決め球の活用を重んじるリード。{pitcher}だけが持つ決め球を中心に、この打者を攻める。 → 決め球の活用を重んじるリード。{pitcher}ならではの決め球を中心に、この打者を攻める。

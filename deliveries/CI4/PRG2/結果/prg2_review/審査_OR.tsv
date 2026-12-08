@@ -1,0 +1,294 @@
+variantId	判定	観点	理由
+O.prev_high_low/1	drop	f,e	anchor high_to_low（条件 prevHigh・理由「高めを見せた後。低めで目線を変える。」）。requires は意味の prevHigh だけで、規則の条件と同じ事実。文は規則の文そのもので、ほかの事実が無い。「前の球は高めだった。高めを見せたあとの」は重ね。
+O.prev_high_low/2	drop	f	high_to_low。同じ下書きの R.high_to_low/21（two・追い込んだ＋高めを見せた→低め）と内容が同じ。prevHigh は規則の条件 prevHigh と同じ事実なので区別にならない。
+O.prev_high_low/3	drop	f,e	high_to_low。R.high_to_low/22（{count}＋先に高めを見せた→低め）と内容が同じ。「前の球が高めで、その高さを見せたあと」も重ね。
+O.prev_high_low/4	ok		high_to_low（prevHigh）。prevResult=swing は規則の条件に無い新しい事実で「空振りを取った」と正しく言う。理由は規則と同じ。意味の行の指摘あり。
+O.prev_high_low/6	fix	e	high_to_low。事実は正しい（prevHigh・{inning}）。「その次の一球なので、低めに投げて」は、次の球であることが理由のように読める（理由は高めを見せたこと）。迷った。
+O.prev_low_high/1	fix	f	anchor low_to_high（条件 prevLow・理由「低めへの意識が強まった可能性。高めで目線を変える。」）。「前の球は低め」は規則の条件と同じ事実で、ほかに事実が無い。規則の文が言わない根拠を言う点はよいが、R.low_to_high に入れる文で、別の意味 ID で足す物ではない（意味の行）。迷った。
+O.prev_low_high/2	fix	e,f	low_to_high。R.low_to_high/21（two）と内容がほぼ同じで、ちがいは条件と同じ prevLow を言うだけ。「目線を外す」は目をそらす意味に読め不自然（目線を変える／ずらす）。迷った。
+O.prev_low_high/4	ok		low_to_high（prevLow）。prevResult=strike を「見逃しストライク」と正しく言う。新しい事実。
+O.prev_low_high/5	ok		low_to_high（prevLow）。prevResult=foul を「ファウルにされた」と正しく言う。新しい事実。
+O.prev_low_high/6	fix	f	low_to_high。R.low_to_high/23（{outs}）と差し込みも理由も同じで、ちがいは条件と同じ prevLow だけ。迷った。
+O.prev_in_out/1	drop	f	anchor inside_to_outside（条件 prevInner・理由「内角を意識させた後。外角で打点をずらす。」）。規則の文そのもので、ほかの事実が無い。
+O.prev_in_out/2	drop	f	inside_to_outside。R.inside_to_outside/21（two）と内容が同じ。prevInner は規則の条件と同じ事実。
+O.prev_in_out/4	drop	f	inside_to_outside。R.inside_to_outside/24（behind）と内容が同じ。prevInner は規則の条件と同じ事実。
+O.prev_in_out/5	ok		inside_to_outside（prevInner）。prevResult=foul を「ファウルにされた」と正しく言う。新しい事実。
+O.prev_in_out/6	ok		inside_to_outside（prevInner）。{runners} は R.inside_to_outside の文面に無い差し込み。理由は規則と同じ。
+O.prev_out_in/1	drop	a,f	anchor outside_to_inside（条件 prevOuter＝前の1球が外角というだけ）。「前の球も外角」「外角が続いている配球」は規則の文の言いすぎのくり返し（前の前の球は分からない）。ほかの事実も無い。
+O.prev_out_in/2	drop	a,f	outside_to_inside。「外角が続いているため」は言いすぎ（prevOuter は前の1球だけ）。R.outside_to_inside/21（two）とも同じ内容。
+O.prev_out_in/4	fix	a	outside_to_inside。prevResult=ball「外角のボール球」は正しいが、「外角が続いているところで」は言いすぎ（前の1球だけ）。
+O.prev_out_in/5	fix	a	outside_to_inside。prevResult=strike「見逃しのストライク」は正しいが、「外角が続いたので」は言いすぎ（前の1球だけ）。
+O.prev_out_in/6	fix	a	outside_to_inside。「前の球まで外角が続いています」は言いすぎ（前の1球だけ）。
+O.speed_gap/1	ok		anchor speed_gap（条件 last・理由「直前と速度差をつけられる。{pitch}でタイミングをずらす。」）。prevType=st を「直球」と言う。理由は規則と同じ。意味の行の指摘あり。
+O.speed_gap/2	ok		speed_gap。「直前の球はカーブ」は requires prevType=cv で保証される。理由は規則と同じ。
+O.speed_gap/3	fix	a	speed_gap。prevType=sl は正しい。「速度帯の異なる{pitch}」は規則の目的 gap（球速の差が大きいほどよい・差の下限なし）より強い言い方で、差の小さい組（スライダーのあとのカット・シンカーなど）でも出る。迷った。
+O.speed_gap/4	ok		speed_gap。prevResult=foul「ファウル」は正しい。「直前と速度差」は規則の理由。
+O.speed_gap/6	fix	f	speed_gap。/1 と requires が同じ（prevType=st）で、{outs} を足しただけ。内容は /1 と同じ。迷った。
+O.fast_change/1	drop	f	anchor fast_to_change（条件 lastFast・理由「直球のタイミングを意識させた後。チェンジアップで緩急をつける。」）。prevType=st は条件と同じ事実で、文は規則の文そのもの。
+O.fast_change/2	drop	f	fast_to_change。R.fast_to_change/21（two）と内容が同じ。prevType=st は条件と同じ。
+O.fast_change/3	drop	f	fast_to_change。R.fast_to_change/22（{count}）と内容が同じ。prevType=st は条件と同じ。
+O.fast_change/4	ok		fast_to_change。prevResult=foul を「直球はファウル」と正しく言う。新しい事実。
+O.fast_change/6	ok		fast_to_change。{runners} は R.fast_to_change の文面に無い。理由は規則と同じ。
+O.foul_change/1	drop	f	anchor foul_timing（条件 foul・理由「直前のファウルから対応の改善がうかがえる。球種やコースを変更する。」）。prevResult=foul は条件と同じで、文は規則の文そのもの。
+O.foul_change/2	drop	f,e	foul_timing。R.foul_timing/21（two）と内容が同じ。「追い込んだ場面だが」の逆接もつながりが悪い。
+O.foul_change/3	ok		foul_timing（prevResult=foul）。{count} は R.foul_timing の文面に無い。理由は規則と同じ。
+O.foul_change/4	ok		foul_timing。prevType=st「前の球の直球」は新しい事実。
+O.foul_change/5	drop	f	foul_timing。R.foul_timing/24（{outs}）と内容が同じ。prevResult=foul は条件と同じ。
+O.foul_change/6	ok		foul_timing。{inning} は R.foul_timing の文面に無い。理由は規則と同じ。
+O.foul_unclear/1	drop	f	anchor react_foul_unclear（条件 foulUnknown＝前の球がファウルで向きが分からない・理由「ファウルだけではタイミングを断定できない。危険の小さい{pitch}で反応を確かめる。」）。prevResult=foul は条件にふくまれ、文は規則の文そのもの。
+O.foul_unclear/2	drop	f	react_foul_unclear。R.react_foul_unclear/21（two）と内容が同じ。
+O.foul_unclear/3	drop	f	react_foul_unclear。R.react_foul_unclear/22（{count}）と内容が同じ。
+O.foul_unclear/4	ok		react_foul_unclear。prevType=st「直球をファウルにされた」は新しい事実。
+O.foul_unclear/5	ok		react_foul_unclear。{runners} は R.react_foul_unclear の文面に無い。理由は規則と同じ。
+O.miss_switch/1	fix	f	anchor command_pitch_bad（条件 lastWild＝前の球が要求の区画を外れた・理由「{prevPitch}の制球が不安定。制球しやすい{pitch}へ切り替える。」）。prevMissed は条件と同じ事実で、ほかに事実が無い。R.command_pitch_bad に入れる文（意味の行）。注意：{prevPitch} は 1035 の履歴の値、「前の球」は記録の前の行。
+O.miss_switch/2	fix	f	command_pitch_bad。R.command_pitch_bad/21（two）と内容が同じで、ちがいは条件と同じ prevMissed だけ。迷った。
+O.miss_switch/3	fix	f	command_pitch_bad。R.command_pitch_bad/24（behind）と内容が同じ。迷った。
+O.miss_switch/4	fix	f	command_pitch_bad。R.command_pitch_bad/22（{count}）と内容が同じ。迷った。
+O.miss_switch/5	ok		command_pitch_bad（prevMissed）。prevResult=ball「ボール球になった」は新しい事実。
+O.miss_switch/6	fix	f	command_pitch_bad。R.command_pitch_bad/23（{runners}）と内容が同じ。迷った。
+O.take2_zone/1	ok		anchor read_take（条件 takes＝よく見送る・理由「見送りを選びやすいと推定。ゾーン内でストライクを狙う。」）。samePrevTake2（同じ球種・同じコースのゾーン外の球を2球続けて見送り）を正しく言う。
+O.take2_zone/2	ok		read_take。behind と「同じ球種の外れ球」（samePrevTake2 は球種も同じ）を正しく言う。
+O.take2_zone/3	ok		read_take（samePrevTake2）。{count}。「同じボール球に2球続けて手を出さなかった」は正しい。
+O.take2_zone/4	ok		read_take（samePrevTake2）。three。「同じコースの外れ球」も正しい。
+O.take2_zone/5	ok		read_take（samePrevTake2）。{outs}。
+O.reliever_new/1	ok		anchor pitch_new_reliever_unknown（条件 reliever・sparse・理由「…当日の状態がまだ分からない。制球しやすい{pitch}から状態を確認する。」）。newPitcher＋first で「継投で代わった投手」「初球」を言う。PRG-1 の R.pitch_new_reliever_unknown/2（first）と言い方は近いが newPitcher が足し。意味の行の指摘あり。
+O.reliever_new/2	ok		pitch_new_reliever_unknown。newPitcher＋{runners}。「走者…で投手が代わった」は正しい。
+O.reliever_new/3	ok		pitch_new_reliever_unknown。newPitcher＋{inning}「交代したばかり」。
+O.reliever_new/4	ok		pitch_new_reliever_unknown。newPitcher＋{outs}「継投に入り」。
+O.reliever_new/5	ok		pitch_new_reliever_unknown。newPitcher＋late「終盤の継投」。
+O.dp_ground/1	drop	f	anchor runner_first_dp（条件 dp）・one_out_dp（条件 oneOut,dp）。dpPossible は条件 dp と同じ事実。PRG-1 の R.runner_first_dp/4・R.one_out_dp/2（two・一塁走者・併殺→ゴロ）と内容が同じ。
+O.dp_ground/2	ok		runner_first_dp・one_out_dp のどちらが出てもなりたつ（併殺・ゴロ）。behind は PRG-1 の文面に無い。
+O.dp_ground/3	fix	f	one_out_dp が理由のときは PRG-1 の R.one_out_dp/4（{count}・一塁走者・併殺→ゴロ）と内容が同じ。runner_first_dp のときは重ならない。迷った。
+O.dp_ground/4	ok		両方の規則でなりたつ。prevResult=foul は新しい事実（理由とは並べるだけ）。
+O.dp_ground/5	ok		両方の規則でなりたつ。{inning} は PRG-1 の文面に無い。「アウトを二つ重ねられる」は dpPossible（2アウト未満）で正しい。
+O.dp_ground/6	ok		両方の規則でなりたつ。late「終盤」。
+O.third_catch/1	ok		anchor runner_third_block（条件 third・理由「三塁走者がおり後逸リスクが高い。捕球しやすい球を優先する。」）。behind。PRG-1（{outs}・two・loaded・{runners}）と重ならない。意味の行の指摘あり。
+O.third_catch/2	ok		runner_third_block。{count}。
+O.third_catch/3	ok		runner_third_block。late「終盤」。
+O.third_catch/4	ok		runner_third_block。prevResult=ball「ボール球」は正しい（理由とは並べるだけ）。
+O.third_catch/5	ok		runner_third_block。close「接戦」は 7回以降・2点差以内で正しい。
+O.third_catch/6	ok		runner_third_block。{inning}。
+O.loaded_three/1	ok		anchor runner_loaded（条件 loaded・理由「満塁で押し出しを警戒。ストライクを取りやすい球を使う。」）・run_loaded_threeballs（条件 loaded,three・理由「次のボールで押し出しになる。制球しやすい{pitch}でストライクを狙う。」）。どちらでもなりたつ。run_loaded_threeballs のときは規則の文とほぼ同じ（意味の行）。
+O.loaded_three/2	ok		両方の規則でなりたつ。cnt=3-2「フルカウント」。
+O.loaded_three/3	ok		両方の規則でなりたつ。{count}（3ボールの値）。
+O.loaded_three/4	ok		両方の規則でなりたつ。{outs}。
+O.loaded_three/5	ok		両方の規則でなりたつ。late。「制球しやすい球」は runner_loaded の目的 in・command ともあう。
+O.late_tie/1	ok		anchor late_tie（条件 tieLate・理由「終盤同点で走者を出したくない。出塁リスクの低い候補を優先する。」）。two。PRG-1（{inning}・{outs}）と重ならない。意味の行の指摘あり。
+O.late_tie/2	ok		late_tie。behind。
+O.late_tie/3	ok		late_tie。{runners}。「これ以上走者を増やしたくない」は走者ありの値でだけ選ばれるので正しい。
+O.late_tie/4	ok		late_tie。{count}。
+O.late_tie/5	ok		late_tie。prevResult=foul は新しい事実（理由とは並べるだけ）。
+R.speed_gap/21	ok		speed_gap（条件 last・理由「直前と速度差をつけられる。{pitch}でタイミングをずらす。」）。two。「直前」は規則の理由。
+R.speed_gap/22	ok		speed_gap。behind。
+R.speed_gap/23	ok		speed_gap。{count}。
+R.speed_gap/24	ok		speed_gap。{runners}。「緩急」は速度差の言いかえ。
+R.speed_gap/25	ok		speed_gap。{outs}。
+R.inside_to_outside/21	fix	e	inside_to_outside（条件 prevInner・理由「内角を意識させた後。外角で打点をずらす。」）。事実は正しい（two）。「追い込んでから外角へ。…外角で」と外角が2度続き、くどい。迷った。
+R.inside_to_outside/22	ok		inside_to_outside。{count}。
+R.inside_to_outside/23	ok		inside_to_outside。{outs}。
+R.inside_to_outside/24	ok		inside_to_outside。behind。
+R.inside_to_outside/26	ok		inside_to_outside。{inning}。
+R.seq_vertical_same_speed/21	ok		seq_vertical_same_speed（条件 last・目的 sameSpeed・newBand・理由「速度帯を大きく変えずに目線を動かせる。高さの異なる{pitch}を使う。」）。two。
+R.seq_vertical_same_speed/22	ok		seq_vertical_same_speed。{count}。
+R.seq_vertical_same_speed/23	ok		seq_vertical_same_speed。prevHigh「前の球は高め」は新しい事実（条件は last だけ）。
+R.seq_vertical_same_speed/24	ok		seq_vertical_same_speed。prevLow「前の球が低め」は新しい事実。
+R.seq_vertical_same_speed/25	ok		seq_vertical_same_speed。{outs}。
+R.low_to_high/21	ok		low_to_high（条件 prevLow・理由「低めへの意識が強まった可能性。高めで目線を変える。」）。two。
+R.low_to_high/22	ok		low_to_high。{count}。
+R.low_to_high/23	ok		low_to_high。{outs}。
+R.low_to_high/24	ok		low_to_high。ahead「ストライク先行」。
+R.outside_to_inside/21	fix	a	outside_to_inside（条件 prevOuter＝前の1球が外角というだけ）。「配球は外角が続いている」は規則の文の言いすぎのくり返し。
+R.outside_to_inside/22	fix	a	outside_to_inside。「外角ばかりが続いたため」は規則の文よりさらに強い言いすぎ（前の1球だけ）。
+R.outside_to_inside/23	fix	a	outside_to_inside。「外角中心の攻めが続いており」は言いすぎ（前の1球だけ）。
+R.outside_to_inside/25	fix	a	outside_to_inside。「ここまで外角が続いていた」は言いすぎ（前の1球だけ）。
+R.high_to_low/21	ok		high_to_low（条件 prevHigh・理由「高めを見せた後。低めで目線を変える。」）。two。
+R.high_to_low/22	ok		high_to_low。{count}。
+R.high_to_low/23	ok		high_to_low。{outs}。
+R.high_to_low/25	ok		high_to_low。{runners}。
+R.react_foul_unclear/21	ok		react_foul_unclear（条件 foulUnknown・理由「ファウルだけではタイミングを断定できない。危険の小さい{pitch}で反応を確かめる。」）。two。「ファウル一つでは」は前のファウル1つで見る規則と合う。
+R.react_foul_unclear/22	ok		react_foul_unclear。{count}。「ファウルの中身から読み切れない」は向きが分からない条件と合う。
+R.react_foul_unclear/23	ok		react_foul_unclear。{outs}。
+R.seq_same_pitch_new_height/21	ok		seq_same_pitch_new_height（条件 last・目的 same・newBand・理由「球種を変えずに打者の目線を動かせる。{pitch}を異なる高さに要求する。」）。two。
+R.seq_same_pitch_new_height/22	ok		seq_same_pitch_new_height。{count}。
+R.seq_same_pitch_new_height/23	ok		seq_same_pitch_new_height。prevHigh は新しい事実。
+R.seq_same_pitch_new_height/24	fix	e	seq_same_pitch_new_height。prevLow は正しい。「違う高さに求めて」は不自然（「要求して」）。
+R.foul_timing/21	ok		foul_timing（条件 foul・理由「直前のファウルから対応の改善がうかがえる。球種やコースを変更する。」）。two。「直前のファウル」は条件で保証。
+R.foul_timing/23	ok		foul_timing。{runners}。
+R.foul_timing/24	fix	e	foul_timing。{outs}。事実は正しいが「打者の対応の上向きがうかがえる」は語の組み合わせが不自然。迷った。
+R.command_pitch_bad/21	ok		command_pitch_bad（条件 lastWild・理由「{prevPitch}の制球が不安定。制球しやすい{pitch}へ切り替える。」）。two。
+R.command_pitch_bad/22	ok		command_pitch_bad。{count}。「投げやすい」は目的 command の言いかえ。
+R.command_pitch_bad/23	ok		command_pitch_bad。{runners}。
+R.command_pitch_bad/24	ok		command_pitch_bad。behind。
+R.read_take/21	ok		read_take（条件 takes＝観測4球以上で振る割合45%未満・理由「見送りを選びやすいと推定。ゾーン内でストライクを狙う。」）。two。
+R.read_take/22	ok		read_take。behind。
+R.read_take/24	ok		read_take。first（観測は前の打席からあり得る）。
+R.read_take/25	ok		read_take。{outs}。
+R.seq_same_zone_new_shape/21	ok		seq_same_zone_new_shape（条件 last・目的 newShape・sameZone・理由「打者が同じコースで異なる軌道に対応する必要がある。同じ側に{pitch}を使う。」）。two。
+R.seq_same_zone_new_shape/22	ok		seq_same_zone_new_shape。{count}。
+R.seq_same_zone_new_shape/23	ok		seq_same_zone_new_shape。prevOuter は新しい事実。目的 sameZone（前の球と同じコース）なので「同じ外角」は正しい。
+R.seq_same_zone_new_shape/24	ok		seq_same_zone_new_shape。prevInner は新しい事実。
+R.slider_to_fast/21	drop	f	slider_to_fast（条件 lastSlider・理由「横の変化を見せた後。直球で軌道を変える。」）。prevType=sl は条件と同じ事実で、規則の文も「横の変化を見せた後」と言う。規則の文の言いかえだけ。
+R.slider_to_fast/22	ok		slider_to_fast。two。
+R.slider_to_fast/24	ok		slider_to_fast。prevResult=swing「空振りを取った」は新しい事実。
+R.slider_to_fast/25	ok		slider_to_fast。{runners}。
+R.seq_break_direction_reverse/21	ok		seq_break_direction_reverse（条件 last・目的 oppositeBreak・理由「直前とは異なる方向へ変化する見込み。{pitch}で軌道の予測を外す。」）。two。
+R.seq_break_direction_reverse/22	ok		seq_break_direction_reverse。{count}。
+R.seq_break_direction_reverse/23	ok		seq_break_direction_reverse。prevType=sl は新しい事実。
+R.seq_break_direction_reverse/24	ok		seq_break_direction_reverse。prevType=sh は新しい事実。
+R.fast_to_change/21	ok		fast_to_change（条件 lastFast・理由「直球のタイミングを意識させた後。チェンジアップで緩急をつける。」）。two。
+R.fast_to_change/22	ok		fast_to_change。{count}。
+R.fast_to_change/23	ok		fast_to_change。{outs}。
+R.fast_to_change/24	ok		fast_to_change。behind。
+R.seq_horizontal_same_height/21	ok		seq_horizontal_same_height（条件 last・目的 sameBand・newSide・理由「高さを維持しながら打点を変えられる。反対側の{zone}を使う。」）。two。
+R.seq_horizontal_same_height/22	ok		seq_horizontal_same_height。{count}。
+R.seq_horizontal_same_height/23	ok		seq_horizontal_same_height。prevInner は新しい事実。
+R.seq_horizontal_same_height/24	ok		seq_horizontal_same_height。prevOuter は新しい事実。
+R.prior_small/21	ok		prior_small（条件 prior・sparse・理由「過去の対戦情報は少数にとどまる。事前評価と今回の反応を併用する。」）。two。
+R.prior_small/22	ok		prior_small。{count}。
+R.prior_small/23	ok		prior_small。{outs}。
+R.fast_to_fork/21	drop	f	fast_to_fork（条件 lastFast・理由「直球を意識させた後。フォークで速度と落差を利用する。」）。prevType=st は条件と同じ事実で、規則の文も「直球を意識させた後」と言う。規則の文の言いかえだけ。
+R.fast_to_fork/22	ok		fast_to_fork。two。
+R.fast_to_fork/23	ok		fast_to_fork。{count}。
+R.fast_to_fork/24	ok		fast_to_fork。{runners}。
+R.curve_to_fast/21	drop	f	curve_to_fast（条件 lastCurve・理由「緩いカーブを見せた後。直球で速度差をつける。」）。prevType=cv は条件と同じ事実で、規則の文の言いかえだけ。
+R.curve_to_fast/22	ok		curve_to_fast。two。
+R.curve_to_fast/23	ok		curve_to_fast。{count}。
+R.curve_to_fast/24	ok		curve_to_fast。{outs}。
+R.change_to_break/21	drop	a,f	change_to_break（条件 lastChange・目的 breaking・理由「緩い球を見せた後。異なる変化方向の{pitch}を使う。」）。prevType=ch は条件と同じ事実で、規則の文の言いかえだけ。また目的 breaking は「直球以外」だけで、変化の向きがちがうことは保証しない（またチェンジアップでも出る）。
+R.change_to_break/22	fix	a	change_to_break。two は正しい。「違う方向に変化する{pitch}」は規則の文の言いすぎのくり返し（目的 breaking は直球以外というだけ）。迷った。
+R.change_to_break/23	fix	a	change_to_break。{count} は正しい。「曲がる向きの異なる{pitch}」は /22 と同じ言いすぎ。迷った。
+R.pitch_vertical_miss/21	ok		pitch_vertical_miss（条件 verticalMiss＝前の球が要求を外れ、前の2球が同じ上下の向きにずれた・理由「上下方向の制球のばらつきが大きいと推定。高さの誤差に強い{pitch}を要求する。」）。prevMissed は条件の事実だが規則の文は言わないので、根拠を言う文として残せる。
+R.pitch_vertical_miss/22	ok		pitch_vertical_miss。two。
+R.pitch_vertical_miss/23	ok		pitch_vertical_miss。{count}。
+R.pitch_vertical_miss/24	ok		pitch_vertical_miss。{runners}。
+R.fork_to_fast/21	drop	f	fork_to_fast（条件 lastFork・理由「フォークを見せた後。直球でタイミングを変える。」）。prevType=fk は条件と同じ事実で、規則の文の言いかえだけ。
+R.fork_to_fast/22	ok		fork_to_fast。two。
+R.fork_to_fast/23	ok		fork_to_fast。{count}。
+R.take_edge/21	ok		take_edge（条件 edgeTake＝前の球（ゾーンの端）を見送った・理由「直前の境界球を見送られた。ゾーン内で勝負する。」）。prevResult=ball はボール・見逃しストライクのどちらもあり得る条件への足しで、「端のボール球」は正しい。
+R.take_edge/22	ok		take_edge。two。「直前の境界の球」は条件で保証。
+R.take_edge/23	ok		take_edge。{count}。
+R.take_edge/24	ok		take_edge。behind。
+R.react_foul_pull/21	drop	f	react_foul_pull（条件 foulPull・理由「引っ張り側へのファウルから早い打点の可能性を考慮。速度または打点を変える{pitch}を使う。」）。prevResult=foul は条件にふくまれ、規則の文も引っ張りのファウルを言う。言いかえだけ。
+R.react_foul_pull/22	ok		react_foul_pull。two。
+R.react_foul_pull/23	ok		react_foul_pull。{count}。
+R.count_32_foul_escape/21	fix	f	count_32_foul_escape（条件 c32・foul・理由「ファウルで粘られる展開を警戒。ストライクを狙える異なる軌道の{pitch}を使う。」）。フルカウントも prevResult=foul も条件の事実で、/22・/23 とちがう事実が無い。迷った。
+R.count_32_foul_escape/22	ok		count_32_foul_escape。{outs}。「フルカウント」は条件 c32 で保証。
+R.count_32_foul_escape/23	ok		count_32_foul_escape。{runners}。
+R.runner_loaded/21	ok		runner_loaded（条件 loaded・理由「満塁で押し出しを警戒。ストライクを取りやすい球を使う。」）。behind。
+R.runner_loaded/23	ok		runner_loaded。{inning}。
+R.runner_third_k/21	ok		runner_third_k（条件 third・beforeTwo・理由「三塁走者の生還を防ぎたい。三振を狙える{pitch}を選ぶ。」）。two。
+R.runner_third_k/22	ok		runner_third_k。{outs}（条件 beforeTwo で無死か一死）。
+R.command_good/21	ok		command_good（条件 stable＝この試合の組の外れ率が低い・理由「当日の制球が安定していると推定。境界付近を狙う。」）。two。
+R.command_good/22	ok		command_good。{count}。
+R.command_good/23	ok		command_good。behind。
+R.command_good/24	ok		command_good。{runners}。
+R.command_good/25	fix	b	command_good。first は正しい。「初球からゾーンのぎりぎりを攻めていく」は、この球のあとも境界を攻めつづける計画を言う形に読める。規則の理由はこの球の要求だけ。迷った。
+R.ump_side/21	ok		ump_side（条件 umpSide・理由「{zone}側の境界判定が広い可能性。そのコースを使う。」）。two。
+R.ump_side/22	ok		ump_side。{count}。
+R.ump_side/24	ok		ump_side。{runners}。
+R.ump_side/25	ok		ump_side。first。
+R.height_avoid_hot/21	ok		height_avoid_hot（条件 hot＝観測で強い所が見つかった・理由「打者の得意な高さを警戒。別の高さを選ぶ。」）。two。
+R.height_avoid_hot/22	ok		height_avoid_hot。{count}。
+R.height_avoid_hot/23	ok		height_avoid_hot。{runners}。
+R.height_avoid_hot/25	ok		height_avoid_hot。{outs}。「観測から分かった」は条件 hot と合う。
+R.read_fast/21	ok		read_fast（条件 fastRead＝直球によく振る・理由「打者が直球を意識している可能性。速度差のある{pitch}を選ぶ。」）。two。
+R.read_fast/22	ok		read_fast。{count}。「直球によく振っている打者」は条件 fastRead そのもの。
+R.read_fast/23	ok		read_fast。{runners}。
+R.read_fast/24	ok		read_fast。behind。
+R.ump_tight/21	ok		ump_tight（条件 umpTight・理由「境界付近が厳しいと推定。ゾーン内を選ぶ。」）。two。
+R.ump_tight/22	ok		ump_tight。{count}。
+R.ump_tight/23	ok		ump_tight。behind。「辛い傾向」は条件（10球以上で30%未満）と合う。
+R.ump_tight/24	ok		ump_tight。{outs}。
+R.side_avoid_hot/21	ok		side_avoid_hot（条件 hot・理由「打者の得意な側を警戒。反対側の{zone}を使う。」）。two。
+R.side_avoid_hot/22	ok		side_avoid_hot。{count}。
+R.side_avoid_hot/23	ok		side_avoid_hot。{runners}。
+R.side_avoid_hot/24	ok		side_avoid_hot。behind。
+R.read_inside/21	ok		read_inside（条件 innerRead・理由「内角を警戒している可能性。外角を使う。」）。two。
+R.read_inside/22	ok		read_inside。{count}。
+R.read_inside/23	ok		read_inside。behind。
+R.read_inside/24	ok		read_inside。{runners}。
+R.setup_cancel/21	ok		setup_cancel（条件 abort＝前の布石が要求を外れた・ボール・ファウルのどれか・理由「打者の反応が想定と異なった。決め球候補を再検討する。」）。prevResult=foul で打者の反応のことだと保証される。
+R.setup_cancel/22	ok		setup_cancel。prevResult=ball で見送りの反応と保証される。
+R.setup_cancel/23	fix	a	setup_cancel。{count}。「打者の反応が想定とは違っていた」は規則の文のくり返しだが、条件 abort は投手が要求を外しただけでもなりたつので、そのときは言いすぎ。迷った。
+R.setup_cancel/24	fix	a	setup_cancel。two。/23 と同じく、要求を外しただけの場合に「打者の反応が想定と異なった」が言いすぎ。迷った。
+R.ump_low/21	ok		ump_low（条件 umpLow・理由「低め境界の判定が広い可能性。低めの際を利用する。」）。two。
+R.ump_low/22	ok		ump_low。{count}。
+R.ump_low/24	ok		ump_low。{runners}。
+R.read_low/21	ok		read_low（条件 lowRead・理由「低めの変化球を警戒している可能性。高さを変える。」）。two。
+R.read_low/22	ok		read_low。{count}。
+R.read_low/23	ok		read_low。{outs}。
+R.best_matchup/21	ok		best_matchup（条件 samples・目的 weak・quality・理由「{pitch}が打者との相性で優位と推定。有効球を優先する。」）。two。
+R.best_matchup/22	ok		best_matchup。{count}。
+R.best_matchup/24	fix	b	best_matchup。first は正しい。「初球から{pitch}を使います」は、この球のあとも使いつづける組み立てを言う形に読める。迷った。
+R.repeat_effective/21	ok		repeat_effective（条件 success＝前の球が空振りか見逃しのストライク・理由「同じ球種がなお有効と判断。無理に球種を変えず継続する。」）。prevResult=swing はどちらかを決める足し。
+R.repeat_effective/22	ok		repeat_effective。prevResult=strike「見逃しのストライク」。
+R.repeat_effective/23	ok		repeat_effective。two。
+R.repeat_effective/24	ok		repeat_effective。{count}。
+R.safe_no_result_bias/21	ok		safe_no_result_bias（条件 priorGoodHit＝前の打席の最後の球は安打だが要求どおりで損失が小さかった・理由「前打席は安打になったが投球の内容は有効と評価した。…{pitch}を再利用する。」）。two。
+R.safe_no_result_bias/22	ok		safe_no_result_bias。{count}。
+R.safe_no_result_bias/23	ok		safe_no_result_bias。first。
+R.safe_no_result_bias/24	ok		safe_no_result_bias。{runners}。
+R.whiff_repeat/21	ok		whiff_repeat（条件 whiff・理由「直前の{prevPitch}で空振りを奪った。有効だった球を再度使う。」）。two。
+R.whiff_repeat/22	ok		whiff_repeat。{count}。
+R.whiff_repeat/23	drop	e,f	whiff_repeat。prevResult=swing は条件 whiff と同じ事実で、規則の文も空振りを言う。「前の球は空振り。直前に空振りを奪った」は同じことの重ね。
+R.weak_inside/21	ok		weak_inside（条件 samples・理由「内角への対応が弱いと推定。内角を狙う。」）。two。
+R.weak_inside/22	ok		weak_inside。{count}。
+R.weak_inside/23	ok		weak_inside。{runners}。
+R.setup_slow/21	ok		setup_slow（条件 setup・finishFast＝決め球が直球・理由「速球を決め球候補に設定。緩い球で速度差を作る。」）。first。決め球の計画は規則の理由そのもの。
+R.setup_slow/22	ok		setup_slow。{count}。
+R.setup_slow/23	ok		setup_slow。{runners}。
+R.setup_slow/24	fix	a,d	setup_slow。behind は正しい。「決め球の候補は速球のままです」の「まま」は前から変わっていないことを言うが、記録では分からない。「ボール先行のカウントでも」も規則に無いカウントとの比べを足す。迷った。
+R.weak_low/21	ok		weak_low（条件 samples・理由「低めへの対応が弱いと推定。低めの{pitch}を要求する。」）。two。
+R.weak_low/22	ok		weak_low。{count}。
+R.weak_low/23	ok		weak_low。{runners}。
+R.count_00_take_prior/21	ok		count_00_take_prior（条件 c00・firstTake・理由「初球を見送る傾向があると推定。ゾーン内の{pitch}で先行する。」）。{outs}。「初球」は条件 c00 で保証。
+R.count_00_take_prior/22	ok		count_00_take_prior。{runners}。
+R.count_00_take_prior/23	fix	f	count_00_take_prior。newBatter は 0-0 の球ではほぼいつもなりたつ（同じ球団の前の行は前の打者）ので、/24「打者への初球」・規則の文とちがう事実になっていない。迷った。
+R.count_00_take_prior/24	ok		count_00_take_prior。{inning}。
+R.recv_ump_high/21	ok		recv_ump_high（条件 umpHigh・理由「高めの境界が取られやすい可能性がある。高めの際で{pitch}を使う。」）。two。
+R.recv_ump_high/22	ok		recv_ump_high。{count}。
+R.recv_ump_high/23	ok		recv_ump_high。behind。
+R.command_bad/21	ok		command_bad（条件 wild＝外れの指数平均が0.57超で、ほぼ外れが続いた時だけ・理由「要求位置からのズレが続いている。投げやすい{zone}を要求する。」）。prevMissed は条件にふくまれない足し。「前の球も」は規則の「ズレが続いている」と合う。
+R.command_bad/22	ok		command_bad。two。
+R.command_bad/23	ok		command_bad。{count}。
+R.command_bad/24	ok		command_bad。behind。
+R.command_recover/21	ok		command_recover（条件 recovery＝前の前の球が外れ、前の球は要求どおり・理由「直前の投球で制球の回復がうかがえる。無理のないコースから勝負する。」）。two。「直前の投球」は条件で保証。
+R.command_recover/22	ok		command_recover。{count}。「直前の一球」は条件で保証。
+R.command_recover/23	ok		command_recover。behind。
+R.react_foul_oppo/21	drop	f	react_foul_oppo（条件 foulOppo・理由「逆方向へのファウルから打点の遅れがうかがえる。打点への対応を難しくする{pitch}を選ぶ。」）。prevResult=foul は条件にふくまれ、規則の文も逆方向のファウルを言う。言いかえだけ。
+R.react_foul_oppo/22	fix	e	react_foul_oppo。two は正しい。「打点に対応しづらい{pitch}」は意味がとりにくい（打点を合わせにくい）。迷った。
+R.react_foul_oppo/23	ok		react_foul_oppo。{count}。
+R.pitch_stamina_vs_quality/21	ok		pitch_stamina_vs_quality（条件 tired＝球数78以上・stable・理由「球数は増えているが有効性の低下はまだ観測されていない。通用している{pitch}を継続する。」）。two。
+R.pitch_stamina_vs_quality/22	ok		pitch_stamina_vs_quality。{count}。
+R.pitch_stamina_vs_quality/23	ok		pitch_stamina_vs_quality。late。
+R.weak_high/21	ok		weak_high（条件 samples・理由「高めへの対応が弱いと推定。高めの{pitch}を使う。」）。two。
+R.weak_high/22	ok		weak_high。{count}。
+R.recv_miss_catch/21	ok		recv_miss_catch（条件 wild・runner・理由「要求から外れた場合の捕球の難しさも考慮した。処理可能性の高い{pitch}を選ぶ。」）。{runners}。
+R.recv_miss_catch/22	ok		recv_miss_catch。two。
+R.recv_miss_catch/23	ok		recv_miss_catch。r3 は条件 runner への足しで正しい。
+R.read_break/21	fix	b	read_break（条件 breakRead・理由「打者が変化球を待っている可能性。直球で勝負する。」）。two は正しい。「直球で押していく」は続けて直球で攻める計画に読める（規則はこの球の要求だけ）。迷った。
+R.read_break/22	ok		read_break。{count}。「変化球によく振る打者」は条件 breakRead そのもの。
+R.read_break/23	ok		read_break。{runners}。
+R.best_command/21	ok		best_command（条件 stable・目的 command・理由「{pitch}は制球が安定している。狙ったコースに投げ切ることを優先する。」）。two。
+R.best_command/22	ok		best_command。{count}。
+R.best_command/23	fix	d	best_command。behind は正しい。「ボール先行のカウントでも、{pitch}なら制球が安定しています」は、カウントや他の球種との比べを足す（規則は{pitch}の制球が安定というだけ）。迷った。
+R.read_outside/21	ok		read_outside（条件 outerRead・理由「外角待ちの可能性。内角へ切り替える。」）。two。
+R.read_outside/22	ok		read_outside。{count}。「外角によく振る打者」は条件 outerRead そのもの。
+R.read_outside/23	ok		read_outside。behind。
+R.weak_outside/21	ok		weak_outside（条件 samples・理由「外角への対応が弱いと推定。外角の{pitch}を選ぶ。」）。two。
+R.weak_outside/22	ok		weak_outside。{count}。
+R.weak_outside/23	ok		weak_outside。{runners}。
+意味:O.prev_high_low	fix	f	anchor high_to_low の条件 prevHigh（1035 の履歴の前の球が高め）と requires prevHigh（記録の前の行が高め）は同じ事実。食いちがうのは、同じ打席の前の球が監督の指定（source M。履歴に入らない）のときくらい。規則の文「高めを見せた後」も同じことを言う。規則が出ればほぼいつもなりたつので、R.high_to_low の文面を別の意味 ID で足しただけ。同じ下書きの R.high_to_low 4 と合わせて 1 規則 9 文面（1 意味最大 6 の趣旨を超える）。新しい事実のある /4 は R.high_to_low に移すのがよい。
+意味:O.prev_low_high	fix	f	low_to_high の条件 prevLow と requires prevLow が同じ事実。規則の文そのものに前の球の語は無いが、規則が出ればほぼいつもなりたつ。R.low_to_high 4 と合わせて 9 文面。
+意味:O.prev_in_out	fix	f	inside_to_outside の条件 prevInner と requires prevInner が同じ事実で、規則の文「内角を意識させた後」も同じ。R.inside_to_outside 5 と合わせて 10 文面。
+意味:O.prev_out_in	fix	a,f	outside_to_inside の条件 prevOuter と requires prevOuter が同じ事実（水増し）。加えて規則の文「外角が続いている」が条件（前の1球が外角というだけ）より言いすぎで、この意味の 5 文面すべてがそれをくり返す。R.outside_to_inside 4 文面も同じ。
+意味:O.speed_gap	fix	f	requires が空で anchor は speed_gap だけ。規則が出ればいつも候補になる（意味の名前も規則と同じ）。計画 D22 の O. の門は条件 last で通るが、R.speed_gap にない主張が無い。R.speed_gap 5 と合わせて 1 規則 10 文面。
+意味:O.fast_change	fix	f	fast_to_change の条件 lastFast（前の球が直球）と requires prevType=st が同じ事実で、規則の文「直球のタイミングを意識させた後」も同じ。R.fast_to_change 4 と合わせて 9 文面。
+意味:O.foul_change	fix	f	foul_timing の条件 foul と requires prevResult=foul が同じ事実で、規則の文「直前のファウルから」も同じ。R.foul_timing 3 と合わせて 9 文面。
+意味:O.foul_unclear	fix	f	react_foul_unclear の条件 foulUnknown は前の球がファウルであることをふくむので、requires prevResult=foul は足しにならない。R.react_foul_unclear 3 と合わせて 8 文面。
+意味:O.miss_switch	fix	f	command_pitch_bad の条件 lastWild（前の球が要求の区画を外れた＋その球種の組の観測2球以上）は requires prevMissed（実投球のコースが合意のコースとちがう）をふくむ。R.command_pitch_bad 4 と合わせて 10 文面。注意：文面は「前の球（記録の前の行）」と {prevPitch}（1035 の履歴の前の球）を同じ球として並べる。
+意味:O.reliever_new	fix	f	requires newPitcher は anchor pitch_new_reliever_unknown の条件（reliever・sparse）に無い事実で、規則の文の「交代直後」を記録で裏付ける点はよい。ただ PRG-1 の R.pitch_new_reliever_unknown/1（newPitcher）と F.reliever_obs/3（newPitcher）が同じ主張（代わったばかりで状態が分からない→制球しやすい球で確かめる）をすでに持つ。この規則にむすぶ文面は PRG-1 の 8 と合わせて 13。迷った。
+意味:O.dp_ground	fix	f	anchor runner_first_dp（条件 dp）と one_out_dp（条件 oneOut・dp）は、どちらも requires dpPossible（一塁に走者・2アウト未満）と同じ事実をふくむ。規則が出ればいつもなりたつ。PRG-1 の R.runner_first_dp/1〜4・R.one_out_dp/1〜4 と重なる。
+意味:O.third_catch	fix	f	runner_third_block の条件 third と requires r3 が同じ事実。規則が出ればいつもなりたつ。PRG-1 の R.runner_third_block 4 と合わせて 10 文面。また計画 §5 は O. で「捕手のブロックと逸球の予測」を無効にしている一方、D22 は三塁走者を O. の主題に入れている。この意味の文はすべて後逸の危険を言うので、どちらに従うか確かめが要る。迷った。
+意味:O.loaded_three	fix	f	run_loaded_threeballs の条件 loaded・three と requires が同じで、その規則にとっては規則の文の言いかえ。runner_loaded（条件 loaded だけ）にとっては three が足しになる。anchor を runner_loaded だけにするか、R.runner_loaded の文面にするのがよい。迷った。
+意味:O.late_tie	fix	f	late_tie の条件 tieLate（7回以降の同点）と requires late・tie（7回以降・同点。prg2Atoms の tie は diff=0）は同じ定義。規則が出ればいつもなりたつ。PRG-1 の R.late_tie/1・/2 と合わせて 7 文面。
