@@ -1,0 +1,4 @@
+==> t10_save 13:12:16 others=[8]
+EXIT t10_save 0 end=13:13:54 others_end=[8]
+B2A_T10_PASS {"legacyNoKey":true,"strictKey":true,"oldBuildStops":true,"oldBuildNoAdvance":true,"strictToLegacy":true,"tenDaysSame":true,"refuseLive":true,"refuseIlSave":true}
+B2A2_LANE_T10R_DONE 13:13:54

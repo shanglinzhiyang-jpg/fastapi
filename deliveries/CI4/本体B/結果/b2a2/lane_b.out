@@ -1,0 +1,28 @@
+==> sh_O57zg9_d1 13:06:59 others=[7]
+EXIT sh_O57zg9_d1 0 end=13:08:51 others_end=[8]
+{"file":"dot-npb.O57zg9.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[48,40,518,39,662,66],"errors":[]}
+REUSE sh_O57zg8_d1（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a/t）
+==> sh_O57zg9_d0 13:08:51 others=[8]
+EXIT sh_O57zg9_d0 0 end=13:10:22 others_end=[10]
+{"file":"dot-npb.O57zg9.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+REUSE sh_O57zg8_d0（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a/t）
+B2A_COMPOSE state {"same": true, "diff": 0}
+REUSE qa_O57zg8（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a/t）
+==> qa_O57zg9 13:10:22 others=[10]
+EXIT qa_O57zg9 0 end=13:12:58 others_end=[8]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D23 → after A0/B18/C402/D22  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> t11_ui 13:12:58 others=[8]
+EXIT t11_ui 0 end=13:16:52 others_end=[7]
+PASS T11c-sign {"signN":44,"notCenter":0,"clicks":26,"okClicks":26,"bad":[]}
+PASS T11c-manual {"signN":44,"manual":{"signN":44,"signAgrCenter":44},"auto":{"n":90,"req":0,"agr":0,"act":4}}
+PASS T11d-full {"s390":{"ok":true,"files":["t11d_full_390_01.png","t11d_full_390_02.png","t11d_full_390_03.png","t11d_full_390_04.png","t11d_full_390_05.png","t11d_full_390_06.png"],"top":{"top":2299.6875,"h":2457.78125,"ch":649,"doc":false},"last":{"at":4157,"covered":true}},"s320":{"ok":true,"file
+PASS T11d-panel {"n":90,"s390":{"found":true,"open":true,"tables":3,"rows":[17,4,13],"first":[["項目","値"],["自動の配球の判断","90"],["捕手の要求が中央","0.0%0/90"],["合意が中央","0.0%0/90"]]},"s320":{"found":true,"open":true,"tables":3,"rows":[17,4,13],"first":[["項目","�
+SUMMARY {"PASS":15,"INFO":1}
+B2A_COMPOSE t11 {"menuItem": true, "pickStrict": true, "qaNewAB0": true, "hashSameDrawNoDraw": true, "sameAsHeadless": true, "guardAuto0": true, "liveAutoNoCenter": true, "liveSignCenterThrown": true, "liveSignCenterManual": true, "analysisPanel": true, "optBottomShot": true, "analysisFullShots": true, "guardPlan0": true}
+==> t17_ui 13:16:52 others=[7]
+EXIT t17_ui 0 end=13:17:08 others_end=[7]
+B2A2_T17UI {"d":[true,"失敗のあとの集計が進める前と同じ・そのあとの普通の1日で増えた"],"errs":0}
+B2A2_LANE_B_DONE 13:17:08

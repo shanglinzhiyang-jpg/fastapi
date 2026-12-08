@@ -1,0 +1,46 @@
+==> t18_pe0_strict 12:55:00 others=[7]
+EXIT t18_pe0_strict 0 end=12:55:33 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 days auto n=0 req=0 agr=0 alt=0 act=0/0 bbPA 0.0802 kPA 0.1795 hrPA 0.0296 era 4.428 rG 4.621 fp 0fcd25c669d0a1b6 10838ms
+==> t18_pe0_legacy 12:55:33 others=[7]
+EXIT t18_pe0_legacy 0 end=12:55:45 others_end=[7]
+B2A_SEASON headless168 legacy 2004 601 days auto n=0 req=0 agr=0 alt=0 act=0/0 bbPA 0.0802 kPA 0.1795 hrPA 0.0296 era 4.428 rG 4.621 fp 013d34db3f1c1fd6 10931ms
+==> t7_a 12:55:45 others=[7]
+EXIT t7_a 0 end=12:56:19 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 days auto n=57579 req=0 agr=0 alt=0 act=1699/57579 bbPA 0.0968 kPA 0.1723 hrPA 0.0278 era 4.337 rG 4.450 fp b0d8caa85c3c1c00 32092ms
+==> t7_b 12:56:19 others=[7]
+EXIT t7_b 0 end=12:56:52 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 days auto n=57579 req=0 agr=0 alt=0 act=1699/57579 bbPA 0.0968 kPA 0.1723 hrPA 0.0278 era 4.337 rG 4.450 fp b0d8caa85c3c1c00 31418ms
+==> t4_legacy_bias 12:56:52 others=[7]
+EXIT t4_legacy_bias 0 end=12:57:36 others_end=[7]
+B2A_SEASON headless168 legacy 2004 601 month auto n=83270 req=83270 agr=83270 alt=11852 act=36446/83270 bbPA 0.0422 kPA 0.1526 hrPA 0.0444 era 5.235 rG 5.493 fp 44bc7e0e80ac79a6 43366ms
+==> t4_strict_bias 12:57:36 others=[7]
+EXIT t4_strict_bias 0 end=12:58:30 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 month auto n=88874 req=0 agr=0 alt=0 act=2773/88874 bbPA 0.0945 kPA 0.1752 hrPA 0.0285 era 4.428 rG 4.580 fp ca19ada75dab92e2 52473ms
+==> t3_ai1 12:58:30 others=[7]
+EXIT t3_ai1 0 end=12:58:43 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 month auto n=44300 req=0 agr=0 alt=0 act=1301/44300 bbPA 0.0959 kPA 0.1778 hrPA 0.0294 era 4.688 rG 4.804 fp 3cad30f25b024e48 11392ms
+==> t3_ai2 12:58:43 others=[7]
+EXIT t3_ai2 0 end=12:59:06 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 month auto n=45688 req=0 agr=0 alt=0 act=1379/45688 bbPA 0.1034 kPA 0.1659 hrPA 0.0278 era 4.687 rG 4.884 fp 81dc508bb2557b28 21222ms
+==> t3_ai3 12:59:06 others=[7]
+EXIT t3_ai3 0 end=12:59:22 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 month auto n=46648 req=0 agr=0 alt=0 act=1188/46648 bbPA 0.1221 kPA 0.1692 hrPA 0.0300 era 5.195 rG 5.366 fp 3230745489fedab1 14529ms
+==> t3_ai4 12:59:22 others=[7]
+EXIT t3_ai4 0 end=12:59:49 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 month auto n=44505 req=0 agr=0 alt=0 act=1330/44505 bbPA 0.0948 kPA 0.1712 hrPA 0.0277 era 4.304 rG 4.435 fp 37a5543348c52ba9 25149ms
+==> t3_phys 12:59:49 others=[7]
+EXIT t3_phys 0 end=13:00:44 others_end=[7]
+B2A_SEASON headless168 strict 2004 601 month auto n=45036 req=0 agr=0 alt=0 act=1344/45036 bbPA 0.0983 kPA 0.1816 hrPA 0.0334 era 4.863 rG 4.952 fp 0c444ca1fbb1de7e 53998ms
+==> t3_2004 13:00:44 others=[7]
+EXIT t3_2004 0 end=13:03:23 others_end=[6]
+B2A_SEASON headless168 strict 2004 601 season auto n=277545 req=0 agr=0 alt=0 act=8431/277545 bbPA 0.0928 kPA 0.1755 hrPA 0.0297 era 4.474 rG 4.664 fp 488069068cfba129 156829ms
+==> t3_2011 13:03:23 others=[6]
+EXIT t3_2011 0 end=13:05:53 others_end=[7]
+B2A_SEASON headless168 strict 2011 601 season auto n=266761 req=0 agr=0 alt=0 act=8461/266761 bbPA 0.0733 kPA 0.1780 hrPA 0.0128 era 2.976 rG 3.157 fp 9b993e355583f54c 148034ms
+==> t8_2007_strict 13:05:53 others=[7]
+EXIT t8_2007_strict 0 end=13:08:51 others_end=[8]
+B2A_SEASON headless168 strict 2007 601 season auto n=269472 req=0 agr=0 alt=0 act=8435/269472 bbPA 0.0812 kPA 0.1769 hrPA 0.0219 era 3.817 rG 4.002 fp cfb450bd83f4f573 150582ms
+==> t12_mem 13:08:51 others=[8]
+EXIT t12_mem 0 end=13:11:13 others_end=[8]
+B2A_MEM {"hd":"headless168","what":"mem","seed":21,"games":853,"autoN":273377,"jsonMB":0.043,"heapFreedMB":0.372,"heapBeforeMB":1035.323,"heapAfterMB":1034.951,"guardMemMB":0.372,"resetGames":0,"note":"判定は jsonMB と heapFreedMB の大きいほう（guardMemMB）"}
+B2A2_LANE_A1_DONE 13:11:13

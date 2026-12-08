@@ -1,0 +1,56 @@
+16a17,22
+> //  ・B-2a-2（計画 deliveries/CI4/本体B/CI4_BODY_B2a2_PLAN.md。審査 B2A-T15 の中の指摘1の直し）：1035 の次の球の計画
+> //    （凍結区間の中の finalForecast の内側の continuation と、その値を使う routeQ）からも中央を外す。strict の試合で監督の明示の指定が
+> //    無い判断のとき、元の finalForecast を、候補の一覧 o.targets の中央の項目を「元の continuation が自分で外す形」
+> //    （フォークの高め：t 'fk'・z 0。finalHigh(0) は真）に置きかえた写しの入れ物（Object.create(o) に targets だけ）で1回呼ぶ。
+> //    本体の計算（actual・target・cost）は区画の番号と持ち球から作り o.targets を読まないので、変わるのは計画と routeQ だけ。
+> //    元の o・o.targets は書きかえない。乱数を引かない。集計に計画の中央の数（planEndCenter・planRouteCenter）とガードの cont を足した。
+18c24
+< const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-1', plan: 'CI4_BODY_B2a_PLAN' });
+---
+> const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PLAN' });
+35c41,45
+<   const manualP = P => !!(P && (P.sign != null || P.pitchout || P.manualBall));   // 監督の明示の指定（配球サイン・ピッチアウト・手で決めた1球）。手で決めた1球は、元の処理が判断のあとで要求・合意をその球に置きかえる
+---
+>   const manualP = P => !!(P && (P.sign != null || P.pitchout || P.manualBall));
+>   // ---- B-2a-2：次の球の計画から中央を外す写しの候補の一覧（単体の試験から呼べるように、一覧だけを見る関数にする） ----
+>   const MASKZ = 0;   // 置きかえの区画：高め（finalHigh(0) が真）。フォークの高めは元の continuation が自分で外す
+>   function maskTargets(L) { const m = new Array(L.length); for (let i = 0; i < L.length; i++) { const a = L[i]; m[i] = a && a.z === CEN ? { t: 'fk', j: a.j, z: MASKZ, ci4gMask: 1 } : a; } return m; }
+>   const contOn = (st, o, policy) => !!(o && Array.isArray(o.targets) && !o.override && !manualP(policy) && st && st.g && !(st.g.final && st.g.final.legacy) && strictOf(st));   // 監督の明示の指定（配球サイン・ピッチアウト・手で決めた1球）。手で決めた1球は、元の処理が判断のあとで要求・合意をその球に置きかえる
+108a119
+>   // B-2a-2：strict の自動の判断では、次の球の計画（continuation・routeQ）を中央抜きで計算する（上の maskTargets）。
+111a123
+>     if (typeof finalHigh !== 'function' || finalHigh(MASKZ) !== true) throw Error('CI4 strict：次の球の計画から中央を外す形（フォークの高め）が使えない（finalHigh）');
+113c125,127
+<       const w = _ff.apply(this, arguments);
+---
+>       let w;
+>       if (contOn(st, o, policy)) { const o2 = Object.create(o); o2.targets = maskTargets(o.targets); w = _ff.call(this, st, o2, rates, policy); if (CUR) CUR.cont++; }   // B-2a-2：計画から中央を外す
+>       else w = _ff.apply(this, arguments);
+130c144
+<       const prev = CUR, c = { st, lead: 0, picks: 0, duel: 0, elig: 0, rawFirst: -1, rawZ: null };
+---
+>       const prev = CUR, c = { st, lead: 0, picks: 0, duel: 0, elig: 0, cont: 0, rawFirst: -1, rawZ: null };
+139c153
+<   const KF = ['n', 'req', 'agr', 'alt', 'top', 'act', 'actN', 'off', 'offN', 'aReq', 'aBest', 'c02', 'xr', 'gLead', 'gPicks', 'gDuel', 'gElig', 'rawC'];
+---
+>   const KF = ['n', 'req', 'agr', 'alt', 'top', 'act', 'actN', 'off', 'offN', 'aReq', 'aBest', 'c02', 'xr', 'gLead', 'gPicks', 'gDuel', 'gElig', 'rawC', 'pN', 'pEnd', 'pRteN', 'pRte', 'gCont'];
+176c190,192
+<     if (info) { if (info.lead) a[13]++; if (info.picks) a[14]++; if (info.duel) a[15]++; if (info.elig) a[16]++; if (info.rawZ === CEN) a[17]++; }
+---
+>     if (info) { if (info.lead) a[13]++; if (info.picks) a[14]++; if (info.duel) a[15]++; if (info.elig) a[16]++; if (info.rawZ === CEN) a[17]++; if (info.cont) a[22]++; }
+>     const PL = A && A.plan;   // B-2a-2：記録の次の球の計画（終わりの球 endZ・分岐 routes の [b, s, 球種×13＋区画, 値]）
+>     if (PL && typeof PL === 'object') { a[18]++; if (PL.endZ === CEN) a[19]++; if (Array.isArray(PL.routes)) for (const r of PL.routes) { if (!Array.isArray(r)) continue; a[20]++; if (Number.isInteger(r[2]) && r[2] % 13 === CEN) a[21]++; } }
+220c236,237
+<         guard: { lead: A.gLead, picks: A.gPicks, duel: A.gDuel, elig: A.gElig, rawCenter: A.rawC } },
+---
+>         planN: A.pN, planEndCenter: A.pEnd, planRouteN: A.pRteN, planRouteCenter: A.pRte,
+>         guard: { lead: A.gLead, picks: A.gPicks, duel: A.gDuel, elig: A.gElig, cont: A.gCont, rawCenter: A.rawC } },
+226c243
+<       note: '中央の禁止（strict）の集計。この起動のあいだに処理した試合の球だけ（メモリだけ。セーブに入らない。命令・1日の取り消しでもどる）。sel＝数えた試合（all＝全部、strict＝strict の試合だけ、other＝それ以外の試合だけ。games・kinds・flags・rebuilt はモードによらない全部の試合の数で、modes がモードごとの試合の数）。auto＝監督の明示の指定が無い球（CPU と自分の球団の捕手AI）。sign＝監督の配球サイン、manualBall＝手で決めた1球、ibb＝申告敬遠、pitchout＝ピッチアウト。req＝要求、agr＝合意、alt＝投手の対案、top＝投手が先に出したかった球、act＝実投球、off＝中央でない合意から中央に入った球、aReq・aBest＝1035 の監査の要求・最良、c02＝1035 の例外の印 CENTER-02、xr＝中央の例外の理由の文、guard＝ガードが選びなおした判断の数（lead＝要求、picks＝上位4つ、duel＝投手の球、elig＝1035 の資格で中央を外した判断）、rawC＝ガードの前の第1候補が中央だった判断' };
+---
+>       note: '中央の禁止（strict）の集計。この起動のあいだに処理した試合の球だけ（メモリだけ。セーブに入らない。命令・1日の取り消しでもどる）。sel＝数えた試合（all＝全部、strict＝strict の試合だけ、other＝それ以外の試合だけ。games・kinds・flags・rebuilt はモードによらない全部の試合の数で、modes がモードごとの試合の数）。auto＝監督の明示の指定が無い球（CPU と自分の球団の捕手AI）。sign＝監督の配球サイン、manualBall＝手で決めた1球、ibb＝申告敬遠、pitchout＝ピッチアウト。req＝要求、agr＝合意、alt＝投手の対案、top＝投手が先に出したかった球、act＝実投球、off＝中央でない合意から中央に入った球、aReq・aBest＝1035 の監査の要求・最良、c02＝1035 の例外の印 CENTER-02、xr＝中央の例外の理由の文、guard＝ガードの働きの数（lead＝第1候補が中央だったので選びなおした判断、picks＝上位4つに中央があったので作りなおした判断、duel＝投手の考えの第1が中央だった判断、elig＝1035 の資格で中央の候補を外した判断〔1035 が中央を選ぶつもりだったとは限らない〕、cont＝次の球の計画を中央抜きで計算した判断）、rawCenter＝ガードの前の第1候補が中央だった判断、planN・planEndCenter＝記録の次の球の計画の数と終わりの球が中央の数、planRouteN・planRouteCenter＝計画の分岐の候補の数と中央の数' };
+229c246
+<     _test: { pickLead, pickDuel, intentOf, guardLead, biasLead, biasDuel, strictOf, eligOut, manualP } });
+---
+>     _test: { pickLead, pickDuel, intentOf, guardLead, biasLead, biasDuel, strictOf, eligOut, manualP, maskTargets, contOn, MASKZ } });
