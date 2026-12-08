@@ -37,8 +37,8 @@
  },
  {
   "id": "T7",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t7_a.json・t7_b.json",
+  "st": "PASS",
+  "why": "状態のハッシュ（セーブの文字）・乱数の状態が2回で同じ",
   "info": null
  },
  {
@@ -77,8 +77,8 @@
  },
  {
   "id": "T14",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t14_reg.txt",
+  "st": "PASS",
+  "why": "新しく不合格 0（基準 0。比べた項目 816）",
   "info": null
  },
  {
