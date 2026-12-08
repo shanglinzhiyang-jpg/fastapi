@@ -1,0 +1,218 @@
+比べ r128→r129 比べた項目 764 新しく不合格 11 消えた項目 56 変わった項目 6 消えた項目で未確認
+  A の合否の数 {"FAIL": 40, "INFO": 26, "PASS": 740, "一部": 3, "対象外（EXT・P5）": 1, "対象外（EXT）": 1, "対象外（P1）": 1, "対象外（P3-1）": 5, "対象外（P3-1：簡略）": 1, "未実装": 1, "記録": 1}・B の合否の数 {"FAIL": 40, "INFO": 24, "PASS": 687, "一部": 3, "対象外（EXT・P5）": 1, "対象外（EXT）": 1, "対象外（P1）": 1, "対象外（P3-1）": 5, "対象外（P3-1：簡略）": 1, "未実装": 1, "記録": 1}・B の不合格 40
+  新しく不合格（合否が変わった） f28.json::F28-02 PASS→FAIL
+  新しく不合格（合否が変わった） f28.log::F28-02 PASS→FAIL
+  新しく不合格（合否が変わった） p7/c.json::P7-C2-3 PASS→FAIL
+  新しく不合格（合否が変わった） p7/c.json::P7-C4 PASS→FAIL
+  新しく不合格（合否が変わった） p7_c.log::P7-C2-3 PASS→FAIL
+  新しく不合格（合否が変わった） p7_c.log::P7-C4 PASS→FAIL
+  新しく不合格（B だけ） s2_mode.log::S2 FAIL
+  新しく不合格（EXIT） bp2_api.log 0→1
+  新しく不合格（EXIT） mode_restore.log 0→1
+  新しく不合格（EXIT） s2_h1.log 0→1
+  新しく不合格（EXIT） s2_mode.log 0→1
+  消えた項目（A だけ） bp2_api.json::BP2-A01 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A02 FAIL
+  消えた項目（A だけ） bp2_api.json::BP2-A03 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A04 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A05 FAIL
+  消えた項目（A だけ） bp2_api.json::BP2-A06 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A07 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A08 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A09 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A10 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A11 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A12 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A06 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A07 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A08 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A09 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A10 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A11 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A12 PASS
+  消えた項目（A だけ） mode_restore.json::M-1[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-1[physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-1[shadow] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[shadow=legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[shadow] PASS
+  消えた項目（A だけ） mode_restore.json::M-3[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-3[physics-v1] FAIL
+  消えた項目（A だけ） mode_restore.json::M-3[shadow] FAIL
+  消えた項目（A だけ） mode_restore.json::M-4[legacy→physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-4[legacy→shadow] PASS
+  消えた項目（A だけ） mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy] FAIL
+  消えた項目（A だけ） mode_restore.json::M-4[shadow→legacy] FAIL
+  消えた項目（A だけ） mode_restore.json::M-5[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-5[physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-5[shadow] PASS
+  消えた項目（A だけ） mode_restore.log::M-1 PASS
+  消えた項目（A だけ） mode_restore.log::M-2 PASS
+  消えた項目（A だけ） mode_restore.log::M-3 FAIL
+  消えた項目（A だけ） mode_restore.log::M-4 PASS
+  消えた項目（A だけ） mode_restore.log::M-5 PASS
+  消えた項目（A だけ） p7/c.json::P7-C4-mode PASS
+  消えた項目（A だけ） p7_c.log::P7-C4-mode PASS
+  消えた項目（A だけ） s2_h1.log::H-1 PASS
+  消えた項目（A だけ） s2_mode.json::S2-CTL INFO
+  消えた項目（A だけ） s2_mode.json::U-1 PASS
+  消えた項目（A だけ） s2_mode.json::U-2a PASS
+  消えた項目（A だけ） s2_mode.json::U-2b PASS
+  消えた項目（A だけ） s2_mode.json::U-2c PASS
+  消えた項目（A だけ） s2_mode.json::U-3 PASS
+  消えた項目（A だけ） s2_mode.log::S2-CTL INFO
+  消えた項目（A だけ） s2_mode.log::U-1 PASS
+  消えた項目（A だけ） s2_mode.log::U-2a PASS
+  消えた項目（A だけ） s2_mode.log::U-2b PASS
+  消えた項目（A だけ） s2_mode.log::U-2c PASS
+  消えた項目（A だけ） s2_mode.log::U-3 PASS
+  B の不合格 bp2_api.log::BP2-A02
+  B の不合格 bp2_api.log::BP2-A05
+  B の不合格 bp4_commit.json::BP4-08
+  B の不合格 bp4_commit.log::BP4-08
+  B の不合格 bp5_map.log::MAP-13
+  B の不合格 bui.json::UI-02
+  B の不合格 bui.json::UI-03
+  B の不合格 bui.json::UI-05
+  B の不合格 bui.log::UI-02
+  B の不合格 bui.log::UI-03
+  B の不合格 bui.log::UI-05
+  B の不合格 f28.json::F28-02
+  B の不合格 f28.log::F28-02
+  B の不合格 p61/acc/bp7_acc.json::BP7-01
+  B の不合格 p61/detsave/p61_detsave.json::CE-037-legacy
+  B の不合格 p61/detsave/p61_detsave.json::CE-037-shadow
+  B の不合格 p61_acc.log::BP7-01
+  B の不合格 p61_detsave.log::CE-037-legacy
+  B の不合格 p61_detsave.log::CE-037-shadow
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-legacy
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-phys
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-shadow
+  B の不合格 p7/c.json::P7-C2-3
+  B の不合格 p7/c.json::P7-C4
+  B の不合格 p7_a2.log::P7-EQ-legacy
+  B の不合格 p7_a2.log::P7-EQ-phys
+  B の不合格 p7_a2.log::P7-EQ-shadow
+  B の不合格 p7_c.log::P7-C2-3
+  B の不合格 p7_c.log::P7-C4
+  B の不合格 r44_hl.json::R44-坂田遼
+  B の不合格 r44_hl.log::R44-坂田遼
+  B の不合格 r46_hl.json::R46-05
+  B の不合格 r46_hl.log::R46-05
+  B の不合格 r47_hl.json::R47-09
+  B の不合格 r47_hl.log::R47-09
+  B の不合格 s2_mode.log::S2
+  B の不合格 s2_open.json::L-1[直す前]
+  B の不合格 s2_open.json::L-2[直す前]
+  B の不合格 s2_open.json::U-4a[直した版]
+  B の不合格 s2_open.log::U-4a
+比べ r126→r129 比べた項目 764 新しく不合格 11 消えた項目 56 変わった項目 6 消えた項目で未確認
+  A の合否の数 {"FAIL": 40, "INFO": 26, "PASS": 740, "一部": 3, "対象外（EXT・P5）": 1, "対象外（EXT）": 1, "対象外（P1）": 1, "対象外（P3-1）": 5, "対象外（P3-1：簡略）": 1, "未実装": 1, "記録": 1}・B の合否の数 {"FAIL": 40, "INFO": 24, "PASS": 687, "一部": 3, "対象外（EXT・P5）": 1, "対象外（EXT）": 1, "対象外（P1）": 1, "対象外（P3-1）": 5, "対象外（P3-1：簡略）": 1, "未実装": 1, "記録": 1}・B の不合格 40
+  新しく不合格（合否が変わった） f28.json::F28-02 PASS→FAIL
+  新しく不合格（合否が変わった） f28.log::F28-02 PASS→FAIL
+  新しく不合格（合否が変わった） p7/c.json::P7-C2-3 PASS→FAIL
+  新しく不合格（合否が変わった） p7/c.json::P7-C4 PASS→FAIL
+  新しく不合格（合否が変わった） p7_c.log::P7-C2-3 PASS→FAIL
+  新しく不合格（合否が変わった） p7_c.log::P7-C4 PASS→FAIL
+  新しく不合格（B だけ） s2_mode.log::S2 FAIL
+  新しく不合格（EXIT） bp2_api.log 0→1
+  新しく不合格（EXIT） mode_restore.log 0→1
+  新しく不合格（EXIT） s2_h1.log 0→1
+  新しく不合格（EXIT） s2_mode.log 0→1
+  消えた項目（A だけ） bp2_api.json::BP2-A01 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A02 FAIL
+  消えた項目（A だけ） bp2_api.json::BP2-A03 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A04 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A05 FAIL
+  消えた項目（A だけ） bp2_api.json::BP2-A06 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A07 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A08 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A09 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A10 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A11 PASS
+  消えた項目（A だけ） bp2_api.json::BP2-A12 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A06 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A07 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A08 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A09 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A10 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A11 PASS
+  消えた項目（A だけ） bp2_api.log::BP2-A12 PASS
+  消えた項目（A だけ） mode_restore.json::M-1[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-1[physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-1[shadow] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[shadow=legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-2[shadow] PASS
+  消えた項目（A だけ） mode_restore.json::M-3[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-3[physics-v1] FAIL
+  消えた項目（A だけ） mode_restore.json::M-3[shadow] FAIL
+  消えた項目（A だけ） mode_restore.json::M-4[legacy→physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-4[legacy→shadow] PASS
+  消えた項目（A だけ） mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy] FAIL
+  消えた項目（A だけ） mode_restore.json::M-4[shadow→legacy] FAIL
+  消えた項目（A だけ） mode_restore.json::M-5[legacy] PASS
+  消えた項目（A だけ） mode_restore.json::M-5[physics-v1] PASS
+  消えた項目（A だけ） mode_restore.json::M-5[shadow] PASS
+  消えた項目（A だけ） mode_restore.log::M-1 PASS
+  消えた項目（A だけ） mode_restore.log::M-2 PASS
+  消えた項目（A だけ） mode_restore.log::M-3 FAIL
+  消えた項目（A だけ） mode_restore.log::M-4 PASS
+  消えた項目（A だけ） mode_restore.log::M-5 PASS
+  消えた項目（A だけ） p7/c.json::P7-C4-mode PASS
+  消えた項目（A だけ） p7_c.log::P7-C4-mode PASS
+  消えた項目（A だけ） s2_h1.log::H-1 PASS
+  消えた項目（A だけ） s2_mode.json::S2-CTL INFO
+  消えた項目（A だけ） s2_mode.json::U-1 PASS
+  消えた項目（A だけ） s2_mode.json::U-2a PASS
+  消えた項目（A だけ） s2_mode.json::U-2b PASS
+  消えた項目（A だけ） s2_mode.json::U-2c PASS
+  消えた項目（A だけ） s2_mode.json::U-3 PASS
+  消えた項目（A だけ） s2_mode.log::S2-CTL INFO
+  消えた項目（A だけ） s2_mode.log::U-1 PASS
+  消えた項目（A だけ） s2_mode.log::U-2a PASS
+  消えた項目（A だけ） s2_mode.log::U-2b PASS
+  消えた項目（A だけ） s2_mode.log::U-2c PASS
+  消えた項目（A だけ） s2_mode.log::U-3 PASS
+  B の不合格 bp2_api.log::BP2-A02
+  B の不合格 bp2_api.log::BP2-A05
+  B の不合格 bp4_commit.json::BP4-08
+  B の不合格 bp4_commit.log::BP4-08
+  B の不合格 bp5_map.log::MAP-13
+  B の不合格 bui.json::UI-02
+  B の不合格 bui.json::UI-03
+  B の不合格 bui.json::UI-05
+  B の不合格 bui.log::UI-02
+  B の不合格 bui.log::UI-03
+  B の不合格 bui.log::UI-05
+  B の不合格 f28.json::F28-02
+  B の不合格 f28.log::F28-02
+  B の不合格 p61/acc/bp7_acc.json::BP7-01
+  B の不合格 p61/detsave/p61_detsave.json::CE-037-legacy
+  B の不合格 p61/detsave/p61_detsave.json::CE-037-shadow
+  B の不合格 p61_acc.log::BP7-01
+  B の不合格 p61_detsave.log::CE-037-legacy
+  B の不合格 p61_detsave.log::CE-037-shadow
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-legacy
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-phys
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-shadow
+  B の不合格 p7/c.json::P7-C2-3
+  B の不合格 p7/c.json::P7-C4
+  B の不合格 p7_a2.log::P7-EQ-legacy
+  B の不合格 p7_a2.log::P7-EQ-phys
+  B の不合格 p7_a2.log::P7-EQ-shadow
+  B の不合格 p7_c.log::P7-C2-3
+  B の不合格 p7_c.log::P7-C4
+  B の不合格 r44_hl.json::R44-坂田遼
+  B の不合格 r44_hl.log::R44-坂田遼
+  B の不合格 r46_hl.json::R46-05
+  B の不合格 r46_hl.log::R46-05
+  B の不合格 r47_hl.json::R47-09
+  B の不合格 r47_hl.log::R47-09
+  B の不合格 s2_mode.log::S2
+  B の不合格 s2_open.json::L-1[直す前]
+  B の不合格 s2_open.json::L-2[直す前]
+  B の不合格 s2_open.json::U-4a[直した版]
+  B の不合格 s2_open.log::U-4a
