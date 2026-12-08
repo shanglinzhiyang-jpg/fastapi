@@ -1,0 +1,16 @@
+#!/bin/bash
+# CI4 PRG2 PRG-0：列 C（ブラウザ）：P2 の state_hash（6日、描く・描かない。土台の記録は B-2a-3 の物を使う）・P13 の canvas_qa（土台は B-2a-3 の最初の正式の回 qa_O57zh1）・
+#  P2／P9／P11／P13／D5 のブラウザの試験（prg0_ui.js）・P10 のブラウザの保存・再開（prg0_save_ui.js）。Chromium は heavy.sh の browser で1つずつ。
+# 書いた時刻はファイルの保存の時刻を見ること。
+source /home/user/fastapi/deliveries/CI4/PRG2/道具/prg0/prg0_env.sh || exit 2
+trap 'echo "PRG0_LANE_C_DONE $(date +%T)"' EXIT
+( cd $S/harness && node inputs_protect.js check ) > $H/inputs_c.log 2>&1 || { echo "EXIT inputs FAIL"; exit 1; }
+[ -f $F1 ] && [ -f $F0 ] || { echo "STOP HTML が無い（$F0・$F1）"; exit 1; }
+for d in 1 0; do run browser sh_${NAME}_d$d 2400 node state_hash.js $F1 $ST 6 $d
+  if [ -f $BT/sh_${BN}_d$d.log ] && grep -q '"hash"' $BT/sh_${BN}_d$d.log; then cp -p $BT/sh_${BN}_d$d.log $H/; echo "REUSE sh_${BN}_d$d（$BT）"; else run browser sh_${BN}_d$d 2400 node state_hash.js $F0 $ST 6 $d; fi; done
+python3 -I $D/b2a_compose.py state $H $BN $H $NAME $H/t2_state.json
+QB=$BT/qa_$BN; [ -f $QB/report.json ] && echo "REUSE qa_$BN（$BT。B-2a-3 の最初の正式の回）" || { run browser qa_$BN 3600 node $K/canvas_qa.js $F0 $ST $H/qa_$BN --screens home,live,catcher,card --widths 390,360,320 --orient portrait --dpr 2; QB=$H/qa_$BN; }
+run browser qa_$NAME 3600 node $K/canvas_qa.js $F1 $ST $H/qa_$NAME --screens home,live,catcher,card --widths 390,360,320 --orient portrait --dpr 2
+node $K/qa_diff.js $QB/report.json $H/qa_$NAME/report.json > $H/qa_diff.txt 2>&1; echo "EXIT qa_diff $?"; tail -3 $H/qa_diff.txt | cut -c1-260
+mkdir -p $H/ui; run browser ui 7200 node $T/prg0_ui.js $F1 $S/$HD $ST $H/ui $H/ui.json --livems 900000
+mkdir -p $H/save_ui; run browser save_ui 3600 node $T/prg0_save_ui.js $F1 $ST $H/save_ui $H/save_ui.json
