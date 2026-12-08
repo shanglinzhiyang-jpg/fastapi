@@ -1,0 +1,10 @@
+{
+  "save": "season.json",
+  "commands": [
+    { "command": "getRosterList", "args": { "what": "roster" } },
+    { "command": "getRosterList", "args": { "what": "trade-eval", "team": "G", "give": "p88", "take": "p30" } },
+    { "command": "rosterAction", "args": { "type": "roster.swap", "up": "p85", "down": "p80" } },
+    { "command": "rosterAction", "args": { "type": "trade.recs" } },
+    { "command": "getRosterList", "args": { "what": "plan" } }
+  ]
+}

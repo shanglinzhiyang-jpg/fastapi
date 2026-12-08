@@ -1,0 +1,26 @@
+==> sh_O57zg8_d1 11:46:24 others=[4]
+EXIT sh_O57zg8_d1 0 end=11:46:52 others_end=[6]
+{"file":"dot-npb.O57zg8.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[72,23,831,48,53,670],"errors":[]}
+REUSE sh_O57zg6_d1（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/m6/t）
+==> sh_O57zg8_d0 11:46:52 others=[6]
+EXIT sh_O57zg8_d0 0 end=11:47:17 others_end=[6]
+{"file":"dot-npb.O57zg8.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+REUSE sh_O57zg6_d0（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/m6/t）
+B2A_COMPOSE state {"same": true, "diff": 0}
+==> qa_O57zg6 11:47:17 others=[6]
+EXIT qa_O57zg6 0 end=11:49:41 others_end=[7]
+==> qa_O57zg8 11:49:41 others=[7]
+EXIT qa_O57zg8 0 end=11:52:46 others_end=[7]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D22 → after A0/B18/C402/D23  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> t11_ui 11:52:46 others=[7]
+EXIT t11_ui 0 end=11:55:58 others_end=[7]
+PASS T11c-auto {"autoN":40,"center":0,"steps":121,"ms":43,"done":false}
+PASS T11c-sign {"signN":43,"notCenter":0,"clicks":20,"okClicks":20,"bad":[]}
+PASS T11c-manual {"signN":43,"manual":{"signN":43,"signAgrCenter":43},"auto":{"n":128,"req":0,"agr":0,"act":7}}
+PASS T11d-panel {"n":128,"s390":{"found":true,"open":true,"tables":3,"rows":[11,4,13],"first":[["項目","値"],["自動の配球の判断","128"],["捕手の要求が中央","0.0%0/128"],["合意が中央","0.0%0/128"]]},"s320":{"found":true,"open":true,"tables":3,"rows":[11,4,13],"first":[["項目
+SUMMARY {"PASS":11,"INFO":1}
+B2A_COMPOSE t11 {"menuItem": true, "pickStrict": true, "qaNewAB0": true, "hashSameDrawNoDraw": true, "sameAsHeadless": true, "guardAuto0": true, "liveAutoNoCenter": true, "liveSignCenterThrown": true, "liveSignCenterManual": true, "analysisPanel": true}
+B2A_LANE_B_DONE 11:55:58

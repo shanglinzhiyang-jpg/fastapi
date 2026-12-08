@@ -1,0 +1,16 @@
+==> build_b2a b2a O57zg8 11:46:00
+PATCH_B2A_OK
+SYNTAX OK
+-- 土台の mods との差
+Files work/m6/mods_O57zg6/tm_O53_99_zzci4b.js and work/ci4b2a/mods_O57zg8/tm_O53_99_zzci4b.js differ
+Only in work/ci4b2a/mods_O57zg8: tm_O53_99_zzci4g.js
+Files work/m6/mods_O57zg6/tm_O53_99_zzci4v.js and work/ci4b2a/mods_O57zg8/tm_O53_99_zzci4v.js differ
+ALREADY
+O57zg8 2769c0b7d087099e
+EXIT rbc 0
+PATCHED /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless167/headless-api.js
+T1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "moduleDiff": ["tm_O53_99_zzci4b.js", "tm_O53_99_zzci4g.js", "tm_O53_99_zzci4v.js"], "headlessDiff": ["README.md", "engine.js", "headless-api.js"], "wrapped": ["AIUI_VIEW.analysis", "bp4TxRestore", "bp4TxSnap", "duelPitchRank", "finalEligible", "finalForecast", "leadCommit", "leadDecision", "leadOptions"], "rngGrep": 0}
+html diff lines 326
+"output_sha256": "2769c0b7d087099e6d050fcd59e190fadcfaf706d55289fa1c32de9623a140ca"
+refused/WARNING 0
+BUILD_B2A_DONE b2a O57zg8 11:46:23

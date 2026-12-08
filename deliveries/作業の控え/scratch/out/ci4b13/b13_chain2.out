@@ -1,1 +1,5 @@
 B13CHAIN2_A_END B13T_A_DONE 10:47:42 10:47:49
+B13CHAIN2_Q_END rc=0 11:45:37
+EXIT judge 0
+まとめ {"PASS": ["B13-T2 same_hl", "B13-T2 ci4_quick（ちがう所 0）", "B13-T2 fix2（合否がちがう 0）", "B13-T2 memo（合否がちがう 0）", "B13-T2 own2（合否がちがう 0）", "B13-T3 ci4_shB", "B13-T6 A-T7（この版）", "B13-T6 参考：ci4_shA のほかの項目が前の版と同じ合否", "B13-T7 A3-T2（ci4_a3n1）", "B13-T7 A3-T3・A3-T5（ci4_a3 t3,t5,t5c）", "B13-T7 A3-T4（ci4_shA2 t8…）", "B13-T7 再開した試合の記録（b13_t7r・us を除く）", "B13-T8 state_hash d1", "B13-T8 state_hash d0", "B13-T8 canvas_qa（新しい A・B 0・after に無
+B13CHAIN2_DONE 11:45:37

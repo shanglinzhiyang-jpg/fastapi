@@ -1,0 +1,9 @@
+B2A_CHAIN_BASE O57zg6 headless165 ok 11:46:00
+B2A_CHAIN_COPY 96f0a0bf51ff b7512bde31e2 6b61685496ba 22876d829dca 3ba19fe4fb70 
+==> build 11:46:00
+EXIT build 0 end=11:46:23
+SYNTAX OK
+EXIT rbc 0
+T1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "moduleDiff": ["tm_O53_99_zzci4b.js", "tm_O53_99_zzci4g.js", "tm_O53_99_zzci4v.js"], "headlessDiff": ["README.md", "engine.js", "headless-api.js"], "wrapped": ["AIUI_VIEW.analysis", "bp4TxRestore", "bp4TxSnap", "duelPitchRank", "finalEligible", "finalFo
+refused/WARNING 0
+BUILD_B2A_DONE b2a O57zg8 11:46:23

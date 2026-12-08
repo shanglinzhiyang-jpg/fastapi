@@ -1,0 +1,28 @@
+{
+ "hd": "headless167",
+ "seed": 51,
+ "team": "G",
+ "games": 2,
+ "steps": 161,
+ "defPA": {
+  "A": 27,
+  "B": 26,
+  "C": 26
+ },
+ "pitches": 608,
+ "signCenterN": 97,
+ "signCenterReqCenter": 97,
+ "signCenterAgrCenter": 97,
+ "signCenterActCenter": 51,
+ "planZoneN": 90,
+ "planZoneCenter": 0,
+ "ownAutoN": 421,
+ "ownAutoCenter": 0,
+ "guardManualSignN": 97,
+ "guardManualSignCenter": 97,
+ "autoN": 8265,
+ "autoReqCenter": 0,
+ "autoAgrCenter": 0,
+ "autoActCenter": 292,
+ "note": "配球サインはブラウザのボタンと同じ欄 V.cmd.sign に道具が入れた（ヘッドレスの liveCommand に配球サインの指示が無いため）。guardManualSign は自分の試合の配球サインの球の全部（この道具は中央のサインしか出さない）"
+}

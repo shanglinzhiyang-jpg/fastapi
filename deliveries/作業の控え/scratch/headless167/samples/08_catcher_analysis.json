@@ -1,0 +1,7 @@
+{
+  "save": "kurose1995.json",
+  "commands": [
+    { "command": "getCatcherAnalysis", "args": { "team": "T" } },
+    { "command": "getCatcherAnalysis", "args": { "minPitches": 500, "detail": false } }
+  ]
+}

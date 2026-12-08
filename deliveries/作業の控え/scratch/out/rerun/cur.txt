@@ -671,8 +671,15 @@ out/ci4b12/t7ref_lane.out:EXIT t7ref_160 0 end=03:45:49
 out/ci4b13/b13_chain.out:B13CHAIN_DONE 10:40:32
 out/ci4b13/b13_chain.out:B13CHAIN_PRE [B13PRE_RESULT ok=1] 08:56:49
 out/ci4b13/b13_chain2.out:B13CHAIN2_A_END B13T_A_DONE 10:47:42 10:47:49
+out/ci4b13/b13_chain2.out:B13CHAIN2_DONE 11:45:37
+out/ci4b13/b13_chain2.out:B13CHAIN2_Q_END rc=0 11:45:37
+out/ci4b13/b13_chain2.out:EXIT judge 0
+out/ci4b13/b13_chain2.out:まとめ {"PASS": ["B13-T2 same_hl", "B13-T2 ci4_quick（ちがう所 0）", "B13-T2 fix2（合否がちがう 0）", "B13-T2 memo（合否がちがう 0）", "B13-T2 own2（合否がちがう
+out/ci4b13/b13_quiet2.out:B13_Q_DONE 11:45:37
 out/ci4b13/b13_quiet2.out:B13_Q_HOLD 10:47:51 markers zh.1241 zh.1242
+out/ci4b13/b13_quiet2.out:B13_Q_RELEASE 11:45:37
 out/ci4b13/b13_quiet2.out:B13_Q_WAIT quiet=1 waited=0s others=0 10:47:51
+out/ci4b13/b13_quiet2.out:SHA_AFTER be13316b676a1edf b8511fc04e398eba dc46435f278bf5e4 bb486740f1f553ea 
 out/ci4b13/b13_quiet2.out:SHA_BEFORE be13316b676a1edf b8511fc04e398eba dc46435f278bf5e4 bb486740f1f553ea 
 out/ci4b13/b13pre_lane.out:B13-T4 PASS
 out/ci4b13/b13pre_lane.out:B13-T5 PASS missing []
@@ -760,6 +767,34 @@ out/ci4b13/b13t_b.out:EXIT sh_O57zg5_d0 0 end=09:16:48 others_end=[4]
 out/ci4b13/b13t_b.out:EXIT sh_O57zg5_d1 0 end=09:16:14 others_end=[4]
 out/ci4b13/build_O57zg5.out:BUILD_B13_DONE O57zg5 08:26:13
 out/ci4b13/sameday_lane.out:B13SD_DONE 08:25:46
+out/ci4b2a/b2a_chain.out:B2A_CHAIN_BASE O57zg6 headless165 ok 11:46:00
+out/ci4b2a/b2a_chain.out:B2A_CHAIN_COPY 96f0a0bf51ff b7512bde31e2 6b61685496ba 22876d829dca 3ba19fe4fb70 
+out/ci4b2a/b2a_chain.out:BUILD_B2A_DONE b2a O57zg8 11:46:23
+out/ci4b2a/b2a_chain.out:EXIT build 0 end=11:46:23
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 legacy 2004 601 month auto n=83270 req=83270 agr=83270 alt=11852 act=36446/83270 bbPA 0.0422 kPA 0.1526 hrPA 0.0444 era 5.235 rG 5.493 fp 44bc7e0e80ac79a6 42362ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 days auto n=62754 req=0 agr=0 alt=0 act=1890/62754 bbPA 0.0928 kPA 0.1752 hrPA 0.0277 era 4.262 rG 4.469 fp 05108c2213ea0f2d 32168ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 days auto n=62754 req=0 agr=0 alt=0 act=1890/62754 bbPA 0.0928 kPA 0.1752 hrPA 0.0277 era 4.262 rG 4.469 fp 05108c2213ea0f2d 36281ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=44300 req=0 agr=0 alt=0 act=1301/44300 bbPA 0.0959 kPA 0.1778 hrPA 0.0294 era 4.688 rG 4.804 fp 3cad30f25b024e48 9081ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=45002 req=0 agr=0 alt=0 act=1367/45002 bbPA 0.0939 kPA 0.1757 hrPA 0.0270 era 4.074 rG 4.257 fp 8dcb88918a44865c 21051ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=45128 req=0 agr=0 alt=0 act=1369/45128 bbPA 0.1047 kPA 0.1643 hrPA 0.0254 era 4.570 rG 4.777 fp ba232f2fa35b74a5 19240ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=46323 req=0 agr=0 alt=0 act=1450/46323 bbPA 0.1016 kPA 0.1860 hrPA 0.0316 era 4.703 rG 4.786 fp 3e90c5af524b2758 39843ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=46648 req=0 agr=0 alt=0 act=1188/46648 bbPA 0.1221 kPA 0.1692 hrPA 0.0300 era 5.195 rG 5.366 fp 3230745489fedab1 14686ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=89137 req=0 agr=0 alt=0 act=2695/89137 bbPA 0.0951 kPA 0.1756 hrPA 0.0308 era 4.767 rG 4.944 fp 4f07dbe1c644ede3 40821ms
+out/ci4b2a/lane_a1.out:B2A_T10_FAIL tenDaysSame {"legacyNoKey":true,"strictKey":true,"oldBuildStops":true,"oldBuildNoAdvance":true,"strictToLegacy":true,"tenDaysSame":false,"refuseLive":true,"refuseIlSave":true}
+out/ci4b2a/lane_a1.out:B2A_T5 {"signCenterN":97,"req":97,"agr":97,"guardSign":97,"guardSignC":97,"planZoneN":90,"planZoneCenter":0,"autoReqCenter":0,"autoAgrCenter":0}
+out/ci4b2a/lane_a2.out:B2A_SEASON headless167 legacy 2004 601 season auto n=274620 req=8815 agr=10983 alt=3244 act=12690/274620 bbPA 0.0896 kPA 0.1782 hrPA 0.0305 era 4.536 rG 4.748 fp 6ac67e947efe3266 142231ms
+out/ci4b2a/lane_a2.out:B2A_SEASON headless167 legacy 2007 601 season auto n=268052 req=7707 agr=10016 alt=3316 act=12255/268052 bbPA 0.0788 kPA 0.1758 hrPA 0.0217 era 3.749 rG 3.943 fp 5f95fcaf8ac8d86e 126580ms
+out/ci4b2a/lane_a2.out:B2A_SEASON headless167 legacy 2011 601 season auto n=255976 req=7921 agr=10312 alt=3209 act=12475/255976 bbPA 0.0687 kPA 0.1765 hrPA 0.0130 era 2.924 rG 3.085 fp 7e75d2f54334124d 122224ms
+out/ci4b2a/lane_a2.out:B2A_SEASON headless167 legacy 2013 601 season auto n=269215 req=7984 agr=10198 alt=3320 act=12315/269215 bbPA 0.0872 kPA 0.1771 hrPA 0.0264 era 4.297 rG 4.511 fp 32f5af36aea1286f 125002ms
+out/ci4b2a/lane_a2.out:B2A_SEASON headless167 strict 2013 601 season auto n=270536 req=0 agr=0 alt=0 act=8542/270536 bbPA 0.0899 kPA 0.1750 hrPA 0.0265 era 4.434 rG 4.610 fp 72ea7b6d5a48215c 120048ms
+out/ci4b2a/lane_b.out:B2A_COMPOSE state {"same": true, "diff": 0}
+out/ci4b2a/lane_b.out:B2A_COMPOSE t11 {"menuItem": true, "pickStrict": true, "qaNewAB0": true, "hashSameDrawNoDraw": true, "sameAsHeadless": true, "guardAuto0": true, "liveAutoNoCenter": true, "liveSignCenterThrown": tr
+out/ci4b2a/lane_b.out:B2A_LANE_B_DONE 11:55:58
+out/ci4b2a/lane_b.out:EXIT qa_diff 0
+out/ci4b2a/lane_b.out:PASS T11c-auto {"autoN":40,"center":0,"steps":121,"ms":43,"done":false}
+out/ci4b2a/lane_b.out:PASS T11c-manual {"signN":43,"manual":{"signN":43,"signAgrCenter":43},"auto":{"n":128,"req":0,"agr":0,"act":7}}
+out/ci4b2a/lane_b.out:PASS T11c-sign {"signN":43,"notCenter":0,"clicks":20,"okClicks":20,"bad":[]}
+out/ci4b2a/lane_b.out:PASS T11d-panel {"n":128,"s390":{"found":true,"open":true,"tables":3,"rows":[11,4,13],"first":[["項目","値"],["自動の配球の判断","128"],["捕手の要求が中央","0.0%0/128"],["合意�
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0
@@ -1229,6 +1264,10 @@ out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":37,"days":60,"foun
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":38,"days":60,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":39,"days":60,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":40,"days":60,"found":false}]}
+out/go_b2a.out:==> b2a_chain zg6 11:46:00
+out/go_b2a.out:GO_B2A_B13_END 11:45:43
+out/go_b2a.out:GO_B2A_BASE zg6（B-1-3 の判定のまとめ：{'PASS': 20, 'FAIL': 1, 'UNVERIFIED': 0, 'INFO': 5} FAIL ['B13-T9 ブラウザ legacy の予算（6回の中央）'] UNVERIFIED []）
+out/go_b2a.out:GO_B2A_GZ115 rc=0 308M free=3.0G
 out/i123/probe.log:I123_PROBE_DONE
 out/i123/probe.v1.log:I123_PROBE_DONE
 out/i123/probe3.log:EXIT_probe3 0
@@ -1385,6 +1424,7 @@ out/r114/wait_go.out:r114 start 05:56:56
 out/r115/bp5_map.log:EXIT 1
 out/r115/done.txt:R101-DONE
 out/r115/p61_done.txt:P61-DONE
+out/r115/started.txt:GZ 94 files 565124516 -> 137983739 bytes
 out/r115/started.txt:r115 end 10:26:30
 out/r115/started.txt:r115 start 08:27:58
 out/r115/wait_go.out:R115-DONE 10:26:30
