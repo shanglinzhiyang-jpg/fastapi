@@ -588,17 +588,20 @@ out/ci4b12/b12t_a.out:EXIT shB_160 0 end=05:44:42 others_end=[5]
 out/ci4b12/b12t_a.out:EXIT shB_cmp 0
 out/ci4b12/b12t_a.out:EXIT t7r_159 0 end=03:25:02 others_end=[8]
 out/ci4b12/b12t_a.out:EXIT t7r_160 0 end=03:29:06 others_end=[9]
+out/ci4b12/b12t_b.out:B12T_B_DONE 07:57:48
 out/ci4b12/b12t_b.out:EXIT b1ui_zg3 0 end=03:26:49 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT gc_zg2_1 0 end=05:52:22 others_end=[6]
 out/ci4b12/b12t_b.out:EXIT gc_zg2_2 0 end=06:47:35 others_end=[13]
 out/ci4b12/b12t_b.out:EXIT gc_zg2_3 0 end=07:43:50 others_end=[3]
 out/ci4b12/b12t_b.out:EXIT gc_zg2_4 0 end=07:47:19 others_end=[1]
 out/ci4b12/b12t_b.out:EXIT gc_zg2_5 0 end=07:50:29 others_end=[1]
+out/ci4b12/b12t_b.out:EXIT gc_zg2_6 0 end=07:57:48 others_end=[1]
 out/ci4b12/b12t_b.out:EXIT gc_zg2b_1 0 end=06:01:08 others_end=[13]
 out/ci4b12/b12t_b.out:EXIT gc_zg2b_2 0 end=06:44:27 others_end=[7]
 out/ci4b12/b12t_b.out:EXIT gc_zg2b_3 0 end=07:00:44 others_end=[10]
 out/ci4b12/b12t_b.out:EXIT gc_zg2b_4 0 end=07:46:17 others_end=[2]
 out/ci4b12/b12t_b.out:EXIT gc_zg2b_5 0 end=07:53:40 others_end=[1]
+out/ci4b12/b12t_b.out:EXIT gc_zg2b_6 0 end=07:56:49 others_end=[1]
 out/ci4b12/b12t_b.out:EXIT gc_zg3_1 0 end=05:54:37 others_end=[5]
 out/ci4b12/b12t_b.out:EXIT gc_zg3_2 0 end=06:07:37 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT gc_zg3_3 0 end=07:45:04 others_end=[2]
@@ -610,6 +613,7 @@ out/ci4b12/b12t_b.out:EXIT gc_zg3sh_2 0 end=06:41:19 others_end=[11]
 out/ci4b12/b12t_b.out:EXIT gc_zg3sh_3 0 end=06:52:28 others_end=[7]
 out/ci4b12/b12t_b.out:EXIT gc_zg3sh_4 0 end=07:49:28 others_end=[1]
 out/ci4b12/b12t_b.out:EXIT gc_zg3sh_5 0 end=07:52:40 others_end=[1]
+out/ci4b12/b12t_b.out:EXIT gc_zg3sh_6 0 end=07:55:49 others_end=[1]
 out/ci4b12/b12t_b.out:EXIT mk_saves 0 end=03:24:43 others_end=[11]
 out/ci4b12/b12t_b.out:EXIT perf_zg2_1 0 end=03:45:28 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT perf_zg2_2 0 end=04:10:15 others_end=[11]
@@ -1249,6 +1253,7 @@ out/r113/started.txt:r113 end 05:56:28
 out/r113/started.txt:r113 start 02:58:53
 out/r113/wait_go.out:R113-DONE 05:56:28
 out/r113/wait_go.out:r113 start 02:58:53
+out/r114/bp5_map.log:EXIT 1
 out/r114/p61_done.txt:P61-DONE
 out/r114/started.txt:r114 start 05:56:56
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 02:30:22

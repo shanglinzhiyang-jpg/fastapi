@@ -158,3 +158,12 @@ SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":23
 EXIT gc_zg3_6 0 end=07:54:41 others_end=[1]
 SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2263,"loadEventMs":2230,"loadStateMs":102,"saveMs":257,"dayMs":2615,"frameMedianMs":33.3,"heapLoadedMB":121.2,"heapAfterDaysMB":327.9,"listenersAfterDays":127,"heapAfterGCMB":99.2,"e
 ==> gc_zg3sh_6 07:54:41 others=[1]
+EXIT gc_zg3sh_6 0 end=07:55:49 others_end=[1]
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2197,"loadEventMs":2170,"loadStateMs":120,"saveMs":297,"dayMs":3081,"frameMedianMs":33.4,"heapLoadedMB":121.4,"heapAfterDaysMB":349.8,"listenersAfterDays":127,"heapAfterGCMB":119.7,"
+==> gc_zg2b_6 07:55:49 others=[1]
+EXIT gc_zg2b_6 0 end=07:56:49 others_end=[1]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2199,"loadEventMs":2168,"loadStateMs":116,"saveMs":262,"dayMs":2509,"frameMedianMs":33.3,"heapLoadedMB":120.9,"heapAfterDaysMB":345.9,"listenersAfterDays":127,"heapAfterGCMB":99.5,"e
+==> gc_zg2_6 07:56:49 others=[1]
+EXIT gc_zg2_6 0 end=07:57:48 others_end=[1]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2138,"loadEventMs":2096,"loadStateMs":113,"saveMs":273,"dayMs":2524,"frameMedianMs":33.3,"heapLoadedMB":125.1,"heapAfterDaysMB":329.2,"listenersAfterDays":127,"heapAfterGCMB":99.3,"e
+B12T_B_DONE 07:57:48
