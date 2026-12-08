@@ -1,0 +1,4 @@
+175c175
+<     const L = this._live; if (!L) throw bad('NO_LIVE', '試合采配の途中ではありません'); const X = this.liveExportInning(opt), pre = L.pre || null;
+---
+>     const L = this._live; if (!L) throw bad('NO_LIVE', '試合采配の途中ではありません'); const X = this.liveExportInning(opt), pre = L.pre || null; if (L.base && L.base.ci4m) X.base = { ...X.base, ci4m: L.base.ci4m }; /* 本体A-5 E1：同じエンジンの中のやり直しなので、CI4 の記録の印（試合采配を始めた時の物。liveExport・liveExportInning の答えには入れない）をここでだけ渡す。印が無いと shadow の記録が空になっていた（本体A-4〜headless157） */

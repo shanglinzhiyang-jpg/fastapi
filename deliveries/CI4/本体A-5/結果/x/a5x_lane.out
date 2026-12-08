@@ -1,0 +1,7 @@
+==> x1_158 01:36:27
+EXIT x1_158 0 end=01:49:12
+PASS A5-X1 {"before":{"total":3730,"records":"77934452298c84f6","summary":"f36c656fecda5803"},"atRestore":{"beforeRestore":3814,"afterRestore":3785,"after20":3845},"restore":{"ok":true,"err":null},"abort":{"ok":true,"err":null},"afterAbort":{"total":3730,"records":"77934452298c84f6","summary":"f36c656fecda5803"},"sameRecords":true,"sameSummary":true}
+==> x1_157 01:49:12
+EXIT x1_157 0 end=01:50:19
+FAIL A5-X1 {"before":{"total":3730,"records":"c4048f44f6bd5b05","summary":"0ef4d1d39dafd1a3"},"atRestore":{"beforeRestore":3814,"afterRestore":55,"after20":115},"restore":{"ok":true,"err":null},"abort":{"ok":true,"err":null},"afterAbort":{"total":0,"records":"4f53cda18c2baa0c","summary":"116d0cdb409afb5f"},"sameRecords":false,"sameSummary":false}
+A5X_LANE_DONE 01:50:19
