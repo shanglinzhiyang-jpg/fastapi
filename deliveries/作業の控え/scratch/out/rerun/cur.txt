@@ -1357,7 +1357,14 @@ out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not 
 out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not defined' } errs 0 haikyu:ok:1278ms ci4plog:ok:934ms catcher:ok:2563ms cols [{"y":2004,"np":267667,"hx":267667}]
 out/s32/shb_rerun.out:EXIT shB_157 0 end=02:52:31
 out/s32/shb_rerun.out:SHB_RERUN_DONE 02:52:31
+out/s33/abba.out:EXIT abba1_O57zg1 0 end=06:38:04 others_end=[0] load=1.74
+out/s33/abba.out:EXIT abba2_O57zg2 0 end=06:38:18 others_end=[0] load=1.78
+out/s33/abba.out:EXIT abba3_O57zg2 0 end=06:38:32 others_end=[0] load=1.68
+out/s33/abba.out:EXIT abba4_O57zg1 0 end=06:38:45 others_end=[0] load=1.92
+out/s33/abba.out:EXIT abba5_O57zg1 0 end=06:38:59 others_end=[0] load=1.65
+out/s33/abba.out:EXIT abba6_O57zg2 0 end=06:39:13 others_end=[0] load=2.15
 out/s33/abba.out:S33_ABBA_HOLD 06:23:48 markers zh.9720 zh.9721
+out/s33/abba.out:S33_ABBA_WAIT quiet=1 waited=842s others=0 06:37:50
 out/s33/b/quiet.out:EXIT perf_zg1_1 0 end=04:20:59 others_end=[0] load=3.60
 out/s33/b/quiet.out:EXIT perf_zg1_2 0 end=04:25:14 others_end=[0] load=1.89
 out/s33/b/quiet.out:EXIT perf_zg1_3 0 end=04:26:58 others_end=[0] load=2.47
@@ -1476,9 +1483,26 @@ out/s34/q/quiet.out:EXIT perf_162_shadow_3 0 end=06:17:23 others_end=[0] load=1.
 out/s34/q/quiet.out:EXIT perf_162_shadow_4 0 end=06:18:24 others_end=[0] load=1.71
 out/s34/q/quiet.out:EXIT perf_162_shadow_5 0 end=06:20:08 others_end=[0] load=1.58
 out/s34/q/quiet.out:EXIT perf_zg2_1 0 end=06:21:02 others_end=[0] load=1.74
+out/s34/q/quiet.out:EXIT perf_zg2_2 0 end=06:25:54 others_end=[2] load=2.06
+out/s34/q/quiet.out:EXIT perf_zg2_3 0 end=06:27:51 others_end=[2] load=1.99
+out/s34/q/quiet.out:EXIT perf_zg2_4 0 end=06:29:46 others_end=[2] load=2.54
+out/s34/q/quiet.out:EXIT perf_zg2_5 0 end=06:34:38 others_end=[2] load=1.79
+out/s34/q/quiet.out:EXIT perf_zg2_6 0 end=06:36:33 others_end=[2] load=2.26
 out/s34/q/quiet.out:EXIT perf_zg2b_1 0 end=06:22:58 others_end=[0] load=2.31
+out/s34/q/quiet.out:EXIT perf_zg2b_2 0 end=06:24:58 others_end=[2] load=2.06
+out/s34/q/quiet.out:EXIT perf_zg2b_3 0 end=06:26:53 others_end=[2] load=2.13
+out/s34/q/quiet.out:EXIT perf_zg2b_4 0 end=06:31:39 others_end=[2] load=2.16
+out/s34/q/quiet.out:EXIT perf_zg2b_5 0 end=06:33:38 others_end=[2] load=1.97
+out/s34/q/quiet.out:EXIT perf_zg2b_6 0 end=06:35:35 others_end=[2] load=2.04
 out/s34/q/quiet.out:EXIT perf_zg4_1 0 end=06:21:59 others_end=[0] load=2.22
+out/s34/q/quiet.out:EXIT perf_zg4_2 0 end=06:23:58 others_end=[2] load=2.02
+out/s34/q/quiet.out:EXIT perf_zg4_3 0 end=06:28:50 others_end=[2] load=2.50
+out/s34/q/quiet.out:EXIT perf_zg4_4 0 end=06:30:43 others_end=[2] load=2.27
+out/s34/q/quiet.out:EXIT perf_zg4_5 0 end=06:32:39 others_end=[2] load=2.04
+out/s34/q/quiet.out:EXIT perf_zg4_6 0 end=06:37:31 others_end=[2] load=2.01
+out/s34/q/quiet.out:S34_QUIET_DONE 06:37:31
 out/s34/q/quiet.out:S34_QUIET_HOLD 06:08:08 markers zh.21155 zh.21156
+out/s34/q/quiet.out:S34_QUIET_RELEASE 06:37:31
 out/s34/q/quiet.out:S34_QUIET_WAIT quiet=1 waited=301s others=0 06:13:09
 out/s34/ref_lane.out:EXIT ref2_157 0 end=04:13:29
 out/s34/ref_lane.out:EXIT ref2_162 0 end=04:10:24
