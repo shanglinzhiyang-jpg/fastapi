@@ -1,0 +1,10 @@
+==> ze7_a 05:59:37 load=7.67
+EXIT ze7_a 0 end=06:05:47 load=6.26
+PASS DBUI-03
+==> ze6_a 06:05:47 load=6.26
+EXIT ze6_a 0 end=06:08:51 load=7.85
+PASS DBUI-03
+==> ze7_b 06:08:51 load=7.85
+EXIT ze7_b 0 end=06:42:58 load=6.76
+PASS DBUI-03
+DBUI03_RERUN_DONE 06:42:58

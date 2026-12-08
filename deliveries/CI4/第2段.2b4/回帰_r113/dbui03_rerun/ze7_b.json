@@ -1,0 +1,93 @@
+{
+ "results": [
+  {
+   "id": "DBUI-03",
+   "name": "試合采配がオン：予備日の振替試合は「次の試合へ」1回で、試合采配の1試合として行う（日付は予備日・振替の印）。そのあと進む試合はなく、次の1回はふつうの試合を試合采配で1試合",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "live": true,
+    "ok": true,
+    "want": [
+     {
+      "o": "G",
+      "date": "5/12",
+      "r0": 29
+     }
+    ],
+    "fab": "試合を1つ行う",
+    "pend": 4,
+    "has": true,
+    "boards": 1,
+    "n": 1,
+    "games": [
+     {
+      "d": "5/12",
+      "o": "G",
+      "mk": 1,
+      "r": 32
+     }
+    ],
+    "day0": 15,
+    "day1": 15,
+    "fdqLeft": 0,
+    "vDate": null,
+    "next": {
+     "live": true,
+     "fab": "試合を1つ行う",
+     "n": 1,
+     "d": [
+      "5/13"
+     ],
+     "mk": [
+      0
+     ]
+    },
+    "errs": []
+   }
+  }
+ ],
+ "data": {
+  "live": {
+   "found": true,
+   "live": true,
+   "ok": true,
+   "want": [
+    {
+     "o": "G",
+     "date": "5/12",
+     "r0": 29
+    }
+   ],
+   "fab": "試合を1つ行う",
+   "pend": 4,
+   "has": true,
+   "boards": 1,
+   "n": 1,
+   "games": [
+    {
+     "d": "5/12",
+     "o": "G",
+     "mk": 1,
+     "r": 32
+    }
+   ],
+   "day0": 15,
+   "day1": 15,
+   "fdqLeft": 0,
+   "vDate": null,
+   "next": {
+    "live": true,
+    "fab": "試合を1つ行う",
+    "n": 1,
+    "d": [
+     "5/13"
+    ],
+    "mk": [
+     0
+    ]
+   },
+   "errs": []
+  }
+ }
+}

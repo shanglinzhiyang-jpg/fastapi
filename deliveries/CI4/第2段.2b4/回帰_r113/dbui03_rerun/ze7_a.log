@@ -1,0 +1,12 @@
+heavy.sh: browser を待つ（見積もりの合計 13200 MiB＋2600／上限 13500・空き 11963 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: line 60: /proc/13147/cmdline: No such file or directory
+heavy.sh: line 60: /proc/13150/cmdline: No such file or directory
+heavy.sh: browser を 302 秒待って始めた
+DHPROG live 0 null
+DHPROG live 10 10
+DHPROG live 20 20
+DHPROG live 30 30
+DHPROG live 40 40
+DHPROG live 50 50
+PASS DBUI-03 試合采配がオン：予備日の振替試合は「次の試合へ」1回で、試合采配の1試合として行う（日付は予備日・振替の印）。そのあと進む試合はなく、次の1回はふつうの試合を試合采配で1試合 {"found":true,"live":true,"ok":true,"want":[{"o":"T","date":"6/6","r0":47}],"fab":"試合を1つ行う","pend":3,"has":true,"boards":1,"n":1,"games":[{"d":"6/6","o":"T","mk":1,"r":51}],"day0":23,"day1":23,"fdqLeft":0,"vDate":null,"next":{"live":true,"fab":"試合を1つ行う","n":1,"d":["6/7"],"mk":[0]},"errs":[]}
+1/1 PASS
