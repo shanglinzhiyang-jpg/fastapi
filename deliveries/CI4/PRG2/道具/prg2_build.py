@@ -82,6 +82,44 @@ PREV_WORDS = [
     (r'シュート', {'prevType=sh'}), (r'シンカー', {'prevType=sk'}), (r'カット', {'prevType=ct'}), (r'スプリット', {'prevType=sp'}),
 ]
 PREV_RX = r'前の球|前球|直前の球|1球前|ひとつ前の球'
+# 原子を文が言い表しているか（計画 §10 D13 の足し：requires に書いた事実が文に無い文面は、印だけ変えて「言いかえだけ」の門をすり抜ける水増しなので落とす）。
+#   値：(語の正規表現, 言い表す差し込みの集まり)。前の球の原子は「前の球の語」のあとの同じ文に語があること
+COUNT_SLOT = {'count'}
+ATOM_WORDS = {
+    'first': (r'初球|打席の1球目|1球目', set()), 'two': (r'2ストライク|ツーストライク|追い込|追いこ', COUNT_SLOT), 'three': (r'3ボール|スリーボール|フルカウント', COUNT_SLOT),
+    'ahead': (r'ストライク先行|ストライクが先行|追い込|追いこ', COUNT_SLOT), 'behind': (r'ボール先行|ボールが先行|カウントを悪く|カウントが悪', COUNT_SLOT),
+    'r1': (r'一塁|1塁', {'runners'}), 'r2': (r'二塁|2塁|得点圏', {'runners'}), 'r3': (r'三塁|3塁|得点圏', {'runners'}), 'loaded': (r'満塁', {'runners'}),
+    'dpPossible': (r'併殺|ゲッツー|ダブルプレー', set()),
+    'outs=0': (r'無死|ノーアウト|0アウト', {'outs'}), 'outs=1': (r'一死|1アウト|ワンアウト', {'outs'}), 'outs=2': (r'二死|2アウト|ツーアウト', {'outs'}),
+    'late': (r'終盤', {'inning'}), 'close': (r'僅差|接戦|点差が小さ|競った', set()), 'tie': (r'同点', set()), 'big': (r'リード|点差|3点以上', set()),
+    'samePrevTake2': (r'2球続けて|二球続けて|2球つづけて|二球つづけて|続けて見送|つづけて見送', set()),
+    'newBatter': (r'打者が代わ|新しい打者|打席に入ったばかり|打者が替わ', set()), 'newPitcher': (r'投手が代わ|代わったばかり|交代したばかり|継投|マウンドに上がったばかり', set()),
+    'kept': (r'要求のまま|要求どおり|要求通り|要求を通|最初のサインのまま', set()), 'pitchOnly': (r'球種だけ|球種を変え|球種を入れかえ|球種を入れ替え', set()),
+    'zoneOnly': (r'コースだけ|コースを変え|区画だけ|コースを動か', set()), 'maxRounds': (r'上限|これ以上|2度|二度|2回|二回', set()),
+    'reject=1': (r'首を振|首振り|一度', set()), 'reject=2': (r'2度|二度|2回|二回', set()),
+    'src=C': (r'捕手', set()), 'src=P': (r'投手', set()), 'src=M': (r'監督|ベンチ', set()), 'manual': (r'監督|ベンチ|指示|指定', set()),
+}
+PREV_ATOM_WORDS = {'prevHigh': r'高め|高い', 'prevLow': r'低め|低い', 'prevOuter': r'外角|外寄り|アウトコース', 'prevInner': r'内角|内寄り|インコース',
+                   'prevMissed': r'狙いから外れ|狙いを外れ|狙ったところに行か|ずれ|逆球|抜け'}
+PREV_PREFIX_WORDS = {'prevType=': {'st': r'直球|ストレート|速球', 'sl': r'スライダー', 'cv': r'カーブ', 'fk': r'フォーク', 'ch': r'チェンジアップ', 'sh': r'シュート', 'sk': r'シンカー', 'ct': r'カット', 'sp': r'スプリット'},
+                     'prevResult=': {'swing': r'空振り', 'strike': r'見逃し', 'foul': r'ファウル', 'ball': r'ボール球|ボールにな|ボールだった|見送'}}
+
+
+def atom_expressed(a, text, slots):
+    """原子 a を文 text（neutral で埋めた文）か差し込み slots が言い表しているか。分からない原子は False"""
+    if a in ATOM_WORDS:
+        rx, sl = ATOM_WORDS[a]
+        return bool(re.search(rx, text)) or bool(sl & set(slots))
+    if a.startswith('cnt='):
+        return 'count' in slots or (a == 'cnt=3-2' and 'フルカウント' in text) or (a == 'cnt=0-0' and '初球' in text)
+    if a.startswith('outs='): return False
+    tails = [text[m.end():].split('。')[0] for m in re.finditer(PREV_RX, text)]
+    if a in PREV_ATOM_WORDS: return any(re.search(PREV_ATOM_WORDS[a], t) for t in tails)
+    for pre, mp in PREV_PREFIX_WORDS.items():
+        if a.startswith(pre):
+            rx = mp.get(a[len(pre):])
+            return bool(rx) and any(re.search(rx, t) for t in tails)
+    return False
 MIND_RX = re.compile(r'(狙っ|待っ|迷っ)てい?る(。|、|ので|から|と|$)')   # 打者・投手の内心の断定（「〜の可能性」「〜に備える」の形だけ。§4）
 
 
@@ -225,6 +263,9 @@ def gate(R, newM, newV, tiers=ALLOWED_TIERS):
             grounds = set(req) | set(a for a in M_.get('requires', '').split(',') if a) | (common or set())
         fw = fact_word_problems(neutral(text), grounds, phase)
         if fw: rej.append((vid, '事実の語に根拠の原子が無い：' + ','.join(fw))); continue
+        mreq = [] if mid.startswith('R.') else [a for a in M_.get('requires', '').split(',') if a]
+        ne = [a for a in req + mreq if not atom_expressed(a, neutral(text), sl)]
+        if ne: rej.append((vid, 'requires の事実が文に無い（印だけの水増し）：' + ','.join(ne))); continue
         n = len(L.filled(text)); lo, hi = L.TIERS[tier]
         if not lo <= n <= hi: rej.append((vid, f'字数 {n} が {tier}（{lo}〜{hi}）に合わない')); continue
         w = [b for b in L.BANNED if b in text]
@@ -332,6 +373,17 @@ def selftest():
         _, okV, rej, _ = gate(R3, [], [{'variantId': 'T3-' + name, 'meaningId': mid, 'text': text, 'tier': 'standard', 'requires': req}])
         got = rej[0][1] if rej else None
         out.append((name, (want is None and got is None and len(okV) == 1) or (want is not None and got is not None and got.startswith(want))))
+    c4 = [('requires-not-expressed', 'R.code_a', '追い込んだので、{zone}の{pitch}で勝負をそのまま決めにいく。', 'r1', 'requires の事実が文に無い'),
+          ('requires-expressed-by-slot', 'R.code_a', '走者{runners}で追い込んだので、{zone}の{pitch}で勝負を決めにいく。', 'r1', None),
+          ('prev-requires-not-expressed', 'R.code_a', '追い込んだので、{zone}の{pitch}で勝負をそのまま決めにいく形にした。', 'prevHigh', 'requires の事実が文に無い'),
+          ('prevtype-expressed', 'R.code_a', '前の球がスライダーだったので、追い込んだ今は{zone}の{pitch}で勝負する。', 'prevType=sl', None),
+          ('prevtype-wrong-word', 'R.code_a', '前の球がカーブだったので、追い込んだ今は{zone}の{pitch}で勝負する。', 'prevType=sl', '事実の語に根拠の原子が無い')]
+    for name, mid, text, req, want in c4:
+        _, okV, rej, _ = gate(R3, [], [{'variantId': 'T4-' + name, 'meaningId': mid, 'text': text, 'tier': 'standard', 'requires': req}])
+        got = rej[0][1] if rej else None
+        out.append((name, (want is None and got is None and len(okV) == 1) or (want is not None and got is not None and got.startswith(want))))
+    okM, okV, rej, _ = gate(R3, [{'meaningId': 'C.t7', 'phase': 'request', 'anchor': 'code_a', 'requires': 'three'}], [{'variantId': 'C.t7/1', 'meaningId': 'C.t7', 'text': '追い込んだ場面なので、{zone}の{pitch}で勝負を決めにいく形をとる。', 'tier': 'standard', 'requires': ''}])
+    out.append(('meaning-requires-not-expressed', len(okM) == 1 and not okV and bool(rej) and rej[0][1].startswith('requires の事実が文に無い')))
     okM, _, rej, _ = gate(R3, [{'meaningId': 'G.t6', 'phase': 'request', 'anchor': 'code_a', 'requires': 'kept'}], [])
     out.append(('meaning-agree-atom-in-request', not okM and bool(rej) and rej[0][1].startswith('合意の段だけの原子')))
     ok = all(v for _, v in out)
