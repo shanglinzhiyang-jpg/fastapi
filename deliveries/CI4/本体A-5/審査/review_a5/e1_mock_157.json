@@ -1,0 +1,43 @@
+{
+ "hd": "headless157",
+ "out": {
+  "withMark": {
+   "exportHasCi4m": false,
+   "exportHasVol": false,
+   "exportInningHasCi4m": false,
+   "restore1PassesCi4m": false,
+   "restore1SameMarkRef": false,
+   "restore1HasVol": false,
+   "baseUnchanged": true,
+   "preReattached": true,
+   "returnHasBase": false,
+   "exportAfterHasCi4m": false,
+   "restore2SameMarkRef": false,
+   "failErr": "LIVE_FAILED",
+   "liveAfterFail": null,
+   "failPassedCi4m": false,
+   "noInningErr": "NO_INNING",
+   "liveKeptOnNoInning": true,
+   "callsAfterNoInning": 3
+  },
+  "noMark": {
+   "exportHasCi4m": false,
+   "exportHasVol": false,
+   "exportInningHasCi4m": false,
+   "restore1PassesCi4m": false,
+   "restore1SameMarkRef": true,
+   "restore1HasVol": false,
+   "baseUnchanged": true,
+   "preReattached": true,
+   "returnHasBase": false,
+   "exportAfterHasCi4m": false,
+   "restore2SameMarkRef": true,
+   "failErr": "LIVE_FAILED",
+   "liveAfterFail": null,
+   "failPassedCi4m": false,
+   "noInningErr": "NO_INNING",
+   "liveKeptOnNoInning": true,
+   "callsAfterNoInning": 3
+  }
+ }
+}
