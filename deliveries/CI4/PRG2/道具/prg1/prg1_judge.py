@@ -50,6 +50,8 @@ def chk(o, cid):
     for c in (o or {}).get('checks', []):
         if c.get('id') == cid: return c
     return None
+# 深い監査の不成立の欄（記録の行の audit.fail）は並び。空の並び・なし・0 を「通った」とする（計画 §10 D17。版1は空の並びを通らないと数えていた）
+AOK = lambda f: f is None or f == 0 or (isinstance(f, list) and not f)
 def gz_rows(n):
     p = os.path.join(D, n + '.games.jsonl.gz')
     if not os.path.exists(p): return None
@@ -380,7 +382,7 @@ else:
                 for y in rs:
                     if y[6] == 1:
                         firedOk.add(y[1]); firedM[y[0]] += 1; uniq.add(y[4])
-                        if y[10] in (None, 0): confAudit.add(y[1])
+                        if AOK(y[10]): confAudit.add(y[1])
     if gzMiss: miss('P7', gzMiss)
     else:
         res = (UN or {}).get('res') or {}
