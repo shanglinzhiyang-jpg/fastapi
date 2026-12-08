@@ -579,14 +579,14 @@
  },
  {
   "id": "T14",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t14_reg.txt",
+  "st": "PASS",
+  "why": "r127→r128：新しく不合格 0（比べた項目 820）；r126→r128：新しく不合格 0（比べた項目 820）（基準 どれも 0）",
   "info": null
  },
  {
   "id": "T15",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t15_review.txt",
+  "st": "FAIL",
+  "why": "fix（基準：重大・中 0 で ship）",
   "info": null
  },
  {

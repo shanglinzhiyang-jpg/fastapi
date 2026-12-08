@@ -1,0 +1,598 @@
+[
+ {
+  "id": "T1",
+  "st": "PASS",
+  "why": "exit 0・refused／WARNING 0・ガード（外の同一・1035 は決まった書きかえだけ・sha256 が土台と同じ）・差と包む関数が一覧の中・乱数 0",
+  "info": {
+   "name": "O57zg8",
+   "base": "O57zg6",
+   "rbcExit": 0,
+   "refusedOrWarning": 0,
+   "guards": {
+    "outside_factory_identical": true,
+    "final1035_identical": false,
+    "final1035_only_det_pow_rewrites": true,
+    "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+   },
+   "guardsBase": {
+    "outside_factory_identical": true,
+    "final1035_identical": false,
+    "final1035_only_det_pow_rewrites": true,
+    "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+   },
+   "moduleDiff": [
+    "tm_O53_99_zzci4b.js",
+    "tm_O53_99_zzci4g.js",
+    "tm_O53_99_zzci4v.js"
+   ],
+   "headlessDiff": [
+    "README.md",
+    "engine.js",
+    "headless-api.js"
+   ],
+   "wrapped": [
+    "AIUI_VIEW.analysis",
+    "bp4TxRestore",
+    "bp4TxSnap",
+    "duelPitchRank",
+    "finalEligible",
+    "finalForecast",
+    "leadCommit",
+    "leadDecision",
+    "leadOptions"
+   ],
+   "rngGrep": 0,
+   "rngHits": []
+  }
+ },
+ {
+  "id": "T2",
+  "st": "PASS",
+  "why": "same_hl・state_hash・shadow の評価が土台と同じ",
+  "info": null
+ },
+ {
+  "id": "T3",
+  "st": "PASS",
+  "why": "自動の要求・合意・対案・投手の先の球・1035 の監査の要求と最良が中央 0（0.000%）。12 カウント・12 球団・出た捕手のタイプ・左右・場面ごとに 0",
+  "info": {
+   "counts": {
+    "0-0": 192373,
+    "0-1": 83169,
+    "0-2": 65351,
+    "1-0": 71896,
+    "1-1": 63336,
+    "1-2": 87823,
+    "2-0": 23980,
+    "2-1": 32684,
+    "2-2": 80959,
+    "3-0": 6931,
+    "3-1": 12171,
+    "3-2": 50508
+   },
+   "teams": [
+    "BW",
+    "Bu",
+    "C",
+    "D",
+    "F",
+    "FJE",
+    "FJW",
+    "FRE",
+    "FRW",
+    "G",
+    "H",
+    "JPN",
+    "L",
+    "M",
+    "S",
+    "T",
+    "XA",
+    "XB",
+    "YB",
+    "oo0_",
+    "oo1_",
+    "oo2_",
+    "oo3_",
+    "oo4_",
+    "oo5_",
+    "oo6_"
+   ],
+   "styles": {
+    "石原": 56388,
+    "阿部": 93212,
+    "谷繁": 79249,
+    "古田": 43353,
+    "城島": 48638,
+    "相川": 60860,
+    "細川": 66265,
+    "日高": 51240,
+    "野村": 7289,
+    "伊東": 127055,
+    "矢野": 40406,
+    "西山": 21095,
+    "里崎": 54768,
+    "鶴岡": 21363
+   },
+   "kinds": {
+    "noN:?": 23,
+    "R": 2393,
+    "FR": 2,
+    "CS1": 8,
+    "CSF": 17,
+    "FJ": 2,
+    "JS": 11
+   },
+   "notes": [],
+   "note_kinds": "試合の種類ごとの中央の数は集計に分けて持たない。種類ごとの試合の数を書き、全体の中央が 0 なので種類ごとも 0"
+  }
+ },
+ {
+  "id": "T4",
+  "st": "PASS",
+  "why": "legacy＋旗で中央の要求 50% 以上、strict＋旗で中央 0",
+  "info": {
+   "legacyRate": 1.0
+  }
+ },
+ {
+  "id": "T5",
+  "st": "PASS",
+  "why": "中央の配球サインは中央で手動に数え、plan='zone' は自動で中央 0",
+  "info": {
+   "hd": "headless167",
+   "seed": 51,
+   "team": "G",
+   "games": 2,
+   "steps": 161,
+   "defPA": {
+    "A": 27,
+    "B": 26,
+    "C": 26
+   },
+   "pitches": 608,
+   "signCenterN": 97,
+   "signCenterReqCenter": 97,
+   "signCenterAgrCenter": 97,
+   "signCenterActCenter": 51,
+   "planZoneN": 90,
+   "planZoneCenter": 0,
+   "ownAutoN": 421,
+   "ownAutoCenter": 0,
+   "guardManualSignN": 97,
+   "guardManualSignCenter": 97,
+   "autoN": 8265,
+   "autoReqCenter": 0,
+   "autoAgrCenter": 0,
+   "autoActCenter": 292,
+   "note": "配球サインはブラウザのボタンと同じ欄 V.cmd.sign に道具が入れた（ヘッドレスの liveCommand に配球サインの指示が無いため）。guardManualSign は自分の試合の配球サインの球の全部（この道具は中央のサインしか出さない）"
+  }
+ },
+ {
+  "id": "T6",
+  "st": "PASS",
+  "why": "strict で実投球が中央の球 23253（1 以上）。中央でない合意→中央の割合は INFO",
+  "info": {
+   "t3_2004.json": {
+    "actCenter": 8313,
+    "actN": 278566,
+    "offRate": 0.029842
+   },
+   "t3_2011.json": {
+    "actCenter": 8265,
+    "actN": 265214,
+    "offRate": 0.031164
+   },
+   "t3_ai1.json": {
+    "actCenter": 1301,
+    "actN": 44300,
+    "offRate": 0.029368
+   },
+   "t3_ai2.json": {
+    "actCenter": 1369,
+    "actN": 45128,
+    "offRate": 0.030336
+   },
+   "t3_ai3.json": {
+    "actCenter": 1188,
+    "actN": 46648,
+    "offRate": 0.025467
+   },
+   "t3_ai4.json": {
+    "actCenter": 1367,
+    "actN": 45002,
+    "offRate": 0.030376
+   },
+   "t3_phys.json": {
+    "actCenter": 1450,
+    "actN": 46323,
+    "offRate": 0.031302
+   },
+   "legacy_2004": {
+    "offRate": 0.029613,
+    "reqCenter": 8815,
+    "actCenter": 12690
+   },
+   "legacy_2011": {
+    "offRate": 0.031494,
+    "reqCenter": 7921,
+    "actCenter": 12475
+   },
+   "legacy_2007": {
+    "offRate": 0.030775,
+    "reqCenter": 7707,
+    "actCenter": 12255
+   },
+   "legacy_2013": {
+    "offRate": 0.030361,
+    "reqCenter": 7984,
+    "actCenter": 12315
+   }
+  }
+ },
+ {
+  "id": "T7",
+  "st": "PASS",
+  "why": "状態のハッシュ（セーブの文字）・乱数の状態が2回で同じ",
+  "info": null
+ },
+ {
+  "id": "T8",
+  "st": "PASS",
+  "why": "四球率・三振率・被本塁打率・防御率・得点・3ボールの四球が基準の内（4つの年の平均）",
+  "info": {
+   "dBBpt": 0.21141442408396627,
+   "dKpt": -0.0689892623909262,
+   "dHRpt": -0.07028550637304506,
+   "dERA": 0.01917139553520164,
+   "dRG": 0.002372685185185075,
+   "d3ballPt": -0.22682500000000133,
+   "INFO_dAVG": 0.000703555924056444,
+   "INFO_dOBP": 0.0025185587074095794,
+   "INFO_dSLG": -0.0013021522322781975,
+   "byYear": {
+    "2004": {
+     "bbPA": [
+      0.08955980091198999,
+      0.09157318415806232
+     ],
+     "kPA": [
+      0.1781658868059488,
+      0.1748296485851162
+     ],
+     "hrPA": [
+      0.030474175185527374,
+      0.028982057309489096
+     ],
+     "era": [
+      4.535775184356799,
+      4.4659678917341115
+     ],
+     "rG": [
+      4.747619047619048,
+      4.678571428571429
+     ],
+     "avg": [
+      0.2726450640542577,
+      0.2726571668063705
+     ],
+     "obp": [
+      0.34531371726493676,
+      0.34632313312174384
+     ],
+     "slg": [
+      0.4274135476848363,
+      0.4231014249790444
+     ]
+    },
+    "2011": {
+     "bbPA": [
+      0.06873999753785547,
+      0.07035330261136713
+     ],
+     "kPA": [
+      0.17652037424596823,
+      0.17769585253456222
+     ],
+     "hrPA": [
+      0.012987812384586975,
+      0.011920122887864823
+     ],
+     "era": [
+      2.9237184309511015,
+      2.92032890358316
+     ],
+     "rG": [
+      3.0850694444444446,
+      3.0885416666666665
+     ],
+     "avg": [
+      0.24176846807214647,
+      0.24018213826257703
+     ],
+     "obp": [
+      0.30170142870424893,
+      0.3022112262254523
+     ],
+     "slg": [
+      0.33218842001962706,
+      0.3262238472476132
+     ]
+    },
+    "2007": {
+     "bbPA": [
+      0.07880616537106676,
+      0.08084132421799034
+     ],
+     "kPA": [
+      0.17582009245083904,
+      0.17730040241147696
+     ],
+     "hrPA": [
+      0.021730406218879592,
+      0.021422053345699882
+     ],
+     "era": [
+      3.7491471604196613,
+      3.762295081967213
+     ],
+     "rG": [
+      3.9427083333333335,
+      3.919560185185185
+     ],
+     "avg": [
+      0.2612017889855264,
+      0.2613996464191601
+     ],
+     "obp": [
+      0.32642564516611344,
+      0.32917852142889403
+     ],
+     "slg": [
+      0.384169788589441,
+      0.38245104906768074
+     ]
+    },
+    "2013": {
+     "bbPA": [
+      0.087150299635619,
+      0.08994502943247008
+     ],
+     "kPA": [
+      0.17710121359954226,
+      0.1750220930755059
+     ],
+     "hrPA": [
+      0.026395037190953714,
+      0.02645177718197205
+     ],
+     "era": [
+      4.296772907484108,
+      4.4335073880679925
+     ],
+     "rG": [
+      4.5113095238095235,
+      4.609523809523809
+     ],
+     "avg": [
+      0.26805550866056654,
+      0.2722461019806153
+     ],
+     "obp": [
+      0.3393765903307888,
+      0.34517873551963607
+     ],
+     "slg": [
+      0.4106763007732046,
+      0.41746312684365783
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "T9",
+  "st": "PASS",
+  "why": "投手の制球・打者の長打力の3つの層で四球率の差が +1.0 ポイント以下",
+  "info": {
+   "pitCtl_low": 0.4974233494624062,
+   "pitCtl_mid": 0.047989730426461694,
+   "pitCtl_high": 0.16511793918891593,
+   "batPow_low": 0.21869327143902925,
+   "batPow_mid": 0.40794023994735196,
+   "batPow_high": 0.21856839848886783
+  }
+ },
+ {
+  "id": "T10",
+  "st": "PASS",
+  "why": "legacy にキー無し・strict のキー・古い版で止まる（日付・乱数が進まない）・legacy にもどせる・10日＝5日＋セーブ＋読みこみ＋5日・試合の途中と途中のセーブで断る",
+  "info": {
+   "hdNew": "headless167",
+   "hdOld": "headless165",
+   "seed": 61,
+   "legacyNoKey": true,
+   "strictKey": true,
+   "oldBuildStops": true,
+   "oldBuildNoAdvance": true,
+   "strictToLegacy": true,
+   "tenDaysSame": true,
+   "refuseLive": true,
+   "refuseIlSave": true,
+   "why": {
+    "legacyNoKey": {
+     "a": false,
+     "b": false
+    },
+    "strictKey": {
+     "has": true,
+     "note": "CPU と自分の球団の捕手AIが、ど真ん中（中央）を自動で要求・合意しない（投手の対案・首振りのあとの妥協・1035 の選びなおしも中央を外す）。監督が配球サインで中央を指定したときは投げる。投げた球が中央に入る失投は起こる。試合の結果が legacy と変わる。shadow の記録は取らない。次の試合から効く"
+    },
+    "oldBuild": {
+     "loadOk": true,
+     "loadWarnings": [
+      "セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）",
+      "知らない CI4（捕手の新しい評価）のモード「strict」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる"
+     ],
+     "advance": {
+      "code": "ENGINE_ERROR",
+      "message": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「strict」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる"
+     },
+     "rngSame": true,
+     "saveSame": true
+    },
+    "strictToLegacy": {
+     "m": "legacy",
+     "has": false
+    },
+    "tenDaysSame": {
+     "a": "d01d49b115d1a0e9",
+     "b": "d01d49b115d1a0e9",
+     "doneA": 10,
+     "doneB": 10,
+     "tool": "v2 advanceExactGames"
+    },
+    "controlOldLegacy": {
+     "same": true,
+     "c": "58f9f1cff4ab9192",
+     "d": "58f9f1cff4ab9192"
+    },
+    "refuseLive": {
+     "x": {
+      "code": "NOT_NOW",
+      "message": "試合采配の途中は CI4 のモードを変えられない（試合の境目で変える。liveAbort か試合を終えてから）"
+     },
+     "y": {
+      "code": "NOT_NOW",
+      "message": "試合采配の途中は CI4 のモードを変えられない（試合の境目で変える。liveAbort か試合を終えてから）"
+     }
+    },
+    "refuseIlSave": {
+     "x": {
+      "code": "NOT_NOW",
+      "message": "試合の途中のセーブ（イニングの頭から再開する記録）があるので、strict に変えられない・strict から変えられない（その試合を終えるか、その日を進めてから変える）"
+     },
+     "mode": "legacy"
+    }
+   }
+  }
+ },
+ {
+  "id": "T11",
+  "st": "PASS",
+  "why": "設定の項目・strict を選べる・canvas_qa の新しい A・B 0・描く／描かないで同じ・ヘッドレスと同じ・自動の中央 0・生中継で中央のサインは手動・分析の表",
+  "info": {
+   "menuItem": true,
+   "pickStrict": true,
+   "qaNewAB0": true,
+   "hashSameDrawNoDraw": true,
+   "sameAsHeadless": true,
+   "guardAuto0": true,
+   "liveAutoNoCenter": true,
+   "liveSignCenterThrown": true,
+   "liveSignCenterManual": true,
+   "analysisPanel": true,
+   "checks": {
+    "T11a-item[390]": "PASS",
+    "T11a-strict[390]": "PASS",
+    "T11a-item[320]": "PASS",
+    "T11a-strict[320]": "PASS",
+    "T11b-draw": "PASS",
+    "T11b-headless": "PASS",
+    "T11b-guard": "PASS",
+    "T11b-base(INFO)": "INFO",
+    "T11c-auto": "PASS",
+    "T11c-sign": "PASS",
+    "T11c-manual": "PASS",
+    "T11d-panel": "PASS"
+   },
+   "qaNewAB": 0,
+   "shots": [
+    "t11a_opt_390.png",
+    "t11a_mode_390.png",
+    "t11a_opt_after_390.png",
+    "t11a_opt_320.png",
+    "t11a_mode_320.png",
+    "t11a_opt_after_320.png",
+    "t11c_live_390.png",
+    "t11d_panel_390.png",
+    "t11d_panel_320.png"
+   ],
+   "note": "設定の窓は canvas_qa の画面に無いので、(a) は写真（t11a_*）と審査で見る。qaNewAB0 は canvas_qa のいつもの画面（土台とくらべる）。生中継は自動 20 球・中央の配球サイン 5 球に届かなければ UNVERIFIED（その確かめは偽）"
+  }
+ },
+ {
+  "id": "T12",
+  "st": "PASS",
+  "why": "時間の比 1.05 以下（静かな時間）・メモリ 5 MB 以下",
+  "info": {
+   "ratioMedian3": 0.9930563643368725,
+   "legacyCpuMs": [
+    24903.558,
+    23108.989,
+    24076.004
+   ],
+   "strictCpuMs": [
+    25540.44,
+    23908.829,
+    23251.054
+   ],
+   "legacyMs": [
+    18466.514117,
+    16888.33225,
+    17630.234803
+   ],
+   "strictMs": [
+    18861.729695,
+    17743.156725,
+    17026.741512
+   ],
+   "games": [
+    128,
+    128,
+    128
+   ],
+   "guardMemMB": 0.394,
+   "mem": {
+    "hd": "headless167",
+    "what": "mem",
+    "seed": 21,
+    "games": 853,
+    "autoN": 273665,
+    "jsonMB": 0.037,
+    "heapFreedMB": 0.394,
+    "heapBeforeMB": 1043.68,
+    "heapAfterMB": 1043.286,
+    "guardMemMB": 0.394,
+    "resetGames": 0,
+    "note": "判定は jsonMB と heapFreedMB の大きいほう（guardMemMB）"
+   },
+   "note": "時間は advanceGames 20 試合の CPU 時間（user＋system）。1回ごとに別のプロセス、legacy と strict の順を周ごとに入れかえて3周。比は中央値どうし",
+   "quiet": 1
+  }
+ },
+ {
+  "id": "T13",
+  "st": "PASS",
+  "why": "CENTER-02 0・中央の例外の理由の文 0・1035 の監査の要求・最初・合意・最良が中央 0",
+  "info": null
+ },
+ {
+  "id": "T14",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t14_reg.txt",
+  "info": null
+ },
+ {
+  "id": "T15",
+  "st": "FAIL",
+  "why": "fix（基準：重大・中 0 で ship）",
+  "info": null
+ },
+ {
+  "id": "U",
+  "st": "PASS",
+  "why": "単体の試験 合格 12・不合格 0",
+  "info": null
+ }
+]

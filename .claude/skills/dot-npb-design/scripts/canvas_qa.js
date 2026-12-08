@@ -505,8 +505,25 @@ async function openPage(vp) {
   return H;
 }
 
-// 1つの画面を測る：2フレームを記録 → 何もしないで 2 秒（描きなおし・乱数）→ 写真 → 解析 → 枠つきの写真
+// 1つの画面を測る（直し 2026-12-08。CI4 PRG2 の計画 §10 D10）：測りが空（見えているキャンバスなし・フレームが記録できなかった）・誤り・
+//   「縦画面で表示中」の重なりを測ったときは、1.5 秒待って測りなおす（3回まで）。何回目の測りかを rec.qaTries に書く。測った中身と基準は変えない。
 async function measure(H, vp, name, RES) {
+  let rec = null;
+  for (let k = 1; k <= 3; k++) {
+    const tmp = [];
+    await measureOnce(H, vp, name, tmp);
+    rec = tmp[0]; rec.qaTries = k;
+    const note = String((rec.stats || {}).note || '');
+    const bad = !!rec.error || note.includes('見えているキャンバスなし') || note.includes('フレームが記録できなかった') || (rec.issues || []).some(i => String(i.msg || '').includes('縦画面で表示中'));
+    if (!bad || k === 3) break;
+    console.log(el(), 'remeasure', rec.tag, k, rec.error || note || '縦画面で表示中');
+    await H.W(1500);
+  }
+  RES.push(rec);
+}
+
+// 1回の測り：2フレームを記録 → 何もしないで 2 秒（描きなおし・乱数）→ 写真 → 解析 → 枠つきの写真
+async function measureOnce(H, vp, name, RES) {
   const tag = `${name}_${vp.w}x${vp.h}`; const rec = { screen: name, viewport: `${vp.w}x${vp.h}`, dpr: DPR, tag };
   try {
     await H.W(900);

@@ -371,7 +371,24 @@ else:
         c = chk(UI, cid)
         if not c or c.get('st') != 'PASS': bad.append(f'{cid} が PASS でない：{c and c.get("st")}')
     if 'QA-DIFF PASS' not in qd: bad.append('canvas_qa の新しい A・B が 0 でない：' + (re.findall(r'TOTAL.*', qd) or [''])[-1][:200])
-    put('P13', 'FAIL' if bad else 'PASS', '；'.join(bad) or '球跡タブの文（4つの幅×3つの表示の量）に1文字だけの行・省略・はみ出し 0・詳細ログの一球の頁（390・320）・canvas_qa の新しい A・B 0（live_trk の押せる所の重なり・文字の切れをふくむ）')
+    # 直し（2026-12-08。計画 §10 D10。1回目の列 C の結果〔FAIL〕のあと・測りなおしの前に入れた。厳しくする向きだけ）：
+    #   土台と新の測り（qa_pair.json が指す2つの report.json）に、空（見えているキャンバスなし・フレームが記録できなかった）・誤り・「縦画面で表示中」のままの画面があれば未確認。
+    unv = []
+    pair = J('qa_pair.json')
+    if pair is None: unv.append('qa_pair.json が無い（土台と新の測りが分からない）')
+    else:
+        for side in ('before', 'after'):
+            try: rep = json.load(open(pair[side], encoding='utf-8'))
+            except Exception as e: unv.append(f'{side} の report.json が読めない：{e}'); continue
+            L = rep if isinstance(rep, list) else (rep.get('records') or rep.get('results') or [])
+            for x in L:
+                if not isinstance(x, dict): continue
+                note = str((x.get('stats') or {}).get('note') or '')
+                if x.get('error') or '見えているキャンバスなし' in note or 'フレームが記録できなかった' in note or any('縦画面で表示中' in str(i.get('msg') or '') for i in (x.get('issues') or [])):
+                    unv.append(f'{side} {x.get("tag")}：' + (x.get('error') or note or '縦画面で表示中')[:60])
+    if bad: put('P13', 'FAIL', '；'.join(bad + unv))
+    elif unv: put('P13', 'UNVERIFIED', '測りが空・誤り・重なりの画面がある：' + '；'.join(unv))
+    else: put('P13', 'PASS', '；'.join(bad) or '球跡タブの文（4つの幅×3つの表示の量）に1文字だけの行・省略・はみ出し 0・詳細ログの一球の頁（390・320）・canvas_qa の新しい A・B 0（live_trk の押せる所の重なり・文字の切れをふくむ）')
 
 # ---- P14 ----
 p14 = J('p14_regcmp.json')
