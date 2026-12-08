@@ -21,7 +21,9 @@ S, D = sys.argv[1], sys.argv[2]
 MAX = 3*1024*1024
 EXT = ('.js','.mjs','.sh','.md','.tsv','.json','.txt','.log','.py','.csv','.out','.err')
 # 写す場所（S からの相対）。glob 可。
-ROOTS = ['work/s1','work/s2','work/s3','work/ci4','work/bp10/mods_v','work/eq44','work/regen','harness','recover','NOTES.md','*.md','work/*.sh','work/*.md',
+# 2026-12-08 02:21 の再起動のあと：CI4 の各段・第3段.2・修正51-2・#123 の作業と結果、回帰試験 r110〜r123 を足した（それまで work/ci4 と out/ci4 だけだった）
+ROOTS = ['work/ci4[a-z0-9]*','work/s32','work/b2b5','work/f512','out/ci4[a-z0-9]*','out/s32','out/b2b5','out/f512','out/i123','out/r11[0-9]','out/r12[0-3]','locks/stale_*',
+         'work/s1','work/s2','work/s3','work/ci4','work/bp10/mods_v','work/eq44','work/regen','harness','recover','NOTES.md','*.md','work/*.sh','work/*.md',
          'out/r99','out/r102','out/r103','out/r104','out/r105','out/r106','work/rl','out/rl','work/ci4b','out/ci4b','out/ci4c','out/rerun','out/r100','out/r101*','out/s31','out/ci4','out/r76/*.log','inputs/MANIFEST.json','review_s2s3']
 SKIP_SUB = ('/replay_quarantine/', '/cmdout/')
 HL_GLOBS = ['headless14[1-9]*','headless15*','headless16*']
