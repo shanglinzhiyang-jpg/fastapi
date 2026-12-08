@@ -1,0 +1,42 @@
+==> build 08:58:29
+EXIT build 0 end=08:58:52
+EXIT rbc 0
+refused/WARNING 0
+乱数の関数の数がちがう所 0
+B1-T1(乱数) PASS
+BUILD_M6_DONE O57zg6 08:58:52
+CMP_ZPLOG_ZG4 same
+CMP_ZZCI4B_ZG3 same
+COMPOSE {"name": "html_zg3_zg6~zg2_zg4", "same": true, "removed": [1, 1], "added": [2, 2], "skipped": [0, 0], "onlyFirst": 0, "onlySecond": 0}
+COMPOSE {"name": "html_zg4_zg6~zg2_zg3", "same": true, "removed": [4, 4], "added": [21, 21], "skipped": [2, 2], "onlyFirst": 0, "onlySecond": 0}
+COMPOSE {"name": "engine_160_165~157_162", "same": true, "removed": [1, 1], "added": [2, 2], "skipped": [4, 4], "onlyFirst": 0, "onlySecond": 0}
+COMPOSE {"name": "engine_162_165~157_160", "same": true, "removed": [4, 4], "added": [21, 21], "skipped": [6, 6], "onlyFirst": 0, "onlySecond": 0}
+==> unit 08:58:53
+EXIT unit 0 end=08:58:53
+UNIT_PASS 17
+==> cache_165 08:58:53 others=[6]
+EXIT cache_165 0 end=09:01:10 others_end=[6]
+==> id_headless165_2004G_101 09:01:10 others=[6]
+EXIT id_headless165_2004G_101 0 end=09:01:12 others_end=[6]
+IDENT_LG headless165 ci4s-v2 200 422dbb3fb5a714bb hadLg 200
+EXIT idcmp 0
+IDENT_LG_CMP {"a":"id_headless160_2004G_101.json","b":"id_headless165_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb3fb5a714bb","same":true}
+==> sh_O57zg6_d1 09:01:12 others=[6]
+EXIT sh_O57zg6_d1 0 end=09:01:37 others_end=[6]
+{"file":"dot-npb.O57zg6.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[47,38,464,34,569,55],"errors":[]}
+==> sh_O57zg6_d0 09:01:37 others=[6]
+EXIT sh_O57zg6_d0 0 end=09:01:59 others_end=[6]
+{"file":"dot-npb.O57zg6.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+==> same_hl 09:01:59 others=[6]
+EXIT same_hl 0 end=09:11:08 others_end=[6]
+SAME-ALL PASS
+EXIT judge 0
+PASS	M-T1 組み立て（exit 0・refused/WARNING 0・モジュールの差・ヘッドレスの差は engine.js だけ・乱数の関数の数・合わせの確かめ4つ）	{"rbc": true, "refused/WARNING": 0, "mods_O57zg3 との差": ["Files work/ci4b12/mods_O57zg3/tm_O53_99_zplog.js and work/m6/m
+PASS	M-T2 same_hl headless165 headless160（SAME-ALL PASS）	{"line": ["SAME-ALL PASS"]}
+PASS	M-T3 unit_s34（UNIT_PASS 17・FAIL 0）	{"last": ["UNIT_PASS 17"]}
+PASS	M-T3 s34_cache headless165（S34-T4 と同じ条件・2005 の列のハッシュが headless162 と同じ）	{"前提": true, "鍵": ["2005"], "セーブの年": ["2005"], "2004 のバイト・文字": [0, 0], "2005 の列（165 前・あり・作りなおし、162 前・あり・作りなお�
+PASS	M-T4 shadow の評価（lg をそのまま渡して headless160 と同じ。200 場面）	{"a": "id_headless160_2004G_101.json", "b": "id_headless165_2004G_101.json", "nA": 200, "nB": 200, "hadLgA": 200, "hadLgB": 200, "diff": 0, "first": null, "allA": "422dbb3fb5a714bb", "allB": "422dbb3fb5a71
+PASS	M-T5 state_hash d1（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べない・参考）": [597, 1207]}
+PASS	M-T5 state_hash d0（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べない・参考）": [0, 0]}
+M6_SUMMARY {"PASS": 7, "FAIL": 0, "UNVERIFIED": 0}
+M6_LANE_DONE 09:11:08
