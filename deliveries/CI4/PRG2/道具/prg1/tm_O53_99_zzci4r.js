@@ -87,7 +87,7 @@ function prg2Atoms(x, pv, pv2, lt) {
   if (rj != null) { A.add('reject=' + rj); if (rj === 2) A.add('maxRounds');
     if (rj >= 1 && rq && ag) { if (rq[0] === ag[0] && rq[1] === ag[1]) A.add('kept'); else if (rq[1] === ag[1]) A.add('pitchOnly'); else if (rq[0] === ag[0]) A.add('zoneOnly'); } }
   if (typeof x.source === 'string' && x.source) A.add('src=' + x.source);
-  if (x.forced || x.exception === 'MANUAL') A.add('manual');
+  // 監督の指定（forced）は投げる前の判断のときに分からないので原子にしない（計画 §10 D13 の追記。門も manual を使えない原子にしている）
   return A;
 }
 function prg2RowSlots(x) {
@@ -133,7 +133,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   return { ...base, meaningId: pick.m, variantId: pick.id, rule: code, text: pick.t === orig ? orig : pick.t, ok: true, cand: cands.length, excluded };  // 同じ文は記録の文字をそのまま持つ（メモの大きさ）
 }
 // 1つの行（記録の行か、投げる前の写し）の文。win＝その球団の直前の行の文の集まりの並び
-// rc＝行の事実（prg2Game が記録の行から作る。生中継の投げる前の写しには無い＝行の事実の要らない候補だけ。計画 §10 D13）
+// rc＝行の事実（prg2Game が記録の行から作る。生中継の投げる前は prg2LiveWhy が CI4_PRE の写しから同じ作り方で作る。計画 §10 D13）
 function prg2RowOut(x, win, mode, rc) {
   const hist = new Set(); for (const s of win) for (const t of s) hist.add(t);
   const rs = Array.isArray(x.reason) ? x.reason : [], out = [], c = { atoms: rc ? rc.atoms : null, slots: rc ? rc.slots : null, usedT: new Set(), usedM: new Set() };
@@ -173,9 +173,18 @@ function prg2LiveWhy(L, V, d, t) {
     const mode = prg2Mode(), fin = V && V.ctx && typeof CI4_LIVE !== 'undefined' ? CI4_LIVE.get(V.ctx) : null;
     if (!fin || !Array.isArray(fin.records)) { PRG2_ST.liveNoRef++; return L; }
     const M = prg2Game({ key: fin.key, rows: fin.records }, mode); let out = null;
-    if (d && d.audit) { const x = { id: d.audit.id, team: V.my, reason: [...(d.audit.reason || []), ...(d.audit.agreement || [])] };
+    if (d && d.audit) { const rs = [...(d.audit.reason || []), ...(d.audit.agreement || [])];
       if (fin.records.length >= 600) { PRG2_ST.liveCut++; return L; }
-      out = prg2RowOut(x, M.win.get(x.team) || [], mode); PRG2_ST.liveNoFacts++; }   // 投げる前：記録の行がまだ無いので行の事実の要らない候補だけ（D13）
+      // 投げる前（計画 §10 D13 の追記）：zzci4a の finalEvidence の包みが、理由を作った瞬間の状態の写し（CI4_PRE。記録の行と同じ欄・同じ値）を理由に付けている。
+      // その写しと判断（要求＝CI4_AUD・合意・首振り・出し手）から、記録の行と同じ形の行を作り、記録の行と同じ作り方で事実と差し込みを作る（投げたあとの文と同じになる）。
+      // 写しが無いときだけ、行の事実の要らない候補にする（liveNoFacts）
+      const sn = typeof CI4_PRE !== 'undefined' && rs.length ? CI4_PRE.get(rs[0]) : null; let x, rc = null;
+      if (sn) { const au = typeof CI4_AUD !== 'undefined' ? CI4_AUD.get(d.audit) : null;
+        x = { ...sn, id: d.audit.id, reason: rs, req: au && Array.isArray(au.req) ? au.req : null, ag: d.agreed ? [d.agreed.t, d.agreed.z] : null, reject: d.rejects, source: d.source };
+        if (PRG2_NEW_VARIANTS.length) { const P = M.pa.get(x.team), same = P && P.pa === x.pa ? P.a : null;
+          rc = { atoms: prg2Atoms(x, same ? same[same.length - 1] : null, same && same.length > 1 ? same[same.length - 2] : null, M.lt.get(x.team) || null), slots: prg2RowSlots(x) }; } }
+      else { x = { id: d.audit.id, team: V.my, reason: rs }; PRG2_ST.liveNoFacts++; }
+      out = prg2RowOut(x, M.win.get(x.team) || [], mode, rc); }
     else if (t) { const r = M.res.get(String(t.id)); if (!r) { PRG2_ST.liveCut++; return L; } out = r.out; }
     if (!out) return L; PRG2_ST.live++;
     const tier = prg2Tier(V.N), used = new Set();
