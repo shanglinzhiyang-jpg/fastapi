@@ -1,2 +1,12 @@
 ==> shB_157 02:21:27
 ==> shB_157 rerun2 02:30:22
+EXIT shB_157 0 end=02:52:31
+PASS A-T9-2004 {"ms":[["legacy",105607],["shadow",152701],["shadow",139193],["legacy",123933]],"legacyMean":114770,"shadowMean":145947,"ratio":1.272,"perPitchUs":{"n":268005,"median":55,"p99":305,"max
+RUN 2011 legacy 129420ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 0
+RUN 2011 shadow 165396ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 259455
+RUN 2011 shadow 170946ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 259455
+RUN 2011 legacy 141715ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 0
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"7ac7bb377ed4b19d","ai1035":"c04216d99b31dd1b","plog":"ac89d7f8c50aa52b","done":144,"n":0},"shadow":{
+PASS A-T9-2011 {"ms":[["legacy",129420],["shadow",165396],["shadow",170946],["legacy",141715]],"legacyMean":135568,"shadowMean":168171,"ratio":1.24,"perPitchUs":{"n":259455,"median":45,"p99":305,"max"
+SUMMARY {"PASS":5,"INFO":2}
+SHB_RERUN_DONE 02:52:31

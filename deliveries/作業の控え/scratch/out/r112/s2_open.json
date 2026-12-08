@@ -1,0 +1,871 @@
+{
+ "before": "dot-npb.O57w.html",
+ "after": "dot-npb.O57ze6.html",
+ "runs": {
+  "before": {
+   "file": "dot-npb.O57w.html",
+   "ver": {
+    "bp2": "bp-1.0-p2",
+    "bp4": "bp-1.1"
+   },
+   "P": {
+    "label": "physics-v1",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "modeOf": {
+     "mode": "physics-v1",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "physics-v1",
+    "errs": []
+   },
+   "SH": {
+    "label": "shadow",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "shadow",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "shadow",
+    "errs": []
+   },
+   "LG": {
+    "label": "legacy（物理の項目を消した）",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "legacy",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "(なし)",
+    "errs": []
+   },
+   "OLD": {
+    "label": "古いセーブ",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "legacy",
+     "ok": true
+    },
+    "day": {
+     "rand": 2684,
+     "done0": 74,
+     "done1": 77,
+     "lastDay0": 33,
+     "lastDay1": 34,
+     "day0": 33,
+     "day1": 34,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "6b332c390ee54d39",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "(なし)",
+    "errs": []
+   },
+   "L4": {
+    "label": "physics-v1（追加プレー bunt）を開いて1日 → 同じページで legacy を開く",
+    "pre": {
+     "open": {
+      "inst": false,
+      "dec": 0,
+      "n": 0,
+      "ex": [],
+      "tx": {
+       "n": 0,
+       "last": null,
+       "on": true
+      }
+     },
+     "day": {
+      "rand": 2087,
+      "done0": 2,
+      "done1": 4,
+      "lastDay0": 2,
+      "lastDay1": 3,
+      "day0": 2,
+      "day1": 3,
+      "notes": []
+     },
+     "after": {
+      "inst": false,
+      "dec": 0,
+      "n": 0,
+      "ex": [],
+      "tx": {
+       "n": 0,
+       "last": null,
+       "on": true
+      }
+     }
+    },
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "legacy",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "(なし)",
+    "errs": []
+   },
+   "UK": {
+    "label": "未知のモード physics-v9",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "physics-v9",
+     "ok": false,
+     "err": "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。結果は legacy のまま進む"
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "physics-v9",
+    "reselect": {
+     "ok": true,
+     "mode": "(なし)"
+    },
+    "reselectPhys": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "day2": {
+     "rand": 2637,
+     "done0": 4,
+     "done1": 7,
+     "lastDay0": 3,
+     "lastDay1": 4,
+     "day0": 3,
+     "day1": 4,
+     "notes": []
+    },
+    "dig2": "1dc30c8c8caec2f5",
+    "errs": []
+   }
+  },
+  "after": {
+   "file": "dot-npb.O57ze6.html",
+   "ver": {
+    "bp2": "bp-1.0-p2",
+    "bp4": "bp-1.1"
+   },
+   "P": {
+    "label": "physics-v1",
+    "open": {
+     "inst": true,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "modeOf": {
+     "mode": "physics-v1",
+     "ok": true
+    },
+    "day": {
+     "rand": 2082,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": true,
+     "dec": 682,
+     "n": 682,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "dig": "404a2541b04876f0",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "physics-v1",
+    "errs": []
+   },
+   "SH": {
+    "label": "shadow",
+    "open": {
+     "inst": true,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "shadow",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": true,
+     "dec": 0,
+     "n": 732,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "shadow",
+    "errs": []
+   },
+   "LG": {
+    "label": "legacy（物理の項目を消した）",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "legacy",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "(なし)",
+    "errs": []
+   },
+   "OLD": {
+    "label": "古いセーブ",
+    "open": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "legacy",
+     "ok": true
+    },
+    "day": {
+     "rand": 2684,
+     "done0": 74,
+     "done1": 77,
+     "lastDay0": 33,
+     "lastDay1": 34,
+     "day0": 33,
+     "day1": 34,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "6b332c390ee54d39",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "(なし)",
+    "errs": []
+   },
+   "L4": {
+    "label": "physics-v1（追加プレー bunt）を開いて1日 → 同じページで legacy を開く",
+    "pre": {
+     "open": {
+      "inst": true,
+      "dec": 0,
+      "n": 0,
+      "ex": [
+       "bunt"
+      ],
+      "tx": {
+       "n": 0,
+       "last": null,
+       "on": true
+      }
+     },
+     "day": {
+      "rand": 2043,
+      "done0": 2,
+      "done1": 4,
+      "lastDay0": 2,
+      "lastDay1": 3,
+      "day0": 2,
+      "day1": 3,
+      "notes": []
+     },
+     "after": {
+      "inst": true,
+      "dec": 659,
+      "n": 659,
+      "ex": [
+       "bunt"
+      ],
+      "tx": {
+       "n": 0,
+       "last": null,
+       "on": true
+      }
+     }
+    },
+    "open": {
+     "inst": false,
+     "dec": 659,
+     "n": 659,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "modeOf": {
+     "mode": "legacy",
+     "ok": true
+    },
+    "day": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "after": {
+     "inst": false,
+     "dec": 659,
+     "n": 659,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "dig": "cdcb3933f6c7105a",
+    "nHashSame": false,
+    "digSameAsBefore": false,
+    "bpMode": "(なし)",
+    "errs": []
+   },
+   "UK": {
+    "label": "未知のモード physics-v9",
+    "open": {
+     "inst": true,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "modeOf": {
+     "mode": "physics-v9",
+     "ok": false,
+     "unknown": true,
+     "err": "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる"
+    },
+    "day": {
+     "rand": 0,
+     "done0": 2,
+     "done1": 2,
+     "lastDay0": 2,
+     "lastDay1": 2,
+     "day0": 2,
+     "day1": 2,
+     "notes": [
+      "【物理エンジンの設定】\n1日の処理の前に止めた：このセーブの物理エンジンの設定は、この版では使えない。\n日付・練習・試合・二軍・成績・乱数は、何も進めていない。\n理由：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる\nメニューの「物理エンジン」で legacy・shadow・physics-v1 のどれかを選びなおすと、次から進められる。"
+     ]
+    },
+    "after": {
+     "inst": true,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": true
+     }
+    },
+    "dig": "2c13f0ac1a9d6618",
+    "nHashSame": true,
+    "digSameAsBefore": true,
+    "bpMode": "physics-v9",
+    "reselect": {
+     "ok": true,
+     "mode": "(なし)"
+    },
+    "reselectPhys": {
+     "inst": false,
+     "dec": 0,
+     "n": 0,
+     "ex": [],
+     "tx": {
+      "n": 0,
+      "last": null,
+      "on": false
+     }
+    },
+    "day2": {
+     "rand": 2055,
+     "done0": 2,
+     "done1": 4,
+     "lastDay0": 2,
+     "lastDay1": 3,
+     "day0": 2,
+     "day1": 3,
+     "notes": []
+    },
+    "dig2": "cdcb3933f6c7105a",
+    "errs": [
+     "console: [daytx] stop 1日の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる"
+    ]
+   }
+  }
+ },
+ "checks": [
+  {
+   "id": "L-1[直す前]",
+   "d": "physics-v1 のセーブを開くと包みが入り、1日で物理が決めた打球が 0 より大きい",
+   "st": "FAIL",
+   "v": {
+    "inst": false,
+    "dec0": 0,
+    "dec1": 0,
+    "done": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "L-2[直す前]",
+   "d": "shadow のセーブを開くと包みが入り、物理の記録が増える。成績は legacy と同じ",
+   "st": "FAIL",
+   "v": {
+    "inst": false,
+    "n0": 0,
+    "n1": 0,
+    "sameDigAsLegacy": true,
+    "rand": [
+     2055,
+     2055
+    ]
+   }
+  },
+  {
+   "id": "L-1[直した版]",
+   "d": "physics-v1 のセーブを開くと包みが入り、1日で物理が決めた打球が 0 より大きい",
+   "st": "PASS",
+   "v": {
+    "inst": true,
+    "dec0": 0,
+    "dec1": 682,
+    "done": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "L-2[直した版]",
+   "d": "shadow のセーブを開くと包みが入り、物理の記録が増える。成績は legacy と同じ",
+   "st": "PASS",
+   "v": {
+    "inst": true,
+    "n0": 0,
+    "n1": 732,
+    "sameDigAsLegacy": true,
+    "rand": [
+     2055,
+     2055
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "d": "legacy・古いセーブ：包みは入らず、1日のあとのハッシュと乱数の数が直す前と同じ",
+   "st": "PASS",
+   "v": {
+    "LG": {
+     "inst": [
+      false,
+      false
+     ],
+     "dig": [
+      "cdcb3933f6c7105a",
+      "cdcb3933f6c7105a"
+     ],
+     "rand": [
+      2055,
+      2055
+     ]
+    },
+    "OLD": {
+     "inst": [
+      false,
+      false
+     ],
+     "dig": [
+      "6b332c390ee54d39",
+      "6b332c390ee54d39"
+     ],
+     "rand": [
+      2684,
+      2684
+     ]
+    }
+   }
+  },
+  {
+   "id": "L-4[直した版]",
+   "d": "同じページで physics-v1（追加プレーあり）のあとに legacy を開くと、包みが外れ追加プレーの一覧が空。legacy だけを開いた回と同じ結果",
+   "st": "PASS",
+   "v": {
+    "preInst": true,
+    "preEx": [
+     "bunt"
+    ],
+    "inst": false,
+    "ex": [],
+    "sameAsLegacy": true,
+    "rand": [
+     2055,
+     2055
+    ]
+   }
+  },
+  {
+   "id": "L-7[直した版]",
+   "d": "未知のモードのセーブを開くと包みが入る",
+   "st": "PASS",
+   "v": {
+    "inst": true,
+    "modeOf": {
+     "mode": "physics-v9",
+     "ok": false,
+     "unknown": true,
+     "err": "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる"
+    }
+   }
+  },
+  {
+   "id": "U-4a[直した版]",
+   "d": "未知のモードで1日：エラーの窓（理由・選びなおし方）が出て、試合を行わず、N の中身・成績が進める前と同じ。bpMode は書きかわらない",
+   "st": "FAIL",
+   "v": {
+    "txN": [
+     0,
+     0
+    ],
+    "msg": "",
+    "note": "【物理エンジンの設定】\n1日の処理の前に止めた：このセーブの物理エンジンの設定は、この版では使えない。\n日付・練習・試合・二軍・成績・乱数は、何も進めていない。\n理由：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 のどれかを選びなおすと再開できる\nメニューの「物理エンジン」で legacy・shadow・physics-v1 のどれかを選びなおすと、次から進められる",
+    "done": [
+     2,
+     2
+    ],
+    "lastDay": [
+     2,
+     2
+    ],
+    "calendarDay": [
+     2,
+     2
+    ],
+    "nHashSame": true,
+    "digSame": true,
+    "bpMode": "physics-v9"
+   }
+  },
+  {
+   "id": "U-4b[直した版]",
+   "d": "未知のモードで止まった日に、乱数を引かない（乱数の数 0）",
+   "st": "PASS",
+   "v": {
+    "rand": 0
+   }
+  },
+  {
+   "id": "U-4c[直した版]",
+   "d": "legacy を選びなおすと進み、土台の legacy のセーブを1日進めた回と、状態のハッシュ・乱数の数が同じ",
+   "st": "PASS",
+   "v": {
+    "reselect": {
+     "ok": true,
+     "mode": "(なし)"
+    },
+    "inst": false,
+    "done": [
+     2,
+     4
+    ],
+    "lastDay": [
+     2,
+     3
+    ],
+    "sameAsLegacy": true,
+    "rand": [
+     2055,
+     2055
+    ],
+    "legacyDone": [
+     2,
+     4
+    ]
+   }
+  }
+ ]
+}

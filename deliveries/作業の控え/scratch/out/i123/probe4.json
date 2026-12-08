@@ -1,0 +1,242 @@
+{
+ "cmp": {
+  "A_vs_G": {
+   "day1": true,
+   "day2": true,
+   "n1": [
+    5474,
+    5474
+   ],
+   "n2": [
+    7002,
+    7002
+   ],
+   "roundRngSame": true,
+   "myGameSame": true,
+   "myGameN": [
+    1013,
+    1013
+   ],
+   "rngEndSame": true,
+   "saveSame": true,
+   "diff1": null
+  },
+  "A_vs_X": {
+   "day1": true,
+   "day2": true,
+   "n1": [
+    5474,
+    5474
+   ],
+   "n2": [
+    7002,
+    7002
+   ],
+   "roundRngSame": true,
+   "myGameSame": true,
+   "myGameN": [
+    1013,
+    1013
+   ],
+   "rngEndSame": true,
+   "saveSame": true,
+   "diff1": null
+  },
+  "A_vs_R": {
+   "day1": false,
+   "day2": false,
+   "n1": [
+    5474,
+    5760
+   ],
+   "n2": [
+    7002,
+    7635
+   ],
+   "roundRngSame": false,
+   "myGameSame": false,
+   "myGameN": [
+    1013,
+    1085
+   ],
+   "rngEndSame": false,
+   "saveSame": false,
+   "diff1": {
+    "i": 3827,
+    "a": [
+     "2004-R-2-G-S-g13",
+     721533,
+     "G",
+     "S",
+     "p45",
+     "p2",
+     "p349",
+     24,
+     3,
+     0,
+     0,
+     0,
+     "R",
+     -6,
+     47,
+     "st",
+     9,
+     "st",
+     6,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ],
+    "b": [
+     "2004-R-2-G-S-g13",
+     721533,
+     "G",
+     "S",
+     "p45",
+     "p2",
+     "p349",
+     24,
+     3,
+     0,
+     0,
+     0,
+     "R",
+     -6,
+     47,
+     "st",
+     9,
+     "st",
+     11,
+     "ball",
+     "",
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "games": {
+  "A_vs_G_day1": [],
+  "A_vs_X_day1": [],
+  "A_vs_R_day1": [
+   [
+    "2004-R-2-G-S-g13",
+    351,
+    423
+   ],
+   [
+    "2004-R-2-T-C-g14",
+    258,
+    270
+   ],
+   [
+    "2004-R-2-D-YB-g15",
+    250,
+    372
+   ],
+   [
+    "2004-R-2-L-H-g16",
+    280,
+    302
+   ],
+   [
+    "2004-R-2-M-F-g17",
+    323,
+    339
+   ],
+   [
+    "2004-R-2-Bu-BW-g18",
+    273,
+    315
+   ]
+  ],
+  "A_vs_G_day2": [],
+  "A_vs_X_day2": []
+ },
+ "meta": {
+  "done": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "err": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "restoredG": {
+   "inning": {
+    "inning": 3,
+    "half": "top"
+   },
+   "rng": {
+    "mode": "same"
+   },
+   "done": false
+  },
+  "resumedX": {
+   "rng": {
+    "mode": "same"
+   },
+   "done": false
+  },
+  "restoredR": {
+   "inning": {
+    "inning": 3,
+    "half": "top"
+   },
+   "rng": {
+    "mode": "seed",
+    "seed": 12345,
+    "stampBeforeReseed": "24|3|0|0|p349|p45|0|6|47|2761924260"
+   }
+  },
+  "round": {
+   "A": [
+    {
+     "rng": 1857506811,
+     "clk": 0.5200000000000002
+    },
+    {
+     "rng": 4001418899,
+     "clk": 0.7600000000000005
+    }
+   ],
+   "G": [
+    {
+     "rng": 1857506811,
+     "clk": 0.5200000000000002
+    },
+    {
+     "rng": 4001418899,
+     "clk": 0.7600000000000005
+    }
+   ],
+   "X": [
+    {
+     "rng": 1857506811,
+     "clk": 0.5200000000000002
+    },
+    {
+     "rng": 4001418899,
+     "clk": 0.7600000000000005
+    }
+   ],
+   "R": [
+    {
+     "rng": 1517351786,
+     "clk": 0.5200000000000002
+    },
+    {
+     "rng": 1752579942,
+     "clk": 0.7600000000000005
+    }
+   ]
+  }
+ }
+}

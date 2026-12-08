@@ -350,6 +350,8 @@ work/ci4b1/in156/b1ui_shadow.json	6757717	6ad0087f33359061
 work/ci4b1/t/ident_headless154.json	15690034	a42e9aa1f13d918a
 work/ci4b1/t/ident_hl_b1k0.json	21010313	451c276dd968071a
 work/f512/in/season_r47.save.json	14484923	3c917dba00dc48c4
+work/i123v4/i123v4_f0.json	5341249	9dfa813e515d1f70
+work/i123v4/i123v4_xinn.json	6145906	bfcc11a8bec395ae
 work/regen/tw/cur.json	14574535	d6b127953a06492c
 work/s2/r100_h1/bad.json	5515010	da69a383f09a007b
 work/s2/r100_h1/base.json	5515010	d13e21ed0c168b31
@@ -610,6 +612,10 @@ work/s3/r111r_mr/s2_physics-v1.browser.json	5514476	508fbfa92ff35070
 work/s3/r111r_mr/s2_physics-v1.json	5515012	8ed98583fa2363f8
 work/s3/r111r_mr/s2_shadow.browser.json	5121809	79e4bfda3bf9f520
 work/s3/r111r_mr/s2_shadow.json	5122346	612dbab4b6c4e973
+work/s3/r112r_h1/bad.json	5515010	da69a383f09a007b
+work/s3/r112r_h1/base.json	5515010	d13e21ed0c168b31
+work/s3/r112r_h1/headless141/cur.json	5522682	2df24fdaa61b6fa3
+work/s3/r112r_h1/headless152s/cur.json	5515010	da69a383f09a007b
 work/s3/r112r_mode/ad_13/cur.json	5122316	c4767d56ef3eecd7
 work/s3/r112r_mode/ad_18/cur.json	5122315	1e9fa2ed06342614
 work/s3/r112r_mode/ad_3/cur.json	5122326	7862ce950052f140
@@ -619,5 +625,11 @@ work/s3/r112r_mode/bad_11.json	5122316	c4767d56ef3eecd7
 work/s3/r112r_mode/bad_16.json	5122315	1e9fa2ed06342614
 work/s3/r112r_mode/bad_6.json	5122326	3c876189f3021fc3
 work/s3/r112r_mode/base.json	5122304	a5ef1ac6dda1ad7e
+work/s3/r112r_mr/s2_legacy.browser.json	5121767	485d672c9ca05fa0
+work/s3/r112r_mr/s2_legacy.json	5122304	a5ef1ac6dda1ad7e
+work/s3/r112r_mr/s2_physics-v1.browser.json	5514476	508fbfa92ff35070
+work/s3/r112r_mr/s2_physics-v1.json	5515012	f3fc4e1eb537e35e
+work/s3/r112r_mr/s2_shadow.browser.json	5121809	79e4bfda3bf9f520
+work/s3/r112r_mr/s2_shadow.json	5122346	53f4226e465e4a91
 work/s32/in/s32_1y.json	15285727	758a0134dde5e455
 work/s32/in/s32_2y.json	22432016	04d80379642fd84f

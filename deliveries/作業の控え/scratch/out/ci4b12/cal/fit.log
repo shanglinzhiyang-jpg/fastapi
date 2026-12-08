@@ -1,0 +1,12 @@
+heavy.sh: hl を待つ（見積もりの合計 12000 MiB＋4000／上限 13500・空き 13765 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+heavy.sh: hl を 210 秒待って始めた
+LOAD 262618 {"noQ":0,"badK":0,"badJZ":0,"typeMis":0} 6.605s
+CHECK chk 262618 6.23e-9 fast 200 0.00e+0
+V0 act 1.096442 agr 1.382680 n 262618 262618 14.927s
+START act 1.091161 agr 1.379449 22.111s
+MOVE 1 wb 175 1.091157 33.947s
+MOVE 1 wp 225 1.091153 42.478s
+MOVE 1 whiffIn -0.0006000000000000001 1.091150 76.266s
+ROUND 1 1.091150 gain 1.08e-5
+ROUND 2 1.091150 gain 0.00e+0
+ROUND 1 1.379437 gain 0.00e+0

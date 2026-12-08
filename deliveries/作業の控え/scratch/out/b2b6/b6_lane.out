@@ -1,0 +1,9 @@
+==> own6_161 02:51:02 others=[5]
+EXIT own6_161 143 end=02:58:29 others_end=[4]
+PASS B6-COND {"seed":31,"games":2,"from":2,"days":15,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless161","engineSha256":"c2171ec8b514cd8376ce152a0570a1dae69d5c91d01075523
+PASS B6-T2 {"missing":[],"stillThere":[],"secChars":3848}
+PASS B6-T3a {"marks":[{"pa":2,"sign":7,"inning":1,"half":"top","pitcher":"p47"},{"pa":3,"sign":10,"inning":1,"half":"top","pitcher":"p47"},{"pa":9,"sign":null,"inning":2,"half":"top","pitcher":"p47"}],"per":[{"pa":2,"sign":7,"rows":3,"bad":
+PASS B6-T3b {"mark":{"pa":4,"aim":"st","hr":true,"inning":1,"half":"bottom"},"my":"G","rawAtPA":[{"key":"2005/R/36/14/G/C","id":"2005/R/36/14/G/C:4:1:p277:p315:p7:0","pa":4,"n":1,"team":"C","req":["sl",0],"ag":["ch",3],"reject":2,"reason":[
+PASS B6-T3c {"rows":5703,"games":37,"i1":[],"i2":[],"forcedOther":22,"tally":{"false|C|":5505,"false|P|":158,"true|M|MANUAL":12,"true|C|":22,"false|C|FORK-HIGH":4,"false|C|CENTER-02":2}}
+CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
+==> same_hl 02:58:29 others=[4]

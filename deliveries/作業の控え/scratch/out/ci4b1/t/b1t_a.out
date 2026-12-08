@@ -182,3 +182,12 @@ PERF {"hd":"headless155","mode":"legacy","ms":16485.50151,"cpuMs":21664.93,"user
 EXIT perf_156_legacy_4 0 end=02:48:34 others_end=[4]
 PERF {"hd":"headless156","mode":"legacy","ms":15878.197791,"cpuMs":21348.034,"userMs":20968.842,"sysMs":379.192,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
 ==> perf_155_shadow_4 02:48:34 others=[4]
+EXIT perf_155_shadow_4 0 end=02:53:02 others_end=[4]
+PERF {"hd":"headless155","mode":"shadow","ms":27277.904741,"cpuMs":26912.076,"userMs":26403.509,"sysMs":508.567,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":285,"max":20339,"bin":10}}
+==> perf_156_shadow_4 02:53:02 others=[4]
+EXIT perf_156_shadow_4 0 end=02:55:20 others_end=[5]
+PERF {"hd":"headless156","mode":"shadow","ms":19960.618275,"cpuMs":26306.875,"userMs":25727.818,"sysMs":579.057,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":255,"max":19074,"bin":10}}
+==> perf_155_legacy_5 02:55:20 others=[5]
+EXIT perf_155_legacy_5 0 end=02:59:08 others_end=[8]
+PERF {"hd":"headless155","mode":"legacy","ms":22469.698447,"cpuMs":23613.398,"userMs":23208.272,"sysMs":405.126,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_156_legacy_5 02:59:08 others=[8]

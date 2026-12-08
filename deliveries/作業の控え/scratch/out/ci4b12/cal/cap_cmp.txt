@@ -1,0 +1,5 @@
+CAPCMP 2004G_101 B-1 {'rec': '268420', 'cap': '67067', 'state': '8181d72a4765c299'} B12K1 {'rec': '268420', 'cap': '67067', 'state': '8181d72a4765c299'} SAME
+CAPCMP 2004G_102 B-1 {'rec': '268233', 'cap': '67027', 'state': 'e1f87f0d08070dc9'} B12K1 {'rec': '268233', 'cap': '67027', 'state': 'e1f87f0d08070dc9'} SAME
+CAPCMP 2011F_101 B-1 {'rec': '257937', 'cap': '64467', 'state': 'e75f7d99473b8eb5'} B12K1 {'rec': '257937', 'cap': '64467', 'state': 'e75f7d99473b8eb5'} SAME
+CAPCMP 2011F_102 B-1 {'rec': '256304', 'cap': '64057', 'state': 'fe45904849f25b8c'} B12K1 {'rec': '256304', 'cap': '64057', 'state': 'fe45904849f25b8c'} SAME
+CAPCMP_ALL SAME
