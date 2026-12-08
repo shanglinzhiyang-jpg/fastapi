@@ -1,0 +1,280 @@
+variantId	meaningId	text	tier	form	tone	requires
+O.prev_high_low/1	O.prev_high_low	前の球は高めだった。高めを見せたあとの一球として、低めに投げて打者の目線を変える。	standard	状況から	状況重視	
+O.prev_high_low/2	O.prev_high_low	追い込んだ場面で、前の球では高めを見せている。ここは低めを使い、打者の目線を下へ動かす。	standard	条件つき	実行重視	two
+O.prev_high_low/3	O.prev_high_low	{count}。低めで目線を変える一球にする。前の球が高めで、その高さを見せたあとだからだ。	standard	目的から	データ重視	
+O.prev_high_low/4	O.prev_high_low	前の球は高めで空振りを取った。高めを見せたその次は、低めに投げて目線の高さを変えさせる。	standard	状況から	実行重視	prevResult=swing
+O.prev_high_low/6	O.prev_high_low	{inning}、前の球では高めを見せました。その次の一球なので、低めに投げて打者の目線を変えます。	standard	状況から	丁寧	
+O.prev_low_high/1	O.prev_low_high	前の球は低めに投げた。打者の意識が低めに強く向いた可能性があるので、次は高めで目線を変える。	standard	状況から	状況重視	
+O.prev_low_high/2	O.prev_low_high	2ストライクと追い込み、前の球は低めだった。低めへの意識が強まった可能性を見て、高めで目線を外す。	standard	状況から	実行重視	two
+O.prev_low_high/4	O.prev_low_high	前の球は低めの見逃しストライク。低めを意識させた可能性があるので、今度は高めで目線を動かす。	standard	条件つき	データ重視	prevResult=strike
+O.prev_low_high/5	O.prev_low_high	前の球は低めをファウルにされた。低めへの意識が強まったかもしれず、高めに投げて目線を変える。	standard	状況から	状況重視	prevResult=foul
+O.prev_low_high/6	O.prev_low_high	{outs}の場面で、前の球は低めを攻めました。低めへの意識が強まった可能性に備えて、高めで目線を変えます。	standard	状況から	丁寧	
+O.prev_in_out/1	O.prev_in_out	前の球で内角を意識させた。続く一球は外角に投げて、打者の打点をずらしにいく。	standard	状況から	実行重視	
+O.prev_in_out/2	O.prev_in_out	カウントは2ストライク。前の球は内角だった。内角を意識させたあとなので、外角で打点をずらす。	standard	状況から	状況重視	two
+O.prev_in_out/4	O.prev_in_out	ボール先行でも、前の球で内角を見せている。その意識を生かし、外角で打者の打点をずらしにいく。	standard	状況から	状況重視	behind
+O.prev_in_out/5	O.prev_in_out	前の球は内角をファウルにされた。内角を意識させたあとの外角で、打点をずらす。	standard	状況から	データ重視	prevResult=foul
+O.prev_in_out/6	O.prev_in_out	外角で打点をずらす一球。走者{runners}の場面で、前の球には内角を使い、打者に内側を意識させている。	standard	目的から	状況重視	
+O.prev_out_in/1	O.prev_out_in	前の球も外角だった。外角が続いている配球なので、ここで内角へ切り替えて攻め方を変える。	standard	状況から	状況重視	
+O.prev_out_in/2	O.prev_out_in	2ストライクと追い込み、前の球は外角に投げた。外角が続いているため、ここは内角へ切り替える。	standard	状況から	実行重視	two
+O.prev_out_in/4	O.prev_out_in	前の球は外角のボール球。外角が続いているところで、今度は内角へ攻めを切り替える。	standard	状況から	データ重視	prevResult=ball
+O.prev_out_in/5	O.prev_out_in	前の球は外角で見逃しのストライクを取った。外角が続いたので、次は内角に切り替える。	standard	条件つき	実行重視	prevResult=strike
+O.prev_out_in/6	O.prev_out_in	{inning}、前の球まで外角が続いています。ここは配球を内角へ切り替えます。	standard	状況から	丁寧	
+O.speed_gap/1	O.speed_gap	前の球は直球。その球速と差をつけられる{pitch}を選び、打者のタイミングをずらす。	standard	状況から	実行重視	prevType=st
+O.speed_gap/2	O.speed_gap	直前の球はカーブだった。速度の差が出る{pitch}を投げて、打者のタイミングを外しにいく。	standard	状況から	データ重視	prevType=cv
+O.speed_gap/3	O.speed_gap	{count}。前の球のスライダーとは速度帯の異なる{pitch}で、打者のタイミングをずらす。	standard	条件つき	データ重視	prevType=sl
+O.speed_gap/4	O.speed_gap	前の球はファウルだった。直前と速度差がつく{pitch}を使い、打者のタイミングを合わせにくくする。	standard	状況から	状況重視	prevResult=foul
+O.speed_gap/6	O.speed_gap	{outs}の場面。前の球に直球を投げたので、球速の差を生かせる{pitch}でタイミングを外す。	standard	状況から	状況重視	prevType=st
+O.fast_change/1	O.fast_change	前の球は直球。直球の速さを意識させておき、球速を落としたチェンジアップで緩急を生む。	standard	状況から	実行重視	
+O.fast_change/2	O.fast_change	2ストライクまで来て、前の球は直球。ここでチェンジアップを投げ、直球との緩急で勝負する。	standard	条件つき	実行重視	two
+O.fast_change/3	O.fast_change	{count}。前の球で直球を見せた。続くチェンジアップとの緩急で、打者のタイミングを外しにいく。	standard	状況から	データ重視	
+O.fast_change/4	O.fast_change	前の球の直球はファウル。速い球を意識させたところへ、緩いチェンジアップで緩急をつける。	standard	状況から	データ重視	prevResult=foul
+O.fast_change/6	O.fast_change	走者{runners}。チェンジアップで緩急をつけます。前の球に直球を投げ、打者に直球のタイミングを意識させています。	standard	目的から	丁寧	
+O.foul_change/1	O.foul_change	前の球はファウルで、打者の対応がよくなってきた様子がある。そこで球種やコースを変更する。	standard	状況から	状況重視	
+O.foul_change/2	O.foul_change	追い込んだ場面だが、前の球はファウルにされた。対応が良くなっている様子なので、球種やコースを入れかえる。	standard	状況から	実行重視	two
+O.foul_change/3	O.foul_change	{count}。前の球のファウルから、打者の対応が上向いている様子がうかがえる。同じ攻めを続けず、球種やコースを変える。	standard	状況から	データ重視	
+O.foul_change/4	O.foul_change	前の球の直球がファウルになった。対応の改善がうかがえるため、球種かコースを変えにいく。	standard	状況から	データ重視	prevType=st
+O.foul_change/5	O.foul_change	{outs}で、前の球はファウル。打者が対応してきている可能性があるので、球種やコースを変更して攻め直す。	standard	条件つき	状況重視	
+O.foul_change/6	O.foul_change	球種やコースを変えて攻めます。{inning}、前の球のファウルに打者の対応の改善が見えたためです。	standard	目的から	丁寧	
+O.foul_unclear/1	O.foul_unclear	前の球はファウル。ただ、それだけでは打者のタイミングが合っているかを断定できず、危険の小さい{pitch}で反応を見る。	standard	状況から	データ重視	
+O.foul_unclear/2	O.foul_unclear	追い込んだ場面。前の球のファウルだけでは、タイミングが合っているか決めきれない。危険の小さい{pitch}で反応を確かめる。	standard	状況から	状況重視	two
+O.foul_unclear/3	O.foul_unclear	{count}。前の球がファウルになったが、タイミングを読み取るには材料が足りない。リスクの低い{pitch}で確かめる。	standard	条件つき	データ重視	
+O.foul_unclear/4	O.foul_unclear	前の球は直球をファウルにされた。ファウル一つではタイミングを断定できないので、危険の小さい{pitch}で反応をうかがう。	standard	状況から	実行重視	prevType=st
+O.foul_unclear/5	O.foul_unclear	危険を抑えた{pitch}で反応を確かめる。走者{runners}、前の球はファウルだったが、それだけでタイミングが合ったとは言えない。	standard	目的から	状況重視	
+O.miss_switch/1	O.miss_switch	前の球は狙いから外れた。{prevPitch}の制球が落ち着かないので、ここは制球の利く{pitch}に球種を切り替える。	standard	状況から	データ重視	
+O.miss_switch/2	O.miss_switch	追い込んだ場面で、前の球は狙いからずれた。{prevPitch}の制球が安定しないため、投げやすい{pitch}に切り替える。	standard	状況から	実行重視	two
+O.miss_switch/3	O.miss_switch	ボール先行のカウントで、前の球は狙いから外れている。{prevPitch}の制球に不安があり、制球しやすい{pitch}を選ぶ。	standard	状況から	状況重視	behind
+O.miss_switch/4	O.miss_switch	{count}。前の球はコースがずれた。{prevPitch}の制球が定まらないので、制球しやすい{pitch}へ移る。	standard	条件つき	データ重視	
+O.miss_switch/5	O.miss_switch	前の球は狙いから外れてボール球になった。{prevPitch}の制球が不安定と見て、より制球しやすい{pitch}に切り替える。	standard	状況から	状況重視	prevResult=ball
+O.miss_switch/6	O.miss_switch	制球しやすい{pitch}に切り替えます。走者{runners}の場面で、前の球は狙ったところに行かず、{prevPitch}の制球が不安定なためです。	standard	目的から	丁寧	
+O.take2_zone/1	O.take2_zone	同じ外れ球を2球続けて見送られた。見送りを選びやすい打者と推定し、ゾーン内でストライクを取りにいく。	standard	状況から	データ重視	
+O.take2_zone/2	O.take2_zone	ボール先行のカウントで、同じ球種の外れ球は二球続けて見送られている。見送りやすいと見て、ゾーンに投げてストライクを狙う。	standard	状況から	状況重視	behind
+O.take2_zone/3	O.take2_zone	{count}。同じボール球に2球続けて手を出さなかった。見送りを選びやすいとみて、今度はゾーン内でストライクを取る。	standard	状況から	実行重視	
+O.take2_zone/4	O.take2_zone	3ボールまで来て、同じコースの外れ球を続けて見送られた。ゾーンの中に投げ、見送りやすい打者からストライクを奪う。	standard	条件つき	状況重視	three
+O.take2_zone/5	O.take2_zone	ゾーン内でストライクを狙います。{outs}、同じ外れ球を2球つづけて見送られており、見送りを選びやすい打者と見ています。	standard	目的から	丁寧	
+O.reliever_new/1	O.reliever_new	継投で代わった投手が、この打者に投げる初球。今日の出来は見えていないため、制球しやすい{pitch}から状態を探る。	standard	状況から	状況重視	first
+O.reliever_new/2	O.reliever_new	走者{runners}で投手が代わった。新しい投手の今日の状態は分からないので、まず制球しやすい{pitch}で調子を確認する。	standard	状況から	データ重視	
+O.reliever_new/3	O.reliever_new	{inning}、交代したばかりの投手です。当日の状態をまだ確かめていないので、制球しやすい{pitch}から入って様子を見ます。	standard	状況から	丁寧	
+O.reliever_new/4	O.reliever_new	制球しやすい{pitch}から状態を確認する。{outs}で継投に入り、マウンドの投手の当日の状態がまだ見えていない。	standard	目的から	実行重視	
+O.reliever_new/5	O.reliever_new	終盤の継投。代わったばかりの投手は当日の調子がつかめないため、制球しやすい{pitch}を使って状態を確かめる。	standard	状況から	状況重視	late
+O.dp_ground/1	O.dp_ground	2ストライクまで来た。一塁走者がいて併殺が取れる形なので、打者にゴロを打たせたい。	standard	状況から	実行重視	two
+O.dp_ground/2	O.dp_ground	ボール先行だが、併殺を取れる状況。打者にゴロを打たせて、一度に二つのアウトを奪いにいく。	standard	状況から	状況重視	behind
+O.dp_ground/3	O.dp_ground	{count}、一塁に走者がいて、ダブルプレーの可能性がある。打球をゴロにさせる配球で併殺を狙う。	standard	条件つき	データ重視	
+O.dp_ground/4	O.dp_ground	前の球はファウル。一塁に走者を置き、併殺が取れる場面なので、ゴロを打たせにいく。	standard	状況から	状況重視	prevResult=foul
+O.dp_ground/5	O.dp_ground	ゴロを打たせて併殺を取りたい。{inning}、一塁に走者がいて、ゲッツーでアウトを二つ重ねられる場面だ。	standard	目的から	実行重視	
+O.dp_ground/6	O.dp_ground	終盤に一塁走者を出した場面。併殺が取れる状況を生かし、打者にゴロを打たせます。	standard	状況から	丁寧	late
+O.third_catch/1	O.third_catch	ボール先行のカウントで、三塁には走者がいる。後ろにそらせば失点につながるため、捕りやすい球を優先する。	standard	状況から	状況重視	behind
+O.third_catch/2	O.third_catch	{count}、三塁に走者を背負う。後逸の危険が大きい場面なので、捕球しやすい球を選ぶ。	standard	状況から	データ重視	
+O.third_catch/3	O.third_catch	終盤、三塁に走者がいる。後逸すれば得点を許すので、捕手が捕球しやすい球を優先する。	standard	条件つき	実行重視	late
+O.third_catch/4	O.third_catch	前の球はボール球。三塁に走者がいて後逸のリスクが高いため、捕りやすい球を選ぶ。	standard	状況から	状況重視	prevResult=ball
+O.third_catch/5	O.third_catch	接戦の中で三塁に走者を置いている。後逸のリスクを避けるため、捕球しやすい球を優先して選ぶ。	standard	状況から	状況重視	close
+O.third_catch/6	O.third_catch	捕球しやすい球を優先します。{inning}、三塁走者がいる場面で、後逸の危険を小さくしたいからです。	standard	目的から	丁寧	
+O.loaded_three/1	O.loaded_three	満塁で3ボール。次のボールで押し出しになるので、ストライクを取りやすい球を選ぶ。	standard	状況から	状況重視	
+O.loaded_three/2	O.loaded_three	満塁でフルカウント。ボールなら押し出しになるため、ストライクを取りやすい球で勝負する。	standard	条件つき	実行重視	cnt=3-2
+O.loaded_three/3	O.loaded_three	{count}、走者は満塁。もう一つボールが続けば押し出しなので、ストライクの入りやすい球を優先する。	standard	状況から	データ重視	
+O.loaded_three/4	O.loaded_three	{outs}満塁で3ボールまで来た。押し出しの1点を与えないよう、カウントを取りやすい球を使う。	standard	状況から	実行重視	
+O.loaded_three/5	O.loaded_three	終盤に満塁、しかもカウントは3ボール。押し出しを避けることを優先し、制球しやすい球でストライクを狙う。	standard	状況から	状況重視	late
+O.late_tie/1	O.late_tie	終盤の同点で追い込んだ。ここで走者を許したくないので、出塁につながりにくい候補を優先する。	standard	状況から	実行重視	two
+O.late_tie/2	O.late_tie	同点の終盤で、カウントはボール先行。走者を出す危険を抑えたいので、出塁リスクの低い候補を選ぶ。	standard	状況から	状況重視	behind
+O.late_tie/3	O.late_tie	走者{runners}で迎えた終盤の同点。これ以上走者を増やしたくないので、出塁リスクの低い候補を優先する。	standard	状況から	状況重視	
+O.late_tie/4	O.late_tie	{count}、試合は終盤で同点。ここで打者を塁に出したくないので、出塁の可能性が低い候補を選ぶ。	standard	目的から	データ重視	
+O.late_tie/5	O.late_tie	前の球はファウル。終盤の同点で走者を出したくない場面なので、出塁リスクの低い候補を選ぶ。	standard	状況から	状況重視	prevResult=foul
+R.speed_gap/21	R.speed_gap	追い込んだ場面。直前とは球速の違う{pitch}を使い、打者のタイミングを崩しにいく。	standard	状況から	実行重視	two
+R.speed_gap/22	R.speed_gap	ボール先行でも、直前の投球と球速に差がつく{pitch}を選び、タイミングを外しにいく。	standard	状況から	状況重視	behind
+R.speed_gap/23	R.speed_gap	{count}から{pitch}を要求する。直前との速度差で、打者のタイミングをずらせるからだ。	standard	目的から	データ重視	
+R.speed_gap/24	R.speed_gap	走者{runners}の場面。直前とスピードの差が出る{pitch}を使い、緩急で打者のタイミングを狂わせる。	standard	状況から	状況重視	
+R.speed_gap/25	R.speed_gap	{outs}の場面。打者のタイミングをずらすため、直前と球速の差をつけやすい{pitch}を選びます。	standard	目的から	丁寧	
+R.inside_to_outside/21	R.inside_to_outside	追い込んでから外角へ。内角を意識させたあとなので、外角で打者の打点をずらす。	standard	状況から	実行重視	two
+R.inside_to_outside/22	R.inside_to_outside	{count}。内角への意識を植えつけたあとで、外角に投げて打点を外す。	standard	状況から	データ重視	
+R.inside_to_outside/23	R.inside_to_outside	{outs}の場面。内角を見せて意識させたので、次は外角へ投げて打者の打点をずらす。	standard	状況から	状況重視	
+R.inside_to_outside/24	R.inside_to_outside	ボール先行のカウント。内角を意識させたあとの外角で、打者の打点をずらしにいく。	standard	状況から	状況重視	behind
+R.inside_to_outside/26	R.inside_to_outside	{inning}、外角で打点をずらします。打者には内角を意識させてあり、その逆へ投げます。	standard	目的から	丁寧	
+R.seq_vertical_same_speed/21	R.seq_vertical_same_speed	追い込んだ場面。速度帯をほぼ変えずに目線を動かせるので、高さを変えた{pitch}を使う。	standard	状況から	実行重視	two
+R.seq_vertical_same_speed/22	R.seq_vertical_same_speed	{count}。球速の帯は大きく変えず、高さの違う{pitch}で打者の目線を上下に動かす。	standard	状況から	データ重視	
+R.seq_vertical_same_speed/23	R.seq_vertical_same_speed	前の球は高め。速度帯を大きく変えないまま、高さの異なる{pitch}で目線を動かす。	standard	状況から	データ重視	prevHigh
+R.seq_vertical_same_speed/24	R.seq_vertical_same_speed	高さの違う{pitch}で目線を動かしにいく。前の球が低めだったので、速度帯は近いまま高さを変える。	standard	目的から	状況重視	prevLow
+R.seq_vertical_same_speed/25	R.seq_vertical_same_speed	{outs}の場面。速度を大きく変えずに目線を動かしたいので、高さの異なる{pitch}を投げます。	standard	条件つき	丁寧	
+R.low_to_high/21	R.low_to_high	追い込んだ場面。打者の意識が低めに強く向いている可能性があり、高めで目線を変える。	standard	状況から	実行重視	two
+R.low_to_high/22	R.low_to_high	{count}。低めを意識させた可能性を踏まえ、今度は高めに投げて目線を上げさせる。	standard	状況から	データ重視	
+R.low_to_high/23	R.low_to_high	{outs}の場面。打者が低めを強く意識しているかもしれず、高めを使って目線を動かす。	standard	状況から	状況重視	
+R.low_to_high/24	R.low_to_high	高めで目線を変える。ストライク先行のカウントで、低めへの意識が強まっている可能性に備えた。	standard	目的から	実行重視	ahead
+R.outside_to_inside/21	R.outside_to_inside	追い込んだ場面で、配球は外角が続いている。ここは内角へ攻めを切り替える。	standard	状況から	実行重視	two
+R.outside_to_inside/22	R.outside_to_inside	{count}。外角ばかりが続いたため、ここで内角に投げて配球を切り替える。	standard	状況から	データ重視	
+R.outside_to_inside/23	R.outside_to_inside	走者{runners}の場面。外角中心の攻めが続いており、内角へ切り替える。	standard	状況から	状況重視	
+R.outside_to_inside/25	R.outside_to_inside	内角へ切り替えます。{outs}の場面で、ここまで外角が続いていたためです。	standard	目的から	丁寧	
+R.high_to_low/21	R.high_to_low	追い込んだ場面。高めを見せておいたので、低めで目線を変えて勝負する。	standard	状況から	実行重視	two
+R.high_to_low/22	R.high_to_low	{count}。先に高めを見せてあるので、ここは低めを攻めて打者の目線を変える。	standard	状況から	データ重視	
+R.high_to_low/23	R.high_to_low	{outs}の場面。高めを見せたあとなので、今度は低めで打者の目線を下げる。	standard	条件つき	状況重視	
+R.high_to_low/25	R.high_to_low	低めで目線を変えます。走者{runners}の場面で、その前に高めを見せてあるためです。	standard	目的から	丁寧	
+R.react_foul_unclear/21	R.react_foul_unclear	追い込んだ場面。ファウル一つではタイミングが合っているとは言い切れず、危険の小さい{pitch}で様子を見る。	standard	状況から	状況重視	two
+R.react_foul_unclear/22	R.react_foul_unclear	{count}。ファウルの中身からはタイミングを読み切れないので、リスクを抑えた{pitch}で反応を確かめる。	standard	状況から	データ重視	
+R.react_foul_unclear/23	R.react_foul_unclear	危険の少ない{pitch}で反応を探る。{outs}の場面で、ファウルだけでは打者のタイミングを断定できない。	standard	目的から	実行重視	
+R.seq_same_pitch_new_height/21	R.seq_same_pitch_new_height	追い込んだ場面。球種を変えずに目線を動かせるので、{pitch}の高さを変えて要求する。	standard	状況から	実行重視	two
+R.seq_same_pitch_new_height/22	R.seq_same_pitch_new_height	{count}。同じ{pitch}のまま投げる高さを変え、打者の目線を動かす。	standard	状況から	データ重視	
+R.seq_same_pitch_new_height/23	R.seq_same_pitch_new_height	前の球は高め。球種は変えず、{pitch}を別の高さに要求して目線を動かす。	standard	状況から	状況重視	prevHigh
+R.seq_same_pitch_new_height/24	R.seq_same_pitch_new_height	前の球が低めに来た。同じ球種の{pitch}を、今度は違う高さに求めて打者の目線を動かす。	standard	条件つき	データ重視	prevLow
+R.foul_timing/21	R.foul_timing	追い込んだ場面。直前のファウルに対応の改善が見えるので、球種やコースを変えて攻め直す。	standard	状況から	実行重視	two
+R.foul_timing/23	R.foul_timing	走者{runners}の場面。ファウルから打者の対応が良くなっていると見て、球種かコースを変更する。	standard	状況から	状況重視	
+R.foul_timing/24	R.foul_timing	球種やコースを入れかえます。{outs}の場面で、直前のファウルから打者の対応の上向きがうかがえるためです。	standard	目的から	丁寧	
+R.command_pitch_bad/21	R.command_pitch_bad	追い込んだ場面。{prevPitch}の制球が定まらないので、制球しやすい{pitch}に切り替えて勝負する。	standard	状況から	実行重視	two
+R.command_pitch_bad/22	R.command_pitch_bad	{count}。{prevPitch}の制球が不安定なため、投げやすい{pitch}へ球種を切り替える。	standard	状況から	データ重視	
+R.command_pitch_bad/23	R.command_pitch_bad	走者{runners}。{prevPitch}のコントロールが不安定なので、制球しやすい{pitch}を選びます。	standard	状況から	丁寧	
+R.command_pitch_bad/24	R.command_pitch_bad	制球しやすい{pitch}へ切り替える。ボール先行のカウントで、{prevPitch}の制球が乱れているからだ。	standard	目的から	状況重視	behind
+R.read_take/21	R.read_take	追い込んだ場面。この打者はバットを出さずに見送ることが多いと推定し、ゾーンの中でストライクを取る。	standard	状況から	実行重視	two
+R.read_take/22	R.read_take	ボール先行のカウント。打者は見送りが多いと推定されるので、ゾーン内でストライクを狙う。	standard	状況から	状況重視	behind
+R.read_take/24	R.read_take	初球はゾーン内でストライクを狙う。見送りの多い打者と推定できるためだ。	standard	目的から	実行重視	first
+R.read_take/25	R.read_take	{outs}の場面。手を出さずに見送る傾向の打者と推定し、ゾーンの中でストライクを取ります。	standard	条件つき	丁寧	
+R.seq_same_zone_new_shape/21	R.seq_same_zone_new_shape	追い込んだ場面。同じコースに軌道の違う{pitch}を投げ、打者に別の軌道への対応を迫る。	standard	状況から	実行重視	two
+R.seq_same_zone_new_shape/22	R.seq_same_zone_new_shape	{count}。コースは同じ側のまま、軌道の異なる{pitch}を使って打者に対応を求める。	standard	状況から	データ重視	
+R.seq_same_zone_new_shape/23	R.seq_same_zone_new_shape	前の球は外角。同じ外角に軌道の違う{pitch}を投げ、異なる軌道への対応を求める。	standard	状況から	状況重視	prevOuter
+R.seq_same_zone_new_shape/24	R.seq_same_zone_new_shape	前の球が内角だった。同じ内角へ、今度は軌道の違う{pitch}を投げて打者に対応を迫る。	standard	条件つき	実行重視	prevInner
+R.slider_to_fast/21	R.slider_to_fast	前の球はスライダー。横の変化を見せたので、今度は直球で軌道を変える。	standard	状況から	実行重視	prevType=sl
+R.slider_to_fast/22	R.slider_to_fast	追い込んだ場面。横に曲がる球を見せたあとで、直球を投げて軌道を変える。	standard	状況から	状況重視	two
+R.slider_to_fast/24	R.slider_to_fast	前の球のスライダーで空振りを取った。横の変化を見せたあとは、直球で軌道を変えにいく。	standard	条件つき	データ重視	prevType=sl,prevResult=swing
+R.slider_to_fast/25	R.slider_to_fast	直球で軌道を変えます。走者{runners}の場面で、横の変化はすでに見せてあります。	standard	目的から	丁寧	
+R.seq_break_direction_reverse/21	R.seq_break_direction_reverse	追い込んだ場面。直前とは逆の方向へ曲がる見込みの{pitch}で、打者の軌道の予測を外す。	standard	状況から	実行重視	two
+R.seq_break_direction_reverse/22	R.seq_break_direction_reverse	{count}。{pitch}は直前と違う向きに変化する見込みがあり、軌道の予測を外せる。	standard	状況から	データ重視	
+R.seq_break_direction_reverse/23	R.seq_break_direction_reverse	前の球はスライダー。変化の向きが異なる{pitch}を使い、打者の軌道の予測を外す。	standard	状況から	状況重視	prevType=sl
+R.seq_break_direction_reverse/24	R.seq_break_direction_reverse	軌道の予測を外しにいく。前の球がシュートだったので、反対方向へ変化する{pitch}を選ぶ。	standard	目的から	実行重視	prevType=sh
+R.fast_to_change/21	R.fast_to_change	追い込んだ場面。直球に合わせる意識を持たせたところで、チェンジアップを投げて緩急で揺さぶる。	standard	状況から	実行重視	two
+R.fast_to_change/22	R.fast_to_change	{count}。直球でタイミングを意識させてあり、ここはチェンジアップの緩急を使う。	standard	状況から	データ重視	
+R.fast_to_change/23	R.fast_to_change	{outs}の場面。先に直球でタイミングを意識させておき、遅いチェンジアップで差をつける。	standard	条件つき	状況重視	
+R.fast_to_change/24	R.fast_to_change	チェンジアップで緩急をつけます。ボール先行のカウントですが、直球のタイミングはすでに意識させています。	standard	目的から	丁寧	behind
+R.seq_horizontal_same_height/21	R.seq_horizontal_same_height	追い込んだ場面。高さはそのままで打点を変えられるので、反対側の{zone}に投げる。	standard	状況から	実行重視	two
+R.seq_horizontal_same_height/22	R.seq_horizontal_same_height	{count}。同じ高さを保ちながら、反対側の{zone}を使って打者の打点を動かす。	standard	状況から	データ重視	
+R.seq_horizontal_same_height/23	R.seq_horizontal_same_height	前の球は内角。高さを変えずに打点をずらせるので、反対側の{zone}を使う。	standard	状況から	状況重視	prevInner
+R.seq_horizontal_same_height/24	R.seq_horizontal_same_height	反対側の{zone}へ投げる。前の球が外角だったので、高さは保ったまま打点を変えにいく。	standard	目的から	実行重視	prevOuter
+R.prior_small/21	R.prior_small	追い込んだ場面。過去の対戦情報が少ないので、事前の評価と今回の反応を合わせて判断する。	standard	状況から	データ重視	two
+R.prior_small/22	R.prior_small	{count}。この打者との過去の対戦はわずかで、事前評価と今回の反応の両方を材料にする。	standard	状況から	データ重視	
+R.prior_small/23	R.prior_small	{outs}の場面。前の打席までの対戦情報は少数にとどまり、事前評価に今回の反応を加えて組み立てる。	standard	条件つき	状況重視	
+R.fast_to_fork/21	R.fast_to_fork	前の球は直球。直球を意識させたところで、フォークの速さと落差を生かす。	standard	状況から	実行重視	prevType=st
+R.fast_to_fork/22	R.fast_to_fork	追い込んだ場面。直球を意識させてあるので、フォークを投げて速度と落差を利用する。	standard	状況から	状況重視	two
+R.fast_to_fork/23	R.fast_to_fork	{count}。直球への意識を持たせたあと、フォークで球速と落差の両方を使う。	standard	条件つき	データ重視	
+R.fast_to_fork/24	R.fast_to_fork	走者{runners}の場面。直球を意識させたあとのフォークで、速さと落差を利用します。	standard	状況から	丁寧	
+R.curve_to_fast/21	R.curve_to_fast	前の球はカーブ。緩い球を見せたあとなので、直球で速度差をつける。	standard	状況から	実行重視	prevType=cv
+R.curve_to_fast/22	R.curve_to_fast	追い込んだ場面。緩いカーブを見せておいたので、直球で速度の差をつける。	standard	状況から	状況重視	two
+R.curve_to_fast/23	R.curve_to_fast	{count}。緩いカーブのあとに直球を投げ、球速の差を大きくする。	standard	条件つき	データ重視	
+R.curve_to_fast/24	R.curve_to_fast	直球で速度差をつけます。{outs}の場面で、その前に緩いカーブを見せています。	standard	目的から	丁寧	
+R.change_to_break/21	R.change_to_break	前の球はチェンジアップ。緩い球を見せたあとで、変化の方向が異なる{pitch}を使う。	standard	状況から	実行重視	prevType=ch
+R.change_to_break/22	R.change_to_break	追い込んだ場面。緩い球を見せておき、違う方向に変化する{pitch}で勝負する。	standard	状況から	状況重視	two
+R.change_to_break/23	R.change_to_break	{count}。緩い球を見せたので、次は曲がる向きの異なる{pitch}を使う。	standard	条件つき	データ重視	
+R.pitch_vertical_miss/21	R.pitch_vertical_miss	前の球は狙いからずれた。高さが上下にばらついていると推定されるので、少々高さを誤っても痛手になりにくい{pitch}を求める。	standard	状況から	データ重視	prevMissed
+R.pitch_vertical_miss/22	R.pitch_vertical_miss	追い込んだ場面。上下方向の制球にばらつきが出ているので、高さが多少ずれても通用しやすい{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.pitch_vertical_miss/23	R.pitch_vertical_miss	{count}。高さの制球が安定しないと推定し、上下のずれに強い{pitch}を求める。	standard	条件つき	データ重視	
+R.pitch_vertical_miss/24	R.pitch_vertical_miss	高さの誤差に強い{pitch}を要求します。走者{runners}の場面で、上下の制球のばらつきが大きいと推定しています。	standard	目的から	丁寧	
+R.fork_to_fast/21	R.fork_to_fast	前の球はフォーク。落ちる球を見せたあとで、直球を投げてタイミングを変える。	standard	状況から	実行重視	prevType=fk
+R.fork_to_fast/22	R.fork_to_fast	追い込んだ場面。フォークを見せたあとなので、直球で打者のタイミングを変える。	standard	状況から	状況重視	two
+R.fork_to_fast/23	R.fork_to_fast	直球でタイミングを変えにいく。{count}、その前にフォークを見せてある。	standard	目的から	データ重視	
+R.take_edge/21	R.take_edge	前の球は端のボール球で、打者に見送られた。次はゾーン内で勝負する。	standard	状況から	実行重視	prevResult=ball
+R.take_edge/22	R.take_edge	追い込んだ場面。直前の境界の球を見送られたので、ここはゾーン内で勝負する。	standard	状況から	状況重視	two
+R.take_edge/23	R.take_edge	{count}。境界ぎりぎりの球を見送られたばかりで、次はゾーンの中で勝負する。	standard	条件つき	データ重視	
+R.take_edge/24	R.take_edge	ゾーン内で勝負します。ボール先行のカウントで、端の球を見送られたあとだからです。	standard	目的から	丁寧	behind
+R.react_foul_pull/21	R.react_foul_pull	前の球は引っ張ったファウル。打点が前にある可能性を考え、速度か打点を変える{pitch}を使う。	standard	状況から	データ重視	prevResult=foul
+R.react_foul_pull/22	R.react_foul_pull	追い込んだ場面。引っ張り方向のファウルから打点が早い可能性を見て、速度か打点を変える{pitch}を投げる。	standard	状況から	実行重視	two
+R.react_foul_pull/23	R.react_foul_pull	{count}。引っ張りのファウルは打点の早さを示すかもしれず、{pitch}で速度か打点を変える。	standard	条件つき	データ重視	
+R.count_32_foul_escape/21	R.count_32_foul_escape	フルカウントで、前の球はファウル。粘られる展開を警戒し、ストライクを取れる軌道の異なる{pitch}を使う。	standard	状況から	状況重視	prevResult=foul
+R.count_32_foul_escape/22	R.count_32_foul_escape	{outs}、フルカウント。ファウルで粘られるのを避けたいので、ストライクを狙える別の軌道の{pitch}を投げる。	standard	条件つき	実行重視	
+R.count_32_foul_escape/23	R.count_32_foul_escape	ストライクを狙える軌道の違う{pitch}を使います。走者{runners}のフルカウントで、ファウルで粘られる展開を警戒しています。	standard	目的から	丁寧	
+R.runner_loaded/21	R.runner_loaded	ボール先行で走者は満塁。押し出しの危険があるので、ストライクを取りにいきやすい球を使う。	standard	状況から	状況重視	behind
+R.runner_loaded/23	R.runner_loaded	満塁を背負った{inning}。押し出しへの警戒から、ゾーンに投げ込みやすい球を選びます。	standard	目的から	丁寧	
+R.runner_third_k/21	R.runner_third_k	三塁に走者を置いて追い込んだ。生還を許したくないので、三振を奪える{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.runner_third_k/22	R.runner_third_k	{outs}で三塁に走者。走者を還さないために、三振の取れる{pitch}を選択する。	standard	状況から	状況重視	
+R.command_good/21	R.command_good	追い込んだ場面。今日は制球が安定していると見て、ストライクゾーンの境界付近を狙う。	standard	状況から	実行重視	two
+R.command_good/22	R.command_good	{count}。当日の制球に安定感があると推定し、ゾーンの際を突く。	standard	状況から	データ重視	
+R.command_good/23	R.command_good	ボール先行でも、この日の制球は安定していると判断。境界付近へ投げて勝負する。	standard	条件つき	状況重視	behind
+R.command_good/24	R.command_good	走者{runners}の場面です。今日はコントロールが落ち着いていると見て、ストライクゾーンの縁を攻めます。	standard	状況から	丁寧	
+R.command_good/25	R.command_good	初球からゾーンのぎりぎりを攻めていく。きょうの投手は狙ったところへ投げられていると推定した。	standard	目的から	実行重視	first
+R.ump_side/21	R.ump_side	追い込んだ場面。{zone}側は境界の判定が広い可能性があるので、そのコースへ投げる。	standard	状況から	実行重視	two
+R.ump_side/22	R.ump_side	{count}。{zone}側の際がストライクになりやすい可能性を考え、そのコースを使う。	standard	状況から	データ重視	
+R.ump_side/24	R.ump_side	{zone}側を使います。走者{runners}の場面で、この側の境界判定が広い可能性を踏まえました。	standard	目的から	丁寧	
+R.ump_side/25	R.ump_side	初球は{zone}側を使う。その側では境界の判定が広い可能性がある。	standard	目的から	実行重視	first
+R.height_avoid_hot/21	R.height_avoid_hot	追い込んだ場面。打者が得意とする高さは避け、別の高さで勝負する。	standard	状況から	実行重視	two
+R.height_avoid_hot/22	R.height_avoid_hot	{count}。この打者の得意な高さを警戒して、違う高さに投げる。	standard	状況から	データ重視	
+R.height_avoid_hot/23	R.height_avoid_hot	走者{runners}の場面。得意な高さに投げるのは危険と見て、別の高さを選ぶ。	standard	条件つき	状況重視	
+R.height_avoid_hot/25	R.height_avoid_hot	別の高さを選びます。{outs}の場面で、観測から分かった打者の得意な高さを警戒しました。	standard	目的から	丁寧	
+R.read_fast/21	R.read_fast	2ストライクまで来た。打者の頭に直球がある可能性に備え、スピードの違う{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.read_fast/22	R.read_fast	{count}。直球によく振っている打者なので、速度の差がある{pitch}でタイミングを外す。	standard	状況から	データ重視	
+R.read_fast/23	R.read_fast	走者{runners}。直球への意識が強い可能性を考え、球速に差のある{pitch}を投げる。	standard	条件つき	状況重視	
+R.read_fast/24	R.read_fast	ボール先行のカウント。打者は直球を意識しているかもしれず、速度差のある{pitch}を使う。	standard	状況から	状況重視	behind
+R.ump_tight/21	R.ump_tight	追い込んだ場面。境界付近の判定が厳しいとみて、ゾーン内に投げて勝負する。	standard	状況から	実行重視	two
+R.ump_tight/22	R.ump_tight	{count}。際どいコースはストライクになりにくいと推定し、ゾーン内を選ぶ。	standard	状況から	データ重視	
+R.ump_tight/23	R.ump_tight	ボール先行のカウント。境界の判定が辛い傾向なので、ゾーンの内側でストライクを取る。	standard	条件つき	状況重視	behind
+R.ump_tight/24	R.ump_tight	ゾーン内を選びます。{outs}の場面で、境界付近の判定が厳しいと推定されるためです。	standard	目的から	丁寧	
+R.side_avoid_hot/21	R.side_avoid_hot	追い込んだ場面。打者の得意な側は避け、反対側の{zone}で勝負する。	standard	状況から	実行重視	two
+R.side_avoid_hot/22	R.side_avoid_hot	{count}。得意な側への投球を警戒して、反対側の{zone}を選ぶ。	standard	状況から	データ重視	
+R.side_avoid_hot/23	R.side_avoid_hot	走者{runners}。打者が得意とする側に投げるのは危ないとみて、反対側の{zone}を使う。	standard	条件つき	状況重視	
+R.side_avoid_hot/24	R.side_avoid_hot	反対側の{zone}を使います。ボール先行のカウントでも、打者の得意な側には投げません。	standard	目的から	丁寧	behind
+R.read_inside/21	R.read_inside	追い込んだ場面。打者が内角を警戒している可能性があるので、外角を使う。	standard	状況から	実行重視	two
+R.read_inside/22	R.read_inside	{count}。内角への警戒が強い可能性を見て、外角に投げる。	standard	状況から	データ重視	
+R.read_inside/23	R.read_inside	ボール先行のカウント。打者は内角を意識しているかもしれず、外角を選ぶ。	standard	条件つき	状況重視	behind
+R.read_inside/24	R.read_inside	外角を使います。走者{runners}の場面で、打者が内角を警戒している可能性を考えました。	standard	目的から	丁寧	
+R.setup_cancel/21	R.setup_cancel	前の球はファウル。打者の反応が想定と違ったので、決め球の候補を考え直す。	standard	状況から	実行重視	prevResult=foul
+R.setup_cancel/22	R.setup_cancel	前の球はボール球になった。反応が想定と異なったため、決め球候補を再検討する。	standard	状況から	データ重視	prevResult=ball
+R.setup_cancel/23	R.setup_cancel	{count}。打者の反応が想定とは違っていたので、決め球にする球を選び直す。	standard	条件つき	状況重視	
+R.setup_cancel/24	R.setup_cancel	決め球の候補を見直す。追い込んではいるが、打者の反応が想定と異なった。	standard	目的から	状況重視	two
+R.ump_low/21	R.ump_low	追い込んだ場面。低めの境界がストライクになりやすい可能性があり、低めの際を使う。	standard	状況から	実行重視	two
+R.ump_low/22	R.ump_low	{count}。低めの判定が広い可能性を踏まえ、低めいっぱいを利用する。	standard	状況から	データ重視	
+R.ump_low/24	R.ump_low	低めの際を利用します。走者{runners}の場面で、低め境界の判定が広い可能性があるためです。	standard	目的から	丁寧	
+R.read_low/21	R.read_low	追い込んだ場面。低めに沈む変化球への備えがあるかもしれず、ここは投げる高さを変えて攻める。	standard	状況から	実行重視	two
+R.read_low/22	R.read_low	{count}。打者は低めの変化球に気を配っている可能性がある。そこで高さを変えて投げる。	standard	状況から	データ重視	
+R.read_low/23	R.read_low	高さを変えて攻めます。{outs}の場面で、打者が低めの変化球に備えている可能性があるためです。	standard	目的から	丁寧	
+R.best_matchup/21	R.best_matchup	追い込んだ場面。この打者との相性では{pitch}が勝ると推定し、有効な球を優先する。	standard	状況から	実行重視	two
+R.best_matchup/22	R.best_matchup	{count}。打者との相性を見ると{pitch}が有効と推定されるので、この球を優先する。	standard	状況から	データ重視	
+R.best_matchup/24	R.best_matchup	初球から{pitch}を使います。この打者との相性で有効と推定される球を優先しました。	standard	目的から	丁寧	first
+R.repeat_effective/21	R.repeat_effective	前の球は空振り。同じ球種がまだ通用すると判断し、球種を無理に変えずに続ける。	standard	状況から	実行重視	prevResult=swing
+R.repeat_effective/22	R.repeat_effective	前の球は見逃しのストライク。同じ球種がなお有効とみて、球種を変えずに継続する。	standard	状況から	データ重視	prevResult=strike
+R.repeat_effective/23	R.repeat_effective	追い込んだ場面。同じ球種がなお効いていると判断し、無理に変えずに続ける。	standard	条件つき	状況重視	two
+R.repeat_effective/24	R.repeat_effective	球種を変えずに続けます。{count}、この球種はまだ有効だと判断しました。	standard	目的から	丁寧	
+R.safe_no_result_bias/21	R.safe_no_result_bias	追い込んだ場面。前の打席は安打を許したが、投球の内容は有効と評価した。結果に引きずられず{pitch}をもう一度使う。	standard	状況から	実行重視	two
+R.safe_no_result_bias/22	R.safe_no_result_bias	{count}。前打席は打たれはしたが、内容は悪くないと評価した。結果だけで判断せず、{pitch}を再び使う。	standard	状況から	データ重視	
+R.safe_no_result_bias/23	R.safe_no_result_bias	初球に{pitch}を使う。前の打席は安打になったが、投球の内容は有効と評価しており、結果だけで外さない。	standard	目的から	データ重視	first
+R.safe_no_result_bias/24	R.safe_no_result_bias	{pitch}を再び選びます。走者{runners}の場面で、前打席の安打は結果にすぎず、投球の中身は有効と評価しました。	standard	目的から	丁寧	
+R.whiff_repeat/21	R.whiff_repeat	追い込んだ場面。直前の{prevPitch}で空振りを奪っており、有効だったこの球をもう一度使う。	standard	状況から	実行重視	two
+R.whiff_repeat/22	R.whiff_repeat	{count}。{prevPitch}で空振りを取ったばかりなので、効いた球を続けて使う。	standard	状況から	データ重視	
+R.whiff_repeat/23	R.whiff_repeat	前の球は空振り。直前に空振りを奪った{prevPitch}を、もう一度投げさせる。	standard	状況から	状況重視	prevResult=swing
+R.weak_inside/21	R.weak_inside	追い込んだ場面。内角の球への対応が弱いと推定されるので、内角を攻める。	standard	状況から	実行重視	two
+R.weak_inside/22	R.weak_inside	{count}。この打者は内角を苦手にしていると見られ、内角を狙って投げる。	standard	状況から	データ重視	
+R.weak_inside/23	R.weak_inside	内角を狙います。走者{runners}の場面で、打者の内角への対応が弱いと推定しました。	standard	目的から	丁寧	
+R.setup_slow/21	R.setup_slow	初球は緩い球から入る。決め球の候補に速球を置いており、その前に速度差を作っておく。	standard	目的から	実行重視	first
+R.setup_slow/22	R.setup_slow	{count}。最後は速球で決める組み立てを考え、緩い球で速度の差を作る。	standard	状況から	データ重視	
+R.setup_slow/23	R.setup_slow	走者{runners}の場面。速球を決め球の候補にしているので、先に緩い球で速度差をつける。	standard	状況から	状況重視	
+R.setup_slow/24	R.setup_slow	緩い球で速度差を作ります。ボール先行のカウントでも、決め球の候補は速球のままです。	standard	目的から	丁寧	behind
+R.weak_low/21	R.weak_low	2ストライクと追い込んだ。打者は低めの球に弱いと推定されるため、{pitch}を低めに要求する。	standard	状況から	実行重視	two
+R.weak_low/22	R.weak_low	{count}。低めへの対応に弱さがあると見て、低めの{pitch}を選ぶ。	standard	状況から	データ重視	
+R.weak_low/23	R.weak_low	低めの{pitch}を求めます。走者{runners}の場面で、低めへの対応の弱さが推定されています。	standard	目的から	丁寧	
+R.count_00_take_prior/21	R.count_00_take_prior	{outs}の場面での初球。初球を見送ることが多い打者と推定し、ゾーン内の{pitch}でストライクを先に取る。	standard	状況から	状況重視	
+R.count_00_take_prior/22	R.count_00_take_prior	走者{runners}で迎えた打者の初球。初球は見送る傾向があるとみて、ゾーン内に{pitch}を投げてカウントを先行させる。	standard	状況から	実行重視	
+R.count_00_take_prior/23	R.count_00_take_prior	新しい打者への初球。初球を見送りやすい傾向と推定し、ゾーン内の{pitch}でまずストライクを取る。	standard	条件つき	データ重視	newBatter
+R.count_00_take_prior/24	R.count_00_take_prior	{inning}、打者への初球です。初球をあまり振らない打者と推定されるため、ゾーン内の{pitch}で先手を取ります。	standard	状況から	丁寧	
+R.recv_ump_high/21	R.recv_ump_high	2ストライクと追い込んだ。高めの際を取ってもらえる可能性を見て、そこへ{pitch}を投げる。	standard	状況から	実行重視	two
+R.recv_ump_high/22	R.recv_ump_high	{count}。高めの境界が取られやすいかもしれないので、高めの際で{pitch}を使う。	standard	状況から	データ重視	
+R.recv_ump_high/23	R.recv_ump_high	高めの際に{pitch}を使います。ボール先行のカウントで、高めの境界の判定が広い可能性があるためです。	standard	目的から	丁寧	behind
+R.command_bad/21	R.command_bad	前の球も狙いから外れた。要求位置からのずれが続いているので、投げやすい{zone}を要求する。	standard	状況から	データ重視	prevMissed
+R.command_bad/22	R.command_bad	追い込んだ場面。要求した位置からのずれが続いており、投げやすい{zone}を求める。	standard	状況から	実行重視	two
+R.command_bad/23	R.command_bad	{count}。要求とのずれが続いているため、投手が投げやすい{zone}に構える。	standard	条件つき	状況重視	
+R.command_bad/24	R.command_bad	投げやすい{zone}を要求します。ボール先行のカウントで、制球のずれが続いているためです。	standard	目的から	丁寧	behind
+R.command_recover/21	R.command_recover	追い込んだ場面。直前の投球で制球が戻ってきた様子があり、無理のないコースで勝負する。	standard	状況から	実行重視	two
+R.command_recover/22	R.command_recover	{count}。直前の一球に制球の回復がうかがえるので、無理をしないコースから攻める。	standard	状況から	データ重視	
+R.command_recover/23	R.command_recover	無理のないコースから勝負します。ボール先行のカウントですが、直前の投球で制球が戻りつつあります。	standard	目的から	丁寧	behind
+R.react_foul_oppo/21	R.react_foul_oppo	前の球は逆方向へのファウル。打点の遅れがうかがえるので、打点を合わせにくくする{pitch}を選ぶ。	standard	状況から	データ重視	prevResult=foul
+R.react_foul_oppo/22	R.react_foul_oppo	追い込んだ場面。流したファウルに打点の遅れが見えるため、打点に対応しづらい{pitch}を使う。	standard	状況から	実行重視	two
+R.react_foul_oppo/23	R.react_foul_oppo	{count}。逆方向のファウルから振り遅れの気配がある。打点を合わせにくい{pitch}で攻める。	standard	条件つき	状況重視	
+R.pitch_stamina_vs_quality/21	R.pitch_stamina_vs_quality	追い込んだ場面。球数はかさんでいるが、効き目が落ちた形跡はまだ無い。通用している{pitch}を続ける。	standard	状況から	実行重視	two
+R.pitch_stamina_vs_quality/22	R.pitch_stamina_vs_quality	{count}。球数が増えても有効性の低下はまだ見えていないので、{pitch}を継続して使う。	standard	状況から	データ重視	
+R.pitch_stamina_vs_quality/23	R.pitch_stamina_vs_quality	通用している{pitch}を続けます。終盤で球数は増えていますが、有効性が落ちた観測はまだありません。	standard	目的から	丁寧	late
+R.weak_high/21	R.weak_high	カウントは2ストライク。高めへの対応が弱いと推定し、高めに{pitch}を投げる。	standard	状況から	実行重視	two
+R.weak_high/22	R.weak_high	高めの{pitch}を使う。{count}、この打者は高めの球を苦手にしていると推定される。	standard	目的から	データ重視	
+R.recv_miss_catch/21	R.recv_miss_catch	走者{runners}の場面。要求から外れたときの捕球の難しさも考え、捕手が処理しやすい{pitch}を選ぶ。	standard	状況から	状況重視	
+R.recv_miss_catch/22	R.recv_miss_catch	追い込んだ場面。投球が要求を外れた場合でも捕りやすいよう、処理しやすい{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.recv_miss_catch/23	R.recv_miss_catch	処理しやすい{pitch}を選びます。三塁に走者がいて、要求から外れた球を捕る難しさも考慮しました。	standard	目的から	丁寧	r3
+R.read_break/21	R.read_break	追い込んだ場面。変化球を待たれている可能性に備え、ここは直球で押していく。	standard	状況から	実行重視	two
+R.read_break/22	R.read_break	{count}。変化球によく振る打者なので、直球を投げて勝負する。	standard	状況から	データ重視	
+R.read_break/23	R.read_break	直球で勝負します。走者{runners}の場面で、打者が変化球を待つ可能性に備えました。	standard	目的から	丁寧	
+R.best_command/21	R.best_command	追い込んだ場面。ここは構えたコースへの投げ切りを優先し、コントロールの安定している{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.best_command/22	R.best_command	{count}。制球の安定した{pitch}で、要求したコースに投げ切ることを第一にする。	standard	状況から	データ重視	
+R.best_command/23	R.best_command	狙ったところへ投げ切ることを重んじます。ボール先行のカウントでも、{pitch}なら制球が安定しています。	standard	目的から	丁寧	behind
+R.read_outside/21	R.read_outside	2ストライクと追い込んだ。外角待ちの可能性があるため、ここは内角へ切り替える。	standard	状況から	実行重視	two
+R.read_outside/22	R.read_outside	{count}。外角によく振る打者で、外角待ちの可能性を考えて内角に切り替える。	standard	状況から	データ重視	
+R.read_outside/23	R.read_outside	ボール先行のカウント。打者は外角を待つ傾向かもしれないので、攻めを内角に切り替える。	standard	条件つき	状況重視	behind
+R.weak_outside/21	R.weak_outside	外角の{pitch}で勝負する。追い込んだ場面で、打者の外角への対応が弱いと推定した。	standard	目的から	実行重視	two
+R.weak_outside/22	R.weak_outside	{count}。外角の球にうまく対応できていないと推定され、外角に{pitch}を投げる。	standard	状況から	データ重視	
+R.weak_outside/23	R.weak_outside	走者{runners}の場面。外角への対応の弱さを突くため、外角に{pitch}を要求します。	standard	状況から	丁寧	

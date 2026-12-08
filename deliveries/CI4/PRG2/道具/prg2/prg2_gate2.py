@@ -5,11 +5,21 @@
 #        むすんだ規則の既存の文面がその語を使うときだけ使える。(4) O. の意味は状況の原子を requires に持つか、anchor の規則がすべて状況の条件を持つ。
 #  版2（2026-12-08。S2 担当の下書きの報告の指摘。厳しくする向きだけ。計画 §10 D23）：(5) O. の状況の条件の表から tie（有力候補の期待損失に差がない。同点ではない）を外した。
 #        (6) 新しい意味の文面を、むすんだ規則（anchor）の既存の文面とも重複の門で比べる（今までは意味の ID ごとの比べで、既存の文面と比べていなかった）。
+#  版3（2026-12-08。O.・R. 担当の下書きの報告の指摘。厳しくする向きだけ。計画 §10 D25）：(7) 前の球の語に「直前の」「ひとつ前」「前の投球」などを足す
+#        （PRG-1 の門の PREV_RX は「前の球・前球・直前の球・1球前・ひとつ前の球」だけで、「直前の投球」「直前のファウル」「ひとつ前とは」が当たらなかった）。
+#        prg2_build.py は変えず、この門を読みこんだ処理の中だけで B.PREV_RX と事実の語の表の前の球の行を広げる（PRG-1 の試験には効かない）。
 #  書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 import sys, os, re, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import prg2_lib as L, prg2_build as B
+
+# 版3（D25）：前の球の語を広げる（厳しくする向き：前の物はすべて当たる）
+PREV_RX3 = r'前の球|前球|直前の|直前に|1球前|一球前|ひとつ前|一つ前|1つ前|前の投球|前の1球|前の一球|さっきの球|先ほどの球'
+_PREV_OLD = B.PREV_RX
+assert sum(1 for rx, _ in B.FACT_WORDS if rx == _PREV_OLD) == 1, '事実の語の表に前の球の行がちょうど1つない'
+B.PREV_RX = PREV_RX3
+B.FACT_WORDS = [(PREV_RX3, need) if rx == _PREV_OLD else (rx, need) for rx, need in B.FACT_WORDS]
 
 STYLE_NAMES = ['投手の感覚', '早めの勝負', '前球の伏線', '弱点分析', '失投幅を見て勝負', '状況適応', '事前スカウト',
                '投手の立て直し', '次打席への布石', '有効球の反復', '守備の活用', 'アウトから逆算', '仮説の更新', '決め球の活用']   # エンジンの LEAD_STYLE_MSG と同じ順（selftest で照らす）
@@ -97,6 +107,13 @@ def selftest(engine_js):
                             [{'variantId': 'S.t_same/1', 'meaningId': 'S.t_same', 'text': STYLE_NAMES[0] + '。' + a0[6][0][1], 'tier': 'standard', 'requires': ''}])
     assert any(i == 'S.t_same/1' and '重複の門' in w for i, w in rj2), rj2
     got |= {'O.t_tie', 'S.t_same/1'}
+    # 版3：「直前の投球」「ひとつ前とは」も前の球の語。原子なしで前の球の高さ・結果を言えば落ちる（条件に前の球の無い型なしの規則で試す）
+    for _old in ('前の球', '前球', '直前の球', '1球前', 'ひとつ前の球'): assert re.search(B.PREV_RX, _old), _old
+    r3 = [r for r in R if r[2] == -1 and r[3] == 'request' and not (set(r[4] or []) & O_CONDS)][0]
+    for vid, txt in (('R.' + r3[0] + '/29', '直前の投球が高めに浮いたので、ここは確かめから入る。'), ('R.' + r3[0] + '/28', 'ひとつ前とはちがって空振りを取れたので、同じ考えで選ぶ。')):
+        _, okV3, rj3, _ = gate2(R, [], [{'variantId': vid, 'meaningId': 'R.' + r3[0], 'text': txt, 'tier': 'standard', 'requires': ''}])
+        assert vid in {i for i, _ in rj3} and not okV3, (vid, rj3)
+        got.add(vid.split('.')[0] + '.直前/' + vid.split('/')[-1])
     print('SELFTEST_OK', len(okM), sorted(got))
 
 

@@ -1,0 +1,16 @@
+meaningId	family	phase	actor	anchor	requires	forbids	claimKind	mutex
+O.prev_high_low	O	request	C	high_to_low	prevHigh		状況	O.prev_low_high,O.prev_in_out,O.prev_out_in,O.speed_gap,O.fast_change,O.foul_change,O.foul_unclear,O.miss_switch,O.take2_zone
+O.prev_low_high	O	request	C	low_to_high	prevLow		状況	O.prev_high_low,O.prev_in_out,O.prev_out_in,O.speed_gap,O.fast_change,O.foul_change,O.foul_unclear,O.miss_switch,O.take2_zone
+O.prev_in_out	O	request	C	inside_to_outside	prevInner		状況	O.prev_high_low,O.prev_low_high,O.prev_out_in,O.speed_gap,O.fast_change,O.foul_change,O.foul_unclear,O.miss_switch,O.take2_zone
+O.prev_out_in	O	request	C	outside_to_inside	prevOuter		状況	O.prev_high_low,O.prev_low_high,O.prev_in_out,O.speed_gap,O.fast_change,O.foul_change,O.foul_unclear,O.miss_switch,O.take2_zone
+O.speed_gap	O	request	C	speed_gap			状況	O.prev_high_low,O.prev_low_high,O.prev_in_out,O.prev_out_in,O.fast_change,O.foul_change,O.foul_unclear,O.miss_switch,O.take2_zone
+O.fast_change	O	request	C	fast_to_change	prevType=st		状況	O.prev_high_low,O.prev_low_high,O.prev_in_out,O.prev_out_in,O.speed_gap,O.foul_change,O.foul_unclear,O.miss_switch,O.take2_zone
+O.foul_change	O	request	C	foul_timing	prevResult=foul		状況	O.prev_high_low,O.prev_low_high,O.prev_in_out,O.prev_out_in,O.speed_gap,O.fast_change,O.foul_unclear,O.miss_switch,O.take2_zone
+O.foul_unclear	O	request	C	react_foul_unclear	prevResult=foul		状況	O.prev_high_low,O.prev_low_high,O.prev_in_out,O.prev_out_in,O.speed_gap,O.fast_change,O.foul_change,O.miss_switch,O.take2_zone
+O.miss_switch	O	request	C	command_pitch_bad	prevMissed		状況	O.prev_high_low,O.prev_low_high,O.prev_in_out,O.prev_out_in,O.speed_gap,O.fast_change,O.foul_change,O.foul_unclear,O.take2_zone
+O.take2_zone	O	request	C	read_take	samePrevTake2		状況	O.prev_high_low,O.prev_low_high,O.prev_in_out,O.prev_out_in,O.speed_gap,O.fast_change,O.foul_change,O.foul_unclear,O.miss_switch
+O.reliever_new	O	request	C	pitch_new_reliever_unknown	newPitcher		状況	
+O.dp_ground	O	request	C	runner_first_dp,one_out_dp	dpPossible		状況	
+O.third_catch	O	request	C	runner_third_block	r3		状況	
+O.loaded_three	O	request	C	runner_loaded,run_loaded_threeballs	loaded,three		状況	
+O.late_tie	O	request	C	late_tie	late,tie		状況	
