@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 12279 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 17 秒待って始めた
+B2A_PERF {"hd":"headless168","what":"time","mode":"legacy","seed":21,"n":20,"ms":23644.070504,"cpuMs":30228.413,"games":127,"autoN":40990}
