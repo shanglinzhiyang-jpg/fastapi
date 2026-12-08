@@ -1,4 +1,6 @@
 ./t10_diag/headless165_legacy/legacy_5.json 6989114
+./t10_diag/headless167_legacy/legacy_5.json 6989114
+./t10_diag/headless167_strict/strict_5.json 7076311
 ./t10_work2/legacy.json 5392092
 ./t10_work2/strict.json 5392111
 ./t10_work2/strict_to_legacy.json 5392092

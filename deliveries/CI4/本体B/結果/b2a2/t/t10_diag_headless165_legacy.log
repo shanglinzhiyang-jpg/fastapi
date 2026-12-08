@@ -40,3 +40,4 @@ T10DIAG2 headless165 legacy same=false lenA=7118977 lenB=7699185 diffs=41 dayA=6
    .state.npb.L.players.p7.duelAI.b.earned | 5.868421052631579 | 7.842105263157894
    .state.npb.L.players.p7.duelAI.b.xp | 5.868421052631579 | 7.842105263157894
    .state.npb.L.players.p7.duelAI.b.drills.5 | 5.868421052631579 | 7.842105263157894
+Terminated

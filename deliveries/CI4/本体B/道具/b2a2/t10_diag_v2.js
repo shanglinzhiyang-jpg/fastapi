@@ -1,6 +1,7 @@
 // T10 (5) の調べの版2（CI4 本体B-2a-2。計画 §1.2 の軽の指摘5。判定に使わない）。版1（結果/b2a/diag/t10_diag.js）は、片方にしか無い鍵があると
 //   JSON.stringify(undefined) が undefined になって .slice で止まり（「ERR Cannot read properties of undefined (reading 'slice')」）、legacy の調べの出力が落ちていた。
 //   版2 は無い側を「(無い)」と書く。ほかは版1 と同じ（B-2a の T10 版1 の誤りの再現のため、advanceGames〔n 試合以上〕で 10 と 5＋5 を比べる）。書いた時刻はファイルの保存の時刻を見ること。
+// 直し（2026-12-08、保存の時刻を見ること）：最後に process.exit(0) を足した（出力のあとも node が終わらず、列 c が timeout まで待っていた）。
 // node t10_diag_v2.js <headlessDir> <mode:legacy|strict> <workDir> [seed]
 const fs = require('fs'), path = require('path');
 const [hd, mode, W, sd] = process.argv.slice(2); const seed = Number(sd || 61);
@@ -18,4 +19,5 @@ function diff(a, b, p, out) { if (out.length > 40) return; if (typeof a !== type
   const out = []; if (ja) diff(ja, jb, '', out);
   console.log('T10DIAG2', path.basename(hd), mode, 'same=' + (a === b), 'lenA=' + a.length, 'lenB=' + b.length, 'diffs=' + out.length, 'dayA=' + A.G.state.day, 'dayB=' + B2.G.state.day);
   for (const d of out) console.log('  ', d[0], '|', d[1], '|', d[2]);
+  process.exit(0);   // 2026-12-08 13:37 足した：ヘッドレスの入れ物が残っていると node が終わらず、timeout（1800 秒）まで待っていた。出力は変わらない
 })().catch(e => { console.log('ERR', e.message); process.exit(1); });

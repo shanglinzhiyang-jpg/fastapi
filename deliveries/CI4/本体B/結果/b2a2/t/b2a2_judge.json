@@ -592,8 +592,8 @@
  },
  {
   "id": "T15",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t15_review.txt",
+  "st": "PASS",
+  "why": "ship（重大 0・中 0・軽 6）（基準：ship かつ重大・中 0）",
   "info": null
  },
  {

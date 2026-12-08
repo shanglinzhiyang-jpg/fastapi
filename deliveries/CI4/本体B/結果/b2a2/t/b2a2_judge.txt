@@ -12,9 +12,9 @@ T11	PASS	設定の項目・strict を選べる・canvas_qa の新しい A・B 0�
 T12	UNVERIFIED	入力が無い：t12_perf.json
 T13	PASS	CENTER-02 0・中央の例外の理由の文 0・1035 の監査の要求・最初・合意・最良が中央 0
 T14	UNVERIFIED	入力が無い：t14_reg.txt
-T15	UNVERIFIED	入力が無い：t15_review.txt
+T15	PASS	ship（重大 0・中 0・軽 6）（基準：ship かつ重大・中 0）
 T16	PASS	strict の自動の判断で、分岐の番号が指す元の項目に中央 0・routeQ はすべて数。legacy では写しを作らない
 T17	FAIL	liveRestoreInning：rebuilt が増えない・games は増えない・自動の数が 3 回の表の頭の数と同じ（数えなおされた）；画面と README の文はまだ直していない
 T18	PASS	pitchEngine 0 の試合で集計がすべて 0。リーグの成績と乱数の状態が strict と legacy で同じ
 U	PASS	単体の試験 合格 15・不合格 0（基準 合格 15 以上・不合格 0）
-B2A2_JUDGE 合格 14・不合格 2・未確認 3
+B2A2_JUDGE 合格 15・不合格 2・未確認 2

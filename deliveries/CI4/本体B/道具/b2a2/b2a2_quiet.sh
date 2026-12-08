@@ -7,6 +7,9 @@
 #   12 時間で静かにならなければ、何も測らずに止める（t12_perf.json に quiet=0 と書き、時間の比は null。判定は不合格と書かず、測っていないことを報告に書く）。高負荷のまま測る道は無い。
 # 並べ方：1回ごとに別のプロセス、周ごとに legacy と strict の順を入れかえて3周（1周目 legacy→strict、2周目 strict→legacy、3周目 legacy→strict）。
 # 集計のメモリ（mem.json）はヘッドレスの列 1（b2a2_lane_a1.sh）が書く。ここで t12_perf.json にまとめる。書いた時刻はファイルの保存の時刻を見ること。
+# 直し（2026-12-08。独立した審査 B2A2-T15 の指摘5「静かかどうかの確かめが heavy.sh の外の node を見ていない」による。測る前に入れた。保存の時刻を見ること）：
+#   ・ほかの重い試験の数に、heavy.sh の外の node のプロセス（コマンドが「node 」で始まるもの）の数も足す（静かになる条件をきびしくしただけ。合格の基準は変えない）。
+#   ・待ちの終わり・各回の前と後に、負荷（/proc/loadavg）と CPU の多いプロセスの上位を $Q/procs.log に書く（あとで静かだったことを確かめられるように）。
 source /home/user/fastapi/deliveries/CI4/本体B/道具/b2a2/b2a2_env.sh || exit 2
 L=$S/locks; P1=; P2=
 cleanup() { rm -f $L/run/zh.$P1 $L/run/zh.$P2; [ -n "$P1" ] && kill $P1 2>/dev/null; [ -n "$P2" ] && kill $P2 2>/dev/null; echo "B2A_Q_RELEASE $(date +%T)"; }
@@ -16,15 +19,16 @@ trap 'cleanup; echo "B2A_Q_DONE $(date +%T)"' EXIT
 ME=$$; holder() { local t=0; while kill -0 $ME 2>/dev/null && [ $t -lt 86400 ]; do sleep 5; t=$((t+5)); done; }
 holder & P1=$!; holder & P2=$!; touch $L/run/zh.$P1 $L/run/zh.$P2; echo "B2A_Q_HOLD $(date +%T) markers zh.$P1 zh.$P2"
 others() { local n=0 f p; for f in $L/run/*; do [ -e "$f" ] || continue; p=${f##*.}; [ "$p" = "$P1" ] || [ "$p" = "$P2" ] && continue; kill -0 "$p" 2>/dev/null && n=$((n+1)); done
-  local c; c=$(pgrep -f 'chrome-headless-shell\.real' 2>/dev/null | while read q; do tr '\0' ' ' < /proc/$q/cmdline 2>/dev/null | grep -q -- '--type=' || echo x; done | wc -l); echo $((n + c)); }
+  local c; c=$(pgrep -f 'chrome-headless-shell\.real' 2>/dev/null | while read q; do tr '\0' ' ' < /proc/$q/cmdline 2>/dev/null | grep -q -- '--type=' || echo x; done | wc -l); local d; d=$(pgrep -f '^node ' 2>/dev/null | wc -l); echo $((n + c + d)); }
+snap() { { echo "--- $1 $(date +%T) load=$(cat /proc/loadavg)"; ps -eo pid,pcpu,etimes,args --sort=-pcpu | grep -v ' ps -eo ' | head -8 | cut -c1-200; } >> $Q/procs.log; }
 t0=$(date +%s); quiet=0
 while :; do o=$(others); [ "$o" = 0 ] && { quiet=1; break; }; [ $(( $(date +%s) - t0 )) -ge 43200 ] && break; sleep 20; done
-echo "B2A_Q_WAIT quiet=$quiet waited=$(( $(date +%s) - t0 ))s others=$(others) $(date +%T)"
+snap wait_end; echo "B2A_Q_WAIT quiet=$quiet waited=$(( $(date +%s) - t0 ))s others=$(others) $(date +%T)"
 if [ $quiet != 1 ]; then echo "B2A_Q_NOT_QUIET 12時間で静かにならなかったので測らない"; python3 -I $D2/b2a2_compose.py t12 $Q $H/t12_perf.json; python3 -I -c "import json,sys; p=sys.argv[1]; o=json.load(open(p)); o['quiet']=0; o['ratioMedian3']=None; json.dump(o,open(p,'w'),ensure_ascii=False,indent=1)" $H/t12_perf.json; exit 3; fi
 one() { local m=$1 k=$2 n=perf_${1}_$2
-  echo "==> $n $(date +%T) others=[$(others)] quiet=$quiet load=$(cut -d' ' -f1 /proc/loadavg)"
+  snap "before $n"; echo "==> $n $(date +%T) others=[$(others)] quiet=$quiet load=$(cut -d' ' -f1 /proc/loadavg)"
   ( cd $S/harness && timeout 1800 node $D/b2a_perf.js $S/$HD time $m $Q/$n.json ) > $Q/$n.log 2>&1
-  echo "EXIT $n $? end=$(date +%T) others_end=[$(others)] load=$(cut -d' ' -f1 /proc/loadavg)"; grep -a '^B2A_PERF\|^ERR' $Q/$n.log | cut -c1-240; }
+  local e=$?; snap "after $n"; echo "EXIT $n $e end=$(date +%T) others_end=[$(others)] load=$(cut -d' ' -f1 /proc/loadavg)"; grep -a '^B2A_PERF\|^ERR' $Q/$n.log | cut -c1-240; }
 one legacy 1; one strict 1; one strict 2; one legacy 2; one legacy 3; one strict 3
 python3 -I $D2/b2a2_compose.py t12 $Q $H/t12_perf.json
 python3 -I -c "import json,sys; p=sys.argv[1]; o=json.load(open(p)); o['quiet']=int(sys.argv[2]); json.dump(o,open(p,'w'),ensure_ascii=False,indent=1)" $H/t12_perf.json $quiet

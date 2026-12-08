@@ -234,10 +234,16 @@ else:
 t14 = T('t14_reg.txt')
 if t14 is None: miss('T14', ['t14_reg.txt'])
 else:
-    m = re.search(r'新しく不合格\s*(\d+)', t14); mn = re.search(r'比べた項目\s*(\d+)', t14)   # 計画 §7：比べた項目が 0 なら未確認（項目が読めずに「0」になる穴をふさぐ）
-    if not m: put('T14', 'UNVERIFIED', '比べの出力に「新しく不合格」の数が無い')
-    elif not mn or int(mn.group(1)) == 0: put('T14', 'UNVERIFIED', '比べた項目の数が無い、または 0')
-    else: put('T14', 'PASS' if int(m.group(1)) == 0 else 'FAIL', f'新しく不合格 {m.group(1)}（基準 0。比べた項目 {mn.group(1)}）')
+    # 直し（2026-12-08。審査 B2A2-T15 の指摘5 と、その点検で見つけた穴。r128 の比べの前に入れた。保存の時刻を見ること）：
+    #   前は最初の「新しく不合格」だけを読んでいた（計画 §4 T14 は r127 と r126 の両方とくらべる）。比べの行（t14_cmp.py の形）をすべて読み、r127・r126 の両方を求める。消えた項目がある比べは合格にしない。
+    rows = {m.group(1): (int(m.group(2)), int(m.group(3)), bool(m.group(4))) for m in re.finditer(r'^比べ\s+(\S+)\s+比べた項目\s*(\d+)\s+新しく不合格\s*(\d+)[^\n]*?(消えた項目で未確認)?$', t14, re.M)}
+    want = [k for k in rows if k.startswith('r127')] + [k for k in rows if k.startswith('r126')]
+    if not any(k.startswith('r127') for k in want) or not any(k.startswith('r126') for k in want): put('T14', 'UNVERIFIED', f'r127 と r126 の両方との比べの行が無い：{sorted(rows)}')
+    elif any(rows[k][0] == 0 for k in want): put('T14', 'UNVERIFIED', '比べた項目の数が 0 の比べがある：' + str(rows))   # 計画 §7：比べた項目が 0 なら未確認
+    elif sum(rows[k][1] for k in want) == 0 and any(rows[k][2] for k in want): put('T14', 'UNVERIFIED', '新しく不合格は 0 だが、消えた項目がある比べがある（確かめられない）：' + '；'.join(k for k in want if rows[k][2]))
+    else:
+        nf = sum(rows[k][1] for k in want)
+        put('T14', 'PASS' if nf == 0 else 'FAIL', '；'.join(f'{k}：新しく不合格 {rows[k][1]}（比べた項目 {rows[k][0]}）' for k in want) + '（基準 どれも 0）')
 
 # ---- T15 独立した審査 ----
 t15 = T('t15_review.txt')

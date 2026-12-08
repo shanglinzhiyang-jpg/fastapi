@@ -7,7 +7,10 @@
 #     (1) A で不合格でなかった項目が B で不合格（FAIL）になった
 #     (2) B だけにある項目で、不合格（FAIL）のもの
 #     (3) ログの最後の EXIT が、A で 0（または A にそのログが無い）なのに B で 0 でない
-#   あわせて書くもの（M には足さない。報告に1件ずつ書く）：消えた項目（A にあって B に無い）・合否が変わった項目の全部・B の不合格の全部。
+#   あわせて書くもの（M には足さない。報告に1件ずつ書く）：合否が変わった項目の全部・B の不合格の全部。
+#   消えた項目 K（A にあって B に無い）：直し（2026-12-08。独立した審査 B2A2-T15 の指摘5「消えた項目があっても合格になる」による。r128・r129 をくらべる前に入れた。保存の時刻を見ること）。
+#     消えた項目は M には足さないが、K が 0 でなければ「確かめられない（未確認）」とする。行の終わりに「消えた項目で未確認」と書き、JSON の vanishedUnverified を真にする。
+#     判定の台本は、M が 0 でも K が 0 でない比べを合格としない（b2a2_judge.py の T14 はこの行を読む）。
 #   行の形（判定 b2a2_judge.py／b2a_judge.py が読む）：「比べ rA→rB 比べた項目 N 新しく不合格 M 消えた項目 K 変わった項目 C」
 # 書いた時刻はファイルの保存の時刻を見ること。
 import json, os, subprocess, sys, tempfile
@@ -37,7 +40,7 @@ def one(A):
     return {'label': lab, 'A': A, 'B': B, 'compared': n, 'newFail': len(f1) + len(f2) + len(f3),
             'newFailChanged': f1, 'newFailOnlyB': f2, 'newFailExit': f3,
             'vanished': it['onlyA'], 'changed': it['changed'], 'onlyB': it['onlyB'], 'exitChanged': r['exit']['changed'],
-            'countA': r['countA'], 'countB': r['countB'], 'failB': r['failB']}
+            'countA': r['countA'], 'countB': r['countB'], 'failB': r['failB'], 'vanishedUnverified': len(it['onlyA']) > 0}
 
 
 res = [one(A) for A in As]
@@ -45,7 +48,7 @@ L = []
 for x in res:
     if 'err' in x:
         L.append('誤り ' + x['A'] + ' ' + x['err']); continue
-    L.append('比べ %s 比べた項目 %d 新しく不合格 %d 消えた項目 %d 変わった項目 %d' % (x['label'], x['compared'], x['newFail'], len(x['vanished']), len(x['changed'])))
+    L.append('比べ %s 比べた項目 %d 新しく不合格 %d 消えた項目 %d 変わった項目 %d%s' % (x['label'], x['compared'], x['newFail'], len(x['vanished']), len(x['changed']), ' 消えた項目で未確認' if x['vanishedUnverified'] else ''))
     L.append('  A の合否の数 %s・B の合否の数 %s・B の不合格 %d' % (json.dumps(x['countA'], ensure_ascii=False), json.dumps(x['countB'], ensure_ascii=False), len(x['failB'])))
     for c in x['newFailChanged']: L.append('  新しく不合格（合否が変わった） %s %s→%s' % (c[0], c[1], c[2]))
     for c in x['newFailOnlyB']: L.append('  新しく不合格（B だけ） %s %s' % (c[0], c[1]))

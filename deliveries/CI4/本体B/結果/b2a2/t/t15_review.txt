@@ -1,0 +1,195 @@
+# B2A2-T15 独立した審査：CI4 本体B-2a-2（次の球の計画からも中央を外す・strict。遊ぶ版 O57zg9・ヘッドレス headless168）
+
+判定：ship
+重大 0・中 0・軽 6
+
+- 審査した人：独立した審査役（この変更を作っていない）。書いた時刻はファイルの保存の時刻を見ること。土台は B-2a の O57zg8・headless167。
+- 見たもの：計画 `CI4_BODY_B2a2_PLAN.md`（と B-2a の計画・報告）、報告 `CI4本体B-2a-2_報告.md`、コードの差（`結果/b2a2/build/` の zzci4g・zzci4v・README・diff_html・t1_build・t1_wrap）、ガードのモジュールの全部（scratchpad の `mods_O57zg9/tm_O53_99_zzci4g.js`。`道具/b2a2/tm_O53_99_zzci4g.js` と同じ物を cmp で確かめた）、headless168 の engine.js の `finalForecast`（891〜957 行）・`finalHigh`（1484）・`finalEligible`・`finalRank`（1565〜1620）・`finalNextId`・`finalEvidence`・`finalNegotiate`（1648〜1730）・`leadDecision`（2876）・`leadAtBat` の preview（3472〜3510）・記録の `plan`（1741）・画面（2062〜2067・103437）・比較モデル（2888・86988）、試験の道具（judge・t16・rollback・rollback_ui・save_v3・ui・unit・compose・t14_cmp・quiet・q_chain・env・lane）、`結果/b2a2/t/` の出力と判定、写真 `t11/*.png`（26 枚のうち設定の窓の一番下・切りかえのあと・分析の欄の全部の写真・生中継を開いて見た）。
+- 審査で回したもの：headless168 で小さい確かめを2回（strict・巨人・種 601・advanceExactGames 3。heavy.sh の hl を通して回し、T12 の静かな時間の台本がこの2つを数えるようにした。どちらも 15 秒ほど）。読むだけで、ゲームのコード・ビルド・試験の出力は変えていない。台本と出力は付録 A・B。ほかは出力の JSON を python で数えなおしただけ。
+
+## 1. 判定の理由
+- **前の版の中の指摘1は直っている。** strict の自動の判断で、元の `finalForecast` を「中央の項目をフォークの高めに置きかえた写しの入れ物」で1回呼ぶ。元の `continuation` は `a.t==='fk'&&finalHigh(z)` の項目を自分で飛ばすので、置きかえた項目は比べから外れ、残りの項目の順と比べ方（`<`、同じ値は番号の小さい方）は元のまま。`finalForecast` の中で `o.targets` を読むのは `continuation` と `routeQ` の回る数だけで、`swingZone`・`chase` は写しの入れ物の元（`Object.create(o)`）から読まれる。中では `o` に書かない。
+- 審査の確かめ（付録 A）：写しなしで呼んだ答えと、ガードが写しで呼んだ答えを同じ判断で並べた（6,623 回）。`target`・`actual` は全部同じ（違い 0）。分岐 16,800 のうち、写しなしで中央だった 4,513（26.9%）は全部、中央でない項目に移り、値は写しなし以上。中央でなかった 12,287 は番号・値・差が全部同じ。`routeQ` の変わり方は「target の重み×分岐の差の変わり」の式どおり（349,856 個、誤差の最大 8.9e−16）。つまり、変わるのは次の球の計画とその値を使う `routeQ` だけで、ほかの計算は変わらない。
+- 数えなおし：T3 の7つの列で、自動の判断 770,483・要求・合意・対案・投手の先の球・1035 の監査の要求と最良・CENTER-02・中央の例外の理由の文がすべて 0。計画を数えた判断 679,535・終わりの球の中央 0・分岐 1,725,774・分岐の中央 0。報告の数と同じ。T16（分岐の番号が指す元の項目の中央 0／50,099）、T11（ブラウザ3日・13,468 判断で計画の中央 0）も出力どおり。legacy は T2（same_hl 167・165・state_hash・shadow の 200 場面）で土台と同じ。T1 の凍結区間の sha256 は土台と同じ。
+- 新しい中・重大の不具合は見つからなかった。乱数を引かない（T1 の grep 0、上の確かめで target が同じ）、セーブに新しいキーを足さない（T10 合格）、集計の取り消しは足した欄も写す（`cpV` が全部の欄の配列を写す。T17 (a)(b)(d) 合格）。
+- **ship は T3・T17 を合格に変えるものではない。** 判定の台本の T3・T17 は不合格のまま（基準はあとで変えない）。審査では、どちらも製品の不具合ではなく基準の書き方の誤りだと確かめた（指摘1）。T12・T14 はまだ結果が無い。
+- 気にしておくこと：strict − legacy の四球率は +0.33 ポイント（基準 +0.50 以下。B-2a は +0.21）、投手の制球の低い層は +0.57 ポイント（基準 +1.0 以下）。合格だが、次の版（B-2b）で上がる余地は小さい。
+
+## 2. 前の版の指摘の直り方
+| # | 前の版の指摘 | 直し方は計画のとおりか | 効いているか（コードと出力） |
+|---|---|---|---|
+| 1 中 | 1035 の次の球の計画が strict でも中央 | とおり（写しの入れ物・元を1回・`o` を書きかえない・`finalHigh(0)` が真でなければ読みこみで止める） | 効いている（§1。T3・T4・T5・T11・T16・付録 A）。監督の指定の判断は除いたまま（指摘2） |
+| 2 軽 | 「ガードが選びなおした判断」の説明 | とおり（5つの行に分けた） | 4つの説明は数の中身と合う。足した「次の球の計画」の説明に事実と合わない所がある（指摘4） |
+| 3 軽 | 集計の取り消しの試験が無い | T17 を足した | (a)(b)(d) 合格。(c) は数えなおしが正しいが基準の予想（rebuilt が増える）が外れた。画面と README の文は直していない（指摘1・指摘4） |
+| 4 軽 | T11 の写真が足した行と表を写していない | とおり | 直った。設定の窓の一番下（390・320、切りかえの前とあと）と、分析の欄の全部（390 で6枚・320 で7枚）を見た。表の全部の行が写っている（`t11d_panel_390.png` は前と同じく下が黒いが、全部の写真で足りている） |
+| 5 軽 | T10 の調べの出力が落ちている・日付の比べが常に真 | とおり | 直った。版3 の日付は実在する欄（`state.day`・`lastDay`・`S.done`＝[2,2,2]）。`t10_diag_v2` の legacy の出力（`t/t10_diag_headless165_legacy.log`：same=false・dayA 6・dayB 7）が B-2a の説明を裏づける。列の台本の古い版の渡しまちがいは道具と基準を変えずに回しなおした（妥当） |
+| 6 軽 | 判定の台本の T15 が数の行なしで通る | とおり | 直った。行頭の `判定：` と `重大 N・中 N・軽 N` の1行を必須にし、無ければ未確認 |
+
+## 3. 指摘（最大 8 件）
+
+### 指摘1（重さ：軽）T3・T17 の不合格は基準の書き方の誤りで、製品の不具合ではない。ただし次の版の基準を正しく書く必要がある
+- 何が：T3 は「どの列も計画を数えた数が 0 より大きい」を求めたが、ai1（flags `duelOff`）と ai3（`b2p3c2`、counterLead 1）では `finalRank` が呼ばれず（engine.js 2878 行）、計画そのものが作られない。T17 (c) は「`rebuilt` が増える」を求めたが、`liveRestoreInning` は試合采配を始めたときの印まで集計をもどしてから作りなおすので、同じ試合は「新しく開いた試合」として数えなおされ、`rebuilt` は増えない。
+- どこ：計画 §2 の T3・T17 の表、`b2a2_judge.py` の `plan_check`、`b2a2_rollback.js` の (c)。
+- なぜ問題か：不合格のまま渡すことになる（隠していないので、報告は正しい）。一方、基準を直すときに「1035 が動かない列は数えない」とだけ書くと、数えずに 0 になる穴が戻る。
+- どう確かめたか：ai1・ai3 の strict の集計は `elig` 0・`cont` 0・`planN` 0 で、自動の判断の数（44,300・46,648）とガードの lead・picks・duel が B-2a の同じ列と全部同じ（`結果/b2a/t/t3_ai*.json` とくらべた）。計画が無いので画面に出る計画も無い。T17 (c) は、作りなおしたあとの集計の `auto` が3回の表の頭で覚えた集計と全部の欄で同じ、`games` 14 のまま（`t17_rollback.json`）。コードでは `gameOf` が `OPEN` に同じ鍵があるときだけ `rebuilt` を増やし、`gRollback` が `OPEN` を印の時にもどす。
+- 直し方の案：次の版の計画で、T3 は「1035 が動く列（flags の c が 3）は planN＞0・planRouteN＞0、動かない列は自動の判断＞0 かつ elig・cont・planN・planRouteN がすべて 0」と書く（どちらの列も何かを数えたことを求める。緩めない）。T17 (c) は「作りなおしたあとの集計の全部の欄が頭の集計と同じ・games が同じ」に直し、`rebuilt` が増える道（例：同じエンジンでの liveResume。未確認）は別の項目で確かめるか、画面の説明を直す（指摘4）。
+
+### 指摘2（重さ：軽）strict でも、監督が配球サイン・ピッチアウトを出した判断の「次の球の計画」には中央が出る
+- 何が：`contOn` は `manualP(policy)` と `o.override` のときに写しを作らない。そのため配球サイン・ピッチアウトの判断では、次の球の計画（`audit.plan.endZ`・`routes`）と、その値を使う `routeQ` が中央込みで計算される。この計画は記録（engine.js 1741 行 `plan: special?null:au?.plan`）を通して画面の「次球の分岐と予測失点」「打席の計画」に出て、`h.plan`（1723 行）として次の判断の事実（`f.forecast`）にも入る。
+- どこ：zzci4g の `contOn`（45 行）。計画 §1.1 が「監督の明示の指定が無い判断のときだけ」と決めた範囲の外。
+- なぜ問題か：今の球は監督の指定でも、計画は「次の球を 1035 がどう選ぶか」の予測で、strict の 1035 は次の自動の球で中央を選ばない。中央でない配球サインの判断でも、計画に中央が出うる（その次の球は、サインを続ければ監督の区画、消せば自動で中央以外）。strict では実行されない AI の計画が画面に出る道が、監督の指定の判断だけ残っている。報告は T5 の INFO（中央の配球サイン 100 球で終わりの球の中央 16・分岐の中央 64／252）と「手動は別に数える決まりのため」と書いていて、隠してはいない。
+- どう確かめたか：コードを読んだ。T5 の出力（`t5_live.json` の signCenterPlan*）。中央でない配球サインの判断での中央の率は測っていない（未確認）。
+- 直し方の案：strict の試合では、配球サインの判断でも次の球の計画だけは写しの入れ物で計算する（今の球は `finalEligible` が配球サインの区画に限るので、変わるのは同じ区画の中の球種の順位と計画だけ。strict の試合だけ変わる）。この版のままにするなら、strict で監督の指定の判断の計画の表に「1035 の予測（strict の自動の球では中央を選ばない）」と出し、既知の制限として報告に書く。
+
+### 指摘3（重さ：軽）捕手の評価の「比較モデル（各項単独）」の比べる候補に、strict でも中央が入る（B-2a から）
+- 何が：`leadOptions` の `best[1]`・`best[2]`・`best[3]`（組み立て・適応・試合計画の項だけで見たときの最良）は、ガードが中央を外していない（ガードは `first`・`best[0]`・`picks` だけ直す）。この3つは `leadDecision` の `seqRuns`・`adaptRuns`・`planRuns`（engine.js 2888 行）に使われ、捕手の評価の画面の「比較モデル（各項単独）　組み立て …　適応 …　試合計画 …」（86988 行）に出る数に積まれる。
+- どこ：zzci4g の `guardLead`（`o.best[0]` だけ書きかえる）。前の版の審査も見落としていた。
+- なぜ問題か：strict では選べない中央の候補を基準にした「各項だけならこれだけよくなる」という数が、捕手の評価として出る。要求・合意・次の球の計画ではなく、区画は画面に出ない（数だけ）ので、重さは軽。
+- どう確かめたか：付録 B（strict・自動の 6,623 判断）で、`first`・`best[0]`・`picks` の中央は 0、`best[1]` 209・`best[2]` 224・`best[3]` 201、どれかが中央 251（3.8%）。
+- 直し方の案：strict で `best[1..3]` も中央を除いて選びなおす（`leadOptions` の項の値は入れ物に残っていないので、区間の外の `leadOptions` の式を写すか、項の値を読む口が要る）。この版でしないなら既知の制限として報告に書き、次の版の監査の「候補の出どころ」に `best[1..3]` を足す。
+
+### 指摘4（重さ：軽）分析の表の説明に、数の中身と合わない所・足りない所が残る
+- 何が：(a) 足した説明「ガード：次の球の計画 … を、中央を除いて計算した判断の数（strict の自動の判断はすべて）」は、1035 が動かない設定（T3 の ai1・ai3）では `cont` 0 なので事実と合わない。(b) 「作りなおした試合 N」がどんなときに増えるかの説明が無い。T17 (c) でイニングの頭からの作りなおしでは増えないと分かったが、計画 §2 T17 の「どれかが確かめられなければ、画面と README の文を確かめた範囲に直す」をしていない（`wordingFixed: false`）。(c) 前の版から：「3ボールになった打席の四球」の行が「監督の指定（別に数える）」の表の中にあるが、数（`threeBall`）は申告敬遠を除く全部の球（自動をふくむ）から数えている。
+- どこ：zzci4v の説明の一覧（129〜134 行あたり）・95 行（作りなおした試合）・116〜120 行（監督の指定の表）。
+- なぜ問題か：数の意味を取りちがえる。(a) は1035 を切った設定で「0 なのに『すべて』」と読める。
+- どう確かめたか：コードと写真（`t11d_full_390_03.png`・`_06.png`）を見た。T3 の ai1・ai3 の `guard.cont` 0。
+- 直し方の案：(a)「1035 FINAL が動く設定での、strict の自動の判断（1035 が動かない設定では 0）」に直す。(b) 増える場合と増えない場合を書く（指摘1の (c) の直しと合わせる）。(c) 行を自動の表に移すか、名前に「申告敬遠を除く全部の球」と書く。どれも数は変えない。
+
+### 指摘5（重さ：軽）判定の台本と道具に、合格に見せる穴が残る（T14・T12・T16）
+- 何が：(a) T14：`t14_cmp.py` は「消えた項目（A にあって B に無い）」を新しい不合格に数えず、判定は「比べた項目が 0 より大きい」しか見ない。r129 が途中で止まって項目の多くが無くても、残りに新しい不合格が無ければ合格になる。(b) T12：`b2a2_quiet.sh` の「静か」は heavy.sh の印とブラウザの数だけで決まり、heavy.sh を通さない node の試験は数えない。load は記録するが判定に使わない。(c) T16：strict の「写しを作った回数 copies」は道具が同じ `contOn` を呼んで数えた数で、ガードが本当に写しを使ったかではない（legacy の copies 0 も同じ関数なので自明）。独立の確かめは `guardCont`（legacy 0）だけで、strict の `guardCont`＝自動の判断の数は判定が見ていない。
+- どこ：`道具/b2a2/t14_cmp.py`・`b2a2_judge.py` の T14・T12・T16、`b2a2_quiet.sh` の `others()`。
+- なぜ問題か：(a) は「数えずに合格」の型。T14 はまだ回っていないので、結果が出る前に直せる。(b) は手で回した重い物が測りに重なっても quiet=1 になる。(c) は分岐の番号を実際の戻り値で調べているので、効きの確かめとしては足りている（審査の付録 A でも確かめた）。
+- どう確かめたか：台本を読んだ。
+- 直し方の案：(a) 消えた項目の数を判定に読み、0 でなければ未確認（または比べた項目が計画の 820 に届かなければ未確認）。(b) 測る間の load の最大を t12_perf.json に書き、基準の外の目安（例：1 回の測りの間の load）を INFO に出す。heavy.sh を通さない node が動いていないことも数える。(c) strict の `guardCont`＝`guardAutoN`（申告敬遠の分を除く）を判定に足す。どれも基準を厳しくする向き。
+
+### 指摘6（重さ：軽）報告に、小さい誤りと古い所がある
+- 何が：(a) §3.5「縦 320 の写真で、足した行の説明の最後の1文字『ぶ』が1行に残る」は、縦 390 の写真（`t11a_opt_bottom_390.png`）でも同じ。(b) §3.6「`t10_diag` 版2 の回しなおし：（終わったら書く）」は、legacy の側の出力 `結果/b2a2/t/t10_diag_headless165_legacy.log` がすでにある（strict の側は審査の時点でまだ動いていた）。(c) §3.1 は ai1 を「counterLead 1」と書くが、集計の flags は `duelOff`（投打対戦そのものが無く、1035 も動かない設定）。(d) 判定の T10 の文の「10日＝5日＋…」は、出力では 10 試合（day 5、`S.done` 10）。
+- どこ：報告 §3.1・§3.5・§3.6、`b2a2_judge.py` の T10 の文。
+- なぜ問題か：どれも結果の数・合否は変えないが、読み手が写真や調べの状態を取りちがえる。
+- どう確かめたか：写真と出力のファイルを見た。
+- 直し方の案：T12・T15 のあとで報告を書きなおすときに直す。
+
+## 4. 観点ごとのまとめ
+1. 抜け道：strict の自動の判断で、要求・上位4つ・投手の考え・1035 の資格と順位・予算・首振りのあとの妥協・次の球の計画（終わりの球・分岐）・`routeQ`・理由の文の「次の球」（`finalEvidence` の `future`）は、どれも中央を除いた集合から決まる。残るのは、監督の指定の判断の計画（指摘2）と、比較モデルの基準の候補（指摘3）。申告敬遠の判断は写しで計算されるが、記録の計画は `special` で null。手で決めた1球（`manualBall`）は preview の判断（自動の policy）の計画を持つが、記録では null。
+2. 写しの入れ物の影響：`finalForecast` の中で `o` の他の欄は `swingZone`・`chase` だけで、元の入れ物から読まれる（付録 A で target・actual が同じ）。`finalRank`・`finalNegotiate` は元の `o` を使い、`plan.routes` は元の `o.targets[path.id]` を引く（番号は中央でない項目を指す）。
+3. 1035 の順位の値：変わるのは `routeQ`（`base[i]` の `.05*pathDelta`、接戦でないときは `.33*pathDelta`）だけで、式どおり（付録 A）。その結果、strict の試合の結果は B-2a と変わる（README に書いてある）。四球率の差は大きくなった（§1）。
+4. legacy・shadow・pitchEngine 0：legacy は `contOn` が偽で元の呼び方（T2・T16 の legacy の `guardCont` 0）。shadow の試合は strictOf が偽で同じ。pitchEngine 0 は判断の関数を通らず、集計はすべて 0、リーグの成績と乱数が strict と legacy で同じ（T18）。
+5. 乱数・セーブ・取り消し：ガードは乱数を引かない。集計はメモリだけで、足した5つの欄も写しともどしに入る。T7（2回で同じ）・T10（版3）合格。
+6. 判定の台本と道具：基準は判定の台本の commit（12:53:55）のあとに試験が始まった（12:55、列の出力の時刻）。数えなおすと判定の数と同じ。穴は指摘5。
+7. 報告：不合格（T3・T17）と未確認（T12・T14・T15）を隠さず、原因と次の対策を書いている。言いすぎは見つからなかった。小さい誤りは指摘6。
+
+## 5. 薄めてはいけないもの
+strict の自動の要求・合意（投手の対案・投手の先の球・1035 の監査の要求と最良をふくむ）と、1035 の次の球の計画（終わりの球・分岐）が中央 0.000% で、legacy の試合が土台と同じ、ということ（指摘1の基準の書きなおしでも、「数えた数が 0 より大きい」の確かめを外さないこと）。
+
+## 6. 確かめられなかったこと（未確認）
+- T12 性能（静かな時間の測りはまだ）・T14 全体の回帰試験（r129 はまだ）。
+- 中央でない配球サイン・ピッチアウトの判断で、次の球の計画に中央が出る率（指摘2。中央の配球サインの 100 球だけ T5 にある）。
+- `rebuilt` が増える道（同じエンジンでの liveResume など）が実際にあるか（指摘1・指摘4）。
+- strict の画面の「次球の分岐と予測失点」の表そのものの写真（記録の `plan` は数えた `audit.plan` と同じ物だとコードで確かめただけ）。
+- headless168 で legacy の 2007・2013 のシーズン（T8 は B-2a の legacy の出力を使う。T2 は 2004・2011 だけ）。shadow モードで回したシーズン。
+- 1035 の順位が B-2a とくらべて判断ごとにどれだけ変わったか（T8・T9 の合計の数だけ見た）。
+- ブラウザでの切りかえの拒否（試合采配の途中・本物の途中のセーブ）、strict のセーブを古い版のブラウザで開いたとき、試合の中のピッチアウトの球（前の版の審査から残っている）。
+- `t10_diag_v2` の strict の側の出力（審査の時点で動いていた）。
+- 比較モデルの数（指摘3）が試合ごとの捕手の行のあと、どこまで残るか（セーブに入るか）。
+
+## 付録 A 審査の確かめ1（headless168。読むだけ）
+- 回し方：`cd scratchpad/harness && bash heavy.sh hl timeout 900 node work/review_b2a2/chk.js headless168 work/review_b2a2/chk.json --games 3`（13:27〜13:28）
+- 出力：
+```
+REVIEW_CHK {"hd":"headless168","games":3,"calls":6623,"on":6623,"tgtDiff":0,"actDiff":0,"br":16800,"brRawCenter":4513,"brSameOk":12287,"brSameBad":0,"brMovedOk":4513,"brMovedBad":0,"rqN":349856,"rqBad":0,"rqMaxErr":8.890457814381136e-16,"endIdNull":0,"sample":[],"guard":{"ver":"ci4g-strict-2","games":20,"autoN":6615,"req":0,"agr":0,"planN":6615,"planEndCenter":0,"planRouteN":16778,"planRouteCenter":0,"cont":6615,"err":0}}
+```
+- 台本（scratchpad の `work/review_b2a2/chk.js`）：
+```js
+// 審査 B2A2-T15 の確かめ（headless168。読むだけ。ゲームのコードは変えない）。
+// node chk.js <headlessDir> <out.json> [--games 3]
+//  strict・新しいシーズン（巨人）・種 601。ガードの finalForecast の包みを、さらに外から包む。
+//  ガードの contOn が真の呼び出しで、
+//   (1) まず同じ st・o・rates に、policy の写しに sign を足した物（ガードは監督の指定とみて元の入れ物で元の関数を呼ぶ。finalForecast の中で policy は
+//       finalFlight の quick・visit・cold しか読まない）で呼び、写しなしの答え（target・actual・continuations・routeQ）を写して取る。
+//   (2) そのあとで本当の呼び出し（ガードが写しの入れ物で呼ぶ）をして、その答えを返す（試合で使われるのはこちら。rows は呼ぶたびに上書きされる共有の入れ物）。
+//  比べること：target・actual が (1)(2) で全部同じ（o.targets を置きかえても本体の計算は変わらない）。
+//   分岐ごとに、(1) の id が中央でなければ (2) の id・value・delta が同じ。(1) の id が中央なら (2) の id は中央でなく、value は (1) 以上。
+//   routeQ：(2)−(1) が target の重み×delta の差の式どおり（ほかの変わり方が無い）。
+const fs = require('fs'), path = require('path');
+const a = process.argv.slice(2), hd = a[0], outF = a[1], opt = (k, d) => { const i = a.indexOf('--' + k); return i > 1 ? a[i + 1] : d; };
+const games = Number(opt('games', 3));
+const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
+(async () => {
+  const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
+  const H = new DotHeadless({ seed: 601, quiet: true });
+  await run(H, 'newSeason', { team: 'G' });
+  await run(H, 'setCi4Mode', { mode: 'strict' });
+  const c = { calls: 0, on: 0, tgtDiff: 0, actDiff: 0, br: 0, brRawCenter: 0, brSameOk: 0, brSameBad: 0, brMovedOk: 0, brMovedBad: 0, rqN: 0, rqBad: 0, rqMaxErr: 0, endIdNull: 0, sample: [] };
+  H.w.__rv = c;
+  H.ev(`{ const _g = finalForecast; finalForecast = function (st, o, rates, policy) {
+    const C = window.__rv; C.calls++;
+    let on = false; try { on = !!CI4G_API._test.contOn(st, o, policy); } catch (e) { on = false; }
+    if (!on) return _g.apply(this, arguments);
+    C.on++;
+    const len = o.targets.length;
+    const w1 = _g.call(this, st, o, rates, Object.assign({}, policy || {}, { sign: 99 }));
+    const t1 = Float64Array.from(w1.target.subarray(0, len * 10)), a1 = Float64Array.from(w1.actual.subarray(0, len * 10));
+    const c1 = (w1.continuations || []).map(p => p && { id: p.id, value: p.value, delta: p.delta });
+    const q1 = w1.routeQ ? Float64Array.from(w1.routeQ.subarray(0, len)) : null;
+    const w = _g.apply(this, arguments);
+    for (let i = 0; i < len * 10; i++) { if (!Object.is(w.target[i], t1[i])) { C.tgtDiff++; break; } }
+    for (let i = 0; i < len * 10; i++) { if (!Object.is(w.actual[i], a1[i])) { C.actDiff++; break; } }
+    const c2 = w.continuations || [];
+    for (let k = 0; k < 3; k++) { const p1 = c1[k], p2 = c2[k]; if (!p1 && !p2) continue; C.br++;
+      if (!p1 || !p2) { C.brSameBad++; continue; }
+      const z1 = o.targets[p1.id] ? o.targets[p1.id].z : null, z2 = o.targets[p2.id] ? o.targets[p2.id].z : null;
+      if (z1 !== 4) { if (p2.id === p1.id && Object.is(p2.value, p1.value) && Object.is(p2.delta, p1.delta)) C.brSameOk++; else { C.brSameBad++; if (C.sample.length < 5) C.sample.push({ k, p1, p2: { id: p2.id, value: p2.value } }); } }
+      else { C.brRawCenter++; if (z2 !== 4 && z2 != null && p2.value >= p1.value) C.brMovedOk++; else C.brMovedBad++; } }
+    if (q1 && w.routeQ) { const d = k => (c2[k] ? c2[k].delta : 0) - (c1[k] ? c1[k].delta : 0), db = c1[0] || c2[0] ? d(0) : 0, ds = c1[1] || c2[1] ? d(1) : 0, df = d(2);
+      for (let i = 0; i < len; i++) { const k = i * 10, T = w.target, exp = T[k] * db + (T[k + 1] + T[k + 2]) * ds + T[k + 3] * df, err = Math.abs((w.routeQ[i] - q1[i]) - exp);
+        C.rqN++; if (!Number.isFinite(w.routeQ[i]) || err > 1e-9) C.rqBad++; if (err > C.rqMaxErr) C.rqMaxErr = err; } }
+    return w; }; }`);
+  await run(H, 'advanceExactGames', { n: games });
+  const G = await run(H, 'getCi4Guard', { mode: 'strict' });
+  const out = { hd: path.basename(hd), games, ...c, guard: { ver: G.ver && G.ver.guard, games: G.games, autoN: G.auto.n, req: G.auto.reqCenter, agr: G.auto.agrCenter, planN: G.auto.planN, planEndCenter: G.auto.planEndCenter, planRouteN: G.auto.planRouteN, planRouteCenter: G.auto.planRouteCenter, cont: G.auto.guard.cont, err: G.err } };
+  fs.writeFileSync(outF, JSON.stringify(out, null, 1));
+  console.log('REVIEW_CHK', JSON.stringify(out));
+  process.exit(0);
+})().catch(e => { console.error('ERR', e.stack); process.exit(1); });
+```
+- 注：写しなしの呼び出しを先に、本当の呼び出しをあとにしたので、試合で使われる `rows` はガードの答えのまま。`finalForecast` は乱数を引かず、`finalScatter` のキャッシュは鍵だけで値が決まる。この確かめは「同じ関数を2回呼んでも答えが変わらない」ことを前提にしている（target・actual が一致したことがその裏づけ）。
+
+## 付録 B 審査の確かめ2（headless168。読むだけ）
+- 回し方：`cd scratchpad/harness && bash heavy.sh hl timeout 900 node work/review_b2a2/chk2.js headless168 work/review_b2a2/chk2.json --games 3`（13:29）
+- 出力：
+```
+REVIEW_CHK2 {"hd":"headless168","games":3,"n":6623,"first":0,"best0":0,"best1":209,"best2":224,"best3":201,"anyBest123":251,"picks":0,"guard":{"ver":"ci4g-strict-2","autoN":6615,"req":0,"agr":0,"lead":214}}
+```
+- 台本（scratchpad の `work/review_b2a2/chk2.js`）：
+```js
+// 審査 B2A2-T15 の確かめ2（headless168。読むだけ。ゲームのコードは変えない）。
+// node chk2.js <headlessDir> <out.json> [--games 3]
+//  strict・新しいシーズン（巨人）・種 601。ガードの leadOptions の包みを、さらに外から包み、戻り値 o を読むだけで数える。
+//  監督の指定が無い（policy に sign・pitchout・manualBall が無い・o.override でない）呼び出しで、o.first・o.best[0..3]・o.picks の区画が中央の数。
+//  o.best[1..3] は leadDecision の seqRuns・adaptRuns・planRuns（捕手の評価の「比較モデル（各項単独）組み立て・適応・試合計画」）にだけ使われる。
+const fs = require('fs'), path = require('path');
+const a = process.argv.slice(2), hd = a[0], outF = a[1], opt = (k, d) => { const i = a.indexOf('--' + k); return i > 1 ? a[i + 1] : d; };
+const games = Number(opt('games', 3));
+const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
+(async () => {
+  const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
+  const H = new DotHeadless({ seed: 601, quiet: true });
+  await run(H, 'newSeason', { team: 'G' });
+  await run(H, 'setCi4Mode', { mode: 'strict' });
+  const c = { n: 0, first: 0, best0: 0, best1: 0, best2: 0, best3: 0, anyBest123: 0, picks: 0 };
+  H.w.__rv2 = c;
+  H.ev(`{ const _g = leadOptions; leadOptions = function (st, policy, seed, rates) {
+    const o = _g.apply(this, arguments); const C = window.__rv2;
+    try { const P = policy || {}; if (o && !o.override && P.sign == null && !P.pitchout && !P.manualBall) { C.n++; const Z = i => i >= 0 && o.targets[i] && o.targets[i].z === 4;
+      if (Z(o.first)) C.first++; if (Z(o.best[0])) C.best0++; if (Z(o.best[1])) C.best1++; if (Z(o.best[2])) C.best2++; if (Z(o.best[3])) C.best3++;
+      if (Z(o.best[1]) || Z(o.best[2]) || Z(o.best[3])) C.anyBest123++; if (o.picks.some(Z)) C.picks++; } } catch (e) { }
+    return o; }; }`);
+  await run(H, 'advanceExactGames', { n: games });
+  const G = await run(H, 'getCi4Guard', { mode: 'strict' });
+  const out = { hd: path.basename(hd), games, ...c, guard: { ver: G.ver && G.ver.guard, autoN: G.auto.n, req: G.auto.reqCenter, agr: G.auto.agrCenter, lead: G.auto.guard.lead } };
+  fs.writeFileSync(outF, JSON.stringify(out, null, 1));
+  console.log('REVIEW_CHK2', JSON.stringify(out));
+  process.exit(0);
+})().catch(e => { console.error('ERR', e.stack); process.exit(1); });
+```
+- 注：`leadOptions` の戻りの時点（ガードのあと・`finalRank` の前）で数えた。`finalRank` は `first`・`picks` を上書きするが `best[1..3]` は変えない。判断の数 6,623 と集計の自動 6,615 の差 8 は、集計で申告敬遠（cls 3）に分かれた判断と考えられる（確かめていない）。

@@ -14,3 +14,9 @@ B2A2_T16 {"s":{"dec":19773,"copies":19773,"contN":50099,"contCenter":0,"contBadI
 EXIT t17_hl 0 end=13:12:05 others_end=[7]
 B2A2_T17HL {"a":[true,"liveAbort のあとの集計が試合采配の前と同じ"],"b":[true,"失敗して状態をもどしたあとの集計が命令の前と同じ"],"c":[false,"rebuilt が増えない・games は増えない・自動の数が 3 回の表の頭の数と同じ（数えなおさ�
 ==> t10_diag_headless165_legacy 13:12:05 others=[7]
+EXIT t10_diag_headless165_legacy 143 end=13:36:15 others_end=[5]
+==> t10_diag_headless167_legacy 13:36:15 others=[5]
+EXIT t10_diag_headless167_legacy 0 end=13:36:43 others_end=[5]
+==> t10_diag_headless167_strict 13:36:43 others=[5]
+EXIT t10_diag_headless167_strict 0 end=13:37:12 others_end=[5]
+B2A2_LANE_C_DONE 13:37:12

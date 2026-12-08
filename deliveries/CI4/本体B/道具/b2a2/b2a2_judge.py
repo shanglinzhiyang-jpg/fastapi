@@ -263,10 +263,13 @@ else:
 t14 = T('t14_reg.txt')
 if t14 is None: miss('T14', ['t14_reg.txt'])
 else:
-    rows = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in re.finditer(r'^比べ\s+(\S+)\s+比べた項目\s*(\d+)\s+新しく不合格\s*(\d+)', t14, re.M)}
+    # 直し（2026-12-08。審査 B2A2-T15 の指摘5。r129 の比べの前に入れた）：消えた項目がある比べ（t14_cmp.py が「消えた項目で未確認」と書く）は合格にしない。不合格があれば不合格、なければ未確認。
+    rows = {m.group(1): (int(m.group(2)), int(m.group(3)), bool(m.group(4))) for m in re.finditer(r'^比べ\s+(\S+)\s+比べた項目\s*(\d+)\s+新しく不合格\s*(\d+)[^\n]*?(消えた項目で未確認)?$', t14, re.M)}
     want = [k for k in rows if k.startswith('r128')], [k for k in rows if k.startswith('r126')]
     if not want[0] or not want[1]: put('T14', 'UNVERIFIED', f'r128 と r126 の両方との比べの行が無い：{sorted(rows)}')
     elif any(rows[k][0] == 0 for k in want[0] + want[1]): put('T14', 'UNVERIFIED', '比べた項目が 0 の比べがある：' + str(rows))
+    elif sum(rows[k][1] for k in want[0] + want[1]) == 0 and any(rows[k][2] for k in want[0] + want[1]):
+        put('T14', 'UNVERIFIED', '新しく不合格は 0 だが、消えた項目がある比べがある（確かめられない）：' + '；'.join(k for k in want[0] + want[1] if rows[k][2]), rows)
     else:
         nf = sum(rows[k][1] for k in want[0] + want[1])
         put('T14', 'PASS' if nf == 0 else 'FAIL', '；'.join(f'{k}：新しく不合格 {rows[k][1]}（比べた項目 {rows[k][0]}）' for k in want[0] + want[1]) + '（基準 どちらも 0）', rows)
