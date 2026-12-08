@@ -1,0 +1,4 @@
+heavy.sh: browser を待つ（見積もりの合計 12600 MiB＋2600／上限 13500・空き 11944 MiB・browser 0 big 0 zh 1 meas 0 hl 1）
+heavy.sh: browser を 706 秒待って始めた
+{"run":0,"loadEventMs":2755,"bootReadyMs":2790,"heapTitle":{"usedMB":69.2,"totalMB":81.2,"nodes":2201,"listeners":81},"loadStateMs":503,"heapLoaded":{"usedMB":108.1,"totalMB":172,"nodes":2125,"listeners":88},"saveMs":[512,481,415],"dayMs":[5101,5297,4237,5318,3657],"frameMs":{"median":33.4,"max":50.1},"heapAfterDays":{"usedMB":340.9,"totalMB":401.5,"nodes":2124,"listeners":127},"errors":[]}
+{"run":1,"loadEventMs":2292,"bootReadyMs":2333,"heapTitle":{"usedMB":69.4,"totalMB":81.5,"nodes":2201,"listeners":81},"loadStateMs":167,"heapLoaded":{"usedMB":132.5,"totalMB":172.5,"nodes":2125,"listeners":88},"saveMs":[409,277,264],"dayMs":[3295,3739,2609,3821,2912],"frameMs":{"median":33.3,"max":50.1},"heapAfterDays":{"usedMB":385,"totalMB":439,"nodes":2124,"listeners":127},"errors":[]}
