@@ -1180,6 +1180,7 @@ out/r112/started.txt:r112 start 00:05:53
 out/r112/wait_go.out:R112-DONE 02:58:44
 out/r112/wait_go.out:r112 start 00:05:53
 out/r113/bp5_map.log:EXIT 1
+out/r113/dbui03_rerun/lane.out:EXIT ze6_a 0 end=06:08:51 load=7.85
 out/r113/dbui03_rerun/lane.out:EXIT ze7_a 0 end=06:05:47 load=6.26
 out/r113/dbui03_rerun/lane.out:PASS DBUI-03
 out/r113/done.txt:R101-DONE
@@ -1356,6 +1357,7 @@ out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not 
 out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not defined' } errs 0 haikyu:ok:1278ms ci4plog:ok:934ms catcher:ok:2563ms cols [{"y":2004,"np":267667,"hx":267667}]
 out/s32/shb_rerun.out:EXIT shB_157 0 end=02:52:31
 out/s32/shb_rerun.out:SHB_RERUN_DONE 02:52:31
+out/s33/abba.out:S33_ABBA_HOLD 06:23:48 markers zh.9720 zh.9721
 out/s33/b/quiet.out:EXIT perf_zg1_1 0 end=04:20:59 others_end=[0] load=3.60
 out/s33/b/quiet.out:EXIT perf_zg1_2 0 end=04:25:14 others_end=[0] load=1.89
 out/s33/b/quiet.out:EXIT perf_zg1_3 0 end=04:26:58 others_end=[0] load=2.47
@@ -1386,6 +1388,7 @@ out/s33/b/quiet.out:S33_UI dot-npb.O57zg1.html {"ms":[340,298,294],"errs":[],"ok
 out/s33/b/quiet.out:S33_UI dot-npb.O57zg1.html {"ms":[493,414,399],"errs":[],"ok":true} errs 0 haikyu:ok:1162ms ci4plog:ok:866ms catcher:NG:33ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667
 out/s33/b/quiet.out:S33_UI dot-npb.O57zg2.html {"ms":[384,287,309],"errs":[],"ok":true} errs 0 haikyu:ok:1117ms ci4plog:ok:916ms catcher:NG:28ms cols [{"y":2004,"np":267667,"hx":267667}]
 out/s33/b/quiet.out:S33_UI dot-npb.O57zg2.html {"ms":[505,393,413],"errs":[],"ok":true} errs 0 haikyu:ok:1147ms ci4plog:ok:881ms catcher:NG:33ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667
+out/s33/order_obs.out:EXIT ord1_O57zg1 143 end=06:23:07 load=2.28
 out/s33/s33_a.out:EXIT mix_zg1_101 0 {"seed":101,"np":2031,"hx1":589,"stale":0,"games":84,"xbGames":18,"switches":120,"redo":500,"ex":[]}
 out/s33/s33_a.out:EXIT mix_zg1_102 0 {"seed":102,"np":1894,"hx1":548,"stale":8,"games":81,"xbGames":18,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk",
 out/s33/s33_a.out:EXIT mix_zg1_103 0 {"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":15,"switches":113,"redo":482,"ex":[]}
@@ -1452,7 +1455,31 @@ out/s33/uifix.out:UIFIX_DONE 06:06:18
 out/s34/build.out:BUILD_S34_DONE O57zg4 03:38:07
 out/s34/build.out:EXIT rbc 0
 out/s34/build.out:FIX_S34_OK 2
+out/s34/q/quiet.out:EXIT perf_157_legacy_1 0 end=06:13:28 others_end=[0] load=1.18
+out/s34/q/quiet.out:EXIT perf_157_legacy_2 0 end=06:15:08 others_end=[0] load=1.39
+out/s34/q/quiet.out:EXIT perf_157_legacy_3 0 end=06:16:18 others_end=[0] load=1.79
+out/s34/q/quiet.out:EXIT perf_157_legacy_4 0 end=06:18:00 others_end=[0] load=1.62
+out/s34/q/quiet.out:EXIT perf_157_legacy_5 0 end=06:19:05 others_end=[0] load=1.80
+out/s34/q/quiet.out:EXIT perf_157_shadow_1 0 end=06:14:10 others_end=[0] load=1.29
+out/s34/q/quiet.out:EXIT perf_157_shadow_2 0 end=06:15:58 others_end=[0] load=2.02
+out/s34/q/quiet.out:EXIT perf_157_shadow_3 0 end=06:16:59 others_end=[0] load=1.72
+out/s34/q/quiet.out:EXIT perf_157_shadow_4 0 end=06:18:47 others_end=[0] load=1.94
+out/s34/q/quiet.out:EXIT perf_157_shadow_5 0 end=06:19:46 others_end=[0] load=1.53
+out/s34/q/quiet.out:EXIT perf_162_legacy_1 0 end=06:13:48 others_end=[0] load=1.14
+out/s34/q/quiet.out:EXIT perf_162_legacy_2 0 end=06:14:50 others_end=[0] load=1.34
+out/s34/q/quiet.out:EXIT perf_162_legacy_3 0 end=06:16:36 others_end=[0] load=1.65
+out/s34/q/quiet.out:EXIT perf_162_legacy_4 0 end=06:17:41 others_end=[0] load=1.59
+out/s34/q/quiet.out:EXIT perf_162_legacy_5 0 end=06:19:24 others_end=[0] load=1.65
+out/s34/q/quiet.out:EXIT perf_162_shadow_1 0 end=06:14:32 others_end=[0] load=1.28
+out/s34/q/quiet.out:EXIT perf_162_shadow_2 0 end=06:15:34 others_end=[0] load=1.74
+out/s34/q/quiet.out:EXIT perf_162_shadow_3 0 end=06:17:23 others_end=[0] load=1.65
+out/s34/q/quiet.out:EXIT perf_162_shadow_4 0 end=06:18:24 others_end=[0] load=1.71
+out/s34/q/quiet.out:EXIT perf_162_shadow_5 0 end=06:20:08 others_end=[0] load=1.58
+out/s34/q/quiet.out:EXIT perf_zg2_1 0 end=06:21:02 others_end=[0] load=1.74
+out/s34/q/quiet.out:EXIT perf_zg2b_1 0 end=06:22:58 others_end=[0] load=2.31
+out/s34/q/quiet.out:EXIT perf_zg4_1 0 end=06:21:59 others_end=[0] load=2.22
 out/s34/q/quiet.out:S34_QUIET_HOLD 06:08:08 markers zh.21155 zh.21156
+out/s34/q/quiet.out:S34_QUIET_WAIT quiet=1 waited=301s others=0 06:13:09
 out/s34/ref_lane.out:EXIT ref2_157 0 end=04:13:29
 out/s34/ref_lane.out:EXIT ref2_162 0 end=04:10:24
 out/s34/ref_lane.out:EXIT ref_157 0 end=04:07:06
