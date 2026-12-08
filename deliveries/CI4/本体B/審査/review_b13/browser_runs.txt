@@ -1,0 +1,82 @@
+## 測った順（perf）。周 k の中の位置 j、版、時刻、始めの others・load、終わりの値・others
+1 0 zg3 ('10:55:43', '0', '1.41') ('0', '10:56:45', '0') {'bootReadyMs': 2646, 'loadStateMs': 124, 'saveMs': 295, 'dayMs': 2807, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 331.6} runs 3
+1 1 zg5 ('10:56:45', '0', '1.54') ('0', '10:57:46', '0') {'bootReadyMs': 2443, 'loadStateMs': 126, 'saveMs': 324, 'dayMs': 2707, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 331.3} runs 3
+1 2 zg5sh ('10:57:46', '0', '1.69') ('0', '10:58:59', '0') {'bootReadyMs': 2523, 'loadStateMs': 144, 'saveMs': 327, 'dayMs': 3496, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 385.7} runs 3
+1 3 zg3b ('10:58:59', '0', '1.64') ('0', '10:59:57', '0') {'bootReadyMs': 2258, 'loadStateMs': 116, 'saveMs': 304, 'dayMs': 2587, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 338.3} runs 3
+2 0 zg5 ('10:59:57', '0', '1.45') ('0', '11:01:02', '0') {'bootReadyMs': 2382, 'loadStateMs': 99, 'saveMs': 337, 'dayMs': 2834, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 337.2} runs 3
+2 1 zg5sh ('11:01:02', '0', '1.48') ('0', '11:02:10', '0') {'bootReadyMs': 2341, 'loadStateMs': 102, 'saveMs': 259, 'dayMs': 3081, 'frameMedianMs': 33.3, 'heapAfterDaysMB': 368.1} runs 3
+2 2 zg3b ('11:02:10', '0', '1.75') ('0', '11:03:09', '0') {'bootReadyMs': 2353, 'loadStateMs': 95, 'saveMs': 287, 'dayMs': 2780, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 349.6} runs 3
+2 3 zg3 ('11:03:09', '0', '1.99') ('0', '11:04:09', '0') {'bootReadyMs': 2363, 'loadStateMs': 119, 'saveMs': 259, 'dayMs': 2631, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 348.2} runs 3
+3 0 zg5sh ('11:04:09', '0', '1.95') ('0', '11:05:17', '0') {'bootReadyMs': 2262, 'loadStateMs': 102, 'saveMs': 307, 'dayMs': 3444, 'frameMedianMs': 33.3, 'heapAfterDaysMB': 361.3} runs 3
+3 1 zg3b ('11:05:17', '0', '1.99') ('0', '11:06:22', '0') {'bootReadyMs': 2385, 'loadStateMs': 115, 'saveMs': 367, 'dayMs': 3127, 'frameMedianMs': 33.3, 'heapAfterDaysMB': 331.8} runs 3
+3 2 zg3 ('11:06:22', '0', '1.82') ('0', '11:07:24', '0') {'bootReadyMs': 2553, 'loadStateMs': 113, 'saveMs': 299, 'dayMs': 2751, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 326} runs 3
+3 3 zg5 ('11:07:24', '0', '1.64') ('0', '11:08:26', '0') {'bootReadyMs': 2432, 'loadStateMs': 119, 'saveMs': 313, 'dayMs': 2827, 'frameMedianMs': 50, 'heapAfterDaysMB': 343.8} runs 3
+4 0 zg3b ('11:08:26', '0', '1.99') ('0', '11:09:24', '0') {'bootReadyMs': 2220, 'loadStateMs': 101, 'saveMs': 306, 'dayMs': 2517, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 335.5} runs 3
+4 1 zg3 ('11:09:24', '0', '1.95') ('0', '11:10:19', '0') {'bootReadyMs': 2354, 'loadStateMs': 91, 'saveMs': 268, 'dayMs': 2416, 'frameMedianMs': 33.3, 'heapAfterDaysMB': 338} runs 3
+4 2 zg5 ('11:10:19', '0', '1.99') ('0', '11:11:21', '0') {'bootReadyMs': 2297, 'loadStateMs': 90, 'saveMs': 299, 'dayMs': 2777, 'frameMedianMs': 33.3, 'heapAfterDaysMB': 337.5} runs 3
+4 3 zg5sh ('11:11:21', '0', '1.55') ('0', '11:12:31', '0') {'bootReadyMs': 2320, 'loadStateMs': 98, 'saveMs': 328, 'dayMs': 3240, 'frameMedianMs': 33.3, 'heapAfterDaysMB': 348.8} runs 3
+5 0 zg3 ('11:12:31', '0', '1.75') ('0', '11:13:28', '0') {'bootReadyMs': 2244, 'loadStateMs': 106, 'saveMs': 287, 'dayMs': 2518, 'frameMedianMs': 33.3, 'heapAfterDaysMB': 327.4} runs 3
+5 1 zg5 ('11:13:28', '0', '1.72') ('0', '11:14:30', '0') {'bootReadyMs': 2596, 'loadStateMs': 116, 'saveMs': 338, 'dayMs': 2787, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 341.4} runs 3
+5 2 zg5sh ('11:14:30', '0', '1.69') ('0', '11:15:38', '0') {'bootReadyMs': 2282, 'loadStateMs': 127, 'saveMs': 324, 'dayMs': 3258, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 378.8} runs 3
+5 3 zg3b ('11:15:38', '0', '1.85') ('0', '11:16:39', '0') {'bootReadyMs': 2449, 'loadStateMs': 103, 'saveMs': 309, 'dayMs': 2628, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 327.9} runs 3
+6 0 zg5 ('11:16:39', '0', '1.85') ('0', '11:17:44', '0') {'bootReadyMs': 2444, 'loadStateMs': 116, 'saveMs': 301, 'dayMs': 2934, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 334.4} runs 3
+6 1 zg5sh ('11:17:44', '0', '1.88') ('0', '11:18:57', '0') {'bootReadyMs': 2327, 'loadStateMs': 143, 'saveMs': 334, 'dayMs': 3477, 'frameMedianMs': 50, 'heapAfterDaysMB': 370.7} runs 3
+6 2 zg3b ('11:18:57', '0', '2.00') ('0', '11:19:57', '0') {'bootReadyMs': 2214, 'loadStateMs': 104, 'saveMs': 292, 'dayMs': 2649, 'frameMedianMs': 33.4, 'heapAfterDaysMB': 325.7} runs 3
+6 3 zg3 ('11:19:57', '0', '1.57') ('0', '11:21:01', '0') {'bootReadyMs': 2471, 'loadStateMs': 109, 'saveMs': 279, 'dayMs': 2759, 'frameMedianMs': 50, 'heapAfterDaysMB': 356.2} runs 3
+## 版ごとの1回ごとの値（周 1〜6）と中央
+zg3 bootReadyMs [2646, 2363, 2553, 2354, 2244, 2471] 中央 2417.0 最小 2244 最大 2646
+zg3 loadStateMs [124, 119, 113, 91, 106, 109] 中央 111.0 最小 91 最大 124
+zg3 saveMs [295, 259, 299, 268, 287, 279] 中央 283.0 最小 259 最大 299
+zg3 dayMs [2807, 2631, 2751, 2416, 2518, 2759] 中央 2691.0 最小 2416 最大 2807
+zg3 frameMedianMs [33.4, 33.4, 33.4, 33.3, 33.3, 50] 中央 33.4 最小 33.3 最大 50
+zg3 heapAfterDaysMB [331.6, 348.2, 326, 338, 327.4, 356.2] 中央 334.8 最小 326 最大 356.2
+zg5 bootReadyMs [2443, 2382, 2432, 2297, 2596, 2444] 中央 2437.5 最小 2297 最大 2596
+zg5 loadStateMs [126, 99, 119, 90, 116, 116] 中央 116.0 最小 90 最大 126
+zg5 saveMs [324, 337, 313, 299, 338, 301] 中央 318.5 最小 299 最大 338
+zg5 dayMs [2707, 2834, 2827, 2777, 2787, 2934] 中央 2807.0 最小 2707 最大 2934
+zg5 frameMedianMs [33.4, 33.4, 50, 33.3, 33.4, 33.4] 中央 33.4 最小 33.3 最大 50
+zg5 heapAfterDaysMB [331.3, 337.2, 343.8, 337.5, 341.4, 334.4] 中央 337.35 最小 331.3 最大 343.8
+zg5sh bootReadyMs [2523, 2341, 2262, 2320, 2282, 2327] 中央 2323.5 最小 2262 最大 2523
+zg5sh loadStateMs [144, 102, 102, 98, 127, 143] 中央 114.5 最小 98 最大 144
+zg5sh saveMs [327, 259, 307, 328, 324, 334] 中央 325.5 最小 259 最大 334
+zg5sh dayMs [3496, 3081, 3444, 3240, 3258, 3477] 中央 3351.0 最小 3081 最大 3496
+zg5sh frameMedianMs [33.4, 33.3, 33.3, 33.3, 33.4, 50] 中央 33.349999999999994 最小 33.3 最大 50
+zg5sh heapAfterDaysMB [385.7, 368.1, 361.3, 348.8, 378.8, 370.7] 中央 369.4 最小 348.8 最大 385.7
+zg3b bootReadyMs [2258, 2353, 2385, 2220, 2449, 2214] 中央 2305.5 最小 2214 最大 2449
+zg3b loadStateMs [116, 95, 115, 101, 103, 104] 中央 103.5 最小 95 最大 116
+zg3b saveMs [304, 287, 367, 306, 309, 292] 中央 305.0 最小 287 最大 367
+zg3b dayMs [2587, 2780, 3127, 2517, 2628, 2649] 中央 2638.5 最小 2517 最大 3127
+zg3b frameMedianMs [33.4, 33.4, 33.3, 33.4, 33.4, 33.4] 中央 33.4 最小 33.3 最大 33.4
+zg3b heapAfterDaysMB [338.3, 349.6, 331.8, 335.5, 327.9, 325.7] 中央 333.65 最小 325.7 最大 349.6
+## 予算（zg3 に対して）：この版 legacy（zg5）と同じ版どうし（zg3b）
+bootReadyMs zg3 2417.0 予算 2537.85 zg5 2437.5 ok True 比 1.0085 | zg3b 2305.5 ok True 比 0.9539
+loadStateMs zg3 111.0 予算 116.55 zg5 116.0 ok True 比 1.045 | zg3b 103.5 ok True 比 0.9324
+saveMs zg3 283.0 予算 297.15 zg5 318.5 ok False 比 1.1254 | zg3b 305.0 ok False 比 1.0777
+dayMs zg3 2691.0 予算 2744.82 zg5 2807.0 ok False 比 1.0431 | zg3b 2638.5 ok True 比 0.9805
+frameMedianMs zg3 33.4 予算 36.74 zg5 33.4 ok True 比 1.0 | zg3b 33.4 ok True 比 1.0
+heapAfterDaysMB zg3 334.8 予算 339.8 zg5 337.35 ok True 比 1.0076 | zg3b 333.65 ok True 比 0.9966
+## 周の中の位置 j ごとの dayMs・saveMs（どの版も）
+dayMs 位置 0 中央 2820.5 [('zg3', 1, 2807), ('zg3', 5, 2518), ('zg5', 2, 2834), ('zg5', 6, 2934), ('zg5sh', 3, 3444), ('zg3b', 4, 2517)]
+dayMs 位置 1 中央 2934.0 [('zg3', 4, 2416), ('zg5', 1, 2707), ('zg5', 5, 2787), ('zg5sh', 2, 3081), ('zg5sh', 6, 3477), ('zg3b', 3, 3127)]
+dayMs 位置 2 中央 2778.5 [('zg3', 3, 2751), ('zg5', 4, 2777), ('zg5sh', 1, 3496), ('zg5sh', 5, 3258), ('zg3b', 2, 2780), ('zg3b', 6, 2649)]
+dayMs 位置 3 中央 2695.0 [('zg3', 2, 2631), ('zg3', 6, 2759), ('zg5', 3, 2827), ('zg5sh', 4, 3240), ('zg3b', 1, 2587), ('zg3b', 5, 2628)]
+saveMs 位置 0 中央 303.5 [('zg3', 1, 295), ('zg3', 5, 287), ('zg5', 2, 337), ('zg5', 6, 301), ('zg5sh', 3, 307), ('zg3b', 4, 306)]
+saveMs 位置 1 中央 329.0 [('zg3', 4, 268), ('zg5', 1, 324), ('zg5', 5, 338), ('zg5sh', 2, 259), ('zg5sh', 6, 334), ('zg3b', 3, 367)]
+saveMs 位置 2 中央 299.0 [('zg3', 3, 299), ('zg5', 4, 299), ('zg5sh', 1, 327), ('zg5sh', 5, 324), ('zg3b', 2, 287), ('zg3b', 6, 292)]
+saveMs 位置 3 中央 306.5 [('zg3', 2, 259), ('zg3', 6, 279), ('zg5', 3, 313), ('zg5sh', 4, 328), ('zg3b', 1, 304), ('zg3b', 5, 309)]
+## 版ごとの位置（周 1〜6）
+zg3 [0, 3, 2, 1, 0, 3]
+zg5 [1, 0, 3, 2, 1, 0]
+zg5sh [2, 1, 0, 3, 2, 1]
+zg3b [3, 2, 1, 0, 3, 2]
+## 対の比べ（同じ周の zg5 と zg3。周ごとの比）
+dayMs zg5/zg3 [0.9644, 1.0772, 1.0276, 1.1494, 1.1068, 1.0634] 中央 1.0703 | zg3b/zg3 [0.9216, 1.0566, 1.1367, 1.0418, 1.0437, 0.9601] 中央 1.04275
+saveMs zg5/zg3 [1.0983, 1.3012, 1.0468, 1.1157, 1.1777, 1.0789] 中央 1.107 | zg3b/zg3 [1.0305, 1.1081, 1.2274, 1.1418, 1.0767, 1.0466] 中央 1.0924
+## GC のあとのヒープ（gc_*）
+zg3 [99.5, 99.9, 99.2, 100, 100, 99.8] 中央 99.85
+zg5 [99.7, 99.6, 99.4, 99.9, 100.3, 99.4] 中央 99.65
+zg5sh [119.3, 121.2, 119.8, 120.5, 120.9, 119.4] 中央 120.15
+zg3b [99.2, 99.2, 98.7, 99.4, 98.7, 98.9] 中央 99.05000000000001
+## 静かな時間の印
+ブラウザの回の数 48 始め・終わりの others が 0 でない・終わりの値が 0 でない回 []
+load の範囲（ブラウザの始め） 1.38 2.04
