@@ -1,0 +1,42 @@
+{
+ "days": 1,
+ "seed": 41,
+ "msBrowser": 2831,
+ "msHeadless": 0,
+ "same": true,
+ "diff": [],
+ "phys": {
+  "mode": "legacy",
+  "browser": {
+   "inst": false,
+   "decided": 0
+  },
+  "headless": {
+   "inst": false,
+   "decided": 0
+  }
+ },
+ "physOk": null,
+ "browser": {
+  "day": 3,
+  "done": 4,
+  "st": "760718866dabd5dd",
+  "bs": "312f56dd59e29949",
+  "ps": "5cd2b79b8f4ce904",
+  "log": "cfceb3a24b61cf4f",
+  "hrp": "4fcd596550efb707",
+  "apa": "ee8009a7569cc7b2"
+ },
+ "headless": {
+  "day": 3,
+  "done": 4,
+  "st": "760718866dabd5dd",
+  "bs": "312f56dd59e29949",
+  "ps": "5cd2b79b8f4ce904",
+  "log": "cfceb3a24b61cf4f",
+  "hrp": "4fcd596550efb707",
+  "apa": "ee8009a7569cc7b2"
+ },
+ "headlessErrors": [],
+ "browserErrors": []
+}
