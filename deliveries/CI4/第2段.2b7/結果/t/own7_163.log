@@ -1,0 +1,11 @@
+heavy.sh: hl を待つ（見積もりの合計 10600 MiB＋4000／上限 13500・空き 11540 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: line 60: /proc/32217/cmdline: No such file or directory
+heavy.sh: line 60: /proc/32247/cmdline: No such file or directory
+heavy.sh: line 60: /proc/32248/cmdline: No such file or directory
+heavy.sh: hl を 181 秒待って始めた
+PASS B7-COND {"seed":31,"from":2,"games":[2,3],"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless163","engineSha256":"c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","liveSha256":"b026a82e294a2e8e59825917796b92b73f00e51f2dc13db985521ac2bef993b7","readmeSha256":"98da54bd283939abd31c3832a8896eed08011cc44d624d4c69da7d214808da0f"}
+PASS B7-T2 {"missing":[],"stillThere":[],"secChars":4275}
+PASS B7-T3a {"markedPA":89,"rows":281,"cover":{"s0":6,"s1":6,"s2":6,"s3":6,"s4":6,"s5":6,"s6":6,"s7":6,"s8":6,"s9":6,"s10":6,"s11":6,"s12":6,"po":6,"sp":5},"missingKinds":[],"bad":[],"badN":0,"managerOutside":[],"managerOutsideN":0}
+PASS B7-T3b {"ibbpo":{"pa":2,"rows":4,"bad":[]},"autopo":{"pa":4,"rowsAfter":223,"bad":[],"badN":0},"tally":{"C|":223}}
+PASS B7-T3c {"per":[{"pa":2,"kind":"s7","rows":4,"bad":[]},{"pa":3,"kind":"po","rows":5,"bad":[]}],"managerRows":0}
+CI4B7_DONE 5 PASS 0 FAIL 0 UNVERIFIED

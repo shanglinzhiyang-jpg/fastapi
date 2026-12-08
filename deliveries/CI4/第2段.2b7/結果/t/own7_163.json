@@ -1,0 +1,1031 @@
+{
+ "hd": "headless163",
+ "checks": [
+  {
+   "id": "B7-COND",
+   "d": "試験の条件（種・セーブ・engine.js・headless-api.js・headless-live.js・README の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "from": 2,
+    "games": [
+     2,
+     3
+    ],
+    "save": "pq_state.json",
+    "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+    "hd": "headless163",
+    "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "liveSha256": "b026a82e294a2e8e59825917796b92b73f00e51f2dc13db985521ac2bef993b7",
+    "readmeSha256": "98da54bd283939abd31c3832a8896eed08011cc44d624d4c69da7d214808da0f"
+   }
+  },
+  {
+   "id": "B7-T2",
+   "d": "README の第2段.2b の節に決めた言葉があり、消す言葉が無い",
+   "st": "PASS",
+   "v": {
+    "missing": [],
+    "stillThere": [],
+    "secChars": 4275
+   }
+  },
+  {
+   "id": "B7-T3a",
+   "d": "印を付けた打席の自分の球団の行が、どれも exception 'MANAGER'・source 'M'・forced 真・reject 0・reason 空・req と ag のコースが指示の範囲（サインならそのコース、ウエストだけなら 9 以上）。15 種類の指示がどれも行のある打席を1つ以上持つ。MANAGER の行は印の打席だけ",
+   "st": "PASS",
+   "v": {
+    "markedPA": 89,
+    "rows": 281,
+    "cover": {
+     "s0": 6,
+     "s1": 6,
+     "s2": 6,
+     "s3": 6,
+     "s4": 6,
+     "s5": 6,
+     "s6": 6,
+     "s7": 6,
+     "s8": 6,
+     "s9": 6,
+     "s10": 6,
+     "s11": 6,
+     "s12": 6,
+     "po": 6,
+     "sp": 5
+    },
+    "missingKinds": [],
+    "bad": [],
+    "badN": 0,
+    "managerOutside": [],
+    "managerOutsideN": 0
+   }
+  },
+  {
+   "id": "B7-T3b",
+   "d": "ibb＋pitchout を出した打席の自分の球団の行は、どれも exception 'MANUAL'・source 'M'。V.cmd.sign=5 と auto:'pit'＋pitchout を出した打席から試合の終わりまでの行に、exception 'MANAGER' の行と、source 'M' で MANUAL でない行が無い",
+   "st": "PASS",
+   "v": {
+    "ibbpo": {
+     "pa": 2,
+     "rows": 4,
+     "bad": []
+    },
+    "autopo": {
+     "pa": 4,
+     "rowsAfter": 223,
+     "bad": [],
+     "badN": 0
+    },
+    "tally": {
+     "C|": 223
+    }
+   }
+  },
+  {
+   "id": "B7-T3c",
+   "d": "試験の中だけで N.gopt.counterLead を 1 にした試合で、サイン 7 とウエストの打席の自分の球団の行が、どれも exception null・source 'M'・forced 真・risk null・reject 0・req と ag のコースが指示の範囲。その試合に exception 'MANAGER' の行が無い",
+   "st": "PASS",
+   "v": {
+    "per": [
+     {
+      "pa": 2,
+      "kind": "s7",
+      "rows": 4,
+      "bad": []
+     },
+     {
+      "pa": 3,
+      "kind": "po",
+      "rows": 5,
+      "bad": []
+     }
+    ],
+    "managerRows": 0
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "from": 2,
+   "games": [
+    2,
+    3
+   ],
+   "save": "pq_state.json",
+   "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+   "hd": "headless163",
+   "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "liveSha256": "b026a82e294a2e8e59825917796b92b73f00e51f2dc13db985521ac2bef993b7",
+   "readmeSha256": "98da54bd283939abd31c3832a8896eed08011cc44d624d4c69da7d214808da0f"
+  },
+  "t3a": {
+   "runs": [
+    {
+     "games": 2,
+     "pre": null,
+     "marks": 39,
+     "noV": false,
+     "live": {
+      "ok": true,
+      "done": true
+     },
+     "cmdErr": null,
+     "my": "G",
+     "lastKey": "2005/R/36/14/G/C",
+     "lastOwn": true,
+     "rows": 126,
+     "excluded": {
+      "opponent": 475,
+      "otherGames": 0
+     },
+     "manager": 121,
+     "manual": 0,
+     "srcM": 121,
+     "save": "fcc04c4aa3ff366b",
+     "rng": "950863347"
+    },
+    {
+     "games": 3,
+     "pre": null,
+     "marks": 50,
+     "noV": false,
+     "live": {
+      "ok": true,
+      "done": true
+     },
+     "cmdErr": null,
+     "my": "G",
+     "lastKey": "2005/R/37/17/S/G",
+     "lastOwn": true,
+     "rows": 160,
+     "excluded": {
+      "opponent": 450,
+      "otherGames": 0
+     },
+     "manager": 160,
+     "manual": 0,
+     "srcM": 160,
+     "save": "353c27677a5c1fe7",
+     "rng": "2025087367"
+    }
+   ],
+   "per": [
+    {
+     "g": 2,
+     "pa": 2,
+     "kind": "s0",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 3,
+     "kind": "s1",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 4,
+     "kind": "s2",
+     "rows": 6,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 10,
+     "kind": "s3",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 11,
+     "kind": "s4",
+     "rows": 7,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 12,
+     "kind": "s5",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 13,
+     "kind": "s6",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 17,
+     "kind": "s7",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 18,
+     "kind": "s8",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 19,
+     "kind": "s9",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 20,
+     "kind": "s10",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 25,
+     "kind": "s11",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 26,
+     "kind": "s12",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 27,
+     "kind": "po",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 28,
+     "kind": "sp",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 33,
+     "kind": "s0",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 34,
+     "kind": "s1",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 35,
+     "kind": "s2",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 36,
+     "kind": "s3",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 40,
+     "kind": "s4",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 41,
+     "kind": "s5",
+     "rows": 6,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 42,
+     "kind": "s6",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 43,
+     "kind": "s7",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 47,
+     "kind": "s8",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 48,
+     "kind": "s9",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 49,
+     "kind": "s10",
+     "rows": 6,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 50,
+     "kind": "s11",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 51,
+     "kind": "s12",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 52,
+     "kind": "po",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 59,
+     "kind": "sp",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 60,
+     "kind": "s0",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 61,
+     "kind": "s1",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 62,
+     "kind": "s2",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 63,
+     "kind": "s3",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 69,
+     "kind": "s4",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 70,
+     "kind": "s5",
+     "rows": 6,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 71,
+     "kind": "s6",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 72,
+     "kind": "s7",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 2,
+     "pa": 73,
+     "kind": "s8",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 7,
+     "kind": "s9",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 8,
+     "kind": "s10",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 9,
+     "kind": "s11",
+     "rows": 6,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 10,
+     "kind": "s12",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 11,
+     "kind": "po",
+     "rows": 7,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 12,
+     "kind": "sp",
+     "rows": 6,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 13,
+     "kind": "s0",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 14,
+     "kind": "s1",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 20,
+     "kind": "s2",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 21,
+     "kind": "s3",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 22,
+     "kind": "s4",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 26,
+     "kind": "s5",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 27,
+     "kind": "s6",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 28,
+     "kind": "s7",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 29,
+     "kind": "s8",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 30,
+     "kind": "s9",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 35,
+     "kind": "s10",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 36,
+     "kind": "s11",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 37,
+     "kind": "s12",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 38,
+     "kind": "po",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 39,
+     "kind": "sp",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 40,
+     "kind": "s0",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 41,
+     "kind": "s1",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 42,
+     "kind": "s2",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 48,
+     "kind": "s3",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 49,
+     "kind": "s4",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 50,
+     "kind": "s5",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 54,
+     "kind": "s6",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 55,
+     "kind": "s7",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 56,
+     "kind": "s8",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 57,
+     "kind": "s9",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 58,
+     "kind": "s10",
+     "rows": 7,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 59,
+     "kind": "s11",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 60,
+     "kind": "s12",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 61,
+     "kind": "po",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 62,
+     "kind": "sp",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 67,
+     "kind": "s0",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 68,
+     "kind": "s1",
+     "rows": 3,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 69,
+     "kind": "s2",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 70,
+     "kind": "s3",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 75,
+     "kind": "s4",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 76,
+     "kind": "s5",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 77,
+     "kind": "s6",
+     "rows": 1,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 78,
+     "kind": "s7",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 79,
+     "kind": "s8",
+     "rows": 2,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 80,
+     "kind": "s9",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 81,
+     "kind": "s10",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 82,
+     "kind": "s11",
+     "rows": 5,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 83,
+     "kind": "s12",
+     "rows": 4,
+     "bad": 0
+    },
+    {
+     "g": 3,
+     "pa": 84,
+     "kind": "po",
+     "rows": 2,
+     "bad": 0
+    }
+   ],
+   "cover": {
+    "s0": 6,
+    "s1": 6,
+    "s2": 6,
+    "s3": 6,
+    "s4": 6,
+    "s5": 6,
+    "s6": 6,
+    "s7": 6,
+    "s8": 6,
+    "s9": 6,
+    "s10": 6,
+    "s11": 6,
+    "s12": 6,
+    "po": 6,
+    "sp": 5
+   }
+  },
+  "t3b": {
+   "run": {
+    "games": 2,
+    "pre": null,
+    "marks": 3,
+    "noV": false,
+    "live": {
+     "ok": true,
+     "done": true
+    },
+    "cmdErr": null,
+    "my": "G",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "rows": 235,
+    "excluded": {
+     "opponent": 437,
+     "otherGames": 0
+    },
+    "manager": 0,
+    "manual": 4,
+    "srcM": 4,
+    "save": "3551a9acfee0298f",
+    "rng": "750159086"
+   },
+   "marks": [
+    {
+     "pa": 2,
+     "kind": "ibbpo",
+     "inning": 1,
+     "half": "top"
+    },
+    {
+     "pa": 3,
+     "kind": "none",
+     "inning": 1,
+     "half": "top"
+    },
+    {
+     "pa": 4,
+     "kind": "autopo",
+     "inning": 1,
+     "half": "top"
+    }
+   ],
+   "ibRows": [
+    {
+     "key": "2005/R/36/14/G/C",
+     "id": "2005/R/36/14/G/C:2:1:p2:p47:p283:0",
+     "pa": 2,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      11
+     ],
+     "ag": [
+      "st",
+      11
+     ],
+     "reject": 0,
+     "reason": [],
+     "source": "M",
+     "forced": true,
+     "exception": "MANUAL",
+     "risk": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/36/14/G/C",
+     "id": "2005/R/36/14/G/C:2:2:p2:p47:p283:0",
+     "pa": 2,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      11
+     ],
+     "ag": [
+      "st",
+      11
+     ],
+     "reject": 0,
+     "reason": [],
+     "source": "M",
+     "forced": true,
+     "exception": "MANUAL",
+     "risk": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/36/14/G/C",
+     "id": "2005/R/36/14/G/C:2:3:p2:p47:p283:0",
+     "pa": 2,
+     "n": 3,
+     "team": "G",
+     "req": [
+      "st",
+      11
+     ],
+     "ag": [
+      "st",
+      11
+     ],
+     "reject": 0,
+     "reason": [],
+     "source": "M",
+     "forced": true,
+     "exception": "MANUAL",
+     "risk": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/36/14/G/C",
+     "id": "2005/R/36/14/G/C:2:4:p2:p47:p283:0",
+     "pa": 2,
+     "n": 4,
+     "team": "G",
+     "req": [
+      "st",
+      11
+     ],
+     "ag": [
+      "st",
+      11
+     ],
+     "reject": 0,
+     "reason": [],
+     "source": "M",
+     "forced": true,
+     "exception": "MANUAL",
+     "risk": null,
+     "k": "ball",
+     "result": "BB"
+    }
+   ],
+   "afterAuto": 223,
+   "afterAutoTally": {
+    "C|": 223
+   }
+  },
+  "t3c": {
+   "run": {
+    "games": 2,
+    "pre": {
+     "counterLeadBefore": 2,
+     "counterLeadTest": 1
+    },
+    "marks": 3,
+    "noV": false,
+    "live": {
+     "ok": true,
+     "done": true
+    },
+    "cmdErr": null,
+    "my": "G",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "rows": 143,
+    "excluded": {
+     "opponent": 488,
+     "otherGames": 0
+    },
+    "manager": 0,
+    "manual": 0,
+    "srcM": 9,
+    "save": "4a06e8b4511571bb",
+    "rng": "141119398"
+   },
+   "marks": [
+    {
+     "pa": 2,
+     "kind": "s7",
+     "sign": 7,
+     "po": false,
+     "inning": 1,
+     "half": "top"
+    },
+    {
+     "pa": 3,
+     "kind": "po",
+     "sign": null,
+     "po": true,
+     "inning": 1,
+     "half": "top"
+    },
+    {
+     "pa": 4,
+     "kind": "none",
+     "inning": 1,
+     "half": "top"
+    }
+   ],
+   "per": [
+    {
+     "pa": 2,
+     "kind": "s7",
+     "rows": 4,
+     "bad": []
+    },
+    {
+     "pa": 3,
+     "kind": "po",
+     "rows": 5,
+     "bad": []
+    }
+   ]
+  }
+ }
+}
