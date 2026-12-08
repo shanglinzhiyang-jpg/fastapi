@@ -10,3 +10,38 @@ new_dh DHPROG {"i":13,"day":6,"done":12}
 new_dh DHPROG {"i":23,"day":10,"done":22}
 new_dh DHPROG {"i":33,"day":15,"done":32}
 new_dh DHPROG {"i":43,"day":19,"done":42}
+new_dh DHPROG {"i":53,"day":23,"done":51}
+new_dh DHPROG {"i":63,"day":27,"done":60}
+new_dh DHPROG {"i":73,"day":30,"done":69}
+new_dh DHPROG {"i":83,"day":34,"done":78}
+new_dh DHPROG {"i":93,"day":39,"done":88}
+new_dh DHPROG {"i":103,"day":43,"done":98}
+new_dh DHPROG {"i":113,"day":47,"done":108}
+new_dh DHPROG {"i":123,"day":51,"done":116}
+new_dh DHPROG {"i":133,"day":54,"done":125}
+new_dh DHPROG {"i":143,"day":59,"done":135}
+old_dh DHPROG {"i":0,"day":1,"done":null}
+old_dh DHPROG {"i":10,"day":5,"done":10}
+old_dh DHPROG {"i":20,"day":9,"done":20}
+old_dh DHPROG {"i":23,"day":11,"done":23}
+old_dh DHPROG {"i":26,"day":12,"done":26}
+old_dh DHPROG {"i":36,"day":16,"done":36}
+old_dh DHPROG {"i":46,"day":21,"done":46}
+old_dh DHPROG {"i":56,"day":25,"done":56}
+old_dh DHPROG {"i":66,"day":29,"done":66}
+old_dh DHPROG {"i":76,"day":33,"done":76}
+old_dh DHPROG {"i":86,"day":38,"done":86}
+old_dh DHPROG {"i":96,"day":42,"done":96}
+old_dh DHPROG {"i":106,"day":46,"done":106}
+old_dh DHPROG {"i":116,"day":51,"done":116}
+old_dh DHPROG {"i":126,"day":55,"done":126}
+old_dh DHPROG {"i":136,"day":59,"done":136}
+PASS DBUI-01 ダブルヘッダーがオフ（既定）・試合采配しない・縦長の画面：「次の試合へ」を1回押すと1試合だけ（開幕の最初の1回もふくむ）。予備日の振替試合も1回で1試合で、日付は予備日、結果のまどの題は「m/dの試合」（日付が逆の「9/9〜9/8の試合」が出ない）。試合が0の回は自分の試合が雨で流れた回だけ。シーズンの140試合は日付の順。シーズンの終わりの試合日程の画面（scList）も日付の順で、140試合すべてに結果があり、予備日の振替は予備日の日付（O56j。前の版は振替のある日に1回で2試合・日付が逆） {"new":{"st0":{"dblh":"off","live":false,"portrait":true},"presses":148,"first":{"hold":true,"fab":null,"n":1,"d":["4/1"],"q":["4/1の試合"]},"free":[{"i":9,"fabT":"4月12日の試合へ ▶","fab":"試合を1つ行う","freeDate":"4/12","n":1,"d":["4/12"],"mk":[1],"q":["4/12の試合"]},{"i":52,"fabT":"6月6日の試合へ ▶","fab":"試合を1つ行う","freeDate":"6/6","n":1,"d":["6/6"],"mk":[1],"q":["6/6の試合"]},{"i":55,"fabT":"6月9日の試合へ ▶","fab":"試合を1つ行う","freeDate":"6/9","n":1,"d":["6/9"],"mk":[1],"q":["6/9の試合"]},{"i":68,"fabT":"6月24日の試合へ ▶","fab":"試合を1つ行う","freeDate":"6/24","n":1,"d":["6/24"],"mk":[1],"q":["6/24の試合"]},{"i":76,"fabT":"7月3日の試合へ ▶","fab":"試合を1つ行う","freeDate":"7/3","n":1,"d":["7/3"],"mk":[1],"q":["7/3の試合"]},{"i":119,"fabT":"8月27日の試合へ ▶","fab":"試合を1つ行う","freeDate":"8/27","n":1,"d":["8/27"],"mk":[1],"q":["8/27の試合"]},{"i":122,"fabT":"8月30日の試合へ ▶","fab":"試合を1つ行う","freeDate":"8/30","n":1,"d":["8/30"],"mk":[1],"q":["8/30の試合"]},{"i":130,
+PASS DBUI-02 結果のまど（縦長の画面の「昨日の試合」）：予備日の振替試合は1試合のカードで「ダブルヘッダー」の印がつかない（前の版は2試合とも「ダブルヘッダー」の印） {"new":{"title":"4/12の試合","n":1,"cards":[{"d":"4/12","r":9,"dh":false,"mk":1}]},"old":{"title":"4/30〜4/29の試合","n":2,"cards":[{"d":"4/30","r":22,"dh":true,"mk":1},{"d":"4/29","r":22,"dh":true,"mk":0}]},"shots":["new_dh_report.png","old_dh_report.png"],"newAfter":13}
+DHPROG live 0 null
+DHPROG live 10 10
+DHPROG live 20 20
+DHPROG live 30 30
+PASS DBUI-03 試合采配がオン：予備日の振替試合は「次の試合へ」1回で、試合采配の1試合として行う（日付は予備日・振替の印）。そのあと進む試合はなく、次の1回はふつうの試合を試合采配で1試合 {"found":true,"live":true,"ok":true,"want":[{"o":"T","date":"5/18","r0":32}],"fab":"試合を1つ行う","pend":3,"has":true,"boards":1,"n":1,"games":[{"d":"5/18","o":"T","mk":1,"r":37}],"day0":17,"day1":17,"fdqLeft":0,"vDate":null,"next":{"live":true,"fab":"試合を1つ行う","n":1,"d":["5/19"],"mk":[0]},"errs":[]}
+5/5 PASS
+EXIT 0

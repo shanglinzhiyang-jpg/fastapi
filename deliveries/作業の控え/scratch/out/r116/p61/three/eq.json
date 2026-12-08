@@ -1,0 +1,42 @@
+{
+ "days": 3,
+ "seed": 71,
+ "msBrowser": 22771,
+ "msHeadless": 1,
+ "same": true,
+ "diff": [],
+ "phys": {
+  "mode": "physics-v1",
+  "browser": {
+   "inst": true,
+   "decided": 2459
+  },
+  "headless": {
+   "inst": true,
+   "decided": 2459
+  }
+ },
+ "physOk": true,
+ "browser": {
+  "day": 5,
+  "done": 9,
+  "st": "2302d67260a69f9f",
+  "bs": "49115c350a043854",
+  "ps": "492791e0fc1b8ca9",
+  "log": "b8f1bc99e4eb31d6",
+  "hrp": "43c1617b0cd6082c",
+  "apa": "f80c727efdc24833"
+ },
+ "headless": {
+  "day": 5,
+  "done": 9,
+  "st": "2302d67260a69f9f",
+  "bs": "49115c350a043854",
+  "ps": "492791e0fc1b8ca9",
+  "log": "b8f1bc99e4eb31d6",
+  "hrp": "43c1617b0cd6082c",
+  "apa": "f80c727efdc24833"
+ },
+ "headlessErrors": [],
+ "browserErrors": []
+}
