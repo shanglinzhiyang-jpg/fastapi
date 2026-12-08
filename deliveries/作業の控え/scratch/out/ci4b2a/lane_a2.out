@@ -19,3 +19,6 @@ IDENT_LG headless167 ci4s-v2 200 422dbb3fb5a714bb hadLg 200
 EXIT idcmp 0
 IDENT_LG_CMP {"a":"id_headless165_2004G_101.json","b":"id_headless167_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb3fb5a714bb","same":true}
 ==> t2_same_hl 11:58:14 others=[6]
+EXIT t2_same_hl 0 end=12:07:24 others_end=[5]
+SAME-ALL PASS
+B2A_LANE_A2_DONE 12:07:24

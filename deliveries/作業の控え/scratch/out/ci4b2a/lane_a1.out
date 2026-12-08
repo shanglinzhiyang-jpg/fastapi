@@ -38,3 +38,12 @@ B2A_SEASON headless167 strict 2004 601 month auto n=46323 req=0 agr=0 alt=0 act=
 EXIT t3_2004 0 end=11:59:08 others_end=[5]
 B2A_SEASON headless167 strict 2004 601 season auto n=278566 req=0 agr=0 alt=0 act=8313/278566 bbPA 0.0916 kPA 0.1748 hrPA 0.0290 era 4.466 rG 4.679 fp 5fb49b96216c3302 122365ms
 ==> t3_2011 11:59:08 others=[5]
+EXIT t3_2011 0 end=12:01:15 others_end=[5]
+B2A_SEASON headless167 strict 2011 601 season auto n=265214 req=0 agr=0 alt=0 act=8265/265214 bbPA 0.0704 kPA 0.1777 hrPA 0.0119 era 2.920 rG 3.089 fp 027dba3ad13b08fd 125979ms
+==> t8_2007_strict 12:01:15 others=[5]
+EXIT t8_2007_strict 0 end=12:03:18 others_end=[5]
+B2A_SEASON headless167 strict 2007 601 season auto n=265870 req=0 agr=0 alt=0 act=8371/265870 bbPA 0.0808 kPA 0.1773 hrPA 0.0214 era 3.762 rG 3.920 fp c54c54eda0f74123 121109ms
+==> t12_mem 12:03:18 others=[5]
+EXIT t12_mem 0 end=12:05:33 others_end=[5]
+B2A_MEM {"hd":"headless167","what":"mem","seed":21,"games":853,"autoN":273665,"jsonMB":0.037,"heapFreedMB":0.394,"heapBeforeMB":1043.68,"heapAfterMB":1043.286,"guardMemMB":0.394,"resetGames":0,"note":"判定は jsonMB と heapFreedMB の大きいほう（guardMemMB）"}
+B2A_LANE_A1_DONE 12:05:33

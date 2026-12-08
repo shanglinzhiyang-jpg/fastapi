@@ -346,6 +346,12 @@ work/ci4b12/in160/b1ui_legacy.json	6757698	6f6eb247460c39e9
 work/ci4b12/in160/b1ui_shadow.json	6757717	822b328cbb75bc34
 work/ci4b13/in164/b1ui_legacy.json	6757698	d5555b53ffc3f1e7
 work/ci4b13/in164/b1ui_shadow.json	6757717	dbc65728b79b49ac
+work/ci4b2a/diag/headless165/legacy_5.json	6989114	74a22d51140254cf
+work/ci4b2a/diag/headless165/legacy_a.txt	7610759	f76d1a3fb45c89e0
+work/ci4b2a/diag/headless165/legacy_b.txt	8262189	ba3a27dc0ec3f7e1
+work/ci4b2a/diag/headless167/legacy_5.json	6989114	0527d2a4476d70e7
+work/ci4b2a/diag/headless167/legacy_a.txt	7610759	f76d1a3fb45c89e0
+work/ci4b2a/diag/headless167/legacy_b.txt	8262189	ba3a27dc0ec3f7e1
 work/ci4b2a/diag/headless167/strict_5.json	7076311	0d11569001024cba
 work/ci4b2a/diag/headless167/strict_a.txt	8009650	3cc775d212f798ec
 work/ci4b2a/diag/headless167/strict_b.txt	8016714	056be5a84ad88536

@@ -1,0 +1,45 @@
+{
+ "ratioMedian3": 0.9930563643368725,
+ "legacyCpuMs": [
+  24903.558,
+  23108.989,
+  24076.004
+ ],
+ "strictCpuMs": [
+  25540.44,
+  23908.829,
+  23251.054
+ ],
+ "legacyMs": [
+  18466.514117,
+  16888.33225,
+  17630.234803
+ ],
+ "strictMs": [
+  18861.729695,
+  17743.156725,
+  17026.741512
+ ],
+ "games": [
+  128,
+  128,
+  128
+ ],
+ "guardMemMB": 0.394,
+ "mem": {
+  "hd": "headless167",
+  "what": "mem",
+  "seed": 21,
+  "games": 853,
+  "autoN": 273665,
+  "jsonMB": 0.037,
+  "heapFreedMB": 0.394,
+  "heapBeforeMB": 1043.68,
+  "heapAfterMB": 1043.286,
+  "guardMemMB": 0.394,
+  "resetGames": 0,
+  "note": "判定は jsonMB と heapFreedMB の大きいほう（guardMemMB）"
+ },
+ "note": "時間は advanceGames 20 試合の CPU 時間（user＋system）。1回ごとに別のプロセス、legacy と strict の順を周ごとに入れかえて3周。比は中央値どうし",
+ "quiet": 1
+}

@@ -767,10 +767,18 @@ out/ci4b13/b13t_b.out:EXIT sh_O57zg5_d0 0 end=09:16:48 others_end=[4]
 out/ci4b13/b13t_b.out:EXIT sh_O57zg5_d1 0 end=09:16:14 others_end=[4]
 out/ci4b13/build_O57zg5.out:BUILD_B13_DONE O57zg5 08:26:13
 out/ci4b13/sameday_lane.out:B13SD_DONE 08:25:46
+out/ci4b2a/b2a_chain.out:B2A_CHAIN_A1_END 12:05:33
+out/ci4b2a/b2a_chain.out:B2A_CHAIN_A2_END 12:07:24
 out/ci4b2a/b2a_chain.out:B2A_CHAIN_BASE O57zg6 headless165 ok 11:46:00
+out/ci4b2a/b2a_chain.out:B2A_CHAIN_B_END 12:07:24
 out/ci4b2a/b2a_chain.out:B2A_CHAIN_COPY 96f0a0bf51ff b7512bde31e2 6b61685496ba 22876d829dca 3ba19fe4fb70 
 out/ci4b2a/b2a_chain.out:BUILD_B2A_DONE b2a O57zg8 11:46:23
 out/ci4b2a/b2a_chain.out:EXIT build 0 end=11:46:23
+out/ci4b2a/b2a_quiet.out:B2A_PERF {"hd":"headless167","what":"time","mode":"legacy","seed":21,"n":20,"ms":18466.514117,"cpuMs":24903.558,"games":127,"autoN":40990}
+out/ci4b2a/b2a_quiet.out:B2A_Q_HOLD 12:07:25 markers zh.13383 zh.13384
+out/ci4b2a/b2a_quiet.out:B2A_Q_WAIT quiet=1 waited=20s others=0 12:07:45
+out/ci4b2a/lane_a1.out:B2A_LANE_A1_DONE 12:05:33
+out/ci4b2a/lane_a1.out:B2A_MEM {"hd":"headless167","what":"mem","seed":21,"games":853,"autoN":273665,"jsonMB":0.037,"heapFreedMB":0.394,"heapBeforeMB":1043.68,"heapAfterMB":1043.286,"guardMemMB":0.394,"resetGames":0,"no
 out/ci4b2a/lane_a1.out:B2A_SEASON headless167 legacy 2004 601 month auto n=83270 req=83270 agr=83270 alt=11852 act=36446/83270 bbPA 0.0422 kPA 0.1526 hrPA 0.0444 era 5.235 rG 5.493 fp 44bc7e0e80ac79a6 42362ms
 out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 days auto n=62754 req=0 agr=0 alt=0 act=1890/62754 bbPA 0.0928 kPA 0.1752 hrPA 0.0277 era 4.262 rG 4.469 fp 05108c2213ea0f2d 32168ms
 out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 days auto n=62754 req=0 agr=0 alt=0 act=1890/62754 bbPA 0.0928 kPA 0.1752 hrPA 0.0277 era 4.262 rG 4.469 fp 05108c2213ea0f2d 36281ms
@@ -780,8 +788,12 @@ out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=45128
 out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=46323 req=0 agr=0 alt=0 act=1450/46323 bbPA 0.1016 kPA 0.1860 hrPA 0.0316 era 4.703 rG 4.786 fp 3e90c5af524b2758 39843ms
 out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=46648 req=0 agr=0 alt=0 act=1188/46648 bbPA 0.1221 kPA 0.1692 hrPA 0.0300 era 5.195 rG 5.366 fp 3230745489fedab1 14686ms
 out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 month auto n=89137 req=0 agr=0 alt=0 act=2695/89137 bbPA 0.0951 kPA 0.1756 hrPA 0.0308 era 4.767 rG 4.944 fp 4f07dbe1c644ede3 40821ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2004 601 season auto n=278566 req=0 agr=0 alt=0 act=8313/278566 bbPA 0.0916 kPA 0.1748 hrPA 0.0290 era 4.466 rG 4.679 fp 5fb49b96216c3302 122365ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2007 601 season auto n=265870 req=0 agr=0 alt=0 act=8371/265870 bbPA 0.0808 kPA 0.1773 hrPA 0.0214 era 3.762 rG 3.920 fp c54c54eda0f74123 121109ms
+out/ci4b2a/lane_a1.out:B2A_SEASON headless167 strict 2011 601 season auto n=265214 req=0 agr=0 alt=0 act=8265/265214 bbPA 0.0704 kPA 0.1777 hrPA 0.0119 era 2.920 rG 3.089 fp 027dba3ad13b08fd 125979ms
 out/ci4b2a/lane_a1.out:B2A_T10_FAIL tenDaysSame {"legacyNoKey":true,"strictKey":true,"oldBuildStops":true,"oldBuildNoAdvance":true,"strictToLegacy":true,"tenDaysSame":false,"refuseLive":true,"refuseIlSave":true}
 out/ci4b2a/lane_a1.out:B2A_T5 {"signCenterN":97,"req":97,"agr":97,"guardSign":97,"guardSignC":97,"planZoneN":90,"planZoneCenter":0,"autoReqCenter":0,"autoAgrCenter":0}
+out/ci4b2a/lane_a2.out:B2A_LANE_A2_DONE 12:07:24
 out/ci4b2a/lane_a2.out:B2A_SEASON headless167 legacy 2004 601 season auto n=274620 req=8815 agr=10983 alt=3244 act=12690/274620 bbPA 0.0896 kPA 0.1782 hrPA 0.0305 era 4.536 rG 4.748 fp 6ac67e947efe3266 142231ms
 out/ci4b2a/lane_a2.out:B2A_SEASON headless167 legacy 2007 601 season auto n=268052 req=7707 agr=10016 alt=3316 act=12255/268052 bbPA 0.0788 kPA 0.1758 hrPA 0.0217 era 3.749 rG 3.943 fp 5f95fcaf8ac8d86e 126580ms
 out/ci4b2a/lane_a2.out:B2A_SEASON headless167 legacy 2011 601 season auto n=255976 req=7921 agr=10312 alt=3209 act=12475/255976 bbPA 0.0687 kPA 0.1765 hrPA 0.0130 era 2.924 rG 3.085 fp 7e75d2f54334124d 122224ms
