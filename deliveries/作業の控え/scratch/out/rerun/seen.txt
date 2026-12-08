@@ -120,6 +120,7 @@ out/ci4a3/ci4a3_a.out:EXIT shB_cmp 0
 out/ci4a3/ci4a3_a.out:FAIL A3-T5c {"liveGid":null,"before":{"total":3730,"other":3730,"dropped":0},"after":{"total":5524,"other":5524,"dropped":0,"live":0},"dup":0,"done":true}
 out/ci4a3/ci4a3_a.out:FAIL A3-T8 {"sent":12,"rej":0,"sides":{"fielding":34,"batting":38},"done":true,"cons":0,"consRecs":0,"reqAdd":2016,"nonConsWithReq":2016,"sample":[]}
 out/ci4a3/diag2011_152v.log:EXIT 0
+out/ci4a4b/ci4a4_a.out:CI4A4_A_DONE 00:46:11
 out/ci4a4b/ci4a4_a.out:EXIT a3_152y 0 end=22:41:50 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT a3_152z 0 end=22:59:46 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT a4_152y 0 end=21:55:28 others_end=[3]
@@ -145,14 +146,17 @@ out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_1 0 end=23:44:21 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_2 0 end=23:48:56 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_3 0 end=23:54:45 others_end=[10]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_4 0 end=00:06:08 others_end=[10]
+out/ci4a4b/ci4a4_a.out:EXIT perf_152y_shadow_5 0 end=00:42:12 others_end=[13]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_legacy_1 0 end=23:42:55 others_end=[4]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_legacy_2 0 end=23:45:42 others_end=[5]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_legacy_3 0 end=23:52:30 others_end=[5]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_legacy_4 0 end=00:02:39 others_end=[6]
+out/ci4a4b/ci4a4_a.out:EXIT perf_152z_legacy_5 0 end=00:35:05 others_end=[10]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_shadow_1 0 end=23:44:52 others_end=[3]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_shadow_2 0 end=23:51:48 others_end=[8]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_shadow_3 0 end=23:56:35 others_end=[7]
 out/ci4a4b/ci4a4_a.out:EXIT perf_152z_shadow_4 0 end=00:10:37 others_end=[15]
+out/ci4a4b/ci4a4_a.out:EXIT perf_152z_shadow_5 0 end=00:46:11 others_end=[11]
 out/ci4a4b/ci4a4_a.out:EXIT qcmp22 0
 out/ci4a4b/ci4a4_a.out:EXIT quick_152y 0 end=22:10:26 others_end=[2]
 out/ci4a4b/ci4a4_a.out:EXIT quick_152z 0 end=22:10:45 others_end=[1]
@@ -373,6 +377,8 @@ out/ci4c3/ci4c3_b.out:EXIT sh_O57zf7_d0 0 end=00:14:35 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf7_d1 0 end=00:12:49 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf8_d0 0 end=00:18:43 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT sh_O57zf8_d1 0 end=00:17:44 others_end=[10]
+out/ci4c3/ci4c3_b.out:EXIT ui4_O57zf7_1 0 end=00:37:38 others_end=[13]
+out/ci4c3/ci4c3_b.out:EXIT ui4_O57zf8_1 0 end=00:45:32 others_end=[12]
 out/ci4c3/ci4c3_b.out:EXIT ui9_O57zf7_1 0 end=00:01:05 others_end=[6]
 out/ci4c3/ci4c3_b.out:EXIT ui9_O57zf7_2 0 end=00:06:58 others_end=[10]
 out/ci4c3/ci4c3_b.out:EXIT ui9_O57zf8_1 0 end=00:04:03 others_end=[5]
@@ -703,6 +709,10 @@ out/f512/f512_lane.out:state_hash d0 hash・試合の乱数・誤り same 画面
 out/f512/f512_lane.out:state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [37, 15, 43, 60, 42, 565], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [56, 56, 57, 656, 70, 64], 0)
 out/f512/t4c_lane.out:EXIT t4c 137 end=00:24:13
 out/f512/t4c_lane.out:T4C_DONE 00:24:13
+out/f512/t4d_lane.out:EXIT t4d_27 0 end=00:37:42
+out/f512/t4d_lane.out:EXIT t4d_28 0 end=00:44:38
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":27,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":28,"days":60,"found":false}]}
 out/lane2/lane2.out:==> pre3 20:23:21
 out/lane2/lane2.out:==> s31_t2 20:34:05
 out/lane2/lane2.out:==> s31_t4 20:23:58
@@ -917,6 +927,16 @@ out/s31t/s31_b.out:EXIT t3_O57zf5_d1 0 end=21:10:04 others_end=[5]
 out/s31t/s31_b.out:S31_B_DONE 21:32:25
 out/s32/build.out:BUILD_S32_DONE O57zg2 00:14:57
 out/s32/build.out:EXIT rbc 0
+out/s32/mksave.out:S32_MKSAVE_DONE
+out/s32/s32_a.out:EXIT t4m_156 0 end=00:45:44 others_end=[11]
+out/s32/s32_a.out:EXIT t4m_157 0 end=00:41:39 others_end=[12]
+out/s32/s32_a.out:S32_T4M_DONE headless156 liveRowsHash d27b4b2eeb8ca1d5
+out/s32/s32_a.out:S32_T4M_DONE headless157 liveRowsHash d27b4b2eeb8ca1d5
+out/s32/s32_b.out:EXIT clockprobe 0 end=00:39:38 others_end=[10]
+out/s32/s32_b.out:EXIT sh_O57zg2_d0 0 end=00:44:05 others_end=[10]
+out/s32/s32_b.out:EXIT sh_O57zg2_d1 0 end=00:41:27 others_end=[11]
+out/s32/s32_b.out:S32_CLOCKPROBE dot-npb.O57zf4.html draw 1 AB 2 CD 1 CE 4 clock 1 unexplained 1 cond1 false cond2 false exclude null
+out/s32/s32_b.out:S32_T7_NOEXCL clockprobe の条件が成り立たない（exclude が無い）：S32-T7 は UNVERIFIED
 work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54
