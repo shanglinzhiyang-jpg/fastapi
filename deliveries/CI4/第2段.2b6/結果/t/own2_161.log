@@ -1,0 +1,24 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 10792 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 498 秒待って始めた
+PASS G-T13 {"seed":31,"games":2,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless161","engineSha256":"c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","mode":"main"}
+FAIL G-T4a {"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけで、そのときは次の球のサインはまだ作られていない）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む","missing":["投球の前で止まれない"]}
+PASS G-T4b {"before":{"save":"7ac2f4ef4cb9bad2","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"7ac2f4ef4cb9bad2","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"}}
+PASS G-T5a {"opp":"YB","code":"NOT_MY_TEAM"}
+PASS G-T5b {"shapes":[{"nm":"小文字","v":"g","code":"NOT_MY_TEAM","ok":true},{"nm":"空文字","v":"","code":"NOT_MY_TEAM","ok":true},{"nm":"数 0","v":0,"code":"NOT_MY_TEAM","ok":true},{"nm":"配列","v":["G"],"code":"NOT_MY_TEAM","ok":true},{"nm":"物","v":{"id":"G"},"code":"NOT_MY_TEAM","ok":true}],"nullSame":true}
+PASS G-T6a {"ownKey":"2005/R/34/11/YB/G","games":["2005/R/34/11/YB/G"],"gameAsked":"2005/R/34/11/YB/G","gameFound":true,"total":160,"expect":160}
+PASS G-T6b {"games":0,"gameFound":false,"gameAsked":"no-such-key-xyz"}
+PASS G-T6c {"games":0,"gameFound":false,"gameAsked":12345}
+PASS G-T6d {"keys":["requestId","command","engineVersion","ms","ok","v","team","source","games","total","excluded","held"]}
+PASS G-T9a {"games":[{"key":"2005/R/34/11/YB/G","cut":false,"rows":304,"pitches":304,"expect":false},{"key":"2005/R/35/12/G/C","cut":false,"rows":358,"pitches":358,"expect":false},{"key":"2005/R/35/13/G/C","cut":false,"rows":296,"pitches":296,"expect":false}]}
+PASS G-ROz {"start":{"save":"7ac2f4ef4cb9bad2","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"end":{"save":"7ac2f4ef4cb9bad2","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"roChanged":0}
+PASS G-T7a {"shape":{"mgr":true,"mgrTeam":"G","me":true},"myB":"G","same":true,"total":[514,514]}
+PASS G-T7b {"mgrTeam":"G","meTeam":"YB","team":"G","rows":514,"same":true}
+PASS G-T5c {"shifted":"YB","code":"NOT_MY_TEAM","msg":"サインの履歴を読めるのは自分の球団だけ"}
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4","p8","p47","p52","p51"],"pitchers":["p47","p53","p52","p51","p48"]}}},"B":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1}}}
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+CI4_OWN2_DONE
