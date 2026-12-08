@@ -1,0 +1,16 @@
+PASS U1 書いた値を読みもどす [[1,"st",4,"sl",9,"C",0],[1,"sl",9,"fk",12,"P",3],[1,"st",11,"st",11,"M",0],[1,null,null,null,null,null,0]]
+PASS U2 G.s の表 Y.tp は G.s の書きこみだけで決まる・足した値は Y.xt {"tp":["st","sl","fk"],"xt":["st","sl","fk"],"xv":1}
+PASS U3 G.x の長さ＝4×球の数・G.xs＝G.s の長さ {"x":16,"xs":48,"s":48}
+PASS U4 打席の頭からのやり直しで G.x も同じ球の数だけ消える {"n":1,"x":4,"r":[[1,"cv","cv",1]]}
+PASS U5 前の版が球を足した試合は、読むと足した値を使わない（hx 0） {"r":[0,0],"xb":0}
+PASS U6 その試合に書こうとすると G.xb が付き、書かない {"xb":1,"x":""}
+PASS U7 前の版が打席を書きなおした試合（G.x の長さは合う・G.s の長さがちがう）は読まない {"r":[0,0],"n":2,"x":8,"xs":24,"s":38}
+PASS U8 前の版で始めた試合：G.xo＝続けた時の球の数、それより前は hx 0 {"xo":2,"r":[[0,null,null,null],[0,null,null,null],[1,"sl","P",2]]}
+PASS U9 前の版のセーブ：足した値は全部 hx 0・null、いまの列は同じ {"n":5}
+PASS U10 前の版が書きなおした試合で、この版が途中まで消しても、古い値を付けない（G.xb が付き、どの球も hx 0） {"pre10":true,"xb":1,"x":0,"n":6,"r":[[0,"st",null,null,null,null],[0,"sl",null,null,null,null],[0,"fk",null,null,null,null],[0,"fk",null,null,null,null],[0,"cv",null,null,null,null],[0,"sl",null,null,null,null]]}
+PASS U11 途中まで消す：G.n 5（4球残して1球書いた）・G.x 20・前の16文字は同じ・前の4球は元の値・5球目は新しい値 {"n":5,"x":20,"xb":0,"r":[[1,"st","st",1,"C",0],[1,"sl","sl",2,"P",1],[1,"cv","cv",3,"C",2],[1,"fk","fk",4,"M",0],[1,"sl","sl",8,"P",3]]}
+PASS U12 G.xo より前まで消す：G.xo 2・G.x 4・G.n 3・前の2球は hx 0・3球目は新しい値 {"pre12":true,"xo":2,"x":4,"n":3,"r":[[0,"st",null,null,null,null],[0,"st",null,null,null,null],[1,"fk","fk",7,"P",1]]}
+PASS U13 ずれた試合を全部消して書きなおす：G.xb 無し・G.n 1・G.x 4・その球は新しい値 {"pre13":true,"xb":0,"n":1,"x":4,"r":[[1,"sl","sl",9,"M",0]]}
+PASS U14 同じ数の球で投げなおしたあとの列は新しい中身（キャッシュの古い列でない） {"before":[["st","st"],["st","st"]],"after":[["sl","sl","cv","P"],["sl","sl","cv","P"]]}
+PASS U15 G.x の長さは合うが G.xs だけずれた試合で、この版が途中まで消しても、古い値を付けない（G.xb が付き、どの球も hx 0） {"pre15":{"xlenOk":true,"xsDiff":true,"hx":[0,0,0,0,0,0]},"xb":1,"x":0,"n":5,"r":[[0,"st",null,null,null,null],[0,"st",null,null,null,null],[0,"fk",null,null,null,null],[0,"fk",null,null,null,null],[0,"sl",null,null,null,null]]}
+UNIT_PASS 15

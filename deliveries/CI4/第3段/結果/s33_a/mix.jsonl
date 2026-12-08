@@ -1,0 +1,16 @@
+{"new":"zg2","rc":0,"out":{"seed":101,"np":2031,"hx1":559,"stale":0,"games":84,"xbGames":23,"switches":120,"redo":500,"ex":[]}}
+{"new":"zg1","rc":0,"out":{"seed":101,"np":2031,"hx1":589,"stale":0,"games":84,"xbGames":18,"switches":120,"redo":500,"ex":[]}}
+{"new":"zg2","rc":0,"out":{"seed":102,"np":1894,"hx1":474,"stale":6,"games":81,"xbGames":25,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk","z":4,"at":"sk","az":8}]}}
+{"new":"zg1","rc":0,"out":{"seed":102,"np":1894,"hx1":548,"stale":8,"games":81,"xbGames":18,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk","z":4,"at":"sk","az":8}]}}
+{"new":"zg2","rc":0,"out":{"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":17,"switches":113,"redo":482,"ex":[]}}
+{"new":"zg1","rc":0,"out":{"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":15,"switches":113,"redo":482,"ex":[]}}
+{"new":"zg2","rc":0,"out":{"seed":104,"np":2177,"hx1":638,"stale":0,"games":104,"xbGames":23,"switches":113,"redo":529,"ex":[]}}
+{"new":"zg1","rc":0,"out":{"seed":104,"np":2177,"hx1":743,"stale":2,"games":104,"xbGames":17,"switches":113,"redo":529,"ex":[{"g":"g20","t":"sl","z":9,"at":"fk","az":11},{"g":"g20","t":"sk","z":11,"at":"fk","az":4}]}}
+{"new":"zg2","rc":0,"out":{"seed":105,"np":1753,"hx1":574,"stale":0,"games":79,"xbGames":28,"switches":129,"redo":540,"ex":[]}}
+{"new":"zg1","rc":0,"out":{"seed":105,"np":1753,"hx1":684,"stale":2,"games":79,"xbGames":21,"switches":129,"redo":540,"ex":[{"g":"g12","t":"sl","z":5,"at":"cv","az":4},{"g":"g12","t":"sl","z":10,"at":"cv","az":12}]}}
+{"new":"zg2","rc":0,"out":{"seed":106,"np":2409,"hx1":497,"stale":0,"games":97,"xbGames":19,"switches":118,"redo":498,"ex":[]}}
+{"new":"zg1","rc":0,"out":{"seed":106,"np":2409,"hx1":497,"stale":0,"games":97,"xbGames":18,"switches":118,"redo":498,"ex":[]}}
+{"new":"zg2","rc":0,"out":{"seed":107,"np":2071,"hx1":745,"stale":0,"games":91,"xbGames":24,"switches":115,"redo":552,"ex":[]}}
+{"new":"zg1","rc":0,"out":{"seed":107,"np":2071,"hx1":771,"stale":6,"games":91,"xbGames":21,"switches":115,"redo":552,"ex":[{"g":"g57","t":"sk","z":11,"at":"sk","az":10},{"g":"g57","t":"sk","z":4,"at":"fk","az":11}]}}
+{"new":"zg2","rc":0,"out":{"seed":108,"np":2189,"hx1":546,"stale":0,"games":96,"xbGames":21,"switches":114,"redo":489,"ex":[]}}
+{"new":"zg1","rc":0,"out":{"seed":108,"np":2189,"hx1":605,"stale":0,"games":96,"xbGames":17,"switches":114,"redo":489,"ex":[]}}

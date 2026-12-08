@@ -1,0 +1,30 @@
+==> unit_zg2 03:31:44
+EXIT unit_zg2 0 end=03:31:44
+UNIT_PASS 15
+==> unit_zg1 03:31:44
+EXIT unit_zg1 0 end=03:31:44
+FAIL U10 前の版が書きなおした試合で、この版が途中まで消しても、古い値を付けない（G.xb が付き、どの球も hx 0） {"pre10":true,"xb":0,"x":24,"n":6,"r":[[1,"st
+FAIL U14 同じ数の球で投げなおしたあとの列は新しい中身（キャッシュの古い列でない） {"before":[["st","st"],["st","st"]],"after":[["st","st","st","C"],["st","st","st",
+FAIL U15 G.x の長さは合うが G.xs だけずれた試合で、この版が途中まで消しても、古い値を付けない（G.xb が付き、どの球も hx 0） {"pre15":{"xlenOk":true,"xsDi
+UNIT_FAIL 3
+==> unit_mut 03:31:44
+EXIT unit_mut 0 end=03:31:44
+FAIL U15 G.x の長さは合うが G.xs だけずれた試合で、この版が途中まで消しても、古い値を付けない（G.xb が付き、どの球も hx 0） {"pre15":{"xlenOk":true,"xsDi
+UNIT_FAIL 1
+EXIT mix_zg2_101 0 {"seed":101,"np":2031,"hx1":559,"stale":0,"games":84,"xbGames":23,"switches":120,"redo":500,"ex":[]}
+EXIT mix_zg1_101 0 {"seed":101,"np":2031,"hx1":589,"stale":0,"games":84,"xbGames":18,"switches":120,"redo":500,"ex":[]}
+EXIT mix_zg2_102 0 {"seed":102,"np":1894,"hx1":474,"stale":6,"games":81,"xbGames":25,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk",
+EXIT mix_zg1_102 0 {"seed":102,"np":1894,"hx1":548,"stale":8,"games":81,"xbGames":18,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk",
+EXIT mix_zg2_103 0 {"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":17,"switches":113,"redo":482,"ex":[]}
+EXIT mix_zg1_103 0 {"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":15,"switches":113,"redo":482,"ex":[]}
+EXIT mix_zg2_104 0 {"seed":104,"np":2177,"hx1":638,"stale":0,"games":104,"xbGames":23,"switches":113,"redo":529,"ex":[]}
+EXIT mix_zg1_104 0 {"seed":104,"np":2177,"hx1":743,"stale":2,"games":104,"xbGames":17,"switches":113,"redo":529,"ex":[{"g":"g20","t":"sl","z":9,"at":"fk","az":11},{"g":"g20","t":"
+EXIT mix_zg2_105 0 {"seed":105,"np":1753,"hx1":574,"stale":0,"games":79,"xbGames":28,"switches":129,"redo":540,"ex":[]}
+EXIT mix_zg1_105 0 {"seed":105,"np":1753,"hx1":684,"stale":2,"games":79,"xbGames":21,"switches":129,"redo":540,"ex":[{"g":"g12","t":"sl","z":5,"at":"cv","az":4},{"g":"g12","t":"sl
+EXIT mix_zg2_106 0 {"seed":106,"np":2409,"hx1":497,"stale":0,"games":97,"xbGames":19,"switches":118,"redo":498,"ex":[]}
+EXIT mix_zg1_106 0 {"seed":106,"np":2409,"hx1":497,"stale":0,"games":97,"xbGames":18,"switches":118,"redo":498,"ex":[]}
+EXIT mix_zg2_107 0 {"seed":107,"np":2071,"hx1":745,"stale":0,"games":91,"xbGames":24,"switches":115,"redo":552,"ex":[]}
+EXIT mix_zg1_107 0 {"seed":107,"np":2071,"hx1":771,"stale":6,"games":91,"xbGames":21,"switches":115,"redo":552,"ex":[{"g":"g57","t":"sk","z":11,"at":"sk","az":10},{"g":"g57","t":"
+EXIT mix_zg2_108 0 {"seed":108,"np":2189,"hx1":546,"stale":0,"games":96,"xbGames":21,"switches":114,"redo":489,"ex":[]}
+EXIT mix_zg1_108 0 {"seed":108,"np":2189,"hx1":605,"stale":0,"games":96,"xbGames":17,"switches":114,"redo":489,"ex":[]}
+S33_A_DONE 03:31:50
