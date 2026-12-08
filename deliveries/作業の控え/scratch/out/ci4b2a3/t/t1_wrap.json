@@ -1,0 +1,42 @@
+{
+ "new": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4b2a3/mods_O57zh1",
+ "base": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4b2a2/mods_O57zg9",
+ "mods": [
+  "tm_O53_99_zzci4b.js",
+  "tm_O53_99_zzci4g.js",
+  "tm_O53_99_zzci4v.js"
+ ],
+ "wrapNew": [
+  "AIUI_VIEW.analysis",
+  "bp4TxRestore",
+  "bp4TxSnap",
+  "daytxCheck",
+  "daytxStop",
+  "duelPitchRank",
+  "finalEligible",
+  "finalForecast",
+  "gOptMenu",
+  "leadCommit",
+  "leadDecision",
+  "leadOptions",
+  "openNPB",
+  "sc.pick"
+ ],
+ "wrapBase": [
+  "AIUI_VIEW.analysis",
+  "bp4TxRestore",
+  "bp4TxSnap",
+  "daytxCheck",
+  "daytxStop",
+  "duelPitchRank",
+  "finalEligible",
+  "finalForecast",
+  "gOptMenu",
+  "leadCommit",
+  "leadDecision",
+  "leadOptions",
+  "openNPB",
+  "sc.pick"
+ ],
+ "same": true
+}

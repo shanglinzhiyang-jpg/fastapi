@@ -1,0 +1,59 @@
+== card_320x640  before A0/B0/C24/D2 → after A0/B0/C24/D2
+== card_360x780  before A0/B0/C13/D2 → after A0/B0/C13/D2
+== card_390x844  before A0/B0/C10/D1 → after A0/B0/C10/D1
+== catcher_detail_320x640  before A0/B1/C8/D0 → after A0/B1/C8/D0
+== catcher_detail_360x780  before A0/B0/C9/D0 → after A0/B0/C9/D0
+== catcher_detail_390x844  before A0/B0/C9/D0 → after A0/B0/C9/D0
+== catcher_list_320x640  before A0/B3/C10/D0 → after A0/B3/C10/D0
+== catcher_list_360x780  before A0/B0/C11/D0 → after A0/B0/C11/D0
+== catcher_list_390x844  before A0/B0/C11/D0 → after A0/B0/C11/D0
+== home_320x640  before A0/B2/C37/D4 → after A0/B2/C37/D4
+== home_360x780  before A0/B1/C31/D4 → after A0/B2/C0/D1
+  + D pixel キャンバスの画素が CSS×dpr より多い：1280×720 を 360×202 に縮めて表示（比 1.78）→ 細い線・小さい文字が少しぼける
+  + B text_size 文字 8.2px（CSS）「縦画面で表示中」
+  + B contrast コントラスト 2.81:1（本文 4.5 未満）文字 rgba(85,85,102,1.00) 地 rgb(2,4,10)「縦画面で表示中」
+  - C contrast コントラスト 3.85:1（本文 4.5 未満）文字 rgba(200,212,236,1.00) 地 rgb(147,73,11)「2005.04.16　レギュラーシーズン 12/146」
+  - C contrast コントラスト 4.46:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(232,33,58)「速報」
+  - D text_clip 動く文字が切り取りで切れる（流れる帯など）「【500奪三振へ】清水、通算500奪三振まであと15　◆　【連続無失点】松坂、14回2/3連続無失点　◆　【長打攻勢】早川のバットが火を噴く　長打3本　◆　【決」
+  - C text_size 文字 10.2px（CSS）「H O M E」
+  - C contrast コントラスト 3.71:1（本文 4.5 未満）文字 rgba(255,138,30,1.00) 地 rgb(104,66,39)「H O M E」
+  - C contrast コントラスト 4.46:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(232,33,58)「▶ 見る」
+  - C text_size 文字 10.2px（CSS）「いま5位」
+  - C text_size 文字 10.2px（CSS）「ボーナス目標 0／3　称号 0　タップでくわしく ▶」
+  - C contrast コントラスト 4.39:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(190,94,14)「読売ジャイアンツ」
+  - C contrast コントラスト 3.96:1（本文 4.5 未満）文字 rgba(255,255,255,0.85) 地 rgb(182,87,7)「監督 AI 監督　2年目　強打」
+  - C contrast コントラスト 3.00:1（本文 4.5 未満）文字 rgba(255,255,255,0.80) 地 rgb(208,99,8)「勝」
+  - C contrast コントラスト 3.30:1（本文 4.5 未満）文字 rgba(255,255,255,0.80) 地 rgb(196,93,7)「敗」
+  - C contrast コントラスト 3.54:1（本文 4.5 未満）文字 rgba(255,255,255,0.80) 地 rgb(187,89,7)「分」
+  - C contrast コントラスト 4.45:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(191,91,7)「目標：リーグ優勝」
+  - C contrast コントラスト 3.32:1（本文 4.5 未満）文字 rgba(255,255,255,0.80) 地 rgb(195,93,7)「球団の信頼」
+  - C contrast コントラスト 3.43:1（本文 4.5 未満）文字 rgba(255,93,115,1.00) 地 rgb(105,50,3)「4」
+  - C text_size 文字 10.2px（CSS）「先発（予告なし）」
+  - C text_size 文字 10.2px（CSS）「ホーム」
+  - C text_size 文字 10.2px（CSS）「ニュース」
+  - C text_size 文字 10.2px（CSS）「SNS」
+  - C text_size 文字 10.2px（CSS）「テレビ」
+  - C text_size 文字 10.2px（CSS）「試合」
+  - B text_clip 文字が横に切れる（画面の端で 9.2px）「日程」
+  - C text_size 文字 10.2px（CSS）「日程」
+  - C text_size 文字 10.2px（CSS）「まとめて進む」
+  - C text_size 文字 10.2px（CSS）「試合を1つ行う」
+  - D overdraw あとから不透明の四角で完全に隠れる文字 2 個
+  - C pixel 画像を smoothing ありで ×4.33 に拡大 → にじむ（元 128×128）img:data:image/png;base64,iVBORw0K…(34590)
+  - C pixel 画像を smoothing ありで ×2.60 に拡大 → にじむ（元 128×128）img:data:image/png;base64,iVBORw0K…(34590)
+  - D pixel 細い線（3px 以下）の端が画素の途中 9 本 → にじむ（例に枠。全 fillRect 25 回のうち 22 回が整数でない座標）
+  - C tap_size 押せる所 338×30px（44px 未満）巨人／3勝8敗1分　5位　5.0差
+  - C tap_size 押せる所 360×24px（44px 未満）速報／【500奪三振へ】清水、通算500奪三振まであと15　◆　【連続無失点】松坂、14回2/3連続無失点　◆　【長打攻勢】早川のバットが火を噴く　長打3本　◆　【決
+  - C tap_size 押せる所 31×57px（44px 未満）日程／›
+  - C tap_size 押せる所 96×42px（44px 未満）VS／シャープ
+  - C tap_size 押せる所 155×42px（44px 未満）予想 長谷川 昌幸／4月16日の試合へ ▶
+  - D idle 何もしていないのに #npbPortrait を毎秒 25.5 回描きなおす（rAF 25.9 回／秒のうち。36410 命令／秒）
+== home_390x844  before A0/B1/C16/D3 → after A0/B1/C16/D3
+== live_320x640  before A0/B2/C62/D1 → after A0/B2/C62/D1
+== live_360x780  before A0/B1/C29/D1 → after A0/B1/C29/D1
+== live_390x844  before A0/B1/C18/D0 → after A0/B1/C18/D0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D22 → after A0/B19/C371/D19  新しい A・B（許可なし）: 2  after に無い測定: 0
+QA-DIFF FAIL

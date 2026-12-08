@@ -1,0 +1,10 @@
+COPY t8 legacy from /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a2/t 8d02bdb6ae6d ca1a1a914598 b6c16ed8b743 06bdddf9f9bf 
+==> t8_2013_strict 14:08:41 others=[8]
+EXIT t8_2013_strict 0 end=14:11:44 others_end=[11]
+B2A_SEASON headless169 strict 2013 601 season auto n=269836 req=0 agr=0 alt=0 act=8545/269836 bbPA 0.0899 kPA 0.1754 hrPA 0.0266 era 4.277 rG 4.477 fp d08fe28f13197f36 125199ms
+==> id_headless169_2004G_101 14:11:44 others=[11]
+EXIT id_headless169_2004G_101 0 end=14:13:19 others_end=[11]
+IDENT_LG headless169 ci4s-v2 200 422dbb3fb5a714bb hadLg 200
+EXIT idcmp 0
+IDENT_LG_CMP {"a":"id_headless168_2004G_101.json","b":"id_headless169_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb3fb5a714bb","same":true}
+==> t2_same_hl 14:13:19 others=[11]

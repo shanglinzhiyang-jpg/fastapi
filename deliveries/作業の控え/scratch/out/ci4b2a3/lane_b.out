@@ -1,0 +1,17 @@
+==> sh_O57zh1_d1 14:08:41 others=[14]
+EXIT sh_O57zh1_d1 0 end=14:12:31 others_end=[14]
+{"file":"dot-npb.O57zh1.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[45,528,42,48,32,70],"errors":[]}
+REUSE sh_O57zg9_d1（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a2/t）
+==> sh_O57zh1_d0 14:12:31 others=[16]
+EXIT sh_O57zh1_d0 0 end=14:13:00 others_end=[14]
+{"file":"dot-npb.O57zh1.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+REUSE sh_O57zg9_d0（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a2/t）
+B2A_COMPOSE state {"same": true, "diff": 0}
+REUSE qa_O57zg9（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a2/t）
+==> qa_O57zh1 14:13:00 others=[13]
+EXIT qa_O57zh1 0 end=14:15:32 others_end=[15]
+EXIT qa_diff 1
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D22 → after A0/B19/C371/D19  新しい A・B（許可なし）: 2  after に無い測定: 0
+QA-DIFF FAIL
+==> t11_ui 14:15:32 others=[11]

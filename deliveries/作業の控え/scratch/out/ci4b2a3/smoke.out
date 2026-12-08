@@ -1,0 +1,13 @@
+==> sm_t19s 14:04:13 others=[9]
+EXIT sm_t19s 0 end=14:05:06 others_end=[9]
+B2A3_T19 headless169 strict 2004 601 watch n=8480 cen=0/0/0/0 any13=0 guard cmp=313 cmpMiss=0 autoN=8472 fp 4b68a2efc729e65e 8144ms
+==> sm_t19l 14:05:06 others=[9]
+EXIT sm_t19l 0 end=14:05:17 others_end=[9]
+B2A3_T19 headless169 legacy 2004 601 watch n=8566 cen=231/222/241/229 any13=280 guard cmp=0 cmpMiss=0 autoN=8566 fp a21fe895b5765b67 9473ms
+==> sm_live 14:05:17 others=[9]
+EXIT sm_live 0 end=14:05:29 others_end=[9]
+B2A3_T5 {"signOffN":38,"pitchoutN":45,"soPlanN":38,"soEndC":0,"soRteC":0,"poPlanN":45,"poEndC":0,"poRteC":0,"signCenterN":42,"req":42,"agr":42,"guardSign":80,"guardSignC":42,"planZoneN":53,"planZoneCenter":0,"autoReqCenter":0,"autoAgrCenter":0,"pzPlanN":53,"pzPlanEndC":0,"pzRteN":136,"pzRteC":0,"gPl
+==> sm_t16 14:05:29 others=[9]
+EXIT sm_t16 0 end=14:05:44 others_end=[9]
+B2A3_T16 {"s":{"dec":6481,"copies":6290,"soN":227,"soC":0,"poN":262,"poC":0,"autoPlanN":6282,"contN":15975,"contCenter":0,"contBadId":0,"rqN":334828,"rqBad":0,"gCont":6282},"l":{"dec":6592,"copies":0,"gCont":0}}
+SMOKE_DONE 14:05:44

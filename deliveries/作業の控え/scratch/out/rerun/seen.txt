@@ -867,6 +867,13 @@ out/ci4b2a2/lane_c.out:B2A2_T17HL {"a":[true,"liveAbort のあとの集計が試
 out/ci4b2a2/lane_c.out:EXIT t10_diag_headless165_legacy 143 end=13:36:15 others_end=[5]
 out/ci4b2a2/lane_c.out:UNIT_PASS 15 
 out/ci4b2a2/lane_t10r.out:B2A2_LANE_T10R_DONE 13:13:54
+out/ci4b2a3/build.out:BUILD_B2A3_DONE b2a3 O57zh1 13:59:18
+out/ci4b2a3/build.out:PATCH_B2A3_V OK 3 1
+out/ci4b2a3/lane_b.out:EXIT qa_diff 1
+out/ci4b2a3/smoke.out:B2A3_T16 {"s":{"dec":6481,"copies":6290,"soN":227,"soC":0,"poN":262,"poC":0,"autoPlanN":6282,"contN":15975,"contCenter":0,"contBadId":0,"rqN":334828,"rqBad":0,"gCont":6282},"l":{"dec":6592,"copies"
+out/ci4b2a3/smoke.out:B2A3_T19 headless169 legacy 2004 601 watch n=8566 cen=231/222/241/229 any13=280 guard cmp=0 cmpMiss=0 autoN=8566 fp a21fe895b5765b67 9473ms
+out/ci4b2a3/smoke.out:B2A3_T19 headless169 strict 2004 601 watch n=8480 cen=0/0/0/0 any13=0 guard cmp=313 cmpMiss=0 autoN=8472 fp 4b68a2efc729e65e 8144ms
+out/ci4b2a3/smoke.out:B2A3_T5 {"signOffN":38,"pitchoutN":45,"soPlanN":38,"soEndC":0,"soRteC":0,"poPlanN":45,"poEndC":0,"poRteC":0,"signCenterN":42,"req":42,"agr":42,"guardSign":80,"guardSignC":42,"planZoneN":53,"planZon
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0
@@ -1507,6 +1514,7 @@ out/r111/wait_go.out:r111 start 22:10:50
 out/r112/bp5_map.log:EXIT 1
 out/r112/done.txt:R101-DONE
 out/r112/p61_done.txt:P61-DONE
+out/r112/started.txt:GZ 71 files 403388816 -> 81149298 bytes
 out/r112/started.txt:r112 end 02:58:44
 out/r112/started.txt:r112 resume1 02:30:22
 out/r112/started.txt:r112 start 00:05:53
@@ -1520,6 +1528,7 @@ out/r113/dbui03_rerun/lane.out:EXIT ze7_b 0 end=06:42:58 load=6.76
 out/r113/dbui03_rerun/lane.out:PASS DBUI-03
 out/r113/done.txt:R101-DONE
 out/r113/p61_done.txt:P61-DONE
+out/r113/started.txt:GZ 57 files 332493284 -> 67048961 bytes
 out/r113/started.txt:r113 end 05:56:28
 out/r113/started.txt:r113 start 02:58:53
 out/r113/wait_go.out:R113-DONE 05:56:28

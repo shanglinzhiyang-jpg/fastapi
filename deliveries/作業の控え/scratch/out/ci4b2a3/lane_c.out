@@ -1,0 +1,10 @@
+COPY t1_build
+T1_WRAP {"same": true, "wrapNew": ["AIUI_VIEW.analysis", "bp4TxRestore", "bp4TxSnap", "daytxCheck", "daytxStop", "duelPitchRank", "finalEligible", "finalForecast", "gOptMenu", "leadCommit", "leadDecision", "leadOptions", "openNPB", "sc.pick"]}
+EXIT t1_wrap 0
+==> unit 14:08:41 others=[14]
+EXIT unit 0 end=14:11:53 others_end=[15]
+UNIT_PASS 18 
+==> t10_save 14:11:53 others=[12]
+EXIT t10_save 0 end=14:14:34 others_end=[11]
+B2A_T10_PASS {"legacyNoKey":true,"strictKey":true,"oldBuildStops":true,"oldBuildNoAdvance":true,"strictToLegacy":true,"tenDaysSame":true,"refuseLive":true,"refuseIlSave":true}
+==> t5_live 14:14:34 others=[11]
