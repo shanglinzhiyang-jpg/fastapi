@@ -1,0 +1,24 @@
+RUN s35_zg1_1 save=[655, 487, 469, 477, 480] str=[193, 132, 121, 119, 121] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=478.5 first=655 strWarm=121.0 otherWarm=356.5 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg2_1 save=[504, 420, 419, 438, 414] str=[128, 124, 141, 136, 162] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=419.5 first=504 strWarm=138.5 otherWarm=287.0 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg1b_1 save=[567, 437, 421, 464, 423] str=[125, 130, 131, 128, 135] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=430.0 first=567 strWarm=130.5 otherWarm=298.5 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg2_2 save=[483, 421, 433, 460, 451] str=[129, 119, 123, 122, 120] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=442.0 first=483 strWarm=121.0 otherWarm=320.5 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg1b_2 save=[595, 491, 441, 470, 427] str=[128, 131, 134, 129, 124] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=455.5 first=595 strWarm=130.0 otherWarm=324.0 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg1_2 save=[559, 500, 490, 443, 444] str=[128, 179, 132, 128, 125] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=467.0 first=559 strWarm=130.0 otherWarm=320.0 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg1b_3 save=[540, 425, 438, 482, 442] str=[124, 133, 130, 143, 133] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=440.0 first=540 strWarm=133.0 otherWarm=308.5 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg1_3 save=[494, 503, 434, 473, 389] str=[177, 123, 134, 134, 143] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=453.5 first=494 strWarm=134.0 otherWarm=319.5 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg2_3 save=[418, 394, 417, 427, 433] str=[117, 123, 123, 133, 119] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=422.0 first=418 strWarm=123.0 otherWarm=294.0 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg1_4 save=[554, 441, 458, 425, 397] str=[147, 148, 130, 126, 129] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=433.0 first=554 strWarm=129.5 otherWarm=296.0 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg2_4 save=[545, 485, 442, 453, 506] str=[141, 130, 135, 184, 159] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=469.0 first=545 strWarm=147.0 otherWarm=327.0 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+RUN s35_zg1b_4 save=[471, 514, 443, 435, 432] str=[127, 128, 134, 159, 125] ret=[True, True, True, True, True] ls=[False, False, False, False, False] warm=439.0 first=471 strWarm=131.0 otherWarm=308.0 len=20827261 sha=1941de97d0d75db5 lenLast=20827261 shaLast=1941de97d0d75db5 errN=0 others=(0, 0)
+QUIET wait=True all_runs_others0=True SHA_SAME=True
+S35-1 書く中身は版で同じ {'O57zg1': [(20827261, '1941de97d0d75db5')], 'O57zg2': [(20827261, '1941de97d0d75db5')]} 1回目と5回目がちがう回 []
+S35-2 どの回も IndexedDB に書いた（戻り値 true・localStorage なし） []
+S35-3 セーブ（2〜5回目の中央） 4回 O57zg1 [478.5, 467.0, 453.5, 433.0] → 460.25・O57zg2 [419.5, 442.0, 422.0, 469.0] → 432.0・O57zg1 の2つ目 [430.0, 455.5, 440.0, 439.0] → 439.5
+S35-3 セーブ（2〜5回目の中央） 比 O57zg2/O57zg1 0.9386・同じ版どうし 0.9549（目安 ×1.05） → 目安の内（静かな時間・この回し方では、版による差は目安の内）
+S35-4 文字列にするだけ（2〜5回目の中央） 4回 O57zg1 [121.0, 130.0, 134.0, 129.5] → 129.75・O57zg2 [138.5, 121.0, 123.0, 147.0] → 130.75・O57zg1 の2つ目 [130.5, 130.0, 133.0, 131.0] → 130.75
+S35-4 文字列にするだけ（2〜5回目の中央） 比 O57zg2/O57zg1 1.0077・同じ版どうし 1.0077（目安 ×1.05） → 目安の内（静かな時間・この回し方では、版による差は目安の内）
+S35-4 セーブ − 文字列にするだけ（2〜5回目の中央） 4回 O57zg1 [356.5, 320.0, 319.5, 296.0] → 319.75・O57zg2 [287.0, 320.5, 294.0, 327.0] → 307.25・O57zg1 の2つ目 [298.5, 324.0, 308.5, 308.0] → 308.25
+S35-4 セーブ − 文字列にするだけ（2〜5回目の中央） 比 O57zg2/O57zg1 0.9609・同じ版どうし 0.9640（目安 ×1.05） → 目安の内（静かな時間・この回し方では、版による差は目安の内）
+S35-5 1回目のセーブ（観察） zg1 [655, 559, 494, 554] → 556.5
+S35-5 1回目のセーブ（観察） zg2 [504, 483, 418, 545] → 493.5
+S35-5 1回目のセーブ（観察） zg1b [567, 595, 540, 471] → 553.5
