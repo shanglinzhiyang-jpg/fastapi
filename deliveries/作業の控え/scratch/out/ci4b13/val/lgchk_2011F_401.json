@@ -1,0 +1,81 @@
+{
+ "hd": "headless164",
+ "model": "ci4s-v3",
+ "team": "F",
+ "year": 2011,
+ "seed": 401,
+ "pitches": 257624,
+ "games": 865,
+ "groups": 144,
+ "pitchesNoRound": 309,
+ "gamesNoRound": 1,
+ "maxDiff": 0,
+ "maxDiffNoRound": 0,
+ "worst": null,
+ "groupsWithDifferentLg": 0,
+ "badGroups": [],
+ "outOfRange": 0,
+ "nonFinite": 0,
+ "err": 0,
+ "lgMin": {
+  "bb": 0.06896551724137931,
+  "k": 0.17317939609236235,
+  "hbp": 0.007558139534883721,
+  "hr": 0.01210980392156863,
+  "babip": 0.28045052292839906
+ },
+ "lgMax": {
+  "bb": 0.07700000000000001,
+  "k": 0.18036175710594315,
+  "hbp": 0.011620459328392351,
+  "hr": 0.016155038759689922,
+  "babip": 0.295
+ },
+ "range": {
+  "bb": [
+   0.03,
+   0.15
+  ],
+  "k": [
+   0.08,
+   0.3
+  ],
+  "hbp": [
+   0.002,
+   0.02
+  ],
+  "hr": [
+   0.004,
+   0.05
+  ],
+  "babip": [
+   0.24,
+   0.35
+  ]
+ },
+ "clip": {
+  "groupsOrGames": 145,
+  "total": {
+   "bb": 0,
+   "k": 0,
+   "hbp": 0,
+   "hr": 0,
+   "babip": 0
+  },
+  "low": {
+   "bb": 0,
+   "k": 0,
+   "hbp": 0,
+   "hr": 0,
+   "babip": 0
+  },
+  "high": {
+   "bb": 0,
+   "k": 0,
+   "hbp": 0,
+   "hr": 0,
+   "babip": 0
+  }
+ },
+ "st": "PASS"
+}

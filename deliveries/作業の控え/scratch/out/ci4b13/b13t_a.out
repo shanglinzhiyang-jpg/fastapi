@@ -50,3 +50,82 @@ EXIT own2_cmp 0
 160 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 164 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
 合否がちがう 0
 ==> shA_160 09:26:28 others=[2]
+EXIT shA_160 0 end=09:27:11 others_end=[2]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":2.220446049250313e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2ア
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+FAIL A-T8d {"recs":500,"miss":0,"reactBad":0,"dqNeg":0,"verBad":500,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-R-0-T-C-g2|2004/R/
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":15,"INFO":2,"FAIL":1}
+==> shA_164 09:27:11 others=[2]
+EXIT shA_164 0 end=09:27:53 others_end=[2]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":2.220446049250313e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2ア
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+FAIL A-T8d {"recs":500,"miss":0,"reactBad":0,"dqNeg":0,"verBad":500,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-R-0-T-C-g2|2004/R/
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":15,"INFO":2,"FAIL":1}
+EXIT shA_cmp 0
+160 {'PASS': 15, 'INFO': 2, 'FAIL': 1} 164 {'PASS': 15, 'INFO': 2, 'FAIL': 1}
+合否がちがう 0
+==> shAv_164 09:27:53 others=[2]
+EXIT shAv_164 0 end=09:28:34 others_end=[2]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":2.220446049250313e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2ア
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+PASS A-T8d {"recs":500,"verWant":"ci4s-v3","miss":0,"reactBad":0,"dqNeg":0,"verBad":0,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":16,"INFO":2}
+==> n1_160 09:28:34 others=[2]
+EXIT n1_160 0 end=09:28:40 others_end=[2]
+==> a3_160 09:28:40 others=[2]
+EXIT a3_160 0 end=09:31:13 others_end=[2]
+PASS A3-T3 {"y0":2004,"yEnd":2005,"md":27,"days":43,"games":24,"shadowGames":24,"n":7929,"retShadow":7929,"ksGames":24,"ksN":7929,"byKS":7929,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"dropped":0,"kinds":{"?(legacy)(noN)":{
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+PASS A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":5524,"kept":3730,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
+==> shA2_160 09:31:13 others=[2]
+EXIT shA2_160 0 end=09:31:50 others_end=[2]
+PASS A2-COND {"seed":31,"hd":"headless160","ref":null,"parts":["t8ab","t8c","t8d","t8e","t8h"],"engineSha256":"9a876c85a9fad352177e51c37d28acfabec7559a4e81872aaf501bc90e111e93","apiSha256":"d66e69e31c52edafce520744e5afc2
+PASS A2-T8a {"aTotal":3730,"afterLoad":{"n":0,"total":0,"since":null,"seen":0},"afterDay":{"total":3749,"n":3749,"games":["2004-R-7-BW-H-g46","2004-R-7-C-S-g45","2004-R-7-F-Bu-g47","2004-R-7-G-D-g43","2004-R-7-L-M-g48","
+PASS A2-T8b {"n":0,"total":0,"seen":0,"games":0}
+PASS A2-T8c {"adv":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処�
+PASS A2-T8d {"pre":3730,"mid":3792,"midN":3792,"post":3730,"same":true,"markBytes":1086,"liveExportBytes":5707824,"liveExportHasCi4m":false,"abort":true}
+PASS A2-T8e {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"dup":0,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"err":0,"hookAlive":true,"restored":{"inning":2,"half":"top"},"steps":[21,57]
+PASS A2-T8h {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"liveRecsBeforeRestore":84,"liveRecsAfterRestore":55,"dup":0,"rebuilt":[0,1,1],"rebuiltDrop":84,"dupKey":0,"err":0,"restored
+SUMMARY {"PASS":7}
+==> n1_164 09:31:50 others=[2]
+EXIT n1_164 0 end=09:31:56 others_end=[2]
+==> a3_164 09:31:56 others=[2]
+EXIT a3_164 0 end=09:34:34 others_end=[2]
+PASS A3-T3 {"y0":2004,"yEnd":2005,"md":27,"days":43,"games":24,"shadowGames":24,"n":7929,"retShadow":7929,"ksGames":24,"ksN":7929,"byKS":7929,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"dropped":0,"kinds":{"?(legacy)(noN)":{
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+PASS A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":5524,"kept":3730,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
+==> shA2_164 09:34:34 others=[2]
+EXIT shA2_164 0 end=09:35:11 others_end=[2]
+PASS A2-COND {"seed":31,"hd":"headless164","ref":null,"parts":["t8ab","t8c","t8d","t8e","t8h"],"engineSha256":"ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3","apiSha256":"d66e69e31c52edafce520744e5afc2
+PASS A2-T8a {"aTotal":3730,"afterLoad":{"n":0,"total":0,"since":null,"seen":0},"afterDay":{"total":3749,"n":3749,"games":["2004-R-7-BW-H-g46","2004-R-7-C-S-g45","2004-R-7-F-Bu-g47","2004-R-7-G-D-g43","2004-R-7-L-M-g48","
+PASS A2-T8b {"n":0,"total":0,"seen":0,"games":0}
+PASS A2-T8c {"adv":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処�
+PASS A2-T8d {"pre":3730,"mid":3792,"midN":3792,"post":3730,"same":true,"markBytes":1118,"liveExportBytes":5707824,"liveExportHasCi4m":false,"abort":true}
+PASS A2-T8e {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"dup":0,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"err":0,"hookAlive":true,"restored":{"inning":2,"half":"top"},"steps":[21,57]
+PASS A2-T8h {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"liveRecsBeforeRestore":84,"liveRecsAfterRestore":55,"dup":0,"rebuilt":[0,1,1],"rebuiltDrop":84,"dupKey":0,"err":0,"restored
+SUMMARY {"PASS":7}
+EXIT a3_cmp 0
+160 {'PASS': 4} 164 {'PASS': 4}
+合否がちがう 0
+EXIT shA2_cmp 0
+160 {'PASS': 7} 164 {'PASS': 7}
+合否がちがう 0
+EXIT n1_cmp 0
+欄がちがう 0
+==> shB_160 09:35:11 others=[2]

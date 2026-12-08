@@ -900,6 +900,22 @@
      "ver": "ci4s-v2"
     }
    }
+  },
+  {
+   "id": "A-T8e",
+   "d": "同じ種の shadow の2つの実行（1試合ごとに getCi4Shadow を読む・読まない、2 回）で、状態の hash・セーブ（ci4Mode もふくむ）・shadow の記録の数が同じ",
+   "st": "PASS",
+   "v": {
+    "a": "61254a63fea58815",
+    "b": "61254a63fea58815",
+    "saveSame": true,
+    "nA": 7484,
+    "nB": 7484,
+    "reads": [
+     3730,
+     7484
+    ]
+   }
   }
  ],
  "data": {
@@ -1684,6 +1700,118 @@
     "errN": 0,
     "games": 12
    }
+  },
+  "summary": {
+   "model": "ci4s-v2",
+   "depth": 2,
+   "configHash": "007c7d61",
+   "since": {
+    "y": 2004,
+    "gid": "2004-R-0-G-S-g1"
+   },
+   "seen": 3730,
+   "n": 3730,
+   "err": 0,
+   "lastErr": null,
+   "manual": 0,
+   "manualOther": 0,
+   "cons": 0,
+   "consReqN": 0,
+   "consSameReq": 0,
+   "consSameReqRate": null,
+   "reqN": 3730,
+   "sameReq": 119,
+   "sameType": 1306,
+   "sameZone": 310,
+   "sameReqRate": 0.0319,
+   "sameTypeRate": 0.35013,
+   "sameZoneRate": 0.08311,
+   "agrN": 3730,
+   "sameAgr": 230,
+   "sameAgrRate": 0.06166,
+   "depthChanged": 176,
+   "depthChangedRate": 0.04718,
+   "dqEdges": [
+    0,
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "dq": [
+    1115,
+    358,
+    536,
+    636,
+    354,
+    391,
+    326,
+    13,
+    1
+   ],
+   "dqMean": 0.00567,
+   "dqAgr": [
+    1229,
+    346,
+    490,
+    623,
+    334,
+    380,
+    313,
+    14,
+    1
+   ],
+   "dqAgrMean": 0.00548,
+   "nodes": 794170,
+   "nodesPer": 212.91421,
+   "timeUs": {
+    "n": 3730,
+    "median": 35,
+    "p99": 205,
+    "max": 10760,
+    "bin": 10
+   },
+   "coverage": {
+    "evaluated": 3730,
+    "noN": 656,
+    "noNKind": {
+     "EX": 656
+    },
+    "byKind": {
+     "R": {
+      "n": 3730,
+      "reqN": 3730,
+      "sameReq": 119
+     }
+    },
+    "manual": 0,
+    "manualOther": 0,
+    "cons": 0,
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "dupKey": 0,
+    "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+   },
+   "records": 3730,
+   "cap": 20000,
+   "dropped": 0,
+   "games": 12,
+   "act": {
+    "n": 3730,
+    "nul": 0,
+    "typeMismatch": 0,
+    "agrNull": 0,
+    "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+   }
   }
+ },
+ "summary": {
+  "PASS": 15,
+  "INFO": 2,
+  "FAIL": 1
  }
 }

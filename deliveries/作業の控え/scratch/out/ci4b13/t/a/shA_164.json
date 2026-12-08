@@ -1,0 +1,1817 @@
+{
+ "hd": "headless164",
+ "checks": [
+  {
+   "id": "A-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js・README の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "games": 2,
+    "hd": "headless164",
+    "engineSha256": "ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "readmeSha256": "c39fb1610b9a01c82fbd2ee49716edc8d208aa85fae9c15a9d292d52364104c6",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A-T5a",
+   "d": "newSeason のあと：キーが無く legacy（inSave false・modeOk true）",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "inSave": false,
+    "modeOk": true,
+    "modes": [
+     "legacy",
+     "shadow"
+    ],
+    "later": [
+     "ci4-strategy",
+     "ci4-battery",
+     "ci4-physics"
+    ],
+    "model": "ci4s-v3"
+   }
+  },
+  {
+   "id": "A-T5b",
+   "d": "キーの無いセーブを読む → legacy",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "keyInFile": false
+   }
+  },
+  {
+   "id": "A-T5c",
+   "d": "setCi4Mode に legacy・shadow 以外（のちの段の名前・大文字・空・数・null・真偽・配列・物・無し）→ BAD_ARGS で、セーブも乱数も変わらない",
+   "st": "PASS",
+   "v": {
+    "out": [
+     {
+      "x": "ci4-x",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "ci4-strategy",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "ci4-battery",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "ci4-physics",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "Shadow",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "",
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": 3,
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": null,
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": true,
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": [
+       "shadow"
+      ],
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": {
+       "m": "shadow"
+      },
+      "ok": false,
+      "code": "BAD_ARGS"
+     },
+     {
+      "x": "(無し)",
+      "ok": false,
+      "code": "BAD_ARGS"
+     }
+    ],
+    "saveSame": true
+   }
+  },
+  {
+   "id": "A-T5d",
+   "d": "shadow を選んで保存 → 読みこむと shadow（セーブのキーは ci4Mode＝\"shadow\" の1つ）。5回読みこんでも同じで、キーが増えない・警告が無い",
+   "st": "PASS",
+   "v": {
+    "set": {
+     "before": "legacy",
+     "mode": "shadow",
+     "model": "ci4s-v3"
+    },
+    "file": "shadow",
+    "load": {
+     "ok": true,
+     "warnings": []
+    },
+    "mode": "shadow",
+    "reps": [
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     },
+     {
+      "ok": true,
+      "mode": "shadow",
+      "inSave": true,
+      "val": "shadow",
+      "keys": [
+       "ci4Mode"
+      ],
+      "warn": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-T5e",
+   "d": "setCi4Mode legacy → キーを消す（inSave false）",
+   "st": "PASS",
+   "v": {
+    "before": "shadow",
+    "mode": "legacy",
+    "inSave": false
+   }
+  },
+  {
+   "id": "A-T5f",
+   "d": "ci4Mode が null → legacy（警告なし）で、試合を進められる",
+   "st": "PASS",
+   "v": {
+    "mode": "legacy",
+    "warnings": [],
+    "adv": "ok"
+   }
+  },
+  {
+   "id": "A-T5g",
+   "d": "知らない値（文字・数・物・真偽・のちの段の名前・配列・大文字）→ 読みこみの警告に出て、進める命令は 1 日の前に CI4 の文で止まり（ENGINE_ERROR）、日付・成績・乱数・時計・セーブ（ci4Mode の値も）が変わらない。legacy を選びなおすと進められる",
+   "st": "PASS",
+   "v": {
+    "out": [
+     {
+      "val": "ci4-x",
+      "loadOk": true,
+      "warn": true,
+      "modeOk": false,
+      "mode": "ci4-x",
+      "advCode": "ENGINE_ERROR",
+      "advMsg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた",
+      "stopped": true,
+      "same": true,
+      "resume": true
+     },
+     {
+      "val": 3,
+      "loadOk": true,
+      "warn": true,
+      "modeOk": false,
+      "mode": "3",
+      "advCode": "ENGINE_ERROR",
+      "advMsg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「3」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブ",
+      "stopped": true,
+      "same": true,
+      "resume": true
+     },
+     {
+      "val": {
+       "a": 1
+      },
+      "loadOk": true,
+      "warn": true,
+      "modeOk": false,
+      "mode": "[object Object]",
+      "advCode": "ENGINE_ERROR",
+      "advMsg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「[object Object]」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのとき",
+      "stopped": true,
+      "same": true,
+      "resume": true
+     },
+     {
+      "val": true,
+      "loadOk": true,
+      "warn": true,
+      "modeOk": false,
+      "mode": "true",
+      "advCode": "ENGINE_ERROR",
+      "advMsg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「true」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱",
+      "stopped": true,
+      "same": true,
+      "resume": true
+     },
+     {
+      "val": "ci4-strategy",
+      "loadOk": true,
+      "warn": true,
+      "modeOk": false,
+      "mode": "ci4-strategy",
+      "advCode": "ENGINE_ERROR",
+      "advMsg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「ci4-strategy」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そ",
+      "stopped": true,
+      "same": true,
+      "resume": true
+     },
+     {
+      "val": [
+       "shadow"
+      ],
+      "loadOk": true,
+      "warn": true,
+      "modeOk": false,
+      "mode": "shadow",
+      "advCode": "ENGINE_ERROR",
+      "advMsg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「shadow」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引い",
+      "stopped": true,
+      "same": true,
+      "resume": true
+     },
+     {
+      "val": "SHADOW",
+      "loadOk": true,
+      "warn": true,
+      "modeOk": false,
+      "mode": "SHADOW",
+      "advCode": "ENGINE_ERROR",
+      "advMsg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「SHADOW」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引い",
+      "stopped": true,
+      "same": true,
+      "resume": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-T5h",
+   "d": "（記録だけ）予備の止まり方：試合の最初の球のときに知らない値 → 命令が誤りで終わり、状態がもどる（stateUnchanged）",
+   "st": "INFO",
+   "v": {
+    "ok": false,
+    "code": "ENGINE_ERROR",
+    "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 2 CI4_MODE：知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもど",
+    "stateUnchanged": true,
+    "sameHash": true
+   }
+  },
+  {
+   "id": "A-T5i",
+   "d": "試合采配の途中の setCi4Mode → NOT_NOW で、モードは legacy のまま",
+   "st": "PASS",
+   "v": {
+    "code": "NOT_NOW",
+    "msg": "試合采配の途中は CI4 のモードを変えられない（試合の境目で変える。liveAbort か試合を終えてから）",
+    "mode": "legacy",
+    "abort": true
+   }
+  },
+  {
+   "id": "A-T6",
+   "d": "作った場面 14 個：実行の分布の和が1・反応の6区分の和が1（どのカウントでも）・確率が0〜1・深さの決まり（道具の再帰と 1e-12 以内で同じ・節の数 3-2＝3N・0-2＝4N・0-0＝4N）・100回同じ・j≥1 の並べかえで同じ・候補は登録の球種だけ",
+   "st": "PASS",
+   "v": [
+    {
+     "k": "F01 0-0 走者なし 0アウト 4球種",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 208,
+     "want": 208,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sl/1"
+    },
+    {
+     "k": "F02 3-2 満塁 2アウト",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 156,
+     "want": 156,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sl/4"
+    },
+    {
+     "k": "F03 0-2 一塁 1アウト",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 208,
+     "want": 208,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sl/7"
+    },
+    {
+     "k": "F04 3-0 二三塁 0アウト",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 156,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sl/4"
+    },
+    {
+     "k": "F05 2-2 ABS 左投手 飛びやすい",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 208,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sl/4"
+    },
+    {
+     "k": "F06 1-1 捕り損ねなし 2球種",
+     "ok": true,
+     "bad": [],
+     "exec": 2.220446049250313e-16,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 104,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      "2球種：j≥1 が1つなので入れかえは無い"
+     ],
+     "best": "st/1"
+    },
+    {
+     "k": "F07 0-1 疲れ 成績あり",
+     "ok": true,
+     "bad": [],
+     "exec": 2.220446049250313e-16,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 208,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "st/4"
+    },
+    {
+     "k": "F08 2-1 観測が多い 感じた制球がばらばら",
+     "ok": true,
+     "bad": [],
+     "exec": 2.220446049250313e-16,
+     "react": 3.3306690738754696e-16,
+     "q2": 0,
+     "nodes": 208,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sl/4"
+    },
+    {
+     "k": "F09 3-1 一三塁 1球種",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 39,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      "1球種"
+     ],
+     "best": "st/4"
+    },
+    {
+     "k": "F10 1-2 8球種 役の空振り",
+     "ok": true,
+     "bad": [],
+     "exec": 2.220446049250313e-16,
+     "react": 3.3306690738754696e-16,
+     "q2": 0,
+     "nodes": 416,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sh/7"
+    },
+    {
+     "k": "F11 0-0 登録に無い名前の球種を1つ",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 156,
+     "want": 156,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "sl/1"
+    },
+    {
+     "k": "F12 3-2 2球種 制球 90",
+     "ok": true,
+     "bad": [],
+     "exec": 2.220446049250313e-16,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 78,
+     "want": 78,
+     "rep": 100,
+     "perm": [
+      "2球種：j≥1 が1つなので入れかえは無い"
+     ],
+     "best": "st/0"
+    },
+    {
+     "k": "F13 2-0 ストライクの取り方が上手い捕手",
+     "ok": true,
+     "bad": [],
+     "exec": 0,
+     "react": 2.220446049250313e-16,
+     "q2": 0,
+     "nodes": 208,
+     "want": null,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "fk/4"
+    },
+    {
+     "k": "F14 0-2 2アウト 走者なし 制球 20",
+     "ok": true,
+     "bad": [],
+     "exec": 2.220446049250313e-16,
+     "react": 3.3306690738754696e-16,
+     "q2": 0,
+     "nodes": 260,
+     "want": 260,
+     "rep": 100,
+     "perm": [
+      true,
+      true,
+      true
+     ],
+     "best": "st/4"
+    }
+   ]
+  },
+  {
+   "id": "A-T6i",
+   "d": "（記録だけ）主の球種（j=0）を入れかえたときの値の変わり方",
+   "st": "INFO",
+   "v": [
+    {
+     "k": "F01 0-0 走者なし 0アウト 4球種",
+     "maxDiff": 0.006104330369442967,
+     "best": "fk/5",
+     "base": "sl/1"
+    },
+    {
+     "k": "F02 3-2 満塁 2アウト",
+     "maxDiff": 0.14902462903423264,
+     "best": "fk/4",
+     "base": "sl/4"
+    },
+    {
+     "k": "F03 0-2 一塁 1アウト",
+     "maxDiff": 0.00392781684797372,
+     "best": "st/7",
+     "base": "sl/7"
+    },
+    {
+     "k": "F04 3-0 二三塁 0アウト",
+     "maxDiff": 0.051422957781572354,
+     "best": "fk/4",
+     "base": "sl/4"
+    },
+    {
+     "k": "F05 2-2 ABS 左投手 飛びやすい",
+     "maxDiff": 0.01525151343995279,
+     "best": "fk/4",
+     "base": "sl/4"
+    },
+    {
+     "k": "F06 1-1 捕り損ねなし 2球種",
+     "maxDiff": 0.012503228262763566,
+     "best": "st/1",
+     "base": "st/1"
+    },
+    {
+     "k": "F07 0-1 疲れ 成績あり",
+     "maxDiff": 0.0049512865469452105,
+     "best": "st/4",
+     "base": "st/4"
+    },
+    {
+     "k": "F08 2-1 観測が多い 感じた制球がばらばら",
+     "maxDiff": 0.018900903819888293,
+     "best": "ch/4",
+     "base": "sl/4"
+    },
+    {
+     "k": "F10 1-2 8球種 役の空振り",
+     "maxDiff": 0.017052972109505182,
+     "best": "sh/7",
+     "base": "sh/7"
+    },
+    {
+     "k": "F11 0-0 登録に無い名前の球種を1つ",
+     "maxDiff": 0.006043400685702138,
+     "best": "st/1",
+     "base": "sl/1"
+    },
+    {
+     "k": "F12 3-2 2球種 制球 90",
+     "maxDiff": 0.022644999691277645,
+     "best": "fk/0",
+     "base": "st/0"
+    },
+    {
+     "k": "F13 2-0 ストライクの取り方が上手い捕手",
+     "maxDiff": 0.030402166009507736,
+     "best": "fk/4",
+     "base": "fk/4"
+    },
+    {
+     "k": "F14 0-2 2アウト 走者なし 制球 20",
+     "maxDiff": 0.0010889840842982015,
+     "best": "st/4",
+     "base": "st/4"
+    }
+   ]
+  },
+  {
+   "id": "A-T7",
+   "d": "ゲームの中（shadow・自分の球団の 2 試合の日まで、各試合の最初の 300 球）：真値の欄を置きかえても見え方と評価が同じ・真値の欄が読まれた回数 0・ゲームの乱数と時計と Math.random が進まない・見え方の中の物が st の物と同じでない・候補は投手の登録の球種だけ",
+   "st": "PASS",
+   "v": {
+    "checked": 3435,
+    "games": 12,
+    "mut": [
+     3435,
+     3435
+    ],
+    "trap": [
+     3435,
+     3435
+    ],
+    "reads": {},
+    "sets": {},
+    "skip": {},
+    "rng": 0,
+    "clk": 0,
+    "mathRandom": 0,
+    "ident": [
+     0,
+     240
+    ],
+    "types": [
+     3435,
+     3435
+    ],
+    "typesBad": [],
+    "fails": [],
+    "err": null,
+    "errN": 0
+   }
+  },
+  {
+   "id": "A-T8a",
+   "d": "getCi4Shadow・getCi4Mode（ページ・誤りの引数をふくむ 14 回）のあとで、乱数・時計・セーブ・状態の hash が前と同じ",
+   "st": "PASS",
+   "v": {
+    "rng": true,
+    "clk": true,
+    "save": true,
+    "state": true
+   }
+  },
+  {
+   "id": "A-T8b",
+   "d": "記録の数＝shadow で元の関数が戻った回数（summary.n）・見た回数（summary.seen）＝shadow の呼び出しの数・誤り 0・件数（total）＝min(n, 上限)",
+   "st": "PASS",
+   "v": {
+    "n": 3730,
+    "done": 3730,
+    "seen": 3730,
+    "shadowCalls": 3730,
+    "calls": 4386,
+    "err": 0,
+    "lastErr": null,
+    "total": 3730,
+    "cap": 20000,
+    "dropped": 0,
+    "games": 12,
+    "recentGames": 12
+   }
+  },
+  {
+   "id": "A-T8c",
+   "d": "ページ：offset 0 の 10 件＝全体の最初の 10 件・offset 無しの 5 件＝最後の 5 件（offset＝件数−5 で読んだ 5 件と同じ）・範囲の外は 0 件・既定は 50 件・誤りの limit・offset は BAD_ARGS",
+   "st": "PASS",
+   "v": {
+    "tot": 3730,
+    "page": 10,
+    "tail": 5,
+    "far": 0,
+    "dflt": 50,
+    "bads": [
+     {
+      "A": {
+       "limit": 0
+      },
+      "code": "BAD_ARGS"
+     },
+     {
+      "A": {
+       "limit": 501
+      },
+      "code": "BAD_ARGS"
+     },
+     {
+      "A": {
+       "limit": 1.5
+      },
+      "code": "BAD_ARGS"
+     },
+     {
+      "A": {
+       "limit": "x"
+      },
+      "code": "BAD_ARGS"
+     },
+     {
+      "A": {
+       "limit": -1
+      },
+      "code": "BAD_ARGS"
+     },
+     {
+      "A": {
+       "offset": -1
+      },
+      "code": "BAD_ARGS"
+     },
+     {
+      "A": {
+       "offset": 1.5
+      },
+      "code": "BAD_ARGS"
+     },
+     {
+      "A": {
+       "offset": "a"
+      },
+      "code": "BAD_ARGS"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-T8d",
+   "d": "1球の記録の欄がそろう・反応の6区分の和が1（丸めの誤差 1e-4）・dq が 0 以上・版が ci4s-v0・最良が球種と区画",
+   "st": "FAIL",
+   "v": {
+    "recs": 500,
+    "miss": 0,
+    "reactBad": 0,
+    "dqNeg": 0,
+    "verBad": 500,
+    "bestBad": 0,
+    "manual": 0,
+    "reqNull": 0,
+    "mode": "shadow",
+    "records": 3730,
+    "sample": {
+     "y": 2004,
+     "gid": "2004-R-0-T-C-g2",
+     "kind": "R",
+     "key": "a:2004-R-0-T-C-g2|2004/R/30/0/T/C:59:6:p277:p317:p78:0",
+     "inn": 8,
+     "bot": 1,
+     "pa": 59,
+     "n": 6,
+     "b": 1,
+     "s": 2,
+     "outs": 0,
+     "bit": 3,
+     "pit": "p317",
+     "bat": "p78",
+     "cat": "p277",
+     "re0": 1.437,
+     "best": {
+      "t": "st",
+      "z": 7,
+      "c": -0.20414
+     },
+     "best1": {
+      "t": "st",
+      "z": 7,
+      "c": -0.20414
+     },
+     "req": {
+      "t": "st",
+      "z": 6,
+      "c": -0.20128
+     },
+     "ini": {
+      "t": "sl",
+      "z": 1,
+      "c": -0.20222
+     },
+     "agr": {
+      "t": "sl",
+      "z": 1,
+      "c": -0.20222
+     },
+     "src": "P",
+     "rej": 0,
+     "dq": 0.00286,
+     "dqAgr": 0.00191,
+     "react": {
+      "best": [
+       0.18626,
+       0.08195,
+       0.02115,
+       0.55126,
+       0.00137,
+       0.158
+      ],
+      "req": [
+       0.2142,
+       0.07817,
+       0.02139,
+       0.53245,
+       0.00158,
+       0.15221
+      ],
+      "agr": [
+       0.18626313071612421,
+       0.08195233802769361,
+       0.02118452488138691,
+       0.5512306468723973,
+       0.0013733201924556958,
+       0.15799603930994216
+      ],
+      "act": [
+       0.0010810985143522864,
+       0.10702875292087627,
+       0.016639601765452403,
+       0.6781625583962612,
+       0,
+       0.19708798840305786
+      ]
+     },
+     "exec": {
+      "hit": 0.61428,
+      "ball": 0.26714,
+      "sd": 0.11245,
+      "miss": 0.22449
+     },
+     "model": {
+      "walk": 0.087,
+      "k": 0.175,
+      "hr": 0.02544,
+      "babip": 0.295
+     },
+     "nodes": 260,
+     "us": 30,
+     "exc": null,
+     "cons": 0,
+     "act": {
+      "t": "sl",
+      "z": 1
+     },
+     "res": "foul",
+     "end": null,
+     "cAct": -0.22745674420179696,
+     "ver": "ci4s-v3"
+    }
+   }
+  },
+  {
+   "id": "A-T8e",
+   "d": "同じ種の shadow の2つの実行（1試合ごとに getCi4Shadow を読む・読まない、2 回）で、状態の hash・セーブ（ci4Mode もふくむ）・shadow の記録の数が同じ",
+   "st": "PASS",
+   "v": {
+    "a": "61254a63fea58815",
+    "b": "61254a63fea58815",
+    "saveSame": true,
+    "nA": 7484,
+    "nB": 7484,
+    "reads": [
+     3730,
+     7484
+    ]
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "games": 2,
+   "hd": "headless164",
+   "engineSha256": "ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "readmeSha256": "c39fb1610b9a01c82fbd2ee49716edc8d208aa85fae9c15a9d292d52364104c6",
+   "node": "v22.23.5"
+  },
+  "fixtures": [
+   {
+    "k": "F01 0-0 走者なし 0アウト 4球種",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 208,
+    "nodesRef": 208,
+    "nodesWant": 208,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/1",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/1",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/1",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.006104330369442967,
+     "best": "fk/5",
+     "base": "sl/1"
+    },
+    "best": "sl/1",
+    "best1": "sl/1",
+    "cBest": -0.04065034774124532,
+    "ok": true
+   },
+   {
+    "k": "F02 3-2 満塁 2アウト",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 156,
+    "nodesRef": 156,
+    "nodesWant": 156,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.14902462903423264,
+     "best": "fk/4",
+     "base": "sl/4"
+    },
+    "best": "sl/4",
+    "best1": "sl/4",
+    "cBest": 0.06624427744309136,
+    "ok": true
+   },
+   {
+    "k": "F03 0-2 一塁 1アウト",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 208,
+    "nodesRef": 208,
+    "nodesWant": 208,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/7",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/7",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/7",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.00392781684797372,
+     "best": "st/7",
+     "base": "sl/7"
+    },
+    "best": "sl/7",
+    "best1": "sl/7",
+    "cBest": -0.14158017313673532,
+    "ok": true
+   },
+   {
+    "k": "F04 3-0 二三塁 0アウト",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 156,
+    "nodesRef": 156,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.051422957781572354,
+     "best": "fk/4",
+     "base": "sl/4"
+    },
+    "best": "sl/4",
+    "best1": "sl/4",
+    "cBest": 0.010773350591770203,
+    "ok": true
+   },
+   {
+    "k": "F05 2-2 ABS 左投手 飛びやすい",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 208,
+    "nodesRef": 208,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.01525151343995279,
+     "best": "fk/4",
+     "base": "sl/4"
+    },
+    "best": "sl/4",
+    "best1": "sl/4",
+    "cBest": -0.1260500149499958,
+    "ok": true
+   },
+   {
+    "k": "F06 1-1 捕り損ねなし 2球種",
+    "nT": 2,
+    "N": 26,
+    "bad": [],
+    "execSumErr": 2.220446049250313e-16,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 104,
+    "nodesRef": 104,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "note": "2球種：j≥1 が1つなので入れかえは無い"
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.012503228262763566,
+     "best": "st/1",
+     "base": "st/1"
+    },
+    "best": "st/1",
+    "best1": "cv/4",
+    "cBest": -0.0642921245414978,
+    "ok": true
+   },
+   {
+    "k": "F07 0-1 疲れ 成績あり",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 2.220446049250313e-16,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 208,
+    "nodesRef": 208,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "st/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "st/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "st/4",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.0049512865469452105,
+     "best": "st/4",
+     "base": "st/4"
+    },
+    "best": "st/4",
+    "best1": "st/4",
+    "cBest": -0.03180395110139422,
+    "ok": true
+   },
+   {
+    "k": "F08 2-1 観測が多い 感じた制球がばらばら",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 2.220446049250313e-16,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 3.3306690738754696e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 208,
+    "nodesRef": 208,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/4",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.018900903819888293,
+     "best": "ch/4",
+     "base": "sl/4"
+    },
+    "best": "sl/4",
+    "best1": "sl/4",
+    "cBest": -0.011622770343507782,
+    "ok": true
+   },
+   {
+    "k": "F09 3-1 一三塁 1球種",
+    "nT": 1,
+    "N": 13,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 39,
+    "nodesRef": 39,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "note": "1球種"
+     }
+    ],
+    "best": "st/4",
+    "best1": "st/4",
+    "cBest": -0.03932987200011939,
+    "ok": true
+   },
+   {
+    "k": "F10 1-2 8球種 役の空振り",
+    "nT": 8,
+    "N": 104,
+    "bad": [],
+    "execSumErr": 2.220446049250313e-16,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 3.3306690738754696e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 416,
+    "nodesRef": 416,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sh/7",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sh/7",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       7,
+       2,
+       3,
+       4,
+       5,
+       6,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sh/7",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.017052972109505182,
+     "best": "sh/7",
+     "base": "sh/7"
+    },
+    "best": "sh/7",
+    "best1": "sh/7",
+    "cBest": -0.21118893555835694,
+    "ok": true
+   },
+   {
+    "k": "F11 0-0 登録に無い名前の球種を1つ",
+    "nT": 3,
+    "N": 39,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 156,
+    "nodesRef": 156,
+    "nodesWant": 156,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/1",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/1",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "sl/1",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.006043400685702138,
+     "best": "st/1",
+     "base": "sl/1"
+    },
+    "best": "sl/1",
+    "best1": "sl/1",
+    "cBest": -0.04065034774124532,
+    "ok": true
+   },
+   {
+    "k": "F12 3-2 2球種 制球 90",
+    "nT": 2,
+    "N": 26,
+    "bad": [],
+    "execSumErr": 2.220446049250313e-16,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 78,
+    "nodesRef": 78,
+    "nodesWant": 78,
+    "rep100": 100,
+    "perm": [
+     {
+      "note": "2球種：j≥1 が1つなので入れかえは無い"
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.022644999691277645,
+     "best": "fk/0",
+     "base": "st/0"
+    },
+    "best": "st/0",
+    "best1": "st/0",
+    "cBest": 0.049444215387086876,
+    "ok": true
+   },
+   {
+    "k": "F13 2-0 ストライクの取り方が上手い捕手",
+    "nT": 4,
+    "N": 52,
+    "bad": [],
+    "execSumErr": 0,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 2.220446049250313e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 208,
+    "nodesRef": 208,
+    "nodesWant": null,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "fk/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "fk/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "fk/4",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.030402166009507736,
+     "best": "fk/4",
+     "base": "fk/4"
+    },
+    "best": "fk/4",
+    "best1": "fk/4",
+    "cBest": 0.020657634853586182,
+    "ok": true
+   },
+   {
+    "k": "F14 0-2 2アウト 走者なし 制球 20",
+    "nT": 5,
+    "N": 65,
+    "bad": [],
+    "execSumErr": 2.220446049250313e-16,
+    "rowSumErr": 2.220446049250313e-16,
+    "reactSumErr": 3.3306690738754696e-16,
+    "q2Err": 0,
+    "q1Err": 0,
+    "nodes": 260,
+    "nodesRef": 260,
+    "nodesWant": 260,
+    "rep100": 100,
+    "perm": [
+     {
+      "P": [
+       0,
+       4,
+       3,
+       2,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "st/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       2,
+       3,
+       4,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "st/4",
+      "ok": true
+     },
+     {
+      "P": [
+       0,
+       4,
+       2,
+       3,
+       1
+      ],
+      "maxDiff": 0,
+      "best": "st/4",
+      "ok": true
+     }
+    ],
+    "primarySwap": {
+     "maxDiff": 0.0010889840842982015,
+     "best": "st/4",
+     "base": "st/4"
+    },
+    "best": "st/4",
+    "best1": "st/4",
+    "cBest": -0.04101172100106659,
+    "ok": true
+   }
+  ],
+  "at7": {
+   "adv": "ok",
+   "ms": 0,
+   "W": {
+    "calls": 4386,
+    "shadowCalls": 3730,
+    "done": 3730,
+    "checked": 3435,
+    "mut": 3435,
+    "mutSame": 3435,
+    "trap": 3435,
+    "trapSame": 3435,
+    "reads": {},
+    "sets": {},
+    "skip": {},
+    "rng": 0,
+    "clk": 0,
+    "mr": 0,
+    "ident": 0,
+    "identN": 240,
+    "typesOk": 3435,
+    "typesBad": [],
+    "fails": [],
+    "err": null,
+    "errN": 0,
+    "games": 12
+   }
+  },
+  "summary": {
+   "model": "ci4s-v3",
+   "depth": 2,
+   "configHash": "7204d1e8",
+   "since": {
+    "y": 2004,
+    "gid": "2004-R-0-G-S-g1"
+   },
+   "seen": 3730,
+   "n": 3730,
+   "err": 0,
+   "lastErr": null,
+   "manual": 0,
+   "manualOther": 0,
+   "cons": 0,
+   "consReqN": 0,
+   "consSameReq": 0,
+   "consSameReqRate": null,
+   "reqN": 3730,
+   "sameReq": 117,
+   "sameType": 1307,
+   "sameZone": 305,
+   "sameReqRate": 0.03137,
+   "sameTypeRate": 0.3504,
+   "sameZoneRate": 0.08177,
+   "agrN": 3730,
+   "sameAgr": 232,
+   "sameAgrRate": 0.0622,
+   "depthChanged": 161,
+   "depthChangedRate": 0.04316,
+   "dqEdges": [
+    0,
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "dq": [
+    1129,
+    359,
+    533,
+    633,
+    356,
+    382,
+    324,
+    13,
+    1
+   ],
+   "dqMean": 0.00561,
+   "dqAgr": [
+    1243,
+    345,
+    489,
+    620,
+    337,
+    371,
+    310,
+    14,
+    1
+   ],
+   "dqAgrMean": 0.00543,
+   "nodes": 794170,
+   "nodesPer": 212.91421,
+   "timeUs": {
+    "n": 3730,
+    "median": 35,
+    "p99": 185,
+    "max": 4876,
+    "bin": 10
+   },
+   "coverage": {
+    "evaluated": 3730,
+    "noN": 656,
+    "noNKind": {
+     "EX": 656
+    },
+    "byKind": {
+     "R": {
+      "n": 3730,
+      "reqN": 3730,
+      "sameReq": 117
+     }
+    },
+    "manual": 0,
+    "manualOther": 0,
+    "cons": 0,
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "dupKey": 0,
+    "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+   },
+   "records": 3730,
+   "cap": 20000,
+   "dropped": 0,
+   "games": 12,
+   "act": {
+    "n": 3730,
+    "nul": 0,
+    "typeMismatch": 0,
+    "agrNull": 0,
+    "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+   }
+  }
+ },
+ "summary": {
+  "PASS": 15,
+  "INFO": 2,
+  "FAIL": 1
+ }
+}

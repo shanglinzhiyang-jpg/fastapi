@@ -40,3 +40,23 @@ EXIT val_2011F_401_hl_b1v0 0 end=09:26:34 others_end=[2]
 CAL hl_b1v0 F 2011 401 rec 257624 dropped 238238 act 1.0992 ece 0.0194 agr 1.3836 cap 0 state d8fafbe9d4c7b584 157s
 CI4_CAL_DONE
 ==> val_2011F_401_headless160 09:26:35 others=[2]
+EXIT val_2011F_401_headless160 0 end=09:29:16 others_end=[2]
+CAL headless160 F 2011 401 rec 257624 dropped 238238 act 1.0939 ece 0.0107 agr 1.3812 cap 0 state d8fafbe9d4c7b584 161s
+CI4_CAL_DONE
+==> val_2011F_401_headless164 09:29:16 others=[2]
+EXIT val_2011F_401_headless164 0 end=09:31:57 others_end=[2]
+CAL headless164 F 2011 401 rec 257624 dropped 238238 act 1.0939 ece 0.0107 agr 1.3812 cap 0 state d8fafbe9d4c7b584 160s
+CI4_CAL_DONE
+==> lgchk_2011F_401 09:31:57 others=[2]
+EXIT lgchk_2011F_401 0 end=09:34:35 others_end=[2]
+LGCHK {"model":"ci4s-v3","pitches":257624,"games":865,"groups":144,"pitchesNoRound":309,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+==> val_2007G_401_hl_b1v0 09:34:36 others=[2]
+EXIT val_2007G_401_hl_b1v0 0 end=09:37:18 others_end=[2]
+CAL hl_b1v0 G 2007 401 rec 268030 dropped 248248 act 1.0961 ece 0.0187 agr 1.3804 cap 0 state 889b6e16ae26cf49 161s
+CI4_CAL_DONE
+==> val_2007G_401_headless160 09:37:18 others=[2]
+EXIT val_2007G_401_headless160 0 end=09:41:29 others_end=[2]
+CAL headless160 G 2007 401 rec 268030 dropped 248248 act 1.0912 ece 0.0113 agr 1.3776 cap 0 state 889b6e16ae26cf49 153s
+CI4_CAL_DONE
+==> val_2007G_401_headless164 09:41:29 others=[2]

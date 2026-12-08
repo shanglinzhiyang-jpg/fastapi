@@ -1,0 +1,4 @@
+PROG 20 myGames 48 rec 88262 cap 0 56s
+PROG 40 myGames 96 rec 177500 cap 0 108s
+CAL hl_b1v0 G 2007 401 rec 268030 dropped 248248 act 1.0961 ece 0.0187 agr 1.3804 cap 0 state 889b6e16ae26cf49 161s
+CI4_CAL_DONE

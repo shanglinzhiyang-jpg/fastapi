@@ -1,0 +1,5 @@
+heavy.sh: zh を待つ（見積もりの合計 8000 MiB＋8600／上限 13500・空き 12477 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: zh を 127 秒待って始めた
+PASS B-COND {"hd":"headless160","engineSha256":"9a876c85a9fad352177e51c37d28acfabec7559a4e81872aaf501bc90e111e93","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"order":["legacy","shadow","shadow","legacy"],"node":"v22.23.5","cpus":4}
+RUN 2004 legacy 123996ms state 90a335555f932f53 save c55ca36d62f689a2 n 0
+RUN 2004 shadow 157992ms state 90a335555f932f53 save c55ca36d62f689a2 n 268005

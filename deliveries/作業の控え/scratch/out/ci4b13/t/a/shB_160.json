@@ -1,0 +1,297 @@
+{
+ "hd": "headless160",
+ "checks": [
+  {
+   "id": "B-COND",
+   "d": "試験の条件",
+   "st": "PASS",
+   "v": {
+    "hd": "headless160",
+    "engineSha256": "9a876c85a9fad352177e51c37d28acfabec7559a4e81872aaf501bc90e111e93",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "years": [
+     "2004",
+     "2011"
+    ],
+    "order": [
+     "legacy",
+     "shadow",
+     "shadow",
+     "legacy"
+    ],
+    "node": "v22.23.5",
+    "cpus": 4
+   }
+  }
+ ],
+ "data": {
+  "runs": [
+   {
+    "y": "2004",
+    "mode": "legacy",
+    "ok": true,
+    "err": null,
+    "ms": 123996,
+    "heapMB": 960,
+    "done": 140,
+    "state": "90a335555f932f53",
+    "rng": 3813372631,
+    "clock": 34.82000000000164,
+    "save": "c55ca36d62f689a2",
+    "ai1035": "2d4ecffd6ed88549",
+    "plog": "123ee249877d26d5",
+    "plogLen": 3428347,
+    "ci4Mode": "(無し)",
+    "modeNow": "legacy",
+    "summary": {
+     "model": "ci4s-v2",
+     "depth": 2,
+     "configHash": "007c7d61",
+     "since": null,
+     "seen": 0,
+     "n": 0,
+     "err": 0,
+     "lastErr": null,
+     "manual": 0,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 0,
+     "sameReq": 0,
+     "sameType": 0,
+     "sameZone": 0,
+     "sameReqRate": null,
+     "sameTypeRate": null,
+     "sameZoneRate": null,
+     "agrN": 0,
+     "sameAgr": 0,
+     "sameAgrRate": null,
+     "depthChanged": 0,
+     "depthChangedRate": null,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqMean": null,
+     "dqAgr": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqAgrMean": null,
+     "nodes": 0,
+     "nodesPer": null,
+     "timeUs": {
+      "n": 0,
+      "median": null,
+      "p99": null,
+      "max": 0,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 0,
+      "noN": 0,
+      "noNKind": {},
+      "byKind": {},
+      "manual": 0,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 0,
+     "cap": 20000,
+     "dropped": 0,
+     "games": 0,
+     "act": {
+      "n": 0,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 0,
+    "engineErrors": 0
+   },
+   {
+    "y": "2004",
+    "mode": "shadow",
+    "ok": true,
+    "err": null,
+    "ms": 157992,
+    "heapMB": 927,
+    "done": 140,
+    "state": "90a335555f932f53",
+    "rng": 3813372631,
+    "clock": 34.82000000000164,
+    "save": "c55ca36d62f689a2",
+    "ai1035": "2d4ecffd6ed88549",
+    "plog": "123ee249877d26d5",
+    "plogLen": 3428347,
+    "ci4Mode": "shadow",
+    "modeNow": "shadow",
+    "summary": {
+     "model": "ci4s-v2",
+     "depth": 2,
+     "configHash": "007c7d61",
+     "since": {
+      "y": 2004,
+      "gid": "2004-R-0-G-S-g1"
+     },
+     "seen": 268005,
+     "n": 268005,
+     "err": 0,
+     "lastErr": null,
+     "manual": 108,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 267897,
+     "sameReq": 7485,
+     "sameType": 82628,
+     "sameZone": 22332,
+     "sameReqRate": 0.02794,
+     "sameTypeRate": 0.30843,
+     "sameZoneRate": 0.08336,
+     "agrN": 267897,
+     "sameAgr": 11459,
+     "sameAgrRate": 0.04277,
+     "depthChanged": 16003,
+     "depthChangedRate": 0.05971,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      75557,
+      25752,
+      37395,
+      44352,
+      27090,
+      32311,
+      24434,
+      888,
+      118
+     ],
+     "dqMean": 0.00609,
+     "dqAgr": [
+      79520,
+      25079,
+      36502,
+      43550,
+      26569,
+      31736,
+      23961,
+      862,
+      118
+     ],
+     "dqAgrMean": 0.00597,
+     "nodes": 55083704,
+     "nodesPer": 205.53237,
+     "timeUs": {
+      "n": 268005,
+      "median": 55,
+      "p99": 315,
+      "max": 114606,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 268005,
+      "noN": 3439,
+      "noNKind": {
+       "EX": 876,
+       "INTL": 2563
+      },
+      "byKind": {
+       "R": {
+        "n": 267667,
+        "reqN": 267559,
+        "sameReq": 7481
+       },
+       "FR": {
+        "n": 338,
+        "reqN": 338,
+        "sameReq": 4
+       }
+      },
+      "manual": 108,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 19757,
+     "cap": 20000,
+     "dropped": 248248,
+     "games": 841,
+     "act": {
+      "n": 268005,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 20,
+    "engineErrors": 0
+   }
+  ],
+  "cond": {
+   "hd": "headless160",
+   "engineSha256": "9a876c85a9fad352177e51c37d28acfabec7559a4e81872aaf501bc90e111e93",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "years": [
+    "2004",
+    "2011"
+   ],
+   "order": [
+    "legacy",
+    "shadow",
+    "shadow",
+    "legacy"
+   ],
+   "node": "v22.23.5",
+   "cpus": 4
+  }
+ }
+}
