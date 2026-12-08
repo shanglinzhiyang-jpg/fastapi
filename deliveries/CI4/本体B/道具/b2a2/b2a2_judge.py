@@ -10,6 +10,9 @@
 #  ・T14：r129 を r128 と r126 の両方とくらべる（t14_reg.txt に「比べ <名前> 比べた項目 N 新しく不合格 M」の行が2つ）。
 #  ・T15：軽の指摘6 の直し。行頭の「判定：」の1行と、行頭の「重大 N・中 N・軽 N」の1行を必須にする（無ければ未確認）。
 #  ・T16（計画の値が中央を使わない）・T17（集計の取り消し）・T18（従来の打席判定）を足した。U は合格 15 以上。
+# 直し（2026-12-08。独立した審査 B2A2-T15 のあと。基準そのものは変えていない。保存の時刻を見ること）：
+#  ・T10 の合格の文の「10日＝5日＋…」を「10 試合＝5 試合＋…」に直した（道具は試合の数で進める。指摘6 (d)。文だけ）。
+#  ・T14：t14_cmp.py の「消えた項目で未確認」を読み、新しい不合格が 0 でも消えた項目がある比べは未確認にする（指摘5 (a)。r129 の比べの前。きびしくする向き）。
 # python3 -I b2a2_judge.py <出力のフォルダ>  → 各試験の PASS／FAIL／UNVERIFIED（入力が無い）と理由。書いた時刻はファイルの保存の時刻を見ること。
 import json, os, sys, re
 D = sys.argv[1]
@@ -237,7 +240,7 @@ elif t10.get('toolVer') != 3: put('T10', 'UNVERIFIED', f'道具の版3 の出力
 else:
     need = ['legacyNoKey', 'strictKey', 'oldBuildStops', 'oldBuildNoAdvance', 'strictToLegacy', 'tenDaysSame', 'refuseLive', 'refuseIlSave']
     bad = [k for k in need if t10.get(k) is not True]
-    put('T10', 'FAIL' if bad else 'PASS', ('通らない：' + '・'.join(bad)) if bad else 'legacy にキー無し・strict のキー・古い版で止まる（日付・乱数が進まない）・legacy にもどせる・10日＝5日＋セーブ＋読みこみ＋5日・試合の途中と途中のセーブで断る', t10)
+    put('T10', 'FAIL' if bad else 'PASS', ('通らない：' + '・'.join(bad)) if bad else 'legacy にキー無し・strict のキー・古い版で止まる（日付・乱数が進まない）・legacy にもどせる・10 試合＝5 試合＋セーブ＋読みこみ＋5 試合・試合の途中と途中のセーブで断る', t10)
 
 # ---- T11 ブラウザ ----
 t11 = J('t11_browser.json')
