@@ -3,8 +3,10 @@
 #  足し：(1) 原子 cStyle=k（記録の行の style[0]＝捕手の主の型）は S. の意味の requires だけ。S. の意味は cStyle=k がちょうど1つ、anchor はすべて型 k の規則。
 #        (2) S. の文面は型の名前（LEAD_STYLE_MSG[k]）を文に入れる。(3) 根拠の無い語（代打・両打ち・疲労・盗塁・送球・ブロック・逸球・審判・フェンス・風・前進守備・km）は、
 #        むすんだ規則の既存の文面がその語を使うときだけ使える。(4) O. の意味は状況の原子を requires に持つか、anchor の規則がすべて状況の条件を持つ。
+#  版2（2026-12-08。S2 担当の下書きの報告の指摘。厳しくする向きだけ。計画 §10 D23）：(5) O. の状況の条件の表から tie（有力候補の期待損失に差がない。同点ではない）を外した。
+#        (6) 新しい意味の文面を、むすんだ規則（anchor）の既存の文面とも重複の門で比べる（今までは意味の ID ごとの比べで、既存の文面と比べていなかった）。
 #  書いた時刻はファイルの保存の時刻（git の commit）を見ること。
-import sys, os, re
+import sys, os, re, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import prg2_lib as L, prg2_build as B
@@ -16,7 +18,7 @@ NOGROUND = [r'代打', r'両打ち|スイッチ', r'疲労|疲れ|消耗|スタ�
 O_ATOMS = {'prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'prevMissed', 'samePrevTake2', 'newPitcher', 'dpPossible', 'r3', 'loaded', 'three', 'late', 'tie'}
 O_PREFIX = ('prevResult=', 'prevType=')
 O_CONDS = {'last', 'prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'lastFast', 'lastSlider', 'lastCurve', 'lastFork', 'lastChange', 'lastWild',
-           'foul', 'foulUnknown', 'foulPull', 'takes', 'edgeTake', 'verticalMiss', 'sparse', 'reliever', 'dp', 'third', 'loaded', 'tieLate', 'tie'}
+           'foul', 'foulUnknown', 'foulPull', 'takes', 'edgeTake', 'verticalMiss', 'sparse', 'reliever', 'dp', 'third', 'loaded', 'tieLate'}   # 版2（S2 担当の指摘）：1035 の条件 tie は「有力候補の期待損失に大きな差がない」（safe_candidate_tie）で同点ではないので外した
 
 
 def split(s):
@@ -45,7 +47,7 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
         mm = dict(m); mm['requires'] = ','.join(a for a in req if not a.startswith('cStyle'))
         keepM.append((m, mm))
     byId = {mm['meaningId']: (m, mm) for m, mm in keepM}
-    keepV = []
+    keepV = []; dupA = collections.Counter()
     for v in newV:
         vid, mid, text = v.get('variantId', ''), v.get('meaningId', ''), v.get('text', '')
         if any(a.startswith('cStyle') for a in split(v.get('requires'))): rej.append((vid, 'cStyle は文面の requires で使えない（S. の意味の requires だけ）')); continue
@@ -56,8 +58,14 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
         tpl = ' '.join(t for a in anc for _, t in codes[a][6])
         bad = [rx.split('|')[0] for rx in NOGROUND if re.search(rx, text) and not re.search(rx, tpl)]
         if bad: rej.append((vid, '根拠の無い語（むすんだ規則の文面に無い）：' + ','.join(bad))); continue
+        # 版2（S2 担当の指摘）：新しい意味の文面を、むすんだ規則の既存の文面とも重複の門（完全一致・差し込みだけ・語順だけ・Jaccard）で比べる。
+        #   B.gate は意味の ID ごとに比べるので、新しい意味の文面と anchor の規則の既存の文面は比べていなかった
+        if not mid.startswith('R.'):
+            k = next((kk for a in anc for _, t in codes[a][6] for kk in [L.dup_kind(text, t)] if kk), None)
+            if k: dupA[k] += 1; rej.append((vid, '重複の門（むすんだ規則の既存の文面）：' + k)); continue
         keepV.append(v)
     okM2, okV, rej2, dup = B.gate(R, [mm for _, mm in keepM], keepV, tiers)
+    dup = dup + dupA
     okIds = {m['meaningId'] for m in okM2}
     okM = [m for m, mm in keepM if mm['meaningId'] in okIds]
     return okM, okV, rej + rej2, dup
@@ -79,6 +87,16 @@ def selftest(engine_js):
     okM, okV, rej, _ = gate2(R, M, [])
     got = {i for i, _ in rej}
     assert 'S.t_mix' in got and 'S.t_none' in got and 'C.t_cs' in got, rej
+    # 版2：O. の意味を tie の条件だけの規則にむすぶと落ちる。新しい意味の文面が anchor の規則の既存の文面と同じなら落ちる
+    tieR = [r for r in R if list(r[4] or []) == ['tie'] and r[3] == 'request'][:1]
+    if tieR:
+        _, _, rj, _ = gate2(R, [{'meaningId': 'O.t_tie', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': tieR[0][0], 'requires': '', 'forbids': '', 'claimKind': '状況', 'mutex': ''}], [])
+        assert 'O.t_tie' in {i for i, _ in rj}, rj
+    a0 = R[[r[2] for r in R].index(0)]
+    _, okV2, rj2, _ = gate2(R, [{'meaningId': 'S.t_same', 'family': 'S', 'phase': a0[3], 'actor': 'C', 'anchor': a0[0], 'requires': 'cStyle=0', 'forbids': '', 'claimKind': '状況', 'mutex': ''}],
+                            [{'variantId': 'S.t_same/1', 'meaningId': 'S.t_same', 'text': STYLE_NAMES[0] + '。' + a0[6][0][1], 'tier': 'standard', 'requires': ''}])
+    assert any(i == 'S.t_same/1' and '重複の門' in w for i, w in rj2), rj2
+    got |= {'O.t_tie', 'S.t_same/1'}
     print('SELFTEST_OK', len(okM), sorted(got))
 
 
