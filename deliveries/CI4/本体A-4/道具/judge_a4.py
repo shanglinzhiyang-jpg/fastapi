@@ -23,6 +23,10 @@ def txt(p):
 def cmpst(fa, fb, name):
     a, b = J(os.path.join(A, fa)), J(os.path.join(A, fb))
     if not (a and b): return None, {'出力が無い': [fa if not a else None, fb if not b else None]}
+    if 'checks' not in a and 'reproduced' in a:  # n1（ci4_a3n1.js）は checks の形でない：判定＝reproduced（ログの N1 の行）と数の欄（第2回の判定で足した読み方。基準は同じ）
+        K = ('reproduced', 'games', 'pitches', 'live', 'rebuilt', 'summaryGames')
+        d = [(k, a.get(k), b.get(k)) for k in K if a.get(k) != b.get(k)]
+        return not d, {'前の版': {k: a.get(k) for k in K}, 'この版': {k: b.get(k) for k in K}, 'ちがう欄': d}
     X, Y = {c['id']: c['st'] for c in a['checks']}, {c['id']: c['st'] for c in b['checks']}
     d = [(k, X.get(k), Y.get(k)) for k in sorted(set(X) | set(Y)) if X.get(k) != Y.get(k)]
     return not d, {'前の版': dict(Counter(X.values())), 'この版': dict(Counter(Y.values())), '合否がちがう': d}

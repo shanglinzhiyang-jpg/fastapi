@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 9696 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 58 秒待って始めた
+INFO A4-T2-export {"ok":true,"bytes":5708569,"sha":"b864e6cef7a7f54f","hasCi4m":true,"baseKeys":["bpm","ci4m","clk","hm","meta","rng","st"]}
+CI4A4_DONE

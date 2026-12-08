@@ -1,0 +1,8 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 6002 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 21 秒待って始めた
+PASS A4-T3a {"resume":"ok","before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":{"total":148,"n":148,"pre":0,"gids":["k:2004/R/31/2/G/S"]},"hasCi4m":true,"endHash":"c0c8c1c57b26559c","endHashNoExport":"c0c8c1c57b26559c"}
+FAIL A4-T3b {"resume":{"code":"LIVE_ACTIVE","message":"試合采配の途中です"},"before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":null,"hasCi4m":true,"endHash":null,"endHashNoExport":null}
+FAIL A4-T6b {"sent":{"pitchout":4,"sign0":3,"sign5":2,"ibb":3},"rej":{"pitchout":0,"ibb":0},"done":true,"cons":0,"manual":43,"manualOther":null,"consPlusManual":43,"consRecs":0,"consRecsExc":0,"reqAdd":1997,"nonConsWithReq":1997,"signRecs":1733,"signNonCons":1733,"signZ0":1725,"signSample":[{"z":0,"cons":0,"exc":"MANUAL","agr":{"t":"st","z":0,"c":-0.0651}},{"z":0,"cons":0,"exc":"MANUAL","agr":{"t":"st","z":0,"c":-0.08442}},{"z":0,"cons":0,"exc":"MANUAL","agr":{"t":"st","z":0,"c":-0.07093}},{"z":5,"cons":0,"exc":"MANUAL","agr":{"t":"sh","z":5,"c":-0.04506}}]}
+PASS A4-T9b(a) {"r0":3730,"r1":7484,"r2":3730,"r3":7484,"n0":3730,"n2":3730,"n3":7484,"n1":7484,"restoredSame":true,"prefixKept":true,"sameKeysAsR1":true,"game2":3754,"dropped":[0,0]}
+PASS A4-T9b(b) {"load":true,"q0":3730,"afterLoad":0,"afterRestore":0,"n1":0,"q2":3754,"n2":3754,"sameKeysAsGame2":true,"sameAsA":true}
+CI4A4_DONE
