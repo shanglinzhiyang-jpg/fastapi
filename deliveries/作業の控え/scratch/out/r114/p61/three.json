@@ -1,0 +1,131 @@
+{
+ "R": [
+  {
+   "id": "BP7-50",
+   "d": "BP-139：同じ physics-v1 のセーブから 3 日：プログラム（DotHeadless）とヘッドレスのコマンドライン（headless-cli.mjs）で、確定した状態（順位・打撃・投球・試合の記録・物理のモードと版）が同じ",
+   "st": "PASS",
+   "v": {
+    "a": {
+     "done": 7,
+     "y": 2004,
+     "st": "858b5300e96e0b15",
+     "bs": "80f881360bc820c6",
+     "ps": "f1b4ef6609936d6f",
+     "log": "dd611329419f9f26",
+     "bpMode": "physics-v1",
+     "bpModeVer": "bp-1.1",
+     "state": "bfc3f857fac7b03b"
+    },
+    "b": {
+     "done": 7,
+     "y": 2004,
+     "st": "858b5300e96e0b15",
+     "bs": "80f881360bc820c6",
+     "ps": "f1b4ef6609936d6f",
+     "log": "dd611329419f9f26",
+     "bpMode": "physics-v1",
+     "bpModeVer": "bp-1.1",
+     "state": "bfc3f857fac7b03b"
+    },
+    "cli": true
+   }
+  },
+  {
+   "id": "BP7-51",
+   "d": "BP-139：AI DIRECT COMMAND を1回ずつ起動（ai-manager.mjs advance --days 3）と常駐（ai-server.mjs）で、確定した状態が同じ。物理のモードと版はセーブのまま",
+   "st": "PASS",
+   "v": {
+    "c": {
+     "done": 9,
+     "y": 2004,
+     "st": "f86d34b3c2316602",
+     "bs": "4e222594557bcd86",
+     "ps": "c534791d7288f02b",
+     "log": "11f5146f3179bc8e",
+     "bpMode": "physics-v1",
+     "bpModeVer": "bp-1.1",
+     "state": "099ef6f77194dd20"
+    },
+    "d": {
+     "done": 9,
+     "y": 2004,
+     "st": "f86d34b3c2316602",
+     "bs": "4e222594557bcd86",
+     "ps": "c534791d7288f02b",
+     "log": "11f5146f3179bc8e",
+     "bpMode": "physics-v1",
+     "bpModeVer": "bp-1.1",
+     "state": "099ef6f77194dd20"
+    },
+    "cli": "ok",
+    "resident": "ok"
+   }
+  },
+  {
+   "id": "BP7-52",
+   "d": "（参考）プログラムの advanceGames 3 と ai-manager の advance --days 3 が同じ日数・同じ結果か（命令の意味がちがえば差が出る）",
+   "st": "INFO",
+   "v": {
+    "sameAC": false,
+    "doneA": 7,
+    "doneC": 9
+   }
+  },
+  {
+   "id": "BP7-53",
+   "d": "BP-139：ブラウザ（ゲームの HTML・Chromium）とヘッドレスで、同じ physics-v1 の状態から 3 日の確定した状態（順位・打撃・投球・試合の記録・本塁打・打席）が同じ。修正版 S2：両方で物理が決めた打球の数が 0 より大きく同じ（物理を本当に試す）",
+   "st": "PASS",
+   "v": {
+    "same": true,
+    "physOk": true,
+    "phys": {
+     "mode": "physics-v1",
+     "browser": {
+      "inst": true,
+      "decided": 2459
+     },
+     "headless": {
+      "inst": true,
+      "decided": 2459
+     }
+    },
+    "diff": [],
+    "msBrowser": 12613,
+    "msHeadless": 1,
+    "browser": {
+     "day": 5,
+     "done": 9,
+     "st": "2302d67260a69f9f",
+     "bs": "49115c350a043854",
+     "ps": "492791e0fc1b8ca9",
+     "log": "b8f1bc99e4eb31d6",
+     "hrp": "43c1617b0cd6082c",
+     "apa": "f80c727efdc24833"
+    },
+    "headless": {
+     "day": 5,
+     "done": 9,
+     "st": "2302d67260a69f9f",
+     "bs": "49115c350a043854",
+     "ps": "492791e0fc1b8ca9",
+     "log": "b8f1bc99e4eb31d6",
+     "hrp": "43c1617b0cd6082c",
+     "apa": "f80c727efdc24833"
+    }
+   }
+  },
+  {
+   "id": "BP7-54",
+   "d": "（P7 の材料）ヘッドレスのコマンドラインで setPhysicsMode だけを実行したとき、セーブに physics-v1 が残るか（headless-cli.mjs はセーブを書く命令の一覧で判断する）",
+   "st": "PASS",
+   "v": {
+    "cliOk": true,
+    "model": "bp-1.1",
+    "saved": "physics-v1",
+    "note": "セーブに残る"
+   }
+  }
+ ],
+ "pass": 4,
+ "fail": 0
+}
