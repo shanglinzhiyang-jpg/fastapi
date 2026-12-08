@@ -1,0 +1,2 @@
+B2A3_QC_DONE 17:01:49
+NOTE 17:01:51 この台本（b2a3_q_chain.sh・pid 17923）は r129 と列の終わりを待つところ（何もしていない）で止め、差しかえの台本 work/prg0/run/prg0_q_chain.sh（同じ手順＋r130 のあとに PRG-0 の静かな時間）に引きついだ。出力は out/ci4b2a3/q_chain2.out

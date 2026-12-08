@@ -884,6 +884,8 @@ out/ci4b2a3/lane_c.out:B2A3_T16 {"s":{"dec":23635,"copies":23411,"soN":281,"soC"
 out/ci4b2a3/lane_c.out:B2A3_T17 {"a": true, "b": true, "c": true, "d": true}
 out/ci4b2a3/lane_c.out:B2A3_T17HL {"a":[true,"liveAbort のあとの集計が試合采配の前と同じ"],"b":[true,"失敗して状態をもどしたあとの集計が命令の前と同じ"],"c":[true,"集計の全部
 out/ci4b2a3/lane_c.out:B2A3_T5 {"signOffN":145,"pitchoutN":157,"soPlanN":145,"soEndC":0,"soRteC":0,"poPlanN":157,"poEndC":0,"poRteC":0,"signCenterN":143,"req":143,"agr":143,"guardSign":288,"guardSignC":143,"planZoneN":1
+out/ci4b2a3/q_chain.out:B2A3_QC_DONE 17:01:49
+out/ci4b2a3/q_chain.out:NOTE 17:01:51 この台本（b2a3_q_chain.sh・pid 17923）は r129 と列の終わりを待つところ（何もしていない）で止め、差しかえの台本 work/prg0/run/prg0_q_chain.sh�
 out/ci4b2a3/qa_rerun.out:B2A3_QA_RERUN_DONE 14:29:02
 out/ci4b2a3/qa_rerun.out:EXIT qa_diff_rerun1 0
 out/ci4b2a3/qa_rerun.out:EXIT qa_diff_rerun2 0
