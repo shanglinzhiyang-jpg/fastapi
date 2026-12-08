@@ -886,6 +886,10 @@ out/ci4b2a3/lane_c.out:B2A3_T17HL {"a":[true,"liveAbort のあとの集計が試
 out/ci4b2a3/lane_c.out:B2A3_T5 {"signOffN":145,"pitchoutN":157,"soPlanN":145,"soEndC":0,"soRteC":0,"poPlanN":157,"poEndC":0,"poRteC":0,"signCenterN":143,"req":143,"agr":143,"guardSign":288,"guardSignC":143,"planZoneN":1
 out/ci4b2a3/q_chain.out:B2A3_QC_DONE 17:01:49
 out/ci4b2a3/q_chain.out:NOTE 17:01:51 この台本（b2a3_q_chain.sh・pid 17923）は r129 と列の終わりを待つところ（何もしていない）で止め、差しかえの台本 work/prg0/run/prg0_q_chain.sh�
+out/ci4b2a3/q_chain2.out:B2A3_QC_ALLOW 19:02:32 # 回帰試験の一時停止（heavy.sh 版2.7）。2026-12-08 10:43:56、ユーザーの指示「B-2a を優先・後続の回帰試験の開始を一時停止」。消�
+out/ci4b2a3/q_chain2.out:B2A3_QC_DISK_OK r130 19:02:32
+out/ci4b2a3/q_chain2.out:B2A3_QC_DISK_WAIT r130 free=328M 18:57:32
+out/ci4b2a3/q_chain2.out:B2A3_QC_QUIET_EXIT 0 18:57:32
 out/ci4b2a3/qa_rerun.out:B2A3_QA_RERUN_DONE 14:29:02
 out/ci4b2a3/qa_rerun.out:EXIT qa_diff_rerun1 0
 out/ci4b2a3/qa_rerun.out:EXIT qa_diff_rerun2 0
@@ -1612,7 +1616,9 @@ out/r127/wait_go.out:r127 start 13:53:59
 out/r128/started.txt:GZ 94 files 579452057 -> 144442512 bytes
 out/r128/wait_go.out:R128-DONE 17:12:05
 out/r128/wait_go.out:r128 start 15:36:18
+out/r129/wait_go.out:R129-DONE 18:55:05
 out/r129/wait_go.out:r129 start 17:12:34
+out/r130/wait_go.out:r130 start 19:02:32
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE

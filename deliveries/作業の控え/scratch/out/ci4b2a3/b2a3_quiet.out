@@ -1,0 +1,20 @@
+EXIT perf_legacy_1 0 end=18:55:43 others_end=[0] load=1.37
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":17585.223469,"cpuMs":23939.932,"games":127,"autoN":40990}
+==> perf_strict_1 18:55:43 others=[0] quiet=1 load=1.37
+EXIT perf_strict_1 0 end=18:56:05 others_end=[0] load=1.47
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":20744.355209,"cpuMs":28098.745,"games":128,"autoN":41343}
+==> perf_strict_2 18:56:05 others=[0] quiet=1 load=1.47
+EXIT perf_strict_2 0 end=18:56:29 others_end=[0] load=1.62
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":21812.837106,"cpuMs":29574.38,"games":128,"autoN":41343}
+==> perf_legacy_2 18:56:29 others=[0] quiet=1 load=1.62
+EXIT perf_legacy_2 0 end=18:56:50 others_end=[0] load=1.66
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":19370.58729,"cpuMs":25916.204,"games":127,"autoN":40990}
+==> perf_legacy_3 18:56:50 others=[0] quiet=1 load=1.66
+EXIT perf_legacy_3 0 end=18:57:09 others_end=[0] load=1.60
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":18480.958012,"cpuMs":25250.927,"games":127,"autoN":40990}
+==> perf_strict_3 18:57:09 others=[0] quiet=1 load=1.60
+EXIT perf_strict_3 0 end=18:57:32 others_end=[0] load=1.91
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":21313.740624,"cpuMs":28512.231,"games":128,"autoN":41343}
+B2A_COMPOSE t12 {"ratioMedian3": 1.1291558127747152, "guardMemMB": 0.188}
+B2A_Q_RELEASE 18:57:32
+B2A_Q_DONE 18:57:32
