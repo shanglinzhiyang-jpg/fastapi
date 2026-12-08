@@ -1,0 +1,185 @@
+{
+ "hd": "headless157",
+ "args": {
+  "seed": 21,
+  "team": "G",
+  "every": 3,
+  "games": 2
+ },
+ "games": [
+  {
+   "gN": 0,
+   "done": true,
+   "steps": 92,
+   "d0": 2,
+   "d1": 3,
+   "gi0": 12,
+   "gi1": 18,
+   "error": null
+  },
+  {
+   "gN": 1,
+   "done": true,
+   "steps": 81,
+   "d0": 3,
+   "d1": 5,
+   "gi0": 18,
+   "gi1": 29,
+   "error": null
+  }
+ ],
+ "checks": [
+  {
+   "id": "S32-T4a",
+   "d": "監督の1球として渡した球が 5 球以上あり、その 100% で plogRow が hx 1・src M・at と it が渡した球種・az と iz が渡した区画・rej 0",
+   "st": "PASS",
+   "v": {
+    "hasX": true,
+    "given": 16,
+    "skippedIbb": 15,
+    "found": 16,
+    "ok": 16,
+    "bad": [],
+    "mbErr": null,
+    "liveGames": 2
+   }
+  },
+  {
+   "id": "S32-T4b",
+   "d": "試合采配の試合のすべての球（hx 1）で、plogRow の at・az・it・iz・src・rej が HL_PDB と 100% 同じ（試合の並びが合う）",
+   "st": "PASS",
+   "v": {
+    "liveGames": 2,
+    "matched": 2,
+    "unmatched": 0,
+    "livePitches": 679,
+    "liveHx": 679,
+    "compared": 679,
+    "srcM": 76,
+    "eq": {
+     "at": 679,
+     "az": 679,
+     "it": 679,
+     "iz": 679,
+     "src": 679,
+     "rej": 679
+    },
+    "bad": [],
+    "pdbGames": 29
+   }
+  },
+  {
+   "id": "S32-T4c",
+   "d": "申告敬遠の球が1球以上あり、どれも src M",
+   "st": "PASS",
+   "v": {
+    "ibbTry": 31,
+    "ibbSent": 31,
+    "ibbErr": [],
+    "ibbPitches": 60,
+    "src": [
+     "M"
+    ]
+   }
+  },
+  {
+   "id": "S32-T4d",
+   "d": "1035 の詳しい記録（S.ai1035.recent）と並びが合う試合の球で ag・src・rej が同じ",
+   "st": "PASS",
+   "v": {
+    "matchedGames": 2,
+    "compared": 679,
+    "eq": {
+     "ag": 679,
+     "src": 679,
+     "rej": 679
+    },
+    "bad": [],
+    "recentGames": 3
+   }
+  }
+ ],
+ "liveRowsHash": "d27b4b2eeb8ca1d5",
+ "given": [
+  {
+   "pa": 30,
+   "t": "st",
+   "z": 1
+  },
+  {
+   "pa": 36,
+   "t": "sh",
+   "z": 5
+  },
+  {
+   "pa": 39,
+   "t": "sl",
+   "z": 0
+  },
+  {
+   "pa": 45,
+   "t": "sk",
+   "z": 4
+  },
+  {
+   "pa": 51,
+   "t": "cv",
+   "z": 8
+  },
+  {
+   "pa": 54,
+   "t": "st",
+   "z": 3
+  },
+  {
+   "pa": 60,
+   "t": "sh",
+   "z": 7
+  },
+  {
+   "pa": 63,
+   "t": "sl",
+   "z": 2
+  },
+  {
+   "pa": 66,
+   "t": "sk",
+   "z": 6
+  },
+  {
+   "pa": 6,
+   "t": "cv",
+   "z": 1
+  },
+  {
+   "pa": 24,
+   "t": "sl",
+   "z": 5
+  },
+  {
+   "pa": 33,
+   "t": "sk",
+   "z": 0
+  },
+  {
+   "pa": 66,
+   "t": "st",
+   "z": 4
+  },
+  {
+   "pa": 72,
+   "t": "cv",
+   "z": 8
+  },
+  {
+   "pa": 78,
+   "t": "sl",
+   "z": 3
+  },
+  {
+   "pa": 81,
+   "t": "sk",
+   "z": 7
+  }
+ ]
+}

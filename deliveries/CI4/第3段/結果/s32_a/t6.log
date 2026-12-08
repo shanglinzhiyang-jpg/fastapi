@@ -1,0 +1,6 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 7319 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 212 秒待って始めた
+PASS S3-T6a {"atLoad":{"n":7076,"sameBase":true,"hx0":7076,"diff":null},"afterAdv":{"n":12586,"sameBase":true,"oldHx0":7076,"oldN":7076,"newHx1":5510,"newN":5510,"diff":null}}
+PASS S3-T6b1 {"newVsOldAtN":true,"atLoad":true,"afterAdv":true,"diff":null,"errors":{"old":0,"oldFromNew":0},"cols":{"np":12586,"na":3137},"loadWarnings":["セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）"]}
+PASS S3-T6b2 {"n":12586,"keepN":7076,"keepSame":true,"keepHx1":7076,"laterN":5510,"laterHx0":5510,"baseSame":true}
+S31T6_DONE

@@ -1,0 +1,7 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 10653 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 239 秒待って始めた
+PASS S32-T4a {"hasX":true,"given":16,"skippedIbb":15,"found":16,"ok":16,"bad":[],"mbErr":null,"liveGames":2}
+PASS S32-T4b {"liveGames":2,"matched":2,"unmatched":0,"livePitches":679,"liveHx":679,"compared":679,"srcM":76,"eq":{"at":679,"az":679,"it":679,"iz":679,"src":679,"rej":679},"bad":[],"pdbGames":29}
+PASS S32-T4c {"ibbTry":31,"ibbSent":31,"ibbErr":[],"ibbPitches":60,"src":["M"]}
+PASS S32-T4d {"matchedGames":2,"compared":679,"eq":{"ag":679,"src":679,"rej":679},"bad":[],"recentGames":3}
+S32_T4M_DONE headless156 liveRowsHash d27b4b2eeb8ca1d5
