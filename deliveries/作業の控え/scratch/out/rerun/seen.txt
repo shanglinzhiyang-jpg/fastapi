@@ -1418,6 +1418,13 @@ out/m6/m6_lane.out:PASS	M-T3 unit_s34（UNIT_PASS 17・FAIL 0）	{"last": ["UNIT
 out/m6/m6_lane.out:PASS	M-T4 shadow の評価（lg をそのまま渡して headless160 と同じ。200 場面）	{"a": "id_headless160_2004G_101.json", "b": "id_headless165_2004G_101.json", "nA": 200, "nB": 200, "hadLg
 out/m6/m6_lane.out:PASS	M-T5 state_hash d0（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
 out/m6/m6_lane.out:PASS	M-T5 state_hash d1（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
+out/prg2/prg0/lane_b.out:PASS F10_cap600_keeps_record {}
+out/prg2/prg0/lane_b.out:PASS F11_switch_off_keeps_old {"off":true,"alogOff":true,"pref1035":true,"onChanged":true,"onHasPrg2":true}
+out/prg2/prg0/lane_b.out:PASS F12_tiers {"n":957,"bad":0}
+out/prg2/prg0/lane_b.out:PASS F8_exception_no_reason {"rows":["F7:0"]}
+out/prg2/prg0/lane_b.out:PASS F9_before_equals_after_all_rows {"n":307,"badN":0,"bad":[]}
+out/prg2/prg0/lane_b.out:PRG0_LANE_B_DONE 17:12:27
+out/prg2/prg0/lane_c.out:EXIT qa_diff 1
 out/prio_reg.out:PRIO_REG_DONE 11:38:02
 out/prio_reg.out:PRIO_REG_STOPPED 11:38:03（ユーザーの指示「B-2a を最優先」により、待ちのあいだに止めた。続きは prio_reg2.sh）
 out/prio_reg2.out:PRIO_REG_ALLOW 2
@@ -1579,7 +1586,10 @@ out/r126/wait_go.out:r126 start 12:10:03
 out/r127/started.txt:GZ 94 files 579060471 -> 144057446 bytes
 out/r127/wait_go.out:R127-DONE 15:36:08
 out/r127/wait_go.out:r127 start 13:53:59
+out/r128/started.txt:GZ 94 files 579452057 -> 144442512 bytes
+out/r128/wait_go.out:R128-DONE 17:12:05
 out/r128/wait_go.out:r128 start 15:36:18
+out/r129/wait_go.out:r129 start 17:12:34
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE
