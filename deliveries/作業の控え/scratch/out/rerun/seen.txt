@@ -6,8 +6,14 @@ out/b2b5/a/own5_158.log:CI4B5_DONE
 out/b2b5/a/own5_158.log:FAIL B5-T2 {"missing":["'MANAGER'","指示の範囲の中の第1候補","相手のバント・スクイズの球","`forced` を真にせず","`liveCommand` の `plan`","`exception` で見分ける","ゲームが自動で決めた敬遠","投げた球の数だけ","有限の数でない","両球団の行の合計","NaN・Infinity","NO_GAME・NOT_MY_TEAM にならないときはいつも","`team` を省いたとき","2b-5 で説明を直した","NO_GAME・NOT_MY_TEAM にならないときは**いつも未対応"],"stillThere":["`team` が自分の球団と合うときはいつも","数の型でない〔無い・文字など","**申告敬遠・手動の球（","先に NO_GAME・NOT_MY_TEAM が返ることがある"],"secChars":2127}
 out/b2b5/a/own5_159.log:CI4B5_DONE
 out/b2b5/b5_lane.out:CI4B5_DONE
+out/b2b5/b5_lane.out:EXIT own2_158 0 end=01:58:53 others_end=[6]
+out/b2b5/b5_lane.out:EXIT own2_159 0 end=01:51:05 others_end=[6]
+out/b2b5/b5_lane.out:EXIT own3_158 0 end=02:00:09 others_end=[9]
+out/b2b5/b5_lane.out:EXIT own3_159 0 end=01:53:25 others_end=[6]
+out/b2b5/b5_lane.out:EXIT own4_159 0 end=01:57:26 others_end=[6]
 out/b2b5/b5_lane.out:EXIT own5_158 0 end=01:21:34 others_end=[8]
 out/b2b5/b5_lane.out:EXIT own5_159 0 end=01:17:22 others_end=[8]
+out/b2b5/b5_lane.out:EXIT quick_158 0 end=01:49:29 others_end=[7]
 out/b2b5/b5_lane.out:EXIT quick_159 0 end=01:47:34 others_end=[7]
 out/b2b5/b5_lane.out:EXIT same_hl 0 end=01:33:37 others_end=[7]
 out/b2b5/b5_lane.out:FAIL B5-T2 {"missing":["'MANAGER'","指示の範囲の中の第1候補","相手のバント・スクイズの球","`forced` を真にせず","`liveCommand` の `plan`","`exception` で見分ける","ゲームが自動で決めた敬遠","�
@@ -239,14 +245,21 @@ out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf6 0 end=21:54:23 others_end=[3]
 out/ci4a5/a5_lane.out:CI4A5_DONE
 out/ci4a5/a5_lane.out:EXIT a3_157 0 end=01:16:19 others_end=[8]
 out/ci4a5/a5_lane.out:EXIT a3_158 0 end=01:12:36 others_end=[8]
+out/ci4a5/a5_lane.out:EXIT a4_157 0 end=01:57:54 others_end=[6]
+out/ci4a5/a5_lane.out:EXIT a4_158 0 end=01:54:15 others_end=[6]
 out/ci4a5/a5_lane.out:EXIT a5_157 0 end=01:24:24 others_end=[8]
 out/ci4a5/a5_lane.out:EXIT a5_158 0 end=01:20:24 others_end=[8]
+out/ci4a5/a5_lane.out:EXIT exp_157_1 0 end=01:50:02 others_end=[7]
+out/ci4a5/a5_lane.out:EXIT exp_157_2 0 end=01:51:56 others_end=[9]
 out/ci4a5/a5_lane.out:EXIT exp_158_1 0 end=01:36:04 others_end=[7]
 out/ci4a5/a5_lane.out:EXIT exp_158_2 0 end=01:49:01 others_end=[7]
 out/ci4a5/a5_lane_inputsfail.out:A5_LANE_DONE 01:01:51
 out/ci4a5/a5_lane_inputsfail.out:EXIT inputs FAIL
 out/ci4a5/try/a5_157.log:CI4A5_DONE
+out/ci4a5/x/a5x_lane.out:A5X_LANE_DONE 01:50:19
+out/ci4a5/x/a5x_lane.out:EXIT x1_157 0 end=01:50:19
 out/ci4a5/x/a5x_lane.out:EXIT x1_158 0 end=01:49:12
+out/ci4a5/x/a5x_lane.out:FAIL A5-X1 {"before":{"total":3730,"records":"c4048f44f6bd5b05","summary":"0ef4d1d39dafd1a3"},"atRestore":{"beforeRestore":3814,"afterRestore":55,"after20":115},"restore":{"ok":true,"err":null},
 out/ci4a5/x/a5x_lane.out:PASS A5-X1 {"before":{"total":3730,"records":"77934452298c84f6","summary":"f36c656fecda5803"},"atRestore":{"beforeRestore":3814,"afterRestore":3785,"after20":3845},"restore":{"ok":true,"err":nul
 out/ci4b/ci4b_a.out:B-T3 PASS
 out/ci4b/ci4b_a.out:EXIT audcmp 0
@@ -316,9 +329,12 @@ out/ci4b1/t/b1t_a.out:EXIT shA2_cmp 0
 out/ci4b1/t/b1t_a.out:EXIT shA_155 0 end=00:43:17 others_end=[10]
 out/ci4b1/t/b1t_a.out:EXIT shA_156 0 end=00:46:47 others_end=[10]
 out/ci4b1/t/b1t_a.out:EXIT shA_cmp 0
+out/ci4b1/t/b1t_a.out:EXIT shB_155 0 end=01:57:36 others_end=[6]
 out/ci4b1/t/b1t_b.out:EXIT gc_zf9_1 0 end=01:29:13 others_end=[7]
 out/ci4b1/t/b1t_b.out:EXIT gc_zf9_2 0 end=01:39:30 others_end=[11]
 out/ci4b1/t/b1t_b.out:EXIT gc_zf9_3 0 end=01:44:36 others_end=[8]
+out/ci4b1/t/b1t_b.out:EXIT gc_zf9_4 0 end=01:50:15 others_end=[7]
+out/ci4b1/t/b1t_b.out:EXIT gc_zf9_5 0 end=01:58:57 others_end=[6]
 out/ci4b1/t/b1t_b.out:EXIT gc_zf9b_1 0 end=01:33:30 others_end=[7]
 out/ci4b1/t/b1t_b.out:EXIT gc_zf9b_2 0 end=01:38:01 others_end=[9]
 out/ci4b1/t/b1t_b.out:EXIT gc_zf9b_3 0 end=01:43:10 others_end=[8]
@@ -326,9 +342,12 @@ out/ci4b1/t/b1t_b.out:EXIT gc_zf9b_4 0 end=01:47:30 others_end=[7]
 out/ci4b1/t/b1t_b.out:EXIT gc_zg1_1 0 end=01:30:34 others_end=[7]
 out/ci4b1/t/b1t_b.out:EXIT gc_zg1_2 0 end=01:34:51 others_end=[7]
 out/ci4b1/t/b1t_b.out:EXIT gc_zg1_3 0 end=01:46:05 others_end=[8]
+out/ci4b1/t/b1t_b.out:EXIT gc_zg1_4 0 end=01:53:09 others_end=[6]
+out/ci4b1/t/b1t_b.out:EXIT gc_zg1_5 0 end=02:01:15 others_end=[6]
 out/ci4b1/t/b1t_b.out:EXIT gc_zg1sh_1 0 end=01:32:06 others_end=[7]
 out/ci4b1/t/b1t_b.out:EXIT gc_zg1sh_2 0 end=01:36:28 others_end=[8]
 out/ci4b1/t/b1t_b.out:EXIT gc_zg1sh_3 0 end=01:41:27 others_end=[8]
+out/ci4b1/t/b1t_b.out:EXIT gc_zg1sh_4 0 end=01:57:20 others_end=[6]
 out/ci4b1/t/b1t_b.out:EXIT perf_zf9_1 0 end=00:04:54 others_end=[6]
 out/ci4b1/t/b1t_b.out:EXIT perf_zf9_2 0 end=00:26:24 others_end=[15]
 out/ci4b1/t/b1t_b.out:EXIT perf_zf9_3 0 end=00:36:49 others_end=[11]
@@ -812,6 +831,12 @@ out/f512/t4d_lane.out:EXIT t4d_32 0 end=01:15:48
 out/f512/t4d_lane.out:EXIT t4d_33 0 end=01:19:42
 out/f512/t4d_lane.out:EXIT t4d_34 0 end=01:23:52
 out/f512/t4d_lane.out:EXIT t4d_35 0 end=01:35:57
+out/f512/t4d_lane.out:EXIT t4d_36 0 end=01:49:26
+out/f512/t4d_lane.out:EXIT t4d_37 0 end=01:52:07
+out/f512/t4d_lane.out:EXIT t4d_38 0 end=01:56:11
+out/f512/t4d_lane.out:EXIT t4d_39 0 end=01:59:30
+out/f512/t4d_lane.out:EXIT t4d_40 0 end=02:03:26
+out/f512/t4d_lane.out:T4D_DONE 02:03:26
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":27,"days":60,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":28,"days":60,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":29,"days":60,"found":false}]}
@@ -821,6 +846,11 @@ out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":32,"days":60,"foun
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":33,"days":60,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":34,"days":59,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":35,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":36,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":37,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":38,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":39,"days":60,"found":false}]}
+out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":40,"days":60,"found":false}]}
 out/lane2/lane2.out:==> pre3 20:23:21
 out/lane2/lane2.out:==> s31_t2 20:34:05
 out/lane2/lane2.out:==> s31_t4 20:23:58
@@ -937,6 +967,7 @@ out/r111/started.txt:r111 start 22:10:50
 out/r111/wait_go.out:==> wait R110-DONE・CI4E5_ALL_DONE 16:44:15
 out/r111/wait_go.out:R111-DONE 00:05:43
 out/r111/wait_go.out:r111 start 22:10:50
+out/r112/bp5_map.log:EXIT 1
 out/r112/p61_done.txt:P61-DONE
 out/r112/started.txt:r112 start 00:05:53
 out/r112/wait_go.out:r112 start 00:05:53
@@ -1040,11 +1071,17 @@ out/s32/mksave.out:S32_MKSAVE_DONE
 out/s32/s32_a.out:EXIT fix2_157 0 end=01:15:51 others_end=[12]
 out/s32/s32_a.out:EXIT memo_157 0 end=01:19:51 others_end=[8]
 out/s32/s32_a.out:EXIT own2_157 0 end=01:23:44 others_end=[8]
+out/s32/s32_a.out:EXIT perf_156_legacy_1 0 end=01:59:18 others_end=[6]
+out/s32/s32_a.out:EXIT perf_157_legacy_1 0 end=02:01:34 others_end=[6]
 out/s32/s32_a.out:EXIT quick_157 0 end=01:12:01 others_end=[9]
 out/s32/s32_a.out:EXIT same_hl 0 end=00:59:31 others_end=[8]
 out/s32/s32_a.out:EXIT shB_157 137 end=01:48:55 others_end=[7]
+out/s32/s32_a.out:EXIT t4_legacy 0 end=01:49:56 others_end=[7]
+out/s32/s32_a.out:EXIT t4_phys 0 end=01:51:50 others_end=[6]
 out/s32/s32_a.out:EXIT t4m_156 0 end=00:45:44 others_end=[11]
 out/s32/s32_a.out:EXIT t4m_157 0 end=00:41:39 others_end=[12]
+out/s32/s32_a.out:EXIT t5r 0 end=01:53:48 others_end=[6]
+out/s32/s32_a.out:EXIT t6 0 end=01:57:41 others_end=[9]
 out/s32/s32_a.out:S32_T4M_DONE headless156 liveRowsHash d27b4b2eeb8ca1d5
 out/s32/s32_a.out:S32_T4M_DONE headless157 liveRowsHash d27b4b2eeb8ca1d5
 out/s32/s32_b.out:EXIT clockprobe 0 end=00:39:38 others_end=[10]
