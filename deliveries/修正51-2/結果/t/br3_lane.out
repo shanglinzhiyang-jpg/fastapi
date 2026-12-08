@@ -1,0 +1,7 @@
+==> br3_O57zf8 23:55:30
+EXIT br3_O57zf8 0 end=23:57:21
+F512_BR dot-npb.O57zf8.html FAIL tmp=1 hrFb=5 liveOk=0/1 errs=0
+==> br3_O57zf9 23:57:21
+EXIT br3_O57zf9 0 end=00:00:15
+F512_BR dot-npb.O57zf9.html PASS tmp=0 hrFb=0 liveOk=1/1 errs=0
+BR3_DONE
