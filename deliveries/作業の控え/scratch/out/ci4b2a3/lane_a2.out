@@ -11,3 +11,12 @@ IDENT_LG_CMP {"a":"id_headless168_2004G_101.json","b":"id_headless169_2004G_101.
 EXIT t2_same_hl 0 end=14:26:17 others_end=[10]
 SAME-ALL PASS
 ==> t2_same_hl165 14:26:17 others=[10]
+EXIT t2_same_hl165 0 end=14:36:01 others_end=[11]
+SAME-ALL PASS
+==> t19_strict 14:36:01 others=[8]
+EXIT t19_strict 0 end=14:38:20 others_end=[7]
+B2A3_T19 headless169 strict 2004 601 watch n=272990 cen=0/0/0/0 any13=0 guard cmp=9709 cmpMiss=0 autoN=272854 fp cdc14626507e4841 137103ms
+==> t19_legacy 14:38:20 others=[7]
+EXIT t19_legacy 0 end=14:40:27 others_end=[7]
+B2A3_T19 headless169 legacy 2004 601 watch n=274720 cen=7555/7591/8370/7212 any13=9586 guard cmp=0 cmpMiss=0 autoN=274620 fp 6ac67e947efe3266 125906ms
+B2A3_LANE_A2_DONE 14:40:27

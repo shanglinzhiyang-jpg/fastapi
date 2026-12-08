@@ -869,6 +869,10 @@ out/ci4b2a2/lane_c.out:UNIT_PASS 15
 out/ci4b2a2/lane_t10r.out:B2A2_LANE_T10R_DONE 13:13:54
 out/ci4b2a3/build.out:BUILD_B2A3_DONE b2a3 O57zh1 13:59:18
 out/ci4b2a3/build.out:PATCH_B2A3_V OK 3 1
+out/ci4b2a3/lane_a1.out:B2A3_LANE_A1_DONE 14:35:53
+out/ci4b2a3/lane_a2.out:B2A3_LANE_A2_DONE 14:40:27
+out/ci4b2a3/lane_a2.out:B2A3_T19 headless169 legacy 2004 601 watch n=274720 cen=7555/7591/8370/7212 any13=9586 guard cmp=0 cmpMiss=0 autoN=274620 fp 6ac67e947efe3266 125906ms
+out/ci4b2a3/lane_a2.out:B2A3_T19 headless169 strict 2004 601 watch n=272990 cen=0/0/0/0 any13=0 guard cmp=9709 cmpMiss=0 autoN=272854 fp cdc14626507e4841 137103ms
 out/ci4b2a3/lane_b.out:B2A3_LANE_B_DONE 14:20:25
 out/ci4b2a3/lane_b.out:EXIT qa_diff 1
 out/ci4b2a3/lane_b.out:PASS T11c-manual {"signN":56,"manual":{"signN":56,"signAgrCenter":56},"auto":{"n":115,"req":0,"agr":0,"act":2}}
