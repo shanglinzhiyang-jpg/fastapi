@@ -1,0 +1,70 @@
+{
+ "html": "dot-npb.O57zg4.html",
+ "save": {
+  "ms": [
+   933,
+   582,
+   612
+  ],
+  "errs": [],
+  "ok": true
+ },
+ "steps": {
+  "haikyu": {
+   "ok": true,
+   "srcButtons": [
+    "all",
+    "ai"
+   ],
+   "boxText": "絞り込み（条件なし・対象位置 実投球）\n対象の投球\n267,667球\n打席\n66,943打席\n試合\n840試合\n\n2004年の公式戦の全試合（記録した 267,667球・840試合）から数えています。\n\n捕手から見た13区画（実投球）\n\n左右両打席　画面左右は捕手視点　対象 267,667球。数は その区画の球数／対象の球数。色が赤いほど高い。\n\n上外\n10%\n25897／267667\n左高\n5%\n13076／267667\n中高\n5%\n13580／267667\n右高\n5%\n13004／267667\n左外\n11%\n30229／267667\n左中\n6%\n17029／267667\n中央\n5%\n12377／267667\n右中\n6%\n16609／267667\n右外\n11%\n30156／267667\n左低\n8%\n20718／267667\n中低\n8%\n20861／267667\n右低\n8%\n20314／2",
+   "boxLen": 1218,
+   "inPageMs": 1216,
+   "ms": 1277,
+   "errs": [],
+   "boxTextHash": "a2c222eb851452b2"
+  },
+  "ci4plog": {
+   "ok": true,
+   "open": true,
+   "bodyLen": 4486,
+   "cannot": false,
+   "bodyText": "2004年の公式戦の全試合の一球の記録から数えています。上の絞り込みのうち「守備球団・捕手・投手」だけを使います（いま：条件なし）。「要求」は捕手の要求（捕手リードAIが選んだ第1候補）です。申告敬遠の球は除きます。自分の球団の試合で監督が球種・コースを指定した球（手動・作戦）は、一球の記録では区別できないため、「要求」に混ざることがあります。打球の判定のしかた（設定の物理エンジンの「従来の判定」「比べるだけ」「物理で決める」）は一球の記録に無いため、判定のしかたごとには分けられません（判定のしかたを切りかえたシーズンでは、四球など結果を使う値が混ざります）。\n\n中央（真ん中の区画）の要求と実投球\n分け方\n守備球団別\n捕手別\n投手別\n投球前カウント別\n\n表は横に動かせます（左の列は固定）→\n\n\t球数\t要求が中央\t実投球が中央\t中央以外の要求→中央へ\t中央の要求→中央を外れた\t3ボールになっ",
+   "inPageMs": 856,
+   "ms": 924,
+   "errs": [],
+   "bodyTextHash": "9ddb875f6d729f91"
+  },
+  "catcher": {
+   "ok": false,
+   "error": "page.evaluate: SyntaxError: Invalid regular expression: missing /\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+   "ms": 60,
+   "errs": []
+  }
+ },
+ "saveBytes": 15285727,
+ "bootMs": 2702,
+ "loadMs": 238,
+ "cols": [
+  {
+   "y": 2004,
+   "np": 267667,
+   "hx": 267667
+  }
+ ],
+ "heapCdpAfterLoad": {
+  "usedMB": 137.5,
+  "totalMB": 195.8
+ },
+ "heapAfterLoadMB": 202.2,
+ "heapCdpEnd": {
+  "usedMB": 153,
+  "totalMB": 199.3
+ },
+ "heapCdpAfterGC": {
+  "usedMB": 83.8,
+  "totalMB": 87.9
+ },
+ "heapEndMB": 202.2,
+ "errs": [],
+ "errN": 0
+}

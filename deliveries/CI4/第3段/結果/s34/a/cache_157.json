@@ -1,0 +1,43 @@
+{
+ "hd": "headless157",
+ "save": "s32_2y.json",
+ "y0": 2005,
+ "yearsBefore": [
+  2005,
+  2004
+ ],
+ "before": {
+  "cacheKeys": [
+   "2004",
+   "2005"
+  ],
+  "np04": 267667,
+  "np05": 275867,
+  "bytes04": 6558419,
+  "yChars04": 3346205,
+  "bytes05": 6757603,
+  "rows05": "9c9fada44e5e2944",
+  "heapMB": 170.2
+ },
+ "after": {
+  "yearsInSave": [
+   "2005"
+  ],
+  "cacheKeys": [
+   "2004",
+   "2005"
+  ],
+  "cached04": true,
+  "bytes04": 6558419,
+  "yChars04": 3346205,
+  "heapMB": 169.8,
+  "rows05cached": "9c9fada44e5e2944",
+  "cacheKeysAfterRead05": [
+   "2004",
+   "2005"
+  ],
+  "rows05rebuilt": "9c9fada44e5e2944",
+  "heapAfterClearMB": 169.8
+ },
+ "gc": true
+}

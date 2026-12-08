@@ -1,0 +1,6 @@
+134464c134464
+< { const _kd = kmDaily; kmDaily = function (g) { const r = _kd.apply(this, arguments); try { const N = (g && g.state && g.state.npb) || CUR_N; if (N && N.L && N.S && isObj(N.plog)) { const y0 = num(N.S.y), L = plogStore(N); for (const k of Object.keys(L.y)) if (+k < y0 - 1) delete L.y[k]; } } catch (e) { console.error('[plog] daily', e); } return r; }; }
+---
+> { const _kd = kmDaily; kmDaily = function (g) { const r = _kd.apply(this, arguments); try { const N = (g && g.state && g.state.npb) || CUR_N; if (N && N.L && N.S && isObj(N.plog)) { const y0 = num(N.S.y), L = plogStore(N); for (const k of Object.keys(L.y)) if (+k < y0 - 1) { delete L.y[k]; PLOG_CACHE.delete(k); } } } catch (e) { console.error('[plog] daily', e); } return r; }; }
+134491a134492
+>   for (const [k2, c2] of PLOG_CACHE) if (k2 !== key && (!c2 || L.y[k2] !== c2.Y)) PLOG_CACHE.delete(k2);   // 第3段.4：いまの記録に無い年の列を持ちつづけない

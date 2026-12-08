@@ -1,0 +1,56 @@
+{
+ "hd": "headless162",
+ "save": "s32_2y.json",
+ "y0": 2005,
+ "yearsBefore": [
+  2005,
+  2004
+ ],
+ "before": {
+  "cacheKeys": [
+   "2004",
+   "2005"
+  ],
+  "np04": 267667,
+  "np05": 275867,
+  "bytes04": 6558419,
+  "yChars04": 3346205,
+  "bytes05": 6757603,
+  "rows05": "9c9fada44e5e2944",
+  "heapMB": {
+   "heapUsed": 170.3,
+   "arrayBuffers": 12.7,
+   "external": 14.3,
+   "rss": 496.7
+  }
+ },
+ "after": {
+  "yearsInSave": [
+   "2005"
+  ],
+  "cacheKeys": [
+   "2005"
+  ],
+  "cached04": false,
+  "bytes04": 0,
+  "yChars04": 0,
+  "heapMB": {
+   "heapUsed": 166.3,
+   "arrayBuffers": 6.5,
+   "external": 8.1,
+   "rss": 499.3
+  },
+  "rows05cached": "9c9fada44e5e2944",
+  "cacheKeysAfterRead05": [
+   "2005"
+  ],
+  "rows05rebuilt": "9c9fada44e5e2944",
+  "heapAfterClearMB": {
+   "heapUsed": 166.4,
+   "arrayBuffers": 12.9,
+   "external": 14.5,
+   "rss": 576.4
+  }
+ },
+ "gc": true
+}

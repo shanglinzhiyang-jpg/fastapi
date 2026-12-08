@@ -1,0 +1,67 @@
+==> sh_O57zg4_d1 03:51:43 others=[8]
+EXIT sh_O57zg4_d1 0 end=03:59:38 others_end=[7]
+{"file":"dot-npb.O57zg4.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[66,47,536,50,436,58],"errors":[]}
+==> sh_O57zg4_d0 03:59:38 others=[7]
+EXIT sh_O57zg4_d0 0 end=04:01:34 others_end=[11]
+{"file":"dot-npb.O57zg4.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+==> ui_O57zg4_1y 04:01:34 others=[12]
+EXIT ui_O57zg4_1y 0 end=04:02:48 others_end=[8]
+S33_UI dot-npb.O57zg4.html {"ms":[933,582,612],"errs":[],"ok":true} errs 0 haikyu:ok:1277ms ci4plog:ok:924ms catcher:NG:60ms cols [{"y":2004,"np":267667,"hx":267667}]
+==> ui_O57zg4_2y 04:02:48 others=[8]
+EXIT ui_O57zg4_2y 0 end=04:03:55 others_end=[8]
+S33_UI dot-npb.O57zg4.html {"ms":[1139,875,826],"errs":[],"ok":true} errs 0 haikyu:ok:1289ms ci4plog:ok:915ms catcher:NG:43ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667}]
+==> perf_zg2_1 04:03:55 others=[8]
+EXIT perf_zg2_1 0 end=04:06:19 others_end=[8]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2804,"loadEventMs":2637,"loadStateMs":172,"saveMs":375,"dayMs":3605,"frameMedianMs":50,"heapLoadedMB":122.6,"heapAfterDaysMB":328.5,"listenersAfterDays":127,"errors":[]}
+==> perf_zg4_1 04:06:19 others=[11]
+EXIT perf_zg4_1 0 end=04:09:09 others_end=[8]
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2773,"loadEventMs":2644,"loadStateMs":152,"saveMs":503,"dayMs":4090,"frameMedianMs":49.9,"heapLoadedMB":124,"heapAfterDaysMB":336,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2b_1 04:09:09 others=[8]
+EXIT perf_zg2b_1 0 end=04:11:59 others_end=[11]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2732,"loadEventMs":2693,"loadStateMs":209,"saveMs":480,"dayMs":3582,"frameMedianMs":50,"heapLoadedMB":121.3,"heapAfterDaysMB":317.9,"listenersAfterDays":127,"errors":[]}
+==> perf_zg4_2 04:11:59 others=[9]
+EXIT perf_zg4_2 0 end=04:13:55 others_end=[7]
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2779,"loadEventMs":2688,"loadStateMs":199,"saveMs":403,"dayMs":3621,"frameMedianMs":49.9,"heapLoadedMB":122.5,"heapAfterDaysMB":319.6,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2b_2 04:13:55 others=[7]
+EXIT perf_zg2b_2 0 end=04:16:10 others_end=[8]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2737,"loadEventMs":2654,"loadStateMs":149,"saveMs":409,"dayMs":3643,"frameMedianMs":33.4,"heapLoadedMB":131.7,"heapAfterDaysMB":324.5,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2_2 04:16:11 others=[8]
+EXIT perf_zg2_2 0 end=04:19:02 others_end=[10]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2973,"loadEventMs":2829,"loadStateMs":285,"saveMs":323,"dayMs":3837,"frameMedianMs":33.4,"heapLoadedMB":138.7,"heapAfterDaysMB":342,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2b_3 04:19:02 others=[9]
+EXIT perf_zg2b_3 0 end=04:37:24 others_end=[8]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2777,"loadEventMs":2683,"loadStateMs":207,"saveMs":534,"dayMs":4040,"frameMedianMs":50,"heapLoadedMB":130.6,"heapAfterDaysMB":343.2,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2_3 04:37:24 others=[8]
+EXIT perf_zg2_3 0 end=04:40:11 others_end=[11]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2679,"loadEventMs":2587,"loadStateMs":185,"saveMs":466,"dayMs":3615,"frameMedianMs":49.9,"heapLoadedMB":133.9,"heapAfterDaysMB":358.2,"listenersAfterDays":127,"errors":[]}
+==> perf_zg4_3 04:40:11 others=[10]
+EXIT perf_zg4_3 0 end=04:44:16 others_end=[7]
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2346,"loadEventMs":2319,"loadStateMs":90,"saveMs":269,"dayMs":2311,"frameMedianMs":33.3,"heapLoadedMB":136.4,"heapAfterDaysMB":335.2,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2_4 04:44:16 others=[7]
+EXIT perf_zg2_4 0 end=05:00:11 others_end=[7]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2155,"loadEventMs":2124,"loadStateMs":98,"saveMs":256,"dayMs":2382,"frameMedianMs":33.3,"heapLoadedMB":132.8,"heapAfterDaysMB":336.1,"listenersAfterDays":127,"errors":[]}
+==> perf_zg4_4 05:00:11 others=[7]
+EXIT perf_zg4_4 0 end=05:08:32 others_end=[7]
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2290,"loadEventMs":2259,"loadStateMs":116,"saveMs":261,"dayMs":2537,"frameMedianMs":33.3,"heapLoadedMB":125.5,"heapAfterDaysMB":337,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2b_4 05:08:32 others=[7]
+EXIT perf_zg2b_4 0 end=05:22:20 others_end=[6]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2251,"loadEventMs":2214,"loadStateMs":126,"saveMs":254,"dayMs":2354,"frameMedianMs":33.3,"heapLoadedMB":129.6,"heapAfterDaysMB":342.6,"listenersAfterDays":127,"errors":[]}
+==> perf_zg4_5 05:22:20 others=[6]
+EXIT perf_zg4_5 0 end=05:24:37 others_end=[6]
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2510,"loadEventMs":2433,"loadStateMs":134,"saveMs":266,"dayMs":2672,"frameMedianMs":33.3,"heapLoadedMB":138.7,"heapAfterDaysMB":347.2,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2b_5 05:24:37 others=[6]
+EXIT perf_zg2b_5 0 end=05:25:30 others_end=[6]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":1994,"loadEventMs":1966,"loadStateMs":93,"saveMs":263,"dayMs":2365,"frameMedianMs":33.3,"heapLoadedMB":139.7,"heapAfterDaysMB":345,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2_5 05:25:30 others=[6]
+EXIT perf_zg2_5 0 end=05:30:29 others_end=[6]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2224,"loadEventMs":2140,"loadStateMs":94,"saveMs":250,"dayMs":2279,"frameMedianMs":33.4,"heapLoadedMB":135.9,"heapAfterDaysMB":350.1,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2b_6 05:30:29 others=[6]
+EXIT perf_zg2b_6 0 end=05:41:12 others_end=[5]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2671,"loadEventMs":2640,"loadStateMs":108,"saveMs":277,"dayMs":2698,"frameMedianMs":33.4,"heapLoadedMB":127.4,"heapAfterDaysMB":329.9,"listenersAfterDays":127,"errors":[]}
+==> perf_zg2_6 05:41:12 others=[5]
+EXIT perf_zg2_6 0 end=05:46:08 others_end=[5]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2904,"loadEventMs":2774,"loadStateMs":118,"saveMs":420,"dayMs":3954,"frameMedianMs":33.4,"heapLoadedMB":127.8,"heapAfterDaysMB":338.5,"listenersAfterDays":127,"errors":[]}
+==> perf_zg4_6 05:46:08 others=[5]
+EXIT perf_zg4_6 0 end=05:47:43 others_end=[5]
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2943,"loadEventMs":2838,"loadStateMs":261,"saveMs":494,"dayMs":3634,"frameMedianMs":66.6,"heapLoadedMB":125.4,"heapAfterDaysMB":342.2,"listenersAfterDays":127,"errors":[]}
+S34_B_DONE 05:47:43

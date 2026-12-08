@@ -1,0 +1,14 @@
+==> build O57zg4 03:37:46
+FIX_S34_OK 2
+SYNTAX OK
+Files work/s32/mods_O57zg2/tm_O53_99_zplog.js and work/s34/mods_O57zg4/tm_O53_99_zplog.js differ
+ALREADY
+O57zg4 b125aac03dc8602a
+EXIT rbc 0
+html diff lines 3 removed 1
+engine diff lines 7 removed 3
+"output_sha256": "b125aac03dc8602acd94fbbe08df7e7d07c7e5f3b3dd25d811ab23a667d236ef"
+refused/WARNING 0
+乱数の関数の数がちがう所 0
+B1-T1(乱数) PASS
+BUILD_S34_DONE O57zg4 03:38:07

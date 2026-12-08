@@ -1,0 +1,93 @@
+==> unit_zg4 03:51:43
+EXIT unit_zg4 0 end=03:51:43
+UNIT_PASS 17
+==> unit_zg2 03:51:43
+EXIT unit_zg2 0 end=03:51:43
+FAIL U16 kmDaily で消した年（2004）の列がキャッシュに残らない・残る年（2005）の列はキャッシュあり／なし／読みなおしで同じ {"yearsInSave":["2005"],"cache
+FAIL U17 別のセーブを開いて列を作ったら、そのセーブに無い年の列（前のセーブの 2005）はキャッシュに残らない {"before":["2005"],"after":["2005","2007"]}
+UNIT_FAIL 2
+==> cache_162 03:51:43 others=[9]
+EXIT cache_162 0 end=03:59:27 others_end=[7]
+S34_CACHE {"hd":"headless162","save":"s32_2y.json","y0":2005,"yearsBefore":[2005,2004],"before":{"cacheKeys":["2004","2005"],"np04":267667,"np05":275867,"bytes04":6558419,"yChars04":3346205,"bytes05":6757603,"rows05":"9c9fada44e5e2944","hea
+==> cache_157 03:59:27 others=[7]
+EXIT cache_157 0 end=04:00:50 others_end=[7]
+S34_CACHE {"hd":"headless157","save":"s32_2y.json","y0":2005,"yearsBefore":[2005,2004],"before":{"cacheKeys":["2004","2005"],"np04":267667,"np05":275867,"bytes04":6558419,"yChars04":3346205,"bytes05":6757603,"rows05":"9c9fada44e5e2944","hea
+==> same_hl 04:00:50 others=[7]
+EXIT same_hl 0 end=04:12:13 others_end=[12]
+SAME-ALL PASS
+==> quick_162 04:12:13 others=[10]
+EXIT quick_162 0 end=04:13:34 others_end=[7]
+==> fix2_162 04:13:34 others=[7]
+EXIT fix2_162 0 end=04:18:11 others_end=[8]
+PASS C6-a CI-237 規則の条件 c01・ahead（投手有利）の理由で、カウントを打者有利（2-0）に書きかえ → cond {"row":"2004/R/89/137/S/G:1:2:p347:p396:p10:0","code":"ahead_attack","flagged":["cond"]}
+PASS C6-a CI-239 規則の条件 c10・ballsAhead（ボール先行）の理由で、カウントを 0-2 に書きかえ → cond {"row":"2004/R/89/137/S/G:2:2:p347:p396:p7:0","code":"two_ball_zone","flagged":["cond"]}
+PASS C6-a CI-249 前の球の結果（ファウル・空振り・見逃し）を使う理由で、前の球を書きかえ（同じ対戦の前の行の結果をボールに）→ cond {"row":"2004/R/89/137/S/G:1:7:p347:p396:p10:0","code":"
+PASS C6-a CI-259 規則の条件 dp（併殺が取れる：一塁走者・2アウト未満）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:6:3:p2:p46:p351:0","code":"runner_first_dp","flagged":["cond"]}
+PASS C6-a CI-260 規則の条件 third・scoring（得点圏）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:8:2:p2:p46:p361:0","code":"run_scoring_position_gap","flagged":["cond"]}
+PASS C6-a CI-261 規則の条件 loaded・three・full の理由で、走者を無し・カウントを 0-0 に書きかえ → cond {"row":"2004/R/89/137/S/G:11:8:p347:p396:p6:0","code":"three_ball_control","flagged":["cond"]}
+UNVERIFIED C6-a CI-265 条件 合意の規則の条件 zoneOnly・pitchOnly（コースだけ・球種だけ変えた）の理由で、合意の球種と区画を両方書きかえ → cond（本物の記録に例が無い） {}
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）。検査で記録が�
+==> memo_162 04:18:11 others=[8]
+EXIT memo_162 0 end=04:36:12 others_end=[7]
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"},"after":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":0,"n":23}
+==> own2_162 04:36:12 others=[7]
+EXIT own2_162 0 end=04:38:57 others_end=[7]
+PASS G-T5c {"shifted":"YB","code":"NOT_MY_TEAM","msg":"サインの履歴を読めるのは自分の球団だけ"}
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4","p8","p47","p52","p5
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+==> shB_162 04:38:57 others=[7]
+EXIT shB_162 0 end=05:01:51 others_end=[7]
+PASS B-COND {"hd":"headless162","engineSha256":"035c9eba6f7416c6dcf0513ba50b680ddf06be73e6c99e4c2abe578445fd55a6","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"order":["legacy","shad
+PASS A-T3-2004 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"90a335555f932f53","save":"c55ca36d62f689a2","ai1035":"2d4ecffd6ed88549","plog":"123ee249877d26d5","done":140,"n":0},"shadow":{"state":"90a335555f932f53","save":"c55ca
+PASS A-T9-2004 {"ms":[["legacy",110299],["shadow",145981],["shadow",151676],["legacy",131409]],"legacyMean":120854,"shadowMean":148829,"ratio":1.231,"perPitchUs":{"n":268005,"median":45,"p99":295,"max":76369,"bin":10},"n":268005,"records":1
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"7ac7bb377ed4b19d","ai1035":"c04216d99b31dd1b","plog":"ac89d7f8c50aa52b","done":144,"n":0},"shadow":{"state":"6167011f47ce4d99","save":"7ac7b
+PASS A-T9-2011 {"ms":[["legacy",142647],["shadow",192131],["shadow",169266],["legacy",137593]],"legacyMean":140120,"shadowMean":180699,"ratio":1.29,"perPitchUs":{"n":259455,"median":55,"p99":315,"max":70589,"bin":10},"n":259455,"records":19
+==> perf_157_legacy_1 05:01:51 others=[7]
+EXIT perf_157_legacy_1 0 end=05:09:53 others_end=[7]
+==> perf_162_legacy_1 05:09:53 others=[7]
+EXIT perf_162_legacy_1 0 end=05:23:05 others_end=[6]
+==> perf_157_shadow_1 05:23:05 others=[6]
+EXIT perf_157_shadow_1 0 end=05:25:57 others_end=[6]
+==> perf_162_shadow_1 05:25:57 others=[6]
+EXIT perf_162_shadow_1 0 end=05:31:04 others_end=[5]
+==> perf_162_legacy_2 05:31:04 others=[5]
+EXIT perf_162_legacy_2 0 end=05:41:36 others_end=[5]
+==> perf_157_legacy_2 05:41:36 others=[5]
+EXIT perf_157_legacy_2 0 end=05:45:26 others_end=[5]
+==> perf_162_shadow_2 05:45:26 others=[5]
+EXIT perf_162_shadow_2 0 end=05:45:58 others_end=[5]
+==> perf_157_shadow_2 05:45:58 others=[5]
+EXIT perf_157_shadow_2 0 end=05:46:28 others_end=[10]
+==> perf_157_legacy_3 05:46:28 others=[8]
+EXIT perf_157_legacy_3 0 end=05:48:04 others_end=[5]
+==> perf_162_legacy_3 05:48:04 others=[5]
+EXIT perf_162_legacy_3 0 end=05:49:44 others_end=[7]
+==> perf_157_shadow_3 05:49:44 others=[7]
+EXIT perf_157_shadow_3 0 end=05:50:13 others_end=[5]
+==> perf_162_shadow_3 05:50:13 others=[5]
+EXIT perf_162_shadow_3 0 end=05:50:45 others_end=[9]
+==> perf_162_legacy_4 05:50:45 others=[10]
+EXIT perf_162_legacy_4 0 end=05:51:39 others_end=[5]
+==> perf_157_legacy_4 05:51:39 others=[5]
+EXIT perf_157_legacy_4 0 end=05:52:05 others_end=[10]
+==> perf_162_shadow_4 05:52:05 others=[8]
+EXIT perf_162_shadow_4 0 end=05:53:34 others_end=[5]
+==> perf_157_shadow_4 05:53:34 others=[5]
+EXIT perf_157_shadow_4 0 end=05:56:53 others_end=[4]
+==> perf_157_legacy_5 05:56:53 others=[4]
+EXIT perf_157_legacy_5 0 end=05:57:19 others_end=[9]
+==> perf_162_legacy_5 05:57:19 others=[9]
+EXIT perf_162_legacy_5 0 end=05:57:46 others_end=[11]
+==> perf_157_shadow_5 05:57:46 others=[11]
+EXIT perf_157_shadow_5 0 end=05:58:23 others_end=[11]
+==> perf_162_shadow_5 05:58:23 others=[11]
+EXIT perf_162_shadow_5 0 end=06:01:08 others_end=[14]
+S34_A_DONE 06:01:08
