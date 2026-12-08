@@ -2,7 +2,9 @@
 # CI4 本体B-2a：T12 の時間（計画 §4 の T12「strict と legacy の1日の処理の時間の比（3回の中央値）が 1.05 以下」）を、ほかの重い試験が 0 本の静かな時間に回す。
 # 本体B-1-3 の b13_quiet.sh と同じ静かな時間の作り方：heavy.sh の予算の印（$L/run/<種類>.<pid>）を、この台本が起こした見張りの子の pid で2つ置き、
 #   heavy.sh を通す新しい試験を始めさせない（heavy.sh は変えない）。いま動いている試験が全部終わる（ほかの印が 0・道具の外のブラウザが 0）のを待ってから、
-#   b2a_perf.js time を heavy.sh を通さずに回す。終わったら印を消して見張りを止める。待つのは最大 3 時間。それまでに静かにならなければ、印を消して heavy.sh を通して回す（判定の表に quiet=0 を書く）。
+#   b2a_perf.js time を heavy.sh を通さずに回す。終わったら印を消して見張りを止める。
+#   ユーザーの指示（2026-12-08）「重い試験が存在しない状態で正式測定。3時間待っても高負荷のまま測定する方法は避ける」により、静かになるまで待つ（最大 12 時間）。
+#   12 時間で静かにならなければ、何も測らずに止める（t12_perf.json に quiet=0 と書き、時間の比は null。判定は不合格と書かず、測っていないことを報告に書く）。高負荷のまま測る道は無い。
 # 並べ方：1回ごとに別のプロセス、周ごとに legacy と strict の順を入れかえて3周（1周目 legacy→strict、2周目 strict→legacy、3周目 legacy→strict）。
 # 集計のメモリ（mem.json）はヘッドレスの列 1（b2a_lane_a1.sh）が書く。ここで t12_perf.json にまとめる。書いた時刻はファイルの保存の時刻を見ること。
 source /home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き/b2a_env.sh || exit 2
@@ -11,18 +13,17 @@ cleanup() { rm -f $L/run/zh.$P1 $L/run/zh.$P2; [ -n "$P1" ] && kill $P1 2>/dev/n
 trap 'cleanup; echo "B2A_Q_DONE $(date +%T)"' EXIT
 ( cd $S/harness && node inputs_protect.js check ) > $Q/inputs_q.log 2>&1 || { echo "EXIT inputs FAIL"; exit 1; }
 [ -f $S/$HD/engine.js ] || { echo "STOP $HD が無い"; exit 1; }
-ME=$$; holder() { local t=0; while kill -0 $ME 2>/dev/null && [ $t -lt 21600 ]; do sleep 5; t=$((t+5)); done; }
+ME=$$; holder() { local t=0; while kill -0 $ME 2>/dev/null && [ $t -lt 86400 ]; do sleep 5; t=$((t+5)); done; }
 holder & P1=$!; holder & P2=$!; touch $L/run/zh.$P1 $L/run/zh.$P2; echo "B2A_Q_HOLD $(date +%T) markers zh.$P1 zh.$P2"
 others() { local n=0 f p; for f in $L/run/*; do [ -e "$f" ] || continue; p=${f##*.}; [ "$p" = "$P1" ] || [ "$p" = "$P2" ] && continue; kill -0 "$p" 2>/dev/null && n=$((n+1)); done
   local c; c=$(pgrep -f 'chrome-headless-shell\.real' 2>/dev/null | while read q; do tr '\0' ' ' < /proc/$q/cmdline 2>/dev/null | grep -q -- '--type=' || echo x; done | wc -l); echo $((n + c)); }
 t0=$(date +%s); quiet=0
-while :; do o=$(others); [ "$o" = 0 ] && { quiet=1; break; }; [ $(( $(date +%s) - t0 )) -ge 10800 ] && break; sleep 20; done
+while :; do o=$(others); [ "$o" = 0 ] && { quiet=1; break; }; [ $(( $(date +%s) - t0 )) -ge 43200 ] && break; sleep 20; done
 echo "B2A_Q_WAIT quiet=$quiet waited=$(( $(date +%s) - t0 ))s others=$(others) $(date +%T)"
-[ $quiet = 1 ] || cleanup
+if [ $quiet != 1 ]; then echo "B2A_Q_NOT_QUIET 12時間で静かにならなかったので測らない"; python3 -I $D/b2a_compose.py t12 $Q $H/t12_perf.json; python3 -I -c "import json,sys; p=sys.argv[1]; o=json.load(open(p)); o['quiet']=0; o['ratioMedian3']=None; json.dump(o,open(p,'w'),ensure_ascii=False,indent=1)" $H/t12_perf.json; exit 3; fi
 one() { local m=$1 k=$2 n=perf_${1}_$2
   echo "==> $n $(date +%T) others=[$(others)] quiet=$quiet load=$(cut -d' ' -f1 /proc/loadavg)"
-  if [ $quiet = 1 ]; then ( cd $S/harness && timeout 1800 node $D/b2a_perf.js $S/$HD time $m $Q/$n.json ) > $Q/$n.log 2>&1
-  else ( cd $S/harness && bash heavy.sh hl timeout 1800 node $D/b2a_perf.js $S/$HD time $m $Q/$n.json ) > $Q/$n.log 2>&1; fi
+  ( cd $S/harness && timeout 1800 node $D/b2a_perf.js $S/$HD time $m $Q/$n.json ) > $Q/$n.log 2>&1
   echo "EXIT $n $? end=$(date +%T) others_end=[$(others)] load=$(cut -d' ' -f1 /proc/loadavg)"; grep -a '^B2A_PERF\|^ERR' $Q/$n.log | cut -c1-240; }
 one legacy 1; one strict 1; one strict 2; one legacy 2; one legacy 3; one strict 3
 python3 -I $D/b2a_compose.py t12 $Q $H/t12_perf.json

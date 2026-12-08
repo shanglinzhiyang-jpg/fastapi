@@ -2,7 +2,7 @@
 # b12_judge.py（本体B-1-2）の写しで、版の名前を変え、B-1-2 の審査の指摘を直した：own2 は fix2・memo と同じく列の比べ own2_cmp.txt の「合否がちがう N」を読む（D2）、
 # B13-T7 の再開の確かめは b13_t7r.js（us を除いた全部の欄。観察 E は参考に書く）、B13-T6 に D5（ci4_shA_v.js の A-T8d）を参考に書く、B13-T9 のブラウザは静かな時間の列（b13_quiet.sh）の出力を読み、
 # 静かな時間にならなかったら「未確認」。B13-T4・T5 は b13t5_judge.py。書いた時刻はファイルの保存の時刻を見ること。
-# python3 -I b13_judge.py <out/ci4b13/t> <out/ci4b13/q> <b13_quiet.out>   （a/ がヘッドレスの列 b13t_a.sh、b/ がブラウザの列 b13t_b.sh の出力。前の版 160・O57zg3、この版 164・O57zg5）
+# python3 -I b13_judge.py <out/ci4b13/t> <out/ci4b13/q> <b13_quiet2.out>（版2：ヘッドレスの B13-T9 も <q>/hl の静かな時間の正式の測りで判定する）   （a/ がヘッドレスの列 b13t_a.sh、b/ がブラウザの列 b13t_b.sh の出力。前の版 160・O57zg3、この版 164・O57zg5）
 import json, sys, os, re, statistics as stt
 from collections import Counter
 D = sys.argv[1]; A = os.path.join(D, 'a'); B = os.path.join(D, 'b'); Q = sys.argv[2] if len(sys.argv) > 2 else None; QOUT = sys.argv[3] if len(sys.argv) > 3 else None
@@ -86,14 +86,32 @@ if U and all(k in (U.get('states') or {}) for k in ('A', 'B', 'C')):
         'B の記録': (S_['B'].get('check') or {}).get('records'), 'C の mode': (S_['C'].get('check') or {}).get('mode')})
 else: put('B13-T8 表の照合・写真・型の名前', 'UNVERIFIED', {'出力': bool(U)})
 
-# ---- B13-T9（ヘッドレス）：CPU 時間の5回の中央。この版の shadow ≦ この版の legacy × 1.5、この版の shadow ≦ 前の版の shadow × 1.05
-P = {(v, m): [J(os.path.join(A, f'perf_{v}_{m}_{k}.json')) for k in (1, 2, 3, 4, 5)] for v in ('160', '164') for m in ('legacy', 'shadow')}
-if all(all(x) for x in P.values()):
+# ---- B13-T9（ヘッドレス）：CPU 時間の5回の中央。この版の shadow ≦ この版の legacy × 1.5、この版の shadow ≦ 前の版の shadow × 1.05（基準は変えていない）
+# 版2（2026-12-08、ユーザーの指示「性能試験は重い試験が存在しない状態で正式測定」）：正式の値は静かな時間の列 b13_quiet2.sh の出力（<q>/hl）。
+#   どの測りも、始め・終わりの others が 0 で、待ちの行が quiet=1 のときだけ判定する（そうでなければ未確認）。
+#   ヘッドレスの列 b13t_a.sh が高負荷のなかで測った値（<t>/a）は参考（INFO）に並べる（判定に使わない）。
+qt2 = txt(QOUT) if QOUT else ''
+def t9hl(dirp):
+    P = {(v, m): [J(os.path.join(dirp, f'perf_{v}_{m}_{k}.json')) for k in (1, 2, 3, 4, 5)] for v in ('160', '164') for m in ('legacy', 'shadow')}
+    if not all(all(x) for x in P.values()): return P, None
     md = {f'{v}_{m}': stt.median([x['cpuMs'] for x in P[(v, m)]]) for v, m in P}; mw = {f'{v}_{m}': stt.median([x['ms'] for x in P[(v, m)]]) for v, m in P}
-    r1, r2 = md['164_shadow'] / md['164_legacy'], md['164_shadow'] / md['160_shadow']
-    put('B13-T9 ヘッドレス shadow ≦ legacy×1.5（この版）', r1 <= 1.5, {'比': round(r1, 4), 'CPU ms の中央': {k: round(v) for k, v in md.items()}})
-    put('B13-T9 ヘッドレス shadow ≦ 前の版の shadow×1.05', r2 <= 1.05, {'比': round(r2, 4), '参考 legacy の比（この版／前の版）': round(md['164_legacy'] / md['160_legacy'], 4), '参考 実時間の中央 ms': {k: round(v) for k, v in mw.items()}, 'n': [x.get('n') for x in P[('164', 'shadow')]]})
-else: put('B13-T9 ヘッドレス', 'UNVERIFIED', {f'{k[0]}_{k[1]}': [bool(x) for x in xs] for k, xs in P.items()})
+    return P, (md, mw, md['164_shadow'] / md['164_legacy'], md['164_shadow'] / md['160_shadow'])
+_, ref = t9hl(A)
+put('B13-T9 ヘッドレス 参考（高負荷のなかの測り。判定に使わない）', 'INFO', ref and {'比 shadow/legacy': round(ref[2], 4), '比 shadow/前の版': round(ref[3], 4), 'CPU ms の中央': {k: round(v) for k, v in ref[0].items()}})
+HQ = os.path.join(Q, 'hl') if Q else None
+wq2 = re.search(r'B13_Q_WAIT quiet=(\d) waited=(\d+)s others=(\d+)', qt2)
+hq_ok = bool(wq2) and wq2.group(1) == '1' and wq2.group(3) == '0'; hq_probs = []
+for k in (1, 2, 3, 4, 5):
+    for m in ('legacy', 'shadow'):
+        for v in ('160', '164'):
+            n = f'hl_perf_{v}_{m}_{k}'; st_ = re.search(r'==> ' + n + r' \S+ others=\[(\d+)\]', qt2); en = re.search(r'EXIT ' + n + r' (\d+) end=\S+ others_end=\[(\d+)\]', qt2)
+            if not (st_ and en and st_.group(1) == '0' and en.group(2) == '0'): hq_ok = False; hq_probs.append(n)
+P, hres = t9hl(HQ) if HQ else ({}, None)
+if hres and hq_ok:
+    md, mw, r1, r2 = hres
+    put('B13-T9 ヘッドレス shadow ≦ legacy×1.5（この版。静かな時間の正式の測り）', r1 <= 1.5, {'比': round(r1, 4), 'CPU ms の中央': {k: round(v) for k, v in md.items()}})
+    put('B13-T9 ヘッドレス shadow ≦ 前の版の shadow×1.05（静かな時間の正式の測り）', r2 <= 1.05, {'比': round(r2, 4), '参考 legacy の比（この版／前の版）': round(md['164_legacy'] / md['160_legacy'], 4), '参考 実時間の中央 ms': {k: round(v) for k, v in mw.items()}, 'n': [x.get('n') for x in P[('164', 'shadow')]]})
+else: put('B13-T9 ヘッドレス（静かな時間の正式の測り）', 'UNVERIFIED', {'静かな時間': hq_ok, '静かでない・印が無い測り': hq_probs[:10], '値': bool(hres)})
 
 # ---- B13-T9（ブラウザ）：本体A-4 の A4-T10b と同じ基準を静かな時間の列（b13_quiet.sh）で。6回の中央。legacy の予算（O57zg3 に対して）・shadow の1フレーム ≦ legacy×1.10・GC のあとのヒープ legacy ≦ O57zg3＋5MB。
 # 静かな時間：待ちの行が quiet=1・others=0 で、どの測りも始め・終わりの others が 0。そうでなければ判定は「未確認」（値は書く）。

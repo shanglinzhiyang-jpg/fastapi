@@ -222,10 +222,13 @@ else:
 t12 = J('t12_perf.json')
 if t12 is None: miss('T12', ['t12_perf.json'])
 else:
-    bad = []
-    if not (t12.get('ratioMedian3') is not None and t12['ratioMedian3'] <= 1.05): bad.append(f'1日の時間の比（strict／legacy、3回の中央値）{t12.get("ratioMedian3")}（基準 1.05 以下）')
+    # 計画 §7（2026-12-08 のユーザーの指示）：時間は静かな時間（ほかの重い試験 0）に測ったときだけ判定する。静かにならずに測らなかったとき（quiet が 1 でない）は時間を未確認にする（基準は変えない）
+    bad = []; quiet = t12.get('quiet') == 1
+    if quiet and not (t12.get('ratioMedian3') is not None and t12['ratioMedian3'] <= 1.05): bad.append(f'1日の時間の比（strict／legacy、3回の中央値）{t12.get("ratioMedian3")}（基準 1.05 以下）')
     if not (t12.get('guardMemMB') is not None and t12['guardMemMB'] <= 5): bad.append(f'集計のメモリ {t12.get("guardMemMB")} MB（基準 5 MB 以下）')
-    put('T12', 'FAIL' if bad else 'PASS', '；'.join(bad) or '時間の比 1.05 以下・メモリ 5 MB 以下', t12)
+    if bad: put('T12', 'FAIL', '；'.join(bad) + ('' if quiet else '；時間は静かな時間に測れず未確認'), t12)
+    elif not quiet: put('T12', 'UNVERIFIED', f'時間は静かな時間に測れていない（quiet={t12.get("quiet")}）。メモリは基準内', t12)
+    else: put('T12', 'PASS', '時間の比 1.05 以下（静かな時間）・メモリ 5 MB 以下', t12)
 
 # ---- T14 全体の回帰試験 ----
 t14 = T('t14_reg.txt')
