@@ -1,0 +1,18 @@
+==> build_prg0 O57zh2 headless170 (土台 O57zh1 headless169) 15:12:33
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true}
+PRG2_BUILD {"dict": "prg2-d0", "existing": {"meanings": 415, "variants": 1035}, "added": {"meanings": 0, "variants": 0}, "invalid": 0, "dupRejected": {"exact": 0, "slot": 0, "order": 0, "jaccard": 0}, "existingDupPairs": {"withinRule": 1350, "crossRule": 0}, "rejected": 0, "proposed": {"meanings": 0, "variants": 0}, "registered": 1035, "meaningCodes": 415, "byFamily": {}}
+PATCH_PRG0_OK
+SYNTAX OK
+-- 土台の mods との差
+Only in work/prg0/mods_O57zh2: tm_O37_10_alog.js
+Files work/ci4b2a3/mods_O57zh1/tm_O53_99_zzci4a.js and work/prg0/mods_O57zh2/tm_O53_99_zzci4a.js differ
+Only in work/prg0/mods_O57zh2: tm_O53_99_zzci4r.js
+ALREADY
+O57zh2 b5205824125c6d56
+EXIT rbc 0
+PATCH_OK
+P1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "guardsSame": true, "moduleDiff": ["tm_O37_10_alog.js", "tm_O53_99_zzci4a.js", "tm_O53_99_zzci4r.js"], "headlessDiff": ["README.md", "engine.js", "headless-api.js"], "wrapped": [], "rngGrep": 0, "stateWriteGrep": 0}
+html diff lines 201
+"output_sha256": "b5205824125c6d56d58f6c6481ade304f0fb4eecdcea40d2356505b038961783"
+refused/WARNING 0
+BUILD_PRG0_DONE O57zh2 15:12:53

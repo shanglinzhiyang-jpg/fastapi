@@ -14,8 +14,8 @@
 // =============================================================================================
 const PRG2_V = 'prg2-0';
 /* PRG2-DATA-BEGIN（prg2_build.py が書く。手で直さない） */
-const PRG2_DICT = 'prg2-d0';
-const PRG2_BUILD = Object.freeze({ dict: 'prg2-d0', existing: Object.freeze({ meanings: 415, variants: 1035 }), added: Object.freeze({ meanings: 0, variants: 0 }), invalid: 0, dupRejected: Object.freeze({ exact: 0, slot: 0, order: 0, jaccard: 0 }), existingDupPairs: Object.freeze({ withinRule: 1350, crossRule: 0 }) });
+const PRG2_DICT = "prg2-d0";
+const PRG2_BUILD = Object.freeze({"dict":"prg2-d0","existing":{"meanings":415,"variants":1035},"added":{"meanings":0,"variants":0},"invalid":0,"dupRejected":{"exact":0,"slot":0,"order":0,"jaccard":0},"existingDupPairs":{"withinRule":1350,"crossRule":0}});
 const PRG2_NEW_MEANINGS = Object.freeze([]);
 const PRG2_NEW_VARIANTS = Object.freeze([]);
 /* PRG2-DATA-END */

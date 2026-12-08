@@ -1,0 +1,30 @@
+{
+ "dict": "prg2-d0",
+ "existing": {
+  "meanings": 415,
+  "variants": 1035
+ },
+ "added": {
+  "meanings": 0,
+  "variants": 0
+ },
+ "invalid": 0,
+ "dupRejected": {
+  "exact": 0,
+  "slot": 0,
+  "order": 0,
+  "jaccard": 0
+ },
+ "existingDupPairs": {
+  "withinRule": 1350,
+  "crossRule": 0
+ },
+ "rejected": 0,
+ "proposed": {
+  "meanings": 0,
+  "variants": 0
+ },
+ "registered": 1035,
+ "meaningCodes": 415,
+ "byFamily": {}
+}
