@@ -4,6 +4,7 @@
 // 使い方（harness で）：node ../work/f512/f512_br.js <html> <out.json> [seed=21] [days=2]
 // 書いた時刻はファイルの保存の時刻を見ること
 // 版2：お知らせの選択肢はオブジェクト（{label, right, sub}）なので、label の文字で「試合開始」を探す（版1は String(物) で '[object Object]' になり、試合が始まらなかった）。
+// 版3：版2は試合が最後まで進んだあと「結果へ」を押さなかったので、kmLiveRound が戻らず 240 秒の上限に来た（O57zf8 で 393 球・試合は終わっていた）。試合が終わったら lvFinish(V) を呼ぶ。合否の基準は変えない。
 const fs = require('fs'), path = require('path');
 const { boot, newMgrGame, days } = require(path.resolve(__dirname, '../../harness/lib.js'));
 const [html, out, seedA, daysA] = process.argv.slice(2);
@@ -45,7 +46,7 @@ const SNAP = () => {
         const idx = st.m.title === '試合前の作戦ボード' ? Math.max(0, st.m.items.findIndex(t => /試合開始/.test(t))) : 0;
         await p.evaluate(i => window.__game.stack.at(-1).endModal(i), idx);
       } else if (st.lv) {
-        await p.evaluate(() => { const V = window.__lv; if (V && !V.done) window.__tmEval('lvStep')(V, 'game'); }); R.steps++;
+        await p.evaluate(() => { const V = window.__lv; if (V && !V.done) window.__tmEval('lvStep')(V, 'game'); else if (V && V.done && !window.__lvFin) { window.__lvFin = 1; window.__tmEval('lvFinish')(V); } }); R.steps++;   // 版3：試合が終わったら「結果へ」のボタンと同じ lvFinish(V) を1回呼ぶ（印は window に置く。V には書かない）
       }
       await W(1000);
     }

@@ -1,0 +1,216 @@
+{
+ "mode": "t4",
+ "checks": [
+  {
+   "id": "F512-T4",
+   "d": "ダブルヘッダーの日が見つからなかった",
+   "st": "UNVERIFIED",
+   "v": {
+    "searched": [
+     {
+      "seed": 21,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 22,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 23,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 24,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 25,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 26,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 27,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 28,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 29,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 30,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 31,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 32,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 33,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 34,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 35,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 36,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 37,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 38,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 39,
+      "days": 0,
+      "found": false
+     },
+     {
+      "seed": 40,
+      "days": 0,
+      "found": false
+     }
+    ]
+   }
+  }
+ ],
+ "searched": [
+  {
+   "seed": 21,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 22,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 23,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 24,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 25,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 26,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 27,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 28,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 29,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 30,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 31,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 32,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 33,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 34,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 35,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 36,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 37,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 38,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 39,
+   "days": 0,
+   "found": false
+  },
+  {
+   "seed": 40,
+   "days": 0,
+   "found": false
+  }
+ ]
+}

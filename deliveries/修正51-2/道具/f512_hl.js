@@ -152,7 +152,7 @@ const C = (id, d, ok, v) => { const st = ok === null ? 'INFO' : ok === 'UNV' ? '
     const [hdN, wd, of, s1, s2] = A; outF = of; const NEW = load(hdN); const lo = +(s1 || 21), hi = +(s2 || 40); R.searched = [];
     for (let seed = lo; seed <= hi; seed++) {
       const H = new NEW({ seed, quiet: true }); must(await run(H, 'newSeason', { team: TEAM0 }), 'newSeason'); let found = null, days = 0;
-      for (; days < 160; days++) { const N = H._N(), S = N.S; if (!S || S.done >= S.N) break; const my = H._myTeam(N), pairs = H.ev('p5Pairs')(N, S, S.done) || [], mine = pairs.filter(([h, a]) => h === my || a === my);
+      for (; days < 160; days++) { const N = H._N(), S = N.S; if (!S) { const r0 = await run(H, 'advanceGames', { n: 1 }); if (!r0 || r0.ok === false) break; continue; } if (S.done >= S.N) break;   // 版3：newSeason の直後は N.S が無い（最初の試合で作られる）ので、1試合進めてから探す（版2はここでやめて、どの種も days 0 で終わった） const my = H._myTeam(N), pairs = H.ev('p5Pairs')(N, S, S.done) || [], mine = pairs.filter(([h, a]) => h === my || a === my);
         if (mine.length >= 2) { found = { seed, day: days, r: S.done, pairs: mine }; break; } const r = await run(H, 'advanceGames', { n: 1 }); if (!r || r.ok === false) break; }
       R.searched.push({ seed, days, found: !!found }); put(); console.log('seed', seed, 'days', days, found ? 'FOUND ' + JSON.stringify(found) : '');
       if (!found) continue;
