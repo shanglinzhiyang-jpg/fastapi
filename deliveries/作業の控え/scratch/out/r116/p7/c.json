@@ -96,5 +96,162 @@
     "clock": 1.7200000000000013
    }
   }
+ },
+ {
+  "id": "P7-C4",
+  "d": "未知のモデルの版・前の版（bp-1.0-p6）・未知の extras のセーブ：読みこめるが状態は modeOk:false（理由つき）・物理で決めない。進めると明示のエラー（コードと理由）で止まり、状態・乱数・時計は命令の前のまま。physics-v1 を選びなおすと進められる",
+  "st": "PASS",
+  "v": [
+   {
+    "what": "未知のモデルの版（bp-9.9）",
+    "load": true,
+    "warnings": [
+     "physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    ],
+    "modeOk": false,
+    "modeError": "physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   },
+   {
+    "what": "前の版（bp-1.0-p6：P6・納品90 の版）",
+    "load": true,
+    "warnings": [
+     "physics-v1 のモデルの版（bp-1.0-p6）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    ],
+    "modeOk": false,
+    "modeError": "physics-v1 のモデルの版（bp-1.0-p6）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-1.0-p6）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   },
+   {
+    "what": "未知の extras（zzz）",
+    "load": true,
+    "warnings": [
+     "知らない追加プレー「zzz」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    ],
+    "modeOk": false,
+    "modeError": "知らない追加プレー「zzz」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない追加プレー「zzz」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   },
+   {
+    "what": "知っている extras と未知の extras（bunt・steal）",
+    "load": true,
+    "warnings": [
+     "知らない追加プレー「steal」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    ],
+    "modeOk": false,
+    "modeError": "知らない追加プレー「steal」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない追加プレー「steal」（この版では bunt・doubleoff）。黙って外さずに止める。setPhysicsMode で extras を選びなおす"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "id": "P7-C4-mode",
+  "d": "未知のモードの名前（physics-v9）のセーブ（修正版 S2）：読みこめて警告・modeOk:false（理由つき）・物理で決めない。進めると明示のエラー（コードと理由）で止まり、状態・乱数・時計は命令の前のまま。physics-v1 を選びなおすと進められる",
+  "st": "PASS",
+  "v": [
+   {
+    "what": "未知のモードの名前（physics-v9）",
+    "load": true,
+    "warnings": [
+     "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy"
+    ],
+    "modeOk": false,
+    "modeError": "知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で legacy・shadow・physics-v1 の",
+    "decides": false,
+    "adv": {
+     "code": "ENGINE_ERROR",
+     "msg": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない物理のモード「physics-v9」（この版では legacy・shadow・physics-v1）。このままでは試合を進められない（試合の最初の1球の前で止まる）。物理エンジンの設定（setPhysicsMode）で leg"
+    },
+    "unchanged": true,
+    "reselect": true,
+    "adv2": true,
+    "okMode": true
+   }
+  ]
+ },
+ {
+  "id": "P7-C2-3",
+  "d": "年度の更新をまたぐ：physics-v1 のシーズンの終わり → オフ → 次の年の開幕 → 2日を、(U) 常駐（エンジンを使いまわす）と (P) コマンドごとにセーブから読みなおす形で行い、最後のセーブ（状態・乱数・時計）が同じ。次の年も physics-v1・bp-1.1 のまま",
+  "st": "PASS",
+  "v": {
+   "resident": {
+    "state": "754a414fe0951810",
+    "rng": 286946287,
+    "clock": 37.020000000001204,
+    "y": 2005,
+    "bpMode": "physics-v1",
+    "bpModeVer": "bp-1.1"
+   },
+   "reload": {
+    "state": "754a414fe0951810",
+    "rng": 286946287,
+    "clock": 37.020000000001204,
+    "y": 2005,
+    "bpMode": "physics-v1",
+    "bpModeVer": "bp-1.1"
+   },
+   "residentStats": {
+    "loaded": 1,
+    "reused": 1,
+    "dropped": 0,
+    "discardedOnError": 0
+   },
+   "steps": [
+    2,
+    2
+   ],
+   "lastU": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ],
+   "lastP": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ]
+  }
  }
 ]

@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 11926 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 27 秒待って始めた
+models {"commit":"bp-1.1","play":"bp-1.1","physics":"bp-1.0-p6","shadow":"bp-1.0-p2","map":"bp-1.1","extras":"bp-1.0-p5","cfg":"a5dda0f2"}
