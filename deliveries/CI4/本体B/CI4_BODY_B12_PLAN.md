@@ -93,5 +93,10 @@
 - そのため、B12-T1 の「ヘッドレスは engine.js だけがちがう」は **headless161 と比べる**。B12-T2〜T9 の「159 と同じ」は、engine.js が 159 と 161 で同じなので、そのまま headless159 と比べる（ヘッドレスの答えは engine.js と headless-*.js で決まり、README は読まない）。
 - 2.2b-6 の試験か審査が合格しないときは、その直しの版の上に組み立てなおす。第3段.2（ゲームの HTML のもと O57zg2）・本体A-5 の審査が ship でないときも同じ。
 
+### 8.6 組み立て（O57zg3・headless160）と、確かめの種の道具（試験の前）
+- `TPLD=headless161 build_b12.sh O57zg3 headless160 結果/b12/cal/K_O57zg3.json ci4s-v2`：終わり 0、refused・WARNING 0、headless161 と engine.js 以外のファイルが同じ（DIFF_FILE 無し）。HTML の sha256 の頭 `be13316b676a1edf`。O57zg2 との差 27 行（消した 5 行）、headless161 の engine.js との差 31 行（消した 7 行）。試しの組み立て B12K1 とのちがいは、HTML では `CI4SH_K` の1行だけ、engine.js ではその行と頭・meta の行だけ（出力は `結果/b12/build/`）。
+- B12-T4 の「`lg` の値がすべて L1 の範囲の中」は、`ci4_cal.js` では見られないので、`道具/b12_lgr.js`（`b12_pre.js` の写しに、試合ごとの `lg` の最小・最大と範囲の外の数を足した物。ゲームのコードは変えない）を、この版で4つの確かめの種に回す。
+- 列 `道具/b12/b12val_lane.sh`（4つの種 × v0・B-1〔参考〕・この版の `ci4_cal.js`、この版の `b12_lgr.js`）と判定 `道具/b12t5_judge.py`（`b1t5_judge.py` の写しで、種 301・この版 headless160・B12-T4 に lg の範囲を足した物）は、結果を見る前に書いた。判定の台本は、出力が無いときに回してすべて UNVERIFIED になることを確かめた。
+
 ## 9. 試験の結果を見たあとの追加
 （まだ）

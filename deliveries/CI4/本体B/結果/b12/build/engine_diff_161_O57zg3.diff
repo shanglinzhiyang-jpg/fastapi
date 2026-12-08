@@ -1,0 +1,46 @@
+1c1
+< /* DOT-NPB エンジン（ヘッドレス用・自動生成）。もとのゲーム: dot-npb.O57zg2.html sha256 a5ebf959c8f842a1d0f04a9a828b123f1227b60a29d0388d2695005ceaee2b19 */
+---
+> /* DOT-NPB エンジン（ヘッドレス用・自動生成）。もとのゲーム: dot-npb.O57zg3.html sha256 be13316b676a1edfb7c4902a9977c62516e88a3b840713be01ac9d4901e45b9b */
+109931c109931
+< const CI4SH_VER = Object.freeze({ model: 'ci4s-v1', depth: 2, cap: 20000, plan: 'CI4_BODY_A_PLAN §6・CI4_BODY_A2_PLAN・CI4_BODY_B_PLAN §1・§7' });
+---
+> const CI4SH_VER = Object.freeze({ model: 'ci4s-v2', depth: 2, cap: 20000, plan: 'CI4_BODY_A_PLAN §6・CI4_BODY_A2_PLAN・CI4_BODY_B_PLAN §1・§7・CI4_BODY_B12_PLAN' });
+109933c109933,109935
+< const CI4SH_LG = Object.freeze({ bb: 0.085, k: 0.175, hbp: 0.008, hr: 0.024, babip: 0.295, wb: 200, wp: 300 });
+---
+> const CI4SH_LG = Object.freeze({ bb: 0.085, k: 0.175, hbp: 0.008, hr: 0.024, babip: 0.295, wb: 200, wp: 300,
+>   // 本体B-1-2（L1・L4）：試合ごとのリーグの値を、その年の成績の合計へ寄せる重み（打席。固定・合わせない）と、値の範囲
+>   lgw: 3000, lgR: Object.freeze({ bb: Object.freeze([0.03, 0.15]), k: Object.freeze([0.08, 0.30]), hbp: Object.freeze([0.002, 0.02]), hr: Object.freeze([0.004, 0.05]), babip: Object.freeze([0.24, 0.35]) }) });
+109936c109938
+< const CI4SH_K = Object.freeze({ wb: 200, wp: 262.5, chase: 0.29139999999999994, whiffOut: 0.098, whiffIn: 0.00019999999999999998, swingSlope: -0.002500000000000002, foulOut: 0.033, foulIn: -0.018000000000000002, calledOut: 0.017400000000000002, obsW: 0.019999999999999993, sd0: 0.13499999999999998, sdCtl: 0.00146, sdFat: 0.09, sdSense: 0.038 });
+---
+> const CI4SH_K = Object.freeze({ wb: 175, wp: 225, chase: 0.29139999999999994, whiffOut: 0.098, whiffIn: -0.0006000000000000001, swingSlope: -0.002500000000000002, foulOut: 0.033, foulIn: -0.018000000000000002, calledOut: 0.017400000000000002, obsW: 0.019999999999999993, sd0: 0.13499999999999998, sdCtl: 0.00146, sdFat: 0.09, sdSense: 0.038 });
+110017a110020,110034
+>   // ---- 本体B-1-2（L1・L2）：試合ごとのリーグの値。その試合の最初の評価の時（試合の最初の球の前）の S.bs（全部の打者の行）の合計から出す。
+>   //   開幕すぐは CI4SH_LG に使用球の倍率（ballOf：本塁打は掛ける・四球は足す）をかけた値に寄せる（重み lgw 打席）。WeakMap（鍵は試合の入れ物）で持ち、セーブに入らない。
+>   //   どちらもだれでも見られる値（リーグの成績・シーズンの初めにニュースで知らせる使用球）。真値・次の乱数は読まない
+>   const LGM = new WeakMap();
+>   const lgPrior = y => { let bo = null; try { bo = typeof ballOf === 'function' && y != null ? ballOf(y) : null; } catch (e) { bo = null; } const L = CI4SH_LG;
+>     return { bb: L.bb + nm(bo && bo.bb, 0), k: L.k, hbp: L.hbp, hr: L.hr * nm(bo && bo.hr, 1), babip: L.babip }; };
+>   const lgCalc = S => {
+>     const L = CI4SH_LG, W = L.lgw, R = L.lgR, P = lgPrior(S ? nm(S.y, null) : null), T = S && S.bs && typeof S.bs === 'object' ? S.bs : null;
+>     let pa = 0, ab = 0, h = 0, hr = 0, bb = 0, k = 0, hbp = 0, sf = 0;
+>     if (T) for (const id of Object.keys(T)) { const r = T[id]; if (!Array.isArray(r)) continue; pa += nm(r[B.PA], 0); ab += nm(r[B.AB], 0); h += nm(r[B.H], 0); hr += nm(r[B.HR], 0); bb += nm(r[B.BB], 0); k += nm(r[B.K], 0); hbp += nm(r[B.HBP], 0); sf += nm(r[B.SF], 0); }
+>     const f = (x, p) => (x + p * W) / (pa + W), bip = Math.max(0, ab - k - hr + sf);
+>     return Object.freeze({ bb: cl(f(bb, P.bb), R.bb[0], R.bb[1]), k: cl(f(k, P.k), R.k[0], R.k[1]), hbp: cl(f(hbp, P.hbp), R.hbp[0], R.hbp[1]), hr: cl(f(hr, P.hr), R.hr[0], R.hr[1]),
+>       babip: cl((Math.max(0, h - hr) + P.babip * W) / (bip + W), R.babip[0], R.babip[1]), pa });
+>   };
+>   const lgOf = st => { const g = st && st.g, S = st && st.ctx && st.ctx.S; if (!g || typeof g !== 'object') return lgCalc(S); let v = LGM.get(g); if (!v) { v = lgCalc(S); LGM.set(g, v); } return v; };
+110039c110056
+<       sensed: types.map((_, j) => nm(pair.sensed && pair.sensed[j], 0)), samples: types.map((_, j) => nm(pair.samples && pair.samples[j], 0)), est, bat, pit,
+---
+>       sensed: types.map((_, j) => nm(pair.sensed && pair.sensed[j], 0)), samples: types.map((_, j) => nm(pair.samples && pair.samples[j], 0)), est, bat, pit, lg: lgOf(st),
+110051c110068
+<     const b = v.bat || { pa: 0, ab: 0, h: 0, hr: 0, bb: 0, k: 0, hbp: 0, sf: 0 }, p = v.pit || { bf: 0, h: 0, hr: 0, bb: 0, k: 0, hbp: 0 }, L = CI4SH_LG;
+---
+>     const b = v.bat || { pa: 0, ab: 0, h: 0, hr: 0, bb: 0, k: 0, hbp: 0, sf: 0 }, p = v.pit || { bf: 0, h: 0, hr: 0, bb: 0, k: 0, hbp: 0 }, L = v.lg || CI4SH_LG;   // 本体B-1-2 L3
+113788c113805
+< return { NPB_factory, meta: {"source":"dot-npb.O57zg2.html","sha256":"a5ebf959c8f842a1d0f04a9a828b123f1227b60a29d0388d2695005ceaee2b19","engineBytes":20159750} };
+---
+> return { NPB_factory, meta: {"source":"dot-npb.O57zg3.html","sha256":"be13316b676a1edfb7c4902a9977c62516e88a3b840713be01ac9d4901e45b9b","engineBytes":20161712} };
