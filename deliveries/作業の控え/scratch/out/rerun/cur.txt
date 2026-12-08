@@ -1396,6 +1396,13 @@ out/prg2/prg0/lane_b.out:PASS F8_exception_no_reason {"rows":["F7:0"]}
 out/prg2/prg0/lane_b.out:PASS F9_before_equals_after_all_rows {"n":307,"badN":0,"bad":[]}
 out/prg2/prg0/lane_b.out:PRG0_LANE_B_DONE 17:12:27
 out/prg2/prg0/lane_c.out:EXIT qa_diff 1
+out/prg2/prg0/lane_c.out:FAIL P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":95713,"steps":273,"stepRand":300,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":
+out/prg2/prg0/lane_c.out:PASS D5-alog-page {"s390":{"steps":[["card",true],["panel",true],["games",13],["game0","公式戦35広島　7－1　巨人357球›"],["pas",85]],"h1":"一球の詳細ログ","lines":["要求：
+out/prg2/prg0/lane_c.out:PASS P11-browser-headless {"same":true,"n":357}
+out/prg2/prg0/lane_c.out:PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detai
+out/prg2/prg0/lane_c.out:PASS P9-redraw {"calls":1771,"diff":0}
+out/prg2/prg0/qa_v2.out:EXIT qa_diff 0
+out/prg2/prg0/qa_v2.out:PRG0_QA2_DONE 17:31:12
 out/prio_reg.out:PRIO_REG_DONE 11:38:02
 out/prio_reg.out:PRIO_REG_STOPPED 11:38:03（ユーザーの指示「B-2a を最優先」により、待ちのあいだに止めた。続きは prio_reg2.sh）
 out/prio_reg2.out:PRIO_REG_ALLOW 2
