@@ -1,0 +1,35 @@
+CI4 本体B-2a-4（O57zh3c・headless171c）独立審査 T11（審査役は作った本人ではない）
+判定：fix
+重大 0・中 1・軽 5
+
+■ 確かめた点（指摘ではない）
+- getN の包み（tm_O53_99_zzci4d.js）：元の getN を必ず1回・同じ引数で呼ぶ。fresh は呼ぶ前の st.npb で決める。戻り値は変えない。HTML 全体を grep すると、N を新しく作るのは元の getN の1か所（`st.npb = { v: 1, L: {} ... }`）だけで、ほかに state.npb を作る・消す所は無い。シーズンの切りかえは同じ N の N.S を置きかえるだけ（`N.S = newSeason(N, y)`）なので、あるリーグのモードは年をまたいでも変わらない。ci4Mode を消すのは setModeImpl の legacy だけ。
+- 通り道：ブラウザの「はじめから」は start(newState, true) → openNPB → getN(g, true)（監督も選手も同じ）。「つづきから」は start(loadSave, false) で、正しいリーグがあるので何もしない。ヘッドレスの newSeason は新しい state から openNPB、loadSave と _restoreAll(open) は正しいリーグがあるので何もしない。getN の包みは3つ（solo・年代混合・zzci4d）で、zzci4d がいちばん外。最初の advance の前に入る（監督は hold があるので1日目の試合は無い）。
+- モードを読む所は全部 ci4mModeOf(N) だった（zzci4b、zzci4g の試合ごとの1回、zzci4v）。getN が返る前に N に入るので、画面とエンジンのモードがずれる所は見つからなかった。
+- 乱数・キー・凍結区間：zzci4d は getN のほかは何も呼ばず、トップレベルに document・window を使わない（G6）。t1_build で凍結区間の sha256 が土台と同じ。T3 で乱数とセーブ（キーの位置のほか）が土台＋strict と同じ。T8 で増えたキーは .state.npb.ci4Mode だけ（19 バイト）。
+- 試験：判定の台本の commit は 22:01:02、列の開始は 22:01:16 で、試験の前に基準を決めている。T6 の modes.other の鍵は zzci4g と同じ 'other' なので、落ちうる確かめになっている。T3・T6・T7-tick・U1・T5 の strictReload は、包みが無ければ落ちる。どの T も正しい出力のファイルで判定している。
+- 写真：320 と 412 の、新しいゲームと前の版のセーブ（キーを消したページ）のモードの窓、320 の1日進めたあと、2011 年の阪神の新しいゲームを見た。1文字だけの行も、省略（…）も無い。
+- node は回していない。審査のときに T9 の静かな時間の測定（b2a4_perf.js）が走っていたので、乱さないようにした。
+
+■ 指摘
+1【中】「legacy＝setCi4Mode を呼ばない」と作った道具の意味が、この版から黙って strict に変わる
+  場所：PRG2/道具/prg0・prg1・prg2 の *_season.js（`if (mode !== 'legacy') setCi4Mode`）、この版の 道具/b2a4/b2a4_prg1season.js の legacy の道、harness の ci4_shA.js の A-T5i・ci4_shB.js の A-T3 の legacy の腕、b2a2・b2a3 の t16・t19 など。
+  失敗の筋書き：PRG2 計画の D28 で、PRG-2（O57zh4・headless172）は O57zh3c の上に組む。prg2_lane_a.sh・prg2_lane_a2.sh の h2・h4・h6・h8 は `prg2_season.js --mode legacy` で、newSeason のあとモードを何も選ばない。そのため1シーズンが既定の strict のまま回る。出力にも判定（prg2_judge2.py）にも実際のモードの確かめが無いので、「legacy のシーズン」として合格に数えられる。P4 の legacy の確かめは、PRG-1 の P5 で legacy の新しい文面に「ど真ん中へ」が出た欠陥を捕まえたものだが、strict では中央の要求が 0 なので落ちようがない。一方、ci4_shB の A-T3（legacy と shadow が同じ）と ci4_shA の A-T5i（モードが legacy のまま）は、回すと既定のちがいだけで落ちる。
+  直し：ゲームは直さない（組み立てなおしは要らない）。PRG-2 の列を回す前に、legacy の道を明示にする（b2a4_season.js と同じく `setCi4Mode {"mode":"legacy"}` を呼ぶ）。getCi4Mode の mode と inSave を出力に書き、判定では「出力のモード＝ラベル」を求める（ずれたら FAIL）。直す道具の一覧と、r133（T10）で既定が変わって意味が変わる項目の扱いを、回す前に B-2a-4 の計画（§5 の追記）と PRG2 計画の D28 に書いて commit する。基準はゆるめない。
+2【軽】zzci4b ci4gModePick：カーソルと ✓ がずれて開く
+  失敗の筋書き：新しいゲームでモードの窓を開くと、選択の枠（カーソル）は1行目の legacy にあり、✓ は strict に付く（t7_mode_new_320.png）。キーボードで決定（Enter・Z）を押すだけで legacy に切りかわる。前からの動きだが、既定が strict になったので、これがふつうの場合になった。
+  直し：pick の o に `idx: Math.max(0, CI4M_MODES.indexOf(m0.mode))` を渡す（soloEvMenu と同じ口）。表示だけの変更で、項目と戻り値は同じ。
+3【軽】zzci4b CI4G_MODE_SUB の文
+  失敗の筋書き：strict の「試合の結果が変わる」は、strict が初期値になったいまは何とくらべての話か読めない。legacy の「（モードの欄が無いセーブ）」は内部の言葉で、遊ぶ人には分からない。
+  直し：「legacy とくらべて試合の結果が変わる」、「モードを選んでいない前の版のセーブ」のように書く。直したら、320〜412 で1文字だけの行と省略が無いことを写真でもう一度確かめる（いまは legacy が2行、strict が3行で、どちらも問題ない）。
+4【軽】T7 の証拠が計画より少ない（b2a4_ui.js の modeWindow）
+  失敗の筋書き：計画は「プレーの設定」とモードの選択の両方の写真を求めているが、撮っているのはモードの窓だけ。「プレーの設定」の CI4 の行の右が strict であることは、データ（optRight）でしか確かめていない。
+  直し：「プレーの設定」が出たところ（s1）で各幅の写真を撮り、ui.json の shots に足す。
+5【軽】T2（ヘッドレス）の設定の幅（b2a4_hl.js）
+  失敗の筋書き：4つ目の「監督モードの既定」（newSeason {}）は、1つ目（巨人 2004）と同じ設定になっている。また、N.S がまだ無いので year は4つとも null で、2011 年・2007 年のリーグが本当にできたかを T2 では確かめていない。モードの危険ではない（ブラウザの t2b_mgr_T_2011.png には 2011.04.01 の阪神が写っている）。
+  直し：st.lgYear か dateOf(day) を記録する。4つ目は別の設定（たとえば custom・events on）にする。
+6【軽】zzci4d の okN が元の getN の条件と少しちがう、リーグの無い前の版のセーブ
+  失敗の筋書き：元の getN は isObj で配列を除くが、okN は除かない。N.L.players が配列の壊れたセーブでは、元の getN がリーグを作りなおすのに、包みは strict を置かない（そのセーブは legacy のまま）。また、リーグが無いまま残った前の版のセーブ（morningHook の inHSClub の道など）は、リーグを作ったときに strict になる。これは legacy の説明「前の版のセーブはこれ」と字面がずれる。どちらも害は小さく、ソロの「はじめから」はすぐリーグを作るので、実際にはまれ。
+  直し：次に組み立てるときに okN を isObj と同じ判定にする。計画と README には「リーグを作ったときに strict」と書く。
+
+薄めてはいけないもの：前の版のキーの無いセーブは、読んでも続けても legacy のままで何も書き足さないこと。新しいゲームは最初の試合の前から strict であること。legacy と strict の中身（配球・乱数・セーブ）が土台と同じであること。新しいセーブのキーは ci4Mode だけであること。1035 FINAL の凍結区間を変えないこと。「legacy」と名前を付けた試験が実際に legacy で回ったことを、出力で確かめること。
