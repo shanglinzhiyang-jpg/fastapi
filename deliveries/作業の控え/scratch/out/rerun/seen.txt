@@ -869,7 +869,21 @@ out/ci4b2a2/lane_c.out:UNIT_PASS 15
 out/ci4b2a2/lane_t10r.out:B2A2_LANE_T10R_DONE 13:13:54
 out/ci4b2a3/build.out:BUILD_B2A3_DONE b2a3 O57zh1 13:59:18
 out/ci4b2a3/build.out:PATCH_B2A3_V OK 3 1
+out/ci4b2a3/lane_b.out:B2A3_LANE_B_DONE 14:20:25
 out/ci4b2a3/lane_b.out:EXIT qa_diff 1
+out/ci4b2a3/lane_b.out:PASS T11c-manual {"signN":56,"manual":{"signN":56,"signAgrCenter":56},"auto":{"n":115,"req":0,"agr":0,"act":2}}
+out/ci4b2a3/lane_b.out:PASS T11d-full {"s390":{"ok":true,"files":["t11d_full_390_01.png","t11d_full_390_02.png","t11d_full_390_03.png","t11d_full_390_04.png","t11d_full_390_05.png","t11d_full_390_06.png","t11d_full_390_
+out/ci4b2a3/lane_b.out:PASS T11d-panel {"n":115,"s390":{"found":true,"open":true,"tables":3,"rows":[19,7,13],"first":[["項目","値"],["自動の配球の判断","115"],["捕手の要求が中央","0.0%0/115"],["合意
+out/ci4b2a3/lane_b.out:PASS T11d-wording {"s390":{"a":{"found":true,"tag":"LI","text":"ガード：次の球の計画：1035 FINAL の次の球の計画（カウントが進んだときの分岐）を、中央を除い�
+out/ci4b2a3/lane_c.out:B2A3_LANE_C_DONE 14:21:50
+out/ci4b2a3/lane_c.out:B2A3_T16 {"s":{"dec":23635,"copies":23411,"soN":281,"soC":0,"poN":314,"poC":0,"autoPlanN":23399,"contN":59334,"contCenter":0,"contBadId":0,"rqN":1230021,"rqBad":0,"gCont":23399},"l":{"dec":23943,"
+out/ci4b2a3/lane_c.out:B2A3_T17 {"a": true, "b": true, "c": true, "d": true}
+out/ci4b2a3/lane_c.out:B2A3_T17HL {"a":[true,"liveAbort のあとの集計が試合采配の前と同じ"],"b":[true,"失敗して状態をもどしたあとの集計が命令の前と同じ"],"c":[true,"集計の全部
+out/ci4b2a3/lane_c.out:B2A3_T5 {"signOffN":145,"pitchoutN":157,"soPlanN":145,"soEndC":0,"soRteC":0,"poPlanN":157,"poEndC":0,"poRteC":0,"signCenterN":143,"req":143,"agr":143,"guardSign":288,"guardSignC":143,"planZoneN":1
+out/ci4b2a3/qa_rerun.out:B2A3_QA_RERUN_DONE 14:29:02
+out/ci4b2a3/qa_rerun.out:EXIT qa_diff_rerun1 0
+out/ci4b2a3/qa_rerun.out:EXIT qa_diff_rerun2 0
+out/ci4b2a3/qa_rerun.out:EXIT qa_diff_rerun3 0
 out/ci4b2a3/smoke.out:B2A3_T16 {"s":{"dec":6481,"copies":6290,"soN":227,"soC":0,"poN":262,"poC":0,"autoPlanN":6282,"contN":15975,"contCenter":0,"contBadId":0,"rqN":334828,"rqBad":0,"gCont":6282},"l":{"dec":6592,"copies"
 out/ci4b2a3/smoke.out:B2A3_T19 headless169 legacy 2004 601 watch n=8566 cen=231/222/241/229 any13=280 guard cmp=0 cmpMiss=0 autoN=8566 fp a21fe895b5765b67 9473ms
 out/ci4b2a3/smoke.out:B2A3_T19 headless169 strict 2004 601 watch n=8480 cen=0/0/0/0 any13=0 guard cmp=313 cmpMiss=0 autoN=8472 fp 4b68a2efc729e65e 8144ms

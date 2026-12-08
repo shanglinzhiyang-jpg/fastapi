@@ -1,0 +1,19 @@
+==> qa_O57zh1_rerun1 14:21:42 others=[11]
+EXIT qa_O57zh1_rerun1 0 end=14:24:09 others_end=[10]
+EXIT qa_diff_rerun1 0
+TOTAL before A0/B18/C402/D22 → after A0/B18/C402/D23  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+== home_360x780  before A0/B1/C31/D4 → after A0/B1/C31/D4
+==> qa_O57zh1_rerun2 14:24:09 others=[10]
+EXIT qa_O57zh1_rerun2 0 end=14:26:35 others_end=[10]
+EXIT qa_diff_rerun2 0
+TOTAL before A0/B18/C402/D22 → after A0/B18/C402/D23  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+== home_360x780  before A0/B1/C31/D4 → after A0/B1/C31/D4
+==> qa_O57zh1_rerun3 14:26:35 others=[10]
+EXIT qa_O57zh1_rerun3 0 end=14:29:02 others_end=[10]
+EXIT qa_diff_rerun3 0
+TOTAL before A0/B18/C402/D22 → after A0/B16/C365/D17  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+== home_360x780  before A0/B1/C31/D4 → after A0/B1/C31/D3
+B2A3_QA_RERUN_DONE 14:29:02

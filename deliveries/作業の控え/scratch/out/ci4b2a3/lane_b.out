@@ -15,3 +15,14 @@ EXIT qa_diff 1
 TOTAL before A0/B18/C402/D22 → after A0/B19/C371/D19  新しい A・B（許可なし）: 2  after に無い測定: 0
 QA-DIFF FAIL
 ==> t11_ui 14:15:32 others=[11]
+EXIT t11_ui 0 end=14:20:00 others_end=[14]
+PASS T11c-manual {"signN":56,"manual":{"signN":56,"signAgrCenter":56},"auto":{"n":115,"req":0,"agr":0,"act":2}}
+PASS T11d-wording {"s390":{"a":{"found":true,"tag":"LI","text":"ガード：次の球の計画：1035 FINAL の次の球の計画（カウントが進んだときの分岐）を、中央を除いて計算した自動の判断の数。1035 FINAL が動く設定では strict の自動の判断のす�
+PASS T11d-full {"s390":{"ok":true,"files":["t11d_full_390_01.png","t11d_full_390_02.png","t11d_full_390_03.png","t11d_full_390_04.png","t11d_full_390_05.png","t11d_full_390_06.png","t11d_full_390_07.png"],"top":{"top":2299.6875,"h":2912.375,"ch":649,"doc":false},"last":{"at":4612,"covered":true}},"s
+PASS T11d-panel {"n":115,"s390":{"found":true,"open":true,"tables":3,"rows":[19,7,13],"first":[["項目","値"],["自動の配球の判断","115"],["捕手の要求が中央","0.0%0/115"],["合意が中央","0.0%0/115"]]},"s320":{"found":true,"open":true,"tables":3,"rows":[19,7,13],"first":[["項目
+SUMMARY {"PASS":26,"INFO":1}
+B2A_COMPOSE t11 {"menuItem": true, "pickStrict": true, "qaNewAB0": false, "hashSameDrawNoDraw": true, "sameAsHeadless": true, "guardAuto0": true, "liveAutoNoCenter": true, "liveSignCenterThrown": true, "liveSignCenterManual": true, "analysisPanel": true, "optBottomShot": true, "analysisFullShots": true, "guardPlan0": true, "optNoOrphan4": true, "analysisWordingShots": true}
+==> t17_ui 14:20:00 others=[11]
+EXIT t17_ui 0 end=14:20:25 others_end=[11]
+B2A2_T17UI {"d":[true,"失敗のあとの集計が進める前と同じ・そのあとの普通の1日で増えた"],"errs":0}
+B2A3_LANE_B_DONE 14:20:25

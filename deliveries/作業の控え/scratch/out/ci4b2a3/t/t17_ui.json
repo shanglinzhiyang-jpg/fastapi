@@ -1,0 +1,66 @@
+{
+ "html": "dot-npb.O57zh1.html",
+ "setup": {
+  "phys": true,
+  "mode": "strict",
+  "on": true
+ },
+ "d": {
+  "ok": true,
+  "why": "失敗のあとの集計が進める前と同じ・そのあとの普通の1日で増えた",
+  "tries": 0,
+  "notes": [
+   "【物理エンジンのエラー】\nプロ野球の1日の処理の途中で、物理エンジン（physics-v1）の処理がエラーになった。\n途中まで進んだ分（試合の結果・成績・記録）を全部取り消して、進める前の状態にもどした。\nエラー：BP3_COMMIT：試験"
+  ],
+  "lastDay": [
+   127,
+   127
+  ],
+  "done": [
+   14,
+   14
+  ],
+  "txN": 1,
+  "mid": {
+   "autoN": 3889,
+   "games": 13
+  },
+  "G0": {
+   "games": 12,
+   "rebuilt": 0,
+   "autoN": 3888,
+   "planN": 3888,
+   "modes": {
+    "strict": 12
+   },
+   "err": 0
+  },
+  "G1": {
+   "games": 12,
+   "rebuilt": 0,
+   "autoN": 3888,
+   "planN": 3888,
+   "modes": {
+    "strict": 12
+   },
+   "err": 0
+  },
+  "G2": {
+   "games": 30,
+   "rebuilt": 0,
+   "autoN": 9604,
+   "planN": 9604,
+   "modes": {
+    "strict": 30
+   },
+   "err": 0
+  },
+  "setup": {
+   "phys": true,
+   "mode": "strict",
+   "on": true
+  }
+ },
+ "errs": [],
+ "injErrs": 1
+}
