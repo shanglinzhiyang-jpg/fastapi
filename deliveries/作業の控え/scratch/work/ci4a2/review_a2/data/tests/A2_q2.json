@@ -1,0 +1,182 @@
+{
+ "hd": "headless152v",
+ "checks": [
+  {
+   "id": "A2-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "hd": "headless152v",
+    "ref": null,
+    "parts": [
+     "t8ab",
+     "t8c",
+     "t8d",
+     "t9c"
+    ],
+    "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A2-T8a",
+   "d": "shadow のセーブ A で2日進めて記録があるあと、shadow のセーブ B（別の日）を loadSave → すぐ summary.n 0・records 0・since null。B で1日進めた記録の試合は、新しいエンジンで B を開いて1日進めた記録の試合と同じで、A の試合をふくまない",
+   "st": "PASS",
+   "v": {
+    "aTotal": 3730,
+    "afterLoad": {
+     "n": 0,
+     "total": 0,
+     "since": null,
+     "seen": 0
+    },
+    "afterDay": {
+     "total": 3749,
+     "n": 3749,
+     "games": [
+      "2004-R-7-BW-H-g46",
+      "2004-R-7-C-S-g45",
+      "2004-R-7-F-Bu-g47",
+      "2004-R-7-G-D-g43",
+      "2004-R-7-L-M-g48",
+      "2004-R-7-YB-T-g44",
+      "2004-R-8-BW-H-g52",
+      "2004-R-8-C-S-g51",
+      "2004-R-8-F-Bu-g53",
+      "2004-R-8-G-D-g49",
+      "2004-R-8-L-M-g54",
+      "2004-R-8-YB-T-g50"
+     ]
+    },
+    "ref": {
+     "n": 3749,
+     "games": [
+      "2004-R-7-BW-H-g46",
+      "2004-R-7-C-S-g45",
+      "2004-R-7-F-Bu-g47",
+      "2004-R-7-G-D-g43",
+      "2004-R-7-L-M-g48",
+      "2004-R-7-YB-T-g44",
+      "2004-R-8-BW-H-g52",
+      "2004-R-8-C-S-g51",
+      "2004-R-8-F-Bu-g53",
+      "2004-R-8-G-D-g49",
+      "2004-R-8-L-M-g54",
+      "2004-R-8-YB-T-g50"
+     ]
+    },
+    "overlapA": []
+   }
+  },
+  {
+   "id": "A2-T8b",
+   "d": "newSeason のあとも summary.n 0・records 0",
+   "st": "PASS",
+   "v": {
+    "n": 0,
+    "total": 0,
+    "seen": 0,
+    "games": 0
+   }
+  },
+  {
+   "id": "A2-T8c",
+   "d": "命令の途中の失敗：毎日の処理の1つ（二軍の処理 farmDay）を2日目に投げるように包み、advanceGames（3試合）が失敗して状態がもどったあと、getCi4Shadow（limit 500 の全部のページ）と要約が命令の前と同じ（JSON が同じ）",
+   "st": "PASS",
+   "v": {
+    "adv": {
+     "ok": false,
+     "code": "ENGINE_ERROR",
+     "msg": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処理）",
+     "stateUnchanged": true
+    },
+    "inject": {
+     "calls": 2,
+     "threw": 1
+    },
+    "sameState": true,
+    "day": [
+     2,
+     2
+    ],
+    "total": [
+     3730,
+     3730
+    ],
+    "n": [
+     3730,
+     3730
+    ],
+    "same": true
+   }
+  },
+  {
+   "id": "A2-T8d",
+   "d": "liveStart → 打席を進める → liveAbort のあと、記録と要約（全部のページ）が liveStart の前と同じ。（数を出すだけ）CI4 の印の大きさ",
+   "st": "PASS",
+   "v": {
+    "pre": 3730,
+    "mid": 3792,
+    "midN": 3792,
+    "post": 3730,
+    "same": true,
+    "markBytes": 1075,
+    "liveExportBytes": 5693635,
+    "liveExportHasCi4m": true,
+    "abort": true
+   }
+  },
+  {
+   "id": "A2-T9c",
+   "d": "10試合（shadow、上限で捨てていない）：記録から数えなおした「手動でも指示でもない球」の件数と、要求が最良・球種・区画と同じ割合、手動・指示の球の数が、要約と同じ",
+   "st": "FAIL",
+   "v": {
+    "recount": {
+     "reqN": 19307,
+     "sameReqRate": 0.02403,
+     "sameTypeRate": 0.28523,
+     "sameZoneRate": 0.07738,
+     "manual": 4,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0
+    },
+    "summary": {
+     "reqN": 20308,
+     "sameReqRate": 0.02428,
+     "sameTypeRate": 0.28723,
+     "sameZoneRate": 0.07775,
+     "manual": 4,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0
+    },
+    "dropped": 1001,
+    "total": 19311,
+    "n": 20312
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "hd": "headless152v",
+   "ref": null,
+   "parts": [
+    "t8ab",
+    "t8c",
+    "t8d",
+    "t9c"
+   ],
+   "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "node": "v22.23.5"
+  }
+ },
+ "summary": {
+  "PASS": 5,
+  "FAIL": 1
+ }
+}

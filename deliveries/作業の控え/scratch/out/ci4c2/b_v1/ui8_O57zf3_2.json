@@ -1,0 +1,1013 @@
+{
+ "html": "dot-npb.O57zf3.html",
+ "data": {
+  "days": [
+   [
+    304,
+    403,
+    317
+   ],
+   [
+    265,
+    324,
+    303
+   ]
+  ],
+  "390_all": {
+   "card": true,
+   "src": true,
+   "tables": [
+    {
+     "id": "plog",
+     "table": 0,
+     "hint": true,
+     "sticky": false,
+     "hold": {
+      "moved": 80,
+      "d": 79.5
+     },
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": true,
+     "colW": 67.3,
+     "headNeed": 8.4,
+     "slack2": -1,
+     "cells": [
+      {
+       "t": "全体",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      },
+      {
+       "t": "ロッテ",
+       "need": 45.8,
+       "nwW": 34.2,
+       "of": false
+      },
+      {
+       "t": "日本ハム",
+       "need": 57.2,
+       "nwW": 45.6,
+       "of": false
+      },
+      {
+       "t": "広島",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      },
+      {
+       "t": "ヤクルト",
+       "need": 56.9,
+       "nwW": 45.3,
+       "of": false
+      },
+      {
+       "t": "オリックス",
+       "need": 68.3,
+       "nwW": 56.7,
+       "of": false
+      },
+      {
+       "t": "西武",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      },
+      {
+       "t": "近鉄",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      },
+      {
+       "t": "阪神",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      },
+      {
+       "t": "巨人",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      },
+      {
+       "t": "ダイエー",
+       "need": 57.1,
+       "nwW": 45.5,
+       "of": false
+      },
+      {
+       "t": "高田",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      },
+      {
+       "t": "横浜",
+       "need": 34.4,
+       "nwW": 22.8,
+       "of": false
+      }
+     ],
+     "contentW": 56.7,
+     "slack": 4.2,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "全体",
+      "ロッテ",
+      "日本ハム",
+      "広島",
+      "ヤクルト",
+      "オリックス",
+      "西武",
+      "近鉄",
+      "阪神",
+      "巨人",
+      "ダイエー",
+      "高田",
+      "横浜"
+     ],
+     "cellHash": "1c38db5c",
+     "head": "",
+     "firstW": 67.3,
+     "tableW": 496,
+     "rows": 13,
+     "minFont": 11.52,
+     "nwCells": 13,
+     "short": 13,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "plog",
+     "table": 1,
+     "hint": true,
+     "sticky": false,
+     "hold": {
+      "moved": 80,
+      "d": 79.5
+     },
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": true,
+     "colW": 54.5,
+     "headNeed": 40.1,
+     "slack2": 14.4,
+     "cells": [
+      {
+       "t": "0-0",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "0-1",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "0-2",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "1-0",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "1-1",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "1-2",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "2-0",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "2-1",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "2-2",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "3-0",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "3-1",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      },
+      {
+       "t": "3-2",
+       "need": 29.1,
+       "nwW": 17.5,
+       "of": false
+      }
+     ],
+     "contentW": 31.7,
+     "slack": 16.4,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "0-0",
+      "0-1",
+      "0-2",
+      "1-0",
+      "1-1",
+      "1-2",
+      "2-0",
+      "2-1",
+      "2-2",
+      "3-0",
+      "3-1",
+      "3-2"
+     ],
+     "cellHash": "fe347cf8",
+     "head": "投球前",
+     "firstW": 54.5,
+     "tableW": 643,
+     "rows": 12,
+     "minFont": 11.52,
+     "nwCells": 12,
+     "short": 12,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "bat",
+     "table": 0,
+     "hint": false,
+     "sticky": false,
+     "hold": null,
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": false,
+     "colW": 0,
+     "headNeed": 8.4,
+     "slack2": -11.6,
+     "cells": [
+      {
+       "t": "里崎",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "石原",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "高橋",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "日高",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "細川",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "小川",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "矢野",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "阿部",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "古田",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "城島",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "ガジェゴス",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "藤井",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "北川",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "永井",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "的山",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "菊地",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "和田 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      },
+      {
+       "t": "前田 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      },
+      {
+       "t": "中村 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      },
+      {
+       "t": "小野 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      },
+      {
+       "t": "木村 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      },
+      {
+       "t": "橋本 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      },
+      {
+       "t": "野口 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      },
+      {
+       "t": "小田 形成中",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false,
+       "form": {
+        "w": 0,
+        "below": true,
+        "inside": true,
+        "vis": false
+       }
+      }
+     ],
+     "contentW": 0,
+     "slack": -6.4,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "里崎",
+      "石原",
+      "高橋",
+      "日高",
+      "細川",
+      "小川",
+      "矢野",
+      "阿部",
+      "古田",
+      "城島",
+      "ガジェゴス",
+      "藤井",
+      "北川",
+      "永井",
+      "的山",
+      "菊地",
+      "和田 形成中",
+      "前田 形成中",
+      "中村 形成中",
+      "小野 形成中",
+      "木村 形成中",
+      "橋本 形成中",
+      "野口 形成中",
+      "小田 形成中"
+     ],
+     "cellHash": "588e22c7",
+     "head": "捕手",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 24,
+     "minFont": 11.52,
+     "nwCells": 24,
+     "short": 24,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 0,
+     "hint": false,
+     "sticky": false,
+     "hold": null,
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": false,
+     "colW": 0,
+     "headNeed": 8.4,
+     "slack2": -11.6,
+     "cells": [
+      {
+       "t": "要求の理由：捕手がサインを出した球だけ・理由の候補＝記録の捕手の要求",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "合意の理由：首振りがあった球だけ・理由の候補＝記録の合意",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "申告敬遠・手動の球に自動の理由が無い。作戦で決めた球（捕手リードAIは判断の理由を記録する）は、画面で捕手の判断と分けて出す",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "文面の差し込み（球種・コース・前の球・投手）が記録と一致（前の球は実投球）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "同じ球の同じ段階で、同じ群の理由を重ねない・同じ規則を重ねない",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "比べた候補がある（候補とちがう・寄与が正）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "規則の条件のうち記録で決まるものが成り立つ",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "判断のときの事実で、規則の条件がすべて成り立っていた",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "記録から作りなおした条件が、判断のときの事実と同じ",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      }
+     ],
+     "contentW": 0,
+     "slack": -6.4,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "要求の理由：捕手がサインを出した球だけ・理由の候補＝記録の捕手の要求",
+      "合意の理由：首振りがあった球だけ・理由の候補＝記録の合意",
+      "申告敬遠・手動の球に自動の理由が無い。作戦で決めた球（捕手リードAIは判断の理由を記録する）は、画面で捕手の判断と分けて出す",
+      "文面の差し込み（球種・コース・前の球・投手）が記録と一致（前の球は実投球）",
+      "同じ球の同じ段階で、同じ群の理由を重ねない・同じ規則を重ねない",
+      "比べた候補がある（候補とちがう・寄与が正）",
+      "規則の条件のうち記録で決まるものが成り立つ",
+      "判断のときの事実で、規則の条件がすべて成り立っていた",
+      "記録から作りなおした条件が、判断のときの事実と同じ"
+     ],
+     "cellHash": "d2045ab6",
+     "head": "検査",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 1,
+     "hint": false,
+     "sticky": false,
+     "hold": null,
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": false,
+     "colW": 0,
+     "headNeed": 8.4,
+     "slack2": -11.6,
+     "cells": [
+      {
+       "t": "この対戦の観測が5球未満",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "この打席に前の球がある",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "首振りのあと、捕手の要求どおりに合意",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "布石を置ける（2ストライク前・3ボール前・球種2つ以上）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "捕手のフレーミングが高い（60以上）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "投手の持ち球が分かっている",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "打者のパワーが高い（65以上）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "投手のゴロを打たせる能力が58以上",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "観測で打者の強い所が見つかった",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "球審が左右の際をストライクにしやすい",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "投手が左投げか、打者が左打席",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "制球が安定（この組の観測4球以上で外れ39%未満）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      }
+     ],
+     "contentW": 0,
+     "slack": -6.4,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "この対戦の観測が5球未満",
+      "この打席に前の球がある",
+      "首振りのあと、捕手の要求どおりに合意",
+      "布石を置ける（2ストライク前・3ボール前・球種2つ以上）",
+      "捕手のフレーミングが高い（60以上）",
+      "投手の持ち球が分かっている",
+      "打者のパワーが高い（65以上）",
+      "投手のゴロを打たせる能力が58以上",
+      "観測で打者の強い所が見つかった",
+      "球審が左右の際をストライクにしやすい",
+      "投手が左投げか、打者が左打席",
+      "制球が安定（この組の観測4球以上で外れ39%未満）"
+     ],
+     "cellHash": "a25a175f",
+     "head": "条件",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 12,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 0,
+     "hint": false,
+     "sticky": false,
+     "hold": null,
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": false,
+     "colW": 0,
+     "headNeed": 8.4,
+     "slack2": -11.6,
+     "cells": [
+      {
+       "t": "規則",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "文面",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "群",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "条件の種類",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "どの型でも使う規則／型ごとの規則",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "今季に使われた規則",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "今季に使われた文面",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "同じ番号の規則・文面",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "辞書に無い番号（記録）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      }
+     ],
+     "contentW": 0,
+     "slack": -6.4,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "規則",
+      "文面",
+      "群",
+      "条件の種類",
+      "どの型でも使う規則／型ごとの規則",
+      "今季に使われた規則",
+      "今季に使われた文面",
+      "同じ番号の規則・文面",
+      "辞書に無い番号（記録）"
+     ],
+     "cellHash": "51a676b",
+     "head": "項目",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 9,
+     "minFont": 11.52,
+     "nwCells": 4,
+     "short": 4,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 1,
+     "hint": false,
+     "sticky": false,
+     "hold": null,
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": false,
+     "colW": 0,
+     "headNeed": 8.4,
+     "slack2": -11.6,
+     "cells": [
+      {
+       "t": "投手の代案より捕手側の候補を有効と評価した。再提案した…で合意する。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "直前と速度差をつけられる。…でタイミングをずらす。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "…の…は得意球。球質を生かして勝負する。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "細かなコース別データの標本が少ない。弱点を断定せず…を選ぶ。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "投打の左右と球種の相性を比較した。今回の対戦に適した…を選ぶ。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "左右の際で見逃しストライクの獲得が期待できる。…を狙って…を使う。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "低めの境界で捕球技術による判定獲得が期待できる。低めの際に…を要求する。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "遅い…を候補に設定。直球を見せる。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "外角で弱い打球が見込める。外角で打ち取る。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "当日の制球が安定していると推定。境界付近を狙う。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "…側の境界判定が広い可能性。そのコースを使う。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "内角を意識させた後。外角で打点をずらす。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "高めに残るフォークの長打リスクが大きい。代わりに…を選ぶ。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "速度帯を大きく変えずに目線を動かせる。高さの異なる…を使う。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "外角が続いている。内角へ切り替える。",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      }
+     ],
+     "contentW": 0,
+     "slack": -6.4,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "投手の代案より捕手側の候補を有効と評価した。再提案した…で合意する。",
+      "直前と速度差をつけられる。…でタイミングをずらす。",
+      "…の…は得意球。球質を生かして勝負する。",
+      "細かなコース別データの標本が少ない。弱点を断定せず…を選ぶ。",
+      "投打の左右と球種の相性を比較した。今回の対戦に適した…を選ぶ。",
+      "左右の際で見逃しストライクの獲得が期待できる。…を狙って…を使う。",
+      "低めの境界で捕球技術による判定獲得が期待できる。低めの際に…を要求する。",
+      "遅い…を候補に設定。直球を見せる。",
+      "外角で弱い打球が見込める。外角で打ち取る。",
+      "当日の制球が安定していると推定。境界付近を狙う。",
+      "…側の境界判定が広い可能性。そのコースを使う。",
+      "内角を意識させた後。外角で打点をずらす。",
+      "高めに残るフォークの長打リスクが大きい。代わりに…を選ぶ。",
+      "速度帯を大きく変えずに目線を動かせる。高さの異なる…を使う。",
+      "外角が続いている。内角へ切り替える。"
+     ],
+     "cellHash": "5d5a37a1",
+     "head": "よく使われた規則（辞書の最初の文面）",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 15,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 2,
+     "hint": false,
+     "sticky": false,
+     "hold": null,
+     "cls": "aiui-tbl",
+     "short1": false,
+     "wide1": false,
+     "scroll": false,
+     "colW": 0,
+     "headNeed": 8.4,
+     "slack2": -11.6,
+     "cells": [
+      {
+       "t": "直近8球（同じ試合・同じ守備球団）",
+       "need": 11.6,
+       "nwW": null,
+       "of": false
+      },
+      {
+       "t": "同じ打席",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      },
+      {
+       "t": "同じ試合",
+       "need": 11.6,
+       "nwW": 0,
+       "of": false
+      }
+     ],
+     "contentW": 0,
+     "slack": -6.4,
+     "padLR": 6.4,
+     "minW": "35.904px",
+     "firstTexts": [
+      "直近8球（同じ試合・同じ守備球団）",
+      "同じ打席",
+      "同じ試合"
+     ],
+     "cellHash": "fdd955b0",
+     "head": "ものさし",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 3,
+     "minFont": 11.52,
+     "nwCells": 2,
+     "short": 2,
+     "split": 0,
+     "ex": []
+    }
+   ]
+  }
+ },
+ "err": "page.screenshot: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at shot (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4k/ci4k_ui8.js:60:109)\n    at async /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4k/ci4k_ui8.js:65:5"
+}

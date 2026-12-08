@@ -1,0 +1,400 @@
+{
+ "html": "dot-npb.O57zf1.html",
+ "data": {
+  "days": [
+   [
+    304,
+    368,
+    395
+   ],
+   [
+    320,
+    263,
+    255
+   ]
+  ],
+  "steps": [
+   {
+    "lbl": "1 ai を直接・欄を開く",
+    "cells": [
+     {
+      "id": "aud",
+      "ti": 1,
+      "t": "2ストライク",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 79,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "規則",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "文面",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "群",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "条件の種類",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ打席",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ試合",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "日高",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "石原",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "細川",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     }
+    ]
+   },
+   {
+    "lbl": "1b ci4TblFit を手で呼んだあと",
+    "cells": [
+     {
+      "id": "aud",
+      "ti": 1,
+      "t": "2ストライク",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 79,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "規則",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "文面",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "群",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "条件の種類",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ打席",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ試合",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "日高",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "石原",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "細川",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     }
+    ]
+   },
+   {
+    "lbl": "2 all で欄を開いてから ai",
+    "cells": [
+     {
+      "id": "aud",
+      "ti": 1,
+      "t": "2ストライク",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 79,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "規則",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "文面",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "群",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "条件の種類",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ打席",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ試合",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "日高",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "石原",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "細川",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     }
+    ]
+   },
+   {
+    "lbl": "2b ci4TblFit を手で呼んだあと",
+    "cells": [
+     {
+      "id": "aud",
+      "ti": 1,
+      "t": "2ストライク",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 79,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "規則",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "文面",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "群",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 0,
+      "t": "条件の種類",
+      "kids": "SPAN.ci4-nw",
+      "h": 27,
+      "w": 173,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ打席",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "dict",
+      "ti": 2,
+      "t": "同じ試合",
+      "kids": "SPAN.ci4-nw",
+      "h": 55,
+      "w": 76,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "日高",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "石原",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     },
+     {
+      "id": "bat",
+      "ti": 0,
+      "t": "細川",
+      "kids": "SPAN.ci4-nw",
+      "h": 84,
+      "w": 82,
+      "vis": true
+     }
+    ]
+   }
+  ]
+ },
+ "errs": []
+}

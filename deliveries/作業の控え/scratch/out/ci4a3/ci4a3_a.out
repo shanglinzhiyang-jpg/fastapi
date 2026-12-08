@@ -1,0 +1,154 @@
+==> wait CI4A2_C_DONE 19:25:52
+==> a3_main 19:32:24
+EXIT a3_main 0
+PASS A3-T3 {"y0":2004,"yEnd":2005,"md":27,"days":43,"games":24,"shadowGames":24,"n":7929,"retShadow":7929,"ksGames":24,"ksN":7929,"byKS":7929,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"dropped":0,"kinds":{"?(legacy)(noN)":{"games":11,"n":3251}
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+FAIL A3-T5c {"liveGid":null,"before":{"total":3730,"other":3730,"dropped":0},"after":{"total":5524,"other":5524,"dropped":0,"live":0},"dup":0,"done":true}
+FAIL A3-T8 {"sent":12,"rej":0,"sides":{"fielding":34,"batting":38},"done":true,"cons":0,"consRecs":0,"reqAdd":2016,"nonConsWithReq":2016,"sample":[]}
+CI4A3_DONE
+==> shA2_t8 19:34:52
+EXIT shA2_t8 0
+PASS A2-COND {"seed":31,"hd":"headless152w","ref":null,"parts":["t8ab","t8c","t8d","t8e","t8h"],"engineSha256":"019a216a78b06343e91f7b395f6d21afe5a672448c1ce88720a447789148b703","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411
+PASS A2-T8a {"aTotal":3730,"afterLoad":{"n":0,"total":0,"since":null,"seen":0},"afterDay":{"total":3749,"n":3749,"games":["2004-R-7-BW-H-g46","2004-R-7-C-S-g45","2004-R-7-F-Bu-g47","2004-R-7-G-D-g43","2004-R-7-L-M-g48","2004-R-7-YB-T-g44","
+PASS A2-T8b {"n":0,"total":0,"seen":0,"games":0}
+PASS A2-T8c {"adv":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処理）","stateUnchange
+PASS A2-T8d {"pre":3730,"mid":3792,"midN":3792,"post":3730,"same":true,"markBytes":965,"liveExportBytes":5693525,"liveExportHasCi4m":true,"abort":true}
+PASS A2-T8e {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"dup":0,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"err":0,"hookAlive":true,"restored":{"inning":2,"half":"top"},"steps":[21,57]}
+PASS A2-T8h {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"liveRecsBeforeRestore":84,"liveRecsAfterRestore":55,"dup":0,"rebuilt":[0,1,1],"rebuiltDrop":84,"dupKey":0,"err":0,"restored":{"ok":true,"inn":2
+==> same_hl 19:35:22
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 19:43:19
+EXIT quick 0
+EXIT qcmp22 0
+E-T2(b) PASS
+==> fix2_152w 19:43:21
+EXIT fix2_152w 0
+PASS C1-b 辞書の ID の重複：作り物の辞書で規則コード a・文面 T-1 の重複と同じ文・形の壊れた規則を見つけ、本物の辞書では重複 0 {"fake":{"dupCodes":[["a",2]],"dupTemplates":[["T-1",2]],"dupTe
+PASS C1-c 文面の反復：fixture（13行・2球団）で手で数えた値と一致。守備球団で絞ると B の1件が消える {"want":{"items":6,"rep8":[1,2],"pa":[1,1],"game":[2,3]},"got":{"items":6,"rep8":[1,2],"pa":[1,1],"game"
+PASS C3-a 中央の集計（fixture）：要求1→実投球が中央の球は「実投球が中央」に入り「要求が中央」に入らない。手で数えた値と一致 {"want":{"n":8,"ibb":2,"req":[2,7],"act":[3,8],"off":[1,5],"ce
+PASS C3-b 申告敬遠の2球は「要求」の分母にも、ほかの分母にも入らない（数は ibb に出す）。守備球団 H の行は申告敬遠を除いた7球 {"rows":[["H",7,2,7],["A",1,0,0]]}
+PASS C4-b/C5-b 少ない標本：守備球団 H（要求7球＜200）を「形成中」、全体の行は形成中にしない。幅（Wilson）を出す {"ci":[0.0822171657090155,0.6410709098517873]}
+PASS C5-a 12カウント（fixture）：0-0 は要求2球（高め2・内角1・真ん中1・ゾーン内2）、3-0 は1球で結果は四球。12行・形成中 {"got":{"n":2,"high":2,"mid":0,"low":0,"inner":1,"middle":1,"outer":0,"zin":2,
+PASS C4-a 首振り・合意・要求の達成（fixture）：捕手 c1 は首振り 50/250・合意区画どおり 225/250・要求7球のうち球種と区画 4・区画 5。c2（10球）は形成中。組 c1×p1 の首振りなし 80/100
+PASS C2-a 投手主導の初球：「捕手の要求（1035の第1候補）」は捕手の候補（ストレート）、「最初のサイン（投手）」は投手のサイン（スライダー）として分けて出す {"rows":[{"k":"ag
+PASS C2-b 首振りが無いとき「投手の対案」は「なし」、首振りがあるとき投手の第1希望を出す（要求と別の行） {"b0":["スライダー・高め外角　首振り0回","ストレート・低め内角","
+PASS C2-c 合意が要求より上（1行目）。投球のあとは実投球を合意と別の行で出し（合意 スライダー外角高め／実投球 区画5）、投球の前は実投球の行を出さない {"post":[["agreed","ス�
+PASS C2-d 理由が1つでも段階（要求）が付き、印を付けられる（hasAudit）。投球のあとは記録の文のまま（合意→要求の順。文を作らない） {"pre":[{"phase":"request","text":"要求の理由A"}],
+PASS C2-d2 本物の記録の全行：投球のあとの段の理由の文と数が記録と同じ（あとで見なおしても当時の文） {"rows":961,"bad":0}
+PASS C6-a CI-264 要求 捕手のサインでない球（source を P に書きかえ）に要求の理由 → stage.request {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["stage.request"]}
+PASS C6-a CI-264 合意 首振りの無い球（reject を 0 に書きかえ）に合意の理由 → stage.agreement {"row":"2004/R/89/137/S/G:2:1:p347:p396:p7:0","code":"agree_catcher_retain","flagged":["stage.agreement","cond"]}
+PASS C6-a CI-265 合意の理由の候補が記録の合意とちがう（合意の区画を書きかえ）→ stage.agreement {"row":"2004/R/89/137/S/G:2:1:p347:p396:p7:0","code":"agree_catcher_retain","flagged":["stage.agreement","cond"]}
+PASS C6-a CI-267 MANUAL 申告敬遠・手動の球（exception を MANUAL に書きかえ）に自動の理由 → stage.manual {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["stage.manual"]}
+PASS C6-a CI-267 forced・分ける 作戦・手動の球（forced を真に書きかえ）で、画面が捕手の判断と分けて出す（ci4LeadRows の manual が真）なら stage.manual は通る（対象の数は1増える） {"row
+PASS C6-a CI-267 forced・分けない 作戦・手動の球（forced を真に書きかえ）で、画面が捕手の判断と分けて出さない（manual を偽にした）なら stage.manual で通らない。もどしたあとは通�
+PASS C6-a CI-270 同じ球・同じ段階に同じ群の理由を重ねる（理由を複製）→ group.dup {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["group.dup"]}
+PASS C6-a CI-271 比べた候補が候補と同じ（alternative＝candidate）→ compare {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["compare"]}
+PASS C6-a CI-206 文面の球種（{pitch}）を別の球種に書きかえ → text.slots {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["text.slots"]}
+PASS C6-a CI-207 文面のコース（{zone}）を別のコースに書きかえ → text.slots {"row":"2004/R/89/137/S/G:1:3:p347:p396:p10:0","code":"pitch_arm_side_miss","flagged":["text.slots"]}
+PASS C6-a CI-248 文面の前の球（{prevPitch}）を別の球種に書きかえ → text.slots {"row":"2004/R/89/137/S/G:6:8:p2:p46:p351:0","code":"command_pitch_bad","flagged":["text.slots"]}
+PASS C6-a CI-253 文面の投手の名前（{pitcher}）を別の名前に書きかえ → text.slots {"row":"2004/R/89/137/S/G:4:6:p347:p396:p9:0","code":"best_pitch","flagged":["text.slots"]}
+PASS C6-a CI-237 規則の条件 c01・ahead（投手有利）の理由で、カウントを打者有利（2-0）に書きかえ → cond {"row":"2004/R/89/137/S/G:1:2:p347:p396:p10:0","code":"ahead_attack","flagged":["cond"]}
+PASS C6-a CI-239 規則の条件 c10・ballsAhead（ボール先行）の理由で、カウントを 0-2 に書きかえ → cond {"row":"2004/R/89/137/S/G:2:2:p347:p396:p7:0","code":"two_ball_zone","flagged":["cond"]}
+PASS C6-a CI-249 前の球の結果（ファウル・空振り・見逃し）を使う理由で、前の球を書きかえ（同じ対戦の前の行の結果をボールに）→ cond {"row":"2004/R/89/137/S/G:1:7:p347:p396:p10:0","code":"
+PASS C6-a CI-259 規則の条件 dp（併殺が取れる：一塁走者・2アウト未満）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:6:3:p2:p46:p351:0","code":"runner_first_dp","flagged":["cond"]}
+PASS C6-a CI-260 規則の条件 third・scoring（得点圏）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:8:2:p2:p46:p361:0","code":"run_scoring_position_gap","flagged":["cond"]}
+PASS C6-a CI-261 規則の条件 loaded・three・full の理由で、走者を無し・カウントを 0-0 に書きかえ → cond {"row":"2004/R/89/137/S/G:11:8:p347:p396:p6:0","code":"three_ball_control","flagged":["cond"]}
+UNVERIFIED C6-a CI-265 条件 合意の規則の条件 zoneOnly・pitchOnly（コースだけ・球種だけ変えた）の理由で、合意の球種と区画を両方書きかえ → cond（本物の記録に例が無い） {}
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）。検査で記録が�
+EXIT fix2_cmp 0
+152v {'PASS': 31, 'UNVERIFIED': 1} 152w {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152w 19:43:23
+EXIT memo_152w 0
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"},"after":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":0,"n":23}
+INFO P-1h {"offMs":915.2,"on1Ms":825.2,"on2Ms":52.8,"memo":{"off":false,"max":256,"n":25,"hit":81,"miss":117,"purge":70,"skip":24,"rec":{"audit":{"n":3,"keyLen":1569100},"repeat":{"n":3,"keyLen":1568768}}}}
+EXIT memo_cmp 0
+152v {'PASS': 4, 'INFO': 1} 152w {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+==> own2_152w 19:43:30
+EXIT own2_152w 0
+PASS G-T13 {"seed":31,"games":2,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless152w","engineSha256":"019a216a78b06343e91f7b395f6d21afe5a672448c1ce88720a447789148b703","ap
+FAIL G-T4a {"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止
+PASS G-T4b {"before":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"}}
+PASS G-T5a {"opp":"YB","code":"NOT_MY_TEAM"}
+PASS G-T5b {"shapes":[{"nm":"小文字","v":"g","code":"NOT_MY_TEAM","ok":true},{"nm":"空文字","v":"","code":"NOT_MY_TEAM","ok":true},{"nm":"数 0","v":0,"code":"NOT_MY_TEAM","ok":true},{"nm":"配列","v":["G"],"code":"NOT_MY_TEAM","ok":
+PASS G-T6a {"ownKey":"2005/R/34/11/YB/G","games":["2005/R/34/11/YB/G"],"gameAsked":"2005/R/34/11/YB/G","gameFound":true,"total":160,"expect":160}
+PASS G-T6b {"games":0,"gameFound":false,"gameAsked":"no-such-key-xyz"}
+PASS G-T6c {"games":0,"gameFound":false,"gameAsked":12345}
+PASS G-T6d {"keys":["requestId","command","engineVersion","ms","ok","v","team","source","games","total","excluded","held"]}
+PASS G-T9a {"games":[{"key":"2005/R/34/11/YB/G","cut":false,"rows":304,"pitches":304,"expect":false},{"key":"2005/R/35/12/G/C","cut":false,"rows":358,"pitches":358,"expect":false},{"key":"2005/R/35/13/G/C","cut":false,"rows":296,"pitches":2
+PASS G-ROz {"start":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"end":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"roChanged":0}
+PASS G-T7a {"shape":{"mgr":true,"mgrTeam":"G","me":true},"myB":"G","same":true,"total":[514,514]}
+PASS G-T7b {"mgrTeam":"G","meTeam":"YB","team":"G","rows":514,"same":true}
+PASS G-T5c {"shifted":"YB","code":"NOT_MY_TEAM","msg":"サインの履歴を読めるのは自分の球団だけ"}
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"cd97b3fd185f188e","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4","p8","p47","p52","p5
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+CI4_OWN2_DONE
+EXIT own2_cmp 0
+152v {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 152w {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
+==> shB 19:44:13
+EXIT shB 0
+PASS B-COND {"hd":"headless152w","engineSha256":"019a216a78b06343e91f7b395f6d21afe5a672448c1ce88720a447789148b703","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"order":["legacy","sha
+PASS A-T3-2004 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"90a335555f932f53","save":"cef0dbf1d691a151","ai1035":"2d4ecffd6ed88549","plog":"0d18ef3fde6f60c4","done":140,"n":0},"shadow":{"state":"90a335555f932f53","save":"cef0d
+PASS A-T9-2004 {"ms":[["legacy",111749],["shadow",145683],["shadow",149031],["legacy",118008]],"legacyMean":114879,"shadowMean":147357,"ratio":1.283,"perPitchUs":{"n":268005,"median":55,"p99":325,"max":53591,"bin":10},"n":268005,"records":1
+INFO A-T10-2004 {"n":268005,"manual":108,"reqN":267897,"sameReqRate":0.02412,"sameTypeRate":0.28606,"sameZoneRate":0.076,"agrN":267897,"sameAgrRate":0.03886,"depthChangedRate":0.08175,"dqEdges":[0,0.0005,0.001,0.002,0.005,0.01,0.02,0.05,0.1
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"691b842eb3f08733","ai1035":"c04216d99b31dd1b","plog":"ce895494d0beb7aa","done":144,"n":0},"shadow":{"state":"6167011f47ce4d99","save":"691b8
+PASS A-T9-2011 {"ms":[["legacy",119516],["shadow",150609],["shadow",162019],["legacy",137887]],"legacyMean":128702,"shadowMean":156314,"ratio":1.215,"perPitchUs":{"n":259455,"median":55,"p99":345,"max":45940,"bin":10},"n":259455,"records":1
+INFO A-T10-2011 {"n":259455,"manual":148,"reqN":259307,"sameReqRate":0.02169,"sameTypeRate":0.27174,"sameZoneRate":0.07178,"agrN":259307,"sameAgrRate":0.03733,"depthChangedRate":0.08182,"dqEdges":[0,0.0005,0.001,0.002,0.005,0.01,0.02,0.05,0
+EXIT shB_cmp 0
+A3-T7 2004 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T7 2004 shadow 152u と同じ n 152u 268005 152w 268005 err 0 rebuilt 0 dupKey 0 noN 3439 PASS
+A3-T7 2004 shadow 152u と同じ n 152u 268005 152w 268005 err 0 rebuilt 0 dupKey 0 noN 3439 PASS
+A3-T7 2004 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T10 ヘッドレス（1シーズン） 2004 shadow/legacy 1.283 (1.5 以内) legacy 152w/152u 0.848 (1.05 以内) ms 152w [111749, 145683, 149031, 118008] 152u [137151, 174107, 166348, 133903] PASS
+A3-T7 2011 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T7 2011 shadow 152u と同じ n 152u 259455 152w 259455 err 0 rebuilt 0 dupKey 0 noN 855 PASS
+A3-T7 2011 shadow 152u と同じ n 152u 259455 152w 259455 err 0 rebuilt 0 dupKey 0 noN 855 PASS
+A3-T7 2011 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T10 ヘッドレス（1シーズン） 2011 shadow/legacy 1.215 (1.5 以内) legacy 152w/152u 0.939 (1.05 以内) ms 152w [119516, 150609, 162019, 137887] 152u [141026, 155090, 157469, 133192] PASS
+A3-T7 全体 PASS
+A3-T10 ヘッドレス（1シーズン） 全体 PASS
+==> perf_152v_legacy_1 20:02:46
+EXIT perf_152v_legacy_1 0
+==> perf_152v_shadow_1 20:03:06
+EXIT perf_152v_shadow_1 0
+==> perf_152w_legacy_1 20:03:29
+EXIT perf_152w_legacy_1 0
+==> perf_152w_shadow_1 20:03:48
+EXIT perf_152w_shadow_1 0
+==> perf_152v_legacy_2 20:04:11
+EXIT perf_152v_legacy_2 0
+==> perf_152v_shadow_2 20:04:31
+EXIT perf_152v_shadow_2 0
+==> perf_152w_legacy_2 20:04:55
+EXIT perf_152w_legacy_2 0
+==> perf_152w_shadow_2 20:05:13
+EXIT perf_152w_shadow_2 0
+==> perf_152v_legacy_3 20:05:38
+EXIT perf_152v_legacy_3 0
+==> perf_152v_shadow_3 20:05:58
+EXIT perf_152v_shadow_3 0
+==> perf_152w_legacy_3 20:06:25
+EXIT perf_152w_legacy_3 0
+==> perf_152w_shadow_3 20:06:49
+EXIT perf_152w_shadow_3 0
+EXIT perf_cmp 0
+152v legacy 3回の時間 ms [17772, 17509, 18228]
+152v shadow 3回の時間 ms [21933, 22437, 25571]
+152w legacy 3回の時間 ms [17595, 16350, 23140]
+152w shadow 3回の時間 ms [21425, 23065, 23587]
+A3-T10 ヘッドレス（20試合） legacy 152w/152v 中央の比 0.99 (1.03 以内) PASS
+A3-T10 ヘッドレス（20試合） shadow 152w/152v 中央の比 1.028 (1.03 以内) PASS
+A3-T10 ヘッドレス（20試合） 全体 PASS
+CI4A3_A_DONE 20:07:15

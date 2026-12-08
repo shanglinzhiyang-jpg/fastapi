@@ -1,0 +1,2 @@
+152o {'PASS': 31, 'UNVERIFIED': 1} 152p {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0

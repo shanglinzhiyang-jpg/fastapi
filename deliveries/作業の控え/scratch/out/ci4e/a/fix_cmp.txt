@@ -1,0 +1,2 @@
+152m {'PASS': 28, 'FAIL': 1, 'UNVERIFIED': 1} 152n {'PASS': 28, 'FAIL': 1, 'UNVERIFIED': 1}
+合否がちがう 0

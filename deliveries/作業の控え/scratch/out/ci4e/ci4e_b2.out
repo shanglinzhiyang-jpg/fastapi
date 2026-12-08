@@ -1,0 +1,9 @@
+==> ui2_st 12:15:12
+EXIT ui2_st 0
+FAIL P-1 {"f
+PASS D-T9 {"
+PASS U-1a {"
+INFO U-1b {"
+PASS ERR []
+days [{"recent":[304,300,345],"deep":{"off":false,"calls":796,"reasons":1895,"err":0}},{"recent":[301,307,297],"deep":{"off":false,"calls":1935,"reasons":4664,"err":0}}]
+CI4E_B2_DONE 12:25:38

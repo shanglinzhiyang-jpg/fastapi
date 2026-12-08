@@ -1,0 +1,4 @@
+==> t4b 00:01:00
+EXIT t4b 1 end=00:03:23
+FAIL ERROR "mine is not defined"
+T4B_DONE

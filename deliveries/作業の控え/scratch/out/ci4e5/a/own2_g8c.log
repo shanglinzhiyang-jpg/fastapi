@@ -1,0 +1,6 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 13093 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 274 秒待って始めた
+PASS G-T13 {"seed":31,"games":2,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless152r","engineSha256":"65115103e4d748a69eea3315c62bdb5d613648651eb1964814d745c12ba60eed","apiSha256":"b9c5b77099173ff5b5ac6f247a99b3f085571242c01d138edbb9f99565757c3e","mode":"main"}
+PASS G-T8c {"tries":1,"recent":[["2005/R/36/16/BW/Bu","BW","Bu",350],["2005/R/37/17/S/G","S","G",308],["2005/R/37/18/G/T","G","T",365]],"games":["2005/R/37/17/S/G","2005/R/37/18/G/T"],"otherGames":1,"expectOther":1,"total":363,"expectTotal":363}
+PASS G-T8c2 {"key":"2005/R/36/16/BW/Bu","gameFound":true,"games":0,"otherGames":1}
+CI4_OWN2_DONE

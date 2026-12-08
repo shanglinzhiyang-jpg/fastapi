@@ -1,0 +1,19 @@
+==> same_hl 11:34:26
+EXIT same_hl 0
+SAME-ALL PASS
+==> fix_152l 11:48:47
+EXIT fix_152l 0
+SUMMARY pass 28 fail 1 unverified 1
+==> fix_152m 11:52:02
+EXIT fix_152m 0
+SUMMARY pass 28 fail 1 unverified 1
+EXIT fix_cmp 0
+152l {'PASS': 28, 'FAIL': 1, 'UNVERIFIED': 1} 152m {'PASS': 28, 'FAIL': 1, 'UNVERIFIED': 1}
+合否がちがう 0
+==> quick 11:57:22
+EXIT quick 0
+EXIT audcmp 0
+stage.manual（新しい確かめ）：n 3・不合格 0
+印のついた行：前 0 → 後 0
+B-T3 FAIL
+CI4D_A_DONE 12:00:17

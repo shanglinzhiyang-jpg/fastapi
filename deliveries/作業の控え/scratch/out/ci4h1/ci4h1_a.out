@@ -1,0 +1,26 @@
+==> same_hl 16:31:13
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 16:40:33
+EXIT quick 0
+EXIT qcmp22 0
+E-T2(b) PASS
+==> fix2_152u 16:40:45
+EXIT fix2_152u 0
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+152t {'PASS': 31, 'UNVERIFIED': 1} 152u {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152u 16:40:48
+EXIT memo_152u 0
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+152t {'PASS': 4, 'INFO': 1} 152u {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+==> own2_152u 16:40:57
+EXIT own2_152u 0
+CI4_OWN2_DONE
+EXIT own2_cmp 0
+152t {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 152u {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
+CI4H1_A_DONE 16:41:56

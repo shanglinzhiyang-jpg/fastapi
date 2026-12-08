@@ -1,0 +1,6 @@
+==> fix2_152n 12:05:05
+EXIT fix2_152n 0
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+D-T13 PASS
+CI4E_C_DONE 12:33:29

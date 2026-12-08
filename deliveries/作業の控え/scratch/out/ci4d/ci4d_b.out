@@ -1,0 +1,42 @@
+==> c2shot2_O57zd4 11:34:26
+EXIT c2shot2_O57zd4 0
+O57zd4 320x640 {"steps":248,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":"done"}
+DONE O57zd4
+==> c2shot360_O57zd4 11:39:59
+EXIT c2shot360_O57zd4 0
+O57zd4 360x780 {"steps":248,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":"done"}
+DONE O57zd4
+==> c2shotD_O57zd4 11:45:30
+EXIT c2shotD_O57zd4 0
+O57zd4 320x640 {"relief":{"at":42,"label":"シコースキー","after":{"cmdPit":"p48","name":"シコースキー"}},"steps":45,"scenes":{"D":45},"errs":0,"end":null}
+DONE O57zd4
+==> c2shotF_O57zd4 11:48:43
+EXIT c2shotF_O57zd4 0
+O57zd4 320x640 {"sign":{"step":2,"z":0},"steps":3,"scenes":{"F":2,"G":3},"errs":0,"end":null}
+DONE O57zd4
+==> c2shotD_txt_O57zd3 11:51:00
+EXIT c2shotD_txt_O57zd3 0
+O57zd3 320x640 {"relief":{"at":73,"label":"シコースキー","after":{"cmdPit":"p48","name":"シコースキー"}},"steps":75,"scenes":{"D":75},"errs":0,"end":null}
+DONE O57zd3
+==> qa_O57zd4 11:53:28
+EXIT qa_O57zd4 0
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> sh_O57zd4_d1 11:55:39
+EXIT sh_O57zd4_d1 0
+==> sh_O57zd4_d0 11:56:18
+EXIT sh_O57zd4_d0 0
+state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [45, 365, 33, 67, 42, 36], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [62, 38, 19, 537, 50, 641], 0)
+state_hash d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+==> real 12:00:21
+EXIT real 0
+SUMMARY pass 11 fail 0
+==> ui 12:09:56
+EXIT ui 0
+PASS ERR []
+SUMMARY pass 2 fail 1
+CI4D_B_DONE 12:19:31

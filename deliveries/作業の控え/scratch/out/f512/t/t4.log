@@ -1,0 +1,23 @@
+heavy.sh: hl を待つ（見積もりの合計 10600 MiB＋4000／上限 13500・空き 11905 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 188 秒待って始めた
+seed 21 days 0 
+seed 22 days 0 
+seed 23 days 0 
+seed 24 days 0 
+seed 25 days 0 
+seed 26 days 0 
+seed 27 days 0 
+seed 28 days 0 
+seed 29 days 0 
+seed 30 days 0 
+seed 31 days 0 
+seed 32 days 0 
+seed 33 days 0 
+seed 34 days 0 
+seed 35 days 0 
+seed 36 days 0 
+seed 37 days 0 
+seed 38 days 0 
+seed 39 days 0 
+seed 40 days 0 
+UNVERIFIED F512-T4 {"searched":[{"seed":21,"days":0,"found":false},{"seed":22,"days":0,"found":false},{"seed":23,"days":0,"found":false},{"seed":24,"days":0,"found":false},{"seed":25,"days":0,"found":false},{"seed":26,"days":0,"found":false},{"seed":27,"days":0,"found":false},{"seed":28,"days":0,"found":false},{"seed":29,"days":0,"found":false},{"seed":30,"days":0,"found":false},{"seed":31,"days":0,"found":false},{"seed":32,"days":0,"found":false},{"seed":33,"days":0,"found":false},{"seed":34,"days":0,"found":false},{"seed":35,"days":0,"found":false},{"seed":36,"days":0,"found":false},{"seed":37,"days":0,"found":false},{"seed":38,"days":0,"found":false},{"seed":39,"days":0,"found":false},{"seed":40,"days":0,"found":false}]}

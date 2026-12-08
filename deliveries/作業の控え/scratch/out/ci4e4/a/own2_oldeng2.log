@@ -1,0 +1,5 @@
+heavy.sh: hl を待つ（見積もりの合計 10600 MiB＋4000／上限 13500・空き 11103 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 31 秒待って始めた
+PASS G-T13 {"seed":31,"games":0,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"oldeng2","engineSha256":"24720f629ee406e60a8d8afcd9ecd68f23bea132959213999ae8b7f79e0687d9","apiSha256":"74f4d63017d93ef87b49150febf41f371110146892215d68d878b955a0d101c8","mode":"oldeng"}
+PASS G-T5d-2 {"ok":false,"code":"NOT_AVAILABLE","msg":"このエンジンには自分の球団のサインの履歴が無い（CI4 第2段.2b から）","hasGames":false}
+CI4_OWN2_DONE

@@ -1,0 +1,8 @@
+==> wait_t8 12:20:12
+==> ui_O57zd4 13:12:12
+EXIT ui_O57zd4 0 busy_before 0 busy_after 1
+PASS P-1 {"firsts":[290,111,152,93],"redraws":[25,93],"rows":[27,39,21,30]}
+==> ui_O57zd3 13:13:30
+EXIT ui_O57zd3 0 busy_before 1 busy_after 1
+PASS P-1 {"firsts":[204,88,118,82],"redraws":[25,61],"rows":[27,39,21,30]}
+CI4D_P1_DONE 13:14:48

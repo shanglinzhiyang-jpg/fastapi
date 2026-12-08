@@ -1,0 +1,1060 @@
+{
+ "html": "dot-npb.O57ze6.html",
+ "name": "O57ze6",
+ "role": "with",
+ "maxPitch": 400,
+ "runs": [
+  {
+   "vp": "390x844",
+   "scenes": {
+    "F": {
+     "step": 2,
+     "probe": {
+      "side": "pit",
+      "pi": 1,
+      "done": false,
+      "autoPit": false,
+      "hand": "L",
+      "batter": "前田 智徳",
+      "pitcher": "シャープ",
+      "path": "lead",
+      "pitchOf": {
+       "fromLast": false,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "lead": {
+       "initial": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "agreed": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "pitcherTop": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "rejects": 0,
+       "source": "M",
+       "reason": "sign",
+       "style": 1,
+       "stage": 1,
+       "refusal": null,
+       "candidates": [
+        {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        {
+         "t": "st",
+         "z": 0,
+         "text": "ストレート・高め外角"
+        },
+        {
+         "t": "sl",
+         "z": 0,
+         "text": "スライダー・高め外角"
+        }
+       ],
+       "audit": {
+        "requested": 39,
+        "initial": 39,
+        "pitcher": 39,
+        "agreed": 39,
+        "reason": [],
+        "agreement": []
+       },
+       "auditPz": {
+        "req": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "first": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "pitcher": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "agreed": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        }
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        }
+       ],
+       "why": [],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        }
+       ]
+      },
+      "pcInfo": {
+       "curPc": 10,
+       "cntN": 1,
+       "vsTabPc": 11,
+       "rowFpc": 11,
+       "rowFrom": "cur",
+       "curPid": "p970",
+       "lastPid": "p970"
+      }
+     },
+     "shots": [
+      "O57ze6_F_390x844_0.png",
+      "O57ze6_F_390x844_1.png",
+      "O57ze6_F_390x844_2.png",
+      "O57ze6_F_390x844_3.png",
+      "O57ze6_F_390x844_4.png"
+     ]
+    },
+    "G": {
+     "step": 3,
+     "probe": {
+      "side": "pit",
+      "pi": 0,
+      "done": false,
+      "autoPit": false,
+      "hand": "R",
+      "batter": "栗原 健太",
+      "pitcher": "シャープ",
+      "path": "hist",
+      "pitchOf": {
+       "fromLast": true,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "hist": {
+       "call": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め内角"
+       },
+       "agreed": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め内角"
+       },
+       "rejects": 0,
+       "source": "M",
+       "reason": "sign",
+       "refusal": null,
+       "final1035": {
+        "req": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角"
+        },
+        "ag": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角"
+        },
+        "prop": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角"
+        },
+        "actual": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角",
+         "kmh": 137
+        },
+        "reject": 0,
+        "forced": true,
+        "lead": "M",
+        "source": "M",
+        "exception": "MANAGER",
+        "why": null,
+        "reason": []
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め内角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        },
+        {
+         "k": "top",
+         "label": "投手の第1希望",
+         "v": "フォーク・高め内角"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "フォーク・高め内角　137km/h"
+        }
+       ],
+       "why": [],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "histP": {
+       "call": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "agreed": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "final1035": {
+        "req": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "ag": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "prop": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "actual": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        }
+       }
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        },
+        {
+         "k": "top",
+         "label": "投手の第1希望",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "フォーク・高め外角　137km/h"
+        }
+       ]
+      },
+      "pcInfo": {
+       "curPc": 12,
+       "cntN": 0,
+       "vsTabPc": 12,
+       "rowFpc": 12,
+       "rowFrom": "cur",
+       "curPid": "p970",
+       "lastPid": "p970"
+      }
+     },
+     "shots": [
+      "O57ze6_G_390x844_0.png",
+      "O57ze6_G_390x844_1.png",
+      "O57ze6_G_390x844_2.png",
+      "O57ze6_G_390x844_3.png",
+      "O57ze6_G_390x844_4.png"
+     ]
+    }
+   },
+   "errs": [],
+   "steps": 3,
+   "sign": {
+    "step": 2,
+    "z": 0,
+    "before": {
+     "initial": {
+      "t": "sh",
+      "z": 0,
+      "text": "シュート・高め外角"
+     },
+     "agreed": {
+      "t": "sh",
+      "z": 0,
+      "text": "シュート・高め外角"
+     },
+     "pitcherTop": {
+      "t": "st",
+      "z": 9,
+      "text": "ストレート・高めボール"
+     },
+     "rejects": 0,
+     "source": "C",
+     "reason": "change",
+     "style": 1,
+     "stage": 1,
+     "refusal": null,
+     "candidates": [
+      {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      {
+       "t": "st",
+       "z": 10,
+       "text": "ストレート・低めボール"
+      },
+      {
+       "t": "st",
+       "z": 1,
+       "text": "ストレート・高め"
+      },
+      {
+       "t": "st",
+       "z": 8,
+       "text": "ストレート・低め内角"
+      }
+     ],
+     "audit": {
+      "requested": 26,
+      "initial": 26,
+      "pitcher": 9,
+      "agreed": 26,
+      "reason": [
+       {
+        "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。",
+        "phase": "request",
+        "candidate": 26
+       },
+       {
+        "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。",
+        "phase": "request",
+        "candidate": 26
+       },
+       {
+        "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。",
+        "phase": "request",
+        "candidate": 26
+       }
+      ],
+      "agreement": []
+     },
+     "auditPz": {
+      "req": {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      "first": {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      "pitcher": {
+       "t": "st",
+       "z": 9,
+       "text": "ストレート・高めボール"
+      },
+      "agreed": {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      }
+     }
+    },
+    "batter": "前田 智徳",
+    "pitcher": "シャープ",
+    "after": {
+     "initial": {
+      "t": "fk",
+      "z": 0,
+      "text": "フォーク・高め外角"
+     },
+     "agreed": {
+      "t": "fk",
+      "z": 0,
+      "text": "フォーク・高め外角"
+     },
+     "pitcherTop": {
+      "t": "fk",
+      "z": 0,
+      "text": "フォーク・高め外角"
+     },
+     "rejects": 0,
+     "source": "M",
+     "reason": "sign",
+     "style": 1,
+     "stage": 1,
+     "refusal": null,
+     "candidates": [
+      {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      {
+       "t": "st",
+       "z": 0,
+       "text": "ストレート・高め外角"
+      },
+      {
+       "t": "sl",
+       "z": 0,
+       "text": "スライダー・高め外角"
+      }
+     ],
+     "audit": {
+      "requested": 39,
+      "initial": 39,
+      "pitcher": 39,
+      "agreed": 39,
+      "reason": [],
+      "agreement": []
+     },
+     "auditPz": {
+      "req": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      "first": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      "pitcher": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      "agreed": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      }
+     }
+    }
+   }
+  },
+  {
+   "vp": "320x640",
+   "scenes": {
+    "F": {
+     "step": 2,
+     "probe": {
+      "side": "pit",
+      "pi": 1,
+      "done": false,
+      "autoPit": false,
+      "hand": "L",
+      "batter": "前田 智徳",
+      "pitcher": "シャープ",
+      "path": "lead",
+      "pitchOf": {
+       "fromLast": false,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "lead": {
+       "initial": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "agreed": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "pitcherTop": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "rejects": 0,
+       "source": "M",
+       "reason": "sign",
+       "style": 1,
+       "stage": 1,
+       "refusal": null,
+       "candidates": [
+        {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        {
+         "t": "sh",
+         "z": 0,
+         "text": "シュート・高め外角"
+        },
+        {
+         "t": "st",
+         "z": 0,
+         "text": "ストレート・高め外角"
+        },
+        {
+         "t": "sl",
+         "z": 0,
+         "text": "スライダー・高め外角"
+        }
+       ],
+       "audit": {
+        "requested": 39,
+        "initial": 39,
+        "pitcher": 39,
+        "agreed": 39,
+        "reason": [],
+        "agreement": []
+       },
+       "auditPz": {
+        "req": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "first": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "pitcher": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "agreed": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        }
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        }
+       ],
+       "why": [],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        }
+       ]
+      },
+      "pcInfo": {
+       "curPc": 10,
+       "cntN": 1,
+       "vsTabPc": 11,
+       "rowFpc": 11,
+       "rowFrom": "cur",
+       "curPid": "p970",
+       "lastPid": "p970"
+      }
+     },
+     "shots": [
+      "O57ze6_F_320x640_0.png",
+      "O57ze6_F_320x640_1.png",
+      "O57ze6_F_320x640_2.png",
+      "O57ze6_F_320x640_3.png",
+      "O57ze6_F_320x640_4.png"
+     ]
+    },
+    "G": {
+     "step": 3,
+     "probe": {
+      "side": "pit",
+      "pi": 0,
+      "done": false,
+      "autoPit": false,
+      "hand": "R",
+      "batter": "栗原 健太",
+      "pitcher": "シャープ",
+      "path": "hist",
+      "pitchOf": {
+       "fromLast": true,
+       "batter": "前田 智徳",
+       "pitcher": "シャープ",
+       "hand": "L"
+      },
+      "hist": {
+       "call": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め内角"
+       },
+       "agreed": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め内角"
+       },
+       "rejects": 0,
+       "source": "M",
+       "reason": "sign",
+       "refusal": null,
+       "final1035": {
+        "req": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角"
+        },
+        "ag": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角"
+        },
+        "prop": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角"
+        },
+        "actual": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め内角",
+         "kmh": 137
+        },
+        "reject": 0,
+        "forced": true,
+        "lead": "M",
+        "source": "M",
+        "exception": "MANAGER",
+        "why": null,
+        "reason": []
+       }
+      },
+      "rows": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め内角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め内角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め内角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        },
+        {
+         "k": "top",
+         "label": "投手の第1希望",
+         "v": "フォーク・高め内角"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "フォーク・高め内角　137km/h"
+        }
+       ],
+       "why": [],
+       "hasAudit": true,
+       "refusal": null
+      },
+      "histP": {
+       "call": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "agreed": {
+        "t": "fk",
+        "z": 0,
+        "text": "フォーク・高め外角"
+       },
+       "final1035": {
+        "req": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "ag": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "prop": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        },
+        "actual": {
+         "t": "fk",
+         "z": 0,
+         "text": "フォーク・高め外角"
+        }
+       }
+      },
+      "rowsPitch": {
+       "rows": [
+        {
+         "k": "agreed",
+         "label": "合意",
+         "v": "フォーク・高め外角　首振り0回"
+        },
+        {
+         "k": "req",
+         "label": "捕手の要求（作戦・手動の指示のあとの記録）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "first",
+         "label": "最初のサイン（手動・作戦）",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "alt",
+         "label": "投手の代案",
+         "v": "なし"
+        },
+        {
+         "k": "top",
+         "label": "投手の第1希望",
+         "v": "フォーク・高め外角"
+        },
+        {
+         "k": "actual",
+         "label": "実投球",
+         "v": "フォーク・高め外角　137km/h"
+        }
+       ]
+      },
+      "pcInfo": {
+       "curPc": 12,
+       "cntN": 0,
+       "vsTabPc": 12,
+       "rowFpc": 12,
+       "rowFrom": "cur",
+       "curPid": "p970",
+       "lastPid": "p970"
+      }
+     },
+     "shots": [
+      "O57ze6_G_320x640_0.png",
+      "O57ze6_G_320x640_1.png",
+      "O57ze6_G_320x640_2.png",
+      "O57ze6_G_320x640_3.png",
+      "O57ze6_G_320x640_4.png"
+     ]
+    }
+   },
+   "errs": [],
+   "steps": 3,
+   "sign": {
+    "step": 2,
+    "z": 0,
+    "before": {
+     "initial": {
+      "t": "sh",
+      "z": 0,
+      "text": "シュート・高め外角"
+     },
+     "agreed": {
+      "t": "sh",
+      "z": 0,
+      "text": "シュート・高め外角"
+     },
+     "pitcherTop": {
+      "t": "st",
+      "z": 9,
+      "text": "ストレート・高めボール"
+     },
+     "rejects": 0,
+     "source": "C",
+     "reason": "change",
+     "style": 1,
+     "stage": 1,
+     "refusal": null,
+     "candidates": [
+      {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      {
+       "t": "st",
+       "z": 10,
+       "text": "ストレート・低めボール"
+      },
+      {
+       "t": "st",
+       "z": 1,
+       "text": "ストレート・高め"
+      },
+      {
+       "t": "st",
+       "z": 8,
+       "text": "ストレート・低め内角"
+      }
+     ],
+     "audit": {
+      "requested": 26,
+      "initial": 26,
+      "pitcher": 9,
+      "agreed": 26,
+      "reason": [
+       {
+        "text": "観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。",
+        "phase": "request",
+        "candidate": 26
+       },
+       {
+        "text": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。",
+        "phase": "request",
+        "candidate": 26
+       },
+       {
+        "text": "先行したカウントをさらに有利にできるため、無意味に外さずシュートで追い込む。",
+        "phase": "request",
+        "candidate": 26
+       }
+      ],
+      "agreement": []
+     },
+     "auditPz": {
+      "req": {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      "first": {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      "pitcher": {
+       "t": "st",
+       "z": 9,
+       "text": "ストレート・高めボール"
+      },
+      "agreed": {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      }
+     }
+    },
+    "batter": "前田 智徳",
+    "pitcher": "シャープ",
+    "after": {
+     "initial": {
+      "t": "fk",
+      "z": 0,
+      "text": "フォーク・高め外角"
+     },
+     "agreed": {
+      "t": "fk",
+      "z": 0,
+      "text": "フォーク・高め外角"
+     },
+     "pitcherTop": {
+      "t": "fk",
+      "z": 0,
+      "text": "フォーク・高め外角"
+     },
+     "rejects": 0,
+     "source": "M",
+     "reason": "sign",
+     "style": 1,
+     "stage": 1,
+     "refusal": null,
+     "candidates": [
+      {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      {
+       "t": "sh",
+       "z": 0,
+       "text": "シュート・高め外角"
+      },
+      {
+       "t": "st",
+       "z": 0,
+       "text": "ストレート・高め外角"
+      },
+      {
+       "t": "sl",
+       "z": 0,
+       "text": "スライダー・高め外角"
+      }
+     ],
+     "audit": {
+      "requested": 39,
+      "initial": 39,
+      "pitcher": 39,
+      "agreed": 39,
+      "reason": [],
+      "agreement": []
+     },
+     "auditPz": {
+      "req": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      "first": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      "pitcher": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      },
+      "agreed": {
+       "t": "fk",
+       "z": 0,
+       "text": "フォーク・高め外角"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

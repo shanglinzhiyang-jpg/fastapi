@@ -1,0 +1,147 @@
+{
+ "hd": "headless152v",
+ "checks": [
+  {
+   "id": "A2-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "hd": "headless152v",
+    "ref": null,
+    "parts": [
+     "t9c",
+     "t8e",
+     "t8h",
+     "t7c"
+    ],
+    "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A2-T7c",
+   "d": "ゲームの中の自分の選手の投手",
+   "st": "UNVERIFIED",
+   "v": {
+    "why": "この作り方で自分の選手を入れられなかった",
+    "setup": {
+     "ok": false,
+     "err": "TypeError: Cannot read properties of undefined (reading 'y')\n    at eval (eval at NPB_factory.window.__tmEval (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152v/engine.js:94803:98), <anonymous>:3:53)\n    at eval (eval at NPB_factory.window.__tmEval (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152v/engine.js:94803:98), <anonymous>:6:268)\n    at NPB_factory.window.__tmEval [as ev] (/tmp/claude-0/-home-user-fas"
+    }
+   }
+  },
+  {
+   "id": "A2-T8e",
+   "d": "liveRestoreInning（2回表の頭から、rng same）を使って試合を終えたあと：その試合の鍵の記録の数＝最後の試合の入れ物で元の leadCommit が戻った回数、同じ1球の鍵の記録 0（rebuilt は書くだけ）",
+   "st": "PASS",
+   "v": {
+    "gid": "2004-R-2-Bu-BW-g18",
+    "records": 324,
+    "lastObjReturns": 324,
+    "objsForGid": [
+     324
+    ],
+    "dup": 0,
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "dupKey": 0,
+    "err": 0,
+    "hookAlive": true,
+    "restored": {
+     "inning": 2,
+     "half": "top"
+    },
+    "steps": [
+     21,
+     57
+    ]
+   }
+  },
+  {
+   "id": "A2-T8h",
+   "d": "ゲームの側の ilsRestore(V, 2)（試合采配の途中で、3つ目のイニングの頭から作りなおす。rng same）を使って試合を終えたあと：その試合の鍵の記録の数＝最後の試合の入れ物で元の leadCommit が戻った回数・同じ1球の鍵の記録 0・rebuilt ≥ 1・rebuiltDrop ≥ 1",
+   "st": "PASS",
+   "v": {
+    "gid": "2004-R-2-Bu-BW-g18",
+    "records": 264,
+    "lastObjReturns": 264,
+    "objsForGid": [
+     264
+    ],
+    "dup": 0,
+    "rebuilt": [
+     0,
+     1,
+     1
+    ],
+    "rebuiltDrop": 84,
+    "dupKey": 0,
+    "err": 0,
+    "restored": {
+     "ok": true,
+     "inn": 2,
+     "bottom": false,
+     "seed": null
+    },
+    "totalBefore": 3814,
+    "totalMid": 3785,
+    "steps": [
+     21,
+     57
+    ]
+   }
+  },
+  {
+   "id": "A2-T9c",
+   "d": "5試合（shadow、上限で捨てていない）：記録から数えなおした「手動でも指示でもない球」の件数と、要求が最良・球種・区画と同じ割合、手動・指示の球の数が、要約と同じ",
+   "st": "PASS",
+   "v": {
+    "recount": {
+     "reqN": 12954,
+     "sameReqRate": 0.02385,
+     "sameTypeRate": 0.28933,
+     "sameZoneRate": 0.07812,
+     "manual": 4,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0
+    },
+    "summary": {
+     "reqN": 12954,
+     "sameReqRate": 0.02385,
+     "sameTypeRate": 0.28933,
+     "sameZoneRate": 0.07812,
+     "manual": 4,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0
+    },
+    "dropped": 0,
+    "total": 12958,
+    "n": 12958
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "hd": "headless152v",
+   "ref": null,
+   "parts": [
+    "t9c",
+    "t8e",
+    "t8h",
+    "t7c"
+   ],
+   "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "node": "v22.23.5"
+  }
+ },
+ "summary": {
+  "PASS": 4,
+  "UNVERIFIED": 1
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "mode": "t4",
+ "checks": [],
+ "searched": [
+  {
+   "seed": 21,
+   "days": 60,
+   "found": false
+  },
+  {
+   "seed": 22,
+   "days": 60,
+   "found": false
+  },
+  {
+   "seed": 23,
+   "days": 60,
+   "found": false
+  },
+  {
+   "seed": 24,
+   "days": 60,
+   "found": false
+  },
+  {
+   "seed": 25,
+   "days": 60,
+   "found": false
+  },
+  {
+   "seed": 26,
+   "days": 60,
+   "found": false
+  }
+ ]
+}

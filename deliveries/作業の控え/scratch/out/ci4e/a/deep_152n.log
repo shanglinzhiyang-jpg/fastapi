@@ -1,0 +1,8 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 11116 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 775 秒待って始めた
+PASS D-T2c {"on":{"save":"7d397aa5ea5496ec","rng":"48102682","clk":"1.7600000000000013","recent":"da1af34c5dad88b5","plog":"032e548e82e8c75d","games":3,"rows":827},"off":{"save":"7d397aa5ea5496ec","rng":"48102682","clk":"1.7600000000000013","recent":"da1af34c5dad88b5","plog":"032e548e82e8c75d","games":3,"rows":827}}
+PASS D-T4 {"deep":{"on":true,"reasons":2442,"missing":0,"conds":2695,"condOnly":1213,"condFail":0,"diff":0,"fin":141,"finFail":0},"ctl":{"off":false,"calls":2623,"reasons":6261,"err":0},"condSkip":[1138,0],"skipSum":[1213,0],"sameRecordPart":true,"condDeep":{"n":2442,"fail":0,"skip":0,"ex":[]},"condRecon":{"n":1384,"fail":0,"skip":0,"ex":[]},"deepFailConds":[],"diffConds":[]}
+PASS D-T5 {"fin":141,"finFail":0,"textSlots":{"n":2442,"fail":0,"ex":[]}}
+PASS D-T6 {"base":{"cd":0,"ts":0,"cr":0,"fin":0,"h":"f2761afe1da3e275"},"tests":[{"k":"a 条件を偽に","cond":"goodFrame","ok":true,"condDeep":[0,1],"ex":{"game":"2004/R/32/4/T/G","row":"2004/R/32/4/T/G:1:1:p72:p113:p7:0","code":"recv_frame_side","template":"XRECV-04-2","text":"低め外角を狙ってストレートを使う。判断根拠：左右の際で見逃しストライクの獲得が期待できる。","why":"判断のときに条件が成り立っていない（goodFrame）"}},{"k":"b 決め球を別の球種に","from":"スライダー","to":"ストレート","ok":true,"textSlots":[0,1],"finFail":[0,1]},{"k":"c 記録で決まる条件を逆に","cond":"first","ok":true,"condRecon":[0,1],"condDeep":[0,1]}],"restored":true,"deepRows":2442}
+PASS D-T7 {"load":"ok","deep":{"on":true,"reasons":0,"missing":2442,"conds":0,"condOnly":0,"condFail":0,"diff":0,"fin":0,"finFail":0},"reasons":[2442,2442],"recordPartSame":true,"sameAsOff":true,"condDeep":{"n":0,"skip":2442}}
+SUMMARY pass 5 fail 0

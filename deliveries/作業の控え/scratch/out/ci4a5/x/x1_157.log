@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 7986 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 63 秒待って始めた
+FAIL A5-X1 {"before":{"total":3730,"records":"c4048f44f6bd5b05","summary":"0ef4d1d39dafd1a3"},"atRestore":{"beforeRestore":3814,"afterRestore":55,"after20":115},"restore":{"ok":true,"err":null},"abort":{"ok":true,"err":null},"afterAbort":{"total":0,"records":"4f53cda18c2baa0c","summary":"116d0cdb409afb5f"},"sameRecords":false,"sameSummary":false}
+CI4A5X_DONE

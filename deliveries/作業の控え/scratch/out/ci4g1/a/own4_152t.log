@@ -1,0 +1,13 @@
+heavy.sh: hl を待つ（見積もりの合計 13200 MiB＋4000／上限 13500・空き 9968 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 422 秒待って始めた
+PASS J-COND {"seed":31,"games":2,"pa":15,"ibbFrom":2,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless152t","engineSha256":"2bb4c9bc3428e875d4db2274a89719749c329e3d189354a1d833cffce57689dc","apiSha256":"b9c5b77099173ff5b5ac6f247a99b3f085571242c01d138edbb9f99565757c3e","readmeSha256":"ef391f6f5f039eb217ceeefb67b2d9f050d58485bac72aaa0ae87cc2db17027c","html":"dot-npb.O57ze7.html","htmlSha256":"ba56ca5c1a65e1b02e250a3982d1860932a51dbd4b58f9152797737b0edfa938"}
+PASS J-T4 {"missing":[],"stillThere":[],"secChars":2127}
+PASS J-T7 {"headChars":2006,"old":false,"b3":true,"b4":true}
+PASS J-T6a {"key":"2005/R/34/11/YB/G","n650":true,"n600":false,"none":null,"null":null,"x":null,"s650":null,"empty":null,"space":null,"true":null,"arr":null,"nan":null,"inf":null,"r599none":false}
+PASS J-T6b {"real":[{"key":"2005/R/34/11/YB/G","cut":false},{"key":"2005/R/35/12/G/C","cut":false},{"key":"2005/R/35/13/G/C","cut":false}],"exp":[false,false,false],"pitchesTypes":["number","number","number"],"rows":[304,358,296]}
+PASS J-T5a {"ibb":{"pa":2,"inning":1,"half":"top","batter":"p283","outs":1,"bases":[]},"manualRows":[{"key":"2005/R/36/14/G/C","pa":2,"n":1,"b":"p283","req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M"},{"key":"2005/R/36/14/G/C","pa":2,"n":2,"b":"p283","req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M"},{"key":"2005/R/36/14/G/C","pa":2,"n":3,"b":"p283","req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M"},{"key":"2005/R/36/14/G/C","pa":2,"n":4,"b":"p283","req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M"}],"atIbbPA":4,"lastKey":"2005/R/36/14/G/C","cmdErr":null}
+PASS J-T5b {"Bmark":{"pa":2,"inning":1,"half":"top","batter":"p283"},"A":{"rows":215,"manual":4},"B":{"rows":182,"manual":0,"manualAtPA":0}}
+INFO J-T5c {"base":{"rows":514,"manual":0,"noAudit":0,"noAuditSample":[]},"afterIbbLive":{"rows":569,"manual":4,"noAudit":0},"afterNoIbbLive":{"rows":536,"manual":0,"noAudit":0}}
+PASS J-T9 {"mid":{"pa":15,"journal":14,"steps":14,"fieldingPAbefore":7,"halvesFieldedDone":2,"myHome":true,"inning":2,"half":"bottom","side":"batting"},"h0":"e176d2f9cb6c4640","hMid":"e176d2f9cb6c4640","badReads":0,"midKeys":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"lastKey":"2005/R/36/14/G/C","done":true}
+CI4_OWN4_DONE
+EXIT 0

@@ -1,0 +1,14 @@
+{
+ "hd": "headless152n",
+ "games": 6,
+ "seed": 31,
+ "team": "G",
+ "ms": 8100.679223,
+ "msPerDay": 1350.1132038333333,
+ "deep": {
+  "off": false,
+  "calls": 2623,
+  "reasons": 6261,
+  "err": 0
+ }
+}

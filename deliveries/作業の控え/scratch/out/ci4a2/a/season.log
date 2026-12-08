@@ -1,0 +1,6 @@
+heavy.sh: hl を待つ（見積もりの合計 8600 MiB＋4000／上限 13500・空き 13343 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: hl を 329 秒待って始めた
+PASS A2-COND {"seed":31,"hd":"headless152v","ref":null,"parts":["season"],"engineSha256":"7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","node":"v22.23.5"}
+PASS A2-T9a {"finish":"ok","n":268005,"noN":3439,"sum":271444,"ret":271444,"retShadow":268005,"noNRetByHook":3439,"err":0,"lastErr":null,"ms":34}
+PASS A2-T9b {"noNKind":{"?":3439},"noN":3439,"byKind":{"R":{"n":267667,"reqN":267559,"sameReq":6454},"FR":{"n":338,"reqN":338,"sameReq":7}},"n":268005,"evaluated":268005,"manual":108,"cons":0,"rebuilt":0,"dupKey":0,"dropped":248248,"records":19757}
+SUMMARY {"PASS":3}

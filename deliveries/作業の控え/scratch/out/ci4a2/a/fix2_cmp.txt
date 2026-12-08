@@ -1,0 +1,2 @@
+152u {'PASS': 31, 'UNVERIFIED': 1} 152v {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0

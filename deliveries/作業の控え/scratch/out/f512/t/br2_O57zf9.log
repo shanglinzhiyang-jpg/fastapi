@@ -1,0 +1,6 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 12079 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 34 秒待って始めた
+F512_BR dot-npb.O57zf9.html UNVERIFIED tool error: page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disab

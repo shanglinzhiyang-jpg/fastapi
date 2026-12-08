@@ -1,0 +1,6 @@
+A5 O57zf1→O57zf2 ('legacy', 320) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('legacy', 390) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('shadow', 320) 題名・項目・右の値・説明の文 same PASS
+A5 O57zf1→O57zf2 ('shadow', 390) 題名・項目・右の値・説明の文 same PASS
+A2-T10 legacy にもどしたあとの「プレーの設定」 390 O57zf1 の legacy と 題名・項目・右の値・説明の文 same PASS
+A2-T10 legacy にもどしたあとの「プレーの設定」 320 O57zf1 の legacy と 題名・項目・右の値・説明の文 same PASS

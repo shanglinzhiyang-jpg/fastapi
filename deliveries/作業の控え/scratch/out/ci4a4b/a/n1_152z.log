@@ -1,0 +1,6 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 13323 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 644 秒待って始めた
+{"tid":"G","no":1,"res":"{\"ok\":true,\"rs\":6,\"ws\":9}","err":null,"total":358,"summary":{"games":1,"n":358},"coverage":{"rebuilt":0,"rebuiltDrop":0,"byKind":{"KS":{"n":358,"reqN":358,"sameReq":5}},"evaluated":358},"per":[{"gid":"2004-KS-G-1","key":"2004/KS//0/RED/WHT","n":358}]}
+{"tid":"G","no":2,"res":"{\"ok\":true,\"rs\":4,\"ws\":3}","err":null,"total":688,"summary":{"games":2,"n":688},"coverage":{"rebuilt":0,"rebuiltDrop":0,"byKind":{"KS":{"n":688,"reqN":688,"sameReq":12}},"evaluated":688},"per":[{"gid":"2004-KS-G-1","key":"2004/KS//0/RED/WHT","n":358},{"gid":"2004-KS-G-2","key":"2004/KS//0/RED/WHT","n":330}]}
+{"tid":"T","no":1,"res":"{\"ok\":true,\"rs\":4,\"ws\":0}","err":null,"total":977,"summary":{"games":3,"n":977},"coverage":{"rebuilt":0,"rebuiltDrop":0,"byKind":{"KS":{"n":977,"reqN":977,"sameReq":19}},"evaluated":977},"per":[{"gid":"2004-KS-G-1","key":"2004/KS//0/RED/WHT","n":358},{"gid":"2004-KS-G-2","key":"2004/KS//0/RED/WHT","n":330},{"gid":"2004-KS-T-1","key":"2004/KS//0/RED/WHT","n":289}]}
+N1 NOT_REPRODUCED games 3 pitches 977 live 977 rebuilt 0

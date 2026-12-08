@@ -1,0 +1,7 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 7781 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 196 秒待って始めた
+PASS A4-T3a {"resume":"ok","before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":{"total":148,"n":148,"pre":0,"gids":["k:2004/R/31/2/G/S"]},"hasCi4m":false,"endHash":"e1989b8dca122de0","endHashNoExport":"e1989b8dca122de0"}
+FAIL A4-T3b {"resume":{"code":"LIVE_ACTIVE","message":"試合采配の途中です"},"before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":null,"hasCi4m":false,"endHash":null,"endHashNoExport":null}
+PASS A4-T9b(a) {"r0":3730,"r1":7484,"r2":3730,"r3":7484,"n0":3730,"n2":3730,"n3":7484,"n1":7484,"restoredSame":true,"prefixKept":true,"sameKeysAsR1":true,"game2":3754,"dropped":[0,0]}
+PASS A4-T9b(b) {"load":true,"q0":3730,"afterLoad":0,"afterRestore":0,"n1":0,"q2":3754,"n2":3754,"sameKeysAsGame2":true,"sameAsA":true}
+CI4A4_DONE

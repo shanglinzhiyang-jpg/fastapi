@@ -1,0 +1,14 @@
+==> wait 14:05:56
+==> ui_O57ze2 17:06:58
+EXIT ui_O57ze2 0 busy_before 0 busy_after 0
+PASS P-1 {"firsts":[291,64,85,62],"redraws":[27,50],"rows":[27,39,23,30]}
+PASS U-1a {"bad":[]}
+PASS ERR []
+==> ui4_st_O57ze2 17:08:18
+EXIT ui4_st_O57ze2 0 busy_before 0 busy_after 0
+PASS P-1 {"firsts":[90,92,143,96],"redraws":[20,48],"rows":[27,25,23,30]}
+PASS D-T9 {"320":{"plog":[53,155,[39,39],[141,141],"ほかの102行も出す"],"bat":[40,171,[0,0],[106,106],"ほかの131行も出す"],"aud":[["ほかの115�
+PASS E-T8 {"split":0,"keys":27,"missing":[],"per":{"390:plog_team":[25,0,[]],"390:plog_c":[33,0,[]],"390:bat_C":[24,0,[]],"390:aud":[0,0,[]],"390:dict":[6,0,[]]
+PASS U-1a {"bad":[]}
+PASS ERR []
+CI4E2_P1_DONE 17:12:03

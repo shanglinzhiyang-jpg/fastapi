@@ -1,0 +1,8 @@
+days [{"recent":[304,288,324],"deep":"ReferenceError: ci4DeepCtl is not defined"},{"recent":[330,274,328],"deep":"ReferenceError: ci4DeepCtl is not defined"}]
+PASS P-1 {"firsts":[148,77,128,76],"redraws":[15,41],"rows":[27,26,21,30]}
+dump { audit: 'ok', battery: 'ok', center: 'ok', dict: 'ok' }
+FAIL D-T9 {"320":{"plog":[53,null,[39,0],null,null],"bat":[40,null,[0,0],null,null],"aud":[[],null,19,null],"dict":[27,null],"headless":[true,true,true,true]},"360":{"plog":[53,null,[39,0],null,null],"bat":[40,null,[0,0],null,null],"aud":[[],null,19,null],"dict":[27,null],"headless":[true,true,true,true]},"390":{"plog":[53,null,[39,0],null,null],"bat":[40,null,[0,0],null,null],"aud":[[],null,19,null],"dict":[27,null],"headless":[true,true,true,true]}}
+PASS U-1a {"bad":[]}
+INFO U-1b {"390:plog":[10.56,"TH：球数"],"390:plog_c":[10.56,"TH：球数"],"390:bat":[10.56,"TH：捕手"],"390:aud":[10.56,"TH：検査"],"390:dict":[10.56,"TH：項目"],"360:plog":[10.56,"TH：球数"],"360:plog_c":[10.56,"TH：球数"],"360:bat":[10.56,"TH：捕手"],"360:aud":[10.56,"TH：検査"],"360:dict":[10.56,"TH：項目"],"320:plog":[10.56,"TH：球数"],"320:plog_c":[10.56,"TH：球数"],"320:bat":[10.56,"TH：捕手"],"320:aud":[10.56,"TH：検査"],"320:dict":[10.56,"TH：項目"]}
+PASS ERR []
+SUMMARY pass 3 fail 1

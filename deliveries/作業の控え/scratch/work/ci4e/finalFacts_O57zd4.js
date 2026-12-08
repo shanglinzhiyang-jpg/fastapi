@@ -1,0 +1,65 @@
+function finalFacts(st,o,policy){
+  const h=st.finalHistory,l=h.last,v=h.prev,p=h.prior,b=st.cnt.b,s=st.cnt.s,n=st.cnt.n,bit=st.bit,outs=st.outs,
+    obs=st.duel.obs,pair=st.pair,ps=st.pitcher,a=st.prof,side=st.side,types=ps.types,sig=st.duel.publicSignature;
+  const old=!!p&&st.faced>1,last=!!l,lastTake=last&&!l.sw,whiff=l?.k==='swing',foul=l?.k==='foul',miss=last&&!l.ok,
+    priorHit=old&&['1B','2B','3B','HR'].includes(p.result),first=n===0,sparse=h.n<5,setup=s<2&&b<3&&types.length>1,
+    samples=h.n>=4,stable=pair.n>=4&&pair.misses<.39,wild=pair.n>=3&&pair.misses>.57,
+    fastRunner=!!(bit&1)&&!(bit&2)&&num(st.ctx.P(st.bases?.[0]?.id)?.spd)>=65,
+    pressure=st.close||bit===7,weapon=types[sig],dropWeapon=['fk','sk','ch'].includes(weapon),
+    lowObs=h.byZone[10],highObs=h.byZone[9],scalar=(col,i)=>col[i][0]>=4?col[i][1]/col[i][0]:null,ump=st.g.final.ump;
+  const record=st.mem.personal,priorData=!!record.hasPrior,aged=record.year!=null&&record.year<st.ctx.S?.y;
+  const count=h.count?.[b*3+s],forecast=h.plan,changed=!!forecast&&(forecast.bit!==bit||forecast.outs!==outs);
+  const seenWeak=st.est.some(e=>e[3]>=3&&e[1]<.31),hot=st.est.some(e=>e[3]>=3&&e[1]>.43);
+  const w=pair.condition[sig],lastFast=l?.t==='st',prevWeapon=l?.t===weapon,weaponLoss=pair.samples[sig]>=3&&w<-.13;
+  const cue=st.g.final.publicP?.[st.p.id],umpTotal=ump.reduce((sum,r)=>sum+r[0],0);
+  const skill=st.prof.skill,release=st.g.final.environment,field=policy.shift||'normal';
+  const plan=st.g.final.plan[st.F.T.id]||'auto',defSig=[field,num(st.F.defSubN)].join('|');
+  const priorCount=old&&h.priorCounts?.[b*3+s],weakSample=h.byType[weapon];
+  let max=0,min=Infinity,minId=-1,countRisk=0,centerMin=Infinity,forkMin=Infinity,safeMin=Infinity,second=Infinity;
+  for(let i=0;i<o.targets.length;i++){
+    const x=o.targets[i],val=st.g.finalWork.target[i*10+9];
+    if(val<min){second=min;min=val;minId=i;}else if(val<second)second=val;
+    max=Math.max(max,val);
+    if(x.z===4)centerMin=Math.min(centerMin,val);
+    if(finalHigh(x.z)&&x.t==='fk')forkMin=Math.min(forkMin,val);
+    if(x.z!==4&&!(finalHigh(x.z)&&x.t==='fk'))safeMin=Math.min(safeMin,val);
+    if(val-min>AI1035.budget)countRisk++;
+  }
+  // ヒステリシスの遷移はコミット時に一度だけ確定する。
+  const attack=h.mode==='attack',caution=h.mode==='caution',reach=!!l&&l.ok&&l.hyp==='布石'&&s===2;
+  return new FinalFacts(h,l,v,old?p:null,b,s,bit,outs,side,sig,weapon,plan,defSig,forecast,priorCount,min,minId,max,safeMin,centerMin,forkMin,true,first,sparse,s===2,b===3,b===3&&s===2,s>b,b>s,!b&&!s,!b&&s===1,!b&&s===2,b===1&&!s,b===1&&s===1,b===1&&s===2,b===2&&s===2,b===3&&!s,b===3&&s===2,samples,seenWeak,hot,st.est.some((e,i)=>i%13===4&&e[3]>=3&&e[1]>.43),h.fastSw>=3&&h.fastSw*2>h.sw,h.sw>=4&&h.fastSw*3<h.sw,h.innerSw>=3&&h.innerSw*2>h.sw,h.outerSw>=3&&h.outerSw*2>h.sw,h.lowSw>=3&&h.lowSw*2>h.sw,h.slowSw>=3&&h.slowSw*2>h.sw,obs.n>=4&&obs.sw/obs.n<.45,obs.first>=3&&obs.firstSW/obs.first<.4,obs.first>=3&&obs.firstSW/obs.first>.58,last,whiff,foul,lastFast&&l.motion==='late',last&&!lastFast&&l.motion==='early',foul&&l.hard,lastTake&&l.edge,lastTake&&l.edge&&v&&!v.sw&&v.edge,types.length>0,stable,wild,miss,miss&&!!v&&!v.ok,miss&&pair.samples[types.indexOf(l.t)]>=2,!!v&&l.ok&&!v.ok&&pair.samples[types.indexOf(l.t)]>=2,num(st.b.pow,50)>=65,num(st.b.con,50)>=62&&st.b.con>st.b.pow,h.sw>=4&&h.whiffs/h.sw>.25,st.F.pc>=78,weaponLoss,pair.samples[sig]>=2&&w>.02,num(st.p.age,28)<=24,wild||weaponLoss,lastFast,l?.t==='fk',lastFast&&v?.t==='st',l?.t==='sl',l?.t==='cv',l?.t==='ch',last&&finalInner(l.z,side),last&&finalOuter(l.z,side),last&&finalHigh(l.z),last&&finalLow(l.z),!!l&&(whiff||l.k==='strike'),!!v&&l.t===v.t&&l.ok&&v.ok,!wild&&(!h.innerSw||h.innerSw<h.sw*.4),h.repeat>=2,!!h.cycle,setup,dropWeapon,!!forecast&&finalOuter(forecast.endZ,side),weapon!=='st',weapon==='st',!!l&&l.ok,prevWeapon,l?.result==='GO',old,priorHit,old&&p.k==='swing',priorHit&&p.ok&&p.quality!=null&&p.quality<.012,old&&!p.sw&&finalLow(p.z)&&p.t!=='st',old&&p.hyp==='布石',!!forecast&&forecast.endZ>=9,!!l&&l.hyp==='布石'&&(!l.ok||l.k==='ball'||l.k==='foul'),miss&&l.hyp==='布石',reach,h.attempt,sparse||(!seenWeak&&h.n<12),seenWeak&&h.n>=8,pressure,st.close,st.diff>=3,st.diff<0,st.inn<=3,st.inn>=7&&st.diff===0,st.diff===1,st.bottom&&st.inn>=9&&st.diff>=0&&finalPop(bit)>st.diff,pressure||b>=2||s===2,bit===0,!!bit,!!(bit&6),!!(bit&1),!!(bit&2),bit===2,!!(bit&4),bit===7,bit===5,!!(bit&1)&&outs<2,outs===0,outs===1,outs===2,outs<2,fastRunner,!!(bit&1)&&num(st.ctx.P(st.bases?.[0]?.id)?.spd,60)<45,st.diff>0&&finalPop(bit)>=st.diff,st.defense>.53,st.defense<.39,abv(st.p,'gb')>=58,abv(st.p,'gb')<=42,field!=='normal',field,field==='dp',field==='in',field==='of_deep',!!forecast&&forecast.defSig!==defSig,num(a.field.blk,50)>=60,num(a.field.blk,50)<46,a.frame>=60,(st.g.catchers[st.cid]?.n||0)>95,scalar(ump,1)>.60,scalar(ump,0)>.60,scalar(ump,2)>.60||scalar(ump,3)>.60,scalar(ump,2)>.60,umpTotal>=10&&ump.reduce((n,r)=>n+r[1],0)/umpTotal<.3,umpTotal<6,!!st.g.final.umpChanged,st.g.final.flags.aiStrikeJudge==='abs',Number.isFinite(release.flyCarry)&&Math.abs(release.flyCarry)>.04,release.flyCarry,types.includes('fk'),dropWeapon,st.p.th==='L'||side==='L',!!st.duel.bunt||!!policy.bunt,st.Bt.phNew===st.b.id,st.faced>=2&&st.g.final.history.size>=9,st.nextBat!==0,!!st.F.T.pen&&st.F.T.pen.filter(id=>!st.F.used?.has(id)).length<=2,num(st.ctx.pfHR?.[st.bottom?"h":"a"],1)>1.02,priorData,aged,count?.n>=3,s===2&&h.twoN>=3&&Math.abs(h.twoSw/h.twoN-(h.sw||0)/Math.max(1,h.n))>.15,!!st.mem.comparable,!!v&&v.t===l.t&&(v.k==='swing'||v.k==='strike')&&(l.k==='foul'||l.k==='inplay'),!!l&&(l.k==='foul'||l.k==='inplay')&&h.repeat>=2&&samples,priorData&&st.est.some(e=>e[2]>.3&&Math.abs(e[1]-e[0])>.13),obs.away>=3&&obs.chase/obs.away>.28,obs.away>=3&&obs.chase/obs.away<.25,lowObs[0]>=3&&h.lowChase/lowObs[0]<.25,highObs[0]>=3&&h.highChase/highObs[0]>.35,!!v&&l.z===10&&v.z===10&&!l.sw&&!v.sw&&h.lowChase>0,!!v&&l.t===v.t&&v.motion&&l.motion!==v.motion&&l.k==='inplay',l?.motion==='check',foul&&!!l.dir,foul&&l.dir==='pull',foul&&l.dir==='oppo',foul&&!l.dir,!!l&&l.hard,l?.k==='inplay'&&l.soft,lastTake&&l.z===4,lastTake,l?.k==='strike',whiff&&miss,miss&&!!v&&!v.ok&&(Math.sign(l.dx)===Math.sign(v.dx)||Math.sign(l.dy)===Math.sign(v.dy)),miss&&l.z===4&&!!v&&v.z===4&&!v.ok,miss&&!!v&&!v.ok&&l.dx*v.dx>0&&l.dx*(st.p.th==='L'?-1:1)>.18,miss&&!!v&&!v.ok&&l.dx*v.dx>0&&l.dx*(st.p.th==='L'?1:-1)>.18,miss&&!!v&&l.dy*v.dy>.035,!!l&&h.byType[l.t]?.[0]>=3&&l.vel+2<h.byType[l.t][3]/h.byType[l.t][0],weaponLoss&&weapon!=='st',st.F.pit!==st.F.starter,!!st.g.final.lastArm?.[st.F.T.id]&&st.g.final.lastArm[st.F.T.id]!==st.p.id,pair.experience<.1&&pair.n<8,pair.experience>.1||pair.n>=10,!!cue,cue,attack,caution,!h.modeChanged,!!h.modeChanged,changed,seenWeak&&wild,weakSample?.[0]>=5&&weakSample[0]>.45*h.n,!!v&&l.t===v.t&&l.k!==v.k&&(l.soft||whiff)&&h.repeat>=2,types.length>2,second-min<.003,max-min>AI1035.budget,centerMin>min+.008,centerMin<=min+1e-10&&centerMin+.0001<safeMin,forkMin<=min+1e-10&&forkMin+.0001<safeMin,!!forecast&&forecast.end<o.targets.length&&st.g.finalWork.target[forecast.end*10+9]>min+AI1035.budget,setup&&st.g.finalWork.target[minId*10+7]>.10,skill);
+}
+function finalFeatureValues(st,o,f,id){
+  const a=o.targets[id],j=a.j,t=a.t,z=a.z,k=id*10,p=st.g.finalWork.target,lp=st.g.finalWork.actual,e=st.est[id],l=f.l,
+    ins=z<9,out=!ins,low=finalLow(z),high=finalHigh(z),edge=ins&&z!==4,inner=finalInner(z,f.side),outer=finalOuter(z,f.side),
+    fast=t==='st',drop=['fk','sk','ch'].includes(t),m=PT_M[t],lastM=l&&PT_M[l.t],w=t===f.weapon,change=!!l&&l.t!==t,
+    own=f.h.byType[t],command=clamp(.65+.45*st.pair.sensed[j]-(out?.12:0)-(st.pair.misses*(edge?.10:.04)),0,1),
+    tail=clamp(1-6*p[k+5]-(z===4?.38:0),0,1),finish=clamp(2.7*(p[k+7]+(f.s===2?p[k+1]+p[k+2]:.22*(p[k+1]+p[k+2]))),0,1),
+    weak=e[3]>=2?clamp((.48-e[1])*3,0,1):0,play=1-p[k]-p[k+1]-p[k+2]-p[k+3]-p[k+4],lband=l&&duelBand(l.z),band=duelBand(z),
+    probOut=p[k+1]+p[k+2]+p[k+7],bal=clamp(1-p[k]*.50-p[k+5]*7,0,1),typeN=own?.[0]||0,hot=f.h.byZone[z],start=LEAD_ZONES[z],
+    lowQ=clamp(1-(p[k+9]-f.min)/AI1035.budget,0,1),wm=PT_M[f.weapon],speed=Math.abs(m[0]-(lastM?.[0]||0)),mode=f.attack?finish:f.caution?tail:bal,
+    quality=clamp(.48+st.pair.condition[j]+(w?.20:0),0,1),wkScore=f.h.byType[t],knownWeak=wkScore&&wkScore[0]>=3?clamp(wkScore[1]/wkScore[0]*3,0,1):0;
+  return {above:z===9,alt:id===f.altId,balanced:bal,below:z===10,blend:clamp((.55-(e[1]*.70+e[0]*.30))*3,0,1),block:clamp(1-p[k+8]*120-(z===10?.12:0),0,1),
+    breaking:!fast,called:Math.min(1,p[k+1]*3),center:z===4,change,changeup:t==='ch',command,cool:e[3]>0?clamp((.58-e[1])*2,0,1):tail,
+    coolHeight:clamp((.58-e[1])*2,0,1),correct:l?clamp(.55-(start[0]-.5)*l.dx-(start[1]-.5)*l.dy,0,1):0,
+    countWeak:f.h.count?.[f.b*3+f.s]?.types?.[t]?.w/Math.max(1,f.h.count?.[f.b*3+f.s]?.types?.[t]?.n||0)||0,
+    deck:st.nextBat>0?bal:tail,drop,edge,fast,fieldable:clamp(3*p[k+7]*(low?1.35:.9),0,1),film:clamp((.6-e[0])*2.5,0,1),finish,
+    fly:high&&!drop,fork:t==='fk',future:1-typeN/(4+f.h.n),gap:Math.min(1,speed/17),ground:low?(drop||t==='sh'?1:.74):.23,high,in:ins,inner,
+    jam:inner&&ins&&fast,low,mode,newBand:!!l&&band!==lband,newShape:change,newSide:!!l&&((inner&&finalOuter(l.z,f.side))||(outer&&finalInner(l.z,f.side))),
+    newZone:!!l&&z!==l.z,noncenter:z!==4,oppositeBreak:!!lastM&&m[1]*lastM[1]<0,other:!w,outer,outside:out,
+    path:f.s===2?finish:clamp(probOut+(w?0:.16),0,1),platoonFit:clamp(.4+(st.p.th===st.side?1:-1)*m[1]*(outer?1:-1)*.6,0,1),
+    priorBlend:clamp((.62-(e[0]*.8+e[1]*.2))*2,0,1),priorChange:!!f.p&&(t!==f.p.t||z!==f.p.z),priorSame:!!f.p&&t===f.p.t,
+    probe:clamp((ins?.9:.32)/(1+.14*e[3]),0,1),quality,reserve:!w,response:l?.k==='foul'?Number(change):l?.sw?Math.min(1,p[k+2]*5):Math.min(1,p[k+1]*3),
+    retained:id===f.keptId,safe:lowQ,same:!!l&&t===l.t,sameBand:!!l&&band===lband,sameSpeed:!!l&&speed<=5,sameZone:!!l&&z===l.z,
+    secondSetup:!w&&t!==st.pitcher.types[(f.sig+1)%st.pitcher.types.length],setupShape:!w&&Math.abs(m[0]-wm[0])>=7,
+    shiftFit:f.field==='of_deep'?tail:f.field==='in'?(low?0:finish):f.field==='dp'?Number(low):outer?.8:.25,sideEdge:edge&&(inner||outer),slider:t==='sl',slow:m[0]<=-8,
+    soft:clamp((p[k+7]-p[k+5])*3+(low?.10:0),0,1),split:st.mem.comparable?.t===t?clamp(.45+st.mem.comparable.whiff/(4+st.mem.comparable.n),0,1):clamp((.57-e[1])*2,0,1),strike:clamp((p[k+1]+p[k+2])*2.7,0,1),styleFit:mode,tail,
+    throwReady:clamp((out?.55:.72)+(fast?.22:0)-(low?.18:0),0,1),tunnel:!w&&Math.abs(wm[1]-m[1])<=.40&&Math.abs(wm[2]-m[2])>=.15,
+    umpEdge:f.umpLeft?(z===11||z<9&&z%3===0):(z===12||z<9&&z%3===2),weak:Math.max(weak,knownWeak),weakJoint:weak,
+    weakZone:hot[0]>=3?Math.min(1,hot[1]*3/hot[0]):0,weapon:w,whiff:clamp(p[k+2]*4,0,1),wield:command*(fast?1:.85),
+    windFit:f.windCarry>0?(low?1:.3):(high?1:.3),wish:t===f.wish};
+}
+
+const FINAL_VALUE=[v=>v.probe,v=>v.strike,v=>v.outside*v.whiff,v=>v.in,v=>v.in*v.command,v=>v.balanced,v=>v.weak,v=>v.weak*v.low,v=>v.weak*v.high,v=>v.weak*v.inner,v=>v.weak*v.outer,v=>v.weak*v.fast,v=>v.weak*v.slow,v=>v.weak*v.breaking,v=>v.slow,v=>v.fast,v=>v.inner,v=>v.outer,v=>v.high,v=>v.in*v.called,v=>v.change,v=>v.same,v=>v.weapon,v=>v.command,v=>v.whiff,v=>v.low*v.ground,v=>v.weak*v.quality,v=>v.edge*v.command,v=>v.change*v.command,v=>v.tail,v=>v.finish,v=>v.wield,v=>v.other,v=>v.in*v.finish,v=>v.fork,v=>v.slider,v=>v.changeup,v=>v.breaking,v=>v.inner*v.jam,v=>v.outer*v.soft,v=>v.cool,v=>v.sameZone,v=>v.low,v=>v.high*v.fast,v=>v.below*v.breaking,v=>v.coolHeight,v=>v.gap,v=>v.block,v=>v.throwReady,v=>v.strike*v.finish,v=>v.priorChange,v=>v.priorSame,v=>v.priorBlend,v=>v.ground,v=>v.fly,v=>v.shiftFit,v=>v.low*v.edge,v=>v.umpEdge,v=>v.quality,v=>v.alt,v=>v.low*v.command,v=>v.newZone,v=>v.weapon*v.finish,v=>v.setupShape,v=>v.newBand,v=>v.weakZone,v=>v.weakJoint,v=>v.in*v.tail,v=>v.edge,v=>v.correct,v=>v.weapon*v.tail,v=>v.response,v=>v.mode,v=>v.film,v=>v.split,v=>v.blend,v=>v.same*v.command,v=>v.future,v=>v.deck,v=>v.path,v=>v.same*v.low,v=>v.same*v.finish,v=>v.ground*v.low,v=>v.soft,v=>v.weapon*v.command,v=>v.edge*v.finish,v=>v.center,v=>v.tunnel,v=>v.sameSpeed*v.newBand,v=>v.sameBand*v.newSide,v=>v.oppositeBreak,v=>v.same*v.newBand,v=>v.newShape*v.sameZone,v=>v.reserve,v=>v.edge*v.called,v=>v.fork*v.high,v=>v.low*v.fork,v=>v.above*v.whiff,v=>v.platoonFit,v=>v.fieldable,v=>v.block*v.finish,v=>v.drop*v.whiff,v=>v.windFit,v=>v.drop*v.low,v=>v.sideEdge,v=>v.high*v.edge,v=>v.throwReady*v.block,v=>v.alt*v.command,v=>v.alt*v.quality,v=>v.alt*v.change,v=>v.retained,v=>v.alt*v.newZone,v=>v.noncenter*v.tail,v=>v.center*v.weak,v=>v.safe,v=>v.styleFit,v=>v.wish*v.command,v=>v.low*v.weapon,v=>v.alt*v.edge,v=>v.countWeak,v=>v.cool*v.weak,v=>v.fast*v.command,v=>v.same*v.newZone,v=>v.secondSetup];
+const FINAL_GOALS=[],FINAL_GOAL_INDEX=new Map();
+for(const r of FINAL_RULES){const k=r[5].join('.');if(!FINAL_GOAL_INDEX.has(k)){FINAL_GOAL_INDEX.set(k,FINAL_GOALS.length);FINAL_GOALS.push(r[5]);}r.goal=FINAL_GOAL_INDEX.get(k);}

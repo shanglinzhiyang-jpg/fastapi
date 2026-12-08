@@ -1,0 +1,9 @@
+heavy.sh: hl を待つ（見積もりの合計 9600 MiB＋4000／上限 13500・空き 11375 MiB・browser 1 big 1 zh 0 meas 0 hl 0）
+heavy.sh: hl を 111 秒待って始めた
+seed 21 days 60 
+seed 22 days 60 
+seed 23 days 60 
+seed 24 days 60 
+seed 25 days 60 
+seed 26 days 60 
+heavy.sh: line 95:  1443 Killed                  "$@"

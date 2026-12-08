@@ -1,0 +1,883 @@
+{
+ "hd": "headless152m",
+ "checks": [
+  {
+   "id": "D-T2c",
+   "d": "この版に深い検査が無い（比べる元の版）",
+   "st": "INFO",
+   "v": {
+    "fp": {
+     "save": "7d397aa5ea5496ec",
+     "rng": "48102682",
+     "clk": "1.7600000000000013",
+     "recent": "da1af34c5dad88b5",
+     "plog": "032e548e82e8c75d",
+     "games": 3,
+     "rows": 827
+    }
+   }
+  },
+  {
+   "id": "BASE",
+   "d": "元の版の検査の数（比べる用）",
+   "st": "INFO",
+   "v": {
+    "reasons": 2442,
+    "condSkip": 1138,
+    "skipSum": 1213
+   }
+  }
+ ],
+ "data": {
+  "time": {
+   "onMs": 12304,
+   "offMs": 9213
+  },
+  "fp": {
+   "on": {
+    "save": "7d397aa5ea5496ec",
+    "rng": "48102682",
+    "clk": "1.7600000000000013",
+    "recent": "da1af34c5dad88b5",
+    "plog": "032e548e82e8c75d",
+    "games": 3,
+    "rows": 827
+   },
+   "off": {
+    "save": "7d397aa5ea5496ec",
+    "rng": "48102682",
+    "clk": "1.7600000000000013",
+    "recent": "da1af34c5dad88b5",
+    "plog": "032e548e82e8c75d",
+    "games": 3,
+    "rows": 827
+   }
+  },
+  "audit": {
+   "games": 3,
+   "rows": 827,
+   "reasons": 2442,
+   "deep": null,
+   "checks": [
+    {
+     "id": "stage.request",
+     "n": 789,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "stage.agreement",
+     "n": 240,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "stage.manual",
+     "n": 0,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "text.slots",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "group.dup",
+     "n": 761,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "compare",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "cond",
+     "n": 2442,
+     "fail": 0,
+     "skip": 1138
+    }
+   ],
+   "conds": [
+    {
+     "cond": "last",
+     "n": 234,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "sparse",
+     "n": 227,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "catcherRetain",
+     "n": 157,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "samples",
+     "n": 45,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "maxRounds",
+     "n": 44,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "dp",
+     "n": 43,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "first",
+     "n": 41,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "twoOut",
+     "n": 39,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "two",
+     "n": 38,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "prevInner",
+     "n": 36,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "prevLow",
+     "n": 33,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "prevHigh",
+     "n": 28,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "noneOut",
+     "n": 27,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "prevOuter",
+     "n": 26,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "lastFast",
+     "n": 22,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "fastRead",
+     "n": 20,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "runner",
+     "n": 20,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "foul",
+     "n": 19,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "foulPull",
+     "n": 19,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "lastSlider",
+     "n": 18,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "scoring",
+     "n": 17,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c00",
+     "n": 16,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "early",
+     "n": 16,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "foulOppo",
+     "n": 16,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c02",
+     "n": 14,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "empty",
+     "n": 12,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "oneOut",
+     "n": 12,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "third",
+     "n": 12,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "ahead",
+     "n": 11,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c01",
+     "n": 11,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "breakRead",
+     "n": 10,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "firstBase",
+     "n": 10,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "ballsAhead",
+     "n": 9,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "behind",
+     "n": 9,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "big",
+     "n": 9,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c10",
+     "n": 9,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "lastFork",
+     "n": 9,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "success",
+     "n": 9,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "close",
+     "n": 8,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "foulUnknown",
+     "n": 8,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "innerRead",
+     "n": 8,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "lastCurve",
+     "n": 7,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "lowRead",
+     "n": 7,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c22",
+     "n": 6,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "hardContact",
+     "n": 6,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "cycle",
+     "n": 5,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "earlySlow",
+     "n": 5,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "outerRead",
+     "n": 5,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "repeated",
+     "n": 5,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "runFast",
+     "n": 5,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "slowRead",
+     "n": 5,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "abort",
+     "n": 4,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c11",
+     "n": 4,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c32",
+     "n": 4,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "lastChange",
+     "n": 4,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "missedSetup",
+     "n": 4,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "oneLead",
+     "n": 4,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "tying",
+     "n": 4,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "finishOuter",
+     "n": 3,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "whiff",
+     "n": 3,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "beforeTwo",
+     "n": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "c12",
+     "n": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "hardFoul",
+     "n": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "repeatGood",
+     "n": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "second",
+     "n": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "takeCenter",
+     "n": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "three",
+     "n": 2,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "countAdapt",
+     "n": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "highChase",
+     "n": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "lateFast",
+     "n": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "missedWhiff",
+     "n": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "reached",
+     "n": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "tieLate",
+     "n": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "velocityLoss",
+     "n": 1,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "cond": "armMiss",
+     "n": 0,
+     "fail": 0,
+     "skip": 8
+    },
+    {
+     "cond": "chases",
+     "n": 0,
+     "fail": 0,
+     "skip": 3
+    },
+    {
+     "cond": "contact",
+     "n": 0,
+     "fail": 0,
+     "skip": 51
+    },
+    {
+     "cond": "deckDiff",
+     "n": 0,
+     "fail": 0,
+     "skip": 11
+    },
+    {
+     "cond": "edgeTake",
+     "n": 0,
+     "fail": 0,
+     "skip": 9
+    },
+    {
+     "cond": "edgeTakeTwice",
+     "n": 0,
+     "fail": 0,
+     "skip": 2
+    },
+    {
+     "cond": "fastRunner",
+     "n": 0,
+     "fail": 0,
+     "skip": 6
+    },
+    {
+     "cond": "finishFast",
+     "n": 0,
+     "fail": 0,
+     "skip": 6
+    },
+    {
+     "cond": "finishLow",
+     "n": 0,
+     "fail": 0,
+     "skip": 6
+    },
+    {
+     "cond": "finishSlow",
+     "n": 0,
+     "fail": 0,
+     "skip": 28
+    },
+    {
+     "cond": "firstSwing",
+     "n": 0,
+     "fail": 0,
+     "skip": 7
+    },
+    {
+     "cond": "firstTake",
+     "n": 0,
+     "fail": 0,
+     "skip": 9
+    },
+    {
+     "cond": "flyer",
+     "n": 0,
+     "fail": 0,
+     "skip": 20
+    },
+    {
+     "cond": "gloveMiss",
+     "n": 0,
+     "fail": 0,
+     "skip": 1
+    },
+    {
+     "cond": "goodBlock",
+     "n": 0,
+     "fail": 0,
+     "skip": 12
+    },
+    {
+     "cond": "goodDefense",
+     "n": 0,
+     "fail": 0,
+     "skip": 33
+    },
+    {
+     "cond": "goodFrame",
+     "n": 0,
+     "fail": 0,
+     "skip": 143
+    },
+    {
+     "cond": "grounder",
+     "n": 0,
+     "fail": 0,
+     "skip": 7
+    },
+    {
+     "cond": "hasFork",
+     "n": 0,
+     "fail": 0,
+     "skip": 45
+    },
+    {
+     "cond": "hitterPark",
+     "n": 0,
+     "fail": 0,
+     "skip": 12
+    },
+    {
+     "cond": "hot",
+     "n": 0,
+     "fail": 0,
+     "skip": 41
+    },
+    {
+     "cond": "knownWeapon",
+     "n": 0,
+     "fail": 0,
+     "skip": 78
+    },
+    {
+     "cond": "lastWild",
+     "n": 0,
+     "fail": 0,
+     "skip": 14
+    },
+    {
+     "cond": "newPair",
+     "n": 0,
+     "fail": 0,
+     "skip": 6
+    },
+    {
+     "cond": "noChase",
+     "n": 0,
+     "fail": 0,
+     "skip": 1
+    },
+    {
+     "cond": "opportunity",
+     "n": 0,
+     "fail": 0,
+     "skip": 29
+    },
+    {
+     "cond": "pinch",
+     "n": 0,
+     "fail": 0,
+     "skip": 4
+    },
+    {
+     "cond": "platoon",
+     "n": 0,
+     "fail": 0,
+     "skip": 66
+    },
+    {
+     "cond": "power",
+     "n": 0,
+     "fail": 0,
+     "skip": 65
+    },
+    {
+     "cond": "prior",
+     "n": 0,
+     "fail": 0,
+     "skip": 12
+    },
+    {
+     "cond": "priorCount",
+     "n": 0,
+     "fail": 0,
+     "skip": 1
+    },
+    {
+     "cond": "priorGoodHit",
+     "n": 0,
+     "fail": 0,
+     "skip": 9
+    },
+    {
+     "cond": "priorSetup",
+     "n": 0,
+     "fail": 0,
+     "skip": 4
+    },
+    {
+     "cond": "priorWhiff",
+     "n": 0,
+     "fail": 0,
+     "skip": 2
+    },
+    {
+     "cond": "recovery",
+     "n": 0,
+     "fail": 0,
+     "skip": 2
+    },
+    {
+     "cond": "rejectedRisk",
+     "n": 0,
+     "fail": 0,
+     "skip": 39
+    },
+    {
+     "cond": "reliever",
+     "n": 0,
+     "fail": 0,
+     "skip": 14
+    },
+    {
+     "cond": "setup",
+     "n": 0,
+     "fail": 0,
+     "skip": 175
+    },
+    {
+     "cond": "shortcut",
+     "n": 0,
+     "fail": 0,
+     "skip": 3
+    },
+    {
+     "cond": "stable",
+     "n": 0,
+     "fail": 0,
+     "skip": 38
+    },
+    {
+     "cond": "takes",
+     "n": 0,
+     "fail": 0,
+     "skip": 19
+    },
+    {
+     "cond": "thinPen",
+     "n": 0,
+     "fail": 0,
+     "skip": 3
+    },
+    {
+     "cond": "tie",
+     "n": 0,
+     "fail": 0,
+     "skip": 42
+    },
+    {
+     "cond": "tired",
+     "n": 0,
+     "fail": 0,
+     "skip": 18
+    },
+    {
+     "cond": "tiredCatcher",
+     "n": 0,
+     "fail": 0,
+     "skip": 5
+    },
+    {
+     "cond": "umpHigh",
+     "n": 0,
+     "fail": 0,
+     "skip": 10
+    },
+    {
+     "cond": "umpLow",
+     "n": 0,
+     "fail": 0,
+     "skip": 7
+    },
+    {
+     "cond": "umpSide",
+     "n": 0,
+     "fail": 0,
+     "skip": 24
+    },
+    {
+     "cond": "umpSparse",
+     "n": 0,
+     "fail": 0,
+     "skip": 19
+    },
+    {
+     "cond": "unsafe",
+     "n": 0,
+     "fail": 0,
+     "skip": 2
+    },
+    {
+     "cond": "verticalMiss",
+     "n": 0,
+     "fail": 0,
+     "skip": 8
+    },
+    {
+     "cond": "weakSeen",
+     "n": 0,
+     "fail": 0,
+     "skip": 10
+    },
+    {
+     "cond": "weaponLoss",
+     "n": 0,
+     "fail": 0,
+     "skip": 5
+    },
+    {
+     "cond": "weaponReady",
+     "n": 0,
+     "fail": 0,
+     "skip": 8
+    },
+    {
+     "cond": "wild",
+     "n": 0,
+     "fail": 0,
+     "skip": 11
+    }
+   ]
+  }
+ }
+}

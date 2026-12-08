@@ -1,0 +1,6 @@
+==> own2_g8c 15:04:31
+EXIT own2_g8c 0
+PASS G-T13 {"seed":31,"games":2,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless152r","engineSha256":"65115103e4d748a69eea3315c62bd
+PASS G-T8c {"tries":1,"recent":[["2005/R/36/16/BW/Bu","BW","Bu",350],["2005/R/37/17/S/G","S","G",308],["2005/R/37/18/G/T","G","T",365]],"games":["2005/R/37/17/S/G","2005/R/37/18/G/T"],"otherGames":1,"
+PASS G-T8c2 {"key":"2005/R/36/16/BW/Bu","gameFound":true,"games":0,"otherGames":1}
+CI4E5_C_DONE 15:09:16

@@ -1,0 +1,5 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 12290 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 102 秒待って始めた
+FAIL H-1[headless141] {"hd":"headless141","ok":true,"fileSame":false,"done":[2,2],"lastDay":[2,3],"gamesPlayed":0,"pass":false}
+PASS H-1[headless152r] {"hd":"headless152r","ok":false,"code":"ENGINE_ERROR","msg":"始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：physics-v1 のモデルの版（bp-9.9）が今の版（bp-1.1）とちがう。黙って今の版で進めないので、インプレーの打球でエラーで止まる。setPhysicsMode で physics-v1 を選びなおすと今の版になる","fileSame":true,"done":[2,2],"lastDay":[2,2],"pass":true}
+EXIT 0

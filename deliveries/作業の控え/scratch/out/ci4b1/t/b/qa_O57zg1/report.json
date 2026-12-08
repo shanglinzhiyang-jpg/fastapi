@@ -1,0 +1,5655 @@
+{
+ "meta": {
+  "file": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/dot-npb.O57zg1.html",
+  "state": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r76/pq_state.json",
+  "elapsed": "125s",
+  "date": "2026-12-08T00:02:22.234Z"
+ },
+ "thresholds": {
+  "tapPortrait": 44,
+  "tapLandscape": 32,
+  "tapB": 24,
+  "tapA": 16,
+  "textMinC": 11,
+  "textMinB": 9,
+  "overlapFrac": 0.25,
+  "overdrawN": 8,
+  "overdrawPctD": 5,
+  "cellCss": 8,
+  "layerCover": 0.6,
+  "layerAlpha": 0.35,
+  "idleFpsD": 20
+ },
+ "totals": {
+  "text_clip": {
+   "A": 0,
+   "B": 4,
+   "C": 0,
+   "D": 0
+  },
+  "text_overflow": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "text_overlap": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "overdraw": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "tap_size": {
+   "A": 0,
+   "B": 7,
+   "C": 190,
+   "D": 0
+  },
+  "tap_overlap": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "tap_offscreen": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "pixel": {
+   "A": 0,
+   "B": 0,
+   "C": 2,
+   "D": 8
+  },
+  "contrast": {
+   "A": 0,
+   "B": 3,
+   "C": 12,
+   "D": 0
+  },
+  "text_size": {
+   "A": 0,
+   "B": 0,
+   "C": 114,
+   "D": 0
+  },
+  "idle": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 3
+  }
+ },
+ "results": [
+  {
+   "screen": "live",
+   "viewport": "390x844",
+   "dpr": 2,
+   "tag": "live_390x844",
+   "issues": [
+    {
+     "check": "contrast",
+     "sev": "B",
+     "msg": "コントラスト 2.74:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(249,119,9)「投」",
+     "box": [
+      22.8,
+      456,
+      37.8,
+      471
+     ],
+     "s": "投",
+     "ratio": 2.74
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 3.05:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(138,148,168)「外」",
+     "box": [
+      214.8,
+      456,
+      229.8,
+      471
+     ],
+     "s": "外",
+     "ratio": 3.05
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.23:1（本文 4.5 未満）文字 rgba(145,157,182,1.00) 地 rgb(52,57,71)「+0.1%」",
+     "box": [
+      60.2,
+      760,
+      94.2,
+      770
+     ],
+     "s": "+0.1%",
+     "ratio": 4.23
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 64×38px（44px 未満）AI戦略",
+     "box": [
+      195,
+      3,
+      259,
+      41
+     ],
+     "s": "AI戦略",
+     "w": 64,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 40×38px（44px 未満）Aa",
+     "box": [
+      259,
+      3,
+      299,
+      41
+     ],
+     "s": "Aa",
+     "w": 40,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 40×38px（44px 未満）⋯",
+     "box": [
+      299,
+      3,
+      339,
+      41
+     ],
+     "s": "⋯",
+     "w": 40,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 40×38px（44px 未満）采配",
+     "box": [
+      339,
+      3,
+      379,
+      41
+     ],
+     "s": "采配",
+     "w": 40,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 378×26px（44px 未満）勝率／51%",
+     "box": [
+      6,
+      361,
+      384,
+      387
+     ],
+     "s": "勝率／51%",
+     "w": 378,
+     "h": 26
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）対戦",
+     "box": [
+      8,
+      393,
+      82.8,
+      423
+     ],
+     "s": "対戦",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）球跡",
+     "box": [
+      82.8,
+      393,
+      157.6,
+      423
+     ],
+     "s": "球跡",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）打球",
+     "box": [
+      157.6,
+      393,
+      232.4,
+      423
+     ],
+     "s": "打球",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）経過",
+     "box": [
+      232.4,
+      393,
+      307.2,
+      423
+     ],
+     "s": "経過",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）オーダー",
+     "box": [
+      307.2,
+      393,
+      382,
+      423
+     ],
+     "s": "オーダー",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 192×30px（44px 未満）ヘッド「引っ張りシフト」",
+     "box": [
+      8,
+      716,
+      200,
+      746
+     ],
+     "s": "ヘッド「引っ張りシフト」",
+     "w": 192,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 125×30px（44px 未満）配球：おまかせ",
+     "box": [
+      206,
+      716,
+      331,
+      746
+     ],
+     "s": "配球：おまかせ",
+     "w": 125,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 105×30px（44px 未満）継投／+0.1%",
+     "box": [
+      8,
+      750,
+      113,
+      780
+     ],
+     "s": "継投／+0.1%",
+     "w": 105,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 111×30px（44px 未満）シフト：標準",
+     "box": [
+      119,
+      750,
+      230,
+      780
+     ],
+     "s": "シフト：標準",
+     "w": 111,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 84×30px（44px 未満）ブルペン",
+     "box": [
+      236,
+      750,
+      320,
+      780
+     ],
+     "s": "ブルペン",
+     "w": 84,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 46×30px（44px 未満）⋯",
+     "box": [
+      336,
+      750,
+      382,
+      780
+     ],
+     "s": "⋯",
+     "w": 46,
+     "h": 30
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      780,
+      1688
+     ],
+     "css": [
+      390,
+      844
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 184,
+    "measureText": 40,
+    "frameMs": 127.4,
+    "layers": 2,
+    "texts": 91,
+    "textsChecked": 90,
+    "textsCulled": 1,
+    "textsUnderOverlay": 0,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 0,
+    "textOverlapOccluded": 0,
+    "fills": 85,
+    "overdrawMax": 6,
+    "overdrawPct": 0,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 3,
+    "drawImageFracPos": 0,
+    "fillRect": 16,
+    "fillRectFrac": 0,
+    "thinFracLines": 0,
+    "hitSource": "PT.hits（28 個・うち下の層 0）",
+    "hits": 28,
+    "hitsActive": 28,
+    "hitsOffscreen": 0,
+    "hitsSmall": 16,
+    "hitsNested": 27,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 2,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.01,
+     "drawFps": 1,
+     "rafFps": 60.2,
+     "opsPerSec": 223,
+     "opsAllCanvasPerSec": 404,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "live_390x844_qa.png",
+   "png": "live_390x844.png"
+  },
+  {
+   "screen": "live_trk",
+   "viewport": "390x844",
+   "dpr": 2,
+   "tag": "live_trk_390x844",
+   "issues": [
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.23:1（本文 4.5 未満）文字 rgba(145,157,182,1.00) 地 rgb(52,57,71)「+0.1%」",
+     "box": [
+      60.2,
+      760,
+      94.2,
+      770
+     ],
+     "s": "+0.1%",
+     "ratio": 4.23
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 64×38px（44px 未満）AI戦略",
+     "box": [
+      195,
+      3,
+      259,
+      41
+     ],
+     "s": "AI戦略",
+     "w": 64,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 40×38px（44px 未満）Aa",
+     "box": [
+      259,
+      3,
+      299,
+      41
+     ],
+     "s": "Aa",
+     "w": 40,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 40×38px（44px 未満）⋯",
+     "box": [
+      299,
+      3,
+      339,
+      41
+     ],
+     "s": "⋯",
+     "w": 40,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 40×38px（44px 未満）采配",
+     "box": [
+      339,
+      3,
+      379,
+      41
+     ],
+     "s": "采配",
+     "w": 40,
+     "h": 38
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 378×26px（44px 未満）勝率／51%",
+     "box": [
+      6,
+      361,
+      384,
+      387
+     ],
+     "s": "勝率／51%",
+     "w": 378,
+     "h": 26
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）対戦",
+     "box": [
+      8,
+      393,
+      82.8,
+      423
+     ],
+     "s": "対戦",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）球跡",
+     "box": [
+      82.8,
+      393,
+      157.6,
+      423
+     ],
+     "s": "球跡",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）打球",
+     "box": [
+      157.6,
+      393,
+      232.4,
+      423
+     ],
+     "s": "打球",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）経過",
+     "box": [
+      232.4,
+      393,
+      307.2,
+      423
+     ],
+     "s": "経過",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 75×30px（44px 未満）オーダー",
+     "box": [
+      307.2,
+      393,
+      382,
+      423
+     ],
+     "s": "オーダー",
+     "w": 74.8,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      42,
+      505,
+      83,
+      552
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      83,
+      505,
+      124,
+      552
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      124,
+      505,
+      165,
+      552
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      42,
+      552,
+      83,
+      599
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      83,
+      552,
+      124,
+      599
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      124,
+      552,
+      165,
+      599
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      42,
+      599,
+      83,
+      646
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      83,
+      599,
+      124,
+      646
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 41×47px（44px 未満）(文字なし)",
+     "box": [
+      124,
+      599,
+      165,
+      646
+     ],
+     "s": "(文字なし)",
+     "w": 41,
+     "h": 47
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 123×24px（44px 未満）(文字なし)",
+     "box": [
+      42,
+      481,
+      165,
+      505
+     ],
+     "s": "(文字なし)",
+     "w": 123,
+     "h": 24
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 123×24px（44px 未満）(文字なし)",
+     "box": [
+      42,
+      646,
+      165,
+      670
+     ],
+     "s": "(文字なし)",
+     "w": 123,
+     "h": 24
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 24×141px（44px 未満）(文字なし)",
+     "box": [
+      18,
+      505,
+      42,
+      646
+     ],
+     "s": "(文字なし)",
+     "w": 24,
+     "h": 141
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 24×141px（44px 未満）(文字なし)",
+     "box": [
+      165,
+      505,
+      189,
+      646
+     ],
+     "s": "(文字なし)",
+     "w": 24,
+     "h": 141
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 192×30px（44px 未満）ヘッド「引っ張りシフト」",
+     "box": [
+      8,
+      716,
+      200,
+      746
+     ],
+     "s": "ヘッド「引っ張りシフト」",
+     "w": 192,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 125×30px（44px 未満）配球：おまかせ",
+     "box": [
+      206,
+      716,
+      331,
+      746
+     ],
+     "s": "配球：おまかせ",
+     "w": 125,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 105×30px（44px 未満）継投／+0.1%",
+     "box": [
+      8,
+      750,
+      113,
+      780
+     ],
+     "s": "継投／+0.1%",
+     "w": 105,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 111×30px（44px 未満）シフト：標準",
+     "box": [
+      119,
+      750,
+      230,
+      780
+     ],
+     "s": "シフト：標準",
+     "w": 111,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 84×30px（44px 未満）ブルペン",
+     "box": [
+      236,
+      750,
+      320,
+      780
+     ],
+     "s": "ブルペン",
+     "w": 84,
+     "h": 30
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 46×30px（44px 未満）⋯",
+     "box": [
+      336,
+      750,
+      382,
+      780
+     ],
+     "s": "⋯",
+     "w": 46,
+     "h": 30
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      780,
+      1688
+     ],
+     "css": [
+      390,
+      844
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 134,
+    "measureText": 63,
+    "frameMs": 79.8,
+    "layers": 2,
+    "texts": 56,
+    "textsChecked": 41,
+    "textsCulled": 15,
+    "textsUnderOverlay": 0,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 0,
+    "textOverlapOccluded": 0,
+    "fills": 66,
+    "overdrawMax": 6,
+    "overdrawPct": 0,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 4,
+    "drawImageFracPos": 0,
+    "fillRect": 13,
+    "fillRectFrac": 0,
+    "thinFracLines": 0,
+    "hitSource": "PT.hits（38 個・うち下の層 0）",
+    "hits": 38,
+    "hitsActive": 38,
+    "hitsOffscreen": 0,
+    "hitsSmall": 29,
+    "hitsNested": 37,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 0,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.01,
+     "drawFps": 1,
+     "rafFps": 60.1,
+     "opsPerSec": 186,
+     "opsAllCanvasPerSec": 366,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "live_trk_390x844_qa.png",
+   "png": "live_trk_390x844.png"
+  },
+  {
+   "screen": "catcher_list",
+   "viewport": "390x844",
+   "dpr": 2,
+   "tag": "catcher_list_390x844",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "監督歴",
+     "box": [
+      9.59375,
+      810.5,
+      29.640625,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "ペナント",
+     "box": [
+      58.484375,
+      810.5,
+      98.484375,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "分析",
+     "box": [
+      132.328125,
+      810.5,
+      152.328125,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "AI戦略",
+     "box": [
+      195.3125,
+      810.5,
+      225.03125,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "球場設定",
+     "box": [
+      258.015625,
+      810.5,
+      298.015625,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "画面の向き",
+     "box": [
+      316.859375,
+      810.5,
+      366.859375,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "‹ 戻る",
+     "box": [
+      12,
+      14,
+      84.234375,
+      50
+     ],
+     "msg": "押せる所 72×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "閉じる",
+     "box": [
+      299.875,
+      14,
+      378,
+      50
+     ],
+     "msg": "押せる所 78×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "INPUT",
+     "box": [
+      24.1875,
+      216.53125,
+      191,
+      258.53125
+     ],
+     "msg": "押せる所 167×42px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "全球団読売ジャイアンツ阪神タイガース高田ドラゴンズ横浜ベイス",
+     "box": [
+      199,
+      216.53125,
+      365.8125,
+      258.53125
+     ],
+     "msg": "押せる所 167×42px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "今季の投球数習熟レベル選手名",
+     "box": [
+      24.1875,
+      295.140625,
+      191,
+      337.140625
+     ],
+     "msg": "押せる所 167×42px（DOM）"
+    }
+   ],
+   "stats": {
+    "mode": "DOM（AI戦略のダイアログ）",
+    "texts": 48,
+    "targets": 15,
+    "contrastUnverified": 43,
+    "overChrome": 0,
+    "scrollEdge": 2,
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.01,
+     "drawFps": 1,
+     "rafFps": 59.8,
+     "opsPerSec": 187,
+     "opsAllCanvasPerSec": 366,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "catcher_list_390x844_qa.png",
+   "png": "catcher_list_390x844.png"
+  },
+  {
+   "screen": "catcher_detail",
+   "viewport": "390x844",
+   "dpr": 2,
+   "tag": "catcher_detail_390x844",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "監督歴",
+     "box": [
+      9.59375,
+      810.5,
+      29.640625,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "ペナント",
+     "box": [
+      58.484375,
+      810.5,
+      98.484375,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "分析",
+     "box": [
+      132.328125,
+      810.5,
+      152.328125,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "AI戦略",
+     "box": [
+      195.3125,
+      810.5,
+      225.03125,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "球場設定",
+     "box": [
+      258.015625,
+      810.5,
+      298.015625,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "画面の向き",
+     "box": [
+      316.859375,
+      810.5,
+      366.859375,
+      820.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "‹ 戻る",
+     "box": [
+      12,
+      14,
+      84.234375,
+      50
+     ],
+     "msg": "押せる所 72×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "閉じる",
+     "box": [
+      299.875,
+      14,
+      378,
+      50
+     ],
+     "msg": "押せる所 78×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "思想・育成を編集",
+     "box": [
+      25.796875,
+      507.84375,
+      174.890625,
+      549.84375
+     ],
+     "msg": "押せる所 149×42px（DOM）"
+    }
+   ],
+   "stats": {
+    "mode": "DOM（AI戦略のダイアログ）",
+    "texts": 26,
+    "targets": 9,
+    "contrastUnverified": 20,
+    "overChrome": 0,
+    "scrollEdge": 1,
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.01,
+     "drawFps": 1,
+     "rafFps": 59.8,
+     "opsPerSec": 186,
+     "opsAllCanvasPerSec": 366,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "catcher_detail_390x844_qa.png",
+   "png": "catcher_detail_390x844.png"
+  },
+  {
+   "screen": "card",
+   "viewport": "390x844",
+   "dpr": 2,
+   "tag": "card_390x844",
+   "issues": [
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.18:1（本文 4.5 未満）文字 rgba(200,212,236,1.00) 地 rgb(153,75,12)「遊撃手・29歳・右投右打・#7」",
+     "box": [
+      82,
+      41,
+      261.6,
+      55
+     ],
+     "s": "遊撃手・29歳・右投右打・#7",
+     "ratio": 4.18
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 55×32px（44px 未満）能力",
+     "box": [
+      14,
+      134,
+      69,
+      166
+     ],
+     "s": "能力",
+     "w": 55,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 64×32px（44px 未満）詳細1",
+     "box": [
+      77,
+      134,
+      141,
+      166
+     ],
+     "s": "詳細1",
+     "w": 64,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 64×32px（44px 未満）詳細2",
+     "box": [
+      149,
+      134,
+      213,
+      166
+     ],
+     "s": "詳細2",
+     "w": 64,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 64×32px（44px 未満）詳細3",
+     "box": [
+      221,
+      134,
+      285,
+      166
+     ],
+     "s": "詳細3",
+     "w": 64,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 70×32px（44px 未満）年度別",
+     "box": [
+      293,
+      134,
+      363,
+      166
+     ],
+     "s": "年度別",
+     "w": 70,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 70×32px（44px 未満）コース",
+     "box": [
+      14,
+      174,
+      84,
+      206
+     ],
+     "s": "コース",
+     "w": 70,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 55×32px（44px 未満）経歴",
+     "box": [
+      92,
+      174,
+      147,
+      206
+     ],
+     "s": "経歴",
+     "w": 55,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 55×32px（44px 未満）指標",
+     "box": [
+      155,
+      174,
+      210,
+      206
+     ],
+     "s": "指標",
+     "w": 55,
+     "h": 32
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 55×32px（44px 未満）体調",
+     "box": [
+      218,
+      174,
+      273,
+      206
+     ],
+     "s": "体調",
+     "w": 55,
+     "h": 32
+    },
+    {
+     "check": "idle",
+     "sev": "D",
+     "msg": "何もしていないのに #npbPortrait を毎秒 56.5 回描きなおす（rAF 57.0 回／秒のうち。36444 命令／秒）",
+     "box": null,
+     "sub": "redraw"
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      780,
+      1688
+     ],
+     "css": [
+      390,
+      844
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 460,
+    "measureText": 179,
+    "frameMs": 116.9,
+    "layers": 3,
+    "texts": 176,
+    "textsChecked": 71,
+    "textsCulled": 64,
+    "textsUnderOverlay": 41,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 1,
+    "textOverlapOccluded": 0,
+    "fills": 161,
+    "overdrawMax": 10,
+    "overdrawPct": 0.9,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 1,
+    "drawImageFracPos": 0,
+    "fillRect": 42,
+    "fillRectFrac": 18,
+    "thinFracLines": 0,
+    "hitSource": "PT.hits（50 個・うち下の層 38）",
+    "hits": 50,
+    "hitsActive": 12,
+    "hitsOffscreen": 0,
+    "hitsSmall": 9,
+    "hitsNested": 11,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 0,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.02,
+     "drawFps": 56.5,
+     "rafFps": 57,
+     "opsPerSec": 36444,
+     "opsAllCanvasPerSec": 36615,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "card_390x844_qa.png",
+   "png": "card_390x844.png"
+  },
+  {
+   "screen": "live",
+   "viewport": "360x780",
+   "dpr": 2,
+   "tag": "live_360x780",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「▶」",
+     "box": [
+      140.3,
+      49.8,
+      149.5,
+      60.9
+     ],
+     "s": "▶",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「OUT」",
+     "box": [
+      192.9,
+      76.6,
+      214.8,
+      85.8
+     ],
+     "s": "OUT",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「結果」",
+     "box": [
+      20.3,
+      295.4,
+      40.6,
+      305.5
+     ],
+     "s": "結果",
+     "px": 10.15
+    },
+    {
+     "check": "contrast",
+     "sev": "B",
+     "msg": "コントラスト 2.74:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(249,119,9)「投」",
+     "box": [
+      21,
+      420.9,
+      34.8,
+      434.8
+     ],
+     "s": "投",
+     "ratio": 2.74
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「キレ100%」",
+     "box": [
+      120.9,
+      481.8,
+      168.4,
+      491.1
+     ],
+     "s": "キレ100%",
+     "px": 10.15
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 3.05:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(138,148,168)「外」",
+     "box": [
+      198.2,
+      420.9,
+      212.1,
+      434.8
+     ],
+     "s": "外",
+     "ratio": 3.05
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「変化＝直球との差（捕手から見て）」",
+     "box": [
+      182.8,
+      576,
+      338.8,
+      587.1
+     ],
+     "s": "変化＝直球との差（捕手から見て）",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「1」",
+     "box": [
+      16.4,
+      596.3,
+      21.9,
+      604.6
+     ],
+     "s": "1",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「2」",
+     "box": [
+      16.4,
+      614.8,
+      21.9,
+      623.1
+     ],
+     "s": "2",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「3」",
+     "box": [
+      16.4,
+      633.2,
+      21.9,
+      642.5
+     ],
+     "s": "3",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「4」",
+     "box": [
+      16.4,
+      651.7,
+      22.9,
+      652.6
+     ],
+     "s": "4",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「+0.1%」",
+     "box": [
+      55.6,
+      702.5,
+      87,
+      711.7
+     ],
+     "s": "+0.1%",
+     "px": 10.15
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.23:1（本文 4.5 未満）文字 rgba(145,157,182,1.00) 地 rgb(52,57,71)「+0.1%」",
+     "box": [
+      55.6,
+      702.5,
+      87,
+      711.7
+     ],
+     "s": "+0.1%",
+     "ratio": 4.23
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "細い線（3px 以下）の端が画素の途中 14 本 → にじむ（例に枠。全 fillRect 17 回のうち 16 回が整数でない座標）",
+     "box": [
+      16.6,
+      40.6,
+      343.4,
+      41.5
+     ],
+     "sub": "thin",
+     "more": [
+      [
+       12,
+       48,
+       15,
+       64
+      ],
+      [
+       12,
+       72,
+       15,
+       88
+      ],
+      [
+       184,
+       49,
+       185,
+       88
+      ],
+      [
+       261,
+       49,
+       262,
+       88
+      ],
+      [
+       6,
+       294,
+       8,
+       324
+      ],
+      [
+       149,
+       341,
+       150,
+       350
+      ],
+      [
+       270,
+       339,
+       270,
+       352
+      ]
+     ]
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 59×35px（44px 未満）AI戦略",
+     "box": [
+      180,
+      2.8,
+      239.1,
+      37.8
+     ],
+     "s": "AI戦略",
+     "w": 59.1,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 37×35px（44px 未満）Aa",
+     "box": [
+      239.1,
+      2.8,
+      276,
+      37.8
+     ],
+     "s": "Aa",
+     "w": 36.9,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 37×35px（44px 未満）⋯",
+     "box": [
+      276,
+      2.8,
+      312.9,
+      37.8
+     ],
+     "s": "⋯",
+     "w": 36.9,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 37×35px（44px 未満）采配",
+     "box": [
+      312.9,
+      2.8,
+      349.8,
+      37.8
+     ],
+     "s": "采配",
+     "w": 36.9,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 349×41px（44px 未満）結果／阿部　見逃し三振",
+     "box": [
+      5.5,
+      288.9,
+      354.5,
+      329.5
+     ],
+     "s": "結果／阿部　見逃し三振",
+     "w": 348.9,
+     "h": 40.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 349×24px（44px 未満）勝率／51%",
+     "box": [
+      5.5,
+      333.2,
+      354.5,
+      357.2
+     ],
+     "s": "勝率／51%",
+     "w": 348.9,
+     "h": 24
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）対戦",
+     "box": [
+      7.4,
+      362.8,
+      76.4,
+      390.5
+     ],
+     "s": "対戦",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）球跡",
+     "box": [
+      76.4,
+      362.8,
+      145.5,
+      390.5
+     ],
+     "s": "球跡",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）打球",
+     "box": [
+      145.5,
+      362.8,
+      214.5,
+      390.5
+     ],
+     "s": "打球",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）経過",
+     "box": [
+      214.5,
+      362.8,
+      283.6,
+      390.5
+     ],
+     "s": "経過",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）オーダー",
+     "box": [
+      283.6,
+      362.8,
+      352.6,
+      390.5
+     ],
+     "s": "オーダー",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 177×28px（44px 未満）ヘッド「引っ張りシフト」",
+     "box": [
+      7.4,
+      661.8,
+      184.6,
+      689.5
+     ],
+     "s": "ヘッド「引っ張りシフト」",
+     "w": 177.2,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 115×28px（44px 未満）配球：おまかせ",
+     "box": [
+      190.2,
+      661.8,
+      305.5,
+      689.5
+     ],
+     "s": "配球：おまかせ",
+     "w": 115.4,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 97×28px（44px 未満）継投／+0.1%",
+     "box": [
+      7.4,
+      693.2,
+      104.3,
+      720.9
+     ],
+     "s": "継投／+0.1%",
+     "w": 96.9,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 102×28px（44px 未満）シフト：標準",
+     "box": [
+      109.8,
+      693.2,
+      212.3,
+      720.9
+     ],
+     "s": "シフト：標準",
+     "w": 102.5,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 78×28px（44px 未満）ブルペン",
+     "box": [
+      217.8,
+      693.2,
+      295.4,
+      720.9
+     ],
+     "s": "ブルペン",
+     "w": 77.5,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 42×28px（44px 未満）⋯",
+     "box": [
+      310.2,
+      693.2,
+      352.6,
+      720.9
+     ],
+     "s": "⋯",
+     "w": 42.5,
+     "h": 27.7
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      720,
+      1560
+     ],
+     "css": [
+      360,
+      780
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 184,
+    "measureText": 40,
+    "frameMs": 61.6,
+    "layers": 2,
+    "texts": 91,
+    "textsChecked": 91,
+    "textsCulled": 0,
+    "textsUnderOverlay": 0,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 0,
+    "textOverlapOccluded": 0,
+    "fills": 86,
+    "overdrawMax": 5,
+    "overdrawPct": 0,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 3,
+    "drawImageFracPos": 0,
+    "fillRect": 17,
+    "fillRectFrac": 16,
+    "thinFracLines": 14,
+    "hitSource": "PT.hits（28 個・うち下の層 0）",
+    "hits": 28,
+    "hitsActive": 28,
+    "hitsOffscreen": 0,
+    "hitsSmall": 17,
+    "hitsNested": 27,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 2,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2,
+     "drawFps": 1,
+     "rafFps": 59.9,
+     "opsPerSec": 223,
+     "opsAllCanvasPerSec": 403,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "live_360x780_qa.png",
+   "png": "live_360x780.png"
+  },
+  {
+   "screen": "live_trk",
+   "viewport": "360x780",
+   "dpr": 2,
+   "tag": "live_trk_360x780",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「▶」",
+     "box": [
+      140.3,
+      49.8,
+      149.5,
+      60.9
+     ],
+     "s": "▶",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「OUT」",
+     "box": [
+      192.9,
+      76.6,
+      214.8,
+      85.8
+     ],
+     "s": "OUT",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「結果」",
+     "box": [
+      20.3,
+      295.4,
+      40.6,
+      305.5
+     ],
+     "s": "結果",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「+0.1%」",
+     "box": [
+      55.6,
+      702.5,
+      87,
+      711.7
+     ],
+     "s": "+0.1%",
+     "px": 10.15
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.23:1（本文 4.5 未満）文字 rgba(145,157,182,1.00) 地 rgb(52,57,71)「+0.1%」",
+     "box": [
+      55.6,
+      702.5,
+      87,
+      711.7
+     ],
+     "s": "+0.1%",
+     "ratio": 4.23
+    },
+    {
+     "check": "pixel",
+     "sev": "C",
+     "msg": "ドット絵の拡大率が整数でない（×1.85・×1.85）→ ドットの大きさがそろわない HTMLCanvasElement 378x424",
+     "box": [
+      5.5,
+      394.2,
+      354.5,
+      652.6
+     ],
+     "sub": "uneven"
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "ドット絵（smoothing なし）を整数でない画素の位置に 1 回描く → 動くとちらつく",
+     "box": null,
+     "sub": "fracpos"
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "細い線（3px 以下）の端が画素の途中 10 本 → にじむ（例に枠。全 fillRect 13 回のうち 12 回が整数でない座標）",
+     "box": [
+      16.6,
+      40.6,
+      343.4,
+      41.5
+     ],
+     "sub": "thin",
+     "more": [
+      [
+       12,
+       48,
+       15,
+       64
+      ],
+      [
+       12,
+       72,
+       15,
+       88
+      ],
+      [
+       184,
+       49,
+       185,
+       88
+      ],
+      [
+       261,
+       49,
+       262,
+       88
+      ],
+      [
+       6,
+       294,
+       8,
+       324
+      ],
+      [
+       149,
+       341,
+       150,
+       350
+      ],
+      [
+       270,
+       339,
+       270,
+       352
+      ]
+     ]
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 59×35px（44px 未満）AI戦略",
+     "box": [
+      180,
+      2.8,
+      239.1,
+      37.8
+     ],
+     "s": "AI戦略",
+     "w": 59.1,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 37×35px（44px 未満）Aa",
+     "box": [
+      239.1,
+      2.8,
+      276,
+      37.8
+     ],
+     "s": "Aa",
+     "w": 36.9,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 37×35px（44px 未満）⋯",
+     "box": [
+      276,
+      2.8,
+      312.9,
+      37.8
+     ],
+     "s": "⋯",
+     "w": 36.9,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 37×35px（44px 未満）采配",
+     "box": [
+      312.9,
+      2.8,
+      349.8,
+      37.8
+     ],
+     "s": "采配",
+     "w": 36.9,
+     "h": 35.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 349×41px（44px 未満）結果／阿部　見逃し三振",
+     "box": [
+      5.5,
+      288.9,
+      354.5,
+      329.5
+     ],
+     "s": "結果／阿部　見逃し三振",
+     "w": 348.9,
+     "h": 40.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 349×24px（44px 未満）勝率／51%",
+     "box": [
+      5.5,
+      333.2,
+      354.5,
+      357.2
+     ],
+     "s": "勝率／51%",
+     "w": 348.9,
+     "h": 24
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）対戦",
+     "box": [
+      7.4,
+      362.8,
+      76.4,
+      390.5
+     ],
+     "s": "対戦",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）球跡",
+     "box": [
+      76.4,
+      362.8,
+      145.5,
+      390.5
+     ],
+     "s": "球跡",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）打球",
+     "box": [
+      145.5,
+      362.8,
+      214.5,
+      390.5
+     ],
+     "s": "打球",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）経過",
+     "box": [
+      214.5,
+      362.8,
+      283.6,
+      390.5
+     ],
+     "s": "経過",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×28px（44px 未満）オーダー",
+     "box": [
+      283.6,
+      362.8,
+      352.6,
+      390.5
+     ],
+     "s": "オーダー",
+     "w": 69,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      38.8,
+      466.2,
+      76.6,
+      509.5
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      76.6,
+      466.2,
+      114.5,
+      509.5
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      114.5,
+      466.2,
+      152.3,
+      509.5
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      38.8,
+      509.5,
+      76.6,
+      552.9
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      76.6,
+      509.5,
+      114.5,
+      552.9
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      114.5,
+      509.5,
+      152.3,
+      552.9
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      38.8,
+      552.9,
+      76.6,
+      596.3
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      76.6,
+      552.9,
+      114.5,
+      596.3
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×43px（44px 未満）(文字なし)",
+     "box": [
+      114.5,
+      552.9,
+      152.3,
+      596.3
+     ],
+     "s": "(文字なし)",
+     "w": 37.8,
+     "h": 43.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "B",
+     "msg": "押せる所 114×22px（44px 未満）(文字なし)",
+     "box": [
+      38.8,
+      444,
+      152.3,
+      466.2
+     ],
+     "s": "(文字なし)",
+     "w": 113.5,
+     "h": 22.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "B",
+     "msg": "押せる所 114×22px（44px 未満）(文字なし)",
+     "box": [
+      38.8,
+      596.3,
+      152.3,
+      618.5
+     ],
+     "s": "(文字なし)",
+     "w": 113.5,
+     "h": 22.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "B",
+     "msg": "押せる所 22×130px（44px 未満）(文字なし)",
+     "box": [
+      16.6,
+      466.2,
+      38.8,
+      596.3
+     ],
+     "s": "(文字なし)",
+     "w": 22.2,
+     "h": 130.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "B",
+     "msg": "押せる所 22×130px（44px 未満）(文字なし)",
+     "box": [
+      152.3,
+      466.2,
+      174.5,
+      596.3
+     ],
+     "s": "(文字なし)",
+     "w": 22.2,
+     "h": 130.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 177×28px（44px 未満）ヘッド「引っ張りシフト」",
+     "box": [
+      7.4,
+      661.8,
+      184.6,
+      689.5
+     ],
+     "s": "ヘッド「引っ張りシフト」",
+     "w": 177.2,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 115×28px（44px 未満）配球：おまかせ",
+     "box": [
+      190.2,
+      661.8,
+      305.5,
+      689.5
+     ],
+     "s": "配球：おまかせ",
+     "w": 115.4,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 97×28px（44px 未満）継投／+0.1%",
+     "box": [
+      7.4,
+      693.2,
+      104.3,
+      720.9
+     ],
+     "s": "継投／+0.1%",
+     "w": 96.9,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 102×28px（44px 未満）シフト：標準",
+     "box": [
+      109.8,
+      693.2,
+      212.3,
+      720.9
+     ],
+     "s": "シフト：標準",
+     "w": 102.5,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 78×28px（44px 未満）ブルペン",
+     "box": [
+      217.8,
+      693.2,
+      295.4,
+      720.9
+     ],
+     "s": "ブルペン",
+     "w": 77.5,
+     "h": 27.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 42×28px（44px 未満）⋯",
+     "box": [
+      310.2,
+      693.2,
+      352.6,
+      720.9
+     ],
+     "s": "⋯",
+     "w": 42.5,
+     "h": 27.7
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      720,
+      1560
+     ],
+     "css": [
+      360,
+      780
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 134,
+    "measureText": 63,
+    "frameMs": 27.7,
+    "layers": 2,
+    "texts": 56,
+    "textsChecked": 41,
+    "textsCulled": 15,
+    "textsUnderOverlay": 0,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 0,
+    "textOverlapOccluded": 0,
+    "fills": 66,
+    "overdrawMax": 5,
+    "overdrawPct": 0,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 4,
+    "drawImageFracPos": 1,
+    "fillRect": 13,
+    "fillRectFrac": 12,
+    "thinFracLines": 10,
+    "hitSource": "PT.hits（38 個・うち下の層 0）",
+    "hits": 38,
+    "hitsActive": 38,
+    "hitsOffscreen": 0,
+    "hitsSmall": 30,
+    "hitsNested": 37,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 0,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2,
+     "drawFps": 1,
+     "rafFps": 60.4,
+     "opsPerSec": 187,
+     "opsAllCanvasPerSec": 368,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "live_trk_360x780_qa.png",
+   "png": "live_trk_360x780.png"
+  },
+  {
+   "screen": "catcher_list",
+   "viewport": "360x780",
+   "dpr": 2,
+   "tag": "catcher_list_360x780",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "監督歴",
+     "box": [
+      9.59375,
+      746.5,
+      30.296875,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "ペナント",
+     "box": [
+      53.59375,
+      746.5,
+      93.59375,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "分析",
+     "box": [
+      121.890625,
+      746.5,
+      141.890625,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "AI戦略",
+     "box": [
+      179.328125,
+      746.5,
+      209.046875,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "球場設定",
+     "box": [
+      236.484375,
+      746.5,
+      276.484375,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "画面の向き",
+     "box": [
+      289.78125,
+      746.5,
+      339.78125,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "‹ 戻る",
+     "box": [
+      12,
+      14,
+      84.234375,
+      50
+     ],
+     "msg": "押せる所 72×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "閉じる",
+     "box": [
+      269.875,
+      14,
+      348,
+      50
+     ],
+     "msg": "押せる所 78×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "INPUT",
+     "box": [
+      24.1875,
+      216.53125,
+      176,
+      258.53125
+     ],
+     "msg": "押せる所 152×42px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "全球団読売ジャイアンツ阪神タイガース高田ドラゴンズ横浜ベイス",
+     "box": [
+      184,
+      216.53125,
+      335.8125,
+      258.53125
+     ],
+     "msg": "押せる所 152×42px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "今季の投球数習熟レベル選手名",
+     "box": [
+      24.1875,
+      295.140625,
+      176,
+      337.140625
+     ],
+     "msg": "押せる所 152×42px（DOM）"
+    }
+   ],
+   "stats": {
+    "mode": "DOM（AI戦略のダイアログ）",
+    "texts": 41,
+    "targets": 14,
+    "contrastUnverified": 36,
+    "overChrome": 0,
+    "scrollEdge": 2,
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2,
+     "drawFps": 0.5,
+     "rafFps": 59.9,
+     "opsPerSec": 187,
+     "opsAllCanvasPerSec": 366,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "catcher_list_360x780_qa.png",
+   "png": "catcher_list_360x780.png"
+  },
+  {
+   "screen": "catcher_detail",
+   "viewport": "360x780",
+   "dpr": 2,
+   "tag": "catcher_detail_360x780",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "監督歴",
+     "box": [
+      9.59375,
+      746.5,
+      30.296875,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "ペナント",
+     "box": [
+      53.59375,
+      746.5,
+      93.59375,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "分析",
+     "box": [
+      121.890625,
+      746.5,
+      141.890625,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "AI戦略",
+     "box": [
+      179.328125,
+      746.5,
+      209.046875,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "球場設定",
+     "box": [
+      236.484375,
+      746.5,
+      276.484375,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "画面の向き",
+     "box": [
+      289.78125,
+      746.5,
+      339.78125,
+      756.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "‹ 戻る",
+     "box": [
+      12,
+      14,
+      84.234375,
+      50
+     ],
+     "msg": "押せる所 72×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "閉じる",
+     "box": [
+      269.875,
+      14,
+      348,
+      50
+     ],
+     "msg": "押せる所 78×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "思想・育成を編集",
+     "box": [
+      25.796875,
+      507.84375,
+      174.890625,
+      549.84375
+     ],
+     "msg": "押せる所 149×42px（DOM）"
+    }
+   ],
+   "stats": {
+    "mode": "DOM（AI戦略のダイアログ）",
+    "texts": 26,
+    "targets": 9,
+    "contrastUnverified": 20,
+    "overChrome": 0,
+    "scrollEdge": 1,
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2,
+     "drawFps": 1,
+     "rafFps": 59.9,
+     "opsPerSec": 187,
+     "opsAllCanvasPerSec": 366,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "catcher_detail_360x780_qa.png",
+   "png": "catcher_detail_360x780.png"
+  },
+  {
+   "screen": "card",
+   "viewport": "360x780",
+   "dpr": 2,
+   "tag": "card_360x780",
+   "issues": [
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.16:1（本文 4.5 未満）文字 rgba(200,212,236,1.00) 地 rgb(154,75,12)「遊撃手・29歳・右投右打・#7」",
+     "box": [
+      75.7,
+      37.8,
+      241.5,
+      50.8
+     ],
+     "s": "遊撃手・29歳・右投右打・#7",
+     "ratio": 4.16
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「出身」",
+     "box": [
+      22.2,
+      204,
+      41.5,
+      214.2
+     ],
+     "s": "出身",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「プロ」",
+     "box": [
+      135.4,
+      204,
+      153.8,
+      214.2
+     ],
+     "s": "プロ",
+     "px": 10.15
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.2px（CSS）「サブ守備」",
+     "box": [
+      247.7,
+      204,
+      288.3,
+      214.2
+     ],
+     "s": "サブ守備",
+     "px": 10.15
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "細い線（3px 以下）の端が画素の途中 20 本 → にじむ（例に枠。全 fillRect 42 回のうち 41 回が整数でない座標）",
+     "box": [
+      165.2,
+      265.8,
+      273.2,
+      266.8
+     ],
+     "sub": "thin",
+     "more": [
+      [
+       19,
+       284,
+       113,
+       285
+      ],
+      [
+       134,
+       284,
+       227,
+       285
+      ],
+      [
+       247,
+       284,
+       341,
+       285
+      ],
+      [
+       19,
+       358,
+       113,
+       359
+      ],
+      [
+       134,
+       358,
+       227,
+       359
+      ],
+      [
+       247,
+       358,
+       341,
+       359
+      ],
+      [
+       181,
+       458,
+       236,
+       459
+      ]
+     ]
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 51×30px（44px 未満）能力",
+     "box": [
+      12.9,
+      123.7,
+      63.7,
+      153.2
+     ],
+     "s": "能力",
+     "w": 50.8,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 59×30px（44px 未満）詳細1",
+     "box": [
+      71.1,
+      123.7,
+      130.2,
+      153.2
+     ],
+     "s": "詳細1",
+     "w": 59.1,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 59×30px（44px 未満）詳細2",
+     "box": [
+      137.5,
+      123.7,
+      196.6,
+      153.2
+     ],
+     "s": "詳細2",
+     "w": 59.1,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 59×30px（44px 未満）詳細3",
+     "box": [
+      204,
+      123.7,
+      263.1,
+      153.2
+     ],
+     "s": "詳細3",
+     "w": 59.1,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 65×30px（44px 未満）年度別",
+     "box": [
+      270.5,
+      123.7,
+      335.1,
+      153.2
+     ],
+     "s": "年度別",
+     "w": 64.6,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 65×30px（44px 未満）コース",
+     "box": [
+      12.9,
+      160.6,
+      77.5,
+      190.2
+     ],
+     "s": "コース",
+     "w": 64.6,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 51×30px（44px 未満）経歴",
+     "box": [
+      84.9,
+      160.6,
+      135.7,
+      190.2
+     ],
+     "s": "経歴",
+     "w": 50.8,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 51×30px（44px 未満）指標",
+     "box": [
+      143.1,
+      160.6,
+      193.8,
+      190.2
+     ],
+     "s": "指標",
+     "w": 50.8,
+     "h": 29.5
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 51×30px（44px 未満）体調",
+     "box": [
+      201.2,
+      160.6,
+      252,
+      190.2
+     ],
+     "s": "体調",
+     "w": 50.8,
+     "h": 29.5
+    },
+    {
+     "check": "idle",
+     "sev": "D",
+     "msg": "何もしていないのに #npbPortrait を毎秒 58.9 回描きなおす（rAF 59.4 回／秒のうち。37951 命令／秒）",
+     "box": null,
+     "sub": "redraw"
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      720,
+      1560
+     ],
+     "css": [
+      360,
+      780
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 460,
+    "measureText": 179,
+    "frameMs": 89.7,
+    "layers": 3,
+    "texts": 176,
+    "textsChecked": 71,
+    "textsCulled": 64,
+    "textsUnderOverlay": 41,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 1,
+    "textOverlapOccluded": 0,
+    "fills": 161,
+    "overdrawMax": 10,
+    "overdrawPct": 0.8,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 1,
+    "drawImageFracPos": 0,
+    "fillRect": 42,
+    "fillRectFrac": 41,
+    "thinFracLines": 20,
+    "hitSource": "PT.hits（50 個・うち下の層 38）",
+    "hits": 50,
+    "hitsActive": 12,
+    "hitsOffscreen": 0,
+    "hitsSmall": 9,
+    "hitsNested": 11,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 0,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.02,
+     "drawFps": 58.9,
+     "rafFps": 59.4,
+     "opsPerSec": 37951,
+     "opsAllCanvasPerSec": 38129,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "card_360x780_qa.png",
+   "png": "card_360x780.png"
+  },
+  {
+   "screen": "live",
+   "viewport": "320x640",
+   "dpr": 2,
+   "tag": "live_320x640",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「4/16 ドーム 14℃」",
+     "box": [
+      75.5,
+      18.9,
+      154.8,
+      29.5
+     ],
+     "s": "4/16 ドーム 14℃",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「AI戦略」",
+     "box": [
+      170.2,
+      12.3,
+      201.9,
+      23
+     ],
+     "s": "AI戦略",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「采配」",
+     "box": [
+      284.3,
+      12.3,
+      305.2,
+      23
+     ],
+     "s": "采配",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「▶」",
+     "box": [
+      124.7,
+      44.3,
+      132.9,
+      54.2
+     ],
+     "s": "▶",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「OUT」",
+     "box": [
+      171.5,
+      68.1,
+      190.9,
+      76.3
+     ],
+     "s": "OUT",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「B」",
+     "box": [
+      239.6,
+      43.5,
+      246.2,
+      51.7
+     ],
+     "s": "B",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「S」",
+     "box": [
+      238.8,
+      64.8,
+      245.3,
+      73.8
+     ],
+     "s": "S",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「結果」",
+     "box": [
+      18.1,
+      260.1,
+      36.1,
+      269.1
+     ],
+     "s": "結果",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「決め球 ストレート 145km/h 高め内角（4球）」",
+     "box": [
+      13.1,
+      275.7,
+      216.2,
+      287.2
+     ],
+     "s": "決め球 ストレート 145km/h 高め内角（4球）",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「勝率」",
+     "box": [
+      11.5,
+      298.7,
+      31.6,
+      309.3
+     ],
+     "s": "勝率",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「49%」",
+     "box": [
+      207.8,
+      299.5,
+      229.7,
+      308.5
+     ],
+     "s": "49%",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「流れ」",
+     "box": [
+      244.5,
+      298.7,
+      265.4,
+      309.3
+     ],
+     "s": "流れ",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「自軍の投手」",
+     "box": [
+      13.9,
+      352.8,
+      64.8,
+      363.5
+     ],
+     "s": "自軍の投手",
+     "px": 10.26
+    },
+    {
+     "check": "contrast",
+     "sev": "B",
+     "msg": "コントラスト 2.74:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(249,119,9)「投」",
+     "box": [
+      18.7,
+      371.7,
+      31,
+      384
+     ],
+     "s": "投",
+     "ratio": 2.74
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「左投」",
+     "box": [
+      41,
+      383.2,
+      61.9,
+      393.8
+     ],
+     "s": "左投",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「防5.40」",
+     "box": [
+      67.3,
+      383.2,
+      98,
+      393.8
+     ],
+     "s": "防5.40",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「球数」",
+     "box": [
+      13.1,
+      413.5,
+      34.1,
+      424.2
+     ],
+     "s": "球数",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「余力」",
+     "box": [
+      124.3,
+      413.1,
+      144.4,
+      423.8
+     ],
+     "s": "余力",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「キレ100%」",
+     "box": [
+      107.4,
+      425.8,
+      149.7,
+      434.1
+     ],
+     "s": "キレ100%",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「球速」",
+     "box": [
+      13.1,
+      438.2,
+      34.1,
+      448.8
+     ],
+     "s": "球速",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「対左 1-0　対右 2-0」",
+     "box": [
+      13.1,
+      452.1,
+      99.6,
+      462.8
+     ],
+     "s": "対左 1-0　対右 2-0",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「相手の打者　4番」",
+     "box": [
+      170.7,
+      352.8,
+      248.9,
+      363.5
+     ],
+     "s": "相手の打者　4番",
+     "px": 10.26
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 3.05:1（本文 4.5 未満）文字 rgba(255,255,255,1.00) 地 rgb(138,148,168)「外」",
+     "box": [
+      176.2,
+      371.7,
+      188.5,
+      384
+     ],
+     "s": "外",
+     "ratio": 3.05
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「左打」",
+     "box": [
+      198.6,
+      383.2,
+      219.5,
+      393
+     ],
+     "s": "左打",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「ラインドライブ」",
+     "box": [
+      225.6,
+      383.2,
+      297,
+      393
+     ],
+     "s": "ラインドライブ",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「1本 8打点」",
+     "box": [
+      262.9,
+      396.3,
+      306.5,
+      407
+     ],
+     "s": "1本 8打点",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「ミ」",
+     "box": [
+      171.5,
+      414.4,
+      179.7,
+      423.4
+     ],
+     "s": "ミ",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「74」",
+     "box": [
+      222.6,
+      414.4,
+      235.2,
+      422.6
+     ],
+     "s": "74",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「パ」",
+     "box": [
+      242.9,
+      413.5,
+      253.5,
+      423.4
+     ],
+     "s": "パ",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「66」",
+     "box": [
+      294.8,
+      414.4,
+      306.6,
+      423.4
+     ],
+     "s": "66",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「今日」",
+     "box": [
+      170.7,
+      428.3,
+      189.9,
+      439
+     ],
+     "s": "今日",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「第1打席」",
+     "box": [
+      193.6,
+      428.3,
+      229.8,
+      439
+     ],
+     "s": "第1打席",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「この投手と 初対戦」",
+     "box": [
+      172.3,
+      443.1,
+      255.4,
+      453.7
+     ],
+     "s": "この投手と 初対戦",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「次」",
+     "box": [
+      11.5,
+      480,
+      22.2,
+      490.7
+     ],
+     "s": "次",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「栗原 .244」",
+     "box": [
+      24.6,
+      480.8,
+      67.9,
+      490.7
+     ],
+     "s": "栗原 .244",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「新井 .200」",
+     "box": [
+      77.9,
+      480,
+      121.3,
+      490.7
+     ],
+     "s": "新井 .200",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「シーツ .161」",
+     "box": [
+      132.1,
+      480.8,
+      184.9,
+      489.8
+     ],
+     "s": "シーツ .161",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「得点期待値 0.48」",
+     "box": [
+      234.3,
+      480,
+      308.4,
+      490.7
+     ],
+     "s": "得点期待値 0.48",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「変化＝直球との差（捕手から見て）」",
+     "box": [
+      162.5,
+      509.5,
+      301.1,
+      519.4
+     ],
+     "s": "変化＝直球との差（捕手から見て）",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「+0.1%」",
+     "box": [
+      49.4,
+      571.1,
+      77.3,
+      579.3
+     ],
+     "s": "+0.1%",
+     "px": 9.03
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.23:1（本文 4.5 未満）文字 rgba(145,157,182,1.00) 地 rgb(52,57,71)「+0.1%」",
+     "box": [
+      49.4,
+      571.1,
+      77.3,
+      579.3
+     ],
+     "s": "+0.1%",
+     "ratio": 4.23
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "細い線（3px 以下）の端が画素の途中 10 本 → にじむ（例に枠。全 fillRect 13 回のうち 12 回が整数でない座標）",
+     "box": [
+      14.8,
+      36.1,
+      305.2,
+      36.9
+     ],
+     "sub": "thin",
+     "more": [
+      [
+       11,
+       43,
+       13,
+       57
+      ],
+      [
+       11,
+       64,
+       13,
+       78
+      ],
+      [
+       163,
+       43,
+       164,
+       78
+      ],
+      [
+       232,
+       43,
+       233,
+       78
+      ],
+      [
+       5,
+       259,
+       7,
+       286
+      ],
+      [
+       132,
+       300,
+       133,
+       309
+      ],
+      [
+       240,
+       299,
+       240,
+       310
+      ]
+     ]
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 53×31px（44px 未満）AI戦略",
+     "box": [
+      160,
+      2.5,
+      212.5,
+      33.6
+     ],
+     "s": "AI戦略",
+     "w": 52.5,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 33×31px（44px 未満）Aa",
+     "box": [
+      212.5,
+      2.5,
+      245.3,
+      33.6
+     ],
+     "s": "Aa",
+     "w": 32.8,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 33×31px（44px 未満）⋯",
+     "box": [
+      245.3,
+      2.5,
+      278.2,
+      33.6
+     ],
+     "s": "⋯",
+     "w": 32.8,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 33×31px（44px 未満）采配",
+     "box": [
+      278.2,
+      2.5,
+      311,
+      33.6
+     ],
+     "s": "采配",
+     "w": 32.8,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 310×36px（44px 未満）結果／阿部　見逃し三振",
+     "box": [
+      4.9,
+      254.4,
+      315.1,
+      290.5
+     ],
+     "s": "結果／阿部　見逃し三振",
+     "w": 310.2,
+     "h": 36.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "B",
+     "msg": "押せる所 310×21px（44px 未満）勝率／51%",
+     "box": [
+      4.9,
+      293.7,
+      315.1,
+      315.1
+     ],
+     "s": "勝率／51%",
+     "w": 310.2,
+     "h": 21.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）対戦",
+     "box": [
+      6.6,
+      320,
+      67.9,
+      344.6
+     ],
+     "s": "対戦",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）球跡",
+     "box": [
+      67.9,
+      320,
+      129.3,
+      344.6
+     ],
+     "s": "球跡",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）打球",
+     "box": [
+      129.3,
+      320,
+      190.7,
+      344.6
+     ],
+     "s": "打球",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）経過",
+     "box": [
+      190.7,
+      320,
+      252.1,
+      344.6
+     ],
+     "s": "経過",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）オーダー",
+     "box": [
+      252.1,
+      320,
+      313.4,
+      344.6
+     ],
+     "s": "オーダー",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 310×25px（44px 未満）直前の打席の配球（4球）／変化＝直球との差（捕手から見て）",
+     "box": [
+      4.9,
+      502.2,
+      315.1,
+      526.8
+     ],
+     "s": "直前の打席の配球（4球）／変化＝直球との差（捕手から見て）",
+     "w": 310.2,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 158×25px（44px 未満）ヘッド「引っ張りシフト」",
+     "box": [
+      6.6,
+      535,
+      164.1,
+      559.6
+     ],
+     "s": "ヘッド「引っ張りシフト」",
+     "w": 157.5,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 103×25px（44px 未満）配球：おまかせ",
+     "box": [
+      169,
+      535,
+      271.6,
+      559.6
+     ],
+     "s": "配球：おまかせ",
+     "w": 102.6,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 86×25px（44px 未満）継投／+0.1%",
+     "box": [
+      6.6,
+      562.9,
+      92.7,
+      587.5
+     ],
+     "s": "継投／+0.1%",
+     "w": 86.2,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 91×25px（44px 未満）シフト：標準",
+     "box": [
+      97.6,
+      562.9,
+      188.7,
+      587.5
+     ],
+     "s": "シフト：標準",
+     "w": 91.1,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×25px（44px 未満）ブルペン",
+     "box": [
+      193.6,
+      562.9,
+      262.6,
+      587.5
+     ],
+     "s": "ブルペン",
+     "w": 68.9,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×25px（44px 未満）⋯",
+     "box": [
+      275.7,
+      562.9,
+      313.4,
+      587.5
+     ],
+     "s": "⋯",
+     "w": 37.7,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）一球",
+     "box": [
+      6.6,
+      594.1,
+      64.7,
+      633.4
+     ],
+     "s": "一球",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）一打席",
+     "box": [
+      68.8,
+      594.1,
+      126.9,
+      633.4
+     ],
+     "s": "一打席",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）▶ 自動",
+     "box": [
+      131,
+      594.1,
+      189,
+      633.4
+     ],
+     "s": "▶ 自動",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）この回",
+     "box": [
+      193.1,
+      594.1,
+      251.2,
+      633.4
+     ],
+     "s": "この回",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）最後まで",
+     "box": [
+      255.3,
+      594.1,
+      313.4,
+      633.4
+     ],
+     "s": "最後まで",
+     "w": 58.1,
+     "h": 39.4
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      640,
+      1280
+     ],
+     "css": [
+      320,
+      640
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 184,
+    "measureText": 40,
+    "frameMs": 74.7,
+    "layers": 2,
+    "texts": 91,
+    "textsChecked": 77,
+    "textsCulled": 14,
+    "textsUnderOverlay": 0,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 0,
+    "textOverlapOccluded": 0,
+    "fills": 78,
+    "overdrawMax": 5,
+    "overdrawPct": 0,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 3,
+    "drawImageFracPos": 0,
+    "fillRect": 13,
+    "fillRectFrac": 12,
+    "thinFracLines": 10,
+    "hitSource": "PT.hits（28 個・うち下の層 0）",
+    "hits": 28,
+    "hitsActive": 28,
+    "hitsOffscreen": 0,
+    "hitsSmall": 23,
+    "hitsNested": 27,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 2,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2,
+     "drawFps": 1,
+     "rafFps": 59.9,
+     "opsPerSec": 224,
+     "opsAllCanvasPerSec": 403,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "live_320x640_qa.png",
+   "png": "live_320x640.png"
+  },
+  {
+   "screen": "live_trk",
+   "viewport": "320x640",
+   "dpr": 2,
+   "tag": "live_trk_320x640",
+   "issues": [
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「4/16 ドーム 14℃」",
+     "box": [
+      75.5,
+      18.9,
+      154.8,
+      29.5
+     ],
+     "s": "4/16 ドーム 14℃",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「AI戦略」",
+     "box": [
+      170.2,
+      12.3,
+      201.9,
+      23
+     ],
+     "s": "AI戦略",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「采配」",
+     "box": [
+      284.3,
+      12.3,
+      305.2,
+      23
+     ],
+     "s": "采配",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「▶」",
+     "box": [
+      124.7,
+      44.3,
+      132.9,
+      54.2
+     ],
+     "s": "▶",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「OUT」",
+     "box": [
+      171.5,
+      68.1,
+      190.9,
+      76.3
+     ],
+     "s": "OUT",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「B」",
+     "box": [
+      239.6,
+      43.5,
+      246.2,
+      51.7
+     ],
+     "s": "B",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「S」",
+     "box": [
+      238.8,
+      64.8,
+      245.3,
+      73.8
+     ],
+     "s": "S",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「結果」",
+     "box": [
+      18.1,
+      260.1,
+      36.1,
+      269.1
+     ],
+     "s": "結果",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「決め球 ストレート 145km/h 高め内角（4球）」",
+     "box": [
+      13.1,
+      275.7,
+      216.2,
+      287.2
+     ],
+     "s": "決め球 ストレート 145km/h 高め内角（4球）",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「勝率」",
+     "box": [
+      11.5,
+      298.7,
+      31.6,
+      309.3
+     ],
+     "s": "勝率",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「49%」",
+     "box": [
+      207.8,
+      299.5,
+      229.7,
+      308.5
+     ],
+     "s": "49%",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「流れ」",
+     "box": [
+      244.5,
+      298.7,
+      265.4,
+      309.3
+     ],
+     "s": "流れ",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「+0.1%」",
+     "box": [
+      49.4,
+      571.1,
+      77.3,
+      579.3
+     ],
+     "s": "+0.1%",
+     "px": 9.03
+    },
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.23:1（本文 4.5 未満）文字 rgba(145,157,182,1.00) 地 rgb(52,57,71)「+0.1%」",
+     "box": [
+      49.4,
+      571.1,
+      77.3,
+      579.3
+     ],
+     "s": "+0.1%",
+     "ratio": 4.23
+    },
+    {
+     "check": "pixel",
+     "sev": "C",
+     "msg": "ドット絵の拡大率が整数でない（×1.64・×1.64）→ ドットの大きさがそろわない HTMLCanvasElement 378x424",
+     "box": [
+      4.9,
+      347.9,
+      315.1,
+      526.8
+     ],
+     "sub": "uneven"
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "ドット絵（smoothing なし）を整数でない画素の位置に 1 回描く → 動くとちらつく",
+     "box": null,
+     "sub": "fracpos"
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "細い線（3px 以下）の端が画素の途中 10 本 → にじむ（例に枠。全 fillRect 13 回のうち 12 回が整数でない座標）",
+     "box": [
+      14.8,
+      36.1,
+      305.2,
+      36.9
+     ],
+     "sub": "thin",
+     "more": [
+      [
+       11,
+       43,
+       13,
+       57
+      ],
+      [
+       11,
+       64,
+       13,
+       78
+      ],
+      [
+       163,
+       43,
+       164,
+       78
+      ],
+      [
+       232,
+       43,
+       233,
+       78
+      ],
+      [
+       5,
+       259,
+       7,
+       286
+      ],
+      [
+       132,
+       300,
+       133,
+       309
+      ],
+      [
+       240,
+       299,
+       240,
+       310
+      ]
+     ]
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 53×31px（44px 未満）AI戦略",
+     "box": [
+      160,
+      2.5,
+      212.5,
+      33.6
+     ],
+     "s": "AI戦略",
+     "w": 52.5,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 33×31px（44px 未満）Aa",
+     "box": [
+      212.5,
+      2.5,
+      245.3,
+      33.6
+     ],
+     "s": "Aa",
+     "w": 32.8,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 33×31px（44px 未満）⋯",
+     "box": [
+      245.3,
+      2.5,
+      278.2,
+      33.6
+     ],
+     "s": "⋯",
+     "w": 32.8,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 33×31px（44px 未満）采配",
+     "box": [
+      278.2,
+      2.5,
+      311,
+      33.6
+     ],
+     "s": "采配",
+     "w": 32.8,
+     "h": 31.2
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 310×36px（44px 未満）結果／阿部　見逃し三振",
+     "box": [
+      4.9,
+      254.4,
+      315.1,
+      290.5
+     ],
+     "s": "結果／阿部　見逃し三振",
+     "w": 310.2,
+     "h": 36.1
+    },
+    {
+     "check": "tap_size",
+     "sev": "B",
+     "msg": "押せる所 310×21px（44px 未満）勝率／51%",
+     "box": [
+      4.9,
+      293.7,
+      315.1,
+      315.1
+     ],
+     "s": "勝率／51%",
+     "w": 310.2,
+     "h": 21.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）対戦",
+     "box": [
+      6.6,
+      320,
+      67.9,
+      344.6
+     ],
+     "s": "対戦",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）球跡",
+     "box": [
+      67.9,
+      320,
+      129.3,
+      344.6
+     ],
+     "s": "球跡",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）打球",
+     "box": [
+      129.3,
+      320,
+      190.7,
+      344.6
+     ],
+     "s": "打球",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）経過",
+     "box": [
+      190.7,
+      320,
+      252.1,
+      344.6
+     ],
+     "s": "経過",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 61×25px（44px 未満）オーダー",
+     "box": [
+      252.1,
+      320,
+      313.4,
+      344.6
+     ],
+     "s": "オーダー",
+     "w": 61.4,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 34×39px（44px 未満）(文字なし)",
+     "box": [
+      34.5,
+      411.9,
+      68.1,
+      450.5
+     ],
+     "s": "(文字なし)",
+     "w": 33.6,
+     "h": 38.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 34×39px（44px 未満）(文字なし)",
+     "box": [
+      68.1,
+      411.9,
+      101.7,
+      450.5
+     ],
+     "s": "(文字なし)",
+     "w": 33.6,
+     "h": 38.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 34×39px（44px 未満）(文字なし)",
+     "box": [
+      101.7,
+      411.9,
+      135.4,
+      450.5
+     ],
+     "s": "(文字なし)",
+     "w": 33.6,
+     "h": 38.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 34×39px（44px 未満）(文字なし)",
+     "box": [
+      34.5,
+      450.5,
+      68.1,
+      489
+     ],
+     "s": "(文字なし)",
+     "w": 33.6,
+     "h": 38.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 34×39px（44px 未満）(文字なし)",
+     "box": [
+      68.1,
+      450.5,
+      101.7,
+      489
+     ],
+     "s": "(文字なし)",
+     "w": 33.6,
+     "h": 38.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 34×39px（44px 未満）(文字なし)",
+     "box": [
+      101.7,
+      450.5,
+      135.4,
+      489
+     ],
+     "s": "(文字なし)",
+     "w": 33.6,
+     "h": 38.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "B",
+     "msg": "押せる所 101×20px（44px 未満）(文字なし)",
+     "box": [
+      34.5,
+      392.2,
+      135.4,
+      411.9
+     ],
+     "s": "(文字なし)",
+     "w": 100.9,
+     "h": 19.7
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 158×25px（44px 未満）ヘッド「引っ張りシフト」",
+     "box": [
+      6.6,
+      535,
+      164.1,
+      559.6
+     ],
+     "s": "ヘッド「引っ張りシフト」",
+     "w": 157.5,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 103×25px（44px 未満）配球：おまかせ",
+     "box": [
+      169,
+      535,
+      271.6,
+      559.6
+     ],
+     "s": "配球：おまかせ",
+     "w": 102.6,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 86×25px（44px 未満）継投／+0.1%",
+     "box": [
+      6.6,
+      562.9,
+      92.7,
+      587.5
+     ],
+     "s": "継投／+0.1%",
+     "w": 86.2,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 91×25px（44px 未満）シフト：標準",
+     "box": [
+      97.6,
+      562.9,
+      188.7,
+      587.5
+     ],
+     "s": "シフト：標準",
+     "w": 91.1,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 69×25px（44px 未満）ブルペン",
+     "box": [
+      193.6,
+      562.9,
+      262.6,
+      587.5
+     ],
+     "s": "ブルペン",
+     "w": 68.9,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 38×25px（44px 未満）⋯",
+     "box": [
+      275.7,
+      562.9,
+      313.4,
+      587.5
+     ],
+     "s": "⋯",
+     "w": 37.7,
+     "h": 24.6
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）一球",
+     "box": [
+      6.6,
+      594.1,
+      64.7,
+      633.4
+     ],
+     "s": "一球",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）一打席",
+     "box": [
+      68.8,
+      594.1,
+      126.9,
+      633.4
+     ],
+     "s": "一打席",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）▶ 自動",
+     "box": [
+      131,
+      594.1,
+      189,
+      633.4
+     ],
+     "s": "▶ 自動",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）この回",
+     "box": [
+      193.1,
+      594.1,
+      251.2,
+      633.4
+     ],
+     "s": "この回",
+     "w": 58.1,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 58×39px（44px 未満）最後まで",
+     "box": [
+      255.3,
+      594.1,
+      313.4,
+      633.4
+     ],
+     "s": "最後まで",
+     "w": 58.1,
+     "h": 39.4
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      640,
+      1280
+     ],
+     "css": [
+      320,
+      640
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 134,
+    "measureText": 63,
+    "frameMs": 27,
+    "layers": 2,
+    "texts": 56,
+    "textsChecked": 41,
+    "textsCulled": 15,
+    "textsUnderOverlay": 0,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 0,
+    "textOverlapOccluded": 0,
+    "fills": 66,
+    "overdrawMax": 5,
+    "overdrawPct": 0,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 4,
+    "drawImageFracPos": 1,
+    "fillRect": 13,
+    "fillRectFrac": 12,
+    "thinFracLines": 10,
+    "hitSource": "PT.hits（37 個・うち下の層 0）",
+    "hits": 37,
+    "hitsActive": 37,
+    "hitsOffscreen": 0,
+    "hitsSmall": 29,
+    "hitsNested": 36,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 5,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.01,
+     "drawFps": 0.5,
+     "rafFps": 60.2,
+     "opsPerSec": 186,
+     "opsAllCanvasPerSec": 367,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "live_trk_320x640_qa.png",
+   "png": "live_trk_320x640.png"
+  },
+  {
+   "screen": "catcher_list",
+   "viewport": "320x640",
+   "dpr": 2,
+   "tag": "catcher_list_320x640",
+   "issues": [
+    {
+     "check": "text_clip",
+     "sev": "B",
+     "s": "DOT NPB　／　2005年",
+     "box": [
+      12,
+      16,
+      308,
+      35.828125
+     ],
+     "msg": "横に切れている（DOM：scrollWidth 329 > 296）"
+    },
+    {
+     "check": "text_clip",
+     "sev": "B",
+     "s": "阿部 慎之助",
+     "box": [
+      122.78125,
+      481.4375,
+      176.484375,
+      509.203125
+     ],
+     "msg": "横に切れている（DOM：scrollWidth 94 > 54）"
+    },
+    {
+     "check": "text_clip",
+     "sev": "B",
+     "s": "阿部型／谷繁型",
+     "box": [
+      122.78125,
+      509.203125,
+      176.484375,
+      529.546875
+     ],
+     "msg": "横に切れている（DOM：scrollWidth 92 > 54）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "ペナント",
+     "box": [
+      14.59375,
+      606.5,
+      54.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "分析",
+     "box": [
+      82.59375,
+      606.5,
+      102.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "AI戦略",
+     "box": [
+      139.734375,
+      606.5,
+      169.453125,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "球場設定",
+     "box": [
+      196.59375,
+      606.5,
+      236.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "画面の向き",
+     "box": [
+      249.59375,
+      606.5,
+      299.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "‹ 戻る",
+     "box": [
+      12,
+      14,
+      84.234375,
+      50
+     ],
+     "msg": "押せる所 72×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "閉じる",
+     "box": [
+      229.875,
+      14,
+      308,
+      50
+     ],
+     "msg": "押せる所 78×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "INPUT",
+     "box": [
+      24.1875,
+      216.53125,
+      156,
+      258.53125
+     ],
+     "msg": "押せる所 132×42px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "全球団読売ジャイアンツ阪神タイガース高田ドラゴンズ横浜ベイス",
+     "box": [
+      164,
+      216.53125,
+      295.8125,
+      258.53125
+     ],
+     "msg": "押せる所 132×42px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "今季の投球数習熟レベル選手名",
+     "box": [
+      24.1875,
+      295.140625,
+      156,
+      337.140625
+     ],
+     "msg": "押せる所 132×42px（DOM）"
+    }
+   ],
+   "stats": {
+    "mode": "DOM（AI戦略のダイアログ）",
+    "texts": 26,
+    "targets": 12,
+    "contrastUnverified": 22,
+    "overChrome": 0,
+    "scrollEdge": 2,
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2,
+     "drawFps": 0.5,
+     "rafFps": 59.9,
+     "opsPerSec": 187,
+     "opsAllCanvasPerSec": 366,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "catcher_list_320x640_qa.png",
+   "png": "catcher_list_320x640.png"
+  },
+  {
+   "screen": "catcher_detail",
+   "viewport": "320x640",
+   "dpr": 2,
+   "tag": "catcher_detail_320x640",
+   "issues": [
+    {
+     "check": "text_clip",
+     "sev": "B",
+     "s": "DOT NPB　／　2005年",
+     "box": [
+      12,
+      16,
+      308,
+      35.828125
+     ],
+     "msg": "横に切れている（DOM：scrollWidth 329 > 296）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "ペナント",
+     "box": [
+      14.59375,
+      606.5,
+      54.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "分析",
+     "box": [
+      82.59375,
+      606.5,
+      102.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "AI戦略",
+     "box": [
+      139.734375,
+      606.5,
+      169.453125,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "球場設定",
+     "box": [
+      196.59375,
+      606.5,
+      236.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "s": "画面の向き",
+     "box": [
+      249.59375,
+      606.5,
+      299.59375,
+      616.5
+     ],
+     "msg": "文字 10.0px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "‹ 戻る",
+     "box": [
+      12,
+      14,
+      84.234375,
+      50
+     ],
+     "msg": "押せる所 72×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "閉じる",
+     "box": [
+      229.875,
+      14,
+      308,
+      50
+     ],
+     "msg": "押せる所 78×36px（DOM）"
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "s": "思想・育成を編集",
+     "box": [
+      25.796875,
+      515.046875,
+      174.890625,
+      557.046875
+     ],
+     "msg": "押せる所 149×42px（DOM）"
+    }
+   ],
+   "stats": {
+    "mode": "DOM（AI戦略のダイアログ）",
+    "texts": 21,
+    "targets": 8,
+    "contrastUnverified": 16,
+    "overChrome": 0,
+    "scrollEdge": 1,
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2,
+     "drawFps": 0.5,
+     "rafFps": 59.9,
+     "opsPerSec": 187,
+     "opsAllCanvasPerSec": 366,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "catcher_detail_320x640_qa.png",
+   "png": "catcher_detail_320x640.png"
+  },
+  {
+   "screen": "card",
+   "viewport": "320x640",
+   "dpr": 2,
+   "tag": "card_320x640",
+   "issues": [
+    {
+     "check": "contrast",
+     "sev": "C",
+     "msg": "コントラスト 4.29:1（本文 4.5 未満）文字 rgba(200,212,236,1.00) 地 rgb(150,74,12)「遊撃手・29歳・右投右打・#7」",
+     "box": [
+      67.3,
+      33.6,
+      214.6,
+      45.1
+     ],
+     "s": "遊撃手・29歳・右投右打・#7",
+     "ratio": 4.29
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「総合力」",
+     "box": [
+      57.4,
+      65.6,
+      87.8,
+      76.3
+     ],
+     "s": "総合力",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「2005年」",
+     "box": [
+      105,
+      65.6,
+      138.3,
+      76.3
+     ],
+     "s": "2005年",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「出身」",
+     "box": [
+      19.7,
+      181.3,
+      36.9,
+      190.4
+     ],
+     "s": "出身",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「プロ」",
+     "box": [
+      120.3,
+      181.3,
+      136.8,
+      190.4
+     ],
+     "s": "プロ",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 9.0px（CSS）「サブ守備」",
+     "box": [
+      220.2,
+      181.3,
+      256.3,
+      190.4
+     ],
+     "s": "サブ守備",
+     "px": 9.03
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「360打席」",
+     "box": [
+      19.7,
+      294.6,
+      57.3,
+      305.2
+     ],
+     "s": "360打席",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「セ35位」",
+     "box": [
+      19.7,
+      466.9,
+      52.3,
+      477.5
+     ],
+     "s": "セ35位",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「セ40位」",
+     "box": [
+      120.9,
+      466.9,
+      153.5,
+      477.5
+     ],
+     "s": "セ40位",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「セ43位」",
+     "box": [
+      222.1,
+      466.9,
+      254.7,
+      477.5
+     ],
+     "s": "セ43位",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「セ34位」",
+     "box": [
+      19.7,
+      534.2,
+      52.3,
+      544.8
+     ],
+     "s": "セ34位",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「セ12位」",
+     "box": [
+      120.9,
+      534.2,
+      153.5,
+      544.8
+     ],
+     "s": "セ12位",
+     "px": 10.26
+    },
+    {
+     "check": "text_size",
+     "sev": "C",
+     "msg": "文字 10.3px（CSS）「セ41位」",
+     "box": [
+      222.1,
+      534.2,
+      254.7,
+      544.8
+     ],
+     "s": "セ41位",
+     "px": 10.26
+    },
+    {
+     "check": "pixel",
+     "sev": "D",
+     "msg": "細い線（3px 以下）の端が画素の途中 17 本 → にじむ（例に枠。全 fillRect 36 回のうち 35 回が整数でない座標）",
+     "box": [
+      146.9,
+      236.3,
+      242.9,
+      237.1
+     ],
+     "sub": "thin",
+     "more": [
+      [
+       17,
+       253,
+       100,
+       254
+      ],
+      [
+       119,
+       253,
+       202,
+       254
+      ],
+      [
+       220,
+       253,
+       303,
+       254
+      ],
+      [
+       17,
+       318,
+       100,
+       319
+      ],
+      [
+       119,
+       318,
+       202,
+       319
+      ],
+      [
+       220,
+       318,
+       303,
+       319
+      ],
+      [
+       161,
+       407,
+       210,
+       408
+      ]
+     ]
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 39×39px（44px 未満）(文字なし)",
+     "box": [
+      272.4,
+      4.9,
+      311.8,
+      44.3
+     ],
+     "s": "(文字なし)",
+     "w": 39.4,
+     "h": 39.4
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 45×26px（44px 未満）能力",
+     "box": [
+      11.5,
+      109.9,
+      56.6,
+      136.2
+     ],
+     "s": "能力",
+     "w": 45.1,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 53×26px（44px 未満）詳細1",
+     "box": [
+      63.2,
+      109.9,
+      115.7,
+      136.2
+     ],
+     "s": "詳細1",
+     "w": 52.5,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 53×26px（44px 未満）詳細2",
+     "box": [
+      122.3,
+      109.9,
+      174.8,
+      136.2
+     ],
+     "s": "詳細2",
+     "w": 52.5,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 53×26px（44px 未満）詳細3",
+     "box": [
+      181.3,
+      109.9,
+      233.8,
+      136.2
+     ],
+     "s": "詳細3",
+     "w": 52.5,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 57×26px（44px 未満）年度別",
+     "box": [
+      240.4,
+      109.9,
+      297.8,
+      136.2
+     ],
+     "s": "年度別",
+     "w": 57.4,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 57×26px（44px 未満）コース",
+     "box": [
+      11.5,
+      142.8,
+      68.9,
+      169
+     ],
+     "s": "コース",
+     "w": 57.4,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 45×26px（44px 未満）経歴",
+     "box": [
+      75.5,
+      142.8,
+      120.6,
+      169
+     ],
+     "s": "経歴",
+     "w": 45.1,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 45×26px（44px 未満）指標",
+     "box": [
+      127.2,
+      142.8,
+      172.3,
+      169
+     ],
+     "s": "指標",
+     "w": 45.1,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 45×26px（44px 未満）体調",
+     "box": [
+      178.9,
+      142.8,
+      224,
+      169
+     ],
+     "s": "体調",
+     "w": 45.1,
+     "h": 26.3
+    },
+    {
+     "check": "tap_size",
+     "sev": "C",
+     "msg": "押せる所 287×39px（44px 未満）とじる",
+     "box": [
+      16.4,
+      589.1,
+      303.6,
+      628.5
+     ],
+     "s": "とじる",
+     "w": 287.2,
+     "h": 39.4
+    },
+    {
+     "check": "idle",
+     "sev": "D",
+     "msg": "何もしていないのに #npbPortrait を毎秒 56.3 回描きなおす（rAF 56.8 回／秒のうち。36271 命令／秒）",
+     "box": null,
+     "sub": "redraw"
+    }
+   ],
+   "stats": {
+    "canvas": {
+     "id": "npbPortrait",
+     "backing": [
+      640,
+      1280
+     ],
+     "css": [
+      320,
+      640
+     ],
+     "portrait": true,
+     "backingRatio": 1
+    },
+    "ops": 460,
+    "measureText": 179,
+    "frameMs": 50,
+    "layers": 3,
+    "texts": 176,
+    "textsChecked": 62,
+    "textsCulled": 73,
+    "textsUnderOverlay": 41,
+    "textsHidden": 0,
+    "contrastUnverified": 0,
+    "decorativeTexts": 1,
+    "textOverlapOccluded": 0,
+    "fills": 149,
+    "overdrawMax": 10,
+    "overdrawPct": 2.1,
+    "hiddenPanels": 0,
+    "hiddenTexts": 0,
+    "drawImage": 1,
+    "drawImageFracPos": 0,
+    "fillRect": 36,
+    "fillRectFrac": 35,
+    "thinFracLines": 17,
+    "hitSource": "PT.hits（49 個・うち下の層 37）",
+    "hits": 49,
+    "hitsActive": 12,
+    "hitsOffscreen": 0,
+    "hitsSmall": 11,
+    "hitsNested": 11,
+    "hitsOverlap": 0,
+    "hitsOverChrome": 0,
+    "hitsScrollEdge": 0,
+    "tapThreshold": 44,
+    "recordErrs": [],
+    "idle": {
+     "canvas": "npbPortrait",
+     "sec": 2.03,
+     "drawFps": 56.3,
+     "rafFps": 56.8,
+     "opsPerSec": 36271,
+     "opsAllCanvasPerSec": 36441,
+     "mathRandomPerSec": 0
+    }
+   },
+   "annotated": "card_320x640_qa.png",
+   "png": "card_320x640.png"
+  }
+ ],
+ "pageErrors": []
+}

@@ -1,0 +1,9 @@
+==> wait_p1 12:26:25
+==> ui_O57ze1 13:17:26
+EXIT ui_O57ze1 0 busy_before 0 busy_after 0
+PASS P-1 {"firsts":[240,75,86,65],"redraws":[16,68],"rows":[27,39,23,30]}
+==> ui2_st_O57ze1 13:18:46
+EXIT ui2_st_O57ze1 0 busy_before 0 busy_after 0
+PASS P-1 {"firsts":[120,70,107,24],"redraws":[12,49],"rows":[27,27,23,30]}
+PASS D-T9 {"320":{"plog":[53,155,[39,39],[141,141],"ほかの102行も出す"],"bat":[40,170,[0,0],[105,105],"ほかの130行も出す"],"aud":[["ほかの118�
+CI4E_P1_DONE 13:22:17

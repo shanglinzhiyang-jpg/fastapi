@@ -1,0 +1,8 @@
+heavy.sh: browser を 1 秒待って始めた
+SHOT legacy 390 "試合での作戦の多さと、トレードの起きやすさを変えられる。次の試合・次の日から効く。\n捕手の新しい評価（CI4）：legacy"
+SHOT legacy 320 "試合での作戦の多さと、トレードの起きやすさを変えられる。次の試合・次の日から効く。\n捕手の新しい評価（CI4）：legacy"
+SHOT shadow 390 "試合での作戦の多さと、トレードの起きやすさを変えられる。次の試合・次の日から効く。\n捕手の新しい評価（CI4）：shadow"
+SHOT shadow 320 "試合での作戦の多さと、トレードの起きやすさを変えられる。次の試合・次の日から効く。\n捕手の新しい評価（CI4）：shadow"
+PASS A5-note [{"mode":"legacy","w":390,"title":"プレーの設定","tail":"捕手の新しい評価（CI4）：legacy"},{"mode":"legacy","w":320,"title":"プレーの設定","tail":"捕手の新しい評価（CI4）：legacy"},{"mode":"shadow","w":390,"title":"プレーの設定","tail":"捕手の新しい評価（CI4）：shadow"},{"mode":"shadow","w":320,"title":"プレーの設定","tail":"捕手の新しい評価（CI4）：shadow"}]
+PASS A5-err [{"mode":"legacy","w":390,"errs":[],"err":null},{"mode":"legacy","w":320,"errs":[],"err":null},{"mode":"shadow","w":390,"errs":[],"err":null},{"mode":"shadow","w":320,"errs":[],"err":null}]
+SUMMARY {"PASS":2}

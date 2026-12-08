@@ -1,0 +1,12 @@
+{
+ "mode": "t4",
+ "checks": [
+  {
+   "id": "ERROR",
+   "d": "道具の誤り",
+   "st": "FAIL",
+   "v": "mine is not defined"
+  }
+ ],
+ "searched": []
+}

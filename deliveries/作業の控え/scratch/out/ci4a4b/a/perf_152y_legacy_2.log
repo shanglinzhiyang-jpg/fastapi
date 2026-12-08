@@ -1,0 +1,4 @@
+heavy.sh: line 60: /proc/21938/cmdline: No such file or directory
+heavy.sh: line 60: /proc/21944/cmdline: No such file or directory
+heavy.sh: hl を 1 秒待って始めた
+PERF {"hd":"headless152y","mode":"legacy","ms":23391.839331,"cpuMs":23095.031,"userMs":22696.541,"sysMs":398.49,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}

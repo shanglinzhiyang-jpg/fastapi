@@ -1,0 +1,18 @@
+==> sh_O57ze4_d1 14:43:00
+EXIT sh_O57ze4_d1 0
+==> sh_O57ze4_d0 14:43:26
+EXIT sh_O57ze4_d0 0
+state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [46, 56, 48, 29, 50, 67], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [67, 510, 78, 34, 823, 57], 0)
+state_hash d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+==> qa_O57ze4 14:43:54
+EXIT qa_O57ze4 0
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> real 14:53:01
+EXIT real 0
+SUMMARY pass 11 fail 0
+CI4E4_B_DONE 14:53:03

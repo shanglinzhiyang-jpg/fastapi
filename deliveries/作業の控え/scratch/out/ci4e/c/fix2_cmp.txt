@@ -1,0 +1,6 @@
+C6-a CI-267 MANUAL PASS {"row": "2004/R/89/137/S/G:1:1:p347:p396:p10:0", "code": "low_ground", "flagged": ["stage.manual"]}
+C6-a CI-267 forced・分ける PASS {"row": "2004/R/89/137/S/G:1:1:p347:p396:p10:0", "manual": true, "flagged": [], "n": [0, 1], "fail": [0, 0]}
+C6-a CI-267 forced・分けない PASS {"row": "2004/R/89/137/S/G:1:1:p347:p396:p10:0", "flagged": ["stage.manual"], "restored": true, "after": []}
+ci4_fix の合否 {'pass': 28, 'fail': 1, 'unverified': 1} ／ci4_fix2 の合否 {'pass': 31, 'fail': 0, 'unverified': 1}
+CI-267 のほかで合否がちがう項目: なし ／ci4_fix2 だけの項目: ['C6-a CI-267 MANUAL', 'C6-a CI-267 forced・分ける', 'C6-a CI-267 forced・分けない']
+D-T13 PASS

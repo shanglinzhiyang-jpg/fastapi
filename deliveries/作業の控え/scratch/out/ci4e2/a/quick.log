@@ -1,0 +1,12 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 11151 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: line 60: /proc/29883/cmdline: No such file or directory
+heavy.sh: line 60: /proc/29917/cmdline: No such file or directory
+heavy.sh: line 60: /proc/29918/cmdline: No such file or directory
+heavy.sh: hl を 846 秒待って始めた
+getLeadDictionary  0ms true 
+getReasonAudit  0ms true 
+getCenterStats  0ms true 
+getCountTable  0ms true 
+getBatteryTable C 0ms true 
+getBatteryTable X 0ms true 
+roChanged 0

@@ -1,0 +1,29 @@
+==> deep_152n 12:00:27
+EXIT deep_152n 0
+SUMMARY pass 5 fail 0
+D-T2c PASS
+D-T4 PASS
+D-T5 PASS
+D-T6 PASS
+D-T7 PASS
+==> deep_152m 12:13:38
+EXIT deep_152m 0
+EXIT deep_cmp 0
+D-T4z（O57zd4 より減る） PASS
+==> same_hl 12:22:13
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 12:33:06
+EXIT quick 0
+EXIT audcmp2 0
+D-T2b FAIL
+==> fix_152n 12:33:08
+EXIT fix_152n 0
+SUMMARY pass 28 fail 1 unverified 1
+EXIT fix_cmp 0
+152m {'PASS': 28, 'FAIL': 1, 'UNVERIFIED': 1} 152n {'PASS': 28, 'FAIL': 1, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152n 12:33:10
+EXIT memo_152n 0
+SUMMARY pass 4 fail 0
+CI4E_A_DONE 12:33:18

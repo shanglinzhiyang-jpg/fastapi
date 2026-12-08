@@ -1,0 +1,219 @@
+{
+ "hd": "headless152v",
+ "checks": [
+  {
+   "id": "A2-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "hd": "headless152v",
+    "ref": "headless152u",
+    "parts": [
+     "t6x",
+     "t7b",
+     "t9d"
+    ],
+    "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A2-T6x",
+   "d": "作った場面 14 個の各候補の値（深さ2・深さ1・いまの期待値）が 152u と 1e-12 以内で同じ・最良と節の数も同じ（式は変えていない）",
+   "st": "PASS",
+   "v": {
+    "types": true,
+    "out": [
+     {
+      "k": "F01 0-0 走者なし 0アウト 4球種",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F02 3-2 満塁 2アウト",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F03 0-2 一塁 1アウト",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F04 3-0 二三塁 0アウト",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F05 2-2 ABS 左投手 飛びやすい",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F06 1-1 捕り損ねなし 2球種",
+      "N": 26,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F07 0-1 疲れ 成績あり",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F08 2-1 観測が多い 感じた制球がばらばら",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F09 3-1 一三塁 1球種",
+      "N": 13,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F10 1-2 8球種 役の空振り",
+      "N": 104,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F11 0-0 登録に無い名前の球種を1つ",
+      "N": 39,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F12 3-2 2球種 制球 90",
+      "N": 26,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F13 2-0 ストライクの取り方が上手い捕手",
+      "N": 52,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     },
+     {
+      "k": "F14 0-2 2アウト 走者なし 制球 20",
+      "N": 65,
+      "q2": 0,
+      "q1": 0,
+      "re0": 0,
+      "best": true,
+      "nodes": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "A2-T7b",
+   "d": "作った場面：自分の選手の球（st.p は ctl+11・sta+5 の写し、ctx.P(\"ME\") が素の選手、ctx.me.cond=6・adj={ctl:5,sta:5}）で、見え方の ctl・sta が素の値、候補の値が素の選手を st.p にしたときと 1e-12 以内で同じ。cond・adj・写しの値（ctl・sta・利き腕）を変えても同じ",
+   "st": "PASS",
+   "v": {
+    "view": {
+     "ctl": 50,
+     "sta": 48,
+     "th": "R"
+    },
+    "raw": {
+     "ctl": 50,
+     "sta": 48
+    },
+    "q2diff": 0,
+    "sameAsRaw": true,
+    "sameWhenChanged": true,
+    "noP_usesMe": {
+     "ctl": 50,
+     "sta": 48,
+     "same": true
+    },
+    "otherPitcher": {
+     "ctl": 70,
+     "sta": 60,
+     "th": "L"
+    }
+   }
+  },
+  {
+   "id": "A2-T9d",
+   "d": "configHash が同じ版の2つの実行で同じ・型の設定の hash と同じ、CI4SH_LG を変えて計算した hash とはちがう（getCi4Mode と getCi4Shadow の要約の両方）",
+   "st": "PASS",
+   "v": {
+    "a": "43ac6556",
+    "b": "43ac6556",
+    "calc": "43ac6556",
+    "altBb": "fc564104",
+    "altWb": "142b171d",
+    "summary": "43ac6556"
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "hd": "headless152v",
+   "ref": "headless152u",
+   "parts": [
+    "t6x",
+    "t7b",
+    "t9d"
+   ],
+   "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "node": "v22.23.5"
+  }
+ },
+ "summary": {
+  "PASS": 4
+ }
+}

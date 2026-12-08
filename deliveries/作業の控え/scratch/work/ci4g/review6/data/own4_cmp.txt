@@ -1,0 +1,2 @@
+J-T6b 本物の答えの hash 152s e176d2f9cb6c4640 152t e176d2f9cb6c4640 same
+realCut 152s [{'key': '2005/R/34/11/YB/G', 'cut': False}, {'key': '2005/R/35/12/G/C', 'cut': False}, {'key': '2005/R/35/13/G/C', 'cut': False}] 152t [{'key': '2005/R/34/11/YB/G', 'cut': False}, {'key': '2005/R/35/12/G/C', 'cut': False}, {'key': '2005/R/35/13/G/C', 'cut': False}]

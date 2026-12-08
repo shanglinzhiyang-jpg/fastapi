@@ -1,0 +1,9 @@
+==> ui3_O57ze1 12:32:54
+EXIT ui3_O57ze1 0
+days [{"recent":[304,323,352],"deep":{"off":false,"calls":840,"reasons":2038,"err":0}},{"recent":[267,312,351],"deep":{"off":false,"calls":1986,"reasons":4855,"err":0}}]
+dump { audit: 'ok', battery: 'ok', center: 'ok', dict: 'ok' }
+==> ui3_O57zd4 12:36:48
+EXIT ui3_O57zd4 0
+days [{"recent":[304,288,324],"deep":"ReferenceError: ci4DeepCtl is not defined"},{"recent":[330,274,328],"deep":"ReferenceError: ci4DeepCtl is not defined"}]
+dump { audit: 'ok', battery: 'ok', center: 'ok', dict: 'ok' }
+CI4E_R3_DONE 12:39:37

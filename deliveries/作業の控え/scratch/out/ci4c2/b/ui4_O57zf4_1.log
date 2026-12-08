@@ -1,0 +1,15 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 12121 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 29 秒待って始めた
+days [{"recent":[304,330,346],"deep":{"off":false,"calls":874,"reasons":2075,"err":0}},{"recent":[340,258,268],"deep":{"off":false,"calls":1959,"reasons":4687,"err":0}}]
+FAIL P-1 {"firsts":[165,93,189,196],"redraws":[42,195],"rows":[27,27,23,30]}
+dump { audit: 'ok', battery: 'ok', center: 'ok', dict: 'ok' }
+ERR locator.screenshot: Timeout 26805.247999999992ms exceeded.
+Call log:
+[2m  - taking element screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+[2m  - attempting scroll into view action[22m
+[2m    - waiting for element to be stable[22m
+
+    at shotDet (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_ui4.js:53:85)
+    at async /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/ci4_ui4.js:102:128

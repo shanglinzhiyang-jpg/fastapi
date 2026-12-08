@@ -1,0 +1,56 @@
+{
+ "hd": "headless152z",
+ "checks": [
+  {
+   "id": "A4-T5",
+   "d": "2004 巨人の1シーズン（shadow）：noNKind の和＝noN。INTL・EX の数が、試験の包みで国際大会・交流試合の間に数えた N の無い球の数と同じ。残りの '?' も同じ",
+   "st": "PASS",
+   "v": {
+    "finish": true,
+    "noN": 3807,
+    "noNKind": {
+     "EX": 913,
+     "INTL": 2894
+    },
+    "sumKind": 3807,
+    "hook": {
+     "n": {
+      "INTL": 2894,
+      "EX": 913,
+      "?": 0
+     },
+     "games": {
+      "INTL": 9,
+      "EX": 3,
+      "?": 0
+     },
+     "calls": 273955
+    }
+   }
+  }
+ ],
+ "data": {
+  "t5": {
+   "finish": true,
+   "noN": 3807,
+   "noNKind": {
+    "EX": 913,
+    "INTL": 2894
+   },
+   "sumKind": 3807,
+   "hook": {
+    "n": {
+     "INTL": 2894,
+     "EX": 913,
+     "?": 0
+    },
+    "games": {
+     "INTL": 9,
+     "EX": 3,
+     "?": 0
+    },
+    "calls": 273955
+   }
+  }
+ }
+}

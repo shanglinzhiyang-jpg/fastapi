@@ -1,0 +1,32 @@
+{
+ "hd": "headless154",
+ "save": "o154_e.json",
+ "y": "2004",
+ "my": "G",
+ "nHr": 105,
+ "cnt": {
+  "regular|bat=opp|null": 90,
+  "regular|bat=my|text": 6,
+  "regular|bat=my|null": 9
+ },
+ "ex": {
+  "regular|bat=opp|null": {
+   "g": "2004-R-0-G-S-g1",
+   "bot": 0,
+   "team": "S",
+   "text": null
+  },
+  "regular|bat=my|text": {
+   "g": "2004-R-0-G-S-g1",
+   "bot": 1,
+   "team": "G",
+   "text": "勝ち（巨人 3－2 ヤクルト）・勝利投手 シコースキー"
+  },
+  "regular|bat=my|null": {
+   "g": "2004-3-G-T",
+   "bot": 0,
+   "team": "G",
+   "text": null
+  }
+ }
+}

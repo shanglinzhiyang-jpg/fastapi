@@ -1,0 +1,15 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 10549 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 164 秒待って始めた
+PASS R49-NPB-tate プロ野球のホーム（390×844）：縦画面で描く {"st":{"want":true,"mode":"tate","colW":390,"ori":"tate","rot":false,"col":false},"pt":{"disp":"block","vis":"visible","x":0,"y":0,"w":390,"h":844},"rot":{"disp":"none","vis":"visible","x":0,"y":0,"w":0,"h":0},"errs":[]}
+PASS R49-NPB-yoko プロ野球のホーム（844×390）：縦画面で描く・スマホを横にしたので「縦にしてください」を出す {"st":{"want":true,"mode":"rot","colW":218,"ori":"tate","rot":true,"col":false},"pt":{"disp":"block","vis":"visible","x":0,"y":0,"w":844,"h":390},"rot":{"disp":"flex","vis":"visible","x":0,"y":0,"w":844,"h":390},"errs":[]}
+PASS R49-NPB-pc プロ野球のホーム（1280×720）：縦画面で描く・中央に縦長の列（幅＝高さ×0.56） {"st":{"want":true,"mode":"col","colW":403,"ori":"tate","rot":false,"col":true},"pt":{"disp":"block","vis":"visible","x":0,"y":0,"w":1280,"h":720},"rot":{"disp":"none","vis":"visible","x":0,"y":0,"w":0,"h":0},"errs":[]}
+PASS R49-OLDSAVE 設定が「横画面」(cfg.ori=yoko) のデータでも縦画面で描き、設定は縦画面(tate)にそろう {"rawBefore":"yoko","want":true,"after":"tate","label":"tate"}
+PASS R49-MENU 「画面の向き（プロ野球）」を選ぶと、縦画面専用の案内（info）が出て -1（何も変えない）。ほかの選択はいつも通り {"kind":"info","title":"画面の向き","lines":["このゲームは縦画面専用です。","横画面には切りかえられません。","","スマホは縦に持って遊んでください。パソコンでは、画面の中央に縦長の画面を出します。"],"k":-1,"ori":"tate","want":true,"toast":"画面の向き：縦画面だけです（このゲームは縦画面専用）","otherPick":true}
+PASS R49-TOAST 向きをくり返し切りかえる行（横画面のメニュー）を押したときの知らせも「縦画面だけ」にする {"toast":"画面の向き：縦画面だけです（このゲームは縦画面専用）"}
+PASS R49-TITLE-tate タイトル・サッカー（390×844）：縦長のまま。サッカーの画面は開ける {"col":{"x":0,"w":390},"rot":{"disp":"none","vis":"visible","x":0,"y":0,"w":0,"h":0},"soc":{"disp":"block","vis":"visible","x":0,"y":0,"w":390,"h":844},"errs":[]}
+PASS R49-TITLE-yoko タイトル・サッカー（844×390）：「縦にしてください」の案内を全面に出す。サッカーの画面は開ける {"col":{"x":162,"w":520},"rot":{"disp":"flex","vis":"visible","x":0,"y":0,"w":844,"h":390},"soc":{"disp":"block","vis":"visible","x":0,"y":0,"w":844,"h":390},"errs":[]}
+PASS R49-TITLE-pc タイトル・サッカー（1280×720）：タイトルの中身は中央の縦長の列（403px）。サッカーの画面は開ける {"col":{"x":439,"w":403},"rot":{"disp":"none","vis":"visible","x":0,"y":0,"w":0,"h":0},"soc":{"disp":"block","vis":"visible","x":0,"y":0,"w":1280,"h":720},"errs":[]}
+PASS R49-ROTBACK スマホを横→縦にもどすと、案内が消える {"yoko":{"disp":"flex","vis":"visible","x":0,"y":0,"w":844,"h":390},"tate":{"disp":"none","vis":"visible","x":0,"y":0,"w":0,"h":0}}
+PASS R49-LANDONLY バッティングセンター（横長の画面しかない場面）：パソコンの窓でも横のキャンバスを中央の列の幅に収める（中身はまだ横長の作り） {"pushed":true,"w":403,"h":226,"x":439,"colW":403,"vis":"visible"}
+11/11 PASS
+EXIT 0

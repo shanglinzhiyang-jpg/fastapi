@@ -1,0 +1,15 @@
+heavy.sh: browser を待つ（見積もりの合計 8600 MiB＋2600／上限 13500・空き 12635 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: browser を 185 秒待って始めた
+AIUI-HOME PASS {"aiui":true,"cards":19,"icons":19,"hero":"351","last":351,"prog":16,"progAll":20,"done":109,"N":140,"lead":true,"expCards":19}
+AIUI-ROSTER PASS {"c":{"rows":6,"cards":6,"faces":6,"same":true,"tblHidden":true,"side":true,"name":"矢野 輝弘","opened":"矢野 輝弘","charts":true,"backTo":"捕手リード"},"b":{"rows":24,"cards":24,"faces":24,"same":true,"tblHidden":true,"side":true,"name":"関本 健太郎","opened":"関本 健太郎","charts":true,"backTo":"打者戦略"},"p":{"rows":24,"cards":24,"faces":24,"same":true,"tblHidden":true,"side":true,"name":"井川 慶","opened":"井川 慶","charts":true,"backTo":"投手戦略"}}
+AIUI-WIDE PASS {"cols":2,"t0":"選手詳細（井川 慶）","t1":"選手詳細（杉山 直久）","on":true,"stay":"投手戦略","opened":"杉山 直久","name":"杉山 直久"}
+AIUI-LOG PASS {"rows":3,"det0":"2004年 日程76　阪神 7－6 巨人","det1":"2004年 日程76　阪神 8－3 広島","n1":"329球","gRows":329,"tiles":["1,001球","211,010球","各600球まで保存"],"visibleOld":0,"opened":"打席一覧"}
+AIUI-PAIR PASS {"cards":24,"rows":24,"o0":1,"o1":true,"ring":"71.2%","orig":"71.2%（1848／2596）","opened":"配球記録"}
+AIUI-TRAIN PASS {"rows":24,"tc":3,"nm":"矢野 輝弘","opened":"矢野 輝弘","trainP":"投手戦略"}
+AIUI-ANALYSIS PASS {"a":{"n":1001,"match":"（534／1001球）","sum":5,"checks":5,"cells":13},"b":{"n":558,"match":"（292／558球）","sum":5,"checks":5,"cells":13},"side":true}
+AIUI-STUDY PASS {"tbl":6,"hiddenP":6,"btns":6,"next":"次の対戦：読売ジャイアンツ"}
+AIUI-HRP PASS {"tiles":["0","0","—"],"R":0,"n":0,"rate":"—","years":1,"tables":5,"seq":null,"nav":"配球分析","open":true}
+AIUI-OTHER PASS {"AI評価":{"lead":true,"lights":true,"page":"rank"},"AI設定":{"lead":true,"lights":true,"page":"settings"}}
+AIUI-OFF PASS {"aiui":false,"cards":19,"expCards":19}
+PAGE-ERR PASS []
+EXIT 0

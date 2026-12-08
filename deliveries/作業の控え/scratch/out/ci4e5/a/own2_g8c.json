@@ -1,0 +1,110 @@
+{
+ "hd": "headless152r",
+ "checks": [
+  {
+   "id": "G-T13",
+   "d": "出力に種・セーブ・エンジンと headless-api.js の sha256・ヘッドレスのフォルダを書いた",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "games": 2,
+    "save": "pq_state.json",
+    "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+    "hd": "headless152r",
+    "engineSha256": "65115103e4d748a69eea3315c62bdb5d613648651eb1964814d745c12ba60eed",
+    "apiSha256": "b9c5b77099173ff5b5ac6f247a99b3f085571242c01d138edbb9f99565757c3e",
+    "mode": "main"
+   }
+  },
+  {
+   "id": "G-T8c",
+   "d": "'all' で1つ・元にもどして1つ進めて混ざった recent で1回呼ぶ：返す試合は自分の試合だけ・excluded.otherGames が数えた数と同じ・行はすべて自分の球団",
+   "st": "PASS",
+   "v": {
+    "tries": 1,
+    "recent": [
+     [
+      "2005/R/36/16/BW/Bu",
+      "BW",
+      "Bu",
+      350
+     ],
+     [
+      "2005/R/37/17/S/G",
+      "S",
+      "G",
+      308
+     ],
+     [
+      "2005/R/37/18/G/T",
+      "G",
+      "T",
+      365
+     ]
+    ],
+    "games": [
+     "2005/R/37/17/S/G",
+     "2005/R/37/18/G/T"
+    ],
+    "otherGames": 1,
+    "expectOther": 1,
+    "total": 363,
+    "expectTotal": 363
+   }
+  },
+  {
+   "id": "G-T8c2",
+   "d": "ほかの試合の key を game に渡す → gameFound 真・試合 0・excluded.otherGames 1",
+   "st": "PASS",
+   "v": {
+    "key": "2005/R/36/16/BW/Bu",
+    "gameFound": true,
+    "games": 0,
+    "otherGames": 1
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "games": 2,
+   "save": "pq_state.json",
+   "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+   "hd": "headless152r",
+   "engineSha256": "65115103e4d748a69eea3315c62bdb5d613648651eb1964814d745c12ba60eed",
+   "apiSha256": "b9c5b77099173ff5b5ac6f247a99b3f085571242c01d138edbb9f99565757c3e",
+   "mode": "main"
+  },
+  "g8c": [
+   {
+    "i": 0,
+    "a": true,
+    "b": true,
+    "got": [
+     3,
+     2
+    ],
+    "recent": [
+     [
+      "2005/R/36/16/BW/Bu",
+      "BW",
+      "Bu",
+      350
+     ],
+     [
+      "2005/R/37/17/S/G",
+      "S",
+      "G",
+      308
+     ],
+     [
+      "2005/R/37/18/G/T",
+      "G",
+      "T",
+      365
+     ]
+    ]
+   }
+  ]
+ }
+}

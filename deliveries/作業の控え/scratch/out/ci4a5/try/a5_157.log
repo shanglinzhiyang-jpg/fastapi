@@ -1,0 +1,7 @@
+heavy.sh: hl を待つ（見積もりの合計 4000 MiB＋4000／上限 13500・空き 12513 MiB・browser 0 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 749 秒待って始めた
+PASS A5-T3 {"innings":5,"innerMarkBefore":true,"export":{"ok":true,"ci4m":false},"exportInning":{"ok":true,"ci4m":false,"err":null},"restore":{"ok":true,"err":null},"innerMarkAfter":false,"exportAfter":{"ok":true,"ci4m":false},"exportInningAfter":{"ok":true,"ci4m":false,"err":null}}
+PASS A5-T5 {"abort":"ok","resume":"ok","before":{"total":3730,"gids":12},"atExport":{"total":3878},"afterAbort":{"total":3730},"afterResume":{"total":148,"n":148,"pre":0,"gids":["k:2004/R/31/2/G/S"]},"hasCi4m":false,"done":true,"endHash":"e1989b8dca122de0","endTotal":1794}
+PASS A5-T6 {"sent":{"pitchout":4,"sign0":3,"sign5":2,"ibb":3},"rej":{"pitchout":0,"ibb":0},"done":true,"cons":31,"manual":12,"manualOther":0,"consPlusManual":43,"consRecs":31,"consRecsExc":0,"reqAdd":1997,"nonConsWithReq":1997,"liveGid":"k:2004/R/31/2/G/S","liveGidK":true,"spanTop":[["k:2004/R/31/2/G/S",76],["2004-R-2-T-C-g14",1],["2004-R-2-D-YB-g15",1],["2004-R-2-L-H-g16",1]],"spans":76,"signRecsAll":1733,"signRecs":17,"signNonCons":0,"signZ0":9,"signSample":[{"z":0,"gid":"k:2004/R/31/2/G/S","cons":1,"exc":null,"agr":{"t":"st","z":0,"c":-0.06626}},{"z":0,"gid":"k:2004/R/31/2/G/S","cons":1,"exc":null,"agr":{"t":"st","z":0,"c":-0.08656}},{"z":0,"gid":"k:2004/R/31/2/G/S","cons":1,"exc":null,"agr":{"t":"s
+INFO A5-T8 {"restore":"ok","done":true,"saveHash":"e1989b8dca122de0","rng":"1674648808","before":3730,"after":1794,"kept":0}
+CI4A5_DONE

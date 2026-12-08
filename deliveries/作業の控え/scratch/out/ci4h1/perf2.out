@@ -1,0 +1,59 @@
+==> wait 17:08:20
+==> perf2_O57ze7_1 17:12:21 busy=0 others=[]
+EXIT perf2_O57ze7_1 0
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2334,"loadEventMs":2295,"loadStateMs":101,"saveMs":261,"dayMs":2502,"frameMedianMs":50,"heapLoadedMB":127.6,"heapAfterDays
+==> perf2_O57zf1_1 17:13:19 busy=0 others=[]
+EXIT perf2_O57zf1_1 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2276,"loadEventMs":2228,"loadStateMs":91,"saveMs":278,"dayMs":2643,"frameMedianMs":33.4,"heapLoadedMB":134.4,"heapAfterDay
+==> perf2_O57zf1sh_1 17:14:19 busy=0 others=[]
+EXIT perf2_O57zf1sh_1 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2340,"loadEventMs":2314,"loadStateMs":106,"saveMs":280,"dayMs":3110,"frameMedianMs":33.3,"heapLoadedMB":127.8,"heapAfterDa
+==> perf2_O57ze7_2 17:15:25 busy=0 others=[]
+EXIT perf2_O57ze7_2 0
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2501,"loadEventMs":2461,"loadStateMs":87,"saveMs":261,"dayMs":2760,"frameMedianMs":33.3,"heapLoadedMB":124.7,"heapAfterDay
+==> perf2_O57zf1_2 17:16:25 busy=0 others=[]
+EXIT perf2_O57zf1_2 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2146,"loadEventMs":2123,"loadStateMs":92,"saveMs":241,"dayMs":2537,"frameMedianMs":33.3,"heapLoadedMB":127.5,"heapAfterDay
+==> perf2_O57zf1sh_2 17:17:23 busy=0 others=[]
+EXIT perf2_O57zf1sh_2 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2182,"loadEventMs":2158,"loadStateMs":132,"saveMs":259,"dayMs":3004,"frameMedianMs":33.3,"heapLoadedMB":127.8,"heapAfterDa
+==> perf2_O57ze7_3 17:18:29 busy=0 others=[]
+EXIT perf2_O57ze7_3 0
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2125,"loadEventMs":2095,"loadStateMs":103,"saveMs":296,"dayMs":2545,"frameMedianMs":33.3,"heapLoadedMB":124.5,"heapAfterDa
+==> perf2_O57zf1_3 17:19:28 busy=0 others=[]
+EXIT perf2_O57zf1_3 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2257,"loadEventMs":2234,"loadStateMs":100,"saveMs":262,"dayMs":2358,"frameMedianMs":33.4,"heapLoadedMB":130,"heapAfterDays
+==> perf2_O57zf1sh_3 17:20:28 busy=0 others=[]
+EXIT perf2_O57zf1sh_3 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2525,"loadEventMs":2474,"loadStateMs":136,"saveMs":284,"dayMs":3033,"frameMedianMs":33.3,"heapLoadedMB":119,"heapAfterDays
+==> perf2_O57ze7_4 17:21:35 busy=0 others=[]
+EXIT perf2_O57ze7_4 0
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2356,"loadEventMs":2318,"loadStateMs":108,"saveMs":267,"dayMs":2449,"frameMedianMs":33.3,"heapLoadedMB":128,"heapAfterDays
+==> perf2_O57zf1_4 17:22:32 busy=0 others=[]
+EXIT perf2_O57zf1_4 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2261,"loadEventMs":2230,"loadStateMs":126,"saveMs":281,"dayMs":2573,"frameMedianMs":33.3,"heapLoadedMB":116.1,"heapAfterDa
+==> perf2_O57zf1sh_4 17:23:32 busy=0 others=[]
+EXIT perf2_O57zf1sh_4 0
+SUMMARY {"file":"dot-npb.O57zf1.html","bytes":51494102,"runs":3,"bootReadyMs":2382,"loadEventMs":2344,"loadStateMs":118,"saveMs":266,"dayMs":3113,"frameMedianMs":33.3,"heapLoadedMB":125,"heapAfterDays
+bootReadyMs 4回の値 {'O57ze7': [2334, 2501, 2125, 2356], 'O57zf1': [2276, 2146, 2257, 2261], 'O57zf1sh': [2340, 2182, 2525, 2382]}
+loadStateMs 4回の値 {'O57ze7': [101, 87, 103, 108], 'O57zf1': [91, 92, 100, 126], 'O57zf1sh': [106, 132, 136, 118]}
+saveMs 4回の値 {'O57ze7': [261, 261, 296, 267], 'O57zf1': [278, 241, 262, 281], 'O57zf1sh': [280, 259, 284, 266]}
+dayMs 4回の値 {'O57ze7': [2502, 2760, 2545, 2449], 'O57zf1': [2643, 2537, 2358, 2573], 'O57zf1sh': [3110, 3004, 3033, 3113]}
+frameMedianMs 4回の値 {'O57ze7': [50, 33.3, 33.3, 33.3], 'O57zf1': [33.4, 33.3, 33.4, 33.3], 'O57zf1sh': [33.3, 33.3, 33.3, 33.3]}
+heapAfterDaysMB 4回の値 {'O57ze7': [319.6, 330, 325.1, 338.9], 'O57zf1': [344.4, 337.7, 348.6, 339.9], 'O57zf1sh': [354, 356.1, 348.8, 355.4]}
+listenersAfterDays 4回の値 {'O57ze7': [127, 127, 127, 127], 'O57zf1': [127, 127, 127, 127], 'O57zf1sh': [127, 127, 127, 127]}
+bootReadyMs 4回の中央 {'O57ze7': 2345.0, 'O57zf1': 2259.0, 'O57zf1sh': 2361.0} legacy/ze7 0.963 shadow/legacy 1.045
+loadStateMs 4回の中央 {'O57ze7': 102.0, 'O57zf1': 96.0, 'O57zf1sh': 125.0} legacy/ze7 0.941 shadow/legacy 1.302
+saveMs 4回の中央 {'O57ze7': 264.0, 'O57zf1': 270.0, 'O57zf1sh': 273.0} legacy/ze7 1.023 shadow/legacy 1.011
+dayMs 4回の中央 {'O57ze7': 2523.5, 'O57zf1': 2555.0, 'O57zf1sh': 3071.5} legacy/ze7 1.012 shadow/legacy 1.202
+frameMedianMs 4回の中央 {'O57ze7': 33.3, 'O57zf1': 33.349999999999994, 'O57zf1sh': 33.3} legacy/ze7 1.002 shadow/legacy 0.999
+heapAfterDaysMB 4回の中央 {'O57ze7': 327.55, 'O57zf1': 342.15, 'O57zf1sh': 354.7} legacy/ze7 1.045 shadow/legacy 1.037
+listenersAfterDays 4回の中央 {'O57ze7': 127.0, 'O57zf1': 127.0, 'O57zf1sh': 127.0} legacy/ze7 1.0 shadow/legacy 1.0
+1日の時間（全部の日をまとめた中央） {'O57ze7': (60, 2508.0), 'O57zf1': (60, 2555.0), 'O57zf1sh': (60, 3076.5)}
+  legacy/ze7 1.019 shadow/legacy 1.204
+参考：4回の中央を同じ予算に当てると legacy FAIL ・shadow の1フレームの間隔 PASS （A-T9 の判定は列 c のまま）
+回 1 legacy/ze7 dayMs 1.056 heap差 24.8
+回 2 legacy/ze7 dayMs 0.919 heap差 7.7
+回 3 legacy/ze7 dayMs 0.927 heap差 23.5
+回 4 legacy/ze7 dayMs 1.051 heap差 1.0
+CI4H1_PERF2_DONE 17:24:35

@@ -1,0 +1,406 @@
+{
+ "html": "dot-npb.O57ze5.html",
+ "data": {
+  "days": [
+   [
+    304,
+    344,
+    320
+   ],
+   [
+    311,
+    296,
+    241
+   ]
+  ],
+  "390_all": {
+   "card": true,
+   "src": true,
+   "tables": [
+    {
+     "id": "plog",
+     "table": 0,
+     "head": "",
+     "firstW": 69.4,
+     "tableW": 498,
+     "rows": 13,
+     "minFont": 11.84,
+     "nwCells": 13,
+     "short": 13,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "plog",
+     "table": 1,
+     "head": "投球前",
+     "firstW": 54.5,
+     "tableW": 643,
+     "rows": 12,
+     "minFont": 11.84,
+     "nwCells": 12,
+     "short": 12,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "bat",
+     "table": 0,
+     "head": "捕手",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 24,
+     "minFont": 11.84,
+     "nwCells": 24,
+     "short": 24,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 0,
+     "head": "検査",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 1,
+     "head": "条件",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 12,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 0,
+     "head": "項目",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 4,
+     "short": 4,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 1,
+     "head": "よく使われた規則（辞書の最初の文面）",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 15,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 2,
+     "head": "ものさし",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 3,
+     "minFont": 11.84,
+     "nwCells": 2,
+     "short": 2,
+     "split": 0,
+     "ex": []
+    }
+   ]
+  },
+  "390_ai": {
+   "card": true,
+   "src": true,
+   "tables": [
+    {
+     "id": "bat",
+     "table": 0,
+     "head": "捕手",
+     "firstW": 83.1,
+     "tableW": 462,
+     "rows": 24,
+     "minFont": 11.84,
+     "nwCells": 24,
+     "short": 24,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 0,
+     "head": "検査",
+     "firstW": 137.2,
+     "tableW": 335,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 1,
+     "head": "条件",
+     "firstW": 64.1,
+     "tableW": 308,
+     "rows": 12,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 0,
+     "head": "項目",
+     "firstW": 172.8,
+     "tableW": 335,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 4,
+     "short": 4,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 1,
+     "head": "よく使われた規則（辞書の最初の文面）",
+     "firstW": 278.8,
+     "tableW": 335,
+     "rows": 15,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 2,
+     "head": "ものさし",
+     "firstW": 76.7,
+     "tableW": 308,
+     "rows": 3,
+     "minFont": 11.84,
+     "nwCells": 2,
+     "short": 2,
+     "split": 0,
+     "ex": []
+    }
+   ]
+  },
+  "320_all": {
+   "card": true,
+   "src": true,
+   "tables": [
+    {
+     "id": "plog",
+     "table": 0,
+     "head": "",
+     "firstW": 69.4,
+     "tableW": 498,
+     "rows": 13,
+     "minFont": 11.84,
+     "nwCells": 13,
+     "short": 13,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "plog",
+     "table": 1,
+     "head": "投球前",
+     "firstW": 54.5,
+     "tableW": 643,
+     "rows": 12,
+     "minFont": 11.84,
+     "nwCells": 12,
+     "short": 12,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "bat",
+     "table": 0,
+     "head": "捕手",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 24,
+     "minFont": 11.84,
+     "nwCells": 24,
+     "short": 24,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 0,
+     "head": "検査",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 1,
+     "head": "条件",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 12,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 0,
+     "head": "項目",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 4,
+     "short": 4,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 1,
+     "head": "よく使われた規則（辞書の最初の文面）",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 15,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 2,
+     "head": "ものさし",
+     "firstW": 0,
+     "tableW": 0,
+     "rows": 3,
+     "minFont": 11.84,
+     "nwCells": 2,
+     "short": 2,
+     "split": 0,
+     "ex": []
+    }
+   ]
+  },
+  "320_ai": {
+   "card": true,
+   "src": true,
+   "tables": [
+    {
+     "id": "bat",
+     "table": 0,
+     "head": "捕手",
+     "firstW": 83.1,
+     "tableW": 462,
+     "rows": 24,
+     "minFont": 11.84,
+     "nwCells": 24,
+     "short": 24,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 0,
+     "head": "検査",
+     "firstW": 105.8,
+     "tableW": 265,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "aud",
+     "table": 1,
+     "head": "条件",
+     "firstW": 54.8,
+     "tableW": 238,
+     "rows": 12,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 0,
+     "head": "項目",
+     "firstW": 136.6,
+     "tableW": 265,
+     "rows": 9,
+     "minFont": 11.84,
+     "nwCells": 4,
+     "short": 4,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 1,
+     "head": "よく使われた規則（辞書の最初の文面）",
+     "firstW": 220.4,
+     "tableW": 265,
+     "rows": 15,
+     "minFont": 11.84,
+     "nwCells": 0,
+     "short": 0,
+     "split": 0,
+     "ex": []
+    },
+    {
+     "id": "dict",
+     "table": 2,
+     "head": "ものさし",
+     "firstW": 59.9,
+     "tableW": 238,
+     "rows": 3,
+     "minFont": 11.84,
+     "nwCells": 2,
+     "short": 2,
+     "split": 0,
+     "ex": []
+    }
+   ]
+  }
+ },
+ "errs": []
+}

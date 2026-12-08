@@ -1,0 +1,28 @@
+==> id157_2004G_101 02:18:54
+EXIT id157_2004G_101 0 end=02:18:57
+IDENT headless157 ci4s-v1 200 1f8713073e45fae1 hadLg 0
+==> idk1_2004G_101 02:18:57
+EXIT idk1_2004G_101 0 end=02:18:59
+IDENT hl_b12k1 ci4s-v2 200 1f8713073e45fae1 hadLg 0
+==> idcmp_2004G_101 02:18:59
+EXIT idcmp_2004G_101 0 end=02:18:59
+IDENT_CMP {"a":"id157_2004G_101.json","b":"idk1_2004G_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"1f8713073e45fae1","allB":"1f8713073e45fae1","same":true}
+==> id157_2011F_101 02:18:59
+EXIT id157_2011F_101 0 end=02:19:01
+IDENT headless157 ci4s-v1 200 779dbcfda101e7b0 hadLg 0
+==> idk1_2011F_101 02:19:01
+EXIT idk1_2011F_101 0 end=02:19:03
+IDENT hl_b12k1 ci4s-v2 200 779dbcfda101e7b0 hadLg 0
+==> idcmp_2011F_101 02:19:03
+EXIT idcmp_2011F_101 0 end=02:19:03
+IDENT_CMP {"a":"id157_2011F_101.json","b":"idk1_2011F_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"779dbcfda101e7b0","allB":"779dbcfda101e7b0","same":true}
+==> lg_2004G_101 02:19:03
+EXIT lg_2004G_101 0 end=02:21:13
+LG {"games":841,"maxDiff":0,"err":0,"again":267579,"againBad":0,"endLgHr":0.030388994988584314,"endLeague":{"hr":0.030581498193592876,"bb":0.08937592756382388,"k":0.17692296160822701},"endGap":-0.00019250320500856233}
+LG_OK
+==> lg_2011F_101 02:21:13
+==> lg_2011F_101 02:30:22
+EXIT lg_2011F_101 0 end=02:33:06
+LG {"games":865,"maxDiff":0,"err":0,"again":257072,"againBad":0,"endLgHr":0.01197084153904941,"endLeague":{"hr":0.01177879816330605,"bb":0.06987422639249351,"k":0.17921587296712072},"endGap":0.00019204337574336115}
+LG_OK
+B12PRE_DONE 02:33:06

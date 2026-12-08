@@ -1,0 +1,16 @@
+==> wait_idle 12:11:57
+==> t8 13:09:58
+EXIT t8_152m_1 0 busy_before 0 busy_after 0
+EXIT t8_152n_1 0 busy_before 0 busy_after 0
+EXIT t8_152m_2 0 busy_before 0 busy_after 0
+EXIT t8_152n_2 0 busy_before 0 busy_after 0
+EXIT t8_152m_3 0 busy_before 0 busy_after 0
+EXIT t8_152n_3 0 busy_before 0 busy_after 0
+EXIT t8_152m_4 0 busy_before 0 busy_after 0
+EXIT t8_152n_4 0 busy_before 0 busy_after 0
+EXIT t8_152m_5 0 busy_before 0 busy_after 0
+EXIT t8_152n_5 0 busy_before 0 busy_after 0
+EXIT t8_cmp 0
+中央値の比 152n÷152m 1.0056
+D-T8 PASS
+CI4E_T8_DONE 13:11:24

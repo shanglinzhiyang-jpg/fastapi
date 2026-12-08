@@ -1,0 +1,11 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 13358 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: line 60: /proc/4678/cmdline: No such file or directory
+heavy.sh: hl を 113 秒待って始めた
+PASS A2-COND {"seed":31,"hd":"headless152y","ref":null,"parts":["t8ab","t8c","t8d","t8e","t8h"],"engineSha256":"152fa2ad78549d724d15d98839f0a026fe2b64de14ab1b6f26c4214a618306d4","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","node":"v22.23.5"}
+PASS A2-T8a {"aTotal":3730,"afterLoad":{"n":0,"total":0,"since":null,"seen":0},"afterDay":{"total":3749,"n":3749,"games":["2004-R-7-BW-H-g46","2004-R-7-C-S-g45","2004-R-7-F-Bu-g47","2004-R-7-G-D-g43","2004-R-7-L-M-g48","2004-R-7-YB-T-g44","2004-R-8-BW-H-g52","2004-R-8-C-S-g51","2004-R-8-F-Bu-g53","2004-R-8-G-D-g49","2004-R-8-L-M-g54","2004-R-8-YB-T-g50"]},"ref":{"n":3749,"games":["2004-R-7-BW-H-g46","2004-R-7-C-S-g45","2004-R-7-F-Bu-g47","2004-R-7-G-D-g43","2004-R-7-L-M-g48","2004-R-7-YB-T-g44","2004-R-8-BW-H-g52","2004-R-8-C-S-g51","2004-R-8-F-Bu-g53","2004-R-8-G-D-g49","2004-R-8-L-M-g54","2004-R-8-YB-T-g50"]},"overlapA":[]}
+PASS A2-T8b {"n":0,"total":0,"seen":0,"games":0}
+PASS A2-T8c {"adv":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処理）","stateUnchanged":true},"inject":{"calls":2,"threw":1},"sameState":true,"day":[2,2],"total":[3730,3730],"n":[3730,3730],"same":true}
+PASS A2-T8d {"pre":3730,"mid":3792,"midN":3792,"post":3730,"same":true,"markBytes":1011,"liveExportBytes":5708836,"liveExportHasCi4m":true,"abort":true}
+PASS A2-T8e {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"dup":0,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"err":0,"hookAlive":true,"restored":{"inning":2,"half":"top"},"steps":[21,57]}
+PASS A2-T8h {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"liveRecsBeforeRestore":84,"liveRecsAfterRestore":55,"dup":0,"rebuilt":[0,1,1],"rebuiltDrop":84,"dupKey":0,"err":0,"restored":{"ok":true,"inn":2,"bottom":false,"seed":null},"totalBefore":3814,"totalMid":3785,"steps":[21,57]}
+SUMMARY {"PASS":7}

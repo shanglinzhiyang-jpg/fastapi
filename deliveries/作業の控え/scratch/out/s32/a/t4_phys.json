@@ -1,0 +1,76 @@
+{
+ "hd": "headless157",
+ "args": {
+  "games": 30,
+  "seed": 21,
+  "team": "G",
+  "ci4": null,
+  "phys": "physics-v1"
+ },
+ "checks": [
+  {
+   "id": "S3-T4a",
+   "d": "HL_PDB と plogRow（足した値）を1球ずつ：試合の並びが合う試合を見つけ、PDB にある球の 100% で at・az・it・iz・src・rej が同じ（hx 1 の球）",
+   "st": "PASS",
+   "v": {
+    "hasX": true,
+    "plogGames": 179,
+    "pdbGames": 179,
+    "gMatched": 179,
+    "gUnmatched": 0,
+    "plogPitches": 59229,
+    "pdbPitches": 59229,
+    "compared": 59229,
+    "hx1": 59229,
+    "hx0": 0,
+    "eq": {
+     "at": 59229,
+     "az": 59229,
+     "it": 59229,
+     "iz": 59229,
+     "src": 59229,
+     "rej": 59229
+    },
+    "bad": []
+   }
+  },
+  {
+   "id": "S3-T4b",
+   "d": "1035 の詳しい記録（S.ai1035.recent の行）と1球ずつ：ag・source・reject が 100% 同じ（hx 1 の球）",
+   "st": "PASS",
+   "v": {
+    "hasX": true,
+    "recentGames": 3,
+    "matched": 3,
+    "compared": 1111,
+    "eq": {
+     "ag": 1111,
+     "src": 1111,
+     "rej": 1111
+    },
+    "bad": []
+   }
+  },
+  {
+   "id": "S3-T4c",
+   "d": "申告敬遠の球（ibb 1）が src＝M（hx 1 の球）。申告敬遠が1球も無ければ不成立",
+   "st": "PASS",
+   "v": {
+    "hasX": true,
+    "ibb": 24,
+    "ibbWithX": 24,
+    "ibbSrcM": 24
+   }
+  }
+ ],
+ "data": {
+  "y": 2004,
+  "np": 59229,
+  "srcCount": {
+   "C": 55186,
+   "P": 4019,
+   "M": 24
+  },
+  "engineErrors": 0
+ }
+}

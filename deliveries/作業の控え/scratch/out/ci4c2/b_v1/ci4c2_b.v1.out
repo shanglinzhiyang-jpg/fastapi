@@ -1,0 +1,11 @@
+==> ui8_O57zf3_1 20:41:15 others=[6]
+EXIT ui8_O57zf3_1 0 end=20:42:54
+CI4K_UI8_DONE errs 0
+==> ui8_O57zf4_1 20:42:54 others=[5]
+EXIT ui8_O57zf4_1 0 end=20:43:46
+CI4K_UI8_DONE errs 0
+==> ui8_O57zf3_2 20:43:46 others=[5]
+Terminated
+EXIT ui8_O57zf3_2 143 end=20:44:07
+ERR page.screenshot: Target page, context or browser has been closed
+==> ui8_O57zf4_2 20:44:07 others=[5]

@@ -1,0 +1,12 @@
+A3-T7 2004 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T7 2004 shadow 152u と同じ n 152u 268005 152w 268005 err 0 rebuilt 0 dupKey 0 noN 3439 PASS
+A3-T7 2004 shadow 152u と同じ n 152u 268005 152w 268005 err 0 rebuilt 0 dupKey 0 noN 3439 PASS
+A3-T7 2004 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T10 ヘッドレス（1シーズン） 2004 shadow/legacy 1.283 (1.5 以内) legacy 152w/152u 0.848 (1.05 以内) ms 152w [111749, 145683, 149031, 118008] 152u [137151, 174107, 166348, 133903] PASS
+A3-T7 2011 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T7 2011 shadow 152u と同じ n 152u 259455 152w 259455 err 0 rebuilt 0 dupKey 0 noN 855 PASS
+A3-T7 2011 shadow 152u と同じ n 152u 259455 152w 259455 err 0 rebuilt 0 dupKey 0 noN 855 PASS
+A3-T7 2011 legacy 152u と同じ n 152u 0 152w 0 err 0 rebuilt 0 dupKey 0 noN 0 PASS
+A3-T10 ヘッドレス（1シーズン） 2011 shadow/legacy 1.215 (1.5 以内) legacy 152w/152u 0.939 (1.05 以内) ms 152w [119516, 150609, 162019, 137887] 152u [141026, 155090, 157469, 133192] PASS
+A3-T7 全体 PASS
+A3-T10 ヘッドレス（1シーズン） 全体 PASS

@@ -1,0 +1,10 @@
+bootReadyMs {'O57ze7': 2453, 'O57zf1': 2227, 'O57zf1sh': 2391} legacy/ze7 0.908 shadow/legacy 1.074
+loadStateMs {'O57ze7': 128, 'O57zf1': 91, 'O57zf1sh': 92} legacy/ze7 0.711 shadow/legacy 1.011
+saveMs {'O57ze7': 324, 'O57zf1': 282, 'O57zf1sh': 295} legacy/ze7 0.87 shadow/legacy 1.046
+dayMs {'O57ze7': 2627, 'O57zf1': 2754, 'O57zf1sh': 2889} legacy/ze7 1.048 shadow/legacy 1.049
+frameMedianMs {'O57ze7': 33.3, 'O57zf1': 33.4, 'O57zf1sh': 33.3} legacy/ze7 1.003 shadow/legacy 0.997
+heapAfterDaysMB {'O57ze7': 319.8, 'O57zf1': 331.9, 'O57zf1sh': 356.7} legacy/ze7 1.038 shadow/legacy 1.075
+listenersAfterDays {'O57ze7': 127, 'O57zf1': 127, 'O57zf1sh': 127} legacy/ze7 1.0 shadow/legacy 1.0
+A-T9 ブラウザ legacy の予算 FAIL
+A-T9 ブラウザ shadow の1フレームの間隔 PASS
+errors {'O57ze7': [], 'O57zf1': [], 'O57zf1sh': []}

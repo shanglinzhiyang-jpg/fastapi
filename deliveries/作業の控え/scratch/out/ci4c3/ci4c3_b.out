@@ -1,0 +1,93 @@
+WAIT ci4a4_b/f282 21:34:36
+==> ui9_O57zf7_1 23:58:12 others=[7]
+EXIT ui9_O57zf7_1 0 end=00:01:05 others_end=[6]
+CI4K_UI8_DONE errs 0
+==> ui9_O57zf8_1 00:01:05 others=[6]
+EXIT ui9_O57zf8_1 0 end=00:04:03 others_end=[5]
+CI4K_UI8_DONE errs 0
+==> ui9_O57zf7_2 00:04:03 others=[5]
+EXIT ui9_O57zf7_2 0 end=00:06:58 others_end=[10]
+CI4K_UI8_DONE errs 0
+==> ui9_O57zf8_2 00:06:58 others=[15]
+EXIT ui9_O57zf8_2 0 end=00:09:10 others_end=[10]
+CI4K_UI8_DONE errs 0
+EXIT judge_c2 0
+PASS L-T4 {'days': [[304, 403, 317], [265, 324, 303]], 'daysSame': True, 'tables': 28, 'hashNotSame': []}
+PASS L-T5(a) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+FAIL L-T5(c) {'390_all': False, '390_ai': False, '320_all': False, '320_ai': False}
+PASS L-T5(d) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(e) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5 2回目の組と同じ判定 {'sameVisible': {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}}
+PASS L-T6(a) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(c) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(d) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(e) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T7(a) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T7(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+EXIT judge_c3 0
+横に動く表の数 6 6 合わない [] []
+M-T5 PASS
+EXIT compose 0
+OK scr (1112, 7740)
+OK an (2432, 7718)
+==> sh_O57zf7_d1 00:09:13 others=[13]
+EXIT sh_O57zf7_d1 0 end=00:12:49 others_end=[10]
+==> sh_O57zf7_d0 00:12:49 others=[10]
+EXIT sh_O57zf7_d0 0 end=00:14:35 others_end=[10]
+==> sh_O57zf8_d1 00:14:35 others=[10]
+EXIT sh_O57zf8_d1 0 end=00:17:44 others_end=[10]
+==> sh_O57zf8_d0 00:17:44 others=[10]
+EXIT sh_O57zf8_d0 0 end=00:18:43 others_end=[10]
+state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [47, 47, 70, 783, 662, 72], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [46, 536, 55, 34, 49, 399], 0)
+state_hash d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+==> qa_O57zf7 00:18:43 others=[10]
+EXIT qa_O57zf7 0 end=00:22:29 others_end=[16]
+==> qa_O57zf8 00:22:29 others=[14]
+EXIT qa_O57zf8 0 end=00:26:08 others_end=[13]
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> real_O57zf7 00:26:08 others=[10]
+EXIT real_O57zf7 0 end=00:27:06 others_end=[10]
+PASS K-3a 読むだけの命令で roChanged が 0（乱数・時計・演出の乱数が変わらない） {"roChanged":0}
+SUMMARY pass 11 fail 0
+==> real_O57zf8 00:27:06 others=[10]
+EXIT real_O57zf8 0 end=00:28:46 others_end=[9]
+PASS K-3a 読むだけの命令で roChanged が 0（乱数・時計・演出の乱数が変わらない） {"roChanged":0}
+SUMMARY pass 11 fail 0
+EXIT real_cmp 0
+O57zf7 {'PASS': 11} O57zf8 {'PASS': 11}
+合否がちがう 0
+==> ui4_O57zf7_1 00:28:46 others=[12]
+EXIT ui4_O57zf7_1 0 end=00:37:38 others_end=[13]
+PASS ERR []
+SUMMARY pass 5 fail 0
+==> ui4_O57zf8_1 00:37:38 others=[13]
+EXIT ui4_O57zf8_1 0 end=00:45:32 others_end=[12]
+PASS ERR []
+SUMMARY pass 5 fail 0
+==> ui4_O57zf7_2 00:45:32 others=[12]
+EXIT ui4_O57zf7_2 0 end=00:52:50 others_end=[13]
+PASS ERR []
+SUMMARY pass 4 fail 1
+==> ui4_O57zf8_2 00:52:50 others=[9]
+EXIT ui4_O57zf8_2 0 end=01:06:03 others_end=[14]
+PASS ERR []
+SUMMARY pass 5 fail 0
+==> ui4_O57zf7_3 01:06:03 others=[14]
+EXIT ui4_O57zf7_3 0 end=01:19:16 others_end=[8]
+PASS ERR []
+SUMMARY pass 5 fail 0
+==> ui4_O57zf8_3 01:19:16 others=[8]
+EXIT ui4_O57zf8_3 0 end=01:26:04 others_end=[13]
+PASS ERR []
+SUMMARY pass 5 fail 0
+EXIT p1_cmp 0
+値の数 12 12 中央 1回目 139.5 130.0 比 0.932 （参考）描きなおし 72.0 62.0 比 0.861
+M-T8 PASS
+CI4C3_B_DONE 01:26:04

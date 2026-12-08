@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 8600 MiB＋4000／上限 13500・空き 12896 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: hl を 490 秒待って始めた
+INFO D-T2c {"fp":{"save":"7d397aa5ea5496ec","rng":"48102682","clk":"1.7600000000000013","recent":"da1af34c5dad88b5","plog":"032e548e82e8c75d","games":3,"rows":827}}
+INFO BASE {"reasons":2442,"condSkip":1138,"skipSum":1213}

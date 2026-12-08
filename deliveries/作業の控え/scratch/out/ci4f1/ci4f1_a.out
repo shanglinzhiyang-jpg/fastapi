@@ -1,0 +1,29 @@
+==> same_hl 15:27:35
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 15:40:09
+EXIT quick 0
+EXIT qcmp22 0
+E-T2(b) PASS
+==> own2_152s 15:50:04
+EXIT own2_152s 0
+CI4_OWN2_DONE
+EXIT own2_cmp 0
+G-T6a v same {"ownKey": "2005/R/34/11/YB/G", "games": ["2005/R/34/11/YB/G"], "gameAsked": "2005/R/34/11/YB/G", "gameFound": true, "total": 160, "expect": 160}
+G-T10b h0 same "e176d2f9cb6c4640"
+H-T2(c) PASS
+152r {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 152s {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
+==> fix2_152s 15:51:45
+EXIT fix2_152s 0
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+152r {'PASS': 31, 'UNVERIFIED': 1} 152s {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152s 15:51:47
+EXIT memo_152s 0
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+152r {'PASS': 4, 'INFO': 1} 152s {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+CI4F1_A_DONE 15:51:54

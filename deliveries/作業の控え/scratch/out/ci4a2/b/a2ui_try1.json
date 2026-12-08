@@ -1,0 +1,48 @@
+{
+ "html": "dot-npb.O57zf2.html",
+ "shots": [
+  "a2t10_stop_390.png",
+  "a2t10_pick_390.png",
+  "a2t10_opt_390.png"
+ ],
+ "checks": [
+  {
+   "id": "A2-T10a[390]",
+   "d": "知らないモード（ci4-x）のセーブで「次の日へ」：日付が進まない、窓の題名が「CI4（捕手の新しい評価）の設定」、BP_LASTERR の文が「CI4_MODE：」で始まる、DAYTX の記録の最後が ci4 の印つき（縦 390、写真）",
+   "st": "PASS",
+   "v": {
+    "day": [
+     126,
+     126
+    ],
+    "shown": {
+     "kind": "info",
+     "title": "CI4（捕手の新しい評価）の設定",
+     "lines": [
+      "「次の日へ」の処理の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。",
+      "日付・練習・試合・二軍・成績・乱数は、何も進めていない。",
+      "理由：知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定の「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる",
+      "設定の「プレーの設定」を開くと legacy にもどせる（ヘッドレスは setCi4Mode で legacy か shadow を選びなおす）。"
+     ],
+     "items": []
+    },
+    "said": [
+     "CI4 のモードが使えないので、進めずに止めた"
+    ],
+    "lastErr": "CI4_MODE：知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定",
+    "daytxLast": {
+     "kind": "stop",
+     "where": "「次の日へ」の処理",
+     "at": "2026-12-07T18:06:31.846Z",
+     "mode": "ci4-x",
+     "msg": "知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定の「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる",
+     "day": 126,
+     "ci4": true
+    },
+    "file": "a2t10_stop_390.png"
+   }
+  }
+ ],
+ "data": {},
+ "err": "page.evaluate: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-o4qBMb --remote-debugging-pipe --no-startup-window\n<launched> pid=18654\n[pid=18654][err] [1207/180622.651450:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=18654][err] [1207/180622.651511:WARNING:dbus/object_proxy.cc:439] Failed to connect to NameOwnerChanged signal for object: /org/freedesktop/portal/desktop\n[pid=18654][err] [1207/180622.651531:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=18654][err] [1207/180622.651550:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=18654][err] [1207/180622.652069:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=18654][err] [1207/180622.652090:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=18654][err] [1207/180622.652099:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=18654][err] [1207/180622.652110:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=18654][err] [1207/180622.661696:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=18654][err] [1207/180622.661757:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=18654][err] [1207/180622.661898:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:209] Floss manager service not available, cannot set Floss enable/disable.\n[pid=18654][err] [1207/180622.664288:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=18654][err] [1207/180622.688510:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices\n[pid=18654][err] [1207/180622.693796:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.\n[pid=18654][err] [1207/180631.847186:INFO:CONSOLE:139298] \"[daytx] stop 「次の日へ」の処理：知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定の「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる\", source: file:///tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/dot-npb.O57zf2.html (139298)\n[pid=18654] <gracefully close start>\n[pid=18654] <forcefully close>\n[pid=18654] <kill>\n[pid=18654] <will force kill>\n    at nextDay (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4a2/ci4_a2ui.js:33:34)\n    at /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4a2/ci4_a2ui.js:60:76"
+}

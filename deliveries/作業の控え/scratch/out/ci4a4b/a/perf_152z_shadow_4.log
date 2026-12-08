@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 11703 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: line 60: /proc/2879/cmdline: No such file or directory
+heavy.sh: hl を 241 秒待って始めた
+PERF {"hd":"headless152z","mode":"shadow","ms":26578.276999,"cpuMs":25762.48,"userMs":25292.421,"sysMs":470.059,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":315,"max":20179,"bin":10}}

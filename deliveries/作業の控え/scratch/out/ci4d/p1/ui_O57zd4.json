@@ -1,0 +1,279 @@
+{
+ "checks": [
+  {
+   "id": "P-1",
+   "d": "欄を開く時間：1回目 500 ms 以下・2回目以降（開いたまま画面を開きなおす）100 ms 以下",
+   "st": "PASS",
+   "v": {
+    "firsts": [
+     290,
+     111,
+     152,
+     93
+    ],
+    "redraws": [
+     25,
+     93
+    ],
+    "rows": [
+     27,
+     39,
+     21,
+     30
+    ]
+   }
+  },
+  {
+   "id": "U-1a",
+   "d": "縦 390・360・320：画面が横にはみ出さない・切れた文字が無い（表は横に動かせる入れ物の中なら可）",
+   "st": "PASS",
+   "v": {
+    "bad": []
+   }
+  },
+  {
+   "id": "U-1b",
+   "d": "いちばん小さい文字の大きさ（記録だけ。判定は写真と審査で）",
+   "st": "INFO",
+   "v": {
+    "390:plog": [
+     10.56,
+     "TH：球数"
+    ],
+    "390:plog_c": [
+     10.56,
+     "TH：球数"
+    ],
+    "390:bat": [
+     10.56,
+     "TH：捕手"
+    ],
+    "390:aud": [
+     10.56,
+     "TH：検査"
+    ],
+    "390:dict": [
+     10.56,
+     "TH：項目"
+    ],
+    "360:plog": [
+     10.56,
+     "TH：球数"
+    ],
+    "360:plog_c": [
+     10.56,
+     "TH：球数"
+    ],
+    "360:bat": [
+     10.56,
+     "TH：捕手"
+    ],
+    "360:aud": [
+     10.56,
+     "TH：検査"
+    ],
+    "360:dict": [
+     10.56,
+     "TH：項目"
+    ],
+    "320:plog": [
+     10.56,
+     "TH：球数"
+    ],
+    "320:plog_c": [
+     10.56,
+     "TH：球数"
+    ],
+    "320:bat": [
+     10.56,
+     "TH：捕手"
+    ],
+    "320:aud": [
+     10.56,
+     "TH：検査"
+    ],
+    "320:dict": [
+     10.56,
+     "TH：項目"
+    ]
+   }
+  },
+  {
+   "id": "ERR",
+   "d": "画面のエラーなし",
+   "st": "PASS",
+   "v": []
+  }
+ ],
+ "data": {
+  "p1": {
+   "plogFirst": {
+    "ms": 290.2000000011176,
+    "rows": 27,
+    "kids": 3
+   },
+   "plogRedraw": [
+    24.90000000037253
+   ],
+   "batFirst": {
+    "ms": 110.59999999962747,
+    "rows": 39,
+    "kids": 5
+   },
+   "audFirst": {
+    "ms": 151.80000000074506,
+    "rows": 21,
+    "kids": 3
+   },
+   "dictFirst": {
+    "ms": 93.20000000111759,
+    "rows": 30,
+    "kids": 5
+   },
+   "aiRedraw": [
+    92.5
+   ]
+  },
+  "u1": {
+   "390:plog": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:plog_c": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:bat": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：捕手",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:aud": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：検査",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:dict": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：項目",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "360:plog": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:plog_c": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:bat": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：捕手",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:aud": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：検査",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:dict": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：項目",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "320:plog": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:plog_c": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:bat": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：捕手",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:aud": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：検査",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:dict": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：項目",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   }
+  }
+ },
+ "summary": {
+  "pass": 3,
+  "fail": 0
+ }
+}

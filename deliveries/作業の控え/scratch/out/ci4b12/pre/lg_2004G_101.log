@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 12000 MiB＋4000／上限 13500・空き 11973 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+heavy.sh: hl を 6 秒待って始めた
+LG {"games":841,"maxDiff":0,"err":0,"again":267579,"againBad":0,"endLgHr":0.030388994988584314,"endLeague":{"hr":0.030581498193592876,"bb":0.08937592756382388,"k":0.17692296160822701},"endGap":-0.00019250320500856233}
+LG_OK

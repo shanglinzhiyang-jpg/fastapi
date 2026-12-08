@@ -1,0 +1,11 @@
+PASS "///0/JPN/p0_" null null -> INTL
+PASS "///0/p3_/JPN" null null -> INTL
+PASS "///0/XA/XB" null null -> EX
+PASS "///0/XB/XA" null null -> EX
+PASS "///0/RED/WHT" null null -> ?
+PASS null null null -> ?
+PASS "" null null -> ?
+PASS "///0/JPN/p0_" KS null -> KS
+PASS "///0/XA/XB" null FJ -> FJ
+PASS "2004/R/31/2/G/S" null null -> ?
+10/10

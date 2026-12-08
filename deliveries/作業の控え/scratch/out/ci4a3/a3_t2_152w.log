@@ -1,0 +1,3 @@
+PASS A3-T2 {"kinds":[["2004-KS-G-1","2004/KS//0/RED/WHT",358],["2004-KS-G-2","2004/KS//0/RED/WHT",330],["2004-KS-T-1","2004/KS//0/RED/WHT",289]],"sumN":977,"live":977,"games":3,"rebuilt":0,"rebuiltDrop":0,"ksN":977,"dupKey":0,"keyDup":0,"configHash":"43ac6556"}
+CI4A3_DONE
+EXIT 0

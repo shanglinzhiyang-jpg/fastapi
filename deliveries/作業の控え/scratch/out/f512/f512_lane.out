@@ -1,0 +1,61 @@
+==> run_o154 22:49:25 others=[4]
+EXIT run_o154 143 end=23:09:29 others_end=[4]
+RUN_DONE o154 5
+==> run_n155 23:09:29 others=[4]
+EXIT run_n155 0 end=23:10:55 others_end=[4]
+RUN_DONE n155 5
+==> judge 23:10:55 others=[4]
+EXIT judge 0 end=23:11:33 others_end=[4]
+PASS F512-T2a-e {"tmpG":0,"live":5,"oldTmpG":5}
+PASS F512-T2c-e {"diffs":38,"allowed":38,"bad":[],"rngSame":true,"clockSame":true,"truncated":false}
+==> t6 23:11:33 others=[4]
+EXIT t6 0 end=23:12:15 others_end=[4]
+PASS F512-T6b {"diffs":7,"allowed":7,"bad":[],"rngSame":true,"clockSame":true,"truncated":false}
+PASS F512-T6c {"diffs":0,"allowed":0,"bad":[],"rngSame":true,"clockSame":true,"truncated":false}
+==> t5 23:12:15 others=[4]
+EXIT t5 0 end=23:15:29 others_end=[5]
+PASS F512-T5 {"tmpG":0,"G":{"i":12,"g":"2004-R-2-G-S-g13","d":721533,"h":"G","a":"S","n":351,"sl":3029,"xl":1404,"xo":null,"xb":0},"G0":{"i":12,"g":"2004-R-2-G-S-g13","d":721533,"h":"G","a":"S","n":351,"sl":3029,"xl":1404,"xo":null,"xb":0},"sameSX":true,"steps
+==> t10 23:15:29 others=[5]
+EXIT t10 0 end=23:18:09 others_end=[5]
+PASS F512-T10 {"games":840,"pitches":267836,"liveGames":0,"noTmp":{"med":0.261172,"max":1.490738},"withTmp":{"med":0.395489,"max":5.76954}}
+==> same_hl 23:18:09 others=[5]
+EXIT same_hl 0 end=23:27:28 others_end=[5]
+SAME-ALL PASS
+==> quick_155 23:27:28 others=[5]
+EXIT quick_155 0 end=23:31:57 others_end=[6]
+EXIT qcmp22 0
+ちがう所 0
+==> fix2_155 23:31:57 others=[11]
+EXIT fix2_155 0 end=23:36:43 others_end=[5]
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）。検査で記録が変わらない {"row
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+154 {'PASS': 31, 'UNVERIFIED': 1} 155 {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_155 23:36:43 others=[5]
+EXIT memo_155 0 end=23:38:05 others_end=[5]
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":0,"n":23}
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+154 {'PASS': 4, 'INFO': 1} 155 {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+==> br_O57zf8 23:38:05 others=[5]
+EXIT br_O57zf8 0 end=23:44:34 others_end=[3]
+F512_BR dot-npb.O57zf8.html UNVERIFIED started=true lvDone=undefined liveNew=0
+==> br_O57zf9 23:44:34 others=[3]
+EXIT br_O57zf9 0 end=23:49:12 others_end=[6]
+F512_BR dot-npb.O57zf9.html UNVERIFIED started=true lvDone=undefined liveNew=0
+==> sh_O57zf9_d1 23:49:12 others=[8]
+EXIT sh_O57zf9_d1 0 end=23:50:46 others_end=[6]
+==> sh_O57zf9_d0 23:50:46 others=[6]
+EXIT sh_O57zf9_d0 0 end=23:54:01 others_end=[7]
+==> sh_O57zf8_d1 23:54:01 others=[7]
+EXIT sh_O57zf8_d1 0 end=23:55:52 others_end=[7]
+==> sh_O57zf8_d0 23:55:52 others=[7]
+EXIT sh_O57zf8_d0 0 end=23:56:43 others_end=[10]
+state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [37, 15, 43, 60, 42, 565], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [56, 56, 57, 656, 70, 64], 0)
+state_hash d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+==> t4 23:56:43 others=[7]
+EXIT t4 0 end=00:00:00 others_end=[7]
+UNVERIFIED F512-T4 {"searched":[{"seed":21,"days":0,"found":false},{"seed":22,"days":0,"found":false},{"seed":23,"days":0,"found":false},{"seed":24,"days":0,"found":false},{"seed":25,"days":0,"found":false},{"seed":26,"days":0,"found":false},{"seed":27,"days":
+F512_DONE 00:00:00

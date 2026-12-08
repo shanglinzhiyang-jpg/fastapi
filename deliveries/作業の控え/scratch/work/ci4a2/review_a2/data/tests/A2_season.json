@@ -1,0 +1,197 @@
+{
+ "hd": "headless152v",
+ "checks": [
+  {
+   "id": "A2-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "hd": "headless152v",
+    "ref": null,
+    "parts": [
+     "season"
+    ],
+    "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A2-T9a",
+   "d": "1シーズン（2004 巨人 種 21、shadow）：summary.n ＋ coverage.noN ＝ 元の leadCommit が戻った回数（試験の包みで数えた）。err 0",
+   "st": "PASS",
+   "v": {
+    "finish": "ok",
+    "n": 268005,
+    "noN": 3439,
+    "sum": 271444,
+    "ret": 271444,
+    "retShadow": 268005,
+    "noNRetByHook": 3439,
+    "err": 0,
+    "lastErr": null,
+    "ms": 34
+   }
+  },
+  {
+   "id": "A2-T9b",
+   "d": "coverage.noNKind の和 ＝ coverage.noN、coverage.byKind の n の和 ＝ summary.n",
+   "st": "PASS",
+   "v": {
+    "noNKind": {
+     "?": 3439
+    },
+    "noN": 3439,
+    "byKind": {
+     "R": {
+      "n": 267667,
+      "reqN": 267559,
+      "sameReq": 6454
+     },
+     "FR": {
+      "n": 338,
+      "reqN": 338,
+      "sameReq": 7
+     }
+    },
+    "n": 268005,
+    "evaluated": 268005,
+    "manual": 108,
+    "cons": 0,
+    "rebuilt": 0,
+    "dupKey": 0,
+    "dropped": 248248,
+    "records": 19757
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "hd": "headless152v",
+   "ref": null,
+   "parts": [
+    "season"
+   ],
+   "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "node": "v22.23.5"
+  },
+  "season": {
+   "ms": 34,
+   "ret": 271444,
+   "retShadow": 268005,
+   "games": 853,
+   "noNGames": 12,
+   "noNRet": 3439,
+   "shadowGames": 841,
+   "summary": {
+    "model": "ci4s-v0",
+    "depth": 2,
+    "configHash": "43ac6556",
+    "since": {
+     "y": 2004,
+     "gid": "2004-R-0-G-S-g1"
+    },
+    "seen": 268005,
+    "n": 268005,
+    "err": 0,
+    "lastErr": null,
+    "manual": 108,
+    "cons": 0,
+    "consReqN": 0,
+    "consSameReq": 0,
+    "consSameReqRate": null,
+    "reqN": 267897,
+    "sameReq": 6461,
+    "sameType": 76634,
+    "sameZone": 20361,
+    "sameReqRate": 0.02412,
+    "sameTypeRate": 0.28606,
+    "sameZoneRate": 0.076,
+    "agrN": 267897,
+    "sameAgr": 10411,
+    "sameAgrRate": 0.03886,
+    "depthChanged": 21910,
+    "depthChangedRate": 0.08175,
+    "dqEdges": [
+     0,
+     0.0005,
+     0.001,
+     0.002,
+     0.005,
+     0.01,
+     0.02,
+     0.05,
+     0.1
+    ],
+    "dq": [
+     63634,
+     22439,
+     34975,
+     44159,
+     31258,
+     35535,
+     32942,
+     2466,
+     489
+    ],
+    "dqMean": 0.00796,
+    "dqAgr": [
+     67653,
+     22070,
+     34181,
+     43292,
+     30651,
+     34914,
+     32272,
+     2392,
+     472
+    ],
+    "dqAgrMean": 0.00779,
+    "nodes": 55083704,
+    "nodesPer": 205.53237,
+    "timeUs": {
+     "n": 268005,
+     "median": 55,
+     "p99": 265,
+     "max": 206181,
+     "bin": 10
+    },
+    "coverage": {
+     "evaluated": 268005,
+     "noN": 3439,
+     "noNKind": {
+      "?": 3439
+     },
+     "byKind": {
+      "R": {
+       "n": 267667,
+       "reqN": 267559,
+       "sameReq": 6454
+      },
+      "FR": {
+       "n": 338,
+       "reqN": 338,
+       "sameReq": 7
+      }
+     },
+     "manual": 108,
+     "cons": 0,
+     "rebuilt": 0,
+     "rebuiltDrop": 0,
+     "dupKey": 0,
+     "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+    },
+    "records": 19757,
+    "cap": 20000,
+    "dropped": 248248,
+    "games": 841
+   }
+  }
+ },
+ "summary": {
+  "PASS": 3
+ }
+}

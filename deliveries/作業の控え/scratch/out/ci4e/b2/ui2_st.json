@@ -1,0 +1,988 @@
+{
+ "checks": [
+  {
+   "id": "P-1",
+   "d": "欄を開く時間：1回目 500 ms 以下・2回目以降（開いたまま画面を開きなおす）100 ms 以下",
+   "st": "FAIL",
+   "v": {
+    "firsts": [
+     166,
+     26,
+     198,
+     185
+    ],
+    "redraws": [
+     67,
+     101
+    ],
+    "rows": [
+     27,
+     26,
+     23,
+     30
+    ]
+   }
+  },
+  {
+   "id": "D-T9",
+   "d": "縦 390・360・320：ヘッドレスモードへの案内の文が無い。「ほかのN行も出す」で残りの行が出る（中央・投手別、首振り・投手）。形成中の行は左の列にも印。まだ使われていない規則の一覧が出る。判断のときの事実の数の注がある",
+   "st": "PASS",
+   "v": {
+    "320": {
+     "plog": [
+      53,
+      157,
+      [
+       39,
+       39
+      ],
+      [
+       143,
+       143
+      ],
+      "ほかの104行も出す"
+     ],
+     "bat": [
+      40,
+      171,
+      [
+       0,
+       0
+      ],
+      [
+       103,
+       103
+      ],
+      "ほかの131行も出す"
+     ],
+     "aud": [
+      [
+       "ほかの120種も出す"
+      ],
+      "判断のときの事実がある理由：2,769件",
+      21,
+      141
+     ],
+     "dict": [
+      27,
+      103
+     ],
+     "headless": [
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "360": {
+     "plog": [
+      53,
+      157,
+      [
+       39,
+       39
+      ],
+      [
+       143,
+       143
+      ],
+      "ほかの104行も出す"
+     ],
+     "bat": [
+      40,
+      171,
+      [
+       0,
+       0
+      ],
+      [
+       103,
+       103
+      ],
+      "ほかの131行も出す"
+     ],
+     "aud": [
+      [
+       "ほかの120種も出す"
+      ],
+      "判断のときの事実がある理由：2,769件",
+      21,
+      141
+     ],
+     "dict": [
+      27,
+      103
+     ],
+     "headless": [
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "390": {
+     "plog": [
+      53,
+      157,
+      [
+       39,
+       39
+      ],
+      [
+       143,
+       143
+      ],
+      "ほかの104行も出す"
+     ],
+     "bat": [
+      40,
+      171,
+      [
+       0,
+       0
+      ],
+      [
+       103,
+       103
+      ],
+      "ほかの131行も出す"
+     ],
+     "aud": [
+      [
+       "ほかの120種も出す"
+      ],
+      "判断のときの事実がある理由：2,769件",
+      21,
+      141
+     ],
+     "dict": [
+      27,
+      103
+     ],
+     "headless": [
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "U-1a",
+   "d": "縦 390・360・320：画面が横にはみ出さない・切れた文字が無い（表は横に動かせる入れ物の中なら可）",
+   "st": "PASS",
+   "v": {
+    "bad": []
+   }
+  },
+  {
+   "id": "U-1b",
+   "d": "いちばん小さい文字の大きさ（記録だけ。判定は写真と審査で）",
+   "st": "INFO",
+   "v": {
+    "390:plog": [
+     10.56,
+     "TH：球数"
+    ],
+    "390:plog_c": [
+     10.56,
+     "TH：球数"
+    ],
+    "390:bat": [
+     10.56,
+     "TH：捕手"
+    ],
+    "390:aud": [
+     10.56,
+     "TH：検査"
+    ],
+    "390:dict": [
+     10.56,
+     "TH：項目"
+    ],
+    "360:plog": [
+     10.56,
+     "TH：球数"
+    ],
+    "360:plog_c": [
+     10.56,
+     "TH：球数"
+    ],
+    "360:bat": [
+     10.56,
+     "TH：捕手"
+    ],
+    "360:aud": [
+     10.56,
+     "TH：検査"
+    ],
+    "360:dict": [
+     10.56,
+     "TH：項目"
+    ],
+    "320:plog": [
+     10.56,
+     "TH：球数"
+    ],
+    "320:plog_c": [
+     10.56,
+     "TH：球数"
+    ],
+    "320:bat": [
+     10.56,
+     "TH：捕手"
+    ],
+    "320:aud": [
+     10.56,
+     "TH：検査"
+    ],
+    "320:dict": [
+     10.56,
+     "TH：項目"
+    ]
+   }
+  },
+  {
+   "id": "ERR",
+   "d": "画面のエラーなし",
+   "st": "PASS",
+   "v": []
+  }
+ ],
+ "data": {
+  "days": [
+   {
+    "recent": [
+     304,
+     300,
+     345
+    ],
+    "deep": {
+     "off": false,
+     "calls": 796,
+     "reasons": 1895,
+     "err": 0
+    }
+   },
+   {
+    "recent": [
+     301,
+     307,
+     297
+    ],
+    "deep": {
+     "off": false,
+     "calls": 1935,
+     "reasons": 4664,
+     "err": 0
+    }
+   }
+  ],
+  "p1": {
+   "plogFirst": {
+    "ms": 166.2999999988824,
+    "rows": 27,
+    "kids": 3
+   },
+   "plogRedraw": [
+    66.80000000074506
+   ],
+   "batFirst": {
+    "ms": 25.799999998882413,
+    "rows": 26,
+    "kids": 5
+   },
+   "audFirst": {
+    "ms": 197.89999999850988,
+    "rows": 23,
+    "kids": 5
+   },
+   "dictFirst": {
+    "ms": 184.7999999988824,
+    "rows": 30,
+    "kids": 6
+   },
+   "aiRedraw": [
+    101.29999999888241
+   ]
+  },
+  "u1": {
+   "390:plog": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:plog_c": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:bat": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：捕手",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:aud": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：検査",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "390:dict": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：項目",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 378,
+    "vw": 390
+   },
+   "360:plog": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:plog_c": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:bat": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：捕手",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:aud": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：検査",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "360:dict": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：項目",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 348,
+    "vw": 360
+   },
+   "320:plog": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:plog_c": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：球数",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:bat": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：捕手",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:aud": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：検査",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   },
+   "320:dict": {
+    "clipped": [],
+    "minFont": 10.56,
+    "minFontEx": "TH：項目",
+    "docOverflow": 0,
+    "dlgOverflow": 0,
+    "detRight": 308,
+    "vw": 320
+   }
+  },
+  "d9": {
+   "320": {
+    "plog": {
+     "headless": false,
+     "rows0": 53,
+     "form0": [
+      39,
+      39
+     ],
+     "deepNote": null,
+     "btn": [
+      "ほかの104行も出す"
+     ],
+     "clicked": "ほかの104行も出す",
+     "rows1": 157,
+     "form1": [
+      143,
+      143
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "最初の40行だけにする"
+     ]
+    },
+    "plogBack": {
+     "headless": false,
+     "rows0": 157,
+     "form0": [
+      143,
+      143
+     ],
+     "deepNote": null,
+     "btn": [
+      "最初の40行だけにする"
+     ],
+     "clicked": "最初の40行だけにする",
+     "rows1": 53,
+     "form1": [
+      39,
+      39
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの104行も出す"
+     ]
+    },
+    "bat": {
+     "headless": false,
+     "rows0": 40,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "ほかの131行も出す"
+     ],
+     "clicked": "ほかの131行も出す",
+     "rows1": 171,
+     "form1": [
+      103,
+      103
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "最初の40行だけにする"
+     ]
+    },
+    "batBack": {
+     "headless": false,
+     "rows0": 171,
+     "form0": [
+      103,
+      103
+     ],
+     "deepNote": null,
+     "btn": [
+      "最初の40行だけにする"
+     ],
+     "clicked": "最初の40行だけにする",
+     "rows1": 40,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの131行も出す"
+     ]
+    },
+    "aud": {
+     "headless": false,
+     "rows0": 21,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": "判断のときの事実がある理由：2,769件",
+     "btn": [
+      "ほかの120種も出す"
+     ],
+     "clicked": "ほかの120種も出す",
+     "rows1": 141,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "確かめた数の多い12種だけにする"
+     ]
+    },
+    "audBack": {
+     "headless": false,
+     "rows0": 141,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": "判断のときの事実がある理由：2,769件",
+     "btn": [
+      "確かめた数の多い12種だけにする"
+     ],
+     "clicked": "確かめた数の多い12種だけにする",
+     "rows1": 21,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの120種も出す"
+     ]
+    },
+    "dict": {
+     "headless": false,
+     "rows0": 27,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "まだ使われていない規則の一覧を出す"
+     ],
+     "clicked": "まだ使われていない規則の一覧を出す",
+     "rows1": 103,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "一覧を閉じる"
+     ]
+    },
+    "dictBack": {
+     "headless": false,
+     "rows0": 103,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "一覧を閉じる"
+     ],
+     "clicked": "一覧を閉じる",
+     "rows1": 27,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "まだ使われていない規則の一覧を出す"
+     ]
+    }
+   },
+   "360": {
+    "plog": {
+     "headless": false,
+     "rows0": 53,
+     "form0": [
+      39,
+      39
+     ],
+     "deepNote": null,
+     "btn": [
+      "ほかの104行も出す"
+     ],
+     "clicked": "ほかの104行も出す",
+     "rows1": 157,
+     "form1": [
+      143,
+      143
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "最初の40行だけにする"
+     ]
+    },
+    "plogBack": {
+     "headless": false,
+     "rows0": 157,
+     "form0": [
+      143,
+      143
+     ],
+     "deepNote": null,
+     "btn": [
+      "最初の40行だけにする"
+     ],
+     "clicked": "最初の40行だけにする",
+     "rows1": 53,
+     "form1": [
+      39,
+      39
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの104行も出す"
+     ]
+    },
+    "bat": {
+     "headless": false,
+     "rows0": 40,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "ほかの131行も出す"
+     ],
+     "clicked": "ほかの131行も出す",
+     "rows1": 171,
+     "form1": [
+      103,
+      103
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "最初の40行だけにする"
+     ]
+    },
+    "batBack": {
+     "headless": false,
+     "rows0": 171,
+     "form0": [
+      103,
+      103
+     ],
+     "deepNote": null,
+     "btn": [
+      "最初の40行だけにする"
+     ],
+     "clicked": "最初の40行だけにする",
+     "rows1": 40,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの131行も出す"
+     ]
+    },
+    "aud": {
+     "headless": false,
+     "rows0": 21,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": "判断のときの事実がある理由：2,769件",
+     "btn": [
+      "ほかの120種も出す"
+     ],
+     "clicked": "ほかの120種も出す",
+     "rows1": 141,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "確かめた数の多い12種だけにする"
+     ]
+    },
+    "audBack": {
+     "headless": false,
+     "rows0": 141,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": "判断のときの事実がある理由：2,769件",
+     "btn": [
+      "確かめた数の多い12種だけにする"
+     ],
+     "clicked": "確かめた数の多い12種だけにする",
+     "rows1": 21,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの120種も出す"
+     ]
+    },
+    "dict": {
+     "headless": false,
+     "rows0": 27,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "まだ使われていない規則の一覧を出す"
+     ],
+     "clicked": "まだ使われていない規則の一覧を出す",
+     "rows1": 103,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "一覧を閉じる"
+     ]
+    },
+    "dictBack": {
+     "headless": false,
+     "rows0": 103,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "一覧を閉じる"
+     ],
+     "clicked": "一覧を閉じる",
+     "rows1": 27,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "まだ使われていない規則の一覧を出す"
+     ]
+    }
+   },
+   "390": {
+    "plog": {
+     "headless": false,
+     "rows0": 53,
+     "form0": [
+      39,
+      39
+     ],
+     "deepNote": null,
+     "btn": [
+      "ほかの104行も出す"
+     ],
+     "clicked": "ほかの104行も出す",
+     "rows1": 157,
+     "form1": [
+      143,
+      143
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "最初の40行だけにする"
+     ]
+    },
+    "plogBack": {
+     "headless": false,
+     "rows0": 157,
+     "form0": [
+      143,
+      143
+     ],
+     "deepNote": null,
+     "btn": [
+      "最初の40行だけにする"
+     ],
+     "clicked": "最初の40行だけにする",
+     "rows1": 53,
+     "form1": [
+      39,
+      39
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの104行も出す"
+     ]
+    },
+    "bat": {
+     "headless": false,
+     "rows0": 40,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "ほかの131行も出す"
+     ],
+     "clicked": "ほかの131行も出す",
+     "rows1": 171,
+     "form1": [
+      103,
+      103
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "最初の40行だけにする"
+     ]
+    },
+    "batBack": {
+     "headless": false,
+     "rows0": 171,
+     "form0": [
+      103,
+      103
+     ],
+     "deepNote": null,
+     "btn": [
+      "最初の40行だけにする"
+     ],
+     "clicked": "最初の40行だけにする",
+     "rows1": 40,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの131行も出す"
+     ]
+    },
+    "aud": {
+     "headless": false,
+     "rows0": 21,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": "判断のときの事実がある理由：2,769件",
+     "btn": [
+      "ほかの120種も出す"
+     ],
+     "clicked": "ほかの120種も出す",
+     "rows1": 141,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "確かめた数の多い12種だけにする"
+     ]
+    },
+    "audBack": {
+     "headless": false,
+     "rows0": 141,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": "判断のときの事実がある理由：2,769件",
+     "btn": [
+      "確かめた数の多い12種だけにする"
+     ],
+     "clicked": "確かめた数の多い12種だけにする",
+     "rows1": 21,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "ほかの120種も出す"
+     ]
+    },
+    "dict": {
+     "headless": false,
+     "rows0": 27,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "まだ使われていない規則の一覧を出す"
+     ],
+     "clicked": "まだ使われていない規則の一覧を出す",
+     "rows1": 103,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "一覧を閉じる"
+     ]
+    },
+    "dictBack": {
+     "headless": false,
+     "rows0": 103,
+     "form0": [
+      0,
+      0
+     ],
+     "deepNote": null,
+     "btn": [
+      "一覧を閉じる"
+     ],
+     "clicked": "一覧を閉じる",
+     "rows1": 27,
+     "form1": [
+      0,
+      0
+     ],
+     "headless1": false,
+     "btnAfter": [
+      "まだ使われていない規則の一覧を出す"
+     ]
+    }
+   }
+  }
+ },
+ "summary": {
+  "pass": 3,
+  "fail": 1
+ }
+}

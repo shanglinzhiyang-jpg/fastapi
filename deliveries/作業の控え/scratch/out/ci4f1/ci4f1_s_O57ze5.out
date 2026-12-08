@@ -1,0 +1,27 @@
+==> O57ze5 c2shot2 15:22:41
+EXIT O57ze5_c2shot2 0
+O57ze5 320x640 {"steps":248,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":"done"}
+DONE O57ze5
+==> O57ze5 c2shot360 15:29:23
+EXIT O57ze5_c2shot360 0
+O57ze5 360x780 {"steps":248,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":"done"}
+DONE O57ze5
+==> O57ze5 c2shot412 15:36:49
+EXIT O57ze5_c2shot412 0
+O57ze5 412x915 {"steps":3,"scenes":{"A":2,"C":3},"errs":0,"end":null}
+DONE O57ze5
+==> O57ze5 c2shotF 15:40:33
+EXIT O57ze5_c2shotF 0
+O57ze5 320x640 {"sign":{"step":2,"z":0},"steps":3,"scenes":{"F":2,"G":3},"errs":0,"end":null}
+DONE O57ze5
+==> O57ze5 c2shotD_try1 15:44:00
+EXIT O57ze5_c2shotD_try1 0
+O57ze5 320x640 {"relief":{"at":42,"label":"シコースキー","after":{"cmdPit":"p48","name":"シコースキー"}},"steps":45,"scenes":{"D":45},"errs":0,"end":null}
+DONE O57ze5
+390x844 step 45 シコースキー vs 赤星 憲広 pi 2 最初 チェンジアップ・低め 出し手 P 首振り 1 投手の案 チェンジアップ・低め 合意 ストレート・高め
+390x844 対象の場面（最初のサインが投手・首振りあり） HIT
+D 390x844 HIT try1
+320x640 step 45 シコースキー vs 赤星 憲広 pi 2 最初 チェンジアップ・低め 出し手 P 首振り 1 投手の案 チェンジアップ・低め 合意 ストレート・高め
+320x640 対象の場面（最初のサインが投手・首振りあり） HIT
+D 320x640 HIT try1
+CI4F1_S_DONE O57ze5 15:47:04

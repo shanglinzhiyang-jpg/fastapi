@@ -1,0 +1,2 @@
+152v {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 152w {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0

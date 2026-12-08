@@ -1,0 +1,6 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 11511 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: line 60: /proc/22371/cmdline: No such file or directory
+heavy.sh: line 60: /proc/22400/cmdline: No such file or directory
+heavy.sh: browser を 173 秒待って始めた
+O57zd4 360x780 {"steps":248,"scenes":{"A":2,"C":3,"B":8},"errs":0,"end":"done"}
+DONE O57zd4

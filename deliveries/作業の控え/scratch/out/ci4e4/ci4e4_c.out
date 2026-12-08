@@ -1,0 +1,11 @@
+oldeng2 engine の ci4OwnSigns の数（0 であること）：0
+==> own2_oldeng2 14:45:34
+EXIT own2_oldeng2 0
+PASS G-T13 {"seed":31,"games":0,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"oldeng2","engineSha256":"24720f629ee406e60a8d8afcd9ecd68f23
+PASS G-T5d-2 {"ok":false,"code":"NOT_AVAILABLE","msg":"このエンジンには自分の球団のサインの履歴が無い（CI4 第2段.2b から）","hasGames":false}
+==> own2_g8c 14:46:06
+EXIT own2_g8c 0
+PASS G-T13 {"seed":31,"games":2,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless152q","engineSha256":"a1ac3f63d07c6267a94a045e6b0db
+PASS G-T8c {"tries":1,"recent":[["2005/R/36/16/BW/Bu","BW","Bu",350],["2005/R/37/17/S/G","S","G",308],["2005/R/37/18/G/T","G","T",365]],"games":["2005/R/37/17/S/G","2005/R/37/18/G/T"],"otherGames":1,"
+PASS G-T8c2 {"key":"2005/R/36/16/BW/Bu","gameFound":true,"games":0,"otherGames":1}
+CI4E4_C_DONE 14:46:18

@@ -1,0 +1,57 @@
+==> t4d_27 00:26:39
+EXIT t4d_27 0 end=00:37:42
+seed 27 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":27,"days":60,"found":false}]}
+==> t4d_28 00:37:42
+EXIT t4d_28 0 end=00:44:38
+seed 28 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":28,"days":60,"found":false}]}
+==> t4d_29 00:44:38
+EXIT t4d_29 0 end=00:51:22
+seed 29 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":29,"days":60,"found":false}]}
+==> t4d_30 00:51:22
+EXIT t4d_30 0 end=00:56:01
+seed 30 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":30,"days":60,"found":false}]}
+==> t4d_31 00:56:01
+EXIT t4d_31 0 end=01:11:54
+seed 31 days 59 
+UNVERIFIED F512-T4 {"searched":[{"seed":31,"days":59,"found":false}]}
+==> t4d_32 01:11:54
+EXIT t4d_32 0 end=01:15:48
+seed 32 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":32,"days":60,"found":false}]}
+==> t4d_33 01:15:48
+EXIT t4d_33 0 end=01:19:42
+seed 33 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":33,"days":60,"found":false}]}
+==> t4d_34 01:19:42
+EXIT t4d_34 0 end=01:23:52
+seed 34 days 59 
+UNVERIFIED F512-T4 {"searched":[{"seed":34,"days":59,"found":false}]}
+==> t4d_35 01:23:52
+EXIT t4d_35 0 end=01:35:57
+seed 35 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":35,"days":60,"found":false}]}
+==> t4d_36 01:35:57
+EXIT t4d_36 0 end=01:49:26
+seed 36 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":36,"days":60,"found":false}]}
+==> t4d_37 01:49:26
+EXIT t4d_37 0 end=01:52:07
+seed 37 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":37,"days":60,"found":false}]}
+==> t4d_38 01:52:07
+EXIT t4d_38 0 end=01:56:11
+seed 38 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":38,"days":60,"found":false}]}
+==> t4d_39 01:56:11
+EXIT t4d_39 0 end=01:59:30
+seed 39 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":39,"days":60,"found":false}]}
+==> t4d_40 01:59:30
+EXIT t4d_40 0 end=02:03:26
+seed 40 days 60 
+UNVERIFIED F512-T4 {"searched":[{"seed":40,"days":60,"found":false}]}
+T4D_DONE 02:03:26

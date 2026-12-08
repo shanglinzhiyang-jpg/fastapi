@@ -1,0 +1,168 @@
+=== headless158/engine.js 1680-1720
+    negotiated=rank.get(n.agreed)||finalActive(st,f,'agreement');
+  }
+  const requestOther=o.picks.find(id=>id!==n.first)??-1;
+  const agreementOther=(refused||n.rejects===2)&&raw!==n.agreed?raw:change?n.first:alt!=null&&alt!==n.agreed?alt:raw!==n.agreed?raw:-1;
+  const req=!o.override&&n.source==='C'?finalEvidence(r,r.request,n.first,requestOther,'request'):[];
+  const neg=!o.override&&shook?finalEvidence(r,negotiated,n.agreed,agreementOther,'agreement'):[];
+  const selected=n.agreed,idx=selected*10,end=w.continuations?finalNextId(w,selected):st.duel.publicSignature*13+(f.finishLow?8:0),Q=i=>finalRound(w.target[i*10+9]),t=st.g.final,old=f.forecast;
+  const revision=st._pendingPolicy?.rev||0,decisionId=[t.key,st.pa,st.cnt.n+1,st.cid,st.p.id,st.b.id,revision].join(':');
+  const plan={id:t.key+'/'+st.pa+'/'+st.cid+'/'+st.p.id,end,endZ:end%13,intent:f.setup&&!f.urgent?'布石':'決着',condition:f.setup?'要求位置・見逃しまたは空振り':'現カウント',reason:f.missedSetup?'前球の要求未到達':f.runnerChanged?'走者・アウト変化':f.abort?'打者の反応':f.unsafePlan?'許容損失超過':'',bit:st.bit,outs:st.outs,defSig:f.defSig,from:old?.intent||'',scout:f.plan};
+  if(w.continuations){plan.phase=f.missedSetup||f.runnerChanged||f.abort?'REPLAN':f.wild||f.b>=3?'RECOVERY':f.s===2?'FINISH':f.sparse?'OBSERVE':plan.intent==='布石'?'SETUP':'ATTACK';
+  plan.revision=old&&old.id===plan.id?num(old.revision)+1:0;plan.expires=st.pa;plan.value=finalRound(w.routeQ[selected]);
+  plan.routes=w.continuations.map(path=>{if(!path)return null;const a=o.targets[path.id];return [path.b,path.s,LEAD_TI[a.t]*13+a.z,finalRound(path.value)];});}
+  const requested=r.first,exception=o.override?'MANAGER':F.z===4&&f.c02?'CENTER-02':F.t==='fk'&&finalHigh(F.z)?'FORK-HIGH':null;
+  const audit={id:decisionId,rev:revision,model:AI1035.engine,tuning:t.tuning,count:[st.cnt.b,st.cnt.s],countN:st.cnt.n,
+    requested,initial:n.first,pitcher:alt??null,agreed:selected,best:r.best,minimum:Q(r.best),qRequest:Q(requested),qFirst:Q(n.first),qAgreed:Q(selected),
+    loss:finalRound(w.target[idx+9]-r.min),exception,alternativeQ:Number.isFinite(f.safeMin)?finalRound(f.safeMin):null,
+    reason:req,agreement:neg,plan,approval:!!exception,tier:r.wins?'WP（RE24上限内）':'RE24',winProbability:r.wins?finalRound(w.wp[selected]):null,pBall:w.target[idx],legal:o.targets.length,
+    J:finalRound(r.evaluate(selected)),seed:r.seed,refused};
+  if(r.capture)audit.prob=Array.from(w.target.subarray(idx,idx+9),finalRound);
+  if(exception&&!o.override){audit.compared=o.targets.map((_,i)=>i).filter(i=>i!==selected);audit.exceptionId=decisionId+'/'+exception;}
+  if(st.ctx.onDecisionAudit)st.ctx.onDecisionAudit({st,policy:r.forced,options:o,decision:audit,work:w,facts:f});
+  return audit;
+}
+function finalSnapPolicy(st,key){const old=st._pendingPolicy;st._pendingPolicy={key,rev:old?old.rev+(old.key!==key):0};}
+function finalStat(map,key){return map[key]||(map[key]={n:0,normal:0,sw:0,whiff:0,miss:0,shake:0,loss:0,pa:0,hit:0,ab:0,wp:0,pb:0});}
+function finalCommit(st,q,d,ret,policy,before){
+  const state=st.g.final,au=d.audit,forced=q.ibb||policy.manualBall||policy.manual||policy.sign!=null||policy.pitchout||policy.aim||policy.hitRun||st.duel?.bunt||d.source==='M';
+  const h=st.finalHistory,idx=q.j*13+q.z,sw=['inplay','foul','swing'].includes(q.k),ab=!!ret.r&&['1B','2B','3B','HR','K','LO','FO','GO','ROE'].includes(ret.r.c),hit=!!ret.r&&['1B','2B','3B','HR'].includes(ret.r.c);
+  state.sample++;if(forced)state.manual++;else state.normal++;
+  const stamp=[state.key,st.pa,st.cnt.n,st.cid,st.p.id,st.b.id,au?.rev||0].join(':');
+  if(stamp===state.last)throw Error('AI1035 投球の重複確定 '+stamp);state.last=stamp;
+  const special=q.ibb||policy.manualBall;
+  if(au&&!special){au.landingQ=finalRound(st.g.finalWork.actual[idx*10+9]);if(!forced){
+    state.loss+=au.loss;state.maxLoss=Math.max(state.maxLoss,au.loss);state.shake+=d.rejects;
+    const isBall=Number(q.k==='ball');state.brier+=(isBall-au.pBall)**2;const bin=state.bins[Math.min(9,Math.floor(10*au.pBall))];bin[0]++;bin[1]+=au.pBall;bin[2]+=isBall;
+    for(const why of [...au.reason,...au.agreement]){leadInc(state.byCode,why.code);leadInc(state.byTemplate,why.template);}
+  }}
+  for(const key of ['C'+st.cid,'P'+st.p.id,'B'+st.b.id,'X'+st.cid+'|'+st.p.id,'T'+st.F.T.id]){
+    const a=finalStat(state.stat,key);a.n++;if(!forced&&au)a.normal++;a.sw+=+sw;a.whiff+=Number(q.k==='swing');a.miss+=Number(q.z!==d.agreed.z);
+    if(key[0]==='X'&&!forced&&au){a.diagN=num(a.diagN)+1;a.same=num(a.same)+Number(!d.rejects);a.trust=num(a.trust)+st.pair.trust;a.change=num(a.change)+au.qAgreed-au.qRequest;}
+    a.shake+=Number(!!d.rejects);a.loss+=!forced&&au?au.loss:0;a.pa+=Number(!!ret.r);a.hit+=+hit;a.ab+=+ab;
+=== headless158/engine.js 2465-2500
+  const outLog=Math.log(outPrior/4)+.455,inLog=Math.log((1-outPrior)/9);
+  let best=-1,bestScore=-Infinity;
+  for(let j=0;j<n;j++){
+    const fast=j===0,sign=j===state.signature,change=!!last&&last.t!==state.types[j],form=state.form[j],feel=self.confidence[j],fat=self.load[j];
+    const prev=last?last.t===state.types[j]:false;
+    const type=Math.log(fast?(n===1?1:.45):.55/(n-1));
+    const pref=w[0]*(fast?.91:0)+w[1]*(change?.69:-.18)+w[2]*(sign&&s.strikes===2?1.82:0)+w[3]*(!fast?.62:0)+w[4]*(fast?.73:0)+
+      w[5]*(fast&&s.balls<2?.58:0)+w[6]*(sign?.80:0)+w[8]*(form+state.stuff[j]+feel)*2+
+      w[9]*((change?.93:-.35)+(s.strikes===2&&sign?.63:0))+w[10]*(sign?(s.strikes===2?2.2:-.95):0)+w[11]*(feel-self.miss*(prev?1:0))*.95;
+    const exec=.14*form+.16*state.stuff[j]+.19*feel-.21*fat+.10*self.rhythm;
+    for(let z=0;z<13;z++){
+      const id=j*13+z,out=z>=9,low=(z>=6&&z<=8)||z===10,high=z<=2||z===9,center=z===4,inner=s.side==='R'?(z===11||z<9&&z%3===0):(z===12||z<9&&z%3===2);
+      const tail=center?(.17+highRisk*.31)*(1+.4*leverage):out?(.06+s.balls*.045)*(1+.10*re):0;
+      const zone=w[0]*(out?-.38:.20)+w[1]*(!center?.27:-.20)+w[2]*(out&&s.strikes===2?.70:0)+w[3]*(low?.98*(dp?1.35:1):0)+
+        w[4]*(high?.96*(1-.5*highRisk):0)+w[5]*(out?-.83:.33)+w[6]*(inner?.76:0)+w[7]*(out?.86+.20*highRisk:center?-.9:0)+
+        w[9]*(last&&duelBand(last.z)!==duelBand(z)?.42:0)+w[11]*(!out&&!center?self.miss*.92:0);
+      const tactical=policy.plan==='low'?(low?.74:0):policy.plan==='waste'?(out?.90:0):policy.plan==='zone'?(out?-.95:0):policy.plan==='brk'&&!fast?.85:0;
+      const value=type+(out?outLog:inLog)+pref+zone+exec+tactical-tail+finalPitchRead(publicB,j,z)+LEAD_GUMBEL[R()*4096|0];
+      scores[id]=value;
+      if(policy.sign!=null&&z!==policy.sign||policy.pitchout&&policy.sign==null&&!out)continue;
+      if(value>bestScore){bestScore=value;best=id;}
+    }
+  }
+  return best;
+}
+function duelNegotiate(st,o,policy,seed){
+  const x=st.duel,s=x.snapshot,ps=st.pitcher,pair=st.pair,sc=x.g.pitchScores,R=duelRandom(seed^0x3bd04d);
+  const prev=st.read.n?st.read.ring[(st.read.i+11)%12]:null;
+  const pub={power:st.b.pow,types:ps.types,read:st.g.final?st.finalHistory?.byType:null};const alt=duelPitchRank(ps,x.p,s,pub,o.outside,prev,policy,seed,sc);
+  const startP=!o.override&&st.pitchLed&&R()<(abv(st.p,'craft')+abv(st.p,'iq'))/210;
+  const first=startP?alt:o.first,source=o.override?'M':startP?'P':'C';
+  let agreed=first,finalSource=source,rejects=0,why='',alternative=-1;
+  if(!o.override&&first!== (startP?o.first:alt)){
+    const a=o.targets[first],fat=ps.duel.load[a.j],trust=clamp(pair.trust+x.batteryDrill*.045,0,1);
+    const desire=clamp(.11+.13*(1-trust)+.05*(1-pair.agreement)+.033*Math.min(3,Math.max(0,sc[alt]-sc[o.first]))+.05*fat,.08,.49);
+    if(R()<desire){rejects=1;alternative=startP?o.first:alt;agreed=alternative;finalSource=startP?'C':'P';
+=== headless158/engine.js 2820-2880
+      // 既知のリーグ傾向をカウント事前分布に一度だけ含め、状況による増分を比較する。
+      const neutral=out?.31*(b===3?.78:b===2?.17:b===1?.073:.038):pPlay*.085;
+      const common=.68*(aimed-(1-block)*neutral)-temperature*(logType+(out?neutralOut:neutralIn));
+      // ボール先行の損失と長打の危険を同時に判断する。補正は要求候補だけに用いる。
+      const countCost=out?(prof.skill-.65)*(.022+b*.009+(st.bit===7?.016:0)):0;
+      const quality=(profLv>=4?.10:.035)*prof.skill*(obs-.34)+(center?(.047*prof.skill-.047*partial):0)+countCost;
+      const typePreference=(jp?weights.fast:0)+(signature?weights.signature:0)+(out?weights.out:0)+(inner?weights.inner:0)+
+        (outer?weights.outer:0)+(low?weights.low:0)+(safe?weights.safe:0)+(command+.65*feeling)*weights.form;
+      const plan=(policy.plan==='zone'&&out?.15:0)-(policy.plan==='waste'&&out?.13:0)+(policy.plan==='brk'&&jp?.115:0)+
+        (policy.plan==='low'&&!low?.12:0);
+      // 一手先はボール・ストライクに分け、決め球を残せる価値を見積もる。終端では先読みしない。
+      const pBall=out?.73:.12;
+      const nextValue=profLv>=5?((b<3?pBall*(jp?.009:-.003):0)+(s<2?(1-pBall)*(signature?-.010:.014):0)):0;
+      const sequence=nextValue+(weights.change+(profLv>=5?.023:0))*(follow+(last&&low!==(last.z>=6&&last.z<=10)?.40:0))+
+        (seen&&read.lastGood&&last.t===t?weights.repeat:0)-(weights.read+(profLv>=7?.055:0))*predicted;
+      const adapt=-(weights.live+(profLv>=6?.045:0))*(obs-film)*(profLv===10?1.35:1)-
+        weights.prior*(film-.34)+(stage>=2&&read.goodType===t?.022:0)+(stage>=3?.030*(follow-predicted):0)+
+        (stage>=4?.028*fatigueEstimate*(command+(safe?.6:0)-predicted)+.019*(low&&leverage?1:0):0);
+      const strategy=weights.situation*leadSituation(st,z,j)+weights.game*((stage===1?!signature:signature)?.68:0)+
+        (profLv>=9&&late&&leverage&&!center?.014:0);
+      const noise=temperature*LEAD_GUMBEL[(R()*4096)|0];
+      const raw=common+quality+plan-typePreference-sequence-adapt-strategy-noise;
+      cost[id]=raw;
+      if(policy.sign!=null&&z!==policy.sign||policy.pitchout&&policy.sign==null&&!out)continue;
+      if(raw<mins[0]){mins[0]=raw;best[0]=id;}
+      if(raw+sequence<mins[1]){mins[1]=raw+sequence;best[1]=id;}
+      if(raw+adapt<mins[2]){mins[2]=raw+adapt;best[2]=id;}
+      if(raw+strategy<mins[3]){mins[3]=raw+strategy;best[3]=id;}
+      if(top.length<4||raw<cost[top[3]]){let k=top.length;while(k&&raw<cost[top[k-1]])k--;top.splice(k,0,id);if(top.length>4)top.pop();}
+    }
+  }
+  const first=best[0],z=list[first].z;
+  const reason=policy.sign!=null?'sign':policy.plan==='low'?'low':policy.plan==='zone'?'zone':s===2&&z>=9?'chase':
+    b>=2&&z<9?'zone':st.bit&&st.outs<2&&z>=6&&z<=8?'ground':last&&list[first].t!==last.t?'change':'edge';
+  return {first,best,targets:list,risk,land,cost,picks:top,reference:ref/refW,intent:reason,swingZone,chase,
+    override:policy.sign!=null||!!policy.pitchout,outside:outPrior,needView,debug};
+}
+function leadNegotiate(st,o,R) {
+  const p=st.pitcher,b=st.pair, fatigue=clamp((st.F.pc-65)/95,0,1);
+  const comfort=id=>{const a=o.targets[id];return .13*st.read.effect[p.idx[a.j]]+.58*p.form[a.j]+.33*p.stuff[a.j]+(a.j===p.signature?.21:0)+(a.z<9&&a.z!==4?.13:0);};
+  let alt=o.first, altValue=comfort(alt);
+  for(const id of o.picks){const value=comfort(id);if(value>altValue){altValue=value;alt=id;}}
+  const pitcherProposed=!o.override&&st.pitchLed&&R()<(abv(st.p,'craft')+abv(st.p,'iq'))/210;
+  const first=pitcherProposed?alt:o.first,a=o.targets[first];
+  let agreed=first,rejects=0,why='',alternative=-1;
+  if(!o.override&&alt!==first){
+    why=p.form[a.j]<-.23?'control':p.stuff[a.j]<-.23?'form':fatigue>.56?'fatigue':
+      p.mind<-.25?'mind':b.experience<.15&&b.philosophy<.40?'experience':o.targets[alt].j===p.signature?'best':'plan';
+    const prob=clamp(.045+.19*(1-b.trust)+.12*(1-b.agreement)+.09*(1-b.philosophy)+.14*(altValue-comfort(first))+.08*fatigue+.035*(.55-st.prof.calm)+(hasT(st.p,'px5_catcher')?.070:0),.03,.72);
+    if(R()<prob){rejects=1;alternative=alt;agreed=alt;
+      if(o.picks.length>2&&R()<.35*(1-b.trust)){rejects=2;const compromise=o.picks.find(id=>id!==first&&id!==alt);
+        if(compromise!=null)agreed=compromise;}}
+  }
+  return {first,agreed,rejects,why:rejects?why:'',alternative,source:o.override?'M':pitcherProposed?'P':'C',
+    finalSource:rejects===2?'C':rejects===1?'P':o.override?'M':pitcherProposed?'P':'C'};
+}
+function leadDecision(st,policy,seed,rates) {
+  const before=st.ctx.onLeadTiming&&performance.now(),o=leadOptions(st,policy,seed,rates);
+  const rank=st.g.final&&st.duel.g.flags.c?finalRank(st,o,policy,rates,seed):null;
+  if(rank)st.g.final.calls.catcher++;
+  if(st.g.final&&st.duel.g.flags.p)st.g.final.calls.pitcher++;
+=== headless158/engine.js 3500-3525
+      if(live){
+        const side=(LV?Bt.T.id===LV:bid===meId)?'bat':'pit';
+        policy=(yield {kind:LV?'leadReady':side,leadTurn:true,side,b,p,bid,pid,pa,inn,bottom,outs,
+          hs:H.runs,as:A.runs,pc:F.pc,bases:bases.map(v=>v&&v.id),cnt:{...cnt},preview,delivery,...(duel?.plan&&side==='bat'?{ownPlan:{t:duel.plan.t,band:duel.plan.band,posture:duel.plan.posture,confidence:duel.plan.confidence}}:{})})||{};
+        if(policy.redo)return {redo:1,cnt:{...cnt},pa,seed};
+      }
+      if(duel?.plan&&policy.aim){const i=policy.aim==='brk'?Math.max(1,duel.plan.j):st.pitcher.types.indexOf(policy.aim);
+        if(i>=0&&i<st.pitcher.types.length)duel.plan={...duel.plan,t:st.pitcher.types[i],j:i,strength:1};}
+      if(!live)finalSnapPolicy(st,'');let d=live?preview(policy):leadDecision(st,policy,seed,rates), q;
+      if(ibb){
+        const z=st.side==='L'?11:12, target={t:'st',j:0,z};
+        d={...d,initial:target,agreed:target,source:'M',finalSource:'M',refusal:'',alternate:null,rejects:0,reason:'ibb',lr:0};
+        q=duel?leadThrow(st,d,{issued:{u:LEAD_ZONES[z][0],v:.5,vel:Math.round(p.vel*.79),ibb:1}}):{t:'st',j:0,z,u:LEAD_ZONES[z][0],v:.5,vel:Math.round(p.vel*.79),ibb:1};
+      } else if(policy.manualBall) {
+        const v=policy.manualBall,j=Math.max(0,st.pitcher.types.indexOf(v.t)),z=leadZone(v.tu,v.tv), target={t:st.pitcher.types[j],j,z};
+        d={...d,initial:target,agreed:target,source:'M',finalSource:'M',refusal:'',alternate:null,rejects:0,reason:'sign',lr:0};
+        q=duel?leadThrow(st,d,{issued:v}):{t:target.t,j:target.j,z:leadZone(v.u,v.v),u:v.u,v:v.v,vel:v.vel};
+      } else q=thrown || leadThrow(st,d,policy);
+      let ret;
+      if(ibb)ret={k:'ball'};
+      else if(bunt){
+        const rr=duel?duelRandom(seed^0x1b28a9)():lg.bat();
+        if(q.z>=9 && rr<.78)ret={k:'ball'};
+        else if(rr<.92-.15*(abv(b,'bnt')-50)/50 && rr>.71)ret=cnt.s===2?{k:'foul',r:{c:'K',buntFoul:true}}:{k:'foul'};
+        else ret={k:'inplay',r:{c:'BUNT'}};
+      } else ret=leadResponse(st,d,q,rates,policy);

@@ -1,0 +1,49 @@
+{
+ "html": "dot-npb.O57zf2.html",
+ "shots": [
+  "a2t10_stop_390.png",
+  "a2t10_pick_390.png",
+  "a2t10_opt_390.png"
+ ],
+ "checks": [
+  {
+   "id": "A2-T10a[390]",
+   "d": "知らないモード（ci4-x）のセーブで「次の日へ」：日付が進まない、窓の題名が「CI4（捕手の新しい評価）の設定」、BP_LASTERR の文が「CI4_MODE：」で始まる、DAYTX の記録の最後が ci4 の印つき（縦 390、写真）",
+   "st": "PASS",
+   "v": {
+    "day": [
+     126,
+     126
+    ],
+    "shown": {
+     "kind": "info",
+     "title": "CI4（捕手の新しい評価）の設定",
+     "lines": [
+      "「次の日へ」の処理の前に止めた：このセーブの CI4（捕手の新しい評価）のモードは、この版では使えない。",
+      "日付・練習・試合・二軍・成績・乱数は、何も進めていない。",
+      "理由：知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定の「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる",
+      "設定の「プレーの設定」を開くと legacy にもどせる（ヘッドレスは setCi4Mode で legacy か shadow を選びなおす）。"
+     ],
+     "items": []
+    },
+    "said": [
+     "CI4 のモードが使えないので、進めずに止めた"
+    ],
+    "lastErr": "CI4_MODE：知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定",
+    "daytxLast": {
+     "kind": "stop",
+     "where": "「次の日へ」の処理",
+     "at": "2026-12-07T18:27:09.910Z",
+     "mode": "ci4-x",
+     "msg": "知らない CI4（捕手の新しい評価）のモード「ci4-x」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる）。ブラウザは設定の「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる",
+     "day": 126,
+     "ci4": true
+    },
+    "err": null,
+    "file": "a2t10_stop_390.png"
+   }
+  }
+ ],
+ "data": {},
+ "err": "page.waitForTimeout: Target page, context or browser has been closed\n    at nextDay (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4a2/ci4_a2ui.js:56:13)\n    at async /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4a2/ci4_a2ui.js:82:70"
+}

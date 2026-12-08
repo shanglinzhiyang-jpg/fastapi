@@ -1,0 +1,292 @@
+{
+ "hd": "headless152q",
+ "save": "pq_state.json",
+ "checks": [
+  {
+   "id": "F-T4a",
+   "d": "返した行のすべてで team が自分の球団",
+   "st": "PASS",
+   "v": {
+    "my": "G",
+    "rows": 514,
+    "notMine": 0
+   }
+  },
+  {
+   "id": "F-T4b",
+   "d": "返した行の数が記録から数えた数と同じで、行の中身が記録と同じ",
+   "st": "PASS",
+   "v": {
+    "answer": 514,
+    "rows": 514,
+    "expect": 514,
+    "sameRows": true
+   }
+  },
+  {
+   "id": "F-T4c",
+   "d": "相手の球団の守備の行 0",
+   "st": "PASS",
+   "v": {
+    "oppRows": 0,
+    "oppTeams": [
+     "YB",
+     "C"
+    ]
+   }
+  },
+  {
+   "id": "F-T4d",
+   "d": "excluded.opponent が記録から数えた相手の行の数と同じ",
+   "st": "PASS",
+   "v": {
+    "answer": 444,
+    "expect": 444
+   }
+  },
+  {
+   "id": "F-T4e",
+   "d": "返した試合の欄が key・y・round・day・home・away・score（と n・rows）だけ",
+   "st": "PASS",
+   "v": {
+    "badKeys": []
+   }
+  },
+  {
+   "id": "F-T5a",
+   "d": "相手の球団を渡すと NOT_MY_TEAM（行が無い）",
+   "st": "PASS",
+   "v": {
+    "opp": "YB",
+    "ok": false,
+    "code": "NOT_MY_TEAM"
+   }
+  },
+  {
+   "id": "F-T5b",
+   "d": "自分の球団を渡すと、渡さないときと同じ答え（ms・requestId を除く）",
+   "st": "PASS",
+   "v": {
+    "a": "08f5eab418217155",
+    "b": "08f5eab418217155"
+   }
+  },
+  {
+   "id": "F-T10a",
+   "d": "getOwnBatterySign が ok:false・NOT_READY。文に「投球の前で止まれない」「未対応」「getOwnSignHistory」",
+   "st": "PASS",
+   "v": {
+    "ok": false,
+    "code": "NOT_READY",
+    "msg": "未対応：ヘッドレスは投球の前で止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけ）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む"
+   }
+  },
+  {
+   "id": "F-T10b",
+   "d": "呼ぶ前と後で、セーブ（日・試合の数をふくむ）・乱数・時計・1035 の記録が同じ",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "save": "72a4e22900fff3ff",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "after": {
+     "save": "72a4e22900fff3ff",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    }
+   }
+  },
+  {
+   "id": "F-T10c",
+   "d": "相手の球団を渡すと NOT_MY_TEAM",
+   "st": "PASS",
+   "v": {
+    "code": "NOT_MY_TEAM"
+   }
+  },
+  {
+   "id": "F-T8",
+   "d": "各 100 回：セーブ・乱数・時計・S.ai1035 が変わらない、roChanged 0、答えが毎回同じ",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "save": "72a4e22900fff3ff",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "after": {
+     "save": "72a4e22900fff3ff",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "roChanged": 0,
+    "differentAnswers": 0
+   }
+  },
+  {
+   "id": "F-T9",
+   "d": "答えを書きかえても、もう一度呼んだ答えと S.ai1035 は元のまま",
+   "st": "PASS",
+   "v": {
+    "first": "02d914b74fc7a424",
+    "again": "02d914b74fc7a424",
+    "ai": [
+     "9fd9f5746413febc",
+     "9fd9f5746413febc"
+    ]
+   }
+  },
+  {
+   "id": "F-T11a",
+   "d": "COMMANDS と RO_METHODS に2つの命令、README に2つの行",
+   "st": "PASS",
+   "v": {
+    "inCOMMANDS": [
+     true,
+     true
+    ],
+    "inRO": [
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "F-T8z",
+   "d": "読むだけの検査の全体で、セーブ・乱数・時計・S.ai1035 が最初と同じ",
+   "st": "PASS",
+   "v": {
+    "start": {
+     "save": "72a4e22900fff3ff",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "end": {
+     "save": "72a4e22900fff3ff",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "roChanged": 0
+   }
+  },
+  {
+   "id": "F-T6",
+   "d": "team を消した行は返らず、held.noTeam に同じ数",
+   "st": "PASS",
+   "v": {
+    "removedMine": 3,
+    "removedOpp": 2,
+    "held": 5,
+    "heldBefore": 0,
+    "total": 511,
+    "expectTotal": 511,
+    "expect6": 511
+   }
+  },
+  {
+   "id": "F-T7a",
+   "d": "N.ai1035Log='all' で1日進めた記録で、自分の球団が出ない試合の行が返らない",
+   "st": "PASS",
+   "v": {
+    "advance": true,
+    "recent": [
+     [
+      "H",
+      "L",
+      325
+     ],
+     [
+      "F",
+      "M",
+      350
+     ],
+     [
+      "BW",
+      "Bu",
+      350
+     ]
+    ],
+    "otherGames": 3,
+    "expect": 3,
+    "games": []
+   }
+  },
+  {
+   "id": "F-T7b",
+   "d": "自分の球団を無しにすると、試合 0・球 0",
+   "st": "PASS",
+   "v": {
+    "team": null,
+    "games": 0,
+    "total": 0
+   }
+  }
+ ],
+ "data": {
+  "commands": {
+   "inCOMMANDS": [
+    true,
+    true
+   ],
+   "inRO": [
+    true,
+    true
+   ]
+  },
+  "my": "G",
+  "recent": [
+   {
+    "key": "2005/R/34/11/YB/G",
+    "home": "YB",
+    "away": "G",
+    "rows": 304
+   },
+   {
+    "key": "2005/R/35/12/G/C",
+    "home": "G",
+    "away": "C",
+    "rows": 358
+   },
+   {
+    "key": "2005/R/35/13/G/C",
+    "home": "G",
+    "away": "C",
+    "rows": 296
+   }
+  ],
+  "answer": {
+   "ok": true,
+   "team": "G",
+   "total": 514,
+   "games": [
+    {
+     "key": "2005/R/34/11/YB/G",
+     "n": 160
+    },
+    {
+     "key": "2005/R/35/12/G/C",
+     "n": 191
+    },
+    {
+     "key": "2005/R/35/13/G/C",
+     "n": 163
+    }
+   ],
+   "excluded": {
+    "opponent": 444,
+    "otherGames": 0
+   },
+   "held": {
+    "noTeam": 0
+   }
+  }
+ }
+}

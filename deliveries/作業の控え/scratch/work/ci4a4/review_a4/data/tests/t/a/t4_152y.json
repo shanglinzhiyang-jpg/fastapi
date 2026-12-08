@@ -1,0 +1,81 @@
+{
+ "hd": "headless152y",
+ "checks": [
+  {
+   "id": "A4-T4a",
+   "d": "legacy で1日 → 同じセーブで shadow にして1日 → gc()：前の legacy の日の最後の試合の入れ物が放される（この版で合格。前の版は値を並べるだけ）",
+   "st": "FAIL",
+   "v": {
+    "adv1": true,
+    "adv2": true,
+    "afterLegacyDay": {
+     "g": true,
+     "ctx": true,
+     "N": true,
+     "n": 4386
+    },
+    "afterShadowDay": {
+     "g": true,
+     "ctx": false,
+     "N": true,
+     "n": 8140
+    }
+   }
+  },
+  {
+   "id": "A4-T4a2",
+   "d": "legacy で1日 → 同じエンジンで newSeason（別のセーブ）→ shadow にして1日 → gc()：前のセーブの最後の legacy の試合の入れ物と、その試合の N（前のセーブ）が放される（この版で合格。前の版は値を並べるだけ）",
+   "st": "FAIL",
+   "v": {
+    "adv1": true,
+    "adv2": true,
+    "afterLegacyDay": {
+     "g": true,
+     "ctx": true,
+     "N": true,
+     "n": 4386
+    },
+    "afterShadowDay": {
+     "g": true,
+     "ctx": false,
+     "N": false,
+     "n": 8519
+    }
+   }
+  }
+ ],
+ "data": {
+  "t4a": {
+   "adv1": true,
+   "adv2": true,
+   "afterLegacyDay": {
+    "g": true,
+    "ctx": true,
+    "N": true,
+    "n": 4386
+   },
+   "afterShadowDay": {
+    "g": true,
+    "ctx": false,
+    "N": true,
+    "n": 8140
+   }
+  },
+  "t4b": {
+   "adv1": true,
+   "adv2": true,
+   "afterLegacyDay": {
+    "g": true,
+    "ctx": true,
+    "N": true,
+    "n": 4386
+   },
+   "afterShadowDay": {
+    "g": true,
+    "ctx": false,
+    "N": false,
+    "n": 8519
+   }
+  }
+ }
+}

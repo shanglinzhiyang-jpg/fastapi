@@ -1,0 +1,5 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 10940 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 32 秒待って始めた
+PASS F512-T6a {"tmpBefore":1,"hrFbBefore":3,"tmpAfter":0,"hrFbAfter":0,"fix":[{"i":12,"before":"2004-?-2","after":"2004-R-2-G-S-g13","ok":true}]}
+PASS F512-T6b {"diffs":7,"allowed":7,"bad":[],"rngSame":true,"clockSame":true,"truncated":false}
+PASS F512-T6c {"diffs":0,"allowed":0,"bad":[],"rngSame":true,"clockSame":true,"truncated":false}

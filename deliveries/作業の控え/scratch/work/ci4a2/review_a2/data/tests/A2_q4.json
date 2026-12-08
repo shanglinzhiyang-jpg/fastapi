@@ -1,0 +1,257 @@
+{
+ "hd": "headless152v",
+ "checks": [
+  {
+   "id": "A2-COND",
+   "d": "試験の条件（種・エンジン・headless-api.js の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "hd": "headless152v",
+    "ref": null,
+    "parts": [
+     "t8e",
+     "t8h",
+     "t7c"
+    ],
+    "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "node": "v22.23.5"
+   }
+  },
+  {
+   "id": "A2-T7c",
+   "d": "ゲームの中（試験だけの実行：マネージャーのセーブ〔巨人〕で、自分の選手〔投手〕を阪神の先発に入れる。shadow）：自分の選手が投げた球（最大 300 球・30日まで）で、見え方の ctl・sta が素の選手の値、ctx.me.cond・ctx.me.adj・st.p の ctl・sta・利き腕を変えても候補の値と最良が同じ",
+   "st": "PASS",
+   "v": {
+    "days": 7,
+    "checked": 300,
+    "mePitches": 334,
+    "viewRaw": 300,
+    "same": 300,
+    "cond": [
+     {
+      "cond": 6,
+      "adj": {
+       "ctl": 5,
+       "sta": 5
+      },
+      "stp": {
+       "ctl": 73,
+       "sta": 77
+      },
+      "raw": {
+       "ctl": 62,
+       "sta": 72
+      }
+     },
+     {
+      "cond": 6,
+      "adj": {
+       "ctl": 5,
+       "sta": 5
+      },
+      "stp": {
+       "ctl": 73,
+       "sta": 77
+      },
+      "raw": {
+       "ctl": 62,
+       "sta": 72
+      }
+     },
+     {
+      "cond": 6,
+      "adj": {
+       "ctl": 5,
+       "sta": 5
+      },
+      "stp": {
+       "ctl": 73,
+       "sta": 77
+      },
+      "raw": {
+       "ctl": 62,
+       "sta": 72
+      }
+     }
+    ],
+    "fails": [],
+    "errN": 0,
+    "err": null,
+    "smErr": 0,
+    "setup": {
+     "ok": true,
+     "team": "T",
+     "st": "pro",
+     "lv": 1,
+     "role": "SP",
+     "pos": "P",
+     "ctl": 62,
+     "sta": 72,
+     "types": null,
+     "inPit": true
+    }
+   }
+  },
+  {
+   "id": "A2-T8e",
+   "d": "liveRestoreInning（2回表の頭から、rng same）を使って試合を終えたあと：その試合の鍵の記録の数＝最後の試合の入れ物で元の leadCommit が戻った回数、同じ1球の鍵の記録 0（rebuilt は書くだけ）",
+   "st": "PASS",
+   "v": {
+    "gid": "k:2004/R/31/2/G/S",
+    "records": 258,
+    "lastObjReturns": 258,
+    "objsForGid": [
+     84,
+     258
+    ],
+    "dup": 0,
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "dupKey": 0,
+    "err": 0,
+    "hookAlive": true,
+    "restored": {
+     "inning": 2,
+     "half": "top"
+    },
+    "steps": [
+     21,
+     57
+    ]
+   }
+  },
+  {
+   "id": "A2-T8h",
+   "d": "ゲームの側の ilsRestore(V, 2)（試合采配の途中で、3つ目のイニングの頭から作りなおす。rng same）を使って試合を終えたあと：その試合の鍵の記録の数＝最後の試合の入れ物で元の leadCommit が戻った回数・同じ1球の鍵の記録 0・rebuilt ≥ 1・rebuiltDrop ≥ 1",
+   "st": "PASS",
+   "v": {
+    "gid": "k:2004/R/31/2/G/S",
+    "records": 258,
+    "lastObjReturns": 258,
+    "objsForGid": [
+     84,
+     258
+    ],
+    "liveRecsBeforeRestore": 84,
+    "liveRecsAfterRestore": 55,
+    "dup": 0,
+    "rebuilt": [
+     0,
+     1,
+     1
+    ],
+    "rebuiltDrop": 84,
+    "dupKey": 0,
+    "err": 0,
+    "restored": {
+     "ok": true,
+     "inn": 2,
+     "bottom": false,
+     "seed": null
+    },
+    "totalBefore": 3814,
+    "totalMid": 3785,
+    "steps": [
+     21,
+     57
+    ]
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "hd": "headless152v",
+   "ref": null,
+   "parts": [
+    "t8e",
+    "t8h",
+    "t7c"
+   ],
+   "engineSha256": "7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "node": "v22.23.5"
+  },
+  "t7c": {
+   "setup": {
+    "ok": true,
+    "team": "T",
+    "st": "pro",
+    "lv": 1,
+    "role": "SP",
+    "pos": "P",
+    "ctl": 62,
+    "sta": 72,
+    "types": null,
+    "inPit": true
+   },
+   "days": 7,
+   "adv": "ok",
+   "W": {
+    "calls": 31361,
+    "me": 334,
+    "checked": 300,
+    "viewRaw": 300,
+    "same": 300,
+    "fails": [],
+    "err": null,
+    "errN": 0,
+    "cond": [
+     {
+      "cond": 6,
+      "adj": {
+       "ctl": 5,
+       "sta": 5
+      },
+      "stp": {
+       "ctl": 73,
+       "sta": 77
+      },
+      "raw": {
+       "ctl": 62,
+       "sta": 72
+      }
+     },
+     {
+      "cond": 6,
+      "adj": {
+       "ctl": 5,
+       "sta": 5
+      },
+      "stp": {
+       "ctl": 73,
+       "sta": 77
+      },
+      "raw": {
+       "ctl": 62,
+       "sta": 72
+      }
+     },
+     {
+      "cond": 6,
+      "adj": {
+       "ctl": 5,
+       "sta": 5
+      },
+      "stp": {
+       "ctl": 73,
+       "sta": 77
+      },
+      "raw": {
+       "ctl": 62,
+       "sta": 72
+      }
+     }
+    ],
+    "days": 0
+   },
+   "n": 35091,
+   "err": 0
+  }
+ },
+ "summary": {
+  "PASS": 4
+ }
+}

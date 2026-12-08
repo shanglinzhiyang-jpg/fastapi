@@ -1,0 +1,89 @@
+==> a3_158 01:02:24 others=[14]
+EXIT a3_158 0 end=01:12:36 others_end=[8]
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+PASS A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":5524,"kept":3730,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
+==> a3_157 01:12:36 others=[8]
+EXIT a3_157 0 end=01:16:19 others_end=[8]
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+FAIL A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":1794,"kept":0,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
+==> a5_158 01:16:19 others=[8]
+EXIT a5_158 0 end=01:20:24 others_end=[8]
+PASS A5-T3 {"innings":5,"innerMarkBefore":true,"export":{"ok":true,"ci4m":false},"exportInning":{"ok":true,"ci4m":false,"err":null},"restore":{"ok":true,"err":null},"innerMarkAfter":true,"exportAfter":{"ok":true,"ci4m":false},"exportInningA
+PASS A5-T5 {"abort":"ok","resume":"ok","before":{"total":3730,"gids":12},"atExport":{"total":3878},"afterAbort":{"total":3730},"afterResume":{"total":148,"n":148,"pre":0,"gids":["k:2004/R/31/2/G/S"]},"hasCi4m":false,"done":true,"endHash":"e
+PASS A5-T6 {"sent":{"pitchout":4,"sign0":3,"sign5":2,"ibb":3},"rej":{"pitchout":0,"ibb":0},"done":true,"cons":31,"manual":12,"manualOther":0,"consPlusManual":43,"consRecs":31,"consRecsExc":0,"reqAdd":1997,"nonConsWithReq":1997,"liveGid":"k:
+INFO A5-T8 {"restore":"ok","done":true,"saveHash":"e1989b8dca122de0","rng":"1674648808","before":3730,"after":5524,"kept":3730}
+CI4A5_DONE
+==> a5_157 01:20:24 others=[8]
+EXIT a5_157 0 end=01:24:24 others_end=[8]
+PASS A5-T3 {"innings":5,"innerMarkBefore":true,"export":{"ok":true,"ci4m":false},"exportInning":{"ok":true,"ci4m":false,"err":null},"restore":{"ok":true,"err":null},"innerMarkAfter":false,"exportAfter":{"ok":true,"ci4m":false},"exportInning
+PASS A5-T5 {"abort":"ok","resume":"ok","before":{"total":3730,"gids":12},"atExport":{"total":3878},"afterAbort":{"total":3730},"afterResume":{"total":148,"n":148,"pre":0,"gids":["k:2004/R/31/2/G/S"]},"hasCi4m":false,"done":true,"endHash":"e
+PASS A5-T6 {"sent":{"pitchout":4,"sign0":3,"sign5":2,"ibb":3},"rej":{"pitchout":0,"ibb":0},"done":true,"cons":31,"manual":12,"manualOther":0,"consPlusManual":43,"consRecs":31,"consRecsExc":0,"reqAdd":1997,"nonConsWithReq":1997,"liveGid":"k:
+INFO A5-T8 {"restore":"ok","done":true,"saveHash":"e1989b8dca122de0","rng":"1674648808","before":3730,"after":1794,"kept":0}
+CI4A5_DONE
+==> exp_158_1 01:24:24 others=[8]
+EXIT exp_158_1 0 end=01:36:04 others_end=[7]
+INFO A4-T2-export {"ok":true,"bytes":5708022,"sha":"c3f5014073d4def6","hasCi4m":false,"baseKeys":["bpm","clk","hm","meta","rng","st"]}
+CI4A4_DONE
+==> exp_158_2 01:36:04 others=[7]
+EXIT exp_158_2 0 end=01:49:01 others_end=[7]
+INFO A4-T2-export {"ok":true,"bytes":5708022,"sha":"c3f5014073d4def6","hasCi4m":false,"baseKeys":["bpm","clk","hm","meta","rng","st"]}
+CI4A4_DONE
+==> exp_157_1 01:49:01 others=[7]
+EXIT exp_157_1 0 end=01:50:02 others_end=[7]
+INFO A4-T2-export {"ok":true,"bytes":5708022,"sha":"c3f5014073d4def6","hasCi4m":false,"baseKeys":["bpm","clk","hm","meta","rng","st"]}
+CI4A4_DONE
+==> exp_157_2 01:50:02 others=[7]
+EXIT exp_157_2 0 end=01:51:56 others_end=[9]
+INFO A4-T2-export {"ok":true,"bytes":5708022,"sha":"c3f5014073d4def6","hasCi4m":false,"baseKeys":["bpm","clk","hm","meta","rng","st"]}
+CI4A4_DONE
+==> a4_158 01:51:56 others=[6]
+EXIT a4_158 0 end=01:54:15 others_end=[6]
+PASS A4-T3a {"resume":"ok","before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":{"total":148,"n":148,"pre":0,"gids":["k:2004/R/31/2/G/S"]},"hasCi4m":false,"endHash":"e1989b8dca122de0","endH
+FAIL A4-T3b {"resume":{"code":"LIVE_ACTIVE","message":"試合采配の途中です"},"before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":null,"hasCi4m":false,"endHash":null,"endHashNoExpor
+PASS A4-T9b(a) {"r0":3730,"r1":7484,"r2":3730,"r3":7484,"n0":3730,"n2":3730,"n3":7484,"n1":7484,"restoredSame":true,"prefixKept":true,"sameKeysAsR1":true,"game2":3754,"dropped":[0,0]}
+PASS A4-T9b(b) {"load":true,"q0":3730,"afterLoad":0,"afterRestore":0,"n1":0,"q2":3754,"n2":3754,"sameKeysAsGame2":true,"sameAsA":true}
+CI4A4_DONE
+==> a4_157 01:54:15 others=[6]
+EXIT a4_157 0 end=01:57:54 others_end=[6]
+PASS A4-T3a {"resume":"ok","before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":{"total":148,"n":148,"pre":0,"gids":["k:2004/R/31/2/G/S"]},"hasCi4m":false,"endHash":"e1989b8dca122de0","endH
+FAIL A4-T3b {"resume":{"code":"LIVE_ACTIVE","message":"試合采配の途中です"},"before":{"total":3730,"gids":12},"atExport":{"total":3878,"liveGid":"k:2004/R/31/2/G/S"},"afterResume":null,"hasCi4m":false,"endHash":null,"endHashNoExpor
+PASS A4-T9b(a) {"r0":3730,"r1":7484,"r2":3730,"r3":7484,"n0":3730,"n2":3730,"n3":7484,"n1":7484,"restoredSame":true,"prefixKept":true,"sameKeysAsR1":true,"game2":3754,"dropped":[0,0]}
+PASS A4-T9b(b) {"load":true,"q0":3730,"afterLoad":0,"afterRestore":0,"n1":0,"q2":3754,"n2":3754,"sameKeysAsGame2":true,"sameAsA":true}
+CI4A4_DONE
+==> same_hl 01:57:54 others=[6]
+EXIT same_hl 0 end=02:06:53 others_end=[6]
+SAME-ALL PASS
+==> quick_158 02:06:53 others=[6]
+EXIT quick_158 0 end=02:08:58 others_end=[5]
+==> fix2_158 02:08:58 others=[5]
+EXIT fix2_158 0 end=02:10:28 others_end=[5]
+PASS C6-a CI-237 規則の条件 c01・ahead（投手有利）の理由で、カウントを打者有利（2-0）に書きかえ → cond {"row":"2004/R/89/137/S/G:1:2:p347:p396:p10:0","code":"ahead_attack","flagged":["cond"]}
+PASS C6-a CI-239 規則の条件 c10・ballsAhead（ボール先行）の理由で、カウントを 0-2 に書きかえ → cond {"row":"2004/R/89/137/S/G:2:2:p347:p396:p7:0","code":"two_ball_zone","flagged":["cond"]}
+PASS C6-a CI-249 前の球の結果（ファウル・空振り・見逃し）を使う理由で、前の球を書きかえ（同じ対戦の前の行の結果をボールに）→ cond {"row":"2004/R/89/137/S/G:1:7:p347:p396:p10:0","code":"
+PASS C6-a CI-259 規則の条件 dp（併殺が取れる：一塁走者・2アウト未満）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:6:3:p2:p46:p351:0","code":"runner_first_dp","flagged":["cond"]}
+PASS C6-a CI-260 規則の条件 third・scoring（得点圏）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:8:2:p2:p46:p361:0","code":"run_scoring_position_gap","flagged":["cond"]}
+PASS C6-a CI-261 規則の条件 loaded・three・full の理由で、走者を無し・カウントを 0-0 に書きかえ → cond {"row":"2004/R/89/137/S/G:11:8:p347:p396:p6:0","code":"three_ball_control","flagged":["cond"]}
+UNVERIFIED C6-a CI-265 条件 合意の規則の条件 zoneOnly・pitchOnly（コースだけ・球種だけ変えた）の理由で、合意の球種と区画を両方書きかえ → cond（本物の記録に例が無い） {}
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）。検査で記録が�
+==> memo_158 02:10:28 others=[5]
+EXIT memo_158 0 end=02:12:01 others_end=[4]
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"},"after":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":0,"n":23}
+INFO P-1h {"offMs":748.2,"on1Ms":481.3,"on2Ms":37.9,"memo":{"off":false,"max":256,"n":25,"hit":81,"miss":117,"purge":70,"skip":24,"rec":{"audit":{"n":3,"keyLen":1569100},"repeat":{"n":3,"keyLen":1568768}}}}
+==> own2_158 02:12:01 others=[4]
+EXIT own2_158 0 end=02:14:08 others_end=[4]
+PASS G-T5c {"shifted":"YB","code":"NOT_MY_TEAM","msg":"サインの履歴を読めるのは自分の球団だけ"}
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4","p8","p47","p52","p5
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+A5_LANE_DONE 02:14:08

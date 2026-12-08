@@ -1,0 +1,120 @@
+{
+ "hd": "headless152w",
+ "checks": [
+  {
+   "id": "A3-T2",
+   "d": "紅白戦3試合（巨人1・巨人2・阪神1）を shadow で：(a) 球の和＝残った記録、(b) summary.games 3、(c) rebuilt 0・rebuiltDrop 0、(d) byKind.KS.n＝球の和、(f) dupKey 0・記録の鍵の重なり 0（(e) configHash は 152v の値と報告で比べる）",
+   "st": "PASS",
+   "v": {
+    "kinds": [
+     [
+      "2004-KS-G-1",
+      "2004/KS//0/RED/WHT",
+      358
+     ],
+     [
+      "2004-KS-G-2",
+      "2004/KS//0/RED/WHT",
+      330
+     ],
+     [
+      "2004-KS-T-1",
+      "2004/KS//0/RED/WHT",
+      289
+     ]
+    ],
+    "sumN": 977,
+    "live": 977,
+    "games": 3,
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "ksN": 977,
+    "dupKey": 0,
+    "keyDup": 0,
+    "configHash": "43ac6556"
+   }
+  }
+ ],
+ "data": {
+  "t2": {
+   "ks": [
+    {
+     "tid": "G",
+     "no": 1,
+     "res": {
+      "ok": true,
+      "rs": 6,
+      "ws": 9
+     },
+     "err": null
+    },
+    {
+     "tid": "G",
+     "no": 2,
+     "res": {
+      "ok": true,
+      "rs": 4,
+      "ws": 3
+     },
+     "err": null
+    },
+    {
+     "tid": "T",
+     "no": 1,
+     "res": {
+      "ok": true,
+      "rs": 4,
+      "ws": 0
+     },
+     "err": null
+    }
+   ],
+   "games": [
+    {
+     "gid": "2004-KS-G-1",
+     "key": "2004/KS//0/RED/WHT",
+     "kind": "KS",
+     "shadow": true,
+     "hasN": true,
+     "n": 358
+    },
+    {
+     "gid": "2004-KS-G-2",
+     "key": "2004/KS//0/RED/WHT",
+     "kind": "KS",
+     "shadow": true,
+     "hasN": true,
+     "n": 330
+    },
+    {
+     "gid": "2004-KS-T-1",
+     "key": "2004/KS//0/RED/WHT",
+     "kind": "KS",
+     "shadow": true,
+     "hasN": true,
+     "n": 289
+    }
+   ],
+   "sumN": 977,
+   "live": 977,
+   "summary": {
+    "games": 3,
+    "n": 977,
+    "dupKey": 0
+   },
+   "coverage": {
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "byKind": {
+     "KS": {
+      "n": 977,
+      "reqN": 977,
+      "sameReq": 19
+     }
+    }
+   },
+   "configHash": "43ac6556",
+   "keyDup": 0
+  }
+ }
+}

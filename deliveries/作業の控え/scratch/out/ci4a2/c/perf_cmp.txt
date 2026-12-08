@@ -1,0 +1,25 @@
+bootReadyMs 4回の値 {'O57ze7': [2477, 2536, 2238, 2427], 'O57zf2': [2177, 2428, 2240, 2546], 'O57zf2sh': [2267, 2233, 2414, 2176]}
+loadStateMs 4回の値 {'O57ze7': [123, 104, 94, 106], 'O57zf2': [105, 127, 98, 128], 'O57zf2sh': [112, 131, 107, 102]}
+saveMs 4回の値 {'O57ze7': [308, 307, 260, 273], 'O57zf2': [311, 317, 266, 301], 'O57zf2sh': [298, 272, 283, 241]}
+dayMs 4回の値 {'O57ze7': [2708, 2660, 2331, 2503], 'O57zf2': [2768, 2570, 2508, 2520], 'O57zf2sh': [3088, 2809, 3205, 2811]}
+frameMedianMs 4回の値 {'O57ze7': [33.4, 33.3, 33.3, 33.4], 'O57zf2': [33.4, 33.4, 33.4, 33.3], 'O57zf2sh': [33.4, 33.4, 33.3, 33.3]}
+heapAfterDaysMB 4回の値 {'O57ze7': [320.6, 350.4, 338.3, 325.7], 'O57zf2': [344.3, 317.1, 338.5, 336.1], 'O57zf2sh': [358.5, 356.2, 351.9, 369.3]}
+listenersAfterDays 4回の値 {'O57ze7': [127, 127, 127, 127], 'O57zf2': [127, 127, 127, 127], 'O57zf2sh': [127, 127, 127, 127]}
+bootReadyMs 4回の中央 {'O57ze7': 2452.0, 'O57zf2': 2334.0, 'O57zf2sh': 2250.0} legacy/ze7 0.952 shadow/legacy 0.964
+loadStateMs 4回の中央 {'O57ze7': 105.0, 'O57zf2': 116.0, 'O57zf2sh': 109.5} legacy/ze7 1.105 shadow/legacy 0.944
+saveMs 4回の中央 {'O57ze7': 290.0, 'O57zf2': 306.0, 'O57zf2sh': 277.5} legacy/ze7 1.055 shadow/legacy 0.907
+dayMs 4回の中央 {'O57ze7': 2581.5, 'O57zf2': 2545.0, 'O57zf2sh': 2949.5} legacy/ze7 0.986 shadow/legacy 1.159
+frameMedianMs 4回の中央 {'O57ze7': 33.349999999999994, 'O57zf2': 33.4, 'O57zf2sh': 33.349999999999994} legacy/ze7 1.001 shadow/legacy 0.999
+heapAfterDaysMB 4回の中央 {'O57ze7': 332.0, 'O57zf2': 337.3, 'O57zf2sh': 357.35} legacy/ze7 1.016 shadow/legacy 1.059
+listenersAfterDays 4回の中央 {'O57ze7': 127.0, 'O57zf2': 127.0, 'O57zf2sh': 127.0} legacy/ze7 1.0 shadow/legacy 1.0
+A2-T12 ブラウザ legacy 起動 PASS
+A2-T12 ブラウザ legacy セーブの読みこみ FAIL
+A2-T12 ブラウザ legacy セーブ FAIL
+A2-T12 ブラウザ legacy 1日 PASS
+A2-T12 ブラウザ legacy 1フレーム PASS
+A2-T12 ブラウザ legacy 5日後のヒープ FAIL
+A2-T12 ブラウザ legacy の予算 全体 FAIL
+A2-T12 ブラウザ shadow の1フレームの間隔 PASS 0.999
+errors {'O57ze7': [], 'O57zf2': [], 'O57zf2sh': []}
+診断（判定に使わない）GC のあとのヒープ {"O57ze7": {"heapAfterDaysMB": 337.5, "heapAfterGCMB": 99.6, "runs": [[337.5, 99.6], [327.3, 99.4], [349.4, 100.2]]}, "O57zf2": {"heapAfterDaysMB": 320.6, "heapAfterGCMB": 99, "runs": [[320.6, 99], [319.8, 99], [333.7, 100.3]]}, "O57zf2sh": {"heapAfterDaysMB": 355.6, "heapAfterGCMB": 115.8, "runs": [[355.6, 115.8], [348.2, 114.7], [376.2, 116.6]]}}
+診断 GC のあと legacy − ze7 -0.6 MB

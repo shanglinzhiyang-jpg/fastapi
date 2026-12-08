@@ -1,0 +1,3 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 10968 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 141 秒待って始めた
+F512_BR dot-npb.O57zf9.html PASS tmp=0 hrFb=0 liveOk=1/1 errs=0

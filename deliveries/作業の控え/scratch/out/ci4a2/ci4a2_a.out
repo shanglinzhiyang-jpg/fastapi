@@ -1,0 +1,35 @@
+==> shA_152v 18:00:42
+EXIT shA_152v 0
+SUMMARY {"PASS":16,"INFO":2}
+EXIT shA_cmp 0
+152u {'PASS': 16, 'INFO': 2} 152v {'PASS': 16, 'INFO': 2}
+合否がちがう 0
+==> season 18:05:51
+EXIT season 0
+SUMMARY {"PASS":3}
+==> same_hl 18:14:35
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 18:24:40
+EXIT quick 0
+EXIT qcmp22 0
+E-T2(b) PASS
+==> fix2_152v 18:24:43
+EXIT fix2_152v 0
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+152u {'PASS': 31, 'UNVERIFIED': 1} 152v {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152v 18:24:45
+EXIT memo_152v 0
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+152u {'PASS': 4, 'INFO': 1} 152v {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+==> own2_152v 18:24:54
+EXIT own2_152v 0
+CI4_OWN2_DONE
+EXIT own2_cmp 0
+152u {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 152v {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
+CI4A2_A_DONE 18:25:52

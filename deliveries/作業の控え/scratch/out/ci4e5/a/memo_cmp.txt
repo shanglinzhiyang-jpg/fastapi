@@ -1,0 +1,11 @@
+152q headless152q 152r headless152r
+M-1 152q PASS 152r PASS
+M-2 152q PASS 152r PASS
+M-3 152q PASS 152r PASS
+M-4 152q PASS 152r PASS
+P-1h 152q INFO 152r INFO
+M-1 値（Ms の欄を除く）が同じ True
+M-2 値（Ms の欄を除く）が同じ True
+M-3 値（Ms の欄を除く）が同じ True
+M-4 値（Ms の欄を除く）が同じ True
+合否がちがう所 0 []

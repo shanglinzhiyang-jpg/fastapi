@@ -1,0 +1,17 @@
+==> same_hl 13:22:28
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 13:34:09
+EXIT quick 0
+EXIT qcmp22 0
+E-T2(b) PASS
+==> fix2_152o 13:48:17
+EXIT fix2_152o 0
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+152n {'PASS': 31, 'UNVERIFIED': 1} 152o {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152o 13:51:54
+EXIT memo_152o 0
+SUMMARY pass 4 fail 0
+CI4E2_A_DONE 13:56:01

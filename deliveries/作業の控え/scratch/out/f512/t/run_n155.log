@@ -1,0 +1,8 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 11426 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 77 秒待って始めた
+day 1 {"r":{"ok":true,"steps":92,"d0":2,"d1":3,"error":null},"tmpG":0,"hrFb":0,"counts":{"my":"G","month":4,"team":503,"bteam":510,"monthN":5474,"live":{"gi":12,"n":351,"fldMy":179,"batMy":172}}}
+day 2 {"r":{"ok":true,"steps":70,"d0":3,"d1":4,"error":null},"tmpG":0,"hrFb":0,"counts":{"my":"G","month":4,"team":628,"bteam":646,"monthN":7104,"live":{"gi":18,"n":261,"fldMy":125,"batMy":136}}}
+day 3 {"r":{"ok":true,"steps":76,"d0":4,"d1":5,"error":null},"tmpG":0,"hrFb":0,"counts":{"my":"G","month":4,"team":785,"bteam":814,"monthN":9029,"live":{"gi":23,"n":325,"fldMy":157,"batMy":168}}}
+day 4 {"r":{"ok":true,"steps":91,"d0":5,"d1":6,"error":null},"tmpG":0,"hrFb":0,"counts":{"my":"G","month":4,"team":1000,"bteam":948,"monthN":11144,"live":{"gi":29,"n":349,"fldMy":215,"batMy":134}}}
+day 5 {"r":{"ok":true,"steps":75,"d0":6,"d1":7,"error":null},"tmpG":0,"hrFb":0,"counts":{"my":"G","month":4,"team":1122,"bteam":1105,"monthN":13006,"live":{"gi":35,"n":279,"fldMy":122,"batMy":157}}}
+RUN_DONE n155 5

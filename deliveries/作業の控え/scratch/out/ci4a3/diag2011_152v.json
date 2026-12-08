@@ -1,0 +1,88 @@
+{
+ "hd": "headless152v",
+ "finish": true,
+ "games": 868,
+ "withN": 865,
+ "collisions": [
+  {
+   "key": "2011/R/31/2/T/C",
+   "games": [
+    {
+     "gid": "2011-R-0-T-C-g2",
+     "key": "2011/R/31/2/T/C",
+     "kind": "R",
+     "hasN": true,
+     "md": 31,
+     "n": 344
+    },
+    {
+     "gid": "2011-R-2-T-C-g14",
+     "key": "2011/R/31/2/T/C",
+     "kind": "R",
+     "hasN": true,
+     "md": 31,
+     "n": 294
+    }
+   ]
+  },
+  {
+   "key": "2011/R/66/86/T/C",
+   "games": [
+    {
+     "gid": "2011-R-84-T-C-g506",
+     "key": "2011/R/66/86/T/C",
+     "kind": "R",
+     "hasN": true,
+     "md": 66,
+     "n": 316
+    },
+    {
+     "gid": "2011-R-86-T-C-g518",
+     "key": "2011/R/66/86/T/C",
+     "kind": "R",
+     "hasN": true,
+     "md": 66,
+     "n": 277
+    }
+   ]
+  },
+  {
+   "key": "2011/R/76/110/BW/M",
+   "games": [
+    {
+     "gid": "2011-R-108-BW-M-g653",
+     "key": "2011/R/76/110/BW/M",
+     "kind": "R",
+     "hasN": true,
+     "md": 76,
+     "n": 324
+    },
+    {
+     "gid": "2011-R-110-BW-M-g665",
+     "key": "2011/R/76/110/BW/M",
+     "kind": "R",
+     "hasN": true,
+     "md": 76,
+     "n": 356
+    }
+   ]
+  }
+ ],
+ "coverage": {
+  "rebuilt": 3,
+  "rebuiltDrop": 984,
+  "byKind": {
+   "R": {
+    "n": 258206,
+    "reqN": 258058,
+    "sameReq": 5597
+   },
+   "FR": {
+    "n": 265,
+    "reqN": 265,
+    "sameReq": 5
+   }
+  }
+ },
+ "n": 258471
+}

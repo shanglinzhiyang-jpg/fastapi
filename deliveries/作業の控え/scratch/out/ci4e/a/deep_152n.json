@@ -1,0 +1,1641 @@
+{
+ "hd": "headless152n",
+ "checks": [
+  {
+   "id": "D-T2c",
+   "d": "同じ種（31）・新しい年（G）で 6試合進めた結果（セーブ・乱数・時計・記録）が、深い検査の切りかえの有り無しで同じ",
+   "st": "PASS",
+   "v": {
+    "on": {
+     "save": "7d397aa5ea5496ec",
+     "rng": "48102682",
+     "clk": "1.7600000000000013",
+     "recent": "da1af34c5dad88b5",
+     "plog": "032e548e82e8c75d",
+     "games": 3,
+     "rows": 827
+    },
+    "off": {
+     "save": "7d397aa5ea5496ec",
+     "rng": "48102682",
+     "clk": "1.7600000000000013",
+     "recent": "da1af34c5dad88b5",
+     "plog": "032e548e82e8c75d",
+     "games": 3,
+     "rows": 827
+    }
+   }
+  },
+  {
+   "id": "D-T4",
+   "d": "判断のときの値が付いた理由＞0、どちらでも決まらない数が切った検査より減る（条件の通らない数はそのまま報告）。記録で決まる部分は切った検査と同じ",
+   "st": "PASS",
+   "v": {
+    "deep": {
+     "on": true,
+     "reasons": 2442,
+     "missing": 0,
+     "conds": 2695,
+     "condOnly": 1213,
+     "condFail": 0,
+     "diff": 0,
+     "fin": 141,
+     "finFail": 0
+    },
+    "ctl": {
+     "off": false,
+     "calls": 2623,
+     "reasons": 6261,
+     "err": 0
+    },
+    "condSkip": [
+     1138,
+     0
+    ],
+    "skipSum": [
+     1213,
+     0
+    ],
+    "sameRecordPart": true,
+    "condDeep": {
+     "n": 2442,
+     "fail": 0,
+     "skip": 0,
+     "ex": []
+    },
+    "condRecon": {
+     "n": 1384,
+     "fail": 0,
+     "skip": 0,
+     "ex": []
+    },
+    "deepFailConds": [],
+    "diffConds": []
+   }
+  },
+  {
+   "id": "D-T5",
+   "d": "{finishPitch} の文面の理由で、判断のときの値で照らせた数＞0（通らない数を報告）",
+   "st": "PASS",
+   "v": {
+    "fin": 141,
+    "finFail": 0,
+    "textSlots": {
+     "n": 2442,
+     "fail": 0,
+     "ex": []
+    }
+   }
+  },
+  {
+   "id": "D-T6",
+   "d": "作り物の例：書きかえた理由（条件が偽・決め球がちがう・記録で決まる条件を逆に）を検査が「通らない」と数え、元に戻すと元の値（書きかえない理由は前のまま）",
+   "st": "PASS",
+   "v": {
+    "base": {
+     "cd": 0,
+     "ts": 0,
+     "cr": 0,
+     "fin": 0,
+     "h": "f2761afe1da3e275"
+    },
+    "tests": [
+     {
+      "k": "a 条件を偽に",
+      "cond": "goodFrame",
+      "ok": true,
+      "condDeep": [
+       0,
+       1
+      ],
+      "ex": {
+       "game": "2004/R/32/4/T/G",
+       "row": "2004/R/32/4/T/G:1:1:p72:p113:p7:0",
+       "code": "recv_frame_side",
+       "template": "XRECV-04-2",
+       "text": "低め外角を狙ってストレートを使う。判断根拠：左右の際で見逃しストライクの獲得が期待できる。",
+       "why": "判断のときに条件が成り立っていない（goodFrame）"
+      }
+     },
+     {
+      "k": "b 決め球を別の球種に",
+      "from": "スライダー",
+      "to": "ストレート",
+      "ok": true,
+      "textSlots": [
+       0,
+       1
+      ],
+      "finFail": [
+       0,
+       1
+      ]
+     },
+     {
+      "k": "c 記録で決まる条件を逆に",
+      "cond": "first",
+      "ok": true,
+      "condRecon": [
+       0,
+       1
+      ],
+      "condDeep": [
+       0,
+       1
+      ]
+     }
+    ],
+    "restored": true,
+    "deepRows": 2442
+   }
+  },
+  {
+   "id": "D-T7",
+   "d": "読み込みなおすと判断のときの値は消え（値が付いた理由 0・値が無い理由＝理由の数）、記録で決まる検査は前と同じ（切った検査とも同じ）",
+   "st": "PASS",
+   "v": {
+    "load": "ok",
+    "deep": {
+     "on": true,
+     "reasons": 0,
+     "missing": 2442,
+     "conds": 0,
+     "condOnly": 0,
+     "condFail": 0,
+     "diff": 0,
+     "fin": 0,
+     "finFail": 0
+    },
+    "reasons": [
+     2442,
+     2442
+    ],
+    "recordPartSame": true,
+    "sameAsOff": true,
+    "condDeep": {
+     "n": 0,
+     "skip": 2442
+    }
+   }
+  }
+ ],
+ "data": {
+  "time": {
+   "onMs": 7342,
+   "offMs": 5734
+  },
+  "fp": {
+   "on": {
+    "save": "7d397aa5ea5496ec",
+    "rng": "48102682",
+    "clk": "1.7600000000000013",
+    "recent": "da1af34c5dad88b5",
+    "plog": "032e548e82e8c75d",
+    "games": 3,
+    "rows": 827
+   },
+   "off": {
+    "save": "7d397aa5ea5496ec",
+    "rng": "48102682",
+    "clk": "1.7600000000000013",
+    "recent": "da1af34c5dad88b5",
+    "plog": "032e548e82e8c75d",
+    "games": 3,
+    "rows": 827
+   }
+  },
+  "audit": {
+   "games": 3,
+   "rows": 827,
+   "reasons": 2442,
+   "deep": {
+    "on": true,
+    "reasons": 2442,
+    "missing": 0,
+    "conds": 2695,
+    "condOnly": 1213,
+    "condFail": 0,
+    "diff": 0,
+    "fin": 141,
+    "finFail": 0
+   },
+   "checks": [
+    {
+     "id": "stage.request",
+     "n": 789,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "stage.agreement",
+     "n": 240,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "stage.manual",
+     "n": 0,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "text.slots",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "group.dup",
+     "n": 761,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "compare",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "cond",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "cond.deep",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "cond.recon",
+     "n": 1384,
+     "fail": 0,
+     "skip": 0
+    }
+   ]
+  },
+  "auditOff": {
+   "deep": {
+    "on": false,
+    "reasons": 0,
+    "missing": 2442,
+    "conds": 0,
+    "condOnly": 0,
+    "condFail": 0,
+    "diff": 0,
+    "fin": 0,
+    "finFail": 0
+   },
+   "checks": [
+    {
+     "id": "stage.request",
+     "n": 789,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "stage.agreement",
+     "n": 240,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "stage.manual",
+     "n": 0,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "text.slots",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "group.dup",
+     "n": 761,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "compare",
+     "n": 2442,
+     "fail": 0,
+     "skip": 0
+    },
+    {
+     "id": "cond",
+     "n": 2442,
+     "fail": 0,
+     "skip": 1138
+    },
+    {
+     "id": "cond.deep",
+     "n": 0,
+     "fail": 0,
+     "skip": 2442
+    },
+    {
+     "id": "cond.recon",
+     "n": 0,
+     "fail": 0,
+     "skip": 2442
+    }
+   ]
+  },
+  "condsOnOff": [
+   {
+    "cond": "last",
+    "n": 234,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "sparse",
+    "n": 227,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "setup",
+    "n": 0,
+    "fail": 0,
+    "deep": 175,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 175
+   },
+   {
+    "cond": "catcherRetain",
+    "n": 157,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "goodFrame",
+    "n": 0,
+    "fail": 0,
+    "deep": 143,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 143
+   },
+   {
+    "cond": "knownWeapon",
+    "n": 0,
+    "fail": 0,
+    "deep": 78,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 78
+   },
+   {
+    "cond": "platoon",
+    "n": 0,
+    "fail": 0,
+    "deep": 66,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 66
+   },
+   {
+    "cond": "power",
+    "n": 0,
+    "fail": 0,
+    "deep": 65,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 65
+   },
+   {
+    "cond": "contact",
+    "n": 0,
+    "fail": 0,
+    "deep": 51,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 51
+   },
+   {
+    "cond": "hasFork",
+    "n": 0,
+    "fail": 0,
+    "deep": 45,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 45
+   },
+   {
+    "cond": "samples",
+    "n": 45,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "maxRounds",
+    "n": 44,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "dp",
+    "n": 43,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "tie",
+    "n": 0,
+    "fail": 0,
+    "deep": 42,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 42
+   },
+   {
+    "cond": "first",
+    "n": 41,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "hot",
+    "n": 0,
+    "fail": 0,
+    "deep": 41,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 41
+   },
+   {
+    "cond": "rejectedRisk",
+    "n": 0,
+    "fail": 0,
+    "deep": 39,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 39
+   },
+   {
+    "cond": "twoOut",
+    "n": 39,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "stable",
+    "n": 0,
+    "fail": 0,
+    "deep": 38,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 38
+   },
+   {
+    "cond": "two",
+    "n": 38,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "prevInner",
+    "n": 36,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "goodDefense",
+    "n": 0,
+    "fail": 0,
+    "deep": 33,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 33
+   },
+   {
+    "cond": "prevLow",
+    "n": 33,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "opportunity",
+    "n": 0,
+    "fail": 0,
+    "deep": 29,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 29
+   },
+   {
+    "cond": "finishSlow",
+    "n": 0,
+    "fail": 0,
+    "deep": 28,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 28
+   },
+   {
+    "cond": "prevHigh",
+    "n": 28,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "noneOut",
+    "n": 27,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "prevOuter",
+    "n": 26,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "umpSide",
+    "n": 0,
+    "fail": 0,
+    "deep": 24,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 24
+   },
+   {
+    "cond": "lastFast",
+    "n": 22,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "fastRead",
+    "n": 20,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "flyer",
+    "n": 0,
+    "fail": 0,
+    "deep": 20,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 20
+   },
+   {
+    "cond": "runner",
+    "n": 20,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "foul",
+    "n": 19,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "foulPull",
+    "n": 19,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "takes",
+    "n": 0,
+    "fail": 0,
+    "deep": 19,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 19
+   },
+   {
+    "cond": "umpSparse",
+    "n": 0,
+    "fail": 0,
+    "deep": 19,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 19
+   },
+   {
+    "cond": "lastSlider",
+    "n": 18,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "tired",
+    "n": 0,
+    "fail": 0,
+    "deep": 18,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 18
+   },
+   {
+    "cond": "scoring",
+    "n": 17,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "c00",
+    "n": 16,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "early",
+    "n": 16,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "foulOppo",
+    "n": 16,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "c02",
+    "n": 14,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "lastWild",
+    "n": 0,
+    "fail": 0,
+    "deep": 14,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 14
+   },
+   {
+    "cond": "reliever",
+    "n": 0,
+    "fail": 0,
+    "deep": 14,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 14
+   },
+   {
+    "cond": "empty",
+    "n": 12,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "goodBlock",
+    "n": 0,
+    "fail": 0,
+    "deep": 12,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 12
+   },
+   {
+    "cond": "hitterPark",
+    "n": 0,
+    "fail": 0,
+    "deep": 12,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 12
+   },
+   {
+    "cond": "oneOut",
+    "n": 12,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "prior",
+    "n": 0,
+    "fail": 0,
+    "deep": 12,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 12
+   },
+   {
+    "cond": "third",
+    "n": 12,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "ahead",
+    "n": 11,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "c01",
+    "n": 11,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "deckDiff",
+    "n": 0,
+    "fail": 0,
+    "deep": 11,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 11
+   },
+   {
+    "cond": "wild",
+    "n": 0,
+    "fail": 0,
+    "deep": 11,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 11
+   },
+   {
+    "cond": "breakRead",
+    "n": 10,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "firstBase",
+    "n": 10,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "umpHigh",
+    "n": 0,
+    "fail": 0,
+    "deep": 10,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 10
+   },
+   {
+    "cond": "weakSeen",
+    "n": 0,
+    "fail": 0,
+    "deep": 10,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 10
+   },
+   {
+    "cond": "ballsAhead",
+    "n": 9,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "behind",
+    "n": 9,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "big",
+    "n": 9,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "c10",
+    "n": 9,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "edgeTake",
+    "n": 0,
+    "fail": 0,
+    "deep": 9,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 9
+   },
+   {
+    "cond": "firstTake",
+    "n": 0,
+    "fail": 0,
+    "deep": 9,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 9
+   },
+   {
+    "cond": "lastFork",
+    "n": 9,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "priorGoodHit",
+    "n": 0,
+    "fail": 0,
+    "deep": 9,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 9
+   },
+   {
+    "cond": "success",
+    "n": 9,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "armMiss",
+    "n": 0,
+    "fail": 0,
+    "deep": 8,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 8
+   },
+   {
+    "cond": "close",
+    "n": 8,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "foulUnknown",
+    "n": 8,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "innerRead",
+    "n": 8,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "verticalMiss",
+    "n": 0,
+    "fail": 0,
+    "deep": 8,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 8
+   },
+   {
+    "cond": "weaponReady",
+    "n": 0,
+    "fail": 0,
+    "deep": 8,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 8
+   },
+   {
+    "cond": "firstSwing",
+    "n": 0,
+    "fail": 0,
+    "deep": 7,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 7
+   },
+   {
+    "cond": "grounder",
+    "n": 0,
+    "fail": 0,
+    "deep": 7,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 7
+   },
+   {
+    "cond": "lastCurve",
+    "n": 7,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "lowRead",
+    "n": 7,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "umpLow",
+    "n": 0,
+    "fail": 0,
+    "deep": 7,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 7
+   },
+   {
+    "cond": "c22",
+    "n": 6,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "fastRunner",
+    "n": 0,
+    "fail": 0,
+    "deep": 6,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 6
+   },
+   {
+    "cond": "finishFast",
+    "n": 0,
+    "fail": 0,
+    "deep": 6,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 6
+   },
+   {
+    "cond": "finishLow",
+    "n": 0,
+    "fail": 0,
+    "deep": 6,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 6
+   },
+   {
+    "cond": "hardContact",
+    "n": 6,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "newPair",
+    "n": 0,
+    "fail": 0,
+    "deep": 6,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 6
+   },
+   {
+    "cond": "cycle",
+    "n": 5,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "earlySlow",
+    "n": 5,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "outerRead",
+    "n": 5,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "repeated",
+    "n": 5,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "runFast",
+    "n": 5,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "slowRead",
+    "n": 5,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "tiredCatcher",
+    "n": 0,
+    "fail": 0,
+    "deep": 5,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 5
+   },
+   {
+    "cond": "weaponLoss",
+    "n": 0,
+    "fail": 0,
+    "deep": 5,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 5
+   },
+   {
+    "cond": "abort",
+    "n": 4,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "c11",
+    "n": 4,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "c32",
+    "n": 4,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "lastChange",
+    "n": 4,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "missedSetup",
+    "n": 4,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "oneLead",
+    "n": 4,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "pinch",
+    "n": 0,
+    "fail": 0,
+    "deep": 4,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 4
+   },
+   {
+    "cond": "priorSetup",
+    "n": 0,
+    "fail": 0,
+    "deep": 4,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 4
+   },
+   {
+    "cond": "tying",
+    "n": 4,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "chases",
+    "n": 0,
+    "fail": 0,
+    "deep": 3,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 3
+   },
+   {
+    "cond": "finishOuter",
+    "n": 3,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "shortcut",
+    "n": 0,
+    "fail": 0,
+    "deep": 3,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 3
+   },
+   {
+    "cond": "thinPen",
+    "n": 0,
+    "fail": 0,
+    "deep": 3,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 3
+   },
+   {
+    "cond": "whiff",
+    "n": 3,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "beforeTwo",
+    "n": 2,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "c12",
+    "n": 2,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "edgeTakeTwice",
+    "n": 0,
+    "fail": 0,
+    "deep": 2,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 2
+   },
+   {
+    "cond": "hardFoul",
+    "n": 2,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "priorWhiff",
+    "n": 0,
+    "fail": 0,
+    "deep": 2,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 2
+   },
+   {
+    "cond": "recovery",
+    "n": 0,
+    "fail": 0,
+    "deep": 2,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 2
+   },
+   {
+    "cond": "repeatGood",
+    "n": 2,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "second",
+    "n": 2,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "takeCenter",
+    "n": 2,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "three",
+    "n": 2,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "unsafe",
+    "n": 0,
+    "fail": 0,
+    "deep": 2,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 2
+   },
+   {
+    "cond": "countAdapt",
+    "n": 1,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "gloveMiss",
+    "n": 0,
+    "fail": 0,
+    "deep": 1,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 1
+   },
+   {
+    "cond": "highChase",
+    "n": 1,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "lateFast",
+    "n": 1,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "missedWhiff",
+    "n": 1,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "noChase",
+    "n": 0,
+    "fail": 0,
+    "deep": 1,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 1
+   },
+   {
+    "cond": "priorCount",
+    "n": 0,
+    "fail": 0,
+    "deep": 1,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 1
+   },
+   {
+    "cond": "reached",
+    "n": 1,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "tieLate",
+    "n": 1,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   },
+   {
+    "cond": "velocityLoss",
+    "n": 1,
+    "fail": 0,
+    "deep": 0,
+    "deepFail": 0,
+    "diff": 0,
+    "skip": 0,
+    "offSkip": 0
+   }
+  ]
+ }
+}

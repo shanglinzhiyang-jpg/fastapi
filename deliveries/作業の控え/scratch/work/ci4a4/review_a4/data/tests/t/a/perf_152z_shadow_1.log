@@ -1,0 +1,1 @@
+PERF {"hd":"headless152z","mode":"shadow","ms":29641.382325,"cpuMs":29087.503,"userMs":28498.232,"sysMs":589.271,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":305,"max":13281,"bin":10}}

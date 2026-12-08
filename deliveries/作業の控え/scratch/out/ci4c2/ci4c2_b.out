@@ -1,0 +1,86 @@
+==> ui8_O57zf3_1 20:47:21 others=[5]
+EXIT ui8_O57zf3_1 0 end=21:03:09
+CI4K_UI8_DONE errs 0
+==> ui8_O57zf4_1 21:03:09 others=[6]
+EXIT ui8_O57zf4_1 0 end=21:08:43
+CI4K_UI8_DONE errs 0
+==> ui8_O57zf3_2 21:08:43 others=[5]
+EXIT ui8_O57zf3_2 0 end=21:10:20
+CI4K_UI8_DONE errs 0
+==> ui8_O57zf4_2 21:10:20 others=[5]
+EXIT ui8_O57zf4_2 0 end=21:12:15
+CI4K_UI8_DONE errs 0
+EXIT judge 0
+PASS L-T4 {'days': [[304, 403, 317], [265, 324, 303]], 'daysSame': True, 'tables': 28, 'hashNotSame': []}
+PASS L-T5(a) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(c) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(d) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5(e) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T5 2回目の組と同じ判定 {'sameVisible': {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}}
+PASS L-T6(a) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(c) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(d) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+PASS L-T6(e) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+FAIL L-T7(a) {'390_all': True, '390_ai': False, '320_all': True, '320_ai': False}
+PASS L-T7(b) {'390_all': True, '390_ai': True, '320_all': True, '320_ai': True}
+==> sh_O57zf3_d1 21:12:15 others=[10]
+EXIT sh_O57zf3_d1 0 end=21:13:57
+==> sh_O57zf3_d0 21:13:57 others=[3]
+EXIT sh_O57zf3_d0 0 end=21:14:24
+==> sh_O57zf4_d1 21:14:24 others=[3]
+EXIT sh_O57zf4_d1 0 end=21:14:57
+==> sh_O57zf4_d0 21:14:57 others=[3]
+EXIT sh_O57zf4_d0 0 end=21:15:25
+state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [85, 38, 38, 38, 50, 69], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [54, 23, 28, 76, 515, 655], 0)
+state_hash d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+==> qa_O57zf3 21:15:25 others=[3]
+EXIT qa_O57zf3 0 end=21:17:36
+==> qa_O57zf4 21:17:36 others=[3]
+EXIT qa_O57zf4 0 end=21:19:48
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> real_O57zf3 21:19:48 others=[4]
+EXIT real_O57zf3 0 end=21:20:34
+PASS K-3a 読むだけの命令で roChanged が 0（乱数・時計・演出の乱数が変わらない） {"roChanged":0}
+SUMMARY pass 11 fail 0
+==> real_O57zf4 21:20:34 others=[4]
+EXIT real_O57zf4 0 end=21:21:21
+PASS K-3a 読むだけの命令で roChanged が 0（乱数・時計・演出の乱数が変わらない） {"roChanged":0}
+SUMMARY pass 11 fail 0
+EXIT real_cmp 0
+O57zf3 {'PASS': 11} O57zf4 {'PASS': 11}
+合否がちがう 0
+==> ui4_O57zf3_1 21:21:21 others=[4]
+EXIT ui4_O57zf3_1 0 end=21:27:08
+PASS ERR []
+SUMMARY pass 5 fail 0
+==> ui4_O57zf4_1 21:27:08 others=[4]
+EXIT ui4_O57zf4_1 1 end=21:31:23
+FAIL P-1 {"firsts":[165,93,189,196],"redraws":[42,195],"rows":[27,27,23,30]}
+ERR locator.screenshot: Timeout 26805.247999999992ms exceeded.
+==> ui4_O57zf3_2 21:31:23 others=[4]
+EXIT ui4_O57zf3_2 0 end=21:35:39
+PASS ERR []
+SUMMARY pass 5 fail 0
+==> ui4_O57zf4_2 21:35:39 others=[3]
+EXIT ui4_O57zf4_2 0 end=21:40:18
+PASS ERR []
+SUMMARY pass 5 fail 0
+==> ui4_O57zf3_3 21:40:18 others=[3]
+EXIT ui4_O57zf3_3 0 end=21:45:52
+PASS ERR []
+SUMMARY pass 4 fail 1
+==> ui4_O57zf4_3 21:45:52 others=[4]
+EXIT ui4_O57zf4_3 0 end=21:50:53
+PASS ERR []
+SUMMARY pass 5 fail 0
+EXIT p1_cmp 0
+中央 1回目 137.5 112.5 比 0.818 描きなおし 64.5 53.5 比 0.829
+L-T11 PASS
+CI4C2_B_DONE 21:50:53

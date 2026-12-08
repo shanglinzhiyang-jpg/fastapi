@@ -1,0 +1,2 @@
+152q {'PASS': 31, 'UNVERIFIED': 1} 152r {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0

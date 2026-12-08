@@ -1,0 +1,42 @@
+==> same_hl 15:59:47
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 16:10:41
+EXIT quick 0
+EXIT qcmp22 0
+E-T2(b) PASS
+==> own4_152s 16:11:14
+EXIT own4_152s 0
+CI4_OWN4_DONE
+EXIT own4_cmp 0
+J-T6b 本物の答えの hash 152s e176d2f9cb6c4640 152t e176d2f9cb6c4640 same
+realCut 152s [{'key': '2005/R/34/11/YB/G', 'cut': False}, {'key': '2005/R/35/12/G/C', 'cut': False}, {'key': '2005/R/35/13/G/C', 'cut': False}] 152t [{'key': '2005/R/34/11/YB/G', 'cut': False}, {'key': '2005/R/35/12/G/C', 'cut': False}, {'k
+==> own2_152t 16:11:38
+EXIT own2_152t 0
+CI4_OWN2_DONE
+152r {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 152t {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
+==> own3_152t 16:12:31
+EXIT own3_152t 0
+CI4_OWN3_DONE
+152r {'PASS': 12} 152t {'PASS': 11, 'FAIL': 1}
+合否がちがう 1
+  ('I-T6', 'PASS', 'FAIL')
+==> own_152t 16:12:49
+EXIT own_152t 0
+CI4_OWN_DONE
+152r {'PASS': 16, 'FAIL': 1} 152t {'PASS': 16, 'FAIL': 1}
+合否がちがう 0
+==> fix2_152t 16:13:03
+EXIT fix2_152t 0
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+152s {'PASS': 31, 'UNVERIFIED': 1} 152t {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152t 16:13:05
+EXIT memo_152t 0
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+152s {'PASS': 4, 'INFO': 1} 152t {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+CI4G1_A_DONE 16:13:12

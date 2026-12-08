@@ -1,0 +1,28 @@
+{
+ "hd": "oldeng",
+ "save": "pq_state.json",
+ "checks": [
+  {
+   "id": "F-T11b",
+   "d": "古いエンジン（hlCi4 に own が無い）では誤りで、答えを作らない",
+   "st": "PASS",
+   "v": {
+    "ok": false,
+    "code": "BAD_ARGS",
+    "msg": "unknown own"
+   }
+  }
+ ],
+ "data": {
+  "commands": {
+   "inCOMMANDS": [
+    true,
+    true
+   ],
+   "inRO": [
+    true,
+    true
+   ]
+  }
+ }
+}

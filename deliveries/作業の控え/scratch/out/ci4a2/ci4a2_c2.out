@@ -1,0 +1,80 @@
+==> wait CI4A3_A_DONE 19:33:47
+==> perf_O57ze7_1 20:07:18 others=[]
+EXIT perf_O57ze7_1 0 end=20:08:16 others_end=[]
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2241,"loadEventMs":2214,"loadStateMs":93,"saveMs":300,"dayMs":2500,"frameMedianMs":33.3,"heapLoadedMB":137.8,"heapAfterDaysMB":350,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2_1 20:08:16 others=[]
+EXIT perf_O57zf2_1 0 end=20:09:16 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2330,"loadEventMs":2290,"loadStateMs":126,"saveMs":281,"dayMs":2686,"frameMedianMs":33.4,"heapLoadedMB":126.8,"heapAfterDaysMB":337.2,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2sh_1 20:09:16 others=[]
+EXIT perf_O57zf2sh_1 0 end=20:10:22 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2211,"loadEventMs":2175,"loadStateMs":101,"saveMs":278,"dayMs":3216,"frameMedianMs":33.3,"heapLoadedMB":115.3,"heapAfterDaysMB":332.8,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf3_1 20:10:22 others=[]
+EXIT perf_O57zf3_1 0 end=20:11:22 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf3.html","bytes":51508208,"runs":3,"bootReadyMs":2617,"loadEventMs":2584,"loadStateMs":135,"saveMs":308,"dayMs":2519,"frameMedianMs":33.4,"heapLoadedMB":118.6,"heapAfterDaysMB":318.4,"listenersAfterDays":127,"errors":[]}
+==> perf_O57ze7_2 20:11:22 others=[]
+EXIT perf_O57ze7_2 0 end=20:12:22 others_end=[]
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2335,"loadEventMs":2287,"loadStateMs":131,"saveMs":256,"dayMs":2630,"frameMedianMs":33.4,"heapLoadedMB":122.4,"heapAfterDaysMB":318.7,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2_2 20:12:22 others=[]
+EXIT perf_O57zf2_2 0 end=20:13:21 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2499,"loadEventMs":2466,"loadStateMs":100,"saveMs":276,"dayMs":2472,"frameMedianMs":33.3,"heapLoadedMB":127.6,"heapAfterDaysMB":339.5,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2sh_2 20:13:21 others=[]
+EXIT perf_O57zf2sh_2 0 end=20:14:26 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2279,"loadEventMs":2244,"loadStateMs":144,"saveMs":263,"dayMs":3194,"frameMedianMs":33.3,"heapLoadedMB":128,"heapAfterDaysMB":364.2,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf3_2 20:14:26 others=[]
+EXIT perf_O57zf3_2 0 end=20:15:22 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf3.html","bytes":51508208,"runs":3,"bootReadyMs":2162,"loadEventMs":2137,"loadStateMs":84,"saveMs":249,"dayMs":2451,"frameMedianMs":33.3,"heapLoadedMB":134.4,"heapAfterDaysMB":334.3,"listenersAfterDays":127,"errors":[]}
+==> perf_O57ze7_3 20:15:22 others=[]
+EXIT perf_O57ze7_3 0 end=20:16:19 others_end=[]
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2431,"loadEventMs":2372,"loadStateMs":98,"saveMs":242,"dayMs":2519,"frameMedianMs":33.3,"heapLoadedMB":138.4,"heapAfterDaysMB":327.7,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2_3 20:16:19 others=[]
+EXIT perf_O57zf2_3 0 end=20:17:21 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2255,"loadEventMs":2222,"loadStateMs":103,"saveMs":295,"dayMs":2715,"frameMedianMs":33.3,"heapLoadedMB":125.9,"heapAfterDaysMB":346.3,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2sh_3 20:17:21 others=[]
+EXIT perf_O57zf2sh_3 0 end=20:18:26 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2355,"loadEventMs":2321,"loadStateMs":111,"saveMs":247,"dayMs":3004,"frameMedianMs":33.3,"heapLoadedMB":118.3,"heapAfterDaysMB":371.5,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf3_3 20:18:26 others=[]
+EXIT perf_O57zf3_3 0 end=20:19:23 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf3.html","bytes":51508208,"runs":3,"bootReadyMs":2272,"loadEventMs":2247,"loadStateMs":102,"saveMs":279,"dayMs":2582,"frameMedianMs":33.3,"heapLoadedMB":121.1,"heapAfterDaysMB":330.2,"listenersAfterDays":127,"errors":[]}
+==> perf_O57ze7_4 20:19:23 others=[]
+EXIT perf_O57ze7_4 0 end=20:20:22 others_end=[]
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2282,"loadEventMs":2250,"loadStateMs":91,"saveMs":300,"dayMs":2610,"frameMedianMs":33.4,"heapLoadedMB":137.7,"heapAfterDaysMB":337.6,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2_4 20:20:22 others=[]
+EXIT perf_O57zf2_4 0 end=20:21:18 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2228,"loadEventMs":2201,"loadStateMs":89,"saveMs":274,"dayMs":2573,"frameMedianMs":33.3,"heapLoadedMB":135.9,"heapAfterDaysMB":336.7,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf2sh_4 20:21:18 others=[]
+EXIT perf_O57zf2sh_4 0 end=20:22:23 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf2.html","bytes":51507227,"runs":3,"bootReadyMs":2366,"loadEventMs":2335,"loadStateMs":119,"saveMs":291,"dayMs":3104,"frameMedianMs":33.3,"heapLoadedMB":114.7,"heapAfterDaysMB":376.5,"listenersAfterDays":127,"errors":[]}
+==> perf_O57zf3_4 20:22:23 others=[]
+EXIT perf_O57zf3_4 0 end=20:23:18 others_end=[]
+SUMMARY {"file":"dot-npb.O57zf3.html","bytes":51508208,"runs":3,"bootReadyMs":2127,"loadEventMs":2104,"loadStateMs":106,"saveMs":258,"dayMs":2369,"frameMedianMs":33.3,"heapLoadedMB":138.6,"heapAfterDaysMB":329,"listenersAfterDays":127,"errors":[]}
+EXIT perf_cmp 0
+bootReadyMs 4回の値 {'O57ze7': [2241, 2335, 2431, 2282], 'O57zf2': [2330, 2499, 2255, 2228], 'O57zf2sh': [2211, 2279, 2355, 2366], 'O57zf3': [2617, 2162, 2272, 2127]}
+loadStateMs 4回の値 {'O57ze7': [93, 131, 98, 91], 'O57zf2': [126, 100, 103, 89], 'O57zf2sh': [101, 144, 111, 119], 'O57zf3': [135, 84, 102, 106]}
+saveMs 4回の値 {'O57ze7': [300, 256, 242, 300], 'O57zf2': [281, 276, 295, 274], 'O57zf2sh': [278, 263, 247, 291], 'O57zf3': [308, 249, 279, 258]}
+dayMs 4回の値 {'O57ze7': [2500, 2630, 2519, 2610], 'O57zf2': [2686, 2472, 2715, 2573], 'O57zf2sh': [3216, 3194, 3004, 3104], 'O57zf3': [2519, 2451, 2582, 2369]}
+frameMedianMs 4回の値 {'O57ze7': [33.3, 33.4, 33.3, 33.4], 'O57zf2': [33.4, 33.3, 33.3, 33.3], 'O57zf2sh': [33.3, 33.3, 33.3, 33.3], 'O57zf3': [33.4, 33.3, 33.3, 33.3]}
+heapAfterDaysMB 4回の値 {'O57ze7': [350, 318.7, 327.7, 337.6], 'O57zf2': [337.2, 339.5, 346.3, 336.7], 'O57zf2sh': [332.8, 364.2, 371.5, 376.5], 'O57zf3': [318.4, 334.3, 330.2, 329]}
+listenersAfterDays 4回の値 {'O57ze7': [127, 127, 127, 127], 'O57zf2': [127, 127, 127, 127], 'O57zf2sh': [127, 127, 127, 127], 'O57zf3': [127, 127, 127, 127]}
+bootReadyMs 4回の中央 {'O57ze7': 2308.5, 'O57zf2': 2292.5, 'O57zf2sh': 2317.0, 'O57zf3': 2217.0} legacy/ze7 0.993 shadow/legacy 1.011 参考 zf3/ze7 0.96
+loadStateMs 4回の中央 {'O57ze7': 95.5, 'O57zf2': 101.5, 'O57zf2sh': 115.0, 'O57zf3': 104.0} legacy/ze7 1.063 shadow/legacy 1.133 参考 zf3/ze7 1.089
+saveMs 4回の中央 {'O57ze7': 278.0, 'O57zf2': 278.5, 'O57zf2sh': 270.5, 'O57zf3': 268.5} legacy/ze7 1.002 shadow/legacy 0.971 参考 zf3/ze7 0.966
+dayMs 4回の中央 {'O57ze7': 2564.5, 'O57zf2': 2629.5, 'O57zf2sh': 3149.0, 'O57zf3': 2485.0} legacy/ze7 1.025 shadow/legacy 1.198 参考 zf3/ze7 0.969
+frameMedianMs 4回の中央 {'O57ze7': 33.349999999999994, 'O57zf2': 33.3, 'O57zf2sh': 33.3, 'O57zf3': 33.3} legacy/ze7 0.999 shadow/legacy 1.0 参考 zf3/ze7 0.999
+heapAfterDaysMB 4回の中央 {'O57ze7': 332.65, 'O57zf2': 338.35, 'O57zf2sh': 367.85, 'O57zf3': 329.6} legacy/ze7 1.017 shadow/legacy 1.087 参考 zf3/ze7 0.991
+listenersAfterDays 4回の中央 {'O57ze7': 127.0, 'O57zf2': 127.0, 'O57zf2sh': 127.0, 'O57zf3': 127.0} legacy/ze7 1.0 shadow/legacy 1.0 参考 zf3/ze7 1.0
+A2-T12 ブラウザ（測りなおし） legacy 起動 PASS
+A2-T12 ブラウザ（測りなおし） legacy セーブの読みこみ FAIL
+A2-T12 ブラウザ（測りなおし） legacy セーブ PASS
+A2-T12 ブラウザ（測りなおし） legacy 1日 FAIL
+A2-T12 ブラウザ（測りなおし） legacy 1フレーム PASS
+A2-T12 ブラウザ（測りなおし） legacy 5日後のヒープ FAIL
+A2-T12 ブラウザ（測りなおし） legacy の予算 全体 FAIL
+A2-T12 ブラウザ（測りなおし） shadow の1フレームの間隔 PASS 1.0
+参考（判定に使わない） O57zf3 legacy 起動 予算の内
+参考（判定に使わない） O57zf3 legacy セーブの読みこみ 予算の外
+参考（判定に使わない） O57zf3 legacy セーブ 予算の内
+参考（判定に使わない） O57zf3 legacy 1日 予算の内
+参考（判定に使わない） O57zf3 legacy 1フレーム 予算の内
+参考（判定に使わない） O57zf3 legacy 5日後のヒープ 予算の内
+errors {'O57ze7': [], 'O57zf2': [], 'O57zf2sh': [], 'O57zf3': []}
+CI4A2_C2_DONE 20:23:18

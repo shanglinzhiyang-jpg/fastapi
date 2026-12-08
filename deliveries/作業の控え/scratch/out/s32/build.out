@@ -1,0 +1,13 @@
+==> build O57zg2 00:14:32
+SYNTAX OK
+Files work/ci4b1/mods_O57zg1/tm_O53_99_zplog.js and work/s32/mods_O57zg2/tm_O53_99_zplog.js differ
+ALREADY
+O57zg2 a5ebf959c8f842a1
+EXIT rbc 0
+html diff lines 13 removed 3
+engine diff lines 17 removed 5
+"output_sha256": "a5ebf959c8f842a1d0f04a9a828b123f1227b60a29d0388d2695005ceaee2b19"
+refused/WARNING 0
+乱数の関数の数がちがう所 0
+B1-T1(乱数) PASS
+BUILD_S32_DONE O57zg2 00:14:57

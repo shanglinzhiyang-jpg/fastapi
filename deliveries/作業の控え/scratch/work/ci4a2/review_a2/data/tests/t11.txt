@@ -1,0 +1,24 @@
+時刻 2026-12-07 18:20:49  module=062c8fd66e9c341e html=dot-npb.O57zf2.html readme=8dede5d77e9b6b8c
+== 1 決めた言葉（module と html に 1 以上）
+PASS	試合の最初の1球を確定する前	mod=2	html=2
+PASS	ブラウザではもどらない	mod=1	html=1
+PASS	legacy と同じになるように作った	mod=1	html=1
+PASS	本体A の A-T3 で	mod=1	html=1
+== 2 前の言い切り（module・README に 0。html は CI4 の区間の外の物を書く）
+PASS	試合の最初の1球の前で止まる	mod=0	readme=0	html=1
+    html 136984 行：// ===== BASEBALL PHYSICS 1.0 — P2（shadow）：打球の生成・旧判定との並行
+PASS	試合の結果・乱数・成績・1035 の判断は legacy と同じ。	mod=0	readme=0	html=0
+== 3 README の CI4 本体 第A段の節（1 以上）
+PASS	読みこみ	1
+PASS	取り消し	1
+PASS	作りなおし	1
+PASS	configHash	3
+PASS	coverage	3
+PASS	cons	3
+== 4 本体A の計画 §7 に M10 の3点
+PASS	daytxStopLines	1
+PASS	modeOk	1
+PASS	modeError	1
+PASS	legacy でも包む	1
+PASS	M8	1
+A2-T11 PASS

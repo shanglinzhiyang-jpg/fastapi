@@ -1,0 +1,5 @@
+heavy.sh: browser を 1 秒待って始めた
+390 all tables 8 [["plog",0,null,null,null],["plog",1,null,null,null],["bat",0,null,null,null],["aud",0,null,null,null],["aud",1,null,null,null],["dict",0,null,null,null],["dict",1,null,null,null],["dict",2,null,null,null]]
+390 ai tables 6 [["bat",0,null,null,null],["aud",0,null,null,null],["aud",1,null,null,null],["dict",0,null,null,null],["dict",1,null,null,null],["dict",2,null,null,null]]
+CI4K_PROBE_DONE errs 0
+EXIT probe 0

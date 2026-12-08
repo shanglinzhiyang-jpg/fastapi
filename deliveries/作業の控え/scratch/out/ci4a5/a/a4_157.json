@@ -1,0 +1,165 @@
+{
+ "hd": "headless157",
+ "checks": [
+  {
+   "id": "A4-T3a",
+   "d": "shadow の試合采配の途中に liveExport → 新しいエンジンで liveResume：再開した直後の記録に、試合采配の前の試合の記録が無い（記録は空から）。試合の終わりの状態は、書き出さずに続けた値と同じ（前の版との比べは外で）",
+   "st": "PASS",
+   "v": {
+    "resume": "ok",
+    "before": {
+     "total": 3730,
+     "gids": 12
+    },
+    "atExport": {
+     "total": 3878,
+     "liveGid": "k:2004/R/31/2/G/S"
+    },
+    "afterResume": {
+     "total": 148,
+     "n": 148,
+     "pre": 0,
+     "gids": [
+      "k:2004/R/31/2/G/S"
+     ]
+    },
+    "hasCi4m": false,
+    "endHash": "e1989b8dca122de0",
+    "endHashNoExport": "e1989b8dca122de0"
+   }
+  },
+  {
+   "id": "A4-T3b",
+   "d": "shadow の試合采配の途中に liveExport → 同じエンジンで liveResume：再開した直後の記録に、試合采配の前の試合の記録が無い（README のとおり、記録は空から）",
+   "st": "FAIL",
+   "v": {
+    "resume": {
+     "code": "LIVE_ACTIVE",
+     "message": "試合采配の途中です"
+    },
+    "before": {
+     "total": 3730,
+     "gids": 12
+    },
+    "atExport": {
+     "total": 3878,
+     "liveGid": "k:2004/R/31/2/G/S"
+    },
+    "afterResume": null,
+    "hasCi4m": false,
+    "endHash": null,
+    "endHashNoExport": null
+   }
+  },
+  {
+   "id": "A4-T9b(a)",
+   "d": "shadow：1試合 → _snapAll → 1試合 → _restoreAll（書く命令の失敗のもどしの道）→ 1試合。もどした記録が写しの時と同じ、そのあとの1試合で記録が消えず（前の記録がそのまま頭に残る）、鍵の並びが写しのあとに進めた2試合ぶんと同じ、要約の n もそろう",
+   "st": "PASS",
+   "v": {
+    "r0": 3730,
+    "r1": 7484,
+    "r2": 3730,
+    "r3": 7484,
+    "n0": 3730,
+    "n2": 3730,
+    "n3": 7484,
+    "n1": 7484,
+    "restoredSame": true,
+    "prefixKept": true,
+    "sameKeysAsR1": true,
+    "game2": 3754,
+    "dropped": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "A4-T9b(b)",
+   "d": "shadow：1試合 → 書き出し → _snapAll → loadSave（記録が消える）→ _restoreAll：記録・要約が 0（もどさない）、そのあとの1試合で記録がその試合の球だけ（(a) の2試合目と同じ鍵）・要約の n もその数",
+   "st": "PASS",
+   "v": {
+    "load": true,
+    "q0": 3730,
+    "afterLoad": 0,
+    "afterRestore": 0,
+    "n1": 0,
+    "q2": 3754,
+    "n2": 3754,
+    "sameKeysAsGame2": true,
+    "sameAsA": true
+   }
+  }
+ ],
+ "data": {
+  "t3new": {
+   "resume": "ok",
+   "before": {
+    "total": 3730,
+    "gids": 12
+   },
+   "atExport": {
+    "total": 3878,
+    "liveGid": "k:2004/R/31/2/G/S"
+   },
+   "afterResume": {
+    "total": 148,
+    "n": 148,
+    "pre": 0,
+    "gids": [
+     "k:2004/R/31/2/G/S"
+    ]
+   },
+   "hasCi4m": false,
+   "endHash": "e1989b8dca122de0",
+   "endHashNoExport": "e1989b8dca122de0"
+  },
+  "t3same": {
+   "resume": {
+    "code": "LIVE_ACTIVE",
+    "message": "試合采配の途中です"
+   },
+   "before": {
+    "total": 3730,
+    "gids": 12
+   },
+   "atExport": {
+    "total": 3878,
+    "liveGid": "k:2004/R/31/2/G/S"
+   },
+   "afterResume": null,
+   "hasCi4m": false,
+   "endHash": null,
+   "endHashNoExport": null
+  },
+  "t9b_a": {
+   "r0": 3730,
+   "r1": 7484,
+   "r2": 3730,
+   "r3": 7484,
+   "n0": 3730,
+   "n2": 3730,
+   "n3": 7484,
+   "n1": 7484,
+   "restoredSame": true,
+   "prefixKept": true,
+   "sameKeysAsR1": true,
+   "game2": 3754,
+   "dropped": [
+    0,
+    0
+   ]
+  },
+  "t9b_b": {
+   "load": true,
+   "q0": 3730,
+   "afterLoad": 0,
+   "afterRestore": 0,
+   "n1": 0,
+   "q2": 3754,
+   "n2": 3754,
+   "sameKeysAsGame2": true,
+   "sameAsA": true
+  }
+ }
+}

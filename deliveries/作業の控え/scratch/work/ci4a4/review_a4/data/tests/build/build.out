@@ -1,0 +1,15 @@
+==> build 20:55:43
+OK 35140 -> 36900 | 23488 -> 23553 | 38797 -> 39484
+EXIT fix_a4 0
+SYNTAX OK
+O57zf6 30c018cff2e261ce
+EXIT rbc 0
+DIFF_FILE ./README.md
+DIFF_FILE ./headless-live.js
+html diff lines 37
+Files work/s31b/mods_s31/tm_O53_99_zzci4b.js and work/ci4a4b/mods_a4/tm_O53_99_zzci4b.js differ
+module diff lines 37
+engine diff lines 41
+"output_sha256": "30c018cff2e261cef4929c0ebf9ad9d4ba4e9cea23c467059a4b333d68689484"
+refused/WARNING 0
+BUILD_ZF6_DONE 20:56:04

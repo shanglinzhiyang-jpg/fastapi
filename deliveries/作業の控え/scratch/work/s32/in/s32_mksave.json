@@ -1,0 +1,55 @@
+{
+ "args": {
+  "seed": 21,
+  "team": "G",
+  "years": 2
+ },
+ "saves": [
+  {
+   "file": "s32_1y.json",
+   "bytes": 15285727,
+   "y": 2004,
+   "done": 140,
+   "N": 140,
+   "plog": {
+    "2004": {
+     "games": 840,
+     "n": 267667,
+     "xv": 1,
+     "gamesWithX": 840,
+     "pitchesWithX": 267667
+    }
+   },
+   "sec": -1689818
+  },
+  {
+   "file": "s32_2y.json",
+   "bytes": 22432016,
+   "y": 2005,
+   "done": 146,
+   "N": 146,
+   "plog": {
+    "2004": {
+     "games": 840,
+     "n": 267667,
+     "xv": 1,
+     "gamesWithX": 840,
+     "pitchesWithX": 267667
+    },
+    "2005": {
+     "games": 876,
+     "n": 275867,
+     "xv": 1,
+     "gamesWithX": 876,
+     "pitchesWithX": 275867
+    }
+   },
+   "sec": -1689818
+  }
+ ],
+ "off": {
+  "days": 60,
+  "reason": "opening",
+  "y": 2005
+ }
+}

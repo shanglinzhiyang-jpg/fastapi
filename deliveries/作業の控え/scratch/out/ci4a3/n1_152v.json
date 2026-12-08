@@ -1,0 +1,116 @@
+{
+ "hd": "headless152v",
+ "steps": [
+  {
+   "tid": "G",
+   "no": 1,
+   "res": "{\"ok\":true,\"rs\":6,\"ws\":9}",
+   "err": null,
+   "total": 358,
+   "summary": {
+    "games": 1,
+    "n": 358
+   },
+   "coverage": {
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "byKind": {
+     "KS": {
+      "n": 358,
+      "reqN": 358,
+      "sameReq": 5
+     }
+    },
+    "evaluated": 358
+   },
+   "per": [
+    {
+     "gid": "2004-KS-G-1",
+     "key": "2004/KS//0/RED/WHT",
+     "n": 358
+    }
+   ]
+  },
+  {
+   "tid": "G",
+   "no": 2,
+   "res": "{\"ok\":true,\"rs\":4,\"ws\":3}",
+   "err": null,
+   "total": 330,
+   "summary": {
+    "games": 1,
+    "n": 330
+   },
+   "coverage": {
+    "rebuilt": 1,
+    "rebuiltDrop": 358,
+    "byKind": {
+     "KS": {
+      "n": 330,
+      "reqN": 330,
+      "sameReq": 7
+     }
+    },
+    "evaluated": 330
+   },
+   "per": [
+    {
+     "gid": "2004-KS-G-1",
+     "key": "2004/KS//0/RED/WHT",
+     "n": 358
+    },
+    {
+     "gid": "2004-KS-G-2",
+     "key": "2004/KS//0/RED/WHT",
+     "n": 330
+    }
+   ]
+  },
+  {
+   "tid": "T",
+   "no": 1,
+   "res": "{\"ok\":true,\"rs\":4,\"ws\":0}",
+   "err": null,
+   "total": 289,
+   "summary": {
+    "games": 1,
+    "n": 289
+   },
+   "coverage": {
+    "rebuilt": 2,
+    "rebuiltDrop": 688,
+    "byKind": {
+     "KS": {
+      "n": 289,
+      "reqN": 289,
+      "sameReq": 7
+     }
+    },
+    "evaluated": 289
+   },
+   "per": [
+    {
+     "gid": "2004-KS-G-1",
+     "key": "2004/KS//0/RED/WHT",
+     "n": 358
+    },
+    {
+     "gid": "2004-KS-G-2",
+     "key": "2004/KS//0/RED/WHT",
+     "n": 330
+    },
+    {
+     "gid": "2004-KS-T-1",
+     "key": "2004/KS//0/RED/WHT",
+     "n": 289
+    }
+   ]
+  }
+ ],
+ "games": 3,
+ "pitches": 977,
+ "live": 289,
+ "rebuilt": 2,
+ "summaryGames": 1,
+ "reproduced": true
+}

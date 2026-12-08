@@ -1,0 +1,4 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 11359 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 11 秒待って始めた
+PASS A4-T5 {"finish":true,"noN":3807,"noNKind":{"EX":913,"INTL":2894},"sumKind":3807,"hook":{"n":{"INTL":2894,"EX":913,"?":0},"games":{"INTL":9,"EX":3,"?":0},"calls":273955}}
+CI4A4_DONE

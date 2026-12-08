@@ -1,0 +1,34 @@
+EXIT mkshadow 0
+==> sh_O57zf1_d1 16:31:14
+EXIT sh_O57zf1_d1 0
+==> sh_O57zf1_d0 16:31:42
+EXIT sh_O57zf1_d0 0
+==> sh_O57zf1sh_d1 16:32:05
+EXIT sh_O57zf1sh_d1 0
+==> sh_O57zf1sh_d0 16:32:33
+EXIT sh_O57zf1sh_d0 0
+A-T4 legacy（O57ze7→O57zf1）d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [75, 59, 470, 29, 564, 64], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [52, 38, 67, 34, 671, 67], 0)
+A-T4 legacy（O57ze7→O57zf1）d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+A-T4 shadow（O57zf1 legacy→shadow）d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [52, 38, 67, 34, 671, 67], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [75, 23, 330, 49, 58, 1467], 0)
+A-T4 shadow（O57zf1 legacy→shadow）d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+==> qa_O57zf1 16:33:02
+EXIT qa_O57zf1 0
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> ui_O57zf1 16:35:10
+EXIT ui_O57zf1 0
+SUMMARY {"PASS":2}
+==> ui_O57ze7 16:35:40
+EXIT ui_O57ze7 0
+SUMMARY {"FAIL":1,"PASS":1}
+EXIT ui_g3 0
+A5-G3 ('legacy', 320) 題名 same 項目 same 説明の文で足した所 '\n捕手の新しい評価（CI4）：legacy' PASS
+A5-G3 ('legacy', 390) 題名 same 項目 same 説明の文で足した所 '\n捕手の新しい評価（CI4）：legacy' PASS
+==> real 16:42:25
+EXIT real 0
+SUMMARY pass 11 fail 0
+EXIT real_cmp 0
+O57ze7 {'pass': 11, 'fail': 0} O57zf1 {'pass': 11, 'fail': 0} 合否がちがう 0 []
+CI4H1_B_DONE 16:42:27

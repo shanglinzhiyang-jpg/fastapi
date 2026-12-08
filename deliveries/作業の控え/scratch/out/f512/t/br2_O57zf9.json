@@ -1,0 +1,42 @@
+{
+ "html": "dot-npb.O57zf9.html",
+ "seed": 21,
+ "days": 2,
+ "modals": [
+  {
+   "k": 0,
+   "title": "試合采配の使い方（はじめに）",
+   "items": []
+  },
+  {
+   "k": 1,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "先発の降板ライン",
+    "攻撃方針",
+    "勝ちパターン",
+    "進め方・ルール",
+    "この設定で試合開始",
+    "次から作戦ボードを出さない"
+   ]
+  }
+ ],
+ "steps": 35,
+ "dayAfter": 3,
+ "before": {
+  "y": "2004",
+  "done": 4,
+  "day": 3,
+  "nG": 23,
+  "tmp": [],
+  "live": [],
+  "liveG": [],
+  "nHr": 46,
+  "hrFb": [],
+  "hrLive": [],
+  "onDay": 721530
+ },
+ "verdict": "UNVERIFIED",
+ "why": "tool error: page.evaluate: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disab",
+ "errs": []
+}

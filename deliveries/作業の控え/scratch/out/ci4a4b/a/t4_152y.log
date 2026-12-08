@@ -1,0 +1,5 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 10942 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 6 秒待って始めた
+FAIL A4-T4a {"adv1":true,"adv2":true,"afterLegacyDay":{"g":true,"ctx":true,"N":true,"n":4386},"afterShadowDay":{"g":true,"ctx":false,"N":true,"n":8140}}
+FAIL A4-T4a2 {"adv1":true,"adv2":true,"afterLegacyDay":{"g":true,"ctx":true,"N":true,"n":4386},"afterShadowDay":{"g":true,"ctx":false,"N":false,"n":8519}}
+CI4A4_DONE

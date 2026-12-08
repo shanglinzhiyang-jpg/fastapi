@@ -1,0 +1,27 @@
+==> ui2 12:00:27
+EXIT ui2 0
+PASS ERR []
+SUMMARY pass 3 fail 1
+PASS P-1 {"f
+FAIL D-T9 {"
+PASS U-1a {"
+INFO U-1b {"
+PASS ERR []
+==> qa_O57ze1 12:13:18
+EXIT qa_O57ze1 0
+EXIT qa_diff 0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> sh_O57ze1_d1 12:21:37
+EXIT sh_O57ze1_d1 0
+==> sh_O57ze1_d0 12:24:47
+EXIT sh_O57ze1_d0 0
+state_hash d1 hash・試合の乱数・誤り same 画面の乱数 DIFF ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [62, 38, 19, 537, 50, 641], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [68, 56, 28, 29, 32, 635], 0)
+state_hash d0 hash・試合の乱数・誤り same 画面の乱数 same ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0) ('97664683db270c43', [2048, 2718, 2045, 2137, 2659, 2045], [], 0)
+==> real 12:33:35
+EXIT real 0
+SUMMARY pass 11 fail 0
+CI4E_B_DONE 12:33:37

@@ -1,0 +1,302 @@
+{
+ "html": "dot-npb.O57zf4.html",
+ "state": "pq_state.json",
+ "days": 6,
+ "draw": 1,
+ "runs": {
+  "A": {
+   "lens": [
+    9936197,
+    9833435,
+    9811673,
+    9934862,
+    10119744,
+    10194787
+   ],
+   "errs": []
+  },
+  "B": {
+   "lens": [
+    9936197,
+    9833435,
+    9811673,
+    9934862,
+    10119748,
+    10194787
+   ],
+   "errs": []
+  },
+  "C": {
+   "lens": [
+    9936197,
+    9833431,
+    9811673,
+    9934862,
+    10119744,
+    10194787
+   ],
+   "errs": []
+  },
+  "D": {
+   "lens": [
+    9936197,
+    9833431,
+    9811673,
+    9934866,
+    10119744,
+    10194787
+   ],
+   "errs": []
+  },
+  "E": {
+   "lens": [
+    9936241,
+    9833475,
+    9811717,
+    9934906,
+    10119788,
+    10194831
+   ],
+   "errs": []
+  }
+ },
+ "AB": {
+  "per": [
+   {
+    "day": 0,
+    "same": false,
+    "n": 2
+   },
+   {
+    "day": 1,
+    "same": false,
+    "n": 5
+   },
+   {
+    "day": 2,
+    "same": false,
+    "n": 7
+   },
+   {
+    "day": 3,
+    "same": false,
+    "n": 9
+   },
+   {
+    "day": 4,
+    "same": false,
+    "n": 13
+   },
+   {
+    "day": 5,
+    "same": false,
+    "n": 14
+   }
+  ],
+  "paths": [
+   {
+    "g": "/ai1035Arc/g/#/at",
+    "n": 49,
+    "sample": {
+     "p": "/ai1035Arc/g/151/at",
+     "a": 1796690221986,
+     "b": 1796690254057,
+     "kind": "value"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "g": "/ai1035Arc/g/#/st",
+    "n": 1,
+    "sample": {
+     "p": "/ai1035Arc/g/162/st",
+     "a": "ok",
+     "b": "saving",
+     "kind": "value"
+    },
+    "days": [
+     4
+    ]
+   }
+  ]
+ },
+ "CD": {
+  "per": [
+   {
+    "day": 0,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 1,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 2,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 3,
+    "same": false,
+    "n": 1
+   },
+   {
+    "day": 4,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 5,
+    "same": true,
+    "n": 0
+   }
+  ],
+  "paths": [
+   {
+    "g": "/ai1035Arc/g/#/st",
+    "n": 1,
+    "sample": {
+     "p": "/ai1035Arc/g/159/st",
+     "a": "ok",
+     "b": "saving",
+     "kind": "value"
+    },
+    "days": [
+     3
+    ]
+   }
+  ]
+ },
+ "CE": {
+  "per": [
+   {
+    "day": 0,
+    "same": false,
+    "n": 5
+   },
+   {
+    "day": 1,
+    "same": false,
+    "n": 8
+   },
+   {
+    "day": 2,
+    "same": false,
+    "n": 10
+   },
+   {
+    "day": 3,
+    "same": false,
+    "n": 12
+   },
+   {
+    "day": 4,
+    "same": false,
+    "n": 15
+   },
+   {
+    "day": 5,
+    "same": false,
+    "n": 17
+   }
+  ],
+  "paths": [
+   {
+    "g": "/S/tm/pgSeen(missing)",
+    "n": 6,
+    "sample": {
+     "p": "/S/tm/pgSeen(missing)",
+     "a": true,
+     "b": false,
+     "kind": "missing"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "g": "/ai1035Arc/g/#/at",
+    "n": 49,
+    "sample": {
+     "p": "/ai1035Arc/g/151/at",
+     "a": 1700086400000,
+     "b": 1712432078000,
+     "kind": "value"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "g": "/splash",
+    "n": 6,
+    "sample": {
+     "p": "/splash",
+     "a": null,
+     "b": {
+      "kind": "oly",
+      "y": 2004,
+      "result": "金メダル",
+      "sel": false,
+      "title": "アテネオリンピック 野球"
+     },
+     "kind": "type"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "g": "/staffY(missing)",
+    "n": 6,
+    "sample": {
+     "p": "/staffY(missing)",
+     "a": true,
+     "b": false,
+     "kind": "missing"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "clockPaths": [
+  "/ai1035Arc/g/#/at"
+ ],
+ "unexplained": [
+  "/ai1035Arc/g/#/st"
+ ],
+ "cond1_CDsame": false,
+ "cond2_allRealInClock": false,
+ "exclude": null
+}

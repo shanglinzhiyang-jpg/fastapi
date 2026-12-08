@@ -1,0 +1,2 @@
+FINAL_RULES の行 27050 finalApplicable の行 27051
+規則 415 use の数 415 規則の数（重なりなし） 415 式と rule[4] の不一致 0 use の無い規則 0

@@ -1,0 +1,4 @@
+variant B12K1: +30 modules (root=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90 target=O53)
+{"output": "dot-npb.O53.html", "output_sha256": "5078ce51a1f61744a094668065c7eff1794a540e806fcde176e7a542b84e7412", "bytes": 51544425}
+patches=281 modules=164
+5078ce51a1f61744a094668065c7eff1794a540e806fcde176e7a542b84e7412  /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90/var/B12K1/out/dot-npb.B12K1.html

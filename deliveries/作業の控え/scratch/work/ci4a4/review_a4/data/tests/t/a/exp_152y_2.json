@@ -1,0 +1,42 @@
+{
+ "hd": "headless152y",
+ "checks": [
+  {
+   "id": "A4-T2-export",
+   "d": "legacy で試合采配の途中に liveExport（片方。2回の比べは外で）",
+   "st": "INFO",
+   "v": {
+    "ok": true,
+    "bytes": 5708569,
+    "sha": "b864e6cef7a7f54f",
+    "hasCi4m": true,
+    "baseKeys": [
+     "bpm",
+     "ci4m",
+     "clk",
+     "hm",
+     "meta",
+     "rng",
+     "st"
+    ]
+   }
+  }
+ ],
+ "data": {
+  "export": {
+   "ok": true,
+   "bytes": 5708569,
+   "sha": "b864e6cef7a7f54f",
+   "hasCi4m": true,
+   "baseKeys": [
+    "bpm",
+    "ci4m",
+    "clk",
+    "hm",
+    "meta",
+    "rng",
+    "st"
+   ]
+  }
+ }
+}

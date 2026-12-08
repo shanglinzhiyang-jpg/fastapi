@@ -1,0 +1,124 @@
+{
+ "html": "dot-npb.O57zf8.html",
+ "seed": 21,
+ "days": 2,
+ "modals": [
+  {
+   "k": 0,
+   "title": "試合采配の使い方（はじめに）",
+   "items": []
+  },
+  {
+   "k": 1,
+   "title": "試合前の作戦ボード",
+   "items": [
+    "先発の降板ライン",
+    "攻撃方針",
+    "勝ちパターン",
+    "進め方・ルール",
+    "この設定で試合開始",
+    "次から作戦ボードを出さない"
+   ]
+  },
+  {
+   "after": 0,
+   "title": "4/7の試合"
+  },
+  {
+   "after": 1,
+   "title": "シナリオ「巨人、王者の責務」の難易度"
+  },
+  {
+   "after": 2,
+   "title": "ルートを選ぶ"
+  },
+  {
+   "after": 3,
+   "title": "球界シナリオ「球界再編の年」"
+  },
+  {
+   "after": 4,
+   "title": "シナリオ「巨人、王者の責務」"
+  },
+  {
+   "after": 5,
+   "title": "球界シナリオ「球界再編の年」"
+  }
+ ],
+ "steps": 2,
+ "dayAfter": 3,
+ "before": {
+  "y": "2004",
+  "done": 4,
+  "day": 3,
+  "nG": 23,
+  "tmp": [],
+  "live": [],
+  "liveG": [],
+  "nHr": 57,
+  "hrFb": [],
+  "hrLive": [],
+  "onDay": 721530
+ },
+ "lvDone": 1,
+ "started": true,
+ "lvErr": null,
+ "after": {
+  "y": "2004",
+  "done": 5,
+  "day": 3,
+  "nG": 28,
+  "tmp": [
+   {
+    "g": "2004-?-4",
+    "d": null,
+    "h": null,
+    "a": null,
+    "n": 311
+   }
+  ],
+  "live": [
+   {
+    "gid": "2004-R-4-T-G-g25",
+    "d": 721536,
+    "r": 4,
+    "h": "T",
+    "a": "G",
+    "k": "R",
+    "f": 1,
+    "s": [
+     5,
+     8
+    ]
+   }
+  ],
+  "liveG": [
+   {
+    "gid": "2004-R-4-T-G-g25",
+    "found": false,
+    "d": null,
+    "h": null,
+    "a": null,
+    "n": null,
+    "ok": false
+   }
+  ],
+  "nHr": 76,
+  "hrFb": [
+   "2004-4-G-T",
+   "2004-4-T-G",
+   "2004-4-T-G",
+   "2004-4-G-T",
+   "2004-4-G-T"
+  ],
+  "hrLive": [],
+  "onDay": 721530
+ },
+ "liveNew": [
+  "2004-R-4-T-G-g25"
+ ],
+ "errs": [],
+ "nErr": 0,
+ "verdict": "FAIL",
+ "why": "tmp=1 hrFb=5 liveOk=0/1 errs=0"
+}

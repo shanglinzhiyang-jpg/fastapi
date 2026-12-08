@@ -1,0 +1,2 @@
+heavy.sh: hl を 1 秒待って始めた
+PERF {"hd":"headless152z","mode":"legacy","ms":19335.267035,"cpuMs":21462.772,"userMs":21058.917,"sysMs":403.855,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}

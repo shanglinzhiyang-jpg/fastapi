@@ -1,0 +1,10 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 10765 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 37 秒待って始めた
+INFO F512-T2-pre {"tmpG":1,"hrFb":3}
+PASS F512-T2a {"tmpG":0}
+PASS F512-T2b {"live":{"gid":"2004-R-2-G-S-g13","r":2,"h":"G","a":"S","d":721533,"s":[2,11],"k":"R","f":1},"G":{"i":12,"g":"2004-R-2-G-S-g13","d":721533,"h":"G","a":"S","n":351,"sl":3029,"xl":1404,"xo":null,"xb":0}}
+PASS F512-T2c {"diffs":7,"allowed":7,"bad":[],"rngSame":true,"clockSame":true,"truncated":false}
+PASS F512-T2d {"new":{"my":"G","month":4,"team":503,"bteam":510,"monthN":5474,"live":{"gi":12,"n":351,"fldMy":179,"batMy":172}},"old":{"my":"G","month":4,"team":324,"bteam":338,"monthN":5123,"live":{"gi":12,"n":351,"fldMy":179,"batMy":172}}}
+FAIL F512-T3 {"hrFb":0,"n":18,"nOldFallback":18,"chk":[{"j":27,"g":"2004-R-2-G-S-g13","text":null,"want":"勝ち（… 11－2 …）","ok":false,"six":true},{"j":28,"g":"2004-R-2-G-S-g13","text":null,"want":"勝ち（… 11－2 …）","ok":false,"six":true},{"j":29,"g":"2004-R-2-G-S-g13","text":"負け（巨人 2－11 ヤクルト）・勝利投手 藤井","want":"負け（… 2－11 …）","ok":true,"six":true},{"j":36,"g":"2004-R-3-T-G-g19","text":"勝ち（巨人 1－0 阪神）・勝利投手 工藤","want":"勝ち（… 1－0 …）","ok":true,"six":true},{"j":44,"g":"2004-R-4-T-G-g25","text":"負け（巨人 5－7 阪神）・勝利投手 牧野","want":"負け（… 5－7 …）","ok":true,"six":true},{"j":45,"g":"2004-R-4-T-G-g25","text":"負け（巨人 5－7 阪神）・勝利投手 牧野","want":"負け（… 5－7 …）","ok":true,"six":true},{"j":46,"g":"2004-R-4-T-G-g25","text":null,"want":"勝ち（… 7－5 …）","ok":false,"six":true},{"j":65,"g":"2004-R-5-T-G-g31","text":null,"want":"勝ち（… 13－3 …）","ok":false,"six":true},{"j":66,"g":"2004-R-5-T-G-g31","text":null,"want":"勝ち（… 13－3 …）","ok":false,"six":t
+PASS F512-T2a-e {"tmpG":0,"live":5,"oldTmpG":5}
+PASS F512-T2c-e {"diffs":38,"allowed":38,"bad":[],"rngSame":true,"clockSame":true,"truncated":false}

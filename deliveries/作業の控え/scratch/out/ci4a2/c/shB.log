@@ -1,0 +1,16 @@
+PASS B-COND {"hd":"headless152v","engineSha256":"7983bf246d98e610c861b22632565a4472a7507d965f7d27b675d167055048bd","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"order":["legacy","shadow","shadow","legacy"],"node":"v22.23.5","cpus":4}
+RUN 2004 legacy 121331ms state 90a335555f932f53 save cef0dbf1d691a151 n 0
+RUN 2004 shadow 143267ms state 90a335555f932f53 save cef0dbf1d691a151 n 268005
+RUN 2004 shadow 135085ms state 90a335555f932f53 save cef0dbf1d691a151 n 268005
+RUN 2004 legacy 115722ms state 90a335555f932f53 save cef0dbf1d691a151 n 0
+PASS A-T3-2004 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"90a335555f932f53","save":"cef0dbf1d691a151","ai1035":"2d4ecffd6ed88549","plog":"0d18ef3fde6f60c4","done":140,"n":0},"shadow":{"state":"90a335555f932f53","save":"cef0dbf1d691a151","ai1035":"2d4ecffd6ed88549","plog":"0d18ef3fde6f60c4","done":140,"n":268005,"err":0},"shadow2n":268005}
+PASS A-T9-2004 {"ms":[["legacy",121331],["shadow",143267],["shadow",135085],["legacy",115722]],"legacyMean":118527,"shadowMean":139176,"ratio":1.174,"perPitchUs":{"n":268005,"median":55,"p99":315,"max":20574,"bin":10},"n":268005,"records":19757,"cap":20000,"dropped":248248,"games":841,"heapMB":[["legacy",312],["shadow",331],["shadow",576],["legacy",545]]}
+INFO A-T10-2004 {"n":268005,"manual":108,"reqN":267897,"sameReqRate":0.02412,"sameTypeRate":0.28606,"sameZoneRate":0.076,"agrN":267897,"sameAgrRate":0.03886,"depthChangedRate":0.08175,"dqEdges":[0,0.0005,0.001,0.002,0.005,0.01,0.02,0.05,0.1],"dq":[63634,22439,34975,44159,31258,35535,32942,2466,489],"dqMean":0.00796,"dqAgr":[67653,22070,34181,43292,30651,34914,32272,2392,472],"dqAgrMean":0.00779,"nodesPer":205.53237,"since":{"y":2004,"gid":"2004-R-0-G-S-g1"}}
+RUN 2011 legacy 126036ms state 6167011f47ce4d99 save 691b842eb3f08733 n 0
+RUN 2011 shadow 168194ms state 6167011f47ce4d99 save 691b842eb3f08733 n 258471
+RUN 2011 shadow 157131ms state 6167011f47ce4d99 save 691b842eb3f08733 n 258471
+RUN 2011 legacy 124360ms state 6167011f47ce4d99 save 691b842eb3f08733 n 0
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"691b842eb3f08733","ai1035":"c04216d99b31dd1b","plog":"ce895494d0beb7aa","done":144,"n":0},"shadow":{"state":"6167011f47ce4d99","save":"691b842eb3f08733","ai1035":"c04216d99b31dd1b","plog":"ce895494d0beb7aa","done":144,"n":258471,"err":0},"shadow2n":258471}
+PASS A-T9-2011 {"ms":[["legacy",126036],["shadow",168194],["shadow",157131],["legacy",124360]],"legacyMean":125198,"shadowMean":162663,"ratio":1.299,"perPitchUs":{"n":258471,"median":55,"p99":385,"max":19854,"bin":10},"n":258471,"records":19215,"cap":20000,"dropped":239256,"games":862,"heapMB":[["legacy",338],["shadow",427],["shadow",428],["legacy",377]]}
+INFO A-T10-2011 {"n":258471,"manual":148,"reqN":258323,"sameReqRate":0.02169,"sameTypeRate":0.2717,"sameZoneRate":0.07172,"agrN":258323,"sameAgrRate":0.03734,"depthChangedRate":0.08183,"dqEdges":[0,0.0005,0.001,0.002,0.005,0.01,0.02,0.05,0.1],"dq":[62872,24660,34615,42455,30227,33971,27415,1658,450],"dqMean":0.00713,"dqAgr":[66706,24222,33773,41569,29670,33346,27000,1604,433],"dqAgrMean":0.007,"nodesPer":211.19841,"since":{"y":2011,"gid":"2011-R-0-G-S-g1"}}
+SUMMARY {"PASS":5,"INFO":2}

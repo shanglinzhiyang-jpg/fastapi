@@ -1,0 +1,13 @@
+==> wait 01:01:51
+==> go 02:21:23
+==> perf_ze7_1 02:21:25 others=[3]
+==> 再起動（02:21 UTC）のあとに a5_b.sh を最初から回しなおす 02:30:22
+==> wait 02:30:22
+==> go 02:30:22
+==> perf_ze7_1 02:31:33 others=[4]
+EXIT perf_ze7_1 0 end=02:39:41 others_end=[5]
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2119,"loadEventMs":2091,"loadStateMs":102,"saveMs":251,"dayMs":2120,"frameMedianMs":33.3,"heapLoadedMB":122.3,"heapAfterDaysMB":331.5,"listenersAfterDays":127,"errors":[]}
+==> perf_zf6_1 02:39:41 others=[5]
+EXIT perf_zf6_1 0 end=02:44:43 others_end=[4]
+SUMMARY {"file":"dot-npb.O57zf6.html","bytes":51516896,"runs":3,"bootReadyMs":2043,"loadEventMs":2017,"loadStateMs":96,"saveMs":256,"dayMs":2255,"frameMedianMs":33.3,"heapLoadedMB":133.4,"heapAfterDaysMB":353.8,"listenersAfterDays":127,"errors":[]}
+==> perf_zf6sh_1 02:44:43 others=[4]

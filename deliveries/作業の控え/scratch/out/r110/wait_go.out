@@ -1,0 +1,11 @@
+==> wait R109-DONE・CI4E4_ALL_DONE 14:47:37
+（18:2x 待ち合わせを止めて、CI4A2_C_DONE も待つように直して始めなおした）
+==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE 18:15:33
+（前の行の「18:2x」は手で書いた誤り。始めなおした時刻は次の行の 18:15:33）
+（すぐ上の行の「前の行」は、2つ上の「（18:2x 待ち合わせを止めて…）」の行のこと）
+（版1の待ち wait_go.sh を止めた。本体A-3 の列の終わり CI4A3_A_DONE も待つ版2 wait_go2.sh で始めなおす。始めた時刻は次の行）
+==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE・CI4A3_A_DONE 19:25:52（待ちの台本の版2）
+（版2の待ち wait_go2.sh を止めた。A2-T12 のブラウザの測りなおしの終わり CI4A2_C2_DONE も待つ版3 wait_go3.sh で始めなおす。始めた時刻は次の行）
+==> wait R109-DONE・CI4E4_ALL_DONE・CI4A2_C_DONE・CI4A3_A_DONE・CI4A2_C2_DONE 19:33:47（待ちの台本の版3）
+r110 start 20:23:48
+R110-DONE 22:10:42

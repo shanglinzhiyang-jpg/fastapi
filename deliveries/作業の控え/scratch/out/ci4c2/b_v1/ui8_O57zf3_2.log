@@ -1,0 +1,10 @@
+heavy.sh: browser を 1 秒待って始めた
+390 all tables 8 [["plog",0,"-",67.3,-1,11.52,0,"1c38db5c"],["plog",1,"-",54.5,14.4,11.52,0,"fe347cf8"],["bat",0,"-",0,-11.6,11.52,0,"588e22c7"],["aud",0,"-",0,-11.6,11.84,0,"d2045ab6"],["aud",1,"-",0,-11.6,11.84,0,"a25a175f"],["dict",0,"-",0,-11.6,11.52,0,"51a676b"],["dict",1,"-",0,-11.6,11.84,0,"5d5a37a1"],["dict",2,"-",0,-11.6,11.52,0,"fdd955b0"]]
+ERR page.screenshot: Target page, context or browser has been closed
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at shot (/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4k/ci4k_ui8.js:60:109)
+    at async /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4k/ci4k_ui8.js:65:5

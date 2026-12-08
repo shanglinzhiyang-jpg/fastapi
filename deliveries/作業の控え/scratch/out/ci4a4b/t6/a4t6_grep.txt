@@ -1,0 +1,14 @@
+== O57zf5
+  設定の「プレーの設定」	mod=2	html=2	readme=0
+  メニューの「プレーの設定」	mod=0	html=1	readme=0
+  ブラウザではもどらない	mod=1	html=1	readme=0
+  ブラウザでは乱数はもどらない	mod=0	html=0	readme=0
+  試合ID	mod=3	html=37	readme=0
+  もどさずに空のまま	mod=0	html=0	readme=0
+== O57zf6
+  設定の「プレーの設定」	mod=0	html=0	readme=0
+  メニューの「プレーの設定」	mod=1	html=2	readme=0
+  ブラウザではもどらない	mod=2	html=2	readme=0
+  ブラウザでは乱数はもどらない	mod=0	html=0	readme=0
+  試合ID	mod=3	html=37	readme=2
+  もどさずに空のまま	mod=1	html=1	readme=1

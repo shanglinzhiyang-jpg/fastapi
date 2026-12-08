@@ -1,0 +1,9 @@
+{
+  "save": "kurose1995.json",
+  "seed": 7,
+  "commands": [
+    { "command": "newSeason", "requestId": "h95-001", "args": { "team": "T", "year": 1995, "luckyZone": true } },
+    { "command": "setLineup", "requestId": "h95-002", "args": { "team": "T", "lineup": ["p75", "p74", "p76", "p77", "p78", "p79", "p80", "p81", "p72"] } },
+    { "command": "advanceMonth", "requestId": "h95-003" }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+ "hd": "headless158",
+ "checks": [
+  {
+   "id": "A5-X1",
+   "d": "liveRestoreInning（rng same）→ 20 命令 → liveAbort のあとの記録と要約が、liveStart の前と JSON で同じ（合格の基準の外の追加の確かめ）",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "total": 3730,
+     "records": "77934452298c84f6",
+     "summary": "f36c656fecda5803"
+    },
+    "atRestore": {
+     "beforeRestore": 3814,
+     "afterRestore": 3785,
+     "after20": 3845
+    },
+    "restore": {
+     "ok": true,
+     "err": null
+    },
+    "abort": {
+     "ok": true,
+     "err": null
+    },
+    "afterAbort": {
+     "total": 3730,
+     "records": "77934452298c84f6",
+     "summary": "f36c656fecda5803"
+    },
+    "sameRecords": true,
+    "sameSummary": true
+   }
+  }
+ ],
+ "data": {
+  "x1": {
+   "before": {
+    "total": 3730,
+    "records": "77934452298c84f6",
+    "summary": "f36c656fecda5803"
+   },
+   "atRestore": {
+    "beforeRestore": 3814,
+    "afterRestore": 3785,
+    "after20": 3845
+   },
+   "restore": {
+    "ok": true,
+    "err": null
+   },
+   "abort": {
+    "ok": true,
+    "err": null
+   },
+   "afterAbort": {
+    "total": 3730,
+    "records": "77934452298c84f6",
+    "summary": "f36c656fecda5803"
+   },
+   "sameRecords": true,
+   "sameSummary": true
+  }
+ }
+}

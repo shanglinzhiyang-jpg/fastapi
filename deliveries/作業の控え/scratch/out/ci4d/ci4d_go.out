@@ -1,0 +1,10 @@
+build start 11:30:20
+modules 26 changed ['tm_O53_99_zzci4a.js']
+PATCHED /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless152m/headless-api.js
+O57zd4 96d3c1f085e36027
+EXIT diff_html 1 lines=29 del=12 add=17
+deleted 12 added 17 not_from_module 0
+EXIT factmap 0
+同じ 77 ・ちがう 29
+"output_sha256": "96d3c1f085e3602770a0b90d33e327b392a762c6831ff6c49b80171492c45373"
+CI4D_BUILD_DONE 11:30:41

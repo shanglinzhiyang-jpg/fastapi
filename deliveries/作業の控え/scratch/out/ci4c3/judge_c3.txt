@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/fastapi/deliveries/CI4/第2段.2c3/道具/judge_c3.py", line 7, in <module>
+    o1, n1, o2, n2 = [json.load(open(f))['data'] for f in sys.argv[1:5]]
+                                ~~~~^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad'

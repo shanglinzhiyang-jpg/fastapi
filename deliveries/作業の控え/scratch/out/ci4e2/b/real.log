@@ -1,0 +1,14 @@
+heavy.sh: browser を待つ（見積もりの合計 9200 MiB＋2600／上限 13500・空き 12465 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: browser を 73 秒待って始めた
+PASS C1-a 辞書の静的な数：命令の答え＝道具の数えなおし＝計画（監査）の値 {"mine":{"rules":415,"templates":1035,"groups":57,"request":402,"agreement":13,"dupCodes":0,"dupTemplates":0},"theirs":{"rules":415,"templates":1035,"groups":57,"request":402,"agreement":13,"dupCodes":0,"dupTemplates":0},"plan":{"rules":415,"templates":1035,"groups":57,"request":402,"agreement":13,"dupCodes":0,"dupTemplates":0}}
+PASS C1-fire 今季の発火：使われた規則・文面・辞書に無い番号が、記録（S.ai1035.codes・templates）の数えなおしと一致 {"fired":373,"firedT":960,"unk":0,"cmd":[373,960,0]}
+PASS C1-c 文面の反復（分母＝理由の件数・直近8球・同じ打席・同じ試合、文面と規則の両方）が数えなおしと一致 {"mine":[2864,487,1202,129,495,1549,2234],"theirs":[2864,487,1202,129,495,1549,2234],"rate8":0.1700418994413408}
+PASS C3-a 中央の集計（全体と守備球団 12）が、一球の記録の数えなおしと一致（中央以外の要求→中央の球は実投球の中央にだけ入る） {"all":{"n":269953,"ibb":104,"req":[8099,269953],"act":[12292,269953],"off":[8815,261854],"cen":[4622,8099],"bb3":[5979,12766]},"bad":[],"pitches":270057}
+PASS C3-a2 中央以外の要求→中央に入った球は、実投球の中央の分子に入り、要求の中央の分子に入らない {"offIn":8815}
+PASS C3-b 申告敬遠の球は新しい集計の「要求」の分母に入らない（記録の申告敬遠の球の数＝ibb、要求の分母に入った申告敬遠の球＝0） {"ibbN":104,"ibbWithReq":104,"reqN":269953}
+PASS C5-a 12カウントの表（要求の数・球種・高低・内外・ゾーン内・中央・実投球のゾーン内）が数えなおしと一致 {"bad":[]}
+PASS C4-a 首振り・合意・要求の達成（捕手・バッテリー）が、年の集計と一球の記録の数えなおしと一致。形成中の印（捕手 200 球・組 100 球未満）も一致 {"bad":[]}
+PASS C6-count 理由の検査の「対象」と「通らない」の数（段階と主体・手動・同じ群・比べた候補）が、記録の行の数えなおしと一致 {"mine":{"req":[909,0],"ag":[267,0],"man":[3,0],"dup":[889,0],"cmp":[2864,0]},"theirs":{"req":[909,0],"ag":[267,0],"man":[3,0],"dup":[889,0],"cmp":[2864,0]}}
+PASS P-3 ヘッドレスの新しい命令（1シーズン分の記録）1回 1 秒以下 {"ms":[["getLeadDictionary",0],["getReasonAudit",0],["getCenterStats",0],["getCountTable",0],["getBatteryTable:C",0],["getBatteryTable:X",0]]}
+PASS K-3a 読むだけの命令で roChanged が 0（乱数・時計・演出の乱数が変わらない） {"roChanged":0}
+SUMMARY pass 11 fail 0

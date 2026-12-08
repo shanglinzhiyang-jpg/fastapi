@@ -1,0 +1,105 @@
+==> own5_159 01:12:38 others=[9]
+EXIT own5_159 0 end=01:17:22 others_end=[8]
+PASS B5-COND {"seed":31,"games":2,"from":2,"days":15,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless159","engineSha256":"c2171ec8b514cd8376ce152a0570a1dae69d5c91d01075523
+PASS B5-T2 {"missing":[],"stillThere":[],"secChars":3057}
+PASS B5-T3a {"mark":{"pa":29,"inning":4,"half":"top","outs":1,"bases":[2]},"managerRows":[{"key":"2005/R/36/14/G/C","pa":29,"n":1,"req":["fk",9],"ag":["fk",9],"reject":0,"reason":[],"risk":[0.579447,0.579533,0.579533,0.580539,0.000086],"sou
+PASS B5-T3b {"mark":{"pa":2,"inning":1,"half":"top","outs":1,"bases":[]},"planOff":{"pa":3},"rowsAtPA":[{"key":"2005/R/36/14/G/C","pa":2,"n":1,"req":["st",9],"ag":["st",9],"reject":0,"reason":[{"code":"height_avoid_hot","template":"HEIGHT-0
+PASS B5-T3c {"mark":{"pa":2,"inning":1,"half":"top","outs":1,"bases":[]},"manualRows":[{"key":"2005/R/36/14/G/C","pa":2,"n":1,"req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M","forced":true,"exception":"MANUAL",
+PASS B5-T3d {"games":37,"rows":5703,"tally":{"false|C||risk":5505,"false|P||risk":158,"true|M|MANUAL|riskNull":12,"true|C||risk":22,"false|C|FORK-HIGH|risk":4,"false|C|CENTER-02|risk":2},"manual":12,"groups":3,"i1":[],"i2":[],"i3":[],"i4":[
+INFO B5-T3e {"forcedOther":22,"sample":[{"key":"2005/R/38/19/G/T","pa":11,"n":1,"req":["st",0],"ag":["st",0],"reject":0,"reason":[{"code":"tan_tunnel_setup","template":"TAN-11","text":"スライダーとの軌道の違いを生かすため�
+CI4B5_DONE
+==> own5_158 01:17:22 others=[8]
+EXIT own5_158 0 end=01:21:34 others_end=[8]
+PASS B5-COND {"seed":31,"games":2,"from":2,"days":15,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless158","engineSha256":"c2171ec8b514cd8376ce152a0570a1dae69d5c91d01075523
+FAIL B5-T2 {"missing":["'MANAGER'","指示の範囲の中の第1候補","相手のバント・スクイズの球","`forced` を真にせず","`liveCommand` の `plan`","`exception` で見分ける","ゲームが自動で決めた敬遠","�
+PASS B5-T3a {"mark":{"pa":29,"inning":4,"half":"top","outs":1,"bases":[2]},"managerRows":[{"key":"2005/R/36/14/G/C","pa":29,"n":1,"req":["fk",9],"ag":["fk",9],"reject":0,"reason":[],"risk":[0.579447,0.579533,0.579533,0.580539,0.000086],"sou
+PASS B5-T3b {"mark":{"pa":2,"inning":1,"half":"top","outs":1,"bases":[]},"planOff":{"pa":3},"rowsAtPA":[{"key":"2005/R/36/14/G/C","pa":2,"n":1,"req":["st",9],"ag":["st",9],"reject":0,"reason":[{"code":"height_avoid_hot","template":"HEIGHT-0
+PASS B5-T3c {"mark":{"pa":2,"inning":1,"half":"top","outs":1,"bases":[]},"manualRows":[{"key":"2005/R/36/14/G/C","pa":2,"n":1,"req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M","forced":true,"exception":"MANUAL",
+PASS B5-T3d {"games":37,"rows":5703,"tally":{"false|C||risk":5505,"false|P||risk":158,"true|M|MANUAL|riskNull":12,"true|C||risk":22,"false|C|FORK-HIGH|risk":4,"false|C|CENTER-02|risk":2},"manual":12,"groups":3,"i1":[],"i2":[],"i3":[],"i4":[
+INFO B5-T3e {"forcedOther":22,"sample":[{"key":"2005/R/38/19/G/T","pa":11,"n":1,"req":["st",0],"ag":["st",0],"reject":0,"reason":[{"code":"tan_tunnel_setup","template":"TAN-11","text":"スライダーとの軌道の違いを生かすため�
+CI4B5_DONE
+==> same_hl 01:21:34 others=[8]
+EXIT same_hl 0 end=01:33:37 others_end=[7]
+SAME-ALL PASS
+==> quick_159 01:33:37 others=[7]
+EXIT quick_159 0 end=01:47:34 others_end=[7]
+==> quick_158 01:47:34 others=[7]
+EXIT quick_158 0 end=01:49:29 others_end=[7]
+==> own2_159 01:49:29 others=[7]
+EXIT own2_159 0 end=01:51:05 others_end=[6]
+PASS G-T5c {"shifted":"YB","code":"NOT_MY_TEAM","msg":"サインの履歴を読めるのは自分の球団だけ"}
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4","p8","p47","p52","p5
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+==> own3_159 01:51:05 others=[6]
+EXIT own3_159 0 end=01:53:25 others_end=[6]
+PASS I-T5b {"my":"G","ai1035Log":null,"recent":[{"key":"2005/R/34/11/YB/G","home":"YB","away":"G","rows":304,"pitches":304},{"key":"2005/R/35/12/G/C","home":"G","away":"C","rows":358,"pitches":358},{"key":"2005/R/35/13/G/C","home":"G","away
+FAIL I-T6 {"missing":["`v`（答えの形の版）"],"stillThere":[],"secChars":6605}
+PASS I-T7a {"key":"2005/R/34/11/YB/G","c600_650":true,"c600_600":false,"c600_none":null,"c600_x":null,"c599_none":false}
+PASS I-T7b {"real":[{"key":"2005/R/34/11/YB/G","cut":false},{"key":"2005/R/35/12/G/C","cut":false},{"key":"2005/R/35/13/G/C","cut":false}],"exp":[false,false,false]}
+PASS I-T9a {"pa":15,"journal":14,"active":true,"steps":14,"done":false}
+PASS I-T9b {"h0":"e176d2f9cb6c4640","hMid":"e176d2f9cb6c4640","badReads":0,"midKeys":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"lastKey":"2005/R/36/14/G/C"}
+PASS I-T9c {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","mid":{"pa":15,"journal":14,"active":true,"steps":14,"done":false}},"B":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","mid":{"pa
+PASS I-T9d {"lastKey":"2005/R/36/14/G/C","lastRows":405,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+==> own4_159 01:53:25 others=[6]
+EXIT own4_159 0 end=01:57:26 others_end=[6]
+FAIL J-T4 {"missing":["先に NO_GAME・NOT_MY_TEAM が返ることがある","数の型"],"stillThere":[],"secChars":6605}
+PASS J-T7 {"headChars":2293,"old":false,"b3":true,"b4":true}
+PASS J-T6a {"key":"2005/R/34/11/YB/G","n650":true,"n600":false,"none":null,"null":null,"x":null,"s650":null,"empty":null,"space":null,"true":null,"arr":null,"nan":null,"inf":null,"r599none":false}
+PASS J-T6b {"real":[{"key":"2005/R/34/11/YB/G","cut":false},{"key":"2005/R/35/12/G/C","cut":false},{"key":"2005/R/35/13/G/C","cut":false}],"exp":[false,false,false],"pitchesTypes":["number","number","number"],"rows":[304,358,296]}
+PASS J-T5a {"ibb":{"pa":2,"inning":1,"half":"top","batter":"p283","outs":1,"bases":[]},"manualRows":[{"key":"2005/R/36/14/G/C","pa":2,"n":1,"b":"p283","req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M"},{"key":"2
+PASS J-T5b {"Bmark":{"pa":2,"inning":1,"half":"top","batter":"p283"},"A":{"rows":215,"manual":4},"B":{"rows":182,"manual":0,"manualAtPA":0}}
+INFO J-T5c {"base":{"rows":514,"manual":0,"noAudit":0,"noAuditSample":[]},"afterIbbLive":{"rows":569,"manual":4,"noAudit":0},"afterNoIbbLive":{"rows":536,"manual":0,"noAudit":0}}
+PASS J-T9 {"mid":{"pa":15,"journal":14,"steps":14,"fieldingPAbefore":7,"halvesFieldedDone":2,"myHome":true,"inning":2,"half":"bottom","side":"batting"},"h0":"e176d2f9cb6c4640","hMid":"e176d2f9cb6c4640","badReads":0,"midKeys":["2005/R/34/11/
+==> own2_158 01:57:26 others=[6]
+EXIT own2_158 0 end=01:58:53 others_end=[6]
+PASS G-T5c {"shifted":"YB","code":"NOT_MY_TEAM","msg":"サインの履歴を読めるのは自分の球団だけ"}
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4","p8","p47","p52","p5
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+==> own3_158 01:58:53 others=[6]
+EXIT own3_158 0 end=02:00:09 others_end=[9]
+PASS I-T5b {"my":"G","ai1035Log":null,"recent":[{"key":"2005/R/34/11/YB/G","home":"YB","away":"G","rows":304,"pitches":304},{"key":"2005/R/35/12/G/C","home":"G","away":"C","rows":358,"pitches":358},{"key":"2005/R/35/13/G/C","home":"G","away
+FAIL I-T6 {"missing":["`v`（答えの形の版）"],"stillThere":[],"secChars":5675}
+PASS I-T7a {"key":"2005/R/34/11/YB/G","c600_650":true,"c600_600":false,"c600_none":null,"c600_x":null,"c599_none":false}
+PASS I-T7b {"real":[{"key":"2005/R/34/11/YB/G","cut":false},{"key":"2005/R/35/12/G/C","cut":false},{"key":"2005/R/35/13/G/C","cut":false}],"exp":[false,false,false]}
+PASS I-T9a {"pa":15,"journal":14,"active":true,"steps":14,"done":false}
+PASS I-T9b {"h0":"e176d2f9cb6c4640","hMid":"e176d2f9cb6c4640","badReads":0,"midKeys":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"lastKey":"2005/R/36/14/G/C"}
+PASS I-T9c {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","mid":{"pa":15,"journal":14,"active":true,"steps":14,"done":false}},"B":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","mid":{"pa
+PASS I-T9d {"lastKey":"2005/R/36/14/G/C","lastRows":405,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+==> own4_158 02:00:09 others=[6]
+EXIT own4_158 0 end=02:07:12 others_end=[6]
+PASS J-T4 {"missing":[],"stillThere":[],"secChars":5675}
+PASS J-T7 {"headChars":2293,"old":false,"b3":true,"b4":true}
+PASS J-T6a {"key":"2005/R/34/11/YB/G","n650":true,"n600":false,"none":null,"null":null,"x":null,"s650":null,"empty":null,"space":null,"true":null,"arr":null,"nan":null,"inf":null,"r599none":false}
+PASS J-T6b {"real":[{"key":"2005/R/34/11/YB/G","cut":false},{"key":"2005/R/35/12/G/C","cut":false},{"key":"2005/R/35/13/G/C","cut":false}],"exp":[false,false,false],"pitchesTypes":["number","number","number"],"rows":[304,358,296]}
+PASS J-T5a {"ibb":{"pa":2,"inning":1,"half":"top","batter":"p283","outs":1,"bases":[]},"manualRows":[{"key":"2005/R/36/14/G/C","pa":2,"n":1,"b":"p283","req":["st",11],"ag":["st",11],"reject":0,"reason":[],"risk":null,"source":"M"},{"key":"2
+PASS J-T5b {"Bmark":{"pa":2,"inning":1,"half":"top","batter":"p283"},"A":{"rows":215,"manual":4},"B":{"rows":182,"manual":0,"manualAtPA":0}}
+INFO J-T5c {"base":{"rows":514,"manual":0,"noAudit":0,"noAuditSample":[]},"afterIbbLive":{"rows":569,"manual":4,"noAudit":0},"afterNoIbbLive":{"rows":536,"manual":0,"noAudit":0}}
+PASS J-T9 {"mid":{"pa":15,"journal":14,"steps":14,"fieldingPAbefore":7,"halvesFieldedDone":2,"myHome":true,"inning":2,"half":"bottom","side":"batting"},"h0":"e176d2f9cb6c4640","hMid":"e176d2f9cb6c4640","badReads":0,"midKeys":["2005/R/34/11/
+==> fix2_159 02:07:12 others=[6]
+EXIT fix2_159 0 end=02:09:01 others_end=[5]
+PASS C6-a CI-237 規則の条件 c01・ahead（投手有利）の理由で、カウントを打者有利（2-0）に書きかえ → cond {"row":"2004/R/89/137/S/G:1:2:p347:p396:p10:0","code":"ahead_attack","flagged":["cond"]}
+PASS C6-a CI-239 規則の条件 c10・ballsAhead（ボール先行）の理由で、カウントを 0-2 に書きかえ → cond {"row":"2004/R/89/137/S/G:2:2:p347:p396:p7:0","code":"two_ball_zone","flagged":["cond"]}
+PASS C6-a CI-249 前の球の結果（ファウル・空振り・見逃し）を使う理由で、前の球を書きかえ（同じ対戦の前の行の結果をボールに）→ cond {"row":"2004/R/89/137/S/G:1:7:p347:p396:p10:0","code":"
+PASS C6-a CI-259 規則の条件 dp（併殺が取れる：一塁走者・2アウト未満）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:6:3:p2:p46:p351:0","code":"runner_first_dp","flagged":["cond"]}
+PASS C6-a CI-260 規則の条件 third・scoring（得点圏）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:8:2:p2:p46:p361:0","code":"run_scoring_position_gap","flagged":["cond"]}
+PASS C6-a CI-261 規則の条件 loaded・three・full の理由で、走者を無し・カウントを 0-0 に書きかえ → cond {"row":"2004/R/89/137/S/G:11:8:p347:p396:p6:0","code":"three_ball_control","flagged":["cond"]}
+UNVERIFIED C6-a CI-265 条件 合意の規則の条件 zoneOnly・pitchOnly（コースだけ・球種だけ変えた）の理由で、合意の球種と区画を両方書きかえ → cond（本物の記録に例が無い） {}
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）。検査で記録が�
+==> memo_159 02:09:01 others=[5]
+EXIT memo_159 0 end=02:10:34 others_end=[5]
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"},"after":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":0,"n":23}
+INFO P-1h {"offMs":566.3,"on1Ms":458.8,"on2Ms":38.1,"memo":{"off":false,"max":256,"n":25,"hit":81,"miss":117,"purge":70,"skip":24,"rec":{"audit":{"n":3,"keyLen":1569100},"repeat":{"n":3,"keyLen":1568768}}}}
+B5_LANE_DONE 02:10:34

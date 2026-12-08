@@ -1,0 +1,76 @@
+==> own2_152r 15:01:41
+EXIT own2_152r 0
+CI4_OWN2_DONE
+PASS G-T13 {"seed":31,"games":2,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless152r","engi
+FAIL G-T4a {"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（�
+PASS G-T4b {"before":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"72a4e22900fff3ff","rng":"
+PASS G-T5a {"opp":"YB","code":"NOT_MY_TEAM"}
+PASS G-T5b {"shapes":[{"nm":"小文字","v":"g","code":"NOT_MY_TEAM","ok":true},{"nm":"空文字","v":"","code":"NOT_MY_TEAM","ok":true},{"nm":"数 0","v":0,"co
+PASS G-T6a {"ownKey":"2005/R/34/11/YB/G","games":["2005/R/34/11/YB/G"],"gameAsked":"2005/R/34/11/YB/G","gameFound":true,"total":160,"expect":160}
+PASS G-T6b {"games":0,"gameFound":false,"gameAsked":"no-such-key-xyz"}
+PASS G-T6c {"games":0,"gameFound":false,"gameAsked":12345}
+PASS G-T6d {"keys":["requestId","command","engineVersion","ms","ok","v","team","source","games","total","excluded","held"]}
+PASS G-T9a {"games":[{"key":"2005/R/34/11/YB/G","cut":false,"rows":304,"pitches":304,"expect":false},{"key":"2005/R/35/12/G/C","cut":false,"rows":358,"pitches":
+PASS G-ROz {"start":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"end":{"save":"72a4e22900fff3ff","rng":"322
+PASS G-T7a {"shape":{"mgr":true,"mgrTeam":"G","me":true},"myB":"G","same":true,"total":[514,514]}
+PASS G-T7b {"mgrTeam":"G","meTeam":"YB","team":"G","rows":514,"same":true}
+PASS G-T5c {"shifted":"YB","code":"NOT_MY_TEAM","msg":"サインの履歴を読めるのは自分の球団だけ"}
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"cd97b3fd185f188e","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/
+==> own3_152r 15:02:37
+EXIT own3_152r 0
+PASS I-T9d {"lastKey":"2005/R/36/14/G/C","lastRows":405,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+PASS I-COND {"seed":31,"games":2,"pa":15,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless15
+PASS I-T4a {"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（�
+PASS I-T4b {"before":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"72a4e22900fff3ff","rng":"
+PASS I-T5a {"source":"S.ai1035.recent（記録が詳しく残った試合の直近3つ。列は全球団で1つ。ふつうは自分の球団の試合だけが�
+PASS I-T5b {"my":"G","ai1035Log":null,"recent":[{"key":"2005/R/34/11/YB/G","home":"YB","away":"G","rows":304,"pitches":304},{"key":"2005/R/35/12/G/C","home":"G"
+PASS I-T6 {"missing":[],"stillThere":[],"secChars":1782}
+PASS I-T7a {"key":"2005/R/34/11/YB/G","c600_650":true,"c600_600":false,"c600_none":null,"c600_x":null,"c599_none":false}
+PASS I-T7b {"real":[{"key":"2005/R/34/11/YB/G","cut":false},{"key":"2005/R/35/12/G/C","cut":false},{"key":"2005/R/35/13/G/C","cut":false}],"exp":[false,false,fa
+PASS I-T9a {"pa":15,"journal":14,"active":true,"steps":14,"done":false}
+PASS I-T9b {"h0":"e176d2f9cb6c4640","hMid":"e176d2f9cb6c4640","badReads":0,"midKeys":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"lastKey":"2005
+PASS I-T9c {"A":{"game":"6cdeb2d94aad2741","save":"cd97b3fd185f188e","rng":"159214268","mid":{"pa":15,"journal":14,"active":true,"steps":14,"done":false}},"B":{
+PASS I-T9d {"lastKey":"2005/R/36/14/G/C","lastRows":405,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R
+==> own_152r 15:02:57
+EXIT own_152r 0
+CI4_OWN_DONE
+PASS F-T4a {"my":"G","rows":514,"notMine":0}
+PASS F-T4b {"answer":514,"rows":514,"expect":514,"sameRows":true}
+PASS F-T4c {"oppRows":0,"oppTeams":["YB","C"]}
+PASS F-T4d {"answer":444,"expect":444}
+PASS F-T4e {"badKeys":[]}
+PASS F-T5a {"opp":"YB","ok":false,"code":"NOT_MY_TEAM"}
+PASS F-T5b {"a":"e176d2f9cb6c4640","b":"e176d2f9cb6c4640"}
+FAIL F-T10a {"ok":false,"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止ま�
+PASS F-T10b {"before":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"72a4e22900fff3ff","rng":
+PASS F-T10c {"code":"NOT_MY_TEAM"}
+PASS F-T8 {"before":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"72a4e22900fff3ff","rng":"3
+PASS F-T9 {"first":"8396e41c8f40145c","again":"8396e41c8f40145c","ai":["9fd9f5746413febc","9fd9f5746413febc"]}
+PASS F-T11a {"inCOMMANDS":[true,true],"inRO":[true,true]}
+PASS F-T8z {"start":{"save":"72a4e22900fff3ff","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"end":{"save":"72a4e22900fff3ff","rng":"322
+PASS F-T6 {"removedMine":3,"removedOpp":2,"held":5,"heldBefore":0,"total":511,"expectTotal":511,"expect6":511}
+PASS F-T7a {"advance":true,"recent":[["H","L",325],["F","M",350],["BW","Bu",350]],"otherGames":3,"expect":3,"games":[]}
+PASS F-T7b {"team":null,"games":0,"total":0}
+==> same_hl 15:03:14
+EXIT same_hl 0
+SAME-ALL PASS
+==> quick 15:13:07
+EXIT quick 0
+EXIT qcmp22 0
+E-T2(b) PASS
+==> fix2_152r 15:19:31
+EXIT fix2_152r 0
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+152q {'PASS': 31, 'UNVERIFIED': 1} 152r {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_152r 15:22:00
+EXIT memo_152r 0
+SUMMARY pass 4 fail 0
+CI4E5_A_DONE 15:29:32
