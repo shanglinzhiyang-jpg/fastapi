@@ -1,0 +1,280 @@
+{
+ "tool": "b2a4_hl",
+ "ver": 1,
+ "hdNew": "headless171c",
+ "hdBase": "headless171b",
+ "games": 30,
+ "U1_new_league_strict": true,
+ "U2_existing_keyless_stays": true,
+ "U3_create_false_untouched": true,
+ "U4_shadow_stays": true,
+ "U5_no_league_create_false": true,
+ "T2_newSeason_strict": true,
+ "T3_strict_same_as_base": true,
+ "T4_legacy_same_as_base": true,
+ "T5_old_save_legacy": true,
+ "T8_no_new_key": true,
+ "why": {
+  "U1_new_league_strict": {
+   "after": "strict",
+   "made": true
+  },
+  "U2_existing_keyless_stays": {
+   "after": null,
+   "same": true
+  },
+  "U3_create_false_untouched": {
+   "after": null
+  },
+  "U4_shadow_stays": {
+   "after": "shadow"
+  },
+  "U5_no_league_create_false": {
+   "ret": null,
+   "npb": null
+  },
+  "T2_newSeason_strict": [
+   {
+    "team": "G",
+    "y": 2004,
+    "mode": "strict",
+    "inSave": true,
+    "key": "strict",
+    "myGames": 0,
+    "year": null
+   },
+   {
+    "team": "T",
+    "y": 2011,
+    "mode": "strict",
+    "inSave": true,
+    "key": "strict",
+    "myGames": 0,
+    "year": null
+   },
+   {
+    "team": "H",
+    "y": 2007,
+    "mode": "strict",
+    "inSave": true,
+    "key": "strict",
+    "myGames": 0,
+    "year": null
+   },
+   {
+    "team": null,
+    "y": null,
+    "mode": "strict",
+    "inSave": true,
+    "key": "strict",
+    "myGames": 0,
+    "year": null
+   }
+  ],
+  "T3_strict_same_as_base": [
+   {
+    "y": 2004,
+    "seed": 601,
+    "newDefault": {
+     "save": "8c5e812e82c81e9e",
+     "saveNoMode": "0dcaba2daedf6037",
+     "nStrictKey": 1,
+     "bytes": 9585995,
+     "rng": "1430066483",
+     "autoStrict": "fac15c8682b89172",
+     "auto": {
+      "n": 59364,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "baseStrict": {
+     "save": "06fcf2237907742b",
+     "saveNoMode": "0dcaba2daedf6037",
+     "nStrictKey": 1,
+     "bytes": 9585995,
+     "rng": "1430066483",
+     "autoStrict": "fac15c8682b89172",
+     "auto": {
+      "n": 59364,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "sameRaw": false,
+    "same": true
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "newDefault": {
+     "save": "731b1521458b4703",
+     "saveNoMode": "92dba8d73a5cb548",
+     "nStrictKey": 1,
+     "bytes": 10049950,
+     "rng": "4261015818",
+     "autoStrict": "e1db9da311a2d4e1",
+     "auto": {
+      "n": 54582,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "baseStrict": {
+     "save": "800fa92924eac6bc",
+     "saveNoMode": "92dba8d73a5cb548",
+     "nStrictKey": 1,
+     "bytes": 10049950,
+     "rng": "4261015818",
+     "autoStrict": "e1db9da311a2d4e1",
+     "auto": {
+      "n": 54582,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "sameRaw": false,
+    "same": true
+   }
+  ],
+  "T4_legacy_same_as_base": [
+   {
+    "y": 2004,
+    "seed": 601,
+    "newLegacy": {
+     "save": "05aa2bdcac308825",
+     "saveNoMode": "05aa2bdcac308825",
+     "nStrictKey": 0,
+     "bytes": 9472613,
+     "rng": "3481121923",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "baseDefault": {
+     "save": "05aa2bdcac308825",
+     "saveNoMode": "05aa2bdcac308825",
+     "nStrictKey": 0,
+     "bytes": 9472613,
+     "rng": "3481121923",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "same": true,
+    "noKey": true
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "newLegacy": {
+     "save": "e3ac0f54bad57800",
+     "saveNoMode": "e3ac0f54bad57800",
+     "nStrictKey": 0,
+     "bytes": 9777154,
+     "rng": "2958080798",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "baseDefault": {
+     "save": "e3ac0f54bad57800",
+     "saveNoMode": "e3ac0f54bad57800",
+     "nStrictKey": 0,
+     "bytes": 9777154,
+     "rng": "2958080798",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "same": true,
+    "noKey": true
+   }
+  ],
+  "T5_old_save_legacy": {
+   "oldLoad": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "same10": true,
+   "keyAfter": false,
+   "base": {
+    "save": "f2fde04899c531aa",
+    "saveNoMode": "f2fde04899c531aa",
+    "nStrictKey": 0,
+    "bytes": 8375298,
+    "rng": "3228616858",
+    "autoStrict": "074e15de5ca608f8",
+    "auto": {
+     "n": 0,
+     "req": 0,
+     "agr": 0,
+     "alt": 0
+    },
+    "hasKey": false
+   },
+   "new": {
+    "save": "f2fde04899c531aa",
+    "saveNoMode": "f2fde04899c531aa",
+    "nStrictKey": 0,
+    "bytes": 8375298,
+    "rng": "3228616858",
+    "autoStrict": "074e15de5ca608f8",
+    "auto": {
+     "n": 0,
+     "req": 0,
+     "agr": 0,
+     "alt": 0
+    },
+    "hasKey": false
+   },
+   "strictReload": {
+    "mode": "strict",
+    "inSave": true
+   }
+  },
+  "T8_no_new_key": {
+   "sameKeysAsBaseStrict": true,
+   "onlyNew": [],
+   "onlyBaseStrict": [],
+   "addVsBaseDefault": [
+    ".state.npb.ci4Mode"
+   ],
+   "sameTextAsBaseStrict": false,
+   "sameNoMode": true,
+   "bytesNew": 1732038,
+   "bytesBaseStrict": 1732038,
+   "bytesBaseDefault": 1732019,
+   "diff": 19,
+   "keyLen": 19
+  }
+ }
+}

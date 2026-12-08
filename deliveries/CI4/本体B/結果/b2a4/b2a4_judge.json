@@ -1,0 +1,495 @@
+[
+ {
+  "id": "T1",
+  "st": "PASS",
+  "why": "exit 0・refused／WARNING 0・ガード（凍結区間の sha256 が土台と同じ）・差が zzci4b・zzci4d／engine.js・README.md だけ・包む関数 getN だけ・乱数 0",
+  "info": {
+   "moduleDiff": [
+    "tm_O53_99_zzci4b.js",
+    "tm_O53_99_zzci4d.js"
+   ],
+   "headlessDiff": [
+    "README.md",
+    "engine.js"
+   ],
+   "wrapped": [
+    "getN"
+   ],
+   "rngGrep": 0
+  }
+ },
+ {
+  "id": "T2",
+  "st": "PASS",
+  "why": "ヘッドレス4つの設定・ブラウザの新しいゲーム（監督2つ・選手）で最初の試合の前に strict・inSave 真、「プレーの設定」の項目の右が strict",
+  "info": {
+   "headless": [
+    {
+     "team": "G",
+     "y": 2004,
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "year": null
+    },
+    {
+     "team": "T",
+     "y": 2011,
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "year": null
+    },
+    {
+     "team": "H",
+     "y": 2007,
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "year": null
+    },
+    {
+     "team": null,
+     "y": null,
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "year": null
+    }
+   ],
+   "browserMgr": [
+    {
+     "tag": "mgr_G_2004",
+     "r": {
+      "stacked": true,
+      "ms": 0
+     },
+     "mode": {
+      "key": "strict",
+      "of": {
+       "mode": "strict",
+       "ok": true
+      }
+     },
+     "year": null,
+     "errs": [],
+     "file": "t2b_mgr_G_2004.png"
+    },
+    {
+     "tag": "mgr_T_2011",
+     "r": {
+      "stacked": true,
+      "ms": 0
+     },
+     "mode": {
+      "key": "strict",
+      "of": {
+       "mode": "strict",
+       "ok": true
+      }
+     },
+     "year": null,
+     "errs": [],
+     "file": "t2b_mgr_T_2011.png"
+    }
+   ],
+   "browserPlayer": "PASS"
+  }
+ },
+ {
+  "id": "T3",
+  "st": "PASS",
+  "why": "新版の既定と土台＋setCi4Mode strict が 30 試合で、ci4Mode を取り除いたセーブの文字・乱数の状態・strict の auto の数が同じ（2004／601・2011／602。§5 D1）",
+  "info": [
+   {
+    "y": 2004,
+    "seed": 601,
+    "newDefault": {
+     "save": "8c5e812e82c81e9e",
+     "saveNoMode": "0dcaba2daedf6037",
+     "nStrictKey": 1,
+     "bytes": 9585995,
+     "rng": "1430066483",
+     "autoStrict": "fac15c8682b89172",
+     "auto": {
+      "n": 59364,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "baseStrict": {
+     "save": "06fcf2237907742b",
+     "saveNoMode": "0dcaba2daedf6037",
+     "nStrictKey": 1,
+     "bytes": 9585995,
+     "rng": "1430066483",
+     "autoStrict": "fac15c8682b89172",
+     "auto": {
+      "n": 59364,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "sameRaw": false,
+    "same": true
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "newDefault": {
+     "save": "731b1521458b4703",
+     "saveNoMode": "92dba8d73a5cb548",
+     "nStrictKey": 1,
+     "bytes": 10049950,
+     "rng": "4261015818",
+     "autoStrict": "e1db9da311a2d4e1",
+     "auto": {
+      "n": 54582,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "baseStrict": {
+     "save": "800fa92924eac6bc",
+     "saveNoMode": "92dba8d73a5cb548",
+     "nStrictKey": 1,
+     "bytes": 10049950,
+     "rng": "4261015818",
+     "autoStrict": "e1db9da311a2d4e1",
+     "auto": {
+      "n": 54582,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": true
+    },
+    "sameRaw": false,
+    "same": true
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "st": "PASS",
+  "why": "新版＋setCi4Mode legacy と土台の既定が 30 試合でセーブの文字・乱数の状態が同じ・セーブに ci4Mode が無い（2004／601・2011／602）",
+  "info": [
+   {
+    "y": 2004,
+    "seed": 601,
+    "newLegacy": {
+     "save": "05aa2bdcac308825",
+     "saveNoMode": "05aa2bdcac308825",
+     "nStrictKey": 0,
+     "bytes": 9472613,
+     "rng": "3481121923",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "baseDefault": {
+     "save": "05aa2bdcac308825",
+     "saveNoMode": "05aa2bdcac308825",
+     "nStrictKey": 0,
+     "bytes": 9472613,
+     "rng": "3481121923",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "same": true,
+    "noKey": true
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "newLegacy": {
+     "save": "e3ac0f54bad57800",
+     "saveNoMode": "e3ac0f54bad57800",
+     "nStrictKey": 0,
+     "bytes": 9777154,
+     "rng": "2958080798",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "baseDefault": {
+     "save": "e3ac0f54bad57800",
+     "saveNoMode": "e3ac0f54bad57800",
+     "nStrictKey": 0,
+     "bytes": 9777154,
+     "rng": "2958080798",
+     "autoStrict": "074e15de5ca608f8",
+     "auto": {
+      "n": 0,
+      "req": 0,
+      "agr": 0,
+      "alt": 0
+     },
+     "hasKey": false
+    },
+    "same": true,
+    "noKey": true
+   }
+  ]
+ },
+ {
+  "id": "T5",
+  "st": "PASS",
+  "why": "土台のキーの無いセーブを新版で読むと legacy・inSave 偽、10 試合で土台と同じ（セーブの文字・乱数）・キーが増えない。新版の strict のセーブを読みなおすと strict",
+  "info": {
+   "oldLoad": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "same10": true,
+   "keyAfter": false,
+   "base": {
+    "save": "f2fde04899c531aa",
+    "saveNoMode": "f2fde04899c531aa",
+    "nStrictKey": 0,
+    "bytes": 8375298,
+    "rng": "3228616858",
+    "autoStrict": "074e15de5ca608f8",
+    "auto": {
+     "n": 0,
+     "req": 0,
+     "agr": 0,
+     "alt": 0
+    },
+    "hasKey": false
+   },
+   "new": {
+    "save": "f2fde04899c531aa",
+    "saveNoMode": "f2fde04899c531aa",
+    "nStrictKey": 0,
+    "bytes": 8375298,
+    "rng": "3228616858",
+    "autoStrict": "074e15de5ca608f8",
+    "auto": {
+     "n": 0,
+     "req": 0,
+     "agr": 0,
+     "alt": 0
+    },
+    "hasKey": false
+   },
+   "strictReload": {
+    "mode": "strict",
+    "inSave": true
+   }
+  }
+ },
+ {
+  "id": "T6",
+  "st": "PASS",
+  "why": "既定（setCi4Mode を呼ばない）の2シーズンで strict の自動の要求・合意・対案・計画の終わり・分岐の候補の中央 0（0.000%）・strict でない試合 0。手動と実際の中央の失投は別に出す",
+  "info": {
+   "t6_2004_601.json": {
+    "autoN": 272854,
+    "reqRate": 0.0,
+    "agrRate": 0.0,
+    "planN": 272854,
+    "planRouteN": 692918,
+    "actCenter（実際の中央の失投・自動の判断の球）": 8300,
+    "actN": 272854,
+    "manual（手動の指定。別に数える）": {
+     "signN": 0,
+     "signReqCenter": 0,
+     "signAgrCenter": 0,
+     "ballN": 0,
+     "ballCenter": 0,
+     "signContM": 0,
+     "pitchoutN": 0,
+     "pitchoutContM": 0,
+     "signOffPlanN": 0,
+     "signOffPlanEndCenter": 0,
+     "signOffPlanRouteN": 0,
+     "signOffPlanRouteCenter": 0,
+     "signCenPlanN": 0,
+     "signCenPlanEndCenter": 0,
+     "signCenPlanRouteN": 0,
+     "signCenPlanRouteCenter": 0,
+     "pitchoutPlanN": 0,
+     "pitchoutPlanEndCenter": 0,
+     "pitchoutPlanRouteN": 0,
+     "pitchoutPlanRouteCenter": 0
+    },
+    "games": 853,
+    "modes": {
+     "strict": 853
+    }
+   },
+   "t6_2011_602.json": {
+    "autoN": 259065,
+    "reqRate": 0.0,
+    "agrRate": 0.0,
+    "planN": 259065,
+    "planRouteN": 659542,
+    "actCenter（実際の中央の失投・自動の判断の球）": 8113,
+    "actN": 259065,
+    "manual（手動の指定。別に数える）": {
+     "signN": 0,
+     "signReqCenter": 0,
+     "signAgrCenter": 0,
+     "ballN": 0,
+     "ballCenter": 0,
+     "signContM": 0,
+     "pitchoutN": 0,
+     "pitchoutContM": 0,
+     "signOffPlanN": 0,
+     "signOffPlanEndCenter": 0,
+     "signOffPlanRouteN": 0,
+     "signOffPlanRouteCenter": 0,
+     "signCenPlanN": 0,
+     "signCenPlanEndCenter": 0,
+     "signCenPlanRouteN": 0,
+     "signCenPlanRouteCenter": 0,
+     "pitchoutPlanN": 0,
+     "pitchoutPlanEndCenter": 0,
+     "pitchoutPlanRouteN": 0,
+     "pitchoutPlanRouteCenter": 0
+    },
+    "games": 868,
+    "modes": {
+     "strict": 868
+    }
+   }
+  }
+ },
+ {
+  "id": "T7",
+  "st": "PASS",
+  "why": "縦 320・360・390・412 で、モードの窓の写真・説明（legacy に「初期値」なし・strict が「新しいゲームの初期値」）・1文字だけの行 0・1日進めて誤り 0",
+  "info": {
+   "shots": [
+    "t2b_mgr_G_2004.png",
+    "t2b_mgr_T_2011.png",
+    "t7_mode_new_320.png",
+    "t7_mode_oldsave_320.png",
+    "t7_after_day_320.png",
+    "t7_mode_new_360.png",
+    "t7_mode_oldsave_360.png",
+    "t7_after_day_360.png",
+    "t7_mode_new_390.png",
+    "t7_mode_oldsave_390.png",
+    "t7_after_day_390.png",
+    "t7_mode_new_412.png",
+    "t7_mode_oldsave_412.png",
+    "t7_after_day_412.png"
+   ]
+  }
+ },
+ {
+  "id": "T8",
+  "st": "PASS",
+  "why": "新しいキー 0（キーの一覧が土台の strict のセーブと同じ。土台の既定のセーブに比べて足したキーは ci4Mode だけ）。参考：大きさの差 19 バイト（ci4Mode の分 19 バイト）",
+  "info": {
+   "sameKeysAsBaseStrict": true,
+   "onlyNew": [],
+   "onlyBaseStrict": [],
+   "addVsBaseDefault": [
+    ".state.npb.ci4Mode"
+   ],
+   "sameTextAsBaseStrict": false,
+   "sameNoMode": true,
+   "bytesNew": 1732038,
+   "bytesBaseStrict": 1732038,
+   "bytesBaseDefault": 1732019,
+   "diff": 19,
+   "keyLen": 19
+  }
+ },
+ {
+  "id": "T9",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：quiet.json",
+  "info": null
+ },
+ {
+  "id": "T10",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t10_reg.txt",
+  "info": null
+ },
+ {
+  "id": "T11",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t11_review.txt",
+  "info": null
+ },
+ {
+  "id": "T12",
+  "st": "PASS",
+  "why": "既定（strict）の1シーズンで PRG-1 の strict のシーズンと同じ確かめがすべて通る（新しい文面の確かめの不成立 0・中央の名前 0・記録の文とちがう 0）",
+  "info": {
+   "games": 139,
+   "lost": 1,
+   "rows": 44190,
+   "reasons": 118240,
+   "new": {
+    "n": 76157,
+    "nR": 55286,
+    "nM": 20871,
+    "keptInView": 76157
+   },
+   "center": {
+    "slot": 0,
+    "words": 0,
+    "rows": 44166,
+    "manualSlot": 0
+   },
+   "e1rows": 42006
+  }
+ },
+ {
+  "id": "U",
+  "st": "PASS",
+  "why": "U1〜U5（getN の包み）がすべて通る",
+  "info": {
+   "U1_new_league_strict": {
+    "after": "strict",
+    "made": true
+   },
+   "U2_existing_keyless_stays": {
+    "after": null,
+    "same": true
+   },
+   "U3_create_false_untouched": {
+    "after": null
+   },
+   "U4_shadow_stays": {
+    "after": "shadow"
+   },
+   "U5_no_league_create_false": {
+    "ret": null,
+    "npb": null
+   }
+  }
+ }
+]
