@@ -103,10 +103,13 @@ async function days3(b, off) {
     sim.push(await p.evaluate(d => { const G = window.__game, N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; window.__reseed('day' + d); const c0 = window.__rcnt; G.soloNextDay(); G.morningNotes = []; return window.__rcnt - c0; }, d));
     const c0 = await p.evaluate(() => window.__rcnt); await W(p, 250); ui.push(await p.evaluate(c0 => window.__rcnt - c0, c0));
   }
+  // 直し（計画 §10 D12）：セーブの文字を取る前に、試合の記録の保存領域への書きこみ（ai1035Arc.g の st が「保存中」）が終わるのを待つ（最大 15 秒）
+  const idb = await p.evaluate(async () => { const t0 = performance.now(); const pend = () => { const a = window.__game.state.npb && window.__game.state.npb.ai1035Arc, g = a && a.g; return g ? Object.keys(g).filter(k => g[k] && g[k].st === 'saving') : []; };
+    const first = pend(); while (pend().length && performance.now() - t0 < 15000) await new Promise(res => setTimeout(res, 100)); return { first, left: pend(), ms: Math.round(performance.now() - t0) }; });
   const r = await p.evaluate(src => { const G = window.__game, N = G.state.npb, h0 = new Function('G', src)(G); let tx = 0;
     try { for (const g of (N.S.ai1035 && N.S.ai1035.recent) || []) tx += window.__tmEval('prg2GameText')(g, 'select').length; } catch (e) { tx = -1; }
     return { h0, h1: new Function('G', src)(G), save: JSON.stringify(G.state), tx }; }, HASHSRC);
-  await p.context().close(); return { sim, ui, hash: r.h0, hashAfterText: r.h1, save: r.save, tx: r.tx, errs: errs.slice(0, 3) };
+  await p.context().close(); return { sim, ui, hash: r.h0, hashAfterText: r.h1, save: r.save, tx: r.tx, idbWait: idb, errs: errs.slice(0, 3) };
 }
 async function shotsAt(p, lcId) {
   const out = { lcId, files: [], lines: {}, tier0: await p.evaluate(() => window.__game.state.npb.ai1035Text === undefined ? '(無し)' : window.__game.state.npb.ai1035Text) };
@@ -192,7 +195,7 @@ async function alogPage(p, key) {
   R.data.onoff = { A: { key: A.fin.key, rows: sha(A.fin.rowsJ), hash: sha(A.fin.hash), rcnt: A.fin.rcnt, steps: A.L.steps }, B: { key: B.fin.key, rows: sha(B.fin.rowsJ), hash: sha(B.fin.hash), rcnt: B.fin.rcnt, steps: B.L.steps, errs: B.errs.slice(0, 3) } };
   R.data.onoff.A.stepRand = A.fin.stepRand; R.data.onoff.A.plRand = A.fin.plRand; R.data.onoff.B.stepRand = B.fin.stepRand;
   const DA = await days3(b, false), DB = await days3(b, true), sd = jdiff(JSON.parse(DA.save), JSON.parse(DB.save), '', []), sdBad = sd.filter(x => !SAVEPATHS_OK.some(re => re.test(x)));
-  R.data.onoff.days3 = { A: { sim: DA.sim, ui: DA.ui, hash: sha(DA.hash), hashAfterText: sha(DA.hashAfterText), save: sha(DA.save), tx: DA.tx, errs: DA.errs }, B: { sim: DB.sim, ui: DB.ui, hash: sha(DB.hash), save: sha(DB.save), errs: DB.errs }, saveDiff: sd, saveDiffBad: sdBad };
+  R.data.onoff.days3 = { A: { sim: DA.sim, ui: DA.ui, hash: sha(DA.hash), hashAfterText: sha(DA.hashAfterText), save: sha(DA.save), tx: DA.tx, idbWait: DA.idbWait, errs: DA.errs }, B: { sim: DB.sim, ui: DB.ui, hash: sha(DB.hash), save: sha(DB.save), idbWait: DB.idbWait, errs: DB.errs }, saveDiff: sd, saveDiffBad: sdBad };
   const liveOk = A.fin.rowsJ === B.fin.rowsJ && A.fin.hash === B.fin.hash && A.L.steps === B.L.steps && A.fin.stepRand === B.fin.stepRand && A.fin.plRand === 0;
   const daysOk = DA.hash === DB.hash && DA.hash === DA.hashAfterText && JSON.stringify(DA.sim) === JSON.stringify(DB.sim) && sdBad.length === 0 && DA.tx > 0;
   C('P2-display-onoff', '新しい文の表示の入り（A）と切り（B：__PRG2_OFF）で、(1) 同じ生中継の試合の記録・状態のハッシュ・進めた数・1球の処理の中で引いた乱数の数が同じ、PRG2 の道（prg2LiveWhy）の中で引いた乱数 0、(2) 3日（state_hash と同じ進め方）の状態のハッシュ・1日の処理の中で引いた乱数の数・セーブの文字（実時間の欄 SAVEPATHS_OK だけ除く）が同じ。Math.random の総数は画面のフレームの数で変わるので参考',
