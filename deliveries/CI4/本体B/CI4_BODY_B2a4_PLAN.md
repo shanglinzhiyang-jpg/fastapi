@@ -44,3 +44,14 @@
 - 組み立ては PRG-1 の P12 の静かな時間が終わってから。T9 は静かな時間を別に作る（PRG-1 と同じ作り方）。
 - T10 は **r133（O57zh3c・headless171c、r132 と比べる）** として r132 のあとに列に入れる。
 - 納品：試験（T10 をのぞく）と審査のあとで「回帰試験まえ」の納品を作り、r133 のあとで「回帰試験あと」に作りなおす。
+
+## 4. 組み立ての結果（T1）
+- O57zh3c・headless171c を組み立てた（`道具/b2a4/build_b2a4.sh`）。rbc の exit 0・refused／WARNING 0・凍結区間の sha256 が土台と同じ（b5a8d6e3…）・モジュールの差は zzci4b・zzci4d・ヘッドレスの差は engine.js・README.md・包む関数は getN だけ・zzci4d の乱数の呼び出し 0（`t1_build.json`）。
+
+## 5. 試験の前に決めたこと（判定の台本 `道具/b2a4/b2a4_judge.py` を書いたとき。T2〜T12 の試験はまだ回していない）
+- **D1（T3 のセーブの比べ方）**：新しいゲームでは `ci4Mode` がリーグを作った直後に N に入り、土台＋`setCi4Mode strict` では `newSeason` のあとに入る。中身は同じでも JSON のキーの位置だけがちがうので、そのままの文字は同じにならない。
+  そこで T3 は「`ci4Mode` を両方から取り除いて書きなおした文字（JSON.parse → `state.npb.ci4Mode` を消す → JSON.stringify）が同じ」かつ「両方に `"ci4Mode":"strict"` がちょうど1つ」で比べる。そのままの文字が同じかも出す（参考）。ほかの全部の文字はバイト単位で比べるので、ゆるめるのはキーの位置だけ。
+  T4・T5 は両方にキーが無いので、そのままの文字で比べる（計画のとおり）。
+- **D2（T8 の比べ方）**：計画のとおりキーの一覧（入れ子のキーの道すじの集まり）で比べる。土台の既定のセーブに比べて新版のセーブで増えたキーは `.state.npb.ci4Mode` だけ、を求める。大きさの差は参考。
+- **D3（計画より厳しくした所）**：T6 は B-2a-3 の自動の中央の数（pitcherTopCenter・auditReqCenter・auditBestCenter）も 0 を求め、全部の集計（all）で strict でない試合 0 も求める。T5 は 10 試合のあとのセーブに `ci4Mode` が増えていないことも求める。T12 は PRG-1 の P5 の1シーズンの確かめに加えて、新しい文面の確かめの不成立（nw.badV）の合計 0 も求める。
+- **D4（T6・T12・T9 の道具）**：PRG-1 の `prg1_season.js`・B-2a の `b2a_perf.js` は変えずに写し、`--mode default`（`setCi4Mode` を呼ばない）を足した（`b2a4_prg1season.js`・`b2a4_perf.js`。`b2a4_season.js` も同じ）。T9 の1シーズンは `finishSeason`。
