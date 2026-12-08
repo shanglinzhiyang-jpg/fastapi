@@ -1,12 +1,12 @@
 #!/bin/bash
 # CI4 PRG2 PRG-2 の組み立ての台本（計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §10 D22）。PRG-1 の build_prg1.sh を写した（build_prg1.sh は変えない）。書いた時刻はファイルの保存の時刻を見ること。
-#  bash build_prg2.sh O57zh4 headless172 O57zh3b headless171b
+#  bash build_prg2.sh O57zh4 headless172 O57zh3c headless171c   （計画 §10 D28。前は O57zh3b headless171b）
 #     土台 O57zh3b の mods（work/prg1/mods_O57zh3b）を写し、prg2_build2.py（門＝prg2_gate2）で辞書（既存＋辞書/新・辞書/新2 の門を通った物）のデータの区間を
 #     この dir の tm_O53_99_zzci4r.js（PRG-2 の写し：原子 cStyle）に書いてから patch_prg2.py を当てる（zzci4a の CI4_PRE に style を足す・zzci4r を写す）。
 #     ヘッドレスは headless171b を雛形にし、patch_hl_prg2.py で README の節を足す。P1 の確かめの値は build_prg1.sh と同じ形で out/prg2/build_<NAME>/p1_build.json に書く。
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S
 P=/home/user/fastapi/deliveries/CI4/PRG2; D=$P/道具/prg2
-NAME=$1; HD=$2; BN=$3; BHD=$4; W=work/prg2; M=$W/mods_$NAME; O=out/prg2/build_$NAME; BM=work/prg1/mods_$BN; mkdir -p $O $W
+NAME=$1; HD=$2; BN=$3; BHD=$4; W=work/prg2; M=$W/mods_$NAME; O=out/prg2/build_$NAME; BM=work/prg1/mods_$BN; [ -d $BM ] || BM=work/ci4b2a4/mods_$BN; mkdir -p $O $W   # 計画 §10 D28：土台 O57zh3c の mods は work/ci4b2a4
 echo "==> build_prg2 $NAME $HD (土台 $BN $BHD) $(date +%T)"
 [ -n "$BHD" ] || { echo "usage: build_prg2.sh NAME HD BASE_NAME BASE_HD"; exit 2; }
 [ -e $HD ] && { echo "STOP $HD がもうある"; exit 1; }
