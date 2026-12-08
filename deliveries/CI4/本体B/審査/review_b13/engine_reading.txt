@@ -1,0 +1,91 @@
+# B13-T11 審査：基準7 の読みで使った headless164/engine.js の行（読むだけ。sed で写した。行の頭は行の番号）
+## playRoundR（回の試合を順に処理し、最後に S.done++）
+  4111	// 公式戦の1カード分（全球場の1試合ずつ）を進める
+  4112	function playRoundR(g, N, S, out, pre) {
+  4113	  const r = S.done, rmd = roundMd(S, r);
+  4114	  S.curMd = rmd;
+  4115	  const pre1 = pre ? Object.assign({}, pre) : null; // 采配で先に終えた結果は1回だけ使う（ダブルヘッダーで同じ組み合わせの2試合目にまで同じ結果を使っていた）
+  4116	  for (const [h, a] of (typeof p5Pairs === 'function' ? p5Pairs(N, S, r) : roundPairs(S, r))) { const k = h + '|' + a, pr = pre1 && pre1[k]; if (pr) delete pre1[k]; playGame(N, S, h, a, 'R', rmd, r, out, pr); } // 雨天中止はあすダブルヘッダー。p
+  4117	  farmDay(g, N, S, r, rmd, out);
+  4118	  try { minorDay(g, N, S, r, rmd, out); } catch (e) { console.error('[npb] minor', e); }
+  4119	  try { farmRound(N, S); if (N.me && (N.me.st === 'pro' || meMLB(N))) suspendedTick(g, N, S, out); } catch (e) { console.error('[npb] more round', e); }
+  4120	  try { mlbDay(g, N, S, r, rmd, out); evoAfterRound(g, N, S, out); } catch (e) { console.error('[npb] evo round', e); }
+  4121	  try { if (typeof critRound === 'function' && !(typeof window !== 'undefined' && window.__CRIT_OFF)) critRound(N, S, r); } catch (e) { console.error('[crit] round', e); }
+  4122	  try { pnRound(g, N, S, r, out); } catch (e) { console.error('[npb] pennant round', e); }
+  4123	  try { p2Round(g, N, S, r, out); } catch (e) { console.error('[npb] pennant2 round', e); }
+  4124	  try { p3Round(g, N, S, r, out); } catch (e) { console.error('[npb] pennant3 round', e); }
+  4125	  try { if (r === S.N - 1) envRecord(N, S); } catch (e) { console.error('[npb] env rec', e); }
+  4126	  S.done++;
+  4127	  if (S.done % 8 === 0) updateRole(g, N, S, out, false);
+## kmLiveRound（ブラウザの試合采配：自分の試合 kmLiveGame のすぐあとに playRoundR を呼ぶ）
+ 45675	// 試合が終わったあと：そのカードの残りの試合を進め、朝の報告を出す
+ 45676	async function kmLiveRound(sc, g, N) {
+ 45677	  const S = N.S, out = { games: [], farm: [], notes: [], toasts: [] }, D = rdMD(S, S.done), r = S.done, rmd = roundMd(S, r);
+ 45678	  CUR_G = g; CUR_N = N; CUR_OUT = out; BALL_CUR = ballOf(S.y);
+ 45679	  const pairs = typeof p5Pairs === 'function' ? p5Pairs(N, S, r) : roundPairs(S, r), pair = pairs.find(([h, a]) => h === N.mgr.team || a === N.mgr.team);
+ 45680	  if (!pair) return false;
+ 45681	  const res = await kmLiveGame(sc, g, N);
+ 45682	  if (!res) return false;
+ 45683	  try { playRoundR(g, N, S, out, { [pair[0] + '|' + pair[1]]: res }); } catch (e) { console.error('[live] round', e); }
+ 45684	  try { evDispatch(g, N, out.notes); } catch (e) { }
+## dblVal・dhOff（ダブルヘッダーは N.cfg.dblh が 'on' のときだけ。既定はオフ＝予備日に振替）
+101549	function dblVal(N) { const v = N && N.cfg && N.cfg.dblh; return v === 'on' ? 'on' : 'off'; }
+101550	function dhOff(N) { return dblVal(N) === 'off'; }
+## 雨天中止のくじ（屋外の試合で月ごとに 3〜10%。オフなら dhDefer で予備日へ）
+ 20732	  const md = roundMd(S, r), m = Math.floor(md / 10) + 1, pr = { 4: 0.03, 5: 0.04, 6: 0.10, 7: 0.05, 8: 0.04, 9: 0.06, 10: 0.03 }[m] || 0;
+ 20733	  for (const pa of base) {
+ 20734	    const [h, a] = pa, V = p5Venue(S, h, r, md), dome = V ? V.dome : DOME.includes(h);
+ 20735	    if (!pr || dome || RND() >= pr) { L.push(pa); continue; }
+ 20736	    const dOff = typeof dhOff === 'function' && dhOff(N); if (dOff) dhDefer(N, S, pa, r); else Q.ppd.push(pa); Q.rain.push({ y: S.y, md, h, a }); Q.rcnt[h] = num(Q.rcnt[h]) + 1;
+## dhPlayFree（予備日の試合を行う。節の番号は S.done のまま進めない）
+110492	// 予備日の試合を行う（節の番号は S.done のまま進めない）
+110493	function dhPlayFree(g, N, S, out, pre, L) {
+110494	  const Q = dhSt(S); Q.fdq = (Array.isArray(Q.fdq) ? Q.fdq : []).filter(x => !L.includes(x));
+110495	  const r = num(S.done), rmd = roundMd(S, r), pre1 = pre ? Object.assign({}, pre) : null;
+110496	  for (const x of L) {
+## playRoundR の包み（予備日の試合を先に行い、自分の球団の振替なら、この1歩はそこまで）
+110527	{ const _pr = playRoundR; playRoundR = function (g, N, S, out, pre) {
+110528	  let mine = false;
+110529	  try { dhLastPrep(N, S); let L = S ? dhFreeDueL(S) : [], k = 0;
+110530	    while (L.length && k++ < 12) { mine = !!dhMyFreeDue(N, S); dhPlayFree(g, N, S, out, pre, L); if (mine) break; dhLastPrep(N, S); L = dhFreeDueL(S); } // 自分の球団が出ない分は、続けて行う
+110531	  } catch (e) { console.error('[dbl] free play', e); }
+110532	  if (mine) { dhLastPrep(N, S); return; } // 自分の振替試合：この1歩はここまで（次の節は次に押したとき）
+110533	  const res = _pr.apply(this, arguments);
+110534	  dhLastPrep(N, S);
+110535	  return res;
+## bp4TxRestore（N は同じ入れ物、N.S は JSON から作りなおした新しい入れ物になる）
+112323	function bp4TxRestore(g, snap) {
+112324	  const st = g.state, N = st.npb, P = JSON.parse(snap.json), PN = P.npb;
+112325	  for (const k of Object.keys(st)) delete st[k];
+112326	  for (const k of Object.keys(P)) st[k] = k === 'npb' ? N : P[k];
+112327	  for (const k of Object.keys(N)) delete N[k];
+112328	  Object.assign(N, PN);
+## kmPlayOne（「次の試合へ」：playRoundR を1回だけ呼ぶ）
+ 41211	function kmPlayOne(sc, g, N) {
+ 41212	  if (kmPending(g, N) < 2) return false;
+ 41213	  const S = N.S, out = { games: [], farm: [], notes: [], toasts: [] }, D = rdMD(S, S.done);
+ 41214	  CUR_G = g; CUR_N = N; CUR_OUT = out; BALL_CUR = ballOf(S.y);
+ 41215	  try { playRoundR(g, N, S, out); } catch (e) { console.error('[mgr] one', e); }
+## kmPending・kmPlayOne の包み（自分の予備日の試合は1歩に数える）
+110562	// 次の日へ／次の試合へ：自分の予備日の試合は1歩に数える
+110563	{ const _kp = kmPending; kmPending = function (g, N) {
+110564	  const v = _kp.apply(this, arguments);
+110565	  try { const S = N && N.S; if (!kmOn(N) || !S || N.mgr.hold || S.done >= S.N) return v; const day = num(g.state.day), dt = dateOf(g, day); if (dt.year !== S.y || num(N.lastDay) < day) return v;
+110566	    if (dhMyFreeDue(N, S)) return DH_FORCE_PEND ? Math.max(2, v + 1) : v + 1; } catch (e) { }
+110567	  return v;
+110568	}; }
+110569	{ const _ko = kmPlayOne; kmPlayOne = function (sc, g, N) {
+110570	  try { if (N && N.S) dhLastPrep(N, N.S); } catch (e) { } // 最終日の前のセーブ（前の版）を読みこんだとき
+110571	  let x = null; try { if (kmPending(g, N) >= 1) x = dhMyFreeDue(N, N && N.S); } catch (e) { x = null; }
+110572	  if (!x) return _ko.apply(this, arguments);
+110573	  DH_FORCE_PEND = true; DH_DATE_FREE = x; try { return _ko.apply(this, arguments); } finally { DH_FORCE_PEND = false; DH_DATE_FREE = null; }
+110574	}; }
+## processDay0 の回の処理（1日ずつ進めるときは、包みが早く返っても続けて回を行う）
+  4142	  const due = dueRounds(S, pmd);
+  4143	  while (S.done < due) playRoundR(g, N, S, out);
+## ヘッドレスの1試合の処理 _stepGame（headless-api.js。予備日の振替は kmPlayOne）
+   193	  _stepGame() { this._act(); const G = this.G, N = this._need(); let pend = 0; try { pend = num(this.ev('kmPending')(G, N)); } catch (e) { pend = 0; }
+   194	    /* 修正33：ダブルヘッダーがオフのときの予備日の振替試合（自分の球団）は、残りが1つでも「次の試合へ」と同じ1試合の処理 */
+   195	    let free = false; if (pend === 1) { try { free = !!this.ev('dhMyFreeDue')(N, N.S); } catch (e) { free = false; } }
+   196	    if (pend >= 2 || free) { const sc = { queue: [], say() { } }; this._watchFatal(() => this.ev('kmPlayOne')(sc, G, N)); G.morningNotes = []; this._chkFatal(); return 'round'; }
+   197	    this._day(); return 'day'; }
