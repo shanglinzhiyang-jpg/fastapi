@@ -822,7 +822,11 @@ out/ci4b2a/lane_b.out:PASS T11d-panel {"n":128,"s390":{"found":true,"open":true,
 out/ci4b2a/pe0.out:B2A_PE0_DONE 12:32:20
 out/ci4b2a/pe0.out:B2A_SEASON headless167 legacy 2004 601 days auto n=0 req=0 agr=0 alt=0 act=0/0 bbPA 0.0802 kPA 0.1795 hrPA 0.0296 era 4.428 rG 4.621 fp 013d34db3f1c1fd6 8977ms
 out/ci4b2a/pe0.out:B2A_SEASON headless167 strict 2004 601 days auto n=0 req=0 agr=0 alt=0 act=0/0 bbPA 0.0802 kPA 0.1795 hrPA 0.0296 era 4.428 rG 4.621 fp 0fcd25c669d0a1b6 8781ms
+out/ci4b2a2/b2a2_q_chain.out:B2A2_QC_DONE 13:56:34
+out/ci4b2a2/b2a2_q_chain.out:B2A2_QC_GO 13:53:58 waited=2370s
 out/ci4b2a2/b2a2_q_chain.out:B2A2_QC_HOLD_R127 13:14:28 # 回帰試験の一時停止（heavy.sh 版2.7）。2026-12-08 10:43:56、ユーザーの指示「B-2a を優先・後続の回帰試験の開始を一時停止�
+out/ci4b2a2/b2a2_q_chain.out:B2A2_QC_QUIET_EXIT 0 13:56:34
+out/ci4b2a2/b2a2_q_chain.out:B2A2_QC_RESTORE 13:56:34 # 回帰試験の一時停止（heavy.sh 版2.7）。2026-12-08 10:43:56、ユーザーの指示「B-2a を優先・後続の回帰試験の開始を一時停止」�
 out/ci4b2a2/build.out:BUILD_B2A2_DONE b2a2 O57zg9 12:46:21
 out/ci4b2a2/lane_a1.out:B2A2_LANE_A1_DONE 13:11:13
 out/ci4b2a2/lane_a2.out:B2A2_LANE_A2_DONE 13:18:09
@@ -1362,8 +1366,10 @@ out/prio_reg.out:PRIO_REG_DONE 11:38:02
 out/prio_reg.out:PRIO_REG_STOPPED 11:38:03（ユーザーの指示「B-2a を最優先」により、待ちのあいだに止めた。続きは prio_reg2.sh）
 out/prio_reg2.out:PRIO_REG_ALLOW 2
 out/prio_reg2.out:PRIO_REG_B2A_END 12:10:03
+out/prio_reg2.out:PRIO_REG_DONE 13:53:44
 out/prio_reg2.out:PRIO_REG_GZ115 rc=0 308M free=2.7G
 out/prio_reg2.out:PRIO_REG_KILL_OLD_WAIT r126 pid 10457
+out/prio_reg2.out:PRIO_REG_R126_END 13:53:44
 out/r101f/final.out:r101f end 03:26:56
 out/r101f/final.out:r101f start 22:55:10
 out/r101f/laneA1X.out:LANE_A1X_DONE 23:38:43
@@ -1483,7 +1489,10 @@ out/r115/wait_go.out:R115-DONE 10:26:30
 out/r115/wait_go.out:r115 start 08:27:58
 out/r116/started.txt:r116 start 10:26:30
 out/r116/wait_go.out:r116 start 10:26:30
+out/r126/started.txt:GZ 94 files 579347729 -> 144342719 bytes
+out/r126/wait_go.out:R126-DONE 13:53:44
 out/r126/wait_go.out:r126 start 12:10:03
+out/r127/wait_go.out:r127 start 13:53:59
 out/rl/rl_a.out:EXIT quick 0
 out/rl/rl_a.out:EXIT same_hl 0
 out/rl/rl_a2.out:EXIT innsave 0

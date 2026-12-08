@@ -1,1 +1,13 @@
 B2A2_QC_HOLD_R127 13:14:28 # 回帰試験の一時停止（heavy.sh 版2.7）。2026-12-08 10:43:56、ユーザーの指示「B-2a を優先・後続の回帰試験の開始を一時停止」。消せば再開。 allow r126 allow r128 allow r129 
+B2A2_QC_GO 13:53:58 waited=2370s
+B2A2_QC_QUIET_EXIT 0 13:56:34
+B2A_Q_WAIT quiet=1 waited=20s others=0 13:54:20
+EXIT perf_legacy_1 0 end=13:54:41 others_end=[0] load=1.25
+EXIT perf_strict_1 0 end=13:55:02 others_end=[0] load=1.18
+EXIT perf_strict_2 0 end=13:55:23 others_end=[0] load=1.26
+EXIT perf_legacy_2 0 end=13:55:46 others_end=[0] load=1.32
+EXIT perf_legacy_3 0 end=13:56:09 others_end=[0] load=1.30
+EXIT perf_strict_3 0 end=13:56:34 others_end=[0] load=1.58
+B2A_COMPOSE t12 {"ratioMedian3": 0.9876692491422181, "guardMemMB": 0.372}
+B2A2_QC_RESTORE 13:56:34 # 回帰試験の一時停止（heavy.sh 版2.7）。2026-12-08 10:43:56、ユーザーの指示「B-2a を優先・後続の回帰試験の開始を一時停止」。消せば再開。 allow r126 allow r128 allow r129 allow r127 
+B2A2_QC_DONE 13:56:34

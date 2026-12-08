@@ -20,8 +20,15 @@
 //    （フォークの高め：t 'fk'・z 0。finalHigh(0) は真）に置きかえた写しの入れ物（Object.create(o) に targets だけ）で1回呼ぶ。
 //    本体の計算（actual・target・cost）は区画の番号と持ち球から作り o.targets を読まないので、変わるのは計画と routeQ だけ。
 //    元の o・o.targets は書きかえない。乱数を引かない。集計に計画の中央の数（planEndCenter・planRouteCenter）とガードの cont を足した。
+//  ・B-2a-3（計画 deliveries/CI4/本体B/CI4_BODY_B2a3_PLAN.md。審査 B2A2-T15 の軽の指摘2・3の直し。書いた時刻はファイルの保存の時刻を見ること）：
+//    (1) strict の試合で、配球サインの区画が中央でない判断とピッチアウトの判断でも、次の球の計画を写しの入れ物で計算する（中央の配球サインと
+//        監督の1球〔記録の計画は null〕は今までどおり）。今の球は監督の指定のまま（finalEligible は変えない）。数は guard.contM（手動）に分ける。
+//    (2) strict の自動の判断で、比較モデル（各項単独）の候補 best[1]・best[2]・best[3] のどれかが中央のときだけ、その項の値（sequence・adapt・
+//        strategy）を leadOptions と同じ式・同じ順番で計算しなおし（式の文はビルドの元の engine.js から写した）、中央を除いた最良に選びなおす。
+//        raw は元の o.cost を読む（乱数の noise は raw に入っている。この計算は乱数を引かない）。自分の確かめ：中央をふくめて選んだ最良が元の
+//        best[k] と同じでなければ、その項は best[0]（ガードのあとの中央でない第1候補）にし、guard.cmpMiss に数える（中央には戻さない）。
 // ============================================================================================
-const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PLAN' });
+const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-3', plan: 'CI4_BODY_B2a3_PLAN' });
 {
   const CEN = 4;
   const GM = new WeakMap();      // 試合の入れ物 st.g → strict か（真偽）
@@ -42,7 +49,58 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
   // ---- B-2a-2：次の球の計画から中央を外す写しの候補の一覧（単体の試験から呼べるように、一覧だけを見る関数にする） ----
   const MASKZ = 0;   // 置きかえの区画：高め（finalHigh(0) が真）。フォークの高めは元の continuation が自分で外す
   function maskTargets(L) { const m = new Array(L.length); for (let i = 0; i < L.length; i++) { const a = L[i]; m[i] = a && a.z === CEN ? { t: 'fk', j: a.j, z: MASKZ, ci4gMask: 1 } : a; } return m; }
-  const contOn = (st, o, policy) => !!(o && Array.isArray(o.targets) && !o.override && !manualP(policy) && st && st.g && !(st.g.final && st.g.final.legacy) && strictOf(st));   // 監督の明示の指定（配球サイン・ピッチアウト・手で決めた1球）。手で決めた1球は、元の処理が判断のあとで要求・合意をその球に置きかえる
+  // contOn：0＝写しを作らない、1＝自動の判断（監督の明示の指定なし）、2＝中央でない配球サイン・ピッチアウトの判断（B-2a-3。今の球は監督の指定のまま）
+  const contOn = (st, o, policy) => { if (!(o && Array.isArray(o.targets) && st && st.g) || (st.g.final && st.g.final.legacy) || !strictOf(st)) return 0;
+    const P = policy || {}; if (P.manualBall) return 0;   // 手で決めた1球は記録の計画が null（special）。元の処理が判断のあとで要求・合意をその球に置きかえる
+    if (P.sign != null) return P.sign === CEN ? 0 : 2;     // 中央の配球サインは今までどおり（次の球も監督の中央の指定が続くことがある）
+    if (P.pitchout) return 2;
+    return o.override ? 0 : 1; };
+  // ---- B-2a-3：比較モデル（各項単独）の候補 best[1..3]。下の項の値の式の文は、leadOptions（凍結区間の外。headless168 の engine.js 2782 行から）の文をそのまま写した ----
+  function termBest(st, policy, o) {
+    const { prof, pitcher, read, cnt, pair } = st, { b, s } = cnt, P = policy || {}, c = o.cost;
+    const weights={form:0,fast:0,out:-prof.bold,inner:0,outer:0,change:0,read:0,live:0,prior:0,
+      low:0,safe:0,signature:0,situation:.28,game:0,repeat:0};
+    const sub=(1-prof.share)*prof.mastery;
+    leadStyleTerms(st,prof.main,1-sub,weights);leadStyleTerms(st,prof.sub,sub,weights);
+    if(st.duel?.g.flags.c){const x=st.duel;
+      duelCounter(weights,prof.main,1-sub,x.obs,x.snapshot,pair,st.defense);duelCounter(weights,prof.sub,sub,x.obs,x.snapshot,pair,st.defense);}
+    const last = read.n ? read.ring[(read.i + 11) % 12] : null, profLv = prof.level, stage = st.faced, seen = !!last, nPitch = pitcher.types.length;
+    const fatigueEstimate = clamp((st.F.pc - 68) / 110 + .4 * (pair.misses - .30), 0, 1), leverage = st.close || st.bit === 7, late = st.inn >= 7;
+    const chk = [-1, -1, -1], nc = [-1, -1, -1], mc = [Infinity, Infinity, Infinity], mn = [Infinity, Infinity, Infinity];
+    for (let j = 0; j < nPitch; j++) {
+      const t = pitcher.types[j], pref = j === 0 ? .45 : .55 / Math.max(1, nPitch - 1);
+      const jp = j === 0, signature = j === (st.duel?.g.flags.c ? st.duel.publicSignature : pitcher.signature), command = pair.sensed[j];
+      const tPred = ((read.types[t] || 0) + 2 * pref) / (Math.min(12, read.n) + 2);
+      const follow = last ? (last.t === t ? 0 : 1) : 0;
+      for (let z = 0; z < 13; z++) {
+        const id = j * 13 + z, out = z >= 9, center = z === 4, low = z >= 6 && z <= 8 || z === 10, safe = !out && !center;
+        const [film, obs] = st.est[id];
+        const predicted = .68 * tPred + .32 * (read.zones[z] + .6) / (Math.min(12, read.n) + 7.8);
+        const pBall=out?.73:.12;
+        const nextValue=profLv>=5?((b<3?pBall*(jp?.009:-.003):0)+(s<2?(1-pBall)*(signature?-.010:.014):0)):0;
+        const sequence=nextValue+(weights.change+(profLv>=5?.023:0))*(follow+(last&&low!==(last.z>=6&&last.z<=10)?.40:0))+
+          (seen&&read.lastGood&&last.t===t?weights.repeat:0)-(weights.read+(profLv>=7?.055:0))*predicted;
+        const adapt=-(weights.live+(profLv>=6?.045:0))*(obs-film)*(profLv===10?1.35:1)-
+          weights.prior*(film-.34)+(stage>=2&&read.goodType===t?.022:0)+(stage>=3?.030*(follow-predicted):0)+
+          (stage>=4?.028*fatigueEstimate*(command+(safe?.6:0)-predicted)+.019*(low&&leverage?1:0):0);
+        const strategy=weights.situation*leadSituation(st,z,j)+weights.game*((stage===1?!signature:signature)?.68:0)+
+          (profLv>=9&&late&&leverage&&!center?.014:0);
+        if (P.sign != null && z !== P.sign || P.pitchout && P.sign == null && !out) continue;
+        const raw = c[id], v = [raw + sequence, raw + adapt, raw + strategy];
+        for (let k = 0; k < 3; k++) { if (v[k] < mc[k]) { mc[k] = v[k]; chk[k] = id; } if (!center && v[k] < mn[k]) { mn[k] = v[k]; nc[k] = id; } }
+      }
+    }
+    return { chk, nc };
+  }
+  // strict の自動の判断で best[1..3] に中央があるときだけ選びなおす。cmpPre は試験の旗（biasLead）が o.cost を書きかえる前に項の値を計算する。
+  // cmpApply はガード（guardLead）のあとに当てる。戻り値：0＝何もしない、1＝選びなおした、2＝自分の確かめでちがった項があった（その項は best[0]）
+  const cenAt = (o, id) => id >= 0 && !!o.targets[id] && o.targets[id].z === CEN;
+  function cmpPre(st, policy, o) { const B = o.best; if (!cenAt(o, B[1]) && !cenAt(o, B[2]) && !cenAt(o, B[3])) return null; return { was: [B[1], B[2], B[3]], r: termBest(st, policy, o) }; }
+  function cmpApply(o, pre) {
+    if (!pre) return 0; const B = o.best; let miss = 0;
+    for (let k = 1; k <= 3; k++) { const w = pre.was[k - 1]; if (!cenAt(o, w)) continue; if (pre.r.chk[k - 1] !== w || pre.r.nc[k - 1] < 0) { miss = 1; B[k] = B[0]; } else B[k] = pre.r.nc[k - 1]; }
+    return miss ? 2 : 1;
+  }
   // ---- 選びなおし（単体の試験から呼べるように、入れ物 o だけを見る関数にする） ----
   // leadOptions の o：targets（{t,j,z}）・cost（元の値。小さいほどよい）・first・best・picks
   function pickLead(o) {
@@ -92,12 +150,15 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
     leadOptions = function (st, policy, seed, rates) {
       const o = _lo.apply(this, arguments);
       if (!o || o.override) return o;                                   // 監督の配球サイン・ピッチアウトは変えない
+      const pre = !manualP(policy) && strictOf(st) ? cmpPre(st, policy, o) : null;   // B-2a-3：比較モデルの候補の項の値（試験の旗の前に）
       if (bias()) biasLead(o);
       if (manualP(policy)) return o;
       if (CUR) { CUR.rawFirst = o.first; CUR.rawZ = o.targets[o.first] ? o.targets[o.first].z : null; }   // ガードの前の第1候補（legacy でも数える）
       if (!strictOf(st)) return o;
       const k = guardLead(st, policy, o);
       if (CUR && k) { if (k & 1) CUR.lead++; if (k & 2) CUR.picks++; }
+      const m = cmpApply(o, pre);   // B-2a-3：比較モデルの候補（ガードのあとの best[0] は中央でない）
+      if (CUR && m) { CUR.cmp++; if (m === 2) CUR.cmpMiss++; }
       return o;
     };
   }
@@ -123,7 +184,8 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
     if (typeof finalHigh !== 'function' || finalHigh(MASKZ) !== true) throw Error('CI4 strict：次の球の計画から中央を外す形（フォークの高め）が使えない（finalHigh）');
     finalForecast = function (st, o, rates, policy) {
       let w;
-      if (contOn(st, o, policy)) { const o2 = Object.create(o); o2.targets = maskTargets(o.targets); w = _ff.call(this, st, o2, rates, policy); if (CUR) CUR.cont++; }   // B-2a-2：計画から中央を外す
+      const ck = contOn(st, o, policy);
+      if (ck) { const o2 = Object.create(o); o2.targets = maskTargets(o.targets); w = _ff.call(this, st, o2, rates, policy); if (CUR) { if (ck === 1) CUR.cont++; else CUR.contM++; } }   // B-2a-2・B-2a-3：計画から中央を外す
       else w = _ff.apply(this, arguments);
       if (bias() && w && w.target && o && o.targets && !o.override) { const T = w.target, L = o.targets; let mn = Infinity; for (let i = 0; i < L.length; i++) if (Number.isFinite(T[i * 10 + 9]) && T[i * 10 + 9] < mn) mn = T[i * 10 + 9];
         if (Number.isFinite(mn)) for (let i = 0; i < L.length; i++) if (L[i] && L[i].z === CEN) T[i * 10 + 9] = mn - 0.01; }
@@ -141,7 +203,7 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
   if (typeof leadDecision === 'function') {
     const _ld = leadDecision;
     leadDecision = function (st, policy, seed, rates) {
-      const prev = CUR, c = { st, lead: 0, picks: 0, duel: 0, elig: 0, cont: 0, rawFirst: -1, rawZ: null };
+      const prev = CUR, c = { st, lead: 0, picks: 0, duel: 0, elig: 0, cont: 0, contM: 0, cmp: 0, cmpMiss: 0, rawFirst: -1, rawZ: null };
       CUR = c; let d;
       try { d = _ld.apply(this, arguments); } finally { CUR = prev; }
       c.st = null;
@@ -150,7 +212,7 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
     };
   }
   // ---- 集計（メモリだけ。試合の鍵ごとに持ち、同じ試合を作りなおしたら数えなおす） ----
-  const KF = ['n', 'req', 'agr', 'alt', 'top', 'act', 'actN', 'off', 'offN', 'aReq', 'aBest', 'c02', 'xr', 'gLead', 'gPicks', 'gDuel', 'gElig', 'rawC', 'pN', 'pEnd', 'pRteN', 'pRte', 'gCont'];
+  const KF = ['n', 'req', 'agr', 'alt', 'top', 'act', 'actN', 'off', 'offN', 'aReq', 'aBest', 'c02', 'xr', 'gLead', 'gPicks', 'gDuel', 'gElig', 'rawC', 'pN', 'pEnd', 'pRteN', 'pRte', 'gCont', 'gContM', 'gCmp', 'gCmpMiss', 'cpN', 'cpEnd', 'cpRteN', 'cpRte'];   // B-2a-3：gContM・gCmp・gCmpMiss、cp*＝中央の配球サインの判断の計画（sign の中の数）
   const NK = KF.length, CLS = ['auto', 'sign', 'manualBall', 'ibb', 'pitchout'];
   const XR = /^(count_02_center_exception|safe_threeball_center_exception|safe_center_weak_exception)$/;
   const freshV = () => ({ c: CLS.map(() => new Float64Array(NK)), cnt: Array.from({ length: 12 }, () => [0, 0, 0, 0]), sty: Array.from({ length: 14 }, () => [0, 0, 0]), side: { L: [0, 0, 0], R: [0, 0, 0] },
@@ -187,9 +249,10 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
     if (Number.isInteger(q.z)) { a[6]++; if (q.z === CEN) a[5]++; if (d.agreed && d.agreed.z !== CEN) { a[8]++; if (q.z === CEN) a[7]++; } }
     if (A && st.pitcher && Array.isArray(st.pitcher.targets)) { const T = st.pitcher.targets; if (Number.isInteger(A.requested) && isC(T[A.requested])) a[9]++; if (Number.isInteger(A.best) && isC(T[A.best])) a[10]++; if (A.exception === 'CENTER-02') a[11]++;
       for (const r of [].concat(A.reason || [], A.agreement || [])) if (r && XR.test(String(r.code || ''))) { a[12]++; break; } }
-    if (info) { if (info.lead) a[13]++; if (info.picks) a[14]++; if (info.duel) a[15]++; if (info.elig) a[16]++; if (info.rawZ === CEN) a[17]++; if (info.cont) a[22]++; }
+    if (info) { if (info.lead) a[13]++; if (info.picks) a[14]++; if (info.duel) a[15]++; if (info.elig) a[16]++; if (info.rawZ === CEN) a[17]++; if (info.cont) a[22]++; if (info.contM) a[23]++; if (info.cmp) a[24]++; if (info.cmpMiss) a[25]++; }
     const PL = A && A.plan;   // B-2a-2：記録の次の球の計画（終わりの球 endZ・分岐 routes の [b, s, 球種×13＋区画, 値]）
-    if (PL && typeof PL === 'object') { a[18]++; if (PL.endZ === CEN) a[19]++; if (Array.isArray(PL.routes)) for (const r of PL.routes) { if (!Array.isArray(r)) continue; a[20]++; if (Number.isInteger(r[2]) && r[2] % 13 === CEN) a[21]++; } }
+    if (PL && typeof PL === 'object') { const cs = cls === 1 && P.sign === CEN; a[18]++; if (cs) a[26]++; if (PL.endZ === CEN) { a[19]++; if (cs) a[27]++; }
+      if (Array.isArray(PL.routes)) for (const r of PL.routes) { if (!Array.isArray(r)) continue; a[20]++; if (cs) a[28]++; if (Number.isInteger(r[2]) && r[2] % 13 === CEN) { a[21]++; if (cs) a[29]++; } } }
     if (cls === 0) {
       const ri = isC(d.initial) ? 1 : 0, ra = isC(d.agreed) ? 1 : 0, ci = Math.max(0, Math.min(11, pre.b * 3 + pre.s));
       const c = V.cnt[ci]; c[0]++; c[1] += ri; c[2] += ra; if (q.z === CEN) c[3]++;
@@ -234,8 +297,12 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
       cls, auto: { n: A.n, reqCenter: A.req, agrCenter: A.agr, altCenter: A.alt, pitcherTopCenter: A.top, auditReqCenter: A.aReq, auditBestCenter: A.aBest, center02: A.c02, centerReason: A.xr,
         reqRate: rate(A.req, A.n), agrRate: rate(A.agr, A.n), actCenter: A.act, actN: A.actN, actRate: rate(A.act, A.actN), offToCenter: A.off, offN: A.offN, offRate: rate(A.off, A.offN),
         planN: A.pN, planEndCenter: A.pEnd, planRouteN: A.pRteN, planRouteCenter: A.pRte,
-        guard: { lead: A.gLead, picks: A.gPicks, duel: A.gDuel, elig: A.gElig, cont: A.gCont, rawCenter: A.rawC } },
-      manual: { signN: cls.sign.n, signReqCenter: cls.sign.req, signAgrCenter: cls.sign.agr, ballN: cls.manualBall.n, ballCenter: cls.manualBall.agr },
+        guard: { lead: A.gLead, picks: A.gPicks, duel: A.gDuel, elig: A.gElig, cont: A.gCont, cmp: A.gCmp, cmpMiss: A.gCmpMiss, rawCenter: A.rawC } },
+      manual: { signN: cls.sign.n, signReqCenter: cls.sign.req, signAgrCenter: cls.sign.agr, ballN: cls.manualBall.n, ballCenter: cls.manualBall.agr,
+        signContM: cls.sign.gContM, pitchoutN: cls.pitchout.n, pitchoutContM: cls.pitchout.gContM,
+        signOffPlanN: cls.sign.pN - cls.sign.cpN, signOffPlanEndCenter: cls.sign.pEnd - cls.sign.cpEnd, signOffPlanRouteN: cls.sign.pRteN - cls.sign.cpRteN, signOffPlanRouteCenter: cls.sign.pRte - cls.sign.cpRte,
+        signCenPlanN: cls.sign.cpN, signCenPlanEndCenter: cls.sign.cpEnd, signCenPlanRouteN: cls.sign.cpRteN, signCenPlanRouteCenter: cls.sign.cpRte,
+        pitchoutPlanN: cls.pitchout.pN, pitchoutPlanEndCenter: cls.pitchout.pEnd, pitchoutPlanRouteN: cls.pitchout.pRteN, pitchoutPlanRouteCenter: cls.pitchout.pRte },
       byCount: V.cnt.map((x, i) => ({ count: ((i / 3) | 0) + '-' + (i % 3), n: x[0], req: x[1], agr: x[2], act: x[3] })),
       byStyle: V.sty.map((x, i) => ({ style: i, name: typeof LEAD_STYLES !== 'undefined' && LEAD_STYLES[i] ? LEAD_STYLES[i][0] : String(i), n: x[0], req: x[1], agr: x[2] })),
       bySide: { L: V.side.L.slice(), R: V.side.R.slice() }, bySit: Object.fromEntries(Object.entries(V.sit).map(([k, x]) => [k, x.slice()])), byTeam: Object.fromEntries(Object.entries(V.team).map(([k, x]) => [k, x.slice()])),
@@ -243,5 +310,5 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-2', plan: 'CI4_BODY_B2a2_PL
       note: '中央の禁止（strict）の集計。この起動のあいだに処理した試合の球だけ（メモリだけ。セーブに入らない。命令・1日の取り消しでもどる）。sel＝数えた試合（all＝全部、strict＝strict の試合だけ、other＝それ以外の試合だけ。games・kinds・flags・rebuilt はモードによらない全部の試合の数で、modes がモードごとの試合の数）。auto＝監督の明示の指定が無い球（CPU と自分の球団の捕手AI）。sign＝監督の配球サイン、manualBall＝手で決めた1球、ibb＝申告敬遠、pitchout＝ピッチアウト。req＝要求、agr＝合意、alt＝投手の対案、top＝投手が先に出したかった球、act＝実投球、off＝中央でない合意から中央に入った球、aReq・aBest＝1035 の監査の要求・最良、c02＝1035 の例外の印 CENTER-02、xr＝中央の例外の理由の文、guard＝ガードの働きの数（lead＝第1候補が中央だったので選びなおした判断、picks＝上位4つに中央があったので作りなおした判断、duel＝投手の考えの第1が中央だった判断、elig＝1035 の資格で中央の候補を外した判断〔1035 が中央を選ぶつもりだったとは限らない〕、cont＝次の球の計画を中央抜きで計算した判断）、rawCenter＝ガードの前の第1候補が中央だった判断、planN・planEndCenter＝記録の次の球の計画の数と終わりの球が中央の数、planRouteN・planRouteCenter＝計画の分岐の候補の数と中央の数' };
   };
   var CI4G_API = Object.freeze({ VER: CI4G_VER, read: (A = {}) => { const sel = A && A.mode != null ? A.mode : 'all'; if (!SELS.includes(sel)) return { ok: false, code: 'BAD_ARGS', err: `mode は ${SELS.join('・')} のどれか（strict＝strict の試合だけ、other＝それ以外の試合だけ）` }; return { ok: true, ...summary(sel) }; }, reset: () => { reset(); return { ok: true }; }, keep: k => { if (Number.isInteger(k) && k >= 1 && k <= 512) TOT.keep = k; return TOT.keep; },
-    _test: { pickLead, pickDuel, intentOf, guardLead, biasLead, biasDuel, strictOf, eligOut, manualP, maskTargets, contOn, MASKZ } });
+    _test: { pickLead, pickDuel, intentOf, guardLead, biasLead, biasDuel, strictOf, eligOut, manualP, maskTargets, contOn, MASKZ, termBest, cmpPre, cmpApply } });
 }

@@ -407,7 +407,7 @@ function ci4mModeOf(N) {
           // 本体B-2a：「もどる」の前に「CI4（捕手の新しい評価）のモード」を足す。選ばれたら選択を出して、この画面をもう一度出す。ほかの項目の番号は元の番号にもどす
           const self = this, at = items.length - 1, base = o.note;
           const noteNow = () => { let line = ''; try { const m = ci4mModeOf(N); line = `\n捕手の新しい評価（CI4）：${m.ok ? m.mode : '知らないモード（' + m.mode + '）'}`; } catch (e) { } return base + line; };
-          const mine = () => { let m = { mode: '?' }; try { m = ci4mModeOf(N); } catch (e) { } return { label: 'CI4（捕手の新しい評価）のモード', right: m.ok ? m.mode : '知らない', sub: 'legacy・shadow・strict（中央の要求の禁止）を選ぶ' }; };
+          const mine = () => { let m = { mode: '?' }; try { m = ci4mModeOf(N); } catch (e) { } return { label: 'CI4（捕手の新しい評価）のモード', right: m.ok ? m.mode : '知らない', sub: 'モードを選ぶ：legacy・shadow・strict（中央の要求の禁止）' }; };
           return (async () => {
             for (;;) {
               const its = items.slice(0, at).concat([mine()], items.slice(at));
