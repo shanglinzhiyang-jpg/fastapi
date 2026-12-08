@@ -11,7 +11,23 @@
   "t11a_opt_bottom_320.png",
   "t11a_mode_320.png",
   "t11a_opt_after_320.png",
-  "t11a_opt_after_bottom_320.png"
+  "t11a_opt_after_bottom_320.png",
+  "t11c_live_390.png",
+  "t11d_panel_390.png",
+  "t11d_full_390_01.png",
+  "t11d_full_390_02.png",
+  "t11d_full_390_03.png",
+  "t11d_full_390_04.png",
+  "t11d_full_390_05.png",
+  "t11d_full_390_06.png",
+  "t11d_panel_320.png",
+  "t11d_full_320_01.png",
+  "t11d_full_320_02.png",
+  "t11d_full_320_03.png",
+  "t11d_full_320_04.png",
+  "t11d_full_320_05.png",
+  "t11d_full_320_06.png",
+  "t11d_full_320_07.png"
  ],
  "checks": [
   {
@@ -444,6 +460,166 @@
      ]
     ],
     "same": true
+   }
+  },
+  {
+   "id": "T11c-auto",
+   "d": "生中継（1球ごと）で、自分の守りのおまかせの球（サイン・作戦・敬遠・ウエスト・手で決めた1球なし）の要求・合意に中央が無い（20 球以上）",
+   "st": "PASS",
+   "v": {
+    "autoN": 40,
+    "center": 0,
+    "steps": 126,
+    "ms": 47,
+    "done": false
+   }
+  },
+  {
+   "id": "T11c-sign",
+   "d": "配球サインの区画 4 のボタンを画面でクリックすると V.cmd.sign が 4 になり、その球は要求・合意とも中央（5 球以上）。クリックはすべて効いた",
+   "st": "PASS",
+   "v": {
+    "signN": 44,
+    "notCenter": 0,
+    "clicks": 26,
+    "okClicks": 26,
+    "bad": []
+   }
+  },
+  {
+   "id": "T11c-manual",
+   "d": "中央のサインの球は手動（manual.signN）に数え、自動の数に入らない：manual.signN と manual.signAgrCenter が、自分の守りのサインの球の数と同じ。集計の自動の要求・合意の中央 0",
+   "st": "PASS",
+   "v": {
+    "signN": 44,
+    "manual": {
+     "signN": 44,
+     "signAgrCenter": 44
+    },
+    "auto": {
+     "n": 90,
+     "req": 0,
+     "agr": 0,
+     "act": 4
+    }
+   }
+  },
+  {
+   "id": "T11d-full",
+   "d": "分析の欄の上から下までを、画面の高さの 0.6 ずつスクロールした写真で全部写した（最後の写真で欄の下の端が画面の中。縦 390・320）",
+   "st": "PASS",
+   "v": {
+    "s390": {
+     "ok": true,
+     "files": [
+      "t11d_full_390_01.png",
+      "t11d_full_390_02.png",
+      "t11d_full_390_03.png",
+      "t11d_full_390_04.png",
+      "t11d_full_390_05.png",
+      "t11d_full_390_06.png"
+     ],
+     "top": {
+      "top": 2299.6875,
+      "h": 2457.78125,
+      "ch": 649,
+      "doc": false
+     },
+     "last": {
+      "at": 4157,
+      "covered": true
+     }
+    },
+    "s320": {
+     "ok": true,
+     "files": [
+      "t11d_full_320_01.png",
+      "t11d_full_320_02.png",
+      "t11d_full_320_03.png",
+      "t11d_full_320_04.png",
+      "t11d_full_320_05.png",
+      "t11d_full_320_06.png",
+      "t11d_full_320_07.png"
+     ],
+     "top": {
+      "top": 2451.765625,
+      "h": 2679.984375,
+      "ch": 649,
+      "doc": false
+     },
+     "last": {
+      "at": 4532,
+      "covered": true
+     }
+    }
+   }
+  },
+  {
+   "id": "T11d-panel",
+   "d": "分析タブの欄「CI4：中央の要求の禁止（strict）の集計（読むだけ）」が開き、表が 2 つ以上あり、自動の配球の判断の数が CI4G_API.read と同じ（縦 390・320、写真）",
+   "st": "PASS",
+   "v": {
+    "n": 90,
+    "s390": {
+     "found": true,
+     "open": true,
+     "tables": 3,
+     "rows": [
+      17,
+      4,
+      13
+     ],
+     "first": [
+      [
+       "項目",
+       "値"
+      ],
+      [
+       "自動の配球の判断",
+       "90"
+      ],
+      [
+       "捕手の要求が中央",
+       "0.0%0/90"
+      ],
+      [
+       "合意が中央",
+       "0.0%0/90"
+      ]
+     ]
+    },
+    "s320": {
+     "found": true,
+     "open": true,
+     "tables": 3,
+     "rows": [
+      17,
+      4,
+      13
+     ],
+     "first": [
+      [
+       "項目",
+       "値"
+      ],
+      [
+       "自動の配球の判断",
+       "90"
+      ],
+      [
+       "捕手の要求が中央",
+       "0.0%0/90"
+      ],
+      [
+       "合意が中央",
+       "0.0%0/90"
+      ]
+     ]
+    },
+    "files": [
+     "t11d_panel_390.png",
+     "t11d_panel_320.png"
+    ]
    }
   }
  ],
@@ -2966,6 +3142,362 @@
     },
     "errors": []
    }
+  },
+  "live": {
+   "started": true,
+   "pa": {
+    "A": 13,
+    "C": 13
+   },
+   "clicks": [
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    },
+    {
+     "want": 4,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": null,
+     "sign1": 4
+    },
+    {
+     "want": null,
+     "px": 103.5,
+     "py": 575.5,
+     "vh": 844,
+     "sign0": 4,
+     "sign1": null
+    }
+   ],
+   "steps": 126,
+   "modals": [],
+   "done": false,
+   "ms": 47,
+   "rows": 84,
+   "signN": 44,
+   "autoN": 40,
+   "okClicks": 26,
+   "badClicks": [],
+   "guardManual": {
+    "signN": 44,
+    "signReqCenter": 44,
+    "signAgrCenter": 44,
+    "ballN": 0,
+    "ballCenter": 0
+   },
+   "guardAuto": {
+    "n": 90,
+    "req": 0,
+    "agr": 0,
+    "act": 4
+   },
+   "errs": [],
+   "file": "t11c_live_390.png"
+  },
+  "panel": {
+   "320": {
+    "card": true,
+    "src": true,
+    "sec": {
+     "found": true,
+     "open": true,
+     "tables": 3,
+     "rows": [
+      17,
+      4,
+      13
+     ],
+     "first": [
+      [
+       "項目",
+       "値"
+      ],
+      [
+       "自動の配球の判断",
+       "90"
+      ],
+      [
+       "捕手の要求が中央",
+       "0.0%0/90"
+      ],
+      [
+       "合意が中央",
+       "0.0%0/90"
+      ]
+     ]
+    },
+    "file": "t11d_panel_320.png",
+    "full": {
+     "ok": true,
+     "files": [
+      "t11d_full_320_01.png",
+      "t11d_full_320_02.png",
+      "t11d_full_320_03.png",
+      "t11d_full_320_04.png",
+      "t11d_full_320_05.png",
+      "t11d_full_320_06.png",
+      "t11d_full_320_07.png"
+     ],
+     "top": {
+      "top": 2451.765625,
+      "h": 2679.984375,
+      "ch": 649,
+      "doc": false
+     },
+     "last": {
+      "at": 4532,
+      "covered": true
+     }
+    }
+   },
+   "390": {
+    "card": true,
+    "src": true,
+    "sec": {
+     "found": true,
+     "open": true,
+     "tables": 3,
+     "rows": [
+      17,
+      4,
+      13
+     ],
+     "first": [
+      [
+       "項目",
+       "値"
+      ],
+      [
+       "自動の配球の判断",
+       "90"
+      ],
+      [
+       "捕手の要求が中央",
+       "0.0%0/90"
+      ],
+      [
+       "合意が中央",
+       "0.0%0/90"
+      ]
+     ]
+    },
+    "file": "t11d_panel_390.png",
+    "full": {
+     "ok": true,
+     "files": [
+      "t11d_full_390_01.png",
+      "t11d_full_390_02.png",
+      "t11d_full_390_03.png",
+      "t11d_full_390_04.png",
+      "t11d_full_390_05.png",
+      "t11d_full_390_06.png"
+     ],
+     "top": {
+      "top": 2299.6875,
+      "h": 2457.78125,
+      "ch": 649,
+      "doc": false
+     },
+     "last": {
+      "at": 4157,
+      "covered": true
+     }
+    }
+   }
   }
+ },
+ "summary": {
+  "PASS": 15,
+  "INFO": 1
  }
 }

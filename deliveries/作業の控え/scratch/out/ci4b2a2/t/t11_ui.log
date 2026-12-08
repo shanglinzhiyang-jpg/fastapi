@@ -11,3 +11,9 @@ PASS T11b-headless {"browser":["b103b5f3cefa45c5",[2031,2677,2031]],"headless":[
 PASS T11b-guard {"d1":{"n":13468,"req":0,"agr":0,"act":413},"d0":{"n":13468,"req":0,"agr":0},"hl":{"n":13468,"req":0,"agr":0}}
 PASS T11b-plan {"d1":{"n":13468,"end":0,"rteN":34185,"rte":0},"d0":{"n":13468,"end":0,"rteN":34185,"rte":0},"hl":{"n":13468,"end":0,"rteN":34185,"rte":0}}
 INFO T11b-base(INFO) {"browser":["eb907799c10e20dd",[2048,2718,2045]],"headless":["eb907799c10e20dd",[2048,2718,2045]],"same":true}
+PASS T11c-auto {"autoN":40,"center":0,"steps":126,"ms":47,"done":false}
+PASS T11c-sign {"signN":44,"notCenter":0,"clicks":26,"okClicks":26,"bad":[]}
+PASS T11c-manual {"signN":44,"manual":{"signN":44,"signAgrCenter":44},"auto":{"n":90,"req":0,"agr":0,"act":4}}
+PASS T11d-full {"s390":{"ok":true,"files":["t11d_full_390_01.png","t11d_full_390_02.png","t11d_full_390_03.png","t11d_full_390_04.png","t11d_full_390_05.png","t11d_full_390_06.png"],"top":{"top":2299.6875,"h":2457.78125,"ch":649,"doc":false},"last":{"at":4157,"covered":true}},"s320":{"ok":true,"files":["t11d_full_320_01.png","t11d_full_320_02.png","t11d_full_320_03.png","t11d_full_320_04.png","t11d_full_320_05.png","t11d_full_320_06.png","t11d_full_320_07.png"],"top":{"top":2451.765625,"h":2679.984375,"ch":649,"doc":false},"last":{"at":4532,"covered":true}}}
+PASS T11d-panel {"n":90,"s390":{"found":true,"open":true,"tables":3,"rows":[17,4,13],"first":[["項目","値"],["自動の配球の判断","90"],["捕手の要求が中央","0.0%0/90"],["合意が中央","0.0%0/90"]]},"s320":{"found":true,"open":true,"tables":3,"rows":[17,4,13],"first":[["項目","値"],["自動の配球の判断","90"],["捕手の要求が中央","0.0%0/90"],["合意が中央","0.0%0/90"]]},"files":["t11d_panel_390.png","t11d_panel_320.png"]}
+SUMMARY {"PASS":15,"INFO":1}

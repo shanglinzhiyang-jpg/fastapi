@@ -11,3 +11,6 @@ IDENT_LG_CMP {"a":"id_headless167_2004G_101.json","b":"id_headless168_2004G_101.
 EXIT t2_same_hl 0 end=13:08:13 others_end=[8]
 SAME-ALL PASS
 ==> t2_same_hl165 13:08:13 others=[8]
+EXIT t2_same_hl165 0 end=13:18:09 others_end=[6]
+SAME-ALL PASS
+B2A2_LANE_A2_DONE 13:18:09

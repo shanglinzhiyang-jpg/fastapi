@@ -849,7 +849,14 @@ out/ci4b2a/pe0.out:B2A_SEASON headless167 strict 2004 601 days auto n=0 req=0 ag
 out/ci4b2a2/b2a2_q_chain.out:B2A2_QC_HOLD_R127 13:14:28 # 回帰試験の一時停止（heavy.sh 版2.7）。2026-12-08 10:43:56、ユーザーの指示「B-2a を優先・後続の回帰試験の開始を一時停止�
 out/ci4b2a2/build.out:BUILD_B2A2_DONE b2a2 O57zg9 12:46:21
 out/ci4b2a2/lane_a1.out:B2A2_LANE_A1_DONE 13:11:13
+out/ci4b2a2/lane_a2.out:B2A2_LANE_A2_DONE 13:18:09
+out/ci4b2a2/lane_b.out:B2A2_LANE_B_DONE 13:17:08
+out/ci4b2a2/lane_b.out:B2A2_T17UI {"d":[true,"失敗のあとの集計が進める前と同じ・そのあとの普通の1日で増えた"],"errs":0}
 out/ci4b2a2/lane_b.out:EXIT qa_diff 0
+out/ci4b2a2/lane_b.out:PASS T11c-manual {"signN":44,"manual":{"signN":44,"signAgrCenter":44},"auto":{"n":90,"req":0,"agr":0,"act":4}}
+out/ci4b2a2/lane_b.out:PASS T11c-sign {"signN":44,"notCenter":0,"clicks":26,"okClicks":26,"bad":[]}
+out/ci4b2a2/lane_b.out:PASS T11d-full {"s390":{"ok":true,"files":["t11d_full_390_01.png","t11d_full_390_02.png","t11d_full_390_03.png","t11d_full_390_04.png","t11d_full_390_05.png","t11d_full_390_06.png"],"top":{"top":2
+out/ci4b2a2/lane_b.out:PASS T11d-panel {"n":90,"s390":{"found":true,"open":true,"tables":3,"rows":[17,4,13],"first":[["項目","値"],["自動の配球の判断","90"],["捕手の要求が中央","0.0%0/90"],["合意が
 out/ci4b2a2/lane_c.out:B2A2_T16 {"s":{"dec":19773,"copies":19773,"contN":50099,"contCenter":0,"contBadId":0,"rqN":1042574,"rqBad":0,"gCont":19761},"l":{"dec":19864,"copies":0,"gCont":0}}
 out/ci4b2a2/lane_c.out:B2A2_T17HL {"a":[true,"liveAbort のあとの集計が試合采配の前と同じ"],"b":[true,"失敗して状態をもどしたあとの集計が命令の前と同じ"],"c":[false,"rebuilt が増
 out/ci4b2a2/lane_c.out:UNIT_PASS 15 
