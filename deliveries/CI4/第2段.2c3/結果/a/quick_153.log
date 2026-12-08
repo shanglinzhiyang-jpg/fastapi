@@ -1,0 +1,9 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 10927 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 43 秒待って始めた
+getLeadDictionary  0ms true 
+getReasonAudit  0ms true 
+getCenterStats  0ms true 
+getCountTable  0ms true 
+getBatteryTable C 0ms true 
+getBatteryTable X 0ms true 
+roChanged 0

@@ -1,0 +1,7 @@
+M-T1 組み立ての確かめ（O57zf8・headless154。比べる相手 O57zf7・headless153）
+- build_O57zf8.log・hlbuild_O57zf8.log の refused・WARNING：0 件
+- HTML の差：足した行 22・消した行 0。差の場所 134877・135700・135722〜135740・135755 行は、すべて tm_O53_99_zzci4a.js の区間（134863〜135863 行。次の区間 tm_O53_99_zzci4b.js は 135864 行から）の中
+  中身：頭の注 1 行・CI4_CSS の偶数の行の止める列の色 1 行・案内を測りなおす関数（ResizeObserver）・ci4TblFit から呼ぶ 1 行
+- ヘッドレス：headless153 と headless154 でちがうファイルは engine.js だけ（diff -rq）。engine.js の差は、頭の注（もとの HTML の名前と sha256）1 行・モジュールの同じ 22 行・meta の 1 行（もとの HTML の名前・sha256・バイト数）
+- 乱数の関数の数（コメントを除いて数えた）：O57zf7 と O57zf8 で同じ（Math.random( 16・RND( 460・ri( 150・chance( 196・gauss( 86・pick( 660）
+判定：PASS

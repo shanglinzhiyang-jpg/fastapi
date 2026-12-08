@@ -1,0 +1,29 @@
+WAIT f282_lane 21:34:36
+==> same_hl 21:44:39 others=[7]
+EXIT same_hl 0 end=21:54:49 others_end=[3]
+SAME-ALL PASS
+==> quick_153 21:54:49 others=[3]
+EXIT quick_153 0 end=21:55:34 others_end=[3]
+==> quick_154 21:55:34 others=[3]
+EXIT quick_154 0 end=21:55:52 others_end=[3]
+EXIT qcmp22 0
+ちがう所 0
+==> fix2_153 21:55:52 others=[3]
+EXIT fix2_153 0 end=21:56:15 others_end=[3]
+SUMMARY pass 31 fail 0 unverified 1
+==> fix2_154 21:56:15 others=[3]
+EXIT fix2_154 0 end=21:56:44 others_end=[4]
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+153 {'PASS': 31, 'UNVERIFIED': 1} 154 {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_153 21:56:44 others=[4]
+EXIT memo_153 0 end=21:57:18 others_end=[4]
+SUMMARY pass 4 fail 0
+==> memo_154 21:57:18 others=[4]
+EXIT memo_154 0 end=21:57:25 others_end=[4]
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+153 {'PASS': 4, 'INFO': 1} 154 {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+CI4C3_A_DONE 21:57:25
