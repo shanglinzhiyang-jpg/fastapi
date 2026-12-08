@@ -1,0 +1,6 @@
+heavy.sh: hl を待つ（見積もりの合計 8600 MiB＋4000／上限 13500・空き 12436 MiB・browser 0 big 0 zh 1 meas 0 hl 0）
+heavy.sh: hl を 198 秒待って始めた
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+FAIL A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":1794,"kept":0,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE

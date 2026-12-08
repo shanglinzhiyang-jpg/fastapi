@@ -1,0 +1,132 @@
+{
+ "hd": "headless158",
+ "checks": [
+  {
+   "id": "A3-T5a",
+   "d": "記録がある状態で印 → 別のセーブを loadSave（reset が入る）→ その印で rollback：restored false・記録 0・要約の n 0（要約と記録がそろう）",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "total": 3730,
+     "n": 3730
+    },
+    "afterLoad": {
+     "total": 0,
+     "n": 0
+    },
+    "rollback": {
+     "ok": true,
+     "restored": false
+    },
+    "after": {
+     "total": 0,
+     "n": 0,
+     "dropped": 0
+    }
+   }
+  },
+  {
+   "id": "A3-T5b",
+   "d": "印 → 1試合進める（reset なし）→ rollback：restored true、記録と要約が印の時と JSON で同じ",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "total": 3730,
+     "n": 3730
+    },
+    "mid": {
+     "total": 7484,
+     "n": 7484
+    },
+    "rollback": {
+     "ok": true,
+     "restored": true
+    },
+    "after": {
+     "total": 3730,
+     "n": 3730
+    }
+   }
+  },
+  {
+   "id": "A3-T5c",
+   "d": "liveRestoreInning（2回表の頭から、rng same）で試合を終えたあと：試合采配の試合でない記録が前と JSON で同じ・dropped が同じ・記録の鍵の重なり 0",
+   "st": "PASS",
+   "v": {
+    "tool": 2,
+    "liveGid": "k:2004/R/31/2/G/S",
+    "before": {
+     "total": 3730,
+     "kept": 3730,
+     "dropped": 0
+    },
+    "after": {
+     "total": 5524,
+     "kept": 3730,
+     "dropped": 0,
+     "live": 258,
+     "otherNew": 1536
+    },
+    "dup": 0,
+    "done": true
+   }
+  }
+ ],
+ "data": {
+  "t5a": {
+   "before": {
+    "total": 3730,
+    "n": 3730
+   },
+   "afterLoad": {
+    "total": 0,
+    "n": 0
+   },
+   "rollback": {
+    "ok": true,
+    "restored": false
+   },
+   "after": {
+    "total": 0,
+    "n": 0,
+    "dropped": 0
+   }
+  },
+  "t5b": {
+   "before": {
+    "total": 3730,
+    "n": 3730
+   },
+   "mid": {
+    "total": 7484,
+    "n": 7484
+   },
+   "rollback": {
+    "ok": true,
+    "restored": true
+   },
+   "after": {
+    "total": 3730,
+    "n": 3730
+   }
+  },
+  "t5c": {
+   "tool": 2,
+   "liveGid": "k:2004/R/31/2/G/S",
+   "before": {
+    "total": 3730,
+    "kept": 3730,
+    "dropped": 0
+   },
+   "after": {
+    "total": 5524,
+    "kept": 3730,
+    "dropped": 0,
+    "live": 258,
+    "otherNew": 1536
+   },
+   "dup": 0,
+   "done": true
+  }
+ }
+}

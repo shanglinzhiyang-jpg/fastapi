@@ -1,0 +1,379 @@
+{
+ "hd": "headless158",
+ "checks": [
+  {
+   "id": "A5-T3",
+   "d": "shadow の試合采配の途中に (1) liveExport・(2) liveExportInning・(3) liveRestoreInning のあとの liveExport・liveExportInning：どの base にも ci4m の欄が無い（いまの試合采配の内側の印の有無は参考）",
+   "st": "PASS",
+   "v": {
+    "innings": 5,
+    "innerMarkBefore": true,
+    "export": {
+     "ok": true,
+     "ci4m": false
+    },
+    "exportInning": {
+     "ok": true,
+     "ci4m": false,
+     "err": null
+    },
+    "restore": {
+     "ok": true,
+     "err": null
+    },
+    "innerMarkAfter": true,
+    "exportAfter": {
+     "ok": true,
+     "ci4m": false
+    },
+    "exportInningAfter": {
+     "ok": true,
+     "ci4m": false,
+     "err": null
+    }
+   }
+  },
+  {
+   "id": "A5-T5",
+   "d": "shadow の試合采配の途中に liveExport → liveAbort → 同じエンジンで liveResume：再開した直後の記録に、試合采配の前の試合の記録が無い（README のとおり記録は空から）・試合の終わりまで進められる（版どうしの比べは外で）",
+   "st": "PASS",
+   "v": {
+    "abort": "ok",
+    "resume": "ok",
+    "before": {
+     "total": 3730,
+     "gids": 12
+    },
+    "atExport": {
+     "total": 3878
+    },
+    "afterAbort": {
+     "total": 3730
+    },
+    "afterResume": {
+     "total": 148,
+     "n": 148,
+     "pre": 0,
+     "gids": [
+      "k:2004/R/31/2/G/S"
+     ]
+    },
+    "hasCi4m": false,
+    "done": true,
+    "endHash": "e1989b8dca122de0",
+    "endTotal": 1794
+   }
+  },
+  {
+   "id": "A5-T6",
+   "d": "守備でウエスト・配球サイン（区画 0 と 5）・申告敬遠：cons ≥ 1、cons の球の記録は cons 1 で exc 無し、サインの指示の間にできた試合采配の試合の記録は全部 cons（区画 0 もふくむ）、reqN の増え＝cons でも manual でもなく要求のある球の数。申告敬遠があれば manual ≥ 1。manual＋cons の和は前の版と外で比べる",
+   "st": "PASS",
+   "v": {
+    "sent": {
+     "pitchout": 4,
+     "sign0": 3,
+     "sign5": 2,
+     "ibb": 3
+    },
+    "rej": {
+     "pitchout": 0,
+     "ibb": 0
+    },
+    "done": true,
+    "cons": 31,
+    "manual": 12,
+    "manualOther": 0,
+    "consPlusManual": 43,
+    "consRecs": 31,
+    "consRecsExc": 0,
+    "reqAdd": 1997,
+    "nonConsWithReq": 1997,
+    "liveGid": "k:2004/R/31/2/G/S",
+    "liveGidK": true,
+    "spanTop": [
+     [
+      "k:2004/R/31/2/G/S",
+      76
+     ],
+     [
+      "2004-R-2-T-C-g14",
+      1
+     ],
+     [
+      "2004-R-2-D-YB-g15",
+      1
+     ],
+     [
+      "2004-R-2-L-H-g16",
+      1
+     ]
+    ],
+    "spans": 76,
+    "signRecsAll": 1733,
+    "signRecs": 17,
+    "signNonCons": 0,
+    "signZ0": 9,
+    "signSample": [
+     {
+      "z": 0,
+      "gid": "k:2004/R/31/2/G/S",
+      "cons": 1,
+      "exc": null,
+      "agr": {
+       "t": "st",
+       "z": 0,
+       "c": -0.06626
+      }
+     },
+     {
+      "z": 0,
+      "gid": "k:2004/R/31/2/G/S",
+      "cons": 1,
+      "exc": null,
+      "agr": {
+       "t": "st",
+       "z": 0,
+       "c": -0.08656
+      }
+     },
+     {
+      "z": 0,
+      "gid": "k:2004/R/31/2/G/S",
+      "cons": 1,
+      "exc": null,
+      "agr": {
+       "t": "st",
+       "z": 0,
+       "c": -0.07369
+      }
+     },
+     {
+      "z": 5,
+      "gid": "k:2004/R/31/2/G/S",
+      "cons": 1,
+      "exc": null,
+      "agr": {
+       "t": "sh",
+       "z": 5,
+       "c": -0.04656
+      }
+     },
+     {
+      "z": 5,
+      "gid": "k:2004/R/31/2/G/S",
+      "cons": 1,
+      "exc": null,
+      "agr": {
+       "t": "st",
+       "z": 5,
+       "c": -0.02601
+      }
+     },
+     {
+      "z": 5,
+      "gid": "k:2004/R/31/2/G/S",
+      "cons": 1,
+      "exc": null,
+      "agr": {
+       "t": "st",
+       "z": 5,
+       "c": 0.01503
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "A5-T8",
+   "d": "liveRestoreInning（2回表の頭から、rng same）で試合を終えたあとのセーブの hash（版どうしの比べは外で）",
+   "st": "INFO",
+   "v": {
+    "restore": "ok",
+    "done": true,
+    "saveHash": "e1989b8dca122de0",
+    "rng": "1674648808",
+    "before": 3730,
+    "after": 5524,
+    "kept": 3730
+   }
+  }
+ ],
+ "data": {
+  "xi": {
+   "innings": 5,
+   "innerMarkBefore": true,
+   "export": {
+    "ok": true,
+    "ci4m": false
+   },
+   "exportInning": {
+    "ok": true,
+    "ci4m": false,
+    "err": null
+   },
+   "restore": {
+    "ok": true,
+    "err": null
+   },
+   "innerMarkAfter": true,
+   "exportAfter": {
+    "ok": true,
+    "ci4m": false
+   },
+   "exportInningAfter": {
+    "ok": true,
+    "ci4m": false,
+    "err": null
+   }
+  },
+  "t3b": {
+   "abort": "ok",
+   "resume": "ok",
+   "before": {
+    "total": 3730,
+    "gids": 12
+   },
+   "atExport": {
+    "total": 3878
+   },
+   "afterAbort": {
+    "total": 3730
+   },
+   "afterResume": {
+    "total": 148,
+    "n": 148,
+    "pre": 0,
+    "gids": [
+     "k:2004/R/31/2/G/S"
+    ]
+   },
+   "hasCi4m": false,
+   "done": true,
+   "endHash": "e1989b8dca122de0",
+   "endTotal": 1794
+  },
+  "t6b": {
+   "sent": {
+    "pitchout": 4,
+    "sign0": 3,
+    "sign5": 2,
+    "ibb": 3
+   },
+   "rej": {
+    "pitchout": 0,
+    "ibb": 0
+   },
+   "done": true,
+   "cons": 31,
+   "manual": 12,
+   "manualOther": 0,
+   "consPlusManual": 43,
+   "consRecs": 31,
+   "consRecsExc": 0,
+   "reqAdd": 1997,
+   "nonConsWithReq": 1997,
+   "liveGid": "k:2004/R/31/2/G/S",
+   "liveGidK": true,
+   "spanTop": [
+    [
+     "k:2004/R/31/2/G/S",
+     76
+    ],
+    [
+     "2004-R-2-T-C-g14",
+     1
+    ],
+    [
+     "2004-R-2-D-YB-g15",
+     1
+    ],
+    [
+     "2004-R-2-L-H-g16",
+     1
+    ]
+   ],
+   "spans": 76,
+   "signRecsAll": 1733,
+   "signRecs": 17,
+   "signNonCons": 0,
+   "signZ0": 9,
+   "signSample": [
+    {
+     "z": 0,
+     "gid": "k:2004/R/31/2/G/S",
+     "cons": 1,
+     "exc": null,
+     "agr": {
+      "t": "st",
+      "z": 0,
+      "c": -0.06626
+     }
+    },
+    {
+     "z": 0,
+     "gid": "k:2004/R/31/2/G/S",
+     "cons": 1,
+     "exc": null,
+     "agr": {
+      "t": "st",
+      "z": 0,
+      "c": -0.08656
+     }
+    },
+    {
+     "z": 0,
+     "gid": "k:2004/R/31/2/G/S",
+     "cons": 1,
+     "exc": null,
+     "agr": {
+      "t": "st",
+      "z": 0,
+      "c": -0.07369
+     }
+    },
+    {
+     "z": 5,
+     "gid": "k:2004/R/31/2/G/S",
+     "cons": 1,
+     "exc": null,
+     "agr": {
+      "t": "sh",
+      "z": 5,
+      "c": -0.04656
+     }
+    },
+    {
+     "z": 5,
+     "gid": "k:2004/R/31/2/G/S",
+     "cons": 1,
+     "exc": null,
+     "agr": {
+      "t": "st",
+      "z": 5,
+      "c": -0.02601
+     }
+    },
+    {
+     "z": 5,
+     "gid": "k:2004/R/31/2/G/S",
+     "cons": 1,
+     "exc": null,
+     "agr": {
+      "t": "st",
+      "z": 5,
+      "c": 0.01503
+     }
+    }
+   ]
+  },
+  "ri": {
+   "restore": "ok",
+   "done": true,
+   "saveHash": "e1989b8dca122de0",
+   "rng": "1674648808",
+   "before": 3730,
+   "after": 5524,
+   "kept": 3730
+  }
+ }
+}
