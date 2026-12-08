@@ -1,0 +1,239 @@
+{
+ "hd": "headless159",
+ "checks": [
+  {
+   "id": "A3-T3",
+   "d": "次の年の3月の紅白戦のあとまで（shadow）：(a) rebuilt 0、(b) n＋noN＝shadow の試合で元の leadCommit が戻った回数（noN の試合は N が無いので包みの shadow に入らない。n＝戻った回数で比べる）、(c) byKind.KS.n＝紅白戦の球の和（要約の数なので、上限で捨てた記録 dropped には左右されない）、(d) summary.games＝shadow の試合の数",
+   "st": "PASS",
+   "v": {
+    "y0": 2004,
+    "yEnd": 2005,
+    "md": 27,
+    "days": 43,
+    "games": 24,
+    "shadowGames": 24,
+    "n": 7929,
+    "retShadow": 7929,
+    "ksGames": 24,
+    "ksN": 7929,
+    "byKS": 7929,
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "dupKey": 0,
+    "dropped": 0,
+    "kinds": {
+     "?(legacy)(noN)": {
+      "games": 11,
+      "n": 3251
+     },
+     "KS": {
+      "games": 24,
+      "n": 7929
+     }
+    }
+   }
+  },
+  {
+   "id": "A3-T5a",
+   "d": "記録がある状態で印 → 別のセーブを loadSave（reset が入る）→ その印で rollback：restored false・記録 0・要約の n 0（要約と記録がそろう）",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "total": 3730,
+     "n": 3730
+    },
+    "afterLoad": {
+     "total": 0,
+     "n": 0
+    },
+    "rollback": {
+     "ok": true,
+     "restored": false
+    },
+    "after": {
+     "total": 0,
+     "n": 0,
+     "dropped": 0
+    }
+   }
+  },
+  {
+   "id": "A3-T5b",
+   "d": "印 → 1試合進める（reset なし）→ rollback：restored true、記録と要約が印の時と JSON で同じ",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "total": 3730,
+     "n": 3730
+    },
+    "mid": {
+     "total": 7484,
+     "n": 7484
+    },
+    "rollback": {
+     "ok": true,
+     "restored": true
+    },
+    "after": {
+     "total": 3730,
+     "n": 3730
+    }
+   }
+  },
+  {
+   "id": "A3-T5c",
+   "d": "liveRestoreInning（2回表の頭から、rng same）で試合を終えたあと：試合采配の試合でない記録が前と JSON で同じ・dropped が同じ・記録の鍵の重なり 0",
+   "st": "PASS",
+   "v": {
+    "tool": 2,
+    "liveGid": "k:2004/R/31/2/G/S",
+    "before": {
+     "total": 3730,
+     "kept": 3730,
+     "dropped": 0
+    },
+    "after": {
+     "total": 5524,
+     "kept": 3730,
+     "dropped": 0,
+     "live": 258,
+     "otherNew": 1536
+    },
+    "dup": 0,
+    "done": true
+   }
+  }
+ ],
+ "data": {
+  "t3": {
+   "y0": 2004,
+   "yEnd": 2005,
+   "md": 27,
+   "days": 43,
+   "err": null,
+   "kinds": {
+    "?(legacy)(noN)": {
+     "games": 11,
+     "n": 3251
+    },
+    "KS": {
+     "games": 24,
+     "n": 7929
+    }
+   },
+   "retSh": 7929,
+   "ksN": 7929,
+   "ksGames": 24,
+   "summary": {
+    "games": 24,
+    "n": 7929,
+    "dropped": 0,
+    "records": 7929
+   },
+   "coverage": {
+    "rebuilt": 0,
+    "rebuiltDrop": 0,
+    "byKind": {
+     "KS": {
+      "n": 7929,
+      "reqN": 7929,
+      "sameReq": 249
+     }
+    },
+    "noNKind": {
+     "EX": 3251
+    },
+    "dupKey": 0
+   },
+   "sampleKS": [
+    {
+     "gid": "2005-KS-G-1",
+     "key": "2005/KS//0/RED/WHT",
+     "kind": "KS",
+     "shadow": true,
+     "hasN": true,
+     "n": 318
+    },
+    {
+     "gid": "2005-KS-T-1",
+     "key": "2005/KS//0/RED/WHT",
+     "kind": "KS",
+     "shadow": true,
+     "hasN": true,
+     "n": 363
+    },
+    {
+     "gid": "2005-KS-D-1",
+     "key": "2005/KS//0/RED/WHT",
+     "kind": "KS",
+     "shadow": true,
+     "hasN": true,
+     "n": 368
+    },
+    {
+     "gid": "2005-KS-YB-1",
+     "key": "2005/KS//0/RED/WHT",
+     "kind": "KS",
+     "shadow": true,
+     "hasN": true,
+     "n": 322
+    }
+   ]
+  },
+  "t5a": {
+   "before": {
+    "total": 3730,
+    "n": 3730
+   },
+   "afterLoad": {
+    "total": 0,
+    "n": 0
+   },
+   "rollback": {
+    "ok": true,
+    "restored": false
+   },
+   "after": {
+    "total": 0,
+    "n": 0,
+    "dropped": 0
+   }
+  },
+  "t5b": {
+   "before": {
+    "total": 3730,
+    "n": 3730
+   },
+   "mid": {
+    "total": 7484,
+    "n": 7484
+   },
+   "rollback": {
+    "ok": true,
+    "restored": true
+   },
+   "after": {
+    "total": 3730,
+    "n": 3730
+   }
+  },
+  "t5c": {
+   "tool": 2,
+   "liveGid": "k:2004/R/31/2/G/S",
+   "before": {
+    "total": 3730,
+    "kept": 3730,
+    "dropped": 0
+   },
+   "after": {
+    "total": 5524,
+    "kept": 3730,
+    "dropped": 0,
+    "live": 258,
+    "otherNew": 1536
+   },
+   "dup": 0,
+   "done": true
+  }
+ }
+}

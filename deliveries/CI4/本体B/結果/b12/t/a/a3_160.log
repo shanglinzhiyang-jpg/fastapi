@@ -1,0 +1,7 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 12950 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 155 秒待って始めた
+PASS A3-T3 {"y0":2004,"yEnd":2005,"md":27,"days":43,"games":24,"shadowGames":24,"n":7929,"retShadow":7929,"ksGames":24,"ksN":7929,"byKS":7929,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"dropped":0,"kinds":{"?(legacy)(noN)":{"games":11,"n":3251},"KS":{"games":24,"n":7929}}}
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+PASS A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":5524,"kept":3730,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
