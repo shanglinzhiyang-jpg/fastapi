@@ -1,8 +1,6 @@
 #!/bin/bash
 # CI4 本体B-2a の組み立ての台本（下書き。計画 deliveries/CI4/本体B/CI4_BODY_B2a_PLAN.md §0・§6）。B-1-3 の判定のあとで使う。書いた時刻はファイルの保存の時刻を見ること。
-#  bash build_b2a.sh base <NAME> <HEADLESSDIR>
-#     土台（合わせ版）：本体B-1-3 の mods（work/ci4b13/mods_O57zg5）の zplog だけを第3段.4 の物（work/m6/mods_O57zg6 の zplog。= O57zg4 の zplog）にする。
-#     ヘッドレスの雛形は headless164（B-1-3。README は B-1-3 で直した物）。
+#  土台の合わせ版 O57zg7（headless166）は deliveries/CI4/合わせ版_O57zg7/道具/build_m7.sh で作る（計画・判定もそのフォルダ。納品105 と同じ形）。
 #  bash build_b2a.sh b2a <NAME> <HEADLESSDIR> <土台の NAME> <土台の HEADLESSDIR>
 #     土台の mods の写しに、ガードのモジュール tm_O53_99_zzci4g.js を足し、patch_b2a_mods.py で zzci4b・zzci4v を直す。ヘッドレスは土台の物を雛形にして patch_hl_b2a.js を当てる。
 #     T1 の確かめの値を out/ci4b2a/build_<NAME>/t1_build.json に書く。
@@ -14,16 +12,9 @@ echo "==> build_b2a $MODE $NAME $(date +%T)"
 [ -e out/dot-npb.$NAME.html ] && { echo "STOP out/dot-npb.$NAME.html がもうある"; exit 1; }
 [ -e $M ] && { echo "STOP $M がもうある"; exit 1; }
 if [ "$MODE" = base ]; then
-  cp -r work/ci4b13/mods_O57zg5 $M || exit 1
-  cp work/m6/mods_O57zg6/tm_O53_99_zplog.js $M/tm_O53_99_zplog.js || exit 1
-  echo "-- B-1-3 の mods との差（zplog だけのはず）"; diff -rq work/ci4b13/mods_O57zg5 $M
-  echo "-- 第3段.4 を入れた O57zg6 の mods との差（zzci4b だけのはず）"; diff -rq work/m6/mods_O57zg6 $M
-  cmp work/ci4b13/mods_O57zg5/tm_O53_99_zzci4b.js $M/tm_O53_99_zzci4b.js && echo "zzci4b = B-1-3 の物とバイト単位で同じ"
-  cmp work/m6/mods_O57zg6/tm_O53_99_zplog.js $M/tm_O53_99_zplog.js && echo "zplog = 第3段.4 の物とバイト単位で同じ"
-  TPL=headless164 bash work/ci4/rbc.sh $NAME $M $HD; rc=$?; echo "EXIT rbc $rc"; [ $rc -eq 0 ] || exit 1
-  for f in $(cd headless164 && find . -type f ! -name engine.js ! -name .ok | sort); do cmp -s headless164/$f $HD/$f || echo "DIFF_FILE $f"; done
+  echo "STOP 土台は 合わせ版_O57zg7/道具/build_m7.sh で作る"; exit 2
 elif [ "$MODE" = b2a ]; then
-  BN=$4; BHD=$5; BM=$W/mods_$BN; [ -d $BM ] || BM=work/m6/mods_$BN   # B-1-3 が不合格なら土台は納品105の O57zg6（work/m6）
+  BN=$4; BHD=$5; BM=work/m7/mods_$BN; [ -d $BM ] || BM=work/m6/mods_$BN   # 土台は合わせ版 O57zg7（work/m7）。B-1-3 が不合格なら納品105の O57zg6（work/m6）
   [ -d $BM ] || { echo "STOP 土台の mods $BM が無い"; exit 1; }
   cp -r $BM $M || exit 1
   cp $D/tm_O53_99_zzci4g.js $M/ || exit 1
@@ -75,7 +66,7 @@ o = {'name': NAME, 'base': BN, 'rbcExit': int(rc), 'refusedOrWarning': len(re.fi
 json.dump(o, open(os.path.join(O, 't1_build.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('T1_BUILD', json.dumps({k: o[k] for k in ('rbcExit', 'refusedOrWarning', 'moduleDiff', 'headlessDiff', 'wrapped', 'rngGrep')}, ensure_ascii=False))
 PYEOF
-else echo "usage: base|b2a"; exit 2; fi
+else echo "usage: b2a"; exit 2; fi
 diff out/dot-npb.${BN:-O57zg5}.html out/dot-npb.$NAME.html > $O/diff_html.diff; echo "html diff lines $(grep -c '^[<>]' $O/diff_html.diff)"
 grep -o '"output_sha256": "[a-f0-9]*"' root90/var/$NAME/out/manifest.O53.json
 echo "refused/WARNING $(grep -c 'refused\|WARNING' work/ci4/build_$NAME.log)"
