@@ -200,5 +200,58 @@
     "okMode": true
    }
   ]
+ },
+ {
+  "id": "P7-C2-3",
+  "d": "年度の更新をまたぐ：physics-v1 のシーズンの終わり → オフ → 次の年の開幕 → 2日を、(U) 常駐（エンジンを使いまわす）と (P) コマンドごとにセーブから読みなおす形で行い、最後のセーブ（状態・乱数・時計）が同じ。次の年も physics-v1・bp-1.1 のまま",
+  "st": "PASS",
+  "v": {
+   "resident": {
+    "state": "754a414fe0951810",
+    "rng": 286946287,
+    "clock": 37.020000000001204,
+    "y": 2005,
+    "bpMode": "physics-v1",
+    "bpModeVer": "bp-1.1"
+   },
+   "reload": {
+    "state": "754a414fe0951810",
+    "rng": 286946287,
+    "clock": 37.020000000001204,
+    "y": 2005,
+    "bpMode": "physics-v1",
+    "bpModeVer": "bp-1.1"
+   },
+   "residentStats": {
+    "loaded": 1,
+    "reused": 1,
+    "dropped": 0,
+    "discardedOnError": 0
+   },
+   "steps": [
+    2,
+    2
+   ],
+   "lastU": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ],
+   "lastP": [
+    [
+     true,
+     "opening"
+    ],
+    [
+     true,
+     "days"
+    ]
+   ]
+  }
  }
 ]
