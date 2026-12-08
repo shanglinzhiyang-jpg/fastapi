@@ -53,6 +53,18 @@ const CHK = `window.__prg0chk = function (N, key) {
   const MA = prg2Game(g, 'record'); let aN = 0, aBad = 0;
   for (const x of g.rows) { if (!x) continue; const R = MA.res.get(String(x.id)); if (!R) continue; (x.reason || []).forEach((r, j) => { const y = R.out[j]; aN++; if (!y || y.text !== r.text || y.variantId !== r.template) aBad++; }); }
   o.A = [aN, aBad];
+  // P6（D8）：Repeat-8。窓＝同じ試合・同じ守備の球団の、記録の順で前の PRG2_WIN 行（理由の無い行もふくむ。prg2Game の窓と同じ数え方）。分母は cand ≥ 2 の理由。1035 の記録の文も同じ分母
+  const rep = { win: PRG2_WIN, n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, ex: [] }, wins = new Map();
+  const cl = s => String(s || '').split('。').map(t => t.trim()).filter(Boolean).sort().join('|');
+  for (const x of g.rows) { if (!x) continue; const R = M.res.get(String(x.id)), out = R ? R.out : [], rs = Array.isArray(x.reason) ? x.reason : [];
+    const w = wins.get(x.team) || { p: [], o: [], cp: [], co: [] }, hp = new Set(w.p.flat()), ho = new Set(w.o.flat()), hcp = new Set(w.cp.flat()), hco = new Set(w.co.flat());
+    out.forEach((y, j) => { const ot = rs[j] && typeof rs[j].text === 'string' ? rs[j].text : '';
+      if (y.cand >= 2) { rep.n++; if (hp.has(y.text)) { rep.prg2++; rep.ex.length < 10 && rep.ex.push({ id: x.id, j, t: y.text.slice(0, 40), excl: y.excluded }); } if (ho.has(ot)) rep.orig++; if (hcp.has(cl(y.text))) rep.clPrg2++; if (hco.has(cl(ot))) rep.clOrig++; if (y.excluded) rep.excluded++; }
+      else { rep.single++; if (hp.has(y.text)) rep.singleRepPrg2++; if (ho.has(ot)) rep.singleRepOrig++; } });
+    w.p.push(out.map(y => y.text)); w.o.push(rs.map(r => r && typeof r.text === 'string' ? r.text : '')); w.cp.push(out.map(y => cl(y.text))); w.co.push(rs.map(r => cl(r && r.text)));
+    for (const k of ['p', 'o', 'cp', 'co']) if (w[k].length > PRG2_WIN) w[k].shift();
+    wins.set(x.team, w); }
+  o.rep = rep;
   return JSON.parse(JSON.stringify(o));
 };`;
 (async () => {
@@ -68,7 +80,7 @@ const CHK = `window.__prg0chk = function (N, key) {
   if (call) H.ev(CHK);
   const gz = call ? zlib.createGzip({ level: 6 }) : null, ws = call ? fs.createWriteStream(outP + '.games.jsonl.gz') : null; if (gz) gz.pipe(ws);
   const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 },
-    cls: { exc: 0, excRows: 0, phase: 0, forcedRows: 0, forcedNotM: 0, actorBad: 0 }, ex: [], A: [0, 0], d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] } };
+    cls: { exc: 0, excRows: 0, phase: 0, forcedRows: 0, forcedNotM: 0, actorBad: 0 }, ex: [], A: [0, 0], rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] } };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   let lastAdv = null;
   for (let step = 0; step < 400; step++) {
@@ -86,6 +98,7 @@ const CHK = `window.__prg0chk = function (N, key) {
       agg.games++; agg.rows += C.rows; agg.reasons += C.reasons; agg.a += C.a; agg.b += C.b; agg.bN += C.bN; agg.A[0] += C.A[0]; agg.A[1] += C.A[1];
       for (const k of ['pitch', 'zone', 'pitcher']) { agg.c[k][0] += C.c[k][0]; agg.c[k][1] += C.c[k][1]; }
       for (const k of Object.keys(agg.center)) agg.center[k] += C.center[k];
+      for (const k of Object.keys(agg.rep)) if (k !== 'ex') agg.rep[k] += C.rep[k] || 0; for (const e of C.rep.ex) if (agg.rep.ex.length < 30) agg.rep.ex.push({ game: g.key, ...e });
       agg.cls.exc += C.cls.exc; agg.cls.excRows += C.cls.excRows; agg.cls.phase += C.cls.phase;
       for (const e of C.cEx) if (agg.cEx.length < 40) agg.cEx.push({ game: g.key, ...e });
       for (const e of C.ex) if (agg.ex.length < 40) agg.ex.push({ game: g.key, ...e });
@@ -116,6 +129,6 @@ const CHK = `window.__prg0chk = function (N, key) {
     lastDate: lastAdv && lastAdv.nextDate, agg: { ...agg, callMs: q(agg.callMs), chkMs: q(agg.chkMs) }, dict: dict ? { registered: dict.registered, meanings: dict.meanings, stats: dict.stats, memo: dict.memo } : null,
     errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
   fs.writeFileSync(outP + '.json', JSON.stringify(o));
-  console.log('PRG0_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} c=${JSON.stringify(agg.c)} center=${JSON.stringify(agg.center)} A=${agg.A} p9=${agg.p9.sameBad}/${agg.p9.tierBad}/${agg.p9.checked}`, 'fp', o.fp.save, `${o.ms}ms`);
+  console.log('PRG0_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} c=${JSON.stringify(agg.c)} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} p9=${agg.p9.sameBad}/${agg.p9.tierBad}/${agg.p9.checked}`, 'fp', o.fp.save, `${o.ms}ms`);
   process.exit(0);
 })().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });

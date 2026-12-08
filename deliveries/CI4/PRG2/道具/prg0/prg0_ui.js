@@ -6,8 +6,15 @@
 //  ・A で、球跡タブが呼んだ prg2LiveWhy を外から包んで（読むだけ）記録：投げる前（d＝V.leadCall）と投げたあと（t＝記録の行）。毎フレームの同じ球の答えが同じか（P9 の再描画）。
 //    試合のあと、その試合の記録から作った文（prg2GameText。詳細ログの頁・ヘッドレスと同じ作り方）と、投げる前の文を全部の球で比べる（P9）。投げたあとの球跡タブの文（打席の最後の球）も比べる。
 //    その試合の記録を <outDir>/live_game.json に書き、ヘッドレス（<headlessDir>）の prg2GameText と同じかを比べる（P11）。
-//  ・C の写真の時に、球跡タブの理由の文を描いた fillText を記録し、1文字だけの行・省略（…）が無いかを見る（P13）。
+//  ・C の写真の時に、球跡タブの理由の文を描いたドット文字の行（K.text）を記録し、1文字だけの行・省略（…）・はみ出しが無いかを見る（P13）。
 //  ・A の試合のあと、AI戦略 →「配球記録」→ 詳細ログ → その試合 → 打席 → 一球 の頁を開き、理由の文が PRG2 の文で、切りかえのボタンがあり、押すと記録の文にもどる（D5）。縦 390・320 の写真。
+//  版2（正式の試験の前の試しの回で見つけた道具の誤りを直した。合格の線は計画 §6 のまま。保存の時刻を見ること）：
+//   ・D5：詳細ログの試合の一覧は button でなく div.aiui-grow（role=button）で、新しい試合が先頭（alogViewGames の reverse）。先頭を押す。
+//   ・P13：球跡タブの文字はドット文字（dotPanel の K.text）で fillText を通らない。第2段.2c の ci4f_c2shotF.js と同じ包み方で K.text の行を記録して確かめる。
+//     表示の量を変えたあとの文（フックの last）で比べ、パネルの幅のはみ出しも見る。写真は上と、理由の行まで巻いた所（_s）の2枚。
+//   ・P2：Math.random の総数は画面のフレームの数で変わる（試しの回：写真を撮った回は試合が同じで +11万7千回）。生中継の試合は試合の種の乱数で進む。
+//     そこで「乱数の状態」は、1球の処理（lvStep の同期の部分）の中で引いた数と、3日（計画 §6 P2 の「3日」。state_hash と同じ進め方）の1日の処理の中で引いた数で比べ、
+//     PRG2 の道（prg2LiveWhy）の中で引いた数が 0 であることを足した。総数は参考に書く。3日はセーブの文字も比べる（実時間で決まる欄 SAVEPATHS_OK だけ除く）。
 //  書いた時刻はファイルの保存の時刻を見ること。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { chromium } = (() => { for (const t of ['playwright', '/opt/node-tools/node_modules/playwright'].filter(Boolean)) { try { return require(t); } catch (e) { } } console.error('playwright が見つからない'); process.exit(2); })();
@@ -21,12 +28,13 @@ const base = (o => o.state || o)(JSON.parse(fs.readFileSync(saveF, 'utf8'))); ba
 const W = (p, ms) => p.waitForTimeout(ms), HOF = w => w === 320 ? 568 : w === 412 ? 915 : 844, sha = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
 const HASHSRC = 'const N = G.state.npb, S = N.S; return JSON.stringify([S.st, S.bs, S.ps, S.done, Object.values(N.L.players).map(p => [p.n, p.con, p.pow, p.ctl, p.team, p.inj, p.tr])]);';
 const shot = async (p, name) => { const f = path.join(outDir, name + '.png'); await p.screenshot({ path: f }); R.shots.push(path.basename(f)); return path.basename(f); };
-const HOOK = `(() => { if (window.__pl) return; window.__pl = new Map(); window.__plCalls = 0; window.__plDiff = 0; const f = prg2LiveWhy;
-  prg2LiveWhy = function (L, V, d, t) { const o = f.apply(this, arguments);
+const HOOK = `(() => { if (window.__pl) return; window.__pl = new Map(); window.__plCalls = 0; window.__plDiff = 0; window.__plRand = 0; const f = prg2LiveWhy;
+  prg2LiveWhy = function (L, V, d, t) { const c0 = window.__rcnt; const o = f.apply(this, arguments); window.__plRand += window.__rcnt - c0;
     try { window.__plCalls++; if (o && o !== L && o.prg2) { const ph = d ? 'b' : 'a', id = d && d.audit ? d.audit.id : t ? t.id : null, k = ph + '|' + id;
       const v = JSON.stringify(o.why.filter(w => w.prg2).map(w => [w.phase, w.prg2.meaningId, w.prg2.variantId, w.prg2.text, w.text]).sort()); const e = window.__pl.get(k);
-      if (!e) window.__pl.set(k, { ph, id, v, n: 1, tier: V && V.N ? V.N.ai1035Text || null : null }); else { e.n++; if (e.v !== v && JSON.parse(e.v).map(x => x.slice(0, 4)).join() !== JSON.parse(v).map(x => x.slice(0, 4)).join()) window.__plDiff++; } } } catch (e) { }
+      if (!e) window.__pl.set(k, { ph, id, v, last: v, n: 1, tier: V && V.N ? V.N.ai1035Text || null : null }); else { e.n++; e.last = v; if (e.v !== v && JSON.parse(e.v).map(x => x.slice(0, 4)).join() !== JSON.parse(v).map(x => x.slice(0, 4)).join()) window.__plDiff++; } } } catch (e) { }
     return o; }; })()`;
+const DOTHOOK = "(()=>{ if (globalThis.__txtHook) return; globalThis.__txtHook = 1; const _k = dotKit, _p = dotPanel; let cur = null; dotPanel = function (c, V, slot) { const o = cur; cur = slot; try { return _p.apply(this, arguments); } finally { cur = o; } }; dotKit = function (W, H, dry) { const K = _k.apply(this, arguments); if (!dry && cur) { const L = []; (globalThis.__dotTxt = globalThis.__dotTxt || {})[cur] = { W, H, L }; const t = K.text; K.text = function (s, x, y, col, o) { const z = (o && o.size) || 16; let w = null; try { w = K.tw(String(s), z); } catch (e) { } L.push([String(s), x, y, z, w, (o && o.align) || '']); return t.apply(this, arguments); }; } return K; }; })()";
 async function boot(b, vp, initOff) {
   const p = await (await b.newContext({ viewport: vp, deviceScaleFactor: 2 })).newPage(); const errs = [];
   p.on('pageerror', e => errs.push('pageerror: ' + (e.stack || e.message).slice(0, 300))); p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 300)); });
@@ -38,20 +46,21 @@ async function boot(b, vp, initOff) {
   for (let i = 0; i < 16; i++) { const m = await p.evaluate(() => { const sc = window.__game.ui(); return !!(sc && sc.modal); }); if (!m) break; await p.evaluate(() => { const sc = window.__game.ui(), m = sc.modal; sc.modal = null; try { m.res(0); } catch (e) { } }); await W(p, 400); }
   return { p, errs };
 }
-// 写真の時：理由の文を描いた fillText を記録して、1文字だけの行・省略を探す
+// 写真の時：球跡タブ（dotPanel 'trk'）の K.text の行を記録して、理由の文（段の頭「要求：」「合意：」つき）が続いた行をつなぐと文になるか、1文字だけの行・省略（…）・幅のはみ出しが無いかを見る
+// （球跡タブの文字はドット文字で、fillText を通らない。試しの回で fillText の記録では見つからなかった）
 async function linesOf(p, texts) {
-  const L = await p.evaluate(async () => { const P = CanvasRenderingContext2D.prototype, f0 = P.fillText, rec = []; P.fillText = function (t) { try { rec.push(String(t)); } catch (e) { } return f0.apply(this, arguments); };
-    const V = window.__lv; if (V) V.__dotDirty = 1; try { const D = V && V.__dot; if (D) for (const k of Object.keys(D)) delete D[k]; } catch (e) { }
-    await new Promise(r => setTimeout(r, 700)); P.fillText = f0; return rec.slice(0, 30000); });
-  const norm = x => String(x).replace(/\s+/g, ''), out = [];
-  for (const T of texts) {
-    const S = norm(T); let found = null;
-    for (let i = 0; i < L.length && !found; i++) { const t0 = norm(L[i]); if (!t0) continue; let acc = '', run = [];
-      for (let j = i; j < L.length && j < i + 14; j++) { const t = norm(L[j]); if (!t) continue; const cand = acc + t; if (!(S.startsWith(cand) || cand.endsWith(S) || (S.startsWith(cand.replace(/^(要求|合意)：/, ''))))) break; acc = cand; run.push(L[j]); if (acc === S || acc.replace(/^(要求|合意)：/, '') === S) { found = run; break; } } }
-    const trunc = L.filter(x => /…$/.test(x) && S.startsWith(norm(x).replace(/…$/, '').replace(/^(要求|合意)：/, '').slice(0, 5))).slice(0, 2);
-    out.push({ text: T, found: !!found, lines: found, one: found ? found.filter(x => norm(x).length < 2).length : null, trunc });
+  await p.evaluate(src => window.__tmEval(src), DOTHOOK);
+  const T = await p.evaluate(async () => { window.__dotTxt = {}; const V = window.__lv; if (V) V.__dot = {}; await new Promise(r => setTimeout(r, 900)); return window.__dotTxt.trk || null; });
+  if (!T) return { recorded: 0, W: null, out: texts.map(([ph, t]) => ({ text: t, found: false, why: 'trk の記録なし' })) };
+  const norm = x => String(x).replace(/\s+/g, ''), L = T.L, out = [];
+  for (const [ph, t] of texts) {
+    const S = norm((ph === 'agreement' ? '合意：' : '要求：') + t); let found = null;
+    for (let i = 0; i < L.length && !found; i++) { let acc = '', run = [];
+      for (let j = i; j < L.length && j < i + 20; j++) { const n = norm(L[j][0]); if (!n) continue; const cand = acc + n; if (!S.startsWith(cand)) break; acc = cand; run.push(L[j]); if (acc === S) { found = run; break; } } }
+    out.push({ text: t, ph, found: !!found, lines: found ? found.map(r => r[0]) : null, one: found ? found.filter(r => norm(r[0]).length < 2).length : null,
+      trunc: found ? found.filter(r => /…$/.test(r[0])).length : null, over: found ? found.filter(r => !r[5] && r[4] != null && r[1] + r[4] > T.W + 1).map(r => [r[0], r[1], r[4], T.W]) : null });
   }
-  return { recorded: L.length, out };
+  return { recorded: L.length, W: T.W, out };
 }
 async function liveRun(b, label, off, doShots) {
   const { p, errs } = await boot(b, { width: 390, height: 844 }, off);
@@ -70,15 +79,29 @@ async function liveRun(b, label, off, doShots) {
     if (s.busy) { await W(p, 300); continue; }
     if (s.tab !== 'trk') await p.evaluate(() => { window.__lv.tab = 'trk'; });
     if (!shotDone && s.side === 'pit' && s.lc && L.pit >= 20) { shotDone = true; L.shots = await shotsAt(p); }
-    await p.evaluate(side => { const V = window.__lv; const pr = window.__tmEval('lvStep')(V, side === 'pit' ? 'pitch' : 'pa'); if (pr && pr.catch) pr.catch(() => { }); }, s.side); L.steps++; if (s.side === 'pit') L.pit++;
+    await p.evaluate(side => { const V = window.__lv; const c0 = window.__rcnt; const pr = window.__tmEval('lvStep')(V, side === 'pit' ? 'pitch' : 'pa'); window.__stepRand = (window.__stepRand || 0) + window.__rcnt - c0; if (pr && pr.catch) pr.catch(() => { }); }, s.side); L.steps++; if (s.side === 'pit') L.pit++;
     await W(p, s.side === 'pit' ? 380 : 500);
   }
   L.ms = Date.now() - t0;
   const fin = await p.evaluate(src => { const G = window.__game, N = G.state.npb, rec = (N.S.ai1035 && N.S.ai1035.recent) || [], g = rec[rec.length - 1] || null;
     return { key: g && g.key, rowsJ: g ? JSON.stringify(g.rows) : null, game: g ? JSON.parse(JSON.stringify({ key: g.key, rows: g.rows, flags: g.flags, tuning: g.tuning })) : null, my: N.mgr && N.mgr.team,
-      hash: new Function('G', src)(G), rcnt: window.__rcnt }; }, HASHSRC);
+      hash: new Function('G', src)(G), rcnt: window.__rcnt, stepRand: window.__stepRand || 0, plRand: window.__plRand == null ? null : window.__plRand }; }, HASHSRC);
   let pl = null; if (!off) pl = await p.evaluate(() => ({ rows: [...window.__pl.values()], calls: window.__plCalls, diff: window.__plDiff }));
   return { p, errs, L, fin, pl };
+}
+const SAVEPATHS_OK = [/^npb\.ai1035Arc\.id$/, /^npb\.ai1035Arc\.g\.\d+\.at$/];   // 実時間で決まる欄（alogIdx の id・保存の時刻）。試験の前に決めた
+const jdiff = (a, b, pth, out) => { if (out.length >= 30) return out; if (a === b) return out; if (typeof a !== typeof b || a === null || b === null || typeof a !== 'object') { out.push(pth); return out; }
+  if (Array.isArray(a) !== Array.isArray(b)) { out.push(pth); return out; } const ks = new Set([...Object.keys(a), ...Object.keys(b)]); for (const k of ks) jdiff(a[k], b[k], pth ? pth + '.' + k : k, out); return out; };
+async function days3(b, off) {
+  const { p, errs } = await boot(b, { width: 390, height: 844 }, off); const sim = [], ui = [];
+  for (let d = 0; d < 3; d++) {
+    sim.push(await p.evaluate(d => { const G = window.__game, N = G.state.npb; if (N && N.mgr && N.mgr.hold) N.mgr.hold = 0; window.__reseed('day' + d); const c0 = window.__rcnt; G.soloNextDay(); G.morningNotes = []; return window.__rcnt - c0; }, d));
+    const c0 = await p.evaluate(() => window.__rcnt); await W(p, 250); ui.push(await p.evaluate(c0 => window.__rcnt - c0, c0));
+  }
+  const r = await p.evaluate(src => { const G = window.__game, N = G.state.npb, h0 = new Function('G', src)(G); let tx = 0;
+    try { for (const g of (N.S.ai1035 && N.S.ai1035.recent) || []) tx += window.__tmEval('prg2GameText')(g, 'select').length; } catch (e) { tx = -1; }
+    return { h0, h1: new Function('G', src)(G), save: JSON.stringify(G.state), tx }; }, HASHSRC);
+  await p.context().close(); return { sim, ui, hash: r.h0, hashAfterText: r.h1, save: r.save, tx: r.tx, errs: errs.slice(0, 3) };
 }
 async function shotsAt(p) {
   const out = { files: [], lines: {}, tier0: await p.evaluate(() => window.__game.state.npb.ai1035Text === undefined ? '(無し)' : window.__game.state.npb.ai1035Text) };
@@ -86,9 +109,11 @@ async function shotsAt(p) {
     await p.setViewportSize({ width: w, height: HOF(w) }); await W(p, 500);
     for (const tier of ['short', 'standard', 'detail']) {
       await p.evaluate(t => { window.__game.state.npb.ai1035Text = t; }, tier); await W(p, 450);
-      out.files.push(await shot(p, `p13_trk_${w}_${tier}`));
-      const texts = await p.evaluate(() => { const M = window.__pl; let last = null; for (const e of M.values()) if (e.ph === 'b') last = e; return last ? JSON.parse(last.v).map(x => x[4]) : []; });
+      const texts = await p.evaluate(() => { const M = window.__pl; let last = null; for (const e of M.values()) if (e.ph === 'b') last = e; return last ? JSON.parse(last.last).map(x => [x[0], x[4]]) : []; });
       out.lines[`${w}_${tier}`] = await linesOf(p, texts);
+      out.files.push(await shot(p, `p13_trk_${w}_${tier}`));
+      await p.mouse.move(Math.round(w / 2), Math.round(HOF(w) * 0.72)); await p.mouse.wheel(0, 900); await W(p, 700);
+      out.files.push(await shot(p, `p13_trk_${w}_${tier}_s`)); await p.mouse.wheel(0, -6000); await W(p, 500);
     }
   }
   await p.evaluate(t => { const N = window.__game.state.npb; if (t === '(無し)') delete N.ai1035Text; else N.ai1035Text = t; }, out.tier0);
@@ -109,7 +134,7 @@ async function alogPage(p, key) {
       const ap = d.querySelector('#alog-panel'); steps.push(['panel', !!ap]); if (!ap) return { err: '詳細ログの欄が無い', steps, h1: (d.querySelector('h1') || {}).textContent };
       const ob = [...ap.querySelectorAll('button')].find(x => /詳細ログを開く/.test(x.textContent)); if (!ob) return { err: '開くボタンが無い', steps }; ob.click(); await sleep(700);
       // 試合の一覧から、生中継の試合（最後の試合）を押す
-      const gb = [...d.querySelectorAll('main button')].filter(x => !/書き出す|消す/.test(x.textContent)); steps.push(['games', gb.length]); const g = gb[gb.length - 1] || gb[0]; if (!g) return { err: '試合のボタンが無い', steps };
+      const gb = [...d.querySelectorAll('main .aiui-grow')]; steps.push(['games', gb.length]); const g = gb[0]; /* 一覧は新しい試合が先頭（alogViewGames の reverse）。生中継の試合＝先頭 */ if (!g) return { err: '試合のボタンが無い', steps, note: [...d.querySelectorAll('main .aiui-note')].map(x => x.textContent) }; steps.push(['game0', g.textContent.slice(0, 60)]);
       g.click(); await sleep(900);
       const pb = [...d.querySelectorAll('main button.aiui-lrow')]; steps.push(['pas', pb.length]); if (!pb.length) return { err: '打席のボタンが無い', steps, h1: (d.querySelector('h1') || {}).textContent };
       // 理由のある一球を探す（打席を順に、一球の頁の「次の球」で進める）
@@ -157,15 +182,21 @@ async function alogPage(p, key) {
   // B：今までの文（__PRG2_OFF）。同じ試合になるか（P2 の表示の入り切り）
   const B = await liveRun(b, 'B', true, false); await B.p.context().close();
   R.data.onoff = { A: { key: A.fin.key, rows: sha(A.fin.rowsJ), hash: sha(A.fin.hash), rcnt: A.fin.rcnt, steps: A.L.steps }, B: { key: B.fin.key, rows: sha(B.fin.rowsJ), hash: sha(B.fin.hash), rcnt: B.fin.rcnt, steps: B.L.steps, errs: B.errs.slice(0, 3) } };
-  C('P2-display-onoff', '新しい文の表示の入り（A）と切り（B：__PRG2_OFF）で、同じ生中継の試合の記録・状態のハッシュ・Math.random を引いた数が同じ', A.L.done && B.L.done ? A.fin.rowsJ === B.fin.rowsJ && A.fin.hash === B.fin.hash && A.fin.rcnt === B.fin.rcnt && A.L.steps === B.L.steps : 'UNV', R.data.onoff);
+  R.data.onoff.A.stepRand = A.fin.stepRand; R.data.onoff.A.plRand = A.fin.plRand; R.data.onoff.B.stepRand = B.fin.stepRand;
+  const DA = await days3(b, false), DB = await days3(b, true), sd = jdiff(JSON.parse(DA.save), JSON.parse(DB.save), '', []), sdBad = sd.filter(x => !SAVEPATHS_OK.some(re => re.test(x)));
+  R.data.onoff.days3 = { A: { sim: DA.sim, ui: DA.ui, hash: sha(DA.hash), hashAfterText: sha(DA.hashAfterText), save: sha(DA.save), tx: DA.tx, errs: DA.errs }, B: { sim: DB.sim, ui: DB.ui, hash: sha(DB.hash), save: sha(DB.save), errs: DB.errs }, saveDiff: sd, saveDiffBad: sdBad };
+  const liveOk = A.fin.rowsJ === B.fin.rowsJ && A.fin.hash === B.fin.hash && A.L.steps === B.L.steps && A.fin.stepRand === B.fin.stepRand && A.fin.plRand === 0;
+  const daysOk = DA.hash === DB.hash && DA.hash === DA.hashAfterText && JSON.stringify(DA.sim) === JSON.stringify(DB.sim) && sdBad.length === 0 && DA.tx > 0;
+  C('P2-display-onoff', '新しい文の表示の入り（A）と切り（B：__PRG2_OFF）で、(1) 同じ生中継の試合の記録・状態のハッシュ・進めた数・1球の処理の中で引いた乱数の数が同じ、PRG2 の道（prg2LiveWhy）の中で引いた乱数 0、(2) 3日（state_hash と同じ進め方）の状態のハッシュ・1日の処理の中で引いた乱数の数・セーブの文字（実時間の欄 SAVEPATHS_OK だけ除く）が同じ。Math.random の総数は画面のフレームの数で変わるので参考',
+    A.L.done && B.L.done ? liveOk && daysOk : 'UNV', R.data.onoff);
   // C：写真（A と同じ進め方で、途中の守りの球で撮る）
   const Cr = await liveRun(b, 'C', false, true); await Cr.p.context().close();
   R.data.shots = Cr.L.shots; R.data.onoff.C = { rows: sha(Cr.fin.rowsJ), hash: sha(Cr.fin.hash), rcnt: Cr.fin.rcnt, steps: Cr.L.steps };
   C('P2-shots-same(INFO)', '参考：写真を撮った回（C）も、試合の記録・状態のハッシュが A と同じ', null, { same: Cr.fin.rowsJ === A.fin.rowsJ && Cr.fin.hash === A.fin.hash, rcntA: A.fin.rcnt, rcntC: Cr.fin.rcnt });
   const LN = Cr.L.shots ? Object.entries(Cr.L.shots.lines) : [];
-  const lnBad = LN.filter(([, v]) => v.out.some(o => !o.found || o.one || o.trunc.length));
-  C('P13-trk-lines', '球跡タブの理由の文（縦 412・390・360・320 × 短文・標準・詳細）：描いた行をつなぐと文になり、1文字だけの行・省略（…）が無い', Cr.L.shots ? LN.length === 12 && lnBad.length === 0 : 'UNV',
-    { n: LN.length, bad: lnBad.map(([k, v]) => ({ k, out: v.out.map(o => ({ found: o.found, one: o.one, trunc: o.trunc, text: o.text.slice(0, 40) })) })).slice(0, 6), files: Cr.L.shots && Cr.L.shots.files });
+  const lnBad = LN.filter(([, v]) => !v.out.length || v.out.some(o => !o.found || o.one || o.trunc || (o.over && o.over.length)));
+  C('P13-trk-lines', '球跡タブの理由の文（縦 412・390・360・320 × 短文・標準・詳細。ドット文字の行）：段の頭つきで描いた行をつなぐと文になり、1文字だけの行・省略（…）・パネルの幅のはみ出しが無い', Cr.L.shots ? LN.length === 12 && lnBad.length === 0 : 'UNV',
+    { n: LN.length, bad: lnBad.map(([k, v]) => ({ k, out: v.out.map(o => ({ found: o.found, one: o.one, trunc: o.trunc, over: o.over, lines: o.lines, text: o.text.slice(0, 40) })) })).slice(0, 6), files: Cr.L.shots && Cr.L.shots.files });
   await b.close();
   const cnt = {}; for (const c of R.checks) cnt[c.st] = (cnt[c.st] || 0) + 1; R.summary = cnt; put(); console.log('SUMMARY ' + JSON.stringify(cnt)); process.exit(0);
 })().catch(e => { console.error('ERR', e && e.stack || e); R.err = String(e && e.stack || e); put(); process.exit(1); });
