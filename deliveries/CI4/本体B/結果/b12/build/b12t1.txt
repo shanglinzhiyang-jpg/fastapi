@@ -1,0 +1,21 @@
+# B12-T1 組み立ての判定の出力（審査 B12-T11 の指摘4 のあとで作った。基準は計画 §5 のまま。書いた時刻はファイルの保存の時刻を見ること）
+## 乱数の関数の数（python3 -I 道具/b1t1_rng.py work/s32/mods_O57zg2 work/ci4b12/mods_O57zg3）
+もとだけにあるファイル []
+新しい版だけにあるファイル []
+乱数の関数の数がちがう所 0
+B1-T1(乱数) PASS
+## モジュールの差（diff -rq）
+Files work/s32/mods_O57zg2/tm_O53_99_zzci4b.js and work/ci4b12/mods_O57zg3/tm_O53_99_zzci4b.js differ
+## 1035 の区間（組み立ての manifest の final1035_sha256）
+O57zg2 "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+O57zg3 "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+## HTML の差の行（O57zg2 → O57zg3）と zzci4b の区間
+zzci4b の区間の頭・次のモジュールの頭（O57zg3 の行）: 135922 136370 
+135952c135952 135954c135954,135956 135957c135959 136038a136041,136055 136060c136077 136072c136089 
+## engine.js の差の行（headless161 → headless160）と zzci4b の区間
+zzci4b の区間の頭・次のモジュールの頭（headless160 の行）: 109901 110349 
+1c1 109931c109931 109933c109933,109935 109936c109938 110017a110020,110034 110039c110056 110051c110068 113788c113805 
+## headless161 と engine.js 以外のファイル
+DIFF_FILE の数 0
+## refused・WARNING
+0

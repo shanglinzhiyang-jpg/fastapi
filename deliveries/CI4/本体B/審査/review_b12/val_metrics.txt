@@ -1,0 +1,12 @@
+2004G hl_b1v0 ci4s-v0 act 1.093745 ece 0.0192 | agr 1.382107 ece 0.021 ball 0.0264 | (d) rel {'k': 0.0145, 'walk': 0.0107, 'hr': 0.0} | state f3c697e412c8a954
+2004G headless157 ci4s-v1 act 1.088673 ece 0.0112 | agr 1.379046 ece 0.0225 ball 0.0334 | (d) rel {'k': 0.0139, 'walk': 0.0119, 'hr': 0.0045} | state f3c697e412c8a954
+2004G headless160 ci4s-v2 act 1.088576 ece 0.0112 | agr 1.378813 ece 0.0223 ball 0.033 | (d) rel {'k': 0.014, 'walk': 0.0189, 'hr': 0.0154} | state f3c697e412c8a954
+2011F hl_b1v0 ci4s-v0 act 1.101701 ece 0.02 | agr 1.385074 ece 0.023 ball 0.0305 | (d) rel {'k': 0.0161, 'walk': 0.0522, 'hr': 0.2945} | state 3f90096cbbe4b6b2
+2011F headless157 ci4s-v1 act 1.096195 ece 0.0106 | agr 1.382581 ece 0.0242 ball 0.0364 | (d) rel {'k': 0.0158, 'walk': 0.0466, 'hr': 0.2743} | state 3f90096cbbe4b6b2
+2011F headless160 ci4s-v2 act 1.096131 ece 0.0107 | agr 1.382956 ece 0.0251 ball 0.0382 | (d) rel {'k': 0.0153, 'walk': 0.0127, 'hr': 0.0632} | state 3f90096cbbe4b6b2
+2007G hl_b1v0 ci4s-v0 act 1.094037 ece 0.0186 | agr 1.377673 ece 0.0201 ball 0.025 | (d) rel {'k': 0.0208, 'walk': 0.0137, 'hr': 0.0359} | state 082f75ef5bfd21bc
+2007G headless157 ci4s-v1 act 1.08914 ece 0.0113 | agr 1.374961 ece 0.0222 ball 0.0327 | (d) rel {'k': 0.0212, 'walk': 0.0121, 'hr': 0.0327} | state 082f75ef5bfd21bc
+2007G headless160 ci4s-v2 act 1.089092 ece 0.0114 | agr 1.374906 ece 0.0223 ball 0.0327 | (d) rel {'k': 0.0259, 'walk': 0.0102, 'hr': 0.0163} | state 082f75ef5bfd21bc
+2013G hl_b1v0 ci4s-v0 act 1.093964 ece 0.0185 | agr 1.389401 ece 0.0236 ball 0.0317 | (d) rel {'k': 0.0168, 'walk': 0.0014, 'hr': 0.0271} | state 4b6be3e2208b4304
+2013G headless157 ci4s-v1 act 1.089227 ece 0.0119 | agr 1.38681 ece 0.0253 ball 0.0386 | (d) rel {'k': 0.0168, 'walk': 0.0019, 'hr': 0.029} | state 4b6be3e2208b4304
+2013G headless160 ci4s-v2 act 1.089134 ece 0.012 | agr 1.386753 ece 0.0254 ball 0.0388 | (d) rel {'k': 0.0178, 'walk': 0.0005, 'hr': 0.0372} | state 4b6be3e2208b4304
