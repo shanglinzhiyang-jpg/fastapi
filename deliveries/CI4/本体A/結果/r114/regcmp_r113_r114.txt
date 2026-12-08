@@ -1,0 +1,50 @@
+== main A {'FAIL': 30, 'INFO': 26, 'PASS': 756, '一部': 3, '対象外（EXT・P5）': 1, '対象外（EXT）': 1, '対象外（P1）': 1, '対象外（P3-1）': 5, '対象外（P3-1：簡略）': 1, '未実装': 1, '記録': 1} B {'FAIL': 30, 'INFO': 26, 'PASS': 750, '一部': 3, '対象外（EXT・P5）': 1, '対象外（EXT）': 1, '対象外（P1）': 1, '対象外（P3-1）': 5, '対象外（P3-1：簡略）': 1, '未実装': 1, '記録': 1}
+  同じ 816 ・合否が変わった 4 ・Aだけ 6 ・Bだけ 0
+  変化 ['dbl_ui.json::DBUI-03', 'FAIL', 'PASS']
+  変化 ['dbl_ui.log::DBUI-03', 'FAIL', 'PASS']
+  変化 ['f28.json::F28-02', 'PASS', 'FAIL']
+  変化 ['f28.log::F28-02', 'PASS', 'FAIL']
+  Aだけ ['dbui03_rerun/ze6_a.json::DBUI-03', 'PASS']
+  Aだけ ['dbui03_rerun/ze6_a.log::DBUI-03', 'PASS']
+  Aだけ ['dbui03_rerun/ze7_a.json::DBUI-03', 'PASS']
+  Aだけ ['dbui03_rerun/ze7_a.log::DBUI-03', 'PASS']
+  Aだけ ['dbui03_rerun/ze7_b.json::DBUI-03', 'PASS']
+  Aだけ ['dbui03_rerun/ze7_b.log::DBUI-03', 'PASS']
+  Bの不合格 30
+    bp2_api.json::BP2-A02
+    bp2_api.json::BP2-A05
+    bp2_api.log::BP2-A02
+    bp2_api.log::BP2-A05
+    bp4_commit.json::BP4-08
+    bp4_commit.log::BP4-08
+    bp5_map.log::MAP-13
+    bui.json::UI-02
+    bui.json::UI-03
+    bui.json::UI-05
+    bui.log::UI-02
+    bui.log::UI-03
+    bui.log::UI-05
+    f28.json::F28-02
+    f28.log::F28-02
+    mode_restore.json::M-3[physics-v1]
+    mode_restore.json::M-3[shadow]
+    mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]
+    mode_restore.json::M-4[shadow→legacy]
+    mode_restore.log::M-3
+    r44_hl.json::R44-坂田遼
+    r44_hl.log::R44-坂田遼
+    r46_hl.json::R46-05
+    r46_hl.log::R46-05
+    r47_hl.json::R47-09
+    r47_hl.log::R47-09
+    s2_open.json::L-1[直す前]
+    s2_open.json::L-2[直す前]
+    s2_open.json::U-4a[直した版]
+    s2_open.log::U-4a
+== map→map A {'FAIL': 1, 'INFO': 4, 'PASS': 35} B {'FAIL': 1, 'INFO': 4, 'PASS': 35}
+  同じ 40 ・合否が変わった 0 ・Aだけ 0 ・Bだけ 0
+  Bの不合格 1
+    bp5_map.json::MAP-13
+== r113save→r114save A {'PASS': 3} B {'PASS': 3}
+  同じ 3 ・合否が変わった 0 ・Aだけ 0 ・Bだけ 0
+  Bの不合格 0
