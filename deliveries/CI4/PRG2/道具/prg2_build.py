@@ -17,9 +17,14 @@ ATOMS = {'first', 'two', 'three', 'ahead', 'behind', 'r1', 'r2', 'r3', 'loaded',
 ATOM_PREFIX = ('cnt=', 'outs=', 'prevType=', 'prevResult=', 'prevVelDiff>=', 'reject=', 'src=', 'style=', 'ruleStyle=')
 MAX_PER_TIER = 6
 # PRG-1（計画 §10 D11 と D11 の直し）：記録に欄が無いので使わない原子・差し込み、使ってよい表示の長さ
-UNAVAILABLE_ATOMS = {'hasAlt', 'smallDelta', 'noEvidence', 'switchSide'}
-UNAVAILABLE_PREFIX = ('prevVelDiff>=',)
-UNAVAILABLE_SLOTS = {'velDiff'}
+UNAVAILABLE_ATOMS = {'hasAlt', 'smallDelta', 'noEvidence', 'switchSide', 'ibb'}   # ibb：exception に申告敬遠の値が無い（MANUAL・MANAGER・CENTER-02・FORK-HIGH だけ）
+UNAVAILABLE_PREFIX = ('prevVelDiff>=', 'style=', 'ruleStyle=')                      # 型の原子は型の家族 S.（PRG-2 から）で使う
+UNAVAILABLE_SLOTS = {'velDiff', 'finishPitch'}                                        # 決め球は記録に無い（既存の文面だけが使う）
+# 合意の段だけで使える原子・差し込み（要求の判断のときには、首振り・合意はまだ無い。§1 #3）
+AGREEMENT_ONLY_ATOMS = {'kept', 'pitchOnly', 'zoneOnly', 'maxRounds'}
+AGREEMENT_ONLY_PREFIX = ('reject=', 'src=')
+AGREEMENT_ONLY_SLOTS = {'agPitch', 'agZone'}
+PHASES_PRG1 = ('request', 'agreement')   # 記録の理由の段は request・agreement だけ（manual の段の理由は記録に無いので、監督の指定は requires の manual で表す）
 ALLOWED_TIERS = ('standard',)
 NEW_FAMILIES = ('C.', 'S.', 'O.', 'G.', 'F.')
 # 規則の条件（ci4Facts の名前）→ 原子（事実の語の門で、R. の文面と anchor の規則の条件を根拠に数える。行の欄から決まるカウント・走者・アウト・点差だけ。
@@ -28,7 +33,8 @@ COND2ATOM = {'first': ['first'], 'two': ['two'], 'three': ['three'], 'full': ['c
              'c00': ['cnt=0-0'], 'c01': ['cnt=0-1'], 'c02': ['cnt=0-2', 'two'], 'c10': ['cnt=1-0'], 'c11': ['cnt=1-1'], 'c12': ['cnt=1-2', 'two'],
              'c20': ['cnt=2-0'], 'c21': ['cnt=2-1'], 'c22': ['cnt=2-2', 'two'], 'c30': ['cnt=3-0', 'three'], 'c31': ['cnt=3-1', 'three'], 'c32': ['cnt=3-2', 'two', 'three'],
              'firstBase': ['r1'], 'second': ['r2'], 'third': ['r3'], 'loaded': ['loaded', 'r1', 'r2', 'r3'], 'dp': ['dpPossible', 'r1'], 'firstThird': ['r1', 'r3'], 'secondOnly': ['r2'],
-             'noneOut': ['outs=0'], 'oneOut': ['outs=1'], 'twoOut': ['outs=2'], 'close': ['close', 'late'], 'big': ['big'], 'tieLate': ['tie', 'late'], 'newPitcher': ['newPitcher']}
+             'noneOut': ['outs=0'], 'oneOut': ['outs=1'], 'twoOut': ['outs=2'], 'close': ['close', 'late'], 'big': ['big'], 'tieLate': ['tie', 'late']}
+#   newPitcher の条件は 1035 の lastArm（試合をまたいで残りうる）で決まるので根拠に数えない：投手の交代の語は文面か意味の requires の newPitcher（記録の行で決める）が要る
 # 事実の語の門：新しい文面にこの語があれば、どれかの原子が根拠（文面・意味の requires、R. の規則の条件、anchor の規則に共通の条件）に要る。
 #   原子の集まりが空の語は、PRG-1 では記録で確かめられないので使えない
 FACT_WORDS = [
@@ -58,25 +64,68 @@ FACT_WORDS = [
     (r'代打|左打者|右打者|左打ち|右打ち|スイッチ', set()),
     (r'首を振|首振り|サインに首', {'reject=1', 'reject=2', 'kept', 'pitchOnly', 'zoneOnly', 'maxRounds'}),
     (r'監督の指示|ベンチの指示|監督が指定|監督の指定', {'manual'}),
+    # PRG-1 の足し（計画 §10 D13）
+    (r'リードして|リードを守|勝ち越して|3点以上', {'big'}),
+    (r'ビハインド|負けている|追う展開|追いかける展開|劣勢', set()),
+    (r'[0-9０-９]+回|[一二三四五六七八九十]+回(表|裏)|延長', set()),   # 回の数は差し込み {inning} で出す（「一回外す」のような回数の語はよい）
+    (r'[01０１]ストライク|[0-2０-２]ボール', set()),                           # カウントの数は差し込み {count} で出す（2ストライク・3ボールは上の語）
+    (r'先頭打者|先頭の打者|左投手|右投手|サウスポー|初対戦|代走|盗塁|牽制|けん制|エンドラン|バント', set()),
+    (r'打者が代わ|新しい打者|打席に入ったばかり|打者が替わ', {'newBatter'}),
+    (r'合意|サインが決ま', None),   # 段の語：合意の段の文面だけ（下の phase_word_problems）
 ]
+# 前の球の語のあとの、前の球を言い表す語（前の球の語がある文面だけ）。どれかの原子が根拠に要る
+PREV_WORDS = [
+    (r'高め|高い', {'prevHigh'}), (r'低め|低い', {'prevLow'}), (r'外角|外寄り|アウトコース', {'prevOuter'}), (r'内角|内寄り|インコース', {'prevInner'}),
+    (r'空振り', {'prevResult=swing'}), (r'見逃し', {'prevResult=strike'}), (r'ファウル', {'prevResult=foul'}), (r'ボール球|ボールにな|ボールだった|見送', {'prevResult=ball', 'samePrevTake2'}),
+    (r'狙いから外れ|狙いを外れ|狙ったところに行か|ずれ|逆球|抜け', {'prevMissed'}),
+    (r'直球|ストレート|速球', {'prevType=st'}), (r'スライダー', {'prevType=sl'}), (r'カーブ', {'prevType=cv'}), (r'フォーク', {'prevType=fk'}), (r'チェンジアップ', {'prevType=ch'}),
+    (r'シュート', {'prevType=sh'}), (r'シンカー', {'prevType=sk'}), (r'カット', {'prevType=ct'}), (r'スプリット', {'prevType=sp'}),
+]
+PREV_RX = r'前の球|前球|直前の球|1球前|ひとつ前の球'
+MIND_RX = re.compile(r'(狙っ|待っ|迷っ)てい?る(。|、|ので|から|と|$)')   # 打者・投手の内心の断定（「〜の可能性」「〜に備える」の形だけ。§4）
 
 
 def atom_usable(a):
     return a not in UNAVAILABLE_ATOMS and not any(a.startswith(p) for p in UNAVAILABLE_PREFIX)
 
 
-def fact_word_problems(text, grounds):
-    """事実の語の門。grounds＝根拠の原子の集まり。足りない語の一覧を返す"""
+def agreement_only(a):
+    return a in AGREEMENT_ONLY_ATOMS or any(a.startswith(p) for p in AGREEMENT_ONLY_PREFIX)
+
+
+def neutral(text):
+    """事実の語の門で見る文：差し込みは行の値から作るので（数えるときの代表の値の語が門にかからないように）中立の印で埋める"""
+    return L.SLOT_RE.sub('◇', text)
+
+
+def ground_ok(need, grounds):
+    for a in need:
+        if a.endswith('*'):
+            if any(g.startswith(a[:-1]) for g in grounds): return True
+        elif a in grounds: return True
+    return False
+
+
+def prev_word_problems(text, grounds):
+    """前の球の語のあとに、前の球を言い表す語があれば、その原子が根拠に要る（同じ文の中＝前の球の語から句点まで）"""
+    bad = []
+    for m in re.finditer(PREV_RX, text):
+        tail = text[m.end():].split('。')[0]
+        for rx, need in PREV_WORDS:
+            if re.search(rx, tail) and not ground_ok(need, grounds): bad.append('前の球の' + rx.split('|')[0])
+    return bad
+
+
+def fact_word_problems(text, grounds, phase=None):
+    """事実の語の門。grounds＝根拠の原子の集まり。足りない語の一覧を返す。text は neutral() で埋めた文"""
     bad = []
     for rx, need in FACT_WORDS:
         if not re.search(rx, text): continue
-        ok = False
-        for a in need:
-            if a.endswith('*'):
-                if any(g.startswith(a[:-1]) for g in grounds): ok = True
-            elif a in grounds: ok = True
-        if not ok: bad.append(rx.split('|')[0])
-    return bad
+        if need is None:
+            if phase != 'agreement': bad.append(rx.split('|')[0] + '（合意の段だけ）')
+            continue
+        if not ground_ok(need, grounds): bad.append(rx.split('|')[0])
+    return bad + prev_word_problems(text, grounds)
 
 
 def cond_atoms(conds):
@@ -138,7 +187,9 @@ def gate(R, newM, newV, tiers=ALLOWED_TIERS):
         if not anc: rej.append((mid, 'anchor（むすぶ規則）が無い')); continue
         badA = [a for a in anc if a not in codes]
         if badA: rej.append((mid, '知らない anchor の規則：' + ','.join(badA))); continue
-        if m.get('phase') not in ('request', 'agreement', 'manual'): rej.append((mid, '段が request・agreement・manual でない')); continue
+        if m.get('phase') not in PHASES_PRG1: rej.append((mid, '段が request・agreement でない')); continue
+        bad = [a for a in req if agreement_only(a)] if m.get('phase') != 'agreement' else []
+        if bad: rej.append((mid, '合意の段だけの原子を要求の段で使う：' + ','.join(bad))); continue
         badP = [a for a in anc if codes[a][3] != m.get('phase')]
         if badP: rej.append((mid, 'anchor の規則と段がちがう：' + ','.join(badP))); continue
         seenM.add(mid); meanings[mid] = m; okM.append(m)
@@ -162,12 +213,17 @@ def gate(R, newM, newV, tiers=ALLOWED_TIERS):
         cw = [w for w in L.CENTER_WORDS if w in text]
         if cw: rej.append((vid, '中央の語：' + ','.join(cw))); continue
         M_ = meanings[mid]
+        phase = codes[mid[2:]][3] if mid.startswith('R.') else M_.get('phase')
+        if phase != 'agreement':
+            bad = [a for a in req if agreement_only(a)] + [s for s in sl if s in AGREEMENT_ONLY_SLOTS]
+            if bad: rej.append((vid, '合意の段だけの原子・差し込みを要求の段で使う：' + ','.join(bad))); continue
+        if MIND_RX.search(L.filled(text)): rej.append((vid, '打者・投手の内心の断定（「〜の可能性」「〜に備える」の形にする）')); continue
         if mid.startswith('R.'): grounds = set(req) | cond_atoms(codes[mid[2:]][4])
         else:
             anc = [a for a in M_.get('anchor', '').split(',') if a]; common = None
             for a in anc: common = cond_atoms(codes[a][4]) if common is None else common & cond_atoms(codes[a][4])
             grounds = set(req) | set(a for a in M_.get('requires', '').split(',') if a) | (common or set())
-        fw = fact_word_problems(L.filled(text), grounds)
+        fw = fact_word_problems(neutral(text), grounds, phase)
         if fw: rej.append((vid, '事実の語に根拠の原子が無い：' + ','.join(fw))); continue
         n = len(L.filled(text)); lo, hi = L.TIERS[tier]
         if not lo <= n <= hi: rej.append((vid, f'字数 {n} が {tier}（{lo}〜{hi}）に合わない')); continue
@@ -256,6 +312,28 @@ def selftest():
         out.append((name, (want is None and len(okM) == 1 and got is None) or (want is not None and got is not None and got.startswith(want))))
     okM, okV, rej, _ = gate(R, [{'meaningId': 'C.t5', 'phase': 'request', 'anchor': 'code_a'}], [{'variantId': 'C.t5/1', 'meaningId': 'C.t5', 'text': '2ストライクまで来たので、{zone}の{pitch}で勝負を決めにいく。', 'tier': 'standard', 'requires': ''}])
     out.append(('anchored-variant-ok', len(okV) == 1 and not rej))
+    # PRG-1 の門の足し（計画 §10 D13）
+    R3 = R + [['code_c', 'g3', -1, 'request', ['newPitcher'], ['g'], [['C-1', '{pitcher}の{pitch}で入る。']]]]
+    c3 = [('slot-count-neutral', 'R.code_a', '{count}から{zone}の{pitch}を使って勝負を決めにいく形をとる。', '', None),
+          ('agree-slot-in-request', 'R.code_a', '{agZone}の{agPitch}に落ち着くので、そこから組み立てて勝負する。', '', '合意の段だけの原子・差し込み'),
+          ('agree-atom-in-request', 'R.code_a', '要求を通したので、{zone}の{pitch}でそのまま勝負を決めにいく。', 'kept', '合意の段だけの原子・差し込み'),
+          ('agree-word-in-request', 'R.code_a', '捕手と投手が合意しやすい{zone}の{pitch}で勝負を決めにいく。', 'two', '事実の語に根拠の原子が無い'),
+          ('agree-ok', 'R.code_b', '首を振られたが、{agZone}の{agPitch}で合意する形にまとめた。', 'reject=1', None),
+          ('mind-assertion', 'R.code_a', '打者は直球を待っている。だから{zone}の{pitch}で外して勝負する。', 'two', '打者・投手の内心の断定'),
+          ('prev-descriptor-mismatch', 'R.code_a', '前の球が低めだったので、{zone}の{pitch}で目線を上げて勝負する。', 'prevHigh', '事実の語に根拠の原子が無い'),
+          ('prev-descriptor-ok', 'R.code_a', '前の球が低めだったので、{zone}の{pitch}で目線を上げて勝負する。', 'prevLow', None),
+          ('inning-digits', 'R.code_a', '9回なので、追い込んでから{zone}の{pitch}で慎重に勝負を決める。', 'two', '事実の語に根拠の原子が無い'),
+          ('count-digits', 'R.code_a', '1ボールからでも、追い込んで{zone}の{pitch}で勝負を決めにいく。', 'two', '事実の語に根拠の原子が無い'),
+          ('newpitcher-cond-not-ground', 'R.code_c', '投手が代わったばかりなので、{zone}の{pitch}で様子を見ながら入る。', '', '事実の語に根拠の原子が無い'),
+          ('newpitcher-atom-ok', 'R.code_c', '投手が代わったばかりなので、{zone}の{pitch}で様子を見ながら入る。', 'newPitcher', None),
+          ('style-atom', 'R.code_a', '追い込んだので、この捕手らしく{zone}の{pitch}で勝負を決めにいく。', 'style=3', '記録に欄が無い原子'),
+          ('finish-slot', 'R.code_a', '追い込んだので、最後の{finishPitch}につなぐ{zone}の{pitch}を投げる。', '', '記録に欄が無い差し込み')]
+    for name, mid, text, req, want in c3:
+        _, okV, rej, _ = gate(R3, [], [{'variantId': 'T3-' + name, 'meaningId': mid, 'text': text, 'tier': 'standard', 'requires': req}])
+        got = rej[0][1] if rej else None
+        out.append((name, (want is None and got is None and len(okV) == 1) or (want is not None and got is not None and got.startswith(want))))
+    okM, _, rej, _ = gate(R3, [{'meaningId': 'G.t6', 'phase': 'request', 'anchor': 'code_a', 'requires': 'kept'}], [])
+    out.append(('meaning-agree-atom-in-request', not okM and bool(rej) and rej[0][1].startswith('合意の段だけの原子')))
     ok = all(v for _, v in out)
     print('PRG2_BUILD_SELFTEST', 'PASS' if ok else 'FAIL', json.dumps(dict(out), ensure_ascii=False))
     return ok
