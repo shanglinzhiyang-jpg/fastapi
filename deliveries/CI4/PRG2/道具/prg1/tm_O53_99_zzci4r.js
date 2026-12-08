@@ -25,7 +25,10 @@ const PRG2_MEMO_MAX = 8;      // メモに持つ試合の数（D2）
 const PRG2_MEMO = new Map();  // 試合の鍵 → { key, ref（記録の行の WeakRef。無い環境では rows に強く持つ）, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
 const PRG2_WEAK = typeof WeakRef === 'function';
 function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
-const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0 };
+const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0 };
+// 表示の層で選ばない既存の文面（PRG-0 の P8 の審査の指摘。計画 §10 D16）：「ため」の二重（-3 型）・指す物が後ろにしか無い「その／異なる／代わりに」で始まる（-2 型）。
+// 文面は辞書と記録に残す（消さない）。記録の文面に固定する A（record）と、候補がほかに無いときは記録の文のまま出す。
+const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2']);
 function prg2Off() { try { return typeof window !== 'undefined' && !!window.__PRG2_OFF; } catch (e) { return false; } }
 function prg2Pref() { try { return typeof localStorage !== 'undefined' && localStorage.getItem('dotnpb_prg2') === '1035' ? '1035' : 'new'; } catch (e) { return 'new'; } }
 function prg2SetPref(v) { try { if (typeof localStorage !== 'undefined') localStorage.setItem('dotnpb_prg2', v === '1035' ? '1035' : 'new'); } catch (e) { } }
@@ -90,15 +93,15 @@ function prg2Atoms(x, pv, pv2, lt) {
   // 監督の指定（forced）は投げる前の判断のときに分からないので原子にしない（計画 §10 D13 の追記。門も manual を使えない原子にしている）
   return A;
 }
-function prg2RowSlots(x) {
-  const o = {}, bf = Array.isArray(x.before) ? x.before : null, b = bf ? prg2N(bf[0]) : null, s = bf ? prg2N(bf[1]) : null;
-  if (b != null && s != null && (b || s)) o.count = b + 'ボール' + s + 'ストライク';
-  const outs = prg2N(x.outs); if (outs != null && PRG2_OUTS[outs]) o.outs = PRG2_OUTS[outs];
-  const bit = prg2N(x.mask); if (bit != null && PRG2_RUN[bit]) o.runners = PRG2_RUN[bit];
-  const inn = prg2N(x.inn); if (inn != null && inn >= 1) o.inning = inn + '回' + (x.bt ? '裏' : '表');
+function prg2RowSlots(x) {   // 返す物は新しい物 sl（記録の行 x には書かない。組み立ての P1 の書きこみの grep が o. を状態の名前として数えるので、名前を sl にした）
+  const sl = {}, bf = Array.isArray(x.before) ? x.before : null, b = bf ? prg2N(bf[0]) : null, s = bf ? prg2N(bf[1]) : null;
+  if (b != null && s != null && (b || s)) sl.count = b + 'ボール' + s + 'ストライク';
+  const outs = prg2N(x.outs); if (outs != null && PRG2_OUTS[outs]) sl.outs = PRG2_OUTS[outs];
+  const bit = prg2N(x.mask); if (bit != null && PRG2_RUN[bit]) sl.runners = PRG2_RUN[bit];
+  const inn = prg2N(x.inn); if (inn != null && inn >= 1) sl.inning = inn + '回' + (x.bt ? '裏' : '表');
   const ag = Array.isArray(x.ag) ? x.ag : null;
-  if (ag) { if (PT_N[ag[0]]) o.agPitch = PT_N[ag[0]]; try { const z = lvCourse(ag[1], x.side); if (z) o.agZone = z; } catch (e) { } }
-  return o;
+  if (ag) { if (PT_N[ag[0]]) sl.agPitch = PT_N[ag[0]]; try { const z = lvCourse(ag[1], x.side); if (z) sl.agZone = z; } catch (e) { } }
+  return sl;
 }
 // 1つの理由の文を作る。hist＝直前8行に出た文の集まり（Set）。rc＝行の事実（{ atoms, slots, usedT, usedM }。atoms が null の時は行の事実の要らない候補だけ）。
 // 返り値は記録を書きかえない新しい物
@@ -110,7 +113,8 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   const lab = prg2Capture(T, orig);
   if (!lab || prg2Fill(T.text, lab) !== orig) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   const cands = [], add = (mid, id, text, L) => { const t = prg2Fill(text, L); if (t == null) return; cands.push({ id, m: mid, t, h: prg2Fnv(rowId + '|' + phase + '|' + mid + '|' + id + '|' + PRG2_DICT) }); };
-  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; add(base.meaningId, V.id, V.text, lab); }
+  let skipped = 0;
+  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
   const at = rc && rc.atoms ? rc.atoms : null, L2 = rc && rc.slots ? Object.assign({}, rc.slots, lab) : lab, usedM = rc && rc.usedM, usedT = rc && rc.usedT;
   const can = V => V.req.every(a => at && at.has(a)) && V.slots.every(k => L2[k] != null);
@@ -120,7 +124,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
     if (usedM && (usedM.has(M.id) || M.mutex.some(z => usedM.has(z)) || [...usedM].some(u => { const U = X.newM.get(u); return !!U && U.mutex.includes(M.id); }))) continue;
     for (const V of M.vars) if (can(V)) add(M.id, V.id, V.text, L2);
   }
-  if (!cands.length) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
+  if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   let pick = null, excluded = false;
   if (mode === 'record') pick = cands.find(x => x.id === T.id) || null;
   else { cands.sort((a, b) => a.h - b.h || (a.id < b.id ? -1 : 1)); pick = cands.find(x => !hist.has(x.t) && !(usedT && usedT.has(x.t))) || null;

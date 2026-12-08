@@ -1,0 +1,18 @@
+#!/bin/bash
+# CI4 PRG2 PRG-1：列の台本が読みこむ共通の値（計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §6・§8・§10 D11・D13・D15・D16）。PRG-0 の prg0_env.sh を写した。書いた時刻はファイルの保存の時刻を見ること。
+# 版：O57zh3a・headless171a（prg2-1.0・辞書 prg2-d1）。土台：O57zh2a・headless170a（PRG-0。土台の出力は $S/out/prg2/prg0/t）。
+S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
+NAME=O57zh3a; HD=headless171a; BN=O57zh2a; BHD=headless170a; BT=$S/out/prg2/prg0/t
+H=$S/out/prg2/prg1/t; Q=$S/out/prg2/prg1/q; mkdir -p $H $Q
+P=/home/user/fastapi/deliveries/CI4/PRG2; T=$P/道具/prg1; T0=$P/道具/prg0; DICT=$P/辞書/新; D=/home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き
+K=/home/user/fastapi/.claude/skills/dot-npb-design/scripts; ST=$S/out/r76/pq_state.json
+F0=$S/out/dot-npb.$BN.html; F1=$S/out/dot-npb.$NAME.html
+# AI の設定の組（PRG-0 と同じ。AI3b は D14 の直しの組＝捕手の対抗策 2）
+AI1='{"batterBrain":1,"pitcherBrain":1,"counterLead":1,"pitchEngine":1}'
+AI2='{"batterBrain":1,"pitcherBrain":1,"counterLead":2,"pitchEngine":1}'
+AI3b='{"batterBrain":1,"pitcherBrain":2,"counterLead":2,"pitchEngine":1}'
+AI4='{"batterBrain":2,"pitcherBrain":2,"counterLead":2,"pitchEngine":1}'
+AI5='{"duelLearning":0}'
+oth() { pgrep -fa '^bash (\S*/)?heavy\.sh( |$)' | grep -v $$ | wc -l; }
+run() { local cls=$1 n=$2 to=$3; shift 3; echo "==> $n $(date +%T) others=[$(oth)]"; ( cd $S/harness && bash heavy.sh $cls timeout $to "$@" ) > $H/$n.log 2>&1; local rc=$?
+  echo "EXIT $n $rc end=$(date +%T) others_end=[$(oth)]"; grep -av '^heavy.sh' $H/$n.log | grep -aE '^PRG1_|^PRG0_|^PASS|^FAIL|^UNVERIFIED|^SUMMARY|^SAME|^ERR|_DONE|STOP|"hash"' | tail -6 | cut -c1-300; }

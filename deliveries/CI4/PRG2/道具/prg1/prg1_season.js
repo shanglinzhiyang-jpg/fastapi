@@ -12,10 +12,11 @@
 //   ・差し込みの値：文面の差し込み（球種・コース・投手・前の球種・決め球）は記録の文から読みもどした値と同じ。行の欄の差し込み（カウント・アウト・走者・回・合意の球種とコース）は、
 //     この道具で記録の行から作った値と同じ（読みもどしもこの道具の中の別の実装）。中央の語・中央のコースの値なし（手動の指定の球は別に数える）。
 //   ・深い監査（ci4Audit）の写し：新しい文面の理由は記録の理由のまま渡す（ci4Audit は 1,035 の文面の決まりで確かめる道具なので。新しい文面の事実は上の別の実装で確かめる）。
-//   ・発火の数：文面 ID ごと・意味 ID ごとに、試合で選ばれた回数（ok の物）。選ばれずに記録の文に戻った物は理由ごとに数える。
+//   ・発火の数：文面 ID ごと・意味 ID ごとに、試合で選ばれた回数（ok の物）。新しい文面ごとの確かめの不成立の数（nw.badV。1回でもあれば発火確認済みにしない）。選ばれずに記録の文に戻った物は理由ごとに数える。
 //   ・辞書：--dict の TSV（意味_*.tsv・文面_*.tsv）を読み、エンジンに入った辞書（PRG2_NEW_MEANINGS・PRG2_NEW_VARIANTS）と ID・文・requires が同じかを数える。
 //   ・例外の球（計画 §10 D15）：PRG2 の出力 0 が決まり（分類 exc＝出力のあった例外の行の数）。出力の無い例外の行は理由ごとの確かめ・A を飛ばし、数（excReasons・Aexc）を別に出す。
 //     Repeat-8 の窓は、出力の無い行では画面に出る記録の文を入れる。
+//   ・選ばない既存の文面（計画 §10 D16）が選ばれた数 skipSel（0 が決まり。道具の側の一覧で数える）。
 //   ・E1（--e1 1）：シーズンの全部の行で、判断のときの写し（finalEvidence のときの st）と記録の行の欄が同じ（単体の E1 と同じ包み）。
 //  書いた時刻はファイルの保存の時刻を見ること。
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
@@ -32,11 +33,12 @@ const E1 = `(() => { const P = new WeakMap(), st = { rows: 0, noSnap: 0, bad: 0,
   const fc = finalCommit; finalCommit = function (s1, q) { const ret = fc.apply(this, arguments); try { const t = q && q.final1035; if (t && Array.isArray(t.reason) && t.reason.length) { st.rows++; const sn = P.get(t.reason[0]); if (!sn) st.noSnap++; else { let b = false; for (const k of Object.keys(sn)) { if (JSON.stringify(sn[k]) !== JSON.stringify(t[k])) { st.byField[k] = (st.byField[k] || 0) + 1; b = true; if (st.ex.length < 6) st.ex.push({ id: t.id, k, snap: sn[k], rec: t[k] }); } } if (b) st.bad++; } } } catch (e) { st.err++; } return ret; };
   return 'ok'; })()`;
 const CHK = `window.__prg1chk = function (N, key) {
+  const SKIP_TPL = ['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2'];   // 道具の側の一覧（エンジンの一覧を読まない）
   const g = (N.S.ai1035.recent || []).find(x => x && x.key === key); if (!g) return null;
   const D = window.__PRG1_DICT, X = prg2Index(), M = prg2Game(g, 'select'), pname = id => { const p = N && N.L && N.L.players && N.L.players[id]; return p ? p.n : undefined; };
   const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
-    nw: { n: 0, nR: 0, nM: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, ex: [] },
-    ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} } };
+    nw: { n: 0, nR: 0, nM: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
+    ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} }, skipSel: 0 };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
   // ---- この道具の中の別の実装：差し込みの読みもどし・行の欄の値・事実の原子 ----
   const esc = s => String(s).replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
@@ -91,9 +93,10 @@ const CHK = `window.__prg1chk = function (N, key) {
       const c1 = isNew ? { ...r } : { ...r, text: y ? y.text : r.text, template: y ? y.variantId : r.template }; if (d) CI4_DEEP.set(c1, d); rn.push(c1);
       if (isNew) o.nw.keptInView++;
       if (!y) { o.noOut++; o.ex.length < 20 && o.ex.push({ k: 'noOut', id: x.id, j }); return; }
+      if (y.ok && SKIP_TPL.includes(y.variantId)) { o.skipSel++; o.ex.length < 20 && o.ex.push({ k: 'skipSel', id: x.id, j, v: y.variantId }); }   // 選ばない既存の文面（計画 §10 D16）が選ばれた数。0 が決まり
       if (y.ok) { o.fired.v[y.variantId] = (o.fired.v[y.variantId] || 0) + 1; o.fired.m[y.meaningId] = (o.fired.m[y.meaningId] || 0) + 1; } else o.fired.fb[y.why] = (o.fired.fb[y.why] || 0) + 1;
       if ((y.phase === 'agreement') !== (r.phase === 'agreement')) o.cls.phase++;
-      const ex = (k, e) => { o.nw.ex.length < 30 && o.nw.ex.push({ k, id: x.id, j, v: y.variantId, ...e }); };
+      const ex = (k, e) => { o.nw.badV[y.variantId] = (o.nw.badV[y.variantId] || 0) + 1; o.nw.ex.length < 30 && o.nw.ex.push({ k, id: x.id, j, v: y.variantId, ...e }); };   // badV：新しい文面ごとの確かめの不成立（発火確認済みから除く）
       // 意味の照らし（a）：既存の文面は記録の規則の R.。新しい文面は下で別に見る
       if (!isNew) { if (y.meaningId !== 'R.' + r.code) { o.a++; o.ex.length < 20 && o.ex.push({ k: 'a', id: x.id, j }); } }
       else {
@@ -186,8 +189,8 @@ const CHK = `window.__prg1chk = function (N, key) {
   const gz = call ? zlib.createGzip({ level: 6 }) : null, ws = call ? fs.createWriteStream(outP + '.games.jsonl.gz') : null; if (gz) gz.pipe(ws);
   const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, noOut: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 },
     cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedNotM: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
-    nw: { n: 0, nR: 0, nM: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, ex: [] },
-    ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} } };
+    nw: { n: 0, nR: 0, nM: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
+    ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} }, skipSel: 0 };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   const addMap = (dst, src) => { for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v; };
   let lastAdv = null;
@@ -213,9 +216,9 @@ const CHK = `window.__prg1chk = function (N, key) {
       for (const v of ['orig', 'prg2']) { for (const [k, x] of Object.entries(C.d[v].ck)) addArr(agg.d[v], k, x); for (const [k, x] of Object.entries(C.d[v].cd)) addArr(agg.d[v + 'Cond'], k, x); for (const [k, x] of Object.entries(C.d[v].deep)) if (typeof x === 'number') agg.d.deep[v][k] = (agg.d.deep[v][k] || 0) + x; }
       for (const [k, v] of Object.entries(C.nw)) { if (typeof v === 'number') agg.nw[k] += v; }
       for (const k of ['slotT', 'slotRow']) { agg.nw[k][0] += C.nw[k][0]; agg.nw[k][1] += C.nw[k][1]; }
-      addMap(agg.nw.slotBy, C.nw.slotBy); for (const e of C.nw.ex) if (agg.nw.ex.length < 40) agg.nw.ex.push({ game: g.key, ...e });
+      addMap(agg.nw.slotBy, C.nw.slotBy); addMap(agg.nw.badV, C.nw.badV); for (const e of C.nw.ex) if (agg.nw.ex.length < 40) agg.nw.ex.push({ game: g.key, ...e });
       agg.ia.rows += C.ia.rows; agg.ia.engOnlyRows += C.ia.engOnlyRows; agg.ia.err += C.ia.err || 0; addMap(agg.ia.engOnly, C.ia.engOnly); addMap(agg.ia.iaOnly, C.ia.iaOnly); for (const e of C.ia.ex) if (agg.ia.ex.length < 20) agg.ia.ex.push({ game: g.key, ...e });
-      addMap(agg.fired.v, C.fired.v); addMap(agg.fired.m, C.fired.m); addMap(agg.fired.fb, C.fired.fb);
+      agg.skipSel += C.skipSel; addMap(agg.fired.v, C.fired.v); addMap(agg.fired.m, C.fired.m); addMap(agg.fired.fb, C.fired.fb);
       // 主体（forced は M、ほかは要求 C・合意 P）
       const rows = G.rows.map(x => { if (x.forced) agg.cls.forcedRows++;
         for (const y of x.reasons) { const want = x.forced ? 'M' : y.phase === 'agreement' ? 'P' : 'C'; if (y.actor !== want) { agg.cls.actorBad++; if (x.forced) agg.cls.forcedNotM++; } }
@@ -242,6 +245,6 @@ const CHK = `window.__prg1chk = function (N, key) {
     errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
   fs.writeFileSync(outP + '.json', JSON.stringify(o));
   const nwBad = ['reqBad', 'ruleBad', 'anchorBad', 'phaseBad', 'mReqBad', 'fbBad', 'onceBad', 'mutexBad', 'unknown', 'center'].reduce((s, k) => s + agg.nw[k], 0) + agg.nw.slotT[1] + agg.nw.slotRow[1];
-  console.log('PRG1_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} new=${agg.nw.n}(R ${agg.nw.nR}・意味 ${agg.nw.nM}) newBad=${nwBad} iaEngOnly=${agg.ia.engOnlyRows} firedV=${Object.keys(agg.fired.v).length} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} p9=${agg.p9.sameBad}/${agg.p9.tierBad} e1=${e1r ? [e1r.rows, e1r.noSnap, e1r.bad, e1r.err] : '-'} dictChk=${JSON.stringify(dictChk)} ms=${o.ms}`);
+  console.log('PRG1_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} new=${agg.nw.n}(R ${agg.nw.nR}・意味 ${agg.nw.nM}) newBad=${nwBad} iaEngOnly=${agg.ia.engOnlyRows} firedV=${Object.keys(agg.fired.v).length} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} skipSel=${agg.skipSel} p9=${agg.p9.sameBad}/${agg.p9.tierBad} e1=${e1r ? [e1r.rows, e1r.noSnap, e1r.bad, e1r.err] : '-'} dictChk=${JSON.stringify(dictChk)} ms=${o.ms}`);
   process.exit(0);
 })().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
