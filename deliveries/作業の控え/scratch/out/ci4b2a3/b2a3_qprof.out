@@ -1,0 +1,30 @@
+B2A_QP_AFTER_PRG1 21:54:39
+B2A_Q_HOLD 21:54:41 markers zh.21213 zh.21214
+B2A_Q_WAIT quiet=1 waited=140s others=0 21:57:01
+==> prof_headless169_legacy_1 21:57:01 others=[0] quiet=1 load=1.14
+EXIT prof_headless169_legacy_1 0 end=21:57:19 others_end=[0] load=1.16
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":16556.47461,"cpuMs":22933.834,"games":127,"autoN":40990}
+==> prof_headless169_strict_1 21:57:19 others=[0] quiet=1 load=1.16
+EXIT prof_headless169_strict_1 0 end=21:57:38 others_end=[0] load=1.12
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":17629.288215,"cpuMs":24686.906,"games":128,"autoN":41343}
+==> prof_headless168_legacy_1 21:57:38 others=[0] quiet=1 load=1.12
+EXIT prof_headless168_legacy_1 0 end=21:57:56 others_end=[0] load=1.16
+B2A_PERF {"hd":"headless168","what":"time","mode":"legacy","seed":21,"n":20,"ms":16435.368058,"cpuMs":22982.04,"games":127,"autoN":40990}
+==> prof_headless168_strict_1 21:57:56 others=[0] quiet=1 load=1.16
+EXIT prof_headless168_strict_1 0 end=21:58:15 others_end=[0] load=1.26
+B2A_PERF {"hd":"headless168","what":"time","mode":"strict","seed":21,"n":20,"ms":18068.573172,"cpuMs":25187.566,"games":128,"autoN":41343}
+==> prof_headless168_strict_2 21:58:15 others=[0] quiet=1 load=1.26
+EXIT prof_headless168_strict_2 0 end=21:58:34 others_end=[0] load=1.19
+B2A_PERF {"hd":"headless168","what":"time","mode":"strict","seed":21,"n":20,"ms":17133.4652,"cpuMs":23960.012,"games":128,"autoN":41343}
+==> prof_headless168_legacy_2 21:58:34 others=[0] quiet=1 load=1.19
+EXIT prof_headless168_legacy_2 0 end=21:58:51 others_end=[0] load=1.47
+B2A_PERF {"hd":"headless168","what":"time","mode":"legacy","seed":21,"n":20,"ms":15950.907261,"cpuMs":22297.886,"games":127,"autoN":40990}
+==> prof_headless169_strict_2 21:58:51 others=[0] quiet=1 load=1.47
+EXIT prof_headless169_strict_2 0 end=21:59:09 others_end=[0] load=1.40
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":16617.664339,"cpuMs":23513.933,"games":128,"autoN":41343}
+==> prof_headless169_legacy_2 21:59:09 others=[0] quiet=1 load=1.40
+EXIT prof_headless169_legacy_2 0 end=21:59:27 others_end=[0] load=1.31
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":16879.988719,"cpuMs":23075.689,"games":127,"autoN":40990}
+B2A_QP_RUNS_DONE 21:59:27
+B2A_Q_RELEASE 21:59:27
+B2A_Q_DONE 21:59:27

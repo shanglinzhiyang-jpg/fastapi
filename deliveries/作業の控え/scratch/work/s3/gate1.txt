@@ -1,0 +1,98 @@
+意味 提案 144 通過 130／文面 提案 1171 通過 1089 落ち 96 重複 {}（待った秒 0）
+意味ごとの通った文面：C.ahead_push 6、C.behind_power 4、C.behind_zone 5、C.c01_shortcut 3、C.c02_edge 5、C.c10_edge 4、C.c11 5、C.c22 5、C.first_probe 5、C.full 5、C.two_empty 4、C.two_high 5、C.two_no_waste 3、C.two_whiff 6、F.early_obs 4、F.intent_thin 6、F.pair_new 5、F.reliever_obs 5、F.sample_first 5、F.sample_mid 5、F.sample_two 5、F.ump_thin 5、G.close_call 5、G.limit_kept 4、G.limit_pitch 4、G.limit_zone 4、G.retain_once 6、G.retain_twice 4、G.risk_kept 5、G.risk_limit 4、O.take2_zone 5、R.abe_01_finish_shortcut 3、R.abe_02_edge_attack 3、R.abe_32_attack_control 2、R.abe_inside 6、R.abe_lead 2、R.abe_no_waste 2、R.abe_power_override 3、R.agree_catcher_retain 6、R.agree_limit_fallback 6、R.agree_new_battery 6、R.agree_pitcher_command_alt 1、R.agree_pitcher_quality_alt 1、R.agree_reject_risky 4、R.agree_trust_not_override 4、R.ahead_attack 4、R.aik_balance 1、R.aik_runner 2、R.aik_tie_preference 3、R.bat_contact_vs_power 5、R.bat_on_deck_comparison 4、R.bat_pinch_hitter 3、R.bat_platoon_weapon 6、R.bat_zone_sample_sparse 6、R.best_command 3、R.best_ground 3、R.best_matchup 3、R.best_pitch 5、R.best_whiff 3、R.big_lead 5、R.change_to_break 2、R.command_bad 4、R.command_good 5、R.command_miss_cost 5、R.command_pitch_bad 4、R.count_00_take_prior 3、R.count_01_no_free_ball 4、R.count_02_edge_finish 5、R.count_10_recover_edge 3、R.count_11_value 5、R.count_22_walk_tradeoff 3、R.count_32_foul_escape 2、R.curve_to_fast 3、R.early_plan 4、R.fast_to_change 4、R.fast_to_fork 3、R.fatigue_command 3、R.fatigue_count 2、R.fatigue_lead 2、R.field_infield 3、R.field_outfield 3、R.field_park_hr 6、R.first_pitch_probe 4、R.fork_to_fast 2、R.foul_timing 1、R.fur_joint_shrink 6、R.fur_uncertain 2、R.height_avoid_hot 4、R.high_fast 6、R.high_to_low 4、R.inside_jam 6、R.inside_to_outside 5、R.ish_agreement 1、R.ish_agreement_edge 1、R.ish_block_confidence 2、R.ish_confidence 3、R.ish_pressure 1、R.ish_pressure_no_assume 2、R.joh_attack 1、R.joh_block 1、R.joh_finish 1、R.joh_margin 1、R.joh_tail_risk 1、R.late_close 3、R.late_tie 2、R.low_ground 5、R.low_to_high 4、R.nis_route 2、R.nis_route_02_finish 1、R.nis_route_skip_inefficient 2、R.nis_setup 2、R.no_out_efficiency 6、R.one_out_dp 4、R.one_out_third 2、R.outside_contact 5、R.outside_to_inside 4、R.pitch_fork_high_avoid 5、R.pitch_new_reliever_unknown 3、R.pitch_stamina_vs_quality 3、R.pitch_vertical_miss 4、R.power_count 2、R.power_hitter 5、R.prior_small 3、R.react_foul_oppo 2、R.react_foul_pull 2、R.react_foul_unclear 3、R.read_break 3、R.read_fast 4、R.read_inside 4、R.read_low 3、R.read_outside 3、R.read_take 4、R.recv_block_bad 2、R.recv_block_good 3、R.recv_frame_fatigue 3、R.recv_frame_low 5、R.recv_frame_side 5、R.recv_miss_catch 3、R.recv_steal_block_tradeoff 2、R.recv_ump_high 3、R.repeat_effective 4、R.run_empty_block_relax 3、R.run_fast_first 2、R.run_first_third_dp 2、R.run_first_twoouts 4、R.run_scoring_position_gap 5、R.run_slow_first 2、R.run_third_twoouts 3、R.runner_first_dp 4、R.runner_loaded 2、R.runner_second_hold 3、R.runner_steal 2、R.runner_third_block 4、R.runner_third_k 2、R.safe_candidate_tie 5、R.safe_no_result_bias 4、R.safe_unknown_not_claim 6、R.sat_probe_value_limit 2、R.score_bullpen_cost 2、R.score_lead_one_hr 3、R.score_lead_three_empty 2、R.score_tying_runner 2、R.score_walkoff_runner 1、R.seq_break_direction_reverse 4、R.seq_finish_reserve 5、R.seq_horizontal_same_height 4、R.seq_same_pitch_new_height 4、R.seq_same_zone_new_shape 4、R.seq_setup_no_extra_pitch 2、R.seq_tunnel_pair 4、R.seq_vertical_same_speed 5、R.setup_cancel 4、R.setup_fast 5、R.setup_high 3、R.setup_slow 3、R.side_avoid_hot 4、R.slider_to_fast 3、R.speed_gap 4、R.take_edge 3、R.tan_no_setup_high_leverage 1、R.tan_risk 2、R.tan_setup 5、R.tan_tunnel_setup 4、R.three_ball_control 1、R.trailing 4、R.tsu_new_pitcher_repertoire 1、R.tsu_primary_block_tradeoff 1、R.tsu_trajectory 1、R.tsu_weapon 2、R.two_ball_zone 4、R.two_out_batter 5、R.two_strike_chase 5、R.ump_low 3、R.ump_side 4、R.ump_tight 4、R.ump_unknown 6、R.weak_high 2、R.weak_inside 3、R.weak_low 3、R.weak_outside 3、R.whiff_repeat 1、R.yan_ground 3、R.yan_pitcher 3、R.yan_pitcher_ground_not_forced 1、R.yan_runner 3、R.yan_runner_third_fly_avoid 1、R.yan_twoout_no_dp 2、R.yan_weak 2、S.abe_ahead 4、S.abe_edge 4、S.abe_finish 3、S.abe_first 3、S.abe_firsttake 4、S.abe_full 4、S.abe_inside 5、S.abe_lead 4、S.abe_nowaste 4、S.abe_power 4、S.abe_shortcut 4、S.abe_threeball 4、S.abe_weak 3、S.aik_batter 4、S.aik_release 4、S.aik_runner 4、S.aik_tie 5、S.fur_first 4、S.fur_joint 2、S.fur_pitchweak 4、S.fur_shrink 5、S.fur_uncertain 4、S.fur_update 3、S.hid_basic 3、S.hid_execution 4、S.hid_hit 4、S.hid_keep 4、S.hid_learn 4、S.hid_pinch 3、S.hid_recover 4、S.hid_step 4、S.hid_young 4、S.hos_detail 4、S.hos_observe 4、S.hos_prior 4、S.hos_recent 2、S.hos_similar 4、S.hos_split 4、S.ish_axis 5、S.ish_block 4、S.ish_low 1、S.ish_pair 4、S.ish_pinch 3、S.ish_repertoire 4、S.ish_zone_fix 3、S.ito_command 4、S.ito_guard 4、S.ito_limit 4、S.ito_pressure 4、S.ito_repeat 4、S.joh_attack 2、S.joh_bias 4、S.joh_block 4、S.joh_finish 3、S.joh_margin 4、S.joh_miss 3、S.joh_tail 4、S.nis_back 4、S.nis_direct 3、S.nis_finish 4、S.nis_miss 3、S.nis_route 4、S.nis_strikeout 4、S.nom_deck 3、S.nom_lineup 4、S.nom_memory 4、S.nom_order 3、S.nom_repeat 4、S.nom_shape 3、S.sat_foul_dir 4、S.sat_foul_open 4、S.sat_prior 5、S.sat_settle 4、S.sat_take 3、S.sat_test 4、S.tan_cycle 4、S.tan_deceive 4、S.tan_finish 4、S.tan_height 4、S.tan_memory 4、S.tan_out 4、S.tan_reroute 4、S.tan_reverse 4、S.tan_risk 4、S.tan_samecount 4、S.tan_setup 4、S.tsu_block 4、S.tsu_blockswap 4、S.tsu_count 5、S.tsu_ready 4、S.tsu_shape 4、S.tsu_today 4、S.tsu_trust 3、S.tsu_weapon 4、S.yan_fit 4、S.yan_ground 4、S.yan_runner 4、S.yan_soft 4、S.yan_twoout 2
+落ち	O.prev_high_low	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：high_to_low	
+落ち	O.prev_low_high	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：low_to_high	
+落ち	O.prev_in_out	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：inside_to_outside	
+落ち	O.prev_out_in	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：outside_to_inside	
+落ち	O.speed_gap	O. の意味は状況の原子を requires に持つ（版3：anchor の規則の条件だけでは通さない）	
+落ち	O.fast_change	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：fast_to_change	
+落ち	O.foul_change	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：foul_timing	
+落ち	O.foul_unclear	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：react_foul_unclear	
+落ち	O.miss_switch	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：command_pitch_bad	
+落ち	O.reliever_new	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：pitch_new_reliever_unknown	
+落ち	O.dp_ground	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：runner_first_dp,one_out_dp	
+落ち	O.third_catch	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：runner_third_block	
+落ち	O.loaded_three	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：run_loaded_threeballs	
+落ち	O.late_tie	O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：late_tie	
+落ち	O.prev_high_low/1	登録されていない意味	前の球は高めだった。高めを見せたあとの一球として、低めに投げて打者の目線を変える。
+落ち	O.prev_high_low/2	登録されていない意味	追い込んだ場面で、前の球では高めを見せている。ここは低めを使い、打者の目線を下へ動かす。
+落ち	O.prev_high_low/3	登録されていない意味	{count}。低めで目線を変える一球にする。前の球が高めで、その高さを見せたあとだからだ。
+落ち	O.prev_high_low/4	登録されていない意味	前の球は高めで空振りを取った。高めを見せたその次は、低めに投げて目線の高さを変えさせる。
+落ち	O.prev_high_low/6	登録されていない意味	{inning}、前の球では高めを見せました。その次の一球なので、低めに投げて打者の目線を変えます。
+落ち	O.prev_low_high/1	登録されていない意味	前の球は低めに投げた。打者の意識が低めに強く向いた可能性があるので、次は高めで目線を変える。
+落ち	O.prev_low_high/2	登録されていない意味	2ストライクと追い込み、前の球は低めだった。低めへの意識が強まった可能性を見て、高めで目線を外す。
+落ち	O.prev_low_high/4	登録されていない意味	前の球は低めの見逃しストライク。低めを意識させた可能性があるので、今度は高めで目線を動かす。
+落ち	O.prev_low_high/5	登録されていない意味	前の球は低めをファウルにされた。低めへの意識が強まったかもしれず、高めに投げて目線を変える。
+落ち	O.prev_low_high/6	登録されていない意味	{outs}の場面で、前の球は低めを攻めました。低めへの意識が強まった可能性に備えて、高めで目線を変えます。
+落ち	O.prev_in_out/1	登録されていない意味	前の球で内角を意識させた。続く一球は外角に投げて、打者の打点をずらしにいく。
+落ち	O.prev_in_out/2	登録されていない意味	カウントは2ストライク。前の球は内角だった。内角を意識させたあとなので、外角で打点をずらす。
+落ち	O.prev_in_out/4	登録されていない意味	ボール先行でも、前の球で内角を見せている。その意識を生かし、外角で打者の打点をずらしにいく。
+落ち	O.prev_in_out/5	登録されていない意味	前の球は内角をファウルにされた。内角を意識させたあとの外角で、打点をずらす。
+落ち	O.prev_in_out/6	登録されていない意味	外角で打点をずらす一球。走者{runners}の場面で、前の球には内角を使い、打者に内側を意識させている。
+落ち	O.prev_out_in/1	登録されていない意味	前の球も外角だった。外角が続いている配球なので、ここで内角へ切り替えて攻め方を変える。
+落ち	O.prev_out_in/2	登録されていない意味	2ストライクと追い込み、前の球は外角に投げた。外角が続いているため、ここは内角へ切り替える。
+落ち	O.prev_out_in/4	登録されていない意味	前の球は外角のボール球。外角が続いているところで、今度は内角へ攻めを切り替える。
+落ち	O.prev_out_in/5	登録されていない意味	前の球は外角で見逃しのストライクを取った。外角が続いたので、次は内角に切り替える。
+落ち	O.prev_out_in/6	登録されていない意味	{inning}、前の球まで外角が続いています。ここは配球を内角へ切り替えます。
+落ち	O.speed_gap/1	登録されていない意味	前の球は直球。その球速と差をつけられる{pitch}を選び、打者のタイミングをずらす。
+落ち	O.speed_gap/2	登録されていない意味	直前の球はカーブだった。速度の差が出る{pitch}を投げて、打者のタイミングを外しにいく。
+落ち	O.speed_gap/3	登録されていない意味	{count}。前の球のスライダーとは速度帯の異なる{pitch}で、打者のタイミングをずらす。
+落ち	O.speed_gap/4	登録されていない意味	前の球はファウルだった。直前と速度差がつく{pitch}を使い、打者のタイミングを合わせにくくする。
+落ち	O.speed_gap/6	登録されていない意味	{outs}の場面。前の球に直球を投げたので、球速の差を生かせる{pitch}でタイミングを外す。
+落ち	O.fast_change/1	登録されていない意味	前の球は直球。直球の速さを意識させておき、球速を落としたチェンジアップで緩急を生む。
+落ち	O.fast_change/2	登録されていない意味	2ストライクまで来て、前の球は直球。ここでチェンジアップを投げ、直球との緩急で勝負する。
+落ち	O.fast_change/3	登録されていない意味	{count}。前の球で直球を見せた。続くチェンジアップとの緩急で、打者のタイミングを外しにいく。
+落ち	O.fast_change/4	登録されていない意味	前の球の直球はファウル。速い球を意識させたところへ、緩いチェンジアップで緩急をつける。
+落ち	O.fast_change/6	登録されていない意味	走者{runners}。チェンジアップで緩急をつけます。前の球に直球を投げ、打者に直球のタイミングを意識させています。
+落ち	O.foul_change/1	登録されていない意味	前の球はファウルで、打者の対応がよくなってきた様子がある。そこで球種やコースを変更する。
+落ち	O.foul_change/2	登録されていない意味	追い込んだ場面だが、前の球はファウルにされた。対応が良くなっている様子なので、球種やコースを入れかえる。
+落ち	O.foul_change/3	登録されていない意味	{count}。前の球のファウルから、打者の対応が上向いている様子がうかがえる。同じ攻めを続けず、球種やコースを変える。
+落ち	O.foul_change/4	登録されていない意味	前の球の直球がファウルになった。対応の改善がうかがえるため、球種かコースを変えにいく。
+落ち	O.foul_change/5	登録されていない意味	{outs}で、前の球はファウル。打者が対応してきている可能性があるので、球種やコースを変更して攻め直す。
+落ち	O.foul_change/6	登録されていない意味	球種やコースを変えて攻めます。{inning}、前の球のファウルに打者の対応の改善が見えたためです。
+落ち	O.foul_unclear/1	登録されていない意味	前の球はファウル。ただ、それだけでは打者のタイミングが合っているかを断定できず、危険の小さい{pitch}で反応を見る。
+落ち	O.foul_unclear/2	登録されていない意味	追い込んだ場面。前の球のファウルだけでは、タイミングが合っているか決めきれない。危険の小さい{pitch}で反応を確かめる。
+落ち	O.foul_unclear/3	登録されていない意味	{count}。前の球がファウルになったが、タイミングを読み取るには材料が足りない。リスクの低い{pitch}で確かめる。
+落ち	O.foul_unclear/4	登録されていない意味	前の球は直球をファウルにされた。ファウル一つではタイミングを断定できないので、危険の小さい{pitch}で反応をうかがう。
+落ち	O.foul_unclear/5	登録されていない意味	危険を抑えた{pitch}で反応を確かめる。走者{runners}、前の球はファウルだったが、それだけでタイミングが合ったとは言えない。
+落ち	O.miss_switch/1	登録されていない意味	前の球は狙いから外れた。{prevPitch}の制球が落ち着かないので、ここは制球の利く{pitch}に球種を切り替える。
+落ち	O.miss_switch/2	登録されていない意味	追い込んだ場面で、前の球は狙いからずれた。{prevPitch}の制球が安定しないため、投げやすい{pitch}に切り替える。
+落ち	O.miss_switch/3	登録されていない意味	ボール先行のカウントで、前の球は狙いから外れている。{prevPitch}の制球に不安があり、制球しやすい{pitch}を選ぶ。
+落ち	O.miss_switch/4	登録されていない意味	{count}。前の球はコースがずれた。{prevPitch}の制球が定まらないので、制球しやすい{pitch}へ移る。
+落ち	O.miss_switch/5	登録されていない意味	前の球は狙いから外れてボール球になった。{prevPitch}の制球が不安定と見て、より制球しやすい{pitch}に切り替える。
+落ち	O.miss_switch/6	登録されていない意味	制球しやすい{pitch}に切り替えます。走者{runners}の場面で、前の球は狙ったところに行かず、{prevPitch}の制球が不安定なためです。
+落ち	O.reliever_new/1	登録されていない意味	継投で代わった投手が、この打者に投げる初球。今日の出来は見えていないため、制球しやすい{pitch}から状態を探る。
+落ち	O.reliever_new/2	登録されていない意味	走者{runners}で投手が代わった。新しい投手の今日の状態は分からないので、まず制球しやすい{pitch}で調子を確認する。
+落ち	O.reliever_new/3	登録されていない意味	{inning}、交代したばかりの投手です。当日の状態をまだ確かめていないので、制球しやすい{pitch}から入って様子を見ます。
+落ち	O.reliever_new/4	登録されていない意味	制球しやすい{pitch}から状態を確認する。{outs}で継投に入り、マウンドの投手の当日の状態がまだ見えていない。
+落ち	O.reliever_new/5	登録されていない意味	終盤の継投。代わったばかりの投手は当日の調子がつかめないため、制球しやすい{pitch}を使って状態を確かめる。
+落ち	O.dp_ground/1	登録されていない意味	2ストライクまで来た。一塁走者がいて併殺が取れる形なので、打者にゴロを打たせたい。
+落ち	O.dp_ground/2	登録されていない意味	ボール先行だが、併殺を取れる状況。打者にゴロを打たせて、一度に二つのアウトを奪いにいく。
+落ち	O.dp_ground/3	登録されていない意味	{count}、一塁に走者がいて、ダブルプレーの可能性がある。打球をゴロにさせる配球で併殺を狙う。
+落ち	O.dp_ground/4	登録されていない意味	前の球はファウル。一塁に走者を置き、併殺が取れる場面なので、ゴロを打たせにいく。
+落ち	O.dp_ground/5	登録されていない意味	ゴロを打たせて併殺を取りたい。{inning}、一塁に走者がいて、ゲッツーでアウトを二つ重ねられる場面だ。
+落ち	O.dp_ground/6	登録されていない意味	終盤に一塁走者を出した場面。併殺が取れる状況を生かし、打者にゴロを打たせます。
+落ち	O.third_catch/1	登録されていない意味	ボール先行のカウントで、三塁には走者がいる。後ろにそらせば失点につながるため、捕りやすい球を優先する。
+落ち	O.third_catch/2	登録されていない意味	{count}、三塁に走者を背負う。後逸の危険が大きい場面なので、捕球しやすい球を選ぶ。
+落ち	O.third_catch/3	登録されていない意味	終盤、三塁に走者がいる。後逸すれば得点を許すので、捕手が捕球しやすい球を優先する。
+落ち	O.third_catch/4	登録されていない意味	前の球はボール球。三塁に走者がいて後逸のリスクが高いため、捕りやすい球を選ぶ。
+落ち	O.third_catch/5	登録されていない意味	接戦の中で三塁に走者を置いている。後逸のリスクを避けるため、捕球しやすい球を優先して選ぶ。
+落ち	O.third_catch/6	登録されていない意味	捕球しやすい球を優先します。{inning}、三塁走者がいる場面で、後逸の危険を小さくしたいからです。
+落ち	O.loaded_three/1	登録されていない意味	満塁で3ボール。次のボールで押し出しになるので、ストライクを取りやすい球を選ぶ。
+落ち	O.loaded_three/2	登録されていない意味	満塁でフルカウント。ボールなら押し出しになるため、ストライクを取りやすい球で勝負する。
+落ち	O.loaded_three/3	登録されていない意味	{count}、走者は満塁。もう一つボールが続けば押し出しなので、ストライクの入りやすい球を優先する。
+落ち	O.loaded_three/4	登録されていない意味	{outs}満塁で3ボールまで来た。押し出しの1点を与えないよう、カウントを取りやすい球を使う。
+落ち	O.loaded_three/5	登録されていない意味	終盤に満塁、しかもカウントは3ボール。押し出しを避けることを優先し、制球しやすい球でストライクを狙う。
+落ち	O.late_tie/1	登録されていない意味	終盤の同点で追い込んだ。ここで走者を許したくないので、出塁につながりにくい候補を優先する。
+落ち	O.late_tie/2	登録されていない意味	同点の終盤で、カウントはボール先行。走者を出す危険を抑えたいので、出塁リスクの低い候補を選ぶ。
+落ち	O.late_tie/3	登録されていない意味	走者{runners}で迎えた終盤の同点。これ以上走者を増やしたくないので、出塁リスクの低い候補を優先する。
+落ち	O.late_tie/4	登録されていない意味	{count}、試合は終盤で同点。ここで打者を塁に出したくないので、出塁の可能性が低い候補を選ぶ。
+落ち	O.late_tie/5	登録されていない意味	前の球はファウル。終盤の同点で走者を出したくない場面なので、出塁リスクの低い候補を選ぶ。
+落ち	R.speed_gap/22	事実の語に根拠の原子が無い：前の球	ボール先行でも、直前の投球と球速に差がつく{pitch}を選び、タイミングを外しにいく。
+落ち	R.foul_timing/21	事実の語に根拠の原子が無い：前の球,前の球のファウル	追い込んだ場面。直前のファウルに対応の改善が見えるので、球種やコースを変えて攻め直す。
+落ち	R.foul_timing/24	事実の語に根拠の原子が無い：前の球,前の球のファウル	球種やコースを入れかえます。{outs}の場面で、直前のファウルから打者の対応の上向きがうかがえるためです。
+落ち	R.take_edge/22	事実の語に根拠の原子が無い：前の球,前の球のボール球	追い込んだ場面。直前の境界の球を見送られたので、ここはゾーン内で勝負する。
+落ち	R.whiff_repeat/21	事実の語に根拠の原子が無い：前の球,前の球の空振り	追い込んだ場面。直前の{prevPitch}で空振りを奪っており、有効だったこの球をもう一度使う。
+落ち	R.command_recover/21	事実の語に根拠の原子が無い：前の球	追い込んだ場面。直前の投球で制球が戻ってきた様子があり、無理のないコースで勝負する。
+落ち	R.command_recover/22	事実の語に根拠の原子が無い：前の球	{count}。直前の一球に制球の回復がうかがえるので、無理をしないコースから攻める。
+落ち	R.command_recover/23	事実の語に根拠の原子が無い：前の球	無理のないコースから勝負します。ボール先行のカウントですが、直前の投球で制球が戻りつつあります。

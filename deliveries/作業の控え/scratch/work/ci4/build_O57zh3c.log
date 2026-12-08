@@ -1,0 +1,4 @@
+variant O57zh3c: +34 modules (root=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90 target=O53)
+{"output": "dot-npb.O53.html", "output_sha256": "0b4c4e228af1b1e58d1404547272b1c09a1369b798e411a6707d128ee1446eec", "bytes": 51806609}
+patches=281 modules=167
+0b4c4e228af1b1e58d1404547272b1c09a1369b798e411a6707d128ee1446eec  /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/root90/var/O57zh3c/out/dot-npb.O57zh3c.html

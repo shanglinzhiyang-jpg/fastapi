@@ -1,0 +1,7 @@
+==> t6_2004 22:01:16 others=[5]
+EXIT t6_2004 0 end=22:05:43 others_end=[2]
+B2A_SEASON headless171c default 2004 601 season auto n=272854 req=0 agr=0 alt=0 act=8300/272854 bbPA 0.0928 kPA 0.1755 hrPA 0.0297 era 4.474 rG 4.664 fp 5d6892212688e021 122609ms
+==> t6_2011 22:05:43 others=[2]
+EXIT t6_2011 0 end=22:07:40 others_end=[2]
+B2A_SEASON headless171c default 2011 602 season auto n=259065 req=0 agr=0 alt=0 act=8113/259065 bbPA 0.0720 kPA 0.1769 hrPA 0.0119 era 2.884 rG 3.036 fp 0254afde9456ef57 115337ms
+B2A4_LANES_DONE t6 22:07:40

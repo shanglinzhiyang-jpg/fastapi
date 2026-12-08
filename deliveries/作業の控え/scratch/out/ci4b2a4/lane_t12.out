@@ -1,0 +1,4 @@
+==> t12 22:01:16 others=[1]
+EXIT t12 0 end=22:03:38 others_end=[3]
+PRG1_SEASON headless171c default 2004 601 call games=139 lost=1 rows=44190 reasons=118240 a=0 b=0/42083 new=76157(R 55286・意味 20871) newBad=0 iaEngOnly=0 firedV=880 center={"slot":0,"words":0,"rows":44166,"manualSlot":0} A=118240,0 rep8=173/21925/117526 skipSel=0 p9=0/0 e1=42006,0,0,0 dictChk={
+B2A4_LANES_DONE t12 22:03:38

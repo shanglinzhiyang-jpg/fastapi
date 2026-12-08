@@ -1,0 +1,17 @@
+==> build_b2a4 b2a4 O57zh3c 21:55:07
+PATCH_OK zzci4b
+SYNTAX OK
+-- 土台の mods との差
+Files work/prg1/mods_O57zh3b/tm_O53_99_zzci4b.js and work/ci4b2a4/mods_O57zh3c/tm_O53_99_zzci4b.js differ
+Only in work/ci4b2a4/mods_O57zh3c: tm_O53_99_zzci4d.js
+ALREADY
+O57zh3c 0b4c4e228af1b1e5
+EXIT rbc 0
+PATCH_OK
+T1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "moduleDiff": ["tm_O53_99_zzci4b.js", "tm_O53_99_zzci4d.js"], "headlessDiff": ["README.md", "engine.js"], "wrapped": ["getN"], "rngGrep": 0}
+html diff lines 27
+"output_sha256": "0b4c4e228af1b1e58d1404547272b1c09a1369b798e411a6707d128ee1446eec"
+refused/WARNING 0
+diff: work/prg1/mods_O57zh3b/in: No such file or directory
+diff: work/ci4b2a4/mods_O57zh3c/in: No such file or directory
+BUILD_B2A4_DONE b2a4 O57zh3c 21:55:26
