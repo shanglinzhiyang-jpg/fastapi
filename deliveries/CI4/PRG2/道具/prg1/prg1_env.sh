@@ -1,8 +1,8 @@
 #!/bin/bash
 # CI4 PRG2 PRG-1：列の台本が読みこむ共通の値（計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §6・§8・§10 D11・D13・D15・D16）。PRG-0 の prg0_env.sh を写した。書いた時刻はファイルの保存の時刻を見ること。
-# 版：O57zh3a・headless171a（prg2-1.0・辞書 prg2-d1）。土台：O57zh2a・headless170a（PRG-0。土台の出力は $S/out/prg2/prg0/t）。
+# 版：O57zh3b・headless171b（prg2-1.1・辞書 prg2-d1。D18 の直し。O57zh3a・headless171a は P1 の不合格〔1035 の区間の関数を呼ぶ〕で正式の試験に使わない）。土台：O57zh2a・headless170a（PRG-0。土台の出力は $S/out/prg2/prg0/t）。
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
-NAME=O57zh3a; HD=headless171a; BN=O57zh2a; BHD=headless170a; BT=$S/out/prg2/prg0/t
+NAME=O57zh3b; HD=headless171b; BN=O57zh2a; BHD=headless170a; BT=$S/out/prg2/prg0/t
 H=$S/out/prg2/prg1/t; Q=$S/out/prg2/prg1/q; mkdir -p $H $Q
 P=/home/user/fastapi/deliveries/CI4/PRG2; T=$P/道具/prg1; T0=$P/道具/prg0; DICT=$P/辞書/新; D=/home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き
 K=/home/user/fastapi/.claude/skills/dot-npb-design/scripts; ST=$S/out/r76/pq_state.json

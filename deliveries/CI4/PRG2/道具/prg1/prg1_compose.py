@@ -14,7 +14,7 @@ def load(p):
     except Exception: return None
 
 def p12(qdir, outF, quiet):
-    hd = {'new': 'headless171a', 'base': 'headless170a'}   # PRG-1（計画 §10 D16）
+    hd = {'new': 'headless171b', 'base': 'headless170a'}   # PRG-1（計画 §10 D16・D18：O57zh3b）
     runs = {}
     for tag, h, m in (('base_nocall', hd['base'], 'nocall'), ('new_nocall', hd['new'], 'nocall'), ('new_call', hd['new'], 'call')):
         runs[tag] = [load(os.path.join(qdir, f'perf_{h}_{m}_{k}.json')) for k in (1, 2, 3)]

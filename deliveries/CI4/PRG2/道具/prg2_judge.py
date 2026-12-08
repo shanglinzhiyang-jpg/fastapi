@@ -31,6 +31,15 @@
 #  ・P15：p15_review.txt に「判定：ship」と「重大 0・中 0・軽 N」の行。
 #  ・P16：p16_ledger.tsv に CI-229〜284 の 56 項目、各行の状態が PASS／FAIL／未実施／条件つき、欠け・重なり 0。
 #  ・U：単体の U1〜U5 が PASS＋門の試し PASS。原子の式は PRG-0 に無い（新しい意味 0）ので対象なしと書く。
+# 版2（計画 §10 D18。PRG-0 の P15 の審査〔fix・中5・軽4〕のあと・判定の最後の回の前に書いた。厳しくする向きだけ。版1の出力 judge_pre1〜3 は残す）：
+#  ・AOK：確かめの結果が無い（None）は「通った」に数えない（空の並び・0 だけ）。確かめなかった条件（skip）のある物は別に数える（P15 指摘5）。
+#  ・P3：新しい文面の禁止の語・助詞の重ねは数えていないので 0 と書かず「対象なし（PRG-0 は新しい文面 0）」と書く（P15 指摘8）。
+#  ・P5：forced で理由のある行の主体が M（監督の指定）の理由の数を gz から数え、0 でなければ不合格（監督の指定〔MANAGER・MANUAL〕の行は理由が無いので、
+#        理由のある行は捕手・投手の判断。主体は段で決まる：要求 C・合意 P。P15 指摘1。版1の forcedNotM〔forced なら M〕は定義の誤りで、数は参考に出す）。
+#  ・P6：シーズンごとに Repeat-8＝prg2／n ≦ 0.02 かつ prg2／n ＜ orig／n（合算で薄めない。P15 指摘3）。近い文（prg2_near.py：組み立ての重複の門と同じ定義）の
+#        反復も出す。PRG-0 の gz には窓の全部の行（seq）が無く、理由のある行だけで窓を作る「およそ」の数なので、近い文は合否に使わず参考に書く（PRG-1 から合否）。
+#        版1の参考の「節の集まり」（clPrg2・clOrig）は計画 §4 の定義どおりでない（P15 指摘4）ので、参考から外して近い文の数に置きかえる。
+#  ・P7：発火確認済み＝記録の試合で選ばれ、照らし ok・不成立の欄が空の並びか 0。そのうち確かめなかった条件の無い物（全部確かめた）を別に出す。
 import json, os, sys, re, gzip, glob, random, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -60,7 +69,8 @@ def chk(o, cid):
         if c.get('id') == cid: return c
     return None
 # 深い監査の不成立の欄（記録の行の audit.fail）は並び。空の並び・なし・0 を「通った」とする（計画 §10 D17。版1は空の並びを通らないと数えていた）
-AOK = lambda f: f is None or f == 0 or (isinstance(f, list) and not f)
+AOK = lambda f: f == 0 or (isinstance(f, list) and not f)   # 版2（D18）：None（確かめの結果が無い）は通さない
+SKIP0 = lambda k: k is None or k == 0 or (isinstance(k, list) and not k)   # 確かめなかった条件が無い
 def gz_rows(n):
     p = os.path.join(D, n + '.games.jsonl.gz')
     if not os.path.exists(p): return None
@@ -69,6 +79,42 @@ def gz_rows(n):
         for ln in f:
             if ln.strip(): out.append(json.loads(ln))
     return out
+
+GZC = {}
+def gz_pass(n):
+    """版2（D18）：gz を1回だけ読んで、P5 の主体・P7 の発火の数を作る（読みながら数え、行を持たない）"""
+    if n in GZC: return GZC[n]
+    p = os.path.join(D, n + '.games.jsonl.gz')
+    if not os.path.exists(p): GZC[n] = None; return None
+    o = {'forcedRows': 0, 'forcedReasons': 0, 'forcedM': 0, 'actorPhase': 0, 'actorPhaseEx': [], 'fired': set(), 'firedM': set(), 'conf': set(), 'confFull': set(), 'uniq': set(),
+         'rowsN': 0, 'distinctM': 0, 'reasons': 0, 'auditNone': 0, 'withSkip': 0}
+    want = {'request': 'C', 'agreement': 'P'}
+    with gzip.open(p, 'rt', encoding='utf-8') as f:
+        for ln in f:
+            if not ln.strip(): continue
+            g = json.loads(ln)
+            for x in g['rows']:
+                rs = x[10]
+                if not rs: continue
+                o['rowsN'] += 1; o['distinctM'] += len({y[0] for y in rs})
+                if x[5]: o['forcedRows'] += 1
+                for y in rs:
+                    o['reasons'] += 1
+                    if x[5]:
+                        o['forcedReasons'] += 1
+                        if y[3] == 'M': o['forcedM'] += 1
+                    if want.get(y[2]) != y[3]:
+                        o['actorPhase'] += 1
+                        if len(o['actorPhaseEx']) < 4: o['actorPhaseEx'].append({'game': g.get('key'), 'id': x[0], 'phase': y[2], 'actor': y[3], 'forced': x[5], 'variant': y[1]})
+                    o['fired'].add(y[1]); o['firedM'].add(y[0]); o['uniq'].add(y[4])
+                    if y[10] is None: o['auditNone'] += 1
+                    if not SKIP0(y[11]): o['withSkip'] += 1
+                    if y[6] == 1 and AOK(y[10]):
+                        o['conf'].add(y[1])
+                        if SKIP0(y[11]): o['confFull'].add(y[1])
+    GZC[n] = o
+    return o
+
 
 def sample_mode():
     rng = random.Random(20261208)
@@ -185,13 +231,11 @@ else:
             t = ln.rstrip('\n').split('\t')[ti]
             if any(w in t for w in L.BANNED): exBan += 1
             if L.DOUBLE_PARTICLE.search(L.filled(t)): exDbl += 1
-    newBan = newDbl = 0
-    for p in sorted(glob.glob(os.path.join(DIC, '新', '文面_*.tsv'))):
-        pass   # PRG-1 から：門を通った物だけが登録される（門が禁止の語・助詞の重ねを落とす）。数は build.json の added と門に落ちた文面.tsv
+    newBan = newDbl = '対象なし（PRG-0 は新しい文面 0。数えていない。PRG-1 は prg1_judge.py が数える）'   # 版2（D18・P15 指摘8）
     info = {'registered': bj.get('registered'), 'existing': ex, 'added': bj.get('added'), 'meaningCodes': bj.get('meaningCodes'), 'dupRejected': bj.get('dupRejected'), 'invalid': bj.get('invalid'),
             'existingDupPairs（参考）': bj.get('existingDupPairs'), 'existingBannedWord（参考・合否に使わない）': exBan, 'existingDoubleParticle（参考・合否に使わない）': exDbl, 'newBanned': newBan, 'newDoubleParticle': newDbl,
             'migrationRows': mig, 'existingRows': exv}
-    put('P3', 'FAIL' if bad else 'PASS', '；'.join(bad) or '既存 415 規則・1,035 文面が元の ID と文のまま（移行表 415 行）・門の試しが止める／落とす・新しい文面の禁止の語・助詞の重ね 0・§4 の数を出した', info)
+    put('P3', 'FAIL' if bad else 'PASS', '；'.join(bad) or '既存 415 規則・1,035 文面が元の ID と文のまま（移行表 415 行）・門の試しが止める／落とす・新しい文面は 0（禁止の語・助詞の重ねは対象なし）・§4 の数を出した', info)
 
 # ---- P4 場面・U 単体 ----
 if UN is None: miss('P4', ['unit.json']); miss('U', ['unit.json'])
@@ -243,9 +287,13 @@ else:
         cl = a.get('cls') or {}
         for k in ('exc', 'phase', 'actorBad', 'forcedNotM'):
             if cl.get(k): e.append(f'分類 {k} {cl[k]}')
+        gs = gz_pass(s)   # 版2（D18・P15 指摘1）：主体を段で決めて照らす（要求 C・合意 P）。forced の行の理由も捕手・投手の判断
+        if gs is None: e.append('gz が無い（主体を数えなおせない）')
+        elif gs['actorPhase']: e.append(f'主体が段で決まる物（要求 C・合意 P）とちがう理由 {gs["actorPhase"]}（うち forced の行で主体 M {gs["forcedM"]}・forced で理由のある行 {gs["forcedRows"]}）')
         origFail = {k: v[1] for k, v in (d.get('orig') or {}).items() if v[1]}
         per[s] = {'mode': o.get('mode'), 'year': o.get('year'), 'seed': o.get('seed'), 'opts': o.get('opts'), 'games': a.get('games'), 'lost': a.get('lost'), 'rows': a.get('rows'), 'reasons': a.get('reasons'),
-                  'a': a.get('a'), 'b': f'{a.get("b")}/{a.get("bN")}', 'c': c, 'center': cen, 'cls': cl, 'origAuditFail（参考：1035 の記録の文そのもの）': origFail, 'bad': e}
+                  'a': a.get('a'), 'b': f'{a.get("b")}/{a.get("bN")}', 'c': c, 'center': cen, 'cls': cl, 'actorByPhase（版2）': None if gs is None else {k: gs[k] for k in ('forcedRows', 'forcedReasons', 'forcedM', 'actorPhase', 'actorPhaseEx')},
+                  'origAuditFail（参考：1035 の記録の文そのもの）': origFail, 'bad': e}
         if e: bad.append(f'{s}：' + '・'.join(e))
         A[0] += (a.get('A') or [0, 0])[0]; A[1] += (a.get('A') or [0, 0])[1]
         for k, v in (a.get('rep') or {}).items():
@@ -257,29 +305,36 @@ else:
         if a0.get('reasons') or h0.get('errors') or (a0.get('lost', 0) + a0.get('games', 0)) < 10: bad.append(f'h0（AI1）：理由 {a0.get("reasons")}・誤り {len(h0.get("errors") or [])}・進めた試合 {a0.get("lost", 0) + a0.get("games", 0)}')
     put('P5', 'FAIL' if bad else 'PASS', '；'.join(bad) or '8 シーズンで (a)(b)(c) 0・(d) PRG2 の通らない数 ≦ 1035 の記録の文・出力の無い理由 0・誤り 0・strict の自動の中央の主張 0・分類のまちがい 0・AI の設定の組 4 つ・AI1 は理由 0（1035 が動かない）', {'seasons': per})
     put('D7', 'FAIL' if A[1] or not A[0] else 'PASS', f'A（記録の文面に固定）：数えた理由 {A[0]}・記録の文と同じでない {A[1]}', {'A': A})
-    n = rep['n']
-    if not n: put('P6', 'FAIL', '分母（選べる文面が2つ以上の理由）が 0')
-    else:
-        rp, ro = rep['prg2'] / n, rep['orig'] / n
-        put('P6', 'PASS' if rp <= 0.02 and rp < ro else 'FAIL', f'Repeat-8：PRG2 {rp:.4%}（{rep["prg2"]}/{n}）・1035 の記録の文 {ro:.4%}（{rep["orig"]}/{n}）。基準 ≦ 2% かつ 1035 より小さい',
-            {'rep': dict(rep), 'clausesPrg2（参考）': rep['clPrg2'] / n, 'clausesOrig（参考）': rep['clOrig'] / n})
+    # 版2（D18・P15 指摘3・4）：シーズンごとに判定する。近い文は prg2_near.py（およそ。合否に使わない）
+    import prg2_near as NR
+    nr = NR.Near(); p6bad, p6per = [], {}
+    for s in SEASONS:
+        r = (HS[s].get('agg') or {}).get('rep') or {}; n = r.get('n') or 0
+        if not n: p6bad.append(f'{s}：分母 0'); continue
+        rp, ro = r.get('prg2', 0) / n, r.get('orig', 0) / n
+        gzp = os.path.join(D, s + '.games.jsonl.gz')
+        nst = NR.season(gzp, nr=nr) if os.path.exists(gzp) else None
+        if nst: nst.pop('ex', None)
+        ok = rp <= 0.02 and rp < ro
+        if not ok: p6bad.append(f'{s}（{HS[s].get("year")} {HS[s].get("mode")} AI {json.dumps(HS[s].get("opts"), sort_keys=True)}）PRG2 {rp:.2%}（{r.get("prg2")}/{n}）・1035 {ro:.2%}')
+        p6per[s] = {'prg2': r.get('prg2'), 'orig': r.get('orig'), 'n': n, 'ratePrg2': rp, 'rateOrig': ro, 'excluded': r.get('excluded'), 'pass': ok,
+                    'near（参考・およそ）': None if nst is None else {'approx': nst['approx'], 'n': nst['n'], 'rate': nst['rate'], 'rateAll': nst['rateAll']}}
+    nearTxt = '；'.join(f'{s} 近い文 PRG2 {v["near（参考・およそ）"]["rate"]["nearP"]:.2%}・1035 {v["near（参考・およそ）"]["rate"]["nearO"]:.2%}' for s, v in p6per.items() if v.get('near（参考・およそ）'))
+    put('P6', 'FAIL' if p6bad else 'PASS', ('シーズンごとの基準（≦ 2% かつ 1035 より小さい）を満たさない：' + '；'.join(p6bad) if p6bad else '8 シーズンの全部で Repeat-8（文字の完全一致）≦ 2% かつ 1035 より小さい')
+        + (f'。合算（参考）PRG2 {rep["prg2"] / rep["n"]:.2%}・1035 {rep["orig"] / rep["n"]:.2%}' if rep['n'] else '') + '。近い文（組み立ての重複の門と同じ定義・理由のある行だけの窓のおよその数。合否に使わない）：' + nearTxt,
+        {'perSeason': p6per, 'sumRep（参考）': {k: v for k, v in rep.items() if k not in ('clPrg2', 'clOrig')}, 'note': '版1の参考 clPrg2・clOrig は計画 §4 の節の定義どおりでない（P15 指摘4）ので外した'})
 
 # P7 数の報告
 bj = J('build.json')
 if missS or bj is None: miss('P7', missS + ([] if bj else ['build.json']))
 else:
-    fired, firedM, conf, uniq, rowsN, distinctM = set(), set(), set(), set(), 0, 0
+    fired, firedM, conf, confFull, uniq, rowsN, distinctM, nReasons, auditNone, withSkip = set(), set(), set(), set(), set(), 0, 0, 0, 0, 0
     gzMiss = []
     for s in SEASONS:
-        G = gz_rows(s)
+        G = gz_pass(s)   # 版2（D18）：1回だけ読む
         if G is None: gzMiss.append(s + '.games.jsonl.gz'); continue
-        for g in G:
-            for x in g['rows']:
-                rs = x[10]
-                if rs: rowsN += 1; distinctM += len({y[0] for y in rs})
-                for y in rs:
-                    fired.add(y[1]); firedM.add(y[0]); uniq.add(y[4])
-                    if y[6] == 1 and AOK(y[10]): conf.add(y[1])
+        fired |= G['fired']; firedM |= G['firedM']; conf |= G['conf']; confFull |= G['confFull']; uniq |= G['uniq']
+        rowsN += G['rowsN']; distinctM += G['distinctM']; nReasons += G['reasons']; auditNone += G['auditNone']; withSkip += G['withSkip']
     if gzMiss: miss('P7', gzMiss)
     else:
         reg = set()
@@ -297,7 +352,9 @@ else:
         walk((UN or {}).get('res'))
         confR = conf & reg
         info = {'registered': {'existing': (bj.get('existing') or {}).get('variants'), 'new': (bj.get('added') or {}).get('variants'), 'total': bj.get('registered'), 'denominatorRows（既存の文面.tsv）': len(reg)},
-                'firedConfirmed': {'realGames': len(confR), 'realGamesRate': len(confR) / len(reg) if reg else None, 'fixtureOnly': len((fx & reg) - confR), 'firedAnyRealGames': len(fired & reg), 'denominator': len(reg)},
+                'firedConfirmed': {'realGames': len(confR), 'realGamesRate': len(confR) / len(reg) if reg else None,
+                                   'realGamesAllConditionsChecked（版2：確かめなかった条件なし）': len(confFull & reg), 'reasons': nReasons, 'reasonsAuditNone（確かめの結果なし）': auditNone,
+                                   'reasonsWithSkip（確かめなかった条件あり）': withSkip, 'fixtureOnly': len((fx & reg) - confR), 'firedAnyRealGames': len(fired & reg), 'denominator': len(reg)},
                 'meaningCodes': {'R': (bj.get('existing') or {}).get('meanings'), 'new': (bj.get('added') or {}).get('meanings'), 'firedMeanings': len(firedM)},
                 'dupRejected': bj.get('dupRejected'), 'invalid': bj.get('invalid'), 'uniqueDisplayedSentences': len(uniq),
                 'diversity': {'rowsWithReasons': rowsN, 'meanDistinctMeaningsPerRow_PRG2': distinctM / rowsN if rowsN else None,
