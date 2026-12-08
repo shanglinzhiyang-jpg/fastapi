@@ -1,0 +1,4 @@
+410c410
+<           const mine = () => { let m = { mode: '?' }; try { m = ci4mModeOf(N); } catch (e) { } return { label: 'CI4（捕手の新しい評価）のモード', right: m.ok ? m.mode : '知らない', sub: 'legacy・shadow・strict（中央の要求の禁止）を選ぶ' }; };
+---
+>           const mine = () => { let m = { mode: '?' }; try { m = ci4mModeOf(N); } catch (e) { } return { label: 'CI4（捕手の新しい評価）のモード', right: m.ok ? m.mode : '知らない', sub: 'モードを選ぶ：legacy・shadow・strict（中央の要求の禁止）' }; };

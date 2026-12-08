@@ -1,0 +1,222 @@
+{
+ "a": {
+  "ok": true,
+  "why": "liveAbort のあとの集計が試合采配の前と同じ",
+  "aborted": true,
+  "G0": {
+   "games": 13,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 13
+   },
+   "autoN": 4088,
+   "actN": 4088,
+   "planN": 4088,
+   "cont": 4088,
+   "err": 0
+  },
+  "G1": {
+   "games": 14,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 14
+   },
+   "autoN": 4178,
+   "actN": 4178,
+   "planN": 4178,
+   "cont": 4178,
+   "err": 0
+  },
+  "G2": {
+   "games": 13,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 13
+   },
+   "autoN": 4088,
+   "actN": 4088,
+   "planN": 4088,
+   "cont": 4088,
+   "err": 0
+  }
+ },
+ "b": {
+  "ok": true,
+  "why": "失敗して状態をもどしたあとの集計が命令の前と同じ",
+  "fired": 1,
+  "failed": true,
+  "err": {
+   "code": "ENGINE_ERROR",
+   "message": "ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[host] hook B-2a-2 T17 の試験のエラー（毎日の処理 HOOKS[4] のあと、2日目）"
+  },
+  "mid": {
+   "games": 44,
+   "autoN": 14184
+  },
+  "G0": {
+   "games": 13,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 13
+   },
+   "autoN": 4088,
+   "actN": 4088,
+   "planN": 4088,
+   "cont": 4088,
+   "err": 0
+  },
+  "G1": {
+   "games": 13,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 13
+   },
+   "autoN": 4088,
+   "actN": 4088,
+   "planN": 4088,
+   "cont": 4088,
+   "err": 0
+  },
+  "G2": {
+   "games": 26,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 26
+   },
+   "autoN": 8210,
+   "actN": 8210,
+   "planN": 8210,
+   "cont": 8210,
+   "err": 0
+  }
+ },
+ "c": {
+  "ok": true,
+  "why": "集計の全部の欄（rebuilt を除く）が 3 回の表の頭と同じ・games が同じ・4 回の表まで進めた自動の数が頭より大きい（数えなおしが起きた）・rebuilt は INFO：増えない",
+  "allSame": true,
+  "gamesSame": true,
+  "grew": true,
+  "diffKeys": [],
+  "rebuiltUp": false,
+  "recount": true,
+  "restoredInning": {
+   "inning": 3,
+   "half": "top"
+  },
+  "rng": {
+   "mode": "same"
+  },
+  "ref": {
+   "games": 14,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 14
+   },
+   "autoN": 4178,
+   "actN": 4178,
+   "planN": 4178,
+   "cont": 4178,
+   "err": 0
+  },
+  "G1": {
+   "games": 14,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 14
+   },
+   "autoN": 4211,
+   "actN": 4211,
+   "planN": 4211,
+   "cont": 4211,
+   "err": 0
+  },
+  "G2": {
+   "games": 14,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 14
+   },
+   "autoN": 4178,
+   "actN": 4178,
+   "planN": 4178,
+   "cont": 4178,
+   "err": 0
+  },
+  "G3end": {
+   "games": 20,
+   "rebuilt": 0,
+   "modes": {
+    "strict": 20
+   },
+   "autoN": 6410,
+   "actN": 6410,
+   "planN": 6410,
+   "cont": 6410,
+   "err": 0
+  }
+ },
+ "d": {
+  "ok": true,
+  "why": "失敗のあとの集計が進める前と同じ・そのあとの普通の1日で増えた",
+  "tries": 0,
+  "notes": [
+   "【物理エンジンのエラー】\nプロ野球の1日の処理の途中で、物理エンジン（physics-v1）の処理がエラーになった。\n途中まで進んだ分（試合の結果・成績・記録）を全部取り消して、進める前の状態にもどした。\nエラー：BP3_COMMIT：試験"
+  ],
+  "lastDay": [
+   127,
+   127
+  ],
+  "done": [
+   14,
+   14
+  ],
+  "txN": 1,
+  "mid": {
+   "autoN": 3889,
+   "games": 13
+  },
+  "G0": {
+   "games": 12,
+   "rebuilt": 0,
+   "autoN": 3888,
+   "planN": 3888,
+   "modes": {
+    "strict": 12
+   },
+   "err": 0
+  },
+  "G1": {
+   "games": 12,
+   "rebuilt": 0,
+   "autoN": 3888,
+   "planN": 3888,
+   "modes": {
+    "strict": 12
+   },
+   "err": 0
+  },
+  "G2": {
+   "games": 30,
+   "rebuilt": 0,
+   "autoN": 9604,
+   "planN": 9604,
+   "modes": {
+    "strict": 30
+   },
+   "err": 0
+  },
+  "setup": {
+   "phys": true,
+   "mode": "strict",
+   "on": true
+  }
+ },
+ "wordingFixed": false,
+ "hd": "headless169",
+ "html": "dot-npb.O57zh1.html",
+ "src": {
+  "hl": "t17_hl.json",
+  "ui": "t17_ui.json",
+  "uiErrs": []
+ }
+}

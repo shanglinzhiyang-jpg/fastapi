@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 10740 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 37 秒待って始めた
+B2A3_T17HL {"a":[true,"liveAbort のあとの集計が試合采配の前と同じ"],"b":[true,"失敗して状態をもどしたあとの集計が命令の前と同じ"],"c":[true,"集計の全部の欄（rebuilt を除く）が 3 回の表の頭と同じ・games が同じ・4 回の表まで進めた自動の数が頭より大きい（数えなおしが起きた）・rebuilt は INFO：増えない"]}

@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 10742 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 83 秒待って始めた
+B2A_SEASON headless169 legacy 2004 601 days auto n=0 req=0 agr=0 alt=0 act=0/0 bbPA 0.0802 kPA 0.1795 hrPA 0.0296 era 4.428 rG 4.621 fp 013d34db3f1c1fd6 12860ms

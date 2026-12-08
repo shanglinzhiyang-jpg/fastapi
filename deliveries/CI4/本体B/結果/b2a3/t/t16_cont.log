@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 9893 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 45 秒待って始めた
+B2A3_T16 {"s":{"dec":23635,"copies":23411,"soN":281,"soC":0,"poN":314,"poC":0,"autoPlanN":23399,"contN":59334,"contCenter":0,"contBadId":0,"rqN":1230021,"rqBad":0,"gCont":23399},"l":{"dec":23943,"copies":0,"gCont":0}}

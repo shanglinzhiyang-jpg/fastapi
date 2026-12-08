@@ -1,0 +1,18 @@
+==> build_b2a3 b2a3 O57zh1 13:58:50
+PATCH_B2A3_V OK 3 1
+SYNTAX OK
+-- 土台の mods との差
+Files work/ci4b2a2/mods_O57zg9/tm_O53_99_zzci4b.js and work/ci4b2a3/mods_O57zh1/tm_O53_99_zzci4b.js differ
+Files work/ci4b2a2/mods_O57zg9/tm_O53_99_zzci4g.js and work/ci4b2a3/mods_O57zh1/tm_O53_99_zzci4g.js differ
+Files work/ci4b2a2/mods_O57zg9/tm_O53_99_zzci4v.js and work/ci4b2a3/mods_O57zh1/tm_O53_99_zzci4v.js differ
+ALREADY
+O57zh1 0aecbcfc63568420
+EXIT rbc 0
+ALREADY
+ALREADY
+PATCH_OK
+T1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "moduleDiff": ["tm_O53_99_zzci4b.js", "tm_O53_99_zzci4g.js", "tm_O53_99_zzci4v.js"], "headlessDiff": ["README.md", "engine.js"], "wrapped": [], "rngGrep": 0}
+html diff lines 102
+"output_sha256": "0aecbcfc63568420cd7a45dbf0d386a2b00462e7ce9cd42f8afcbb4f63278e30"
+refused/WARNING 0
+BUILD_B2A3_DONE b2a3 O57zh1 13:59:18
