@@ -332,11 +332,13 @@ out/ci4b1/t/b1t_a.out:EXIT own2_156 0 end=00:38:41 others_end=[10]
 out/ci4b1/t/b1t_a.out:EXIT own2_cmp 0
 out/ci4b1/t/b1t_a.out:EXIT perf_155_legacy_1 0 end=02:17:12 others_end=[2]
 out/ci4b1/t/b1t_a.out:EXIT perf_155_legacy_2 0 end=02:18:45 others_end=[2]
+out/ci4b1/t/b1t_a.out:EXIT perf_155_legacy_3 0 end=02:20:58 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_155_shadow_1 0 end=02:17:50 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_155_shadow_2 0 end=02:19:36 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_legacy_1 0 end=02:17:29 others_end=[2]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_legacy_2 0 end=02:19:04 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_1 0 end=02:18:27 others_end=[2]
+out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_2 0 end=02:20:16 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT qcmp22 0
 out/ci4b1/t/b1t_a.out:EXIT quick_156 0 end=00:05:49 others_end=[5]
 out/ci4b1/t/b1t_a.out:EXIT same_hl 0 end=00:03:18 others_end=[6]
@@ -410,8 +412,10 @@ out/ci4b12/b12pre_lane.out:EXIT idcmp_2004G_101 0 end=02:18:59
 out/ci4b12/b12pre_lane.out:EXIT idcmp_2011F_101 0 end=02:19:03
 out/ci4b12/b12pre_lane.out:EXIT idk1_2004G_101 0 end=02:18:59
 out/ci4b12/b12pre_lane.out:EXIT idk1_2011F_101 0 end=02:19:03
+out/ci4b12/b12pre_lane.out:EXIT lg_2004G_101 0 end=02:21:13
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2004G_101.json","b":"idk1_2004G_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"1f8713073e45fae1","allB":"1f8713073e45fae1","same":true}
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2011F_101.json","b":"idk1_2011F_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"779dbcfda101e7b0","allB":"779dbcfda101e7b0","same":true}
+out/ci4b12/b12pre_lane.out:LG_OK
 out/ci4b12/build_B12K1.out:BUILD_B12_DONE B12K1 02:15:44
 out/ci4b12/build_B12K1.out:EXIT rbc 0
 out/ci4c/ci4c_a.out:B-T3 PASS
@@ -1117,6 +1121,7 @@ out/s32/s32_a.out:EXIT perf_156_shadow_1 0 end=02:08:39 others_end=[6]
 out/s32/s32_a.out:EXIT perf_156_shadow_2 0 end=02:15:03 others_end=[3]
 out/s32/s32_a.out:EXIT perf_156_shadow_3 0 end=02:17:06 others_end=[2]
 out/s32/s32_a.out:EXIT perf_156_shadow_4 0 end=02:18:52 others_end=[2]
+out/s32/s32_a.out:EXIT perf_156_shadow_5 0 end=02:20:40 others_end=[3]
 out/s32/s32_a.out:EXIT perf_157_legacy_1 0 end=02:01:34 others_end=[6]
 out/s32/s32_a.out:EXIT perf_157_legacy_2 0 end=02:11:52 others_end=[4]
 out/s32/s32_a.out:EXIT perf_157_legacy_3 0 end=02:16:45 others_end=[2]
