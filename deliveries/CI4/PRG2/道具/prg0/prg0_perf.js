@@ -9,6 +9,7 @@
 // node --expose-gc prg0_perf.js <headlessDir> mem <out.json> [--games 12] [--seed 601]
 //   ・strict で自分の試合を進めながら毎試合 getPitchReasons を呼ぶ（メモが上限 8 試合まで埋まる）。gc → heapUsed(A) → メモを消し辞書の索引を捨てる → gc → heapUsed(B)
 //     → 辞書の索引だけ作りなおす → gc → heapUsed(C)。辞書＝C−B、メモ＝A−C、合計＝A−B。メモの試合の数と、メモの結果を JSON にした大きさも出す。
+//   版2（正式の試験の前の試しで直した。合格の線は計画 §6 のまま）：A を測る前にメモの JSON の文字を手放す。照らしの控え（rx）→ メモ → 索引の順に消して、それぞれの大きさを出す（合計＝A−B）。
 const fs = require('fs'), path = require('path');
 const a = process.argv.slice(2), hd = a[0], what = a[1], opt = (k, d) => { const i = a.indexOf('--' + k); return i > 1 ? a[i + 1] : d; };
 const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
@@ -43,12 +44,17 @@ const q = xs => { const s = xs.slice().sort((p, r) => p - r); const at = f => s.
     const outF = a[2], maxG = Number(opt('games', 12)); if (typeof global.gc !== 'function') throw new Error('--expose-gc が要る');
     const seen = new Set(); let games = 0;
     for (let i = 0; i < 400 && games < maxG; i++) { const r = await run(H, 'advanceExactGames', { n: 1 }); if (!r.gamesAdvanced) break; for (const g of fresh(seen)) { games++; await run(H, 'getPitchReasons', { game: g.key }); } }
-    const memo = H.ev('PRG2_MEMO.size'), memoJson = Buffer.byteLength(H.ev('JSON.stringify([...PRG2_MEMO.values()].map(M => [M.key, [...M.res.values()]]))'), 'utf8');
+    const memo = H.ev('PRG2_MEMO.size'); let memoJson = Buffer.byteLength(H.ev('JSON.stringify([...PRG2_MEMO.values()].map(M => [M.key, [...M.res.values()]]))'), 'utf8');
+    H.ev('0'); H.ev('0');   // 版2：直前の大きな答え（メモの JSON の文字）を持たないようにしてから測る（版1は A に約 3 MB 余計に入っていた）
+    const rxN = H.ev('PRG2_IDX ? PRG2_IDX.rx.size : 0'), tplN = H.ev('PRG2_IDX ? PRG2_IDX.tpl.size : 0');
     const heap = () => { global.gc(); global.gc(); return process.memoryUsage().heapUsed; };
-    const hA = heap(); H.ev('PRG2_MEMO.clear(); PRG2_IDX = null;'); const hB = heap(); H.ev('prg2Index()'); const hC = heap();
-    const out = { hd: path.basename(path.resolve(hd)), what, seed, games, memoGames: memo, memoJsonMB: MB(memoJson), dictMB: MB(Math.max(0, hC - hB)), memoMB: MB(Math.max(0, hA - hC)), totalMB: MB(Math.max(0, hA - hB)),
-      heapA: MB(hA), heapB: MB(hB), heapC: MB(hC), note: '判定は totalMB と（memoJsonMB＋dictMB）の大きいほう' };
-    out.judgeMB = Math.max(out.totalMB, Math.round((out.memoJsonMB + out.dictMB) * 1000) / 1000);
+    const hA = heap(); H.ev('PRG2_IDX.rx = new Map(); 0'); const hR = heap(); H.ev('PRG2_MEMO.clear(); 0'); const hM = heap(); H.ev('PRG2_IDX = null; 0'); const hB = heap(); H.ev('prg2Index(); 0'); const hC = heap();
+    const out = { toolVer: 2, hd: path.basename(path.resolve(hd)), what, seed, games, memoGames: memo, tpl: tplN, rxEntries: rxN, memoJsonMB: MB(memoJson),
+      rxMB: MB(Math.max(0, hA - hR)), memoMB: MB(Math.max(0, hR - hM)), idxMB: MB(Math.max(0, hM - hB)), idxFreshMB: MB(Math.max(0, hC - hB)), totalMB: MB(Math.max(0, hA - hB)),
+      heapA: MB(hA), heapR: MB(hR), heapM: MB(hM), heapB: MB(hB), heapC: MB(hC),
+      note: '辞書とメモ（計画 §6 P12）＝照らしの控え（rx。文面ごとの正規表現。文面の数で上限）＋メモ（試合の数 8 で上限）＋辞書の索引。判定は totalMB と（memoJsonMB＋rxMB＋idxMB）の大きいほう' };
+    memoJson = null;
+    out.judgeMB = Math.max(out.totalMB, Math.round((out.memoJsonMB + out.rxMB + out.idxMB) * 1000) / 1000);
     fs.writeFileSync(outF, JSON.stringify(out)); console.log('PRG0_MEM', JSON.stringify(out));
   } else throw new Error('time・row・mem');
   process.exit(0);
