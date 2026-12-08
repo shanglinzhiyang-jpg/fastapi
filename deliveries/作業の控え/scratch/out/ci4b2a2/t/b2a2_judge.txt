@@ -11,10 +11,10 @@ T10	PASS	legacy にキー無し・strict のキー・古い版で止まる（日
 T11	PASS	設定の項目・strict を選べる・canvas_qa の新しい A・B 0・描く／描かないで同じ・ヘッドレスと同じ・自動の中央 0・生中継で中央のサインは手動・分析の表・設定の窓の一番下と分析の欄の全部の写真・strict の計画の中央 0
 T12	PASS	時間の比 1.05 以下（静かな時間）・メモリ 5 MB 以下
 T13	PASS	CENTER-02 0・中央の例外の理由の文 0・1035 の監査の要求・最初・合意・最良が中央 0
-T14	UNVERIFIED	入力が無い：t14_reg.txt
+T14	FAIL	r128→r129m：新しく不合格 2（比べた項目 820）；r126→r129m：新しく不合格 2（比べた項目 820）（基準 どちらも 0）
 T15	PASS	ship（重大 0・中 0・軽 6）（基準：ship かつ重大・中 0）
 T16	PASS	strict の自動の判断で、分岐の番号が指す元の項目に中央 0・routeQ はすべて数。legacy では写しを作らない
 T17	FAIL	liveRestoreInning：rebuilt が増えない・games は増えない・自動の数が 3 回の表の頭の数と同じ（数えなおされた）；画面と README の文はまだ直していない
 T18	PASS	pitchEngine 0 の試合で集計がすべて 0。リーグの成績と乱数の状態が strict と legacy で同じ
 U	PASS	単体の試験 合格 15・不合格 0（基準 合格 15 以上・不合格 0）
-B2A2_JUDGE 合格 16・不合格 2・未確認 1
+B2A2_JUDGE 合格 16・不合格 3・未確認 0
