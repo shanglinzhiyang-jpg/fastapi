@@ -1,0 +1,8 @@
+headless169_strict total ms 20440 termBest=16 cmpPre=12 cmpApply=1 guardLead=2 pickLead=9 leadOptions=665 leadSituation=13 maskTargets=8 contOn=2 leadStyleTerms=7 duelCounter=15
+  top: (garbage collector):1228, finalCommit:1035, finalForecast:1009, finalRank:909, (anon):825, leadOptions:665, hrpPitch:604, apaHook:528, leadAtBat:483, DotHeadless:394, leadDecision:390, halfInning:376
+headless168_strict total ms 26208 termBest=0 cmpPre=0 cmpApply=0 guardLead=2 pickLead=11 leadOptions=679 leadSituation=5 maskTargets=11 contOn=1 leadStyleTerms=14 duelCounter=8
+  top: (garbage collector):1805, finalCommit:1342, (anon):1173, finalForecast:1167, finalRank:1128, hrpPitch:805, leadOptions:679, apaHook:550, leadAtBat:540, leadCommit:524, leadDecision:502, finalFacts:498
+headless169_legacy total ms 23953 termBest=0 cmpPre=0 cmpApply=0 guardLead=0 pickLead=0 leadOptions=658 leadSituation=16 maskTargets=0 contOn=1 leadStyleTerms=19 duelCounter=10
+  top: (garbage collector):1720, finalCommit:1308, (anon):1034, finalRank:992, finalForecast:742, hrpPitch:697, leadOptions:658, apaHook:604, leadAtBat:547, halfInning:493, finalFacts:424, leadCommit:418
+headless168_legacy total ms 25301 termBest=0 cmpPre=0 cmpApply=0 guardLead=0 pickLead=0 leadOptions=733 leadSituation=3 maskTargets=0 contOn=1 leadStyleTerms=23 duelCounter=14
+  top: (garbage collector):1452, finalCommit:1311, (anon):1205, finalRank:1047, finalForecast:829, hrpPitch:743, leadOptions:733, apaHook:668, halfInning:550, leadAtBat:525, leadCommit:504, finalFacts:491

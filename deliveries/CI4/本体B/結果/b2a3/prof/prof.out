@@ -1,0 +1,9 @@
+EXIT prof_headless169_strict 0 19:43:33
+B2A_PERF {"hd":"headless169","what":"time","mode":"strict","seed":21,"n":20,"ms":19204.632324,"cpuMs":26406.892,"games":128,"autoN":41343}
+EXIT prof_headless169_legacy 0 19:46:26
+B2A_PERF {"hd":"headless169","what":"time","mode":"legacy","seed":21,"n":20,"ms":22407.514593,"cpuMs":27876.717,"games":127,"autoN":40990}
+EXIT prof_headless168_strict 0 19:47:24
+B2A_PERF {"hd":"headless168","what":"time","mode":"strict","seed":21,"n":20,"ms":24657.676833,"cpuMs":31297.586,"games":128,"autoN":41343}
+EXIT prof_headless168_legacy 0 19:48:06
+B2A_PERF {"hd":"headless168","what":"time","mode":"legacy","seed":21,"n":20,"ms":23644.070504,"cpuMs":30228.413,"games":127,"autoN":40990}
+B2A3_PROF_DONE 19:48:06
