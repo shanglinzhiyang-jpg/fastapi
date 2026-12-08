@@ -186,3 +186,15 @@ PERF {"hd":"headless159","mode":"shadow","ms":27041.108846,"cpuMs":33737.071,"us
 EXIT perf_160_shadow_4 0 end=06:58:04 others_end=[7]
 PERF {"hd":"headless160","mode":"shadow","ms":26187.952952,"cpuMs":29187.006,"userMs":28651.443,"sysMs":535.563,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":335,"max":8687,"bin":10}}
 ==> perf_159_legacy_5 06:58:04 others=[7]
+EXIT perf_159_legacy_5 0 end=07:42:55 others_end=[3]
+PERF {"hd":"headless159","mode":"legacy","ms":24110.710269,"cpuMs":23547.328,"userMs":23077.698,"sysMs":469.63,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_legacy_5 07:42:55 others=[3]
+EXIT perf_160_legacy_5 0 end=07:43:20 others_end=[3]
+PERF {"hd":"headless160","mode":"legacy","ms":22813.152112,"cpuMs":22464.296,"userMs":21964.517,"sysMs":499.779,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_159_shadow_5 07:43:20 others=[3]
+EXIT perf_159_shadow_5 0 end=07:43:49 others_end=[3]
+PERF {"hd":"headless159","mode":"shadow","ms":26123.799646,"cpuMs":26189.558,"userMs":25670.119,"sysMs":519.439,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":265,"max":20109,"bin":10}}
+==> perf_160_shadow_5 07:43:49 others=[3]
+EXIT perf_160_shadow_5 0 end=07:44:20 others_end=[3]
+PERF {"hd":"headless160","mode":"shadow","ms":28491.426878,"cpuMs":27788.235,"userMs":27287.327,"sysMs":500.908,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":325,"max":15139,"bin":10}}
+B12T_A_DONE 07:44:20
