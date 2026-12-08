@@ -2,3 +2,7 @@ heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・
 heavy.sh: line 60: /proc/21738/cmdline: No such file or directory
 heavy.sh: line 60: /proc/21739/cmdline: No such file or directory
 heavy.sh: hl を 1079 秒待って始めた
+LG {"games":865,"maxDiff":0,"err":0,"again":265945,"againBad":0,"endLgHr":0.022072881887966214,"endLeague":{"hr":0.022001905442419912,"bb":0.08037096582112659,"k":0.17390139335476956},"endGap":0.00007097644554630161}
+LG_OK
+LGR {"games":865,"lgMin":{"bb":0.08016160286643999,"k":0.16677609980302036,"hbp":0.008,"hr":0.02005057803468208,"babip":0.28763304612265583},"lgMax":{"bb":0.08733509234828496,"k":0.17837601225651128,"hbp":0.011096345514950166,"hr":0.024413443246670895,"babip":0.300652551336034},"outOfRange":0,"nonFinite":0}
+LGR_OK

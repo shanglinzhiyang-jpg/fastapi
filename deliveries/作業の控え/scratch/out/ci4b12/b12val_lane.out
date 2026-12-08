@@ -45,3 +45,12 @@ EXIT val_2007G_301_headless160 0 end=04:18:03 others_end=[11]
 CAL headless160 G 2007 301 rec 266810 dropped 247247 act 1.0891 ece 0.0114 agr 1.3749 cap 0 state 082f75ef5bfd21bc 167s
 CI4_CAL_DONE
 ==> lgr_2007G_301 04:18:03 others=[11]
+EXIT lgr_2007G_301 0 end=04:38:50 others_end=[7]
+LG_OK
+LGR {"games":865,"lgMin":{"bb":0.08016160286643999,"k":0.16677609980302036,"hbp":0.008,"hr":0.02005057803468208,"babip":0.28763304612265583},"lgMax":{"bb":0.08733509234828496,"k":0.17837601225651128,"hbp":0.011096345514950166,"hr":0.024413443246670895,"babip":0.300652551336034},"outOfRange":0,"nonFi
+LGR_OK
+==> val_2013G_301_hl_b1v0 04:38:50 others=[7]
+EXIT val_2013G_301_hl_b1v0 0 end=04:43:02 others_end=[7]
+CAL hl_b1v0 G 2013 301 rec 266100 dropped 246246 act 1.0940 ece 0.0185 agr 1.3894 cap 0 state 4b6be3e2208b4304 143s
+CI4_CAL_DONE
+==> val_2013G_301_headless157 04:43:02 others=[7]

@@ -14,6 +14,7 @@ out/ci4b1/ident2/ident_headless155.json	15689410	8e2ac297db7136bf
 out/ci4b1/ident2/ident_hl_b1v0.json	21009946	38b036b3a366d0a8
 out/ci4b12/t/a/tmpA2_159/saveB.json	6799860	7603c9017701ce2c
 out/ci4b12/t/a/tmpA3_159/saveB_t5.json	6598985	f6603d34dc608fd6
+out/ci4b12/t/a/tmpA3_160/saveB_t5.json	6598985	82667265239475a3
 out/ci4c/a/w_is/adc.json	8462506	02fc1ae7ee519d58
 out/ci4c/a/w_is/adc.json	8462506	02fc1ae7ee519d58
 out/ci4c/a/w_is/adc.json.live.json	10225921	d08a24e4e6840da2
@@ -243,6 +244,8 @@ out/r112/w43/r43_headless107_43.json	6778492	7276697595c2531a
 out/r112/w43/r43_headless152s_43.json	6895139	26d1c0d62df9f4be
 out/r112/w44/r44_headless108_44.json	6849934	3585ac956ebde820
 out/r112/w44/r44_headless152s_44.json	6969471	39820124bdcdd193
+out/r113/bp3_g2004_tmp/legacy.json	14253653	11faa54b9332b8d2
+out/r113/bp3_g2004_tmp/shadow1.json	14253695	e637716555dae44e
 out/r113/bp4_tmp/back_legacy.json	7186380	bb2f0fb069764cb7
 out/r113/bp4_tmp/old_O57d.json	6046683	916b36da96c91b09
 out/r113/bp4_tmp/phys.json	5134440	ae84b8b4cc831830
