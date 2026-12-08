@@ -13,3 +13,20 @@ B2A4_PERF {"tool":"b2a4_perf","hd":"headless171b","mode":"legacy","modeSeen":"le
 EXIT perf_strict_headless171b_2 0 end=22:22:12 others_end=[0] load=1.48
 B2A4_PERF {"tool":"b2a4_perf","hd":"headless171b","mode":"strict","modeSeen":"strict","seed":21,"span":"season","ms":105969.106975,"cpuMs":126732.193,"games":853,"autoN":273377}
 ==> perf_legacy_headless171b_2 22:22:12 others=[0] load=1.48
+EXIT perf_legacy_headless171b_2 0 end=22:23:53 others_end=[0] load=1.33
+B2A4_PERF {"tool":"b2a4_perf","hd":"headless171b","mode":"legacy","modeSeen":"legacy","seed":21,"span":"season","ms":99830.581797,"cpuMs":119829.846,"games":853,"autoN":271336}
+==> perf_default_headless171c_2 22:23:53 others=[0] load=1.33
+EXIT perf_default_headless171c_2 0 end=22:25:39 others_end=[0] load=1.44
+B2A4_PERF {"tool":"b2a4_perf","hd":"headless171c","mode":"default","modeSeen":"strict","seed":21,"span":"season","ms":104582.193841,"cpuMs":125066.573,"games":853,"autoN":273377}
+==> perf_legacy_headless171b_3 22:25:39 others=[0] load=1.44
+EXIT perf_legacy_headless171b_3 0 end=22:27:22 others_end=[0] load=1.15
+B2A4_PERF {"tool":"b2a4_perf","hd":"headless171b","mode":"legacy","modeSeen":"legacy","seed":21,"span":"season","ms":101795.920404,"cpuMs":122167.747,"games":853,"autoN":271336}
+==> perf_default_headless171c_3 22:27:23 others=[0] load=1.15
+EXIT perf_default_headless171c_3 0 end=22:29:13 others_end=[0] load=1.02
+B2A4_PERF {"tool":"b2a4_perf","hd":"headless171c","mode":"default","modeSeen":"strict","seed":21,"span":"season","ms":108773.496651,"cpuMs":130156.404,"games":853,"autoN":273377}
+==> perf_strict_headless171b_3 22:29:13 others=[0] load=1.02
+EXIT perf_strict_headless171b_3 0 end=22:31:01 others_end=[0] load=1.05
+B2A4_PERF {"tool":"b2a4_perf","hd":"headless171b","mode":"strict","modeSeen":"strict","seed":21,"span":"season","ms":107064.822351,"cpuMs":127570.424,"games":853,"autoN":273377}
+B2A4_Q_MEASURED 22:31:01
+B2A4_Q_RELEASE 22:31:01
+B2A4_Q_DONE 22:31:01
