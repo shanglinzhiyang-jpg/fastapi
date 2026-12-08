@@ -1,0 +1,15 @@
+==> build O57zg6 08:58:29
+FIX_S34_OK 2
+SYNTAX OK
+-- diff mods_O57zg3
+Files work/ci4b12/mods_O57zg3/tm_O53_99_zplog.js and work/m6/mods_O57zg6/tm_O53_99_zplog.js differ
+-- diff mods_O57zg4
+Files work/s34/mods_O57zg4/tm_O53_99_zzci4b.js and work/m6/mods_O57zg6/tm_O53_99_zzci4b.js differ
+ALREADY
+O57zg6 9b750f2765f1481c
+EXIT rbc 0
+"output_sha256": "9b750f2765f1481c671208e32145427fb44c1f1eac9be713bfb02d0c61ac3e30"
+refused/WARNING 0
+乱数の関数の数がちがう所 0
+B1-T1(乱数) PASS
+BUILD_M6_DONE O57zg6 08:58:52

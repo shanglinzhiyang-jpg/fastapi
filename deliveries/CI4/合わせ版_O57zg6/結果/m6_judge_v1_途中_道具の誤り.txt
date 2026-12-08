@@ -1,0 +1,8 @@
+FAIL	M-T1 組み立て（exit 0・refused/WARNING 0・モジュールの差・ヘッドレスの差は engine.js だけ・乱数の関数の数・合わせの確かめ4つ）	{"rbc": true, "refused/WARNING": 0, "mods_O57zg3 との差": ["Files work/ci4b12/mods_O57zg3/tm_O53_99_zplog.js and work/m6/mods_O57zg6/tm_O53_99_zplog.js differ"], "mods_O57zg4 との差": ["Files work/s34/mods_O57zg4/tm_O53_99_zzci4b.js and work/m6/mods_O57zg6/tm_O53_99_zzci4b.js differ", "ALREADY"], "バイト単位で同じ（zplog=zg4・zzci4b=zg3）": true, "engine.js のほかの差なし": true, "乱数": true, "合わせ": {"html_zg3_zg6~zg2_zg4": [true, [1, 1], [2, 2], [0, 0]], "html_zg4_zg6~zg2_zg3": [true, [4, 4], [21, 21], [2, 2]], "engine_160_165~157_162": [true, [1, 1], [2, 2], [4, 4]], "engine_162_165~157_160": [true, [4, 4], [21, 21], [6, 6]]}}
+UNVERIFIED	M-T2 same_hl headless165 headless160（SAME-ALL PASS）	{"line": []}
+PASS	M-T3 unit_s34（UNIT_PASS 17・FAIL 0）	{"last": ["UNIT_PASS 17"]}
+UNVERIFIED	M-T3 s34_cache	{"165": false, "162": true}
+UNVERIFIED	M-T4 shadow の評価（lg をそのまま渡して headless160 と同じ。200 場面）	{}
+UNVERIFIED	M-T5 state_hash d1	{"O57zg3": true, "O57zg6": false}
+UNVERIFIED	M-T5 state_hash d0	{"O57zg3": true, "O57zg6": false}
+M6_SUMMARY {"PASS": 1, "FAIL": 1, "UNVERIFIED": 5}

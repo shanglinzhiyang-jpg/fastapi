@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 # CI4 合わせ版 O57zg6 の判定（計画 deliveries/CI4/合わせ版_O57zg6/計画.md §2。試験の前に書いた）。出力が無い項目は「UNVERIFIED」。使い方：python3 -I m6_judge.py
+# 版2（M-T1 の結果を見たあとの道具の直し。基準は変えない）：版1 は「-- diff mods_O57zg4」から「EXIT rbc」までの全部の行をモジュールの差として数えたので、
+#   rbc.sh の中の patch_hl.js が出す「ALREADY」（雛形にもう CI4 の命令がある、の印。第3段.4・本体B-1-2 の組み立ての記録にも同じ行がある）を差に数えて FAIL にした。
+#   版2 は diff -rq の出す行（「Files 」「Only in 」で始まる行）だけを数える。版1 の出力は 結果/m6_judge_v1_途中_道具の誤り.txt に残した。
 import json, os, re
 S = '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad'; H = S + '/out/m6/t'
 res = []
@@ -24,7 +27,8 @@ if b and c:
     rw = re.search(r'refused/WARNING (\d+)', b); rw = int(rw.group(1)) if rw else None
     seg = lambda a, z: b.split(a, 1)[1].split(z, 1)[0] if a in b and z in b else None
     d3, d4 = seg('-- diff mods_O57zg3', '-- diff mods_O57zg4'), seg('-- diff mods_O57zg4', 'EXIT rbc')
-    L3 = [l for l in (d3 or '').splitlines() if l.strip() and not l.startswith('heavy.sh')]; L4 = [l for l in (d4 or '').splitlines() if l.strip() and not l.startswith('heavy.sh') and not l.startswith('O57zg6 ')]
+    dq = lambda t: [l for l in (t or '').splitlines() if l.startswith('Files ') or l.startswith('Only in ')]   # diff -rq の出す行だけ（版2）
+    L3, L4 = dq(d3), dq(d4)
     mods = len(L3) == 1 and 'tm_O53_99_zplog.js' in L3[0] and len(L4) == 1 and 'tm_O53_99_zzci4b.js' in L4[0]
     cmpok = 'CMP_ZPLOG_ZG4 same' in c and 'CMP_ZZCI4B_ZG3 same' in c
     files = not re.search(r'^(DIFF_FILE|EXTRA_FILE) ', b, re.M)

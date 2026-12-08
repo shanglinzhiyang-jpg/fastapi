@@ -1,0 +1,6 @@
+CMP_ZPLOG_ZG4 same
+CMP_ZZCI4B_ZG3 same
+COMPOSE {"name": "html_zg3_zg6~zg2_zg4", "same": true, "removed": [1, 1], "added": [2, 2], "skipped": [0, 0], "onlyFirst": 0, "onlySecond": 0}
+COMPOSE {"name": "html_zg4_zg6~zg2_zg3", "same": true, "removed": [4, 4], "added": [21, 21], "skipped": [2, 2], "onlyFirst": 0, "onlySecond": 0}
+COMPOSE {"name": "engine_160_165~157_162", "same": true, "removed": [1, 1], "added": [2, 2], "skipped": [4, 4], "onlyFirst": 0, "onlySecond": 0}
+COMPOSE {"name": "engine_162_165~157_160", "same": true, "removed": [4, 4], "added": [21, 21], "skipped": [6, 6], "onlyFirst": 0, "onlySecond": 0}
