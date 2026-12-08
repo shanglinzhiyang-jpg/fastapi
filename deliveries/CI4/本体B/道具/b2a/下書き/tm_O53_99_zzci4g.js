@@ -74,6 +74,8 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-1', plan: 'CI4_BODY_B2a_PLA
     const rest = o.picks.filter(id => !cen.includes(id)); o.picks = cen.concat(rest).slice(0, 4);
   }
   function biasDuel(scores, n) { let mx = -Infinity; for (let id = 0; id < n * 13; id++) if (Number.isFinite(scores[id]) && scores[id] > mx) mx = scores[id]; let b = -1; for (let j = 0; j < n; j++) { const id = j * 13 + CEN; scores[id] = mx + 5 - 0.001 * j; if (b < 0) b = id; } return b; }
+  // 1035 の資格の包みの決め方（単体の試験から呼べるように、元の答え r を受けとる関数にする）：元が「よくない」・監督の指定のときは元のまま。strict の試合で中央なら「よくない」
+  const eligOut = (r, st, o, id, policy) => { if (!r || manualP(policy)) return r; const a = o && o.targets && o.targets[id]; return a && a.z === CEN && strictOf(st) ? false : r; };
   // ---- 包む ----
   if (typeof leadOptions === 'function') {
     const _lo = leadOptions;
@@ -117,11 +119,9 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-1', plan: 'CI4_BODY_B2a_PLA
   if (typeof finalEligible === 'function') {
     const _fe = finalEligible;
     finalEligible = function (st, o, f, id, policy) {
-      const r = _fe.apply(this, arguments);
-      if (!r || manualP(policy)) return r;
-      const a = o && o.targets && o.targets[id];
-      if (a && a.z === CEN && strictOf(st)) { if (CUR) CUR.elig++; return false; }
-      return r;
+      const r = _fe.apply(this, arguments), x = eligOut(r, st, o, id, policy);
+      if (x !== r && CUR) CUR.elig++;
+      return x;
     };
   }
   if (typeof leadDecision === 'function') {
@@ -226,5 +226,5 @@ const CI4G_VER = Object.freeze({ guard: 'ci4g-strict-1', plan: 'CI4_BODY_B2a_PLA
       note: '中央の禁止（strict）の集計。この起動のあいだに処理した試合の球だけ（メモリだけ。セーブに入らない。命令・1日の取り消しでもどる）。sel＝数えた試合（all＝全部、strict＝strict の試合だけ、other＝それ以外の試合だけ。games・kinds・flags・rebuilt はモードによらない全部の試合の数で、modes がモードごとの試合の数）。auto＝監督の明示の指定が無い球（CPU と自分の球団の捕手AI）。sign＝監督の配球サイン、manualBall＝手で決めた1球、ibb＝申告敬遠、pitchout＝ピッチアウト。req＝要求、agr＝合意、alt＝投手の対案、top＝投手が先に出したかった球、act＝実投球、off＝中央でない合意から中央に入った球、aReq・aBest＝1035 の監査の要求・最良、c02＝1035 の例外の印 CENTER-02、xr＝中央の例外の理由の文、guard＝ガードが選びなおした判断の数（lead＝要求、picks＝上位4つ、duel＝投手の球、elig＝1035 の資格で中央を外した判断）、rawC＝ガードの前の第1候補が中央だった判断' };
   };
   var CI4G_API = Object.freeze({ VER: CI4G_VER, read: (A = {}) => { const sel = A && A.mode != null ? A.mode : 'all'; if (!SELS.includes(sel)) return { ok: false, code: 'BAD_ARGS', err: `mode は ${SELS.join('・')} のどれか（strict＝strict の試合だけ、other＝それ以外の試合だけ）` }; return { ok: true, ...summary(sel) }; }, reset: () => { reset(); return { ok: true }; }, keep: k => { if (Number.isInteger(k) && k >= 1 && k <= 512) TOT.keep = k; return TOT.keep; },
-    _test: { pickLead, pickDuel, intentOf, guardLead, biasLead, biasDuel, strictOf } });
+    _test: { pickLead, pickDuel, intentOf, guardLead, biasLead, biasDuel, strictOf, eligOut, manualP } });
 }
