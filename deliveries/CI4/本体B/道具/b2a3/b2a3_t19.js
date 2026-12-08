@@ -1,5 +1,6 @@
 // CI4 本体B-2a-3 T19（比較モデルの候補。審査 B2A2-T15 の軽の指摘3 の直し）のヘッドレスの道具。計画 deliveries/CI4/本体B/CI4_BODY_B2a3_PLAN.md §2 T19。ゲームのコードは変えない（読むだけ）。
-// node b2a3_t19.js <headlessDir> <out.json> --mode strict|legacy [--year 2004] [--seed 601] [--team G]
+// node b2a3_t19.js <headlessDir> <out.json> --mode strict|legacy [--year 2004] [--seed 601] [--team G] [--games N]
+//  （--games は道具の確かめだけ：advanceGames n で進め、span は 'games'。判定は span 'season' だけを読む）
 //  ・新しいシーズン → モード → 公式戦の終わりまで進める（finishSeason。ポストシーズンはしない）。
 //  ・leadOptions をいちばん外側で包み（ガードの包みのあとの値を読む）、自動の判断（監督の配球サイン・ピッチアウト・手動の球でない、override でない）ごとに
 //    best[0]〜best[3] の区画が中央（z 4）かを数える。読むだけで、値も乱数も変えない。
@@ -12,7 +13,7 @@ const hh = s => crypto.createHash('sha256').update(String(s)).digest('hex').slic
 const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
 const hr = () => Number(process.hrtime.bigint()) / 1e6;
 (async () => {
-  const mode = opt('mode', 'strict'), year = Number(opt('year', 2004)), seed = Number(opt('seed', 601)), team = opt('team', 'G');
+  const mode = opt('mode', 'strict'), year = Number(opt('year', 2004)), seed = Number(opt('seed', 601)), team = opt('team', 'G'), gN = opt('games', null);
   if (!['strict', 'legacy'].includes(mode)) throw new Error('mode');
   const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
   const H = new DotHeadless({ seed, quiet: true }), cfg = { team }; if (year !== 2004) cfg.leagueYear = year;
@@ -28,11 +29,11 @@ const hr = () => Number(process.hrtime.bigint()) / 1e6;
         if (any) { U.any13++; if (U.ex.length < 8) U.ex.push(o.best.slice(0, 4).map(id => id >= 0 && o.targets[id] ? o.targets[id].z : null)); } } }
       catch (e) { globalThis.__T19.err = String(e && e.message || e); }
       return o; }; })()`);
-  await run(H, 'finishSeason', {});
+  if (gN) await run(H, 'advanceGames', { n: Number(gN) }); else await run(H, 'finishSeason', {});
   const W = H.ev('globalThis.__T19');
   const G = {}; for (const m of ['strict', 'other', 'all']) { const r = await H.run({ command: 'getCi4Guard', args: { mode: m } }); const { requestId, ms, ...rest } = r || {}; G[m] = rest; }
   const gg = G[mode === 'strict' ? 'strict' : 'other'], ga = gg && gg.auto || {}, gd = ga.guard || {};
-  const o = { hd: path.basename(hd), mode, year, seed, team, span: 'season', watch: W, guardVer: G.all && G.all.ver || null,
+  const o = { hd: path.basename(hd), mode, year, seed, team, span: gN ? 'games' : 'season', games: gN ? Number(gN) : null, watch: W, guardVer: G.all && G.all.ver || null,
     sel: { autoN: ga.n, cmp: gd.cmp, cmpMiss: gd.cmpMiss, lead: gd.lead, reqCenter: ga.reqCenter, agrCenter: ga.agrCenter, games: gg && gg.games },
     guard: G, fp: { save: hh(H.saveText()), rng: String(H._rngState()) }, errors: (H.errors || []).slice(0, 20), ms: Math.round(hr() - t0) };
   fs.writeFileSync(outF, JSON.stringify(o));
