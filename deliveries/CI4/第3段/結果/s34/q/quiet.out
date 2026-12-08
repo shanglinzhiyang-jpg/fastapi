@@ -1,0 +1,118 @@
+S34_QUIET_HOLD 06:08:08 markers zh.21155 zh.21156
+S34_QUIET_WAIT quiet=1 waited=301s others=0 06:13:09
+==> perf_157_legacy_1 06:13:09 others=[0] quiet=1 load=1.14
+EXIT perf_157_legacy_1 0 end=06:13:28 others_end=[0] load=1.18
+PERF {"hd":"headless157","mode":"legacy","ms":18214.476293,"cpuMs":25129.932,"userMs":24757.958,"sysMs":371.974,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_162_legacy_1 06:13:28 others=[0] quiet=1 load=1.18
+EXIT perf_162_legacy_1 0 end=06:13:48 others_end=[0] load=1.14
+PERF {"hd":"headless162","mode":"legacy","ms":17911.23438,"cpuMs":24662.718,"userMs":24182.232,"sysMs":480.486,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_157_shadow_1 06:13:48 others=[0] quiet=1 load=1.14
+EXIT perf_157_shadow_1 0 end=06:14:10 others_end=[0] load=1.29
+PERF {"hd":"headless157","mode":"shadow","ms":20906.060208,"cpuMs":28245.224,"userMs":27765.995,"sysMs":479.229,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":275,"max":3285,"bi
+==> perf_162_shadow_1 06:14:10 others=[0] quiet=1 load=1.29
+EXIT perf_162_shadow_1 0 end=06:14:32 others_end=[0] load=1.28
+PERF {"hd":"headless162","mode":"shadow","ms":20471.905004,"cpuMs":27724.153,"userMs":27230.486,"sysMs":493.667,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":265,"max":5744,"bi
+==> perf_162_legacy_2 06:14:32 others=[0] quiet=1 load=1.28
+EXIT perf_162_legacy_2 0 end=06:14:50 others_end=[0] load=1.34
+PERF {"hd":"headless162","mode":"legacy","ms":16968.691812,"cpuMs":23403.881,"userMs":22976.516,"sysMs":427.365,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_157_legacy_2 06:14:50 others=[0] quiet=1 load=1.34
+EXIT perf_157_legacy_2 0 end=06:15:08 others_end=[0] load=1.39
+PERF {"hd":"headless157","mode":"legacy","ms":17390.481845,"cpuMs":23633.575,"userMs":23112.427,"sysMs":521.148,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_162_shadow_2 06:15:08 others=[0] quiet=1 load=1.39
+EXIT perf_162_shadow_2 0 end=06:15:34 others_end=[0] load=1.74
+PERF {"hd":"headless162","mode":"shadow","ms":24463.165457,"cpuMs":32149.636,"userMs":31526.734,"sysMs":622.902,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":315,"max":6840,"bi
+==> perf_157_shadow_2 06:15:34 others=[0] quiet=1 load=1.74
+EXIT perf_157_shadow_2 0 end=06:15:58 others_end=[0] load=2.02
+PERF {"hd":"headless157","mode":"shadow","ms":22204.418307,"cpuMs":30040.061,"userMs":29412.249,"sysMs":627.812,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":285,"max":6849,"bi
+==> perf_157_legacy_3 06:15:58 others=[0] quiet=1 load=2.02
+EXIT perf_157_legacy_3 0 end=06:16:18 others_end=[0] load=1.79
+PERF {"hd":"headless157","mode":"legacy","ms":18259.533309,"cpuMs":24503.499,"userMs":24067.85,"sysMs":435.649,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_162_legacy_3 06:16:18 others=[0] quiet=1 load=1.79
+EXIT perf_162_legacy_3 0 end=06:16:36 others_end=[0] load=1.65
+PERF {"hd":"headless162","mode":"legacy","ms":16885.192636,"cpuMs":23191.794,"userMs":22678.111,"sysMs":513.683,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_157_shadow_3 06:16:36 others=[0] quiet=1 load=1.65
+EXIT perf_157_shadow_3 0 end=06:16:59 others_end=[0] load=1.72
+PERF {"hd":"headless157","mode":"shadow","ms":22092.16961,"cpuMs":29904.488,"userMs":29311.45,"sysMs":593.038,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":285,"max":11849,"bin
+==> perf_162_shadow_3 06:16:59 others=[0] quiet=1 load=1.72
+EXIT perf_162_shadow_3 0 end=06:17:23 others_end=[0] load=1.65
+PERF {"hd":"headless162","mode":"shadow","ms":22326.369397,"cpuMs":29987.873,"userMs":29391.147,"sysMs":596.726,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":265,"max":3898,"bi
+==> perf_162_legacy_4 06:17:23 others=[0] quiet=1 load=1.65
+EXIT perf_162_legacy_4 0 end=06:17:41 others_end=[0] load=1.59
+PERF {"hd":"headless162","mode":"legacy","ms":17083.635672,"cpuMs":23498.307,"userMs":23138.116,"sysMs":360.191,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_157_legacy_4 06:17:41 others=[0] quiet=1 load=1.59
+EXIT perf_157_legacy_4 0 end=06:18:00 others_end=[0] load=1.62
+PERF {"hd":"headless157","mode":"legacy","ms":17008.92169,"cpuMs":23389.561,"userMs":22992.443,"sysMs":397.118,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_162_shadow_4 06:18:00 others=[0] quiet=1 load=1.62
+EXIT perf_162_shadow_4 0 end=06:18:24 others_end=[0] load=1.71
+PERF {"hd":"headless162","mode":"shadow","ms":22711.944217,"cpuMs":30406.408,"userMs":29778.282,"sysMs":628.126,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":285,"max":3678,"bi
+==> perf_157_shadow_4 06:18:24 others=[0] quiet=1 load=1.71
+EXIT perf_157_shadow_4 0 end=06:18:47 others_end=[0] load=1.94
+PERF {"hd":"headless157","mode":"shadow","ms":21754.64917,"cpuMs":29367.03,"userMs":28789.548,"sysMs":577.482,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":285,"max":5556,"bin"
+==> perf_157_legacy_5 06:18:47 others=[0] quiet=1 load=1.94
+EXIT perf_157_legacy_5 0 end=06:19:05 others_end=[0] load=1.80
+PERF {"hd":"headless157","mode":"legacy","ms":17124.151343,"cpuMs":23416.574,"userMs":22992.708,"sysMs":423.866,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_162_legacy_5 06:19:06 others=[0] quiet=1 load=1.80
+EXIT perf_162_legacy_5 0 end=06:19:24 others_end=[0] load=1.65
+PERF {"hd":"headless162","mode":"legacy","ms":16882.842996,"cpuMs":23302.19,"userMs":22926.554,"sysMs":375.636,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_157_shadow_5 06:19:24 others=[0] quiet=1 load=1.65
+EXIT perf_157_shadow_5 0 end=06:19:46 others_end=[0] load=1.53
+PERF {"hd":"headless157","mode":"shadow","ms":21458.672036,"cpuMs":29067.644,"userMs":28475.515,"sysMs":592.129,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":285,"max":3682,"bi
+==> perf_162_shadow_5 06:19:46 others=[0] quiet=1 load=1.53
+EXIT perf_162_shadow_5 0 end=06:20:08 others_end=[0] load=1.58
+PERF {"hd":"headless162","mode":"shadow","ms":20121.184386,"cpuMs":27555.661,"userMs":26979.2,"sysMs":576.461,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":275,"max":3888,"bin"
+==> perf_zg2_1 06:20:08 others=[0] quiet=1 load=1.58
+EXIT perf_zg2_1 0 end=06:21:02 others_end=[0] load=1.74
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2174,"loadEventMs":2146,"loadStateMs":111,"saveMs":248,"dayMs":2350,"frameMedianMs":33.3,"heapLoadedMB":134.6,"heapAfterDa
+==> perf_zg4_1 06:21:02 others=[0] quiet=1 load=1.74
+EXIT perf_zg4_1 0 end=06:21:59 others_end=[0] load=2.22
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2108,"loadEventMs":2079,"loadStateMs":92,"saveMs":256,"dayMs":2421,"frameMedianMs":33.3,"heapLoadedMB":130.7,"heapAfterDay
+==> perf_zg2b_1 06:21:59 others=[0] quiet=1 load=2.22
+EXIT perf_zg2b_1 0 end=06:22:58 others_end=[0] load=2.31
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2414,"loadEventMs":2378,"loadStateMs":113,"saveMs":306,"dayMs":2780,"frameMedianMs":33.3,"heapLoadedMB":128.1,"heapAfterDa
+==> perf_zg4_2 06:22:59 others=[0] quiet=1 load=2.31
+EXIT perf_zg4_2 0 end=06:23:58 others_end=[2] load=2.02
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2439,"loadEventMs":2406,"loadStateMs":110,"saveMs":321,"dayMs":2663,"frameMedianMs":33.3,"heapLoadedMB":118.9,"heapAfterDa
+==> perf_zg2b_2 06:23:58 others=[2] quiet=1 load=2.02
+EXIT perf_zg2b_2 0 end=06:24:58 others_end=[2] load=2.06
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2326,"loadEventMs":2285,"loadStateMs":107,"saveMs":282,"dayMs":2707,"frameMedianMs":33.4,"heapLoadedMB":127.6,"heapAfterDa
+==> perf_zg2_2 06:24:58 others=[2] quiet=1 load=2.06
+EXIT perf_zg2_2 0 end=06:25:54 others_end=[2] load=2.06
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2345,"loadEventMs":2302,"loadStateMs":104,"saveMs":316,"dayMs":2324,"frameMedianMs":33.3,"heapLoadedMB":127.4,"heapAfterDa
+==> perf_zg2b_3 06:25:54 others=[2] quiet=1 load=2.06
+EXIT perf_zg2b_3 0 end=06:26:53 others_end=[2] load=2.13
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2292,"loadEventMs":2264,"loadStateMs":92,"saveMs":269,"dayMs":2674,"frameMedianMs":33.3,"heapLoadedMB":134.2,"heapAfterDay
+==> perf_zg2_3 06:26:53 others=[2] quiet=1 load=2.13
+EXIT perf_zg2_3 0 end=06:27:51 others_end=[2] load=1.99
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2513,"loadEventMs":2481,"loadStateMs":100,"saveMs":287,"dayMs":2502,"frameMedianMs":33.3,"heapLoadedMB":127.6,"heapAfterDa
+==> perf_zg4_3 06:27:51 others=[2] quiet=1 load=1.99
+EXIT perf_zg4_3 0 end=06:28:50 others_end=[2] load=2.50
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2293,"loadEventMs":2267,"loadStateMs":100,"saveMs":291,"dayMs":2547,"frameMedianMs":33.4,"heapLoadedMB":127.2,"heapAfterDa
+==> perf_zg2_4 06:28:50 others=[2] quiet=1 load=2.50
+EXIT perf_zg2_4 0 end=06:29:46 others_end=[2] load=2.54
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2269,"loadEventMs":2250,"loadStateMs":109,"saveMs":274,"dayMs":2449,"frameMedianMs":33.3,"heapLoadedMB":122.5,"heapAfterDa
+==> perf_zg4_4 06:29:46 others=[2] quiet=1 load=2.54
+EXIT perf_zg4_4 0 end=06:30:43 others_end=[2] load=2.27
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2311,"loadEventMs":2275,"loadStateMs":113,"saveMs":268,"dayMs":2440,"frameMedianMs":33.3,"heapLoadedMB":121.5,"heapAfterDa
+==> perf_zg2b_4 06:30:43 others=[2] quiet=1 load=2.27
+EXIT perf_zg2b_4 0 end=06:31:39 others_end=[2] load=2.16
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2103,"loadEventMs":2078,"loadStateMs":98,"saveMs":306,"dayMs":2491,"frameMedianMs":33.3,"heapLoadedMB":127.4,"heapAfterDay
+==> perf_zg4_5 06:31:39 others=[2] quiet=1 load=2.16
+EXIT perf_zg4_5 0 end=06:32:39 others_end=[2] load=2.04
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2426,"loadEventMs":2399,"loadStateMs":113,"saveMs":329,"dayMs":2630,"frameMedianMs":33.3,"heapLoadedMB":122.4,"heapAfterDa
+==> perf_zg2b_5 06:32:39 others=[2] quiet=1 load=2.04
+EXIT perf_zg2b_5 0 end=06:33:38 others_end=[2] load=1.97
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2248,"loadEventMs":2199,"loadStateMs":97,"saveMs":279,"dayMs":2582,"frameMedianMs":33.3,"heapLoadedMB":138,"heapAfterDaysM
+==> perf_zg2_5 06:33:38 others=[2] quiet=1 load=1.97
+EXIT perf_zg2_5 0 end=06:34:38 others_end=[2] load=1.79
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2575,"loadEventMs":2544,"loadStateMs":137,"saveMs":277,"dayMs":2451,"frameMedianMs":33.3,"heapLoadedMB":144.2,"heapAfterDa
+==> perf_zg2b_6 06:34:38 others=[2] quiet=1 load=1.79
+EXIT perf_zg2b_6 0 end=06:35:35 others_end=[2] load=2.04
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2178,"loadEventMs":2156,"loadStateMs":96,"saveMs":264,"dayMs":2603,"frameMedianMs":33.3,"heapLoadedMB":123.3,"heapAfterDay
+==> perf_zg2_6 06:35:35 others=[2] quiet=1 load=2.04
+EXIT perf_zg2_6 0 end=06:36:33 others_end=[2] load=2.26
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2259,"loadEventMs":2223,"loadStateMs":101,"saveMs":267,"dayMs":2528,"frameMedianMs":33.3,"heapLoadedMB":119,"heapAfterDays
+==> perf_zg4_6 06:36:33 others=[2] quiet=1 load=2.26
+EXIT perf_zg4_6 0 end=06:37:31 others_end=[2] load=2.01
+SUMMARY {"file":"dot-npb.O57zg4.html","bytes":51542197,"runs":3,"bootReadyMs":2307,"loadEventMs":2275,"loadStateMs":92,"saveMs":279,"dayMs":2335,"frameMedianMs":33.3,"heapLoadedMB":127.3,"heapAfterDay
+S34_QUIET_RELEASE 06:37:31
+S34_QUIET_DONE 06:37:31

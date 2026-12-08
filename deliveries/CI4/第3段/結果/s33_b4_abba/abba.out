@@ -1,0 +1,30 @@
+SHA_BEFORE 46ceb6414a89dee9 a5ebf959c8f842a1 04d80379642fd84f 
+S33_ABBA_HOLD 06:23:48 markers zh.9720 zh.9721
+S33_ABBA_WAIT quiet=1 waited=842s others=0 06:37:50
+==> abba1_O57zg1 06:37:50 others=[0] quiet=1 load=1.44
+EXIT abba1_O57zg1 0 end=06:38:04 others_end=[0] load=1.74
+SAVE abba1_O57zg1 22432016 [575, 434, 439] 95.7 errN 0
+==> abba2_O57zg2 06:38:04 others=[0] quiet=1 load=1.74
+EXIT abba2_O57zg2 0 end=06:38:18 others_end=[0] load=1.78
+SAVE abba2_O57zg2 22432016 [573, 484, 467] 94.9 errN 0
+==> abba3_O57zg2 06:38:18 others=[0] quiet=1 load=1.78
+EXIT abba3_O57zg2 0 end=06:38:32 others_end=[0] load=1.68
+SAVE abba3_O57zg2 22432016 [491, 436, 421] 97.7 errN 0
+==> abba4_O57zg1 06:38:32 others=[0] quiet=1 load=1.68
+EXIT abba4_O57zg1 0 end=06:38:45 others_end=[0] load=1.92
+SAVE abba4_O57zg1 22432016 [558, 430, 425] 95.3 errN 0
+==> abba5_O57zg1 06:38:45 others=[0] quiet=1 load=1.92
+EXIT abba5_O57zg1 0 end=06:38:59 others_end=[0] load=1.65
+SAVE abba5_O57zg1 22432016 [591, 484, 569] 96.8 errN 0
+==> abba6_O57zg2 06:38:59 others=[0] quiet=1 load=1.65
+EXIT abba6_O57zg2 0 end=06:39:13 others_end=[0] load=2.15
+SAVE abba6_O57zg2 22432016 [513, 537, 564] 95.2 errN 0
+==> abba7_O57zg2 06:39:13 others=[0] quiet=1 load=2.15
+EXIT abba7_O57zg2 0 end=06:39:27 others_end=[0] load=2.19
+SAVE abba7_O57zg2 22432016 [505, 540, 431] 95.5 errN 0
+==> abba8_O57zg1 06:39:27 others=[0] quiet=1 load=2.19
+EXIT abba8_O57zg1 0 end=06:39:41 others_end=[0] load=2.08
+SAVE abba8_O57zg1 22432016 [518, 455, 434] 96.2 errN 0
+SHA_AFTER 46ceb6414a89dee9 a5ebf959c8f842a1 04d80379642fd84f 
+S33_ABBA_RELEASE 06:39:41
+S33_ABBA_DONE 06:39:41

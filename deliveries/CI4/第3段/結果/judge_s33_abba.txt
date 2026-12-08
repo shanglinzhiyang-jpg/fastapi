@@ -1,0 +1,13 @@
+RUN abba1_O57zg1 save=[575, 434, 439] median=439 bytes=22432016 heapGC=95.7 errN=0 others=(0, 0) load=(1.44,1.74) OK
+RUN abba2_O57zg2 save=[573, 484, 467] median=484 bytes=22432016 heapGC=94.9 errN=0 others=(0, 0) load=(1.74,1.78) OK
+RUN abba3_O57zg2 save=[491, 436, 421] median=436 bytes=22432016 heapGC=97.7 errN=0 others=(0, 0) load=(1.78,1.68) OK
+RUN abba4_O57zg1 save=[558, 430, 425] median=430 bytes=22432016 heapGC=95.3 errN=0 others=(0, 0) load=(1.68,1.92) OK
+RUN abba5_O57zg1 save=[591, 484, 569] median=569 bytes=22432016 heapGC=96.8 errN=0 others=(0, 0) load=(1.92,1.65) OK
+RUN abba6_O57zg2 save=[513, 537, 564] median=537 bytes=22432016 heapGC=95.2 errN=0 others=(0, 0) load=(1.65,2.15) OK
+RUN abba7_O57zg2 save=[505, 540, 431] median=505 bytes=22432016 heapGC=95.5 errN=0 others=(0, 0) load=(2.15,2.19) OK
+RUN abba8_O57zg1 save=[518, 455, 434] median=455 bytes=22432016 heapGC=96.2 errN=0 others=(0, 0) load=(2.19,2.08) OK
+MEDIAN O57zg1 [439, 430, 569, 455] -> 447.0
+MEDIAN O57zg2 [484, 436, 537, 505] -> 494.5
+RATIO 1.1063 (目安 ×1.05)
+QUIET wait=True all_runs_others0=True SHA_SAME=True
+DECISION 版による差が残る（セーブの中身を別の版で調べる）
