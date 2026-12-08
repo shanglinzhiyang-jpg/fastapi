@@ -1,0 +1,9 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 4701 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: line 60: /proc/23589/cmdline: No such file or directory
+heavy.sh: line 60: /proc/23644/cmdline: No such file or directory
+heavy.sh: line 60: /proc/23649/cmdline: No such file or directory
+heavy.sh: browser を 102 秒待って始めた
+{"run":0,"loadEventMs":2670,"bootReadyMs":2733,"heapTitle":{"usedMB":69.8,"totalMB":82.2,"nodes":2201,"listeners":81},"loadStateMs":140,"heapLoaded":{"usedMB":115.5,"totalMB":175.7,"nodes":2125,"listeners":88},"saveMs":[412,335,484],"dayMs":[2958,3025,1612,3346,2611],"frameMs":{"median":50,"max":100.1},"heapAfterDays":{"usedMB":343.8,"totalMB":385.9,"nodes":2124,"listeners":127},"errors":[]}
+{"run":1,"loadEventMs":3139,"bootReadyMs":3287,"heapTitle":{"usedMB":71,"totalMB":81.5,"nodes":2201,"listeners":81},"loadStateMs":229,"heapLoaded":{"usedMB":140,"totalMB":173.2,"nodes":2125,"listeners":88},"saveMs":[415,338,314],"dayMs":[3210,4580,2466,4444,3406],"frameMs":{"median":33.4,"max":66.6},"heapAfterDays":{"usedMB":340.4,"totalMB":389.7,"nodes":2124,"listeners":127},"errors":[]}
+{"run":2,"loadEventMs":2871,"bootReadyMs":3072,"heapTitle":{"usedMB":70,"totalMB":81,"nodes":2201,"listeners":81},"loadStateMs":152,"heapLoaded":{"usedMB":123.6,"totalMB":177.2,"nodes":2125,"listeners":88},"saveMs":[565,515,499],"dayMs":[4995,6409,2259,3787,2808],"frameMs":{"median":50,"max":83.3},"heapAfterDays":{"usedMB":323.6,"totalMB":379.8,"nodes":2124,"listeners":127},"errors":[]}
+SUMMARY {"file":"dot-npb.O57zf9.html","bytes":51526751,"runs":3,"bootReadyMs":3072,"loadEventMs":2871,"loadStateMs":152,"saveMs":415,"dayMs":3210,"frameMedianMs":50,"heapLoadedMB":123.6,"heapAfterDaysMB":340.4,"listenersAfterDays":127,"errors":[]}

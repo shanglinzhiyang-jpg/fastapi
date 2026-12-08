@@ -1,0 +1,36 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 12962 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 93 秒待って始めた
+PASS C1-b 辞書の ID の重複：作り物の辞書で規則コード a・文面 T-1 の重複と同じ文・形の壊れた規則を見つけ、本物の辞書では重複 0 {"fake":{"dupCodes":[["a",2]],"dupTemplates":[["T-1",2]],"dupTexts":1,"bad":[3]},"real":[0,0]}
+PASS C1-c 文面の反復：fixture（13行・2球団）で手で数えた値と一致。守備球団で絞ると B の1件が消える {"want":{"items":6,"rep8":[1,2],"pa":[1,1],"game":[2,3]},"got":{"items":6,"rep8":[1,2],"pa":[1,1],"game":[2,3]},"teamA":5}
+PASS C3-a 中央の集計（fixture）：要求1→実投球が中央の球は「実投球が中央」に入り「要求が中央」に入らない。手で数えた値と一致 {"want":{"n":8,"ibb":2,"req":[2,7],"act":[3,8],"off":[1,5],"cen":[1,2],"bb3":[1,1]},"got":{"n":8,"ibb":2,"req":[2,7],"act":[3,8],"off":[1,5],"cen":[1,2],"bb3":[1,1]}}
+PASS C3-b 申告敬遠の2球は「要求」の分母にも、ほかの分母にも入らない（数は ibb に出す）。守備球団 H の行は申告敬遠を除いた7球 {"rows":[["H",7,2,7],["A",1,0,0]]}
+PASS C4-b/C5-b 少ない標本：守備球団 H（要求7球＜200）を「形成中」、全体の行は形成中にしない。幅（Wilson）を出す {"ci":[0.0822171657090155,0.6410709098517873]}
+PASS C5-a 12カウント（fixture）：0-0 は要求2球（高め2・内角1・真ん中1・ゾーン内2）、3-0 は1球で結果は四球。12行・形成中 {"got":{"n":2,"high":2,"mid":0,"low":0,"inner":1,"middle":1,"outer":0,"zin":2,"center":0,"actN":2,"actZin":2,"types":[["st",2]]},"c30":{"n":1,"k":{"ball":1}}}
+PASS C4-a 首振り・合意・要求の達成（fixture）：捕手 c1 は首振り 50/250・合意区画どおり 225/250・要求7球のうち球種と区画 4・区画 5。c2（10球）は形成中。組 c1×p1 の首振りなし 80/100。定義が6つ {"got":{"n":250,"shake":[50,250],"agreed":[225,250],"req":[7,4,5],"forming":[false,true]},"pair":["c1|p1",{"k":80,"n":100,"rate":0.8,"ci":[0.7111690380734977,0.8666340774409013]},false]}
+PASS C2-a 投手主導の初球：「捕手の要求（1035の第1候補）」は捕手の候補（ストレート）、「最初のサイン（投手）」は投手のサイン（スライダー）として分けて出す {"rows":[{"k":"agreed","label":"合意","v":"スライダー・高め外角　首振り0回"},{"k":"req","label":"捕手の要求（捕手リードAIの第1候補）","v":"ストレート・低め内角"},{"k":"first","label":"最初のサイン（投手）","v":"スライダー・高め外角"},{"k":"alt","label":"投手の代案","v":"—（最初のサインが投手）"}]}
+PASS C2-b 首振りが無いとき「投手の対案」は「なし」、首振りがあるとき投手の第1希望を出す（要求と別の行） {"b0":["スライダー・高め外角　首振り0回","ストレート・低め内角","ストレート・低め内角","なし"],"b1":["スライダー・高め外角　首振り1回","ストレート・低め内角","ストレート・低め内角","スライダー・高め外角"]}
+PASS C2-c 合意が要求より上（1行目）。投球のあとは実投球を合意と別の行で出し（合意 スライダー外角高め／実投球 区画5）、投球の前は実投球の行を出さない {"post":[["agreed","スライダー・高め外角　首振り1回"],["req","ストレート・低め内角"],["first","ストレート・低め内角"],["alt","スライダー・高め外角"],["actual","スライダー・外角　128km/h"]],"pre":["agreed","req","first","alt"]}
+PASS C2-d 理由が1つでも段階（要求）が付き、印を付けられる（hasAudit）。投球のあとは記録の文のまま（合意→要求の順。文を作らない） {"pre":[{"phase":"request","text":"要求の理由A"}],"post":[{"phase":"agreement","text":"合意の理由"},{"phase":"request","text":"要求の理由"}]}
+PASS C2-d2 本物の記録の全行：投球のあとの段の理由の文と数が記録と同じ（あとで見なおしても当時の文） {"rows":961,"bad":0}
+PASS C6-a CI-264 要求 捕手のサインでない球（source を P に書きかえ）に要求の理由 → stage.request {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["stage.request"]}
+PASS C6-a CI-264 合意 首振りの無い球（reject を 0 に書きかえ）に合意の理由 → stage.agreement {"row":"2004/R/89/137/S/G:2:1:p347:p396:p7:0","code":"agree_catcher_retain","flagged":["stage.agreement","cond"]}
+PASS C6-a CI-265 合意の理由の候補が記録の合意とちがう（合意の区画を書きかえ）→ stage.agreement {"row":"2004/R/89/137/S/G:2:1:p347:p396:p7:0","code":"agree_catcher_retain","flagged":["stage.agreement","cond"]}
+PASS C6-a CI-267 MANUAL 申告敬遠・手動の球（exception を MANUAL に書きかえ）に自動の理由 → stage.manual {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["stage.manual"]}
+PASS C6-a CI-267 forced・分ける 作戦・手動の球（forced を真に書きかえ）で、画面が捕手の判断と分けて出す（ci4LeadRows の manual が真）なら stage.manual は通る（対象の数は1増える） {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","manual":true,"flagged":[],"n":[0,1],"fail":[0,0]}
+PASS C6-a CI-267 forced・分けない 作戦・手動の球（forced を真に書きかえ）で、画面が捕手の判断と分けて出さない（manual を偽にした）なら stage.manual で通らない。もどしたあとは通る {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","flagged":["stage.manual"],"restored":true,"after":[]}
+PASS C6-a CI-270 同じ球・同じ段階に同じ群の理由を重ねる（理由を複製）→ group.dup {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["group.dup"]}
+PASS C6-a CI-271 比べた候補が候補と同じ（alternative＝candidate）→ compare {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["compare"]}
+PASS C6-a CI-206 文面の球種（{pitch}）を別の球種に書きかえ → text.slots {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","code":"low_ground","flagged":["text.slots"]}
+PASS C6-a CI-207 文面のコース（{zone}）を別のコースに書きかえ → text.slots {"row":"2004/R/89/137/S/G:1:3:p347:p396:p10:0","code":"pitch_arm_side_miss","flagged":["text.slots"]}
+PASS C6-a CI-248 文面の前の球（{prevPitch}）を別の球種に書きかえ → text.slots {"row":"2004/R/89/137/S/G:6:8:p2:p46:p351:0","code":"command_pitch_bad","flagged":["text.slots"]}
+PASS C6-a CI-253 文面の投手の名前（{pitcher}）を別の名前に書きかえ → text.slots {"row":"2004/R/89/137/S/G:4:6:p347:p396:p9:0","code":"best_pitch","flagged":["text.slots"]}
+PASS C6-a CI-237 規則の条件 c01・ahead（投手有利）の理由で、カウントを打者有利（2-0）に書きかえ → cond {"row":"2004/R/89/137/S/G:1:2:p347:p396:p10:0","code":"ahead_attack","flagged":["cond"]}
+PASS C6-a CI-239 規則の条件 c10・ballsAhead（ボール先行）の理由で、カウントを 0-2 に書きかえ → cond {"row":"2004/R/89/137/S/G:2:2:p347:p396:p7:0","code":"two_ball_zone","flagged":["cond"]}
+PASS C6-a CI-249 前の球の結果（ファウル・空振り・見逃し）を使う理由で、前の球を書きかえ（同じ対戦の前の行の結果をボールに）→ cond {"row":"2004/R/89/137/S/G:1:7:p347:p396:p10:0","code":"foul_timing","flagged":["cond"]}
+PASS C6-a CI-259 規則の条件 dp（併殺が取れる：一塁走者・2アウト未満）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:6:3:p2:p46:p351:0","code":"runner_first_dp","flagged":["cond"]}
+PASS C6-a CI-260 規則の条件 third・scoring（得点圏）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:8:2:p2:p46:p361:0","code":"run_scoring_position_gap","flagged":["cond"]}
+PASS C6-a CI-261 規則の条件 loaded・three・full の理由で、走者を無し・カウントを 0-0 に書きかえ → cond {"row":"2004/R/89/137/S/G:11:8:p347:p396:p6:0","code":"three_ball_control","flagged":["cond"]}
+UNVERIFIED C6-a CI-265 条件 合意の規則の条件 zoneOnly・pitchOnly（コースだけ・球種だけ変えた）の理由で、合意の球種と区画を両方書きかえ → cond（本物の記録に例が無い） {}
+本物の記録（検査ごと） {"stage.request":{"n":909,"fail":0,"skip":0},"stage.agreement":{"n":267,"fail":0,"skip":0},"stage.manual":{"n":3,"fail":0,"skip":0},"text.slots":{"n":2864,"fail":0,"skip":0},"group.dup":{"n":889,"fail":0,"skip":0},"compare":{"n":2864,"fail":0,"skip":0},"cond":{"n":2864,"fail":0,"skip":1375},"cond.deep":{"n":0,"fail":0,"skip":2864},"cond.recon":{"n":0,"fail":0,"skip":2864}}
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）。検査で記録が変わらない {"row":"2004/R/89/137/S/G:1:1:p347:p396:p10:0","flagged":["text.slots"],"wrong":"着目点：低めでゴロが見込める。選択方針：低めのストレートで打ち取る。","exTexts":["着目点：低めでゴロが見込める。選択方針：低めのストレートで打ち取る。"],"liveHas":true,"recUnchanged":true,"nReasons":[3,3],"sameRec":true}
+SUMMARY pass 31 fail 0 unverified 1

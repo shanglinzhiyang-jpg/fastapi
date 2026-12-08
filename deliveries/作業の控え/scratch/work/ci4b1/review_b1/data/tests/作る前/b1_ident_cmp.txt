@@ -1,0 +1,5 @@
+state True rng True total 19351 19351 err 0 0 engineErrors 0 0
+前からある欄がちがう記録 0 []
+react.act の数 19351 react.agr の数 19351 形が合わない 0 []
+要約の act {"n": 40372, "nul": 0, "typeMismatch": 0, "agrNull": 0, "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"}
+B1_IDENT PASS

@@ -20,6 +20,9 @@ out/b2b5/b5_lane.out:FAIL B5-T2 {"missing":["'MANAGER'","指示の範囲の中�
 out/b2b5/probe15.log:PROBE {"false|C||risk":5629,"false|P||risk":135,"true|M|MANUAL|riskNull":12,"true|C||risk":22,"false|C|FORK-HIGH|risk":4,"false|C|CENTER-02|risk":2}
 out/b2b6/a/own6_161.log:CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
 out/b2b6/b6_lane.out:CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
+out/b2b6/b6_lane.out:EXIT own2_161 0 end=03:24:24 others_end=[8]
+out/b2b6/b6_lane.out:EXIT own3_161 0 end=03:29:04 others_end=[13]
+out/b2b6/b6_lane.out:EXIT own4_161 0 end=03:32:26 others_end=[9]
 out/b2b6/b6_lane.out:EXIT own6_161 143 end=02:58:29 others_end=[4]
 out/b2b6/b6_lane.out:EXIT quick_161 0 end=03:15:11 others_end=[7]
 out/b2b6/b6_lane.out:EXIT same_hl 0 end=03:09:27 others_end=[7]
@@ -252,16 +255,23 @@ out/ci4a5/a5_b.out:EXIT perf_ze7_1 0 end=02:39:41 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_ze7_2 0 end=03:08:02 others_end=[7]
 out/ci4a5/a5_b.out:EXIT perf_ze7_3 0 end=03:14:38 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_ze7_4 0 end=03:18:34 others_end=[9]
+out/ci4a5/a5_b.out:EXIT perf_ze7_5 0 end=03:22:24 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_1 0 end=02:53:53 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_2 0 end=03:03:27 others_end=[11]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_3 0 end=03:12:36 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_4 0 end=03:17:19 others_end=[9]
+out/ci4a5/a5_b.out:EXIT perf_ze7b_5 0 end=03:30:29 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_zf6_1 0 end=02:44:43 others_end=[4]
 out/ci4a5/a5_b.out:EXIT perf_zf6_2 0 end=02:54:55 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_zf6_3 0 end=03:15:59 others_end=[13]
+out/ci4a5/a5_b.out:EXIT perf_zf6_4 0 end=03:19:50 others_end=[12]
+out/ci4a5/a5_b.out:EXIT perf_zf6_5 0 end=03:23:36 others_end=[8]
+out/ci4a5/a5_b.out:EXIT perf_zf6_6 0 end=03:31:59 others_end=[9]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_1 0 end=02:49:41 others_end=[4]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_2 0 end=03:00:24 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_3 0 end=03:10:24 others_end=[10]
+out/ci4a5/a5_b.out:EXIT perf_zf6sh_4 0 end=03:21:15 others_end=[9]
+out/ci4a5/a5_b.out:EXIT perf_zf6sh_5 0 end=03:25:05 others_end=[8]
 out/ci4a5/a5_lane.out:A5_LANE_DONE 02:14:08
 out/ci4a5/a5_lane.out:CI4A5_DONE
 out/ci4a5/a5_lane.out:EXIT a3_157 0 end=01:16:19 others_end=[8]
@@ -333,6 +343,7 @@ out/ci4b1/b1val_lane.out:EXIT val_2011F_201_headless156 0 end=23:59:24 others_en
 out/ci4b1/b1val_lane.out:EXIT val_2011F_201_hl_b1v0 0 end=23:56:16 others_end=[7]
 out/ci4b1/b1val_lane.out:EXIT val_2013G_201_headless156 0 end=00:27:19 others_end=[10]
 out/ci4b1/b1val_lane.out:EXIT val_2013G_201_hl_b1v0 0 end=00:13:18 others_end=[10]
+out/ci4b1/t/b1t_a.out:B1T_A_DONE 03:21:17
 out/ci4b1/t/b1t_a.out:EXIT a3_155 0 end=01:08:11 others_end=[11]
 out/ci4b1/t/b1t_a.out:EXIT a3_156 0 end=01:22:36 others_end=[10]
 out/ci4b1/t/b1t_a.out:EXIT a3_cmp 0
@@ -365,6 +376,7 @@ out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_1 0 end=02:18:27 others_end=[2]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_2 0 end=02:20:16 others_end=[3]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_3 0 end=02:38:43 others_end=[8]
 out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_4 0 end=02:55:20 others_end=[5]
+out/ci4b1/t/b1t_a.out:EXIT perf_156_shadow_5 0 end=03:21:17 others_end=[9]
 out/ci4b1/t/b1t_a.out:EXIT qcmp22 0
 out/ci4b1/t/b1t_a.out:EXIT quick_156 0 end=00:05:49 others_end=[5]
 out/ci4b1/t/b1t_a.out:EXIT same_hl 0 end=00:03:18 others_end=[6]
@@ -450,7 +462,17 @@ out/ci4b12/b12pre_lane.out:EXIT lg_2011F_101 0 end=02:33:06
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2004G_101.json","b":"idk1_2004G_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"1f8713073e45fae1","allB":"1f8713073e45fae1","same":true}
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2011F_101.json","b":"idk1_2011F_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"779dbcfda101e7b0","allB":"779dbcfda101e7b0","same":true}
 out/ci4b12/b12pre_lane.out:LG_OK
+out/ci4b12/b12t_a.out:EXIT t7r_159 0 end=03:25:02 others_end=[8]
+out/ci4b12/b12t_a.out:EXIT t7r_160 0 end=03:29:06 others_end=[9]
+out/ci4b12/b12t_b.out:EXIT b1ui_zg3 0 end=03:26:49 others_end=[8]
+out/ci4b12/b12t_b.out:EXIT mk_saves 0 end=03:24:43 others_end=[11]
+out/ci4b12/b12t_b.out:EXIT sh_O57zg3_d0 0 end=03:32:01 others_end=[13]
+out/ci4b12/b12t_b.out:EXIT sh_O57zg3_d1 0 end=03:31:00 others_end=[8]
+out/ci4b12/b12val_lane.out:EXIT lgr_2004G_301 0 end=03:34:34 others_end=[10]
+out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless157 0 end=03:27:44 others_end=[8]
+out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless160 0 end=03:31:56 others_end=[12]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_hl_b1v0 0 end=03:18:05 others_end=[14]
+out/ci4b12/b12val_lane.out:LG_OK
 out/ci4b12/build_B12K1.out:BUILD_B12_DONE B12K1 02:15:44
 out/ci4b12/build_B12K1.out:EXIT rbc 0
 out/ci4b12/build_O57zg3.out:BUILD_B12_DONE O57zg3 03:07:43
@@ -1196,6 +1218,26 @@ out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not 
 out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not defined' } errs 0 haikyu:ok:1278ms ci4plog:ok:934ms catcher:ok:2563ms cols [{"y":2004,"np":267667,"hx":267667}]
 out/s32/shb_rerun.out:EXIT shB_157 0 end=02:52:31
 out/s32/shb_rerun.out:SHB_RERUN_DONE 02:52:31
+out/s33/s33_a.out:EXIT mix_zg1_101 0 {"seed":101,"np":2031,"hx1":589,"stale":0,"games":84,"xbGames":18,"switches":120,"redo":500,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg1_102 0 {"seed":102,"np":1894,"hx1":548,"stale":8,"games":81,"xbGames":18,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk",
+out/s33/s33_a.out:EXIT mix_zg1_103 0 {"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":15,"switches":113,"redo":482,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg1_104 0 {"seed":104,"np":2177,"hx1":743,"stale":2,"games":104,"xbGames":17,"switches":113,"redo":529,"ex":[{"g":"g20","t":"sl","z":9,"at":"fk","az":11},{"g":"g20","t":"
+out/s33/s33_a.out:EXIT mix_zg1_105 0 {"seed":105,"np":1753,"hx1":684,"stale":2,"games":79,"xbGames":21,"switches":129,"redo":540,"ex":[{"g":"g12","t":"sl","z":5,"at":"cv","az":4},{"g":"g12","t":"sl
+out/s33/s33_a.out:EXIT mix_zg1_106 0 {"seed":106,"np":2409,"hx1":497,"stale":0,"games":97,"xbGames":18,"switches":118,"redo":498,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg1_107 0 {"seed":107,"np":2071,"hx1":771,"stale":6,"games":91,"xbGames":21,"switches":115,"redo":552,"ex":[{"g":"g57","t":"sk","z":11,"at":"sk","az":10},{"g":"g57","t":"
+out/s33/s33_a.out:EXIT mix_zg1_108 0 {"seed":108,"np":2189,"hx1":605,"stale":0,"games":96,"xbGames":17,"switches":114,"redo":489,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg2_101 0 {"seed":101,"np":2031,"hx1":559,"stale":0,"games":84,"xbGames":23,"switches":120,"redo":500,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg2_102 0 {"seed":102,"np":1894,"hx1":474,"stale":6,"games":81,"xbGames":25,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk",
+out/s33/s33_a.out:EXIT mix_zg2_103 0 {"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":17,"switches":113,"redo":482,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg2_104 0 {"seed":104,"np":2177,"hx1":638,"stale":0,"games":104,"xbGames":23,"switches":113,"redo":529,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg2_105 0 {"seed":105,"np":1753,"hx1":574,"stale":0,"games":79,"xbGames":28,"switches":129,"redo":540,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg2_106 0 {"seed":106,"np":2409,"hx1":497,"stale":0,"games":97,"xbGames":19,"switches":118,"redo":498,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg2_107 0 {"seed":107,"np":2071,"hx1":745,"stale":0,"games":91,"xbGames":24,"switches":115,"redo":552,"ex":[]}
+out/s33/s33_a.out:EXIT mix_zg2_108 0 {"seed":108,"np":2189,"hx1":546,"stale":0,"games":96,"xbGames":21,"switches":114,"redo":489,"ex":[]}
+out/s33/s33_a.out:EXIT unit_mut 0 end=03:31:44
+out/s33/s33_a.out:EXIT unit_zg1 0 end=03:31:44
+out/s33/s33_a.out:EXIT unit_zg2 0 end=03:31:44
+out/s33/s33_a.out:S33_A_DONE 03:31:50
 work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54

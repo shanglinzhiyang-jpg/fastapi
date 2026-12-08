@@ -1,0 +1,26 @@
+{
+ "probe": true,
+ "check": {
+  "chkN": 934,
+  "chkMax": 5.88822302027836e-9,
+  "fastN": 200,
+  "fastMax": 0,
+  "ok": true
+ },
+ "bad": {
+  "noQ": 0,
+  "badK": 0,
+  "badJZ": 0,
+  "typeMis": 0
+ },
+ "perFile": {
+  "cap2.jsonl.gz": 934
+ },
+ "n": 934,
+ "nAgr": 934,
+ "v0": {
+  "act": 1.1072818482812439,
+  "agr": 1.382868325649146
+ },
+ "secPerEval": 0.599
+}

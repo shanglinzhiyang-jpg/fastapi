@@ -1,0 +1,10 @@
+2004G T4 PASS n=270894 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7395809593758556 | (a) PASS v0 1.092760 v1 1.087605 diff -0.005155 | (b) PASS ece 0.0117（v0 0.0186） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0234), ('walk', 0.0022), ('hr', 0.0012)] | state v0 26337598269418a8 v1 26337598269418a8 rng same True err v0 0 v1 0
+2011F T4 PASS n=259838 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7072867798454058 | (a) PASS v0 1.099198 v1 1.094059 diff -0.005139 | (b) PASS ece 0.0107（v0 0.0194） | (c) PASS over=[] | (d) FAIL rel=[('k', 0.0304), ('walk', 0.05), ('hr', 0.2723)] | state v0 0d5d8723327843e0 v1 0d5d8723327843e0 rng same True err v0 0 v1 0
+2007G T4 PASS n=268476 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7306827350873356 | (a) PASS v0 1.096334 v1 1.091269 diff -0.005065 | (b) PASS ece 0.0107（v0 0.0196） | (c) PASS over=[] | (d) PASS rel=[('k', 0.008), ('walk', 0.0131), ('hr', 0.0314)] | state v0 a8e59d3e26e8171b v1 a8e59d3e26e8171b rng same True err v0 0 v1 0
+2013G T4 PASS n=267116 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7304156516814522 | (a) PASS v0 1.090455 v1 1.085821 diff -0.004634 | (b) PASS ece 0.0120（v0 0.0178） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0158), ('walk', 0.0036), ('hr', 0.0001)] | state v0 6205a1803b3c5b19 v1 6205a1803b3c5b19 rng same True err v0 0 v1 0
+B1-T4 PASS
+B1-T5(a) PASS
+B1-T5(b) PASS
+B1-T5(c) PASS
+B1-T5(d) FAIL
+B1-T5 FAIL missing []

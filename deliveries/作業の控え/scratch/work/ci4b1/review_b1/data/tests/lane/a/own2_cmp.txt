@@ -1,0 +1,2 @@
+155 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 156 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0

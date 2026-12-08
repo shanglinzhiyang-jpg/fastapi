@@ -1,0 +1,44 @@
+==> val_2004G_201_hl_b1v0 23:45:32 others=[4]
+EXIT val_2004G_201_hl_b1v0 0 end=23:48:22 others_end=[5]
+CAL hl_b1v0 G 2004 201 rec 270894 dropped 251251 act 1.0928 ece 0.0186 agr 1.3819 cap 0 state 26337598269418a8 158s
+CI4_CAL_DONE
+==> val_2004G_201_headless156 23:48:23 others=[5]
+EXIT val_2004G_201_headless156 0 end=23:51:47 others_end=[6]
+CAL headless156 G 2004 201 rec 270894 dropped 251251 act 1.0876 ece 0.0117 agr 1.3789 cap 0 state 26337598269418a8 166s
+CI4_CAL_DONE
+==> val_2011F_201_hl_b1v0 23:51:47 others=[6]
+EXIT val_2011F_201_hl_b1v0 0 end=23:56:16 others_end=[7]
+CAL hl_b1v0 F 2011 201 rec 259838 dropped 240240 act 1.0992 ece 0.0194 agr 1.3834 cap 0 state 0d5d8723327843e0 155s
+CI4_CAL_DONE
+==> val_2011F_201_headless156 23:56:16 others=[7]
+EXIT val_2011F_201_headless156 0 end=23:59:24 others_end=[7]
+CAL headless156 F 2011 201 rec 259838 dropped 240240 act 1.0941 ece 0.0107 agr 1.3800 cap 0 state 0d5d8723327843e0 160s
+CI4_CAL_DONE
+==> val_2007G_201_hl_b1v0 23:59:24 others=[7]
+EXIT val_2007G_201_hl_b1v0 0 end=00:02:26 others_end=[6]
+CAL hl_b1v0 G 2007 201 rec 268476 dropped 249249 act 1.0963 ece 0.0196 agr 1.3790 cap 0 state a8e59d3e26e8171b 144s
+CI4_CAL_DONE
+==> val_2007G_201_headless156 00:02:26 others=[6]
+EXIT val_2007G_201_headless156 0 end=00:07:18 others_end=[15]
+CAL headless156 G 2007 201 rec 268476 dropped 249249 act 1.0913 ece 0.0107 agr 1.3761 cap 0 state a8e59d3e26e8171b 141s
+CI4_CAL_DONE
+==> val_2013G_201_hl_b1v0 00:07:18 others=[15]
+EXIT val_2013G_201_hl_b1v0 0 end=00:13:18 others_end=[10]
+CAL hl_b1v0 G 2013 201 rec 267116 dropped 247247 act 1.0905 ece 0.0178 agr 1.3859 cap 0 state 6205a1803b3c5b19 155s
+CI4_CAL_DONE
+==> val_2013G_201_headless156 00:13:18 others=[10]
+EXIT val_2013G_201_headless156 0 end=00:27:19 others_end=[10]
+CAL headless156 G 2013 201 rec 267116 dropped 247247 act 1.0858 ece 0.0120 agr 1.3833 cap 0 state 6205a1803b3c5b19 157s
+CI4_CAL_DONE
+EXIT judge 0
+2004G T4 PASS n=270894 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7395809593758556 | (a) PASS v0 1.092760 v1 1.087605 diff -0.005155 | (b) PASS ece 0.0117（v0 0.0186） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0234), ('walk', 0.0022), ('hr', 0.0012)] | state v0 26337598269418a8 v1 26337598269418a8 rng same True err v0 0 v1 0
+2011F T4 PASS n=259838 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7072867798454058 | (a) PASS v0 1.099198 v1 1.094059 diff -0.005139 | (b) PASS ece 0.0107（v0 0.0194） | (c) PASS over=[] | (d) FAIL rel=[('k', 0.0304), ('walk', 0.05), ('hr', 0.2723)] | state v0 0d5d8723327843e0 v1 0d5d8723327843e0 rng same True err v0 0 v1 0
+2007G T4 PASS n=268476 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7306827350873356 | (a) PASS v0 1.096334 v1 1.091269 diff -0.005065 | (b) PASS ece 0.0107（v0 0.0196） | (c) PASS over=[] | (d) PASS rel=[('k', 0.008), ('walk', 0.0131), ('hr', 0.0314)] | state v0 a8e59d3e26e8171b v1 a8e59d3e26e8171b rng same True err v0 0 v1 0
+2013G T4 PASS n=267116 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7304156516814522 | (a) PASS v0 1.090455 v1 1.085821 diff -0.004634 | (b) PASS ece 0.0120（v0 0.0178） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0158), ('walk', 0.0036), ('hr', 0.0001)] | state v0 6205a1803b3c5b19 v1 6205a1803b3c5b19 rng same True err v0 0 v1 0
+B1-T4 PASS
+B1-T5(a) PASS
+B1-T5(b) PASS
+B1-T5(c) PASS
+B1-T5(d) FAIL
+B1-T5 FAIL missing []
+B1VAL_DONE 00:27:19

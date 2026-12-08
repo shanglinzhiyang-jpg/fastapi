@@ -1,0 +1,19 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 9643 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 39 秒待って始めた
+canvas_qa dot-npb.O57zg1.html viewports 390x844,360x780,320x640 screens live,catcher,card
+25s measured live_390x844 {"contrast:B":1,"contrast:C":2,"tap_size:C":16}
+28s measured live_trk_390x844 {"contrast:C":1,"tap_size:C":29}
+34s measured catcher_list_390x844 {"text_size:C":6,"tap_size:C":5}
+39s measured catcher_detail_390x844 {"text_size:C":6,"tap_size:C":3}
+43s measured card_390x844 {"contrast:C":1,"tap_size:C":9,"idle:D":1}
+67s measured live_360x780 {"text_size:C":10,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":17}
+70s measured live_trk_360x780 {"text_size:C":4,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":26,"tap_size:B":4}
+75s measured catcher_list_360x780 {"text_size:C":6,"tap_size:C":5}
+80s measured catcher_detail_360x780 {"text_size:C":6,"tap_size:C":3}
+85s measured card_360x780 {"contrast:C":1,"text_size:C":3,"pixel:D":1,"tap_size:C":9,"idle:D":1}
+107s measured live_320x640 {"text_size:C":38,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":22,"tap_size:B":1}
+111s measured live_trk_320x640 {"text_size:C":13,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":27,"tap_size:B":2}
+116s measured catcher_list_320x640 {"text_clip:B":3,"text_size:C":5,"tap_size:C":5}
+121s measured catcher_detail_320x640 {"text_clip:B":1,"text_size:C":5,"tap_size:C":3}
+125s measured card_320x640 {"contrast:C":1,"text_size:C":12,"pixel:D":1,"tap_size:C":11,"idle:D":1}
+done 125s {"text_clip":{"A":0,"B":4,"C":0,"D":0},"text_overflow":{"A":0,"B":0,"C":0,"D":0},"text_overlap":{"A":0,"B":0,"C":0,"D":0},"overdraw":{"A":0,"B":0,"C":0,"D":0},"tap_size":{"A":0,"B":7,"C":190,"D":0},"tap_overlap":{"A":0,"B":0,"C":0,"D":0},"tap_offscreen":{"A":0,"B":0,"C":0,"D":0},"pixel":{"A":0,"B":0,"C":2,"D":8},"contrast":{"A":0,"B":3,"C":12,"D":0},"text_size":{"A":0,"B":0,"C":114,"D":0},"idle":{"A":0,"B":0,"C":0,"D":3}}

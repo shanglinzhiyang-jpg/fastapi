@@ -1,1 +1,9 @@
 ==> t7r_159 03:15:55 others=[10]
+EXIT t7r_159 0 end=03:25:02 others_end=[8]
+FAIL B12-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"addedSha":["21da5a62e955ed0f","a31963867ae12691"],"firstDi
+B12T7R_DONE
+==> t7r_160 03:25:02 others=[8]
+EXIT t7r_160 0 end=03:29:06 others_end=[9]
+FAIL B12-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"addedSha":["ea3b9d8edecb9e0b","75da52bdb5a10eba"],"firstDi
+B12T7R_DONE
+==> same_hl 03:29:06 others=[10]
