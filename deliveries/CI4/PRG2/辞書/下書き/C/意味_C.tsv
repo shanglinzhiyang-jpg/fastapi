@@ -1,0 +1,31 @@
+meaningId	family	phase	actor	anchor	requires	forbids	claimKind	mutex
+C.first_probe	C	request	C	first_pitch_probe	first		状況	F.sample_first
+C.ahead_push	C	request	C	ahead_attack,abe_ahead,count_01_no_free_ball	ahead	two	状況	C.c01_shortcut,F.sample_mid
+C.two_whiff	C	request	C	two_strike_chase,best_whiff	two		状況	C.two_high,C.two_empty,C.two_no_waste,C.c02_edge,C.c22,C.full,F.sample_two
+C.two_high	C	request	C	high_fast	two		状況	C.two_whiff,C.two_empty,C.two_no_waste,C.c02_edge,C.c22,C.full,F.sample_two
+C.two_empty	C	request	C	run_empty_block_relax	two		状況	C.two_whiff,C.two_high,C.two_no_waste,C.c02_edge,C.c22,C.full,F.sample_two
+C.two_no_waste	C	request	C	abe_no_waste	two		状況	C.two_whiff,C.two_high,C.two_empty,C.c02_edge,C.c22,C.full,F.sample_two
+C.c11	C	request	C	count_11_value	cnt=1-1		状況	F.sample_mid
+C.c22	C	request	C	count_22_walk_tradeoff	cnt=2-2		状況	C.two_whiff,C.two_high,C.two_empty,C.two_no_waste,C.c02_edge,C.full,F.sample_two
+C.c02_edge	C	request	C	count_02_edge_finish,abe_02_edge_attack	cnt=0-2		状況	C.two_whiff,C.two_high,C.two_empty,C.two_no_waste,C.c22,C.full,F.sample_two
+C.c10_edge	C	request	C	count_10_recover_edge	cnt=1-0		状況	C.behind_zone,C.behind_power,C.full,F.sample_mid
+C.behind_zone	C	request	C	two_ball_zone	behind		状況	C.c10_edge,C.behind_power,C.full,F.sample_mid
+C.behind_power	C	request	C	power_count	behind		状況	C.c10_edge,C.behind_zone,C.full,F.sample_mid
+C.full	C	request	C	abe_32_attack_control,full_count_balance	cnt=3-2		状況	C.two_whiff,C.two_high,C.two_empty,C.two_no_waste,C.c02_edge,C.c22,C.c10_edge,C.behind_zone,C.behind_power,F.sample_two
+C.c01_shortcut	C	request	C	abe_01_finish_shortcut	cnt=0-1		状況	C.ahead_push,F.sample_mid
+F.sample_first	F	request	C	bat_zone_sample_sparse,fur_joint_shrink	first		制約	C.first_probe
+F.sample_two	F	request	C	bat_zone_sample_sparse,fur_joint_shrink	two		制約	C.two_whiff,C.two_high,C.two_empty,C.two_no_waste,C.c02_edge,C.c22,C.full
+F.sample_mid	F	request	C	bat_zone_sample_sparse,fur_joint_shrink		first,two	制約	C.ahead_push,C.c01_shortcut,C.c10_edge,C.behind_zone,C.behind_power,C.c11
+F.intent_thin	F	request	C	safe_unknown_not_claim			制約	
+F.ump_thin	F	request	C	ump_unknown			制約	
+F.pair_new	F	request	C	agree_new_battery			制約	
+F.early_obs	F	request	C	early_plan			制約	
+F.reliever_obs	F	request	C	pitch_new_reliever_unknown			制約	
+G.retain_once	G	agreement	C	agree_catcher_retain	reject=1,kept		段	
+G.retain_twice	G	agreement	C	agree_catcher_retain	reject=2,kept		段	G.limit_kept,G.limit_pitch,G.limit_zone,G.risk_limit
+G.limit_kept	G	agreement	C	agree_limit_fallback	maxRounds,kept		段	G.retain_twice,G.risk_limit
+G.limit_pitch	G	agreement	C	agree_limit_fallback	maxRounds,pitchOnly		段	G.retain_twice,G.risk_limit
+G.limit_zone	G	agreement	C	agree_limit_fallback	maxRounds,zoneOnly		段	G.retain_twice,G.risk_limit
+G.risk_kept	G	agreement	C	agree_reject_risky,agree_trust_not_override	reject=1,kept		段	
+G.risk_limit	G	agreement	C	agree_reject_risky,agree_trust_not_override	maxRounds		段	G.retain_twice,G.limit_kept,G.limit_pitch,G.limit_zone
+G.close_call	G	request	C	safe_candidate_tie,aik_tie_preference			状況	

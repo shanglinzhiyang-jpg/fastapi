@@ -1,0 +1,194 @@
+variantId	meaningId	text	tier	form	tone	requires
+R.agree_catcher_retain/1	R.agree_catcher_retain	投手は一度首を振ったが、代案より捕手側の候補が有効と評価した。要求どおりの{pitch}で合意する。	standard	状況から	状況重視	kept,reject=1
+R.agree_catcher_retain/2	R.agree_catcher_retain	投手が二度首を振っても、捕手側の候補のほうが代案より効果的と判断した。改めて求めた{pitch}で合意する。	standard	比べ	実行重視	reject=2
+R.agree_catcher_retain/3	R.agree_catcher_retain	追い込んだ場面で投手が首を振ったが、代案より捕手の候補が有効と見た。要求のまま{pitch}で合意する。	standard	状況から	実行重視	two,kept
+R.agree_catcher_retain/4	R.agree_catcher_retain	一度の首振りを受けても、投手の代案と比べて捕手側の候補を有効と評価。{agZone}への{pitch}で合意する。	standard	比べ	データ重視	reject=1
+R.agree_catcher_retain/5	R.agree_catcher_retain	初球のサインに投手が首を振った。代案より捕手の候補が有効と判断し、要求を通して{pitch}で合意する。	standard	状況から	丁寧	first,kept
+R.agree_catcher_retain/6	R.agree_catcher_retain	走者{runners}の場面で投手が一度首を振った。捕手側の候補を代案より有効と評価し、再提案した{pitch}で合意する。	standard	状況から	状況重視	reject=1
+R.abe_inside/1	R.abe_inside	追い込んだカウントで、内角に勝負できる機会があると評価した。{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.abe_inside/2	R.abe_inside	内角の勝負機会があると評価し、打席の1球目から{pitch}を要求する。	standard	目的から	実行重視	first
+R.abe_inside/3	R.abe_inside	ボールが先行したカウントで、内角に勝負どころがあると評価した。{pitch}を要求する。	standard	状況から	状況重視	behind
+R.abe_inside/4	R.abe_inside	{count}。内角へ踏み込んで勝負できる場面と判断し、{pitch}を使う。	standard	状況から	データ重視	
+R.abe_inside/5	R.abe_inside	走者{runners}を置いて、内角の攻めどころを評価する。選ぶのは{pitch}。	standard	状況から	状況重視	
+R.abe_inside/6	R.abe_inside	内角に勝負の機会があると評価した。{outs}のこの場面で選ぶのは{pitch}。	standard	目的から	丁寧	
+R.fur_joint_shrink/1	R.fur_joint_shrink	初球の時点では、球種とコースの組合せごとの標本がまだ少ない。数字を過大評価せずに{pitch}を選ぶ。	standard	状況から	データ重視	first
+R.fur_joint_shrink/2	R.fur_joint_shrink	2ストライクのカウント。球種とコースを組み合わせた標本は少なく、期待値を割り引いて{pitch}を選ぶ。	standard	状況から	データ重視	two
+R.fur_joint_shrink/3	R.fur_joint_shrink	球種とコースの組合せは観測が少なく、評価を割り引いて見る。{count}で選ぶのは{pitch}。	standard	目的から	データ重視	
+R.fur_joint_shrink/4	R.fur_joint_shrink	走者{runners}。球種とコースの組合せ別の標本はまだ少なく、過大な評価を避けて{pitch}を選ぶ。	standard	状況から	状況重視	
+R.fur_joint_shrink/5	R.fur_joint_shrink	{outs}。球種とコースの組合せについては標本が足りないので、評価を大きく見積もらずに{pitch}を選ぶ。	standard	条件つき	データ重視	
+R.fur_joint_shrink/6	R.fur_joint_shrink	ボール先行のカウント。球種とコースの組合せごとの標本が少ない点を考え、期待値を高く見すぎずに{pitch}を選択する。	standard	状況から	丁寧	behind
+R.safe_unknown_not_claim/1	R.safe_unknown_not_claim	追い込んだが、打者の狙いを裏付ける材料はまだ少ない。確かめられる投手の能力を基準に{pitch}を要求する。	standard	状況から	状況重視	two
+R.safe_unknown_not_claim/2	R.safe_unknown_not_claim	初球の段階では、打者の狙いを示す情報がまだ乏しい。確認できている投手の能力から{pitch}を求める。	standard	状況から	データ重視	first
+R.safe_unknown_not_claim/3	R.safe_unknown_not_claim	{count}の時点で、打者の狙いは裏付けが取れていない。投手の確かな能力をよりどころに{pitch}を要求する。	standard	条件つき	データ重視	
+R.safe_unknown_not_claim/4	R.safe_unknown_not_claim	前の球はファウル。打者の狙いを裏付けるにはまだ情報が足りず、投手の能力を基準に{pitch}を要求する。	standard	状況から	状況重視	prevResult=foul
+R.safe_unknown_not_claim/5	R.safe_unknown_not_claim	走者{runners}の場面。打者の狙いを決めつける根拠は乏しく、確認済みの投手の能力に沿って{pitch}を要求する。	standard	状況から	丁寧	
+R.safe_unknown_not_claim/6	R.safe_unknown_not_claim	投手の確かな能力を基準に{pitch}を要求する。ボール先行のカウントで、打者の狙いを裏付ける情報はまだ足りない。	standard	目的から	実行重視	behind
+R.field_park_hr/1	R.field_park_hr	走者{runners}を置いた状況で、本塁打の出やすいこの球場を考え、一発を浴びにくい{pitch}を選ぶ。	standard	状況から	状況重視	
+R.field_park_hr/2	R.field_park_hr	{inning}、この球場の長打の出やすさを頭に入れる。被本塁打リスクが小さい{pitch}を選ぶ。	standard	状況から	データ重視	
+R.field_park_hr/3	R.field_park_hr	初球から球場の長打傾向を考慮し、本塁打になりにくい{pitch}を選ぶ。	standard	目的から	実行重視	first
+R.field_park_hr/4	R.field_park_hr	追い込んだ場面でも、この球場では長打が出やすい。被弾のリスクが小さい{pitch}を選ぶ。	standard	状況から	状況重視	two
+R.field_park_hr/5	R.field_park_hr	本塁打の出やすい球場で、カウントはボール先行。一発のリスクを避けられる{pitch}を選ぶ。	standard	状況から	状況重視	behind
+R.field_park_hr/6	R.field_park_hr	終盤の僅差で、長打が出やすい球場。本塁打を打たれにくい{pitch}を選択する。	standard	状況から	状況重視	late,close
+R.outside_contact/1	R.outside_contact	2ストライクと追い込んだ。外角なら打球が弱くなる見込みがあり、外で打ち取りにいく。	standard	状況から	実行重視	two
+R.outside_contact/2	R.outside_contact	初球から外角を攻める。弱い打球に抑えられる見込みのあるコースで打ち取る。	standard	目的から	実行重視	first
+R.outside_contact/3	R.outside_contact	{count}。外角に投げれば弱い当たりにとどめられる見込みなので、外角で打ち取る。	standard	条件つき	データ重視	
+R.outside_contact/4	R.outside_contact	走者{runners}。外角なら打球の勢いを抑えられる見込みがあり、外角勝負でアウトを取る。	standard	条件つき	状況重視	
+R.outside_contact/5	R.outside_contact	{outs}の場面。弱い打球が見込める外角を使い、そのコースで打者を打ち取る。	standard	状況から	丁寧	
+R.agree_limit_fallback/1	R.agree_limit_fallback	首振りが上限の二度に達した。交渉を長引かせるより安全な候補を選ぶ必要があり、再評価した{pitch}で合意する。	standard	状況から	状況重視	maxRounds
+R.agree_limit_fallback/2	R.agree_limit_fallback	追い込んだ場面で首振りが二度続いた。これ以上の交渉より安全な候補を優先し、見直した{pitch}で合意する。	standard	状況から	実行重視	maxRounds,two
+R.agree_limit_fallback/3	R.agree_limit_fallback	初球のサインに二度首を振られ、交渉は上限。合意形成を続けるより安全な策として、{pitch}を選び直して合意する。	standard	状況から	丁寧	maxRounds,first
+R.agree_limit_fallback/4	R.agree_limit_fallback	投手が二度首を振った。交渉を重ねるより安全な候補を選ぶべきと判断し、再評価した{agZone}への{pitch}で合意する。	standard	比べ	実行重視	maxRounds
+R.agree_limit_fallback/5	R.agree_limit_fallback	ボール先行のなかで首振りが上限に達した。交渉を続けず、安全な候補を再評価して{pitch}で合意する。	standard	状況から	状況重視	maxRounds,behind
+R.agree_limit_fallback/6	R.agree_limit_fallback	走者{runners}で首振りが上限に達した。話し合いを長引かせず、より安全な候補として再評価した{pitch}で合意する。	standard	状況から	状況重視	maxRounds
+R.recv_frame_side/1	R.recv_frame_side	追い込んだ場面。左右の際なら見逃しのストライクが期待でき、{zone}へ{pitch}を投げさせる。	standard	条件つき	実行重視	two
+R.recv_frame_side/2	R.recv_frame_side	ボール先行のカウントで、左右の際に見逃しストライクを取れる見込みがある。{zone}を狙う{pitch}を使う。	standard	状況から	データ重視	behind
+R.recv_frame_side/3	R.recv_frame_side	{count}から、左右の際でストライクを取ってもらえる見込みがある。{zone}に{pitch}を要求する。	standard	状況から	状況重視	
+R.recv_frame_side/4	R.recv_frame_side	初球、{zone}を狙って{pitch}を使う。左右のぎりぎりで見逃しのストライクが期待できる。	standard	目的から	実行重視	first
+R.recv_frame_side/5	R.recv_frame_side	走者{runners}の場面。左右のコーナーで見逃しストライクを稼げる見込みがあり、{zone}に{pitch}を使う。	standard	状況から	状況重視	
+R.high_fast/1	R.high_fast	{count}。高めの直球なら空振りが見込めるので、高めに速球を投げる。	standard	条件つき	実行重視	
+R.high_fast/2	R.high_fast	フルカウントで、高めの直球は空振りを取れる見込みがある。高めの速球で勝負する。	standard	状況から	状況重視	cnt=3-2
+R.high_fast/3	R.high_fast	前の球はファウルだった。追い込んだ打者に対し、空振りが見込める高めの直球を使う。	standard	状況から	状況重視	prevResult=foul
+R.high_fast/4	R.high_fast	ストライク先行で追い込んでいる。直球の高めなら空振りが取れる見込みで、高めの速球を選ぶ。	standard	状況から	実行重視	ahead
+R.high_fast/5	R.high_fast	走者{runners}で2ストライク。空振りを奪える見込みがある高めの直球で攻める。	standard	状況から	状況重視	
+R.high_fast/6	R.high_fast	空振りを取るなら高めの直球。{outs}で追い込んだこの場面で、高めに速球を投げ込む。	standard	条件つき	実行重視	
+R.tan_setup/1	R.tan_setup	初球は、決め球とは違う軌道をまず見せておく。次の決め球を生かすための布石にする。	standard	目的から	実行重視	first
+R.tan_setup/2	R.tan_setup	{count}から、次の決め球を生かす準備として、軌道の異なる球を先に見せる。	standard	目的から	データ重視	
+R.tan_setup/3	R.tan_setup	カウントはボール先行。次に使う決め球を生かすため、先に違う軌道の球を見せる。	standard	状況から	状況重視	behind
+R.tan_setup/4	R.tan_setup	走者{runners}。決め球を生かせるように、その前に軌道の違う球を見せておく。	standard	状況から	状況重視	
+R.tan_setup/5	R.tan_setup	ストライク先行のカウントで、決め球につなげる見せ球を入れる。先に異なる軌道を見せて、次の決め球を生かす。	standard	状況から	丁寧	ahead
+R.two_out_batter/1	R.two_out_batter	二死、走者{runners}。進塁打を気にするより打者のアウトが大事で、打者を仕留める球を優先する。	standard	状況から	状況重視	
+R.two_out_batter/2	R.two_out_batter	二死から追い込んだ。進塁よりも目の前の打者をアウトにすることを重く見て、仕留める球を選ぶ。	standard	状況から	実行重視	two
+R.two_out_batter/3	R.two_out_batter	二死で{count}。打者を打ち取ればイニングが終わる場面で、進塁打より打者のアウトを優先して仕留めにいく。	standard	状況から	状況重視	
+R.two_out_batter/4	R.two_out_batter	二死で走者は得点圏。ここは進塁打の心配より打者のアウトが重要で、打ち取る球を選ぶ。	standard	状況から	状況重視	r2
+R.two_out_batter/5	R.two_out_batter	二死で迎えた打者への初球。進塁打を防ぐことより打者のアウトが重要で、仕留める球を優先する。	standard	状況から	丁寧	first
+R.safe_candidate_tie/1	R.safe_candidate_tie	初球の有力候補は、期待損失がほぼ横並び。捕手の配球方針に従って{pitch}を選ぶ。	standard	状況から	データ重視	first
+R.safe_candidate_tie/2	R.safe_candidate_tie	2ストライクで、有力な候補どうしの期待損失の差は小さい。配球方針に沿う{pitch}を選ぶ。	standard	状況から	データ重視	two
+R.safe_candidate_tie/3	R.safe_candidate_tie	ボール先行のカウント。候補の期待損失に大差がないため、捕手の方針どおり{pitch}を選ぶ。	standard	条件つき	状況重視	behind
+R.safe_candidate_tie/4	R.safe_candidate_tie	走者{runners}の場面。期待損失ではどの有力候補も大きく変わらず、捕手の配球方針から{pitch}を選ぶ。	standard	比べ	データ重視	
+R.safe_candidate_tie/5	R.safe_candidate_tie	{outs}。期待損失で選びきれないほど有力候補が拮抗しているので、配球方針に合う{pitch}を選ぶ。	standard	比べ	丁寧	
+R.pitch_fork_high_avoid/1	R.pitch_fork_high_avoid	2ストライクでも、高めに残ったフォークは長打の危険が大きい。代わりに{pitch}を選ぶ。	standard	状況から	状況重視	two
+R.pitch_fork_high_avoid/2	R.pitch_fork_high_avoid	走者{runners}で、フォークが高めに浮いたときの長打リスクを考え、{pitch}に切り替える。	standard	状況から	状況重視	
+R.pitch_fork_high_avoid/3	R.pitch_fork_high_avoid	ボール先行のカウントで、高めに抜けたフォークは長打を浴びやすい。フォークの代わりに{pitch}を選ぶ。	standard	状況から	データ重視	behind
+R.pitch_fork_high_avoid/4	R.pitch_fork_high_avoid	{count}でフォークを投げて高めに残すと、長打になりやすい。{pitch}で代える。	standard	条件つき	実行重視	
+R.pitch_fork_high_avoid/5	R.pitch_fork_high_avoid	初球はフォークを避ける。高めに残ったときの長打リスクが大きいので、{pitch}を選ぶ。	standard	目的から	実行重視	first
+R.command_miss_cost/1	R.command_miss_cost	カウントが悪い状況。失投が長打になるリスクが高く、甘いコースに抜けにくい要求を優先する。	standard	状況から	状況重視	behind
+R.command_miss_cost/2	R.command_miss_cost	{count}の場面。投げ損じが長打につながるリスクが高いので、甘く入りにくいコースへの要求を優先する。	standard	条件つき	データ重視	
+R.command_miss_cost/3	R.command_miss_cost	追い込んでいても、失投すれば長打を浴びるリスクが高い。甘いところへ入りにくい要求を選ぶ。	standard	状況から	実行重視	two
+R.command_miss_cost/4	R.command_miss_cost	走者{runners}の場面。失投したときの長打の危険が大きく、甘く抜けにくい要求を優先する。	standard	状況から	状況重視	
+R.command_miss_cost/5	R.command_miss_cost	打席の1球目から、甘いゾーンに抜けにくい要求を優先する。失投すれば長打になるリスクが高いため。	standard	目的から	実行重視	first
+R.trailing/1	R.trailing	走者{runners}。追加点は防ぎたいので、これ以上の出塁を許しにくい球を選ぶ。	standard	状況から	状況重視	
+R.trailing/2	R.trailing	{inning}、追加点を与えたくない展開。打者の出塁をできるだけ抑える球を選ぶ。	standard	状況から	状況重視	
+R.trailing/3	R.trailing	ボールが先行しているカウント。追加点を防ぐため、四球や安打で出塁されにくい球を選ぶ。	standard	目的から	実行重視	behind
+R.trailing/4	R.trailing	{outs}の場面。追加点を許さないことを優先し、打者の出塁を防ぐ球を選択する。	standard	目的から	丁寧	
+R.seq_tunnel_pair/1	R.seq_tunnel_pair	直前の球は直球。途中まで似た軌道から別の位置へ変化する{pitch}で、打者の見極めを難しくする。	standard	状況から	データ重視	prevType=st
+R.seq_tunnel_pair/2	R.seq_tunnel_pair	前の球は高めだった。軌道が途中まで重なり、違うところへ変化する見込みの{pitch}で見極めを難しくする。	standard	状況から	状況重視	prevHigh
+R.seq_tunnel_pair/3	R.seq_tunnel_pair	1球前は低め。その球と途中まで同じような軌道で入り、異なる位置に変化する見込みの{pitch}で打者の判断を難しくする。	standard	状況から	状況重視	prevLow
+R.seq_tunnel_pair/4	R.seq_tunnel_pair	打者の見極めを難しくするのが狙い。ひとつ前の球は外角。その球と似た軌道を途中まで描き、別のコースへ変化する{pitch}を使う。	standard	目的から	実行重視	prevOuter
+R.agree_reject_risky/1	R.agree_reject_risky	投手が一度首を振って出した代案は、長打や四球の危険が大きいと見た。別の候補の{pitch}で合意する。	standard	状況から	状況重視	reject=1
+R.agree_reject_risky/2	R.agree_reject_risky	ボール先行のカウントで投手が首を振った。代案は長打か四球につながる危険が大きく、別候補の{pitch}で合意する。	standard	状況から	状況重視	behind,reject=1
+R.agree_reject_risky/3	R.agree_reject_risky	{count}で首振りを受けたが、投手の代案は長打や四球のリスクが高いと評価した。別の候補である{pitch}で合意する。	standard	比べ	データ重視	reject=1
+R.agree_reject_risky/4	R.agree_reject_risky	首振りの末に出た投手の代案は、長打や四球を招く危険が大きいと判断した。{agZone}への{pitch}という別の候補で合意する。	standard	状況から	実行重視	reject=1
+R.runner_first_dp/1	R.runner_first_dp	走者{runners}で{outs}。併殺を頭に置き、打者にゴロを打たせる配球を選ぶ。	standard	状況から	状況重視	
+R.runner_first_dp/2	R.runner_first_dp	一死で一塁に走者。ゲッツーを取れる場面なので、打者にゴロを打たせたい。	standard	条件つき	実行重視	outs=1
+R.runner_first_dp/3	R.runner_first_dp	無死で一塁に走者がいる。併殺でアウトを二つ取れる可能性があり、ゴロを狙う。	standard	状況から	データ重視	outs=0
+R.runner_first_dp/4	R.runner_first_dp	追い込んだ場面で一塁に走者がいる。併殺を意識して、ゴロを打たせにいく。	standard	状況から	実行重視	two
+R.agree_trust_not_override/1	R.agree_trust_not_override	投手が一度首を振った。その希望を尊重しながら危険性も比べ、許容できる範囲の{pitch}で合意する。	standard	状況から	丁寧	reject=1
+R.agree_trust_not_override/2	R.agree_trust_not_override	ボール先行での首振り。投手の希望は尊重しつつリスクも比較して、許容範囲に収まる{pitch}で合意する。	standard	比べ	状況重視	behind,reject=1
+R.agree_trust_not_override/3	R.agree_trust_not_override	首振りが二度続いた。投手の希望を尊重しながら候補ごとの危険性も比べ、許容範囲に入る{pitch}で合意する。	standard	比べ	データ重視	reject=2
+R.agree_trust_not_override/4	R.agree_trust_not_override	{count}での首振り。投手の思いをくみつつ危険の大きさを見比べ、許容範囲を超えない{pitch}で合意する。	standard	比べ	丁寧	reject=1
+R.one_out_dp/1	R.one_out_dp	一死、走者{runners}。併殺ならイニングを終えられる場面で、低めでゴロを打たせる。	standard	状況から	状況重視	
+R.one_out_dp/2	R.one_out_dp	一死で一塁に走者を置いて追い込んだ。併殺が取れるので、低めに集めてゴロを狙う。	standard	状況から	実行重視	two
+R.one_out_dp/3	R.one_out_dp	一死で一塁に走者がいる場面の初球。ゲッツーを取れる状況で、低めを使ってゴロを打たせにいく。	standard	状況から	実行重視	first
+R.one_out_dp/4	R.one_out_dp	{count}、一死で一塁に走者がいて併殺が成立する。低めでゴロを打たせる配球にする。	standard	条件つき	データ重視	
+R.runner_third_block/1	R.runner_third_block	{outs}で三塁に走者。後逸すれば三塁走者が還ってしまうため、捕球しやすい球を優先する。	standard	条件つき	状況重視	
+R.runner_third_block/2	R.runner_third_block	2ストライクでも三塁には走者がいる。後逸の危険を避けるため、捕りやすい球を選ぶ。	standard	状況から	実行重視	two
+R.runner_third_block/3	R.runner_third_block	満塁で三塁にも走者がいる。後逸のリスクが高く、捕手が捕球しやすい球を優先する。	standard	状況から	状況重視	loaded
+R.runner_third_block/4	R.runner_third_block	走者{runners}。三塁走者がいる以上、後逸は避けたい。捕球のしやすさを優先して球を選ぶ。	standard	状況から	丁寧	
+R.run_empty_block_relax/1	R.run_empty_block_relax	{count}で塁上に走者はいない。後逸しても進塁の心配が小さく、三振を狙える{pitch}を使う。	standard	状況から	状況重視	
+R.run_empty_block_relax/2	R.run_empty_block_relax	フルカウントでも走者がいないため、後逸による進塁のリスクは小さい。三振を取りにいける{pitch}を選ぶ。	standard	条件つき	実行重視	cnt=3-2
+R.run_empty_block_relax/3	R.run_empty_block_relax	{outs}、走者がいない場面で追い込んだ。後逸で進塁される心配は小さく、三振を奪いにいく{pitch}を使う。	standard	状況から	実行重視	
+R.recv_block_good/1	R.recv_block_good	走者{runners}の場面。捕手は難しい低めの球も止められる見込みで、後逸のリスクを受け入れて{pitch}を使う。	standard	状況から	状況重視	
+R.recv_block_good/2	R.recv_block_good	追い込んだ場面で、捕手が低めの難しい球を止められる見込みがある。後逸を恐れずに{pitch}を使う。	standard	状況から	実行重視	two
+R.recv_block_good/3	R.recv_block_good	三塁に走者がいても、低めの難しい球なら捕手が止められる見込み。後逸の危険を許容して{pitch}を投げる。	standard	条件つき	状況重視	r3
+R.count_22_walk_tradeoff/1	R.count_22_walk_tradeoff	{count}。三振を取る好機と、ボールが一つ増えて苦しくなる負担を比べ、制球できる{pitch}で勝負する。	standard	比べ	データ重視	
+R.count_22_walk_tradeoff/2	R.count_22_walk_tradeoff	前の球はファウル。三振の機会と、次にボールを出したときの負担を比べ、制球の利く{pitch}で勝負する。	standard	比べ	状況重視	prevResult=foul
+R.count_22_walk_tradeoff/3	R.count_22_walk_tradeoff	前の球がボールになって並行カウント。三振の好機とカウントがいっぱいになる負担を比べ、制球可能な{pitch}で勝負する。	standard	比べ	丁寧	prevResult=ball
+R.field_infield/1	R.field_infield	{outs}で一塁に走者。内野の守備力と併殺の機会を評価し、ゴロを打たせやすい球を使う。	standard	状況から	状況重視	
+R.field_infield/2	R.field_infield	走者{runners}。守りの堅い内野と併殺の可能性を踏まえ、ゴロになりやすい球を選ぶ。	standard	状況から	データ重視	
+R.field_infield/3	R.field_infield	追い込んだ場面で併殺が取れる状況。内野の守備を生かせるよう、ゴロを誘いやすい球を使う。	standard	目的から	実行重視	two
+R.count_01_no_free_ball/1	R.count_01_no_free_ball	{count}とストライクが先行した。意味のない外し球は挟まず、{pitch}でもう一つストライクを取りにいく。	standard	状況から	実行重視	
+R.count_01_no_free_ball/2	R.count_01_no_free_ball	前の球で見逃しのストライクを取った。無駄に外さず、{pitch}でさらにカウントを進める。	standard	状況から	状況重視	prevResult=strike
+R.count_01_no_free_ball/3	R.count_01_no_free_ball	前の球は空振り。ストライク先行のカウントをもう一歩進めるため、外す球は使わず{pitch}で攻める。	standard	目的から	実行重視	prevResult=swing
+R.count_01_no_free_ball/4	R.count_01_no_free_ball	前の球はファウル。先行したカウントをさらに良くできる場面で、無意味に外さず{pitch}を投げる。	standard	状況から	丁寧	prevResult=foul
+R.pitch_new_reliever_unknown/1	R.pitch_new_reliever_unknown	マウンドに上がったばかりの投手で、当日の状態はまだ分からない。まず制球しやすい{pitch}で確かめる。	standard	状況から	状況重視	newPitcher
+R.pitch_new_reliever_unknown/2	R.pitch_new_reliever_unknown	交代直後の投手は今日の状態がまだ見えない。この打者への初球は、制球しやすい{pitch}で状態を確かめる。	standard	状況から	丁寧	first
+R.pitch_new_reliever_unknown/3	R.pitch_new_reliever_unknown	ストライク先行のカウント。交代直後で投手の状態がつかめていないため、制球しやすい{pitch}から確認する。	standard	状況から	実行重視	ahead
+R.late_close/1	R.late_close	{inning}、点差の小さい展開。失点の重みが大きく、長打のリスクを抑える。	standard	状況から	状況重視	
+R.late_close/2	R.late_close	終盤の接戦で走者{runners}。一つの失点が響くため、長打を防ぐ配球にする。	standard	状況から	状況重視	
+R.late_close/3	R.late_close	終盤の同点の場面。失点の影響が大きいので、長打になるリスクを抑えにいく。	standard	条件つき	実行重視	tie
+R.recv_frame_fatigue/1	R.recv_frame_fatigue	{inning}、捕手はかなりの球数を受けている。疲れで捕球技術が落ちる可能性を考え、際どい判定に頼りすぎない{pitch}を選ぶ。	standard	状況から	状況重視	
+R.recv_frame_fatigue/2	R.recv_frame_fatigue	2ストライクのカウント。捕手の疲労が捕球に及ぼす影響を考え、際どい判定に依存しない{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.recv_frame_fatigue/3	R.recv_frame_fatigue	初球、際どいコースの判定には頼りすぎない。捕手の疲労が捕球技術に響く可能性を考え、{pitch}を選ぶ。	standard	目的から	丁寧	first
+R.field_outfield/1	R.field_outfield	走者{runners}の場面。外野の守備範囲を考え、外野手が処理しやすいフライを打たせる。	standard	状況から	状況重視	
+R.field_outfield/2	R.field_outfield	{outs}。外野の守備範囲を踏まえ、捕りやすい飛球を打たせる配球にする。	standard	状況から	データ重視	
+R.field_outfield/3	R.field_outfield	2ストライクから、外野の守備範囲を計算に入れ、外野手がさばきやすい飛球を打たせる。	standard	目的から	実行重視	two
+R.abe_02_edge_attack/1	R.abe_02_edge_attack	{count}。カウントの余裕を生かし、甘く入らない際の{pitch}で早めに仕留める。	standard	状況から	実行重視	
+R.abe_02_edge_attack/2	R.abe_02_edge_attack	前の球で空振りを奪った。追い込んだ今、甘くならない際への{pitch}で早めに勝負を決める。	standard	状況から	実行重視	prevResult=swing
+R.abe_02_edge_attack/3	R.abe_02_edge_attack	前の球は見逃しのストライク。追い込んだこのカウントのうちに、甘くならない際へ{pitch}を投げて早めに決着をつける。	standard	状況から	状況重視	prevResult=strike
+R.ish_confidence/1	R.ish_confidence	2ストライクを取ったところで、投手が自信を持っているとみられる{pitch}を配球の軸にする。	standard	状況から	実行重視	two
+R.ish_confidence/2	R.ish_confidence	走者{runners}で、投手が自信を持つと推定される{pitch}を組み立ての中心に置く。	standard	状況から	状況重視	
+R.ish_confidence/3	R.ish_confidence	ボールが先行したカウントで、投手の自信がある球と推定される{pitch}を軸にする。	standard	状況から	状況重視	behind
+R.aik_tie_preference/1	R.aik_tie_preference	2ストライクと追い込んだ。候補間の差がわずかなので、現在の配球方針と整合する{pitch}を使う。	standard	状況から	実行重視	two
+R.aik_tie_preference/2	R.aik_tie_preference	{count}の場面で、候補の優劣はほとんどつかない。今の配球方針に合わせて{pitch}を選ぶ。	standard	条件つき	データ重視	
+R.aik_tie_preference/3	R.aik_tie_preference	走者{runners}。候補間の差が小さいので、今の配球方針との整合を優先して{pitch}を使う。	standard	状況から	状況重視	
+R.score_lead_one_hr/1	R.score_lead_one_hr	{inning}、1点リードで走者はいない。一発で追いつかれる点差のため、本塁打のリスクを抑える{pitch}を選ぶ。	standard	状況から	状況重視	
+R.score_lead_one_hr/2	R.score_lead_one_hr	走者のいない場面の初球。ソロ本塁打でも追いつかれる点差なので、一発の危険が小さい{pitch}を選ぶ。	standard	状況から	丁寧	first
+R.score_lead_one_hr/3	R.score_lead_one_hr	{outs}、塁上に走者はいない。一発を浴びれば追いつかれる点差で、本塁打を打たれにくい{pitch}を選ぶ。	standard	条件つき	状況重視	
+R.yan_runner/1	R.yan_runner	走者{runners}。走者の位置を踏まえ、打たれたくない打球の種類を決めて配球する。	standard	状況から	状況重視	
+R.yan_runner/2	R.yan_runner	三塁に走者がいる。走者の位置に応じて、避けたい打球をあらかじめ設定しておく。	standard	状況から	丁寧	r3
+R.yan_runner/3	R.yan_runner	{outs}の場面。塁上にいる走者の位置から、避けるべき打球の種類を設定する。	standard	状況から	データ重視	
+R.best_ground/1	R.best_ground	一塁に走者がいる場面の初球。ゴロを打たせやすい{pitch}を低めに投げ、打球を抑える。	standard	状況から	実行重視	first
+R.best_ground/2	R.best_ground	{outs}で一塁に走者。{pitch}はゴロを誘いやすい球なので、低めに集めて打球を抑える。	standard	条件つき	データ重視	
+R.best_ground/3	R.best_ground	走者{runners}。ゴロになりやすい{pitch}を使い、低めで打球を抑えにいく。	standard	状況から	状況重視	
+R.aik_runner/1	R.aik_runner	走者{runners}という状況に合わせ、打たせたい打球の目標を切り替える。	standard	状況から	状況重視	
+R.aik_runner/2	R.aik_runner	{outs}で塁上に走者がいる。この走者状況に応じて、狙う打球の種類を変える。	standard	状況から	実行重視	
+R.score_lead_three_empty/1	R.score_lead_three_empty	{inning}、3点以上リードして走者もいない。単打なら失点の心配は小さく、長打を避けつつ{pitch}で早めにアウトを取る。	standard	状況から	状況重視	
+R.score_lead_three_empty/2	R.score_lead_three_empty	追い込んだ場面で走者はいない。単打の失点への影響は小さいので、長打に注意しながら{pitch}で早めに打ち取る。	standard	状況から	実行重視	two
+R.abe_32_attack_control/1	R.abe_32_attack_control	走者{runners}でフルカウント。四球を出さず、打ち取れる見込みが高い{pitch}で勝負を決める。	standard	状況から	状況重視	
+R.abe_32_attack_control/2	R.abe_32_attack_control	前の球はファウル。フルカウントから四球を避けつつ、打ち取る見込みの高い{pitch}で決着をつける。	standard	状況から	実行重視	prevResult=foul
+R.fatigue_count/1	R.fatigue_count	{inning}、投手の球数がかさみ疲労が気になる。この打者との勝負は早めに決着させたい。	standard	状況から	状況重視	
+R.fatigue_count/2	R.fatigue_count	初球から早めの決着を狙う。投手の球数が増え、疲れが懸念されるため。	standard	目的から	実行重視	first
+R.nis_setup/1	R.nis_setup	打席の1球目から、最後の決め球へつながる流れを逆算して候補を選ぶ。	standard	目的から	データ重視	first
+R.nis_setup/2	R.nis_setup	{count}。この先の決め球につなげるための候補を、逆算して選ぶ。	standard	状況から	データ重視	
+R.score_tying_runner/1	R.score_tying_runner	走者{runners}。塁上の走者が還れば追いつかれるため、生還のリスクを抑える{pitch}を要求する。	standard	条件つき	状況重視	
+R.score_tying_runner/2	R.score_tying_runner	{outs}。出塁している走者の生還で追いつかれる点差なので、生還リスクを抑えた{pitch}を求める。	standard	状況から	丁寧	
+R.sat_probe_value_limit/1	R.sat_probe_value_limit	追い込んだ今、これ以上観察を続けても得るものは小さい。{pitch}で決着をつけにいく。	standard	状況から	実行重視	two
+R.sat_probe_value_limit/2	R.sat_probe_value_limit	{count}の場面。これ以上観察を重ねる利点は小さく、{pitch}で打者との決着を狙う。	standard	条件つき	データ重視	
+R.seq_setup_no_extra_pitch/1	R.seq_setup_no_extra_pitch	ボール先行のカウント。これ以上布石を重ねなくても決め球は通用する見込みで、計画を縮めて{pitch}で勝負する。	standard	状況から	状況重視	behind
+R.seq_setup_no_extra_pitch/2	R.seq_setup_no_extra_pitch	{count}。布石を足さなくても決め球が効く見込みがあるため、予定を短くして{pitch}で勝負に出る。	standard	条件つき	実行重視	
+R.ish_pressure_no_assume/1	R.ish_pressure_no_assume	走者{runners}のピンチを迎えたが、それを投手の不調の表れとは見なさない。確認できている得意球の{pitch}で勝負する。	standard	状況から	状況重視	
+R.ish_pressure_no_assume/2	R.ish_pressure_no_assume	追い込んだ場面。ピンチを理由に投手の不調と決めつけることはせず、確かめてある得意球の{pitch}で勝負する。	standard	状況から	実行重視	two
+R.late_tie/1	R.late_tie	{inning}、同点。走者を出したくない場面なので、出塁される危険の小さい候補を優先する。	standard	状況から	状況重視	
+R.late_tie/2	R.late_tie	終盤の同点で{outs}。ここで走者を出したくないため、出塁を許しにくい候補を選ぶ。	standard	状況から	丁寧	
+R.run_fast_first/1	R.run_fast_first	一塁に足の速い走者がいる。スタートを警戒し、送球の準備と両立できる{pitch}を要求する。	standard	状況から	状況重視	r1
+R.run_fast_first/2	R.run_fast_first	{count}、一塁には俊足の走者。スタートに備えて、送球に移りやすい{pitch}を要求する。	standard	状況から	実行重視	r1
+R.recv_block_bad/1	R.recv_block_bad	走者{runners}の場面。難しい低めの球は後逸の危険が大きく、捕手が処理しやすい{pitch}へ切り替える。	standard	状況から	状況重視	
+R.recv_block_bad/2	R.recv_block_bad	2ストライクでも、難しい低めの球は後逸のおそれが大きい。処理しやすい{pitch}に切り替える。	standard	状況から	実行重視	two
+R.run_first_third_dp/1	R.run_first_third_dp	{outs}一・三塁。併殺でイニングを終えるか失点を抑える形を評価し、ゴロが見込める{pitch}を使う。	standard	状況から	状況重視	
+R.run_first_third_dp/2	R.run_first_third_dp	一・三塁の場面での初球。併殺でイニング終了か失点の抑制を見込み、ゴロになりやすい{pitch}を使う。	standard	状況から	データ重視	first
+R.score_bullpen_cost/1	R.score_bullpen_cost	{inning}、ブルペンに残る投手は少ない。残りの負担を考え、無駄球を減らせる{pitch}を選ぶ。	standard	状況から	状況重視	
+R.score_bullpen_cost/2	R.score_bullpen_cost	2ストライクのカウント。控え投手の残りが少ないブルペンの負担を考え、無駄球にならない{pitch}を選ぶ。	standard	状況から	実行重視	two
+R.joh_finish/1	R.joh_finish	{count}。決め球の候補ごとに失投したときのリスクを比べ、{pitch}を選ぶ。	standard	比べ	データ重視	
+R.joh_block/1	R.joh_block	走者{runners}の場面。後逸のリスクを踏まえ、捕手が捕球できる候補を選ぶ。	standard	状況から	状況重視	
+R.tsu_trajectory/1	R.tsu_trajectory	{outs}の場面。決め球と異なる軌道の球を、決め球より先に見せておく。	standard	状況から	実行重視	
+R.joh_margin/1	R.joh_margin	打席の1球目。狙いから外れても長打につながりにくい候補を選んでおく。	standard	状況から	丁寧	first
+R.tan_no_setup_high_leverage/1	R.tan_no_setup_high_leverage	初球から意識づけの球を挟むより、目の前のアウトを取ることが重要な場面。{pitch}で勝負する。	standard	比べ	実行重視	first
+R.ish_agreement/1	R.ish_agreement	投手が一度首を振って示した{agPitch}は、許容できるリスクの範囲内。投手の代案として尊重する。	standard	状況から	丁寧	reject=1
+R.ish_agreement_edge/1	R.ish_agreement_edge	投手の首振りを受け、{agZone}の際へ投げ切れると判断した。投手の感覚を尊重して{pitch}で合意する。	standard	状況から	丁寧	reject=1
+R.agree_pitcher_command_alt/1	R.agree_pitcher_command_alt	投手が一度首を振り、元の要求では制球に不安があると示した。投げやすさを優先し、{pitch}で合意する。	standard	状況から	丁寧	reject=1
+R.agree_pitcher_quality_alt/1	R.agree_pitcher_quality_alt	首振りで伝わったのは、元の球種の感覚への不安。今の球質が見込める{pitch}に切り替えて合意する。	standard	状況から	丁寧	reject=1
+R.nis_route_02_finish/1	R.nis_route_02_finish	{count}と追い込んだ。この先の三振への道筋を比べた結果、いま{pitch}を使うのが有効と見る。	standard	比べ	データ重視	
+R.tsu_primary_block_tradeoff/1	R.tsu_primary_block_tradeoff	走者{runners}の場面。投手の主武器であっても後逸からの失点リスクが大きく、代わりに{pitch}を使う。	standard	状況から	状況重視	
+R.aik_balance/1	R.aik_balance	{count}。四球と長打のどちらのリスクも小さい候補を選ぶ。	standard	状況から	データ重視	
+R.three_ball_control/1	R.three_ball_control	{count}。四球を出さないよう、制球の利く{pitch}を選ぶ。	standard	目的から	実行重視	
+R.score_walkoff_runner/1	R.score_walkoff_runner	{inning}、走者{runners}。塁上の走者が還ればサヨナラ負けもありうるため、失点を最も抑えやすい{pitch}を選ぶ。	standard	状況から	状況重視	
