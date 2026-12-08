@@ -1,0 +1,247 @@
+// CI4 PRG2 PRG-1：1シーズンの記録を集めて、足した文面・意味を確かめる道具（計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §6・§10 D11・D13・D15）。
+// PRG-0 の prg0_season.js を写して、PRG-1 の確かめを足した。ゲームのコードは変えない（読むだけ。E1 の包みは試験のプロセスの中だけ）。
+// node prg1_season.js <headlessDir> <outPrefix> --mode strict|legacy --dict <辞書/新 の dir> [--year 2004] [--seed 601] [--team G] [--opts '{...}'] [--call 1|0] [--games 0] [--e1 1|0]
+//  PRG-0 と同じ所：新しいシーズン → モード → AI の設定 → 自分の球団の試合を1試合ずつ。--call 1 で試合ごとに getPitchReasons（audit つき・standard）を呼び、
+//    行を <outPrefix>.games.jsonl.gz に書く。D8 の (a)〜(d)・中央・分類・A・Repeat-8・P9（20 試合ごと）。--call 0 は呼ばない（P2 の比べ）。
+//  PRG-1 で足した所（__prg1chk。エンジンの中で読むだけ）：
+//   ・事実の原子を、この道具の中で別に作る（PRG1_IA。記録の行の欄・lvCourse の表示の名前だけから。エンジンの prg2Atoms を使わない）。
+//     ・エンジンの原子（prg2Atoms に同じ行を渡した物）と照らす。エンジンだけにある原子＝事実でないことを言う恐れ（不合格の数）、別の実装だけにある原子＝控えめ（参考）。
+//     ・「前の球」は同じ守備の球団・同じ打席で、球の番号がちょうど1つ前の行だけ（抜けがあれば前の球の原子を作らない）。内角・外角は前の球と今の打者の左右が同じときだけ。
+//   ・選ばれた新しい文面：文面の requires が全部、別の実装の原子にある。R. の文面は記録の規則と同じ規則。新しい意味は、記録の規則が anchor にあり、段が同じ、
+//     意味の requires が全部あり、forbids がどれも無い。1つの行で同じ意味を2回使わない・mutex の意味を一緒に使わない。
+//   ・差し込みの値：文面の差し込み（球種・コース・投手・前の球種・決め球）は記録の文から読みもどした値と同じ。行の欄の差し込み（カウント・アウト・走者・回・合意の球種とコース）は、
+//     この道具で記録の行から作った値と同じ（読みもどしもこの道具の中の別の実装）。中央の語・中央のコースの値なし（手動の指定の球は別に数える）。
+//   ・深い監査（ci4Audit）の写し：新しい文面の理由は記録の理由のまま渡す（ci4Audit は 1,035 の文面の決まりで確かめる道具なので。新しい文面の事実は上の別の実装で確かめる）。
+//   ・発火の数：文面 ID ごと・意味 ID ごとに、試合で選ばれた回数（ok の物）。選ばれずに記録の文に戻った物は理由ごとに数える。
+//   ・辞書：--dict の TSV（意味_*.tsv・文面_*.tsv）を読み、エンジンに入った辞書（PRG2_NEW_MEANINGS・PRG2_NEW_VARIANTS）と ID・文・requires が同じかを数える。
+//   ・例外の球（計画 §10 D15）：PRG2 の出力 0 が決まり（分類 exc＝出力のあった例外の行の数）。出力の無い例外の行は理由ごとの確かめ・A を飛ばし、数（excReasons・Aexc）を別に出す。
+//     Repeat-8 の窓は、出力の無い行では画面に出る記録の文を入れる。
+//   ・E1（--e1 1）：シーズンの全部の行で、判断のときの写し（finalEvidence のときの st）と記録の行の欄が同じ（単体の E1 と同じ包み）。
+//  書いた時刻はファイルの保存の時刻を見ること。
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
+const a = process.argv.slice(2), hd = a[0], outP = a[1], opt = (k, d) => { const i = a.indexOf('--' + k); return i > 1 ? a[i + 1] : d; };
+const hh = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
+const hr = () => Number(process.hrtime.bigint()) / 1e6;
+const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
+// TSV（1行目は見出し）
+const readTsv = p => { const L = fs.readFileSync(p, 'utf8').split('\n').filter(s => s.length); const h = L[0].split('\t'); return L.slice(1).map(s => { const c = s.split('\t'), o = {}; h.forEach((k, i) => { o[k] = c[i] == null ? '' : c[i]; }); return o; }); };
+const loadDict = dir => { const fsx = fs.readdirSync(dir).sort(); const M = [], V = [];
+  for (const f of fsx) { if (/^意味_.*\.tsv$/.test(f)) M.push(...readTsv(path.join(dir, f))); if (/^文面_.*\.tsv$/.test(f)) V.push(...readTsv(path.join(dir, f))); } return { M, V }; };
+const E1 = `(() => { const P = new WeakMap(), st = { rows: 0, noSnap: 0, bad: 0, byField: {}, ex: [], err: 0 }; globalThis.__PRG1_E1 = st;
+  const fe = finalEvidence; finalEvidence = function (r) { const out = fe.apply(this, arguments); try { const s0 = r && r.st; if (Array.isArray(out) && s0 && s0.cnt && s0.F && s0.F.T && s0.b && s0.p) { const sn = { pa: s0.pa, n: (s0.cnt.n | 0) + 1, before: [s0.cnt.b, s0.cnt.s], mask: s0.bit, outs: s0.outs, diff: s0.diff, inn: s0.inn, bt: +s0.bottom, side: s0.side, b: s0.b.id, p: s0.p.id, team: s0.F.T.id }; for (const x of out) if (x && typeof x === 'object') P.set(x, sn); } } catch (e) { st.err++; } return out; };
+  const fc = finalCommit; finalCommit = function (s1, q) { const ret = fc.apply(this, arguments); try { const t = q && q.final1035; if (t && Array.isArray(t.reason) && t.reason.length) { st.rows++; const sn = P.get(t.reason[0]); if (!sn) st.noSnap++; else { let b = false; for (const k of Object.keys(sn)) { if (JSON.stringify(sn[k]) !== JSON.stringify(t[k])) { st.byField[k] = (st.byField[k] || 0) + 1; b = true; if (st.ex.length < 6) st.ex.push({ id: t.id, k, snap: sn[k], rec: t[k] }); } } if (b) st.bad++; } } } catch (e) { st.err++; } return ret; };
+  return 'ok'; })()`;
+const CHK = `window.__prg1chk = function (N, key) {
+  const g = (N.S.ai1035.recent || []).find(x => x && x.key === key); if (!g) return null;
+  const D = window.__PRG1_DICT, X = prg2Index(), M = prg2Game(g, 'select'), pname = id => { const p = N && N.L && N.L.players && N.L.players[id]; return p ? p.n : undefined; };
+  const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
+    nw: { n: 0, nR: 0, nM: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, ex: [] },
+    ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} } };
+  const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
+  // ---- この道具の中の別の実装：差し込みの読みもどし・行の欄の値・事実の原子 ----
+  const esc = s => String(s).replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
+  const RX = new Map(), capt = (tid, ttext, text) => { let c = RX.get(tid); if (!c) { let re = '', i = 0; const keys = [], seen = new Map();
+      for (const m of ttext.matchAll(/\\{(\\w+)\\}/g)) { re += esc(ttext.slice(i, m.index)); const k = m[1]; if (seen.has(k)) re += '\\\\' + seen.get(k); else { keys.push(k); seen.set(k, keys.length); re += '(.+?)'; } i = m.index + m[0].length; }
+      c = { re: new RegExp('^' + re + esc(ttext.slice(i)) + '$'), keys }; RX.set(tid, c); }
+    const m = c.re.exec(String(text)); if (!m) return null; const lab = {}; c.keys.forEach((k, j) => { lab[k] = m[j + 1]; }); return lab; };
+  const RUN = { 1: '一塁', 2: '二塁', 3: '一・二塁', 4: '三塁', 5: '一・三塁', 6: '二・三塁', 7: '満塁' }, OUTS = ['無死', '一死', '二死'];
+  const rowVal = x => { const v = {}, bf = x.before; if (Array.isArray(bf) && (bf[0] || bf[1])) v.count = bf[0] + 'ボール' + bf[1] + 'ストライク';
+    if (OUTS[x.outs]) v.outs = OUTS[x.outs]; if (RUN[x.mask]) v.runners = RUN[x.mask]; if (x.inn >= 1) v.inning = x.inn + '回' + (x.bt ? '裏' : '表');
+    if (Array.isArray(x.ag)) { v.agPitch = PT_N[x.ag[0]]; try { v.agZone = lvCourse(x.ag[1], x.side); } catch (e) { } } return v; };
+  const nm = (z, s) => { try { return String(lvCourse(z, s) || ''); } catch (e) { return ''; } };
+  const IA = (x, P1, P2, LT) => { const A = new Set(), bf = x.before;
+    if (Array.isArray(bf) && Number.isInteger(bf[0]) && Number.isInteger(bf[1])) { const b = bf[0], s = bf[1]; A.add('cnt=' + b + '-' + s); if (s === 2) A.add('two'); if (b === 3) A.add('three'); if (s > b) A.add('ahead'); if (b > s) A.add('behind'); }
+    if (x.n === 1) A.add('first');
+    if (Number.isInteger(x.mask)) { if (x.mask & 1) A.add('r1'); if (x.mask & 2) A.add('r2'); if (x.mask & 4) A.add('r3'); if (x.mask === 7) A.add('loaded'); if ((x.mask & 1) && x.outs < 2) A.add('dpPossible'); }
+    if (Number.isInteger(x.outs)) A.add('outs=' + x.outs);
+    if (x.inn >= 7) { A.add('late'); if (Number.isFinite(x.diff) && Math.abs(x.diff) <= 2) A.add('close'); }
+    if (x.diff === 0) A.add('tie'); if (x.diff >= 3) A.add('big');
+    if (P1 && P1.n === x.n - 1 && Array.isArray(P1.actual)) { const z = P1.actual[1], t = P1.actual[0], w = nm(z, P1.side);
+      if (t) A.add('prevType=' + t); if (/高め/.test(w)) A.add('prevHigh'); if (/低め/.test(w)) A.add('prevLow');
+      if (P1.side === x.side) { if (/内角/.test(w)) A.add('prevInner'); if (/外角/.test(w)) A.add('prevOuter'); }
+      if (typeof P1.k === 'string' && P1.k) A.add('prevResult=' + P1.k); if (Array.isArray(P1.ag) && z !== P1.ag[1]) A.add('prevMissed');
+      if (P2 && P2.n === x.n - 2 && Array.isArray(P2.actual) && P1.k === 'ball' && P2.k === 'ball' && t && t === P2.actual[0] && z === P2.actual[1] && /ボール/.test(w)) A.add('samePrevTake2'); }
+    if (LT) { if (LT.b !== x.b) A.add('newBatter'); if (LT.p !== x.p) A.add('newPitcher'); }
+    if (Number.isInteger(x.reject)) { A.add('reject=' + x.reject); if (x.reject === 2) A.add('maxRounds');
+      if (x.reject >= 1 && Array.isArray(x.req) && Array.isArray(x.ag)) { if (x.req[0] === x.ag[0] && x.req[1] === x.ag[1]) A.add('kept'); else if (x.req[1] === x.ag[1]) A.add('pitchOnly'); else if (x.req[0] === x.ag[0]) A.add('zoneOnly'); } }
+    return A; };
+  const snapE = r => r ? { t: Array.isArray(r.actual) ? r.actual[0] || null : null, z: Array.isArray(r.actual) && Number.isFinite(r.actual[1]) ? r.actual[1] : null, k: typeof r.k === 'string' ? r.k : null, az: Array.isArray(r.ag) && Number.isFinite(r.ag[1]) ? r.ag[1] : null } : null;
+  const TT = D.tplText, VV = D.vars, MM = D.means;
+  const viewO = { ...g, rows: [] }, viewN = { ...g, rows: [] }, pa = new Map(), lt = new Map();
+  for (const x of g.rows) {
+    if (!x) { viewO.rows.push(x); viewN.rows.push(x); continue; }
+    const P = pa.get(x.team), same = P && P.pa === x.pa ? P.a : [], P1 = same[same.length - 1] || null, P2 = same[same.length - 2] || null, LT = lt.get(x.team) || null;
+    const ia = IA(x, P1, P2, LT);
+    // エンジンの原子（同じ行・同じ前の球をエンジンの関数に渡した物）と照らす
+    try { const ea = prg2Atoms(x, snapE(P1), snapE(P2), LT ? { b: LT.b, p: LT.p } : null); o.ia.rows++; let bad = false;
+      for (const t of ea) { if (t.startsWith('src=')) continue; if (!ia.has(t)) { o.ia.engOnly[t] = (o.ia.engOnly[t] || 0) + 1; bad = true; } }
+      for (const t of ia) if (!ea.has(t)) o.ia.iaOnly[t] = (o.ia.iaOnly[t] || 0) + 1;
+      if (bad) { o.ia.engOnlyRows++; o.ia.ex.length < 10 && o.ia.ex.push({ id: x.id, eng: [...ea].filter(t => !ia.has(t)) }); } } catch (e) { o.ia.err = (o.ia.err || 0) + 1; }
+    const rs = Array.isArray(x.reason) ? x.reason : [], R = M.res.get(String(x.id)), out = R ? R.out : [];
+    o.rows++; const ro = [], rn = [], usedM = new Set(), rv = rowVal(x);
+    if (x.exception) { o.cls.excRows++; if (out.length) o.cls.exc++;
+      // 例外の球（計画 §10 D15）：PRG2 の出力 0 が決まり。出力が無ければ理由ごとの確かめは飛ばし（記録の文のまま出る）、数だけ別に数える
+      if (!out.length) { o.cls.excReasons += rs.length; viewO.rows.push(x); viewN.rows.push(x);
+        if (same.length && P.pa === x.pa) { same.push(x); if (same.length > 2) same.shift(); } else pa.set(x.team, { pa: x.pa, a: [x] }); lt.set(x.team, x); continue; } }
+    const manual = (x.req && x.req[1] === 4) || (x.ag && x.ag[1] === 4);
+    rs.forEach((r, j) => {
+      o.reasons++; const y = out[j];
+      const c0 = { ...r }; const d = CI4_DEEP.get(r); if (d) CI4_DEEP.set(c0, d); ro.push(c0);
+      const isNew = !!(y && VV[y.variantId]);
+      const c1 = isNew ? { ...r } : { ...r, text: y ? y.text : r.text, template: y ? y.variantId : r.template }; if (d) CI4_DEEP.set(c1, d); rn.push(c1);
+      if (isNew) o.nw.keptInView++;
+      if (!y) { o.noOut++; o.ex.length < 20 && o.ex.push({ k: 'noOut', id: x.id, j }); return; }
+      if (y.ok) { o.fired.v[y.variantId] = (o.fired.v[y.variantId] || 0) + 1; o.fired.m[y.meaningId] = (o.fired.m[y.meaningId] || 0) + 1; } else o.fired.fb[y.why] = (o.fired.fb[y.why] || 0) + 1;
+      if ((y.phase === 'agreement') !== (r.phase === 'agreement')) o.cls.phase++;
+      const ex = (k, e) => { o.nw.ex.length < 30 && o.nw.ex.push({ k, id: x.id, j, v: y.variantId, ...e }); };
+      // 意味の照らし（a）：既存の文面は記録の規則の R.。新しい文面は下で別に見る
+      if (!isNew) { if (y.meaningId !== 'R.' + r.code) { o.a++; o.ex.length < 20 && o.ex.push({ k: 'a', id: x.id, j }); } }
+      else {
+        const V = VV[y.variantId]; o.nw.n++;
+        if (V.meaningId !== y.meaningId) { o.nw.unknown++; ex('meaningId', { want: V.meaningId, got: y.meaningId }); }
+        for (const t of V.req) if (!ia.has(t)) { o.nw.reqBad++; ex('req', { atom: t }); }
+        if (y.meaningId.startsWith('R.')) { o.nw.nR++; if (y.meaningId !== 'R.' + r.code) { o.nw.ruleBad++; ex('rule', { code: r.code }); } }
+        else { o.nw.nM++; const Mi = MM[y.meaningId]; if (!Mi) { o.nw.unknown++; ex('noMeaning', {}); }
+          else { if (!Mi.anchor.includes(r.code)) { o.nw.anchorBad++; ex('anchor', { code: r.code }); }
+            if ((Mi.phase === 'agreement') !== (r.phase === 'agreement')) { o.nw.phaseBad++; ex('phase', {}); }
+            for (const t of Mi.req) if (!ia.has(t)) { o.nw.mReqBad++; ex('mReq', { atom: t }); }
+            for (const t of Mi.fb) if (ia.has(t)) { o.nw.fbBad++; ex('fb', { atom: t }); }
+            for (const u of usedM) if (Mi.mutex.includes(u) || (MM[u] && MM[u].mutex.includes(y.meaningId))) { o.nw.mutexBad++; ex('mutex', { with: u }); } } }
+        if (!y.meaningId.startsWith('R.')) { if (usedM.has(y.meaningId)) { o.nw.onceBad++; ex('once', {}); } }
+        // 差し込みの値
+        const T0t = TT[r.template], l0 = T0t ? capt(r.template, T0t, r.text) : null, l1 = capt(y.variantId, V.text, y.text);
+        if (!l1) { o.nw.slotT[1]++; ex('capt', {}); }
+        else for (const [k, v] of Object.entries(l1)) {
+          if (k in rv || ['count', 'outs', 'runners', 'inning', 'agPitch', 'agZone'].includes(k)) { o.nw.slotRow[0]++; if (rv[k] !== v) { o.nw.slotRow[1]++; o.nw.slotBy[k] = (o.nw.slotBy[k] || 0) + 1; ex('rowSlot', { k, got: v, want: rv[k] }); } }
+          else { o.nw.slotT[0]++; if (!l0 || l0[k] !== v) { o.nw.slotT[1]++; o.nw.slotBy[k] = (o.nw.slotBy[k] || 0) + 1; ex('tplSlot', { k, got: v, want: l0 && l0[k] }); } } }
+        if (/中央|真ん中/.test(y.text)) { o.nw.center++; ex('centerWord', {}); }
+        if (l1 && (l1.zone === cen(x.side) || l1.agZone === cen(x.side)) && !manual) { o.nw.center++; ex('centerZone', {}); }
+      }
+      usedM.add(y.meaningId);
+      // 既存の文面の差し込み（b）と、球種・コース・投手（c）・中央（PRG-0 と同じ。新しい文面の分は上で見た）
+      if (isNew || !y.ok) return;
+      const T0 = X.tpl.get(r.template), T1 = X.tpl.get(y.variantId);
+      if (!T0 || !T1) return;
+      const l0 = prg2Capture(T0, r.text), l1 = prg2Capture(T1, y.text); o.bN++;
+      if (!l0 || !l1 || T1.slots.some(k => l1[k] !== l0[k])) { o.b++; o.ex.length < 20 && o.ex.push({ k: 'b', id: x.id, j, l0, l1 }); return; }
+      if (r.ca) {
+        if (l1.pitch != null) { o.c.pitch[0]++; if (l1.pitch !== PT_N[r.ca[0]]) { o.c.pitch[1]++; o.cEx.length < 20 && o.cEx.push({ k: 'pitch', id: x.id, j, v: l1.pitch, want: PT_N[r.ca[0]] }); } }
+        if (l1.zone != null) { o.c.zone[0]++; if (l1.zone !== lvCourse(r.ca[1], x.side)) { o.c.zone[1]++; o.cEx.length < 20 && o.cEx.push({ k: 'zone', id: x.id, j, v: l1.zone, want: lvCourse(r.ca[1], x.side) }); } }
+      }
+      if (l1.pitcher != null) { o.c.pitcher[0]++; if (l1.pitcher !== pname(x.p)) { o.c.pitcher[1]++; o.cEx.length < 20 && o.cEx.push({ k: 'pitcher', id: x.id, j, v: l1.pitcher, want: pname(x.p) }); } }
+      if (l1.zone != null && l1.zone === cen(x.side)) { if (manual) o.center.manualSlot++; else { o.center.slot++; o.ex.length < 20 && o.ex.push({ k: 'center', id: x.id, j }); } }
+      if (/中央|真ん中/.test(y.text) && !/中央|真ん中/.test(r.text)) o.center.words++;
+    });
+    if (!manual) o.center.rows++;
+    viewO.rows.push({ ...x, reason: ro }); viewN.rows.push({ ...x, reason: rn });
+    if (same.length && P.pa === x.pa) { same.push(x); if (same.length > 2) same.shift(); } else pa.set(x.team, { pa: x.pa, a: [x] });
+    lt.set(x.team, x);
+  }
+  const aud = v => { const A = ci4Audit({ S: { ai1035: { recent: [v] } }, L: N.L }, {}); const ck = {}; for (const c of A.checks) ck[c.id] = [c.n, c.fail, c.skip]; const cd = {}; for (const c of A.conds) cd[c.cond] = [c.n, c.fail, c.skip, c.deep, c.deepFail, c.deepSkip]; return { ck, cd, deep: A.deep || {} }; };
+  o.d = { orig: aud(viewO), prg2: aud(viewN) };
+  const MA = prg2Game(g, 'record'); let aN = 0, aBad = 0, aExc = 0;
+  for (const x of g.rows) { if (!x) continue; const R = MA.res.get(String(x.id)); if (!R) continue; if (x.exception && !R.out.length) { aExc += (x.reason || []).length; continue; } (x.reason || []).forEach((r, j) => { const y = R.out[j]; aN++; if (!y || y.text !== r.text || y.variantId !== r.template) aBad++; }); }
+  o.A = [aN, aBad]; o.Aexc = aExc;
+  const rep = { win: PRG2_WIN, n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, ex: [] }, wins = new Map();
+  const cl = s => String(s || '').split('。').map(t => t.trim()).filter(Boolean).sort().join('|');
+  for (const x of g.rows) { if (!x) continue; const R = M.res.get(String(x.id)), out = R ? R.out : [], rs = Array.isArray(x.reason) ? x.reason : [];
+    const w = wins.get(x.team) || { p: [], o: [], cp: [], co: [] }, hp = new Set(w.p.flat()), ho = new Set(w.o.flat()), hcp = new Set(w.cp.flat()), hco = new Set(w.co.flat());
+    out.forEach((y, j) => { const ot = rs[j] && typeof rs[j].text === 'string' ? rs[j].text : '';
+      if (y.cand >= 2) { rep.n++; if (hp.has(y.text)) { rep.prg2++; rep.ex.length < 10 && rep.ex.push({ id: x.id, j, t: y.text.slice(0, 40), excl: y.excluded }); } if (ho.has(ot)) rep.orig++; if (hcp.has(cl(y.text))) rep.clPrg2++; if (hco.has(cl(ot))) rep.clOrig++; if (y.excluded) rep.excluded++; }
+      else { rep.single++; if (hp.has(y.text)) rep.singleRepPrg2++; if (ho.has(ot)) rep.singleRepOrig++; } });
+    w.p.push(out.length ? out.map(y => y.text) : rs.map(r => r && typeof r.text === 'string' ? r.text : '')); w.o.push(rs.map(r => r && typeof r.text === 'string' ? r.text : '')); w.cp.push(out.map(y => cl(y.text))); w.co.push(rs.map(r => cl(r && r.text)));
+    for (const k of ['p', 'o', 'cp', 'co']) if (w[k].length > PRG2_WIN) w[k].shift();
+    wins.set(x.team, w); }
+  o.rep = rep;
+  return JSON.parse(JSON.stringify(o));
+};`;
+(async () => {
+  const mode = opt('mode', 'legacy'), year = Number(opt('year', 2004)), seed = Number(opt('seed', 601)), team = opt('team', 'G'), opts = opt('opts', null), call = opt('call', '1') === '1', maxG = Number(opt('games', 0));
+  const dictDir = opt('dict', null), e1 = opt('e1', '1') === '1';
+  if (call && !dictDir) throw new Error('--dict が要る（辞書/新 の dir）');
+  const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
+  const H = new DotHeadless({ seed, quiet: true }), cfg = { team }; if (year !== 2004) cfg.leagueYear = year;
+  const t0 = hr();
+  await run(H, 'newSeason', cfg);
+  if (mode !== 'legacy') await run(H, 'setCi4Mode', { mode });
+  if (opts) { const N = H._N(); N.gopt = Object.assign({}, N.gopt || {}, JSON.parse(opts)); }
+  const has = call ? !!H.ev('typeof hlPrg2 === "function"') : false;
+  if (call && !has) throw new Error('このエンジンに hlPrg2 が無い（--call 0 で回すこと）');
+  let dictChk = null;
+  if (call) {
+    // 辞書を TSV から読み、エンジンに入った辞書と照らす（ID・意味・文・requires、意味の段・anchor・requires・forbids・mutex）
+    const { M: dm, V: dv } = loadDict(dictDir), sp = s => String(s || '').split(',').map(t => t.trim()).filter(Boolean);
+    const means = {}, vars = {}; for (const m of dm) means[m.meaningId] = { phase: m.phase, anchor: sp(m.anchor), req: sp(m.requires), fb: sp(m.forbids), mutex: sp(m.mutex) };
+    for (const v of dv) vars[v.variantId] = { meaningId: v.meaningId, text: v.text, req: sp(v.requires) };
+    const eng = H.ev(`({ M: PRG2_NEW_MEANINGS.map(m => [m.meaningId, m.phase, m.anchor, m.requires, m.forbids, m.mutex]), V: PRG2_NEW_VARIANTS.map(v => [v.variantId, v.meaningId, v.text, v.requires]), T: Object.fromEntries(FINAL_RULES.flatMap(r => r[6].map(t => [t[0], t[1]]))) })`);
+    const key = (xs) => xs.map(s => sp(s).join(',')).join('|');
+    let vBad = 0, mBad = 0; const eV = new Map(eng.V.map(v => [v[0], v])), eM = new Map(eng.M.map(m => [m[0], m]));
+    for (const v of dv) { const e = eV.get(v.variantId); if (!e || e[1] !== v.meaningId || e[2] !== v.text || key([e[3]]) !== key([v.requires])) vBad++; }
+    for (const m of dm) { const e = eM.get(m.meaningId); if (!e || e[1] !== m.phase || key([e[2], e[3], e[4], e[5]]) !== key([m.anchor, m.requires, m.forbids, m.mutex])) mBad++; }
+    dictChk = { tsvMeanings: dm.length, tsvVariants: dv.length, engMeanings: eng.M.length, engVariants: eng.V.length, variantBad: vBad, meaningBad: mBad, existingTemplates: Object.keys(eng.T).length };
+    H.ev(`window.__PRG1_DICT = ${JSON.stringify({ means, vars, tplText: eng.T })};`);
+    H.ev(CHK);
+  }
+  if (e1) H.ev(E1);
+  const gz = call ? zlib.createGzip({ level: 6 }) : null, ws = call ? fs.createWriteStream(outP + '.games.jsonl.gz') : null; if (gz) gz.pipe(ws);
+  const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, noOut: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 },
+    cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedNotM: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
+    nw: { n: 0, nR: 0, nM: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, ex: [] },
+    ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} } };
+  const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
+  const addMap = (dst, src) => { for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v; };
+  let lastAdv = null;
+  for (let step = 0; step < 400; step++) {
+    if (maxG && agg.games + agg.lost >= maxG) break;
+    const r = await run(H, 'advanceExactGames', { n: 1 }); agg.steps++; lastAdv = r;
+    if (!r.gamesAdvanced) break;
+    if (!call) continue;
+    const N = H._N(), rec = (N.S.ai1035 && N.S.ai1035.recent) || [], fresh = rec.filter(g => g && !seen.has(g.key));
+    agg.lost += Math.max(0, r.gamesAdvanced - fresh.length);
+    for (const g of fresh) {
+      seen.add(g.key);
+      const c0 = hr(), P = await run(H, 'getPitchReasons', { game: g.key, tier: 'standard' }), c1 = hr(); agg.callMs.push(c1 - c0);
+      const G = P.games[0]; if (!G) continue;
+      const k0 = hr(), C = H.ev('window.__prg1chk')(N, g.key), k1 = hr(); agg.chkMs.push(k1 - k0);
+      agg.games++; agg.rows += C.rows; agg.reasons += C.reasons; agg.noOut += C.noOut; agg.a += C.a; agg.b += C.b; agg.bN += C.bN; agg.A[0] += C.A[0]; agg.A[1] += C.A[1];
+      for (const k of ['pitch', 'zone', 'pitcher']) { agg.c[k][0] += C.c[k][0]; agg.c[k][1] += C.c[k][1]; }
+      for (const k of Object.keys(agg.center)) agg.center[k] += C.center[k];
+      for (const k of Object.keys(agg.rep)) if (k !== 'ex') agg.rep[k] += C.rep[k] || 0; for (const e of C.rep.ex) if (agg.rep.ex.length < 30) agg.rep.ex.push({ game: g.key, ...e });
+      agg.cls.exc += C.cls.exc; agg.cls.excRows += C.cls.excRows; agg.cls.excReasons += C.cls.excReasons; agg.cls.phase += C.cls.phase; agg.Aexc += C.Aexc;
+      for (const e of C.cEx) if (agg.cEx.length < 40) agg.cEx.push({ game: g.key, ...e });
+      for (const e of C.ex) if (agg.ex.length < 40) agg.ex.push({ game: g.key, ...e });
+      for (const v of ['orig', 'prg2']) { for (const [k, x] of Object.entries(C.d[v].ck)) addArr(agg.d[v], k, x); for (const [k, x] of Object.entries(C.d[v].cd)) addArr(agg.d[v + 'Cond'], k, x); for (const [k, x] of Object.entries(C.d[v].deep)) if (typeof x === 'number') agg.d.deep[v][k] = (agg.d.deep[v][k] || 0) + x; }
+      for (const [k, v] of Object.entries(C.nw)) { if (typeof v === 'number') agg.nw[k] += v; }
+      for (const k of ['slotT', 'slotRow']) { agg.nw[k][0] += C.nw[k][0]; agg.nw[k][1] += C.nw[k][1]; }
+      addMap(agg.nw.slotBy, C.nw.slotBy); for (const e of C.nw.ex) if (agg.nw.ex.length < 40) agg.nw.ex.push({ game: g.key, ...e });
+      agg.ia.rows += C.ia.rows; agg.ia.engOnlyRows += C.ia.engOnlyRows; agg.ia.err += C.ia.err || 0; addMap(agg.ia.engOnly, C.ia.engOnly); addMap(agg.ia.iaOnly, C.ia.iaOnly); for (const e of C.ia.ex) if (agg.ia.ex.length < 20) agg.ia.ex.push({ game: g.key, ...e });
+      addMap(agg.fired.v, C.fired.v); addMap(agg.fired.m, C.fired.m); addMap(agg.fired.fb, C.fired.fb);
+      // 主体（forced は M、ほかは要求 C・合意 P）
+      const rows = G.rows.map(x => { if (x.forced) agg.cls.forcedRows++;
+        for (const y of x.reasons) { const want = x.forced ? 'M' : y.phase === 'agreement' ? 'P' : 'C'; if (y.actor !== want) { agg.cls.actorBad++; if (x.forced) agg.cls.forcedNotM++; } }
+        return [x.id, x.team, x.pa, x.n, x.side, x.forced ? 1 : 0, x.exception, x.req, x.ag, x.pitcher, x.reasons.map(y => [y.meaningId, y.variantId, y.phase, y.actor, y.full, y.orig, y.ok ? 1 : 0, y.why, y.cand, y.excluded ? 1 : 0, y.audit ? y.audit.fail : null, y.audit ? y.audit.skip : null]), x.before || null]; });
+      gz.write(JSON.stringify({ key: G.key, y: G.y, round: G.round, day: G.day, home: G.home, away: G.away, rowsAll: G.rowsAll, n: G.n, rows }) + '\n');
+      if (agg.games % 20 === 1) {
+        const ref = JSON.stringify((await run(H, 'getPitchReasons', { game: g.key, tier: 'standard', audit: false })).games[0].rows); let same = 0;
+        for (let i = 0; i < 10; i++) { H.ev('PRG2_MEMO.clear()'); const s = JSON.stringify((await run(H, 'getPitchReasons', { game: g.key, tier: 'standard', audit: false })).games[0].rows); if (s === ref) same++; }
+        const sig = rs => rs.map(x => x.reasons.map(y => [y.meaningId, y.variantId, y.phase, y.full].join('|')).join('/')).join('\n'); let tb = 0; const s0 = sig(JSON.parse(ref));
+        for (const tier of ['short', 'detail']) { const s = sig((await run(H, 'getPitchReasons', { game: g.key, tier, audit: false })).games[0].rows); if (s !== s0) tb++; }
+        agg.p9.checked++; if (same !== 10) { agg.p9.sameBad++; agg.p9.ex.push({ game: g.key, same }); } if (tb) { agg.p9.tierBad++; agg.p9.ex.push({ game: g.key, tierDiff: tb }); }
+      }
+    }
+  }
+  if (gz) { await new Promise(res => { ws.on('finish', res); gz.end(); }); }
+  const N = H._N(), S = N.S, B = H.ev('B'), Pp = H.ev('Pp'), sum = (tab, idx) => { let x = 0; for (const r of Object.values(tab || {})) if (Array.isArray(r)) x += Number(r[idx]) || 0; return x; };
+  const bt = k => sum(S.bs, B[k]), pt = k => sum(S.ps, Pp[k]); const PA = bt('PA'), BB = bt('BB'), K = bt('K'), HR = bt('HR'), R = bt('R'), OUT = pt('OUT'), ER = pt('ER'), GS = pt('GS');
+  const lg = { PA, BB, K, HR, R, OUT, ER, teamGames: GS, bbPA: PA ? BB / PA : null, kPA: PA ? K / PA : null, hrPA: PA ? HR / PA : null, era: OUT ? ER * 27 / OUT : null, rG: GS ? R / GS : null };
+  const t1 = hr(), q = xs => { const s = xs.slice().sort((p, q) => p - q); const at = f => s.length ? s[Math.min(s.length - 1, Math.floor(f * s.length))] : null; return { n: s.length, p50: at(0.5), p95: at(0.95), p99: at(0.99), max: s.length ? s[s.length - 1] : null, sum: s.reduce((p, q) => p + q, 0) }; };
+  let dict = null; if (call) dict = (await run(H, 'getReasonDictionary', {}));
+  const e1r = e1 ? H.ev('JSON.parse(JSON.stringify(globalThis.__PRG1_E1))') : null;
+  const o = { tool: 'prg1_season', hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
+    lastDate: lastAdv && lastAdv.nextDate, agg: { ...agg, callMs: q(agg.callMs), chkMs: q(agg.chkMs) }, dict: dict ? { registered: dict.registered, meanings: dict.meanings, stats: dict.stats, memo: dict.memo } : null, dictChk, e1: e1r,
+    errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
+  fs.writeFileSync(outP + '.json', JSON.stringify(o));
+  const nwBad = ['reqBad', 'ruleBad', 'anchorBad', 'phaseBad', 'mReqBad', 'fbBad', 'onceBad', 'mutexBad', 'unknown', 'center'].reduce((s, k) => s + agg.nw[k], 0) + agg.nw.slotT[1] + agg.nw.slotRow[1];
+  console.log('PRG1_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} new=${agg.nw.n}(R ${agg.nw.nR}・意味 ${agg.nw.nM}) newBad=${nwBad} iaEngOnly=${agg.ia.engOnlyRows} firedV=${Object.keys(agg.fired.v).length} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} p9=${agg.p9.sameBad}/${agg.p9.tierBad} e1=${e1r ? [e1r.rows, e1r.noSnap, e1r.bad, e1r.err] : '-'} dictChk=${JSON.stringify(dictChk)} ms=${o.ms}`);
+  process.exit(0);
+})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
