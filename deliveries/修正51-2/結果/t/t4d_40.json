@@ -1,0 +1,26 @@
+{
+ "mode": "t4",
+ "checks": [
+  {
+   "id": "F512-T4",
+   "d": "ダブルヘッダーの日が見つからなかった",
+   "st": "UNVERIFIED",
+   "v": {
+    "searched": [
+     {
+      "seed": 40,
+      "days": 60,
+      "found": false
+     }
+    ]
+   }
+  }
+ ],
+ "searched": [
+  {
+   "seed": 40,
+   "days": 60,
+   "found": false
+  }
+ ]
+}
