@@ -1,0 +1,82 @@
+==> val_2004G_301_hl_b1v0 03:09:45 others=[8]
+EXIT val_2004G_301_hl_b1v0 0 end=03:18:05 others_end=[14]
+CAL hl_b1v0 G 2004 301 rec 269762 dropped 250250 act 1.0937 ece 0.0192 agr 1.3821 cap 0 state f3c697e412c8a954 171s
+CI4_CAL_DONE
+==> val_2004G_301_headless157 03:18:05 others=[12]
+EXIT val_2004G_301_headless157 0 end=03:27:44 others_end=[8]
+CAL headless157 G 2004 301 rec 269762 dropped 250250 act 1.0887 ece 0.0112 agr 1.3790 cap 0 state f3c697e412c8a954 159s
+CI4_CAL_DONE
+==> val_2004G_301_headless160 03:27:44 others=[8]
+EXIT val_2004G_301_headless160 0 end=03:31:56 others_end=[12]
+CAL headless160 G 2004 301 rec 269762 dropped 250250 act 1.0886 ece 0.0112 agr 1.3788 cap 0 state f3c697e412c8a954 169s
+CI4_CAL_DONE
+==> lgr_2004G_301 03:31:56 others=[10]
+EXIT lgr_2004G_301 0 end=03:34:34 others_end=[10]
+LG_OK
+LGR {"games":841,"lgMin":{"bb":0.08233731739707835,"k":0.16988994550699862,"hbp":0.0074211502782931356,"hr":0.02544,"babip":0.2942297223734349},"lgMax":{"bb":0.09189015920504327,"k":0.18105219893136046,"hbp":0.011467076486582338,"hr":0.030020651675080313,"babip":0.31059229442208164},"outOfRange":0,"
+LGR_OK
+==> val_2011F_301_hl_b1v0 03:34:34 others=[10]
+EXIT val_2011F_301_hl_b1v0 0 end=03:45:53 others_end=[8]
+CAL hl_b1v0 F 2011 301 rec 258032 dropped 238238 act 1.1017 ece 0.0200 agr 1.3851 cap 0 state 3f90096cbbe4b6b2 152s
+CI4_CAL_DONE
+==> val_2011F_301_headless157 03:45:54 others=[8]
+EXIT val_2011F_301_headless157 0 end=03:53:23 others_end=[9]
+CAL headless157 F 2011 301 rec 258032 dropped 238238 act 1.0962 ece 0.0106 agr 1.3826 cap 0 state 3f90096cbbe4b6b2 131s
+CI4_CAL_DONE
+==> val_2011F_301_headless160 03:53:23 others=[9]
+EXIT val_2011F_301_headless160 0 end=04:02:12 others_end=[8]
+CAL headless160 F 2011 301 rec 258032 dropped 238238 act 1.0961 ece 0.0107 agr 1.3830 cap 0 state 3f90096cbbe4b6b2 161s
+CI4_CAL_DONE
+==> lgr_2011F_301 04:02:12 others=[8]
+EXIT lgr_2011F_301 0 end=04:05:57 others_end=[8]
+LG_OK
+LGR {"games":865,"lgMin":{"bb":0.06962442345706128,"k":0.17294669213405106,"hbp":0.0070880094506792675,"hr":0.011846819024088942,"babip":0.2858115468409586},"lgMax":{"bb":0.0778688524590164,"k":0.18094978165938866,"hbp":0.011197801503569398,"hr":0.01643996095021152,"babip":0.295},"outOfRange":0,"non
+LGR_OK
+==> val_2007G_301_hl_b1v0 04:05:57 others=[8]
+EXIT val_2007G_301_hl_b1v0 0 end=04:10:04 others_end=[8]
+CAL hl_b1v0 G 2007 301 rec 266810 dropped 247247 act 1.0940 ece 0.0186 agr 1.3777 cap 0 state 082f75ef5bfd21bc 175s
+CI4_CAL_DONE
+==> val_2007G_301_headless157 04:10:04 others=[8]
+EXIT val_2007G_301_headless157 0 end=04:13:21 others_end=[11]
+CAL headless157 G 2007 301 rec 266810 dropped 247247 act 1.0891 ece 0.0113 agr 1.3750 cap 0 state 082f75ef5bfd21bc 162s
+CI4_CAL_DONE
+==> val_2007G_301_headless160 04:13:21 others=[10]
+EXIT val_2007G_301_headless160 0 end=04:18:03 others_end=[11]
+CAL headless160 G 2007 301 rec 266810 dropped 247247 act 1.0891 ece 0.0114 agr 1.3749 cap 0 state 082f75ef5bfd21bc 167s
+CI4_CAL_DONE
+==> lgr_2007G_301 04:18:03 others=[11]
+EXIT lgr_2007G_301 0 end=04:38:50 others_end=[7]
+LG_OK
+LGR {"games":865,"lgMin":{"bb":0.08016160286643999,"k":0.16677609980302036,"hbp":0.008,"hr":0.02005057803468208,"babip":0.28763304612265583},"lgMax":{"bb":0.08733509234828496,"k":0.17837601225651128,"hbp":0.011096345514950166,"hr":0.024413443246670895,"babip":0.300652551336034},"outOfRange":0,"nonFi
+LGR_OK
+==> val_2013G_301_hl_b1v0 04:38:50 others=[7]
+EXIT val_2013G_301_hl_b1v0 0 end=04:43:02 others_end=[7]
+CAL hl_b1v0 G 2013 301 rec 266100 dropped 246246 act 1.0940 ece 0.0185 agr 1.3894 cap 0 state 4b6be3e2208b4304 143s
+CI4_CAL_DONE
+==> val_2013G_301_headless157 04:43:02 others=[7]
+EXIT val_2013G_301_headless157 0 end=04:58:53 others_end=[7]
+CAL headless157 G 2013 301 rec 266100 dropped 246246 act 1.0892 ece 0.0119 agr 1.3868 cap 0 state 4b6be3e2208b4304 137s
+CI4_CAL_DONE
+==> val_2013G_301_headless160 04:58:53 others=[7]
+EXIT val_2013G_301_headless160 0 end=05:06:33 others_end=[7]
+CAL headless160 G 2013 301 rec 266100 dropped 246246 act 1.0891 ece 0.0120 agr 1.3868 cap 0 state 4b6be3e2208b4304 138s
+CI4_CAL_DONE
+==> lgr_2013G_301 05:06:33 others=[7]
+EXIT lgr_2013G_301 0 end=05:13:24 others_end=[7]
+LG_OK
+LGR {"games":841,"lgMin":{"bb":0.07958676104840252,"k":0.1721506105834464,"hbp":0.008,"hr":0.024263295553618135,"babip":0.29350984824023246},"lgMax":{"bb":0.08868246445497631,"k":0.17815433936340738,"hbp":0.011812247435498913,"hr":0.027329143754909663,"babip":0.30876434468642916},"outOfRange":0,"non
+LGR_OK
+EXIT judge 0
+2011F T4 PASS n=258032 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7281860110613215 | (a) PASS v0 1.101701 v1 1.096131 diff -0.005570 | (b) PASS ece 0.0107（v0 0.0200） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0153), ('walk', 0.0127), ('hr', 0.0632)] | state v0 3f90096cbbe4b6b2 v1 3f90096cbbe4b6b2 rng same True err v0 0 v1 0 | lg PASS {"games": 865, "outOfRange": 0, "nonFinite": 0, "err": 0, "lgMin": {"bb": 0.06962442345706128, "k": 0.17294669213405106, "hbp": 0.0070880094506792675, "hr": 0.011846819024088942, "babip": 0.2858115468409586}, "lgMax": {"bb": 0.0778688524590164, "k": 0.18094978165938866, "hbp": 0.011197801503569398, "hr": 0.01643996095021152, "babip": 0.295}, "endLgHr": 0.012526832125338604, "endGap": 0.0001660439721137847}
+2011F 参考 B-1（headless157。判定に使わない） act 1.096195 ece 0.0106 rel [('k', 0.0158), ('walk', 0.0466), ('hr', 0.2743)] state same True
+2007G T4 PASS n=266810 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7338972117834275 | (a) PASS v0 1.094037 v1 1.089092 diff -0.004945 | (b) PASS ece 0.0114（v0 0.0186） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0259), ('walk', 0.0102), ('hr', 0.0163)] | state v0 082f75ef5bfd21bc v1 082f75ef5bfd21bc rng same True err v0 0 v1 0 | lg PASS {"games": 865, "outOfRange": 0, "nonFinite": 0, "err": 0, "lgMin": {"bb": 0.08016160286643999, "k": 0.16677609980302036, "hbp": 0.008, "hr": 0.02005057803468208, "babip": 0.28763304612265583}, "lgMax": {"bb": 0.08733509234828496, "k": 0.17837601225651128, "hbp": 0.011096345514950166, "hr": 0.024413443246670895, "babip": 0.300652551336034}, "endLgHr": 0.022072881887966214, "endGap": 7.097644554630161e-05}
+2007G 参考 B-1（headless157。判定に使わない） act 1.089140 ece 0.0113 rel [('k', 0.0212), ('walk', 0.0121), ('hr', 0.0327)] state same True
+2013G T4 PASS n=266100 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7343371130869144 | (a) PASS v0 1.093964 v1 1.089134 diff -0.004829 | (b) PASS ece 0.0120（v0 0.0185） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0178), ('walk', 0.0005), ('hr', 0.0372)] | state v0 4b6be3e2208b4304 v1 4b6be3e2208b4304 rng same True err v0 0 v1 0 | lg PASS {"games": 841, "outOfRange": 0, "nonFinite": 0, "err": 0, "lgMin": {"bb": 0.07958676104840252, "k": 0.1721506105834464, "hbp": 0.008, "hr": 0.024263295553618135, "babip": 0.29350984824023246}, "lgMax": {"bb": 0.08868246445497631, "k": 0.17815433936340738, "hbp": 0.011812247435498913, "hr": 0.027329143754909663, "babip": 0.30876434468642916}, "endLgHr": 0.026158071055772024, "endGap": -4.7127959656924345e-05}
+2013G 参考 B-1（headless157。判定に使わない） act 1.089227 ece 0.0119 rel [('k', 0.0168), ('walk', 0.0019), ('hr', 0.029)] state same True
+B12-T4 PASS
+B12-T5(a) PASS
+B12-T5(b) PASS
+B12-T5(c) PASS
+B12-T5(d) PASS
+B12-T5 PASS missing []
+B12VAL_DONE 05:13:24
