@@ -7,7 +7,7 @@
  "oldBuildStops": true,
  "oldBuildNoAdvance": true,
  "strictToLegacy": true,
- "tenDaysSame": false,
+ "tenDaysSame": true,
  "refuseLive": true,
  "refuseIlSave": true,
  "why": {
@@ -37,8 +37,16 @@
    "has": false
   },
   "tenDaysSame": {
-   "a": "3cc775d212f798ec",
-   "b": "056be5a84ad88536"
+   "a": "d01d49b115d1a0e9",
+   "b": "d01d49b115d1a0e9",
+   "doneA": 10,
+   "doneB": 10,
+   "tool": "v2 advanceExactGames"
+  },
+  "controlOldLegacy": {
+   "same": true,
+   "c": "58f9f1cff4ab9192",
+   "d": "58f9f1cff4ab9192"
   },
   "refuseLive": {
    "x": {

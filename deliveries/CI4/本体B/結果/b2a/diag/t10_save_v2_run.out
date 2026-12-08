@@ -1,0 +1,6 @@
+==> t10_save_v2 12:18:37
+EXIT t10_save_v2 0 12:20:13
+B2A_T10_PASS {"legacyNoKey":true,"strictKey":true,"oldBuildStops":true,"oldBuildNoAdvance":true,"strictToLegacy":true,"tenDaysSame":true,"refuseLive":true,"refuseIlSave":true}
+{"a": "d01d49b115d1a0e9", "b": "d01d49b115d1a0e9", "doneA": 10, "doneB": 10, "tool": "v2 advanceExactGames"} {"same": true, "c": "58f9f1cff4ab9192", "d": "58f9f1cff4ab9192"}
+
+[exited with code 0]
