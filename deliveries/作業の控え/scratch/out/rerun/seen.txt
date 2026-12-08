@@ -348,6 +348,12 @@ out/ci4a5/a5_lane.out:EXIT same_hl 0 end=02:06:53 others_end=[6]
 out/ci4a5/a5_lane_inputsfail.out:A5_LANE_DONE 01:01:51
 out/ci4a5/a5_lane_inputsfail.out:EXIT inputs FAIL
 out/ci4a5/q.out:A5_Q_HOLD 07:08:54 markers zh.29894 zh.29895
+out/ci4a5/q.out:A5_Q_WAIT quiet=1 waited=701s others=0 07:20:35
+out/ci4a5/q.out:EXIT perf_ze7_1 0 end=07:21:25 others_end=[0] load=1.47
+out/ci4a5/q.out:EXIT perf_ze7b_1 0 end=07:24:05 others_end=[0] load=1.97
+out/ci4a5/q.out:EXIT perf_zf6_1 0 end=07:22:15 others_end=[0] load=1.41
+out/ci4a5/q.out:EXIT perf_zf6_2 0 end=07:24:57 others_end=[0] load=1.54
+out/ci4a5/q.out:EXIT perf_zf6sh_1 0 end=07:23:13 others_end=[0] load=1.58
 out/ci4a5/try/a5_157.log:CI4A5_DONE
 out/ci4a5/x/a5x_lane.out:A5X_LANE_DONE 01:50:19
 out/ci4a5/x/a5x_lane.out:EXIT x1_157 0 end=01:50:19
@@ -1241,6 +1247,7 @@ out/r113/started.txt:r113 end 05:56:28
 out/r113/started.txt:r113 start 02:58:53
 out/r113/wait_go.out:R113-DONE 05:56:28
 out/r113/wait_go.out:r113 start 02:58:53
+out/r114/p61_done.txt:P61-DONE
 out/r114/started.txt:r114 start 05:56:56
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 02:30:22
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15

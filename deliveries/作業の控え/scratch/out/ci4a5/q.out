@@ -1,2 +1,19 @@
 SHA_BEFORE ba56ca5c1a65e1b0 30c018cff2e261ce dc46435f278bf5e4 bb486740f1f553ea 
 A5_Q_HOLD 07:08:54 markers zh.29894 zh.29895
+A5_Q_WAIT quiet=1 waited=701s others=0 07:20:35
+==> perf_ze7_1 07:20:35 others=[0] quiet=1 load=1.34
+EXIT perf_ze7_1 0 end=07:21:25 others_end=[0] load=1.47
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":1971,"loadEventMs":1953,"loadStateMs":87,"saveMs":227,"dayMs":2055,"frameMedianMs":33.3,"heapLoadedMB":116.4,"heapAfterDay
+==> perf_zf6_1 07:21:25 others=[0] quiet=1 load=1.47
+EXIT perf_zf6_1 0 end=07:22:15 others_end=[0] load=1.41
+SUMMARY {"file":"dot-npb.O57zf6.html","bytes":51516896,"runs":3,"bootReadyMs":2048,"loadEventMs":2025,"loadStateMs":88,"saveMs":265,"dayMs":2034,"frameMedianMs":33.3,"heapLoadedMB":125.2,"heapAfterDay
+==> perf_zf6sh_1 07:22:15 others=[0] quiet=1 load=1.41
+EXIT perf_zf6sh_1 0 end=07:23:13 others_end=[0] load=1.58
+SUMMARY {"file":"dot-npb.O57zf6.html","bytes":51516896,"runs":3,"bootReadyMs":2055,"loadEventMs":2033,"loadStateMs":108,"saveMs":240,"dayMs":2643,"frameMedianMs":33.3,"heapLoadedMB":127.1,"heapAfterDa
+==> perf_ze7b_1 07:23:13 others=[0] quiet=1 load=1.58
+EXIT perf_ze7b_1 0 end=07:24:05 others_end=[0] load=1.97
+SUMMARY {"file":"dot-npb.O57ze7.html","bytes":51466211,"runs":3,"bootReadyMs":2030,"loadEventMs":2009,"loadStateMs":87,"saveMs":255,"dayMs":2099,"frameMedianMs":33.3,"heapLoadedMB":133,"heapAfterDaysM
+==> perf_zf6_2 07:24:05 others=[0] quiet=1 load=1.97
+EXIT perf_zf6_2 0 end=07:24:57 others_end=[0] load=1.54
+SUMMARY {"file":"dot-npb.O57zf6.html","bytes":51516896,"runs":3,"bootReadyMs":2202,"loadEventMs":2178,"loadStateMs":100,"saveMs":273,"dayMs":2371,"frameMedianMs":33.3,"heapLoadedMB":125.4,"heapAfterDa
+==> perf_zf6sh_2 07:24:57 others=[0] quiet=1 load=1.54
