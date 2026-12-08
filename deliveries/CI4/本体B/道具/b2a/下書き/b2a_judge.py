@@ -99,7 +99,7 @@ else:
     bad13 = []
     for n, o in t3.items():
         G = gsel(o, 'strict')
-        if not G: continue
+        if not G or not G.get('ok') or not (G.get('auto') or {}).get('n'): bad13.append(f'{n}：strict の集計が読めない、または自動の判断が 0 件'); continue   # 計画 §7（審査 B13-T11 の指摘4 と同じ型の穴をふさぐ。試験の前の直し）
         A = G['auto']
         if A.get('center02') != 0: bad13.append(f'{n}：CENTER-02 が {A.get("center02")}')
         if A.get('centerReason') != 0: bad13.append(f'{n}：中央の例外の理由の文が {A.get("centerReason")}')
@@ -154,8 +154,8 @@ else:
 a7, b7 = J('t7_a.json'), J('t7_b.json')
 if a7 is None or b7 is None: miss('T7', ['t7_a.json', 't7_b.json'])
 else:
-    same = a7['fp'] == b7['fp'] and a7.get('mode') == 'strict' and b7.get('mode') == 'strict'
-    put('T7', 'PASS' if same else 'FAIL', '状態のハッシュ（セーブの文字）・乱数の状態が2回で同じ' if same else f'ちがう：{a7["fp"]} {b7["fp"]}')
+    same = bool(a7.get('fp')) and a7.get('fp') == b7.get('fp') and a7.get('mode') == 'strict' and b7.get('mode') == 'strict'   # 計画 §7：fp が空どうしで同じにならないように
+    put('T7', 'PASS' if same else 'FAIL', '状態のハッシュ（セーブの文字）・乱数の状態が2回で同じ' if same else f'ちがう、または空：{a7.get("fp")} {b7.get("fp")}')
 
 # ---- T8・T9 試合への影響 ----
 YRS = ['2004', '2011', '2007', '2013']
@@ -234,9 +234,10 @@ else:
 t14 = T('t14_reg.txt')
 if t14 is None: miss('T14', ['t14_reg.txt'])
 else:
-    m = re.search(r'新しく不合格\s*(\d+)', t14)
+    m = re.search(r'新しく不合格\s*(\d+)', t14); mn = re.search(r'比べた項目\s*(\d+)', t14)   # 計画 §7：比べた項目が 0 なら未確認（項目が読めずに「0」になる穴をふさぐ）
     if not m: put('T14', 'UNVERIFIED', '比べの出力に「新しく不合格」の数が無い')
-    else: put('T14', 'PASS' if int(m.group(1)) == 0 else 'FAIL', f'新しく不合格 {m.group(1)}（基準 0）')
+    elif not mn or int(mn.group(1)) == 0: put('T14', 'UNVERIFIED', '比べた項目の数が無い、または 0')
+    else: put('T14', 'PASS' if int(m.group(1)) == 0 else 'FAIL', f'新しく不合格 {m.group(1)}（基準 0。比べた項目 {mn.group(1)}）')
 
 # ---- T15 独立した審査 ----
 t15 = T('t15_review.txt')
