@@ -1,0 +1,165 @@
+{
+ "source": "engine.js",
+ "rules": 415,
+ "templates": 1035,
+ "groups": 57,
+ "conds": 208,
+ "phase": {
+  "request": 402,
+  "agreement": 13
+ },
+ "style": {
+  "common": 205,
+  "style0": 15,
+  "style1": 15,
+  "style10": 15,
+  "style11": 15,
+  "style12": 15,
+  "style13": 15,
+  "style2": 15,
+  "style3": 15,
+  "style4": 15,
+  "style5": 15,
+  "style6": 15,
+  "style7": 15,
+  "style8": 15,
+  "style9": 15
+ },
+ "templatesPerRule": {
+  "1": 210,
+  "3": 100,
+  "5": 105
+ },
+ "slots": {
+  "pitch": 467,
+  "zone": 47,
+  "prevPitch": 20,
+  "pitcher": 6,
+  "finishPitch": 24
+ },
+ "dupCodes": 0,
+ "dupTemplateIds": 0,
+ "forms": {
+  "plain": 464,
+  "goal-first": 205,
+  "labelled": 105,
+  "material": 105,
+  "focus": 105,
+  "cause-then": 51
+ },
+ "bannedWordsInExisting": {
+  "確実に": 5
+ },
+ "focusFrameTemplates": 105,
+ "centerRules": [
+  {
+   "code": "command_miss_cost",
+   "goals": [
+    "tail"
+   ],
+   "conds": [
+    "power"
+   ],
+   "centerGoal": false,
+   "text": "失投時の長打リスクが高い。中央に抜けにくい要求を優先する。"
+  },
+  {
+   "code": "joh_scatter",
+   "goals": [
+    "tail"
+   ],
+   "conds": [
+    "wild"
+   ],
+   "centerGoal": false,
+   "text": "失投分布を評価し中央へのズレが危険な候補を避ける。"
+  },
+  {
+   "code": "count_02_center_exception",
+   "goals": [
+    "center"
+   ],
+   "conds": [
+    "c02",
+    "approveCenter"
+   ],
+   "centerGoal": true,
+   "text": "中央の危険を含めても代替候補より期待損失が小さいという評価。例外的に中央の{pitch}で勝負する。"
+  },
+  {
+   "code": "pitch_center_drift",
+   "goals": [
+    "tail"
+   ],
+   "conds": [
+    "driftCenter"
+   ],
+   "centerGoal": false,
+   "text": "中央側に抜ける傾向が観測されている。甘い位置に集まりにくい{zone}を要求する。"
+  },
+  {
+   "code": "safe_hot_center_avoid",
+   "goals": [
+    "noncenter",
+    "tail"
+   ],
+   "conds": [
+    "hotCenter"
+   ],
+   "centerGoal": false,
+   "text": "中央付近は打者の長打リスクが高いと推定。中央を避けた{zone}を要求する。"
+  },
+  {
+   "code": "safe_threeball_center_exception",
+   "goals": [
+    "center"
+   ],
+   "conds": [
+    "three",
+    "approveCenter"
+   ],
+   "centerGoal": true,
+   "text": "四球回避の価値が中央の危険を上回ると評価。例外的に中央の{pitch}を要求する。"
+  },
+  {
+   "code": "safe_center_weak_exception",
+   "goals": [
+    "center",
+    "weak"
+   ],
+   "conds": [
+    "approveCenter",
+    "weakSeen"
+   ],
+   "centerGoal": true,
+   "text": "中央でもこの球種への対応が弱いと推定。危険性を比較した上で中央の{pitch}を選ぶ。"
+  },
+  {
+   "code": "joh_02_no_center",
+   "goals": [
+    "edge"
+   ],
+   "conds": [
+    "c02",
+    "unsafeCenter"
+   ],
+   "centerGoal": false,
+   "text": "追い込んでいるのに中央の危険を取る必要はない。{pitch}で決着を狙う。"
+  }
+ ],
+ "lengthFilled": {
+  "min": 14,
+  "p50": 35,
+  "max": 56
+ },
+ "existingDup": {
+  "withinRule": {
+   "order": 1252,
+   "jaccard": 98
+  },
+  "crossRule": {},
+  "pairs": 1350
+ },
+ "distinctTemplatesWithinRule": 415,
+ "note": "既存の文面は重複の門に当たっても消さずに登録する（保持の指示）。distinctTemplatesWithinRule は、同じ規則の中で重複の門に当たらない文面を1つずつ数えた目安（意味のちがう文の数の上限の見積もり）"
+}

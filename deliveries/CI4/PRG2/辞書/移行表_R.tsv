@@ -1,0 +1,416 @@
+meaningId	code	ruleIndex	group	style	phase	conds	goals	nTemplates	templateIds	centerGoal	slots
+R.first_pitch_probe	first_pitch_probe	0	0	-1	request	first,sparse	probe	5	COUNT-01-1,COUNT-01-2,COUNT-01-3,COUNT-01-4,COUNT-01-5	0	pitch
+R.ahead_attack	ahead_attack	1	0	-1	request	ahead	strike	5	COUNT-02-1,COUNT-02-2,COUNT-02-3,COUNT-02-4,COUNT-02-5	0	pitch
+R.two_strike_chase	two_strike_chase	2	0	-1	request	two	outside,whiff	5	COUNT-03-1,COUNT-03-2,COUNT-03-3,COUNT-03-4,COUNT-03-5	0	pitch
+R.two_ball_zone	two_ball_zone	3	0	-1	request	ballsAhead	in	5	COUNT-04-1,COUNT-04-2,COUNT-04-3,COUNT-04-4,COUNT-04-5	0	zone
+R.three_ball_control	three_ball_control	4	0	-1	request	three	in,command	5	COUNT-05-1,COUNT-05-2,COUNT-05-3,COUNT-05-4,COUNT-05-5	0	pitch
+R.full_count_balance	full_count_balance	5	0	-1	request	full	balanced	5	COUNT-06-1,COUNT-06-2,COUNT-06-3,COUNT-06-4,COUNT-06-5	0	pitch
+R.weak_pitch	weak_pitch	6	1	-1	request	samples	weak	5	WEAK-01-1,WEAK-01-2,WEAK-01-3,WEAK-01-4,WEAK-01-5	0	pitch
+R.weak_low	weak_low	7	1	-1	request	samples	weak,low	5	WEAK-02-1,WEAK-02-2,WEAK-02-3,WEAK-02-4,WEAK-02-5	0	pitch
+R.weak_high	weak_high	8	1	-1	request	samples	weak,high	5	WEAK-03-1,WEAK-03-2,WEAK-03-3,WEAK-03-4,WEAK-03-5	0	pitch
+R.weak_inside	weak_inside	9	1	-1	request	samples	weak,inner	5	WEAK-04-1,WEAK-04-2,WEAK-04-3,WEAK-04-4,WEAK-04-5	0	
+R.weak_outside	weak_outside	10	1	-1	request	samples	weak,outer	5	WEAK-05-1,WEAK-05-2,WEAK-05-3,WEAK-05-4,WEAK-05-5	0	pitch
+R.weak_speed	weak_speed	11	1	-1	request	samples	weak,fast	5	WEAK-06-1,WEAK-06-2,WEAK-06-3,WEAK-06-4,WEAK-06-5	0	
+R.weak_slow	weak_slow	12	1	-1	request	samples	weak,slow	5	WEAK-07-1,WEAK-07-2,WEAK-07-3,WEAK-07-4,WEAK-07-5	0	pitch
+R.weak_break	weak_break	13	1	-1	request	samples	weak,breaking	5	WEAK-08-1,WEAK-08-2,WEAK-08-3,WEAK-08-4,WEAK-08-5	0	pitch
+R.read_fast	read_fast	14	2	-1	request	fastRead	slow	5	READ-01-1,READ-01-2,READ-01-3,READ-01-4,READ-01-5	0	pitch
+R.read_break	read_break	15	2	-1	request	breakRead	fast	5	READ-02-1,READ-02-2,READ-02-3,READ-02-4,READ-02-5	0	
+R.read_outside	read_outside	16	2	-1	request	outerRead	inner	5	READ-03-1,READ-03-2,READ-03-3,READ-03-4,READ-03-5	0	
+R.read_inside	read_inside	17	2	-1	request	innerRead	outer	5	READ-04-1,READ-04-2,READ-04-3,READ-04-4,READ-04-5	0	
+R.read_low	read_low	18	2	-1	request	lowRead	high	5	READ-05-1,READ-05-2,READ-05-3,READ-05-4,READ-05-5	0	
+R.read_take	read_take	19	2	-1	request	takes	in,called	5	READ-06-1,READ-06-2,READ-06-3,READ-06-4,READ-06-5	0	
+R.late_swing	late_swing	20	3	-1	request	lateFast	fast	5	REACT-01-1,REACT-01-2,REACT-01-3,REACT-01-4,REACT-01-5	0	
+R.early_swing	early_swing	21	3	-1	request	earlySlow	slow	5	REACT-02-1,REACT-02-2,REACT-02-3,REACT-02-4,REACT-02-5	0	
+R.foul_timing	foul_timing	22	3	-1	request	foul	change	5	REACT-03-1,REACT-03-2,REACT-03-3,REACT-03-4,REACT-03-5	0	
+R.whiff_repeat	whiff_repeat	23	3	-1	request	whiff	same	5	REACT-04-1,REACT-04-2,REACT-04-3,REACT-04-4,REACT-04-5	0	prevPitch
+R.take_edge	take_edge	24	3	-1	request	edgeTake	in	5	REACT-05-1,REACT-05-2,REACT-05-3,REACT-05-4,REACT-05-5	0	
+R.hard_foul	hard_foul	25	3	-1	request	hardFoul	change	5	REACT-06-1,REACT-06-2,REACT-06-3,REACT-06-4,REACT-06-5	0	
+R.best_pitch	best_pitch	26	4	-1	request	knownWeapon	weapon	5	WEAPON-01-1,WEAPON-01-2,WEAPON-01-3,WEAPON-01-4,WEAPON-01-5	0	pitch,pitcher
+R.best_command	best_command	27	4	-1	request	stable	command	5	WEAPON-02-1,WEAPON-02-2,WEAPON-02-3,WEAPON-02-4,WEAPON-02-5	0	pitch
+R.best_whiff	best_whiff	28	4	-1	request	two	whiff	5	WEAPON-03-1,WEAPON-03-2,WEAPON-03-3,WEAPON-03-4,WEAPON-03-5	0	pitch
+R.best_ground	best_ground	29	4	-1	request	dp	low,ground	5	WEAPON-04-1,WEAPON-04-2,WEAPON-04-3,WEAPON-04-4,WEAPON-04-5	0	pitch
+R.best_matchup	best_matchup	30	4	-1	request	samples	weak,quality	5	WEAPON-05-1,WEAPON-05-2,WEAPON-05-3,WEAPON-05-4,WEAPON-05-5	0	pitch
+R.command_good	command_good	31	5	-1	request	stable	edge,command	5	COMMAND-01-1,COMMAND-01-2,COMMAND-01-3,COMMAND-01-4,COMMAND-01-5	0	
+R.command_bad	command_bad	32	5	-1	request	wild	in,command	5	COMMAND-02-1,COMMAND-02-2,COMMAND-02-3,COMMAND-02-4,COMMAND-02-5	0	zone
+R.command_pitch_bad	command_pitch_bad	33	5	-1	request	lastWild	change,command	5	COMMAND-03-1,COMMAND-03-2,COMMAND-03-3,COMMAND-03-4,COMMAND-03-5	0	pitch,prevPitch
+R.command_miss_cost	command_miss_cost	34	5	-1	request	power	tail	5	COMMAND-04-1,COMMAND-04-2,COMMAND-04-3,COMMAND-04-4,COMMAND-04-5	0	
+R.command_recover	command_recover	35	5	-1	request	recovery	in,command	5	COMMAND-05-1,COMMAND-05-2,COMMAND-05-3,COMMAND-05-4,COMMAND-05-5	0	
+R.fatigue_count	fatigue_count	36	6	-1	request	tired	finish	5	FATIGUE-01-1,FATIGUE-01-2,FATIGUE-01-3,FATIGUE-01-4,FATIGUE-01-5	0	
+R.fatigue_command	fatigue_command	37	6	-1	request	tired	wield	5	FATIGUE-02-1,FATIGUE-02-2,FATIGUE-02-3,FATIGUE-02-4,FATIGUE-02-5	0	
+R.fatigue_weapon	fatigue_weapon	38	6	-1	request	weaponLoss	other	5	FATIGUE-03-1,FATIGUE-03-2,FATIGUE-03-3,FATIGUE-03-4,FATIGUE-03-5	0	
+R.fatigue_lead	fatigue_lead	39	6	-1	request	tired,big	in,finish	5	FATIGUE-04-1,FATIGUE-04-2,FATIGUE-04-3,FATIGUE-04-4,FATIGUE-04-5	0	
+R.fast_to_fork	fast_to_fork	40	7	-1	request	lastFast	fork	5	PAIR-01-1,PAIR-01-2,PAIR-01-3,PAIR-01-4,PAIR-01-5	0	
+R.fork_to_fast	fork_to_fast	41	7	-1	request	lastFork	fast	5	PAIR-02-1,PAIR-02-2,PAIR-02-3,PAIR-02-4,PAIR-02-5	0	
+R.fast_to_slider	fast_to_slider	42	7	-1	request	runFast	slider	5	PAIR-03-1,PAIR-03-2,PAIR-03-3,PAIR-03-4,PAIR-03-5	0	
+R.slider_to_fast	slider_to_fast	43	7	-1	request	lastSlider	fast	5	PAIR-04-1,PAIR-04-2,PAIR-04-3,PAIR-04-4,PAIR-04-5	0	
+R.curve_to_fast	curve_to_fast	44	7	-1	request	lastCurve	fast	5	PAIR-05-1,PAIR-05-2,PAIR-05-3,PAIR-05-4,PAIR-05-5	0	
+R.fast_to_change	fast_to_change	45	7	-1	request	lastFast	changeup	5	PAIR-06-1,PAIR-06-2,PAIR-06-3,PAIR-06-4,PAIR-06-5	0	
+R.change_to_break	change_to_break	46	7	-1	request	lastChange	breaking	5	PAIR-07-1,PAIR-07-2,PAIR-07-3,PAIR-07-4,PAIR-07-5	0	pitch
+R.repeat_effective	repeat_effective	47	7	-1	request	success	same	5	PAIR-08-1,PAIR-08-2,PAIR-08-3,PAIR-08-4,PAIR-08-5	0	
+R.inside_to_outside	inside_to_outside	48	8	-1	request	prevInner	outer	5	SIDE-01-1,SIDE-01-2,SIDE-01-3,SIDE-01-4,SIDE-01-5	0	
+R.outside_to_inside	outside_to_inside	49	8	-1	request	prevOuter	inner	5	SIDE-02-1,SIDE-02-2,SIDE-02-3,SIDE-02-4,SIDE-02-5	0	
+R.inside_jam	inside_jam	50	8	-1	request	power	inner,jam	5	SIDE-03-1,SIDE-03-2,SIDE-03-3,SIDE-03-4,SIDE-03-5	0	pitch
+R.outside_contact	outside_contact	51	8	-1	request	contact	outer,soft	5	SIDE-04-1,SIDE-04-2,SIDE-04-3,SIDE-04-4,SIDE-04-5	0	
+R.side_avoid_hot	side_avoid_hot	52	8	-1	request	hot	cool	5	SIDE-05-1,SIDE-05-2,SIDE-05-3,SIDE-05-4,SIDE-05-5	0	zone
+R.side_repeat	side_repeat	53	8	-1	request	repeatGood	sameZone	5	SIDE-06-1,SIDE-06-2,SIDE-06-3,SIDE-06-4,SIDE-06-5	0	
+R.high_to_low	high_to_low	54	9	-1	request	prevHigh	low	5	HEIGHT-01-1,HEIGHT-01-2,HEIGHT-01-3,HEIGHT-01-4,HEIGHT-01-5	0	
+R.low_to_high	low_to_high	55	9	-1	request	prevLow	high	5	HEIGHT-02-1,HEIGHT-02-2,HEIGHT-02-3,HEIGHT-02-4,HEIGHT-02-5	0	
+R.low_ground	low_ground	56	9	-1	request	grounder	low,ground	5	HEIGHT-03-1,HEIGHT-03-2,HEIGHT-03-3,HEIGHT-03-4,HEIGHT-03-5	0	pitch
+R.high_fast	high_fast	57	9	-1	request	two	high,fast	5	HEIGHT-04-1,HEIGHT-04-2,HEIGHT-04-3,HEIGHT-04-4,HEIGHT-04-5	0	
+R.low_chase	low_chase	58	9	-1	request	two,chases	below,breaking	5	HEIGHT-05-1,HEIGHT-05-2,HEIGHT-05-3,HEIGHT-05-4,HEIGHT-05-5	0	
+R.height_avoid_hot	height_avoid_hot	59	9	-1	request	hot	coolHeight	5	HEIGHT-06-1,HEIGHT-06-2,HEIGHT-06-3,HEIGHT-06-4,HEIGHT-06-5	0	
+R.speed_gap	speed_gap	60	10	-1	request	last	gap	5	SPEED-01-1,SPEED-01-2,SPEED-01-3,SPEED-01-4,SPEED-01-5	0	pitch
+R.slow_again	slow_again	61	10	-1	request	earlySlow	slow	5	SPEED-02-1,SPEED-02-2,SPEED-02-3,SPEED-02-4,SPEED-02-5	0	
+R.fast_again	fast_again	62	10	-1	request	lateFast	fast	5	SPEED-03-1,SPEED-03-2,SPEED-03-3,SPEED-03-4,SPEED-03-5	0	
+R.speed_reverse	speed_reverse	63	10	-1	request	slowRead	fast	5	SPEED-04-1,SPEED-04-2,SPEED-04-3,SPEED-04-4,SPEED-04-5	0	
+R.speed_avoid	speed_avoid	64	10	-1	request	hardContact	gap	5	SPEED-05-1,SPEED-05-2,SPEED-05-3,SPEED-05-4,SPEED-05-5	0	
+R.setup_high	setup_high	65	11	-1	request	setup,finishLow	high	5	SETUP-01-1,SETUP-01-2,SETUP-01-3,SETUP-01-4,SETUP-01-5	0	finishPitch
+R.setup_inside	setup_inside	66	11	-1	request	setup,finishOuter	inner	5	SETUP-02-1,SETUP-02-2,SETUP-02-3,SETUP-02-4,SETUP-02-5	0	finishPitch
+R.setup_fast	setup_fast	67	11	-1	request	setup,finishSlow	fast	5	SETUP-03-1,SETUP-03-2,SETUP-03-3,SETUP-03-4,SETUP-03-5	0	finishPitch
+R.setup_slow	setup_slow	68	11	-1	request	setup,finishFast	slow	5	SETUP-04-1,SETUP-04-2,SETUP-04-3,SETUP-04-4,SETUP-04-5	0	
+R.setup_repeat	setup_repeat	69	11	-1	request	setup,success	same	5	SETUP-05-1,SETUP-05-2,SETUP-05-3,SETUP-05-4,SETUP-05-5	0	
+R.setup_cancel	setup_cancel	70	11	-1	request	abort	change	5	SETUP-06-1,SETUP-06-2,SETUP-06-3,SETUP-06-4,SETUP-06-5	0	
+R.runner_first_dp	runner_first_dp	71	12	-1	request	dp	low,ground	5	RUNNER-01-1,RUNNER-01-2,RUNNER-01-3,RUNNER-01-4,RUNNER-01-5	0	
+R.runner_second_hold	runner_second_hold	72	12	-1	request	second,beforeTwo	whiff	5	RUNNER-02-1,RUNNER-02-2,RUNNER-02-3,RUNNER-02-4,RUNNER-02-5	0	
+R.runner_third_k	runner_third_k	73	12	-1	request	third,beforeTwo	whiff	5	RUNNER-03-1,RUNNER-03-2,RUNNER-03-3,RUNNER-03-4,RUNNER-03-5	0	pitch
+R.runner_third_block	runner_third_block	74	12	-1	request	third	block	5	RUNNER-04-1,RUNNER-04-2,RUNNER-04-3,RUNNER-04-4,RUNNER-04-5	0	
+R.runner_loaded	runner_loaded	75	12	-1	request	loaded	in,command	5	RUNNER-05-1,RUNNER-05-2,RUNNER-05-3,RUNNER-05-4,RUNNER-05-5	0	
+R.runner_steal	runner_steal	76	12	-1	request	fastRunner	throwReady	5	RUNNER-06-1,RUNNER-06-2,RUNNER-06-3,RUNNER-06-4,RUNNER-06-5	0	
+R.no_out_efficiency	no_out_efficiency	77	13	-1	request	noneOut	finish	5	OUTS-01-1,OUTS-01-2,OUTS-01-3,OUTS-01-4,OUTS-01-5	0	
+R.one_out_dp	one_out_dp	78	13	-1	request	oneOut,dp	low,ground	5	OUTS-02-1,OUTS-02-2,OUTS-02-3,OUTS-02-4,OUTS-02-5	0	
+R.one_out_third	one_out_third	79	13	-1	request	oneOut,third	whiff	5	OUTS-03-1,OUTS-03-2,OUTS-03-3,OUTS-03-4,OUTS-03-5	0	
+R.two_out_batter	two_out_batter	80	13	-1	request	twoOut	finish	5	OUTS-04-1,OUTS-04-2,OUTS-04-3,OUTS-04-4,OUTS-04-5	0	
+R.late_close	late_close	81	14	-1	request	close	tail	5	SCORE-01-1,SCORE-01-2,SCORE-01-3,SCORE-01-4,SCORE-01-5	0	
+R.big_lead	big_lead	82	14	-1	request	big	strike,finish	5	SCORE-02-1,SCORE-02-2,SCORE-02-3,SCORE-02-4,SCORE-02-5	0	
+R.trailing	trailing	83	14	-1	request	behind	balanced	5	SCORE-03-1,SCORE-03-2,SCORE-03-3,SCORE-03-4,SCORE-03-5	0	
+R.early_plan	early_plan	84	14	-1	request	early,sparse	probe	5	SCORE-04-1,SCORE-04-2,SCORE-04-3,SCORE-04-4,SCORE-04-5	0	
+R.late_tie	late_tie	85	14	-1	request	tieLate	balanced	5	SCORE-05-1,SCORE-05-2,SCORE-05-3,SCORE-05-4,SCORE-05-5	0	
+R.prior_hit	prior_hit	86	15	-1	request	priorHit	priorChange	5	HISTORY-01-1,HISTORY-01-2,HISTORY-01-3,HISTORY-01-4,HISTORY-01-5	0	prevPitch
+R.prior_whiff	prior_whiff	87	15	-1	request	priorWhiff	priorSame	5	HISTORY-02-1,HISTORY-02-2,HISTORY-02-3,HISTORY-02-4,HISTORY-02-5	0	prevPitch
+R.prior_take	prior_take	88	15	-1	request	priorLowTake	in	5	HISTORY-03-1,HISTORY-03-2,HISTORY-03-3,HISTORY-03-4,HISTORY-03-5	0	
+R.prior_read	prior_read	89	15	-1	request	priorHit	priorChange	5	HISTORY-04-1,HISTORY-04-2,HISTORY-04-3,HISTORY-04-4,HISTORY-04-5	0	
+R.prior_setup	prior_setup	90	15	-1	request	priorSetup	priorChange	5	HISTORY-05-1,HISTORY-05-2,HISTORY-05-3,HISTORY-05-4,HISTORY-05-5	0	
+R.prior_small	prior_small	91	15	-1	request	prior,sparse	priorBlend	5	HISTORY-06-1,HISTORY-06-2,HISTORY-06-3,HISTORY-06-4,HISTORY-06-5	0	
+R.power_hitter	power_hitter	92	16	-1	request	power	tail	5	POWER-01-1,POWER-01-2,POWER-01-3,POWER-01-4,POWER-01-5	0	
+R.power_hot	power_hot	93	16	-1	request	power,hot	cool	5	POWER-02-1,POWER-02-2,POWER-02-3,POWER-02-4,POWER-02-5	0	
+R.power_miss	power_miss	94	16	-1	request	power,wild	tail	5	POWER-03-1,POWER-03-2,POWER-03-3,POWER-03-4,POWER-03-5	0	
+R.power_count	power_count	95	16	-1	request	power,ballsAhead	balanced	5	POWER-04-1,POWER-04-2,POWER-04-3,POWER-04-4,POWER-04-5	0	
+R.power_repeat	power_repeat	96	16	-1	request	power,repeated	change	5	POWER-05-1,POWER-05-2,POWER-05-3,POWER-05-4,POWER-05-5	0	
+R.field_infield	field_infield	97	17	-1	request	dp,goodDefense	ground	5	FIELD-01-1,FIELD-01-2,FIELD-01-3,FIELD-01-4,FIELD-01-5	0	
+R.field_outfield	field_outfield	98	17	-1	request	goodDefense,flyer	fly	5	FIELD-02-1,FIELD-02-2,FIELD-02-3,FIELD-02-4,FIELD-02-5	0	
+R.field_shift	field_shift	99	17	-1	request	shift	shiftFit	5	FIELD-03-1,FIELD-03-2,FIELD-03-3,FIELD-03-4,FIELD-03-5	0	
+R.field_weak	field_weak	100	17	-1	request	weakDefense	whiff	5	FIELD-04-1,FIELD-04-2,FIELD-04-3,FIELD-04-4,FIELD-04-5	0	
+R.ump_low	ump_low	101	18	-1	request	umpLow	low,edge	5	UMPIRE-01-1,UMPIRE-01-2,UMPIRE-01-3,UMPIRE-01-4,UMPIRE-01-5	0	
+R.ump_side	ump_side	102	18	-1	request	umpSide	umpEdge	5	UMPIRE-02-1,UMPIRE-02-2,UMPIRE-02-3,UMPIRE-02-4,UMPIRE-02-5	0	zone
+R.ump_tight	ump_tight	103	18	-1	request	umpTight	in	5	UMPIRE-03-1,UMPIRE-03-2,UMPIRE-03-3,UMPIRE-03-4,UMPIRE-03-5	0	
+R.ump_unknown	ump_unknown	104	18	-1	request	umpSparse	in	5	UMPIRE-04-1,UMPIRE-04-2,UMPIRE-04-3,UMPIRE-04-4,UMPIRE-04-5	0	
+R.ish_confidence	ish_confidence	105	19	0	request	knownWeapon	quality	1	ISH-01	0	pitch
+R.ish_unstable	ish_unstable	106	19	0	request	wild	wield	1	ISH-02	0	
+R.ish_recovery	ish_recovery	107	19	0	request	miss	wield	1	ISH-03	0	
+R.ish_agreement	ish_agreement	108	19	0	agreement	agreeAlt	alt	1	ISH-04	0	
+R.ish_repertoire	ish_repertoire	109	19	0	request	knownWeapon	weapon	1	ISH-05	0	
+R.ish_low	ish_low	110	19	0	request	stable	low,command	1	ISH-06	0	
+R.ish_trust	ish_trust	111	19	0	request	pairKnown	command	1	ISH-07	0	
+R.ish_pressure	ish_pressure	112	19	0	request	pressure	wield	1	ISH-08	0	
+R.ish_confidence_shift	ish_confidence_shift	113	19	0	request	weaponLoss	other	1	ISH-09	0	
+R.ish_risk	ish_risk	114	19	0	request	repeated	newZone	1	ISH-10	0	
+R.abe_ahead	abe_ahead	115	20	1	request	ahead	finish	1	ABE-01	0	pitch
+R.abe_first	abe_first	116	20	1	request	first	in	1	ABE-02	0	
+R.abe_weak	abe_weak	117	20	1	request	weakSeen	weak	1	ABE-03	0	
+R.abe_whiff	abe_whiff	118	20	1	request	whiff	same	1	ABE-04	0	
+R.abe_inside	abe_inside	119	20	1	request	opportunity	inner	1	ABE-05	0	pitch
+R.abe_threeball	abe_threeball	120	20	1	request	three	in,command	1	ABE-06	0	
+R.abe_finish	abe_finish	121	20	1	request	weaponReady	weapon,finish	1	ABE-07	0	
+R.abe_lead	abe_lead	122	20	1	request	big	strike	1	ABE-08	0	
+R.abe_correction	abe_correction	123	20	1	request	power,unsafe	tail	1	ABE-09	0	
+R.abe_no_waste	abe_no_waste	124	20	1	request	two	finish	1	ABE-10	0	
+R.tan_setup	tan_setup	125	21	2	request	setup	setupShape	1	TAN-01	0	finishPitch
+R.tan_memory	tan_memory	126	21	2	request	prior	priorChange	1	TAN-02	0	
+R.tan_repeat	tan_repeat	127	21	2	request	setup,success	same	1	TAN-03	0	
+R.tan_reverse	tan_reverse	128	21	2	request	fastRead	slow	1	TAN-04	0	
+R.tan_finish	tan_finish	129	21	2	request	reached	weapon	1	TAN-05	0	finishPitch
+R.tan_deception	tan_deception	130	21	2	request	repeated	change	1	TAN-06	0	
+R.tan_cancel	tan_cancel	131	21	2	request	abort	change	1	TAN-07	0	
+R.tan_height	tan_height	132	21	2	request	last	newBand	1	TAN-08	0	
+R.tan_nextpa	tan_nextpa	133	21	2	request	prior	priorChange	1	TAN-09	0	
+R.tan_risk	tan_risk	134	21	2	request	pressure,setup	finish	1	TAN-10	0	
+R.fur_pitchweak	fur_pitchweak	135	22	3	request	samples	weak	1	FUR-01	0	pitch
+R.fur_zoneweak	fur_zoneweak	136	22	3	request	samples	weakZone	1	FUR-02	0	zone
+R.fur_joint	fur_joint	137	22	3	request	samples	weakJoint	1	FUR-03	0	
+R.fur_newobs	fur_newobs	138	22	3	request	whiff	weak	1	FUR-04	0	
+R.fur_small	fur_small	139	22	3	request	sparse	priorBlend	1	FUR-05	0	
+R.fur_counter	fur_counter	140	22	3	request	adapted	change	1	FUR-06	0	
+R.fur_matchup	fur_matchup	141	22	3	request	samples	weak,quality	1	FUR-07	0	
+R.fur_first	fur_first	142	22	3	request	first,weakSeen	weak	1	FUR-08	0	
+R.fur_reject	fur_reject	143	22	3	request	lostWeak	change	1	FUR-09	0	
+R.fur_uncertain	fur_uncertain	144	22	3	request	sparse	probe	1	FUR-10	0	
+R.joh_scatter	joh_scatter	145	23	4	request	wild	tail	1	JOH-01	0	
+R.joh_margin	joh_margin	146	23	4	request	always	tail	1	JOH-02	0	
+R.joh_attack	joh_attack	147	23	4	request	ahead	in,tail	1	JOH-03	0	
+R.joh_edge	joh_edge	148	23	4	request	stable	edge	1	JOH-04	0	
+R.joh_miss	joh_miss	149	23	4	request	miss	correct	1	JOH-05	0	
+R.joh_power	joh_power	150	23	4	request	power	tail	1	JOH-06	0	
+R.joh_finish	joh_finish	151	23	4	request	two	weapon,tail	1	JOH-07	0	pitch
+R.joh_zone	joh_zone	152	23	4	request	three	balanced	1	JOH-08	0	
+R.joh_block	joh_block	153	23	4	request	runner	block	1	JOH-09	0	
+R.joh_replan	joh_replan	154	23	4	request	unstable	in,command	1	JOH-10	0	
+R.aik_aggressive	aik_aggressive	155	24	5	request	attack	finish	1	AIK-01	0	
+R.aik_careful	aik_careful	156	24	5	request	caution	tail	1	AIK-02	0	
+R.aik_balance	aik_balance	157	24	5	request	always	balanced	1	AIK-03	0	
+R.aik_pitcher	aik_pitcher	158	24	5	request	recovery	command	1	AIK-04	0	
+R.aik_batter	aik_batter	159	24	5	request	last	response	1	AIK-05	0	
+R.aik_runner	aik_runner	160	24	5	request	runner	ground	1	AIK-06	0	
+R.aik_late	aik_late	161	24	5	request	close	tail	1	AIK-07	0	
+R.aik_reset	aik_reset	162	24	5	request	abort	change	1	AIK-08	0	
+R.aik_finish	aik_finish	163	24	5	request	reached	finish	1	AIK-09	0	
+R.aik_hysteresis	aik_hysteresis	164	24	5	request	steady	mode	1	AIK-10	0	
+R.hos_prior	hos_prior	165	25	6	request	priorData	film	1	HOS-01	0	pitch
+R.hos_split	hos_split	166	25	6	request	priorData	split	1	HOS-02	0	
+R.hos_recent	hos_recent	167	25	6	request	priorData,samples	blend	1	HOS-03	0	
+R.hos_observe	hos_observe	168	25	6	request	priorData,last	blend	1	HOS-04	0	
+R.hos_shrink	hos_shrink	169	25	6	request	priorData,sparse	priorBlend	1	HOS-05	0	
+R.hos_update	hos_update	170	25	6	request	conflict	blend	1	HOS-06	0	
+R.hos_zone	hos_zone	171	25	6	request	samples	weakZone	1	HOS-07	0	
+R.hos_sequence	hos_sequence	172	25	6	request	priorSetup	priorChange	1	HOS-08	0	
+R.hos_decline	hos_decline	173	25	6	request	aged	blend	1	HOS-09	0	
+R.hos_conflict	hos_conflict	174	25	6	request	conflict	tail	1	HOS-10	0	
+R.hid_young	hid_young	175	26	7	request	young	wield	1	HID-01	0	
+R.hid_wild	hid_wild	176	26	7	request	wild	in,command	1	HID-02	0	
+R.hid_hit	hid_hit	177	26	7	request	priorHit	weapon	1	HID-03	0	
+R.hid_simplify	hid_simplify	178	26	7	request	wild	wield	1	HID-04	0	
+R.hid_repeat	hid_repeat	179	26	7	request	lastOK	same,command	1	HID-05	0	
+R.hid_pressure	hid_pressure	180	26	7	request	pressure	wield	1	HID-06	0	
+R.hid_learn	hid_learn	181	26	7	request	stable,samples	edge	1	HID-07	0	
+R.hid_fallback	hid_fallback	182	26	7	request	unstable	fast	1	HID-08	0	
+R.hid_agreement	hid_agreement	183	26	7	agreement	agreeAlt	alt	1	HID-09	0	
+R.hid_attack	hid_attack	184	26	7	request	recovery	finish	1	HID-10	0	
+R.nom_next	nom_next	185	27	8	request	prior	future	1	NOM-01	0	
+R.nom_lineup	nom_lineup	186	27	8	request	always	deck	1	NOM-02	0	
+R.nom_memory	nom_memory	187	27	8	request	prior	priorChange	1	NOM-03	0	
+R.nom_setup	nom_setup	188	27	8	request	setup	setupShape	1	NOM-04	0	
+R.nom_avoid	nom_avoid	189	27	8	request	power	tail	1	NOM-05	0	
+R.nom_count	nom_count	190	27	8	request	always	path	1	NOM-06	0	
+R.nom_repeat	nom_repeat	191	27	8	request	repeated	other	1	NOM-07	0	
+R.nom_adjust	nom_adjust	192	27	8	request	prior,adapted	change	1	NOM-08	0	
+R.nom_close	nom_close	193	27	8	request	close	finish	1	NOM-09	0	
+R.nom_uncertain	nom_uncertain	194	27	8	request	sparse	probe	1	NOM-10	0	
+R.ito_repeat	ito_repeat	195	28	9	request	success	same	1	ITO-01	0	pitch
+R.ito_whiff	ito_whiff	196	28	9	request	whiff	same	1	ITO-02	0	
+R.ito_ground	ito_ground	197	28	9	request	lastGround	same,low	1	ITO-03	0	
+R.ito_command	ito_command	198	28	9	request	stable	same,command	1	ITO-04	0	
+R.ito_finish	ito_finish	199	28	9	request	two,success	same,finish	1	ITO-05	0	
+R.ito_walk	ito_walk	200	28	9	request	three	in,command	1	ITO-06	0	
+R.ito_adapt	ito_adapt	201	28	9	request	adapted	change	1	ITO-07	0	
+R.ito_fatigue	ito_fatigue	202	28	9	request	weaponLoss	other	1	ITO-08	0	
+R.ito_limit	ito_limit	203	28	9	request	repeated	change	1	ITO-09	0	
+R.ito_pressure	ito_pressure	204	28	9	request	pressure,weakSeen	weak	1	ITO-10	0	
+R.yan_ground	yan_ground	205	29	10	request	grounder	ground,low	1	YAN-01	0	
+R.yan_dp	yan_dp	206	29	10	request	dp,goodDefense	ground	1	YAN-02	0	
+R.yan_fly	yan_fly	207	29	10	request	flyer,goodDefense	fly	1	YAN-03	0	
+R.yan_shift	yan_shift	208	29	10	request	shift	shiftFit	1	YAN-04	0	
+R.yan_weak	yan_weak	209	29	10	request	contact	soft	1	YAN-05	0	
+R.yan_runner	yan_runner	210	29	10	request	runner	soft	1	YAN-06	0	
+R.yan_k	yan_k	211	29	10	request	third,beforeTwo	whiff	1	YAN-07	0	
+R.yan_pitcher	yan_pitcher	212	29	10	request	goodDefense	soft	1	YAN-08	0	
+R.yan_field	yan_field	213	29	10	request	weakDefense	whiff	1	YAN-09	0	
+R.yan_adjust	yan_adjust	214	29	10	request	hardContact	change	1	YAN-10	0	
+R.nis_finish	nis_finish	215	30	11	request	two	weapon	1	NIS-01	0	finishPitch
+R.nis_setup	nis_setup	216	30	11	request	setup	setupShape	1	NIS-02	0	
+R.nis_count	nis_count	217	30	11	request	ahead	path	1	NIS-03	0	
+R.nis_route	nis_route	218	30	11	request	setup	path	1	NIS-04	0	
+R.nis_alternate	nis_alternate	219	30	11	request	weaponLoss	other	1	NIS-05	0	
+R.nis_chase	nis_chase	220	30	11	request	ahead	whiff	1	NIS-06	0	
+R.nis_ground	nis_ground	221	30	11	request	dp	low,ground	1	NIS-07	0	
+R.nis_cancel	nis_cancel	222	30	11	request	abort	change	1	NIS-08	0	
+R.nis_shorten	nis_shorten	223	30	11	request	two	finish	1	NIS-09	0	
+R.nis_risk	nis_risk	224	30	11	request	unsafe	finish	1	NIS-10	0	
+R.sat_probe	sat_probe	225	31	12	request	sparse	probe	1	SAT-01	0	
+R.sat_whiff	sat_whiff	226	31	12	request	whiff	weak	1	SAT-02	0	
+R.sat_take	sat_take	227	31	12	request	lastTake	response	1	SAT-03	0	
+R.sat_foul	sat_foul	228	31	12	request	foul	change	1	SAT-04	0	
+R.sat_conflict	sat_conflict	229	31	12	request	conflict	change	1	SAT-05	0	
+R.sat_uncertain	sat_uncertain	230	31	12	request	sparse	probe	1	SAT-06	0	
+R.sat_confirm	sat_confirm	231	31	12	request	confirmed	weak	1	SAT-07	0	
+R.sat_test	sat_test	232	31	12	request	investigating	probe	1	SAT-08	0	
+R.sat_prior	sat_prior	233	31	12	request	prior	priorBlend	1	SAT-09	0	
+R.sat_stop	sat_stop	234	31	12	request	confirmed	finish	1	SAT-10	0	
+R.tsu_weapon	tsu_weapon	235	32	13	request	knownWeapon	weapon	1	TSU-01	0	finishPitch,pitcher
+R.tsu_setup	tsu_setup	236	32	13	request	setup	strike	1	TSU-02	0	
+R.tsu_trajectory	tsu_trajectory	237	32	13	request	setup	setupShape	1	TSU-03	0	
+R.tsu_comfort	tsu_comfort	238	32	13	request	weaponReady	weapon,command	1	TSU-04	0	
+R.tsu_block	tsu_block	239	32	13	request	runner,dropWeapon	block	1	TSU-05	0	
+R.tsu_finish	tsu_finish	240	32	13	request	two,weaponReady	weapon,finish	1	TSU-06	0	
+R.tsu_repeat	tsu_repeat	241	32	13	request	success,prevWeapon	weapon	1	TSU-07	0	
+R.tsu_alternate	tsu_alternate	242	32	13	request	adapted,prevWeapon	other	1	TSU-08	0	
+R.tsu_fatigue	tsu_fatigue	243	32	13	request	weaponLoss	other	1	TSU-09	0	
+R.tsu_trust	tsu_trust	244	32	13	request	pairKnown	weapon,command	1	TSU-10	0	
+R.count_00_take_prior	count_00_take_prior	245	33	-1	request	c00,firstTake	in,called	3	XCOUNT-01-1,XCOUNT-01-2,XCOUNT-01-3	0	pitch
+R.count_00_swing_prior	count_00_swing_prior	246	33	-1	request	c00,firstSwing	tail	3	XCOUNT-02-1,XCOUNT-02-2,XCOUNT-02-3	0	pitch
+R.count_01_no_free_ball	count_01_no_free_ball	247	33	-1	request	c01	strike	3	XCOUNT-03-1,XCOUNT-03-2,XCOUNT-03-3	0	pitch
+R.count_02_edge_finish	count_02_edge_finish	248	33	-1	request	c02	edge,finish	3	XCOUNT-04-1,XCOUNT-04-2,XCOUNT-04-3	0	pitch
+R.count_02_center_exception	count_02_center_exception	249	33	-1	request	c02,approveCenter	center	3	XCOUNT-05-1,XCOUNT-05-2,XCOUNT-05-3	1	pitch
+R.count_10_recover_edge	count_10_recover_edge	250	33	-1	request	c10	edge,command	3	XCOUNT-06-1,XCOUNT-06-2,XCOUNT-06-3	0	pitch
+R.count_11_value	count_11_value	251	33	-1	request	c11	strike	3	XCOUNT-07-1,XCOUNT-07-2,XCOUNT-07-3	0	pitch
+R.count_12_chase_budget	count_12_chase_budget	252	33	-1	request	c12,chases	outside,whiff	3	XCOUNT-08-1,XCOUNT-08-2,XCOUNT-08-3	0	pitch
+R.count_22_walk_tradeoff	count_22_walk_tradeoff	253	33	-1	request	c22	balanced	3	XCOUNT-09-1,XCOUNT-09-2,XCOUNT-09-3	0	pitch
+R.count_32_foul_escape	count_32_foul_escape	254	33	-1	request	c32,foul	change	3	XCOUNT-10-1,XCOUNT-10-2,XCOUNT-10-3	0	pitch
+R.seq_tunnel_pair	seq_tunnel_pair	255	34	-1	request	setup	tunnel	3	XSEQ-01-1,XSEQ-01-2,XSEQ-01-3	0	pitch
+R.seq_vertical_same_speed	seq_vertical_same_speed	256	34	-1	request	last	sameSpeed,newBand	3	XSEQ-02-1,XSEQ-02-2,XSEQ-02-3	0	pitch
+R.seq_horizontal_same_height	seq_horizontal_same_height	257	34	-1	request	last	sameBand,newSide	3	XSEQ-03-1,XSEQ-03-2,XSEQ-03-3	0	zone
+R.seq_break_direction_reverse	seq_break_direction_reverse	258	34	-1	request	last	oppositeBreak	3	XSEQ-04-1,XSEQ-04-2,XSEQ-04-3	0	pitch
+R.seq_same_pitch_new_height	seq_same_pitch_new_height	259	34	-1	request	last	same,newBand	3	XSEQ-05-1,XSEQ-05-2,XSEQ-05-3	0	pitch
+R.seq_same_zone_new_shape	seq_same_zone_new_shape	260	34	-1	request	last	newShape,sameZone	3	XSEQ-06-1,XSEQ-06-2,XSEQ-06-3	0	pitch
+R.seq_avoid_pattern_cycle	seq_avoid_pattern_cycle	261	34	-1	request	cycle	same	3	XSEQ-07-1,XSEQ-07-2,XSEQ-07-3	0	pitch
+R.seq_setup_no_extra_pitch	seq_setup_no_extra_pitch	262	34	-1	request	setup,urgent	finish	3	XSEQ-08-1,XSEQ-08-2,XSEQ-08-3	0	pitch
+R.seq_setup_failed_location	seq_setup_failed_location	263	34	-1	request	missedSetup	change	3	XSEQ-09-1,XSEQ-09-2,XSEQ-09-3	0	pitch
+R.seq_finish_reserve	seq_finish_reserve	264	34	-1	request	setup	reserve	3	XSEQ-10-1,XSEQ-10-2,XSEQ-10-3	0	finishPitch,pitch
+R.react_foul_pull	react_foul_pull	265	35	-1	request	foulPull	gap	3	XREACT-01-1,XREACT-01-2,XREACT-01-3	0	pitch
+R.react_foul_oppo	react_foul_oppo	266	35	-1	request	foulOppo	fast	3	XREACT-02-1,XREACT-02-2,XREACT-02-3	0	pitch
+R.react_foul_unclear	react_foul_unclear	267	35	-1	request	foulUnknown	probe	3	XREACT-03-1,XREACT-03-2,XREACT-03-3	0	pitch
+R.react_take_center	react_take_center	268	35	-1	request	takeCenter	in,called	3	XREACT-04-1,XREACT-04-2,XREACT-04-3	0	pitch
+R.react_take_close_twice	react_take_close_twice	269	35	-1	request	edgeTakeTwice	edge,called	3	XREACT-05-1,XREACT-05-2,XREACT-05-3	0	pitch
+R.react_chase_recovery	react_chase_recovery	270	35	-1	request	chaseRecovered	in	3	XREACT-06-1,XREACT-06-2,XREACT-06-3	0	pitch
+R.react_whiff_miss_not_proof	react_whiff_miss_not_proof	271	35	-1	request	missedWhiff	command	3	XREACT-07-1,XREACT-07-2,XREACT-07-3	0	pitch
+R.react_contact_soft_location	react_contact_soft_location	272	35	-1	request	softContact	soft	3	XREACT-08-1,XREACT-08-2,XREACT-08-3	0	pitch
+R.react_check_swing	react_check_swing	273	35	-1	request	checkSwing	probe	3	XREACT-09-1,XREACT-09-2,XREACT-09-3	0	pitch
+R.react_adjust_speed_band	react_adjust_speed_band	274	35	-1	request	speedAdapt	gap	3	XREACT-10-1,XREACT-10-2,XREACT-10-3	0	pitch
+R.pitch_center_drift	pitch_center_drift	275	36	-1	request	driftCenter	tail	3	XPITCH-01-1,XPITCH-01-2,XPITCH-01-3	0	zone
+R.pitch_arm_side_miss	pitch_arm_side_miss	276	36	-1	request	armMiss	correct	3	XPITCH-02-1,XPITCH-02-2,XPITCH-02-3	0	zone
+R.pitch_glove_side_miss	pitch_glove_side_miss	277	36	-1	request	gloveMiss	correct	3	XPITCH-03-1,XPITCH-03-2,XPITCH-03-3	0	zone
+R.pitch_vertical_miss	pitch_vertical_miss	278	36	-1	request	verticalMiss	correct	3	XPITCH-04-1,XPITCH-04-2,XPITCH-04-3	0	pitch
+R.pitch_fork_high_exception	pitch_fork_high_exception	279	36	-1	request	approveFork	fork,high	3	XPITCH-05-1,XPITCH-05-2,XPITCH-05-3	0	
+R.pitch_fork_high_avoid	pitch_fork_high_avoid	280	36	-1	request	hasFork	low,fork	3	XPITCH-06-1,XPITCH-06-2,XPITCH-06-3	0	pitch
+R.pitch_velocity_loss	pitch_velocity_loss	281	36	-1	request	velocityLoss	other	3	XPITCH-07-1,XPITCH-07-2,XPITCH-07-3	0	pitch
+R.pitch_break_loss	pitch_break_loss	282	36	-1	request	breakLoss	other	3	XPITCH-08-1,XPITCH-08-2,XPITCH-08-3	0	pitch
+R.pitch_stamina_vs_quality	pitch_stamina_vs_quality	283	36	-1	request	tired,stable	quality	3	XPITCH-09-1,XPITCH-09-2,XPITCH-09-3	0	pitch
+R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	284	36	-1	request	reliever,sparse	probe	3	XPITCH-10-1,XPITCH-10-2,XPITCH-10-3	0	pitch
+R.bat_contact_vs_power	bat_contact_vs_power	285	37	-1	request	contact	soft	3	XBAT-01-1,XBAT-01-2,XBAT-01-3	0	pitch
+R.bat_power_low_contact	bat_power_low_contact	286	37	-1	request	power,whiffs	whiff	3	XBAT-02-1,XBAT-02-2,XBAT-02-3	0	pitch
+R.bat_chase_low	bat_chase_low	287	37	-1	request	lowAvoid	in	3	XBAT-03-1,XBAT-03-2,XBAT-03-3	0	pitch
+R.bat_chase_high	bat_chase_high	288	37	-1	request	highChase	above,whiff	3	XBAT-04-1,XBAT-04-2,XBAT-04-3	0	pitch
+R.bat_platoon_weapon	bat_platoon_weapon	289	37	-1	request	platoon	platoonFit	3	XBAT-05-1,XBAT-05-2,XBAT-05-3	0	pitch
+R.bat_zone_sample_sparse	bat_zone_sample_sparse	290	37	-1	request	sparse	priorBlend	3	XBAT-06-1,XBAT-06-2,XBAT-06-3	0	pitch
+R.bat_second_strike_change	bat_second_strike_change	291	37	-1	request	two,countAdapt	response	3	XBAT-07-1,XBAT-07-2,XBAT-07-3	0	pitch
+R.bat_bunt_possible	bat_bunt_possible	292	37	-1	request	bunting	fieldable	3	XBAT-08-1,XBAT-08-2,XBAT-08-3	0	pitch
+R.bat_pinch_hitter	bat_pinch_hitter	293	37	-1	request	pinch,sparse	film	3	XBAT-09-1,XBAT-09-2,XBAT-09-3	0	pitch
+R.bat_on_deck_comparison	bat_on_deck_comparison	294	37	-1	request	deckDiff	deck	3	XBAT-10-1,XBAT-10-2,XBAT-10-3	0	pitch
+R.run_first_third_dp	run_first_third_dp	295	38	-1	request	firstThird,dp	ground	3	XRUN-01-1,XRUN-01-2,XRUN-01-3	0	pitch
+R.run_first_twoouts	run_first_twoouts	296	38	-1	request	firstBase,twoOut	finish	3	XRUN-02-1,XRUN-02-2,XRUN-02-3	0	pitch
+R.run_second_noout	run_second_noout	297	38	-1	request	secondOnly,noneOut	whiff	3	XRUN-03-1,XRUN-03-2,XRUN-03-3	0	pitch
+R.run_third_twoouts	run_third_twoouts	298	38	-1	request	third,twoOut	block,finish	3	XRUN-04-1,XRUN-04-2,XRUN-04-3	0	pitch
+R.run_loaded_twoouts	run_loaded_twoouts	299	38	-1	request	loaded,twoOut	balanced	3	XRUN-05-1,XRUN-05-2,XRUN-05-3	0	pitch
+R.run_loaded_threeballs	run_loaded_threeballs	300	38	-1	request	loaded,three	in,command	3	XRUN-06-1,XRUN-06-2,XRUN-06-3	0	pitch
+R.run_fast_first	run_fast_first	301	38	-1	request	fastRunner	throwReady	3	XRUN-07-1,XRUN-07-2,XRUN-07-3	0	pitch
+R.run_slow_first	run_slow_first	302	38	-1	request	slowRunner	finish	3	XRUN-08-1,XRUN-08-2,XRUN-08-3	0	pitch
+R.run_scoring_position_gap	run_scoring_position_gap	303	38	-1	request	scoring	tail	3	XRUN-09-1,XRUN-09-2,XRUN-09-3	0	pitch
+R.run_empty_block_relax	run_empty_block_relax	304	38	-1	request	empty,two	drop,whiff	3	XRUN-10-1,XRUN-10-2,XRUN-10-3	0	pitch
+R.score_lead_one_hr	score_lead_one_hr	305	39	-1	request	oneLead,empty	tail	3	XGAME-01-1,XGAME-01-2,XGAME-01-3	0	pitch
+R.score_lead_three_empty	score_lead_three_empty	306	39	-1	request	big,empty	finish	3	XGAME-02-1,XGAME-02-2,XGAME-02-3	0	pitch
+R.score_tying_runner	score_tying_runner	307	39	-1	request	tying	tail	3	XGAME-03-1,XGAME-03-2,XGAME-03-3	0	pitch
+R.score_walkoff_runner	score_walkoff_runner	308	39	-1	request	walkoff	balanced	3	XGAME-04-1,XGAME-04-2,XGAME-04-3	0	pitch
+R.score_bullpen_cost	score_bullpen_cost	309	39	-1	request	thinPen	finish	3	XGAME-05-1,XGAME-05-2,XGAME-05-3	0	pitch
+R.field_dp_alignment	field_dp_alignment	310	39	-1	request	dp,dpShift	ground	3	XGAME-06-1,XGAME-06-2,XGAME-06-3	0	pitch
+R.field_infield_in	field_infield_in	311	39	-1	request	inShift	soft	3	XGAME-07-1,XGAME-07-2,XGAME-07-3	0	pitch
+R.field_outfield_deep	field_outfield_deep	312	39	-1	request	deepShift	tail	3	XGAME-08-1,XGAME-08-2,XGAME-08-3	0	pitch
+R.field_park_hr	field_park_hr	313	39	-1	request	hitterPark	tail	3	XGAME-09-1,XGAME-09-2,XGAME-09-3	0	pitch
+R.field_wind_fly	field_wind_fly	314	39	-1	request	wind	windFit	3	XGAME-10-1,XGAME-10-2,XGAME-10-3	0	pitch
+R.recv_block_good	recv_block_good	315	40	-1	request	runner,goodBlock	drop,low	3	XRECV-01-1,XRECV-01-2,XRECV-01-3	0	pitch
+R.recv_block_bad	recv_block_bad	316	40	-1	request	runner,badBlock	block	3	XRECV-02-1,XRECV-02-2,XRECV-02-3	0	pitch
+R.recv_frame_low	recv_frame_low	317	40	-1	request	goodFrame	low,edge	3	XRECV-03-1,XRECV-03-2,XRECV-03-3	0	pitch
+R.recv_frame_side	recv_frame_side	318	40	-1	request	goodFrame	sideEdge	3	XRECV-04-1,XRECV-04-2,XRECV-04-3	0	pitch,zone
+R.recv_frame_fatigue	recv_frame_fatigue	319	40	-1	request	tiredCatcher	in,command	3	XRECV-05-1,XRECV-05-2,XRECV-05-3	0	pitch
+R.recv_miss_catch	recv_miss_catch	320	40	-1	request	wild,runner	block	3	XRECV-06-1,XRECV-06-2,XRECV-06-3	0	pitch
+R.recv_ump_high	recv_ump_high	321	40	-1	request	umpHigh	high,edge	3	XRECV-07-1,XRECV-07-2,XRECV-07-3	0	pitch
+R.recv_ump_changed	recv_ump_changed	322	40	-1	request	umpChanged	in	3	XRECV-08-1,XRECV-08-2,XRECV-08-3	0	pitch
+R.recv_abs_mode	recv_abs_mode	323	40	-1	request	abs	in	3	XRECV-09-1,XRECV-09-2,XRECV-09-3	0	pitch
+R.recv_steal_block_tradeoff	recv_steal_block_tradeoff	324	40	-1	request	fastRunner	throwReady,block	3	XRECV-10-1,XRECV-10-2,XRECV-10-3	0	pitch
+R.agree_pitcher_command_alt	agree_pitcher_command_alt	325	41	-1	agreement	rejectCommand	alt,command	3	XAGREE-01-1,XAGREE-01-2,XAGREE-01-3	0	pitch
+R.agree_pitcher_quality_alt	agree_pitcher_quality_alt	326	41	-1	agreement	rejectQuality	alt,quality	3	XAGREE-02-1,XAGREE-02-2,XAGREE-02-3	0	pitch
+R.agree_pitcher_read_alt	agree_pitcher_read_alt	327	41	-1	agreement	rejectRead	alt,change	3	XAGREE-03-1,XAGREE-03-2,XAGREE-03-3	0	pitch
+R.agree_catcher_retain	agree_catcher_retain	328	41	-1	agreement	catcherRetain	retained	3	XAGREE-04-1,XAGREE-04-2,XAGREE-04-3	0	pitch
+R.agree_zone_only	agree_zone_only	329	41	-1	agreement	zoneOnly	alt,newZone	3	XAGREE-05-1,XAGREE-05-2,XAGREE-05-3	0	pitch,zone
+R.agree_pitch_only	agree_pitch_only	330	41	-1	agreement	pitchOnly	alt,change	3	XAGREE-06-1,XAGREE-06-2,XAGREE-06-3	0	pitch
+R.agree_reject_risky	agree_reject_risky	331	41	-1	agreement	rejectedRisk	retained	3	XAGREE-07-1,XAGREE-07-2,XAGREE-07-3	0	pitch
+R.agree_limit_fallback	agree_limit_fallback	332	41	-1	agreement	maxRounds	retained	3	XAGREE-08-1,XAGREE-08-2,XAGREE-08-3	0	pitch
+R.agree_new_battery	agree_new_battery	333	41	-1	request	newPair	weapon	3	XAGREE-09-1,XAGREE-09-2,XAGREE-09-3	0	pitch
+R.agree_trust_not_override	agree_trust_not_override	334	41	-1	agreement	rejectedRisk	retained	3	XAGREE-10-1,XAGREE-10-2,XAGREE-10-3	0	pitch
+R.safe_hot_center_avoid	safe_hot_center_avoid	335	42	-1	request	hotCenter	noncenter,tail	3	XSAFE-01-1,XSAFE-01-2,XSAFE-01-3	0	zone
+R.safe_threeball_center_exception	safe_threeball_center_exception	336	42	-1	request	three,approveCenter	center	3	XSAFE-02-1,XSAFE-02-2,XSAFE-02-3	1	pitch
+R.safe_center_weak_exception	safe_center_weak_exception	337	42	-1	request	approveCenter,weakSeen	center,weak	3	XSAFE-03-1,XSAFE-03-2,XSAFE-03-3	1	pitch
+R.safe_no_waste_02	safe_no_waste_02	338	42	-1	request	c02,noChase	edge	3	XSAFE-04-1,XSAFE-04-2,XSAFE-04-3	0	pitch
+R.safe_avoid_hot_repeat	safe_avoid_hot_repeat	339	42	-1	request	repeated,hot	cool	3	XSAFE-05-1,XSAFE-05-2,XSAFE-05-3	0	pitch,zone
+R.safe_decisive_unavailable	safe_decisive_unavailable	340	42	-1	request	weaponLoss	other	3	XSAFE-06-1,XSAFE-06-2,XSAFE-06-3	0	pitch
+R.safe_unknown_not_claim	safe_unknown_not_claim	341	42	-1	request	sparse	wield	3	XSAFE-07-1,XSAFE-07-2,XSAFE-07-3	0	pitch
+R.safe_plan_overruled	safe_plan_overruled	342	42	-1	request	unsafePlan	safe	3	XSAFE-08-1,XSAFE-08-2,XSAFE-08-3	0	pitch
+R.safe_no_result_bias	safe_no_result_bias	343	42	-1	request	priorGoodHit	priorSame	3	XSAFE-09-1,XSAFE-09-2,XSAFE-09-3	0	pitch
+R.safe_candidate_tie	safe_candidate_tie	344	42	-1	request	tie	styleFit	3	XSAFE-10-1,XSAFE-10-2,XSAFE-10-3	0	pitch
+R.ish_new_battery_calibration	ish_new_battery_calibration	345	43	0	request	newPair,knownWish	wish,command	1	ISH-11	0	pitch
+R.ish_miss_recovery_zone	ish_miss_recovery_zone	346	43	0	request	repeatedMiss	correct	1	ISH-12	0	zone
+R.ish_block_confidence	ish_block_confidence	347	43	0	request	goodBlock,dropWeapon	low,weapon	1	ISH-13	0	pitch
+R.ish_pressure_no_assume	ish_pressure_no_assume	348	43	0	request	pressure,sparse	weapon	1	ISH-14	0	pitch
+R.ish_agreement_edge	ish_agreement_edge	349	43	0	agreement	agreeEdge	alt,edge	1	ISH-15	0	pitch
+R.abe_02_edge_attack	abe_02_edge_attack	350	44	1	request	c02	edge,finish	1	ABE-11	0	pitch
+R.abe_01_finish_shortcut	abe_01_finish_shortcut	351	44	1	request	c01,shortcut	finish	1	ABE-12	0	pitch
+R.abe_take_first_strike	abe_take_first_strike	352	44	1	request	c00,firstTake	in,command	1	ABE-13	0	pitch
+R.abe_power_override	abe_power_override	353	44	1	request	power,unsafe	tail	1	ABE-14	0	pitch
+R.abe_32_attack_control	abe_32_attack_control	354	44	1	request	c32	balanced	1	ABE-15	0	pitch
+R.tan_tunnel_setup	tan_tunnel_setup	355	45	2	request	setup	tunnel	1	TAN-11	0	finishPitch,pitch
+R.tan_repeat_break_cycle	tan_repeat_break_cycle	356	45	2	request	cycle	same	1	TAN-12	0	pitch
+R.tan_missed_setup_abort	tan_missed_setup_abort	357	45	2	request	missedSetup	change	1	TAN-13	0	
+R.tan_prior_count_reverse	tan_prior_count_reverse	358	45	2	request	priorCount	priorChange	1	TAN-14	0	pitch
+R.tan_no_setup_high_leverage	tan_no_setup_high_leverage	359	45	2	request	pressure,setup	finish	1	TAN-15	0	pitch
+R.fur_joint_shrink	fur_joint_shrink	360	46	3	request	sparse	priorBlend	1	FUR-11	0	pitch
+R.fur_weak_vs_command	fur_weak_vs_command	361	46	3	request	weakCommand	command	1	FUR-12	0	pitch
+R.fur_count_split	fur_count_split	362	46	3	request	countSample	countWeak	1	FUR-13	0	pitch
+R.fur_weakness_conflict	fur_weakness_conflict	363	46	3	request	conflict	blend	1	FUR-14	0	pitch
+R.fur_hot_exception_test	fur_hot_exception_test	364	46	3	request	hot,weakSeen	cool,weak	1	FUR-15	0	pitch
+R.joh_tail_risk	joh_tail_risk	365	47	4	request	power	tail	1	JOH-11	0	pitch
+R.joh_bias_correct	joh_bias_correct	366	47	4	request	directional	correct	1	JOH-12	0	zone
+R.joh_02_no_center	joh_02_no_center	367	47	4	request	c02,unsafeCenter	edge	1	JOH-13	0	pitch
+R.joh_30_tradeoff	joh_30_tradeoff	368	47	4	request	c30	balanced	1	JOH-14	0	pitch
+R.joh_block_tail	joh_block_tail	369	47	4	request	runner,badBlock	block	1	JOH-15	0	pitch
+R.aik_hysteresis_release	aik_hysteresis_release	370	48	5	request	modeChanged	mode	1	AIK-11	0	
+R.aik_count_switch_02	aik_count_switch_02	371	48	5	request	c02,last	finish	1	AIK-12	0	pitch
+R.aik_runner_switch	aik_runner_switch	372	48	5	request	runnerChanged	mode	1	AIK-13	0	pitch
+R.aik_uncertain_stable	aik_uncertain_stable	373	48	5	request	conflict,steady	mode	1	AIK-14	0	pitch
+R.aik_tie_preference	aik_tie_preference	374	48	5	request	tie	mode	1	AIK-15	0	pitch
+R.hos_recency_weight	hos_recency_weight	375	49	6	request	aged,samples	blend	1	HOS-11	0	pitch
+R.hos_pitcher_split	hos_pitcher_split	376	49	6	request	similarPitcher	split	1	HOS-12	0	pitch
+R.hos_today_disagree	hos_today_disagree	377	49	6	request	conflict,samples	blend	1	HOS-13	0	pitch
+R.hos_missing_detail	hos_missing_detail	378	49	6	request	foulUnknown	probe	1	HOS-14	0	pitch
+R.hos_opponent_adjust	hos_opponent_adjust	379	49	6	request	prior,adapted	change	1	HOS-15	0	
+R.hid_small_step_edge	hid_small_step_edge	380	50	7	request	recovery	edge,command	1	HID-11	0	pitch
+R.hid_3ball_reset	hid_3ball_reset	381	50	7	request	three,unstable	fast,command	1	HID-12	0	pitch
+R.hid_bad_result_good_execution	hid_bad_result_good_execution	382	50	7	request	priorGoodHit	priorSame	1	HID-13	0	pitch
+R.hid_shake_reduce_load	hid_shake_reduce_load	383	50	7	agreement	rejectCommand	alt,command	1	HID-14	0	pitch
+R.hid_pressure_recovery	hid_pressure_recovery	384	50	7	request	pressure,miss	in,command	1	HID-15	0	pitch
+R.nom_next_pa_memory_cost	nom_next_pa_memory_cost	385	51	8	request	prior	future	1	NOM-11	0	pitch
+R.nom_order_turn	nom_order_turn	386	51	8	request	orderTurn	future	1	NOM-12	0	
+R.nom_on_deck_risk	nom_on_deck_risk	387	51	8	request	deckDiff	deck	1	NOM-13	0	pitch
+R.nom_future_cost_cap	nom_future_cost_cap	388	51	8	request	unsafePlan	safe	1	NOM-14	0	pitch
+R.nom_pitch_usage_budget	nom_pitch_usage_budget	389	51	8	request	overuse	other	1	NOM-15	0	pitch
+R.ito_repeat_same_result_diff	ito_repeat_same_result_diff	390	52	9	request	variedSuccess	same	1	ITO-11	0	pitch
+R.ito_repeat_limit_read	ito_repeat_limit_read	391	52	9	request	repeated,adapted	change	1	ITO-12	0	pitch
+R.ito_reuse_location_change	ito_reuse_location_change	392	52	9	request	success,repeatGood	same,newZone	1	ITO-13	0	pitch
+R.ito_weak_sample_guard	ito_weak_sample_guard	393	52	9	request	sparse	priorBlend	1	ITO-14	0	pitch
+R.ito_endgame_verified	ito_endgame_verified	394	52	9	request	close,confirmed	weak	1	ITO-15	0	pitch
+R.yan_twoout_no_dp	yan_twoout_no_dp	395	53	10	request	twoOut,firstBase	finish	1	YAN-11	0	pitch
+R.yan_infield_in_contact	yan_infield_in_contact	396	53	10	request	inShift	soft	1	YAN-12	0	pitch
+R.yan_runner_third_fly_avoid	yan_runner_third_fly_avoid	397	53	10	request	third,beforeTwo	whiff	1	YAN-13	0	pitch
+R.yan_pitcher_ground_not_forced	yan_pitcher_ground_not_forced	398	53	10	request	grounder,ballsAhead	balanced	1	YAN-14	0	pitch
+R.yan_defense_change	yan_defense_change	399	53	10	request	defenseChanged	shiftFit	1	YAN-15	0	pitch
+R.nis_route_02_finish	nis_route_02_finish	400	54	11	request	c02	finish	1	NIS-11	0	pitch
+R.nis_route_32_rebuild	nis_route_32_rebuild	401	54	11	request	c32,priorOutside	in	1	NIS-12	0	pitch
+R.nis_target_changed	nis_target_changed	402	54	11	request	runnerChanged	path	1	NIS-13	0	
+R.nis_route_miss_dependency	nis_route_miss_dependency	403	54	11	request	missedSetup	change	1	NIS-14	0	pitch
+R.nis_route_skip_inefficient	nis_route_skip_inefficient	404	54	11	request	shortcut	finish	1	NIS-15	0	pitch
+R.sat_foul_direction_known	sat_foul_direction_known	405	55	12	request	foulKnown	response	1	SAT-11	0	pitch
+R.sat_foul_direction_missing	sat_foul_direction_missing	406	55	12	request	foulUnknown	probe	1	SAT-12	0	pitch
+R.sat_disconfirm_chase	sat_disconfirm_chase	407	55	12	request	chaseRecovered	in	1	SAT-13	0	pitch
+R.sat_probe_value_limit	sat_probe_value_limit	408	55	12	request	urgent,investigating	finish	1	SAT-14	0	pitch
+R.sat_take_not_proof	sat_take_not_proof	409	55	12	request	lastCalled,sparse	probe	1	SAT-15	0	pitch
+R.tsu_primary_block_tradeoff	tsu_primary_block_tradeoff	410	56	13	request	dropWeapon,runner,badBlock	other	1	TSU-11	0	pitch
+R.tsu_primary_repeat_quality	tsu_primary_repeat_quality	411	56	13	request	weaponReady,prevWeapon,whiff	weapon	1	TSU-12	0	pitch
+R.tsu_secondary_setup	tsu_secondary_setup	412	56	13	request	adapted,secondWeapon	secondSetup	1	TSU-13	0	finishPitch,pitch
+R.tsu_execution_over_reputation	tsu_execution_over_reputation	413	56	13	request	weaponLoss	other	1	TSU-14	0	pitch
+R.tsu_new_pitcher_repertoire	tsu_new_pitcher_repertoire	414	56	13	request	newPitcher	weapon	1	TSU-15	0	pitch
