@@ -673,14 +673,19 @@ out/ci4b12/build_O57zg3.out:BUILD_B12_DONE O57zg3 03:07:43
 out/ci4b12/build_O57zg3.out:EXIT rbc 0
 out/ci4b12/t7ref_lane.out:EXIT t7ref_159 0 end=03:43:14
 out/ci4b12/t7ref_lane.out:EXIT t7ref_160 0 end=03:45:49
+out/ci4b13/b13_chain.out:B13CHAIN_PRE [B13PRE_RESULT ok=1] 08:56:49
+out/ci4b13/b13pre_lane.out:B13PRE_RESULT ok=1 08:56:42
 out/ci4b13/b13pre_lane.out:EXIT id_headless160_2004G_101 0 end=08:38:43 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT id_headless160_2011F_101 0 end=08:43:31 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT id_headless164_2004G_101 0 end=08:41:09 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT id_headless164_2011F_101 0 end=08:45:09 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT idcmp_2004G_101 0
 out/ci4b13/b13pre_lane.out:EXIT idcmp_2011F_101 0
+out/ci4b13/b13pre_lane.out:EXIT lgchk_2004G_101 0 end=08:56:42 others_end=[3]
+out/ci4b13/b13pre_lane.out:EXIT val_2004G_401_hl_b1v0 0 end=09:01:05 others_end=[6]
 out/ci4b13/b13pre_lane.out:IDENT_LG_CMP {"a":"id_headless160_2004G_101.json","b":"id_headless164_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb
 out/ci4b13/b13pre_lane.out:IDENT_LG_CMP {"a":"id_headless160_2011F_101.json","b":"id_headless164_2011F_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"72b2375e9564d3f3","allB":"72b237
+out/ci4b13/b13pre_lane.out:LGCHK_OK
 out/ci4b13/build_O57zg5.out:BUILD_B13_DONE O57zg5 08:26:13
 out/ci4b13/build_O57zg5.out:EXIT rbc 0
 out/ci4b13/sameday_lane.out:B13SD_DONE 08:25:46
@@ -1176,6 +1181,33 @@ out/lane2/lane2.out:EXIT s31_t4 0 20:26:03
 out/lane2/lane2.out:EXIT s31_t5 0 20:34:05
 out/lane2/lane2.out:EXIT s31_t6 0 20:31:57
 out/lane2/lane2.out:LANE2_DONE 20:41:58
+out/m6/m6_lane.out:BUILD_M6_DONE O57zg6 08:58:52
+out/m6/m6_lane.out:CMP_ZPLOG_ZG4 same
+out/m6/m6_lane.out:CMP_ZZCI4B_ZG3 same
+out/m6/m6_lane.out:COMPOSE {"name": "engine_160_165~157_162", "same": true, "removed": [1, 1], "added": [2, 2], "skipped": [4, 4], "onlyFirst": 0, "onlySecond": 0}
+out/m6/m6_lane.out:COMPOSE {"name": "engine_162_165~157_160", "same": true, "removed": [4, 4], "added": [21, 21], "skipped": [6, 6], "onlyFirst": 0, "onlySecond": 0}
+out/m6/m6_lane.out:COMPOSE {"name": "html_zg3_zg6~zg2_zg4", "same": true, "removed": [1, 1], "added": [2, 2], "skipped": [0, 0], "onlyFirst": 0, "onlySecond": 0}
+out/m6/m6_lane.out:COMPOSE {"name": "html_zg4_zg6~zg2_zg3", "same": true, "removed": [4, 4], "added": [21, 21], "skipped": [2, 2], "onlyFirst": 0, "onlySecond": 0}
+out/m6/m6_lane.out:EXIT build 0 end=08:58:52
+out/m6/m6_lane.out:EXIT cache_165 0 end=09:01:10 others_end=[6]
+out/m6/m6_lane.out:EXIT id_headless165_2004G_101 0 end=09:01:12 others_end=[6]
+out/m6/m6_lane.out:EXIT idcmp 0
+out/m6/m6_lane.out:EXIT judge 0
+out/m6/m6_lane.out:EXIT rbc 0
+out/m6/m6_lane.out:EXIT same_hl 0 end=09:11:08 others_end=[6]
+out/m6/m6_lane.out:EXIT sh_O57zg6_d0 0 end=09:01:59 others_end=[6]
+out/m6/m6_lane.out:EXIT sh_O57zg6_d1 0 end=09:01:37 others_end=[6]
+out/m6/m6_lane.out:EXIT unit 0 end=08:58:53
+out/m6/m6_lane.out:M6_LANE_DONE 08:58:12
+out/m6/m6_lane.out:M6_LANE_DONE 09:11:08
+out/m6/m6_lane.out:M6_SUMMARY {"PASS": 7, "FAIL": 0, "UNVERIFIED": 0}
+out/m6/m6_lane.out:PASS	M-T1 組み立て（exit 0・refused/WARNING 0・モジュールの差・ヘッドレスの差は engine.js だけ・乱数の関数の数・合わせの確かめ4つ）	{"rbc": true, "refused/WA
+out/m6/m6_lane.out:PASS	M-T2 same_hl headless165 headless160（SAME-ALL PASS）	{"line": ["SAME-ALL PASS"]}
+out/m6/m6_lane.out:PASS	M-T3 s34_cache headless165（S34-T4 と同じ条件・2005 の列のハッシュが headless162 と同じ）	{"前提": true, "鍵": ["2005"], "セーブの年": ["2005"], "2004 のバイト・�
+out/m6/m6_lane.out:PASS	M-T3 unit_s34（UNIT_PASS 17・FAIL 0）	{"last": ["UNIT_PASS 17"]}
+out/m6/m6_lane.out:PASS	M-T4 shadow の評価（lg をそのまま渡して headless160 と同じ。200 場面）	{"a": "id_headless160_2004G_101.json", "b": "id_headless165_2004G_101.json", "nA": 200, "nB": 200, "hadLg
+out/m6/m6_lane.out:PASS	M-T5 state_hash d0（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
+out/m6/m6_lane.out:PASS	M-T5 state_hash d1（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE

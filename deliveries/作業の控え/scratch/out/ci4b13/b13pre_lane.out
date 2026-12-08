@@ -15,3 +15,12 @@ IDENT_LG headless164 ci4s-v3 200 72b2375e9564d3f3 hadLg 200
 EXIT idcmp_2011F_101 0
 IDENT_LG_CMP {"a":"id_headless160_2011F_101.json","b":"id_headless164_2011F_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"72b2375e9564d3f3","allB":"72b2375e9564d3f3","same":true}
 ==> lgchk_2004G_101 08:45:09 others=[4]
+EXIT lgchk_2004G_101 0 end=08:56:42 others_end=[3]
+LGCHK {"model":"ci4s-v3","pitches":268420,"games":841,"groups":140,"pitchesNoRound":363,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+B13PRE_RESULT ok=1 08:56:42
+==> val_2004G_401_hl_b1v0 08:56:44 others=[3]
+EXIT val_2004G_401_hl_b1v0 0 end=09:01:05 others_end=[6]
+CAL hl_b1v0 G 2004 401 rec 268932 dropped 249249 act 1.0916 ece 0.0187 agr 1.3833 cap 0 state 1ba115b822fc7ff9 172s
+CI4_CAL_DONE
+==> val_2004G_401_headless160 09:01:05 others=[6]

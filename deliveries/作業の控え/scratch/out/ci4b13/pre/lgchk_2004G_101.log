@@ -1,2 +1,4 @@
 heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 13826 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
 heavy.sh: hl を 534 秒待って始めた
+LGCHK {"model":"ci4s-v3","pitches":268420,"games":841,"groups":140,"pitchesNoRound":363,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
