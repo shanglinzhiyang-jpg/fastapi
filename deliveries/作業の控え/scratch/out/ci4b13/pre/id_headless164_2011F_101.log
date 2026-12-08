@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 8000 MiB＋4000／上限 13500・空き 11869 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: hl を 96 秒待って始めた
+IDENT_LG headless164 ci4s-v3 200 72b2375e9564d3f3 hadLg 200
