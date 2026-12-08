@@ -1,0 +1,15 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 12282 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 63 秒待って始めた
+PASS I-COND {"seed":31,"games":2,"pa":15,"save":"pq_state.json","saveSha256":"dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2","hd":"headless158","engineSha256":"c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","readmeSha256":"2a67dd9a4781ed5809ad644576de45dbd488e9138ea05fd2e307d39445c9f011"}
+PASS I-T4a {"code":"NOT_READY","msg":"未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけで、そのときは次の球のサインはまだ作られていない）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む","missing":[]}
+PASS I-T4b {"before":{"save":"7ac2f4ef4cb9bad2","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"},"after":{"save":"7ac2f4ef4cb9bad2","rng":"322535282","clk":"0.5000000000000002","ai":"9fd9f5746413febc"}}
+PASS I-T5a {"source":"S.ai1035.recent（記録が詳しく残った試合の直近3つ。列は全球団で1つ。ふつうは自分の球団の試合だけが詳しく残る。ai1035Log='all' などでほかの試合も詳しく残ると、自分の試合が押し出される。各試合600球まで。確定したサインだけで、失効したサインは記録に無い。試合の途中の球は、試合が終わるまで入らない）","missing":[]}
+PASS I-T5b {"my":"G","ai1035Log":null,"recent":[{"key":"2005/R/34/11/YB/G","home":"YB","away":"G","rows":304,"pitches":304},{"key":"2005/R/35/12/G/C","home":"G","away":"C","rows":358,"pitches":358},{"key":"2005/R/35/13/G/C","home":"G","away":"C","rows":296,"pitches":296}]}
+FAIL I-T6 {"missing":["`v`（答えの形の版）"],"stillThere":[],"secChars":5675}
+PASS I-T7a {"key":"2005/R/34/11/YB/G","c600_650":true,"c600_600":false,"c600_none":null,"c600_x":null,"c599_none":false}
+PASS I-T7b {"real":[{"key":"2005/R/34/11/YB/G","cut":false},{"key":"2005/R/35/12/G/C","cut":false},{"key":"2005/R/35/13/G/C","cut":false}],"exp":[false,false,false]}
+PASS I-T9a {"pa":15,"journal":14,"active":true,"steps":14,"done":false}
+PASS I-T9b {"h0":"e176d2f9cb6c4640","hMid":"e176d2f9cb6c4640","badReads":0,"midKeys":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"lastKey":"2005/R/36/14/G/C"}
+PASS I-T9c {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","mid":{"pa":15,"journal":14,"active":true,"steps":14,"done":false}},"B":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","mid":{"pa":15,"journal":14,"active":true,"steps":14,"done":false}}}
+PASS I-T9d {"lastKey":"2005/R/36/14/G/C","lastRows":405,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+CI4_OWN3_DONE

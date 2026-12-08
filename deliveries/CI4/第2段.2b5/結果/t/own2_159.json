@@ -1,0 +1,623 @@
+{
+ "hd": "headless159",
+ "checks": [
+  {
+   "id": "G-T13",
+   "d": "出力に種・セーブ・エンジンと headless-api.js の sha256・ヘッドレスのフォルダを書いた",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "games": 2,
+    "save": "pq_state.json",
+    "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+    "hd": "headless159",
+    "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "mode": "main"
+   }
+  },
+  {
+   "id": "G-T4a",
+   "d": "getOwnBatterySign が ok:false・NOT_READY。文に「未対応」「投球の前で止まれない」「生中継」「打席の前」「getOwnSignHistory」があり、「（試合は1試合単位で進む）」が無い",
+   "st": "FAIL",
+   "v": {
+    "code": "NOT_READY",
+    "msg": "未対応：ヘッドレスは、1球ごとの「サインが決まったあと・投げる前」では止まれない（試合は1試合単位で進み、生中継〔liveStart・liveCommand〕でも止まるのは打席の前だけで、そのときは次の球のサインはまだ作られていない）。投球の前のサインは作らず、試合も進めない。確定したサインは getOwnSignHistory で読む",
+    "missing": [
+     "投球の前で止まれない"
+    ]
+   }
+  },
+  {
+   "id": "G-T4b",
+   "d": "呼ぶ前と後で、セーブ・乱数・時計・1035 の記録が同じ",
+   "st": "PASS",
+   "v": {
+    "before": {
+     "save": "7ac2f4ef4cb9bad2",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "after": {
+     "save": "7ac2f4ef4cb9bad2",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    }
+   }
+  },
+  {
+   "id": "G-T5a",
+   "d": "相手の球団を渡すと NOT_MY_TEAM（行が無い）",
+   "st": "PASS",
+   "v": {
+    "opp": "YB",
+    "code": "NOT_MY_TEAM"
+   }
+  },
+  {
+   "id": "G-T5b",
+   "d": "team が小文字・空文字・数・配列・物ならどれも NOT_MY_TEAM（行が無い）。null・省略なら自分の球団の答え",
+   "st": "PASS",
+   "v": {
+    "shapes": [
+     {
+      "nm": "小文字",
+      "v": "g",
+      "code": "NOT_MY_TEAM",
+      "ok": true
+     },
+     {
+      "nm": "空文字",
+      "v": "",
+      "code": "NOT_MY_TEAM",
+      "ok": true
+     },
+     {
+      "nm": "数 0",
+      "v": 0,
+      "code": "NOT_MY_TEAM",
+      "ok": true
+     },
+     {
+      "nm": "配列",
+      "v": [
+       "G"
+      ],
+      "code": "NOT_MY_TEAM",
+      "ok": true
+     },
+     {
+      "nm": "物",
+      "v": {
+       "id": "G"
+      },
+      "code": "NOT_MY_TEAM",
+      "ok": true
+     }
+    ],
+    "nullSame": true
+   }
+  },
+  {
+   "id": "G-T6a",
+   "d": "recent の自分の試合の key → その試合だけ・gameAsked がその key・gameFound 真・行が記録と同じ",
+   "st": "PASS",
+   "v": {
+    "ownKey": "2005/R/34/11/YB/G",
+    "games": [
+     "2005/R/34/11/YB/G"
+    ],
+    "gameAsked": "2005/R/34/11/YB/G",
+    "gameFound": true,
+    "total": 160,
+    "expect": 160
+   }
+  },
+  {
+   "id": "G-T6b",
+   "d": "recent に無い key → 試合 0・gameFound 偽",
+   "st": "PASS",
+   "v": {
+    "games": 0,
+    "gameFound": false,
+    "gameAsked": "no-such-key-xyz"
+   }
+  },
+  {
+   "id": "G-T6c",
+   "d": "数の 12345 → 試合 0・gameFound 偽",
+   "st": "PASS",
+   "v": {
+    "games": 0,
+    "gameFound": false,
+    "gameAsked": 12345
+   }
+  },
+  {
+   "id": "G-T6d",
+   "d": "引数なし → gameAsked・gameFound の欄が無い",
+   "st": "PASS",
+   "v": {
+    "keys": [
+     "requestId",
+     "command",
+     "engineVersion",
+     "ms",
+     "ok",
+     "v",
+     "team",
+     "source",
+     "games",
+     "total",
+     "excluded",
+     "held"
+    ]
+   }
+  },
+  {
+   "id": "G-T9a",
+   "d": "本物の記録のどの試合も、cut が「行が 600 に達し、かつ pitches が行より多い」と同じ",
+   "st": "PASS",
+   "v": {
+    "games": [
+     {
+      "key": "2005/R/34/11/YB/G",
+      "cut": false,
+      "rows": 304,
+      "pitches": 304,
+      "expect": false
+     },
+     {
+      "key": "2005/R/35/12/G/C",
+      "cut": false,
+      "rows": 358,
+      "pitches": 358,
+      "expect": false
+     },
+     {
+      "key": "2005/R/35/13/G/C",
+      "cut": false,
+      "rows": 296,
+      "pitches": 296,
+      "expect": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-ROz",
+   "d": "（追加）ここまでの読むだけの検査の全体で、セーブ・乱数・時計・S.ai1035 が最初と同じ、roChanged 0",
+   "st": "PASS",
+   "v": {
+    "start": {
+     "save": "7ac2f4ef4cb9bad2",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "end": {
+     "save": "7ac2f4ef4cb9bad2",
+     "rng": "322535282",
+     "clk": "0.5000000000000002",
+     "ai": "9fd9f5746413febc"
+    },
+    "roChanged": 0
+   }
+  },
+  {
+   "id": "G-T7a",
+   "d": "N.mgr を無しにして N.me.team だけ → N.mgr.team のときと同じ答え",
+   "st": "PASS",
+   "v": {
+    "shape": {
+     "mgr": true,
+     "mgrTeam": "G",
+     "me": true
+    },
+    "myB": "G",
+    "same": true,
+    "total": [
+     514,
+     514
+    ]
+   }
+  },
+  {
+   "id": "G-T7b",
+   "d": "N.mgr.team と N.me.team が両方あって値がちがう → N.mgr.team の球団の行だけ（ヘッドレスと本体で同じ）",
+   "st": "PASS",
+   "v": {
+    "mgrTeam": "G",
+    "meTeam": "YB",
+    "team": "G",
+    "rows": 514,
+    "same": true
+   }
+  },
+  {
+   "id": "G-T5c",
+   "d": "ヘッドレスの _myTeam だけを別の球団にずらし、本体が NOT_MY_TEAM を返す形 → 命令の誤りが NOT_MY_TEAM（BAD_ARGS でない）で行が無い",
+   "st": "PASS",
+   "v": {
+    "shifted": "YB",
+    "code": "NOT_MY_TEAM",
+    "msg": "サインの履歴を読めるのは自分の球団だけ"
+   }
+  },
+  {
+   "id": "G-T9b",
+   "d": "作った記録：行 600・pitches 650 → cut 真。行 600・pitches 600 → 偽。行が 600 未満・pitches 650 → 偽",
+   "st": "PASS",
+   "v": {
+    "key": "2005/R/34/11/YB/G",
+    "origRows": 304,
+    "cut600_650": true,
+    "cut600_600": false,
+    "cutOrig_650": false
+   }
+  },
+  {
+   "id": "G-T8a",
+   "d": "N.ai1035Log='all' で 10 回進めても、recent に自分の試合とほかの試合が混ざらなかった（未確認）",
+   "st": "UNVERIFIED",
+   "v": {
+    "steps": 10,
+    "mixed": false,
+    "recent": [
+     [
+      "2005/R/45/37/BW/H",
+      "BW",
+      "H",
+      390
+     ],
+     [
+      "2005/R/45/37/F/Bu",
+      "F",
+      "Bu",
+      281
+     ],
+     [
+      "2005/R/45/37/L/M",
+      "L",
+      "M",
+      347
+     ]
+    ]
+   }
+  },
+  {
+   "id": "G-T8b",
+   "d": "元にもどして1つ進めても混ざらなかった（未確認）",
+   "st": "UNVERIFIED",
+   "v": {
+    "advance": true,
+    "recent": [
+     [
+      "2005/R/46/38/G/H",
+      "G",
+      "H",
+      341
+     ],
+     [
+      "2005/R/46/39/G/H",
+      "G",
+      "H",
+      315
+     ],
+     [
+      "2005/R/46/40/G/H",
+      "G",
+      "H",
+      278
+     ]
+    ]
+   }
+  },
+  {
+   "id": "G-T10a",
+   "d": "試合の結果（スコア・実際に出た選手）・終わったあとのセーブの文字のハッシュ・乱数が、生中継の最中に読んだ A と読まない B で同じ",
+   "st": "PASS",
+   "v": {
+    "A": {
+     "game": "6cdeb2d94aad2741",
+     "save": "b610d5d1b98e93db",
+     "rng": "159214268",
+     "live": {
+      "ok": true,
+      "done": true,
+      "calls": 1
+     },
+     "view": {
+      "score": {
+       "home": 4,
+       "away": 9
+      },
+      "used": {
+       "batters": [
+        "p7",
+        "p6",
+        "p2",
+        "p10",
+        "p9",
+        "p5",
+        "p4",
+        "p8",
+        "p47",
+        "p52",
+        "p51"
+       ],
+       "pitchers": [
+        "p47",
+        "p53",
+        "p52",
+        "p51",
+        "p48"
+       ]
+      }
+     }
+    },
+    "B": {
+     "game": "6cdeb2d94aad2741",
+     "save": "b610d5d1b98e93db",
+     "rng": "159214268",
+     "live": {
+      "ok": true,
+      "done": true,
+      "calls": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "G-T10b",
+   "d": "生中継の最中の getOwnSignHistory の答えは liveStart の前と同じ（途中の試合は入らない）。各 100 回で毎回同じ",
+   "st": "PASS",
+   "v": {
+    "h0": "e176d2f9cb6c4640",
+    "hLive": "e176d2f9cb6c4640",
+    "decision": true,
+    "badReads": 0
+   }
+  },
+  {
+   "id": "G-T10c",
+   "d": "生中継の最中の getOwnBatterySign は NOT_READY",
+   "st": "PASS",
+   "v": {
+    "code": "NOT_READY"
+   }
+  },
+  {
+   "id": "G-T10d",
+   "d": "試合が終わったあとの答えに、その試合（自分の試合）が入る",
+   "st": "PASS",
+   "v": {
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "before": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "after": [
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C",
+     "2005/R/36/14/G/C"
+    ]
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "games": 2,
+   "save": "pq_state.json",
+   "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+   "hd": "headless159",
+   "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "mode": "main"
+  },
+  "my": "G",
+  "recent": [
+   {
+    "key": "2005/R/34/11/YB/G",
+    "home": "YB",
+    "away": "G",
+    "rows": 304,
+    "pitches": 304
+   },
+   {
+    "key": "2005/R/35/12/G/C",
+    "home": "G",
+    "away": "C",
+    "rows": 358,
+    "pitches": 358
+   },
+   {
+    "key": "2005/R/35/13/G/C",
+    "home": "G",
+    "away": "C",
+    "rows": 296,
+    "pitches": 296
+   }
+  ],
+  "base": {
+   "ok": true,
+   "total": 514,
+   "games": [
+    {
+     "key": "2005/R/34/11/YB/G",
+     "n": 160,
+     "cut": false
+    },
+    {
+     "key": "2005/R/35/12/G/C",
+     "n": 191,
+     "cut": false
+    },
+    {
+     "key": "2005/R/35/13/G/C",
+     "n": 163,
+     "cut": false
+    }
+   ],
+   "excluded": {
+    "opponent": 444,
+    "otherGames": 0
+   },
+   "held": {
+    "noTeam": 0
+   },
+   "source": "S.ai1035.recent（記録が詳しく残った試合の直近3つ。列は全球団で1つ。ふつうは自分の球団の試合だけが詳しく残る。ai1035Log='all' などでほかの試合も詳しく残ると、自分の試合が押し出される。各試合600球まで。確定したサインだけで、失効したサインは記録に無い。試合の途中の球は、試合が終わるまで入らない）"
+  },
+  "shape": {
+   "mgr": true,
+   "mgrTeam": "G",
+   "me": true
+  },
+  "g8a": {
+   "steps": 10,
+   "mixed": false,
+   "recent": [
+    [
+     "2005/R/45/37/BW/H",
+     "BW",
+     "H",
+     390
+    ],
+    [
+     "2005/R/45/37/F/Bu",
+     "F",
+     "Bu",
+     281
+    ],
+    [
+     "2005/R/45/37/L/M",
+     "L",
+     "M",
+     347
+    ]
+   ]
+  },
+  "live": {
+   "A": {
+    "h0": "e176d2f9cb6c4640",
+    "h0keys": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "liveStart": {
+     "ok": true,
+     "decision": true,
+     "done": false
+    },
+    "hLive": "e176d2f9cb6c4640",
+    "bLive": "NOT_READY",
+    "badReads": 0,
+    "live": {
+     "ok": true,
+     "done": true,
+     "calls": 1
+    },
+    "game": "6cdeb2d94aad2741",
+    "gameView": {
+     "score": {
+      "home": 4,
+      "away": 9
+     },
+     "used": {
+      "batters": [
+       "p7",
+       "p6",
+       "p2",
+       "p10",
+       "p9",
+       "p5",
+       "p4",
+       "p8",
+       "p47",
+       "p52",
+       "p51"
+      ],
+      "pitchers": [
+       "p47",
+       "p53",
+       "p52",
+       "p51",
+       "p48"
+      ]
+     }
+    },
+    "save": "b610d5d1b98e93db",
+    "rng": "159214268",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "afterKeys": [
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C",
+     "2005/R/36/14/G/C"
+    ]
+   },
+   "B": {
+    "h0": "e176d2f9cb6c4640",
+    "h0keys": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "liveStart": {
+     "ok": true,
+     "decision": true,
+     "done": false
+    },
+    "live": {
+     "ok": true,
+     "done": true,
+     "calls": 1
+    },
+    "game": "6cdeb2d94aad2741",
+    "gameView": {
+     "score": {
+      "home": 4,
+      "away": 9
+     },
+     "used": {
+      "batters": [
+       "p7",
+       "p6",
+       "p2",
+       "p10",
+       "p9",
+       "p5",
+       "p4",
+       "p8",
+       "p47",
+       "p52",
+       "p51"
+      ],
+      "pitchers": [
+       "p47",
+       "p53",
+       "p52",
+       "p51",
+       "p48"
+      ]
+     }
+    },
+    "save": "b610d5d1b98e93db",
+    "rng": "159214268",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "afterKeys": [
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C",
+     "2005/R/36/14/G/C"
+    ]
+   }
+  }
+ }
+}

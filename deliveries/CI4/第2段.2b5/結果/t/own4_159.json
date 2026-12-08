@@ -1,0 +1,633 @@
+{
+ "hd": "headless159",
+ "checks": [
+  {
+   "id": "J-COND",
+   "d": "試験の条件（種・セーブ・エンジン・headless-api.js・README・HTML の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "games": 2,
+    "pa": 15,
+    "ibbFrom": 2,
+    "save": "pq_state.json",
+    "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+    "hd": "headless159",
+    "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "readmeSha256": "cc0e7484aed5ae48cedabb388f20843f480815cc29154bd7c2d4a67fd6a878f4",
+    "html": "dot-npb.O57zg2.html",
+    "htmlSha256": "a5ebf959c8f842a1d0f04a9a828b123f1227b60a29d0388d2695005ceaee2b19"
+   }
+  },
+  {
+   "id": "J-T4",
+   "d": "README の第2段.2b の節に決めた言葉があり、消す言葉が無い",
+   "st": "FAIL",
+   "v": {
+    "missing": [
+     "先に NO_GAME・NOT_MY_TEAM が返ることがある",
+     "数の型"
+    ],
+    "stillThere": [],
+    "secChars": 6605
+   }
+  },
+  {
+   "id": "J-T7",
+   "d": "モジュールの頭の注に「全球団で共通の直近3試合」が無く、「第2段.2b-3」「第2段.2b-4」の行がある",
+   "st": "PASS",
+   "v": {
+    "headChars": 2293,
+    "old": false,
+    "b3": true,
+    "b4": true
+   }
+  },
+  {
+   "id": "J-T6a",
+   "d": "作った記録：行 600 と pitches 650 → 真、600 → 偽、無い・null・'x'・'650'・''・' '・true・[]・NaN・Infinity → null、行 599 と pitches 無し → 偽",
+   "st": "PASS",
+   "v": {
+    "key": "2005/R/34/11/YB/G",
+    "n650": true,
+    "n600": false,
+    "none": null,
+    "null": null,
+    "x": null,
+    "s650": null,
+    "empty": null,
+    "space": null,
+    "true": null,
+    "arr": null,
+    "nan": null,
+    "inf": null,
+    "r599none": false
+   }
+  },
+  {
+   "id": "J-T6b",
+   "d": "本物の記録の試合の cut が、記録の行と球の数から決めた値と同じで、どれも偽（152s との一致は答えの hash を別に比べる）",
+   "st": "PASS",
+   "v": {
+    "real": [
+     {
+      "key": "2005/R/34/11/YB/G",
+      "cut": false
+     },
+     {
+      "key": "2005/R/35/12/G/C",
+      "cut": false
+     },
+     {
+      "key": "2005/R/35/13/G/C",
+      "cut": false
+     }
+    ],
+    "exp": [
+     false,
+     false,
+     false
+    ],
+    "pitchesTypes": [
+     "number",
+     "number",
+     "number"
+    ],
+    "rows": [
+     304,
+     358,
+     296
+    ]
+   }
+  },
+  {
+   "id": "J-T5a",
+   "d": "敬遠を出した生中継の試合の答えに exception:'MANUAL' の行が1つ以上あり、どれも req と ag が同じ・reject 0・reason が空・risk null",
+   "st": "PASS",
+   "v": {
+    "ibb": {
+     "pa": 2,
+     "inning": 1,
+     "half": "top",
+     "batter": "p283",
+     "outs": 1,
+     "bases": []
+    },
+    "manualRows": [
+     {
+      "key": "2005/R/36/14/G/C",
+      "pa": 2,
+      "n": 1,
+      "b": "p283",
+      "req": [
+       "st",
+       11
+      ],
+      "ag": [
+       "st",
+       11
+      ],
+      "reject": 0,
+      "reason": [],
+      "risk": null,
+      "source": "M"
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "pa": 2,
+      "n": 2,
+      "b": "p283",
+      "req": [
+       "st",
+       11
+      ],
+      "ag": [
+       "st",
+       11
+      ],
+      "reject": 0,
+      "reason": [],
+      "risk": null,
+      "source": "M"
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "pa": 2,
+      "n": 3,
+      "b": "p283",
+      "req": [
+       "st",
+       11
+      ],
+      "ag": [
+       "st",
+       11
+      ],
+      "reject": 0,
+      "reason": [],
+      "risk": null,
+      "source": "M"
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "pa": 2,
+      "n": 4,
+      "b": "p283",
+      "req": [
+       "st",
+       11
+      ],
+      "ag": [
+       "st",
+       11
+      ],
+      "reject": 0,
+      "reason": [],
+      "risk": null,
+      "source": "M"
+     }
+    ],
+    "atIbbPA": 4,
+    "lastKey": "2005/R/36/14/G/C",
+    "cmdErr": null
+   }
+  },
+  {
+   "id": "J-T5b",
+   "d": "敬遠を出さない同じ種の実行（B）の答えには、同じ打席の MANUAL の行が無い（A と B の行の数・MANUAL の数を記録）",
+   "st": "PASS",
+   "v": {
+    "Bmark": {
+     "pa": 2,
+     "inning": 1,
+     "half": "top",
+     "batter": "p283"
+    },
+    "A": {
+     "rows": 215,
+     "manual": 4
+    },
+    "B": {
+     "rows": 182,
+     "manual": 0,
+     "manualAtPA": 0
+    }
+   }
+  },
+  {
+   "id": "J-T5c",
+   "d": "本物の記録で、自分の球団の行の MANUAL の数・判断の監査が無い行の数（数を出すだけ）",
+   "st": "INFO",
+   "v": {
+    "base": {
+     "rows": 514,
+     "manual": 0,
+     "noAudit": 0,
+     "noAuditSample": []
+    },
+    "afterIbbLive": {
+     "rows": 569,
+     "manual": 4,
+     "noAudit": 0
+    },
+    "afterNoIbbLive": {
+     "rows": 536,
+     "manual": 0,
+     "noAudit": 0
+    }
+   }
+  },
+  {
+   "id": "J-T9",
+   "d": "生中継の途中（自分の試合の 15 打席目以降）で、止まった所までに自分の球団が守った打席・半回が1以上で、途中で読んだ答えが liveStart の前と同じ（途中の試合が無い）・100 回同じ",
+   "st": "PASS",
+   "v": {
+    "mid": {
+     "pa": 15,
+     "journal": 14,
+     "steps": 14,
+     "fieldingPAbefore": 7,
+     "halvesFieldedDone": 2,
+     "myHome": true,
+     "inning": 2,
+     "half": "bottom",
+     "side": "batting"
+    },
+    "h0": "e176d2f9cb6c4640",
+    "hMid": "e176d2f9cb6c4640",
+    "badReads": 0,
+    "midKeys": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "lastKey": "2005/R/36/14/G/C",
+    "done": true
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "games": 2,
+   "pa": 15,
+   "ibbFrom": 2,
+   "save": "pq_state.json",
+   "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+   "hd": "headless159",
+   "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "readmeSha256": "cc0e7484aed5ae48cedabb388f20843f480815cc29154bd7c2d4a67fd6a878f4",
+   "html": "dot-npb.O57zg2.html",
+   "htmlSha256": "a5ebf959c8f842a1d0f04a9a828b123f1227b60a29d0388d2695005ceaee2b19"
+  },
+  "baseHash": "e176d2f9cb6c4640",
+  "baseKinds": {
+   "rows": 514,
+   "manual": 0,
+   "noAudit": 0,
+   "manualRows": [],
+   "noAuditSample": []
+  },
+  "realCut": {
+   "real": [
+    {
+     "key": "2005/R/34/11/YB/G",
+     "cut": false
+    },
+    {
+     "key": "2005/R/35/12/G/C",
+     "cut": false
+    },
+    {
+     "key": "2005/R/35/13/G/C",
+     "cut": false
+    }
+   ],
+   "exp": [
+    false,
+    false,
+    false
+   ],
+   "pitchesTypes": [
+    "number",
+    "number",
+    "number"
+   ],
+   "rows": [
+    304,
+    358,
+    296
+   ]
+  },
+  "live": {
+   "A": {
+    "mode": "ibb",
+    "steps": 80,
+    "h0": "e176d2f9cb6c4640",
+    "h0keys": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "liveStart": {
+     "ok": true,
+     "done": false
+    },
+    "ibb": {
+     "pa": 2,
+     "inning": 1,
+     "half": "top",
+     "batter": "p283",
+     "outs": 1,
+     "bases": []
+    },
+    "live": {
+     "ok": true,
+     "done": true,
+     "steps": 79
+    },
+    "save": "cbb438364808a54d",
+    "rng": "1053554748",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "afterKeys": [
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C",
+     "2005/R/36/14/G/C"
+    ],
+    "lastKinds": {
+     "rows": 215,
+     "manual": 4,
+     "noAudit": 0,
+     "manualRows": [
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 1,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      },
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 2,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      },
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 3,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      },
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 4,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      }
+     ],
+     "noAuditSample": []
+    },
+    "afterKinds": {
+     "rows": 569,
+     "manual": 4,
+     "noAudit": 0,
+     "manualRows": [
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 1,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      },
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 2,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      },
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 3,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      },
+      {
+       "key": "2005/R/36/14/G/C",
+       "pa": 2,
+       "n": 4,
+       "b": "p283",
+       "req": [
+        "st",
+        11
+       ],
+       "ag": [
+        "st",
+        11
+       ],
+       "reject": 0,
+       "reason": [],
+       "risk": null,
+       "source": "M"
+      }
+     ],
+     "noAuditSample": []
+    }
+   },
+   "B": {
+    "mode": "noibb",
+    "steps": 76,
+    "h0": "e176d2f9cb6c4640",
+    "h0keys": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "liveStart": {
+     "ok": true,
+     "done": false
+    },
+    "mark": {
+     "pa": 2,
+     "inning": 1,
+     "half": "top",
+     "batter": "p283"
+    },
+    "ibb": null,
+    "live": {
+     "ok": true,
+     "done": true,
+     "steps": 75
+    },
+    "save": "7ac176e2aa170a57",
+    "rng": "677111115",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "afterKeys": [
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C",
+     "2005/R/36/14/G/C"
+    ],
+    "lastKinds": {
+     "rows": 182,
+     "manual": 0,
+     "noAudit": 0,
+     "manualRows": [],
+     "noAuditSample": []
+    },
+    "afterKinds": {
+     "rows": 536,
+     "manual": 0,
+     "noAudit": 0,
+     "manualRows": [],
+     "noAuditSample": []
+    }
+   },
+   "M": {
+    "mode": "mid",
+    "steps": 76,
+    "h0": "e176d2f9cb6c4640",
+    "h0keys": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "liveStart": {
+     "ok": true,
+     "done": false
+    },
+    "mid": {
+     "pa": 15,
+     "journal": 14,
+     "steps": 14,
+     "fieldingPAbefore": 7,
+     "halvesFieldedDone": 2,
+     "myHome": true,
+     "inning": 2,
+     "half": "bottom",
+     "side": "batting"
+    },
+    "hMid": "e176d2f9cb6c4640",
+    "midKeys": [
+     "2005/R/34/11/YB/G",
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C"
+    ],
+    "badReads": 0,
+    "ibb": null,
+    "live": {
+     "ok": true,
+     "done": true,
+     "steps": 75
+    },
+    "save": "7ac176e2aa170a57",
+    "rng": "677111115",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "afterKeys": [
+     "2005/R/35/12/G/C",
+     "2005/R/35/13/G/C",
+     "2005/R/36/14/G/C"
+    ],
+    "lastKinds": {
+     "rows": 182,
+     "manual": 0,
+     "noAudit": 0,
+     "manualRows": [],
+     "noAuditSample": []
+    },
+    "afterKinds": {
+     "rows": 536,
+     "manual": 0,
+     "noAudit": 0,
+     "manualRows": [],
+     "noAuditSample": []
+    }
+   }
+  }
+ }
+}
