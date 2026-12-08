@@ -48,7 +48,7 @@ const hr = () => Number(process.hrtime.bigint()) / 1e6;
   let reg = null, postR = null;
   if (span === 'season') { await run(H, 'finishSeason', {}); reg = await collect(); if (post) { await run(H, 'finishPostseason', {}); postR = await collect(); } }
   else if (span === 'month') { for (let i = 0; i < months; i++) await run(H, 'advanceMonth', {}); reg = await collect(); }
-  else if (span === 'days') { await run(H, 'advanceGames', { n: days }); reg = await collect(); }   // advanceGames の引数は n（日の数。headless-api.js の振り分け）
+  else if (span === 'days') { await run(H, 'advanceGames', { n: days }); reg = await collect(); }   // advanceGames の引数は n（試合の数。README の「進め方の単位」。--days はこの n に渡す）
   else throw new Error('span');
   const t1 = hr(), last = postR || reg, G = last.guard, lg = reg.lg;
   const o = { hd: path.basename(hd), mode, year, seed, team, span, days: span === 'days' ? days : null, months: span === 'month' ? months : null, post, opts: opts ? JSON.parse(opts) : null, phys, bias,
