@@ -17,7 +17,7 @@ ATOMS = {'first', 'two', 'three', 'ahead', 'behind', 'r1', 'r2', 'r3', 'loaded',
 ATOM_PREFIX = ('cnt=', 'outs=', 'prevType=', 'prevResult=', 'prevVelDiff>=', 'reject=', 'src=', 'style=', 'ruleStyle=')
 MAX_PER_TIER = 6
 # PRG-1（計画 §10 D11 と D11 の直し）：記録に欄が無いので使わない原子・差し込み、使ってよい表示の長さ
-UNAVAILABLE_ATOMS = {'hasAlt', 'smallDelta', 'noEvidence', 'switchSide', 'ibb'}   # ibb：exception に申告敬遠の値が無い（MANUAL・MANAGER・CENTER-02・FORK-HIGH だけ）
+UNAVAILABLE_ATOMS = {'hasAlt', 'smallDelta', 'noEvidence', 'switchSide', 'ibb', 'manual'}   # ibb：exception に申告敬遠の値が無い（MANUAL・MANAGER・CENTER-02・FORK-HIGH だけ）。manual：生中継の投げる前には監督の指定（forced）が分からない（投げる前と投げたあとの文を同じに保つ。D13）
 UNAVAILABLE_PREFIX = ('prevVelDiff>=', 'style=', 'ruleStyle=')                      # 型の原子は型の家族 S.（PRG-2 から）で使う
 UNAVAILABLE_SLOTS = {'velDiff', 'finishPitch'}                                        # 決め球は記録に無い（既存の文面だけが使う）
 # 合意の段だけで使える原子・差し込み（要求の判断のときには、首振り・合意はまだ無い。§1 #3）
