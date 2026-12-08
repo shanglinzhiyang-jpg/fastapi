@@ -20,3 +20,16 @@ EXIT val_2011F_301_hl_b1v0 0 end=03:45:53 others_end=[8]
 CAL hl_b1v0 F 2011 301 rec 258032 dropped 238238 act 1.1017 ece 0.0200 agr 1.3851 cap 0 state 3f90096cbbe4b6b2 152s
 CI4_CAL_DONE
 ==> val_2011F_301_headless157 03:45:54 others=[8]
+EXIT val_2011F_301_headless157 0 end=03:53:23 others_end=[9]
+CAL headless157 F 2011 301 rec 258032 dropped 238238 act 1.0962 ece 0.0106 agr 1.3826 cap 0 state 3f90096cbbe4b6b2 131s
+CI4_CAL_DONE
+==> val_2011F_301_headless160 03:53:23 others=[9]
+EXIT val_2011F_301_headless160 0 end=04:02:12 others_end=[8]
+CAL headless160 F 2011 301 rec 258032 dropped 238238 act 1.0961 ece 0.0107 agr 1.3830 cap 0 state 3f90096cbbe4b6b2 161s
+CI4_CAL_DONE
+==> lgr_2011F_301 04:02:12 others=[8]
+EXIT lgr_2011F_301 0 end=04:05:57 others_end=[8]
+LG_OK
+LGR {"games":865,"lgMin":{"bb":0.06962442345706128,"k":0.17294669213405106,"hbp":0.0070880094506792675,"hr":0.011846819024088942,"babip":0.2858115468409586},"lgMax":{"bb":0.0778688524590164,"k":0.18094978165938866,"hbp":0.011197801503569398,"hr":0.01643996095021152,"babip":0.295},"outOfRange":0,"non
+LGR_OK
+==> val_2007G_301_hl_b1v0 04:05:57 others=[8]

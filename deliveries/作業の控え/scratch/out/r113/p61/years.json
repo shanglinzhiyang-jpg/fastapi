@@ -1,0 +1,349 @@
+{
+ "R": [
+  {
+   "id": "BP7-40",
+   "d": "BP-141：physics-v1 のまま 3 シーズン（シーズンの終わり → オフ → 次の年の開幕の前）。年度が変わっても、セーブのモード（physics-v1）と版（bpModeVer）・物理の各部の版が同じで、エラーにならない。次の年に進めた物理の記録はその年のもの",
+   "st": "PASS",
+   "v": {
+    "years": [
+     2004,
+     2007
+    ],
+    "fails": [],
+    "versions": [
+     [
+      "start",
+      2004,
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.0-p6"
+     ],
+     [
+      "season1-end",
+      2004,
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.0-p6"
+     ],
+     [
+      "year2-opening",
+      2005,
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.0-p6"
+     ],
+     [
+      "season2-end",
+      2005,
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.0-p6"
+     ],
+     [
+      "year3-opening",
+      2006,
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.0-p6"
+     ],
+     [
+      "season3-end",
+      2006,
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.0-p6"
+     ],
+     [
+      "year4-opening",
+      2007,
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.1",
+      "bp-1.0-p6"
+     ]
+    ],
+    "after": {
+     "adv": true,
+     "n": 1386,
+     "model": "bp-1.0-p2",
+     "physics": "bp-1.0-p6",
+     "play": "bp-1.1",
+     "commit": "bp-1.1",
+     "since": null,
+     "lastY": 2007,
+     "y": 2007,
+     "logOk": true
+    }
+   }
+  },
+  {
+   "id": "BP7-41",
+   "d": "BP-137：3 シーズンのセーブの大きさ・メモリ（ガベージコレクションのあとのヒープ・RSS）・かかった時間の推移（基準なし・記録）",
+   "st": "INFO",
+   "v": [
+    {
+     "step": "start",
+     "y": 2004,
+     "saveMB": 1.65,
+     "heapMB": 149.9,
+     "rssMB": 396.4,
+     "sec": 0,
+     "histYears": 0
+    },
+    {
+     "step": "season1-end",
+     "y": 2004,
+     "saveMB": 14.1,
+     "heapMB": 417.8,
+     "rssMB": 1083.1,
+     "sec": 0,
+     "histYears": 0
+    },
+    {
+     "step": "year2-opening",
+     "y": 2005,
+     "saveMB": 9.68,
+     "heapMB": 549.1,
+     "rssMB": 1094.2,
+     "sec": 0,
+     "histYears": 0
+    },
+    {
+     "step": "season2-end",
+     "y": 2005,
+     "saveMB": 19.97,
+     "heapMB": 800.8,
+     "rssMB": 1795.6,
+     "sec": 0,
+     "histYears": 0
+    },
+    {
+     "step": "year3-opening",
+     "y": 2006,
+     "saveMB": 11.99,
+     "heapMB": 937.1,
+     "rssMB": 1800.8,
+     "sec": 0,
+     "histYears": 0
+    },
+    {
+     "step": "season3-end",
+     "y": 2006,
+     "saveMB": 22.3,
+     "heapMB": 1191,
+     "rssMB": 2229.1,
+     "sec": 0,
+     "histYears": 0
+    },
+    {
+     "step": "year4-opening",
+     "y": 2007,
+     "saveMB": 14.27,
+     "heapMB": 1336.5,
+     "rssMB": 2233.7,
+     "sec": 0,
+     "histYears": 0
+    }
+   ]
+  },
+  {
+   "id": "BP7-42",
+   "d": "BP-137：年度が進むごとのセーブの増え方（開幕の前どうしの差）。物理の打球の記録（getContactLog）はメモリだけでセーブに入らないので、物理を選んでもセーブが打球の数だけ増えない（増えるのは公式成績の年度の記録）",
+   "st": "INFO",
+   "v": {
+    "openingSaveMB": [
+     9.68,
+     11.99,
+     14.27
+    ],
+    "deltaMB": [
+     2.31,
+     2.28
+    ],
+    "totalSec": -1701550
+   }
+  }
+ ],
+ "rows": [
+  {
+   "step": "start",
+   "load": true,
+   "y": 2004,
+   "done": 0,
+   "phase": null,
+   "mode": "physics-v1",
+   "modeOk": true,
+   "saveVer": "bp-1.1",
+   "commit": "bp-1.1",
+   "play": "bp-1.1",
+   "physics": "bp-1.0-p6",
+   "shadow": "bp-1.0-p2",
+   "bpMode": "physics-v1",
+   "bpModeVer": "bp-1.1",
+   "saveBytes": 1732732,
+   "years": 0,
+   "heapMB": 149.9,
+   "rssMB": 396.4,
+   "sec": 0
+  },
+  {
+   "step": "season1-end",
+   "load": true,
+   "y": 2004,
+   "done": 140,
+   "phase": null,
+   "mode": "physics-v1",
+   "modeOk": true,
+   "saveVer": "bp-1.1",
+   "commit": "bp-1.1",
+   "play": "bp-1.1",
+   "physics": "bp-1.0-p6",
+   "shadow": "bp-1.0-p2",
+   "bpMode": "physics-v1",
+   "bpModeVer": "bp-1.1",
+   "saveBytes": 14788817,
+   "years": 0,
+   "heapMB": 417.8,
+   "rssMB": 1083.1,
+   "sec": 0,
+   "stop": "season-end",
+   "calls": 1
+  },
+  {
+   "step": "year2-opening",
+   "load": true,
+   "y": 2005,
+   "done": 0,
+   "phase": null,
+   "mode": "physics-v1",
+   "modeOk": true,
+   "saveVer": "bp-1.1",
+   "commit": "bp-1.1",
+   "play": "bp-1.1",
+   "physics": "bp-1.0-p6",
+   "shadow": "bp-1.0-p2",
+   "bpMode": "physics-v1",
+   "bpModeVer": "bp-1.1",
+   "saveBytes": 10149005,
+   "years": 0,
+   "heapMB": 549.1,
+   "rssMB": 1094.2,
+   "sec": 0,
+   "stop": "opening",
+   "phaseOut": "preseason",
+   "calls": 1
+  },
+  {
+   "step": "season2-end",
+   "load": true,
+   "y": 2005,
+   "done": 146,
+   "phase": null,
+   "mode": "physics-v1",
+   "modeOk": true,
+   "saveVer": "bp-1.1",
+   "commit": "bp-1.1",
+   "play": "bp-1.1",
+   "physics": "bp-1.0-p6",
+   "shadow": "bp-1.0-p2",
+   "bpMode": "physics-v1",
+   "bpModeVer": "bp-1.1",
+   "saveBytes": 20941473,
+   "years": 0,
+   "heapMB": 800.8,
+   "rssMB": 1795.6,
+   "sec": 0,
+   "stop": "season-end",
+   "calls": 1
+  },
+  {
+   "step": "year3-opening",
+   "load": true,
+   "y": 2006,
+   "done": 0,
+   "phase": null,
+   "mode": "physics-v1",
+   "modeOk": true,
+   "saveVer": "bp-1.1",
+   "commit": "bp-1.1",
+   "play": "bp-1.1",
+   "physics": "bp-1.0-p6",
+   "shadow": "bp-1.0-p2",
+   "bpMode": "physics-v1",
+   "bpModeVer": "bp-1.1",
+   "saveBytes": 12567762,
+   "years": 0,
+   "heapMB": 937.1,
+   "rssMB": 1800.8,
+   "sec": 0,
+   "stop": "opening",
+   "phaseOut": "preseason",
+   "calls": 1
+  },
+  {
+   "step": "season3-end",
+   "load": true,
+   "y": 2006,
+   "done": 146,
+   "phase": null,
+   "mode": "physics-v1",
+   "modeOk": true,
+   "saveVer": "bp-1.1",
+   "commit": "bp-1.1",
+   "play": "bp-1.1",
+   "physics": "bp-1.0-p6",
+   "shadow": "bp-1.0-p2",
+   "bpMode": "physics-v1",
+   "bpModeVer": "bp-1.1",
+   "saveBytes": 23380938,
+   "years": 0,
+   "heapMB": 1191,
+   "rssMB": 2229.1,
+   "sec": 0,
+   "stop": "season-end",
+   "calls": 1
+  },
+  {
+   "step": "year4-opening",
+   "load": true,
+   "y": 2007,
+   "done": 0,
+   "phase": null,
+   "mode": "physics-v1",
+   "modeOk": true,
+   "saveVer": "bp-1.1",
+   "commit": "bp-1.1",
+   "play": "bp-1.1",
+   "physics": "bp-1.0-p6",
+   "shadow": "bp-1.0-p2",
+   "bpMode": "physics-v1",
+   "bpModeVer": "bp-1.1",
+   "saveBytes": 14962856,
+   "years": 0,
+   "heapMB": 1336.5,
+   "rssMB": 2233.7,
+   "sec": 0,
+   "stop": "opening",
+   "phaseOut": "preseason",
+   "calls": 1
+  }
+ ],
+ "after": {
+  "adv": true,
+  "n": 1386,
+  "model": "bp-1.0-p2",
+  "physics": "bp-1.0-p6",
+  "play": "bp-1.1",
+  "commit": "bp-1.1",
+  "since": null,
+  "lastY": 2007,
+  "y": 2007,
+  "logOk": true
+ }
+}

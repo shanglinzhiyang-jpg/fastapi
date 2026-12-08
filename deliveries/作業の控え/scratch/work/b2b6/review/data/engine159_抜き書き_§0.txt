@@ -1,0 +1,165 @@
+===== headless159/engine.js 1645〜1690 行
+1645:   }
+1646:   return results;
+1647: }
+1648: function finalNegotiate(st,o,n,r){
+1649:   const f=r.f,w=r.work,eligible=w.legal,raw=n.agreed;
+1650:   const refused=!eligible[raw],top=r.first,alt=n.pitcherTop;
+1651:   if(!eligible[n.first]){n.first=top;n.source=o.override?'M':'C';}
+1652:   if(refused){n.agreed=top;n.finalSource=o.override?'M':'C';n.rejects=Math.min(2,Math.max(1,n.rejects));n.why='risk';}
+1653:   if(n.rejects>=2&&!o.override){n.agreed=r.best;n.finalSource='C';}
+1654:   f.altId=n.agreed;f.keptId=n.agreed;
+1655:   const A=o.targets[n.first],shook=!!n.rejects;let F=o.targets[n.agreed],change=n.first!==n.agreed;
+1656:   Object.assign(f,{agreeAlt:shook&&n.finalSource==='P',agreeEdge:shook&&n.finalSource==='P'&&F.z<9&&F.z!==4,
+1657:     rejectCommand:shook&&change&&n.why==='control',rejectQuality:shook&&change&&n.why==='form',rejectRead:shook&&change&&n.why==='read',
+1658:     catcherRetain:shook&&n.finalSource==='C',zoneOnly:shook&&change&&A.t===F.t,pitchOnly:shook&&change&&A.z===F.z,
+1659:     rejectedRisk:shook&&refused,maxRounds:n.rejects===2});
+1660:   let negotiated=[];
+1661:   if(shook&&!o.override){
+1662:     const original=n.agreed,choices=[...new Set([original,n.first,alt,top,r.best].filter(i=>i!=null&&i>=0&&eligible[i]))];
+1663:     const rank=new Map();let bestChoice=original,bestCost=Infinity;
+1664:     // 投手が危険範囲外の提案をした、または協議上限に達した場合は安全側へ収束。
+1665:     if(!refused&&n.rejects<2)for(const id of choices){
+1666:       const target=o.targets[id];f.altId=alt;f.keptId=top;const different=id!==n.first;
+1667:       Object.assign(f,{zoneOnly:different&&A.t===target.t,pitchOnly:different&&A.z===target.z,
+1668:         catcherRetain:id===top&&id!==alt,agreeAlt:id===alt&&different,agreeEdge:id===alt&&target.z<9&&target.z!==4,
+1669:         rejectCommand:id===alt&&different&&n.why==='control',rejectQuality:id===alt&&different&&n.why==='form',rejectRead:id===alt&&different&&n.why==='read'});
+1670:       const terms=finalActive(st,f,'agreement'),v=finalFeatureValues(st,o,f,id);
+1671:       let cost=r.evaluate(id)+(id===original?0:.019)+(id===alt?-.004*st.pair.trust:0);
+1672:       for(const row of terms)cost-=row.weight*FINAL_VALUE[row.goal](v);
+1673:       rank.set(id,terms);if(cost<bestCost){bestCost=cost;bestChoice=id;}
+1674:     }
+1675:     n.agreed=bestChoice;n.finalSource=bestChoice===alt?'P':'C';
+1676:     F=o.targets[n.agreed];change=n.agreed!==n.first;f.altId=alt;f.keptId=refused||n.rejects===2?n.agreed:top;
+1677:     Object.assign(f,{zoneOnly:change&&A.t===F.t,pitchOnly:change&&A.z===F.z,catcherRetain:n.agreed===top&&n.agreed!==alt,
+1678:       agreeAlt:change&&n.agreed===alt,agreeEdge:n.agreed===alt&&F.z<9&&F.z!==4,
+1679:       rejectCommand:change&&n.agreed===alt&&n.why==='control',rejectQuality:change&&n.agreed===alt&&n.why==='form',rejectRead:change&&n.agreed===alt&&n.why==='read'});
+1680:     negotiated=rank.get(n.agreed)||finalActive(st,f,'agreement');
+1681:   }
+1682:   const requestOther=o.picks.find(id=>id!==n.first)??-1;
+1683:   const agreementOther=(refused||n.rejects===2)&&raw!==n.agreed?raw:change?n.first:alt!=null&&alt!==n.agreed?alt:raw!==n.agreed?raw:-1;
+1684:   const req=!o.override&&n.source==='C'?finalEvidence(r,r.request,n.first,requestOther,'request'):[];
+1685:   const neg=!o.override&&shook?finalEvidence(r,negotiated,n.agreed,agreementOther,'agreement'):[];
+1686:   const selected=n.agreed,idx=selected*10,end=w.continuations?finalNextId(w,selected):st.duel.publicSignature*13+(f.finishLow?8:0),Q=i=>finalRound(w.target[i*10+9]),t=st.g.final,old=f.forecast;
+1687:   const revision=st._pendingPolicy?.rev||0,decisionId=[t.key,st.pa,st.cnt.n+1,st.cid,st.p.id,st.b.id,revision].join(':');
+1688:   const plan={id:t.key+'/'+st.pa+'/'+st.cid+'/'+st.p.id,end,endZ:end%13,intent:f.setup&&!f.urgent?'布石':'決着',condition:f.setup?'要求位置・見逃しまたは空振り':'現カウント',reason:f.missedSetup?'前球の要求未到達':f.runnerChanged?'走者・アウト変化':f.abort?'打者の反応':f.unsafePlan?'許容損失超過':'',bit:st.bit,outs:st.outs,defSig:f.defSig,from:old?.intent||'',scout:f.plan};
+1689:   if(w.continuations){plan.phase=f.missedSetup||f.runnerChanged||f.abort?'REPLAN':f.wild||f.b>=3?'RECOVERY':f.s===2?'FINISH':f.sparse?'OBSERVE':plan.intent==='布石'?'SETUP':'ATTACK';
+1690:   plan.revision=old&&old.id===plan.id?num(old.revision)+1:0;plan.expires=st.pa;plan.value=finalRound(w.routeQ[selected]);
+===== headless159/engine.js 1735〜1745 行
+1735:     if(d.pitcherTop)(state.publicP||(state.publicP={}))[st.p.id]=d.pitcherTop.t;
+1736:   }
+1737:   (state.lastArm||(state.lastArm={}))[st.F.T.id]=st.p.id;
+1738:   if(state.detail||st.ctx.onLeadPitch){
+1739:     const trace={id:au?.id||stamp,version:AI1035.engine,revision:au?.rev||0,i:state.sample,pa:st.pa,n:st.cnt.n,b:st.b.id,p:st.p.id,c:st.cid,team:st.F.T.id,bat:st.Bt.T.id,side:st.side,inn:st.inn,bt:+st.bottom,outs:st.outs,mask:st.bit,diff:st.diff,before,after:[st.cnt.b,st.cnt.s],
+1740:       req:special?[d.initial.t,d.initial.z]:au?[st.pitcher.targets[au.requested].t,st.pitcher.targets[au.requested].z]:[d.initial.t,d.initial.z],
+1741:       prop:!special&&d.pitcherTop?[d.pitcherTop.t,d.pitcherTop.z]:null,ag:[d.agreed.t,d.agreed.z],actual:[q.t,q.z,q.vel],k:q.k,result:ret.r?.c||'',sw,ab,hit,source:d.source,forced:!!forced,reject:d.rejects,reason:special?[]:[...(au?.reason||[]),...(au?.agreement||[])],plan:special?null:au?.plan,
+1742:       risk:special||!au?null:[au.minimum,au.qRequest,au.qAgreed,au.landingQ,au.loss],exception:special?'MANUAL':au?.exception||null,
+1743:       win:special?null:au?.winProbability??null,style:[st.prof.main,st.duel?.p.main,st.duel?.b.main],flight:q.flight||null};
+1744:     q.final1035=trace;if(state.records.length<600)state.records.push(trace);
+1745:   }
+===== headless159/engine.js 2490〜2500 行
+2490: function duelNegotiate(st,o,policy,seed){
+2491:   const x=st.duel,s=x.snapshot,ps=st.pitcher,pair=st.pair,sc=x.g.pitchScores,R=duelRandom(seed^0x3bd04d);
+2492:   const prev=st.read.n?st.read.ring[(st.read.i+11)%12]:null;
+2493:   const pub={power:st.b.pow,types:ps.types,read:st.g.final?st.finalHistory?.byType:null};const alt=duelPitchRank(ps,x.p,s,pub,o.outside,prev,policy,seed,sc);
+2494:   const startP=!o.override&&st.pitchLed&&R()<(abv(st.p,'craft')+abv(st.p,'iq'))/210;
+2495:   const first=startP?alt:o.first,source=o.override?'M':startP?'P':'C';
+2496:   let agreed=first,finalSource=source,rejects=0,why='',alternative=-1;
+2497:   if(!o.override&&first!== (startP?o.first:alt)){
+2498:     const a=o.targets[first],fat=ps.duel.load[a.j],trust=clamp(pair.trust+x.batteryDrill*.045,0,1);
+2499:     const desire=clamp(.11+.13*(1-trust)+.05*(1-pair.agreement)+.033*Math.min(3,Math.max(0,sc[alt]-sc[o.first]))+.05*fat,.08,.49);
+2500:     if(R()<desire){rejects=1;alternative=startP?o.first:alt;agreed=alternative;finalSource=startP?'C':'P';
+===== headless159/engine.js 2860〜2878 行
+2860:   let alt=o.first, altValue=comfort(alt);
+2861:   for(const id of o.picks){const value=comfort(id);if(value>altValue){altValue=value;alt=id;}}
+2862:   const pitcherProposed=!o.override&&st.pitchLed&&R()<(abv(st.p,'craft')+abv(st.p,'iq'))/210;
+2863:   const first=pitcherProposed?alt:o.first,a=o.targets[first];
+2864:   let agreed=first,rejects=0,why='',alternative=-1;
+2865:   if(!o.override&&alt!==first){
+2866:     why=p.form[a.j]<-.23?'control':p.stuff[a.j]<-.23?'form':fatigue>.56?'fatigue':
+2867:       p.mind<-.25?'mind':b.experience<.15&&b.philosophy<.40?'experience':o.targets[alt].j===p.signature?'best':'plan';
+2868:     const prob=clamp(.045+.19*(1-b.trust)+.12*(1-b.agreement)+.09*(1-b.philosophy)+.14*(altValue-comfort(first))+.08*fatigue+.035*(.55-st.prof.calm)+(hasT(st.p,'px5_catcher')?.070:0),.03,.72);
+2869:     if(R()<prob){rejects=1;alternative=alt;agreed=alt;
+2870:       if(o.picks.length>2&&R()<.35*(1-b.trust)){rejects=2;const compromise=o.picks.find(id=>id!==first&&id!==alt);
+2871:         if(compromise!=null)agreed=compromise;}}
+2872:   }
+2873:   return {first,agreed,rejects,why:rejects?why:'',alternative,source:o.override?'M':pitcherProposed?'P':'C',
+2874:     finalSource:rejects===2?'C':rejects===1?'P':o.override?'M':pitcherProposed?'P':'C'};
+2875: }
+2876: function leadDecision(st,policy,seed,rates) {
+2877:   const before=st.ctx.onLeadTiming&&performance.now(),o=leadOptions(st,policy,seed,rates);
+2878:   const rank=st.g.final&&st.duel.g.flags.c?finalRank(st,o,policy,rates,seed):null;
+===== headless159/engine.js 3150〜3165 行
+3150:   for(let i=0;i<6;i++) for(const e of entries) {
+3151:     const v=e.values[i], below=entries.filter(o=>o.values[i]<v).length, ties=entries.filter(o=>o.values[i]===v).length;
+3152:     e.score+=[35,20,15,10,10,10][i]*(below+ties*.5)/entries.length;
+3153:   }
+3154:   return entries.sort((a,b)=>b.score-a.score||b.r.lr-a.r.lr||String(a.id).localeCompare(String(b.id)))[0];
+3155: }
+3156: function leadPolicy(V,e) {
+3157:   const C=V.cmd || {}, mine=e.kind==='pit'||e.side==='pit';
+3158:   if(V.auto && V.auto[mine?'pit':'bat'])return {};
+3159:   return mine?{sign:C.sign,plan:C.plan,shift:C.shift,pitchout:!!(V.sent&&V.sent.pitchout),cold:num(V.cold&&V.cold[e.pid]),quick:C.quick,
+3160:     visit:V.visit && V.visit.pid===e.pid && V.visit.left>0}:
+3161:     {swing:C.swing,aim:C.aim,hitRun:!!(V.sent&&V.sent.hr)};
+3162: }
+3163: 
+3164: function* simGameBody(ctx, home, away, opt, lg) {
+3165:   const P = ctx.P, sink = ctx.sink;
+===== headless159/engine.js 3505〜3520 行
+3505:       }
+3506:       if(duel?.plan&&policy.aim){const i=policy.aim==='brk'?Math.max(1,duel.plan.j):st.pitcher.types.indexOf(policy.aim);
+3507:         if(i>=0&&i<st.pitcher.types.length)duel.plan={...duel.plan,t:st.pitcher.types[i],j:i,strength:1};}
+3508:       if(!live)finalSnapPolicy(st,'');let d=live?preview(policy):leadDecision(st,policy,seed,rates), q;
+3509:       if(ibb){
+3510:         const z=st.side==='L'?11:12, target={t:'st',j:0,z};
+3511:         d={...d,initial:target,agreed:target,source:'M',finalSource:'M',refusal:'',alternate:null,rejects:0,reason:'ibb',lr:0};
+3512:         q=duel?leadThrow(st,d,{issued:{u:LEAD_ZONES[z][0],v:.5,vel:Math.round(p.vel*.79),ibb:1}}):{t:'st',j:0,z,u:LEAD_ZONES[z][0],v:.5,vel:Math.round(p.vel*.79),ibb:1};
+3513:       } else if(policy.manualBall) {
+3514:         const v=policy.manualBall,j=Math.max(0,st.pitcher.types.indexOf(v.t)),z=leadZone(v.tu,v.tv), target={t:st.pitcher.types[j],j,z};
+3515:         d={...d,initial:target,agreed:target,source:'M',finalSource:'M',refusal:'',alternate:null,rejects:0,reason:'sign',lr:0};
+3516:         q=duel?leadThrow(st,d,{issued:v}):{t:target.t,j:target.j,z:leadZone(v.u,v.v),u:v.u,v:v.v,vel:v.vel};
+3517:       } else q=thrown || leadThrow(st,d,policy);
+3518:       let ret;
+3519:       if(ibb)ret={k:'ball'};
+3520:       else if(bunt){
+===== headless159/engine.js 11855〜11865 行
+11855:       }
+11856:       case 'pitch': {
+11857:         const P = this.ball; P.f++;
+11858:         if (this.cur.kind === 'bat' && this.swing == null && A && P.f > 6) { this.swing = P.f; tt.sfx('cursor'); }
+11859:         if (P.f >= P.T + 10) {
+11860:           if(this.cur.leadTurn){const hitting=this.cur.kind==='bat';this.pump(hitting?
+11861:             {manual:true,timing:this.swing==null?null:Math.abs(this.swing-P.T),target:this.aim}:
+11862:             {manual:true,manualBall:P});}
+11863:           else this.applyPitch(this.cur.kind === 'bat' ? this.swingResult() : this.batterResult());
+11864:         }
+11865:         return;
+===== headless159/engine.js 45230〜45242 行
+45230: }
+45231: function lvWP(V) { const d = V.hs - V.as, wh = V.done ? (d > 0 ? 1 : d < 0 ? 0 : 0.5) : clamp(weHome(V.inn, V.bottom, Math.min(2, V.outs), bitsOf(V.bases), d), 0.01, 0.99); return V.h === V.my ? wh : 1 - wh; }
+45232: function lvName(V, id) { const p = V.ctx.P(id); return p ? shortName(p) : '？'; }
+45233: function lvCmdFor(V, e) {
+45234:   // この打席に送る指示（代打・代走・継投・守備交代は一度だけ、強振などはこの打席だけ）
+45235:   const C = V.cmd, out = {};
+45236:   if (e.side === 'bat') { if (V.auto.bat) out.auto = 'bat'; else { if (C.ph) out.ph = C.ph; if (C.pr) out.pr = C.pr; out.bunt = C.bunt || null; out.steal = C.steal || null; out.hr = !!C.hr; } }
+45237:   else { if (V.auto.pit) out.auto = 'pit'; else { if (C.pit) out.pit = C.pit; if (C.def) out.def = C.def; out.ibb = !!C.ibb; out.shift = C.shift || 'normal'; out.pitchout = !!C.pitchout; out.plan = C.plan || null; } }
+45238:   if (e.needPit && !out.pit && !V.auto.pit) { const T = e.F.T, used = e.F.used; const cand = (T.pen || []).find(id => !used.has(id)); if (cand) out.pit = cand; }
+45239:   if (out.pit) { if (num(V.warm[out.pit]) < 2) V.cold[out.pit] = 2; delete V.warm[out.pit]; }
+45240:   V.sent = out;
+45241:   C.ph = null; C.pr = null; C.pit = null; C.def = null; C.ibb = false; C.bunt = null; C.hr = false; C.pitchout = false;
+45242:   return out;
+===== headless159/engine.js 109535〜109540 行
+109535: }
+109536: // 一球の段（画面用・試験用）。d＝投球前の判断（V.leadCall）、t＝投球のあとの記録（q.final1035）、q＝投球
+109537: // CI4 第1段.3（U-2 の見なおし4回目 指摘1）：ext＝投球の前の作戦（{ sign: 配球サインのコース, pitchout }）。1035 の finalCommit は配球サイン・ウエストのある球を forced（手動・作戦）に数える。
+109538: //   配球サインのとき 1035 はそのコースの候補だけから第1候補を選ぶ（finalEligible・leadOptions）。最初のサインが指定コースに入っていれば出し手は「捕手」のまま残る（finalNegotiate）。だから出し手だけでなく ext でも手動・作戦と分ける。
+109539: const CI4_REQ_SIGN = '捕手の要求（指定したコースの中で選んだ球）', CI4_REQ_MAN = '捕手の要求（作戦・手動の指示のあとの記録）';
+109540: function ci4LeadRows(d, t, q, side, ext) {
+===== headless159/engine.js 110170〜110175 行
+110170:     ST.sum.seen++;
+110171:     const t0 = now(), v = view(st, d, policy), R = evaluate(v), t1 = now(), nT = v.types.length;
+110172:     const req = d && d.audit && Number.isInteger(d.audit.requested) && d.audit.requested >= 0 && d.audit.requested < R.N ? d.audit.requested : -1;
+110173:     const ini = idOf(d && d.initial, nT), agr = idOf(d && d.agreed, nT), ibbD = !!(d && d.reason === 'ibb'), cons = !ibbD && !v.man && !!v.cons, manual = ibbD || v.man || (!cons && !!(d && d.source === 'M')), mo = manual && !ibbD && !v.man;   // 本体A-4 D6：1035 は配球サイン・ウエストの球も source:'M' にするので、出どころではなく指示の中身で分ける
+110174:     const cand = id => id < 0 ? null : { t: v.types[(id / 13) | 0], z: id % 13, c: r5(R.q2[id] - R.re0) };
+110175:     const Eb = R.E[(R.best / 13) | 0], Db = distOf(Eb, R.best % 13);

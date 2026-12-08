@@ -1,0 +1,3150 @@
+{
+ "hd": "headless161",
+ "checks": [
+  {
+   "id": "B6-COND",
+   "d": "試験の条件（種・セーブ・engine.js・headless-api.js・headless-live.js・README の sha256）",
+   "st": "PASS",
+   "v": {
+    "seed": 31,
+    "games": 2,
+    "from": 2,
+    "days": 15,
+    "save": "pq_state.json",
+    "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+    "hd": "headless161",
+    "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "liveSha256": "b026a82e294a2e8e59825917796b92b73f00e51f2dc13db985521ac2bef993b7",
+    "readmeSha256": "db91e5b9a2449eb36906f9346013bc241c50bd7ca8cde3369da193edfb424abb"
+   }
+  },
+  {
+   "id": "B6-T2",
+   "d": "README の第2段.2b の節に決めた言葉があり、消す言葉が無い",
+   "st": "PASS",
+   "v": {
+    "missing": [],
+    "stillThere": [],
+    "secChars": 3848
+   }
+  },
+  {
+   "id": "B6-T3a",
+   "d": "配球サイン（7・10）を入れた2打席に自分の球団の行がそれぞれ1つ以上あり、どれも exception 'MANAGER'・source 'M'・forced 真・req と ag のコースが指示のコース・reject 0・reason 空。MANAGER の行はその2打席だけ。source C・P で MANAGER の行が 0",
+   "st": "PASS",
+   "v": {
+    "marks": [
+     {
+      "pa": 2,
+      "sign": 7,
+      "inning": 1,
+      "half": "top",
+      "pitcher": "p47"
+     },
+     {
+      "pa": 3,
+      "sign": 10,
+      "inning": 1,
+      "half": "top",
+      "pitcher": "p47"
+     },
+     {
+      "pa": 9,
+      "sign": null,
+      "inning": 2,
+      "half": "top",
+      "pitcher": "p47"
+     }
+    ],
+    "per": [
+     {
+      "pa": 2,
+      "sign": 7,
+      "rows": 3,
+      "bad": [],
+      "rowsSample": [
+       {
+        "key": "2005/R/36/14/G/C",
+        "id": "2005/R/36/14/G/C:2:1:p2:p47:p283:0",
+        "pa": 2,
+        "n": 1,
+        "team": "G",
+        "req": [
+         "st",
+         7
+        ],
+        "ag": [
+         "st",
+         7
+        ],
+        "reject": 0,
+        "reason": [],
+        "source": "M",
+        "forced": true,
+        "exception": "MANAGER",
+        "k": "ball",
+        "result": ""
+       },
+       {
+        "key": "2005/R/36/14/G/C",
+        "id": "2005/R/36/14/G/C:2:2:p2:p47:p283:0",
+        "pa": 2,
+        "n": 2,
+        "team": "G",
+        "req": [
+         "st",
+         7
+        ],
+        "ag": [
+         "st",
+         7
+        ],
+        "reject": 0,
+        "reason": [],
+        "source": "M",
+        "forced": true,
+        "exception": "MANAGER",
+        "k": "ball",
+        "result": ""
+       },
+       {
+        "key": "2005/R/36/14/G/C",
+        "id": "2005/R/36/14/G/C:2:3:p2:p47:p283:0",
+        "pa": 2,
+        "n": 3,
+        "team": "G",
+        "req": [
+         "st",
+         7
+        ],
+        "ag": [
+         "st",
+         7
+        ],
+        "reject": 0,
+        "reason": [],
+        "source": "M",
+        "forced": true,
+        "exception": "MANAGER",
+        "k": "inplay",
+        "result": "GO"
+       }
+      ]
+     },
+     {
+      "pa": 3,
+      "sign": 10,
+      "rows": 4,
+      "bad": [],
+      "rowsSample": [
+       {
+        "key": "2005/R/36/14/G/C",
+        "id": "2005/R/36/14/G/C:3:1:p2:p47:p280:0",
+        "pa": 3,
+        "n": 1,
+        "team": "G",
+        "req": [
+         "st",
+         10
+        ],
+        "ag": [
+         "st",
+         10
+        ],
+        "reject": 0,
+        "reason": [],
+        "source": "M",
+        "forced": true,
+        "exception": "MANAGER",
+        "k": "ball",
+        "result": ""
+       },
+       {
+        "key": "2005/R/36/14/G/C",
+        "id": "2005/R/36/14/G/C:3:2:p2:p47:p280:0",
+        "pa": 3,
+        "n": 2,
+        "team": "G",
+        "req": [
+         "ch",
+         10
+        ],
+        "ag": [
+         "ch",
+         10
+        ],
+        "reject": 0,
+        "reason": [],
+        "source": "M",
+        "forced": true,
+        "exception": "MANAGER",
+        "k": "swing",
+        "result": ""
+       },
+       {
+        "key": "2005/R/36/14/G/C",
+        "id": "2005/R/36/14/G/C:3:3:p2:p47:p280:0",
+        "pa": 3,
+        "n": 3,
+        "team": "G",
+        "req": [
+         "st",
+         10
+        ],
+        "ag": [
+         "st",
+         10
+        ],
+        "reject": 0,
+        "reason": [],
+        "source": "M",
+        "forced": true,
+        "exception": "MANAGER",
+        "k": "ball",
+        "result": ""
+       },
+       {
+        "key": "2005/R/36/14/G/C",
+        "id": "2005/R/36/14/G/C:3:4:p2:p47:p280:0",
+        "pa": 3,
+        "n": 4,
+        "team": "G",
+        "req": [
+         "fk",
+         10
+        ],
+        "ag": [
+         "fk",
+         10
+        ],
+        "reject": 0,
+        "reason": [],
+        "source": "M",
+        "forced": true,
+        "exception": "MANAGER",
+        "k": "inplay",
+        "result": "FO"
+       }
+      ]
+     }
+    ],
+    "managerRows": 7,
+    "managerOutside": [],
+    "sourceCPManager": 0
+   }
+  },
+  {
+   "id": "B6-T3b",
+   "d": "aim:'st'・hr:true を出した打席の記録の行が1つ以上あり、どれも team が相手の球団・forced 真。その行の id が getOwnSignHistory の答えに1つも無い",
+   "st": "PASS",
+   "v": {
+    "mark": {
+     "pa": 4,
+     "aim": "st",
+     "hr": true,
+     "inning": 1,
+     "half": "bottom"
+    },
+    "my": "G",
+    "rawAtPA": [
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:1:p277:p315:p7:0",
+      "pa": 4,
+      "n": 1,
+      "team": "C",
+      "req": [
+       "sl",
+       0
+      ],
+      "ag": [
+       "ch",
+       3
+      ],
+      "reject": 2,
+      "reason": [
+       {
+        "code": "bat_platoon_weapon",
+        "template": "XBAT-05-3",
+        "text": "投打の左右と球種の相性を比較したため、今回の対戦に適したスライダーを選ぶ。",
+        "phase": "request",
+        "candidate": 26,
+        "alternative": 5,
+        "delta": 0.000747,
+        "at": 12,
+        "source": "request@12/4/26~5",
+        "group": 37,
+        "ca": [
+         "sl",
+         0
+        ],
+        "aa": [
+         "st",
+         5
+        ]
+       },
+       {
+        "code": "command_miss_cost",
+        "template": "COMMAND-04-4",
+        "text": "判断材料は「失投時の長打リスクが高い」。方針は「中央に抜けにくい要求を優先する」。",
+        "phase": "request",
+        "candidate": 26,
+        "alternative": 5,
+        "delta": 0.000035,
+        "at": 12,
+        "source": "request@12/4/26~5",
+        "group": 5,
+        "ca": [
+         "sl",
+         0
+        ],
+        "aa": [
+         "st",
+         5
+        ]
+       },
+       {
+        "code": "agree_limit_fallback",
+        "template": "XAGREE-08-1",
+        "text": "合意形成を続けるより安全な候補を選ぶ必要がある。再評価したチェンジアップで合意する。",
+        "phase": "agreement",
+        "candidate": 42,
+        "alternative": 5,
+        "delta": 0.028,
+        "at": 12,
+        "source": "agreement@12/4/42~5",
+        "group": 41,
+        "ca": [
+         "ch",
+         3
+        ],
+        "aa": [
+         "st",
+         5
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "foul",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:2:p277:p315:p7:0",
+      "pa": 4,
+      "n": 2,
+      "team": "C",
+      "req": [
+       "st",
+       12
+      ],
+      "ag": [
+       "st",
+       12
+      ],
+      "reject": 0,
+      "reason": [
+       {
+        "code": "command_miss_cost",
+        "template": "COMMAND-04-5",
+        "text": "着目点：失投時の長打リスクが高い。選択方針：中央に抜けにくい要求を優先する。",
+        "phase": "request",
+        "candidate": 12,
+        "alternative": 5,
+        "delta": 0.000429,
+        "at": 13,
+        "source": "request@13/4/12~5",
+        "group": 5,
+        "ca": [
+         "st",
+         12
+        ],
+        "aa": [
+         "st",
+         5
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "ball",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:3:p277:p315:p7:0",
+      "pa": 4,
+      "n": 3,
+      "team": "C",
+      "req": [
+       "st",
+       3
+      ],
+      "ag": [
+       "st",
+       3
+      ],
+      "reject": 0,
+      "reason": [
+       {
+        "code": "bat_zone_sample_sparse",
+        "template": "XBAT-06-3",
+        "text": "細かなコース別データの標本が少ないため、弱点を断定せずストレートを選ぶ。",
+        "phase": "request",
+        "candidate": 3,
+        "alternative": 2,
+        "delta": 0.000622,
+        "at": 14,
+        "source": "request@14/4/3~2",
+        "group": 37,
+        "ca": [
+         "st",
+         3
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       },
+       {
+        "code": "count_11_value",
+        "template": "XCOUNT-07-3",
+        "text": "次のストライクで打席の主導権を握りやすい。そこで、ストレートで有利なカウントを目指す。",
+        "phase": "request",
+        "candidate": 3,
+        "alternative": 2,
+        "delta": 0.000203,
+        "at": 14,
+        "source": "request@14/4/3~2",
+        "group": 33,
+        "ca": [
+         "st",
+         3
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       },
+       {
+        "code": "no_out_efficiency",
+        "template": "OUTS-01-5",
+        "text": "着目点：無死で出塁拡大を防ぎたい。選択方針：確実にアウトを取る方針で勝負する。",
+        "phase": "request",
+        "candidate": 3,
+        "alternative": 2,
+        "delta": 0.000098,
+        "at": 14,
+        "source": "request@14/4/3~2",
+        "group": 13,
+        "ca": [
+         "st",
+         3
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "swing",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:4:p277:p315:p7:0",
+      "pa": 4,
+      "n": 4,
+      "team": "C",
+      "req": [
+       "st",
+       9
+      ],
+      "ag": [
+       "st",
+       9
+      ],
+      "reject": 1,
+      "reason": [
+       {
+        "code": "high_fast",
+        "template": "HEIGHT-04-1",
+        "text": "高めの直球で空振りが見込める。高めの速球を使う。",
+        "phase": "request",
+        "candidate": 9,
+        "alternative": 4,
+        "delta": 0.007,
+        "at": 15,
+        "source": "request@15/4/9~4",
+        "group": 9,
+        "ca": [
+         "st",
+         9
+        ],
+        "aa": [
+         "st",
+         4
+        ]
+       },
+       {
+        "code": "command_miss_cost",
+        "template": "COMMAND-04-2",
+        "text": "中央に抜けにくい要求を優先する。根拠：失投時の長打リスクが高い。",
+        "phase": "request",
+        "candidate": 9,
+        "alternative": 4,
+        "delta": 0.003139,
+        "at": 15,
+        "source": "request@15/4/9~4",
+        "group": 5,
+        "ca": [
+         "st",
+         9
+        ],
+        "aa": [
+         "st",
+         4
+        ]
+       },
+       {
+        "code": "abe_weak",
+        "template": "ABE-03",
+        "text": "有効な弱点が見つかったので布石を短縮して勝負する。",
+        "phase": "request",
+        "candidate": 9,
+        "alternative": 4,
+        "delta": 0.001248,
+        "at": 15,
+        "source": "request@15/4/9~4",
+        "group": 20,
+        "ca": [
+         "st",
+         9
+        ],
+        "aa": [
+         "st",
+         4
+        ]
+       },
+       {
+        "code": "agree_catcher_retain",
+        "template": "XAGREE-04-3",
+        "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したストレートで合意する。",
+        "phase": "agreement",
+        "candidate": 9,
+        "alternative": 6,
+        "delta": 0.028,
+        "at": 15,
+        "source": "agreement@15/4/9~6",
+        "group": 41,
+        "ca": [
+         "st",
+         9
+        ],
+        "aa": [
+         "st",
+         6
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "ball",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:5:p277:p315:p7:0",
+      "pa": 4,
+      "n": 5,
+      "team": "C",
+      "req": [
+       "ch",
+       1
+      ],
+      "ag": [
+       "ch",
+       1
+      ],
+      "reject": 1,
+      "reason": [
+       {
+        "code": "run_empty_block_relax",
+        "template": "XRUN-10-1",
+        "text": "走者がいないため後逸による進塁リスクは比較的小さい。三振を狙えるチェンジアップを使う。",
+        "phase": "request",
+        "candidate": 40,
+        "alternative": 8,
+        "delta": 0.00066,
+        "at": 16,
+        "source": "request@16/4/40~8",
+        "group": 38,
+        "ca": [
+         "ch",
+         1
+        ],
+        "aa": [
+         "st",
+         8
+        ]
+       },
+       {
+        "code": "no_out_efficiency",
+        "template": "OUTS-01-2",
+        "text": "確実にアウトを取る方針で勝負する。根拠：無死で出塁拡大を防ぎたい。",
+        "phase": "request",
+        "candidate": 40,
+        "alternative": 8,
+        "delta": 0.000084,
+        "at": 16,
+        "source": "request@16/4/40~8",
+        "group": 13,
+        "ca": [
+         "ch",
+         1
+        ],
+        "aa": [
+         "st",
+         8
+        ]
+       },
+       {
+        "code": "count_22_walk_tradeoff",
+        "template": "XCOUNT-09-1",
+        "text": "三振の機会とフルカウント移行の負担を比較。制球可能なチェンジアップで勝負する。",
+        "phase": "request",
+        "candidate": 40,
+        "alternative": 8,
+        "delta": 0.000008,
+        "at": 16,
+        "source": "request@16/4/40~8",
+        "group": 33,
+        "ca": [
+         "ch",
+         1
+        ],
+        "aa": [
+         "st",
+         8
+        ]
+       },
+       {
+        "code": "agree_reject_risky",
+        "template": "XAGREE-07-1",
+        "text": "投手の代案は長打や四球の危険が大きいと評価した。別候補のチェンジアップで合意する。",
+        "phase": "agreement",
+        "candidate": 40,
+        "alternative": 9,
+        "delta": 0.009333,
+        "at": 16,
+        "source": "agreement@16/4/40~9",
+        "group": 41,
+        "ca": [
+         "ch",
+         1
+        ],
+        "aa": [
+         "st",
+         9
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "foul",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:6:p277:p315:p7:0",
+      "pa": 4,
+      "n": 6,
+      "team": "C",
+      "req": [
+       "cv",
+       4
+      ],
+      "ag": [
+       "cv",
+       4
+      ],
+      "reject": 1,
+      "reason": [
+       {
+        "code": "best_pitch",
+        "template": "WEAPON-01-5",
+        "text": "着目点：ベイルのカーブは得意球。選択方針：球質を生かして勝負する。",
+        "phase": "request",
+        "candidate": 17,
+        "alternative": 6,
+        "delta": 0.0033,
+        "at": 17,
+        "source": "request@17/4/17~6",
+        "group": 4,
+        "ca": [
+         "cv",
+         4
+        ],
+        "aa": [
+         "st",
+         6
+        ]
+       },
+       {
+        "code": "ish_confidence",
+        "template": "ISH-01",
+        "text": "投手が自信を持つと推定されるカーブを軸にする。",
+        "phase": "request",
+        "candidate": 17,
+        "alternative": 6,
+        "delta": 0.00044,
+        "at": 17,
+        "source": "request@17/4/17~6",
+        "group": 19,
+        "ca": [
+         "cv",
+         4
+        ],
+        "aa": [
+         "st",
+         6
+        ]
+       },
+       {
+        "code": "no_out_efficiency",
+        "template": "OUTS-01-3",
+        "text": "状況：無死で出塁拡大を防ぎたい／狙い：確実にアウトを取る方針で勝負する",
+        "phase": "request",
+        "candidate": 17,
+        "alternative": 6,
+        "delta": 0.000184,
+        "at": 17,
+        "source": "request@17/4/17~6",
+        "group": 13,
+        "ca": [
+         "cv",
+         4
+        ],
+        "aa": [
+         "st",
+         6
+        ]
+       },
+       {
+        "code": "agree_reject_risky",
+        "template": "XAGREE-07-2",
+        "text": "別候補のカーブで合意する。判断根拠：投手の代案は長打や四球の危険が大きいと評価した。",
+        "phase": "agreement",
+        "candidate": 17,
+        "alternative": 22,
+        "delta": 0.009333,
+        "at": 17,
+        "source": "agreement@17/4/17~22",
+        "group": 41,
+        "ca": [
+         "cv",
+         4
+        ],
+        "aa": [
+         "cv",
+         9
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "foul",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:7:p277:p315:p7:0",
+      "pa": 4,
+      "n": 7,
+      "team": "C",
+      "req": [
+       "st",
+       8
+      ],
+      "ag": [
+       "st",
+       8
+      ],
+      "reject": 0,
+      "reason": [
+       {
+        "code": "recv_frame_low",
+        "template": "XRECV-03-1",
+        "text": "低めの境界で捕球技術による判定獲得が期待できる。低めの際にストレートを要求する。",
+        "phase": "request",
+        "candidate": 8,
+        "alternative": 2,
+        "delta": 0.0033,
+        "at": 18,
+        "source": "request@18/4/8~2",
+        "group": 40,
+        "ca": [
+         "st",
+         8
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       },
+       {
+        "code": "bat_zone_sample_sparse",
+        "template": "XBAT-06-1",
+        "text": "細かなコース別データの標本が少ない。弱点を断定せずストレートを選ぶ。",
+        "phase": "request",
+        "candidate": 8,
+        "alternative": 2,
+        "delta": 0.00068,
+        "at": 18,
+        "source": "request@18/4/8~2",
+        "group": 37,
+        "ca": [
+         "st",
+         8
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "foul",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:8:p277:p315:p7:0",
+      "pa": 4,
+      "n": 8,
+      "team": "C",
+      "req": [
+       "st",
+       7
+      ],
+      "ag": [
+       "st",
+       7
+      ],
+      "reject": 1,
+      "reason": [
+       {
+        "code": "recv_frame_low",
+        "template": "XRECV-03-2",
+        "text": "低めの際にストレートを要求する。判断根拠：低めの境界で捕球技術による判定獲得が期待できる。",
+        "phase": "request",
+        "candidate": 7,
+        "alternative": 2,
+        "delta": 0.0033,
+        "at": 19,
+        "source": "request@19/4/7~2",
+        "group": 40,
+        "ca": [
+         "st",
+         7
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       },
+       {
+        "code": "no_out_efficiency",
+        "template": "OUTS-01-5",
+        "text": "着目点：無死で出塁拡大を防ぎたい。選択方針：確実にアウトを取る方針で勝負する。",
+        "phase": "request",
+        "candidate": 7,
+        "alternative": 2,
+        "delta": 0.000103,
+        "at": 19,
+        "source": "request@19/4/7~2",
+        "group": 13,
+        "ca": [
+         "st",
+         7
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       },
+       {
+        "code": "count_22_walk_tradeoff",
+        "template": "XCOUNT-09-1",
+        "text": "三振の機会とフルカウント移行の負担を比較。制球可能なストレートで勝負する。",
+        "phase": "request",
+        "candidate": 7,
+        "alternative": 2,
+        "delta": 0.000046,
+        "at": 19,
+        "source": "request@19/4/7~2",
+        "group": 33,
+        "ca": [
+         "st",
+         7
+        ],
+        "aa": [
+         "st",
+         2
+        ]
+       },
+       {
+        "code": "agree_catcher_retain",
+        "template": "XAGREE-04-1",
+        "text": "投手の代案より捕手側の候補を有効と評価した。再提案したストレートで合意する。",
+        "phase": "agreement",
+        "candidate": 7,
+        "alternative": 13,
+        "delta": 0.028,
+        "at": 19,
+        "source": "agreement@19/4/7~13",
+        "group": 41,
+        "ca": [
+         "st",
+         7
+        ],
+        "aa": [
+         "cv",
+         0
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "foul",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:9:p277:p315:p7:0",
+      "pa": 4,
+      "n": 9,
+      "team": "C",
+      "req": [
+       "st",
+       0
+      ],
+      "ag": [
+       "st",
+       0
+      ],
+      "reject": 0,
+      "reason": [
+       {
+        "code": "high_fast",
+        "template": "HEIGHT-04-1",
+        "text": "高めの直球で空振りが見込める。高めの速球を使う。",
+        "phase": "request",
+        "candidate": 0,
+        "alternative": 39,
+        "delta": 0.0066,
+        "at": 20,
+        "source": "request@20/4/0~39",
+        "group": 9,
+        "ca": [
+         "st",
+         0
+        ],
+        "aa": [
+         "ch",
+         0
+        ]
+       },
+       {
+        "code": "safe_unknown_not_claim",
+        "template": "XSAFE-07-3",
+        "text": "打者の狙いを裏付ける情報はまだ不足しているため、確認できる投手の能力を基準にストレートを要求する。",
+        "phase": "request",
+        "candidate": 0,
+        "alternative": 39,
+        "delta": 0.000214,
+        "at": 20,
+        "source": "request@20/4/0~39",
+        "group": 42,
+        "ca": [
+         "st",
+         0
+        ],
+        "aa": [
+         "ch",
+         0
+        ]
+       },
+       {
+        "code": "count_22_walk_tradeoff",
+        "template": "XCOUNT-09-2",
+        "text": "制球可能なストレートで勝負する。判断根拠：三振の機会とフルカウント移行の負担を比較。",
+        "phase": "request",
+        "candidate": 0,
+        "alternative": 39,
+        "delta": 0.000002,
+        "at": 20,
+        "source": "request@20/4/0~39",
+        "group": 33,
+        "ca": [
+         "st",
+         0
+        ],
+        "aa": [
+         "ch",
+         0
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "ball",
+      "result": ""
+     },
+     {
+      "key": "2005/R/36/14/G/C",
+      "id": "2005/R/36/14/G/C:4:10:p277:p315:p7:0",
+      "pa": 4,
+      "n": 10,
+      "team": "C",
+      "req": [
+       "cv",
+       2
+      ],
+      "ag": [
+       "cv",
+       2
+      ],
+      "reject": 0,
+      "reason": [
+       {
+        "code": "best_pitch",
+        "template": "WEAPON-01-4",
+        "text": "判断材料は「ベイルのカーブは得意球」。方針は「球質を生かして勝負する」。",
+        "phase": "request",
+        "candidate": 15,
+        "alternative": 8,
+        "delta": 0.003395,
+        "at": 21,
+        "source": "request@21/4/15~8",
+        "group": 4,
+        "ca": [
+         "cv",
+         2
+        ],
+        "aa": [
+         "st",
+         8
+        ]
+       },
+       {
+        "code": "ish_confidence",
+        "template": "ISH-01",
+        "text": "投手が自信を持つと推定されるカーブを軸にする。",
+        "phase": "request",
+        "candidate": 15,
+        "alternative": 8,
+        "delta": 0.000453,
+        "at": 21,
+        "source": "request@21/4/15~8",
+        "group": 19,
+        "ca": [
+         "cv",
+         2
+        ],
+        "aa": [
+         "st",
+         8
+        ]
+       }
+      ],
+      "source": "C",
+      "forced": true,
+      "exception": null,
+      "k": "ball",
+      "result": "BB"
+     }
+    ],
+    "bad": [],
+    "leaked": [],
+    "excluded": {
+     "opponent": 483,
+     "otherGames": 0
+    },
+    "ownRows": 158
+   }
+  },
+  {
+   "id": "B6-T3c",
+   "d": "(i) source 'M' の行は MANAGER か MANUAL だけ。(ii) MANAGER・MANUAL でない forced 真の行は、どれも source C か P・exception が null・CENTER-02・FORK-HIGH・k が ball・foul・inplay で inplay なら result 'BUNT'",
+   "st": "PASS",
+   "v": {
+    "rows": 5703,
+    "games": 37,
+    "i1": [],
+    "i2": [],
+    "forcedOther": 22,
+    "tally": {
+     "false|C|": 5505,
+     "false|P|": 158,
+     "true|M|MANUAL": 12,
+     "true|C|": 22,
+     "false|C|FORK-HIGH": 4,
+     "false|C|CENTER-02": 2
+    }
+   }
+  }
+ ],
+ "data": {
+  "cond": {
+   "seed": 31,
+   "games": 2,
+   "from": 2,
+   "days": 15,
+   "save": "pq_state.json",
+   "saveSha256": "dc46435f278bf5e4dea7d46a8cff768c1f8eb207afb6c7892d55501f79dca9a2",
+   "hd": "headless161",
+   "engineSha256": "c2171ec8b514cd8376ce152a0570a1dae69d5c91d010755235b4cf08e3822162",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "liveSha256": "b026a82e294a2e8e59825917796b92b73f00e51f2dc13db985521ac2bef993b7",
+   "readmeSha256": "db91e5b9a2449eb36906f9346013bc241c50bd7ca8cde3369da193edfb424abb"
+  },
+  "live": {
+   "sign": {
+    "mode": "sign",
+    "marks": [
+     {
+      "pa": 2,
+      "sign": 7,
+      "inning": 1,
+      "half": "top",
+      "pitcher": "p47"
+     },
+     {
+      "pa": 3,
+      "sign": 10,
+      "inning": 1,
+      "half": "top",
+      "pitcher": "p47"
+     },
+     {
+      "pa": 9,
+      "sign": null,
+      "inning": 2,
+      "half": "top",
+      "pitcher": "p47"
+     }
+    ],
+    "noV": false,
+    "live": {
+     "ok": true,
+     "done": true
+    },
+    "cmdErr": null,
+    "my": "G",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "rows": 190,
+    "raw": 377,
+    "excluded": {
+     "opponent": 487,
+     "otherGames": 0
+    },
+    "manager": 7,
+    "manual": 0,
+    "save": "298218b0f214d912",
+    "rng": "2875768440"
+   },
+   "aim": {
+    "mode": "aim",
+    "marks": [
+     {
+      "pa": 4,
+      "aim": "st",
+      "hr": true,
+      "inning": 1,
+      "half": "bottom"
+     }
+    ],
+    "noV": false,
+    "live": {
+     "ok": true,
+     "done": true
+    },
+    "cmdErr": null,
+    "my": "G",
+    "lastKey": "2005/R/36/14/G/C",
+    "lastOwn": true,
+    "rows": 158,
+    "raw": 341,
+    "excluded": {
+     "opponent": 483,
+     "otherGames": 0
+    },
+    "manager": 0,
+    "manual": 0,
+    "save": "624ba5c19cf78e2b",
+    "rng": "750159086"
+   }
+  },
+  "collect": {
+   "my": "G",
+   "days": 15,
+   "games": 37,
+   "noKey": 0,
+   "rows": 5703,
+   "tally": {
+    "false|C|": 5505,
+    "false|P|": 158,
+    "true|M|MANUAL": 12,
+    "true|C|": 22,
+    "false|C|FORK-HIGH": 4,
+    "false|C|CENTER-02": 2
+   },
+   "forcedOther": 22,
+   "forcedOtherAll": [
+    {
+     "key": "2005/R/38/19/G/T",
+     "id": "2005/R/38/19/G/T:11:1:p2:p970:p72:0",
+     "pa": 11,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      0
+     ],
+     "ag": [
+      "st",
+      0
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "tan_tunnel_setup",
+       "template": "TAN-11",
+       "text": "スライダーとの軌道の違いを生かすため、先にストレートを見せる。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 45,
+       "delta": 0.007,
+       "at": 48,
+       "source": "request@48/11/0~45",
+       "group": 45,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "fk",
+        6
+       ]
+      },
+      {
+       "code": "tan_setup",
+       "template": "TAN-01",
+       "text": "次のスライダーを生かすために先に異なる軌道を見せる。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 45,
+       "delta": 0.007,
+       "at": 48,
+       "source": "request@48/11/0~45",
+       "group": 21,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "fk",
+        6
+       ]
+      },
+      {
+       "code": "setup_high",
+       "template": "SETUP-01-5",
+       "text": "着目点：低めのスライダーを決め球候補に設定。選択方針：高めで目線を変える。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 45,
+       "delta": 0.0035,
+       "at": 48,
+       "source": "request@48/11/0~45",
+       "group": 11,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "fk",
+        6
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/38/19/G/T",
+     "id": "2005/R/38/19/G/T:11:2:p2:p970:p72:0",
+     "pa": 11,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      6
+     ],
+     "ag": [
+      "st",
+      6
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "abe_inside",
+       "template": "ABE-05",
+       "text": "内角の勝負機会を評価してストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 6,
+       "alternative": 4,
+       "delta": 0.006791,
+       "at": 49,
+       "source": "request@49/11/6~4",
+       "group": 20,
+       "ca": [
+        "st",
+        6
+       ],
+       "aa": [
+        "st",
+        4
+       ]
+      },
+      {
+       "code": "runner_first_dp",
+       "template": "RUNNER-01-4",
+       "text": "判断材料は「一塁に走者がいて二死未満」。方針は「併殺を意識してゴロを狙う」。",
+       "phase": "request",
+       "candidate": 6,
+       "alternative": 4,
+       "delta": 0.005025,
+       "at": 49,
+       "source": "request@49/11/6~4",
+       "group": 12,
+       "ca": [
+        "st",
+        6
+       ],
+       "aa": [
+        "st",
+        4
+       ]
+      },
+      {
+       "code": "count_10_recover_edge",
+       "template": "XCOUNT-06-2",
+       "text": "投げ切れる際のストレートでカウントを戻す。判断根拠：ストライクを取りたいが甘い球は避けたい。",
+       "phase": "request",
+       "candidate": 6,
+       "alternative": 4,
+       "delta": 0.003582,
+       "at": 49,
+       "source": "request@49/11/6~4",
+       "group": 33,
+       "ca": [
+        "st",
+        6
+       ],
+       "aa": [
+        "st",
+        4
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/38/20/G/T",
+     "id": "2005/R/38/20/G/T:8:1:p2:p42:p74:0",
+     "pa": 8,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      8
+     ],
+     "ag": [
+      "st",
+      8
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "tan_setup",
+       "template": "TAN-01",
+       "text": "次のスライダーを生かすために先に異なる軌道を見せる。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 57,
+       "delta": 0.006791,
+       "at": 27,
+       "source": "request@27/8/8~57",
+       "group": 21,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "sh",
+        5
+       ]
+      },
+      {
+       "code": "runner_first_dp",
+       "template": "RUNNER-01-4",
+       "text": "判断材料は「一塁に走者がいて二死未満」。方針は「併殺を意識してゴロを狙う」。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 57,
+       "delta": 0.005025,
+       "at": 27,
+       "source": "request@27/8/8~57",
+       "group": 12,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "sh",
+        5
+       ]
+      },
+      {
+       "code": "setup_fast",
+       "template": "SETUP-03-2",
+       "text": "直球を見せる。根拠：遅いスライダーを候補に設定。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 57,
+       "delta": 0.003395,
+       "at": 27,
+       "source": "request@27/8/8~57",
+       "group": 11,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "sh",
+        5
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/38/20/G/T",
+     "id": "2005/R/38/20/G/T:78:1:p2:p969:p619:0",
+     "pa": 78,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "sk",
+      4
+     ],
+     "ag": [
+      "sk",
+      4
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "setup_slow",
+       "template": "SETUP-04-2",
+       "text": "緩い球で速度差を作る。根拠：速球を決め球候補に設定。",
+       "phase": "request",
+       "candidate": 30,
+       "alternative": 5,
+       "delta": 0.006424,
+       "at": 284,
+       "source": "request@284/78/30~5",
+       "group": 11,
+       "ca": [
+        "sk",
+        4
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "tan_tunnel_setup",
+       "template": "TAN-11",
+       "text": "ストレートとの軌道の違いを生かすため、先にシンカーを見せる。",
+       "phase": "request",
+       "candidate": 30,
+       "alternative": 5,
+       "delta": 0.003212,
+       "at": 284,
+       "source": "request@284/78/30~5",
+       "group": 45,
+       "ca": [
+        "sk",
+        4
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "tan_setup",
+       "template": "TAN-01",
+       "text": "次のストレートを生かすために先に異なる軌道を見せる。",
+       "phase": "request",
+       "candidate": 30,
+       "alternative": 5,
+       "delta": 0.003212,
+       "at": 284,
+       "source": "request@284/78/30~5",
+       "group": 21,
+       "ca": [
+        "sk",
+        4
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/41/28/C/G",
+     "id": "2005/R/41/28/C/G:20:1:p2:p47:p900:0",
+     "pa": 20,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      0
+     ],
+     "ag": [
+      "st",
+      0
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "abe_inside",
+       "template": "ABE-05",
+       "text": "内角の勝負機会を評価してストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 1,
+       "delta": 0.003395,
+       "at": 70,
+       "source": "request@70/20/0~1",
+       "group": 20,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        1
+       ]
+      },
+      {
+       "code": "bat_zone_sample_sparse",
+       "template": "XBAT-06-3",
+       "text": "細かなコース別データの標本が少ないため、弱点を断定せずストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 1,
+       "delta": 0.000058,
+       "at": 70,
+       "source": "request@70/20/0~1",
+       "group": 37,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        1
+       ]
+      },
+      {
+       "code": "score_tying_runner",
+       "template": "XGAME-03-2",
+       "text": "生還リスクを抑えるストレートを要求する。判断根拠：出塁している走者が同点につながる。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 1,
+       "delta": 0.000003,
+       "at": 70,
+       "source": "request@70/20/0~1",
+       "group": 39,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        1
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/41/28/C/G",
+     "id": "2005/R/41/28/C/G:20:2:p2:p47:p900:0",
+     "pa": 20,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      3
+     ],
+     "ag": [
+      "st",
+      3
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "bat_zone_sample_sparse",
+       "template": "XBAT-06-1",
+       "text": "細かなコース別データの標本が少ない。弱点を断定せずストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 0,
+       "delta": 0.000566,
+       "at": 71,
+       "source": "request@71/20/3~0",
+       "group": 37,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        0
+       ]
+      },
+      {
+       "code": "no_out_efficiency",
+       "template": "OUTS-01-3",
+       "text": "状況：無死で出塁拡大を防ぎたい／狙い：確実にアウトを取る方針で勝負する",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 0,
+       "delta": 0.000171,
+       "at": 71,
+       "source": "request@71/20/3~0",
+       "group": 13,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        0
+       ]
+      },
+      {
+       "code": "safe_candidate_tie",
+       "template": "XSAFE-10-1",
+       "text": "有力候補の期待損失に大きな差がない。捕手の配球方針に沿ってストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 0,
+       "delta": 0.00005,
+       "at": 71,
+       "source": "request@71/20/3~0",
+       "group": 42,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        0
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/42/29/C/G",
+     "id": "2005/R/42/29/C/G:35:1:p2:p44:p321:0",
+     "pa": 35,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      6
+     ],
+     "ag": [
+      "st",
+      6
+     ],
+     "reject": 1,
+     "reason": [
+      {
+       "code": "runner_first_dp",
+       "template": "RUNNER-01-2",
+       "text": "併殺を意識してゴロを狙う。根拠：一塁に走者がいて二死未満。",
+       "phase": "request",
+       "candidate": 6,
+       "alternative": 1,
+       "delta": 0.005025,
+       "at": 128,
+       "source": "request@128/35/6~1",
+       "group": 12,
+       "ca": [
+        "st",
+        6
+       ],
+       "aa": [
+        "st",
+        1
+       ]
+      },
+      {
+       "code": "bat_bunt_possible",
+       "template": "XBAT-08-3",
+       "text": "バントの可能性を考慮したため、処理しやすい打球を見込むストレートを使う。",
+       "phase": "request",
+       "candidate": 6,
+       "alternative": 1,
+       "delta": 0.000341,
+       "at": 128,
+       "source": "request@128/35/6~1",
+       "group": 37,
+       "ca": [
+        "st",
+        6
+       ],
+       "aa": [
+        "st",
+        1
+       ]
+      },
+      {
+       "code": "field_park_hr",
+       "template": "XGAME-09-3",
+       "text": "この球場の長打傾向を考慮したため、被本塁打リスクの小さいストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 6,
+       "alternative": 1,
+       "delta": 0.000002,
+       "at": 128,
+       "source": "request@128/35/6~1",
+       "group": 39,
+       "ca": [
+        "st",
+        6
+       ],
+       "aa": [
+        "st",
+        1
+       ]
+      },
+      {
+       "code": "agree_catcher_retain",
+       "template": "XAGREE-04-3",
+       "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したストレートで合意する。",
+       "phase": "agreement",
+       "candidate": 6,
+       "alternative": 38,
+       "delta": 0.028,
+       "at": 128,
+       "source": "agreement@128/35/6~38",
+       "group": 41,
+       "ca": [
+        "st",
+        6
+       ],
+       "aa": [
+        "sl",
+        12
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "foul",
+     "result": ""
+    },
+    {
+     "key": "2005/R/42/29/C/G",
+     "id": "2005/R/42/29/C/G:35:2:p2:p44:p321:0",
+     "pa": 35,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      8
+     ],
+     "ag": [
+      "st",
+      8
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "runner_first_dp",
+       "template": "RUNNER-01-3",
+       "text": "状況：一塁に走者がいて二死未満／狙い：併殺を意識してゴロを狙う",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 0,
+       "delta": 0.004753,
+       "at": 129,
+       "source": "request@129/35/8~0",
+       "group": 12,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "st",
+        0
+       ]
+      },
+      {
+       "code": "bat_bunt_possible",
+       "template": "XBAT-08-1",
+       "text": "バントの可能性を考慮した。処理しやすい打球を見込むストレートを使う。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 0,
+       "delta": 0.000336,
+       "at": 129,
+       "source": "request@129/35/8~0",
+       "group": 37,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "st",
+        0
+       ]
+      },
+      {
+       "code": "ahead_attack",
+       "template": "COUNT-02-3",
+       "text": "状況：ストライク先行で投手有利／狙い：ストレートで早めに追い込む",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 0,
+       "delta": 0.000001,
+       "at": 129,
+       "source": "request@129/35/8~0",
+       "group": 0,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "st",
+        0
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/42/29/C/G",
+     "id": "2005/R/42/29/C/G:35:3:p2:p44:p321:0",
+     "pa": 35,
+     "n": 3,
+     "team": "G",
+     "req": [
+      "st",
+      0
+     ],
+     "ag": [
+      "st",
+      0
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "prior_setup",
+       "template": "HISTORY-05-1",
+       "text": "前打席で意識させた球がある。その記憶を利用して別の球を選ぶ。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 7,
+       "delta": 0.003395,
+       "at": 130,
+       "source": "request@130/35/0~7",
+       "group": 15,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        7
+       ]
+      },
+      {
+       "code": "bat_zone_sample_sparse",
+       "template": "XBAT-06-3",
+       "text": "細かなコース別データの標本が少ないため、弱点を断定せずストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 7,
+       "delta": 0.000762,
+       "at": 130,
+       "source": "request@130/35/0~7",
+       "group": 37,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        7
+       ]
+      },
+      {
+       "code": "recv_miss_catch",
+       "template": "XRECV-06-3",
+       "text": "要求から外れた場合の捕球の難しさも考慮したため、処理可能性の高いストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 7,
+       "delta": 0.000571,
+       "at": 130,
+       "source": "request@130/35/0~7",
+       "group": 40,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        7
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/45/37/G/D",
+     "id": "2005/R/45/37/G/D:71:1:p2:p48:p150:0",
+     "pa": 71,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "sl",
+      5
+     ],
+     "ag": [
+      "sl",
+      5
+     ],
+     "reject": 1,
+     "reason": [
+      {
+       "code": "ump_side",
+       "template": "UMPIRE-02-3",
+       "text": "状況：内角側の境界判定が広い可能性／狙い：そのコースを使う",
+       "phase": "request",
+       "candidate": 18,
+       "alternative": 17,
+       "delta": 0.00611,
+       "at": 300,
+       "source": "request@300/71/18~17",
+       "group": 18,
+       "ca": [
+        "sl",
+        5
+       ],
+       "aa": [
+        "sl",
+        4
+       ]
+      },
+      {
+       "code": "command_good",
+       "template": "COMMAND-01-5",
+       "text": "着目点：当日の制球が安定していると推定。選択方針：境界付近を狙う。",
+       "phase": "request",
+       "candidate": 18,
+       "alternative": 17,
+       "delta": 0.003275,
+       "at": 300,
+       "source": "request@300/71/18~17",
+       "group": 5,
+       "ca": [
+        "sl",
+        5
+       ],
+       "aa": [
+        "sl",
+        4
+       ]
+      },
+      {
+       "code": "count_00_swing_prior",
+       "template": "XCOUNT-02-3",
+       "text": "初球から強く振る傾向を警戒。そこで、甘いコースを避けてスライダーで入る。",
+       "phase": "request",
+       "candidate": 18,
+       "alternative": 17,
+       "delta": 0.00244,
+       "at": 300,
+       "source": "request@300/71/18~17",
+       "group": 33,
+       "ca": [
+        "sl",
+        5
+       ],
+       "aa": [
+        "sl",
+        4
+       ]
+      },
+      {
+       "code": "agree_reject_risky",
+       "template": "XAGREE-07-1",
+       "text": "投手の代案は長打や四球の危険が大きいと評価した。別候補のスライダーで合意する。",
+       "phase": "agreement",
+       "candidate": 18,
+       "alternative": 35,
+       "delta": 0.009333,
+       "at": 300,
+       "source": "agreement@300/71/18~35",
+       "group": 41,
+       "ca": [
+        "sl",
+        5
+       ],
+       "aa": [
+        "fk",
+        9
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/45/37/G/D",
+     "id": "2005/R/45/37/G/D:71:2:p2:p48:p150:0",
+     "pa": 71,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      3
+     ],
+     "ag": [
+      "st",
+      3
+     ],
+     "reject": 1,
+     "reason": [
+      {
+       "code": "side_avoid_hot",
+       "template": "SIDE-05-4",
+       "text": "判断材料は「打者の得意な側を警戒」。方針は「反対側の外角を使う」。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 5,
+       "delta": 0.004129,
+       "at": 301,
+       "source": "request@301/71/3~5",
+       "group": 8,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "height_avoid_hot",
+       "template": "HEIGHT-06-5",
+       "text": "着目点：打者の得意な高さを警戒。選択方針：別の高さを選ぶ。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 5,
+       "delta": 0.002929,
+       "at": 301,
+       "source": "request@301/71/3~5",
+       "group": 9,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "pitch_new_reliever_unknown",
+       "template": "XPITCH-10-3",
+       "text": "交代直後で新しい投手の当日の状態がまだ分からないため、制球しやすいストレートから状態を確認する。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 5,
+       "delta": 0.000813,
+       "at": 301,
+       "source": "request@301/71/3~5",
+       "group": 36,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "agree_reject_risky",
+       "template": "XAGREE-07-2",
+       "text": "別候補のストレートで合意する。判断根拠：投手の代案は長打や四球の危険が大きいと評価した。",
+       "phase": "agreement",
+       "candidate": 3,
+       "alternative": 23,
+       "delta": 0.009333,
+       "at": 301,
+       "source": "agreement@301/71/3~23",
+       "group": 41,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "sl",
+        10
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/45/37/G/D",
+     "id": "2005/R/45/37/G/D:71:3:p2:p48:p150:0",
+     "pa": 71,
+     "n": 3,
+     "team": "G",
+     "req": [
+      "st",
+      1
+     ],
+     "ag": [
+      "st",
+      1
+     ],
+     "reject": 1,
+     "reason": [
+      {
+       "code": "side_avoid_hot",
+       "template": "SIDE-05-5",
+       "text": "着目点：打者の得意な側を警戒。選択方針：反対側の高めを使う。",
+       "phase": "request",
+       "candidate": 1,
+       "alternative": 5,
+       "delta": 0.001161,
+       "at": 302,
+       "source": "request@302/71/1~5",
+       "group": 8,
+       "ca": [
+        "st",
+        1
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "height_avoid_hot",
+       "template": "HEIGHT-06-1",
+       "text": "打者の得意な高さを警戒。別の高さを選ぶ。",
+       "phase": "request",
+       "candidate": 1,
+       "alternative": 5,
+       "delta": 0.001161,
+       "at": 302,
+       "source": "request@302/71/1~5",
+       "group": 9,
+       "ca": [
+        "st",
+        1
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "abe_weak",
+       "template": "ABE-03",
+       "text": "有効な弱点が見つかったので布石を短縮して勝負する。",
+       "phase": "request",
+       "candidate": 1,
+       "alternative": 5,
+       "delta": 0.00058,
+       "at": 302,
+       "source": "request@302/71/1~5",
+       "group": 20,
+       "ca": [
+        "st",
+        1
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "agree_catcher_retain",
+       "template": "XAGREE-04-3",
+       "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したストレートで合意する。",
+       "phase": "agreement",
+       "candidate": 1,
+       "alternative": 37,
+       "delta": 0.028,
+       "at": 302,
+       "source": "agreement@302/71/1~37",
+       "group": 41,
+       "ca": [
+        "st",
+        1
+       ],
+       "aa": [
+        "fk",
+        11
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/45/37/G/D",
+     "id": "2005/R/45/37/G/D:71:4:p2:p48:p150:0",
+     "pa": 71,
+     "n": 4,
+     "team": "G",
+     "req": [
+      "st",
+      4
+     ],
+     "ag": [
+      "st",
+      4
+     ],
+     "reject": 1,
+     "reason": [
+      {
+       "code": "safe_threeball_center_exception",
+       "template": "XSAFE-02-3",
+       "text": "四球回避の価値が中央の危険を上回ると評価。そこで、例外的に中央のストレートを要求する。",
+       "phase": "request",
+       "candidate": 4,
+       "alternative": 5,
+       "delta": 0.00175,
+       "at": 303,
+       "source": "request@303/71/4~5",
+       "group": 42,
+       "ca": [
+        "st",
+        4
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "pitch_new_reliever_unknown",
+       "template": "XPITCH-10-2",
+       "text": "制球しやすいストレートから状態を確認する。判断根拠：交代直後で新しい投手の当日の状態がまだ分からない。",
+       "phase": "request",
+       "candidate": 4,
+       "alternative": 5,
+       "delta": 0.000243,
+       "at": 303,
+       "source": "request@303/71/4~5",
+       "group": 36,
+       "ca": [
+        "st",
+        4
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "side_avoid_hot",
+       "template": "SIDE-05-1",
+       "text": "打者の得意な側を警戒。反対側のど真ん中を使う。",
+       "phase": "request",
+       "candidate": 4,
+       "alternative": 5,
+       "delta": 0.000118,
+       "at": 303,
+       "source": "request@303/71/4~5",
+       "group": 8,
+       "ca": [
+        "st",
+        4
+       ],
+       "aa": [
+        "st",
+        5
+       ]
+      },
+      {
+       "code": "agree_reject_risky",
+       "template": "XAGREE-07-1",
+       "text": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。",
+       "phase": "agreement",
+       "candidate": 4,
+       "alternative": 9,
+       "delta": 0.009333,
+       "at": 303,
+       "source": "agreement@303/71/4~9",
+       "group": 41,
+       "ca": [
+        "st",
+        4
+       ],
+       "aa": [
+        "st",
+        9
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/46/39/G/H",
+     "id": "2005/R/46/39/G/H:12:1:p2:p47:p450:0",
+     "pa": 12,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "ch",
+      3
+     ],
+     "ag": [
+      "st",
+      7
+     ],
+     "reject": 2,
+     "reason": [
+      {
+       "code": "setup_slow",
+       "template": "SETUP-04-4",
+       "text": "判断材料は「速球を決め球候補に設定」。方針は「緩い球で速度差を作る」。",
+       "phase": "request",
+       "candidate": 42,
+       "alternative": 6,
+       "delta": 0.006791,
+       "at": 47,
+       "source": "request@47/12/42~6",
+       "group": 11,
+       "ca": [
+        "ch",
+        3
+       ],
+       "aa": [
+        "st",
+        6
+       ]
+      },
+      {
+       "code": "tan_tunnel_setup",
+       "template": "TAN-11",
+       "text": "ストレートとの軌道の違いを生かすため、先にチェンジアップを見せる。",
+       "phase": "request",
+       "candidate": 42,
+       "alternative": 6,
+       "delta": 0.006791,
+       "at": 47,
+       "source": "request@47/12/42~6",
+       "group": 45,
+       "ca": [
+        "ch",
+        3
+       ],
+       "aa": [
+        "st",
+        6
+       ]
+      },
+      {
+       "code": "tan_setup",
+       "template": "TAN-01",
+       "text": "次のストレートを生かすために先に異なる軌道を見せる。",
+       "phase": "request",
+       "candidate": 42,
+       "alternative": 6,
+       "delta": 0.006791,
+       "at": 47,
+       "source": "request@47/12/42~6",
+       "group": 21,
+       "ca": [
+        "ch",
+        3
+       ],
+       "aa": [
+        "st",
+        6
+       ]
+      },
+      {
+       "code": "agree_limit_fallback",
+       "template": "XAGREE-08-2",
+       "text": "再評価したストレートで合意する。判断根拠：合意形成を続けるより安全な候補を選ぶ必要がある。",
+       "phase": "agreement",
+       "candidate": 7,
+       "alternative": 6,
+       "delta": 0.028,
+       "at": 47,
+       "source": "agreement@47/12/7~6",
+       "group": 41,
+       "ca": [
+        "st",
+        7
+       ],
+       "aa": [
+        "st",
+        6
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/47/41/F/G",
+     "id": "2005/R/47/41/F/G:18:1:p2:p970:p499:0",
+     "pa": 18,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      3
+     ],
+     "ag": [
+      "st",
+      3
+     ],
+     "reject": 1,
+     "reason": [
+      {
+       "code": "abe_inside",
+       "template": "ABE-05",
+       "text": "内角の勝負機会を評価してストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 8,
+       "delta": 0.00241,
+       "at": 48,
+       "source": "request@48/18/3~8",
+       "group": 20,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        8
+       ]
+      },
+      {
+       "code": "no_out_efficiency",
+       "template": "OUTS-01-3",
+       "text": "状況：無死で出塁拡大を防ぎたい／狙い：確実にアウトを取る方針で勝負する",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 8,
+       "delta": 0.000148,
+       "at": 48,
+       "source": "request@48/18/3~8",
+       "group": 13,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        8
+       ]
+      },
+      {
+       "code": "safe_candidate_tie",
+       "template": "XSAFE-10-3",
+       "text": "有力候補の期待損失に大きな差がないため、捕手の配球方針に沿ってストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 8,
+       "delta": 0.000049,
+       "at": 48,
+       "source": "request@48/18/3~8",
+       "group": 42,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        8
+       ]
+      },
+      {
+       "code": "agree_catcher_retain",
+       "template": "XAGREE-04-2",
+       "text": "再提案したストレートで合意する。判断根拠：投手の代案より捕手側の候補を有効と評価した。",
+       "phase": "agreement",
+       "candidate": 3,
+       "alternative": 8,
+       "delta": 0.028,
+       "at": 48,
+       "source": "agreement@48/18/3~8",
+       "group": 41,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        8
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/47/41/F/G",
+     "id": "2005/R/47/41/F/G:18:2:p2:p970:p499:0",
+     "pa": 18,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      7
+     ],
+     "ag": [
+      "st",
+      7
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "runner_first_dp",
+       "template": "RUNNER-01-1",
+       "text": "一塁に走者がいて二死未満。併殺を意識してゴロを狙う。",
+       "phase": "request",
+       "candidate": 7,
+       "alternative": 18,
+       "delta": 0.00518,
+       "at": 49,
+       "source": "request@49/18/7~18",
+       "group": 12,
+       "ca": [
+        "st",
+        7
+       ],
+       "aa": [
+        "sl",
+        5
+       ]
+      },
+      {
+       "code": "best_pitch",
+       "template": "WEAPON-01-1",
+       "text": "シャープのストレートは得意球。球質を生かして勝負する。",
+       "phase": "request",
+       "candidate": 7,
+       "alternative": 18,
+       "delta": 0.0035,
+       "at": 49,
+       "source": "request@49/18/7~18",
+       "group": 4,
+       "ca": [
+        "st",
+        7
+       ],
+       "aa": [
+        "sl",
+        5
+       ]
+      },
+      {
+       "code": "abe_finish",
+       "template": "ABE-07",
+       "text": "決め球が通用する状態のため早期決着を狙う。",
+       "phase": "request",
+       "candidate": 7,
+       "alternative": 18,
+       "delta": 0.001922,
+       "at": 49,
+       "source": "request@49/18/7~18",
+       "group": 20,
+       "ca": [
+        "st",
+        7
+       ],
+       "aa": [
+        "sl",
+        5
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/48/45/G/BW",
+     "id": "2005/R/48/45/G/BW:37:1:p2:p47:p553:0",
+     "pa": 37,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      8
+     ],
+     "ag": [
+      "st",
+      8
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "abe_inside",
+       "template": "ABE-05",
+       "text": "内角の勝負機会を評価してストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 27,
+       "delta": 0.0033,
+       "at": 138,
+       "source": "request@138/37/8~27",
+       "group": 20,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "ct",
+        1
+       ]
+      },
+      {
+       "code": "runner_first_dp",
+       "template": "RUNNER-01-4",
+       "text": "判断材料は「一塁に走者がいて二死未満」。方針は「併殺を意識してゴロを狙う」。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 27,
+       "delta": 0.002442,
+       "at": 138,
+       "source": "request@138/37/8~27",
+       "group": 12,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "ct",
+        1
+       ]
+      },
+      {
+       "code": "best_pitch",
+       "template": "WEAPON-01-4",
+       "text": "判断材料は「久保 裕也のストレートは得意球」。方針は「球質を生かして勝負する」。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 27,
+       "delta": 0.00165,
+       "at": 138,
+       "source": "request@138/37/8~27",
+       "group": 4,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "ct",
+        1
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/48/45/G/BW",
+     "id": "2005/R/48/45/G/BW:61:1:p2:p51:p560:0",
+     "pa": 61,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      8
+     ],
+     "ag": [
+      "st",
+      8
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "ump_side",
+       "template": "UMPIRE-02-5",
+       "text": "着目点：低め内角側の境界判定が広い可能性。選択方針：そのコースを使う。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 43,
+       "delta": 0.00611,
+       "at": 232,
+       "source": "request@232/61/8~43",
+       "group": 18,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "fk",
+        4
+       ]
+      },
+      {
+       "code": "setup_fast",
+       "template": "SETUP-03-5",
+       "text": "着目点：遅いスライダーを候補に設定。選択方針：直球を見せる。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 43,
+       "delta": 0.00611,
+       "at": 232,
+       "source": "request@232/61/8~43",
+       "group": 11,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "fk",
+        4
+       ]
+      },
+      {
+       "code": "low_ground",
+       "template": "HEIGHT-03-2",
+       "text": "低めのストレートで打ち取る。根拠：低めでゴロが見込める。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 43,
+       "delta": 0.004521,
+       "at": 232,
+       "source": "request@232/61/8~43",
+       "group": 9,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "fk",
+        4
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/48/45/G/BW",
+     "id": "2005/R/48/45/G/BW:61:2:p2:p51:p560:0",
+     "pa": 61,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      8
+     ],
+     "ag": [
+      "st",
+      8
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "abe_inside",
+       "template": "ABE-05",
+       "text": "内角の勝負機会を評価してストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 3,
+       "delta": 0.006261,
+       "at": 233,
+       "source": "request@233/61/8~3",
+       "group": 20,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "st",
+        3
+       ]
+      },
+      {
+       "code": "ump_side",
+       "template": "UMPIRE-02-1",
+       "text": "低め内角側の境界判定が広い可能性。そのコースを使う。",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 3,
+       "delta": 0.006261,
+       "at": 233,
+       "source": "request@233/61/8~3",
+       "group": 18,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "st",
+        3
+       ]
+      },
+      {
+       "code": "low_ground",
+       "template": "HEIGHT-03-3",
+       "text": "状況：低めでゴロが見込める／狙い：低めのストレートで打ち取る",
+       "phase": "request",
+       "candidate": 8,
+       "alternative": 3,
+       "delta": 0.004633,
+       "at": 233,
+       "source": "request@233/61/8~3",
+       "group": 9,
+       "ca": [
+        "st",
+        8
+       ],
+       "aa": [
+        "st",
+        3
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    },
+    {
+     "key": "2005/R/49/47/Bu/G",
+     "id": "2005/R/49/47/Bu/G:7:1:p2:p970:p690:0",
+     "pa": 7,
+     "n": 1,
+     "team": "G",
+     "req": [
+      "st",
+      0
+     ],
+     "ag": [
+      "st",
+      0
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "outside_contact",
+       "template": "SIDE-04-3",
+       "text": "状況：外角で弱い打球が見込める／狙い：外角で打ち取る",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 2,
+       "delta": 0.003283,
+       "at": 32,
+       "source": "request@32/7/0~2",
+       "group": 8,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        2
+       ]
+      },
+      {
+       "code": "bat_zone_sample_sparse",
+       "template": "XBAT-06-3",
+       "text": "細かなコース別データの標本が少ないため、弱点を断定せずストレートを選ぶ。",
+       "phase": "request",
+       "candidate": 0,
+       "alternative": 2,
+       "delta": 0.000498,
+       "at": 32,
+       "source": "request@32/7/0~2",
+       "group": 37,
+       "ca": [
+        "st",
+        0
+       ],
+       "aa": [
+        "st",
+        2
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "foul",
+     "result": ""
+    },
+    {
+     "key": "2005/R/49/47/Bu/G",
+     "id": "2005/R/49/47/Bu/G:7:2:p2:p970:p690:0",
+     "pa": 7,
+     "n": 2,
+     "team": "G",
+     "req": [
+      "st",
+      2
+     ],
+     "ag": [
+      "st",
+      2
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "setup_fast",
+       "template": "SETUP-03-2",
+       "text": "直球を見せる。根拠：遅いスライダーを候補に設定。",
+       "phase": "request",
+       "candidate": 2,
+       "alternative": 44,
+       "delta": 0.006424,
+       "at": 33,
+       "source": "request@33/7/2~44",
+       "group": 11,
+       "ca": [
+        "st",
+        2
+       ],
+       "aa": [
+        "fk",
+        5
+       ]
+      },
+      {
+       "code": "tan_setup",
+       "template": "TAN-01",
+       "text": "次のスライダーを生かすために先に異なる軌道を見せる。",
+       "phase": "request",
+       "candidate": 2,
+       "alternative": 44,
+       "delta": 0.006424,
+       "at": 33,
+       "source": "request@33/7/2~44",
+       "group": 21,
+       "ca": [
+        "st",
+        2
+       ],
+       "aa": [
+        "fk",
+        5
+       ]
+      },
+      {
+       "code": "run_fast_first",
+       "template": "XRUN-07-3",
+       "text": "一塁走者のスタートを警戒。そこで、送球準備と両立できるストレートを要求する。",
+       "phase": "request",
+       "candidate": 2,
+       "alternative": 44,
+       "delta": 0.001413,
+       "at": 33,
+       "source": "request@33/7/2~44",
+       "group": 38,
+       "ca": [
+        "st",
+        2
+       ],
+       "aa": [
+        "fk",
+        5
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "ball",
+     "result": ""
+    },
+    {
+     "key": "2005/R/49/47/Bu/G",
+     "id": "2005/R/49/47/Bu/G:7:3:p2:p970:p690:0",
+     "pa": 7,
+     "n": 3,
+     "team": "G",
+     "req": [
+      "st",
+      3
+     ],
+     "ag": [
+      "st",
+      3
+     ],
+     "reject": 0,
+     "reason": [
+      {
+       "code": "outside_contact",
+       "template": "SIDE-04-5",
+       "text": "着目点：外角で弱い打球が見込める。選択方針：外角で打ち取る。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 4,
+       "delta": 0.003728,
+       "at": 34,
+       "source": "request@34/7/3~4",
+       "group": 8,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        4
+       ]
+      },
+      {
+       "code": "bat_zone_sample_sparse",
+       "template": "XBAT-06-2",
+       "text": "弱点を断定せずストレートを選ぶ。判断根拠：細かなコース別データの標本が少ない。",
+       "phase": "request",
+       "candidate": 3,
+       "alternative": 4,
+       "delta": 0.000673,
+       "at": 34,
+       "source": "request@34/7/3~4",
+       "group": 37,
+       "ca": [
+        "st",
+        3
+       ],
+       "aa": [
+        "st",
+        4
+       ]
+      }
+     ],
+     "source": "C",
+     "forced": true,
+     "exception": null,
+     "k": "inplay",
+     "result": "BUNT"
+    }
+   ],
+   "err": null
+  }
+ }
+}

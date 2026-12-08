@@ -14,3 +14,62 @@ EXIT quick_160 0 end=03:45:36 others_end=[9]
 EXIT qcmp22 0
 ちがう所 0
 ==> fix2_160 03:45:36 others=[13]
+EXIT fix2_160 0 end=03:51:07 others_end=[7]
+PASS C6-a CI-239 規則の条件 c10・ballsAhead（ボール先行）の理由で、カウントを 0-2 に書きかえ → cond {"row":"2004/R/89/137/S/G:2:2:p347:p396:p7:0","code":"two_ball_zone","flagged":["cond"]}
+PASS C6-a CI-249 前の球の結果（ファウル・空振り・見逃し）を使う理由で、前の球を書きかえ（同じ対戦の前の行の結果をボールに）→ cond {"row":"2004/R/89/137/S/G:1:7:p347:
+PASS C6-a CI-259 規則の条件 dp（併殺が取れる：一塁走者・2アウト未満）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:6:3:p2:p46:p351:0","code":"runner_first_dp","f
+PASS C6-a CI-260 規則の条件 third・scoring（得点圏）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:8:2:p2:p46:p361:0","code":"run_scoring_position_gap","flagged":["cond"]}
+PASS C6-a CI-261 規則の条件 loaded・three・full の理由で、走者を無し・カウントを 0-0 に書きかえ → cond {"row":"2004/R/89/137/S/G:11:8:p347:p396:p6:0","code":"three_ball_control","flagged":["
+UNVERIFIED C6-a CI-265 条件 合意の規則の条件 zoneOnly・pitchOnly（コースだけ・球種だけ変えた）の理由で、合意の球種と区画を両方書きかえ → cond（本物の記録に例が無�
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）�
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+159 {'PASS': 31, 'UNVERIFIED': 1} 160 {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_160 03:51:07 others=[7]
+EXIT memo_160 0 end=03:59:18 others_end=[11]
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"},"after":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":0,"n":23}
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+159 {'PASS': 4, 'INFO': 1} 160 {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+==> own2_160 03:59:18 others=[7]
+EXIT own2_160 0 end=04:00:42 others_end=[7]
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4",
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+CI4_OWN2_DONE
+EXIT own2_cmp 0
+159 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 160 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
+==> shA_159 04:00:42 others=[7]
+EXIT shA_159 0 end=04:03:03 others_end=[11]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":3.3306690738754696e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2�
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+FAIL A-T8d {"recs":500,"miss":0,"reactBad":0,"dqNeg":0,"verBad":500,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-R-0-T-C-g2|2004/R/
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":15,"INFO":2,"FAIL":1}
+==> shA_160 04:03:03 others=[11]
+EXIT shA_160 0 end=04:07:00 others_end=[9]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":2.220446049250313e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2ア
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+FAIL A-T8d {"recs":500,"miss":0,"reactBad":0,"dqNeg":0,"verBad":500,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-R-0-T-C-g2|2004/R/
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":15,"INFO":2,"FAIL":1}
+EXIT shA_cmp 0
+159 {'PASS': 15, 'INFO': 2, 'FAIL': 1} 160 {'PASS': 15, 'INFO': 2, 'FAIL': 1}
+合否がちがう 0
+==> n1_159 04:07:00 others=[10]

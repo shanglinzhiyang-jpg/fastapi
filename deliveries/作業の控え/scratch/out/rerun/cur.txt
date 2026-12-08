@@ -255,11 +255,15 @@ out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf5 0 end=21:52:53 others_end=[3]
 out/ci4a4b/ci4a4_b.out:EXIT ui_O57zf6 0 end=21:54:23 others_end=[3]
 out/ci4a5/a5_b.out:==> go 02:21:23
 out/ci4a5/a5_b.out:==> go 02:30:22
+out/ci4a5/a5_b.out:EXIT gc_ze7_1 0 end=04:01:07 others_end=[7]
+out/ci4a5/a5_b.out:EXIT gc_zf6_1 0 end=04:03:37 others_end=[13]
+out/ci4a5/a5_b.out:EXIT gc_zf6sh_1 0 end=04:06:05 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_ze7_1 0 end=02:39:41 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_ze7_2 0 end=03:08:02 others_end=[7]
 out/ci4a5/a5_b.out:EXIT perf_ze7_3 0 end=03:14:38 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_ze7_4 0 end=03:18:34 others_end=[9]
 out/ci4a5/a5_b.out:EXIT perf_ze7_5 0 end=03:22:24 others_end=[8]
+out/ci4a5/a5_b.out:EXIT perf_ze7_6 0 end=03:54:21 others_end=[9]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_1 0 end=02:53:53 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_2 0 end=03:03:27 others_end=[11]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_3 0 end=03:12:36 others_end=[8]
@@ -470,23 +474,37 @@ out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2011F_101.json","b":"idk1_2011F
 out/ci4b12/b12pre_lane.out:LG_OK
 out/ci4b12/b12t_a.out:EXIT fix2_160 0 end=03:51:07 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT fix2_cmp 0
+out/ci4b12/b12t_a.out:EXIT memo_160 0 end=03:59:18 others_end=[11]
+out/ci4b12/b12t_a.out:EXIT memo_cmp 0
+out/ci4b12/b12t_a.out:EXIT own2_160 0 end=04:00:42 others_end=[7]
+out/ci4b12/b12t_a.out:EXIT own2_cmp 0
 out/ci4b12/b12t_a.out:EXIT qcmp22 0
 out/ci4b12/b12t_a.out:EXIT quick_160 0 end=03:45:36 others_end=[9]
 out/ci4b12/b12t_a.out:EXIT same_hl 0 end=03:40:55 others_end=[9]
+out/ci4b12/b12t_a.out:EXIT shA_159 0 end=04:03:03 others_end=[11]
+out/ci4b12/b12t_a.out:EXIT shA_160 0 end=04:07:00 others_end=[9]
+out/ci4b12/b12t_a.out:EXIT shA_cmp 0
 out/ci4b12/b12t_a.out:EXIT t7r_159 0 end=03:25:02 others_end=[8]
 out/ci4b12/b12t_a.out:EXIT t7r_160 0 end=03:29:06 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT b1ui_zg3 0 end=03:26:49 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT mk_saves 0 end=03:24:43 others_end=[11]
 out/ci4b12/b12t_b.out:EXIT perf_zg2_1 0 end=03:45:28 others_end=[9]
+out/ci4b12/b12t_b.out:EXIT perf_zg2b_1 0 end=04:00:26 others_end=[7]
 out/ci4b12/b12t_b.out:EXIT perf_zg3_1 0 end=03:48:32 others_end=[8]
+out/ci4b12/b12t_b.out:EXIT perf_zg3_2 0 end=04:02:32 others_end=[11]
+out/ci4b12/b12t_b.out:EXIT perf_zg3sh_1 0 end=03:56:39 others_end=[8]
+out/ci4b12/b12t_b.out:EXIT perf_zg3sh_2 0 end=04:04:58 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT qa_O57zg3 0 end=03:41:51 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT qa_diff 0
 out/ci4b12/b12t_b.out:EXIT sh_O57zg3_d0 0 end=03:32:01 others_end=[13]
 out/ci4b12/b12t_b.out:EXIT sh_O57zg3_d1 0 end=03:31:00 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT lgr_2004G_301 0 end=03:34:34 others_end=[10]
+out/ci4b12/b12val_lane.out:EXIT lgr_2011F_301 0 end=04:05:57 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless157 0 end=03:27:44 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless160 0 end=03:31:56 others_end=[12]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_hl_b1v0 0 end=03:18:05 others_end=[14]
+out/ci4b12/b12val_lane.out:EXIT val_2011F_301_headless157 0 end=03:53:23 others_end=[9]
+out/ci4b12/b12val_lane.out:EXIT val_2011F_301_headless160 0 end=04:02:12 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2011F_301_hl_b1v0 0 end=03:45:53 others_end=[8]
 out/ci4b12/b12val_lane.out:LG_OK
 out/ci4b12/build_B12K1.out:BUILD_B12_DONE B12K1 02:15:44
@@ -1068,6 +1086,7 @@ out/r112/started.txt:r112 resume1 02:30:22
 out/r112/started.txt:r112 start 00:05:53
 out/r112/wait_go.out:R112-DONE 02:58:44
 out/r112/wait_go.out:r112 start 00:05:53
+out/r113/p61_done.txt:P61-DONE
 out/r113/started.txt:r113 start 02:58:53
 out/r113/wait_go.out:r113 start 02:58:53
 out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 02:30:22
@@ -1257,9 +1276,34 @@ out/s33/s33_a.out:EXIT unit_zg1 0 end=03:31:44
 out/s33/s33_a.out:EXIT unit_zg2 0 end=03:31:44
 out/s33/s33_a.out:S33_A_DONE 03:31:50
 out/s33/s33_b.out:EXIT clockprobe 0 end=03:42:38 others_end=[9]
+out/s33/s33_b.out:EXIT t3_O57zf4_d0_c1 0 end=03:55:34 others_end=[10]
+out/s33/s33_b.out:EXIT t3_O57zf4_d0_c2 0 end=04:01:01 others_end=[7]
 out/s33/s33_b.out:EXIT t3_O57zf4_d1_c1 0 end=03:45:09 others_end=[9]
 out/s33/s33_b.out:EXIT t3_O57zf4_d1_c2 0 end=03:47:34 others_end=[8]
+out/s33/s33_b.out:EXIT t3_O57zf5_d0 0 end=04:03:26 others_end=[8]
+out/s33/s33_b.out:EXIT t3_O57zf5_d1 0 end=04:02:10 others_end=[8]
+out/s33/s33_b.out:EXIT t3_O57zg1_d1 0 end=04:04:36 others_end=[8]
+out/s33/s33_b.out:EXIT t3_O57zg2_d1 0 end=04:06:43 others_end=[8]
 out/s33/s33_b.out:S33_CLOCKPROBE savingLeft 0 dot-npb.O57zf4.html draw 1 AB 1 CD 0 CE 4 clock 1 unexplained 0 cond1 true cond2 true exclude ["/ai1035Arc/g/#/at"]
+out/s34/build.out:BUILD_S34_DONE O57zg4 03:38:07
+out/s34/build.out:EXIT rbc 0
+out/s34/build.out:FIX_S34_OK 2
+out/s34/ref_lane.out:EXIT ref_157 0 end=04:07:06
+out/s34/ref_lane.out:EXIT ref_162 0 end=04:03:08
+out/s34/ref_lane.out:S34_REF_DONE 04:07:06
+out/s34/s34_a.out:EXIT cache_157 0 end=04:00:50 others_end=[7]
+out/s34/s34_a.out:EXIT cache_162 0 end=03:59:27 others_end=[7]
+out/s34/s34_a.out:EXIT unit_zg2 0 end=03:51:43
+out/s34/s34_a.out:EXIT unit_zg4 0 end=03:51:43
+out/s34/s34_a.out:S34_CACHE {"hd":"headless157","save":"s32_2y.json","y0":2005,"yearsBefore":[2005,2004],"before":{"cacheKeys":["2004","2005"],"np04":267667,"np05":275867,"bytes04":6558419,"yChars04":3346205,"bytes05":6
+out/s34/s34_a.out:S34_CACHE {"hd":"headless162","save":"s32_2y.json","y0":2005,"yearsBefore":[2005,2004],"before":{"cacheKeys":["2004","2005"],"np04":267667,"np05":275867,"bytes04":6558419,"yChars04":3346205,"bytes05":6
+out/s34/s34_a.out:UNIT_FAIL 2
+out/s34/s34_a.out:UNIT_PASS 17
+out/s34/s34_b.out:EXIT perf_zg2_1 0 end=04:06:19 others_end=[8]
+out/s34/s34_b.out:EXIT sh_O57zg4_d0 0 end=04:01:34 others_end=[11]
+out/s34/s34_b.out:EXIT sh_O57zg4_d1 0 end=03:59:38 others_end=[7]
+out/s34/s34_b.out:EXIT ui_O57zg4_1y 0 end=04:02:48 others_end=[8]
+out/s34/s34_b.out:EXIT ui_O57zg4_2y 0 end=04:03:55 others_end=[8]
 work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54
