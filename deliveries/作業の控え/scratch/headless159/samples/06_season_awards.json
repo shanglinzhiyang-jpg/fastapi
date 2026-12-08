@@ -1,0 +1,9 @@
+{
+  "save": "kurose1995.json",
+  "commands": [
+    { "command": "finishSeason", "requestId": "h95-100" },
+    { "command": "finishPostseason", "requestId": "h95-101" },
+    { "command": "runAwards", "requestId": "h95-102" },
+    { "command": "getAwards" }
+  ]
+}

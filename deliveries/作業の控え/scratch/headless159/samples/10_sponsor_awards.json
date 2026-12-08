@@ -1,0 +1,7 @@
+{
+  "save": "kurose1995.json",
+  "commands": [
+    { "command": "getSponsorAwards" },
+    { "command": "getAwards" }
+  ]
+}
