@@ -1,0 +1,30 @@
+## 乱数の関数の数（b1t1_rng.py mods_O57zg3 → mods_O57zg5）
+もとだけにあるファイル []
+新しい版だけにあるファイル []
+乱数の関数の数がちがう所 0
+B1-T1(乱数) PASS
+## モジュールの差
+Files work/ci4b12/mods_O57zg3/tm_O53_99_zzci4b.js and work/ci4b13/mods_O57zg5/tm_O53_99_zzci4b.js differ
+## 1035 の区間の sha256（manifest の final1035_sha256）
+O57zg3 "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+O57zg5 "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+T1_1035 SAME
+## HTML の差（O57zg3 → O57zg5）と zzci4b の区間
+区間 135922〜136371
+135952,135954c135952,135954 136041,136044c136041,136044 136055c136055,136057 
+T1_HTML_OUTSIDE 0
+## engine.js の差（headless163 → headless164。もとは O57zg2 なので B-1-2 の差もふくむ）と（headless160 → headless164。B-1-3 だけの差）
+区間 109901〜110350・全体 113808 行
+1c1 109931,109933c109931,109935 109936c109938 110017a110020,110036 110039c110058 110051c110070 113788c113807 
+T1_ENGINE_OUTSIDE 0
+1c1 109931,109933c109931,109933 110020,110023c110020,110023 110034c110034,110036 113805c113807 
+## README の差（headless163 → headless164）と「CI4 本体 第A段」の節
+節 365〜382
+366c366 372c372 376,377c376,377 382c382 
+T1_README_OUTSIDE 0
+## headless163 と engine.js・README.md 以外のファイル
+T1_OTHER_FILES 0
+## refused・WARNING
+T1_REFUSED 0
+## HTML の sha256
+b8511fc04e398ebaab6a699a28bf3e1c23103c7366319c7a8f62f1567c8924f5
