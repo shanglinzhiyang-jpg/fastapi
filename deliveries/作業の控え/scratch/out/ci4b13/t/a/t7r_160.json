@@ -1,0 +1,101 @@
+{
+ "hd": "headless160",
+ "seed": 31,
+ "pre": 2,
+ "excluded": [
+  "us"
+ ],
+ "v": {
+  "done": [
+   true,
+   true
+  ],
+  "restored": {
+   "inning": {
+    "inning": 2,
+    "half": "top"
+   },
+   "rng": {
+    "mode": "same"
+   }
+  },
+  "pre": [
+   3730,
+   3730
+  ],
+  "total": [
+   5524,
+   5524
+  ],
+  "added": [
+   1794,
+   1794
+  ],
+  "shaWithoutUs": [
+   "53df0c15448c2029",
+   "53df0c15448c2029"
+  ],
+  "firstDiffWithoutUs": null,
+  "usPresent": [
+   1794,
+   1794
+  ],
+  "dropped": [
+   0,
+   0
+  ],
+  "lgGames": [
+   6,
+   7
+  ],
+  "lgWithValue": 6,
+  "lgKeyNull": 0,
+  "lgBad": [],
+  "lgBadN": 0,
+  "hookErr": [
+   0,
+   0
+  ],
+  "save": [
+   "e1989b8dca122de0",
+   "e1989b8dca122de0"
+  ],
+  "liveErr": [
+   null,
+   null
+  ],
+  "round": [
+   2,
+   2
+  ]
+ },
+ "ref": {
+  "fullJsonSame": false,
+  "diffKeysFull": {
+   "us": 1772
+  },
+  "firstDiffFull": {
+   "i": 0
+  }
+ },
+ "st": "PASS",
+ "E": {
+  "st": "未確認",
+  "done": true,
+  "reload": {
+   "armed": true,
+   "done": 0,
+   "err": null
+  },
+  "liveErr": null,
+  "round": 2,
+  "ownRoundA": 2,
+  "gamesE": 6,
+  "common": 6,
+  "onlyE": 0,
+  "differ": 0,
+  "maxRel": 0,
+  "diffs": [],
+  "hookErr": 0
+ }
+}

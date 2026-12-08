@@ -1,1 +1,5 @@
 heavy.sh: hl を待つ（見積もりの合計 11200 MiB＋4000／上限 13500・空き 14201 MiB・browser 1 big 0 zh 1 meas 0 hl 0）
+heavy.sh: hl を 967 秒待って始めた
+PASS B13-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"shaWithoutUs":["53df0c15448c2029","53df0c15448c2029"],"firstDiffWithoutUs":null,"usPresent":[1794,1794],"dropped":[0,0],"lgGames":[6,7],"lgWithValue":6,"lgKeyNull":0,"lgBad":[],"lgBadN":0,"hookErr":[0,0],"save":["e1989b8dca122de0","e1989b8dca122de0"],"liveErr":[null,null],"round":[2,2]}
+OBS_E 未確認 {"reload":{"armed":true,"done":0,"err":null},"round":2,"gamesE":6,"common":6,"differ":0,"maxRel":0,"first":null}
+B13T7R_DONE

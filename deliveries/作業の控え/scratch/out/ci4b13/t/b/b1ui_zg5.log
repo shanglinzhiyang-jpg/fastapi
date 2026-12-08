@@ -1,0 +1,6 @@
+heavy.sh: browser を待つ（見積もりの合計 8000 MiB＋2600／上限 13500・空き 12707 MiB・browser 0 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 6 秒待って始めた
+B1UI A {"found":true,"records":9280,"misN":0,"n":{"summary":9,"games":3,"pitches":40},"more":{"button":true,"rows":282,"want":282},"allGames":{"sel":true,"rows":20,"want":20},"hashSame":true,"arcWait":{"ms":672,"saving":0},"nErr":0}
+B1UI B {"found":true,"records":0,"n":{"summary":0,"games":0,"pitches":0},"hashSame":true,"arcWait":{"ms":0,"saving":0},"nErr":0}
+B1UI C {"found":true,"records":0,"n":{"summary":0,"games":0,"pitches":0},"hashSame":true,"arcWait":{"ms":0,"saving":0},"nErr":0}
+B1UI_DONE
