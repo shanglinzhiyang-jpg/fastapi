@@ -1,0 +1,12 @@
+==> build B12K1 02:15:25
+PATCH_B12_OK ci4s-v2 K=今のまま
+SYNTAX OK
+Files work/s32/mods_O57zg2/tm_O53_99_zzci4b.js and work/ci4b12/mods_B12K1/tm_O53_99_zzci4b.js differ
+ALREADY
+B12K1 5078ce51a1f61744
+EXIT rbc 0
+html diff lines 25 removed 4
+engine diff lines 29 removed 6
+"output_sha256": "5078ce51a1f61744a094668065c7eff1794a540e806fcde176e7a542b84e7412"
+refused/WARNING 0
+BUILD_B12_DONE B12K1 02:15:44

@@ -1,4 +1,6 @@
 // CI4 本体B-1 の係数合わせ（計画 deliveries/CI4/本体B/CI4_BODY_B_PLAN.md §7.3・§7.8）。書いた時刻はファイルの保存の時刻を見ること。
+// 版2（本体B-1-2、計画 CI4_BODY_B12_PLAN.md §3）：--start <K の JSON> で、はじめの値を v0 でなく渡した係数にできる（K0 に重ねる）。照合は組み立ての係数 _test.K で行う
+//   （場面を書いた組み立ての評価の係数。版1 は B1K0〔_test.K＝K0〕だったので K0 で照合していた。同じ組み立てなら版1と同じ照合）。全部の係数を <out>_Kfull.json にも書く。探し方・止め方は版1と同じ。版1は ci4_fit.v1.js。
 // node --max-old-space-size=6000 ci4_fit.js <headlessDir（B1K0：_test.evaluate(v,K) のある組み立て）> <out.json> <cap1.jsonl.gz> [cap2 …] [--probe] [--rounds 4]
 //  ・ci4_cal.js --capture が書いた場面（_test.view の写し・実投球 q・結果の印 q.k・合意した狙い agr・照合の値 chk）を読む。
 //  ・照合：読みなおした view で、着いた所の6区分（v0 の係数）が書いたときの値 chk と同じか（差の最大）。速い道（model→term→rowsAt の根のカウントの行）が
@@ -9,7 +11,7 @@
 //    足した値を試し、損失が 1e-6 より下がれば動かす。全部の係数を1周で1回。損失の下がりが 1e-5 より小さい周で止める（最大 --rounds 周）。範囲の外には動かさない。
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const a = process.argv.slice(2), flags = new Set(a.filter(x => x.startsWith('--'))), opt = (k, d) => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : d; };
-const pos = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1] === '--rounds'));
+const pos = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && (a[i - 1] === '--rounds' || a[i - 1] === '--start')));
 const [hd, outF, ...caps] = pos; const ROUNDS = Number(opt('rounds', 4)), PROBE = flags.has('--probe');
 if (!hd || !outF || !caps.length) { console.error('usage: node ci4_fit.js <hd> <out.json> <cap.jsonl.gz>… [--probe] [--rounds 4]'); process.exit(2); }
 const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
@@ -24,7 +26,9 @@ const t0 = process.hrtime.bigint(), sec = () => Number((process.hrtime.bigint() 
 (async () => {
   const H = new DotHeadless({ seed: 1, quiet: true }); await H.run({ command: 'newSeason', args: { team: 'G' } });
   const T = H.ev('CI4SH_API')._test; if (!T || !T.K0 || typeof T.rowsAt !== 'function') throw new Error('_test.K0・rowsAt が無い（B1K0 の組み立てを使うこと）');
-  const K0 = Object.assign({}, T.K0);
+  const K0 = Object.assign({}, T.K0), KC = Object.assign({}, T.K || T.K0), SJ = opt('start', null);
+  const KS = SJ ? Object.assign({}, K0, (j => j.K || j)(JSON.parse(fs.readFileSync(SJ, 'utf8')))) : Object.assign({}, K0);
+  for (const p of Object.keys(K0)) if (!Number.isFinite(KS[p])) throw new Error('はじめの値が数でない ' + p);
   // 場面を読む
   const SC = [], perFile = {}; let bad = { noQ: 0, badK: 0, badJZ: 0, typeMis: 0 };
   for (const f of caps) {
@@ -43,8 +47,8 @@ const t0 = process.hrtime.bigint(), sec = () => Number((process.hrtime.bigint() 
   const nll = (p, k) => { let s = 0; for (const x of p) s += Math.max(0, x); return -Math.log(Math.max(EPS, Math.max(0, p[k]) / (s || 1))); };
   // 照合
   let chkN = 0, chkMax = 0, fastN = 0, fastMax = 0;
-  for (const c of SC) if (Array.isArray(c.chk)) { const p = act6(rootRow(c.v, K0).R0, c.id); chkN++; for (let i = 0; i < 6; i++) chkMax = Math.max(chkMax, Math.abs(p[i] - c.chk[i])); }
-  for (let i = 0; i < SC.length && fastN < 200; i += Math.max(1, Math.floor(SC.length / 200))) { const c = SC[i], R = T.evaluate(c.v, K0), F = rootRow(c.v, K0).R0; fastN++; for (let t = 0; t < F.length; t++) fastMax = Math.max(fastMax, Math.abs(F[t] - R.R0[t])); }
+  for (const c of SC) if (Array.isArray(c.chk)) { const p = act6(rootRow(c.v, KC).R0, c.id); chkN++; for (let i = 0; i < 6; i++) chkMax = Math.max(chkMax, Math.abs(p[i] - c.chk[i])); }
+  for (let i = 0; i < SC.length && fastN < 200; i += Math.max(1, Math.floor(SC.length / 200))) { const c = SC[i], R = T.evaluate(c.v, KC), F = rootRow(c.v, KC).R0; fastN++; for (let t = 0; t < F.length; t++) fastMax = Math.max(fastMax, Math.abs(F[t] - R.R0[t])); }
   console.log('CHECK chk', chkN, chkMax.toExponential(2), 'fast', fastN, fastMax.toExponential(2));
   const check = { chkN, chkMax, fastN, fastMax, ok: chkN > 0 && chkMax < 1e-4 && fastMax < 1e-12 };
   if (!check.ok) { fs.writeFileSync(outF, JSON.stringify({ check, bad, perFile, n: SC.length, stop: '照合が合わない' }, null, 1)); console.log('FIT_STOP check'); process.exit(1); }
@@ -66,10 +70,10 @@ const t0 = process.hrtime.bigint(), sec = () => Number((process.hrtime.bigint() 
       console.log('ROUND', r, L.toFixed(6), 'gain', (Lr - L).toExponential(2)); if (Lr - L < 1e-5) break; }
     return { K, L, hist };
   };
-  const K = Object.assign({}, K0);
-  const A = search(K, GA, lossAct, L0a), L1g0 = lossAgr(K), B = search(K, GB, lossAgr, L1g0);
+  const K = Object.assign({}, KS), LSa = SJ ? lossAct(K) : L0a, LSg = SJ ? lossAgr(K) : L0g; if (SJ) console.log('START act', LSa.toFixed(6), 'agr', LSg.toFixed(6), sec() + 's');
+  const A = search(K, GA, lossAct, LSa), L1g0 = lossAgr(K), B = search(K, GB, lossAgr, L1g0);
   const out = { check, bad, perFile, n: SC.length, nAgr: SA.length, v0: { K: K0, act: L0a, agr: L0g, actBySrc: bySrc(K0, oneAct, SC), agrBySrc: bySrc(K0, oneAgr, SA) },
-    fit: { K, act: A.L, agrAfterA: L1g0, agr: B.L, actBySrc: bySrc(K, oneAct, SC), agrBySrc: bySrc(K, oneAgr, SA) }, moves: { act: A.hist, agr: B.hist }, rounds: ROUNDS, evals: nEval, sec: sec() };
-  fs.writeFileSync(outF, JSON.stringify(out, null, 1)); fs.writeFileSync(outF.replace(/\.json$/, '') + '_K.json', JSON.stringify(Object.fromEntries(Object.keys(K0).filter(p => K[p] !== K0[p]).map(p => [p, K[p]])), null, 1));
+    fit: { K, act: A.L, agrAfterA: L1g0, agr: B.L, actBySrc: bySrc(K, oneAct, SC), agrBySrc: bySrc(K, oneAgr, SA) }, start: SJ ? { file: path.basename(SJ), K: KS, act: LSa, agr: LSg } : null, checkK: KC, moves: { act: A.hist, agr: B.hist }, rounds: ROUNDS, evals: nEval, sec: sec() };
+  fs.writeFileSync(outF, JSON.stringify(out, null, 1)); fs.writeFileSync(outF.replace(/\.json$/, '') + '_K.json', JSON.stringify(Object.fromEntries(Object.keys(K0).filter(p => K[p] !== K0[p]).map(p => [p, K[p]])), null, 1)); fs.writeFileSync(outF.replace(/\.json$/, '') + '_Kfull.json', JSON.stringify(K, null, 1));
   console.log('FIT act', L0a.toFixed(6), '->', A.L.toFixed(6), 'agr', L0g.toFixed(6), '->', B.L.toFixed(6), 'evals', nEval, sec() + 's'); console.log('FIT_DONE'); process.exit(0);
 })().catch(e => { console.error('ERR', e.stack); process.exit(1); });
