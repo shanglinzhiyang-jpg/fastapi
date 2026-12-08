@@ -20,11 +20,21 @@
 #        どちらでもない物は一覧に書く。
 #  ・P8：見本は新しい文面を選んだ文から取る（--sample）。基準は同じ（n ≧ 300・ship・事実の誤り 0・不自然 ≦ 3%・水増し 0）。加えて、新しい文面のある意味の全部から見本を取ったこと（p8_sample.json の coverage）。
 #  ・P12：PRG-0 と同じ基準（比べる土台は O57zh2a・headless170a）。
+# PRG-0 の P15（独立した審査。判定 fix・中 5・軽 4）と組み立ての試しでの直し（計画 §10 D18。どれも PRG-1 の正式の試験の前。厳しくする向きだけ）：
+#  ・版は O57zh3b・headless171b（O57zh3a はコースの区分で 1035 の区間の関数を呼んでいた＝P1 の FAIL。O57zh3a は残す）。P1 の区間の関数の名前は「const a=…,b=z=>…」の2つめ以降も数える。
+#  ・P4：単体に F7（主体は段で決まる・forced は tactic）・F14（近い文の組を避ける）・U6（コースの区分の写しが 1035 と同じ）・U7（近い文の組の形）を足して必須にする。
+#  ・P5：主体は段で決める（要求 C・合意 P）。tactic と forced のくいちがい 0（tacticBad）。forced の行の理由の数を出す。
+#  ・P6：シーズンごとに判定（8 シーズンの合算で隠さない）。各シーズンで Repeat-8（文字の完全一致）≦ 2% かつ 1035 より小さい、
+#        かつ近い文の反復（prg2_near.py：重複の門と同じ定義を画面の文どうしに当てる。窓は gz の seq で作る）が 1035 の記録の文より小さい。
+#        gz で数えた完全一致の数が、シーズンの道具の数（rep.prg2）と同じでなければ FAIL（窓の作りのくいちがい）。近い文の組の鍵で数えた数（道具）も出す。
+#  ・P7：発火確認済み（試合）＝試合で選ばれ（ok）、深い監査の不成立の欄が「空の並び」（無い＝None は確かめていないので数えない）、nw.badV 0。
+#        確かめられなかった条件（audit.skip）が空の発火が1回でもある物（全部の条件を確かめた）を別に数える。
+#        合格：登録 ≧ 1,500、新しい文面の 90% 以上が試合で発火確認済み、試合＋場面で 95% 以上、確かめの不成立のある発火 0。
 import json, os, sys, re, gzip, glob, random, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))   # 道具/（prg2_lib）
 SCR = '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad'
-HTML_NEW = os.path.join(SCR, 'out', 'dot-npb.O57zh3a.html')
+HTML_NEW = os.path.join(SCR, 'out', 'dot-npb.O57zh3b.html')
 MOD = os.path.join(HERE, 'tm_O53_99_zzci4r.js')
 P2DIR = os.path.dirname(os.path.dirname(HERE))
 DIC = os.path.join(P2DIR, '辞書')
@@ -51,7 +61,8 @@ def chk(o, cid):
         if c.get('id') == cid: return c
     return None
 # 深い監査の不成立の欄（記録の行の audit.fail）は並び。空の並び・なし・0 を「通った」とする（計画 §10 D17。版1は空の並びを通らないと数えていた）
-AOK = lambda f: f is None or f == 0 or (isinstance(f, list) and not f)
+AOK = lambda f: isinstance(f, list) and not f   # D18：空の並びだけ（None＝確かめていない物は通さない）
+SKIP0 = lambda f: isinstance(f, list) and not f
 def gz_rows(n):
     p = os.path.join(D, n + '.games.jsonl.gz')
     if not os.path.exists(p): return None
@@ -152,7 +163,7 @@ else:
     if g.get('outside_factory_identical') is not True: bad.append('outside_factory_identical が真でない')
     if g.get('final1035_only_det_pow_rewrites') is not True and g.get('final1035_identical') is not True: bad.append('1035 の区間が決まった書きかえ以外で変わった')
     if not g.get('final1035_sha256') or g.get('final1035_sha256') != gb.get('final1035_sha256'): bad.append('凍結区間の sha256 が土台とちがう')
-    if b.get('name') != 'O57zh3a': bad.append(f'版が O57zh3a でない：{b.get("name")}')
+    if b.get('name') != 'O57zh3b': bad.append(f'版が O57zh3b でない：{b.get("name")}')
     if b.get('base') != BASE: bad.append(f'土台が {BASE} でない：{b.get("base")}')
     if sorted(b.get('moduleDiff', [])) != sorted(['tm_O53_99_zzci4a.js', 'tm_O53_99_zzci4r.js']): bad.append('モジュールの差が zzci4a・zzci4r でない：' + str(b.get('moduleDiff')))
     hd = set(b.get('headlessDiff', []))
@@ -165,6 +176,7 @@ else:
         h = open(HTML_NEW, encoding='utf-8').read(); m = open(MOD, encoding='utf-8').read()
         reg = h[h.index('const AI1035 = Object.freeze('): h.index('function simGameGen(ctx, home, away, opt = {}) {')]
         names = set(re.findall(r'\bfunction\s+([A-Za-z_$][\w$]*)\s*\(', reg)) | set(re.findall(r'\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>', reg))
+        names |= set(re.findall(r'[,;]\s*([A-Za-z_$][\w$]*)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>', reg))  # D18：「const a=…,b=z=>…」の2つめ以降も数える（厳しくする向き）
         code = re.sub(r'//[^\n]*', '', m)
         calls = sorted({n for n in names if re.search(r'(?<![\w$.])' + re.escape(n) + r'\s*\(', code)})
         frw = re.findall(r'FINAL_RULES\s*(?:\[[^\]]*\]|\.[\w$]+)*\s*=(?!=)', code)
@@ -255,13 +267,13 @@ else:
     res = UN.get('res') or {}
     F = {k: v for k, v in res.items() if re.match(r'^F\d+_', k)}; U = {k: v for k, v in res.items() if re.match(r'^U\d+_', k)}
     fb = [k for k, v in F.items() if not v.get('pass')]
-    NEED = ['F8b_exception_kinds_no_reason', 'F13_skip_templates_not_selected', 'A1_atoms_fixture', 'A2_row_slots_fixture', 'N0_dict_has_new', 'N1_new_meaning_gating', 'N2_new_variant_requires', 'E1_decision_snapshot_equals_record']
+    NEED = ['F8b_exception_kinds_no_reason', 'F13_skip_templates_not_selected', 'A1_atoms_fixture', 'A2_row_slots_fixture', 'N0_dict_has_new', 'N1_new_meaning_gating', 'N2_new_variant_requires', 'E1_decision_snapshot_equals_record', 'U6_zone_copy_equals_1035', 'F7_forced_actor_by_phase', 'F14_near_dup_avoided', 'U7_near_map']
     lackN = [k for k in NEED if k not in res]; badN = [k for k in NEED if k in res and not res[k].get('pass')]
     cov = ['CI-234（F5）', 'CI-237〜247 のカウントの事実（A1 の原子・N2 の requires）', 'CI-248〜250 の前の球（A1：前の球は同じ打席の直前の行だけ）', 'CI-253〜255 の打者・投手の交代（A1 newBatter・newPitcher）',
-           'CI-259〜261 の走者・アウト（A1 dpPossible・r3・loaded）', 'CI-264〜267（N1 の段・F7 forced＝M）', 'CI-268 例外（F8・F8b）', 'CI-272（F1）', 'CI-273（F2）', 'CI-274・275（F9・F12）', '新しい意味の出る／出てはいけない（N1）']
+           'CI-259〜261 の走者・アウト（A1 dpPossible・r3・loaded）', 'CI-264〜267（N1 の段・F7 主体は段・forced は tactic）', 'CI-268 例外（F8・F8b）', 'CI-272（F1）', 'CI-273（F2）', 'CI-274・275（F9・F12）', '新しい意味の出る／出てはいけない（N1）']
     if len(F) < 13: put('P4', 'FAIL', f'単体の場面 F がそろわない：{sorted(F)}')
     elif fb or lackN or badN: put('P4', 'FAIL', '；'.join((['落ちた場面：' + ','.join(fb + badN)] if fb or badN else []) + (['無い場面：' + ','.join(lackN)] if lackN else [])))
-    else: put('P4', 'PARTIAL', 'PRG-1 の場面（F1〜F13・F8b・A1・A2・N0〜N2・E1）は全部 PASS。§6.1 の残り（S.・O. の家族の意味が要る CI-256〜258・262・263・269〜271 など）は PRG-2 から', {'covered': cov, 'F': sorted(F), 'N': NEED})
+    else: put('P4', 'PARTIAL', 'PRG-1 の場面（F1〜F14・F8b・A1・A2・N0〜N2・E1・U6・U7）は全部 PASS。§6.1 の残り（S.・O. の家族の意味が要る CI-256〜258・262・263・269〜271 など）は PRG-2 から', {'covered': cov, 'F': sorted(F), 'N': NEED})
     ub = [k for k, v in U.items() if not v.get('pass')]
     st = T('p3_selftest.log') or ''
     if len(U) < 5: put('U', 'FAIL', f'U1〜U5 がそろわない：{sorted(U)}')
@@ -300,8 +312,9 @@ else:
         cen = a.get('center') or {}
         if cen.get('slot') or cen.get('words'): e.append(f'中央 slot {cen.get("slot")}・words {cen.get("words")}')
         cl = a.get('cls') or {}
-        for k in ('exc', 'phase', 'actorBad', 'forcedNotM'):
+        for k in ('exc', 'phase', 'actorBad', 'tacticBad'):
             if cl.get(k): e.append(f'分類 {k} {cl[k]}')
+        if 'tacticBad' not in cl: e.append('分類 tacticBad の数が無い（道具が古い）')
         # PRG-1 の足し（計画 §10 D11・D13・D16）
         nw = a.get('nw') or {}
         for k in ('reqBad', 'ruleBad', 'anchorBad', 'phaseBad', 'mReqBad', 'fbBad', 'onceBad', 'mutexBad', 'unknown', 'center'):
@@ -337,12 +350,29 @@ else:
         if a0.get('reasons') or h0.get('errors') or (a0.get('lost', 0) + a0.get('games', 0)) < 10: bad.append(f'h0（AI1）：理由 {a0.get("reasons")}・誤り {len(h0.get("errors") or [])}・進めた試合 {a0.get("lost", 0) + a0.get("games", 0)}')
     put('P5', 'FAIL' if bad else 'PASS', '；'.join(bad) or f'8 シーズンで (a)(b)(c) 0・(d) PRG2 の通らない数 ≦ 1035 の記録の文・出力の無い理由 0・誤り 0・strict の自動の中央の主張 0・分類のまちがい 0（例外の行の出力 0）・新しい文面の確かめ（requires・規則・anchor・段・forbids・1回・mutex・差し込み・中央）0（新しい文面を選んだ理由 {newSel}）・原子の照らし 0・E1 0・選ばない文面 0・辞書が同じ・AI の設定の組 4 つ・AI1 は理由 0', {'seasons': per})
     put('D7', 'FAIL' if A[1] or not A[0] else 'PASS', f'A（記録の文面に固定）：数えた理由 {A[0]}・記録の文と同じでない {A[1]}', {'A': A})
+    # P6（D18）：シーズンごと。文字の完全一致（道具の rep）と、近い文（gz から prg2_near で数える）
+    import prg2_near as NEARMOD
+    nrm, p6bad, p6per = NEARMOD.Near(), [], {}
+    for s in SEASONS:
+        r_ = (HS[s].get('agg') or {}).get('rep') or {}; n_ = r_.get('n') or 0
+        gzp = os.path.join(D, s + '.games.jsonl.gz')
+        if not n_: p6bad.append(f'{s}：分母 0'); continue
+        if not os.path.exists(gzp): p6bad.append(f'{s}：gz が無い'); continue
+        ns = NEARMOD.season(gzp, nr=nrm); rp_, ro_ = r_.get('prg2', 0) / n_, r_.get('orig', 0) / n_
+        p6per[s] = {'opts': HS[s].get('opts'), 'n': n_, 'exactPrg2': rp_, 'exactOrig': ro_, 'nearPrg2_text': ns['rate']['nearP'], 'nearOrig_text': ns['rate']['nearO'],
+                    'nearKeyPrg2（道具・組の鍵）': (r_.get('nearKeyPrg2') or 0) / n_, 'nearKeyOrig（道具・組の鍵）': (r_.get('nearKeyOrig') or 0) / n_, 'nearFlag（モジュールの印）': (r_.get('nearFlag') or 0) / n_,
+                    'gzExactPrg2': ns['exactP'], 'gzN': ns['n'], 'approx': ns['approx'], 'allReasons': ns['rateAll'], 'nearEx': ns['ex'][:4]}
+        e_ = []
+        if ns['approx']: e_.append('gz に seq が無い（窓を作れない）')
+        if ns['n'] != n_ or ns['exactP'] != r_.get('prg2', 0) or ns['exactO'] != r_.get('orig', 0): e_.append(f'窓のくいちがい：gz の完全一致 {ns["exactP"]}/{ns["exactO"]}/{ns["n"]}・道具 {r_.get("prg2")}/{r_.get("orig")}/{n_}')
+        if rp_ > 0.02: e_.append(f'完全一致 {rp_:.4%} > 2%')
+        if not rp_ < ro_: e_.append(f'完全一致 {rp_:.4%} が 1035 {ro_:.4%} より小さくない')
+        if ns['rate']['nearP'] is None or not ns['rate']['nearP'] < ns['rate']['nearO']: e_.append(f'近い文 {ns["rate"]["nearP"]} が 1035 {ns["rate"]["nearO"]} より小さくない')
+        if e_: p6bad.append(f'{s}：' + '・'.join(e_))
     n = rep['n']
-    if not n: put('P6', 'FAIL', '分母（選べる文面が2つ以上の理由）が 0')
-    else:
-        rp, ro = rep['prg2'] / n, rep['orig'] / n
-        put('P6', 'PASS' if rp <= 0.02 and rp < ro else 'FAIL', f'Repeat-8：PRG2 {rp:.4%}（{rep["prg2"]}/{n}）・1035 の記録の文 {ro:.4%}（{rep["orig"]}/{n}）。基準 ≦ 2% かつ 1035 より小さい',
-            {'rep': dict(rep), 'clausesPrg2（参考）': rep['clPrg2'] / n, 'clausesOrig（参考）': rep['clOrig'] / n})
+    put('P6', 'FAIL' if p6bad or not n else 'PASS', '；'.join(p6bad) or 'シーズンごとに Repeat-8（文字の完全一致）≦ 2% かつ 1035 より小さい・近い文の反復（重複の門の定義）が 1035 より小さい・gz と道具の窓が同じ',
+        {'perSeason': p6per, 'sum（参考。合否はシーズンごと）': {'n': n, 'prg2': rep.get('prg2'), 'orig': rep.get('orig'), 'rateP': rep['prg2'] / n if n else None, 'rateO': rep['orig'] / n if n else None},
+         'note': '「節の集まり」（clPrg2・clOrig）は「。」で切って並べただけで、計画 §4 の節の定義ではない（PRG-0 の P15 の指摘4）。合否にも参考にも使わない'})
 
 # P7 数の報告（PRG-1：計画 §4・§10 D13 の数を分けて出し、段の目標で合否）
 def reg_sets():
@@ -370,6 +400,7 @@ if missS or bj is None: miss('P7', missS + ([] if bj else ['build.json']))
 else:
     REG_EX, REG_NEW, NEW_TEXT, NEW_MEAN = reg_sets()
     firedOk, confAudit, firedM, uniq, rowsN, distinctM, distinctO = set(), set(), collections.Counter(), set(), 0, 0, 0
+    confFull, auditNone = set(), collections.Counter()
     gzMiss = []; badV = collections.Counter()
     for s in SEASONS:
         for k, v in (((HS[s].get('agg') or {}).get('nw') or {}).get('badV') or {}).items(): badV[k] += v
@@ -382,7 +413,10 @@ else:
                 for y in rs:
                     if y[6] == 1:
                         firedOk.add(y[1]); firedM[y[0]] += 1; uniq.add(y[4])
-                        if AOK(y[10]): confAudit.add(y[1])
+                        if AOK(y[10]):
+                            confAudit.add(y[1])
+                            if SKIP0(y[11]): confFull.add(y[1])
+                        elif y[10] is None: auditNone[y[1]] += 1
     if gzMiss: miss('P7', gzMiss)
     else:
         res = (UN or {}).get('res') or {}
@@ -395,11 +429,15 @@ else:
         badFired = sorted(v for v in REG_NEW if v in firedOk and badV.get(v))
         confEx = confAudit & REG_EX
         regTotal = len(REG_EX) + len(REG_NEW); rate = (len(confNewGames) + len(fixtureOnly)) / len(REG_NEW) if REG_NEW else 0
+        gameRate = len(confNewGames) / len(REG_NEW) if REG_NEW else 0
         newMeans = {NEW_MEAN[v] for v in REG_NEW}
         fm = {m for m in firedM}
         info = {'registered': {'existing': len(REG_EX), 'new': len(REG_NEW), 'total': regTotal, 'buildJson': bj.get('registered')},
                 'firedConfirmed': {'existing_realGames': len(confEx), 'new_realGames': len(confNewGames), 'new_fixtureOnly': len(fixtureOnly), 'new_neither': len(neither), 'new_neitherList': neither,
-                                   'new_rate（試合＋場面）': rate, 'new_firedButFailedCheck': badFired, 'denominatorNew': len(REG_NEW)},
+                                   'new_rate（試合＋場面）': rate, 'new_rate（試合だけ）': gameRate, 'new_firedButFailedCheck': badFired, 'denominatorNew': len(REG_NEW),
+                                   'new_realGames_allCondsChecked（skip の無い発火あり）': len(confNewGames & confFull), 'new_realGames_partialOnly（どの発火にも skip あり）': len(confNewGames - confFull),
+                                   'existing_realGames_allCondsChecked': len(confEx & confFull), 'auditNone（確かめの欄が無い発火。数えない）': sum(auditNone.values()),
+                                   'definition': '試合＝ok かつ audit.fail が空の並び（None は数えない）かつ nw.badV 0。全部の条件を確かめた＝そのうち audit.skip も空の並びの発火が1回以上'},
                 'meaningCodes': {'R': (bj.get('existing') or {}).get('meanings'), 'new': (bj.get('added') or {}).get('meanings'), 'meaningsWithNewVariants': len(newMeans),
                                  'firedMeanings_R': len({m for m in fm if m.startswith('R.')}), 'firedMeanings_new': len({m for m in fm if not m.startswith('R.')}), 'byFamily（登録した新しい文面）': bj.get('byFamily')},
                 'duplicates': {'dupRejected（完全一致・差し込みだけ・語順だけ・Jaccard）': bj.get('dupRejected'), 'gateRejected（言いかえだけ・ほか）': bj.get('rejected')},
@@ -410,6 +448,7 @@ else:
         bad = []
         if regTotal < 1500: bad.append(f'登録数 {regTotal} が 1,500 に届かない')
         if rate < 0.95: bad.append(f'新しい文面の発火確認済み（試合＋場面）{rate:.4f} が 95% に届かない')
+        if gameRate < 0.90: bad.append(f'新しい文面の発火確認済み（試合だけ）{gameRate:.4f} が 90% に届かない')
         if badFired: bad.append(f'試合で選ばれたが確かめの不成立のある新しい文面 {len(badFired)}')
         put('P7', 'FAIL' if bad else 'PASS', '；'.join(bad) or f'登録 {regTotal}（既存 {len(REG_EX)}・新 {len(REG_NEW)}）・新しい文面の発火確認済み：試合 {len(confNewGames)}・場面だけ {len(fixtureOnly)}・どちらでもない {len(neither)}（{rate:.2%}）・意味 R {info["meaningCodes"]["R"]}＋新 {info["meaningCodes"]["new"]}・重複の門と無効の数を出した', info)
 

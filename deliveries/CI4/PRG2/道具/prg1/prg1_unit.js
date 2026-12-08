@@ -91,7 +91,12 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
   const rr = g0.rows.find(x => x && x.reason && x.reason.length);
   H.w.__F7 = { key: 'F7', rows: [{ ...rr, id: 'F7:0', forced: true }, { ...rr, id: 'F7:1', exception: 'MANUAL', reason: [] }] };
   const f7 = E('JSON.parse(JSON.stringify(prg2Reasons({ S: { ai1035: { recent: [window.__F7] } }, L: window.__N.L }, { audit: false })))').games[0].rows;
-  put('F7_forced_actor_M', f7.length >= 1 && f7[0].reasons.length && f7[0].reasons.every(y => y.actor === 'M'), { actors: f7[0] && f7[0].reasons.map(y => y.actor) });
+  // F7（計画 §10 D18 で直した）：forced の行（作戦・指示がからんだ球）でも、理由の主体は段で決まる（要求 C・合意 P）。forced は行の tactic で出す。監督の指定の球（例外）は理由が無い
+  const f7n = E('JSON.parse(JSON.stringify(prg2Reasons({ S: { ai1035: { recent: [{ key: "F7n", rows: [{ ...window.__F7.rows[0], id: "F7n:0", forced: false }] }] } }, L: window.__N.L }, { audit: false })))').games[0].rows;
+  const f7want = r => r.reasons.map(y => y.phase === 'agreement' ? 'P' : 'C');
+  put('F7_forced_actor_by_phase', f7.length >= 1 && f7[0].reasons.length > 0 && JSON.stringify(f7[0].reasons.map(y => y.actor)) === JSON.stringify(f7want(f7[0])) && f7[0].tactic === true && !f7[0].reasons.some(y => y.actor === 'M')
+    && f7n.length === 1 && f7n[0].tactic === false && JSON.stringify(f7n[0].reasons.map(y => y.actor)) === JSON.stringify(f7want(f7n[0])),
+    { actors: f7[0] && f7[0].reasons.map(y => y.actor), phases: f7[0] && f7[0].reasons.map(y => y.phase), tactic: f7[0] && f7[0].tactic, ctrlTactic: f7n[0] && f7n[0].tactic });
   put('F8_exception_no_reason', !f7.some(x => x.id === 'F7:1'), { rows: f7.map(x => x.id) });
   // F8b（計画 §10 D15）：4 つの例外の値それぞれで、理由のある行に PRG2 の理由 0（ヘッドレスの命令の選ぶ／記録・詳細ログの一球の頁）。生中継の投げる前（判断の物の exception）でも文が記録のまま（元の物を返す）。比べの行（例外なし）は出る
   H.w.__F8 = { key: 'F8', rows: ['MANUAL', 'MANAGER', 'CENTER-02', 'FORK-HIGH'].map((e, i) => ({ ...rr, id: 'F8:' + i, exception: e })).concat([{ ...rr, id: 'F8:9', exception: null }]) };
@@ -186,6 +191,32 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     const bad = []; for (const [nm, x, pv, pv2, lt, want] of C) { const got = [...prg2Atoms(x, pv, pv2, lt)].sort(), w = [...want].sort(); if (JSON.stringify(got) !== JSON.stringify(w)) bad.push({ nm, got, want: w }); }
     return { n: C.length, badN: bad.length, bad }; })()`);
   put('A1_atoms_fixture', a1.n >= 27 && a1.badN === 0, a1);
+  // U6：モジュールのコースの区分（PRG2_ZN）が 1035 の区間の finalHigh・finalLow・finalInner・finalOuter と、全部のコースと左右で同じ（計画 §10 D18。試験の側だけが区間の関数を呼ぶ）
+  const u6 = E(`(() => { const bad = []; let n = 0; for (let z = 0; z <= 12; z++) for (const sd of ['R', 'L']) { n++;
+      const a = [finalHigh(z), finalLow(z), finalInner(z, sd), finalOuter(z, sd)].map(Boolean), b = [PRG2_ZN.high(z), PRG2_ZN.low(z), PRG2_ZN.inner(z, sd), PRG2_ZN.outer(z, sd)].map(Boolean);
+      if (JSON.stringify(a) !== JSON.stringify(b)) bad.push({ z, sd, a, b }); } return { n, badN: bad.length, bad }; })()`);
+  put('U6_zone_copy_equals_1035', u6.n === 26 && u6.badN === 0, u6);
+  // U7：近い文の組（PRG2_NEAR。計画 §10 D18）の形：鍵と代表がどれも辞書の文面、代表は自分自身を指す、数が組み立ての数と同じ、組は同じ規則（か、その規則にむすんだ新しい意味）の中だけ
+  const u7 = E(`(() => { const X = prg2Index(), ids = new Set([...X.tpl.keys(), ...X.newIds]), keys = Object.keys(PRG2_NEAR), bad = [];
+      const ruleOf = id => { const T = X.tpl.get(id); if (T) return [T.rule[0]]; const V = PRG2_NEW_VARIANTS.find(v => v.variantId === id); if (!V) return []; if (V.meaningId.startsWith('R.')) return [V.meaningId.slice(2)]; const M = X.newM.get(V.meaningId); return M ? M.anchor : []; };
+      const reps = new Map(); for (const k of keys) { const r = PRG2_NEAR[k]; if (!ids.has(k) || !ids.has(r)) bad.push(['id', k, r]); else if (PRG2_NEAR[r] !== r) bad.push(['rep', k, r]); const L = reps.get(r) || []; L.push(k); reps.set(r, L); }
+      for (const [r, L] of reps) { if (L.length < 2) bad.push(['single', r]); const rr = ruleOf(r); if (!L.every(k => ruleOf(k).some(c => rr.includes(c)))) bad.push(['rule', r, L.slice(0, 4)]); }
+      return { members: keys.length, clusters: reps.size, build: PRG2_BUILD.near || null, badN: bad.length, bad: bad.slice(0, 10) }; })()`);
+  put('U7_near_map', u7.members > 0 && u7.badN === 0 && !!u7.build && u7.build.members === u7.members && u7.build.clusters === u7.clusters, u7);
+  // F14：近い文の組を避ける（D18）。差し込みの無い規則で、組（2つ以上）と組の外の文面がある物を探し、直前の行に組の文面の文と鍵を入れると、組の外を選ぶ（40 行）。
+  //      直前の行に全部の組の鍵を入れると、文字の完全一致だけを避けて選び（今までの選び方）、印 near が立ち、excluded は立たない
+  const f14 = E(`(() => { const X = prg2Index(), o = { found: null, n: 0, bad: [], fb: null };
+      for (const [code, R] of X.rules) { const ts = R.rule[6].map(t => X.tpl.get(t[0]));
+        if (ts.length < 3 || ts.some(T => T.slots.length || PRG2_SKIP_TPL.has(T.id)) || (X.newR.get('R.' + code) || []).length || (X.anchor.get(code) || []).length) continue;
+        const ks = ts.map(T => prg2NK(T.id)), cnt = {}; ks.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; }); const kc = Object.keys(cnt).find(k => cnt[k] >= 2);
+        if (!kc || Object.keys(cnt).length < 2) continue;
+        const mem = ts.filter((T, i) => ks[i] === kc), A = mem[0], B = mem[1]; o.found = { code, A: A.id, B: B.id, n: ts.length, keys: Object.keys(cnt).length };
+        for (let i = 0; i < 40; i++) { const y = prg2Reason({ code, phase: R.rule[3], template: A.id, text: A.text }, 'F14:' + i, new Set([B.text, prg2NK(B.id)]), 'select', null); o.n++;
+          if (!y.ok || prg2NK(y.variantId) === kc || y.near || y.text === B.text) o.bad.push([i, y.variantId, y.near]); }
+        const y2 = prg2Reason({ code, phase: R.rule[3], template: A.id, text: A.text }, 'F14:x', new Set(ts.map(T => prg2NK(T.id))), 'select', null); o.fb = { ok: y2.ok, near: y2.near, excluded: y2.excluded, v: y2.variantId };
+        break; }
+      return o; })()`);
+  put('F14_near_dup_avoided', !!f14.found && f14.n === 40 && f14.bad.length === 0 && !!f14.fb && f14.fb.ok && f14.fb.near === true && f14.fb.excluded === false, f14);
   // A2：行の欄の差し込み
   const a2 = E(`(() => { const z6 = lvCourse(6, 'R'), C = [
       [{ before: [0, 0] }, {}], [{ before: [2, 1], outs: 1, mask: 5, inn: 9, bt: 1, side: 'R', ag: ['sl', 6] }, { count: '2ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '9回裏', agPitch: PT_N.sl, agZone: z6 }],

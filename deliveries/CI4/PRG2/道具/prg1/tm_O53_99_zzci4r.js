@@ -8,12 +8,16 @@
 //  ・文は表示のときに、その球の記録の理由（規則・文面・1035 が埋めた文）と、同じ試合の前の行から作る。結果は試合ごとにメモ（上限あり）。セーブしない。
 //  ・選び方（§3.4）：点数＝FNV-1a（行の id｜段｜意味 ID｜文面 ID｜辞書の版）。同じ試合・同じ守備の球団の、記録の順で前の8行に出た文と同じ文を除き、
 //    点数の小さい物。全部除かれるときは点数の小さい物（正しい文を使いまわす）。
+//  ・近い文（計画 §10 D18。prg2-1.1・O57zh3b から）：直前8行に出た文と重複の門（完全一致・差し込みだけちがう・語順だけちがう・2-gram Jaccard 0.75 以上）で
+//    同じ組（PRG2_NEAR。組み立ての門が作る）に入る文面も、ほかに選べる文面があれば避ける。ほかに無いときは今までどおり（文字の完全一致だけを避ける）。
+//  ・主体（D18）：理由の主体は段で決める（要求 C・合意 P）。forced（バント・エンドラン・狙い球・申告敬遠などの作戦や指示がからんだ球）は、行の tactic で出す。
+//    監督の指定（例外 MANUAL・MANAGER）の球は理由が無いので、主体 M の理由は出ない。
 //  ・差し込みの値（D4）：記録の文を、記録の文面に照らして読みもどす（1035 が埋めた値）。読みもどした値で記録の文面を埋めなおして記録の文と同じに
 //    ならないときは、その理由は 1035 の記録の文を出す（数える）。ほかの文面は、その差し込みが読みもどせた物だけ選べる。
 //  ・切りかえ：window.__PRG2_OFF（真なら今までの文）、端末の設定 localStorage['dotnpb_prg2']='1035'（今までの文）。試験だけの A：window.__PRG2_MODE='record'。
 //  ・書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 // =============================================================================================
-const PRG2_V = 'prg2-1.0';  // 1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
+const PRG2_V = 'prg2-1.1';  // 1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
 /* PRG2-DATA-BEGIN（prg2_build.py が書く。手で直さない） */
 const PRG2_DICT = "prg2-d1";
 const PRG2_BUILD = Object.freeze({"dict":"prg2-d1","existing":{"meanings":415,"variants":1035},"added":{"meanings":30,"variants":529},"invalid":0,"dupRejected":{"exact":0,"slot":0,"order":0,"jaccard":0},"existingDupPairs":{"withinRule":1350,"crossRule":0}});
@@ -25,7 +29,9 @@ const PRG2_MEMO_MAX = 8;      // メモに持つ試合の数（D2）
 const PRG2_MEMO = new Map();  // 試合の鍵 → { key, ref（記録の行の WeakRef。無い環境では rows に強く持つ）, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
 const PRG2_WEAK = typeof WeakRef === 'function';
 function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
-const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0 };
+const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0 };
+// 近い文の組の鍵（D18）：組に入る文面は組の代表、入らない文面は自分の ID。文と混ざらないよう頭に \u0001 を付ける
+function prg2NK(id) { return '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); }
 // 表示の層で選ばない既存の文面（PRG-0 の P8 の審査の指摘。計画 §10 D16）：「ため」の二重（-3 型）・指す物が後ろにしか無い「その／異なる／代わりに」で始まる（-2 型）。
 // 文面は辞書と記録に残す（消さない）。記録の文面に固定する A（record）と、候補がほかに無いときは記録の文のまま出す。
 const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2']);
@@ -70,6 +76,11 @@ function prg2Fill(tplText, lab) { let ok = true; const s = tplText.replace(/\{(\
 function prg2N(v) { if (v == null || v === '') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
 const PRG2_RUN = { 1: '一塁', 2: '二塁', 4: '三塁', 3: '一・二塁', 5: '一・三塁', 6: '二・三塁', 7: '満塁' };
 const PRG2_OUTS = ['無死', '一死', '二死'];
+// コースの高め・低め・内角・外角の区分（計画 §10 D18）。1035 の区間の finalHigh・finalLow・finalInner・finalOuter と同じ定義を写した（区間の関数は呼ばない：P1）。
+//  同じかどうかは単体試験 U6 が全部のコース（0〜12）と打者の左右で照らす
+const PRG2_ZN = Object.freeze({ low: z => z === 10 || z >= 6 && z <= 8, high: z => z === 9 || z >= 0 && z <= 2,
+  inner: (z, side) => side === 'R' ? (z === 11 || z < 9 && z % 3 === 0) : (z === 12 || z < 9 && z % 3 === 2),
+  outer: (z, side) => side === 'R' ? (z === 12 || z < 9 && z % 3 === 2) : (z === 11 || z < 9 && z % 3 === 0) });
 // x＝この行、pv＝同じ守備の球団・同じ打席の直前の行の写し、pv2＝その前の行の写し、lt＝同じ守備の球団の直前の行の写し（打者・投手）。
 // この行の実投球・結果・あとの行は読まない（判断のときに無かった事実を使わない）
 function prg2Atoms(x, pv, pv2, lt) {
@@ -82,7 +93,7 @@ function prg2Atoms(x, pv, pv2, lt) {
   if (inn != null && inn >= 7) { A.add('late'); if (diff != null && Math.abs(diff) <= 2) A.add('close'); }
   if (diff != null) { if (diff === 0) A.add('tie'); if (diff >= 3) A.add('big'); }
   if (pv) { const z = pv.z; if (pv.t) A.add('prevType=' + pv.t);
-    if (z != null) { if (finalHigh(z)) A.add('prevHigh'); if (finalLow(z)) A.add('prevLow'); if (finalInner(z, x.side)) A.add('prevInner'); if (finalOuter(z, x.side)) A.add('prevOuter'); }
+    if (z != null) { if (PRG2_ZN.high(z)) A.add('prevHigh'); if (PRG2_ZN.low(z)) A.add('prevLow'); if (PRG2_ZN.inner(z, x.side)) A.add('prevInner'); if (PRG2_ZN.outer(z, x.side)) A.add('prevOuter'); }
     if (pv.k) A.add('prevResult=' + pv.k); if (z != null && pv.az != null && z !== pv.az) A.add('prevMissed');
     if (pv2 && pv.k === 'ball' && pv2.k === 'ball' && pv.t && pv.t === pv2.t && z != null && z === pv2.z && z >= 9) A.add('samePrevTake2'); }
   if (lt) { if (lt.b !== x.b) A.add('newBatter'); if (lt.p !== x.p) A.add('newPitcher'); }
@@ -107,12 +118,12 @@ function prg2RowSlots(x) {   // 返す物は新しい物 sl（記録の行 x に
 // 返り値は記録を書きかえない新しい物
 function prg2Reason(r, rowId, hist, mode, rc) {
   const X = prg2Index(), code = r && r.code, phase = r && r.phase === 'agreement' ? 'agreement' : 'request', orig = r && typeof r.text === 'string' ? r.text : '';
-  const base = { meaningId: 'R.' + code, variantId: r ? r.template : null, phase, actor: phase === 'agreement' ? 'P' : 'C', text: orig, orig, ok: false, why: null, cand: 0, excluded: false };
+  const base = { meaningId: 'R.' + code, variantId: r ? r.template : null, phase, actor: phase === 'agreement' ? 'P' : 'C', text: orig, orig, ok: false, why: null, cand: 0, excluded: false, near: false };
   const R = X.rules.get(code), T = r ? X.tpl.get(r.template) : null;
   if (!R || !T || T.rule !== R.rule) { PRG2_ST.fbDict++; return { ...base, why: 'dict' }; }
   const lab = prg2Capture(T, orig);
   if (!lab || prg2Fill(T.text, lab) !== orig) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
-  const cands = [], add = (mid, id, text, L) => { const t = prg2Fill(text, L); if (t == null) return; cands.push({ id, m: mid, t, h: prg2Fnv(rowId + '|' + phase + '|' + mid + '|' + id + '|' + PRG2_DICT) }); };
+  const cands = [], add = (mid, id, text, L) => { const t = prg2Fill(text, L); if (t == null) return; cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2Fnv(rowId + '|' + phase + '|' + mid + '|' + id + '|' + PRG2_DICT) }); };
   let skipped = 0;
   for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
@@ -127,14 +138,17 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   let pick = null, excluded = false;
   if (mode === 'record') pick = cands.find(x => x.id === T.id) || null;
-  else { cands.sort((a, b) => a.h - b.h || (a.id < b.id ? -1 : 1)); pick = cands.find(x => !hist.has(x.t) && !(usedT && usedT.has(x.t))) || null;
+  else { cands.sort((a, b) => a.h - b.h || (a.id < b.id ? -1 : 1)); const free = x => !hist.has(x.t) && !(usedT && usedT.has(x.t)), p0 = cands.find(free) || null;
+    // 近い文（D18）：直前8行に同じ組の文面が出ていない物を先に。無ければ文字の完全一致だけを避ける（今までの選び方）
+    pick = cands.find(x => free(x) && !hist.has(x.k)) || p0; if (p0 && pick !== p0) PRG2_ST.nearAvoid++;
     // 全部除かれるときは、その規則の文面（R.）の点数の小さい物（同じ行で出た文はなるべく避ける。別の意味にすりかえない）
     if (!pick) { pick = cands.find(x => x.m === base.meaningId && !(usedT && usedT.has(x.t))) || cands.find(x => x.m === base.meaningId) || null; excluded = true; PRG2_ST.allExcluded++; } }
   if (!pick) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   if (usedT) usedT.add(pick.t); if (usedM && pick.m !== base.meaningId) usedM.add(pick.m);
   if (pick.m !== base.meaningId) PRG2_ST.newMeaning++; if (X.newIds.has(pick.id)) PRG2_ST.newVariant++;
   if (pick.t !== orig) PRG2_ST.changed++; else PRG2_ST.kept++;
-  return { ...base, meaningId: pick.m, variantId: pick.id, rule: code, text: pick.t === orig ? orig : pick.t, ok: true, cand: cands.length, excluded };  // 同じ文は記録の文字をそのまま持つ（メモの大きさ）
+  const near = hist.has(pick.k); if (near && mode !== 'record') PRG2_ST.nearRep++;
+  return { ...base, meaningId: pick.m, variantId: pick.id, rule: code, text: pick.t === orig ? orig : pick.t, ok: true, cand: cands.length, excluded, near };  // 同じ文は記録の文字をそのまま持つ（メモの大きさ）
 }
 // 1つの行（記録の行か、投げる前の写し）の文。win＝その球団の直前の行の文の集まりの並び
 // rc＝行の事実（prg2Game が記録の行から作る。生中継の投げる前は prg2LiveWhy が CI4_PRE の写しから同じ作り方で作る。計画 §10 D13）
@@ -157,7 +171,8 @@ function prg2Game(g, mode) {
     const w = M.win.get(x.team) || []; const out = prg2RowOut(x, w, mode, rc);
     M.res.set(String(x.id), { id: x.id, team: x.team, i: M.n, out });
     // 出力の無い例外の球は、画面に出る記録の文を履歴に入れる（計画 §10 D15）
-    w.push(out.length || !x.exception ? out.map(o => o.text) : (Array.isArray(x.reason) ? x.reason : []).map(r => r && typeof r.text === 'string' ? r.text : '')); if (w.length > PRG2_WIN) w.shift(); M.win.set(x.team, w);
+    // 履歴には文と、その文面の近い文の組の鍵を入れる（D18）
+    w.push(out.length || !x.exception ? out.flatMap(o => [o.text, prg2NK(o.variantId)]) : (Array.isArray(x.reason) ? x.reason : []).flatMap(r => [r && typeof r.text === 'string' ? r.text : '', prg2NK(r && r.template)])); if (w.length > PRG2_WIN) w.shift(); M.win.set(x.team, w);
     // 次の行の「前の球」の事実のための写し（この行の実投球・結果は、次の行の判断のときにはもうある事実）
     const a = Array.isArray(x.actual) ? x.actual : [], snap = { t: a[0] || null, z: prg2N(a[1]), k: typeof x.k === 'string' ? x.k : null, az: Array.isArray(x.ag) ? prg2N(x.ag[1]) : null };
     if (same) { same.push(snap); if (same.length > 2) same.shift(); } else M.pa.set(x.team, { pa: x.pa, a: [snap] });
@@ -194,7 +209,8 @@ function prg2LiveWhy(L, V, d, t) {
       out = prg2RowOut(x, M.win.get(x.team) || [], mode, rc); }
     else if (t) { const r = M.res.get(String(t.id)); if (!r) { PRG2_ST.liveCut++; return L; } out = r.out; }
     if (!out || !out.length) return L; PRG2_ST.live++;   // 出力の無い球（例外など）は元のまま（計画 §10 D15）
-    const tier = prg2Tier(V.N), used = new Set();
+    // 球跡タブは今までどおり全文（短文でも後半の文を落とさない。D18。詳しいは ID を足す）
+    const t0 = prg2Tier(V.N), tier = t0 === 'short' ? 'standard' : t0, used = new Set();
     const why = L.why.map(w => { const k = out.findIndex((o, j) => !used.has(j) && o.phase === w.phase && o.orig === w.text); if (k < 0) return w; used.add(k); return { ...w, text: prg2Show(out[k], tier), prg2: out[k] }; });
     return { ...L, why, prg2: why.map(w => w.text).join('｜') };
   } catch (e) { PRG2_ST.err++; return L; }
@@ -239,8 +255,8 @@ function prg2Reasons(N, a) {
     const M = prg2Game(g, mode), au = A.audit === false ? null : prg2AuditGame(g), rows = [];
     for (const x of g.rows) { if (!x || (A.team != null && x.team !== A.team)) continue; const R = M.res.get(String(x.id)); if (!R || !R.out.length) continue;
       const av = au ? au.get(String(x.id)) : null;
-      rows.push({ id: x.id, pa: x.pa, n: x.n, team: x.team, side: x.side, before: x.before, forced: !!x.forced, exception: x.exception || null, req: x.req, ag: x.ag, pitcher: pn(x.p),
-        reasons: R.out.map((o, j) => ({ meaningId: o.meaningId, variantId: o.variantId, rule: o.rule || null, phase: o.phase, actor: x.forced ? 'M' : o.actor, text: prg2Show(o, tier), full: o.text, orig: o.orig, ok: o.ok, why: o.why, cand: o.cand, excluded: o.excluded,
+      rows.push({ id: x.id, pa: x.pa, n: x.n, team: x.team, side: x.side, before: x.before, forced: !!x.forced, tactic: !!x.forced, exception: x.exception || null, req: x.req, ag: x.ag, pitcher: pn(x.p),
+        reasons: R.out.map((o, j) => ({ meaningId: o.meaningId, variantId: o.variantId, rule: o.rule || null, phase: o.phase, actor: o.actor, text: prg2Show(o, tier), full: o.text, orig: o.orig, ok: o.ok, why: o.why, cand: o.cand, excluded: o.excluded, near: !!o.near,
           audit: av && av[j] ? { fail: av[j].fail.slice(), skip: av[j].skip.slice(), known: av[j].known } : null })) });
       if (rows.length >= lim) break; }
     games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, rowsAll: g.rows.length, n: rows.length, rows });

@@ -7,6 +7,8 @@
 #  ・門：ID の重複なし（既存とも）・意味が登録されている・知らない差し込みなし・requires の原子が §3.3 の語彙にある・字数が段に合う・禁止の語なし・助詞の重ねなし・
 #    「着目点：」「選択方針：」の型なし・重複の門（同じ意味の文面すべてと、ほかの意味の新しい文面に対して：完全一致・差し込みだけちがう・語順だけちがう・2-gram Jaccard 0.75 以上）。
 #    1つの意味・1つの段に足す新しい文面は最大 6。
+#  ・近い文の組（計画 §10 D18。PRG-1 の O57zh3b から）：重複の門に当たる文面どうしの組の代表を PRG2_NEAR に書く（選ぶときに、直前8球に出た文と近い文を避けるため）。
+#    既存の文面どうしの組の数が棚卸し（prg0/inventory.json の existingDup.withinRule）とちがえば止める。
 #  書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 import sys, os, json, glob, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -293,7 +295,50 @@ def js(o):
     return json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 
 
-def write_module(mod, dictver, build, okM, okV):
+def near_clusters(R, okM, okV):
+    """近い文の組（計画 §10 D18）。重複の門（prg2_lib.dup_kind）に当たる文面どうしを、規則ごとの集まり（その規則の既存の文面・同じ規則に足した文面・
+    その規則にむすんだ新しい意味の文面）の中でつなぎ、つながった組の代表（ID の小さい物）を返す。2つ以上の組に入る文面だけを書く（{文面 ID: 代表}）。
+    数：既存の文面どうしでつながった組の数（existingPairs。計画 §4 の既存の重複の組と同じになるはず）も返す"""
+    par = {}
+    def f(a):
+        while par.setdefault(a, a) != a:
+            par[a] = par.setdefault(par[a], par[a]); a = par[a]
+        return a
+    def u(a, b):
+        ra, rb = f(a), f(b)
+        if ra != rb: par[max(ra, rb)] = min(ra, rb)
+    ex_ids = {t[0] for r in R for t in r[6]}
+    grp = collections.defaultdict(list)
+    for r in R:
+        for tid, t in r[6]: grp[r[0]].append((tid, t))
+    mean = {m['meaningId']: m for m in okM}
+    for v in okV:
+        mid = v['meaningId']
+        if mid.startswith('R.'): grp[mid[2:]].append((v['variantId'], v['text']))
+        elif mid in mean:
+            for a in [a for a in mean[mid].get('anchor', '').split(',') if a]: grp[a].append((v['variantId'], v['text']))
+    ex_pairs, all_pairs, seen = 0, 0, set()
+    for code, ts in grp.items():
+        for i in range(len(ts)):
+            for j in range(i + 1, len(ts)):
+                a, b = ts[i], ts[j]
+                if a[0] == b[0] or (a[0], b[0]) in seen: continue
+                seen.add((a[0], b[0])); seen.add((b[0], a[0]))
+                if L.dup_kind(a[1], b[1]):
+                    u(a[0], b[0]); all_pairs += 1
+                    if a[0] in ex_ids and b[0] in ex_ids: ex_pairs += 1
+    members = collections.defaultdict(list)
+    for x in list(par): members[f(x)].append(x)
+    near = {}
+    for rep, ms in members.items():
+        if len(ms) >= 2:
+            for x in ms: near[x] = rep
+    stat = {'clusters': sum(1 for ms in members.values() if len(ms) >= 2), 'members': len(near), 'pairs': all_pairs, 'existingPairs': ex_pairs,
+            'newInClusters': sum(1 for x in near if x not in ex_ids)}
+    return near, stat
+
+
+def write_module(mod, dictver, build, okM, okV, near=None):
     s = open(mod, encoding='utf-8').read()
     a, b = s.find('/* PRG2-DATA-BEGIN'), s.find('/* PRG2-DATA-END */')
     if a < 0 or b < 0: raise SystemExit('STOP モジュールにデータの区間の印が無い')
@@ -304,7 +349,8 @@ def write_module(mod, dictver, build, okM, okV):
     body = (f"const PRG2_DICT = {js(dictver)};\n"
             f"const PRG2_BUILD = Object.freeze({js(build)});\n"
             f"const PRG2_NEW_MEANINGS = Object.freeze({js(M)});\n"
-            f"const PRG2_NEW_VARIANTS = Object.freeze({js(V)});\n")
+            f"const PRG2_NEW_VARIANTS = Object.freeze({js(V)});\n"
+            f"const PRG2_NEAR = Object.freeze({js(near or {})});\n")
     s = s[:line_end + 1] + body + s[b:]
     open(mod, 'w', encoding='utf-8').write(s)
 
@@ -405,7 +451,9 @@ def main():
     build = {'dict': dictver, 'existing': {'meanings': len(R), 'variants': sum(len(r[6]) for r in R)}, 'added': {'meanings': len(okM), 'variants': len(okV)},
              'invalid': sum(1 for _, w in rej if w.startswith('無効')), 'dupRejected': {k: dup.get(k, 0) for k in ('exact', 'slot', 'order', 'jaccard')},
              'existingDupPairs': {'withinRule': sum(exdup['withinRule'].values()), 'crossRule': sum(exdup['crossRule'].values())}}
-    write_module(mod, dictver, build, okM, okV)
+    near, nstat = near_clusters(R, okM, okV); build['near'] = nstat
+    if nstat['existingPairs'] != build['existingDupPairs']['withinRule'] and inv: raise SystemExit(f'STOP 近い文の組の既存どうしの数 {nstat["existingPairs"]} が棚卸しの {build["existingDupPairs"]["withinRule"]} とちがう')
+    write_module(mod, dictver, build, okM, okV, near)
     with open(os.path.join(out, '門に落ちた文面.tsv'), 'w', encoding='utf-8') as f:
         f.write('id\treason\n')
         for i, w in rej: f.write(f'{i}\t{w}\n')
