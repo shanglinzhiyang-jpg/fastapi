@@ -833,8 +833,10 @@ out/ci4b2a2/lane_b.out:PASS T11c-manual {"signN":44,"manual":{"signN":44,"signAg
 out/ci4b2a2/lane_b.out:PASS T11c-sign {"signN":44,"notCenter":0,"clicks":26,"okClicks":26,"bad":[]}
 out/ci4b2a2/lane_b.out:PASS T11d-full {"s390":{"ok":true,"files":["t11d_full_390_01.png","t11d_full_390_02.png","t11d_full_390_03.png","t11d_full_390_04.png","t11d_full_390_05.png","t11d_full_390_06.png"],"top":{"top":2
 out/ci4b2a2/lane_b.out:PASS T11d-panel {"n":90,"s390":{"found":true,"open":true,"tables":3,"rows":[17,4,13],"first":[["項目","値"],["自動の配球の判断","90"],["捕手の要求が中央","0.0%0/90"],["合意が
+out/ci4b2a2/lane_c.out:B2A2_LANE_C_DONE 13:37:12
 out/ci4b2a2/lane_c.out:B2A2_T16 {"s":{"dec":19773,"copies":19773,"contN":50099,"contCenter":0,"contBadId":0,"rqN":1042574,"rqBad":0,"gCont":19761},"l":{"dec":19864,"copies":0,"gCont":0}}
 out/ci4b2a2/lane_c.out:B2A2_T17HL {"a":[true,"liveAbort のあとの集計が試合采配の前と同じ"],"b":[true,"失敗して状態をもどしたあとの集計が命令の前と同じ"],"c":[false,"rebuilt が増
+out/ci4b2a2/lane_c.out:EXIT t10_diag_headless165_legacy 143 end=13:36:15 others_end=[5]
 out/ci4b2a2/lane_c.out:UNIT_PASS 15 
 out/ci4b2a2/lane_t10r.out:B2A2_LANE_T10R_DONE 13:13:54
 out/ci4c/ci4c_a.out:B-T3 PASS

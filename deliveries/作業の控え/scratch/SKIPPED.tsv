@@ -24,6 +24,8 @@ out/ci4b2a/t/t10_work_v2/strict.json	5392111	ba9684fac658e5f7
 out/ci4b2a/t/t10_work_v2/strict5.json	7071949	26f2b51c6a0b1c79
 out/ci4b2a/t/t10_work_v2/strict_to_legacy.json	5392092	7d138743116ba445
 out/ci4b2a2/t/t10_diag/headless165_legacy/legacy_5.json	6989114	74a22d51140254cf
+out/ci4b2a2/t/t10_diag/headless167_legacy/legacy_5.json	6989114	0527d2a4476d70e7
+out/ci4b2a2/t/t10_diag/headless167_strict/strict_5.json	7076311	0d11569001024cba
 out/ci4b2a2/t/t10_work/legacy.json	5392092	39284d3fd08b374f
 out/ci4b2a2/t/t10_work/legacy2.json	5392092	39284d3fd08b374f
 out/ci4b2a2/t/t10_work/old_legacy5.json	6849114	2dfaedc801468550
