@@ -12,6 +12,6 @@ T11	PASS	設定の項目・strict を選べる・canvas_qa の新しい A・B 0�
 T12	PASS	時間の比 1.05 以下（静かな時間）・メモリ 5 MB 以下
 T13	PASS	CENTER-02 0・中央の例外の理由の文 0・1035 の監査の要求・最初・合意・最良が中央 0
 T14	UNVERIFIED	入力が無い：t14_reg.txt
-T15	UNVERIFIED	入力が無い：t15_review.txt
+T15	FAIL	fix（基準：重大・中 0 で ship）
 U	PASS	単体の試験 合格 12・不合格 0
-B2A_JUDGE 合格 14・不合格 0・未確認 2
+B2A_JUDGE 合格 14・不合格 1・未確認 1

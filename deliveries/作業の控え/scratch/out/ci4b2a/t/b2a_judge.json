@@ -585,8 +585,8 @@
  },
  {
   "id": "T15",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t15_review.txt",
+  "st": "FAIL",
+  "why": "fix（基準：重大・中 0 で ship）",
   "info": null
  },
  {
