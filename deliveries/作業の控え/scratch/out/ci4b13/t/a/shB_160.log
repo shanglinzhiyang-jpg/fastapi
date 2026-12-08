@@ -11,3 +11,8 @@ INFO A-T10-2004 {"n":268005,"manual":108,"reqN":267897,"sameReqRate":0.02794,"sa
 RUN 2011 legacy 147012ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 0
 RUN 2011 shadow 193028ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 259455
 RUN 2011 shadow 183952ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 259455
+RUN 2011 legacy 181747ms state 6167011f47ce4d99 save 7ac7bb377ed4b19d n 0
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"7ac7bb377ed4b19d","ai1035":"c04216d99b31dd1b","plog":"ac89d7f8c50aa52b","done":144,"n":0},"shadow":{"state":"6167011f47ce4d99","save":"7ac7bb377ed4b19d","ai1035":"c04216d99b31dd1b","plog":"ac89d7f8c50aa52b","done":144,"n":259455,"err":0},"shadow2n":259455}
+PASS A-T9-2011 {"ms":[["legacy",147012],["shadow",193028],["shadow",183952],["legacy",181747]],"legacyMean":164380,"shadowMean":188490,"ratio":1.147,"perPitchUs":{"n":259455,"median":55,"p99":335,"max":292781,"bin":10},"n":259455,"records":19215,"cap":20000,"dropped":240240,"games":865,"heapMB":[["legacy",1297],["shadow",414],["shadow",691],["legacy",1104]]}
+INFO A-T10-2011 {"n":259455,"manual":148,"reqN":259307,"sameReqRate":0.02561,"sameTypeRate":0.29641,"sameZoneRate":0.07851,"agrN":259307,"sameAgrRate":0.04119,"depthChangedRate":0.06365,"dqEdges":[0,0.0005,0.001,0.002,0.005,0.01,0.02,0.05,0.1],"dq":[74734,28008,36323,41615,26401,32016,19533,569,108],"dqMean":0.00552,"dqAgr":[78455,27282,35499,40761,25884,31487,19271,565,103],"dqAgrMean":0.00543,"nodesPer":211.20427,"since":{"y":2011,"gid":"2011-R-0-G-S-g1"}}
+SUMMARY {"PASS":5,"INFO":2}
