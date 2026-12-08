@@ -345,10 +345,27 @@ out/ci4a5/a5_lane_inputsfail.out:EXIT inputs FAIL
 out/ci4a5/q.out:A5_Q_HOLD 07:08:54 markers zh.29894 zh.29895
 out/ci4a5/q.out:A5_Q_WAIT quiet=1 waited=701s others=0 07:20:35
 out/ci4a5/q.out:EXIT perf_ze7_1 0 end=07:21:25 others_end=[0] load=1.47
+out/ci4a5/q.out:EXIT perf_ze7_2 0 end=07:27:45 others_end=[0] load=2.15
+out/ci4a5/q.out:EXIT perf_ze7_3 0 end=07:30:37 others_end=[0] load=1.99
+out/ci4a5/q.out:EXIT perf_ze7_4 0 end=07:33:15 others_end=[0] load=2.12
+out/ci4a5/q.out:EXIT perf_ze7_5 0 end=07:35:59 others_end=[0] load=2.19
 out/ci4a5/q.out:EXIT perf_ze7b_1 0 end=07:24:05 others_end=[0] load=1.97
+out/ci4a5/q.out:EXIT perf_ze7b_2 0 end=07:26:50 others_end=[0] load=2.11
+out/ci4a5/q.out:EXIT perf_ze7b_3 0 end=07:29:43 others_end=[0] load=1.89
+out/ci4a5/q.out:EXIT perf_ze7b_4 0 end=07:32:24 others_end=[0] load=1.63
+out/ci4a5/q.out:EXIT perf_ze7b_5 0 end=07:38:43 others_end=[0] load=2.34
 out/ci4a5/q.out:EXIT perf_zf6_1 0 end=07:22:15 others_end=[0] load=1.41
 out/ci4a5/q.out:EXIT perf_zf6_2 0 end=07:24:57 others_end=[0] load=1.54
+out/ci4a5/q.out:EXIT perf_zf6_3 0 end=07:31:31 others_end=[0] load=1.54
+out/ci4a5/q.out:EXIT perf_zf6_4 0 end=07:34:06 others_end=[0] load=1.85
+out/ci4a5/q.out:EXIT perf_zf6_5 0 end=07:36:52 others_end=[0] load=1.80
+out/ci4a5/q.out:EXIT perf_zf6_6 0 end=07:39:34 others_end=[0] load=1.87
 out/ci4a5/q.out:EXIT perf_zf6sh_1 0 end=07:23:13 others_end=[0] load=1.58
+out/ci4a5/q.out:EXIT perf_zf6sh_2 0 end=07:25:59 others_end=[0] load=1.83
+out/ci4a5/q.out:EXIT perf_zf6sh_3 0 end=07:28:50 others_end=[0] load=1.77
+out/ci4a5/q.out:EXIT perf_zf6sh_4 0 end=07:35:06 others_end=[0] load=1.57
+out/ci4a5/q.out:EXIT perf_zf6sh_5 0 end=07:37:50 others_end=[0] load=1.82
+out/ci4a5/q.out:EXIT perf_zf6sh_6 0 end=07:40:34 others_end=[0] load=1.54
 out/ci4a5/try/a5_157.log:CI4A5_DONE
 out/ci4a5/x/a5x_lane.out:A5X_LANE_DONE 01:50:19
 out/ci4a5/x/a5x_lane.out:EXIT x1_157 0 end=01:50:19
