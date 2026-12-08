@@ -1,0 +1,120 @@
+{
+ "hd": "headless170a",
+ "res": {
+  "U1_fnv": {
+   "pass": true,
+   "got": [
+    "811c9dc5",
+    "e40c292c",
+    "bf9cf968"
+   ]
+  },
+  "U2_tpl_roundtrip": {
+   "pass": true,
+   "n": 1035,
+   "bad": [],
+   "badN": 0
+  },
+  "U3_record_roundtrip": {
+   "pass": true,
+   "games": 2,
+   "n": 1813,
+   "badN": 0,
+   "bad": []
+  },
+  "U4_other_instance_same": {
+   "pass": true,
+   "len": 83863
+  },
+  "U5_memo_cap": {
+   "pass": true,
+   "size": 8
+  },
+  "F1_CI272_no_repeat_with_alternative": {
+   "pass": true,
+   "rule": "weak_inside",
+   "variants": 5,
+   "texts": [
+    "WEAK-04-1",
+    "WEAK-04-5",
+    "WEAK-04-2",
+    "WEAK-04-4",
+    "WEAK-04-3",
+    "WEAK-04-1",
+    "WEAK-04-4",
+    "WEAK-04-1",
+    "WEAK-04-1"
+   ]
+  },
+  "F2_CI273_single_variant_reused": {
+   "pass": true,
+   "rule": "ish_unstable"
+  },
+  "F3_text_mismatch_keeps_record": {
+   "pass": true,
+   "why": "slots"
+  },
+  "F4_unknown_template_keeps_record": {
+   "pass": true,
+   "why": "dict"
+  },
+  "F5_CI234_unknown_pitch_name_keeps_record": {
+   "pass": true,
+   "why": "slots",
+   "pitchInPT_N": false
+  },
+  "F6_unrecoverable_slot_not_selected": {
+   "pass": true,
+   "picked": [
+    "ZZ-4",
+    "ZZ-1",
+    "ZZ-4",
+    "ZZ-1",
+    "ZZ-1",
+    "ZZ-4",
+    "ZZ-4",
+    "ZZ-1",
+    "ZZ-4"
+   ],
+   "bad": 0,
+   "okAll": true,
+   "restored": true
+  },
+  "F7_forced_actor_M": {
+   "pass": true,
+   "actors": [
+    "M"
+   ]
+  },
+  "F8_exception_no_reason": {
+   "pass": true,
+   "rows": [
+    "F7:0"
+   ]
+  },
+  "F9_before_equals_after_all_rows": {
+   "pass": true,
+   "n": 307,
+   "badN": 0,
+   "bad": []
+  },
+  "F10_cap600_keeps_record": {
+   "pass": true
+  },
+  "F11_switch_off_keeps_old": {
+   "pass": true,
+   "off": true,
+   "alogOff": true,
+   "pref1035": true,
+   "onChanged": true,
+   "onHasPrg2": true
+  },
+  "F12_tiers": {
+   "pass": true,
+   "n": 957,
+   "bad": 0
+  }
+ },
+ "pass": 17,
+ "fail": []
+}

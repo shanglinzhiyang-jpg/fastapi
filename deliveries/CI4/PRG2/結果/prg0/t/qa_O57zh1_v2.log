@@ -1,0 +1,22 @@
+heavy.sh: browser を待つ（見積もりの合計 13200 MiB＋2600／上限 13500・空き 8024 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 337 秒待って始めた
+canvas_qa dot-npb.O57zh1.html viewports 390x844,360x780,320x640 screens home,live,catcher,card
+18s measured home_390x844 {"contrast:C":11,"text_clip:D":1,"text_clip:B":1,"overdraw:D":1,"pixel:C":2,"pixel:D":1,"tap_size:C":3}
+32s measured live_390x844 {"contrast:B":1,"contrast:C":2,"tap_size:C":16}
+36s measured live_trk_390x844 {"contrast:C":1,"tap_size:C":29}
+41s measured catcher_list_390x844 {"text_size:C":6,"tap_size:C":5}
+46s measured catcher_detail_390x844 {"text_size:C":6,"tap_size:C":3}
+51s measured card_390x844 {"contrast:C":1,"tap_size:C":9,"idle:D":1}
+67s measured home_360x780 {"contrast:C":12,"text_clip:D":1,"text_size:C":12,"text_clip:B":1,"overdraw:D":1,"pixel:C":2,"pixel:D":1,"tap_size:C":5,"idle:D":1}
+81s measured live_360x780 {"text_size:C":10,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":17}
+85s measured live_trk_360x780 {"text_size:C":4,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":26,"tap_size:B":4}
+90s measured catcher_list_360x780 {"text_size:C":6,"tap_size:C":5}
+95s measured catcher_detail_360x780 {"text_size:C":6,"tap_size:C":3}
+100s measured card_360x780 {"contrast:C":1,"text_size:C":3,"pixel:D":1,"tap_size:C":9,"idle:D":1}
+115s measured home_320x640 {"contrast:C":12,"text_size:C":18,"text_clip:D":1,"text_clip:B":1,"overdraw:D":1,"pixel:C":2,"pixel:D":1,"tap_size:C":5,"tap_size:B":1,"idle:D":1}
+130s measured live_320x640 {"text_size:C":38,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":22,"tap_size:B":1}
+133s measured live_trk_320x640 {"text_size:C":13,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":27,"tap_size:B":2}
+139s measured catcher_list_320x640 {"text_clip:B":3,"text_size:C":5,"tap_size:C":5}
+143s measured catcher_detail_320x640 {"text_clip:B":1,"text_size:C":5,"tap_size:C":3}
+148s measured card_320x640 {"contrast:C":1,"text_size:C":12,"pixel:D":1,"tap_size:C":11,"idle:D":1}
+done 148s {"text_clip":{"A":0,"B":7,"C":0,"D":3},"text_overflow":{"A":0,"B":0,"C":0,"D":0},"text_overlap":{"A":0,"B":0,"C":0,"D":0},"overdraw":{"A":0,"B":0,"C":0,"D":3},"tap_size":{"A":0,"B":8,"C":203,"D":0},"tap_overlap":{"A":0,"B":0,"C":0,"D":0},"tap_offscreen":{"A":0,"B":0,"C":0,"D":0},"pixel":{"A":0,"B":0,"C":8,"D":11},"contrast":{"A":0,"B":3,"C":47,"D":0},"text_size":{"A":0,"B":0,"C":144,"D":0},"idle":{"A":0,"B":0,"C":0,"D":5}}

@@ -1,0 +1,22 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 11165 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 24 秒待って始めた
+canvas_qa dot-npb.O57zh2a.html viewports 390x844,360x780,320x640 screens home,live,catcher,card
+17s measured home_390x844 {}
+32s measured live_390x844 {"contrast:B":1,"contrast:C":2,"tap_size:C":16}
+36s measured live_trk_390x844 {"contrast:C":1,"tap_size:C":29}
+42s measured catcher_list_390x844 {"text_size:C":6,"tap_size:C":5}
+47s measured catcher_detail_390x844 {"text_size:C":6,"tap_size:C":3}
+51s measured card_390x844 {"contrast:C":1,"tap_size:C":9,"idle:D":1}
+69s measured home_360x780 {"contrast:C":12,"text_clip:D":1,"text_size:C":12,"text_clip:B":1,"overdraw:D":1,"pixel:C":2,"pixel:D":1,"tap_size:C":5}
+83s measured live_360x780 {"text_size:C":10,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":17}
+87s measured live_trk_360x780 {"text_size:C":4,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":26,"tap_size:B":4}
+93s measured catcher_list_360x780 {"text_size:C":6,"tap_size:C":5}
+98s measured catcher_detail_360x780 {"text_size:C":6,"tap_size:C":3}
+103s measured card_360x780 {"contrast:C":1,"text_size:C":3,"pixel:D":1,"tap_size:C":9,"idle:D":1}
+120s measured home_320x640 {"contrast:C":12,"text_size:C":18,"text_clip:D":1,"text_clip:B":1,"overdraw:D":1,"pixel:C":2,"pixel:D":1,"tap_size:C":5,"tap_size:B":1}
+134s measured live_320x640 {"text_size:C":38,"contrast:B":1,"contrast:C":2,"pixel:D":1,"tap_size:C":22,"tap_size:B":1}
+138s measured live_trk_320x640 {"text_size:C":13,"contrast:C":1,"pixel:C":1,"pixel:D":2,"tap_size:C":27,"tap_size:B":2}
+143s measured catcher_list_320x640 {"text_clip:B":3,"text_size:C":5,"tap_size:C":5}
+148s measured catcher_detail_320x640 {"text_clip:B":1,"text_size:C":5,"tap_size:C":3}
+153s measured card_320x640 {"contrast:C":1,"text_size:C":12,"pixel:D":1,"tap_size:C":11,"idle:D":1}
+done 154s {"text_clip":{"A":0,"B":6,"C":0,"D":2},"text_overflow":{"A":0,"B":0,"C":0,"D":0},"text_overlap":{"A":0,"B":0,"C":0,"D":0},"overdraw":{"A":0,"B":0,"C":0,"D":2},"tap_size":{"A":0,"B":8,"C":200,"D":0},"tap_overlap":{"A":0,"B":0,"C":0,"D":0},"tap_offscreen":{"A":0,"B":0,"C":0,"D":0},"pixel":{"A":0,"B":0,"C":6,"D":10},"contrast":{"A":0,"B":3,"C":36,"D":0},"text_size":{"A":0,"B":0,"C":144,"D":0},"idle":{"A":0,"B":0,"C":0,"D":3}}

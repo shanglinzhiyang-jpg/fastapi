@@ -1,0 +1,1 @@
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true}

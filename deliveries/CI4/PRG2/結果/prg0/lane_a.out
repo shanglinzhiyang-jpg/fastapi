@@ -1,0 +1,22 @@
+==> h0_ai1 17:11:20 others=[11]
+EXIT h0_ai1 0 end=17:12:00 others_end=[7]
+PRG0_SEASON headless170a strict 2004 601 call games=0 lost=10 rows=0 reasons=0 a=0 b=0/0 c={"pitch":[0,0],"zone":[0,0],"pitcher":[0,0]} center={"slot":0,"words":0,"rows":0,"manualSlot":0} A=0,0 rep8=0/0/0 p9=0/0/0 fp ddeeb7d420ac12bb 6851ms
+==> h1 17:12:00 others=[7]
+EXIT h1 0 end=17:15:47 others_end=[14]
+PRG0_SEASON headless170a strict 2004 601 call games=139 lost=1 rows=44190 reasons=118258 a=0 b=0/118258 c={"pitch":[86516,0],"zone":[2929,0],"pitcher":[1574,0]} center={"slot":0,"words":0,"rows":44190,"manualSlot":0} A=118258,0 rep8=2745/13036/98629 p9=0/0/7 fp f556c9a7736ef699 193490ms
+==> p2_nocall_new 17:15:47 others=[14]
+EXIT p2_nocall_new 0 end=17:22:09 others_end=[16]
+PRG0_SEASON headless170a strict 2004 601 nocall games=0 lost=0 rows=0 reasons=0 a=0 b=0/0 c={"pitch":[0,0],"zone":[0,0],"pitcher":[0,0]} center={"slot":0,"words":0,"rows":0,"manualSlot":0} A=0,0 rep8=0/0/0 p9=0/0/0 fp f556c9a7736ef699 173459ms
+==> p2_nocall_base 17:22:09 others=[12]
+EXIT p2_nocall_base 0 end=17:32:04 others_end=[12]
+PRG0_SEASON headless169 strict 2004 601 nocall games=0 lost=0 rows=0 reasons=0 a=0 b=0/0 c={"pitch":[0,0],"zone":[0,0],"pitcher":[0,0]} center={"slot":0,"words":0,"rows":0,"manualSlot":0} A=0,0 rep8=0/0/0 p9=0/0/0 fp f556c9a7736ef699 158776ms
+==> h2 17:32:04 others=[12]
+EXIT h2 0 end=17:41:55 others_end=[14]
+PRG0_SEASON headless170a legacy 2004 602 call games=140 lost=0 rows=44761 reasons=122002 a=0 b=0/122002 c={"pitch":[71119,0],"zone":[5834,0],"pitcher":[4110,0]} center={"slot":0,"words":0,"rows":42941,"manualSlot":145} A=122002,0 rep8=373/6339/106510 p9=0/0/7 fp 97634582b3226cb3 215877ms
+==> h3 17:41:55 others=[10]
+EXIT h3 0 end=17:52:01 others_end=[9]
+PRG0_SEASON headless170a strict 2007 602 call games=144 lost=0 rows=44997 reasons=0 a=0 b=0/0 c={"pitch":[0,0],"zone":[0,0],"pitcher":[0,0]} center={"slot":0,"words":0,"rows":44997,"manualSlot":0} A=0,0 rep8=0/0/0 p9=0/0/8 fp 9a8ebee24b7b577e 97876ms
+==> h4 17:52:01 others=[9]
+EXIT h4 0 end=17:57:25 others_end=[9]
+PRG0_SEASON headless170a legacy 2007 601 call games=144 lost=0 rows=44553 reasons=129791 a=0 b=0/129791 c={"pitch":[77272,0],"zone":[5449,0],"pitcher":[4489,0]} center={"slot":0,"words":0,"rows":42705,"manualSlot":98} A=129791,0 rep8=580/7396/113752 p9=0/0/8 fp d1f0489140d400a8 171362ms
+PRG0_LANE_A_DONE 17:57:25

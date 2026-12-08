@@ -1,0 +1,16 @@
+==> p2_same_hl 17:11:20 others=[5]
+EXIT p2_same_hl 0 end=17:23:08 others_end=[14]
+SAME-ALL PASS
+==> h5 17:23:08 others=[16]
+EXIT h5 0 end=17:36:34 others_end=[11]
+PRG0_SEASON headless170a strict 2011 601 call games=144 lost=0 rows=43411 reasons=119040 a=0 b=0/119040 c={"pitch":[70421,0],"zone":[5946,0],"pitcher":[4214,0]} center={"slot":0,"words":0,"rows":43411,"manualSlot":0} A=119040,0 rep8=285/5747/103865 p9=0/0/8 fp c3e42de58b132be8 226054ms
+==> h6 17:36:34 others=[13]
+EXIT h6 0 end=17:47:43 others_end=[9]
+PRG0_SEASON headless170a legacy 2011 602 call games=144 lost=0 rows=42495 reasons=113662 a=0 b=0/113662 c={"pitch":[83025,0],"zone":[4044,0],"pitcher":[2202,0]} center={"slot":0,"words":0,"rows":40509,"manualSlot":12} A=113662,0 rep8=2563/12048/96488 p9=0/0/8 fp 5626a06cf825cc43 151309ms
+==> h7 17:47:43 others=[9]
+EXIT h7 0 end=17:54:57 others_end=[9]
+PRG0_SEASON headless170a strict 2013 602 call games=140 lost=0 rows=42964 reasons=125066 a=0 b=0/125066 c={"pitch":[76409,0],"zone":[7468,0],"pitcher":[4074,0]} center={"slot":0,"words":0,"rows":42964,"manualSlot":0} A=125066,0 rep8=357/6492/110663 p9=0/0/7 fp a7805281ed488217 172615ms
+==> h8 17:54:57 others=[9]
+EXIT h8 0 end=17:59:01 others_end=[8]
+PRG0_SEASON headless170a legacy 2013 601 call games=140 lost=0 rows=42696 reasons=0 a=0 b=0/0 c={"pitch":[0,0],"zone":[0,0],"pitcher":[0,0]} center={"slot":0,"words":0,"rows":40765,"manualSlot":0} A=0,0 rep8=0/0/0 p9=0/0/7 fp 19b5db31c4915a81 91474ms
+PRG0_LANE_A2_DONE 17:59:01

@@ -1,0 +1,20 @@
+heavy.sh: hl を待つ（見積もりの合計 11000 MiB＋4000／上限 13500・空き 12690 MiB・browser 0 big 1 zh 0 meas 0 hl 1）
+heavy.sh: hl を 31 秒待って始めた
+PASS U1_fnv {"got":["811c9dc5","e40c292c","bf9cf968"]}
+PASS U2_tpl_roundtrip {"n":1035,"bad":[],"badN":0}
+PASS U3_record_roundtrip {"games":2,"n":1813,"badN":0,"bad":[]}
+PASS U4_other_instance_same {"len":83863}
+PASS U5_memo_cap {"size":8}
+PASS F1_CI272_no_repeat_with_alternative {"rule":"weak_inside","variants":5,"texts":["WEAK-04-1","WEAK-04-5","WEAK-04-2","WEAK-04-4","WEAK-04-3","WEAK-04-1","WEAK-04-4","WEAK-04-1","WEAK-04-1"]}
+PASS F2_CI273_single_variant_reused {"rule":"ish_unstable"}
+PASS F3_text_mismatch_keeps_record {"why":"slots"}
+PASS F4_unknown_template_keeps_record {"why":"dict"}
+PASS F5_CI234_unknown_pitch_name_keeps_record {"why":"slots","pitchInPT_N":false}
+PASS F6_unrecoverable_slot_not_selected {"picked":["ZZ-4","ZZ-1","ZZ-4","ZZ-1","ZZ-1","ZZ-4","ZZ-4","ZZ-1","ZZ-4"],"bad":0,"okAll":true,"restored":true}
+PASS F7_forced_actor_M {"actors":["M"]}
+PASS F8_exception_no_reason {"rows":["F7:0"]}
+PASS F9_before_equals_after_all_rows {"n":307,"badN":0,"bad":[]}
+PASS F10_cap600_keeps_record {}
+PASS F11_switch_off_keeps_old {"off":true,"alogOff":true,"pref1035":true,"onChanged":true,"onHasPrg2":true}
+PASS F12_tiers {"n":957,"bad":0}
+PRG0_UNIT 17/17 FAIL none

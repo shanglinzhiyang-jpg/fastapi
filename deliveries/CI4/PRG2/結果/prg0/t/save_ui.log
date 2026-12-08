@@ -1,0 +1,7 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 10062 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 144 秒待って始めた
+PASS P10-ui-midgame-resume {"started":true,"resumed":{"inn":3,"bottom":false,"outs":0,"last":{"inn":3,"bottom":false,"loaded":true},"flash":"セーブした3回表の頭から再開"},"atResume":{"key":"2005/R/35/12/G/C","n":87,"reasons":259},"prefix":{"same":87,"diff":[],"diffN":0,"miss":0},"end":{"steps":204,"done":true,"timeout":false},"gameReasons":1045,"dict":"prg2-d0","v":"prg2-0.1","errs":[]}
+PASS P10-ui-midgame-full {"endA":true,"endB":true,"rowsA":357,"rowsB":357,"reasonsA":1045,"reasonsB":1045,"dict":["prg2-d0","prg2-d0"],"v":["prg2-0.1","prg2-0.1"],"diff":[]}
+PASS P10-ui-dayend {"saved":true,"games":3,"reasons":2763,"dict":"prg2-d0","v":"prg2-0.1","hashA":"9e996d92f6a47f53","hashD":"9e996d92f6a47f53","errs":[]}
+PASS P10-ui-nokey {"mid":false,"day":false}
+SUMMARY {"PASS":4}

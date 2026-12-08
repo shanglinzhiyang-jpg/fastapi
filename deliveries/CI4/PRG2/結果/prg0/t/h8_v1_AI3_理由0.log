@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 13204 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 151 秒待って始めた
+PRG0_SEASON headless170a legacy 2013 601 call games=140 lost=0 rows=42696 reasons=0 a=0 b=0/0 c={"pitch":[0,0],"zone":[0,0],"pitcher":[0,0]} center={"slot":0,"words":0,"rows":40765,"manualSlot":0} A=0,0 rep8=0/0/0 p9=0/0/7 fp 19b5db31c4915a81 91474ms

@@ -1,0 +1,17 @@
+COPY p1_build
+COPY build.json
+EXIT p3_selftest 0
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true}
+==> unit 17:11:20 others=[12]
+EXIT unit 0 end=17:12:00 others_end=[11]
+PASS F8_exception_no_reason {"rows":["F7:0"]}
+PASS F9_before_equals_after_all_rows {"n":307,"badN":0,"bad":[]}
+PASS F10_cap600_keeps_record {}
+PASS F11_switch_off_keeps_old {"off":true,"alogOff":true,"pref1035":true,"onChanged":true,"onHasPrg2":true}
+PASS F12_tiers {"n":957,"bad":0}
+PRG0_UNIT 17/17 FAIL none
+==> save 17:12:00 others=[7]
+EXIT save 0 end=17:12:27 others_end=[7]
+PRG0_SAVE_PASS {"dayEndSame":true,"callNoSaveChange":true,"noPrg2Key":true,"detailDict":true,"midGameSame":true,"oldSaveLoads":true,"oldSaveOrigKept":true,"oldSaveDictShown":true,"oldSaveSameAsNative":true}
+PRG0_SIZES {"html": {"base": 51590684, "new": 51610404, "diff": 19720}, "engine": {"base": 24470046, "new": 24489768, "diff": 19722}}
+PRG0_LANE_B_DONE 17:12:27

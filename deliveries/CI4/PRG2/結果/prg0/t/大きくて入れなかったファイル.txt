@@ -1,0 +1,7 @@
+h1.games.jsonl.gz	3216322
+h8.games.jsonl.gz	4285641
+h4.games.jsonl.gz	4485541
+h3.games.jsonl.gz	4489283
+h7.games.jsonl.gz	4254836
+h5.games.jsonl.gz	4059619
+h2.games.jsonl.gz	4173511

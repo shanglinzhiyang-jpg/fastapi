@@ -1,0 +1,16 @@
+==> ui 17:30:39 others=[13]
+EXIT ui 0 end=17:45:05 others_end=[14]
+PASS P9-redraw {"calls":1633,"diff":0}
+PASS P11-browser-headless {"same":true,"n":357}
+PASS D5-alog-page {"s390":{"steps":[["card",true],["panel",true],["games",13],["game0","公式戦35広島　7－1　巨人357球›"],["pas",85]],"h1":"一球の詳細ログ","lines":["要求：細かなコース別データの標本が少ないため、弱点を断定せずフォークを選ぶ。"
+PASS P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":90980,"steps":273,"stepRand":300,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":95301,"steps":273,"errs":[],"stepRand":300},"days3":{"
+PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detail_s.png","p13_trk_390_short.png","p13_trk_390_short_s.png","p13_trk_390_standard.png","p13_trk_390_standar
+SUMMARY {"PASS":7,"INFO":1}
+PASS P9-live-before-after {"ownRows":186,"cover":186,"bad":0,"ex":[],"done":true,"steps":273}
+PASS P9-live-after-tab {"afterTab":34,"bad":0}
+PASS P9-redraw {"calls":1633,"diff":0}
+PASS P11-browser-headless {"same":true,"n":357}
+PASS D5-alog-page {"s390":{"steps":[["card",true],["panel",true],["games",13],["game0","公式戦35広島　7－1　巨人357球›"],["pas",85]],"h1":"一球の詳細ログ","lines":["要求：細か
+PASS P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":90980,"steps":273,"stepRand":300,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":"769aa
+PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detail_s.pn
+PRG0_UI2_DONE 17:45:05

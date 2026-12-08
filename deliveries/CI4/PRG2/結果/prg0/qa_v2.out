@@ -1,0 +1,9 @@
+==> qa_O57zh1_v2 17:19:47 others=[12]
+EXIT qa_O57zh1_v2 0 end=17:27:52 others_end=[12]
+==> qa_O57zh2a_v2 17:27:52 others=[12]
+EXIT qa_O57zh2a_v2 0 end=17:31:12 others_end=[13]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D22 → after A0/B18/C402/D23  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+PRG0_QA2_DONE 17:31:12

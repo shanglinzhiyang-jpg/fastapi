@@ -1,0 +1,655 @@
+{
+ "judge": "prg2_judge.py",
+ "dir": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/prg2/prg0/t",
+ "results": [
+  {
+   "id": "P1",
+   "st": "PASS",
+   "why": "exit 0・refused／WARNING 0・凍結区間の sha256 が土台と同じ・差は alog・zzci4a・zzci4r／README・engine・headless-api だけ・包み 0・乱数 0・N/S/V への書きこみ 0・1035 の区間の関数の呼び出し 0・FINAL_RULES は読むだけ",
+   "info": {
+    "regionFuncs": 141,
+    "calls": [],
+    "finalRulesWrites": 0,
+    "html": "dot-npb.O57zh2a.html"
+   }
+  },
+  {
+   "id": "P2",
+   "st": "PASS",
+   "why": "same_hl SAME-ALL PASS・state_hash（6日・描く／描かない）が土台と同じ・ブラウザの表示の入り切り（生中継・3日）が同じ・1シーズンの呼ぶ／呼ばない／土台でセーブの文字・乱数の状態・リーグの成績が同じ",
+   "info": {
+    "fp": {
+     "save": "f556c9a7736ef699",
+     "rng": "1671863677",
+     "saveBytes": 15310525
+    },
+    "lg": {
+     "PA": 67330,
+     "BB": 6140,
+     "K": 11920,
+     "HR": 2076,
+     "R": 8056,
+     "OUT": 45175,
+     "ER": 7647,
+     "teamGames": 1680,
+     "bbPA": 0.09119263329867815,
+     "kPA": 0.177038467250854,
+     "hrPA": 0.030833209564829944,
+     "era": 4.570426120641948,
+     "rG": 4.795238095238095
+    },
+    "h1games": 139
+   }
+  },
+  {
+   "id": "P3",
+   "st": "PASS",
+   "why": "既存 415 規則・1,035 文面が元の ID と文のまま（移行表 415 行）・門の試しが止める／落とす・新しい文面の禁止の語・助詞の重ね 0・§4 の数を出した",
+   "info": {
+    "registered": 1035,
+    "existing": {
+     "meanings": 415,
+     "variants": 1035
+    },
+    "added": {
+     "meanings": 0,
+     "variants": 0
+    },
+    "meaningCodes": 415,
+    "dupRejected": {
+     "exact": 0,
+     "slot": 0,
+     "order": 0,
+     "jaccard": 0
+    },
+    "invalid": 0,
+    "existingDupPairs（参考）": {
+     "withinRule": 1350,
+     "crossRule": 0
+    },
+    "existingBannedWord（参考・合否に使わない）": 5,
+    "existingDoubleParticle（参考・合否に使わない）": 0,
+    "newBanned": 0,
+    "newDoubleParticle": 0,
+    "migrationRows": 415,
+    "existingRows": 1035
+   }
+  },
+  {
+   "id": "P4",
+   "st": "PARTIAL",
+   "why": "PRG-0 の場面 F1〜F12 は全部 PASS。§6.1 の残りの CI（235〜263・269〜271 など、新しい家族の意味が要る物）は PRG-1 から",
+   "info": {
+    "covered": [
+     "CI-234（F5）",
+     "CI-264〜267 の主体（F7 forced＝M）",
+     "CI-268 申告敬遠（F8）",
+     "CI-272（F1）",
+     "CI-273（F2）",
+     "CI-274・275（F9 投げる前＝投げたあと・F12 表示の量）"
+    ],
+    "F": [
+     "F10_cap600_keeps_record",
+     "F11_switch_off_keeps_old",
+     "F12_tiers",
+     "F1_CI272_no_repeat_with_alternative",
+     "F2_CI273_single_variant_reused",
+     "F3_text_mismatch_keeps_record",
+     "F4_unknown_template_keeps_record",
+     "F5_CI234_unknown_pitch_name_keeps_record",
+     "F6_unrecoverable_slot_not_selected",
+     "F7_forced_actor_M",
+     "F8_exception_no_reason",
+     "F9_before_equals_after_all_rows"
+    ]
+   }
+  },
+  {
+   "id": "P5",
+   "st": "FAIL",
+   "why": "h1：分類 exc 6；h2：分類 exc 8；h3：分類 exc 2；h4：分類 exc 8；h6：分類 exc 15；h8：分類 exc 2",
+   "info": {
+    "seasons": {
+     "h1": {
+      "mode": "strict",
+      "year": 2004,
+      "seed": 601,
+      "opts": {
+       "duelLearning": 0
+      },
+      "games": 139,
+      "lost": 1,
+      "rows": 44190,
+      "reasons": 118258,
+      "a": 0,
+      "b": "0/118258",
+      "c": {
+       "pitch": [
+        86516,
+        0
+       ],
+       "zone": [
+        2929,
+        0
+       ],
+       "pitcher": [
+        1574,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 44190,
+       "manualSlot": 0
+      },
+      "cls": {
+       "exc": 6,
+       "excRows": 24,
+       "phase": 0,
+       "forcedRows": 108,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": [
+       "分類 exc 6"
+      ]
+     },
+     "h2": {
+      "mode": "legacy",
+      "year": 2004,
+      "seed": 602,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 1,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 140,
+      "lost": 0,
+      "rows": 44761,
+      "reasons": 122002,
+      "a": 0,
+      "b": "0/122002",
+      "c": {
+       "pitch": [
+        71119,
+        0
+       ],
+       "zone": [
+        5834,
+        0
+       ],
+       "pitcher": [
+        4110,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 42941,
+       "manualSlot": 145
+      },
+      "cls": {
+       "exc": 8,
+       "excRows": 24,
+       "phase": 0,
+       "forcedRows": 134,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": [
+       "分類 exc 8"
+      ]
+     },
+     "h3": {
+      "mode": "strict",
+      "year": 2007,
+      "seed": 602,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 45493,
+      "reasons": 132507,
+      "a": 0,
+      "b": "0/132507",
+      "c": {
+       "pitch": [
+        79840,
+        0
+       ],
+       "zone": [
+        4736,
+        0
+       ],
+       "pitcher": [
+        4335,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 45493,
+       "manualSlot": 0
+      },
+      "cls": {
+       "exc": 2,
+       "excRows": 40,
+       "phase": 0,
+       "forcedRows": 88,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": [
+       "分類 exc 2"
+      ]
+     },
+     "h4": {
+      "mode": "legacy",
+      "year": 2007,
+      "seed": 601,
+      "opts": {
+       "batterBrain": 2,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 44553,
+      "reasons": 129791,
+      "a": 0,
+      "b": "0/129791",
+      "c": {
+       "pitch": [
+        77272,
+        0
+       ],
+       "zone": [
+        5449,
+        0
+       ],
+       "pitcher": [
+        4489,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 42705,
+       "manualSlot": 98
+      },
+      "cls": {
+       "exc": 8,
+       "excRows": 48,
+       "phase": 0,
+       "forcedRows": 112,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": [
+       "分類 exc 8"
+      ]
+     },
+     "h5": {
+      "mode": "strict",
+      "year": 2011,
+      "seed": 601,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 1,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 43411,
+      "reasons": 119040,
+      "a": 0,
+      "b": "0/119040",
+      "c": {
+       "pitch": [
+        70421,
+        0
+       ],
+       "zone": [
+        5946,
+        0
+       ],
+       "pitcher": [
+        4214,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 43411,
+       "manualSlot": 0
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 32,
+       "phase": 0,
+       "forcedRows": 152,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": []
+     },
+     "h6": {
+      "mode": "legacy",
+      "year": 2011,
+      "seed": 602,
+      "opts": {
+       "duelLearning": 0
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 42495,
+      "reasons": 113662,
+      "a": 0,
+      "b": "0/113662",
+      "c": {
+       "pitch": [
+        83025,
+        0
+       ],
+       "zone": [
+        4044,
+        0
+       ],
+       "pitcher": [
+        2202,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 40509,
+       "manualSlot": 12
+      },
+      "cls": {
+       "exc": 15,
+       "excRows": 67,
+       "phase": 0,
+       "forcedRows": 183,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": [
+       "分類 exc 15"
+      ]
+     },
+     "h7": {
+      "mode": "strict",
+      "year": 2013,
+      "seed": 602,
+      "opts": {
+       "batterBrain": 2,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 140,
+      "lost": 0,
+      "rows": 42964,
+      "reasons": 125066,
+      "a": 0,
+      "b": "0/125066",
+      "c": {
+       "pitch": [
+        76409,
+        0
+       ],
+       "zone": [
+        7468,
+        0
+       ],
+       "pitcher": [
+        4074,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 42964,
+       "manualSlot": 0
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 56,
+       "phase": 0,
+       "forcedRows": 181,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": []
+     },
+     "h8": {
+      "mode": "legacy",
+      "year": 2013,
+      "seed": 601,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 140,
+      "lost": 0,
+      "rows": 43654,
+      "reasons": 126986,
+      "a": 0,
+      "b": "0/126986",
+      "c": {
+       "pitch": [
+        78800,
+        0
+       ],
+       "zone": [
+        6613,
+        0
+       ],
+       "pitcher": [
+        4291,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 41675,
+       "manualSlot": 101
+      },
+      "cls": {
+       "exc": 2,
+       "excRows": 46,
+       "phase": 0,
+       "forcedRows": 122,
+       "forcedNotM": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "bad": [
+       "分類 exc 2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "D7",
+   "st": "PASS",
+   "why": "A（記録の文面に固定）：数えた理由 987312・記録の文と同じでない 0",
+   "info": {
+    "A": [
+     987312,
+     0
+    ]
+   }
+  },
+  {
+   "id": "P6",
+   "st": "PASS",
+   "why": "Repeat-8：PRG2 0.9035%（7753/858085）・1035 の記録の文 7.5951%（65172/858085）。基準 ≦ 2% かつ 1035 より小さい",
+   "info": {
+    "rep": {
+     "n": 858085,
+     "prg2": 7753,
+     "orig": 65172,
+     "clPrg2": 7753,
+     "clOrig": 65172,
+     "excluded": 7753,
+     "single": 129227,
+     "singleRepPrg2": 39862,
+     "singleRepOrig": 39862
+    },
+    "clausesPrg2（参考）": 0.009035235437048776,
+    "clausesOrig（参考）": 0.07595051772260324
+   }
+  },
+  {
+   "id": "P7",
+   "st": "PASS",
+   "why": "§4 の数を全部出した（分母つき。目標の 95% は新しい文面にかかり、PRG-0 は新しい文面 0）",
+   "info": {
+    "registered": {
+     "existing": 1035,
+     "new": 0,
+     "total": 1035,
+     "denominatorRows（既存の文面.tsv）": 1035
+    },
+    "firedConfirmed": {
+     "realGames": 967,
+     "realGamesRate": 0.9342995169082126,
+     "fixtureOnly": 0,
+     "firedAnyRealGames": 967,
+     "denominator": 1035
+    },
+    "meaningCodes": {
+     "R": 415,
+     "new": 0,
+     "firedMeanings": 374
+    },
+    "dupRejected": {
+     "exact": 0,
+     "slot": 0,
+     "order": 0,
+     "jaccard": 0
+    },
+    "invalid": 0,
+    "uniqueDisplayedSentences": 9232,
+    "diversity": {
+     "rowsWithReasons": 332110,
+     "meanDistinctMeaningsPerRow_PRG2": 2.972846346090151,
+     "note": "PRG-0 は (a) 0 のとき理由ごとに意味＝記録の規則なので、1035 の記録の文の独立の根拠の数と同じ"
+    },
+    "target95（新しい文面にかかる。PRG-0 は新しい文面 0）": null
+   }
+  },
+  {
+   "id": "P8",
+   "st": "PASS",
+   "why": "独立した審査：300 文・事実の誤り 0・不自然 7・水増し 0・ship",
+   "info": {
+    "reviewer": "独立した審査役（エージェント）",
+    "n": 300,
+    "verdict": "ship",
+    "factualErrors": 0,
+    "unnatural": 7,
+    "dupVariants": 0
+   }
+  },
+  {
+   "id": "P9",
+   "st": "PASS",
+   "why": "ヘッドレス 60 試合で10回同じ・表示の量で意味と段が同じ・ブラウザの生中継の投げる前＝投げたあと（全部の球）・再描画で同じ・単体 F9・F12",
+   "info": {
+    "headlessChecked": 60
+   }
+  },
+  {
+   "id": "P10",
+   "st": "PASS",
+   "why": "ヘッドレス（日の終わり・試合の途中・前の版のセーブ）とブラウザ（試合の途中のセーブ・日の終わり・新しいキーなし）で全部の球の文と辞書の版が同じ",
+   "info": null
+  },
+  {
+   "id": "P11",
+   "st": "PASS",
+   "why": "ブラウザのモジュールとヘッドレスの命令が同じ試合の記録で同じ意味 ID・文面 ID・文",
+   "info": {
+    "same": true,
+    "n": 357
+   }
+  },
+  {
+   "id": "P12",
+   "st": "UNVERIFIED",
+   "why": "入力が無い：p12_perf.json",
+   "info": null
+  },
+  {
+   "id": "P13",
+   "st": "PASS",
+   "why": "球跡タブの文（4つの幅×3つの表示の量）に1文字だけの行・省略・はみ出し 0・詳細ログの一球の頁（390・320）・canvas_qa の新しい A・B 0（live_trk の押せる所の重なり・文字の切れをふくむ）",
+   "info": null
+  },
+  {
+   "id": "P14",
+   "st": "UNVERIFIED",
+   "why": "全体の回帰試験はまだ（r116〜r125 の再開のあとに回す）",
+   "info": null
+  },
+  {
+   "id": "P15",
+   "st": "UNVERIFIED",
+   "why": "入力が無い：p15_review.txt",
+   "info": null
+  },
+  {
+   "id": "P16",
+   "st": "UNVERIFIED",
+   "why": "入力が無い：p16_ledger.tsv",
+   "info": null
+  },
+  {
+   "id": "U",
+   "st": "PASS",
+   "why": "選び方（FNV-1a の決まった答え）・つなぎ（文面と記録の読みもどし・作りなおし）・別のインスタンスで同じ・メモの上限・重複の門の試し（言いかえだけ・名前だけ・語順だけ）が全部 PASS。原子の式は PRG-0 に無い（新しい意味 0）ので対象なし",
+   "info": {
+    "U": [
+     "U1_fnv",
+     "U2_tpl_roundtrip",
+     "U3_record_roundtrip",
+     "U4_other_instance_same",
+     "U5_memo_cap"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "PASS": 12,
+  "PARTIAL": 1,
+  "FAIL": 1,
+  "UNVERIFIED": 4
+ }
+}

@@ -1,0 +1,8 @@
+PRG0_A3_START 17:59:29
+==> h3 17:59:31 others=[8]
+EXIT h3 0 end=18:13:20 others_end=[8]
+PRG0_SEASON headless170a strict 2007 602 call games=144 lost=0 rows=45493 reasons=132507 a=0 b=0/132507 c={"pitch":[79840,0],"zone":[4736,0],"pitcher":[4335,0]} center={"slot":0,"words":0,"rows":45493,"manualSlot":0} A=132507,0 rep8=516/7541/116073 p9=0/0/8 fp 8322d542b3fdc730 168995ms
+==> h8 18:13:20 others=[8]
+EXIT h8 0 end=18:19:35 others_end=[8]
+PRG0_SEASON headless170a legacy 2013 601 call games=140 lost=0 rows=43654 reasons=126986 a=0 b=0/126986 c={"pitch":[78800,0],"zone":[6613,0],"pitcher":[4291,0]} center={"slot":0,"words":0,"rows":41675,"manualSlot":101} A=126986,0 rep8=334/6573/112105 p9=0/0/7 fp 52328f478bc779ec 148252ms
+PRG0_LANE_A3_DONE 18:19:35
