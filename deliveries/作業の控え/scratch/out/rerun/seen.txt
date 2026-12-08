@@ -673,6 +673,7 @@ out/ci4b12/build_O57zg3.out:BUILD_B12_DONE O57zg3 03:07:43
 out/ci4b12/build_O57zg3.out:EXIT rbc 0
 out/ci4b12/t7ref_lane.out:EXIT t7ref_159 0 end=03:43:14
 out/ci4b12/t7ref_lane.out:EXIT t7ref_160 0 end=03:45:49
+out/ci4b13/b13_chain.out:B13CHAIN_DONE 10:40:32
 out/ci4b13/b13_chain.out:B13CHAIN_PRE [B13PRE_RESULT ok=1] 08:56:49
 out/ci4b13/b13pre_lane.out:B13-T4 PASS
 out/ci4b13/b13pre_lane.out:B13-T5 PASS missing []
@@ -725,13 +726,18 @@ out/ci4b13/b13t_a.out:EXIT own2_cmp 0
 out/ci4b13/b13t_a.out:EXIT perf_160_legacy_1 0 end=10:23:04 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_legacy_2 0 end=10:24:44 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_legacy_3 0 end=10:26:26 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_160_legacy_4 0 end=10:37:47 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT perf_160_shadow_1 0 end=10:23:54 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_160_shadow_2 0 end=10:25:34 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_160_shadow_3 0 end=10:28:55 others_end=[10]
+out/ci4b13/b13t_a.out:EXIT perf_160_shadow_4 0 end=10:42:26 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT perf_164_legacy_1 0 end=10:23:26 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_164_legacy_2 0 end=10:25:06 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_164_legacy_3 0 end=10:26:49 others_end=[5]
+out/ci4b13/b13t_a.out:EXIT perf_164_legacy_4 0 end=10:42:00 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT perf_164_shadow_1 0 end=10:24:20 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT perf_164_shadow_2 0 end=10:26:04 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_164_shadow_3 0 end=10:35:08 others_end=[5]
 out/ci4b13/b13t_a.out:EXIT qcmp22 0
 out/ci4b13/b13t_a.out:EXIT quick_164 0 end=09:25:30 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT same_hl 0 end=09:25:28 others_end=[2]
