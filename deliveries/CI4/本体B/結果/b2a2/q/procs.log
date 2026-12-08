@@ -1,0 +1,117 @@
+--- wait_end 13:54:20 load=1.26 1.62 1.75 1/223 32581
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41547 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41548 [rcu_preempt]
+   49  0.0   41548 [kcompactd0]
+    1  0.0   41548 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41547 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41548 [ksoftirqd/0]
+   24  0.0   41548 [ksoftirqd/1]
+--- before perf_legacy_1 13:54:20 load=1.26 1.62 1.75 1/223 32597
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41547 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41548 [rcu_preempt]
+   49  0.0   41548 [kcompactd0]
+    1  0.0   41548 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41547 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41548 [ksoftirqd/0]
+   24  0.0   41548 [ksoftirqd/1]
+--- after perf_legacy_1 13:54:41 load=1.25 1.60 1.73 2/223 768
+  PID %CPU ELAPSED COMMAND
+32718 12.6       0 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/rerun/watch47.sh
+  135  0.9   41568 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41569 [rcu_preempt]
+   49  0.0   41569 [kcompactd0]
+    1  0.0   41569 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41568 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41569 [ksoftirqd/0]
+--- before perf_strict_1 13:54:41 load=1.25 1.60 1.73 2/223 807
+  PID %CPU ELAPSED COMMAND
+32718 13.1       0 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/rerun/watch47.sh
+  135  0.9   41568 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41569 [rcu_preempt]
+   49  0.0   41569 [kcompactd0]
+    1  0.0   41569 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41568 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41569 [ksoftirqd/0]
+--- after perf_strict_1 13:55:01 load=1.18 1.56 1.72 1/223 1217
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41589 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41589 [rcu_preempt]
+   49  0.0   41589 [kcompactd0]
+    1  0.0   41589 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41589 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41589 [ksoftirqd/0]
+   24  0.0   41589 [ksoftirqd/1]
+--- before perf_strict_2 13:55:02 load=1.18 1.56 1.72 1/223 1235
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41589 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41590 [rcu_preempt]
+   49  0.0   41590 [kcompactd0]
+    1  0.0   41590 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41589 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+32290  0.0      63 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/b2a2_quiet.sh
+   14  0.0   41590 [ksoftirqd/0]
+--- after perf_strict_2 13:55:23 load=1.26 1.55 1.71 1/220 1391
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41610 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41611 [rcu_preempt]
+   49  0.0   41611 [kcompactd0]
+    1  0.0   41611 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41610 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41611 [ksoftirqd/0]
+   24  0.0   41611 [ksoftirqd/1]
+--- before perf_legacy_2 13:55:23 load=1.26 1.55 1.71 1/220 1409
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41610 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41611 [rcu_preempt]
+   49  0.0   41611 [kcompactd0]
+    1  0.0   41611 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41610 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41611 [ksoftirqd/0]
+   24  0.0   41611 [ksoftirqd/1]
+--- after perf_legacy_2 13:55:46 load=1.32 1.54 1.71 1/219 2353
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41633 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41634 [rcu_preempt]
+   49  0.0   41634 [kcompactd0]
+    1  0.0   41634 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41633 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41634 [ksoftirqd/0]
+   24  0.0   41634 [ksoftirqd/1]
+--- before perf_legacy_3 13:55:46 load=1.32 1.54 1.71 1/219 2371
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41633 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41634 [rcu_preempt]
+   49  0.0   41634 [kcompactd0]
+    1  0.0   41634 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41633 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41634 [ksoftirqd/0]
+   24  0.0   41634 [ksoftirqd/1]
+--- after perf_legacy_3 13:56:09 load=1.30 1.52 1.70 1/218 2519
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41656 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41657 [rcu_preempt]
+   49  0.0   41657 [kcompactd0]
+    1  0.0   41657 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41656 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+32290  0.0     130 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/b2a2_quiet.sh
+   14  0.0   41657 [ksoftirqd/0]
+--- before perf_strict_3 13:56:09 load=1.30 1.52 1.70 1/218 2537
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41656 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41657 [rcu_preempt]
+   49  0.0   41657 [kcompactd0]
+    1  0.0   41657 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41656 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+32290  0.0     130 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/b2a2_quiet.sh
+   14  0.0   41657 [ksoftirqd/0]
+--- after perf_strict_3 13:56:34 load=1.58 1.57 1.71 1/223 2681
+  PID %CPU ELAPSED COMMAND
+  135  0.9   41681 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41682 [rcu_preempt]
+   49  0.0   41682 [kcompactd0]
+    1  0.0   41682 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  127  0.0   41681 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+   14  0.0   41682 [ksoftirqd/0]
+   24  0.0   41682 [ksoftirqd/1]
