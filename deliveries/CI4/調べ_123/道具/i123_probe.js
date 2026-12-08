@@ -6,6 +6,8 @@
 //   C：B のセーブの meta.rng・meta.clock だけを、A の liveStart の直前の値に書きかえて開いて続ける。
 //   それぞれで、playRoundR に入るときの乱数の状態・その日の全部の一球の記録（前からある欄）・あくる日の記録をくらべる。
 // node i123_probe.js <headlessDir> <作業フォルダ> <out.json>
+// 版2：版1は playRoundR の包みの中で globalThis.__i123rec を呼んでいたが、エンジンの中の globalThis は node の本当の global で、H.w（エンジンの window）ではないので、
+//   記録が1つも取れなかった（round が空）。版2は window.__i123rec を呼ぶ。あわせて、開いた直後・liveStart の直後の乱数と、試合ごとの一球の記録の数（g ごと）を書く。版1は i123_probe.v1.js。
 const fs = require('fs'), path = require('path');
 const [hd, wd, outF] = process.argv.slice(2);
 const DH = require(path.resolve(hd) + '/headless-api.js').DotHeadless;
@@ -20,30 +22,36 @@ function rows(H) { const N = H._N(), Cc = H.ev('plogCols')(N, N.S.y), f = H.ev('
 const liveTo = async (H, pred, max) => { let r = null; for (let i = 0; i < (max || 1200); i++) { if (pred && pred(r)) return r; r = await run(H, 'liveCommand', { command: {} }); if (r.ok === false || r.done) return r; } return r; };
 const atInn4 = r => r && r.decision && r.decision.inning >= 4;
 /* playRoundR（自分の試合のあとに、その日のほかの試合をする）に入るときの乱数の状態を記録する。中身は変えない */
-function hookRound(H) { const rec = []; H.__i123 = rec; H.ev('playRoundR = (function (f) { return function () { try { globalThis.__i123rec && globalThis.__i123rec(); } catch (e) { } return f.apply(this, arguments); }; })(playRoundR)'); H.w.__i123rec = () => rec.push({ rng: H._rngState(), clk: H.w.__detGet ? H.w.__detGet() : null }); return rec; }
-async function opened(f) { const H = new DH({ seed: 21, quiet: true }); must(await run(H, 'loadSave', { path: f }), 'load ' + f); return H; }
+function hookRound(H) { const rec = []; H.__i123 = rec; H.ev('playRoundR = (function (f) { return function () { try { window.__i123rec && window.__i123rec(); } catch (e) { } return f.apply(this, arguments); }; })(playRoundR)'); H.w.__i123rec = () => rec.push({ rng: H._rngState(), clk: H.w.__detGet ? H.w.__detGet() : null }); return rec; }
+async function opened(f) { const H = new DH({ seed: 21, quiet: true }); must(await run(H, 'loadSave', { path: f }), 'load ' + f); H.__rngOp = H._rngState(); return H; }
+async function startLive(H, w) { must(await run(H, 'liveStart', { notify: ['every'] }), w); H.__rngLS = H._rngState(); }
 async function ilsSaveTo(H, f) { const k = V(H).ilJ.cks.findIndex(c => c.inn === 3 && !c.bottom); let saved = null; const g0 = H.G.save; H.G.save = async () => { saved = H.saveText(); return true; }; try { await H.ev('ilsSave')(V(H), k); } finally { H.G.save = g0; } fs.writeFileSync(f, saved); return k; }
 const out = {}; const put = () => fs.writeFileSync(outF, JSON.stringify(out, null, 1));
 (async () => {
   fs.mkdirSync(wd, { recursive: true }); const F = n => path.join(wd, 'i123_' + n + '.json');
   { const H = new DH({ seed: 21, quiet: true }); must(await run(H, 'newSeason', { team: 'G' }), 'ns'); must(await run(H, 'advanceGames', { n: 2 }), 'adv'); must(await run(H, 'exportSave', { path: F('f0') }), 'exp'); }
   const finish = async (H, nm, extra) => { const rec = H.__i123; let r = await liveTo(H, null); const done = !!(r && r.done); const rs1 = rows(H); must(await run(H, 'advanceGames', { n: 1 }), nm + ' adv1'); const rs2 = rows(H);
-    return { nm, done, ...extra, round: rec.slice(), n1: rs1.length, n2: rs2.length, h1: sha(JSON.stringify(pick(rs1, BASE))), h2: sha(JSON.stringify(pick(rs2, BASE))), rs1, rs2, err: (H.errors || []).slice(0, 5) }; };
+    const byG = rs => { const o = {}; for (const x of rs) o[x.g] = (o[x.g] || 0) + 1; return o; };
+    return { nm, done, ...extra, round: rec.slice(), g1: byG(rs1), g2: byG(rs2), rngLiveStart: H.__rngLS, rngOpened: H.__rngOp, n1: rs1.length, n2: rs2.length, h1: sha(JSON.stringify(pick(rs1, BASE))), h2: sha(JSON.stringify(pick(rs2, BASE))), rs1, rs2, err: (H.errors || []).slice(0, 5) }; };
   // A：そのまま
   let H = await opened(F('f0')); hookRound(H); const rngA0 = H._rngState(), clkA0 = H.w.__detGet ? H.w.__detGet() : null;
-  must(await run(H, 'liveStart', { notify: ['every'] }), 'A liveStart'); const A = await finish(H, 'A', { rngStart: rngA0, clkStart: clkA0 });
+  await startLive(H, 'A liveStart'); const A = await finish(H, 'A', { rngStart: rngA0, clkStart: clkA0 });
   // B：途中のセーブから
-  H = await opened(F('f0')); const rngB0 = H._rngState(), clkB0 = H.w.__detGet ? H.w.__detGet() : null; must(await run(H, 'liveStart', { notify: ['every'] }), 'B liveStart'); await liveTo(H, atInn4);
+  H = await opened(F('f0')); const rngB0 = H._rngState(), clkB0 = H.w.__detGet ? H.w.__detGet() : null; await startLive(H, 'B liveStart'); await liveTo(H, atInn4);
   const rngAt4 = H._rngState(), clkAt4 = H.w.__detGet ? H.w.__detGet() : null; const k = await ilsSaveTo(H, F('mid'));
   const mid = JSON.parse(fs.readFileSync(F('mid'), 'utf8'));
-  H = await opened(F('mid')); hookRound(H); must(await run(H, 'liveStart', { notify: ['every'] }), 'B resume'); const B = await finish(H, 'B', { k, rngStart: rngB0, rngAt4, clkAt4, midMeta: { rng: mid.meta.rng, clock: mid.meta.clock } });
+  H = await opened(F('mid')); hookRound(H); await startLive(H, 'B resume'); const B = await finish(H, 'B', { k, rngStart: rngB0, rngAt4, clkAt4, midMeta: { rng: mid.meta.rng, clock: mid.meta.clock } });
   // C：B のセーブの meta.rng・meta.clock だけを、試合の前（liveStart の直前）の値にした写し
   mid.meta.rng = rngA0; mid.meta.clock = clkA0; fs.writeFileSync(F('midC'), JSON.stringify(mid));
-  H = await opened(F('midC')); hookRound(H); must(await run(H, 'liveStart', { notify: ['every'] }), 'C resume'); const C = await finish(H, 'C', {});
+  H = await opened(F('midC')); hookRound(H); await startLive(H, 'C resume'); const C = await finish(H, 'C', {});
   const live = o => o.rs1.filter(x => /-\?-|-L-|live/.test(String(x.g)) || x.h === 'G' || x.a === 'G');
   const cmp = (a, b) => ({ day1: a.h1 === b.h1, day2: a.h2 === b.h2, n1: [a.n1, b.n1], n2: [a.n2, b.n2], roundRng: [a.round.map(x => x.rng), b.round.map(x => x.rng)], roundRngSame: JSON.stringify(a.round.map(x => x.rng)) === JSON.stringify(b.round.map(x => x.rng)), myGameSame: JSON.stringify(pick(live(a), BASE)) === JSON.stringify(pick(live(b), BASE)), diff1: firstDiff(pick(a.rs1, BASE), pick(b.rs1, BASE)) });
   out.facts = { rngA0, clkA0, rngB0, rngAt4, clkAt4, midMetaRng: B.midMeta.rng, midMetaClock: B.midMeta.clock, midRngIsAt4: B.midMeta.rng === rngAt4, midRngIsStart: B.midMeta.rng === rngA0, k: B.k, done: [A.done, B.done, C.done], err: [A.err, B.err, C.err] };
   out.cmp = { A_vs_B: cmp(A, B), A_vs_C: cmp(A, C), B_vs_C: cmp(B, C) };
+  const gdiff = (a, b) => Object.keys(Object.assign({}, a, b)).filter(k => a[k] !== b[k]).map(k => [k, a[k] || 0, b[k] || 0]);
+  out.games = { A_vs_B_day1: gdiff(A.g1, B.g1), A_vs_B_day2: gdiff(A.g2, B.g2), B_vs_C_day1: gdiff(B.g1, C.g1) };
+  out.rng = { A: { opened: A.rngOpened, liveStart: A.rngLiveStart, round: A.round }, B: { opened: B.rngOpened, liveStart: B.rngLiveStart, round: B.round }, C: { opened: C.rngOpened, liveStart: C.rngLiveStart, round: C.round } };
+  console.log('GAMES', JSON.stringify(out.games).slice(0, 1500)); console.log('RNG', JSON.stringify(out.rng).slice(0, 1500));
   for (const [k2, v] of Object.entries(out.cmp)) console.log('CMP', k2, JSON.stringify({ ...v, roundRng: undefined }).slice(0, 600));
   console.log('FACTS', JSON.stringify(out.facts).slice(0, 800)); put(); console.log('I123_PROBE_DONE'); process.exit(0);
 })().catch(e => { console.error('ERR', e.stack); out.err = String(e.stack).slice(0, 800); put(); process.exit(1); });
