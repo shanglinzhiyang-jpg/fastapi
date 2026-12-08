@@ -60,3 +60,15 @@ EXIT val_2007G_401_headless160 0 end=09:41:29 others_end=[2]
 CAL headless160 G 2007 401 rec 268030 dropped 248248 act 1.0912 ece 0.0113 agr 1.3776 cap 0 state 889b6e16ae26cf49 153s
 CI4_CAL_DONE
 ==> val_2007G_401_headless164 09:41:29 others=[2]
+EXIT val_2007G_401_headless164 0 end=09:47:39 others_end=[2]
+CAL headless164 G 2007 401 rec 268030 dropped 248248 act 1.0912 ece 0.0113 agr 1.3776 cap 0 state 889b6e16ae26cf49 176s
+CI4_CAL_DONE
+==> lgchk_2007G_401 09:47:39 others=[2]
+EXIT lgchk_2007G_401 0 end=09:50:34 others_end=[2]
+LGCHK {"model":"ci4s-v3","pitches":268030,"games":865,"groups":144,"pitchesNoRound":240,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+==> val_2013G_401_hl_b1v0 09:50:34 others=[2]
+EXIT val_2013G_401_hl_b1v0 0 end=09:55:02 others_end=[2]
+CAL hl_b1v0 G 2013 401 rec 266707 dropped 247247 act 1.0914 ece 0.0185 agr 1.3872 cap 0 state 74105eae65346b3a 149s
+CI4_CAL_DONE
+==> val_2013G_401_headless160 09:55:02 others=[2]

@@ -9,3 +9,6 @@ PASS P7-EQ-legacy legacy・巨人・種41・3日：P7 の版と土台の版で�
 PASS P7-EQ-shadow shadow・巨人・種41・3日：P7 の版と土台の版で、状態・乱数・成績のハッシュが同じ {"state":["080cc214a2c661b0","080cc214a2c661b0"],"rng":[646018146,646018146],"stats":["09c6e7f7b63244f9","09c6e7f7b63244f9"]}
 PASS P7-A1-1 コマンドラインで setPhysicsMode だけを実行すると、セーブに bpMode・bpModeVer が入る（前の版はセーブされなかった：BP7-54） {"before":{"bpMode":null},"after":{"bpMode":"physics-v1","bpModeVer":"bp-1.1"},"saved":true}
 PASS P7-A1-2 読むだけの命令（getState・getPhysicsStatus・getPhysicsSummary・getPhysicsCoverage・getFieldingPhysics・getContactLog）だけを実行しても、セーブが変わらない（同じバイト列） {"ok":true,"same":true,"bad":[]}
+PASS P7-A1-3 commands の一覧の命令が、本体ですべて受けつけられる（BAD_COMMAND にならない）。本体の命令がすべて一覧にある {"n":70,"notAccepted":[],"notListed":[],"writeCmds":["advanceExactGames","newSeason","setLineup","setPolicy","advanceGames","advanceMonth","advanceTo","finishSeason","advanceUntilDecision","applyDecision","finishPostseason","runAwards","offseasonAction","rosterAction","teamAction","devAction","scenarioSetup","scenarioRevenge","setPhysicsMode","setCi4Mode"]}
+SUMMARY {"pass":10,"fail":0}
+EXIT 0

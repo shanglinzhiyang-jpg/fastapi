@@ -678,15 +678,18 @@ out/ci4b13/b13pre_lane.out:EXIT idcmp_2004G_101 0
 out/ci4b13/b13pre_lane.out:EXIT idcmp_2011F_101 0
 out/ci4b13/b13pre_lane.out:EXIT lgchk_2004G_101 0 end=08:56:42 others_end=[3]
 out/ci4b13/b13pre_lane.out:EXIT lgchk_2004G_401 0 end=09:23:56 others_end=[2]
+out/ci4b13/b13pre_lane.out:EXIT lgchk_2007G_401 0 end=09:50:34 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT lgchk_2011F_401 0 end=09:34:35 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2004G_401_headless160 0 end=09:16:03 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT val_2004G_401_headless164 0 end=09:21:20 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2004G_401_hl_b1v0 0 end=09:01:05 others_end=[6]
 out/ci4b13/b13pre_lane.out:EXIT val_2007G_401_headless160 0 end=09:41:29 others_end=[2]
+out/ci4b13/b13pre_lane.out:EXIT val_2007G_401_headless164 0 end=09:47:39 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2007G_401_hl_b1v0 0 end=09:37:18 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2011F_401_headless160 0 end=09:29:16 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2011F_401_headless164 0 end=09:31:57 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2011F_401_hl_b1v0 0 end=09:26:34 others_end=[2]
+out/ci4b13/b13pre_lane.out:EXIT val_2013G_401_hl_b1v0 0 end=09:55:02 others_end=[2]
 out/ci4b13/b13pre_lane.out:IDENT_LG_CMP {"a":"id_headless160_2004G_101.json","b":"id_headless164_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb
 out/ci4b13/b13pre_lane.out:IDENT_LG_CMP {"a":"id_headless160_2011F_101.json","b":"id_headless164_2011F_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"72b2375e9564d3f3","allB":"72b237
 out/ci4b13/b13pre_lane.out:LGCHK_OK
