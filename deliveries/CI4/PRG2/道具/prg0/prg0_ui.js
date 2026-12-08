@@ -10,6 +10,9 @@
 //  ・A の試合のあと、AI戦略 →「配球記録」→ 詳細ログ → その試合 → 打席 → 一球 の頁を開き、理由の文が PRG2 の文で、切りかえのボタンがあり、押すと記録の文にもどる（D5）。縦 390・320 の写真。
 //  版2（正式の試験の前の試しの回で見つけた道具の誤りを直した。合格の線は計画 §6 のまま。保存の時刻を見ること）：
 //   ・D5：詳細ログの試合の一覧は button でなく div.aiui-grow（role=button）で、新しい試合が先頭（alogViewGames の reverse）。先頭を押す。
+//   ・P13（版2の2回目の試し）：写真の球を「いまの投げる前の判断に PRG2 の理由がある球」にした（版2は守りの20球目のあとの最初の球で撮り、その球が「判断根拠の記録なし」だったため前の球の文を探していた）。
+//     表示の量を変えたあと、フックの記録がその表示の量で作りなおされるまで待ち（lastTier）、そのあと描いた行だけを見る（2回目の試しで、描きなおしを待たずに読んで古い表示の量の文と比べていた）。
+//     文はその球（V.leadCall.audit.id）のフックの記録から取る。見つからないときは描いた行の頭 120 行を sample に書く。--only c は道具を調べる回だけに使う。
 //   ・P13：球跡タブの文字はドット文字（dotPanel の K.text）で fillText を通らない。第2段.2c の ci4f_c2shotF.js と同じ包み方で K.text の行を記録して確かめる。
 //     表示の量を変えたあとの文（フックの last）で比べ、パネルの幅のはみ出しも見る。写真は上と、理由の行まで巻いた所（_s）の2枚。
 //   ・P2：Math.random の総数は画面のフレームの数で変わる（試しの回：写真を撮った回は試合が同じで +11万7千回）。生中継の試合は試合の種の乱数で進む。
@@ -19,7 +22,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { chromium } = (() => { for (const t of ['playwright', '/opt/node-tools/node_modules/playwright'].filter(Boolean)) { try { return require(t); } catch (e) { } } console.error('playwright が見つからない'); process.exit(2); })();
 const a = process.argv.slice(2), [html, hd, saveF, outDir, outF] = a, opt = (k, d) => { const i = a.indexOf('--' + k); return i > 4 ? a[i + 1] : d; };
-const LIVEMS = Number(opt('livems', 900000));
+const LIVEMS = Number(opt('livems', 900000)), ONLY = opt('only', '');   // --only c：写真の回（C）だけ（道具を調べるとき。判定は書かない）
 fs.mkdirSync(outDir, { recursive: true });
 const R = { html: path.basename(html), hd: path.basename(path.resolve(hd)), shots: [], checks: [], data: {} };
 const put = () => fs.writeFileSync(outF, JSON.stringify(R, null, 1));
@@ -32,7 +35,7 @@ const HOOK = `(() => { if (window.__pl) return; window.__pl = new Map(); window.
   prg2LiveWhy = function (L, V, d, t) { const c0 = window.__rcnt; const o = f.apply(this, arguments); window.__plRand += window.__rcnt - c0;
     try { window.__plCalls++; if (o && o !== L && o.prg2) { const ph = d ? 'b' : 'a', id = d && d.audit ? d.audit.id : t ? t.id : null, k = ph + '|' + id;
       const v = JSON.stringify(o.why.filter(w => w.prg2).map(w => [w.phase, w.prg2.meaningId, w.prg2.variantId, w.prg2.text, w.text]).sort()); const e = window.__pl.get(k);
-      if (!e) window.__pl.set(k, { ph, id, v, last: v, n: 1, tier: V && V.N ? V.N.ai1035Text || null : null }); else { e.n++; e.last = v; if (e.v !== v && JSON.parse(e.v).map(x => x.slice(0, 4)).join() !== JSON.parse(v).map(x => x.slice(0, 4)).join()) window.__plDiff++; } } } catch (e) { }
+      const tr = V && V.N ? V.N.ai1035Text || null : null; if (!e) window.__pl.set(k, { ph, id, v, last: v, n: 1, tier: tr, lastTier: tr }); else { e.n++; e.last = v; e.lastTier = tr; if (e.v !== v && JSON.parse(e.v).map(x => x.slice(0, 4)).join() !== JSON.parse(v).map(x => x.slice(0, 4)).join()) window.__plDiff++; } } } catch (e) { }
     return o; }; })()`;
 const DOTHOOK = "(()=>{ if (globalThis.__txtHook) return; globalThis.__txtHook = 1; const _k = dotKit, _p = dotPanel; let cur = null; dotPanel = function (c, V, slot) { const o = cur; cur = slot; try { return _p.apply(this, arguments); } finally { cur = o; } }; dotKit = function (W, H, dry) { const K = _k.apply(this, arguments); if (!dry && cur) { const L = []; (globalThis.__dotTxt = globalThis.__dotTxt || {})[cur] = { W, H, L }; const t = K.text; K.text = function (s, x, y, col, o) { const z = (o && o.size) || 16; let w = null; try { w = K.tw(String(s), z); } catch (e) { } L.push([String(s), x, y, z, w, (o && o.align) || '']); return t.apply(this, arguments); }; } return K; }; })()";
 async function boot(b, vp, initOff) {
@@ -50,7 +53,8 @@ async function boot(b, vp, initOff) {
 // （球跡タブの文字はドット文字で、fillText を通らない。試しの回で fillText の記録では見つからなかった）
 async function linesOf(p, texts) {
   await p.evaluate(src => window.__tmEval(src), DOTHOOK);
-  const T = await p.evaluate(async () => { window.__dotTxt = {}; const V = window.__lv; if (V) V.__dot = {}; await new Promise(r => setTimeout(r, 900)); return window.__dotTxt.trk || null; });
+  // 記録を空にしてから、球跡タブを描きなおすまで待つ（最低 600 ミリ秒・最大 8 秒）。表示の量が変わってから描いた行だけを見る
+  const T = await p.evaluate(async () => { window.__dotTxt = {}; const V = window.__lv; if (V) V.__dot = {}; const t0 = performance.now(); for (;;) { await new Promise(r => setTimeout(r, 150)); const x = window.__dotTxt.trk; if (x && performance.now() - t0 >= 600) return x; if (performance.now() - t0 > 8000) return x || null; } });
   if (!T) return { recorded: 0, W: null, out: texts.map(([ph, t]) => ({ text: t, found: false, why: 'trk の記録なし' })) };
   const norm = x => String(x).replace(/\s+/g, ''), L = T.L, out = [];
   for (const [ph, t] of texts) {
@@ -60,7 +64,8 @@ async function linesOf(p, texts) {
     out.push({ text: t, ph, found: !!found, lines: found ? found.map(r => r[0]) : null, one: found ? found.filter(r => norm(r[0]).length < 2).length : null,
       trunc: found ? found.filter(r => /…$/.test(r[0])).length : null, over: found ? found.filter(r => !r[5] && r[4] != null && r[1] + r[4] > T.W + 1).map(r => [r[0], r[1], r[4], T.W]) : null });
   }
-  return { recorded: L.length, W: T.W, out };
+  const miss = out.some(o => !o.found);
+  return { recorded: L.length, W: T.W, out, sample: miss ? L.map(r => [String(r[0]).slice(0, 48), r[1], r[2], r[3]]).slice(0, 120) : undefined };
 }
 async function liveRun(b, label, off, doShots) {
   const { p, errs } = await boot(b, { width: 390, height: 844 }, off);
@@ -73,12 +78,12 @@ async function liveRun(b, label, off, doShots) {
   const started = await p.evaluate(() => !!window.__lv); const L = { label, started, steps: 0, pit: 0, done: false, ms: 0, modals: 0, shots: null };
   const t0 = Date.now(); let shotDone = !doShots;
   while (started && Date.now() - t0 < LIVEMS) {
-    const s = await p.evaluate(() => { const V = window.__lv, sc = window.__game.stack.at(-1); if (!V) return { gone: 1 }; return { done: !!V.done, modal: !!sc.modal, side: V.cur ? V.cur.side : null, busy: !!V.busyPick, lc: !!V.leadCall, tab: V.tab }; });
+    const s = await p.evaluate(() => { const V = window.__lv, sc = window.__game.stack.at(-1); if (!V) return { gone: 1 }; const lcId = V.leadCall && V.leadCall.audit ? V.leadCall.audit.id : null; return { done: !!V.done, modal: !!sc.modal, side: V.cur ? V.cur.side : null, busy: !!V.busyPick, lc: !!V.leadCall, tab: V.tab, lcId, lcHas: lcId != null && !!(window.__pl && window.__pl.has('b|' + lcId)) }; });
     if (s.gone || s.done) { L.done = !!s.done; break; }
     if (s.modal) { L.modals++; await p.evaluate(() => { const sc = window.__game.stack.at(-1); try { sc.endModal(0); } catch (e) { sc.modal = null; } }); await W(p, 400); continue; }
     if (s.busy) { await W(p, 300); continue; }
     if (s.tab !== 'trk') await p.evaluate(() => { window.__lv.tab = 'trk'; });
-    if (!shotDone && s.side === 'pit' && s.lc && L.pit >= 20) { shotDone = true; L.shots = await shotsAt(p); }
+    if (!shotDone && s.side === 'pit' && s.lc && s.lcHas && L.pit >= 20) { shotDone = true; L.shots = await shotsAt(p, s.lcId); }
     await p.evaluate(side => { const V = window.__lv; const c0 = window.__rcnt; const pr = window.__tmEval('lvStep')(V, side === 'pit' ? 'pitch' : 'pa'); window.__stepRand = (window.__stepRand || 0) + window.__rcnt - c0; if (pr && pr.catch) pr.catch(() => { }); }, s.side); L.steps++; if (s.side === 'pit') L.pit++;
     await W(p, s.side === 'pit' ? 380 : 500);
   }
@@ -103,14 +108,16 @@ async function days3(b, off) {
     return { h0, h1: new Function('G', src)(G), save: JSON.stringify(G.state), tx }; }, HASHSRC);
   await p.context().close(); return { sim, ui, hash: r.h0, hashAfterText: r.h1, save: r.save, tx: r.tx, errs: errs.slice(0, 3) };
 }
-async function shotsAt(p) {
-  const out = { files: [], lines: {}, tier0: await p.evaluate(() => window.__game.state.npb.ai1035Text === undefined ? '(無し)' : window.__game.state.npb.ai1035Text) };
+async function shotsAt(p, lcId) {
+  const out = { lcId, files: [], lines: {}, tier0: await p.evaluate(() => window.__game.state.npb.ai1035Text === undefined ? '(無し)' : window.__game.state.npb.ai1035Text) };
   for (const w of [412, 390, 360, 320]) {
     await p.setViewportSize({ width: w, height: HOF(w) }); await W(p, 500);
     for (const tier of ['short', 'standard', 'detail']) {
-      await p.evaluate(t => { window.__game.state.npb.ai1035Text = t; }, tier); await W(p, 450);
-      const texts = await p.evaluate(() => { const M = window.__pl; let last = null; for (const e of M.values()) if (e.ph === 'b') last = e; return last ? JSON.parse(last.last).map(x => [x[0], x[4]]) : []; });
-      out.lines[`${w}_${tier}`] = await linesOf(p, texts);
+      await p.evaluate(t => { window.__game.state.npb.ai1035Text = t; }, tier); await W(p, 300);
+      // フックの記録が新しい表示の量で作りなおされるまで待つ（最大 8 秒）
+      const tw = await p.evaluate(async ([id, t]) => { const t0 = performance.now(); for (;;) { const e = window.__pl.get('b|' + id); if (e && e.lastTier === t) return { ok: true, ms: Math.round(performance.now() - t0), texts: JSON.parse(e.last).map(x => [x[0], x[4]]) }; if (performance.now() - t0 > 8000) return { ok: false, ms: 8000, texts: e ? JSON.parse(e.last).map(x => [x[0], x[4]]) : [] }; await new Promise(r => setTimeout(r, 100)); } }, [lcId, tier]);
+      const texts = tw.texts;
+      out.lines[`${w}_${tier}`] = await linesOf(p, texts); out.lines[`${w}_${tier}`].tierWait = { ok: tw.ok, ms: tw.ms };
       out.files.push(await shot(p, `p13_trk_${w}_${tier}`));
       await p.mouse.move(Math.round(w / 2), Math.round(HOF(w) * 0.72)); await p.mouse.wheel(0, 900); await W(p, 700);
       out.files.push(await shot(p, `p13_trk_${w}_${tier}_s`)); await p.mouse.wheel(0, -6000); await W(p, 500);
@@ -155,6 +162,7 @@ async function alogPage(p, key) {
 }
 (async () => {
   const b = await chromium.launch({ args: ['--js-flags=--max-old-space-size=6144'] });
+  if (ONLY === 'c') { R.only = 'c（調べ用。正式の回では使わない）'; const Cr = await liveRun(b, 'C', false, true); await Cr.p.context().close(); R.data.shots = Cr.L.shots; put(); await b.close(); console.log('ONLY_C_DONE'); process.exit(0); }
   const A = await liveRun(b, 'A', false, false);
   // 試合の記録から作った文（投げたあと）と、投げる前の文を比べる（P9）
   const after = A.fin.game ? await A.p.evaluate(g => window.__tmEval('prg2GameText')(g, 'select'), A.fin.game) : [];
@@ -194,7 +202,7 @@ async function alogPage(p, key) {
   R.data.shots = Cr.L.shots; R.data.onoff.C = { rows: sha(Cr.fin.rowsJ), hash: sha(Cr.fin.hash), rcnt: Cr.fin.rcnt, steps: Cr.L.steps };
   C('P2-shots-same(INFO)', '参考：写真を撮った回（C）も、試合の記録・状態のハッシュが A と同じ', null, { same: Cr.fin.rowsJ === A.fin.rowsJ && Cr.fin.hash === A.fin.hash, rcntA: A.fin.rcnt, rcntC: Cr.fin.rcnt });
   const LN = Cr.L.shots ? Object.entries(Cr.L.shots.lines) : [];
-  const lnBad = LN.filter(([, v]) => !v.out.length || v.out.some(o => !o.found || o.one || o.trunc || (o.over && o.over.length)));
+  const lnBad = LN.filter(([, v]) => !v.out.length || !(v.tierWait && v.tierWait.ok) || v.out.some(o => !o.found || o.one || o.trunc || (o.over && o.over.length)));
   C('P13-trk-lines', '球跡タブの理由の文（縦 412・390・360・320 × 短文・標準・詳細。ドット文字の行）：段の頭つきで描いた行をつなぐと文になり、1文字だけの行・省略（…）・パネルの幅のはみ出しが無い', Cr.L.shots ? LN.length === 12 && lnBad.length === 0 : 'UNV',
     { n: LN.length, bad: lnBad.map(([k, v]) => ({ k, out: v.out.map(o => ({ found: o.found, one: o.one, trunc: o.trunc, over: o.over, lines: o.lines, text: o.text.slice(0, 40) })) })).slice(0, 6), files: Cr.L.shots && Cr.L.shots.files });
   await b.close();
