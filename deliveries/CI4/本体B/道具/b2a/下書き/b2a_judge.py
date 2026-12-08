@@ -27,15 +27,17 @@ else:
     bad = []
     if b.get('rbcExit') != 0: bad.append('rbc の exit が 0 でない')
     if b.get('refusedOrWarning', 1) != 0: bad.append('refused／WARNING がある')
-    if b.get('final1035_identical') is not True: bad.append('final1035_identical が真でない')
-    if not b.get('frozenShaBase') or b.get('frozenShaBase') != b.get('frozenShaNew'): bad.append('凍結区間の sha256 が土台とちがう')
+    g, gb = b.get('guards') or {}, b.get('guardsBase') or {}   # 計画 §6 の直し：final1035_identical はいまの版ではどれも false。only_det_pow_rewrites と sha256 で見る
+    if g.get('outside_factory_identical') is not True: bad.append('outside_factory_identical が真でない')
+    if g.get('final1035_only_det_pow_rewrites') is not True: bad.append('final1035_only_det_pow_rewrites が真でない')
+    if not g.get('final1035_sha256') or g.get('final1035_sha256') != gb.get('final1035_sha256'): bad.append('凍結区間の sha256（manifest）が土台とちがう')
     if sorted(b.get('moduleDiff', [])) != sorted(['tm_O53_99_zzci4b.js', 'tm_O53_99_zzci4g.js', 'tm_O53_99_zzci4v.js']): bad.append('モジュールの差が zzci4b・zzci4g・zzci4v だけでない：' + str(b.get('moduleDiff')))
     if sorted(b.get('headlessDiff', [])) != sorted(['engine.js', 'headless-api.js', 'README.md']): bad.append('ヘッドレスの差が engine.js・headless-api.js・README.md だけでない：' + str(b.get('headlessDiff')))
     allowed = {'leadOptions', 'duelPitchRank', 'finalForecast', 'finalEligible', 'leadDecision', 'leadCommit', 'bp4TxSnap', 'bp4TxRestore', 'gOptMenu', 'AIUI_VIEW.analysis'}
     w = set(b.get('wrapped', []))
     if not w or not w <= allowed: bad.append('包む関数が一覧の外：' + str(sorted(w - allowed)))
     if b.get('rngGrep', 1) != 0: bad.append('ガードのモジュールに乱数の関数の呼び出しがある：' + str(b.get('rngGrep')))
-    put('T1', 'FAIL' if bad else 'PASS', '；'.join(bad) or 'exit 0・refused／WARNING 0・1035 の区間が同じ・差と包む関数が一覧の中・乱数 0', b)
+    put('T1', 'FAIL' if bad else 'PASS', '；'.join(bad) or 'exit 0・refused／WARNING 0・ガード（外の同一・1035 は決まった書きかえだけ・sha256 が土台と同じ）・差と包む関数が一覧の中・乱数 0', b)
 
 # ---- T2 legacy が変わらない ----
 s1, s2, s3 = T('t2_same_hl.log'), J('t2_state.json'), T('t2_shadow.log')
