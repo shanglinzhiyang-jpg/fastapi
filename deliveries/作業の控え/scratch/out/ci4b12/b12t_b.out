@@ -17,3 +17,15 @@ EXIT sh_O57zg3_d0 0 end=03:32:01 others_end=[13]
 REUSE sh_O57zg2_d0（第3段.2 の列の出力）
 REUSE qa_O57zg2（第3段.2 の列の出力）
 ==> qa_O57zg3 03:32:01 others=[9]
+EXIT qa_O57zg3 0 end=03:41:51 others_end=[9]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> perf_zg2_1 03:41:51 others=[9]
+EXIT perf_zg2_1 0 end=03:45:28 others_end=[9]
+SUMMARY {"file":"dot-npb.O57zg2.html","bytes":51541991,"runs":3,"bootReadyMs":2820,"loadEventMs":2772,"loadStateMs":172,"saveMs":417,"dayMs":2907,"frameMedianMs":33.3,"heapLoadedMB":123.2,"heapAfterDaysMB":335.8,"listenersAfterDays":127,"errors":[]}
+==> perf_zg3_1 03:45:28 others=[9]
+EXIT perf_zg3_1 0 end=03:48:32 others_end=[8]
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2075,"loadEventMs":2044,"loadStateMs":105,"saveMs":246,"dayMs":2308,"frameMedianMs":33.3,"heapLoadedMB":140.5,"heapAfterDaysMB":342.3,"listenersAfterDays":127,"errors":[]}
+==> perf_zg3sh_1 03:48:32 others=[8]

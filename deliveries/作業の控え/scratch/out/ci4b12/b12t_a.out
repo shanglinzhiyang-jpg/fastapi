@@ -7,3 +7,10 @@ EXIT t7r_160 0 end=03:29:06 others_end=[9]
 FAIL B12-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"addedSha":["ea3b9d8edecb9e0b","75da52bdb5a10eba"],"firstDi
 B12T7R_DONE
 ==> same_hl 03:29:06 others=[10]
+EXIT same_hl 0 end=03:40:55 others_end=[9]
+SAME-ALL PASS
+==> quick_160 03:40:55 others=[9]
+EXIT quick_160 0 end=03:45:36 others_end=[9]
+EXIT qcmp22 0
+ちがう所 0
+==> fix2_160 03:45:36 others=[13]

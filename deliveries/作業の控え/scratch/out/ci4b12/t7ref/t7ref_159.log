@@ -1,1 +1,5 @@
 heavy.sh: hl を待つ（見積もりの合計 12000 MiB＋4000／上限 13500・空き 11666 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+heavy.sh: hl を 567 秒待って始めた
+FAIL B12-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"addedSha":["b0c9671f5668ffca","855616d3ac41f4ce"],"firstDiff":{"i":0,"a":"{\"y\":2004,\"gid\":\"k:2004/R/31/2/G/S\",\"kind\":\"R\",\"key\":\"a:2004/R/31/2/G/S:1:1:p2:p45:p350:0\",\"inn\":1,\"bot\":0,\"pa\":1,\"n\":1,\"b\":0,\"s\":0,\"outs\":0,\"bit\":0,\"pit\":\"p45\",\"bat\":\"p350\",\"cat\":\"p2\",\"re0\":0.481,\"best\":{\"t\":\"st\",\"z\":1,\"c\":-0.03942},\"best1\":{\"t\":\"st\",\"z\":1,\"c\":-0.03942},\"req\":{\"t\":\"st\",\"z\":0,\"c\":-0.03
+REF {"diffKeys":{"us":1724},"recordsDiffering":1724,"usPresent":[1794,1794],"sameWithoutUs":true,"firstDiffWithoutUs":null,"shaWithoutUs":["a1b66ee9f4d234fa","a1b66ee9f4d234fa"]}
+B12T7R_REF_DONE

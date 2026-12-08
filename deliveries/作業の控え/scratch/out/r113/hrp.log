@@ -1,0 +1,12 @@
+heavy.sh: browser を待つ（見積もりの合計 10600 MiB＋2600／上限 13500・空き 7164 MiB・browser 1 big 0 zh 0 meas 0 hl 2）
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/16540/cmdline: No such file or directory
+/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh: line 60: /proc/16549/cmdline: No such file or directory
+heavy.sh: browser を 213 秒待って始めた
+HRP-REC PASS {"note":"5日分の公式戦の本塁打の数（投手の成績の増え方）と記録の数が一致し、全件に持ち球の球種・球速・コース・カウントがある","pitchEngine":1,"hrDelta":147,"recs":147,"bad":[],"badN":0,"sample":[{"p":"バルガス","b":"仁志","t":"チェンジアップ","vel":130,"course":"外角","cnt":"0-0","inn":1},{"p":"バルガス","b":"ローズ","t":"ストレート","vel":144,"course":"低め外角","cnt":"3-2","inn":3},{"p":"高橋","b":"井端","t":"ストレート","vel":146,"course":"ど真ん中","cnt":"1-1","inn":7}]}
+HRP-SEQ PASS {"note":"本塁打の打席の全配球：最後の球が本塁打の球と一致し、カウントの進み方・球数が正しい。捕手はその時の守備位置で捕手だった選手（同じ球団。本職が捕手でない選手が捕手を守ることもある）","seqRecs":241,"bad":[],"sample":[{"seq":[["0-0","チェンジアップ",131,"ball"],["1-0","ストレート",144,"inplay"]],"catcher":"里崎"}]}
+HRP-RATE PASS {"note":"率の母数：1日の公式戦の投球数（投手の成績の増え方）と、球種別・カウント別に数えた投球数が一致","npDelta":5864,"pcDelta":5864,"typeSum":true,"countSum":true,"catcherSum":32363,"seqRecs":241,"badN":0}
+HRP-UI PASS {"card":true,"h2":["球種別の被本塁打率","カウント別の被本塁打率","打者別の被弾傾向","被本塁打の比較","捕手別の被弾傾向","被本塁打の詳細（1本ずつ・新しい順）"],"tbl":["球種/投球数/被本塁打/1000球あたり/リーグ","カウント/投球数/被本塁打/1000球あたり/リーグ","打者（チーム）/本数/多い球種/多いコース/カウント","捕手/受けた球数/被本塁打/1000球あたり/多い球種/多いコース","日付/投手/打者/球種/球速/コース/飛距離/配球/結果/備考"],"nan":false,"seqRows":3,"seqTitle":"被本塁打の配球","afterOne":"被本塁打","home":true,"errs":[]}
+HRP-MOVE PASS {"note":"チームマネジメントと選手カードの表示は外し、AI戦略に移した","hub":false,"card":false}
+HRP-SAVE PASS {"before":241,"afterReload":241}
+HRP-OLDENGINE PASS {"note":"「従来の打席判定」では1球の情報がないので、作らずに「1球の記録なし」で記録する","hrDelta":105,"recs":105,"noPitch":105,"course":"1球の記録なし"}
+EXIT 0

@@ -19,10 +19,14 @@ out/b2b5/b5_lane.out:EXIT same_hl 0 end=01:33:37 others_end=[7]
 out/b2b5/b5_lane.out:FAIL B5-T2 {"missing":["'MANAGER'","指示の範囲の中の第1候補","相手のバント・スクイズの球","`forced` を真にせず","`liveCommand` の `plan`","`exception` で見分ける","ゲームが自動で決めた敬遠","�
 out/b2b5/probe15.log:PROBE {"false|C||risk":5629,"false|P||risk":135,"true|M|MANUAL|riskNull":12,"true|C||risk":22,"false|C|FORK-HIGH|risk":4,"false|C|CENTER-02|risk":2}
 out/b2b6/a/own6_161.log:CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
+out/b2b6/b6_lane.out:B6_LANE_DONE 03:51:02
 out/b2b6/b6_lane.out:CI4B6_DONE 5 PASS 0 FAIL 0 UNVERIFIED
+out/b2b6/b6_lane.out:EXIT fix2_161 0 end=03:45:36 others_end=[8]
+out/b2b6/b6_lane.out:EXIT memo_161 0 end=03:51:01 others_end=[8]
 out/b2b6/b6_lane.out:EXIT own2_161 0 end=03:24:24 others_end=[8]
 out/b2b6/b6_lane.out:EXIT own3_161 0 end=03:29:04 others_end=[13]
 out/b2b6/b6_lane.out:EXIT own4_161 0 end=03:32:26 others_end=[9]
+out/b2b6/b6_lane.out:EXIT own5_161 0 end=03:42:54 others_end=[9]
 out/b2b6/b6_lane.out:EXIT own6_161 143 end=02:58:29 others_end=[4]
 out/b2b6/b6_lane.out:EXIT quick_161 0 end=03:15:11 others_end=[7]
 out/b2b6/b6_lane.out:EXIT same_hl 0 end=03:09:27 others_end=[7]
@@ -261,6 +265,7 @@ out/ci4a5/a5_b.out:EXIT perf_ze7b_2 0 end=03:03:27 others_end=[11]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_3 0 end=03:12:36 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_4 0 end=03:17:19 others_end=[9]
 out/ci4a5/a5_b.out:EXIT perf_ze7b_5 0 end=03:30:29 others_end=[8]
+out/ci4a5/a5_b.out:EXIT perf_ze7b_6 0 end=03:46:51 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_zf6_1 0 end=02:44:43 others_end=[4]
 out/ci4a5/a5_b.out:EXIT perf_zf6_2 0 end=02:54:55 others_end=[5]
 out/ci4a5/a5_b.out:EXIT perf_zf6_3 0 end=03:15:59 others_end=[13]
@@ -272,6 +277,7 @@ out/ci4a5/a5_b.out:EXIT perf_zf6sh_2 0 end=03:00:24 others_end=[8]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_3 0 end=03:10:24 others_end=[10]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_4 0 end=03:21:15 others_end=[9]
 out/ci4a5/a5_b.out:EXIT perf_zf6sh_5 0 end=03:25:05 others_end=[8]
+out/ci4a5/a5_b.out:EXIT perf_zf6sh_6 0 end=03:44:09 others_end=[9]
 out/ci4a5/a5_lane.out:A5_LANE_DONE 02:14:08
 out/ci4a5/a5_lane.out:CI4A5_DONE
 out/ci4a5/a5_lane.out:EXIT a3_157 0 end=01:16:19 others_end=[8]
@@ -462,21 +468,33 @@ out/ci4b12/b12pre_lane.out:EXIT lg_2011F_101 0 end=02:33:06
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2004G_101.json","b":"idk1_2004G_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"1f8713073e45fae1","allB":"1f8713073e45fae1","same":true}
 out/ci4b12/b12pre_lane.out:IDENT_CMP {"a":"id157_2011F_101.json","b":"idk1_2011F_101.json","nA":200,"nB":200,"diff":0,"first":null,"allA":"779dbcfda101e7b0","allB":"779dbcfda101e7b0","same":true}
 out/ci4b12/b12pre_lane.out:LG_OK
+out/ci4b12/b12t_a.out:EXIT fix2_160 0 end=03:51:07 others_end=[7]
+out/ci4b12/b12t_a.out:EXIT fix2_cmp 0
+out/ci4b12/b12t_a.out:EXIT qcmp22 0
+out/ci4b12/b12t_a.out:EXIT quick_160 0 end=03:45:36 others_end=[9]
+out/ci4b12/b12t_a.out:EXIT same_hl 0 end=03:40:55 others_end=[9]
 out/ci4b12/b12t_a.out:EXIT t7r_159 0 end=03:25:02 others_end=[8]
 out/ci4b12/b12t_a.out:EXIT t7r_160 0 end=03:29:06 others_end=[9]
 out/ci4b12/b12t_b.out:EXIT b1ui_zg3 0 end=03:26:49 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT mk_saves 0 end=03:24:43 others_end=[11]
+out/ci4b12/b12t_b.out:EXIT perf_zg2_1 0 end=03:45:28 others_end=[9]
+out/ci4b12/b12t_b.out:EXIT perf_zg3_1 0 end=03:48:32 others_end=[8]
+out/ci4b12/b12t_b.out:EXIT qa_O57zg3 0 end=03:41:51 others_end=[9]
+out/ci4b12/b12t_b.out:EXIT qa_diff 0
 out/ci4b12/b12t_b.out:EXIT sh_O57zg3_d0 0 end=03:32:01 others_end=[13]
 out/ci4b12/b12t_b.out:EXIT sh_O57zg3_d1 0 end=03:31:00 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT lgr_2004G_301 0 end=03:34:34 others_end=[10]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless157 0 end=03:27:44 others_end=[8]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_headless160 0 end=03:31:56 others_end=[12]
 out/ci4b12/b12val_lane.out:EXIT val_2004G_301_hl_b1v0 0 end=03:18:05 others_end=[14]
+out/ci4b12/b12val_lane.out:EXIT val_2011F_301_hl_b1v0 0 end=03:45:53 others_end=[8]
 out/ci4b12/b12val_lane.out:LG_OK
 out/ci4b12/build_B12K1.out:BUILD_B12_DONE B12K1 02:15:44
 out/ci4b12/build_B12K1.out:EXIT rbc 0
 out/ci4b12/build_O57zg3.out:BUILD_B12_DONE O57zg3 03:07:43
 out/ci4b12/build_O57zg3.out:EXIT rbc 0
+out/ci4b12/t7ref_lane.out:EXIT t7ref_159 0 end=03:43:14
+out/ci4b12/t7ref_lane.out:EXIT t7ref_160 0 end=03:45:49
 out/ci4c/ci4c_a.out:B-T3 PASS
 out/ci4c/ci4c_a.out:CI4C_A_DONE 10:55:41
 out/ci4c/ci4c_a.out:EXIT audcmp 0
@@ -1238,6 +1256,10 @@ out/s33/s33_a.out:EXIT unit_mut 0 end=03:31:44
 out/s33/s33_a.out:EXIT unit_zg1 0 end=03:31:44
 out/s33/s33_a.out:EXIT unit_zg2 0 end=03:31:44
 out/s33/s33_a.out:S33_A_DONE 03:31:50
+out/s33/s33_b.out:EXIT clockprobe 0 end=03:42:38 others_end=[9]
+out/s33/s33_b.out:EXIT t3_O57zf4_d1_c1 0 end=03:45:09 others_end=[9]
+out/s33/s33_b.out:EXIT t3_O57zf4_d1_c2 0 end=03:47:34 others_end=[8]
+out/s33/s33_b.out:S33_CLOCKPROBE savingLeft 0 dot-npb.O57zf4.html draw 1 AB 1 CD 0 CE 4 clock 1 unexplained 0 cond1 true cond2 true exclude ["/ai1035Arc/g/#/at"]
 work/s1/s1all.out:S1ALL_DONE 06:32:50
 work/s1/t/laneA.out:S1A_BASE_DONE 02:17:31
 work/s1/t/laneA.out:S1_LANE_A_DONE 06:05:54

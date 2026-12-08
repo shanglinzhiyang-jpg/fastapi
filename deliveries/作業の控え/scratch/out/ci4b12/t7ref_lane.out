@@ -1,1 +1,9 @@
 ==> t7ref_159 03:33:32
+EXIT t7ref_159 0 end=03:43:14
+FAIL B12-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"addedSha":["b0c9671f5668ffca","855616d3ac41f4ce"],"firstDiff":{"i":0,"a":"{\"y\":2004,\"gid\":\"k:2004/R/31/2/G/S\",\"kind\":\"R\",\"key\":\"a:2004/R/31/2/G/S:1:1:p2:p45:p350:0\",\"inn\":1,\"bot\":0,\"pa\":1,\"n\":1,\"b\":0,\"s\":0,\"outs
+REF {"diffKeys":{"us":1724},"recordsDiffering":1724,"usPresent":[1794,1794],"sameWithoutUs":true,"firstDiffWithoutUs":null,"shaWithoutUs":["a1b66ee9f4d234fa","a1b66ee9f4d234fa"]}
+==> t7ref_160 03:43:14
+EXIT t7ref_160 0 end=03:45:49
+FAIL B12-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"addedSha":["cbf726eea4f3597c","e6152497f06668f5"],"firstDiff":{"i":0,"a":"{\"y\":2004,\"gid\":\"k:2004/R/31/2/G/S\",\"kind\":\"R\",\"key\":\"a:2004/R/31/2/G/S:1:1:p2:p45:p350:0\",\"inn\":1,\"bot\":0,\"pa\":1,\"n\":1,\"b\":0,\"s\":0,\"outs
+REF {"diffKeys":{"us":1712},"recordsDiffering":1712,"usPresent":[1794,1794],"sameWithoutUs":true,"firstDiffWithoutUs":null,"shaWithoutUs":["53df0c15448c2029","53df0c15448c2029"]}
+B12T7REF_LANE_DONE 03:45:49
