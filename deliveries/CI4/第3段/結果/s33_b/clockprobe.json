@@ -1,0 +1,405 @@
+{
+ "html": "dot-npb.O57zf4.html",
+ "state": "pq_state.json",
+ "days": 6,
+ "draw": 1,
+ "runs": {
+  "A": {
+   "lens": [
+    9936197,
+    9833431,
+    9811673,
+    9934862,
+    10119744,
+    10194787
+   ],
+   "errs": [],
+   "waits": [
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 146,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    }
+   ]
+  },
+  "B": {
+   "lens": [
+    9936197,
+    9833431,
+    9811673,
+    9934862,
+    10119744,
+    10194787
+   ],
+   "errs": [],
+   "waits": [
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    },
+    {
+     "ms": 0,
+     "saving": 0
+    }
+   ]
+  },
+  "C": {
+   "lens": [
+    9936197,
+    9833431,
+    9811673,
+    9934862,
+    10119744,
+    10194787
+   ],
+   "errs": [],
+   "waits": [
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    }
+   ]
+  },
+  "D": {
+   "lens": [
+    9936197,
+    9833431,
+    9811673,
+    9934862,
+    10119744,
+    10194787
+   ],
+   "errs": [],
+   "waits": [
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    }
+   ]
+  },
+  "E": {
+   "lens": [
+    9936241,
+    9833475,
+    9811717,
+    9934906,
+    10119788,
+    10194831
+   ],
+   "errs": [],
+   "waits": [
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    },
+    {
+     "ms": 1,
+     "saving": 0
+    }
+   ]
+  }
+ },
+ "AB": {
+  "per": [
+   {
+    "day": 0,
+    "same": false,
+    "n": 2
+   },
+   {
+    "day": 1,
+    "same": false,
+    "n": 5
+   },
+   {
+    "day": 2,
+    "same": false,
+    "n": 7
+   },
+   {
+    "day": 3,
+    "same": false,
+    "n": 9
+   },
+   {
+    "day": 4,
+    "same": false,
+    "n": 12
+   },
+   {
+    "day": 5,
+    "same": false,
+    "n": 14
+   }
+  ],
+  "paths": [
+   {
+    "g": "/ai1035Arc/g/#/at",
+    "n": 49,
+    "sample": {
+     "p": "/ai1035Arc/g/151/at",
+     "a": 1796701220638,
+     "b": 1796701252742,
+     "kind": "value"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "CD": {
+  "per": [
+   {
+    "day": 0,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 1,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 2,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 3,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 4,
+    "same": true,
+    "n": 0
+   },
+   {
+    "day": 5,
+    "same": true,
+    "n": 0
+   }
+  ],
+  "paths": []
+ },
+ "CE": {
+  "per": [
+   {
+    "day": 0,
+    "same": false,
+    "n": 5
+   },
+   {
+    "day": 1,
+    "same": false,
+    "n": 8
+   },
+   {
+    "day": 2,
+    "same": false,
+    "n": 10
+   },
+   {
+    "day": 3,
+    "same": false,
+    "n": 12
+   },
+   {
+    "day": 4,
+    "same": false,
+    "n": 15
+   },
+   {
+    "day": 5,
+    "same": false,
+    "n": 17
+   }
+  ],
+  "paths": [
+   {
+    "g": "/S/tm/pgSeen(missing)",
+    "n": 6,
+    "sample": {
+     "p": "/S/tm/pgSeen(missing)",
+     "a": true,
+     "b": false,
+     "kind": "missing"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "g": "/ai1035Arc/g/#/at",
+    "n": 49,
+    "sample": {
+     "p": "/ai1035Arc/g/151/at",
+     "a": 1700086400000,
+     "b": 1712432078000,
+     "kind": "value"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "g": "/splash",
+    "n": 6,
+    "sample": {
+     "p": "/splash",
+     "a": null,
+     "b": {
+      "kind": "oly",
+      "y": 2004,
+      "result": "金メダル",
+      "sel": false,
+      "title": "アテネオリンピック 野球"
+     },
+     "kind": "type"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "g": "/staffY(missing)",
+    "n": 6,
+    "sample": {
+     "p": "/staffY(missing)",
+     "a": true,
+     "b": false,
+     "kind": "missing"
+    },
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "clockPaths": [
+  "/ai1035Arc/g/#/at"
+ ],
+ "unexplained": [],
+ "cond1_CDsame": true,
+ "cond2_allRealInClock": true,
+ "exclude": [
+  "/ai1035Arc/g/#/at"
+ ]
+}

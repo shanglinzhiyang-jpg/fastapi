@@ -1,0 +1,11 @@
+heavy.sh: browser を待つ（見積もりの合計 13200 MiB＋2600／上限 13500・空き 11533 MiB・browser 2 big 0 zh 0 meas 0 hl 2）
+heavy.sh: browser を 503 秒待って始めた
+RUN A clk real lens 9936197,9833431,9811673,9934862,10119744,10194787 errs 0 waits [{"ms":0,"saving":0},{"ms":146,"saving":0},{"ms":0,"saving":0},{"ms":0,"saving":0},{"ms":0,"saving":0},{"ms":0,"saving":0}]
+RUN B clk real lens 9936197,9833431,9811673,9934862,10119744,10194787 errs 0 waits [{"ms":0,"saving":0},{"ms":1,"saving":0},{"ms":0,"saving":0},{"ms":0,"saving":0},{"ms":0,"saving":0},{"ms":0,"saving":0}]
+AB paths 1 /ai1035Arc/g/#/at
+RUN C clk stub lens 9936197,9833431,9811673,9934862,10119744,10194787 errs 0 waits [{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0}]
+RUN D clk stub lens 9936197,9833431,9811673,9934862,10119744,10194787 errs 0 waits [{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0}]
+CD paths 0 
+RUN E clk stub lens 9936241,9833475,9811717,9934906,10119788,10194831 errs 0 waits [{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0},{"ms":1,"saving":0}]
+CE paths 4 /S/tm/pgSeen(missing) /ai1035Arc/g/#/at /splash /staffY(missing)
+S33_CLOCKPROBE savingLeft 0 dot-npb.O57zf4.html draw 1 AB 1 CD 0 CE 4 clock 1 unexplained 0 cond1 true cond2 true exclude ["/ai1035Arc/g/#/at"]
