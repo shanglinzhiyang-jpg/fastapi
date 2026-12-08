@@ -11,3 +11,19 @@ B2A3_QC_DISK_OK r130 19:02:32
 B2A3_QC_ALLOW 19:02:32 # 回帰試験の一時停止（heavy.sh 版2.7）。2026-12-08 10:43:56、ユーザーの指示「B-2a を優先・後続の回帰試験の開始を一時停止」。消せば再開。 allow r126 all
 B2A3_QC_R130_END 20:31:53 r130 end 20:31:36 GZ 94 files 579506159 -> 144499624 bytes 
 PRG0_QC_QUIET_GO 20:31:53
+PRG0_QC_QUIET_EXIT 0 20:55:01
+PRG0_Q_WAIT quiet=1 waited=0s others=0 20:33:52
+EXIT perf_headless169_nocall_1 0 end=20:36:11 others_end=[0] load=1.14
+EXIT perf_headless170a_nocall_1 0 end=20:38:28 others_end=[0] load=1.25
+EXIT perf_headless170a_call_1 0 end=20:40:49 others_end=[0] load=1.19
+EXIT perf_headless170a_call_2 0 end=20:43:09 others_end=[0] load=1.12
+EXIT perf_headless170a_nocall_2 0 end=20:45:28 others_end=[0] load=1.07
+EXIT perf_headless169_nocall_2 0 end=20:47:43 others_end=[0] load=1.10
+EXIT perf_headless169_nocall_3 0 end=20:49:58 others_end=[0] load=1.25
+EXIT perf_headless170a_nocall_3 0 end=20:52:13 others_end=[0] load=1.11
+EXIT perf_headless170a_call_3 0 end=20:54:20 others_end=[0] load=1.04
+EXIT row 0 end=20:54:48 others_end=[0]
+EXIT mem 0 end=20:55:01 others_end=[0]
+PRG0_COMPOSE p12 {"quiet": 1, "ratioCpu": {"a_nocall": 1.0102463344234598, "b_call": 1.0284030182206834}, "ratioWall": {"a_nocall": 1.0073165643440425, "b_call": 1.0265840138284557}, "saveBytesAllSame": true, "rowP99Ms": 0.10743299871683121
+B2A3_QC_RESUME r116〜r125 を再開した（印のファイルを消した。中身の写し /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/ci4b2a3/pause_reg_最後の中身.txt） 20:55:01
+B2A3_QC_DONE 20:55:01

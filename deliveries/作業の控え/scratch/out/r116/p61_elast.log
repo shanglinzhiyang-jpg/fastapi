@@ -1,1 +1,5 @@
 heavy.sh: 回帰試験 r116 の一時停止（/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/locks/pause_reg）のあいだ待つ 10:46:01
+heavy.sh: 回帰試験 r116 の一時停止が解けた 20:55:10
+heavy.sh: hl を 36549 秒待って始めた
+PASS BP7-18 写像の版 5：本塁打の倍率のパワーへの換算 powPerLn（今 37）：決まった入力（12000 球・標準の球場・パワー 50 と 70）で、旧方式の本塁打の倍率 ±20%（ln ±0.2）に当たるパワーの写像で、物理の本塁打の反応 η が 0.8〜1.25（旧方式は 1） {"map":5,"powPerLn":37,"rows":[{"pow":50,"hrMinus":299,"hr0":361,"hrPlus":436,"eta":0.943},{"pow":70,"hrMinus":496,"hr0":584,"hrPlus":714,"eta":0.911}]}
+EXIT 0

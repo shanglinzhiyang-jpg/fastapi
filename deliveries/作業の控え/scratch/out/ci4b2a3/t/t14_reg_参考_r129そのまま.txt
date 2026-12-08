@@ -1,0 +1,60 @@
+比べ r129→r130 比べた項目 764 新しく不合格 7 消えた項目 1 変わった項目 4 消えた項目で未確認
+  A の合否の数 {"FAIL": 40, "INFO": 24, "PASS": 687, "一部": 3, "対象外（EXT・P5）": 1, "対象外（EXT）": 1, "対象外（P1）": 1, "対象外（P3-1）": 5, "対象外（P3-1：簡略）": 1, "未実装": 1, "記録": 1}・B の合否の数 {"FAIL": 42, "INFO": 26, "PASS": 738, "一部": 3, "対象外（EXT・P5）": 1, "対象外（EXT）": 1, "対象外（P1）": 1, "対象外（P3-1）": 5, "対象外（P3-1：簡略）": 1, "未実装": 1, "記録": 1}・B の不合格 42
+  新しく不合格（B だけ） bp2_api.json::BP2-A02 FAIL
+  新しく不合格（B だけ） bp2_api.json::BP2-A05 FAIL
+  新しく不合格（B だけ） mode_restore.json::M-3[physics-v1] FAIL
+  新しく不合格（B だけ） mode_restore.json::M-3[shadow] FAIL
+  新しく不合格（B だけ） mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy] FAIL
+  新しく不合格（B だけ） mode_restore.json::M-4[shadow→legacy] FAIL
+  新しく不合格（B だけ） mode_restore.log::M-3 FAIL
+  合否が変わった（新しい不合格ではない） p7/c.json::P7-C2-3 FAIL→PASS
+  合否が変わった（新しい不合格ではない） p7/c.json::P7-C4 FAIL→PASS
+  合否が変わった（新しい不合格ではない） p7_c.log::P7-C2-3 FAIL→PASS
+  合否が変わった（新しい不合格ではない） p7_c.log::P7-C4 FAIL→PASS
+  消えた項目（A だけ） s2_mode.log::S2 FAIL
+  EXIT が変わった（新しい不合格ではない） bp2_api.log 1→0
+  EXIT が変わった（新しい不合格ではない） mode_restore.log 1→0
+  EXIT が変わった（新しい不合格ではない） s2_h1.log 1→0
+  EXIT が変わった（新しい不合格ではない） s2_mode.log 1→0
+  B の不合格 bp2_api.json::BP2-A02
+  B の不合格 bp2_api.json::BP2-A05
+  B の不合格 bp2_api.log::BP2-A02
+  B の不合格 bp2_api.log::BP2-A05
+  B の不合格 bp4_commit.json::BP4-08
+  B の不合格 bp4_commit.log::BP4-08
+  B の不合格 bp5_map.log::MAP-13
+  B の不合格 bui.json::UI-02
+  B の不合格 bui.json::UI-03
+  B の不合格 bui.json::UI-05
+  B の不合格 bui.log::UI-02
+  B の不合格 bui.log::UI-03
+  B の不合格 bui.log::UI-05
+  B の不合格 f28.json::F28-02
+  B の不合格 f28.log::F28-02
+  B の不合格 mode_restore.json::M-3[physics-v1]
+  B の不合格 mode_restore.json::M-3[shadow]
+  B の不合格 mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]
+  B の不合格 mode_restore.json::M-4[shadow→legacy]
+  B の不合格 mode_restore.log::M-3
+  B の不合格 p61/acc/bp7_acc.json::BP7-01
+  B の不合格 p61/detsave/p61_detsave.json::CE-037-legacy
+  B の不合格 p61/detsave/p61_detsave.json::CE-037-shadow
+  B の不合格 p61_acc.log::BP7-01
+  B の不合格 p61_detsave.log::CE-037-legacy
+  B の不合格 p61_detsave.log::CE-037-shadow
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-legacy
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-phys
+  B の不合格 p7/a2/p7_a2.json::P7-EQ-shadow
+  B の不合格 p7_a2.log::P7-EQ-legacy
+  B の不合格 p7_a2.log::P7-EQ-phys
+  B の不合格 p7_a2.log::P7-EQ-shadow
+  B の不合格 r44_hl.json::R44-坂田遼
+  B の不合格 r44_hl.log::R44-坂田遼
+  B の不合格 r46_hl.json::R46-05
+  B の不合格 r46_hl.log::R46-05
+  B の不合格 r47_hl.json::R47-09
+  B の不合格 r47_hl.log::R47-09
+  B の不合格 s2_open.json::L-1[直す前]
+  B の不合格 s2_open.json::L-2[直す前]
+  B の不合格 s2_open.json::U-4a[直した版]
+  B の不合格 s2_open.log::U-4a
