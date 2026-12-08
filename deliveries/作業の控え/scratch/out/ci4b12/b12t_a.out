@@ -92,3 +92,5 @@ PASS A2-T8e {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsF
 PASS A2-T8h {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"liveRecsBeforeRestore":84,"liveRecsAfterRestore":55,"dup":0,"rebuilt":[0,1,1],"rebuiltDrop":84,"dupKey":0,"err":0,"restored
 SUMMARY {"PASS":7}
 ==> n1_160 04:18:59 others=[8]
+EXIT n1_160 0 end=04:36:20 others_end=[7]
+==> a3_160 04:36:20 others=[7]

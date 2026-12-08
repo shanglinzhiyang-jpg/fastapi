@@ -36,6 +36,7 @@ out/b2b6/b6_lane.out:EXIT quick_161 0 end=03:15:11 others_end=[7]
 out/b2b6/b6_lane.out:EXIT same_hl 0 end=03:09:27 others_end=[7]
 out/b2b7/a/own7_163.log:CI4B7_DONE 5 PASS 0 FAIL 0 UNVERIFIED
 out/b2b7_lane.out:CI4B7_DONE 5 PASS 0 FAIL 0 UNVERIFIED
+out/b2b7_lane.out:EXIT own6b_163 0 end=04:37:24 others_end=[10]
 out/b2b7_lane.out:EXIT own7_163 0 end=04:19:32 others_end=[7]
 out/ci4/ci4_c2shot.out:CI4_C2SHOT_DONE 05:21:05
 out/ci4/ci4_c2shot2.out:CI4_C2SHOT2_DONE 05:32:28
@@ -492,6 +493,7 @@ out/ci4b12/b12t_a.out:EXIT fix2_cmp 0
 out/ci4b12/b12t_a.out:EXIT memo_160 0 end=03:59:18 others_end=[11]
 out/ci4b12/b12t_a.out:EXIT memo_cmp 0
 out/ci4b12/b12t_a.out:EXIT n1_159 0 end=04:10:18 others_end=[8]
+out/ci4b12/b12t_a.out:EXIT n1_160 0 end=04:36:20 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT own2_160 0 end=04:00:42 others_end=[7]
 out/ci4b12/b12t_a.out:EXIT own2_cmp 0
 out/ci4b12/b12t_a.out:EXIT qcmp22 0
@@ -511,6 +513,7 @@ out/ci4b12/b12t_b.out:EXIT perf_zg2_3 0 end=04:17:28 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT perf_zg2b_1 0 end=04:00:26 others_end=[7]
 out/ci4b12/b12t_b.out:EXIT perf_zg2b_2 0 end=04:07:39 others_end=[10]
 out/ci4b12/b12t_b.out:EXIT perf_zg2b_3 0 end=04:14:50 others_end=[7]
+out/ci4b12/b12t_b.out:EXIT perf_zg2b_4 0 end=04:37:23 others_end=[7]
 out/ci4b12/b12t_b.out:EXIT perf_zg3_1 0 end=03:48:32 others_end=[8]
 out/ci4b12/b12t_b.out:EXIT perf_zg3_2 0 end=04:02:32 others_end=[11]
 out/ci4b12/b12t_b.out:EXIT perf_zg3_3 0 end=04:19:12 others_end=[8]
@@ -1142,6 +1145,7 @@ out/r112/started.txt:r112 resume1 02:30:22
 out/r112/started.txt:r112 start 00:05:53
 out/r112/wait_go.out:R112-DONE 02:58:44
 out/r112/wait_go.out:r112 start 00:05:53
+out/r113/bp5_map.log:EXIT 1
 out/r113/p61_done.txt:P61-DONE
 out/r113/started.txt:r113 start 02:58:53
 out/r113/wait_go.out:r113 start 02:58:53
@@ -1317,10 +1321,35 @@ out/s32/s32_b.out:S32_UI dot-npb.O57zg2.html { ok: false, why: 'saveGame is not 
 out/s32/shb_rerun.out:EXIT shB_157 0 end=02:52:31
 out/s32/shb_rerun.out:SHB_RERUN_DONE 02:52:31
 out/s33/b/quiet.out:EXIT perf_zg1_1 0 end=04:20:59 others_end=[0] load=3.60
+out/s33/b/quiet.out:EXIT perf_zg1_2 0 end=04:25:14 others_end=[0] load=1.89
+out/s33/b/quiet.out:EXIT perf_zg1_3 0 end=04:26:58 others_end=[0] load=2.47
+out/s33/b/quiet.out:EXIT perf_zg1_4 0 end=04:28:40 others_end=[0] load=2.15
+out/s33/b/quiet.out:EXIT perf_zg1_5 0 end=04:32:46 others_end=[0] load=2.24
+out/s33/b/quiet.out:EXIT perf_zg1_6 0 end=04:34:29 others_end=[0] load=2.24
 out/s33/b/quiet.out:EXIT perf_zg1b_1 0 end=04:22:41 others_end=[0] load=2.14
+out/s33/b/quiet.out:EXIT perf_zg1b_2 0 end=04:24:24 others_end=[0] load=2.00
+out/s33/b/quiet.out:EXIT perf_zg1b_3 0 end=04:26:07 others_end=[0] load=2.30
+out/s33/b/quiet.out:EXIT perf_zg1b_4 0 end=04:30:19 others_end=[0] load=1.80
+out/s33/b/quiet.out:EXIT perf_zg1b_5 0 end=04:31:56 others_end=[0] load=2.23
+out/s33/b/quiet.out:EXIT perf_zg1b_6 0 end=04:33:38 others_end=[0] load=1.86
 out/s33/b/quiet.out:EXIT perf_zg2_1 0 end=04:21:50 others_end=[0] load=2.39
+out/s33/b/quiet.out:EXIT perf_zg2_2 0 end=04:23:36 others_end=[0] load=1.89
+out/s33/b/quiet.out:EXIT perf_zg2_3 0 end=04:27:49 others_end=[0] load=2.31
+out/s33/b/quiet.out:EXIT perf_zg2_4 0 end=04:29:30 others_end=[0] load=1.58
+out/s33/b/quiet.out:EXIT perf_zg2_5 0 end=04:31:08 others_end=[0] load=2.01
+out/s33/b/quiet.out:EXIT perf_zg2_6 0 end=04:35:18 others_end=[0] load=2.15
+out/s33/b/quiet.out:EXIT uiq_zg1_1y 0 end=04:35:27 others_end=[0] load=2.06
+out/s33/b/quiet.out:EXIT uiq_zg1_2y 0 end=04:35:47 others_end=[0] load=1.75
+out/s33/b/quiet.out:EXIT uiq_zg2_1y 0 end=04:35:37 others_end=[0] load=1.89
+out/s33/b/quiet.out:EXIT uiq_zg2_2y 0 end=04:35:58 others_end=[0] load=1.66
+out/s33/b/quiet.out:S33_QUIET_DONE 04:35:58
 out/s33/b/quiet.out:S33_QUIET_HOLD 04:19:28 markers zh.8599 zh.8600
+out/s33/b/quiet.out:S33_QUIET_RELEASE 04:35:58
 out/s33/b/quiet.out:S33_QUIET_WAIT quiet=1 waited=40s others=0 04:20:08
+out/s33/b/quiet.out:S33_UI dot-npb.O57zg1.html {"ms":[340,298,294],"errs":[],"ok":true} errs 0 haikyu:ok:1173ms ci4plog:ok:838ms catcher:NG:19ms cols [{"y":2004,"np":267667,"hx":267667}]
+out/s33/b/quiet.out:S33_UI dot-npb.O57zg1.html {"ms":[493,414,399],"errs":[],"ok":true} errs 0 haikyu:ok:1162ms ci4plog:ok:866ms catcher:NG:33ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667
+out/s33/b/quiet.out:S33_UI dot-npb.O57zg2.html {"ms":[384,287,309],"errs":[],"ok":true} errs 0 haikyu:ok:1117ms ci4plog:ok:916ms catcher:NG:28ms cols [{"y":2004,"np":267667,"hx":267667}]
+out/s33/b/quiet.out:S33_UI dot-npb.O57zg2.html {"ms":[505,393,413],"errs":[],"ok":true} errs 0 haikyu:ok:1147ms ci4plog:ok:881ms catcher:NG:33ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667
 out/s33/s33_a.out:EXIT mix_zg1_101 0 {"seed":101,"np":2031,"hx1":589,"stale":0,"games":84,"xbGames":18,"switches":120,"redo":500,"ex":[]}
 out/s33/s33_a.out:EXIT mix_zg1_102 0 {"seed":102,"np":1894,"hx1":548,"stale":8,"games":81,"xbGames":18,"switches":133,"redo":527,"ex":[{"g":"g6","t":"st","z":2,"at":"sk","az":1},{"g":"g6","t":"sk",
 out/s33/s33_a.out:EXIT mix_zg1_103 0 {"seed":103,"np":2157,"hx1":470,"stale":0,"games":96,"xbGames":15,"switches":113,"redo":482,"ex":[]}
@@ -1342,6 +1371,7 @@ out/s33/s33_a.out:EXIT unit_zg1 0 end=03:31:44
 out/s33/s33_a.out:EXIT unit_zg2 0 end=03:31:44
 out/s33/s33_a.out:S33_A_DONE 03:31:50
 out/s33/s33_b.out:EXIT clockprobe 0 end=03:42:38 others_end=[9]
+out/s33/s33_b.out:EXIT quiet 0 end=04:35:58
 out/s33/s33_b.out:EXIT t3_O57zf4_d0_c1 0 end=03:55:34 others_end=[10]
 out/s33/s33_b.out:EXIT t3_O57zf4_d0_c2 0 end=04:01:01 others_end=[7]
 out/s33/s33_b.out:EXIT t3_O57zf4_d1_c1 0 end=03:45:09 others_end=[9]
@@ -1357,7 +1387,12 @@ out/s33/s33_b.out:EXIT ui_O57zg1_1y 0 end=04:14:11 others_end=[7]
 out/s33/s33_b.out:EXIT ui_O57zg1_2y 0 end=04:19:28 others_end=[8]
 out/s33/s33_b.out:EXIT ui_O57zg2_1y 0 end=04:12:36 others_end=[8]
 out/s33/s33_b.out:EXIT ui_O57zg2_2y 0 end=04:17:46 others_end=[11]
+out/s33/s33_b.out:EXIT uiq_zg1_2y 0 end=04:35:47 others_end=[0] load=1.75
+out/s33/s33_b.out:EXIT uiq_zg2_2y 0 end=04:35:58 others_end=[0] load=1.66
+out/s33/s33_b.out:S33_B_DONE 04:35:58
 out/s33/s33_b.out:S33_CLOCKPROBE savingLeft 0 dot-npb.O57zf4.html draw 1 AB 1 CD 0 CE 4 clock 1 unexplained 0 cond1 true cond2 true exclude ["/ai1035Arc/g/#/at"]
+out/s33/s33_b.out:S33_QUIET_DONE 04:35:58
+out/s33/s33_b.out:S33_QUIET_RELEASE 04:35:58
 out/s33/s33_b.out:S33_UI dot-npb.O57zf4.html {"ms":[914,604,554],"errs":[],"ok":true} errs 0 haikyu:ok:1282ms ci4plog:ok:876ms catcher:NG:48ms cols [{"y":2004,"np":267667,"hx":null}]
 out/s33/s33_b.out:S33_UI dot-npb.O57zg1.html {"ms":[737,630,560],"errs":[],"ok":true} errs 0 haikyu:ok:1201ms ci4plog:ok:897ms catcher:NG:28ms cols [{"y":2004,"np":267667,"hx":267667}]
 out/s33/s33_b.out:S33_UI dot-npb.O57zg1.html {"ms":[791,637,641],"errs":[],"ok":true} errs 0 haikyu:ok:1224ms ci4plog:ok:875ms catcher:NG:30ms cols [{"y":2005,"np":275867,"hx":275867},{"y":2004,"np":267667,"hx":267667}]
@@ -1375,6 +1410,7 @@ out/s34/ref_lane.out:S34_REF_DONE 04:07:06
 out/s34/s34_a.out:EXIT cache_157 0 end=04:00:50 others_end=[7]
 out/s34/s34_a.out:EXIT cache_162 0 end=03:59:27 others_end=[7]
 out/s34/s34_a.out:EXIT fix2_162 0 end=04:18:11 others_end=[8]
+out/s34/s34_a.out:EXIT memo_162 0 end=04:36:12 others_end=[7]
 out/s34/s34_a.out:EXIT quick_162 0 end=04:13:34 others_end=[7]
 out/s34/s34_a.out:EXIT same_hl 0 end=04:12:13 others_end=[12]
 out/s34/s34_a.out:EXIT unit_zg2 0 end=03:51:43
@@ -1387,6 +1423,7 @@ out/s34/s34_b.out:EXIT perf_zg2_1 0 end=04:06:19 others_end=[8]
 out/s34/s34_b.out:EXIT perf_zg2_2 0 end=04:19:02 others_end=[10]
 out/s34/s34_b.out:EXIT perf_zg2b_1 0 end=04:11:59 others_end=[11]
 out/s34/s34_b.out:EXIT perf_zg2b_2 0 end=04:16:10 others_end=[8]
+out/s34/s34_b.out:EXIT perf_zg2b_3 0 end=04:37:24 others_end=[8]
 out/s34/s34_b.out:EXIT perf_zg4_1 0 end=04:09:09 others_end=[8]
 out/s34/s34_b.out:EXIT perf_zg4_2 0 end=04:13:55 others_end=[7]
 out/s34/s34_b.out:EXIT sh_O57zg4_d0 0 end=04:01:34 others_end=[11]
