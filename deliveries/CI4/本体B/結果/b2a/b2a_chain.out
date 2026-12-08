@@ -1,0 +1,32 @@
+B2A_CHAIN_BASE O57zg6 headless165 ok 11:46:00
+B2A_CHAIN_COPY 96f0a0bf51ff b7512bde31e2 6b61685496ba 22876d829dca 3ba19fe4fb70 
+==> build 11:46:00
+EXIT build 0 end=11:46:23
+SYNTAX OK
+EXIT rbc 0
+T1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "moduleDiff": ["tm_O53_99_zzci4b.js", "tm_O53_99_zzci4g.js", "tm_O53_99_zzci4v.js"], "headlessDiff": ["README.md", "engine.js", "headless-api.js"], "wrapped": ["AIUI_VIEW.analysis", "bp4TxRestore", "bp4TxSnap", "duelPitchRank", "finalEligible", "finalFo
+refused/WARNING 0
+BUILD_B2A_DONE b2a O57zg8 11:46:23
+B2A_CHAIN_A1_END 12:05:33
+B2A_CHAIN_A2_END 12:07:24
+B2A_CHAIN_B_END 12:07:24
+B2A_CHAIN_Q_END 12:09:40
+EXIT judge 0
+T1	PASS	exit 0・refused／WARNING 0・ガード（外の同一・1035 は決まった書きかえだけ・sha256 が土台と同じ）・差と包む関数が一覧の中・乱数 0
+T2	PASS	same_hl・state_hash・shadow の評価が土台と同じ
+T3	PASS	自動の要求・合意・対案・投手の先の球・1035 の監査の要求と最良が中央 0（0.000%）。12 カウント・12 球団・出た捕手のタイプ・左右・場面ごとに 0
+T4	PASS	legacy＋旗で中央の要求 50% 以上、strict＋旗で中央 0
+T5	PASS	中央の配球サインは中央で手動に数え、plan='zone' は自動で中央 0
+T6	PASS	strict で実投球が中央の球 23253（1 以上）。中央でない合意→中央の割合は INFO
+T7	PASS	状態のハッシュ（セーブの文字）・乱数の状態が2回で同じ
+T8	PASS	四球率・三振率・被本塁打率・防御率・得点・3ボールの四球が基準の内（4つの年の平均）
+T9	PASS	投手の制球・打者の長打力の3つの層で四球率の差が +1.0 ポイント以下
+T10	FAIL	通らない：tenDaysSame
+T11	PASS	設定の項目・strict を選べる・canvas_qa の新しい A・B 0・描く／描かないで同じ・ヘッドレスと同じ・自動の中央 0・生中継で中央のサインは手動・分析の表
+T12	PASS	時間の比 1.05 以下（静かな時間）・メモリ 5 MB 以下
+T13	PASS	CENTER-02 0・中央の例外の理由の文 0・1035 の監査の要求・最初・合意・最良が中央 0
+T14	UNVERIFIED	入力が無い：t14_reg.txt
+T15	UNVERIFIED	入力が無い：t15_review.txt
+U	PASS	単体の試験 合格 12・不合格 0
+B2A_JUDGE 合格 13・不合格 1・未確認 2
+B2A_CHAIN_DONE 12:09:40

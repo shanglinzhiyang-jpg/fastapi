@@ -1,0 +1,1334 @@
+{
+ "hd": "headless164",
+ "checks": [
+  {
+   "id": "B-COND",
+   "d": "試験の条件",
+   "st": "PASS",
+   "v": {
+    "hd": "headless164",
+    "engineSha256": "ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3",
+    "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+    "years": [
+     "2004",
+     "2011"
+    ],
+    "order": [
+     "legacy",
+     "shadow",
+     "shadow",
+     "legacy"
+    ],
+    "node": "v22.23.5",
+    "cpus": 4
+   }
+  },
+  {
+   "id": "A-T3-2004",
+   "d": "2004年 巨人 1シーズン：legacy と shadow（同じ種）で、試合の結果・成績・乱数の指紋・時計・セーブ（ci4Mode を除く）・1035 の記録（S.ai1035）・N.plog が同じ。shadow の記録は 0 件でない（legacy は 0 件）",
+   "st": "PASS",
+   "v": {
+    "diff": {
+     "L1S1": [],
+     "L1S2": [],
+     "L1L2": []
+    },
+    "legacy": {
+     "state": "90a335555f932f53",
+     "save": "c55ca36d62f689a2",
+     "ai1035": "2d4ecffd6ed88549",
+     "plog": "123ee249877d26d5",
+     "done": 140,
+     "n": 0
+    },
+    "shadow": {
+     "state": "90a335555f932f53",
+     "save": "c55ca36d62f689a2",
+     "ai1035": "2d4ecffd6ed88549",
+     "plog": "123ee249877d26d5",
+     "done": 140,
+     "n": 268005,
+     "err": 0
+    },
+    "shadow2n": 268005
+   }
+  },
+  {
+   "id": "A-T9-2004",
+   "d": "2004年 巨人 1シーズン：1シーズンの時間 shadow ÷ legacy が 1.5 以内（legacy 2回・shadow 2回の平均）。shadow の記録が上限（20000 件）をこえない。誤り 0",
+   "st": "PASS",
+   "v": {
+    "ms": [
+     [
+      "legacy",
+      135467
+     ],
+     [
+      "shadow",
+      162028
+     ],
+     [
+      "shadow",
+      157172
+     ],
+     [
+      "legacy",
+      149451
+     ]
+    ],
+    "legacyMean": 142459,
+    "shadowMean": 159600,
+    "ratio": 1.12,
+    "perPitchUs": {
+     "n": 268005,
+     "median": 55,
+     "p99": 305,
+     "max": 83979,
+     "bin": 10
+    },
+    "n": 268005,
+    "records": 19757,
+    "cap": 20000,
+    "dropped": 248248,
+    "games": 841,
+    "heapMB": [
+     [
+      "legacy",
+      1079
+     ],
+     [
+      "shadow",
+      719
+     ],
+     [
+      "shadow",
+      999
+     ],
+     [
+      "legacy",
+      904
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A-T10-2004",
+   "d": "2004年 巨人 1シーズン：shadow の値（数を出すだけ。どちらがよいかは言わない）",
+   "st": "INFO",
+   "v": {
+    "n": 268005,
+    "manual": 108,
+    "reqN": 267897,
+    "sameReqRate": 0.02797,
+    "sameTypeRate": 0.30839,
+    "sameZoneRate": 0.08351,
+    "agrN": 267897,
+    "sameAgrRate": 0.04286,
+    "depthChangedRate": 0.06007,
+    "dqEdges": [
+     0,
+     0.0005,
+     0.001,
+     0.002,
+     0.005,
+     0.01,
+     0.02,
+     0.05,
+     0.1
+    ],
+    "dq": [
+     75554,
+     25743,
+     37393,
+     44357,
+     27086,
+     32314,
+     24441,
+     891,
+     118
+    ],
+    "dqMean": 0.00609,
+    "dqAgr": [
+     79516,
+     25068,
+     36506,
+     43552,
+     26564,
+     31741,
+     23968,
+     864,
+     118
+    ],
+    "dqAgrMean": 0.00597,
+    "nodesPer": 205.53237,
+    "since": {
+     "y": 2004,
+     "gid": "2004-R-0-G-S-g1"
+    }
+   }
+  },
+  {
+   "id": "A-T3-2011",
+   "d": "2011年 日本ハム 1シーズン：legacy と shadow（同じ種）で、試合の結果・成績・乱数の指紋・時計・セーブ（ci4Mode を除く）・1035 の記録（S.ai1035）・N.plog が同じ。shadow の記録は 0 件でない（legacy は 0 件）",
+   "st": "PASS",
+   "v": {
+    "diff": {
+     "L1S1": [],
+     "L1S2": [],
+     "L1L2": []
+    },
+    "legacy": {
+     "state": "6167011f47ce4d99",
+     "save": "7ac7bb377ed4b19d",
+     "ai1035": "c04216d99b31dd1b",
+     "plog": "ac89d7f8c50aa52b",
+     "done": 144,
+     "n": 0
+    },
+    "shadow": {
+     "state": "6167011f47ce4d99",
+     "save": "7ac7bb377ed4b19d",
+     "ai1035": "c04216d99b31dd1b",
+     "plog": "ac89d7f8c50aa52b",
+     "done": 144,
+     "n": 259455,
+     "err": 0
+    },
+    "shadow2n": 259455
+   }
+  },
+  {
+   "id": "A-T9-2011",
+   "d": "2011年 日本ハム 1シーズン：1シーズンの時間 shadow ÷ legacy が 1.5 以内（legacy 2回・shadow 2回の平均）。shadow の記録が上限（20000 件）をこえない。誤り 0",
+   "st": "PASS",
+   "v": {
+    "ms": [
+     [
+      "legacy",
+      161231
+     ],
+     [
+      "shadow",
+      189686
+     ],
+     [
+      "shadow",
+      196780
+     ],
+     [
+      "legacy",
+      157133
+     ]
+    ],
+    "legacyMean": 159182,
+    "shadowMean": 193233,
+    "ratio": 1.214,
+    "perPitchUs": {
+     "n": 259455,
+     "median": 55,
+     "p99": 325,
+     "max": 70577,
+     "bin": 10
+    },
+    "n": 259455,
+    "records": 19215,
+    "cap": 20000,
+    "dropped": 240240,
+    "games": 865,
+    "heapMB": [
+     [
+      "legacy",
+      1017
+     ],
+     [
+      "shadow",
+      514
+     ],
+     [
+      "shadow",
+      461
+     ],
+     [
+      "legacy",
+      923
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A-T10-2011",
+   "d": "2011年 日本ハム 1シーズン：shadow の値（数を出すだけ。どちらがよいかは言わない）",
+   "st": "INFO",
+   "v": {
+    "n": 259455,
+    "manual": 148,
+    "reqN": 259307,
+    "sameReqRate": 0.02563,
+    "sameTypeRate": 0.2964,
+    "sameZoneRate": 0.07854,
+    "agrN": 259307,
+    "sameAgrRate": 0.04112,
+    "depthChangedRate": 0.06353,
+    "dqEdges": [
+     0,
+     0.0005,
+     0.001,
+     0.002,
+     0.005,
+     0.01,
+     0.02,
+     0.05,
+     0.1
+    ],
+    "dq": [
+     74739,
+     27997,
+     36335,
+     41609,
+     26397,
+     32016,
+     19536,
+     570,
+     108
+    ],
+    "dqMean": 0.00552,
+    "dqAgr": [
+     78457,
+     27270,
+     35515,
+     40755,
+     25881,
+     31491,
+     19269,
+     566,
+     103
+    ],
+    "dqAgrMean": 0.00543,
+    "nodesPer": 211.20427,
+    "since": {
+     "y": 2011,
+     "gid": "2011-R-0-G-S-g1"
+    }
+   }
+  }
+ ],
+ "data": {
+  "runs": [
+   {
+    "y": "2004",
+    "mode": "legacy",
+    "ok": true,
+    "err": null,
+    "ms": 135467,
+    "heapMB": 1079,
+    "done": 140,
+    "state": "90a335555f932f53",
+    "rng": 3813372631,
+    "clock": 34.82000000000164,
+    "save": "c55ca36d62f689a2",
+    "ai1035": "2d4ecffd6ed88549",
+    "plog": "123ee249877d26d5",
+    "plogLen": 3428347,
+    "ci4Mode": "(無し)",
+    "modeNow": "legacy",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": null,
+     "seen": 0,
+     "n": 0,
+     "err": 0,
+     "lastErr": null,
+     "manual": 0,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 0,
+     "sameReq": 0,
+     "sameType": 0,
+     "sameZone": 0,
+     "sameReqRate": null,
+     "sameTypeRate": null,
+     "sameZoneRate": null,
+     "agrN": 0,
+     "sameAgr": 0,
+     "sameAgrRate": null,
+     "depthChanged": 0,
+     "depthChangedRate": null,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqMean": null,
+     "dqAgr": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqAgrMean": null,
+     "nodes": 0,
+     "nodesPer": null,
+     "timeUs": {
+      "n": 0,
+      "median": null,
+      "p99": null,
+      "max": 0,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 0,
+      "noN": 0,
+      "noNKind": {},
+      "byKind": {},
+      "manual": 0,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 0,
+     "cap": 20000,
+     "dropped": 0,
+     "games": 0,
+     "act": {
+      "n": 0,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 0,
+    "engineErrors": 0
+   },
+   {
+    "y": "2004",
+    "mode": "shadow",
+    "ok": true,
+    "err": null,
+    "ms": 162028,
+    "heapMB": 719,
+    "done": 140,
+    "state": "90a335555f932f53",
+    "rng": 3813372631,
+    "clock": 34.82000000000164,
+    "save": "c55ca36d62f689a2",
+    "ai1035": "2d4ecffd6ed88549",
+    "plog": "123ee249877d26d5",
+    "plogLen": 3428347,
+    "ci4Mode": "shadow",
+    "modeNow": "shadow",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": {
+      "y": 2004,
+      "gid": "2004-R-0-G-S-g1"
+     },
+     "seen": 268005,
+     "n": 268005,
+     "err": 0,
+     "lastErr": null,
+     "manual": 108,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 267897,
+     "sameReq": 7494,
+     "sameType": 82616,
+     "sameZone": 22372,
+     "sameReqRate": 0.02797,
+     "sameTypeRate": 0.30839,
+     "sameZoneRate": 0.08351,
+     "agrN": 267897,
+     "sameAgr": 11483,
+     "sameAgrRate": 0.04286,
+     "depthChanged": 16099,
+     "depthChangedRate": 0.06007,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      75554,
+      25743,
+      37393,
+      44357,
+      27086,
+      32314,
+      24441,
+      891,
+      118
+     ],
+     "dqMean": 0.00609,
+     "dqAgr": [
+      79516,
+      25068,
+      36506,
+      43552,
+      26564,
+      31741,
+      23968,
+      864,
+      118
+     ],
+     "dqAgrMean": 0.00597,
+     "nodes": 55083704,
+     "nodesPer": 205.53237,
+     "timeUs": {
+      "n": 268005,
+      "median": 55,
+      "p99": 305,
+      "max": 83979,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 268005,
+      "noN": 3439,
+      "noNKind": {
+       "EX": 876,
+       "INTL": 2563
+      },
+      "byKind": {
+       "R": {
+        "n": 267667,
+        "reqN": 267559,
+        "sameReq": 7490
+       },
+       "FR": {
+        "n": 338,
+        "reqN": 338,
+        "sameReq": 4
+       }
+      },
+      "manual": 108,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 19757,
+     "cap": 20000,
+     "dropped": 248248,
+     "games": 841,
+     "act": {
+      "n": 268005,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 20,
+    "engineErrors": 0
+   },
+   {
+    "y": "2004",
+    "mode": "shadow",
+    "ok": true,
+    "err": null,
+    "ms": 157172,
+    "heapMB": 999,
+    "done": 140,
+    "state": "90a335555f932f53",
+    "rng": 3813372631,
+    "clock": 34.82000000000164,
+    "save": "c55ca36d62f689a2",
+    "ai1035": "2d4ecffd6ed88549",
+    "plog": "123ee249877d26d5",
+    "plogLen": 3428347,
+    "ci4Mode": "shadow",
+    "modeNow": "shadow",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": {
+      "y": 2004,
+      "gid": "2004-R-0-G-S-g1"
+     },
+     "seen": 268005,
+     "n": 268005,
+     "err": 0,
+     "lastErr": null,
+     "manual": 108,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 267897,
+     "sameReq": 7494,
+     "sameType": 82616,
+     "sameZone": 22372,
+     "sameReqRate": 0.02797,
+     "sameTypeRate": 0.30839,
+     "sameZoneRate": 0.08351,
+     "agrN": 267897,
+     "sameAgr": 11483,
+     "sameAgrRate": 0.04286,
+     "depthChanged": 16099,
+     "depthChangedRate": 0.06007,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      75554,
+      25743,
+      37393,
+      44357,
+      27086,
+      32314,
+      24441,
+      891,
+      118
+     ],
+     "dqMean": 0.00609,
+     "dqAgr": [
+      79516,
+      25068,
+      36506,
+      43552,
+      26564,
+      31741,
+      23968,
+      864,
+      118
+     ],
+     "dqAgrMean": 0.00597,
+     "nodes": 55083704,
+     "nodesPer": 205.53237,
+     "timeUs": {
+      "n": 268005,
+      "median": 55,
+      "p99": 335,
+      "max": 98512,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 268005,
+      "noN": 3439,
+      "noNKind": {
+       "EX": 876,
+       "INTL": 2563
+      },
+      "byKind": {
+       "R": {
+        "n": 267667,
+        "reqN": 267559,
+        "sameReq": 7490
+       },
+       "FR": {
+        "n": 338,
+        "reqN": 338,
+        "sameReq": 4
+       }
+      },
+      "manual": 108,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 19757,
+     "cap": 20000,
+     "dropped": 248248,
+     "games": 841,
+     "act": {
+      "n": 268005,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 20,
+    "engineErrors": 0
+   },
+   {
+    "y": "2004",
+    "mode": "legacy",
+    "ok": true,
+    "err": null,
+    "ms": 149451,
+    "heapMB": 904,
+    "done": 140,
+    "state": "90a335555f932f53",
+    "rng": 3813372631,
+    "clock": 34.82000000000164,
+    "save": "c55ca36d62f689a2",
+    "ai1035": "2d4ecffd6ed88549",
+    "plog": "123ee249877d26d5",
+    "plogLen": 3428347,
+    "ci4Mode": "(無し)",
+    "modeNow": "legacy",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": null,
+     "seen": 0,
+     "n": 0,
+     "err": 0,
+     "lastErr": null,
+     "manual": 0,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 0,
+     "sameReq": 0,
+     "sameType": 0,
+     "sameZone": 0,
+     "sameReqRate": null,
+     "sameTypeRate": null,
+     "sameZoneRate": null,
+     "agrN": 0,
+     "sameAgr": 0,
+     "sameAgrRate": null,
+     "depthChanged": 0,
+     "depthChangedRate": null,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqMean": null,
+     "dqAgr": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqAgrMean": null,
+     "nodes": 0,
+     "nodesPer": null,
+     "timeUs": {
+      "n": 0,
+      "median": null,
+      "p99": null,
+      "max": 0,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 0,
+      "noN": 0,
+      "noNKind": {},
+      "byKind": {},
+      "manual": 0,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 0,
+     "cap": 20000,
+     "dropped": 0,
+     "games": 0,
+     "act": {
+      "n": 0,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 0,
+    "engineErrors": 0
+   },
+   {
+    "y": "2011",
+    "mode": "legacy",
+    "ok": true,
+    "err": null,
+    "ms": 161231,
+    "heapMB": 1017,
+    "done": 144,
+    "state": "6167011f47ce4d99",
+    "rng": 4074149307,
+    "clock": 35.78000000000145,
+    "save": "7ac7bb377ed4b19d",
+    "ai1035": "c04216d99b31dd1b",
+    "plog": "ac89d7f8c50aa52b",
+    "plogLen": 3337021,
+    "ci4Mode": "(無し)",
+    "modeNow": "legacy",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": null,
+     "seen": 0,
+     "n": 0,
+     "err": 0,
+     "lastErr": null,
+     "manual": 0,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 0,
+     "sameReq": 0,
+     "sameType": 0,
+     "sameZone": 0,
+     "sameReqRate": null,
+     "sameTypeRate": null,
+     "sameZoneRate": null,
+     "agrN": 0,
+     "sameAgr": 0,
+     "sameAgrRate": null,
+     "depthChanged": 0,
+     "depthChangedRate": null,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqMean": null,
+     "dqAgr": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqAgrMean": null,
+     "nodes": 0,
+     "nodesPer": null,
+     "timeUs": {
+      "n": 0,
+      "median": null,
+      "p99": null,
+      "max": 0,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 0,
+      "noN": 0,
+      "noNKind": {},
+      "byKind": {},
+      "manual": 0,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 0,
+     "cap": 20000,
+     "dropped": 0,
+     "games": 0,
+     "act": {
+      "n": 0,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 0,
+    "engineErrors": 0
+   },
+   {
+    "y": "2011",
+    "mode": "shadow",
+    "ok": true,
+    "err": null,
+    "ms": 189686,
+    "heapMB": 514,
+    "done": 144,
+    "state": "6167011f47ce4d99",
+    "rng": 4074149307,
+    "clock": 35.78000000000145,
+    "save": "7ac7bb377ed4b19d",
+    "ai1035": "c04216d99b31dd1b",
+    "plog": "ac89d7f8c50aa52b",
+    "plogLen": 3337021,
+    "ci4Mode": "shadow",
+    "modeNow": "shadow",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": {
+      "y": 2011,
+      "gid": "2011-R-0-G-S-g1"
+     },
+     "seen": 259455,
+     "n": 259455,
+     "err": 0,
+     "lastErr": null,
+     "manual": 148,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 259307,
+     "sameReq": 6647,
+     "sameType": 76859,
+     "sameZone": 20365,
+     "sameReqRate": 0.02563,
+     "sameTypeRate": 0.2964,
+     "sameZoneRate": 0.07854,
+     "agrN": 259307,
+     "sameAgr": 10663,
+     "sameAgrRate": 0.04112,
+     "depthChanged": 16484,
+     "depthChangedRate": 0.06353,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      74739,
+      27997,
+      36335,
+      41609,
+      26397,
+      32016,
+      19536,
+      570,
+      108
+     ],
+     "dqMean": 0.00552,
+     "dqAgr": [
+      78457,
+      27270,
+      35515,
+      40755,
+      25881,
+      31491,
+      19269,
+      566,
+      103
+     ],
+     "dqAgrMean": 0.00543,
+     "nodes": 54798003,
+     "nodesPer": 211.20427,
+     "timeUs": {
+      "n": 259455,
+      "median": 55,
+      "p99": 325,
+      "max": 70577,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 259455,
+      "noN": 855,
+      "noNKind": {
+       "EX": 855
+      },
+      "byKind": {
+       "R": {
+        "n": 259190,
+        "reqN": 259042,
+        "sameReq": 6640
+       },
+       "FR": {
+        "n": 265,
+        "reqN": 265,
+        "sameReq": 7
+       }
+      },
+      "manual": 148,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 19215,
+     "cap": 20000,
+     "dropped": 240240,
+     "games": 865,
+     "act": {
+      "n": 259455,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 20,
+    "engineErrors": 0
+   },
+   {
+    "y": "2011",
+    "mode": "shadow",
+    "ok": true,
+    "err": null,
+    "ms": 196780,
+    "heapMB": 461,
+    "done": 144,
+    "state": "6167011f47ce4d99",
+    "rng": 4074149307,
+    "clock": 35.78000000000145,
+    "save": "7ac7bb377ed4b19d",
+    "ai1035": "c04216d99b31dd1b",
+    "plog": "ac89d7f8c50aa52b",
+    "plogLen": 3337021,
+    "ci4Mode": "shadow",
+    "modeNow": "shadow",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": {
+      "y": 2011,
+      "gid": "2011-R-0-G-S-g1"
+     },
+     "seen": 259455,
+     "n": 259455,
+     "err": 0,
+     "lastErr": null,
+     "manual": 148,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 259307,
+     "sameReq": 6647,
+     "sameType": 76859,
+     "sameZone": 20365,
+     "sameReqRate": 0.02563,
+     "sameTypeRate": 0.2964,
+     "sameZoneRate": 0.07854,
+     "agrN": 259307,
+     "sameAgr": 10663,
+     "sameAgrRate": 0.04112,
+     "depthChanged": 16484,
+     "depthChangedRate": 0.06353,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      74739,
+      27997,
+      36335,
+      41609,
+      26397,
+      32016,
+      19536,
+      570,
+      108
+     ],
+     "dqMean": 0.00552,
+     "dqAgr": [
+      78457,
+      27270,
+      35515,
+      40755,
+      25881,
+      31491,
+      19269,
+      566,
+      103
+     ],
+     "dqAgrMean": 0.00543,
+     "nodes": 54798003,
+     "nodesPer": 211.20427,
+     "timeUs": {
+      "n": 259455,
+      "median": 55,
+      "p99": 345,
+      "max": 78497,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 259455,
+      "noN": 855,
+      "noNKind": {
+       "EX": 855
+      },
+      "byKind": {
+       "R": {
+        "n": 259190,
+        "reqN": 259042,
+        "sameReq": 6640
+       },
+       "FR": {
+        "n": 265,
+        "reqN": 265,
+        "sameReq": 7
+       }
+      },
+      "manual": 148,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 19215,
+     "cap": 20000,
+     "dropped": 240240,
+     "games": 865,
+     "act": {
+      "n": 259455,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 20,
+    "engineErrors": 0
+   },
+   {
+    "y": "2011",
+    "mode": "legacy",
+    "ok": true,
+    "err": null,
+    "ms": 157133,
+    "heapMB": 923,
+    "done": 144,
+    "state": "6167011f47ce4d99",
+    "rng": 4074149307,
+    "clock": 35.78000000000145,
+    "save": "7ac7bb377ed4b19d",
+    "ai1035": "c04216d99b31dd1b",
+    "plog": "ac89d7f8c50aa52b",
+    "plogLen": 3337021,
+    "ci4Mode": "(無し)",
+    "modeNow": "legacy",
+    "summary": {
+     "model": "ci4s-v3",
+     "depth": 2,
+     "configHash": "7204d1e8",
+     "since": null,
+     "seen": 0,
+     "n": 0,
+     "err": 0,
+     "lastErr": null,
+     "manual": 0,
+     "manualOther": 0,
+     "cons": 0,
+     "consReqN": 0,
+     "consSameReq": 0,
+     "consSameReqRate": null,
+     "reqN": 0,
+     "sameReq": 0,
+     "sameType": 0,
+     "sameZone": 0,
+     "sameReqRate": null,
+     "sameTypeRate": null,
+     "sameZoneRate": null,
+     "agrN": 0,
+     "sameAgr": 0,
+     "sameAgrRate": null,
+     "depthChanged": 0,
+     "depthChangedRate": null,
+     "dqEdges": [
+      0,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+     ],
+     "dq": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqMean": null,
+     "dqAgr": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dqAgrMean": null,
+     "nodes": 0,
+     "nodesPer": null,
+     "timeUs": {
+      "n": 0,
+      "median": null,
+      "p99": null,
+      "max": 0,
+      "bin": 10
+     },
+     "coverage": {
+      "evaluated": 0,
+      "noN": 0,
+      "noNKind": {},
+      "byKind": {},
+      "manual": 0,
+      "manualOther": 0,
+      "cons": 0,
+      "rebuilt": 0,
+      "rebuiltDrop": 0,
+      "dupKey": 0,
+      "note": "evaluated＝計算して記録した球。noN＝試合の文脈にセーブ（N）が無い試合（二軍・国際大会など）の球で、計算しない（読みこんでいるセーブが shadow のときに数える）。byKind＝試合の種類ごとの計算した球。手動（manual）と監督の指示（cons）の球は一致の割合から外す。rebuilt＝同じ試合を作りなおした回数（その試合の前の記録 rebuiltDrop 球を消した）。dupKey＝同じ1球の鍵で置きかえた数"
+     },
+     "records": 0,
+     "cap": 20000,
+     "dropped": 0,
+     "games": 0,
+     "act": {
+      "n": 0,
+      "nul": 0,
+      "typeMismatch": 0,
+      "agrNull": 0,
+      "note": "本体B-1：react.act（着いた所の反応の6区分）・cAct を書いた球の数 n。nul＝実投球の球種の番号・区画が正しくない、typeMismatch＝番号の球種の名前が実投球と合わない、agrNull＝合意した狙いが無い（react.agr を書かない）"
+     }
+    },
+    "recentGames": 0,
+    "engineErrors": 0
+   }
+  ],
+  "cond": {
+   "hd": "headless164",
+   "engineSha256": "ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3",
+   "apiSha256": "d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba",
+   "years": [
+    "2004",
+    "2011"
+   ],
+   "order": [
+    "legacy",
+    "shadow",
+    "shadow",
+    "legacy"
+   ],
+   "node": "v22.23.5",
+   "cpus": 4
+  }
+ },
+ "summary": {
+  "PASS": 5,
+  "INFO": 2
+ }
+}

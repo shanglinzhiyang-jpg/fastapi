@@ -1,0 +1,25 @@
+==> mk_saves 08:56:50 others=[11]
+EXIT mk_saves 0 end=09:13:31 others_end=[4]
+MK_DONE
+==> b1ui_zg5 09:13:31 others=[4]
+EXIT b1ui_zg5 0 end=09:15:39 others_end=[4]
+B1UI A {"found":true,"records":9280,"misN":0,"n":{"summary":9,"games":3,"pitches":40},"more":{"button":true,"rows":282,"want":282},"allGames":{"sel":true,"rows":20,"want":20},"hashSame":true,"arcWait":{"ms":672,"saving":0},"nErr":0}
+B1UI B {"found":true,"records":0,"n":{"summary":0,"games":0,"pitches":0},"hashSame":true,"arcWait":{"ms":0,"saving":0},"nErr":0}
+B1UI C {"found":true,"records":0,"n":{"summary":0,"games":0,"pitches":0},"hashSame":true,"arcWait":{"ms":0,"saving":0},"nErr":0}
+B1UI_DONE
+==> sh_O57zg5_d1 09:15:39 others=[4]
+EXIT sh_O57zg5_d1 0 end=09:16:14 others_end=[4]
+{"file":"dot-npb.O57zg5.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[47,38,48,41,635,53],"errors":[]}
+REUSE sh_O57zg3_d1（本体B-1-2 の列の出力）
+==> sh_O57zg5_d0 09:16:14 others=[4]
+EXIT sh_O57zg5_d0 0 end=09:16:48 others_end=[4]
+{"file":"dot-npb.O57zg5.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+REUSE sh_O57zg3_d0（本体B-1-2 の列の出力）
+REUSE qa_O57zg3（本体B-1-2 の列の出力）
+==> qa_O57zg5 09:16:48 others=[4]
+EXIT qa_O57zg5 0 end=09:18:57 others_end=[3]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B14/C318/D11 → after A0/B14/C318/D11  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+B13T_B_DONE 09:18:57

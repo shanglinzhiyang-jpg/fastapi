@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 9200 MiB＋4000／上限 13500・空き 12568 MiB・browser 2 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 339 秒待って始めた
+PERF {"hd":"headless164","mode":"shadow","ms":32194.455108,"cpuMs":34519.981,"userMs":33928.679,"sysMs":591.302,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":335,"max":16191,"bin":10}}

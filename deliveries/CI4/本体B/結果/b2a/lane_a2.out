@@ -1,0 +1,24 @@
+==> t8_2004_legacy 11:46:24 others=[7]
+EXIT t8_2004_legacy 0 end=11:48:48 others_end=[7]
+B2A_SEASON headless167 legacy 2004 601 season auto n=274620 req=8815 agr=10983 alt=3244 act=12690/274620 bbPA 0.0896 kPA 0.1782 hrPA 0.0305 era 4.536 rG 4.748 fp 6ac67e947efe3266 142231ms
+==> t8_2011_legacy 11:48:48 others=[7]
+EXIT t8_2011_legacy 0 end=11:51:19 others_end=[7]
+B2A_SEASON headless167 legacy 2011 601 season auto n=255976 req=7921 agr=10312 alt=3209 act=12475/255976 bbPA 0.0687 kPA 0.1765 hrPA 0.0130 era 2.924 rG 3.085 fp 7e75d2f54334124d 122224ms
+==> t8_2007_legacy 11:51:19 others=[7]
+EXIT t8_2007_legacy 0 end=11:53:43 others_end=[7]
+B2A_SEASON headless167 legacy 2007 601 season auto n=268052 req=7707 agr=10016 alt=3316 act=12255/268052 bbPA 0.0788 kPA 0.1758 hrPA 0.0217 era 3.749 rG 3.943 fp 5f95fcaf8ac8d86e 126580ms
+==> t8_2013_legacy 11:53:43 others=[7]
+EXIT t8_2013_legacy 0 end=11:56:10 others_end=[6]
+B2A_SEASON headless167 legacy 2013 601 season auto n=269215 req=7984 agr=10198 alt=3320 act=12315/269215 bbPA 0.0872 kPA 0.1771 hrPA 0.0264 era 4.297 rG 4.511 fp 32f5af36aea1286f 125002ms
+==> t8_2013_strict 11:56:10 others=[6]
+EXIT t8_2013_strict 0 end=11:58:12 others_end=[6]
+B2A_SEASON headless167 strict 2013 601 season auto n=270536 req=0 agr=0 alt=0 act=8542/270536 bbPA 0.0899 kPA 0.1750 hrPA 0.0265 era 4.434 rG 4.610 fp 72ea7b6d5a48215c 120048ms
+==> id_headless167_2004G_101 11:58:12 others=[6]
+EXIT id_headless167_2004G_101 0 end=11:58:14 others_end=[6]
+IDENT_LG headless167 ci4s-v2 200 422dbb3fb5a714bb hadLg 200
+EXIT idcmp 0
+IDENT_LG_CMP {"a":"id_headless165_2004G_101.json","b":"id_headless167_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb3fb5a714bb","same":true}
+==> t2_same_hl 11:58:14 others=[6]
+EXIT t2_same_hl 0 end=12:07:24 others_end=[5]
+SAME-ALL PASS
+B2A_LANE_A2_DONE 12:07:24

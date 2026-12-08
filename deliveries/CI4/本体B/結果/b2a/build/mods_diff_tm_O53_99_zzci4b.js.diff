@@ -1,0 +1,82 @@
+--- /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/m6/mods_O57zg6/tm_O53_99_zzci4b.js	2026-12-08 08:58:29.141659101 +0000
++++ /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/ci4b2a/mods_O57zg8/tm_O53_99_zzci4b.js	2026-12-08 11:46:00.109357416 +0000
+@@ -25,7 +25,7 @@
+ //   予備に、試合の最初の1球を確定する前（leadCommit の前）でも止める（そこまでに試合の準備と最初の球の判断で引いた乱数は、ブラウザではもどらない）。
+ // ・画面：「プレーの設定」の説明の文に、いまの CI4 のモードを1行足す（gOptMenu を包む。題名・項目・順・戻り値は同じ）。
+ //   M7：知らないモードのときだけ、「プレーの設定」の前に別の選択「CI4（捕手の新しい評価）のモード」（legacy にもどす・そのまま）を出す。
+-const CI4M_MODES = Object.freeze(['legacy', 'shadow']);
++const CI4M_MODES = Object.freeze(['legacy', 'shadow', 'strict']);   // 本体B-2a：strict（中央の要求の禁止）を足した
+ const CI4M_LATER = Object.freeze(['ci4-strategy', 'ci4-battery', 'ci4-physics']);
+ const CI4SH_VER = Object.freeze({ model: 'ci4s-v2', depth: 2, cap: 20000, plan: 'CI4_BODY_A_PLAN §6・CI4_BODY_A2_PLAN・CI4_BODY_B_PLAN §1・§7・CI4_BODY_B12_PLAN' });
+ // リーグの値（縮める先）と縮める重み。校正していない（第B段で校正する）
+@@ -35,7 +35,7 @@
+ // 本体B-1（§7.3）：係数の入れ物。CI4SH_K0＝v0 の値（縮める重み wb・wp は CI4SH_LG と同じ値）。CI4SH_K＝評価に使う値（校正の種で合わせた値。合わせる前は v0 と同じ）
+ const CI4SH_K0 = Object.freeze({ wb: 200, wp: 300, chase: 0.245, whiffOut: 0.05, whiffIn: -0.014, swingSlope: 0.015, foulOut: 0.033, foulIn: -0.008, calledOut: 0.012, obsW: 0.06, sd0: 0.145, sdCtl: 0.0015, sdFat: 0.12, sdSense: 0.04 });
+ const CI4SH_K = Object.freeze({ wb: 175, wp: 225, chase: 0.29139999999999994, whiffOut: 0.098, whiffIn: -0.0006000000000000001, swingSlope: -0.002500000000000002, foulOut: 0.033, foulIn: -0.018000000000000002, calledOut: 0.017400000000000002, obsW: 0.019999999999999993, sd0: 0.13499999999999998, sdCtl: 0.00146, sdFat: 0.09, sdSense: 0.038 });
+-function ci4mUnknownMsg(m) { return `知らない CI4（捕手の新しい評価）のモード「${String(m)}」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる`; }
++function ci4mUnknownMsg(m) { return `知らない CI4（捕手の新しい評価）のモード「${String(m)}」（この版では legacy・shadow・strict）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy・shadow・strict のどれかを選びなおすと再開できる`; }
+ function ci4mModeOf(N) {
+   const m = N && typeof N === 'object' ? N.ci4Mode : undefined; if (m == null) return { mode: 'legacy', ok: true };
+   if (typeof m !== 'string' || !CI4M_MODES.includes(m)) return { mode: String(m), ok: false, unknown: true, err: ci4mUnknownMsg(m) };
+@@ -367,12 +367,26 @@
+   // ---- モードを変える（ヘッドレスの setCi4Mode と、ブラウザで知らないモードから legacy にもどすとき） ----
+   const setModeImpl = (N, mode) => {
+     if (!N || typeof N !== 'object') return { ok: false, code: 'NO_GAME', err: 'ゲームのデータがない' };
+-    if (typeof mode !== 'string' || !CI4M_MODES.includes(mode)) return { ok: false, code: 'BAD_ARGS', err: `知らないモード「${String(mode)}」。legacy か shadow（${CI4M_LATER.join('・')} はのちの段で、この版では選べない）` };
++    if (typeof mode !== 'string' || !CI4M_MODES.includes(mode)) return { ok: false, code: 'BAD_ARGS', err: `知らないモード「${String(mode)}」。legacy・shadow・strict のどれか（${CI4M_LATER.join('・')} はのちの段で、この版では選べない）` };
++    // 本体B-2a：strict への・strict からの切りかえは、試合の途中と試合の途中のセーブがあるときは断る（途中から作りなおす試合のモードがずれないように）
++    { const cur = ci4mModeOf(N).mode; if ((mode === 'strict' || cur === 'strict') && mode !== cur) { let live = false; try { live = typeof PT !== 'undefined' && !!(PT && PT.live && !PT.live.done); } catch (e) { live = false; }
++      if (live) return { ok: false, code: 'NOT_NOW', err: '試合の途中は strict に変えられない・strict から変えられない（試合が終わってから変える）' };
++      if (N.ilSave) return { ok: false, code: 'NOT_NOW', err: '試合の途中のセーブ（イニングの頭から再開する記録）があるので、strict に変えられない・strict から変えられない（その試合を終えるか、その日を進めてから変える）' }; } }
+     bind(N);
+     const before0 = ci4mModeOf(N); if (mode === 'legacy') delete N.ci4Mode; else N.ci4Mode = mode;
+     if (before0.mode !== mode || !before0.ok) { reset(); bindTo(N); }
+     ST.curMode = mode;
+-    return { ok: true, before: before0.mode, mode, model: CI4SH_VER.model, note: mode === 'shadow' ? '1球ごとに新しい評価を裏で計算して記録する（記録はメモリだけで、セーブには入らない）。試合の結果・乱数・成績・1035 の判断は legacy と同じになるように作った（本体A の A-T3 で、2004 年・2011 年の1シーズンが同じことを確かめた）。次の試合から効く' : 'いまの 1035 FINAL だけ（新しい評価は計算しない）。次の試合から効く' };
++    return { ok: true, before: before0.mode, mode, model: CI4SH_VER.model, note: mode === 'shadow' ? '1球ごとに新しい評価を裏で計算して記録する（記録はメモリだけで、セーブには入らない）。試合の結果・乱数・成績・1035 の判断は legacy と同じになるように作った（本体A の A-T3 で、2004 年・2011 年の1シーズンが同じことを確かめた）。次の試合から効く' : mode === 'strict' ? 'CPU と自分の球団の捕手AIが、ど真ん中（中央）を自動で要求・合意しない（投手の対案・首振りのあとの妥協・1035 の選びなおしも中央を外す）。監督が配球サインで中央を指定したときは投げる。投げた球が中央に入る失投は起こる。試合の結果が legacy と変わる。shadow の記録は取らない。次の試合から効く' : 'いまの 1035 FINAL だけ（新しい評価は計算しない）。次の試合から効く' };
++  };
++  // ---- 本体B-2a：「プレーの設定」から CI4 のモードを選ぶ窓（いまのモードに ✓。変えたら知らせる。断られたら理由を出す） ----
++  const CI4G_MODE_SUB = { legacy: 'いまの捕手リードAI（1035 FINAL）だけ。初期値', shadow: '1035 FINAL のまま、新しい評価を横で計算して記録する（試合は legacy と同じ）', strict: 'ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。試合の結果が変わる' };
++  const ci4gModePick = async function (sc, N, pick) {
++    const m0 = ci4mModeOf(N), its = CI4M_MODES.map(k => ({ label: k, right: m0.ok && m0.mode === k ? '✓' : '', sub: CI4G_MODE_SUB[k] || '' }));
++    const j = await pick.call(sc, 'CI4（捕手の新しい評価）のモード', its, { note: '次の試合から効く。strict に変える・strict から変えるのは、試合の途中と、試合の途中のセーブがあるときはできない。' });
++    if (j < 0 || j >= CI4M_MODES.length) return;
++    const r = setModeImpl(N, CI4M_MODES[j]);
++    if (r && r.ok) { if (typeof sc.say === 'function') sc.say(`CI4 のモード：${r.mode}`); }
++    else if (typeof sc.info === 'function') await sc.info('CI4（捕手の新しい評価）のモード', [String(r && r.err || '変えられなかった')]);
+   };
+   // ---- 画面：「プレーの設定」の説明の文に、いまの CI4 のモードを1行足す（表示だけ。題名・項目・順・戻り値は同じ） ----
+   if (typeof gOptMenu === 'function') {
+@@ -389,7 +403,20 @@
+       } catch (e) { }
+       const own = Object.prototype.hasOwnProperty.call(sc, 'pick'), prev = sc.pick;
+       sc.pick = function (title, items, o) {
+-        if (title === 'プレーの設定' && o && typeof o.note === 'string') { let line = ''; try { const m = ci4mModeOf(N); line = `\n捕手の新しい評価（CI4）：${m.ok ? m.mode : '知らないモード（' + m.mode + '）'}`; } catch (e) { } o = Object.assign({}, o, { note: o.note + line }); }
++        if (title === 'プレーの設定' && o && typeof o.note === 'string' && Array.isArray(items) && items.length >= 1) {
++          // 本体B-2a：「もどる」の前に「CI4（捕手の新しい評価）のモード」を足す。選ばれたら選択を出して、この画面をもう一度出す。ほかの項目の番号は元の番号にもどす
++          const self = this, at = items.length - 1, base = o.note;
++          const noteNow = () => { let line = ''; try { const m = ci4mModeOf(N); line = `\n捕手の新しい評価（CI4）：${m.ok ? m.mode : '知らないモード（' + m.mode + '）'}`; } catch (e) { } return base + line; };
++          const mine = () => { let m = { mode: '?' }; try { m = ci4mModeOf(N); } catch (e) { } return { label: 'CI4（捕手の新しい評価）のモード', right: m.ok ? m.mode : '知らない', sub: 'legacy・shadow・strict（中央の要求の禁止）を選ぶ' }; };
++          return (async () => {
++            for (;;) {
++              const its = items.slice(0, at).concat([mine()], items.slice(at));
++              const k = await prev.call(self, title, its, Object.assign({}, o, { note: noteNow() }));
++              if (k !== at) return k > at ? k - 1 : k;
++              try { await ci4gModePick(self, N, prev); } catch (e) { }
++            }
++          })();
++        }
+         return prev.call(this, title, items, o);
+       };
+       try { return await _gom.apply(this, arguments); } finally { if (own) sc.pick = prev; else { try { delete sc.pick; } catch (e) { sc.pick = prev; } } }
+@@ -437,8 +464,8 @@
+     reset: () => { reset(); return { ok: true }; },
+     // 記録の持ち主・取り消し（ヘッドレスの命令ごとの写し _snapAll・_restoreAll が呼ぶ）
+     bind: N => ({ ok: true, cleared: bind(N) }),
+-    mark: () => mark(),
+-    rollback: (m, N) => rollback(m, N),
++    mark: () => { const m = mark(); try { if (typeof CI4G_TX !== 'undefined' && CI4G_TX) m.ci4g = CI4G_TX.mark(); } catch (e) { } return m; },   // 本体B-2a：中央の禁止の集計も写す
++    rollback: (m, N) => { const r = rollback(m, N); try { if (m && m.ci4g && typeof CI4G_TX !== 'undefined' && CI4G_TX) CI4G_TX.rollback(m.ci4g); } catch (e) { } return r; },
+     // 試験だけ（作った場面の評価。ゲームの状態にさわらない）
+     _test: { view, evaluate, model, execOf, distOf, rowsAt, aggOf, term, leafOf, scatter, reactOf, hashOf, kindOf, K: CI4SH_K, K0: CI4SH_K0 }   // 本体B-1：evaluate(v, K) で係数を渡せる
+   });

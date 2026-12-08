@@ -1,0 +1,2 @@
+./b/shots_zg5/A_320_full.png
+./b/shots_zg5/A_390_full.png

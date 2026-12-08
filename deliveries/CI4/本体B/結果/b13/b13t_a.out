@@ -1,0 +1,210 @@
+==> t7r_160 08:56:50 others=[9]
+EXIT t7r_160 0 end=09:13:16 others_end=[4]
+PASS B13-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"shaWithoutUs":["53df0c15448c2029","53df0c15448c2029"],"fir
+B13T7R_DONE
+==> t7r_164 09:13:16 others=[4]
+EXIT t7r_164 0 end=09:14:32 others_end=[8]
+PASS B13-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"shaWithoutUs":["f792be0c8c3b0a5a","f792be0c8c3b0a5a"],"fir
+B13T7R_DONE
+==> same_hl 09:14:32 others=[7]
+EXIT same_hl 0 end=09:25:28 others_end=[2]
+SAME-ALL PASS
+==> quick_164 09:25:28 others=[2]
+EXIT quick_164 0 end=09:25:30 others_end=[2]
+EXIT qcmp22 0
+ちがう所 0
+==> fix2_164 09:25:30 others=[2]
+EXIT fix2_164 0 end=09:25:33 others_end=[2]
+PASS C6-a CI-239 規則の条件 c10・ballsAhead（ボール先行）の理由で、カウントを 0-2 に書きかえ → cond {"row":"2004/R/89/137/S/G:2:2:p347:p396:p7:0","code":"two_ball_zone","flagged":["cond"]}
+PASS C6-a CI-249 前の球の結果（ファウル・空振り・見逃し）を使う理由で、前の球を書きかえ（同じ対戦の前の行の結果をボールに）→ cond {"row":"2004/R/89/137/S/G:1:7:p347:
+PASS C6-a CI-259 規則の条件 dp（併殺が取れる：一塁走者・2アウト未満）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:6:3:p2:p46:p351:0","code":"runner_first_dp","f
+PASS C6-a CI-260 規則の条件 third・scoring（得点圏）の理由で、走者を無しに書きかえ → cond {"row":"2004/R/89/137/S/G:8:2:p2:p46:p361:0","code":"run_scoring_position_gap","flagged":["cond"]}
+PASS C6-a CI-261 規則の条件 loaded・three・full の理由で、走者を無し・カウントを 0-0 に書きかえ → cond {"row":"2004/R/89/137/S/G:11:8:p347:p396:p6:0","code":"three_ball_control","flagged":["
+UNVERIFIED C6-a CI-265 条件 合意の規則の条件 zoneOnly・pitchOnly（コースだけ・球種だけ変えた）の理由で、合意の球種と区画を両方書きかえ → cond（本物の記録に例が無�
+PASS C6-b 検査に通らない理由（文面の球種を書きかえた行）：印（text.slots）が付き、検査の例と生中継の段に書きかえた文がそのまま出る（消さない・変えない）�
+SUMMARY pass 31 fail 0 unverified 1
+EXIT fix2_cmp 0
+160 {'PASS': 31, 'UNVERIFIED': 1} 164 {'PASS': 31, 'UNVERIFIED': 1}
+合否がちがう 0
+==> memo_164 09:25:33 others=[2]
+EXIT memo_164 0 end=09:25:40 others_end=[2]
+PASS M-1 {"n":23,"diff":{"on1":[],"on2":[],"purgeEach":[],"max1":[],"max1b":[],"rev":[],"rev2":[]},"hits":[0,23],"miss":[23,23]}
+PASS M-2 {"frozen":true,"bad":[],"badKeys":{},"auditDetail":true,"auditDiffKeys":[]}
+PASS M-3 {"before":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"},"after":{"save":"4f5980ddc557d83a","rng":"2297451273","clk":"0"}}
+PASS M-4 {"sim":"ok","diff":[],"changedFromBefore":0,"n":23}
+SUMMARY pass 4 fail 0
+EXIT memo_cmp 0
+160 {'PASS': 4, 'INFO': 1} 164 {'PASS': 4, 'INFO': 1}
+合否がちがう 0
+==> own2_164 09:25:40 others=[2]
+EXIT own2_164 0 end=09:26:28 others_end=[2]
+PASS G-T9b {"key":"2005/R/34/11/YB/G","origRows":304,"cut600_650":true,"cut600_600":false,"cutOrig_650":false}
+UNVERIFIED G-T8a {"steps":10,"mixed":false,"recent":[["2005/R/45/37/BW/H","BW","H",390],["2005/R/45/37/F/Bu","F","Bu",281],["2005/R/45/37/L/M","L","M",347]]}
+UNVERIFIED G-T8b {"advance":true,"recent":[["2005/R/46/38/G/H","G","H",341],["2005/R/46/39/G/H","G","H",315],["2005/R/46/40/G/H","G","H",278]]}
+PASS G-T10a {"A":{"game":"6cdeb2d94aad2741","save":"b610d5d1b98e93db","rng":"159214268","live":{"ok":true,"done":true,"calls":1},"view":{"score":{"home":4,"away":9},"used":{"batters":["p7","p6","p2","p10","p9","p5","p4",
+PASS G-T10b {"h0":"e176d2f9cb6c4640","hLive":"e176d2f9cb6c4640","decision":true,"badReads":0}
+PASS G-T10c {"code":"NOT_READY"}
+PASS G-T10d {"lastKey":"2005/R/36/14/G/C","lastOwn":true,"before":["2005/R/34/11/YB/G","2005/R/35/12/G/C","2005/R/35/13/G/C"],"after":["2005/R/35/12/G/C","2005/R/35/13/G/C","2005/R/36/14/G/C"]}
+CI4_OWN2_DONE
+EXIT own2_cmp 0
+160 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2} 164 {'PASS': 18, 'FAIL': 1, 'UNVERIFIED': 2}
+合否がちがう 0
+==> shA_160 09:26:28 others=[2]
+EXIT shA_160 0 end=09:27:11 others_end=[2]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":2.220446049250313e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2ア
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+FAIL A-T8d {"recs":500,"miss":0,"reactBad":0,"dqNeg":0,"verBad":500,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-R-0-T-C-g2|2004/R/
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":15,"INFO":2,"FAIL":1}
+==> shA_164 09:27:11 others=[2]
+EXIT shA_164 0 end=09:27:53 others_end=[2]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":2.220446049250313e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2ア
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+FAIL A-T8d {"recs":500,"miss":0,"reactBad":0,"dqNeg":0,"verBad":500,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-R-0-T-C-g2|2004/R/
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":15,"INFO":2,"FAIL":1}
+EXIT shA_cmp 0
+160 {'PASS': 15, 'INFO': 2, 'FAIL': 1} 164 {'PASS': 15, 'INFO': 2, 'FAIL': 1}
+合否がちがう 0
+==> shAv_164 09:27:53 others=[2]
+EXIT shAv_164 0 end=09:28:34 others_end=[2]
+PASS A-T6 [{"k":"F01 0-0 走者なし 0アウト 4球種","ok":true,"bad":[],"exec":0,"react":2.220446049250313e-16,"q2":0,"nodes":208,"want":208,"rep":100,"perm":[true,true,true],"best":"sl/1"},{"k":"F02 3-2 満塁 2ア
+PASS A-T7 {"checked":3435,"games":12,"mut":[3435,3435],"trap":[3435,3435],"reads":{},"sets":{},"skip":{},"rng":0,"clk":0,"mathRandom":0,"ident":[0,240],"types":[3435,3435],"typesBad":[],"fails":[],"err":null,"errN":0}
+PASS A-T8a {"rng":true,"clk":true,"save":true,"state":true}
+PASS A-T8b {"n":3730,"done":3730,"seen":3730,"shadowCalls":3730,"calls":4386,"err":0,"lastErr":null,"total":3730,"cap":20000,"dropped":0,"games":12,"recentGames":12}
+PASS A-T8c {"tot":3730,"page":10,"tail":5,"far":0,"dflt":50,"bads":[{"A":{"limit":0},"code":"BAD_ARGS"},{"A":{"limit":501},"code":"BAD_ARGS"},{"A":{"limit":1.5},"code":"BAD_ARGS"},{"A":{"limit":"x"},"code":"BAD_ARGS"},{"
+PASS A-T8d {"recs":500,"verWant":"ci4s-v3","miss":0,"reactBad":0,"dqNeg":0,"verBad":0,"bestBad":0,"manual":0,"reqNull":0,"mode":"shadow","records":3730,"sample":{"y":2004,"gid":"2004-R-0-T-C-g2","kind":"R","key":"a:2004-
+PASS A-T8e {"a":"61254a63fea58815","b":"61254a63fea58815","saveSame":true,"nA":7484,"nB":7484,"reads":[3730,7484]}
+SUMMARY {"PASS":16,"INFO":2}
+==> n1_160 09:28:34 others=[2]
+EXIT n1_160 0 end=09:28:40 others_end=[2]
+==> a3_160 09:28:40 others=[2]
+EXIT a3_160 0 end=09:31:13 others_end=[2]
+PASS A3-T3 {"y0":2004,"yEnd":2005,"md":27,"days":43,"games":24,"shadowGames":24,"n":7929,"retShadow":7929,"ksGames":24,"ksN":7929,"byKS":7929,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"dropped":0,"kinds":{"?(legacy)(noN)":{
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+PASS A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":5524,"kept":3730,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
+==> shA2_160 09:31:13 others=[2]
+EXIT shA2_160 0 end=09:31:50 others_end=[2]
+PASS A2-COND {"seed":31,"hd":"headless160","ref":null,"parts":["t8ab","t8c","t8d","t8e","t8h"],"engineSha256":"9a876c85a9fad352177e51c37d28acfabec7559a4e81872aaf501bc90e111e93","apiSha256":"d66e69e31c52edafce520744e5afc2
+PASS A2-T8a {"aTotal":3730,"afterLoad":{"n":0,"total":0,"since":null,"seen":0},"afterDay":{"total":3749,"n":3749,"games":["2004-R-7-BW-H-g46","2004-R-7-C-S-g45","2004-R-7-F-Bu-g47","2004-R-7-G-D-g43","2004-R-7-L-M-g48","
+PASS A2-T8b {"n":0,"total":0,"seen":0,"games":0}
+PASS A2-T8c {"adv":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処�
+PASS A2-T8d {"pre":3730,"mid":3792,"midN":3792,"post":3730,"same":true,"markBytes":1086,"liveExportBytes":5707824,"liveExportHasCi4m":false,"abort":true}
+PASS A2-T8e {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"dup":0,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"err":0,"hookAlive":true,"restored":{"inning":2,"half":"top"},"steps":[21,57]
+PASS A2-T8h {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"liveRecsBeforeRestore":84,"liveRecsAfterRestore":55,"dup":0,"rebuilt":[0,1,1],"rebuiltDrop":84,"dupKey":0,"err":0,"restored
+SUMMARY {"PASS":7}
+==> n1_164 09:31:50 others=[2]
+EXIT n1_164 0 end=09:31:56 others_end=[2]
+==> a3_164 09:31:56 others=[2]
+EXIT a3_164 0 end=09:34:34 others_end=[2]
+PASS A3-T3 {"y0":2004,"yEnd":2005,"md":27,"days":43,"games":24,"shadowGames":24,"n":7929,"retShadow":7929,"ksGames":24,"ksN":7929,"byKS":7929,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"dropped":0,"kinds":{"?(legacy)(noN)":{
+PASS A3-T5a {"before":{"total":3730,"n":3730},"afterLoad":{"total":0,"n":0},"rollback":{"ok":true,"restored":false},"after":{"total":0,"n":0,"dropped":0}}
+PASS A3-T5b {"before":{"total":3730,"n":3730},"mid":{"total":7484,"n":7484},"rollback":{"ok":true,"restored":true},"after":{"total":3730,"n":3730}}
+PASS A3-T5c {"tool":2,"liveGid":"k:2004/R/31/2/G/S","before":{"total":3730,"kept":3730,"dropped":0},"after":{"total":5524,"kept":3730,"dropped":0,"live":258,"otherNew":1536},"dup":0,"done":true}
+CI4A3_DONE
+==> shA2_164 09:34:34 others=[2]
+EXIT shA2_164 0 end=09:35:11 others_end=[2]
+PASS A2-COND {"seed":31,"hd":"headless164","ref":null,"parts":["t8ab","t8c","t8d","t8e","t8h"],"engineSha256":"ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3","apiSha256":"d66e69e31c52edafce520744e5afc2
+PASS A2-T8a {"aTotal":3730,"afterLoad":{"n":0,"total":0,"since":null,"seen":0},"afterDay":{"total":3749,"n":3749,"games":["2004-R-7-BW-H-g46","2004-R-7-C-S-g45","2004-R-7-F-Bu-g47","2004-R-7-G-D-g43","2004-R-7-L-M-g48","
+PASS A2-T8b {"n":0,"total":0,"seen":0,"games":0}
+PASS A2-T8c {"adv":{"ok":false,"code":"ENGINE_ERROR","msg":"ゲームの処理の途中でエラーになったので、命令の前の状態にもどした：[npb] day 3 A2-T8c 試験の注入（2日目の二軍の処�
+PASS A2-T8d {"pre":3730,"mid":3792,"midN":3792,"post":3730,"same":true,"markBytes":1118,"liveExportBytes":5707824,"liveExportHasCi4m":false,"abort":true}
+PASS A2-T8e {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"dup":0,"rebuilt":0,"rebuiltDrop":0,"dupKey":0,"err":0,"hookAlive":true,"restored":{"inning":2,"half":"top"},"steps":[21,57]
+PASS A2-T8h {"gid":"k:2004/R/31/2/G/S","records":258,"lastObjReturns":258,"objsForGid":[84,258],"liveRecsBeforeRestore":84,"liveRecsAfterRestore":55,"dup":0,"rebuilt":[0,1,1],"rebuiltDrop":84,"dupKey":0,"err":0,"restored
+SUMMARY {"PASS":7}
+EXIT a3_cmp 0
+160 {'PASS': 4} 164 {'PASS': 4}
+合否がちがう 0
+EXIT shA2_cmp 0
+160 {'PASS': 7} 164 {'PASS': 7}
+合否がちがう 0
+EXIT n1_cmp 0
+欄がちがう 0
+==> shB_160 09:35:11 others=[2]
+EXIT shB_160 0 end=09:59:39 others_end=[2]
+PASS B-COND {"hd":"headless160","engineSha256":"9a876c85a9fad352177e51c37d28acfabec7559a4e81872aaf501bc90e111e93","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"or
+PASS A-T3-2004 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"90a335555f932f53","save":"c55ca36d62f689a2","ai1035":"2d4ecffd6ed88549","plog":"123ee249877d26d5","done":140,"n":0},"shadow":{"state":"90a335555f9
+PASS A-T9-2004 {"ms":[["legacy",123996],["shadow",157992],["shadow",169079],["legacy",147257]],"legacyMean":135627,"shadowMean":163536,"ratio":1.206,"perPitchUs":{"n":268005,"median":55,"p99":315,"max":114606,"bin":10},"
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"7ac7bb377ed4b19d","ai1035":"c04216d99b31dd1b","plog":"ac89d7f8c50aa52b","done":144,"n":0},"shadow":{"state":"6167011f47c
+PASS A-T9-2011 {"ms":[["legacy",147012],["shadow",193028],["shadow",183952],["legacy",181747]],"legacyMean":164380,"shadowMean":188490,"ratio":1.147,"perPitchUs":{"n":259455,"median":55,"p99":335,"max":292781,"bin":10},"
+SUMMARY {"PASS":5,"INFO":2}
+==> shB_164 09:59:39 others=[2]
+EXIT shB_164 0 end=10:22:42 others_end=[1]
+PASS B-COND {"hd":"headless164","engineSha256":"ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"or
+PASS A-T3-2004 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"90a335555f932f53","save":"c55ca36d62f689a2","ai1035":"2d4ecffd6ed88549","plog":"123ee249877d26d5","done":140,"n":0},"shadow":{"state":"90a335555f9
+PASS A-T9-2004 {"ms":[["legacy",135467],["shadow",162028],["shadow",157172],["legacy",149451]],"legacyMean":142459,"shadowMean":159600,"ratio":1.12,"perPitchUs":{"n":268005,"median":55,"p99":305,"max":83979,"bin":10},"n"
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"7ac7bb377ed4b19d","ai1035":"c04216d99b31dd1b","plog":"ac89d7f8c50aa52b","done":144,"n":0},"shadow":{"state":"6167011f47c
+PASS A-T9-2011 {"ms":[["legacy",161231],["shadow",189686],["shadow",196780],["legacy",157133]],"legacyMean":159182,"shadowMean":193233,"ratio":1.214,"perPitchUs":{"n":259455,"median":55,"p99":325,"max":70577,"bin":10},"n
+SUMMARY {"PASS":5,"INFO":2}
+EXIT shB_cmp 0
+160 {'PASS': 5, 'INFO': 2} 164 {'PASS': 5, 'INFO': 2}
+合否がちがう 0
+==> perf_160_legacy_1 10:22:42 others=[1]
+EXIT perf_160_legacy_1 0 end=10:23:04 others_end=[1]
+PERF {"hd":"headless160","mode":"legacy","ms":20129.436183,"cpuMs":26347.136,"userMs":25865.881,"sysMs":481.255,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_1 10:23:04 others=[1]
+EXIT perf_164_legacy_1 0 end=10:23:26 others_end=[1]
+PERF {"hd":"headless164","mode":"legacy","ms":19848.220202,"cpuMs":26221.738,"userMs":25816.445,"sysMs":405.293,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_1 10:23:26 others=[1]
+EXIT perf_160_shadow_1 0 end=10:23:54 others_end=[1]
+PERF {"hd":"headless160","mode":"shadow","ms":26093.272668,"cpuMs":33620.329,"userMs":32954.685,"sysMs":665.644,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":305,"max":7044,"bin":10}}
+==> perf_164_shadow_1 10:23:54 others=[1]
+EXIT perf_164_shadow_1 0 end=10:24:20 others_end=[1]
+PERF {"hd":"headless164","mode":"shadow","ms":24342.313673,"cpuMs":31216.213,"userMs":30716.816,"sysMs":499.397,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":275,"max":25696,"bin":10}}
+==> perf_160_legacy_2 10:24:20 others=[1]
+EXIT perf_160_legacy_2 0 end=10:24:44 others_end=[1]
+PERF {"hd":"headless160","mode":"legacy","ms":21844.435957,"cpuMs":27929.109,"userMs":27452.846,"sysMs":476.263,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_2 10:24:44 others=[1]
+EXIT perf_164_legacy_2 0 end=10:25:06 others_end=[1]
+PERF {"hd":"headless164","mode":"legacy","ms":20788.355133,"cpuMs":26907.775,"userMs":26420.078,"sysMs":487.697,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_2 10:25:06 others=[1]
+EXIT perf_160_shadow_2 0 end=10:25:34 others_end=[1]
+PERF {"hd":"headless160","mode":"shadow","ms":25987.283799,"cpuMs":33048.488,"userMs":32379.835,"sysMs":668.653,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":295,"max":34106,"bin":10}}
+==> perf_164_shadow_2 10:25:34 others=[1]
+EXIT perf_164_shadow_2 0 end=10:26:04 others_end=[1]
+PERF {"hd":"headless164","mode":"shadow","ms":27441.147868,"cpuMs":34866.316,"userMs":34186.49,"sysMs":679.826,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":325,"max":9444,"bin":10}}
+==> perf_160_legacy_3 10:26:04 others=[1]
+EXIT perf_160_legacy_3 0 end=10:26:26 others_end=[1]
+PERF {"hd":"headless160","mode":"legacy","ms":20202.793408,"cpuMs":26006.679,"userMs":25414.061,"sysMs":592.618,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_3 10:26:26 others=[1]
+EXIT perf_164_legacy_3 0 end=10:26:49 others_end=[5]
+PERF {"hd":"headless164","mode":"legacy","ms":20982.894551,"cpuMs":26699.925,"userMs":26234.507,"sysMs":465.418,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_3 10:26:49 others=[5]
+EXIT perf_160_shadow_3 0 end=10:28:55 others_end=[10]
+PERF {"hd":"headless160","mode":"shadow","ms":37174.371222,"cpuMs":36584.924,"userMs":35996.249,"sysMs":588.675,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":65,"p99":445,"max":56935,"bin":10}}
+==> perf_164_shadow_3 10:28:55 others=[9]
+EXIT perf_164_shadow_3 0 end=10:35:08 others_end=[5]
+PERF {"hd":"headless164","mode":"shadow","ms":32194.455108,"cpuMs":34519.981,"userMs":33928.679,"sysMs":591.302,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":335,"max":16191,"bin":10}}
+==> perf_160_legacy_4 10:35:08 others=[5]
+EXIT perf_160_legacy_4 0 end=10:37:47 others_end=[4]
+PERF {"hd":"headless160","mode":"legacy","ms":20388.560349,"cpuMs":25830.485,"userMs":25287.678,"sysMs":542.807,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_4 10:37:47 others=[4]
+EXIT perf_164_legacy_4 0 end=10:42:00 others_end=[4]
+PERF {"hd":"headless164","mode":"legacy","ms":20133.068582,"cpuMs":25625.928,"userMs":25177.211,"sysMs":448.717,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_4 10:42:00 others=[4]
+EXIT perf_160_shadow_4 0 end=10:42:26 others_end=[4]
+PERF {"hd":"headless160","mode":"shadow","ms":24970.945421,"cpuMs":30589.221,"userMs":30064.178,"sysMs":525.043,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":275,"max":14361,"bin":10}}
+==> perf_164_shadow_4 10:42:26 others=[4]
+EXIT perf_164_shadow_4 0 end=10:45:40 others_end=[4]
+PERF {"hd":"headless164","mode":"shadow","ms":26813.437062,"cpuMs":33046.848,"userMs":32534.518,"sysMs":512.33,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":315,"max":14471,"bin":10}}
+==> perf_160_legacy_5 10:45:40 others=[4]
+EXIT perf_160_legacy_5 0 end=10:46:25 others_end=[4]
+PERF {"hd":"headless160","mode":"legacy","ms":22375.002128,"cpuMs":27390.594,"userMs":26908.478,"sysMs":482.116,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_5 10:46:25 others=[4]
+EXIT perf_164_legacy_5 0 end=10:46:50 others_end=[4]
+PERF {"hd":"headless164","mode":"legacy","ms":22768.286965,"cpuMs":28441.741,"userMs":27874.27,"sysMs":567.471,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_5 10:46:50 others=[4]
+EXIT perf_160_shadow_5 0 end=10:47:16 others_end=[4]
+PERF {"hd":"headless160","mode":"shadow","ms":24841.348608,"cpuMs":32295.542,"userMs":31696.27,"sysMs":599.272,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":295,"max":6899,"bin":10}}
+==> perf_164_shadow_5 10:47:16 others=[4]
+EXIT perf_164_shadow_5 0 end=10:47:42 others_end=[4]
+PERF {"hd":"headless164","mode":"shadow","ms":23926.730675,"cpuMs":31587.488,"userMs":30934.8,"sysMs":652.688,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":325,"max":4481,"bin":10}}
+B13T_A_DONE 10:47:42

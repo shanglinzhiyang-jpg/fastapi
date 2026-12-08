@@ -1,0 +1,211 @@
+SHA_BEFORE be13316b676a1edf b8511fc04e398eba dc46435f278bf5e4 bb486740f1f553ea 
+B13_Q2_PAUSE_REG on
+B13_Q_HOLD 10:47:51 markers zh.1241 zh.1242
+B13_Q_WAIT quiet=1 waited=0s others=0 10:47:51
+==> hl_perf_160_legacy_1 10:47:51 others=[0] load=2.64
+EXIT hl_perf_160_legacy_1 0 end=10:48:12 others_end=[0] load=2.31
+PERF {"hd":"headless160","mode":"legacy","ms":20297.020038,"cpuMs":26960.13,"userMs":26478.252,"sysMs":481.878,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_164_legacy_1 10:48:13 others=[0] load=2.31
+EXIT hl_perf_164_legacy_1 0 end=10:48:33 others_end=[0] load=1.93
+PERF {"hd":"headless164","mode":"legacy","ms":19616.556554,"cpuMs":26221.448,"userMs":25767.904,"sysMs":453.544,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_160_shadow_1 10:48:33 others=[0] load=1.93
+EXIT hl_perf_160_shadow_1 0 end=10:48:59 others_end=[0] load=2.07
+PERF {"hd":"headless160","mode":"shadow","ms":23980.22345,"cpuMs":31888.592,"userMs":31343.398,"sysMs":545.194,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":295,"max":5249,"bin
+==> hl_perf_164_shadow_1 10:48:59 others=[0] load=2.07
+EXIT hl_perf_164_shadow_1 0 end=10:49:26 others_end=[0] load=1.87
+PERF {"hd":"headless164","mode":"shadow","ms":25114.208139,"cpuMs":32940.176,"userMs":32273.173,"sysMs":667.003,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":305,"max":5801,"bi
+==> hl_perf_160_legacy_2 10:49:26 others=[0] load=1.87
+EXIT hl_perf_160_legacy_2 0 end=10:49:46 others_end=[0] load=1.62
+PERF {"hd":"headless160","mode":"legacy","ms":18864.288865,"cpuMs":25855.683,"userMs":25352.427,"sysMs":503.256,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_164_legacy_2 10:49:46 others=[0] load=1.62
+EXIT hl_perf_164_legacy_2 0 end=10:50:06 others_end=[0] load=1.44
+PERF {"hd":"headless164","mode":"legacy","ms":18710.834961,"cpuMs":25507.297,"userMs":24985.28,"sysMs":522.017,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_160_shadow_2 10:50:06 others=[0] load=1.44
+EXIT hl_perf_160_shadow_2 0 end=10:50:33 others_end=[0] load=1.50
+PERF {"hd":"headless160","mode":"shadow","ms":25080.444872,"cpuMs":33355.636,"userMs":32792.739,"sysMs":562.897,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":285,"max":10084,"b
+==> hl_perf_164_shadow_2 10:50:33 others=[0] load=1.50
+EXIT hl_perf_164_shadow_2 0 end=10:51:00 others_end=[0] load=1.33
+PERF {"hd":"headless164","mode":"shadow","ms":25602.643195,"cpuMs":33729.066,"userMs":33048.579,"sysMs":680.487,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":335,"max":6503,"bi
+==> hl_perf_160_legacy_3 10:51:00 others=[0] load=1.33
+EXIT hl_perf_160_legacy_3 0 end=10:51:22 others_end=[0] load=1.29
+PERF {"hd":"headless160","mode":"legacy","ms":20849.612228,"cpuMs":28176.229,"userMs":27696.614,"sysMs":479.615,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_164_legacy_3 10:51:22 others=[0] load=1.29
+EXIT hl_perf_164_legacy_3 0 end=10:51:46 others_end=[0] load=1.31
+PERF {"hd":"headless164","mode":"legacy","ms":22393.463763,"cpuMs":29500.067,"userMs":28893.328,"sysMs":606.739,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_160_shadow_3 10:51:46 others=[0] load=1.31
+EXIT hl_perf_160_shadow_3 0 end=10:52:13 others_end=[0] load=1.68
+PERF {"hd":"headless160","mode":"shadow","ms":25219.76285,"cpuMs":33176.912,"userMs":32556.174,"sysMs":620.738,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":325,"max":22673,"bi
+==> hl_perf_164_shadow_3 10:52:13 others=[0] load=1.68
+EXIT hl_perf_164_shadow_3 0 end=10:52:40 others_end=[0] load=1.52
+PERF {"hd":"headless164","mode":"shadow","ms":25041.680431,"cpuMs":33180.079,"userMs":32579.423,"sysMs":600.656,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":305,"max":8365,"bi
+==> hl_perf_160_legacy_4 10:52:40 others=[0] load=1.52
+EXIT hl_perf_160_legacy_4 0 end=10:53:01 others_end=[0] load=1.60
+PERF {"hd":"headless160","mode":"legacy","ms":19366.063609,"cpuMs":26029.734,"userMs":25524.1,"sysMs":505.634,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_164_legacy_4 10:53:01 others=[0] load=1.60
+EXIT hl_perf_164_legacy_4 0 end=10:53:20 others_end=[0] load=1.50
+PERF {"hd":"headless164","mode":"legacy","ms":17612.12276,"cpuMs":24032.255,"userMs":23568.623,"sysMs":463.632,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_160_shadow_4 10:53:20 others=[0] load=1.50
+EXIT hl_perf_160_shadow_4 0 end=10:53:43 others_end=[0] load=1.48
+PERF {"hd":"headless160","mode":"shadow","ms":21977.734924,"cpuMs":29569.254,"userMs":29064.192,"sysMs":505.062,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":45,"p99":295,"max":18058,"b
+==> hl_perf_164_shadow_4 10:53:43 others=[0] load=1.48
+EXIT hl_perf_164_shadow_4 0 end=10:54:08 others_end=[0] load=1.76
+PERF {"hd":"headless164","mode":"shadow","ms":22914.651206,"cpuMs":30565.286,"userMs":29960.965,"sysMs":604.321,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":325,"max":13405,"b
+==> hl_perf_160_legacy_5 10:54:08 others=[0] load=1.76
+EXIT hl_perf_160_legacy_5 0 end=10:54:29 others_end=[0] load=1.68
+PERF {"hd":"headless160","mode":"legacy","ms":20150.274794,"cpuMs":26794.56,"userMs":26256.48,"sysMs":538.08,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_164_legacy_5 10:54:29 others=[0] load=1.68
+EXIT hl_perf_164_legacy_5 0 end=10:54:50 others_end=[0] load=1.71
+PERF {"hd":"headless164","mode":"legacy","ms":18944.347609,"cpuMs":25450.807,"userMs":24943.667,"sysMs":507.14,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> hl_perf_160_shadow_5 10:54:50 others=[0] load=1.71
+EXIT hl_perf_160_shadow_5 0 end=10:55:17 others_end=[0] load=1.62
+PERF {"hd":"headless160","mode":"shadow","ms":26340.276849,"cpuMs":34334.801,"userMs":33756.516,"sysMs":578.285,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":65,"p99":315,"max":3868,"bi
+==> hl_perf_164_shadow_5 10:55:17 others=[0] load=1.62
+EXIT hl_perf_164_shadow_5 0 end=10:55:43 others_end=[0] load=1.41
+PERF {"hd":"headless164","mode":"shadow","ms":24032.294153,"cpuMs":32232.496,"userMs":31642.206,"sysMs":590.29,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":315,"max":7626,"bin
+==> perf_zg3_1 10:55:43 others=[0] quiet=1 load=1.41
+EXIT perf_zg3_1 0 end=10:56:45 others_end=[0] load=1.54
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2646,"loadEventMs":2606,"loadStateMs":124,"saveMs":295,"dayMs":2807,"frameMedianMs":33.4,"heapLoadedMB":116.9,"heapAfterDa
+==> perf_zg5_1 10:56:45 others=[0] quiet=1 load=1.54
+EXIT perf_zg5_1 0 end=10:57:46 others_end=[0] load=1.69
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2443,"loadEventMs":2420,"loadStateMs":126,"saveMs":324,"dayMs":2707,"frameMedianMs":33.4,"heapLoadedMB":131.3,"heapAfterDa
+==> perf_zg5sh_1 10:57:46 others=[0] quiet=1 load=1.69
+EXIT perf_zg5sh_1 0 end=10:58:59 others_end=[0] load=1.64
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2523,"loadEventMs":2454,"loadStateMs":144,"saveMs":327,"dayMs":3496,"frameMedianMs":33.4,"heapLoadedMB":136.5,"heapAfterDa
+==> perf_zg3b_1 10:58:59 others=[0] quiet=1 load=1.64
+EXIT perf_zg3b_1 0 end=10:59:57 others_end=[0] load=1.45
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2258,"loadEventMs":2234,"loadStateMs":116,"saveMs":304,"dayMs":2587,"frameMedianMs":33.4,"heapLoadedMB":129,"heapAfterDays
+==> perf_zg5_2 10:59:57 others=[0] quiet=1 load=1.45
+EXIT perf_zg5_2 0 end=11:01:02 others_end=[0] load=1.48
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2382,"loadEventMs":2350,"loadStateMs":99,"saveMs":337,"dayMs":2834,"frameMedianMs":33.4,"heapLoadedMB":121.9,"heapAfterDay
+==> perf_zg5sh_2 11:01:02 others=[0] quiet=1 load=1.48
+EXIT perf_zg5sh_2 0 end=11:02:10 others_end=[0] load=1.75
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2341,"loadEventMs":2294,"loadStateMs":102,"saveMs":259,"dayMs":3081,"frameMedianMs":33.3,"heapLoadedMB":125.3,"heapAfterDa
+==> perf_zg3b_2 11:02:10 others=[0] quiet=1 load=1.75
+EXIT perf_zg3b_2 0 end=11:03:09 others_end=[0] load=1.99
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2353,"loadEventMs":2319,"loadStateMs":95,"saveMs":287,"dayMs":2780,"frameMedianMs":33.4,"heapLoadedMB":133.1,"heapAfterDay
+==> perf_zg3_2 11:03:09 others=[0] quiet=1 load=1.99
+EXIT perf_zg3_2 0 end=11:04:09 others_end=[0] load=1.95
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2363,"loadEventMs":2343,"loadStateMs":119,"saveMs":259,"dayMs":2631,"frameMedianMs":33.4,"heapLoadedMB":136.2,"heapAfterDa
+==> perf_zg5sh_3 11:04:09 others=[0] quiet=1 load=1.95
+EXIT perf_zg5sh_3 0 end=11:05:17 others_end=[0] load=1.99
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2262,"loadEventMs":2238,"loadStateMs":102,"saveMs":307,"dayMs":3444,"frameMedianMs":33.3,"heapLoadedMB":125.6,"heapAfterDa
+==> perf_zg3b_3 11:05:17 others=[0] quiet=1 load=1.99
+EXIT perf_zg3b_3 0 end=11:06:22 others_end=[0] load=1.82
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2385,"loadEventMs":2357,"loadStateMs":115,"saveMs":367,"dayMs":3127,"frameMedianMs":33.3,"heapLoadedMB":135.7,"heapAfterDa
+==> perf_zg3_3 11:06:22 others=[0] quiet=1 load=1.82
+EXIT perf_zg3_3 0 end=11:07:24 others_end=[0] load=1.64
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2553,"loadEventMs":2492,"loadStateMs":113,"saveMs":299,"dayMs":2751,"frameMedianMs":33.4,"heapLoadedMB":134.3,"heapAfterDa
+==> perf_zg5_3 11:07:24 others=[0] quiet=1 load=1.64
+EXIT perf_zg5_3 0 end=11:08:26 others_end=[0] load=1.99
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2432,"loadEventMs":2373,"loadStateMs":119,"saveMs":313,"dayMs":2827,"frameMedianMs":50,"heapLoadedMB":135.9,"heapAfterDays
+==> perf_zg3b_4 11:08:26 others=[0] quiet=1 load=1.99
+EXIT perf_zg3b_4 0 end=11:09:24 others_end=[0] load=1.95
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2220,"loadEventMs":2198,"loadStateMs":101,"saveMs":306,"dayMs":2517,"frameMedianMs":33.4,"heapLoadedMB":118,"heapAfterDays
+==> perf_zg3_4 11:09:24 others=[0] quiet=1 load=1.95
+EXIT perf_zg3_4 0 end=11:10:19 others_end=[0] load=1.99
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2354,"loadEventMs":2314,"loadStateMs":91,"saveMs":268,"dayMs":2416,"frameMedianMs":33.3,"heapLoadedMB":130.1,"heapAfterDay
+==> perf_zg5_4 11:10:19 others=[0] quiet=1 load=1.99
+EXIT perf_zg5_4 0 end=11:11:21 others_end=[0] load=1.55
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2297,"loadEventMs":2249,"loadStateMs":90,"saveMs":299,"dayMs":2777,"frameMedianMs":33.3,"heapLoadedMB":128.1,"heapAfterDay
+==> perf_zg5sh_4 11:11:21 others=[0] quiet=1 load=1.55
+EXIT perf_zg5sh_4 0 end=11:12:31 others_end=[0] load=1.75
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2320,"loadEventMs":2291,"loadStateMs":98,"saveMs":328,"dayMs":3240,"frameMedianMs":33.3,"heapLoadedMB":129.6,"heapAfterDay
+==> perf_zg3_5 11:12:31 others=[0] quiet=1 load=1.75
+EXIT perf_zg3_5 0 end=11:13:28 others_end=[0] load=1.72
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2244,"loadEventMs":2219,"loadStateMs":106,"saveMs":287,"dayMs":2518,"frameMedianMs":33.3,"heapLoadedMB":117.5,"heapAfterDa
+==> perf_zg5_5 11:13:28 others=[0] quiet=1 load=1.72
+EXIT perf_zg5_5 0 end=11:14:30 others_end=[0] load=1.69
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2596,"loadEventMs":2567,"loadStateMs":116,"saveMs":338,"dayMs":2787,"frameMedianMs":33.4,"heapLoadedMB":113,"heapAfterDays
+==> perf_zg5sh_5 11:14:30 others=[0] quiet=1 load=1.69
+EXIT perf_zg5sh_5 0 end=11:15:38 others_end=[0] load=1.85
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2282,"loadEventMs":2252,"loadStateMs":127,"saveMs":324,"dayMs":3258,"frameMedianMs":33.4,"heapLoadedMB":132.5,"heapAfterDa
+==> perf_zg3b_5 11:15:38 others=[0] quiet=1 load=1.85
+EXIT perf_zg3b_5 0 end=11:16:39 others_end=[0] load=1.85
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2449,"loadEventMs":2400,"loadStateMs":103,"saveMs":309,"dayMs":2628,"frameMedianMs":33.4,"heapLoadedMB":125.2,"heapAfterDa
+==> perf_zg5_6 11:16:39 others=[0] quiet=1 load=1.85
+EXIT perf_zg5_6 0 end=11:17:44 others_end=[0] load=1.88
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2444,"loadEventMs":2416,"loadStateMs":116,"saveMs":301,"dayMs":2934,"frameMedianMs":33.4,"heapLoadedMB":121.1,"heapAfterDa
+==> perf_zg5sh_6 11:17:44 others=[0] quiet=1 load=1.88
+EXIT perf_zg5sh_6 0 end=11:18:57 others_end=[0] load=2.00
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2327,"loadEventMs":2302,"loadStateMs":143,"saveMs":334,"dayMs":3477,"frameMedianMs":50,"heapLoadedMB":122,"heapAfterDaysMB
+==> perf_zg3b_6 11:18:57 others=[0] quiet=1 load=2.00
+EXIT perf_zg3b_6 0 end=11:19:57 others_end=[0] load=1.57
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2214,"loadEventMs":2185,"loadStateMs":104,"saveMs":292,"dayMs":2649,"frameMedianMs":33.4,"heapLoadedMB":138,"heapAfterDays
+==> perf_zg3_6 11:19:57 others=[0] quiet=1 load=1.57
+EXIT perf_zg3_6 0 end=11:21:01 others_end=[0] load=1.63
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2471,"loadEventMs":2442,"loadStateMs":109,"saveMs":279,"dayMs":2759,"frameMedianMs":50,"heapLoadedMB":125.6,"heapAfterDays
+==> gc_zg3_1 11:21:01 others=[0] quiet=1 load=1.63
+EXIT gc_zg3_1 0 end=11:22:01 others_end=[0] load=2.00
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2544,"loadEventMs":2512,"loadStateMs":93,"saveMs":280,"dayMs":2578,"frameMedianMs":33.3,"heapLoadedMB":115.8,"heapAfterDay
+==> gc_zg5_1 11:22:01 others=[0] quiet=1 load=2.00
+EXIT gc_zg5_1 0 end=11:23:03 others_end=[0] load=1.77
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2142,"loadEventMs":2101,"loadStateMs":102,"saveMs":271,"dayMs":2867,"frameMedianMs":33.3,"heapLoadedMB":130.3,"heapAfterDa
+==> gc_zg5sh_1 11:23:03 others=[0] quiet=1 load=1.77
+EXIT gc_zg5sh_1 0 end=11:24:11 others_end=[0] load=1.82
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2375,"loadEventMs":2345,"loadStateMs":119,"saveMs":273,"dayMs":3182,"frameMedianMs":33.4,"heapLoadedMB":128.2,"heapAfterDa
+==> gc_zg3b_1 11:24:11 others=[0] quiet=1 load=1.82
+EXIT gc_zg3b_1 0 end=11:25:12 others_end=[0] load=1.78
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2307,"loadEventMs":2273,"loadStateMs":96,"saveMs":280,"dayMs":2527,"frameMedianMs":50,"heapLoadedMB":121.8,"heapAfterDaysM
+==> gc_zg5_2 11:25:12 others=[0] quiet=1 load=1.78
+EXIT gc_zg5_2 0 end=11:26:15 others_end=[0] load=1.79
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2395,"loadEventMs":2365,"loadStateMs":104,"saveMs":289,"dayMs":2622,"frameMedianMs":33.3,"heapLoadedMB":134,"heapAfterDays
+==> gc_zg5sh_2 11:26:15 others=[0] quiet=1 load=1.79
+EXIT gc_zg5sh_2 0 end=11:27:24 others_end=[0] load=1.69
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2172,"loadEventMs":2146,"loadStateMs":96,"saveMs":248,"dayMs":3405,"frameMedianMs":33.4,"heapLoadedMB":119.1,"heapAfterDay
+==> gc_zg3b_2 11:27:24 others=[0] quiet=1 load=1.69
+EXIT gc_zg3b_2 0 end=11:28:23 others_end=[0] load=1.40
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2331,"loadEventMs":2302,"loadStateMs":105,"saveMs":262,"dayMs":2524,"frameMedianMs":33.3,"heapLoadedMB":121.7,"heapAfterDa
+==> gc_zg3_2 11:28:23 others=[0] quiet=1 load=1.40
+EXIT gc_zg3_2 0 end=11:29:23 others_end=[0] load=1.62
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2552,"loadEventMs":2518,"loadStateMs":105,"saveMs":282,"dayMs":2370,"frameMedianMs":33.3,"heapLoadedMB":118.4,"heapAfterDa
+==> gc_zg5sh_3 11:29:23 others=[0] quiet=1 load=1.62
+EXIT gc_zg5sh_3 0 end=11:30:31 others_end=[0] load=1.41
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2419,"loadEventMs":2396,"loadStateMs":105,"saveMs":262,"dayMs":2867,"frameMedianMs":33.3,"heapLoadedMB":117.5,"heapAfterDa
+==> gc_zg3b_3 11:30:31 others=[0] quiet=1 load=1.41
+EXIT gc_zg3b_3 0 end=11:31:28 others_end=[0] load=1.76
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2259,"loadEventMs":2215,"loadStateMs":101,"saveMs":278,"dayMs":2417,"frameMedianMs":33.3,"heapLoadedMB":123.6,"heapAfterDa
+==> gc_zg3_3 11:31:28 others=[0] quiet=1 load=1.76
+EXIT gc_zg3_3 0 end=11:32:32 others_end=[0] load=1.61
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2416,"loadEventMs":2390,"loadStateMs":103,"saveMs":278,"dayMs":2749,"frameMedianMs":33.3,"heapLoadedMB":123.8,"heapAfterDa
+==> gc_zg5_3 11:32:32 others=[0] quiet=1 load=1.61
+EXIT gc_zg5_3 0 end=11:33:31 others_end=[0] load=1.54
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2109,"loadEventMs":2072,"loadStateMs":108,"saveMs":265,"dayMs":2345,"frameMedianMs":33.3,"heapLoadedMB":119.7,"heapAfterDa
+==> gc_zg3b_4 11:33:31 others=[0] quiet=1 load=1.54
+EXIT gc_zg3b_4 0 end=11:34:29 others_end=[0] load=1.72
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2303,"loadEventMs":2264,"loadStateMs":93,"saveMs":290,"dayMs":2503,"frameMedianMs":33.3,"heapLoadedMB":128.7,"heapAfterDay
+==> gc_zg3_4 11:34:29 others=[0] quiet=1 load=1.72
+EXIT gc_zg3_4 0 end=11:35:27 others_end=[0] load=1.51
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2370,"loadEventMs":2310,"loadStateMs":95,"saveMs":284,"dayMs":2355,"frameMedianMs":33.3,"heapLoadedMB":138.8,"heapAfterDay
+==> gc_zg5_4 11:35:27 others=[0] quiet=1 load=1.51
+EXIT gc_zg5_4 0 end=11:36:25 others_end=[0] load=1.63
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2152,"loadEventMs":2104,"loadStateMs":122,"saveMs":293,"dayMs":2375,"frameMedianMs":33.3,"heapLoadedMB":124,"heapAfterDays
+==> gc_zg5sh_4 11:36:25 others=[0] quiet=1 load=1.63
+EXIT gc_zg5sh_4 0 end=11:37:30 others_end=[0] load=1.54
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2229,"loadEventMs":2209,"loadStateMs":103,"saveMs":284,"dayMs":3102,"frameMedianMs":33.4,"heapLoadedMB":136.6,"heapAfterDa
+==> gc_zg3_5 11:37:30 others=[0] quiet=1 load=1.54
+EXIT gc_zg3_5 0 end=11:38:26 others_end=[0] load=1.71
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2408,"loadEventMs":2362,"loadStateMs":118,"saveMs":238,"dayMs":2350,"frameMedianMs":33.3,"heapLoadedMB":139.9,"heapAfterDa
+==> gc_zg5_5 11:38:26 others=[0] quiet=1 load=1.71
+EXIT gc_zg5_5 0 end=11:39:24 others_end=[0] load=2.04
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2174,"loadEventMs":2138,"loadStateMs":89,"saveMs":272,"dayMs":2432,"frameMedianMs":33.4,"heapLoadedMB":128.5,"heapAfterDay
+==> gc_zg5sh_5 11:39:24 others=[0] quiet=1 load=2.04
+EXIT gc_zg5sh_5 0 end=11:40:29 others_end=[0] load=1.93
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2137,"loadEventMs":2106,"loadStateMs":101,"saveMs":264,"dayMs":2910,"frameMedianMs":33.3,"heapLoadedMB":115,"heapAfterDays
+==> gc_zg3b_5 11:40:29 others=[0] quiet=1 load=1.93
+EXIT gc_zg3b_5 0 end=11:41:27 others_end=[0] load=1.53
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2273,"loadEventMs":2215,"loadStateMs":108,"saveMs":262,"dayMs":2529,"frameMedianMs":33.3,"heapLoadedMB":116.2,"heapAfterDa
+==> gc_zg5_6 11:41:27 others=[0] quiet=1 load=1.53
+EXIT gc_zg5_6 0 end=11:42:26 others_end=[0] load=1.38
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2358,"loadEventMs":2318,"loadStateMs":104,"saveMs":292,"dayMs":2502,"frameMedianMs":33.3,"heapLoadedMB":120.9,"heapAfterDa
+==> gc_zg5sh_6 11:42:26 others=[0] quiet=1 load=1.38
+EXIT gc_zg5sh_6 0 end=11:43:37 others_end=[0] load=1.38
+SUMMARY {"file":"dot-npb.O57zg5.html","bytes":51545067,"runs":3,"bootReadyMs":2558,"loadEventMs":2516,"loadStateMs":150,"saveMs":252,"dayMs":3190,"frameMedianMs":33.3,"heapLoadedMB":137.1,"heapAfterDa
+==> gc_zg3b_6 11:43:37 others=[0] quiet=1 load=1.38
+EXIT gc_zg3b_6 0 end=11:44:34 others_end=[0] load=1.43
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2280,"loadEventMs":2252,"loadStateMs":94,"saveMs":245,"dayMs":2501,"frameMedianMs":33.3,"heapLoadedMB":138.8,"heapAfterDay
+==> gc_zg3_6 11:44:34 others=[0] quiet=1 load=1.43
+EXIT gc_zg3_6 0 end=11:45:37 others_end=[0] load=1.41
+SUMMARY {"file":"dot-npb.O57zg3.html","bytes":51544423,"runs":3,"bootReadyMs":2244,"loadEventMs":2208,"loadStateMs":107,"saveMs":264,"dayMs":2724,"frameMedianMs":33.3,"heapLoadedMB":129.4,"heapAfterDa
+SHA_AFTER be13316b676a1edf b8511fc04e398eba dc46435f278bf5e4 bb486740f1f553ea 
+B13_Q_RELEASE 11:45:37
+B13_Q_DONE 11:45:37

@@ -1,0 +1,100 @@
+==> id_headless160_2004G_101 08:36:43 others=[4]
+EXIT id_headless160_2004G_101 0 end=08:38:43 others_end=[4]
+IDENT_LG headless160 ci4s-v2 200 422dbb3fb5a714bb hadLg 200
+==> id_headless164_2004G_101 08:38:43 others=[4]
+EXIT id_headless164_2004G_101 0 end=08:41:09 others_end=[4]
+IDENT_LG headless164 ci4s-v3 200 422dbb3fb5a714bb hadLg 200
+EXIT idcmp_2004G_101 0
+IDENT_LG_CMP {"a":"id_headless160_2004G_101.json","b":"id_headless164_2004G_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"422dbb3fb5a714bb","allB":"422dbb3fb5a714bb","same":true}
+==> id_headless160_2011F_101 08:41:09 others=[4]
+EXIT id_headless160_2011F_101 0 end=08:43:31 others_end=[4]
+IDENT_LG headless160 ci4s-v2 200 72b2375e9564d3f3 hadLg 200
+==> id_headless164_2011F_101 08:43:31 others=[4]
+EXIT id_headless164_2011F_101 0 end=08:45:09 others_end=[4]
+IDENT_LG headless164 ci4s-v3 200 72b2375e9564d3f3 hadLg 200
+EXIT idcmp_2011F_101 0
+IDENT_LG_CMP {"a":"id_headless160_2011F_101.json","b":"id_headless164_2011F_101.json","nA":200,"nB":200,"hadLgA":200,"hadLgB":200,"diff":0,"first":null,"allA":"72b2375e9564d3f3","allB":"72b2375e9564d3f3","same":true}
+==> lgchk_2004G_101 08:45:09 others=[4]
+EXIT lgchk_2004G_101 0 end=08:56:42 others_end=[3]
+LGCHK {"model":"ci4s-v3","pitches":268420,"games":841,"groups":140,"pitchesNoRound":363,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+B13PRE_RESULT ok=1 08:56:42
+==> val_2004G_401_hl_b1v0 08:56:44 others=[3]
+EXIT val_2004G_401_hl_b1v0 0 end=09:01:05 others_end=[6]
+CAL hl_b1v0 G 2004 401 rec 268932 dropped 249249 act 1.0916 ece 0.0187 agr 1.3833 cap 0 state 1ba115b822fc7ff9 172s
+CI4_CAL_DONE
+==> val_2004G_401_headless160 09:01:05 others=[6]
+EXIT val_2004G_401_headless160 0 end=09:16:03 others_end=[4]
+CAL headless160 G 2004 401 rec 268932 dropped 249249 act 1.0867 ece 0.0107 agr 1.3802 cap 0 state 1ba115b822fc7ff9 188s
+CI4_CAL_DONE
+==> val_2004G_401_headless164 09:16:03 others=[4]
+EXIT val_2004G_401_headless164 0 end=09:21:20 others_end=[2]
+CAL headless164 G 2004 401 rec 268932 dropped 249249 act 1.0867 ece 0.0107 agr 1.3802 cap 0 state 1ba115b822fc7ff9 168s
+CI4_CAL_DONE
+==> lgchk_2004G_401 09:21:20 others=[2]
+EXIT lgchk_2004G_401 0 end=09:23:56 others_end=[2]
+LGCHK {"model":"ci4s-v3","pitches":268932,"games":841,"groups":140,"pitchesNoRound":343,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+==> val_2011F_401_hl_b1v0 09:23:56 others=[2]
+EXIT val_2011F_401_hl_b1v0 0 end=09:26:34 others_end=[2]
+CAL hl_b1v0 F 2011 401 rec 257624 dropped 238238 act 1.0992 ece 0.0194 agr 1.3836 cap 0 state d8fafbe9d4c7b584 157s
+CI4_CAL_DONE
+==> val_2011F_401_headless160 09:26:35 others=[2]
+EXIT val_2011F_401_headless160 0 end=09:29:16 others_end=[2]
+CAL headless160 F 2011 401 rec 257624 dropped 238238 act 1.0939 ece 0.0107 agr 1.3812 cap 0 state d8fafbe9d4c7b584 161s
+CI4_CAL_DONE
+==> val_2011F_401_headless164 09:29:16 others=[2]
+EXIT val_2011F_401_headless164 0 end=09:31:57 others_end=[2]
+CAL headless164 F 2011 401 rec 257624 dropped 238238 act 1.0939 ece 0.0107 agr 1.3812 cap 0 state d8fafbe9d4c7b584 160s
+CI4_CAL_DONE
+==> lgchk_2011F_401 09:31:57 others=[2]
+EXIT lgchk_2011F_401 0 end=09:34:35 others_end=[2]
+LGCHK {"model":"ci4s-v3","pitches":257624,"games":865,"groups":144,"pitchesNoRound":309,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+==> val_2007G_401_hl_b1v0 09:34:36 others=[2]
+EXIT val_2007G_401_hl_b1v0 0 end=09:37:18 others_end=[2]
+CAL hl_b1v0 G 2007 401 rec 268030 dropped 248248 act 1.0961 ece 0.0187 agr 1.3804 cap 0 state 889b6e16ae26cf49 161s
+CI4_CAL_DONE
+==> val_2007G_401_headless160 09:37:18 others=[2]
+EXIT val_2007G_401_headless160 0 end=09:41:29 others_end=[2]
+CAL headless160 G 2007 401 rec 268030 dropped 248248 act 1.0912 ece 0.0113 agr 1.3776 cap 0 state 889b6e16ae26cf49 153s
+CI4_CAL_DONE
+==> val_2007G_401_headless164 09:41:29 others=[2]
+EXIT val_2007G_401_headless164 0 end=09:47:39 others_end=[2]
+CAL headless164 G 2007 401 rec 268030 dropped 248248 act 1.0912 ece 0.0113 agr 1.3776 cap 0 state 889b6e16ae26cf49 176s
+CI4_CAL_DONE
+==> lgchk_2007G_401 09:47:39 others=[2]
+EXIT lgchk_2007G_401 0 end=09:50:34 others_end=[2]
+LGCHK {"model":"ci4s-v3","pitches":268030,"games":865,"groups":144,"pitchesNoRound":240,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+==> val_2013G_401_hl_b1v0 09:50:34 others=[2]
+EXIT val_2013G_401_hl_b1v0 0 end=09:55:02 others_end=[2]
+CAL hl_b1v0 G 2013 401 rec 266707 dropped 247247 act 1.0914 ece 0.0185 agr 1.3872 cap 0 state 74105eae65346b3a 149s
+CI4_CAL_DONE
+==> val_2013G_401_headless160 09:55:02 others=[2]
+EXIT val_2013G_401_headless160 0 end=10:00:14 others_end=[2]
+CAL headless160 G 2013 401 rec 266707 dropped 247247 act 1.0867 ece 0.0124 agr 1.3848 cap 0 state 74105eae65346b3a 183s
+CI4_CAL_DONE
+==> val_2013G_401_headless164 10:00:14 others=[2]
+EXIT val_2013G_401_headless164 0 end=10:10:55 others_end=[2]
+CAL headless164 G 2013 401 rec 266707 dropped 247247 act 1.0867 ece 0.0124 agr 1.3848 cap 0 state 74105eae65346b3a 168s
+CI4_CAL_DONE
+==> lgchk_2013G_401 10:10:55 others=[2]
+EXIT lgchk_2013G_401 0 end=10:14:37 others_end=[2]
+LGCHK {"model":"ci4s-v3","pitches":266707,"games":841,"groups":140,"pitchesNoRound":327,"gamesNoRound":1,"maxDiff":0,"maxDiffNoRound":0,"groupsWithDifferentLg":0,"outOfRange":0,"nonFinite":0,"err":0,"clip":{"bb":0,"k":0,"hbp":0,"hr":0,"babip":0}}
+LGCHK_OK
+EXIT judge 0
+2007G T4 PASS n=268030 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7396286951428352 | (a) PASS v0 1.096115 v1 1.091215 diff -0.004900 | (b) PASS ece 0.0113（v0 0.0187） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0166), ('walk', 0.0022), ('hr', 0.0381)] | state v0 889b6e16ae26cf49 v1 889b6e16ae26cf49 rng same True err v0 0 v1 0 | lg PASS {"pitches": 268030, "games": 865, "groups": 144, "gamesNoRound": 1, "maxDiff": 0, "maxDiffNoRound": 0, "groupsWithDifferentLg": 0, "outOfRange": 0, "nonFinite": 0, "err": 0, "lgMin": {"bb": 0.07780607396708351, "k": 0.17073799548823718, "hbp": 0.008, "hr": 0.020973231533437588, "babip": 0.28825004823461314}, "lgMax": {"bb": 0.085, "k": 0.18245004344048654, "hbp": 0.011765708926592207, "hr": 0.024, "babip": 0.30319868917859943}, "clip": {"groupsOrGames": 145, "total": {"bb": 0, "k": 0, "hbp": 0, "hr": 0, "babip": 0}, "low": {"bb": 0, "k": 0, "hbp": 0, "hr": 0, "babip": 0}, "high": {"bb": 0, "k": 0, "hbp": 0, "hr": 0, "babip": 0}}}
+2007G 参考 B-1-2（headless160。判定に使わない） act 1.091214 ece 0.0113 rel [('k', 0.0167), ('walk', 0.0024), ('hr', 0.0385)] state same True
+2007G 参考 agr（判定に使わない） {"v0": {"n": 268030, "logLoss": 1.380405, "ece": 0.0213}, "B-1-2": {"n": 268030, "logLoss": 1.377561, "ece": 0.0229}, "この版": {"n": 268030, "logLoss": 1.377564, "ece": 0.0229}}
+2013G T4 PASS n=266707 bad=0 sumDevMax=4.440892098500626e-16 min=0 max=0.7367578788720628 | (a) PASS v0 1.091401 v1 1.086702 diff -0.004699 | (b) PASS ece 0.0124（v0 0.0185） | (c) PASS over=[] | (d) PASS rel=[('k', 0.0122), ('walk', 0.0136), ('hr', 0.0232)] | state v0 74105eae65346b3a v1 74105eae65346b3a rng same True err v0 0 v1 0 | lg PASS {"pitches": 266707, "games": 841, "groups": 140, "gamesNoRound": 1, "maxDiff": 0, "maxDiffNoRound": 0, "groupsWithDifferentLg": 0, "outOfRange": 0, "nonFinite": 0, "err": 0, "lgMin": {"bb": 0.08494097322199827, "k": 0.17238569488456315, "hbp": 0.007486323063633746, "hr": 0.025072727272727274, "babip": 0.295}, "lgMax": {"bb": 0.09180449730533358, "k": 0.180566182096404, "hbp": 0.010595222027264138, "hr": 0.028188377686399254, "babip": 0.3088833834719519}, "clip": {"groupsOrGames": 141, "total": {"bb": 0, "k": 0, "hbp": 0, "hr": 0, "babip": 0}, "low": {"bb": 0, "k": 0, "hbp": 0, "hr": 0, "babip": 0}, "high": {"bb": 0, "k": 0, "hbp": 0, "hr": 0, "babip": 0}}}
+2013G 参考 B-1-2（headless160。判定に使わない） act 1.086700 ece 0.0124 rel [('k', 0.012), ('walk', 0.0136), ('hr', 0.0233)] state same True
+2013G 参考 agr（判定に使わない） {"v0": {"n": 266707, "logLoss": 1.387233, "ece": 0.0234}, "B-1-2": {"n": 266707, "logLoss": 1.384812, "ece": 0.0255}, "この版": {"n": 266707, "logLoss": 1.384818, "ece": 0.0255}}
+B13-T4 PASS
+B13-T5(a) PASS
+B13-T5(b) PASS
+B13-T5(c) PASS
+B13-T5(d) PASS
+B13-T5 PASS missing []
+B13VAL_DONE 10:14:37
+B13PRE_DONE 10:14:37

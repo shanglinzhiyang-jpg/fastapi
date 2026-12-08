@@ -1,0 +1,9 @@
+./t10_work_v2/legacy.json
+./t10_work_v2/strict.json
+./t10_work_v2/strict_to_legacy.json
+./t10_work_v2/legacy2.json
+./t10_work/legacy.json
+./t10_work/strict.json
+./t10_work/strict_to_legacy.json
+./t10_work/legacy2.json
+./t10_work/strict5.json

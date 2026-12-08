@@ -1,0 +1,3 @@
+160 {'games': 3, 'pitches': 977, 'live': 977, 'rebuilt': 0, 'summaryGames': 3, 'reproduced': False} A3-T2(a) True (b) True (c) True
+164 {'games': 3, 'pitches': 977, 'live': 977, 'rebuilt': 0, 'summaryGames': 3, 'reproduced': False} A3-T2(a) True (b) True (c) True
+欄がちがう 0

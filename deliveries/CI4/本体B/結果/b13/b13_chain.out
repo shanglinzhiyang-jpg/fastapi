@@ -1,0 +1,3 @@
+B13CHAIN_PRE [B13PRE_RESULT ok=1] 08:56:49
+B13CHAIN_DONE 10:40:32
+10:40:33 b13_chain（pid 4747）をユーザーの指示（B-2a を先に・静かな時間で正式に測る）で止めた。b13t_a は走らせ続ける。静かな時間の列は b13_quiet2.sh で回す
