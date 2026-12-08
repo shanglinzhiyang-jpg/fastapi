@@ -20,6 +20,7 @@
 //  ・PRG-2（prg2-2.0・O57zh4 から。計画 §10 D22）：事実の原子に捕手の主の型 cStyle=k（記録の行の style[0]。1035 の finalCommit が st.prof.main を書く。
 //    判断のときの st と同じ物。生中継の投げる前は zzci4a の写し CI4_PRE に同じ値を置く）を足した。型の家族 S. の意味の requires だけが使う（門が決める）。
 //    副の型は原子にしない。選び方・メモ・切りかえは PRG-1 のまま。
+//  ・PRG-2（計画 §10 D26）：新しい文面は、差し込んだ文が中央の名前をふくむ時は候補にしない（PRG2_CENTER_RE。PRG-1 の legacy で「ど真ん中へ…で合意」が出た）。
 //  ・書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 // =============================================================================================
 const PRG2_V = 'prg2-2.0';  // 2.0（O57zh4）：事実の原子 cStyle（捕手の主の型）・型の家族 S.・状況の家族 O.（計画 §10 D22）。1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
@@ -35,7 +36,7 @@ const PRG2_MEMO_MAX = 8;      // メモに持つ試合の数（D2）
 const PRG2_MEMO = new Map();  // 試合の鍵 → { key, ref（記録の行の WeakRef。無い環境では rows に強く持つ）, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
 const PRG2_WEAK = typeof WeakRef === 'function';
 function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
-const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0 };
+const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0 };
 // 近い文の組の鍵（D18）：組に入る文面は組の代表、入らない文面は自分の ID。文と混ざらないよう頭に \u0001 を付ける
 function prg2NK(id) { return '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); }
 // 表示の層で選ばない既存の文面（PRG-0 の P8 の審査の指摘。計画 §10 D16）：「ため」の二重（-3 型）・指す物が後ろにしか無い「その／異なる／代わりに」で始まる（-2 型）。
@@ -124,6 +125,7 @@ function prg2RowSlots(x) {   // 返す物は新しい物 sl（記録の行 x に
 }
 // 1つの理由の文を作る。hist＝直前8行に出た文の集まり（Set）。rc＝行の事実（{ atoms, slots, usedT, usedM }。atoms が null の時は行の事実の要らない候補だけ）。
 // 返り値は記録を書きかえない新しい物
+const PRG2_CENTER_RE = /中央|真ん中/;
 function prg2Reason(r, rowId, hist, mode, rc) {
   const X = prg2Index(), code = r && r.code, phase = r && r.phase === 'agreement' ? 'agreement' : 'request', orig = r && typeof r.text === 'string' ? r.text : '';
   const base = { meaningId: 'R.' + code, variantId: r ? r.template : null, phase, actor: phase === 'agreement' ? 'P' : 'C', text: orig, orig, ok: false, why: null, cand: 0, excluded: false, near: false };
@@ -131,7 +133,9 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   if (!R || !T || T.rule !== R.rule) { PRG2_ST.fbDict++; return { ...base, why: 'dict' }; }
   const lab = prg2Capture(T, orig);
   if (!lab || prg2Fill(T.text, lab) !== orig) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
-  const cands = [], add = (mid, id, text, L) => { const t = prg2Fill(text, L); if (t == null) return; cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2Fnv(rowId + '|' + phase + '|' + mid + '|' + id + '|' + PRG2_DICT) }); };
+  // PRG-2（計画 §10 D26）：新しい文面（新・新2）は、差し込んだあとの文が中央の名前（中央・真ん中）をふくむ時は候補にしない（legacy の自動の中央の合意で「ど真ん中へ」と出ていた。PRG-1 の P5）。
+  //   既存の 1035 の文面はそのまま（記録の文と同じ物を出せる）。中央の主張は記録の文だけに残る
+  const cands = [], add = (mid, id, text, L) => { const t = prg2Fill(text, L); if (t == null) return; if (X.newIds.has(id) && PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; } cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2Fnv(rowId + '|' + phase + '|' + mid + '|' + id + '|' + PRG2_DICT) }); };
   let skipped = 0;
   for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）

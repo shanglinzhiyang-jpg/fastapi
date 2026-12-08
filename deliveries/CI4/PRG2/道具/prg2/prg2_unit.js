@@ -291,6 +291,20 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
         noneN++; if (ok(go(base))) bad.push({ id: V.id, why: 'picked without style' }); } }
     return { meanings, n, pos, posIds, subN, noneN, badN: bad.length, bad: bad.slice(0, 10) }; })()`);
   put('S2_style_family_main_only', s2.meanings > 0 && s2.n > 0 && s2.badN === 0 && s2.pos === s2.n, s2);
+  // C1（計画 §10 D26）：新しい文面は、差し込んだ文が中央の名前（中央・真ん中）をふくむ時は選ばれない。コースの差し込み（{zone}・{agZone}）を中央にして、
+  //   新しい文面（新の R.・新しい意味）が1つも選ばれないこと。同じ文面がほかのコースなら選ばれることは N2・N1・S2 で見ている
+  const c1 = E(`(() => { const X = prg2Index(), CEN = lvCourse(4, 'R'), L = { pitch: 'カーブ', prevPitch: 'スライダー', zone: CEN, pitcher: '山田 太郎', finishPitch: 'フォーク' }, RS = { count: '2ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: CEN };
+    const T0 = (code, need) => { const R = X.rules.get(code); if (!R) return null; for (const tp of R.rule[6]) { const t = X.tpl.get(tp[0]); if (t.slots.every(k => L[k] != null) && need.every(k => t.slots.includes(k) || RS[k] != null)) { const lab = {}; for (const k of t.slots) lab[k] = L[k]; return { lab, r: { code, template: t.id, text: prg2Fill(t.text, lab), phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' } }; } } return null; };
+    let n = 0, untested = 0; const bad = [], st0 = PRG2_ST.centerSkip;
+    const one = (V, mid, code, req) => { const F = T0(code, V.slots); if (!F) { untested++; return; } n++;
+      const target = prg2Fill(V.text, Object.assign({}, RS, F.lab)), hist = { has: t => t !== target };
+      if (target == null || !/中央|真ん中/.test(target)) { bad.push({ id: V.id, why: '差し込んだ文に中央の名前が無い（試しの作りの誤り）', target }); return; }
+      const o = prg2Reason(F.r, 'C1:' + V.id, hist, 'select', { atoms: new Set(req), slots: RS, usedT: new Set(), usedM: new Set() });
+      if (o.variantId === V.id) bad.push({ id: V.id, why: 'picked with center', text: o.text }); };
+    for (const [mid, vs] of X.newR) for (const V of vs) if (V.slots.includes('zone') || V.slots.includes('agZone')) one(V, mid, mid.slice(2), V.req);
+    for (const M of X.newM.values()) for (const V of M.vars) if (V.slots.includes('zone') || V.slots.includes('agZone')) { const code = M.anchor.find(k => T0(k, V.slots)); if (!code) { untested++; continue; } one(V, M.id, code, [...new Set([...M.req, ...V.req])]); }
+    return { n, untested, skipCount: PRG2_ST.centerSkip - st0, badN: bad.length, bad: bad.slice(0, 10) }; })()`);
+  put('C1_new_variant_no_center', c1.n > 0 && c1.badN === 0 && c1.untested === 0 && c1.skipCount >= c1.n, c1);
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');

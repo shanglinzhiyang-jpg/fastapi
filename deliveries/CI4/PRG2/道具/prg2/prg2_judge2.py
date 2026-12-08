@@ -17,6 +17,7 @@
 #        新2 に O. の意味があれば O. の文を選んだ理由 > 0。
 #  ・P7：登録数 2,000 以上。発火確認済み（試合＋場面 95%・試合だけ 90%）を、新しい文面の全部（新＋新2）と PRG-2 の新しい文面（新2）の両方に当てる（両方で満たして PASS）。
 #  ・P8：見本は PRG-2 の新しい文面（新2）を選んだ文から取る。見本に記録の行の主の型（style0）を付け、意味の表に anchor の規則の既存の文面を並べる。基準は同じ。
+#  ・P4（計画 §10 D26。PRG-1 の正式の回の P5 で legacy の新しい文面に「ど真ん中へ」が出たため、厳しくする向き）：単体に C1（新しい文面は差し込んだ文が中央の名前をふくむ時は選ばれない）を足して必須にする。
 #  ・P9：ブラウザの P9-live-style（生中継の S. の文の行が主の型と合う）を必須にする。
 # PRG-0 からの変え（計画 §10 D16 に書いた。どれも PRG-1 の正式の試験の前）：
 #  ・P1：土台は O57zh2a。モジュールの差は zzci4a（投げる前の写し CI4_PRE）・zzci4r だけ（PRG-0 の alog の差しかえは土台に入っている）。ヘッドレスの差は README.md・engine.js（headless-api.js は
@@ -318,13 +319,13 @@ else:
     res = UN.get('res') or {}
     F = {k: v for k, v in res.items() if re.match(r'^F\d+_', k)}; U = {k: v for k, v in res.items() if re.match(r'^U\d+_', k)}
     fb = [k for k, v in F.items() if not v.get('pass')]
-    NEED = ['F8b_exception_kinds_no_reason', 'F13_skip_templates_not_selected', 'A1_atoms_fixture', 'A2_row_slots_fixture', 'N0_dict_has_new', 'N1_new_meaning_gating', 'N2_new_variant_requires', 'E1_decision_snapshot_equals_record', 'U6_zone_copy_equals_1035', 'F7_forced_actor_by_phase', 'F14_near_dup_avoided', 'U7_near_map', 'S1_cstyle_atom', 'S2_style_family_main_only']
+    NEED = ['F8b_exception_kinds_no_reason', 'F13_skip_templates_not_selected', 'A1_atoms_fixture', 'A2_row_slots_fixture', 'N0_dict_has_new', 'N1_new_meaning_gating', 'N2_new_variant_requires', 'E1_decision_snapshot_equals_record', 'U6_zone_copy_equals_1035', 'F7_forced_actor_by_phase', 'F14_near_dup_avoided', 'U7_near_map', 'S1_cstyle_atom', 'S2_style_family_main_only', 'C1_new_variant_no_center']
     lackN = [k for k in NEED if k not in res]; badN = [k for k in NEED if k in res and not res[k].get('pass')]
     cov = ['CI-234（F5）', 'CI-237〜247 のカウントの事実（A1 の原子・N2 の requires）', 'CI-248〜250 の前の球（A1：前の球は同じ打席の直前の行だけ）', 'CI-253〜255 の打者・投手の交代（A1 newBatter・newPitcher）',
            'CI-256・257 の型（S1 cStyle・S2 主の型だけ。N1 の S. の意味の出る／出てはいけない）', 'CI-259〜261 の走者・アウト（A1 dpPossible・r3・loaded）', 'CI-264〜267（N1 の段・F7 主体は段・forced は tactic）', 'CI-268 例外（F8・F8b）', 'CI-272（F1）', 'CI-273（F2）', 'CI-274・275（F9・F12）', '新しい意味の出る／出てはいけない（N1）']
     if len(F) < 13: put('P4', 'FAIL', f'単体の場面 F がそろわない：{sorted(F)}')
     elif fb or lackN or badN: put('P4', 'FAIL', '；'.join((['落ちた場面：' + ','.join(fb + badN)] if fb or badN else []) + (['無い場面：' + ','.join(lackN)] if lackN else [])))
-    else: put('P4', 'PARTIAL', 'PRG-2 の場面（F1〜F14・F8b・A1・A2・N0〜N2・E1・U6・U7・S1・S2）は全部 PASS。§6.1 の残り（CI-258 熟練度の比べ・262・263 は根拠が記録に無いので無効・269〜271 の条件つきの計画と矛盾・比べ）は PRG-3 以降', {'covered': cov, 'F': sorted(F), 'N': NEED})
+    else: put('P4', 'PARTIAL', 'PRG-2 の場面（F1〜F14・F8b・A1・A2・N0〜N2・E1・U6・U7・S1・S2・C1）は全部 PASS。§6.1 の残り（CI-258 熟練度の比べ・262・263 は根拠が記録に無いので無効・269〜271 の条件つきの計画と矛盾・比べ）は PRG-3 以降', {'covered': cov, 'F': sorted(F), 'N': NEED})
     ub = [k for k, v in U.items() if not v.get('pass')]
     st = T('p3_selftest.log') or ''
     if len(U) < 5: put('U', 'FAIL', f'U1〜U5 がそろわない：{sorted(U)}')
