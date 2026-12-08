@@ -1,0 +1,81 @@
+{
+ "hd": "headless164",
+ "model": "ci4s-v3",
+ "team": "G",
+ "year": 2013,
+ "seed": 401,
+ "pitches": 266707,
+ "games": 841,
+ "groups": 140,
+ "pitchesNoRound": 327,
+ "gamesNoRound": 1,
+ "maxDiff": 0,
+ "maxDiffNoRound": 0,
+ "worst": null,
+ "groupsWithDifferentLg": 0,
+ "badGroups": [],
+ "outOfRange": 0,
+ "nonFinite": 0,
+ "err": 0,
+ "lgMin": {
+  "bb": 0.08494097322199827,
+  "k": 0.17238569488456315,
+  "hbp": 0.007486323063633746,
+  "hr": 0.025072727272727274,
+  "babip": 0.295
+ },
+ "lgMax": {
+  "bb": 0.09180449730533358,
+  "k": 0.180566182096404,
+  "hbp": 0.010595222027264138,
+  "hr": 0.028188377686399254,
+  "babip": 0.3088833834719519
+ },
+ "range": {
+  "bb": [
+   0.03,
+   0.15
+  ],
+  "k": [
+   0.08,
+   0.3
+  ],
+  "hbp": [
+   0.002,
+   0.02
+  ],
+  "hr": [
+   0.004,
+   0.05
+  ],
+  "babip": [
+   0.24,
+   0.35
+  ]
+ },
+ "clip": {
+  "groupsOrGames": 141,
+  "total": {
+   "bb": 0,
+   "k": 0,
+   "hbp": 0,
+   "hr": 0,
+   "babip": 0
+  },
+  "low": {
+   "bb": 0,
+   "k": 0,
+   "hbp": 0,
+   "hr": 0,
+   "babip": 0
+  },
+  "high": {
+   "bb": 0,
+   "k": 0,
+   "hbp": 0,
+   "hr": 0,
+   "babip": 0
+  }
+ },
+ "st": "PASS"
+}

@@ -1,0 +1,16 @@
+{
+ "menuItem": false,
+ "pickStrict": false,
+ "qaNewAB0": true,
+ "hashSameDrawNoDraw": false,
+ "sameAsHeadless": false,
+ "guardAuto0": false,
+ "liveAutoNoCenter": false,
+ "liveSignCenterThrown": false,
+ "liveSignCenterManual": false,
+ "analysisPanel": false,
+ "checks": {},
+ "qaNewAB": 0,
+ "shots": null,
+ "note": "設定の窓は canvas_qa の画面に無いので、(a) は写真（t11a_*）と審査で見る。qaNewAB0 は canvas_qa のいつもの画面（土台とくらべる）。生中継は自動 20 球・中央の配球サイン 5 球に届かなければ UNVERIFIED（その確かめは偽）"
+}

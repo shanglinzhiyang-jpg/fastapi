@@ -1,0 +1,11 @@
+{
+ "ratioMedian3": null,
+ "legacyCpuMs": null,
+ "strictCpuMs": null,
+ "legacyMs": null,
+ "strictMs": null,
+ "games": null,
+ "guardMemMB": null,
+ "mem": null,
+ "note": "時間は advanceGames 20 試合の CPU 時間（user＋system）。1回ごとに別のプロセス、legacy と strict の順を周ごとに入れかえて3周。比は中央値どうし"
+}

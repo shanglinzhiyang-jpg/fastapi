@@ -674,17 +674,27 @@ out/ci4b12/build_O57zg3.out:EXIT rbc 0
 out/ci4b12/t7ref_lane.out:EXIT t7ref_159 0 end=03:43:14
 out/ci4b12/t7ref_lane.out:EXIT t7ref_160 0 end=03:45:49
 out/ci4b13/b13_chain.out:B13CHAIN_PRE [B13PRE_RESULT ok=1] 08:56:49
+out/ci4b13/b13pre_lane.out:B13-T4 PASS
+out/ci4b13/b13pre_lane.out:B13-T5 PASS missing []
+out/ci4b13/b13pre_lane.out:B13-T5(a) PASS
+out/ci4b13/b13pre_lane.out:B13-T5(b) PASS
+out/ci4b13/b13pre_lane.out:B13-T5(c) PASS
+out/ci4b13/b13pre_lane.out:B13-T5(d) PASS
+out/ci4b13/b13pre_lane.out:B13PRE_DONE 10:14:37
 out/ci4b13/b13pre_lane.out:B13PRE_RESULT ok=1 08:56:42
+out/ci4b13/b13pre_lane.out:B13VAL_DONE 10:14:37
 out/ci4b13/b13pre_lane.out:EXIT id_headless160_2004G_101 0 end=08:38:43 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT id_headless160_2011F_101 0 end=08:43:31 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT id_headless164_2004G_101 0 end=08:41:09 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT id_headless164_2011F_101 0 end=08:45:09 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT idcmp_2004G_101 0
 out/ci4b13/b13pre_lane.out:EXIT idcmp_2011F_101 0
+out/ci4b13/b13pre_lane.out:EXIT judge 0
 out/ci4b13/b13pre_lane.out:EXIT lgchk_2004G_101 0 end=08:56:42 others_end=[3]
 out/ci4b13/b13pre_lane.out:EXIT lgchk_2004G_401 0 end=09:23:56 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT lgchk_2007G_401 0 end=09:50:34 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT lgchk_2011F_401 0 end=09:34:35 others_end=[2]
+out/ci4b13/b13pre_lane.out:EXIT lgchk_2013G_401 0 end=10:14:37 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2004G_401_headless160 0 end=09:16:03 others_end=[4]
 out/ci4b13/b13pre_lane.out:EXIT val_2004G_401_headless164 0 end=09:21:20 others_end=[2]
 out/ci4b13/b13pre_lane.out:EXIT val_2004G_401_hl_b1v0 0 end=09:01:05 others_end=[6]
@@ -712,6 +722,16 @@ out/ci4b13/b13t_a.out:EXIT n1_164 0 end=09:31:56 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT n1_cmp 0
 out/ci4b13/b13t_a.out:EXIT own2_164 0 end=09:26:28 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT own2_cmp 0
+out/ci4b13/b13t_a.out:EXIT perf_160_legacy_1 0 end=10:23:04 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_160_legacy_2 0 end=10:24:44 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_160_legacy_3 0 end=10:26:26 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_160_shadow_1 0 end=10:23:54 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_160_shadow_2 0 end=10:25:34 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_164_legacy_1 0 end=10:23:26 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_164_legacy_2 0 end=10:25:06 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_164_legacy_3 0 end=10:26:49 others_end=[5]
+out/ci4b13/b13t_a.out:EXIT perf_164_shadow_1 0 end=10:24:20 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT perf_164_shadow_2 0 end=10:26:04 others_end=[1]
 out/ci4b13/b13t_a.out:EXIT qcmp22 0
 out/ci4b13/b13t_a.out:EXIT quick_164 0 end=09:25:30 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT same_hl 0 end=09:25:28 others_end=[2]
@@ -723,6 +743,8 @@ out/ci4b13/b13t_a.out:EXIT shA_164 0 end=09:27:53 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT shA_cmp 0
 out/ci4b13/b13t_a.out:EXIT shAv_164 0 end=09:28:34 others_end=[2]
 out/ci4b13/b13t_a.out:EXIT shB_160 0 end=09:59:39 others_end=[2]
+out/ci4b13/b13t_a.out:EXIT shB_164 0 end=10:22:42 others_end=[1]
+out/ci4b13/b13t_a.out:EXIT shB_cmp 0
 out/ci4b13/b13t_a.out:EXIT t7r_160 0 end=09:13:16 others_end=[4]
 out/ci4b13/b13t_a.out:EXIT t7r_164 0 end=09:14:32 others_end=[8]
 out/ci4b13/b13t_a.out:PASS B13-T7r {"done":[true,true],"restored":{"inning":{"inning":2,"half":"top"},"rng":{"mode":"same"}},"pre":[3730,3730],"total":[5524,5524],"added":[1794,1794],"shaWithoutUs":["53df0c15448c2029","
@@ -1391,9 +1413,14 @@ out/r114/wait_go.out:==> wait R113-DONE・CI4H1_C_DONE 16:44:15
 out/r114/wait_go.out:R114-DONE 08:27:48
 out/r114/wait_go.out:r114 start 05:56:56
 out/r115/bp5_map.log:EXIT 1
+out/r115/done.txt:R101-DONE
 out/r115/p61_done.txt:P61-DONE
+out/r115/started.txt:r115 end 10:26:30
 out/r115/started.txt:r115 start 08:27:58
+out/r115/wait_go.out:R115-DONE 10:26:30
 out/r115/wait_go.out:r115 start 08:27:58
+out/r116/started.txt:r116 start 10:26:30
+out/r116/wait_go.out:r116 start 10:26:30
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE

@@ -137,3 +137,44 @@ PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"616701
 PASS A-T9-2011 {"ms":[["legacy",147012],["shadow",193028],["shadow",183952],["legacy",181747]],"legacyMean":164380,"shadowMean":188490,"ratio":1.147,"perPitchUs":{"n":259455,"median":55,"p99":335,"max":292781,"bin":10},"
 SUMMARY {"PASS":5,"INFO":2}
 ==> shB_164 09:59:39 others=[2]
+EXIT shB_164 0 end=10:22:42 others_end=[1]
+PASS B-COND {"hd":"headless164","engineSha256":"ab3bc41f0035220619f3e3324797f77bb596f9bc84c1879b936de1c9145e71c3","apiSha256":"d66e69e31c52edafce520744e5afc200464f21bb68449c411a5db9112400d3ba","years":["2004","2011"],"or
+PASS A-T3-2004 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"90a335555f932f53","save":"c55ca36d62f689a2","ai1035":"2d4ecffd6ed88549","plog":"123ee249877d26d5","done":140,"n":0},"shadow":{"state":"90a335555f9
+PASS A-T9-2004 {"ms":[["legacy",135467],["shadow",162028],["shadow",157172],["legacy",149451]],"legacyMean":142459,"shadowMean":159600,"ratio":1.12,"perPitchUs":{"n":268005,"median":55,"p99":305,"max":83979,"bin":10},"n"
+PASS A-T3-2011 {"diff":{"L1S1":[],"L1S2":[],"L1L2":[]},"legacy":{"state":"6167011f47ce4d99","save":"7ac7bb377ed4b19d","ai1035":"c04216d99b31dd1b","plog":"ac89d7f8c50aa52b","done":144,"n":0},"shadow":{"state":"6167011f47c
+PASS A-T9-2011 {"ms":[["legacy",161231],["shadow",189686],["shadow",196780],["legacy",157133]],"legacyMean":159182,"shadowMean":193233,"ratio":1.214,"perPitchUs":{"n":259455,"median":55,"p99":325,"max":70577,"bin":10},"n
+SUMMARY {"PASS":5,"INFO":2}
+EXIT shB_cmp 0
+160 {'PASS': 5, 'INFO': 2} 164 {'PASS': 5, 'INFO': 2}
+合否がちがう 0
+==> perf_160_legacy_1 10:22:42 others=[1]
+EXIT perf_160_legacy_1 0 end=10:23:04 others_end=[1]
+PERF {"hd":"headless160","mode":"legacy","ms":20129.436183,"cpuMs":26347.136,"userMs":25865.881,"sysMs":481.255,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_1 10:23:04 others=[1]
+EXIT perf_164_legacy_1 0 end=10:23:26 others_end=[1]
+PERF {"hd":"headless164","mode":"legacy","ms":19848.220202,"cpuMs":26221.738,"userMs":25816.445,"sysMs":405.293,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_1 10:23:26 others=[1]
+EXIT perf_160_shadow_1 0 end=10:23:54 others_end=[1]
+PERF {"hd":"headless160","mode":"shadow","ms":26093.272668,"cpuMs":33620.329,"userMs":32954.685,"sysMs":665.644,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":305,"max":7044,"bin":10}}
+==> perf_164_shadow_1 10:23:54 others=[1]
+EXIT perf_164_shadow_1 0 end=10:24:20 others_end=[1]
+PERF {"hd":"headless164","mode":"shadow","ms":24342.313673,"cpuMs":31216.213,"userMs":30716.816,"sysMs":499.397,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":275,"max":25696,"bin":10}}
+==> perf_160_legacy_2 10:24:20 others=[1]
+EXIT perf_160_legacy_2 0 end=10:24:44 others_end=[1]
+PERF {"hd":"headless160","mode":"legacy","ms":21844.435957,"cpuMs":27929.109,"userMs":27452.846,"sysMs":476.263,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_2 10:24:44 others=[1]
+EXIT perf_164_legacy_2 0 end=10:25:06 others_end=[1]
+PERF {"hd":"headless164","mode":"legacy","ms":20788.355133,"cpuMs":26907.775,"userMs":26420.078,"sysMs":487.697,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_2 10:25:06 others=[1]
+EXIT perf_160_shadow_2 0 end=10:25:34 others_end=[1]
+PERF {"hd":"headless160","mode":"shadow","ms":25987.283799,"cpuMs":33048.488,"userMs":32379.835,"sysMs":668.653,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":295,"max":34106,"bin":10}}
+==> perf_164_shadow_2 10:25:34 others=[1]
+EXIT perf_164_shadow_2 0 end=10:26:04 others_end=[1]
+PERF {"hd":"headless164","mode":"shadow","ms":27441.147868,"cpuMs":34866.316,"userMs":34186.49,"sysMs":679.826,"ok":true,"n":40372,"rebuilt":0,"timeUs":{"n":40372,"median":55,"p99":325,"max":9444,"bin":10}}
+==> perf_160_legacy_3 10:26:04 others=[1]
+EXIT perf_160_legacy_3 0 end=10:26:26 others_end=[1]
+PERF {"hd":"headless160","mode":"legacy","ms":20202.793408,"cpuMs":26006.679,"userMs":25414.061,"sysMs":592.618,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_164_legacy_3 10:26:26 others=[1]
+EXIT perf_164_legacy_3 0 end=10:26:49 others_end=[5]
+PERF {"hd":"headless164","mode":"legacy","ms":20982.894551,"cpuMs":26699.925,"userMs":26234.507,"sysMs":465.418,"ok":true,"n":0,"rebuilt":0,"timeUs":{"n":0,"median":null,"p99":null,"max":0,"bin":10}}
+==> perf_160_shadow_3 10:26:49 others=[5]
