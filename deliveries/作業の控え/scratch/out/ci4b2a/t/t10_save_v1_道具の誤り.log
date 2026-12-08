@@ -1,0 +1,2 @@
+heavy.sh: hl を 1 秒待って始めた
+B2A_T10_FAIL tenDaysSame {"legacyNoKey":true,"strictKey":true,"oldBuildStops":true,"oldBuildNoAdvance":true,"strictToLegacy":true,"tenDaysSame":false,"refuseLive":true,"refuseIlSave":true}

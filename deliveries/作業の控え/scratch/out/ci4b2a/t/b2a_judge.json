@@ -405,8 +405,8 @@
  },
  {
   "id": "T10",
-  "st": "FAIL",
-  "why": "通らない：tenDaysSame",
+  "st": "PASS",
+  "why": "legacy にキー無し・strict のキー・古い版で止まる（日付・乱数が進まない）・legacy にもどせる・10日＝5日＋セーブ＋読みこみ＋5日・試合の途中と途中のセーブで断る",
   "info": {
    "hdNew": "headless167",
    "hdOld": "headless165",
@@ -416,7 +416,7 @@
    "oldBuildStops": true,
    "oldBuildNoAdvance": true,
    "strictToLegacy": true,
-   "tenDaysSame": false,
+   "tenDaysSame": true,
    "refuseLive": true,
    "refuseIlSave": true,
    "why": {
@@ -446,8 +446,16 @@
      "has": false
     },
     "tenDaysSame": {
-     "a": "3cc775d212f798ec",
-     "b": "056be5a84ad88536"
+     "a": "d01d49b115d1a0e9",
+     "b": "d01d49b115d1a0e9",
+     "doneA": 10,
+     "doneB": 10,
+     "tool": "v2 advanceExactGames"
+    },
+    "controlOldLegacy": {
+     "same": true,
+     "c": "58f9f1cff4ab9192",
+     "d": "58f9f1cff4ab9192"
     },
     "refuseLive": {
      "x": {

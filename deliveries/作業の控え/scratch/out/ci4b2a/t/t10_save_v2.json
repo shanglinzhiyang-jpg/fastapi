@@ -1,0 +1,69 @@
+{
+ "hdNew": "headless167",
+ "hdOld": "headless165",
+ "seed": 61,
+ "legacyNoKey": true,
+ "strictKey": true,
+ "oldBuildStops": true,
+ "oldBuildNoAdvance": true,
+ "strictToLegacy": true,
+ "tenDaysSame": true,
+ "refuseLive": true,
+ "refuseIlSave": true,
+ "why": {
+  "legacyNoKey": {
+   "a": false,
+   "b": false
+  },
+  "strictKey": {
+   "has": true,
+   "note": "CPU と自分の球団の捕手AIが、ど真ん中（中央）を自動で要求・合意しない（投手の対案・首振りのあとの妥協・1035 の選びなおしも中央を外す）。監督が配球サインで中央を指定したときは投げる。投げた球が中央に入る失投は起こる。試合の結果が legacy と変わる。shadow の記録は取らない。次の試合から効く"
+  },
+  "oldBuild": {
+   "loadOk": true,
+   "loadWarnings": [
+    "セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）",
+    "知らない CI4（捕手の新しい評価）のモード「strict」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる"
+   ],
+   "advance": {
+    "code": "ENGINE_ERROR",
+    "message": "始める前の検査で止めた（日付・練習・試合・成績・乱数は何も進めていない）：1日の処理：知らない CI4（捕手の新しい評価）のモード「strict」（この版では legacy・shadow）。このままでは試合を進められない（1日を始める前に止まる。予備に、試合の最初の1球を確定する前にも止まる。そのときは、そこまでに引いた乱数はブラウザではもどらない）。ブラウザはメニューの「プレーの設定」を開くと legacy にもどせる。ヘッドレスは setCi4Mode で legacy か shadow を選びなおすと再開できる"
+   },
+   "rngSame": true,
+   "saveSame": true
+  },
+  "strictToLegacy": {
+   "m": "legacy",
+   "has": false
+  },
+  "tenDaysSame": {
+   "a": "d01d49b115d1a0e9",
+   "b": "d01d49b115d1a0e9",
+   "doneA": 10,
+   "doneB": 10,
+   "tool": "v2 advanceExactGames"
+  },
+  "controlOldLegacy": {
+   "same": true,
+   "c": "58f9f1cff4ab9192",
+   "d": "58f9f1cff4ab9192"
+  },
+  "refuseLive": {
+   "x": {
+    "code": "NOT_NOW",
+    "message": "試合采配の途中は CI4 のモードを変えられない（試合の境目で変える。liveAbort か試合を終えてから）"
+   },
+   "y": {
+    "code": "NOT_NOW",
+    "message": "試合采配の途中は CI4 のモードを変えられない（試合の境目で変える。liveAbort か試合を終えてから）"
+   }
+  },
+  "refuseIlSave": {
+   "x": {
+    "code": "NOT_NOW",
+    "message": "試合の途中のセーブ（イニングの頭から再開する記録）があるので、strict に変えられない・strict から変えられない（その試合を終えるか、その日を進めてから変える）"
+   },
+   "mode": "legacy"
+  }
+ }
+}

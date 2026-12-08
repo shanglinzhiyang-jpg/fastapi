@@ -796,10 +796,22 @@ out/ci4b2a/b2a_chain.out:B2A_CHAIN_A2_END 12:07:24
 out/ci4b2a/b2a_chain.out:B2A_CHAIN_BASE O57zg6 headless165 ok 11:46:00
 out/ci4b2a/b2a_chain.out:B2A_CHAIN_B_END 12:07:24
 out/ci4b2a/b2a_chain.out:B2A_CHAIN_COPY 96f0a0bf51ff b7512bde31e2 6b61685496ba 22876d829dca 3ba19fe4fb70 
+out/ci4b2a/b2a_chain.out:B2A_CHAIN_DONE 12:09:40
+out/ci4b2a/b2a_chain.out:B2A_CHAIN_Q_END 12:09:40
+out/ci4b2a/b2a_chain.out:B2A_JUDGE 合格 13・不合格 1・未確認 2
 out/ci4b2a/b2a_chain.out:BUILD_B2A_DONE b2a O57zg8 11:46:23
 out/ci4b2a/b2a_chain.out:EXIT build 0 end=11:46:23
+out/ci4b2a/b2a_chain.out:EXIT judge 0
+out/ci4b2a/b2a_quiet.out:B2A_COMPOSE t12 {"ratioMedian3": 0.9930563643368725, "guardMemMB": 0.394}
+out/ci4b2a/b2a_quiet.out:B2A_PERF {"hd":"headless167","what":"time","mode":"legacy","seed":21,"n":20,"ms":16888.33225,"cpuMs":23108.989,"games":127,"autoN":40990}
+out/ci4b2a/b2a_quiet.out:B2A_PERF {"hd":"headless167","what":"time","mode":"legacy","seed":21,"n":20,"ms":17630.234803,"cpuMs":24076.004,"games":127,"autoN":40990}
 out/ci4b2a/b2a_quiet.out:B2A_PERF {"hd":"headless167","what":"time","mode":"legacy","seed":21,"n":20,"ms":18466.514117,"cpuMs":24903.558,"games":127,"autoN":40990}
+out/ci4b2a/b2a_quiet.out:B2A_PERF {"hd":"headless167","what":"time","mode":"strict","seed":21,"n":20,"ms":17026.741512,"cpuMs":23251.054,"games":128,"autoN":40881}
+out/ci4b2a/b2a_quiet.out:B2A_PERF {"hd":"headless167","what":"time","mode":"strict","seed":21,"n":20,"ms":17743.156725,"cpuMs":23908.829,"games":128,"autoN":40881}
+out/ci4b2a/b2a_quiet.out:B2A_PERF {"hd":"headless167","what":"time","mode":"strict","seed":21,"n":20,"ms":18861.729695,"cpuMs":25540.44,"games":128,"autoN":40881}
+out/ci4b2a/b2a_quiet.out:B2A_Q_DONE 12:09:40
 out/ci4b2a/b2a_quiet.out:B2A_Q_HOLD 12:07:25 markers zh.13383 zh.13384
+out/ci4b2a/b2a_quiet.out:B2A_Q_RELEASE 12:09:40
 out/ci4b2a/b2a_quiet.out:B2A_Q_WAIT quiet=1 waited=20s others=0 12:07:45
 out/ci4b2a/lane_a1.out:B2A_LANE_A1_DONE 12:05:33
 out/ci4b2a/lane_a1.out:B2A_MEM {"hd":"headless167","what":"mem","seed":21,"games":853,"autoN":273665,"jsonMB":0.037,"heapFreedMB":0.394,"heapBeforeMB":1043.68,"heapAfterMB":1043.286,"guardMemMB":0.394,"resetGames":0,"no
@@ -1305,8 +1317,11 @@ out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":38,"days":60,"foun
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":39,"days":60,"found":false}]}
 out/f512/t4d_lane.out:UNVERIFIED F512-T4 {"searched":[{"seed":40,"days":60,"found":false}]}
 out/go_b2a.out:==> b2a_chain zg6 11:46:00
+out/go_b2a.out:B2A_JUDGE 合格 13・不合格 1・未確認 2
+out/go_b2a.out:EXIT b2a_chain 0 end=12:09:40
 out/go_b2a.out:GO_B2A_B13_END 11:45:43
 out/go_b2a.out:GO_B2A_BASE zg6（B-1-3 の判定のまとめ：{'PASS': 20, 'FAIL': 1, 'UNVERIFIED': 0, 'INFO': 5} FAIL ['B13-T9 ブラウザ legacy の予算（6回の中央）'] UNVERIFIED []）
+out/go_b2a.out:GO_B2A_DONE 12:09:40
 out/go_b2a.out:GO_B2A_GZ115 rc=0 308M free=3.0G
 out/i123/probe.log:I123_PROBE_DONE
 out/i123/probe.v1.log:I123_PROBE_DONE
@@ -1354,6 +1369,10 @@ out/m6/m6_lane.out:PASS	M-T5 state_hash d0（ハッシュ・試合の乱数・�
 out/m6/m6_lane.out:PASS	M-T5 state_hash d1（ハッシュ・試合の乱数・誤り 0 が O57zg3 と同じ）	{"hash": ["97664683db270c43", "97664683db270c43"], "sim": true, "誤り": [0, 0], "画面の乱数（比べ�
 out/prio_reg.out:PRIO_REG_DONE 11:38:02
 out/prio_reg.out:PRIO_REG_STOPPED 11:38:03（ユーザーの指示「B-2a を最優先」により、待ちのあいだに止めた。続きは prio_reg2.sh）
+out/prio_reg2.out:PRIO_REG_ALLOW 2
+out/prio_reg2.out:PRIO_REG_B2A_END 12:10:03
+out/prio_reg2.out:PRIO_REG_GZ115 rc=0 308M free=2.7G
+out/prio_reg2.out:PRIO_REG_KILL_OLD_WAIT r126 pid 10457
 out/r100/bp5_map.log:EXIT 1
 out/r100/done.txt:R100-DONE
 out/r100/p61_done.txt:P61-DONE
@@ -1491,6 +1510,7 @@ out/r114/wait_go.out:r114 start 05:56:56
 out/r115/bp5_map.log:EXIT 1
 out/r115/done.txt:R101-DONE
 out/r115/p61_done.txt:P61-DONE
+out/r115/started.txt:GZ 0 files 0 -> 0 bytes
 out/r115/started.txt:GZ 94 files 565124516 -> 137983739 bytes
 out/r115/started.txt:r115 end 10:26:30
 out/r115/started.txt:r115 start 08:27:58
@@ -1498,6 +1518,7 @@ out/r115/wait_go.out:R115-DONE 10:26:30
 out/r115/wait_go.out:r115 start 08:27:58
 out/r116/started.txt:r116 start 10:26:30
 out/r116/wait_go.out:r116 start 10:26:30
+out/r126/wait_go.out:r126 start 12:10:03
 out/r99/bp5_map.log:EXIT 1
 out/r99/done.txt:R99-DONE
 out/r99/p61_done.txt:P61-DONE
