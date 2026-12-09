@@ -1,0 +1,19 @@
+runs {'A': {'steps': 273, 'stepRand': 300, 'hash': '1afa03e7f8b350ad'}, 'B': {'steps': 273, 'stepRand': 299, 'hash': '1afa03e7f8b350ad'}, 'A2': {'steps': 273, 'stepRand': 299, 'hash': '1afa03e7f8b350ad'}, 'B2': {'steps': 273, 'stepRand': 301, 'hash': '1afa03e7f8b350ad'}}
+== A-B step 100 side 0 r 7/6 frames 10/8
+  only/more in A {'RND<lvRnd<lvBatted<lvBatted<lvBatted<lvBatted': 1}
+  only/more in B {}
+== A2-B2 step 1 side 1 r 6/7 frames 7/8
+  only/more in A2 {}
+  only/more in B2 {'RND<lvRnd<lvBatted<lvBatted<lvBatted<lvBatted': 1}
+== A2-B2 step 59 side 1 r 6/7 frames 4/7
+  only/more in A2 {}
+  only/more in B2 {'RND<lvRnd<lvBatted<lvBatted<lvBatted<lvBatted': 1}
+== A-A2 step 100 side 0 r 7/6 frames 10/10
+  only/more in A {'RND<lvRnd<lvBatted<lvBatted<lvBatted<lvBatted': 1}
+  only/more in A2 {}
+== B-B2 step 1 side 1 r 6/7 frames 14/8
+  only/more in B {}
+  only/more in B2 {'RND<lvRnd<lvBatted<lvBatted<lvBatted<lvBatted': 1}
+== B-B2 step 59 side 1 r 6/7 frames 8/7
+  only/more in B {}
+  only/more in B2 {'RND<lvRnd<lvBatted<lvBatted<lvBatted<lvBatted': 1}
