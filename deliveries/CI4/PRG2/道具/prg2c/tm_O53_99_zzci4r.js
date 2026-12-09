@@ -40,7 +40,7 @@ const PRG2_MEMO_MAX = 8;      // メモに持つ試合の数（D2）
 const PRG2_MEMO = new Map();  // 試合の鍵 → { key, ref（記録の行の WeakRef。無い環境では rows に強く持つ）, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
 const PRG2_WEAK = typeof WeakRef === 'function';
 function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
-const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0, tplFb: 0, claimSkip: 0 };
+const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0, tplFb: 0, claimSkip: 0, lastForced: 0 };
 // 近い文の組の鍵（D18）：組に入る文面は組の代表、入らない文面は自分の ID。文と混ざらないよう頭に \u0001 を付ける
 // PRG-2.2（計画 §10 D41 の C4）：鍵は辞書の索引の中に覚える（索引と一緒に捨てる。P12 のメモリの量りに入る）。値は前と同じ
 function prg2NK(id) { const C = prg2Index().nk; let k = C.get(id); if (k === undefined) { k = '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); C.set(id, k); } return k; }
@@ -150,17 +150,26 @@ function prg2TplFb(id, lab, rc) { const f = PRG2_TPL_FB[id]; if (!f) return fals
   return false; }
 // PRG-2.2（計画 §10 D43）：文の主張と行の事実の照らし（表示だけ。記録の文・試合・乱数・セーブは変えない）。語は試験の P5(e)(f)(g)（計画 D42）と同じ物に、
 //   高さの「異なる高さ」を足した（厳しくする向き）。ビットの意味：1＝前の球と別の高さ、2＝前の球と反対側、4＝別の候補・選び直し、8＝球種を変え・球種だけ、16＝コースを変え・コースだけ、
-//   32＝球種だけ、64＝コースだけ、128＝早めに追い込む、256＝代わりにフォーク、512＝「代わりに{差し込み}」（差し込んだ文で照らす）
+//   32＝球種だけ、64＝コースだけ、128＝早めに追い込む、256＝代わりにフォーク、512＝「代わりに{差し込み}」（差し込んだ文で照らす）。
+//   D43 の追記 2（審査 2 回目）：前の球と比べる主張を、表示の前の球（同じ打席の直前の行の実投球。指定の球もふくむ）と照らす。1024＝前の球からコースを変えた、
+//   2048＝前の球と同じ球種（「前の球で〜た{pitch}」）、4096＝前の球と速度帯が近い、8192＝前の球と速度帯が異なる（速度帯は 1035 の sameSpeed と同じ PT_M の速さの差 5 以内）。
+//   前の球の事実が無い時は、前の球を言う主張は成り立たないので候補にしない
 const PRG2_CLAIM = Object.freeze([[/別の高さ|高さを変え(?!ず)|高さの異なる|高さの違う|高さの違い|高さをずら(?!さ)|異なる高さ/, 1], [/反対側|逆側|逆サイド|反対のコース/, 2], [/別の候補|別候補|選び直|見直した/, 4],
-  [/球種を変え(?!ず)|球種だけ/, 8], [/コースを変え(?!ず)|コースだけ/, 16], [/球種だけ/, 32], [/コースだけ/, 64], [/早めに追い込|追い込みにいく|追い込みに行く/, 128], [/代わりにフォーク/, 256], [/代わりに\{\w+\}/, 512]]);
+  [/球種を変え(?!ず)|球種だけ/, 8], [/コースを変え(?!ず)|コースだけ/, 16], [/球種だけ/, 32], [/コースだけ/, 64], [/早めに追い込|追い込みにいく|追い込みに行く/, 128], [/代わりにフォーク/, 256], [/代わりに\{\w+\}/, 512],
+  [/(?:前の球|直前)[^。]*(?:コースを変え(?!ず)|別のコース|コースを移)/, 1024], [/前の球で[^。]*(?:取った|された|なった)\{pitch\}/, 2048],
+  [/(?:前の球|直前)[^。]*(?:同じ速度帯|速度帯の近い|速度帯は近い|速度帯[をは](?:大きく変え(?:ない|ず)|ほぼ保))/, 4096], [/(?:前の球|直前)[^。]*速度帯の(?:異なる|違う|ちがう)/, 8192]]);
+// 速度帯（1035 の sameSpeed：|PT_M[t][0] − PT_M[前の t][0]| ≤ 5）。1035 の PT_M を読むだけ。無い・球種が分からない時は null（照らせない＝候補にしない）
+function prg2SameSpeed(a, b) { const M = typeof PT_M !== 'undefined' ? PT_M : null; if (!M || !a || !b || !M[a] || !M[b]) return null; return Math.abs(M[a][0] - M[b][0]) <= 5; }
 // 文面の文（差し込みの前）ごとの主張のビット（索引の cm に覚える。文面の数だけ）
 function prg2ClaimMask(X, text) { let m = X.cm.get(text); if (m === undefined) { m = 0; for (const [rx, b] of PRG2_CLAIM) if (rx.test(text)) m |= b; if (X.cm.size >= 8192) X.cm.clear(); X.cm.set(text, m); } return m; }
 // 行の事実（判断のときにある物だけ）：pV・pH＝同じ打席の直前の行の実投球のコースの高さ（H 高め・M 真ん中・L 低め）と横（I 内角・O 外角・C 真ん中）、
-//   rV・rH・aV・aH＝要求・合意のコースの区分、rq・ag＝要求・合意の [球種, コース]（記録の値のまま）、two＝2 ストライク。区分は PRG2_ZN（lvCourse の名前の高め・低め・内角・外角と同じ。U6・U8）
+//   rV・rH・aV・aH＝要求・合意のコースの区分、rq・ag＝要求・合意の [球種, コース]（記録の値のまま）、two＝2 ストライク。区分は PRG2_ZN（lvCourse の名前の高め・低め・内角・外角と同じ。U6・U8）。
+//   D43 の追記 2：pz・pT＝直前の行の実投球のコース・球種、pF＝直前の行が指定の球（forced）、rz・rT・az・aT＝要求・合意のコース・球種
 function prg2Facts(x, pv) {
   const ok = z => Number.isInteger(z) && z >= 0 && z <= 12, vb = z => PRG2_ZN.high(z) ? 'H' : PRG2_ZN.low(z) ? 'L' : 'M', hb = z => PRG2_ZN.inner(z, x.side) ? 'I' : PRG2_ZN.outer(z, x.side) ? 'O' : 'C';
   const pz = pv ? pv.z : null, rq = Array.isArray(x.req) ? x.req : null, ag = Array.isArray(x.ag) ? x.ag : null, rz = rq ? prg2N(rq[1]) : null, az = ag ? prg2N(ag[1]) : null, bf = Array.isArray(x.before) ? x.before : null;
-  return { pV: ok(pz) ? vb(pz) : null, pH: ok(pz) ? hb(pz) : null, rV: ok(rz) ? vb(rz) : null, rH: ok(rz) ? hb(rz) : null, aV: ok(az) ? vb(az) : null, aH: ok(az) ? hb(az) : null, rq, ag, two: !!bf && prg2N(bf[1]) === 2 };
+  return { pV: ok(pz) ? vb(pz) : null, pH: ok(pz) ? hb(pz) : null, rV: ok(rz) ? vb(rz) : null, rH: ok(rz) ? hb(rz) : null, aV: ok(az) ? vb(az) : null, aH: ok(az) ? hb(az) : null, rq, ag, two: !!bf && prg2N(bf[1]) === 2,
+    pz: ok(pz) ? pz : null, pT: pv && pv.t ? pv.t : null, pF: !!(pv && pv.f), rz: ok(rz) ? rz : null, az: ok(az) ? az : null, rT: rq && rq[0] ? rq[0] : null, aT: ag && ag[0] ? ag[0] : null };
 }
 // 主張が行の事実と食いちがえば真。F が無い（行の事実が無い）ときは、事実の要らない「代わりにフォーク」だけを見る。比べる相手は、要求の段は要求のコース、合意の段は合意のコース
 function prg2ClaimBad(m, F, phase, fill) {
@@ -172,6 +181,10 @@ function prg2ClaimBad(m, F, phase, fill) {
   if ((m & 1) && F.pV && tV && F.pV === tV) return true;
   if ((m & 2) && F.pH && tH && F.pH === tH) return true;
   if ((m & 128) && F.two) return true;
+  if (m & 15360) { const tz = phase === 'agreement' ? F.az : F.rz, tT = phase === 'agreement' ? F.aT : F.rT;   // D43 の追記 2：表示の前の球と照らす
+    if ((m & 1024) && (F.pz == null || tz == null || F.pz === tz)) return true;
+    if ((m & 2048) && (!F.pT || !tT || F.pT !== tT)) return true;
+    if (m & 12288) { const ss = prg2SameSpeed(F.pT, tT); if (ss == null) return true; if ((m & 4096) && !ss) return true; if ((m & 8192) && ss) return true; } }
   if (phase === 'agreement' && F.rq && F.ag) { const sp = F.rq[0] === F.ag[0], sz = F.rq[1] === F.ag[1];
     if ((m & 4) && sp && sz) return true; if ((m & 8) && sp) return true; if ((m & 16) && sz) return true; if ((m & 32) && !sz) return true; if ((m & 64) && !sp) return true; }
   return false;
@@ -192,10 +205,14 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   const h0 = prg2FnvAdd(0x811c9dc5, rowId + '|' + phase + '|'), tx = x => x.t != null ? x.t : (x.t = prg2Fill(x.src, x.L));
   // D43：F＝行の事実（文の主張の照らし。要る時だけ読む）。既存の文面は、文の差し込みの名前が全部そろう物だけを候補にする（C4 の前の「当てて null なら入れない」と同じ。索引の slots に頼らない）
   let Fv; const F = () => Fv === undefined ? (Fv = (rc && rc.facts) || null) : Fv;
+  // D43 の追記 2（審査 2 回目）：1035 は指定の球（forced）のあと h.last を書きかえない。前の球を材料にする規則（要件 last）の理由は、表示の前の球が指定の球なら
+  //   別の（もっと前の）球と比べて決めている。そこで、この時は新しい文面（前の球のことを言う物）を候補にしない（1035 の文面と記録の文は残す。数は lastForced）
+  const lastDep = mode !== 'record' && Array.isArray(R.rule[4]) && R.rule[4].includes('last');
   const cands = [], add = (mid, id, text, L) => { const cm = mode !== 'record' ? prg2ClaimMask(X, text) : 0;
     if (!X.newIds.has(id)) { let ks = X.ts.get(text); if (ks === undefined) { ks = [...String(text).matchAll(/\{(\w+)\}/g)].map(m => m[1]); if (X.ts.size >= 4096) X.ts.clear(); X.ts.set(text, ks); } if (!ks.every(k => L[k] != null)) return;
       if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; PRG2_ST.claimSkip++; return; }
       cands.push({ id, m: mid, t: null, src: text, L, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }
+    if (lastDep && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }
     const t = prg2Fill(text, L); if (t == null) return; if (PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; }
     if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };
@@ -254,7 +271,7 @@ function prg2Game(g, mode) {
     // 履歴には文と、その文面の近い文の組の鍵を入れる（D18）
     w.push(out.length || !x.exception ? out.flatMap(o => [o.text, prg2NK(o.variantId)]) : (Array.isArray(x.reason) ? x.reason : []).flatMap(r => [r && typeof r.text === 'string' ? r.text : '', prg2NK(r && r.template)])); if (w.length > PRG2_WIN) w.shift(); M.win.set(x.team, w);
     // 次の行の「前の球」の事実のための写し（この行の実投球・結果は、次の行の判断のときにはもうある事実）
-    const a = Array.isArray(x.actual) ? x.actual : [], snap = { t: a[0] || null, z: prg2N(a[1]), k: typeof x.k === 'string' ? x.k : null, az: Array.isArray(x.ag) ? prg2N(x.ag[1]) : null };
+    const a = Array.isArray(x.actual) ? x.actual : [], snap = { t: a[0] || null, z: prg2N(a[1]), k: typeof x.k === 'string' ? x.k : null, az: Array.isArray(x.ag) ? prg2N(x.ag[1]) : null, f: x.forced ? 1 : 0 };
     if (same) { same.push(snap); if (same.length > 2) same.shift(); } else M.pa.set(x.team, { pa: x.pa, a: [snap] });
     M.lt.set(x.team, { b: x.b, p: x.p });
   }

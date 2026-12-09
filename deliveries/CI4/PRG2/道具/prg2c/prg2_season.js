@@ -5,6 +5,11 @@
 //   ・P5(e)(f)(g)（表示された文＝PRG2 の出力の文。記録の文にもどった物もふくむ）：p5.e 高さを変える語と、前の球と的（要求の段は要求、合意の段は合意のコース）の高さの帯（高め・低め・それ以外）が同じ、
 //     p5.eSide 反対側の語と横の帯（内角・外角・それ以外）が同じ、p5.f 合意の段の語（選び直し・球種を変え・コースを変え・球種だけ・コースだけ）と要求・合意の食いちがい（D40 の原子の定義と、要求と合意を直に比べる定義の両方）、
 //     p5.g2 2 ストライクの行の「早めに追い込む」「追い込みにいく」、p5.gFork「代わりにフォーク」、p5.skip 既存の文面の条件つきの除外で記録の文にもどった数（why 'skip'）。
+//   ・P5(h)（計画 §10 D43 の追記 2。道具の版 D43）：前の球と比べる主張を、表示の前の球（同じ打席の 1 球前の行の実投球。指定の球もふくむ）と照らす。p5.hZ「前の球…コースを変え・別のコース・コースを移」で
+//     前の球と的のコースが同じ、p5.hT「前の球で〜た{球種}」で球種がちがう、p5.hS「前の球…速度帯が近い」で速度帯（PT_M の速さの差 ≦ 5。1035 の sameSpeed と同じ）が近くない、p5.hD「前の球…速度帯の異なる」で近い。
+//     前の球が無い・球種が分からない時も食いちがいに数える（hNoPrev は前の球が無かった数）。
+//     p5.lf*：表示の前の球が指定の球（forced）の行の、前の球を材料にする規則（FINAL_RULES の要件に last）の理由の数（lfReasons）、新しい文面が出た数（lfNew。0 が決まり）、
+//     記録の文にもどった数（lfRec）、1035 の文面が出た数（lfOld）、そのうち記録の文面が XSEQ の数（lfXseq）。1035 は指定の球のあと h.last を書きかえないので、これらの 1035 の文は 2 球以上前の球と比べている。
 //   ・fired.cond：新しい文面ごとに、別の実装の原子でその文面の条件（文面と意味の requires が全部あり forbids が無い・規則か anchor・段が同じ）が試合の行で成り立った回数（選ばれたかどうかによらない）。
 //     判定の P7 は、場面だけの文面を、条件が試合で 1 回以上成り立った物だけ「場面だけ」に数える（D42。場面だけの文面にも IA の原子の照らしを当てる）。
 // D30（2026-12-09）：legacy もはっきり setCi4Mode して getCi4Mode で確かめる（結果の ci4Mode）。center.manualSlot の名前を zone4Slot に（区画 4 の球。P15 の7）。
@@ -68,7 +73,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
   // ---- この道具の中の別の実装：差し込みの読みもどし・行の欄の値・事実の原子 ----
   const esc = s => String(s).replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
@@ -101,6 +106,12 @@ const CHK = `window.__prg1chk = function (N, key) {
     return A; };
   // D42：P5(e)(f)(g) の語（門 版7 の語。数えるときは否定の「球種を変えず」「コースを変えず」も変える語に数えない）と帯
   const HRX = /別の高さ|高さを変え(?!ず)|高さの異なる|高さの違う|高さの違い|高さをずら(?!さ)/, SRX = /反対側|逆側|逆サイド|反対のコース/;
+  const LASTR = new Set(FINAL_RULES.filter(r => Array.isArray(r[4]) && r[4].includes('last')).map(r => r[0])), PTNR = Object.values(PT_N).join('|');
+  const HCL = [[/(?:前の球|直前)[^。]*(?:コースを変え(?!ず)|別のコース|コースを移)/, 'hZ', (pz, tz) => pz == null || !Number.isInteger(tz) || pz === tz],
+    [new RegExp('前の球で[^。]*(?:取った|された|なった)(?:' + PTNR + ')'), 'hT', (pz, tz, pt, tt) => !pt || !tt || pt !== tt],
+    [/(?:前の球|直前)[^。]*(?:同じ速度帯|速度帯の近い|速度帯は近い|速度帯[をは](?:大きく変え(?:ない|ず)|ほぼ保))/, 'hS', (pz, tz, pt, tt, sp) => sp(pt, tt) !== true],
+    [/(?:前の球|直前)[^。]*速度帯の(?:異なる|違う|ちがう)/, 'hD', (pz, tz, pt, tt, sp) => sp(pt, tt) !== false]];
+  const spd = (a, b) => a && b && PT_M[a] && PT_M[b] ? Math.abs(PT_M[a][0] - PT_M[b][0]) <= 5 : null;
   const AGR = [[/別の候補|別候補|選び直|見直した/, 'sel'], [/球種を変え(?!ず)|球種だけ/, 'pitch'], [/コースを変え(?!ず)|コースだけ/, 'zone']], TWO_RX = /早めに追い込|追い込みにいく|追い込みに行く/, FORK_RX = /代わりにフォーク/;
   const vb = (z, s) => { const w = nm(z, s); return /高め/.test(w) ? 'H' : /低め/.test(w) ? 'L' : 'M'; }, hb = (z, s) => { const w = nm(z, s); return /内角/.test(w) ? 'I' : /外角/.test(w) ? 'O' : 'C'; };
   const snapE = r => r ? { t: Array.isArray(r.actual) ? r.actual[0] || null : null, z: Array.isArray(r.actual) && Number.isFinite(r.actual[1]) ? r.actual[1] : null, k: typeof r.k === 'string' ? r.k : null, az: Array.isArray(r.ag) && Number.isFinite(r.ag[1]) ? r.ag[1] : null } : null;
@@ -150,7 +161,12 @@ const CHK = `window.__prg1chk = function (N, key) {
           if (bad) o.p5.f[1]++; }
         if (ia.has('two')) { o.p5.g2[0]++; if (TWO_RX.test(vt)) { o.p5.g2[1]++; x5('g2', {}); } }
         if (/フォーク/.test(vt)) { o.p5.gFork[0]++; if (FORK_RX.test(vt)) { o.p5.gFork[1]++; x5('gFork', {}); } }
-        if (Array.isArray(x.req) && PT_N[x.req[0]] === 'フォーク') o.p5.forkPitch++; }
+        if (Array.isArray(x.req) && PT_N[x.req[0]] === 'フォーク') o.p5.forkPitch++;
+        // D43 の追記 2：P5(h)
+        { const pk = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) ? P1 : null, pzz = pk && Number.isInteger(pk.actual[1]) ? pk.actual[1] : null, ptt = pk ? pk.actual[0] || null : null;
+          const tT = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[0] : null) : (Array.isArray(x.req) ? x.req[0] : null);
+          for (const [rx, k, badF] of HCL) if (rx.test(vt)) { o.p5[k][0]++; if (!pk) o.p5.hNoPrev++; if (badF(pzz, tz, ptt, tT, spd)) { o.p5[k][1]++; x5(k, { prev: pk ? pk.actual : null, to: [tT, tz], forced: pk ? !!pk.forced : null }); } }
+          if (pk && pk.forced && LASTR.has(r.code)) { o.p5.lfReasons++; if (isNew) { o.p5.lfNew++; x5('lfNew', { code: r.code }); } else if (!y.ok) o.p5.lfRec++; else o.p5.lfOld++; if (/^XSEQ-/.test(String(r.template))) o.p5.lfXseq++; } } }
       if (y.ok && SKIP_TPL.includes(y.variantId)) { o.skipSel++; o.ex.length < 20 && o.ex.push({ k: 'skipSel', id: x.id, j, v: y.variantId }); }   // 選ばない既存の文面（計画 §10 D16）が選ばれた数。0 が決まり
       if (y.ok) { o.fired.v[y.variantId] = (o.fired.v[y.variantId] || 0) + 1; o.fired.m[y.meaningId] = (o.fired.m[y.meaningId] || 0) + 1; } else o.fired.fb[y.why] = (o.fired.fb[y.why] || 0) + 1;
       if ((y.phase === 'agreement') !== (r.phase === 'agreement')) o.cls.phase++;
@@ -260,7 +276,7 @@ const CHK = `window.__prg1chk = function (N, key) {
     cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   const addMap = (dst, src) => { for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v; };
   let lastAdv = null;
@@ -316,7 +332,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   let dict = null; if (call) dict = (await run(H, 'getReasonDictionary', {}));
   const e1r = e1 ? H.ev('JSON.parse(JSON.stringify(globalThis.__PRG1_E1))') : null;
   const ci4End = await run(H, 'getCi4Mode', {});
-  const o = { tool: 'prg2_season', toolVer: 'D42', ci4Mode: { start: ci4M.mode, startInSave: ci4M.inSave, end: ci4End.mode }, hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
+  const o = { tool: 'prg2_season', toolVer: 'D43', ci4Mode: { start: ci4M.mode, startInSave: ci4M.inSave, end: ci4End.mode }, hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
     lastDate: lastAdv && lastAdv.nextDate, agg: { ...agg, callMs: q(agg.callMs), chkMs: q(agg.chkMs) }, dict: dict ? { registered: dict.registered, meanings: dict.meanings, stats: dict.stats, memo: dict.memo } : null, dictChk, e1: e1r,
     errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
   fs.writeFileSync(outP + '.json', JSON.stringify(o));

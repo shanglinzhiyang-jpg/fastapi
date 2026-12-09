@@ -365,7 +365,9 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     // (a) 語の形
     for (const [w, b] of [['別の高さ', 1], ['高さを変えて', 1], ['高さの異なる', 1], ['高さの違う', 1], ['高さの違い', 1], ['高さをずらして', 1], ['異なる高さ', 1], ['高さを変えず', 0], ['高さをずらさず', 0],
         ['反対側', 2], ['逆側', 2], ['逆サイド', 2], ['反対のコース', 2], ['別の候補', 4], ['別候補', 4], ['選び直し', 4], ['見直した', 4], ['球種を変えて', 8], ['球種を変えず', 0], ['コースを変えて', 16], ['コースを変えず', 0],
-        ['球種だけ', 8 | 32], ['コースだけ', 16 | 64], ['早めに追い込む', 128], ['追い込みにいく', 128], ['追い込みに行く', 128], ['代わりにフォーク', 256], ['代わりに{pitch}', 512], ['低めを使う', 0]]) { out.words++; const m = prg2ClaimMask(X, 'ここは' + w + '。'); if (m !== b) { out.badN++; out.bad.push({ w, m, want: b }); } }
+        ['球種だけ', 8 | 32], ['コースだけ', 16 | 64], ['早めに追い込む', 128], ['追い込みにいく', 128], ['追い込みに行く', 128], ['代わりにフォーク', 256], ['代わりに{pitch}', 512], ['低めを使う', 0],
+        ['前の球からコースを変えて', 1024 | 16], ['前の球と別のコース', 1024], ['前の球からコースを移して', 1024], ['前の球からコースを変えず', 0], ['コースを移して', 0], ['前の球でボールになった{pitch}', 2048],
+        ['前の球とほぼ同じ速度帯', 4096], ['前の球と速度帯の近い', 4096], ['前の球と速度帯は大きく変えない', 4096], ['前の球と速度帯をほぼ保ち', 4096], ['速度帯の近い', 0], ['前の球とは速度帯の異なる', 8192]]) { out.words++; const m = prg2ClaimMask(X, 'ここは' + w + '。'); if (m !== b) { out.badN++; out.bad.push({ w, m, want: b }); } }
     // (b) 高さ・左右：全部のコースの組・左右・段
     const HT = '前の球と別の高さを使う。', ST = '前の球と反対側を使う。';
     for (const sd of ['R', 'L']) for (let pz = 0; pz <= 12; pz++) for (let z = 0; z <= 12; z++) for (const ph of ['request', 'agreement']) {
@@ -402,8 +404,33 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       else if (bad(ob.text, Fb, ph)) { out.badN++; out.bad.push({ bit, id: T.id, why: 'picked text also false', got: ob.variantId }); }
       if (oo.variantId !== T.id) { out.badN++; out.bad.push({ bit, id: T.id, why: 'not picked although claim is true', got: oo.variantId, w: oo.why }); }
       if (orb.variantId === T.id && orb.text === orig) out.rec++; else { out.badN++; out.bad.push({ bit, id: T.id, why: 'record mode changed' }); } }
+    // (g) D43 の追記 2：前の球と比べる主張（1024 コースを変えた・2048 同じ球種・4096 速度帯が近い・8192 速度帯が異なる）は表示の前の球（pv）と照らす。
+    //     期待は試験の側で書く：コースは区画の番号が同じか、球種は同じか、速度帯は 1035 の sameSpeed と同じ |PT_M の速さの差| ≤ 5（PT_M は読むだけ）。前の球・球種が無い時は除く
+    const TY = Object.keys(PT_M), near = (a, b) => Math.abs(PT_M[a][0] - PT_M[b][0]) <= 5;
+    const CZ = '前の球と別のコースへ{pitch}を投げる。', CT = '前の球で空振りを取った{pitch}を要求する。', CS = '前の球とほぼ同じ速度帯の{pitch}を使う。', CD = '前の球とは速度帯の異なる{pitch}を使う。';
+    const xs = (ph, t, z) => ph === 'request' ? { side: 'R', req: [t, z], ag: ['zz', (z + 4) % 13] } : { side: 'R', req: ['zz', (z + 4) % 13], ag: [t, z] };
+    out.seqN = 0; const n0 = out.n;
+    for (let pz = 0; pz <= 12; pz++) for (let z = 0; z <= 12; z++) for (const ph of ['request', 'agreement']) chk('CZ ' + [pz, z, ph], bad(CZ, prg2Facts(xs(ph, 'st', z), { z: pz, t: 'st' }), ph), pz === z);
+    for (const a of TY) for (const b of TY) for (const ph of ['request', 'agreement']) { const F = prg2Facts(xs(ph, b, 0), { z: 9, t: a });
+      chk('CT ' + [a, b, ph], bad(CT, F, ph), a !== b); chk('CS ' + [a, b, ph], bad(CS, F, ph), !near(a, b)); chk('CD ' + [a, b, ph], bad(CD, F, ph), near(a, b)); }
+    for (const t of [CZ, CT, CS, CD]) { chk('no prev ' + t, bad(t, prg2Facts(xs('request', 'st', 0), null), 'request'), true); chk('no req ' + t, bad(t, prg2Facts({ side: 'R' }, { z: 9, t: 'st' }), 'request'), true); }
+    for (const t of [CT, CS, CD]) chk('unknown type ' + t, bad(t, prg2Facts(xs('request', 'st', 0), { z: 9, t: 'xx' }), 'request'), true);
+    chk('no zone CZ', bad(CZ, prg2Facts(xs('request', 'st', 0), { t: 'st' }), 'request'), true);
+    for (const t of ['別のコースへ{pitch}を投げる。', 'ほぼ同じ速度帯の{pitch}を使う。', '空振りを取った{pitch}を要求する。']) chk('no 前の球 ' + t, bad(t, prg2Facts(xs('request', 'st', 0), { z: 0, t: 'sl' }), 'request'), false);
+    out.seqN = out.n - n0;
+    // (h) 前の球が指定の球（forced。pv.f）のとき、前の球を材料にする規則（FINAL_RULES の要件に last）の新しい文面は候補にしない。1035 の文面は残す（記録の文にもどさない）。
+    //     要件 last でない規則（height_avoid_hot）は今までどおり新しい文面を選ぶ。記録に固定（record）は変えない。前の球は区画 9（高めボール）、要求は区画 7（低め）＝1035 の文面の主張は成り立つ形
+    out.lf = 0; const lf = (code, f, wantNew) => { const R = X.rules.get(code); if (!R) { out.badN++; out.bad.push({ code, why: 'no rule' }); return; }
+      const T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)), lab = {}; for (const k of T.slots) lab[k] = L[k];
+      const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: 'request' }, olds = new Set(R.rule[6].map(tp => { const V = X.tpl.get(tp[0]), l2 = {}; for (const k of V.slots) l2[k] = L[k]; return prg2Fill(V.text, l2); }));
+      const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'swing', f }), at = new Set(['prevResult=swing', 'prevHigh', 'prevType=st', 'reqLow', 'cnt=1-1']), s0 = PRG2_ST.lastForced;
+      const o = prg2Reason(r, 'G1h:' + code + f, { has: t => olds.has(t) }, 'select', { atoms: at, slots: RS, usedT: new Set(), usedM: new Set(), facts: F }), d = PRG2_ST.lastForced - s0;
+      const q = prg2Reason(r, 'G1h:' + code + f, { has: () => false }, 'record', { atoms: at, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
+      const isNew = X.newIds.has(o.variantId), last = R.rule[4].includes('last'), good = o.ok && isNew === wantNew && (last && f ? d > 0 : d === 0) && q.variantId === T.id && q.text === orig && (!isNew || !bad(o.text, F, 'request'));
+      if (good) out.lf++; else { out.badN++; out.bad.push({ code, f, why: 'lastForced', ok: o.ok, w: o.why, got: o.variantId, isNew, d, rec: q.variantId }); } };
+    lf('seq_same_pitch_new_height', 0, true); lf('seq_same_pitch_new_height', 1, false); lf('seq_vertical_same_speed', 0, true); lf('seq_vertical_same_speed', 1, false); lf('height_avoid_hot', 1, true);
     return out; })()`);
-  put('G1_claim_guard', g1.n > 1300 && g1.words === 29 && g1.integ === 4 && g1.rec === 4 && g1.badN === 0, g1);
+  put('G1_claim_guard', g1.n > 2000 && g1.words === 41 && g1.integ === 4 && g1.rec === 4 && g1.seqN === 737 && g1.lf === 5 && g1.badN === 0, g1);
   // G2（D43）：代わりの文面の足りぐあい（照らしで既存の文面を除く行でも、その規則の意味の、主張の食いちがわない文が選ばれる）
   const g2 = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, byRule: {}, badN: 0, bad: [] };
     const bad = (t, F, ph) => prg2ClaimBad(prg2ClaimMask(X, t), F, ph, () => t);
@@ -416,11 +443,12 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
         if (!(wantM ? wantM(o.meaningId) : true) || wantM === undefined && !(o.meaningId === 'R.' + code || (X.anchor.get(code) || []).some(M => M.id === o.meaningId))) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'other meaning', got: o.meaningId }); continue; }
         if (bad(o.text, F, ph)) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'picked text false', got: o.variantId }); continue; }
         out.ok++; } };
-    const same = (pz, z, k) => prg2Facts({ side: 'R', req: ['st', z], ag: ['st', z], before: [1, 1] }, { z: pz });
+    // D43 の追記 2：前の球は要求と同じ帯（高さ・横）で別のコース（区画 9「高めボール」→ 1「高め」）・同じ球種（直球）。高さ・横の主張は食いちがい、コースを変えた・同じ球種・速度帯の主張は成り立つ
+    const same = (pz, z, k) => prg2Facts({ side: 'R', req: ['st', z], ag: ['st', z], before: [1, 1] }, { z: pz, t: 'st', k, f: 0 });
     for (const code of ['height_avoid_hot', 'side_avoid_hot', 'seq_vertical_same_speed', 'tan_height', 'seq_same_pitch_new_height']) for (const k of ['swing', 'strike', 'foul', 'ball']) {
-      const F = same(0, 0), atoms = ['prevResult=' + k, 'prevHigh', 'prevInner', 'prevType=sl', 'reqHigh', 'reqInner', 'cnt=1-1'];
+      const F = same(9, 1, k), atoms = ['prevResult=' + k, 'prevHigh', 'prevType=st', 'reqHigh', 'cnt=1-1'];
       one(code, k, F, atoms); }
-    one('read_low', 'H', same(1, 0), ['reqHigh', 'prevHigh', 'prevResult=ball', 'prevType=sl', 'cnt=1-1']);
+    one('read_low', 'H', same(1, 0, 'ball'), ['reqHigh', 'prevHigh', 'prevResult=ball', 'prevType=st', 'cnt=1-1']);
     one('abe_ahead', 'two', prg2Facts({ side: 'R', req: ['st', 8], ag: ['st', 8], before: [0, 2] }, null), ['cnt=0-2', 'two', 'ahead', 'reqLow']);
     for (const [rj, at] of [[1, ['reject=1', 'kept']], [2, ['reject=2', 'maxRounds', 'kept']]]) one('agree_reject_risky', 'kept' + rj, prg2Facts({ side: 'R', req: ['st', 3], ag: ['st', 3], before: [1, 1], reject: rj }, null), [...at, 'cnt=1-1'], () => true);
     return out; })()`);
