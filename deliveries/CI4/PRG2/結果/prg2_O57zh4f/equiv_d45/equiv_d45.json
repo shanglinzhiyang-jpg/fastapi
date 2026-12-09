@@ -1,0 +1,665 @@
+{
+ "tool": "prg2_equiv_d45",
+ "ver": 1,
+ "hdF": "headless172f",
+ "hdF0": "headless172f0",
+ "seed": 601,
+ "team": "G",
+ "games": 20,
+ "addVariants": 38,
+ "modes": {
+  "strict": {
+   "games": 20,
+   "rows": 6216,
+   "reasons": 18235,
+   "recCalls": 80,
+   "recDiff": 0,
+   "rowsDiff": 1803,
+   "cand": {
+    "more": 2685,
+    "same": 52020,
+    "less": 0,
+    "lenDiff": 0
+   },
+   "cls": {
+    "add": 1647,
+    "skip": 0,
+    "fb": 186,
+    "carry": 72,
+    "carry0": 6,
+    "other": 0
+   },
+   "byTier": {
+    "short": {
+     "add": 549,
+     "skip": 0,
+     "fb": 62,
+     "carry": 24,
+     "carry0": 2,
+     "other": 0,
+     "reasons": 18235
+    },
+    "standard": {
+     "add": 549,
+     "skip": 0,
+     "fb": 62,
+     "carry": 24,
+     "carry0": 2,
+     "other": 0,
+     "reasons": 18235
+    },
+    "detail": {
+     "add": 549,
+     "skip": 0,
+     "fb": 62,
+     "carry": 24,
+     "carry0": 2,
+     "other": 0,
+     "reasons": 18235
+    }
+   },
+   "recGameDiff": 0,
+   "v": [
+    "prg2-2.4",
+    "prg2-2.4"
+   ],
+   "dict": [
+    "prg2-d2.5",
+    "prg2-d2.5"
+   ],
+   "marker": [
+    "undefined",
+    "function"
+   ]
+  },
+  "legacy": {
+   "games": 20,
+   "rows": 6036,
+   "reasons": 18152,
+   "recCalls": 80,
+   "recDiff": 0,
+   "rowsDiff": 1716,
+   "cand": {
+    "more": 2358,
+    "same": 52098,
+    "less": 0,
+    "lenDiff": 0
+   },
+   "cls": {
+    "add": 1437,
+    "skip": 0,
+    "fb": 276,
+    "carry": 87,
+    "carry0": 9,
+    "other": 0
+   },
+   "byTier": {
+    "short": {
+     "add": 479,
+     "skip": 0,
+     "fb": 92,
+     "carry": 29,
+     "carry0": 3,
+     "other": 0,
+     "reasons": 18152
+    },
+    "standard": {
+     "add": 479,
+     "skip": 0,
+     "fb": 92,
+     "carry": 29,
+     "carry0": 3,
+     "other": 0,
+     "reasons": 18152
+    },
+    "detail": {
+     "add": 479,
+     "skip": 0,
+     "fb": 92,
+     "carry": 29,
+     "carry0": 3,
+     "other": 0,
+     "reasons": 18152
+    }
+   },
+   "recGameDiff": 0,
+   "v": [
+    "prg2-2.4",
+    "prg2-2.4"
+   ],
+   "dict": [
+    "prg2-d2.5",
+    "prg2-d2.5"
+   ],
+   "marker": [
+    "undefined",
+    "function"
+   ]
+  }
+ },
+ "ex": {
+  "other": [],
+  "carry0": [
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/1/G/S:56:7:p347:p388:p7:0",
+    "lastCause": 4,
+    "e": [
+     "R.change_to_break",
+     "PAIR-07-2",
+     "異なる変化方向のシンカーを使う。",
+     null
+    ],
+    "e0": [
+     "R.change_to_break",
+     "R.change_to_break/22",
+     "追い込んだ場面で、緩い球を見せたあとなので、変化球のシンカーで勝負する。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/30/1/G/S:56:7:p347:p388:p7:0",
+    "lastCause": 4,
+    "e": [
+     "R.change_to_break",
+     "PAIR-07-2",
+     "異なる変化方向のシンカーを使う。根拠：緩い球を見せた後。",
+     null
+    ],
+    "e0": [
+     "R.change_to_break",
+     "R.change_to_break/22",
+     "追い込んだ場面で、緩い球を見せたあとなので、変化球のシンカーで勝負する。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "detail",
+    "row": "2004/R/30/1/G/S:56:7:p347:p388:p7:0",
+    "lastCause": 4,
+    "e": [
+     "R.change_to_break",
+     "PAIR-07-2",
+     "異なる変化方向のシンカーを使う。根拠：緩い球を見せた後。〔R.change_to_break／PAIR-07-2／prg2-d2.5〕　記録の文：状況：緩い球を見せた後／狙い：異なる変化方向のシンカーを使う",
+     null
+    ],
+    "e0": [
+     "R.change_to_break",
+     "R.change_to_break/22",
+     "追い込んだ場面で、緩い球を見せたあとなので、変化球のシンカーで勝負する。〔R.change_to_break／R.change_to_break/22／prg2-d2.5〕　記録の文：状況：緩い球を見せた後／狙い：異なる変化方向のシンカーを使う",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/32/4/T/G:47:1:p2:p44:p77:0",
+    "lastCause": 1,
+    "e": [
+     "R.tan_setup",
+     "TAN-01",
+     "次のスライダーを生かすために先に異なる軌道を見せる。",
+     null
+    ],
+    "e0": [
+     "R.tan_setup",
+     "R.tan_setup/1",
+     "初球は、決め球とは違う軌道をまず見せておく。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/32/4/T/G:47:1:p2:p44:p77:0",
+    "lastCause": 1,
+    "e": [
+     "R.tan_setup",
+     "TAN-01",
+     "次のスライダーを生かすために先に異なる軌道を見せる。",
+     null
+    ],
+    "e0": [
+     "R.tan_setup",
+     "R.tan_setup/1",
+     "初球は、決め球とは違う軌道をまず見せておく。次の決め球を生かすための布石にする。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "detail",
+    "row": "2004/R/32/4/T/G:47:1:p2:p44:p77:0",
+    "lastCause": 1,
+    "e": [
+     "R.tan_setup",
+     "TAN-01",
+     "次のスライダーを生かすために先に異なる軌道を見せる。〔R.tan_setup／TAN-01／prg2-d2.5〕",
+     null
+    ],
+    "e0": [
+     "R.tan_setup",
+     "R.tan_setup/1",
+     "初球は、決め球とは違う軌道をまず見せておく。次の決め球を生かすための布石にする。〔R.tan_setup／R.tan_setup/1／prg2-d2.5〕　記録の文：次のスライダーを生かすために先に異なる軌道を見せる。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "short",
+    "row": "2004/R/32/6/G/D:6:3:p142:p179:p7:0",
+    "lastCause": null,
+    "e": [
+     "R.tan_setup",
+     "R.tan_setup/103",
+     "カウントはボール先行だが、次に使う決め球を生かすため、先に違う軌道の球を見せる。",
+     null
+    ],
+    "e0": [
+     "S.tan_setup",
+     "S.tan_setup/1",
+     "前の球はボール球で、前球の伏線を重んじるリードとして、次の決め球を生かすため、先に異なる軌道を見せておく。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "standard",
+    "row": "2004/R/32/6/G/D:6:3:p142:p179:p7:0",
+    "lastCause": null,
+    "e": [
+     "R.tan_setup",
+     "R.tan_setup/103",
+     "カウントはボール先行だが、次に使う決め球を生かすため、先に違う軌道の球を見せる。",
+     null
+    ],
+    "e0": [
+     "S.tan_setup",
+     "S.tan_setup/1",
+     "前の球はボール球で、前球の伏線を重んじるリードとして、次の決め球を生かすため、先に異なる軌道を見せておく。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "detail",
+    "row": "2004/R/32/6/G/D:6:3:p142:p179:p7:0",
+    "lastCause": null,
+    "e": [
+     "R.tan_setup",
+     "R.tan_setup/103",
+     "カウントはボール先行だが、次に使う決め球を生かすため、先に違う軌道の球を見せる。〔R.tan_setup／R.tan_setup/103／prg2-d2.5〕　記録の文：次のスライダーを生かすために先に異なる軌道を見せる。",
+     null
+    ],
+    "e0": [
+     "S.tan_setup",
+     "S.tan_setup/1",
+     "前の球はボール球で、前球の伏線を重んじるリードとして、次の決め球を生かすため、先に異なる軌道を見せておく。〔S.tan_setup／S.tan_setup/1／prg2-d2.5／記録の規則 R.tan_setup〕　記録の文：次のスライダーを生かすために先に異なる軌道を見せる。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "short",
+    "row": "2004/R/33/7/G/D:43:4:p2:p49:p142:0",
+    "lastCause": 3,
+    "e": [
+     "R.tan_tunnel_setup",
+     "TAN-11",
+     "カーブとの軌道の違いを生かすため、先にフォークを見せる。",
+     null
+    ],
+    "e0": [
+     "R.tan_tunnel_setup",
+     "R.tan_tunnel_setup/3",
+     "ボール先行のカウントでも、決め球との軌道の差を使うために、先にフォークを見せておく。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "standard",
+    "row": "2004/R/33/7/G/D:43:4:p2:p49:p142:0",
+    "lastCause": 3,
+    "e": [
+     "R.tan_tunnel_setup",
+     "TAN-11",
+     "カーブとの軌道の違いを生かすため、先にフォークを見せる。",
+     null
+    ],
+    "e0": [
+     "R.tan_tunnel_setup",
+     "R.tan_tunnel_setup/3",
+     "ボール先行のカウントでも、決め球との軌道の差を使うために、先にフォークを見せておく。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "detail",
+    "row": "2004/R/33/7/G/D:43:4:p2:p49:p142:0",
+    "lastCause": 3,
+    "e": [
+     "R.tan_tunnel_setup",
+     "TAN-11",
+     "カーブとの軌道の違いを生かすため、先にフォークを見せる。〔R.tan_tunnel_setup／TAN-11／prg2-d2.5〕",
+     null
+    ],
+    "e0": [
+     "R.tan_tunnel_setup",
+     "R.tan_tunnel_setup/3",
+     "ボール先行のカウントでも、決め球との軌道の差を使うために、先にフォークを見せておく。〔R.tan_tunnel_setup／R.tan_tunnel_setup/3／prg2-d2.5〕　記録の文：カーブとの軌道の違いを生かすため、先にフォークを見せる。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "short",
+    "row": "2004/R/34/9/YB/G:56:3:p212:p251:p10:0",
+    "lastCause": 1,
+    "e": [
+     "R.seq_finish_reserve",
+     "XSEQ-10-1",
+     "フォークを使う条件がまだ整っていない。",
+     null
+    ],
+    "e0": [
+     "R.seq_finish_reserve",
+     "R.seq_finish_reserve/103",
+     "ボール先行のカウントで、決め球を使う条件はまだ整わないので、先にカーブでカウントを立て直す。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "standard",
+    "row": "2004/R/34/9/YB/G:56:3:p212:p251:p10:0",
+    "lastCause": 1,
+    "e": [
+     "R.seq_finish_reserve",
+     "XSEQ-10-1",
+     "フォークを使う条件がまだ整っていない。先にカーブで有利な状況を作る。",
+     null
+    ],
+    "e0": [
+     "R.seq_finish_reserve",
+     "R.seq_finish_reserve/103",
+     "ボール先行のカウントで、決め球を使う条件はまだ整わないので、先にカーブでカウントを立て直す。",
+     null
+    ]
+   },
+   {
+    "mode": "legacy",
+    "tier": "detail",
+    "row": "2004/R/34/9/YB/G:56:3:p212:p251:p10:0",
+    "lastCause": 1,
+    "e": [
+     "R.seq_finish_reserve",
+     "XSEQ-10-1",
+     "フォークを使う条件がまだ整っていない。先にカーブで有利な状況を作る。〔R.seq_finish_reserve／XSEQ-10-1／prg2-d2.5〕　記録の文：先にカーブで有利な状況を作る。判断根拠：フォークを使う条件がまだ整っていない。",
+     null
+    ],
+    "e0": [
+     "R.seq_finish_reserve",
+     "R.seq_finish_reserve/103",
+     "ボール先行のカウントで、決め球を使う条件はまだ整わないので、先にカーブでカウントを立て直す。〔R.seq_finish_reserve／R.seq_finish_reserve/103／prg2-d2.5〕　記録の文：先にカーブで有利な状況を作る。判断根拠：フォークを使う条件がまだ整っていない。",
+     null
+    ]
+   }
+  ],
+  "skip": [],
+  "fb": [
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:24:1:p2:p42:p355:0",
+    "f": [
+     "R.tan_tunnel_setup/1",
+     "初球はストレートを見せておく。",
+     null
+    ],
+    "f0": [
+     "TAN-11",
+     "ストレートとの軌道の違いを生かすため、先にストレートを見せる。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:56:1:p2:p42:p352:0",
+    "f": [
+     "R.seq_finish_reserve/1",
+     "初球から決め球は使わない。",
+     null
+    ],
+    "f0": [
+     "XSEQ-10-2",
+     "先にストレートで有利な状況を作る。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/30/0/G/S:24:1:p2:p42:p355:0",
+    "f": [
+     "R.tan_tunnel_setup/1",
+     "初球はストレートを見せておく。あとで投げる決め球との軌道の違いを生かすための一球になる。",
+     null
+    ],
+    "f0": [
+     "TAN-11",
+     "ストレートとの軌道の違いを生かすため、先にストレートを見せる。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/30/0/G/S:56:1:p2:p42:p352:0",
+    "f": [
+     "R.seq_finish_reserve/1",
+     "初球から決め球は使わない。決め球を生かす条件がまだ整っていないので、先にストレートで投手側に流れを作る。",
+     null
+    ],
+    "f0": [
+     "XSEQ-10-2",
+     "先にストレートで有利な状況を作る。判断根拠：ストレートを使う条件がまだ整っていない。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "detail",
+    "row": "2004/R/30/0/G/S:24:1:p2:p42:p355:0",
+    "f": [
+     "R.tan_tunnel_setup/1",
+     "初球はストレートを見せておく。あとで投げる決め球との軌道の違いを生かすための一球になる。〔R.tan_tunnel_setup／R.tan_tunnel_setup/1／prg2-d2.5〕　記録の文：ストレートとの軌道の違いを生かすため、先にストレートを見せる。",
+     null
+    ],
+    "f0": [
+     "TAN-11",
+     "ストレートとの軌道の違いを生かすため、先にストレートを見せる。〔R.tan_tunnel_setup／TAN-11／prg2-d2.5〕",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "detail",
+    "row": "2004/R/30/0/G/S:56:1:p2:p42:p352:0",
+    "f": [
+     "R.seq_finish_reserve/1",
+     "初球から決め球は使わない。決め球を生かす条件がまだ整っていないので、先にストレートで投手側に流れを作る。〔R.seq_finish_reserve／R.seq_finish_reserve/1／prg2-d2.5〕　記録の文：先にストレートで有利な状況を作る。判断根拠：ストレートを使う条件がまだ整っていない。",
+     null
+    ],
+    "f0": [
+     "XSEQ-10-2",
+     "先にストレートで有利な状況を作る。判断根拠：ストレートを使う条件がまだ整っていない。〔R.seq_finish_reserve／XSEQ-10-2／prg2-d2.5〕",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/1/G/S:10:2:p2:p43:p349:0",
+    "f": [
+     "R.tan_setup/5",
+     "ストライク先行のカウントで、決め球につなげる見せ球を入れる。",
+     null
+    ],
+    "f0": [
+     "TAN-01",
+     "次のフォークを生かすために先に異なる軌道を見せる。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/1/G/S:68:2:p2:p53:p350:0",
+    "f": [
+     "R.tan_setup/103",
+     "カウントはボール先行だが、次に使う決め球を生かすため、先に違う軌道の球を見せる。",
+     null
+    ],
+    "f0": [
+     "TAN-01",
+     "次のストレートを生かすために先に異なる軌道を見せる。",
+     null
+    ]
+   }
+  ],
+  "add": [
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:6:2:p347:p383:p7:0",
+    "f": [
+     "R.seq_same_zone_new_shape/301",
+     "前の球は外角だったので、同じ外角へ軌道の違うスライダーを投げ、打者の対応を難しくする。",
+     null
+    ],
+    "f0": [
+     "XSEQ-06-2",
+     "同じ側にスライダーを使う。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:6:4:p347:p383:p7:0",
+    "f": [
+     "G.risk_kept/301",
+     "一度首を振られ、投手の希望と危険性をはかりにかけたうえで、危険が許容範囲に収まるカットボールで、要求のまま合意する。",
+     null
+    ],
+    "f0": [
+     "XAGREE-07-2",
+     "別候補のカットボールで合意する。",
+     "skip"
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:9:1:p347:p383:p9:0",
+    "f": [
+     "R.seq_tunnel_pair/301",
+     "打席の初球から、主武器と横の曲がりが近く落ち方の違うフォークを見せ、見極めを難しくする。",
+     null
+    ],
+    "f0": [
+     "XSEQ-01-2",
+     "フォークで見極めを難しくする。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:16:4:p347:p383:p5:0",
+    "f": [
+     "R.early_plan/301",
+     "ストライク先行のカウントで、対戦情報が少ない序盤のうちに打者の反応を探り、その結果を次の打席へつなげる。",
+     null
+    ],
+    "f0": [
+     "R.early_plan/102",
+     "追い込んだ場面でも、序盤で打者のデータは少ないので、反応を確かめて次の打席への材料にする。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:18:1:p2:p42:p352:0",
+    "f": [
+     "R.seq_tunnel_pair/301",
+     "打席の初球から、主武器と横の曲がりが近く落ち方の違うストレートを見せ、見極めを難しくする。",
+     null
+    ],
+    "f0": [
+     "XSEQ-01-3",
+     "直前の球と途中まで似た軌道から異なる位置に変化する見込み。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:27:1:p347:p383:p2:0",
+    "f": [
+     "R.seq_tunnel_pair/301",
+     "打席の初球から、主武器と横の曲がりが近く落ち方の違うストレートを見せ、見極めを難しくする。",
+     null
+    ],
+    "f0": [
+     "XSEQ-01-2",
+     "ストレートで見極めを難しくする。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:28:1:p347:p383:p9:0",
+    "f": [
+     "G.risk_kept/301",
+     "一度首を振られ、投手の希望と危険性をはかりにかけたうえで、危険が許容範囲に収まるストレートで、要求のまま合意する。",
+     null
+    ],
+    "f0": [
+     "XAGREE-10-3",
+     "投手の希望を尊重しつつ危険性も比較したため、許容範囲内のストレートで合意する。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:29:1:p347:p383:p6:0",
+    "f": [
+     "G.risk_kept/301",
+     "一度首を振られ、投手の希望と危険性をはかりにかけたうえで、危険が許容範囲に収まるカットボールで、要求のまま合意する。",
+     null
+    ],
+    "f0": [
+     "XAGREE-07-2",
+     "別候補のカットボールで合意する。",
+     "skip"
+    ]
+   }
+  ],
+  "recDiff": [],
+  "candLess": []
+ },
+ "sec": -1834850,
+ "pass": true,
+ "strictPass": false
+}

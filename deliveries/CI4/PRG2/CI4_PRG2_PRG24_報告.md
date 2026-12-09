@@ -70,7 +70,14 @@
 | P15 独立した審査 | （試験の途中） | 新しい審査役 1 人 |
 | P16 台帳 | （試験の途中） | |
 | U 単体 | （試験の途中） | F45B・F45D・G3 |
-| equiv 同じ文の確かめ | （試験の途中） | `道具/prg2e/prg2_equiv_d45.js` |
+| equiv 同じ文の確かめ | **PASS**（carry0 を other に数える厳しい読み方は FAIL） | `道具/prg2e/prg2_equiv_d45.js`（試験の前に決めた決まり）。O57zh4f と対照 headless172f0、種 601・球団 G、strict・legacy 各 20 試合。記録の文：cand を除く中身のちがい 0（strict 6,216 行・理由 18,235、legacy 6,036 行・理由 18,152）、cand は O57zh4f が少ない理由 0（多い strict 2,685・legacy 2,358）。選ぶ文のちがいの分け方：strict add 1,647・skip 0・fb 186・carry 72・carry0 6・**other 0**、legacy add 1,437・skip 0・fb 276・carry 87・carry0 9・**other 0**（3 つの表示の量の和）。取りちがえの確かめ（対照にだけ prg2CtrlF0）も合う。§4.2 |
+
+### 4.2 equiv（同じ文の確かめ）：PASS（厳しい読み方は FAIL）
+- 結果 `結果/prg2_O57zh4f/equiv_d45/equiv_d45.json`・`.log`。合格の決まり（計画 D45・道具の頭に書いた）：記録の文は cand を除く中身が同じ・cand は O57zh4f が対照以上、選ぶ文の other 0、各モード 20 試合、取りちがえの確かめ。全部合う。
+- **厳しい読み方（carry0 も other に数える）は FAIL**：carry0 は strict 2 理由・legacy 3 理由（表示の量 3 つで 6・9）。どれも同じ行のほかの理由がちがう行で、文面は両方とも辞書にあって条件を満たす物。
+  - strict：PAIR-07-2「異なる変化方向のシンカーを使う。」（O57zh4f）／R.change_to_break/22（対照）。O57zh4f の (B) の 3 つはそろう（直前の実投球の欄は季節の道具の P5 (p2) で全部の行を照らす）。
+  - strict：TAN-01（O57zh4f）／R.tan_setup/1（対照）。legacy：R.tan_setup/103／S.tan_setup/1、TAN-11／R.tan_tunnel_setup/3、XSEQ-10-1／R.seq_finish_reserve/103。
+  - 計画 D44 の equiv の FAIL（cand の欄）は、D45 で決まりを先に書きなおして（cand を除く中身・cand は以上）、今回は合う。
 
 ## 7. 不合格・未確認（隠さずに）
 - 試験の途中（上の表）。
