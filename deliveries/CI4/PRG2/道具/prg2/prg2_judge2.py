@@ -48,6 +48,7 @@
 import json, os, sys, re, gzip, glob, random, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))   # 道具/（prg2_lib）
+sys.path.insert(0, HERE)   # 道具/prg2/（prg2_gate2。D35：-I で回すと同じフォルダが探されず止まっていた）
 SCR = '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad'
 HTML_NEW = os.path.join(SCR, 'out', 'dot-npb.O57zh4.html')
 NAME = 'O57zh4'

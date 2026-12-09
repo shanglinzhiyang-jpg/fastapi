@@ -35,7 +35,13 @@ const run = async (H, command, args) => { const r = await H.run({ command, args:
 const readTsv = p => { const L = fs.readFileSync(p, 'utf8').split('\n').filter(s => s.length); const h = L[0].split('\t'); return L.slice(1).map(s => { const c = s.split('\t'), o = {}; h.forEach((k, i) => { o[k] = c[i] == null ? '' : c[i]; }); return o; }); };
 // PRG-2：--dict はコンマで区切った dir の並び（辞書/新,辞書/新2）。dir ごとに名前の順で読む
 const loadDict = dirs => { const M = [], V = []; for (const dir of String(dirs).split(',').filter(Boolean)) { const fsx = fs.readdirSync(dir).sort();
-  for (const f of fsx) { if (/^意味_.*\.tsv$/.test(f)) M.push(...readTsv(path.join(dir, f))); if (/^文面_.*\.tsv$/.test(f)) V.push(...readTsv(path.join(dir, f))); } } return { M, V }; };
+  for (const f of fsx) { if (/^意味_.*\.tsv$/.test(f)) M.push(...readTsv(path.join(dir, f))); if (/^文面_.*\.tsv$/.test(f)) V.push(...readTsv(path.join(dir, f))); } }
+  // 計画 §10 D35（1 回目のシーズンのあと）：門に落ちた意味・文面（組み立てに入っていない。<辞書の親>/結果/prg2_build/門に落ちた文面.tsv）は照らさない。判定の reg_sets と同じ。
+  //   前は落ちた物も TSV の行として照らし、エンジンに無いので「ちがう」に数えていた（1 回目：文面 882・意味 45＝門に落ちた数と同じ）
+  const d0 = String(dirs).split(',').filter(Boolean)[0], rp = d0 ? path.join(path.dirname(path.resolve(d0)), '..', '結果', 'prg2_build', '門に落ちた文面.tsv') : null;
+  if (!rp || !fs.existsSync(rp)) throw new Error('STOP 門に落ちた文面.tsv が無い：' + rp);
+  const rj = new Set(fs.readFileSync(rp, 'utf8').split('\n').slice(1).filter(l => l.trim()).map(l => l.split('\t')[0]));
+  return { M: M.filter(m => !rj.has(m.meaningId)), V: V.filter(v => !rj.has(v.variantId)), rejected: rj.size }; };
 const E1 = `(() => { const P = new WeakMap(), st = { rows: 0, noSnap: 0, bad: 0, byField: {}, ex: [], err: 0 }; globalThis.__PRG1_E1 = st;
   const fe = finalEvidence; finalEvidence = function (r) { const out = fe.apply(this, arguments); try { const s0 = r && r.st; if (Array.isArray(out) && s0 && s0.cnt && s0.F && s0.F.T && s0.b && s0.p) { const sn = { pa: s0.pa, n: (s0.cnt.n | 0) + 1, before: [s0.cnt.b, s0.cnt.s], mask: s0.bit, outs: s0.outs, diff: s0.diff, inn: s0.inn, bt: +s0.bottom, side: s0.side, b: s0.b.id, p: s0.p.id, team: s0.F.T.id, style0: s0.prof ? s0.prof.main : null }; for (const x of out) if (x && typeof x === 'object') P.set(x, sn); } } catch (e) { st.err++; } return out; };
   const fc = finalCommit; finalCommit = function (s1, q) { const ret = fc.apply(this, arguments); try { const t = q && q.final1035; if (t && Array.isArray(t.reason) && t.reason.length) { st.rows++; const sn = P.get(t.reason[0]); if (!sn) st.noSnap++; else { let b = false; for (const k of Object.keys(sn)) { const tv = k === 'style0' ? (Array.isArray(t.style) ? t.style[0] : null) : t[k]; if (JSON.stringify(sn[k]) !== JSON.stringify(tv)) { st.byField[k] = (st.byField[k] || 0) + 1; b = true; if (st.ex.length < 6) st.ex.push({ id: t.id, k, snap: sn[k], rec: tv }); } } if (b) st.bad++; } } } catch (e) { st.err++; } return ret; };
