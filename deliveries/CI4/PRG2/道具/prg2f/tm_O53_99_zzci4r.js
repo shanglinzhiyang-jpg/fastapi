@@ -174,6 +174,8 @@ const PRG2_TPL_FB = Object.freeze({ 'COUNT-02-1': { atoms: ['two'] }, 'COUNT-02-
   'SIDE-02-1': { outer2: true }, 'SIDE-02-2': { outer2: true }, 'SIDE-02-3': { outer2: true }, 'SIDE-02-4': { outer2: true }, 'SIDE-02-5': { outer2: true },
   'REACT-02-1': { slowPrev: true }, 'REACT-02-2': { slowPrev: true }, 'REACT-02-3': { slowPrev: true }, 'REACT-02-4': { slowPrev: true }, 'REACT-02-5': { slowPrev: true },
   'SPEED-02-1': { slowPrev: true, slowTgt: true }, 'SPEED-02-2': { slowPrev: true, slowTgt: true }, 'SPEED-02-3': { slowPrev: true, slowTgt: true }, 'SPEED-02-4': { slowPrev: true, slowTgt: true }, 'SPEED-02-5': { slowPrev: true, slowTgt: true },
+  // SPEED-04（D46・P8 の審査役 4 人の事前の問いで 4 人とも「前の球が遅い球だった」という主張と読んだ）：前の行の実投球が 1035 の緩い球（PT_M[t][0] ≤ −8）で、前の行が指定の球でない行だけ候補
+  'SPEED-04-1': { slowPrev: true }, 'SPEED-04-2': { slowPrev: true }, 'SPEED-04-3': { slowPrev: true }, 'SPEED-04-4': { slowPrev: true }, 'SPEED-04-5': { slowPrev: true },
   'TAN-14': { priorDiff: true }, 'ABE-08': { atoms: ['behind'] } });
 // D45 の (B)：変化の向き（度）。PT_M に無い・変化の無い（[横, 縦] が 0）球種は null（照らせない＝候補にしない）
 function prg2BrkDeg(t) { const M = typeof PT_M !== 'undefined' ? PT_M : null, m = M && t ? M[t] : null; if (!m || !(Math.abs(m[1]) + Math.abs(m[2]) > 0)) return null; return Math.atan2(m[1], m[2]) * 180 / Math.PI; }

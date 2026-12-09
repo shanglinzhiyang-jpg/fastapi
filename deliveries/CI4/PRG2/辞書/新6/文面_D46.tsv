@@ -24,3 +24,11 @@ R.bat_pinch_hitter/311	R.bat_pinch_hitter	ストライク先行のうちに、�
 R.bat_pinch_hitter/312	R.bat_pinch_hitter	{count}でボール先行だが、事前の評価で有効とされる{pitch}を選ぶ。	standard	条件つき	状況重視	behind	two
 R.bat_pinch_hitter/313	R.bat_pinch_hitter	{count}の並行カウントで、事前の評価で有効とされる{pitch}を使う。	standard	条件つき	状況重視	cnt=1-1	
 R.bat_pinch_hitter/314	R.bat_pinch_hitter	{count}の勝負どころで、事前の評価で有効とされる{pitch}で勝負する。	standard	条件つき	状況重視	cnt=2-2	
+S.hid_pinch/302	S.hid_pinch	終盤の接戦なので、投手の立て直しを軸に、投手が実行できる球かどうかを重視して選ぶ。	standard	状況から	データ重視	close,late	
+S.ish_pinch/303	S.ish_pinch	終盤の接戦でも、投手の感覚を軸にした組み立てで、この場面だけで投手の不調と決めつけず、確認できている得意球{pitch}で勝負する。	standard	状況から	データ重視	close,late	
+R.ish_pressure_no_assume/302	R.ish_pressure_no_assume	追い込んだ場面で、緊迫した場面だけを理由に投手の不調と決めつけることはせず、確かめてある得意球の{pitch}で勝負する。	standard	状況から	状況重視	two	
+R.ish_pressure/301	R.ish_pressure	3ボールになっても、緊迫した場面なので、投手が無理なく投げ切れる候補を優先する。	standard	状況から	状況重視	three	
+R.speed_reverse/311	R.speed_reverse	この打者は遅い球に手を出すことが多いので、ストライク先行のうちに速い球で攻める。	standard	状況から	データ重視	ahead	
+R.speed_reverse/312	R.speed_reverse	{count}でボール先行だが、遅い球に手を出すことが多いこの打者には、速い球を選ぶ。	standard	条件つき	データ重視	behind	two
+R.speed_reverse/313	R.speed_reverse	{count}の並行カウントで、遅い球に手を出すことが多いこの打者に、速い球を使う。	standard	条件つき	データ重視	cnt=1-1	
+R.speed_reverse/314	R.speed_reverse	追い込んだ場面で、遅い球に手を出すことが多いこの打者に、速い球で勝負する。	standard	状況から	データ重視	two	
