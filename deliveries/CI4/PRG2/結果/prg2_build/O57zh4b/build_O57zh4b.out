@@ -1,0 +1,20 @@
+==> build_prg2 O57zh4b headless172b (土台 O57zh3f headless171f) 05:37:00
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true, "paraphrase-only": true, "fact-word-no-atom": true, "fact-word-ok": true, "prev-word-needs-atom": true, "prev-word-ok": true, "unavailable-atom": true, "unavailable-slot": true, "center-word": true, "no-pinch-hit-word": true, "tier-not-allowed": true, "no-anchor": true, "bad-anchor": true, "phase-mismatch": true, "meaning-ok": true, "anchored-variant-ok": true, "slot-count-neutral": true, "agree-slot-in-request": true, "agree-atom-in-request": true, "agree-word-in-request": true, "agree-ok": true, "mind-assertion": true, "prev-descriptor-mismatch": true, "prev-descriptor-ok": true, "inning-digits": true, "count-digits": true, "newpitcher-cond-not-ground": true, "newpitcher-atom-ok": true, "style-atom": true, "finish-slot": true, "requires-not-expressed": true, "requires-expressed-by-slot": true, "prev-requires-not-expressed": true, "prevtype-expressed": true, "prevtype-wrong-word": true, "meaning-requires-not-expressed": true, "meaning-agree-atom-in-request": true}
+SELFTEST_OK 0 ['C.t_cs', 'C.t_impl', 'C.t_para/1', 'F.t_empty', 'G.t_impl', 'O.t_dp', 'O.t_empty', 'O.t_mixanc', 'O.t_same', 'O.t_tie', 'R.12cap', 'R.count_02_edge_finish/91', 'R.count_02_edge_finish/95', 'R.high_to_low/95', 'R.setup_fast/91', 'R.setup_fast/95', 'R.weak_pitch/91', 'R.weak_pitch/92', 'R.weak_pitch/93', 'R.weak_pitch/96', 'R.weak_pitch/97', 'R.直前/28', 'R.直前/29', 'S.t_mix', 'S.t_name/1', 'S.t_none', 'S.t_ok', 'S.t_only/1', 'S.t_same/1'] O.t_new 通過 S.t_cs は (10) を通る S.t_name/2・R.setup_fast/92・/94 は版6を通る
+PRG2_BUILD2 {"dict": "prg2-d2.1", "existing": {"meanings": 415, "variants": 1035}, "added": {"meanings": 50, "variants": 353}, "invalid": 0, "dupRejected": {"exact": 0, "slot": 0, "order": 0, "jaccard": 0}, "existingDupPairs": {"withinRule": 1350, "crossRule": 0}, "near": {"clusters": 205, "members": 825, "pairs": 1350, "existingPairs": 1350, "newInClusters": 0}, "rejected": 1004, "proposed": {"meanings": 144, "variants": 1263}, "dirs": {"新": {"meanings": 30, "variants": 526}, "新2": {"meanings": 114, "variants": 737}}, "registered": 1388, "meaningCodes": 465, "byFamily": {"R": 270, "G": 7, "O": 2, "S": 74}, "meaningsByFamily": {"G": 7, "O": 1, "S": 42}}
+PATCH_PRG2_OK
+SYNTAX OK
+-- 土台の mods との差
+Files work/ci4b2a7/mods_O57zh3f/tm_O53_99_zzci4a.js and work/prg2/mods_O57zh4b/tm_O53_99_zzci4a.js differ
+Files work/ci4b2a7/mods_O57zh3f/tm_O53_99_zzci4r.js and work/prg2/mods_O57zh4b/tm_O53_99_zzci4r.js differ
+ALREADY
+O57zh4b 58aa923e6be79f79
+EXIT rbc 0
+PATCH_HL_D33_OK
+PATCH_HL_PRG2_OK
+P1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "guardsSame": true, "moduleDiff": ["tm_O53_99_zzci4a.js", "tm_O53_99_zzci4r.js"], "headlessDiff": ["README.md", "engine.js"], "wrapped": [], "rngGrep": 0, "stateWriteGrep": 0}
+html diff lines 49
+"output_sha256": "58aa923e6be79f79f74dbe888666be00efd5ccb41fd70f74d1d559675349ff41"
+refused/WARNING 0
+BUILD_PRG2_DONE O57zh4b 05:37:28
+BUILD_RC 0

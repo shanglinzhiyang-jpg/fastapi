@@ -15,7 +15,8 @@ def load(p):
     except Exception: return None
 
 def p12(qdir, outF, quiet):
-    hd = {'new': 'headless172', 'base': 'headless171f'}   # 計画 §10 D31（前は headless171e＝D29、headless171c＝D28）   # PRG-2（計画 §10 D22：O57zh4。土台 PRG-1 の O57zh3b）
+    hd = {'new': os.environ.get('PRG2_HD', 'headless172'), 'base': 'headless171f'}   # 計画 §10 D36 の追記：版のヘッドレスは prg2_env.sh の値（headless172b）。無ければ headless172
+    # 前の行の土台：計画 §10 D31（前は headless171e＝D29、headless171c＝D28）   # PRG-2（計画 §10 D22：O57zh4。土台 PRG-1 の O57zh3b）
     runs = {}
     for tag, h, m in (('base_nocall', hd['base'], 'nocall'), ('new_nocall', hd['new'], 'nocall'), ('new_call', hd['new'], 'call')):
         runs[tag] = [load(os.path.join(qdir, f'perf_{h}_{m}_{k}.json')) for k in (1, 2, 3)]

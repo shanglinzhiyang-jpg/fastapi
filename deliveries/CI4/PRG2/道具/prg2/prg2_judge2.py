@@ -50,8 +50,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))   # 道具/（prg2_lib）
 sys.path.insert(0, HERE)   # 道具/prg2/（prg2_gate2。D35：-I で回すと同じフォルダが探されず止まっていた）
 SCR = '/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad'
-HTML_NEW = os.path.join(SCR, 'out', 'dot-npb.O57zh4.html')
-NAME = 'O57zh4'
+NAME = os.environ.get('PRG2_NAME', 'O57zh4')   # 計画 §10 D36 の追記：版の名前と版のヘッドレスを prg2_env.sh の値から読む（O57zh4b・headless172b。無ければ O57zh4・headless172）
+HD_NEW = os.environ.get('PRG2_HD', 'headless172')
+HTML_NEW = os.path.join(SCR, 'out', 'dot-npb.' + NAME + '.html')
 MOD = os.path.join(HERE, 'tm_O53_99_zzci4r.js')
 P2DIR = os.path.dirname(os.path.dirname(HERE))
 DIC = os.path.join(P2DIR, '辞書')
@@ -472,7 +473,7 @@ def per_rule_div(REG_NEW, NEW_TEXT, NEW_MEAN):
     """D30（P15 の8）：規則ごとに、登録した新しい文面の意味 ID の種類と、文面の印（門の (9)(11)）の種類の数。合否に使わない"""
     try:
         import prg2_lib as L2, prg2_gate2 as G2
-        codes = {r[0]: r for r in L2.load_final_rules(os.path.join(SCR, 'headless172', 'engine.js'))}   # 版のヘッドレスの engine.js（FINAL_RULES は 1035 の凍結区間なので土台と同じ）
+        codes = {r[0]: r for r in L2.load_final_rules(os.path.join(SCR, HD_NEW, 'engine.js'))}   # 版のヘッドレスの engine.js（FINAL_RULES は 1035 の凍結区間なので土台と同じ）
         anc, req = {}, {}
         for dn in NEWDIRS:
             for p in glob.glob(os.path.join(DIC, dn, '意味_*.tsv')):

@@ -1,0 +1,32 @@
+{
+ "name": "O57zh4b",
+ "base": "O57zh3f",
+ "rbcExit": 0,
+ "refusedOrWarning": 0,
+ "guards": {
+  "outside_factory_identical": true,
+  "final1035_identical": false,
+  "final1035_only_det_pow_rewrites": true,
+  "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+ },
+ "guardsBase": {
+  "outside_factory_identical": true,
+  "final1035_identical": false,
+  "final1035_only_det_pow_rewrites": true,
+  "final1035_sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+ },
+ "guardsSame": true,
+ "moduleDiff": [
+  "tm_O53_99_zzci4a.js",
+  "tm_O53_99_zzci4r.js"
+ ],
+ "headlessDiff": [
+  "README.md",
+  "engine.js"
+ ],
+ "wrapped": [],
+ "rngGrep": 0,
+ "rngHits": [],
+ "stateWriteGrep": 0,
+ "stateWriteHits": []
+}
