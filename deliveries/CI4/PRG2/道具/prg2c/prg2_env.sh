@@ -18,6 +18,7 @@ export PRG2_NAME=$NAME PRG2_HD=$HD
 P=/home/user/fastapi/deliveries/CI4/PRG2; T=$P/道具/prg2c; T1=$P/道具/prg1; T0=$P/道具/prg0; DICT=$P/辞書/新,$P/辞書/新2,$P/辞書/新3; D=/home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き
 K=/home/user/fastapi/.claude/skills/dot-npb-design/scripts; ST=$S/out/r76/pq_state.json
 F0=$S/out/dot-npb.$BN.html; F1=$S/out/dot-npb.$NAME.html
+# D43 の試験の途中（2026-12-09）：列の台本が背景の実行の上限で止められたので、終わった手順を外して続きから回せるよう、run に環境変数 SKIP（手順の名前を空白で区切る）を足した。手順の中身は変えない。
 # AI の設定の組（PRG-0 と同じ。AI3b は D14 の直しの組＝捕手の対抗策 2）
 AI1='{"batterBrain":1,"pitcherBrain":1,"counterLead":1,"pitchEngine":1}'
 AI2='{"batterBrain":1,"pitcherBrain":1,"counterLead":2,"pitchEngine":1}'
@@ -25,5 +26,5 @@ AI3b='{"batterBrain":1,"pitcherBrain":2,"counterLead":2,"pitchEngine":1}'
 AI4='{"batterBrain":2,"pitcherBrain":2,"counterLead":2,"pitchEngine":1}'
 AI5='{"duelLearning":0}'
 oth() { pgrep -fa '^bash (\S*/)?heavy\.sh( |$)' | grep -v $$ | wc -l; }
-run() { local cls=$1 n=$2 to=$3; shift 3; echo "==> $n $(date +%T) others=[$(oth)]"; ( cd $S/harness && bash heavy.sh $cls timeout $to "$@" ) > $H/$n.log 2>&1; local rc=$?
+run() { local cls=$1 n=$2 to=$3; shift 3; case " ${SKIP:-} " in *" $n "*) echo "SKIP $n（SKIP で外した。前の回の出力を使う）"; return 0;; esac; echo "==> $n $(date +%T) others=[$(oth)]"; ( cd $S/harness && bash heavy.sh $cls timeout $to "$@" ) > $H/$n.log 2>&1; local rc=$?
   echo "EXIT $n $rc end=$(date +%T) others_end=[$(oth)]"; grep -av '^heavy.sh' $H/$n.log | grep -aE '^PRG2_|^PRG1_|^PRG0_|^PASS|^FAIL|^UNVERIFIED|^SUMMARY|^SAME|^ERR|_DONE|STOP|"hash"' | tail -6 | cut -c1-300; }
