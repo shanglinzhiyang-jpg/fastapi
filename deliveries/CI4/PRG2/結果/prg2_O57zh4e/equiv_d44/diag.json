@@ -1,0 +1,48 @@
+{
+ "tool": "prg2_equiv_d44_diag",
+ "ver": 1,
+ "note": "診断。正式の判定は prg2_equiv_d44.js（FAIL）のまま",
+ "hdE": "headless172e",
+ "hdE0": "headless172e0",
+ "seed": 601,
+ "team": "G",
+ "games": 20,
+ "modes": {
+  "strict": {
+   "games": 20,
+   "recCalls": 60,
+   "recCallsDiff": 57,
+   "byPath": {
+    ".games[].rows[].reasons[].cand": 294
+   },
+   "candDiff": 294,
+   "candUp": 294,
+   "candSameOrDown": 0,
+   "contentDiff": 0,
+   "rowsLenDiff": 0,
+   "gameTextCalls": 20,
+   "gameTextDiff": 0,
+   "reasonsCompared": 54705,
+   "onlyCand": true
+  },
+  "legacy": {
+   "games": 20,
+   "recCalls": 60,
+   "recCallsDiff": 60,
+   "byPath": {
+    ".games[].rows[].reasons[].cand": 348
+   },
+   "candDiff": 348,
+   "candUp": 348,
+   "candSameOrDown": 0,
+   "contentDiff": 0,
+   "rowsLenDiff": 0,
+   "gameTextCalls": 20,
+   "gameTextDiff": 0,
+   "reasonsCompared": 54456,
+   "onlyCand": true
+  }
+ },
+ "ex": [],
+ "sec": -1825465
+}
