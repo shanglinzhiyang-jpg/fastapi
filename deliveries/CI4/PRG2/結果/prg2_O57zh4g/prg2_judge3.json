@@ -15,8 +15,8 @@
   },
   {
    "id": "P2",
-   "st": "FAIL",
-   "why": "ブラウザの表示の入り切りが PASS でない：None",
+   "st": "PASS",
+   "why": "same_hl SAME-ALL PASS・state_hash（6日・描く／描かない）が土台と同じ・ブラウザの表示の入り切り（生中継・3日）が同じ・1シーズンの呼ぶ／呼ばない／土台でセーブの文字・乱数の状態・リーグの成績が同じ",
    "info": {
     "fp": {
      "save": "a647f5a793a0cf47",
@@ -2052,6 +2052,12 @@
      "rules": 182,
      "top20": [
       {
+       "rule": "tan_setup",
+       "meanings": 2,
+       "sigs": 6,
+       "variants": 6
+      },
+      {
        "rule": "tan_tunnel_setup",
        "meanings": 2,
        "sigs": 6,
@@ -2064,13 +2070,13 @@
        "variants": 6
       },
       {
-       "rule": "tan_height",
-       "meanings": 2,
+       "rule": "agree_limit_fallback",
+       "meanings": 4,
        "sigs": 6,
        "variants": 6
       },
       {
-       "rule": "tan_setup",
+       "rule": "tan_height",
        "meanings": 2,
        "sigs": 6,
        "variants": 6
@@ -2082,19 +2088,7 @@
        "variants": 6
       },
       {
-       "rule": "agree_limit_fallback",
-       "meanings": 4,
-       "sigs": 6,
-       "variants": 6
-      },
-      {
        "rule": "tsu_weapon",
-       "meanings": 1,
-       "sigs": 5,
-       "variants": 5
-      },
-      {
-       "rule": "pitch_fork_high_avoid",
        "meanings": 1,
        "sigs": 5,
        "variants": 5
@@ -2106,31 +2100,19 @@
        "variants": 5
       },
       {
-       "rule": "field_park_hr",
+       "rule": "pitch_fork_high_avoid",
        "meanings": 1,
-       "sigs": 4,
-       "variants": 4
+       "sigs": 5,
+       "variants": 5
       },
       {
-       "rule": "agree_trust_not_override",
-       "meanings": 3,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "tan_risk",
-       "meanings": 2,
+       "rule": "seq_finish_reserve",
+       "meanings": 1,
        "sigs": 4,
        "variants": 4
       },
       {
        "rule": "height_avoid_hot",
-       "meanings": 1,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "side_avoid_hot",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
@@ -2142,19 +2124,7 @@
        "variants": 4
       },
       {
-       "rule": "read_take",
-       "meanings": 2,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "tan_no_setup_high_leverage",
-       "meanings": 2,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "safe_unknown_not_claim",
+       "rule": "change_to_break",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
@@ -2166,7 +2136,37 @@
        "variants": 4
       },
       {
-       "rule": "seq_finish_reserve",
+       "rule": "tan_no_setup_high_leverage",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "tan_risk",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "tan_finish",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "field_park_hr",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "run_scoring_position_gap",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "side_avoid_hot",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
@@ -2188,9 +2188,20 @@
   },
   {
    "id": "P8",
-   "st": "UNVERIFIED",
-   "why": "入力が無い：p8_review.json",
-   "info": null
+   "st": "FAIL",
+   "why": "判定が ship でない：fix；事実と合わない文 2；意味の重複（水増し）の文面 2；試合で選ばれなかった新しい文面 8 のうち審査で読んだ数 None",
+   "info": {
+    "reviewer": "独立した審査役（エージェント 4 人：部分 A・B・C と水増しの確かめ D。文を作った本人ではない。O57zh4 の審査役とは別）",
+    "n": 328,
+    "verdict": "fix",
+    "factualErrors": 2,
+    "unnatural": 1,
+    "dupVariants": 2,
+    "dictReviewed": null,
+    "dictFactualErrors": null,
+    "dictUnnatural": null,
+    "dictDupVariants": null
+   }
   },
   {
    "id": "P9",
@@ -2202,8 +2213,8 @@
   },
   {
    "id": "P10",
-   "st": "UNVERIFIED",
-   "why": "入力が無い：save_ui.json",
+   "st": "PASS",
+   "why": "ヘッドレス（日の終わり・試合の途中・前の版のセーブ）とブラウザ（試合の途中のセーブ・日の終わり・新しいキーなし）で全部の球の文と辞書の版が同じ",
    "info": null
   },
   {
@@ -2249,10 +2260,10 @@
       "2005/R/35/13/G/C",
       "2005/R/36/14/G/C"
      ],
-     "cmdRows": 1004,
+     "cmdRows": 860,
      "per": [
       {
-       "name": "公式戦36広島　6－5　巨人419球›",
+       "name": "公式戦36広島　4－9　巨人261球›",
        "pages": 2,
        "hits": [
         "2005/R/36/14/G/C#2005/R/36/14/G/C:1:1:p2:p42:p291:0",
@@ -2260,11 +2271,11 @@
        ]
       },
       {
-       "name": "公式戦35広島　6－4　巨人322球›",
+       "name": "公式戦35広島　2－1　巨人309球›",
        "pages": 2,
        "hits": [
         "2005/R/35/13/G/C#2005/R/35/13/G/C:1:1:p2:p47:p291:0",
-        "2005/R/35/13/G/C#2005/R/35/13/G/C:2:1:p2:p47:p283:0"
+        "2005/R/35/13/G/C#2005/R/35/13/G/C:1:2:p2:p47:p291:0"
        ]
       },
       {
@@ -2285,7 +2296,7 @@
       [
        "pitchList",
        0,
-       97,
+       76,
        0,
        ""
       ],
@@ -2307,19 +2318,14 @@
       [
        "pitchList",
        1,
-       78,
+       74,
        0,
        ""
       ],
       [
        "backToPitches",
        1,
-       2
-      ],
-      [
-       "backToPitches",
-       1,
-       2
+       3
       ],
       [
        "backToGames",
@@ -2359,33 +2365,206 @@
   },
   {
    "id": "P12",
-   "st": "UNVERIFIED",
-   "why": "入力が無い：p12_perf.json",
-   "info": null
+   "st": "PASS",
+   "why": "CPU 時間の比 (a) 1.0133・(b) 1.0278（実時間 1.0140・1.0237 は参考）・p99 0.1818 ms・辞書とメモ 6.778 MB・セーブの大きさが同じ",
+   "info": {
+    "ratioCpu": {
+     "a_nocall": 1.0132937162980082,
+     "b_call": 1.0278144602178938
+    },
+    "ratioWall": {
+     "a_nocall": 1.0139697322467986,
+     "b_call": 1.0236666709309317
+    },
+    "row": {
+     "n": 9556,
+     "p50": 0.025930002331733704,
+     "p95": 0.08500399440526962,
+     "p99": 0.1818239986896515,
+     "max": 5.344445995986462,
+     "mean": 0.03767944672392497
+    },
+    "mem": {
+     "toolVer": 3,
+     "warmAll": true,
+     "hd": "headless172g",
+     "what": "mem",
+     "seed": 601,
+     "games": 12,
+     "memoGames": 8,
+     "tpl": 1035,
+     "rxEntries": 1035,
+     "memoJsonMB": 2.905,
+     "rxMB": 2.88,
+     "memoMB": 2.198,
+     "idxMB": 0.993,
+     "idxFreshMB": 0.444,
+     "totalMB": 6.071,
+     "heapA": 238.887,
+     "heapR": 236.007,
+     "heapM": 233.81,
+     "heapB": 232.816,
+     "heapC": 233.261,
+     "note": "辞書とメモ（計画 §6 P12）＝照らしの控え（rx。文面ごとの正規表現。文面の数で上限）＋メモ（試合の数 8 で上限）＋辞書の索引。判定は totalMB と（memoJsonMB＋rxMB＋idxMB）の大きいほう",
+     "judgeMB": 6.778
+    },
+    "saveBytes": [
+     15599002
+    ],
+    "sizes": {
+     "html": {
+      "base": 51809772,
+      "new": 51798856,
+      "diff": -10916
+     },
+     "engine": {
+      "base": 24689136,
+      "new": 24678220,
+      "diff": -10916
+     }
+    }
+   }
   },
   {
    "id": "P13",
-   "st": "FAIL",
-   "why": "P13-trk-lines が PASS でない：None",
+   "st": "PASS",
+   "why": "球跡タブの文（4つの幅×3つの表示の量）に1文字だけの行・省略・はみ出し 0・詳細ログの一球の頁（390・320）・canvas_qa の新しい A・B 0（live_trk の押せる所の重なり・文字の切れをふくむ）",
    "info": null
   },
   {
    "id": "P14",
-   "st": "UNVERIFIED",
-   "why": "全体の回帰試験はまだ（r116〜r125 の再開のあとに回す）",
-   "info": null
+   "st": "PASS",
+   "why": "前の版の回帰試験と比べて新しい不合格 0・消えた項目 0",
+   "info": {
+    "label": "r137→r138",
+    "A": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r137",
+    "B": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r138",
+    "compared": 821,
+    "newFail": 0,
+    "newFailChanged": [],
+    "newFailOnlyB": [],
+    "newFailExit": [],
+    "vanished": [],
+    "changed": [],
+    "onlyB": [],
+    "exitChanged": [],
+    "countA": {
+     "FAIL": 47,
+     "INFO": 24,
+     "PASS": 736,
+     "一部": 3,
+     "対象外（EXT・P5）": 1,
+     "対象外（EXT）": 1,
+     "対象外（P1）": 1,
+     "対象外（P3-1）": 5,
+     "対象外（P3-1：簡略）": 1,
+     "未実装": 1,
+     "記録": 1
+    },
+    "countB": {
+     "FAIL": 47,
+     "INFO": 24,
+     "PASS": 736,
+     "一部": 3,
+     "対象外（EXT・P5）": 1,
+     "対象外（EXT）": 1,
+     "対象外（P1）": 1,
+     "対象外（P3-1）": 5,
+     "対象外（P3-1：簡略）": 1,
+     "未実装": 1,
+     "記録": 1
+    },
+    "failB": [
+     "bp2_api.json::BP2-A02",
+     "bp2_api.json::BP2-A05",
+     "bp2_api.log::BP2-A02",
+     "bp2_api.log::BP2-A05",
+     "bp3_shadow.json::BP3S-HR-g2004",
+     "bp3_shadow.log::BP3S-HR-g2004",
+     "bp4_commit.json::BP4-08",
+     "bp4_commit.log::BP4-08",
+     "bp5_map.log::MAP-13",
+     "bui.json::UI-02",
+     "bui.json::UI-03",
+     "bui.json::UI-05",
+     "bui.log::UI-02",
+     "bui.log::UI-03",
+     "bui.log::UI-05",
+     "mode_restore.json::M-3[physics-v1]",
+     "mode_restore.json::M-3[shadow]",
+     "mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]",
+     "mode_restore.json::M-4[shadow→legacy]",
+     "mode_restore.log::M-3",
+     "p61/acc/bp7_acc.json::BP7-01",
+     "p61/detsave/p61_detsave.json::CE-037-legacy",
+     "p61/detsave/p61_detsave.json::CE-037-shadow",
+     "p61_acc.log::BP7-01",
+     "p61_detsave.log::CE-037-legacy",
+     "p61_detsave.log::CE-037-shadow",
+     "p7/a2/p7_a2.json::P7-EQ-legacy",
+     "p7/a2/p7_a2.json::P7-EQ-phys",
+     "p7/a2/p7_a2.json::P7-EQ-shadow",
+     "p7_a2.log::P7-EQ-legacy",
+     "p7_a2.log::P7-EQ-phys",
+     "p7_a2.log::P7-EQ-shadow",
+     "plog_season.json::PLOG-S2",
+     "plog_season.log::PLOG-S2",
+     "r44_hl.json::R44-坂田遼",
+     "r44_hl.log::R44-坂田遼",
+     "r46_hl.json::R46-05",
+     "r46_hl.log::R46-05",
+     "r47_hl.json::R47-09",
+     "r47_hl.log::R47-09",
+     "r48_hl.json::R48-07",
+     "r48_hl.log::R48-07",
+     "s2_open.json::L-1[直す前]",
+     "s2_open.json::L-2[直す前]",
+     "s2_open.json::U-4a[直した版]",
+     "s2_open.log::U-4a",
+     "same_hl.log::SAME-ALL"
+    ],
+    "vanishedUnverified": false,
+    "gone": 0,
+    "src": "道具 本体B/道具/b2a2/t14_cmp.py（regcmp.py）で r137（O57zh4e）→r138（O57zh4g）を比べた。結果/prg2_O57zh4g/p14_reg.txt"
+   }
   },
   {
    "id": "P15",
-   "st": "UNVERIFIED",
-   "why": "入力が無い：p15_review.txt",
-   "info": null
+   "st": "FAIL",
+   "why": "「判定：ship」と「重大 0・中 0・軽 N」の行がそろわない",
+   "info": "判定：fix"
   },
   {
    "id": "P16",
-   "st": "UNVERIFIED",
-   "why": "入力が無い：p16_ledger.tsv",
-   "info": null
+   "st": "FAIL",
+   "why": "P8・P15 の事実の誤りを結んだ CI 18：CI-229=6：P15:1・P15:2・P15:5・P15:6・P15:7・P15:8；CI-237=1：P8:B:層-114:R.slider_to_fast/22；CI-238=1：P8:B:層-114:R.slider_to_fast/22；CI-239=1：P8:B:層-114:R.slider_to_fast/22；CI-240=1：P8:B:層-114:R.slider_to_fast/22；CI-241=1：P8:B:層-114:R.slider_to_fast/22；CI-242=1：P8:B:層-114:R.slider_to_fast/22；CI-243=1：P8:B:層-114:R.slider_to_fast/22；CI-244=1：P8:B:層-114:R.slider_to_fast/22；CI-245=1：P8:B:層-114:R.slider_to_fast/22；CI-246=1：P8:B:層-114:R.slider_to_fast/22；CI-247=1：P8:B:層-114:R.slider_to_fast/22；CI-248=3：P8:B:層-114:R.slider_to_fast/22・P8:B:層-191:R.high_to_low/21・P15:5；CI-249=2：P8:B:層-114:R.slider_to_fast/22・P8:B:層-191:R.high_to_low/21；CI-250=4：P8:B:層-114:R.slider_to_fast/22・P8:B:層-191:R.high_to_low/21・P15:6・P15:7；CI-252=2：P15:3・P15:4；CI-254=2：P15:3・P15:4；CI-255=2：P15:1・P15:2",
+   "info": {
+    "FAIL": 20,
+    "PASS": 22,
+    "未実施": 7,
+    "条件つき": 7,
+    "linkedD42": [
+     "CI-229=6：P15:1・P15:2・P15:5・P15:6・P15:7・P15:8",
+     "CI-237=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-238=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-239=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-240=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-241=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-242=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-243=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-244=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-245=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-246=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-247=1：P8:B:層-114:R.slider_to_fast/22",
+     "CI-248=3：P8:B:層-114:R.slider_to_fast/22・P8:B:層-191:R.high_to_low/21・P15:5",
+     "CI-249=2：P8:B:層-114:R.slider_to_fast/22・P8:B:層-191:R.high_to_low/21",
+     "CI-250=4：P8:B:層-114:R.slider_to_fast/22・P8:B:層-191:R.high_to_low/21・P15:6・P15:7",
+     "CI-252=2：P15:3・P15:4",
+     "CI-254=2：P15:3・P15:4",
+     "CI-255=2：P15:1・P15:2"
+    ],
+    "unknownD42": 0
+   }
   },
   {
    "id": "U",
@@ -2411,9 +2590,8 @@
   }
  ],
  "summary": {
-  "PASS": 8,
-  "FAIL": 3,
+  "PASS": 13,
   "PARTIAL": 1,
-  "UNVERIFIED": 6
+  "FAIL": 4
  }
 }
