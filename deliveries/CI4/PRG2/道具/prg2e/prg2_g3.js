@@ -14,6 +14,11 @@
 //  記録の文は、その規則の文面のどれか（差し込みが全部そろう物）を当てた物（1035 はどの文面も記録の文にしうる）。
 //  ゲームの状態・記録・乱数には触らない（索引の控えと PRG2_ST の数だけが動く。試験のプロセスの中だけ）。
 //  使い方：node prg2_g3.js <headlessDir> <out.json>（prg2_unit.js も同じ G3_SRC を読む）。書いた時刻はファイルの保存の時刻を見ること。
+// D45（PRG-2.4・O57zh4f の組み立て・試験の前）：(1) P5 の線に季節の道具（prg2_season.js D45）と同じ p1〜p5 を足した。p1＝前の球の語と軌道の語（前の球と軌道を比べる主張）、
+//   p2＝「異なる変化方向」の語で (B)（前の球の実投球がチェンジアップ・指定の球でない・チェンジアップと今の球の変化の向きの角度の差 45 度以上）を満たさない、
+//   p3＝「ボール先行」の語でカウントが b>s でない、p4＝「第二の決め球」のすぐあとに球種の名、p5＝記録の文（もどった文）の文面が D45 で除いた物（XSEQ-01-1〜3・TSU-13）。
+//   (2) 条件つきの除外 brk（PAIR-07-1〜5）を持つ規則（change_to_break）は、前の球の球種を 2 つ（要求の球種と別の 1 つ）でなく 8 つ全部で掃く（前の球の球種 8×要求の球種 8）。
+//   ほかの規則の掃き方は D44 と同じ（数は前の版とくらべられる）。G3 の前の球は指定の球にならない（pF は偽）。
 const fs = require('fs'), path = require('path');
 const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   const TYPES = ['st', 'sl', 'cv', 'fk', 'ch', 'sk', 'sh', 'ct'].filter(t => PT_N[t]), KS = ['swing', 'strike', 'foul', 'ball'];
@@ -24,11 +29,16 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
     [new RegExp('前の球で[^。]*(?:取った|された|なった)(?:' + PTNR + ')'), 'hT', (pz, tz, pt, tt) => !pt || !tt || pt !== tt],
     [/(?:前の球|直前)[^。]*(?:同じ速度帯|速度帯の近い|速度帯は近い|速度帯[をは](?:大きく変え(?:ない|ず)|ほぼ保))/, 'hS', (pz, tz, pt, tt) => spd(pt, tt) !== true],
     [/(?:前の球|直前)[^。]*速度帯の(?:異なる|違う|ちがう)/, 'hD', (pz, tz, pt, tt) => spd(pt, tt) !== false]];
+  // D45：季節の道具（prg2_season.js）と同じ語と同じ比べ方
+  const P1_TRAJ = /似た軌道|同じような軌道|同じ軌道|軌道が[^。]*?重な|軌道を途中まで|途中まで[^。]*?軌道/, P1_PREV = /前の球|直前|1球前|一球前|ひとつ前の球|一つ前の球|その球|前球/;
+  const P2_DIR = /異なる変化方向|変化の向きが(?:違|異|ちが)|変化方向の(?:違|異|ちが)|変化の向きの(?:違|異|ちが)/, P3_BALL = /ボール(?:が|球が)?先行/, P4_FINP = new RegExp('第二の決め球(?:' + PTNR + ')');
+  const brkDeg = t => { const m = t && PT_M[t]; return m && (Math.abs(m[1]) + Math.abs(m[2]) > 0) ? Math.atan2(m[1], m[2]) * 180 / Math.PI : null; };
+  const P5_REC = new Set(['XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13']);
   const nm = (z, s) => { try { return String(lvCourse(z, s) || ''); } catch (e) { return ''; } };
   const vb = (z, s) => { const w = nm(z, s); return /高め/.test(w) ? 'H' : /低め/.test(w) ? 'L' : 'M'; }, hb = (z, s) => { const w = nm(z, s); return /内角/.test(w) ? 'I' : /外角/.test(w) ? 'O' : 'C'; };
   // P5 の線（prg2_season.js D42・D43 と同じ。前の球は同じ打席の 1 球前で、左右は同じ）
   const FINSAME = new Set(['TAN-01', 'TAN-11', 'XSEQ-10-1', 'XSEQ-10-2', 'XSEQ-10-3', 'TSU-13']), FINDIFF = new Set(['TSU-01', 'NIS-01', 'TAN-05']);
-  const p5 = (vt, ph, x, pv, A, vid) => { const out = [], tz = ph === 'agreement' ? x.ag[1] : x.req[1], tT = ph === 'agreement' ? x.ag[0] : x.req[0], pz = pv ? pv.z : null;
+  const p5 = (vt, ph, x, pv, A, vid, tid) => { const out = [], tz = ph === 'agreement' ? x.ag[1] : x.req[1], tT = ph === 'agreement' ? x.ag[0] : x.req[0], pz = pv ? pv.z : null;
     if (HRX.test(vt) && pz != null && vb(pz, x.side) === vb(tz, x.side)) out.push('e');
     if (SRX.test(vt) && pz != null && hb(pz, x.side) === hb(tz, x.side)) out.push('eSide');
     if (ph === 'agreement') { const sp = x.req[0] === x.ag[0], sz = x.req[1] === x.ag[1];
@@ -39,6 +49,11 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
     for (const [rx, k, bad] of HCL) if (rx.test(vt) && bad(pz, tz, pv ? pv.t : null, tT)) out.push(k);
     if (vid && FINSAME.has(vid)) { const T5 = X.tpl.get(vid), l5 = T5 ? prg2Capture(T5, vt) : null; if (!l5 || l5.finishPitch == null || l5.finishPitch === PT_N[tT]) out.push('hF'); }   // D44 の追記：hF
     if (vid && FINDIFF.has(vid)) { const T6 = X.tpl.get(vid), l6 = T6 ? prg2Capture(T6, vt) : null; if (!l6 || l6.finishPitch == null || l6.finishPitch !== PT_N[tT]) out.push('hW'); }   // D44 の追記 2：hW
+    if (P1_TRAJ.test(vt) && P1_PREV.test(vt)) out.push('p1');   // D45
+    if (P2_DIR.test(vt)) { const a = brkDeg('ch'), b = brkDeg(tT); if (!(pv && pv.t === 'ch' && a != null && b != null && Math.abs(a - b) >= 45)) out.push('p2'); }
+    if (P3_BALL.test(vt) && !(x.before[0] > x.before[1])) out.push('p3');
+    if (P4_FINP.test(vt)) out.push('p4');
+    if (tid && P5_REC.has(tid)) out.push('p5');
     return out; };
   // 1035 の finalEvidence は、選んだ候補で規則の目的（rule[5]。finalGoal は目的の値の積）が 0 より大きいときだけ理由に出す。
   //   コース・球種・前の球だけで決まる目的は、その形の場合だけを掃く（出ない形を数えない）。決まらない目的（cool・other・retained・alt など）はしぼらない。
@@ -70,14 +85,15 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   // 掃く規則：既存の文面に照らしのビットか、選ばない・条件つきの除外の物がある規則
   const fbKeys = typeof PRG2_TPL_FB !== 'undefined' ? new Set(Object.keys(PRG2_TPL_FB)) : new Set();
   const rules = []; for (const [code, R] of X.rules) { const ts = R.rule[6].map(tp => X.tpl.get(tp[0])).filter(Boolean); if (ts.some(T => prg2ClaimMask(X, T.text) || PRG2_SKIP_TPL.has(T.id) || fbKeys.has(T.id))) rules.push(code); }
-  const res = { rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, byRule: {}, ex: [] };
+  const res = { toolVer: 'D45', rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, byRule: {}, ex: [] };
   for (const code of rules) { const R = X.rules.get(code), ph = R.rule[3] === 'agreement' ? 'agreement' : 'request', st = { calls: 0, condOut: 0, forcedOnly: 0, skip: 0, slots: 0, bad: 0, kinds: {}, tpl: {} }; res.byRule[code] = st;
+    const brkR = R.rule[6].some(tp => typeof PRG2_TPL_FB !== 'undefined' && PRG2_TPL_FB[tp[0]] && PRG2_TPL_FB[tp[0]].brk);   // D45：PAIR-07 の規則は前の球の球種 8 つ
     const combos = ph === 'agreement' ? [['kept', 1], ['kept', 2], ['pitchOnly', 1], ['zoneOnly', 1], ['both', 1], ['pitchOnly', 2], ['zoneOnly', 2], ['both', 2]] : [['req', 0]];
     for (const side of ['R', 'L']) for (let tz = 0; tz <= 12; tz++) for (const tT of TYPES) for (const [cb, rj] of combos) {
       const oT = tT === 'st' ? 'cv' : 'st', oz = tz === 4 ? 0 : 4;
       const req = cb === 'req' || cb === 'kept' ? [tT, tz] : cb === 'pitchOnly' ? [oT, tz] : cb === 'zoneOnly' ? [tT, oz] : [oT, oz], ag = [tT, tz];
       for (const fin of (tT === 'fk' ? ['fk', 'st'] : ['fk', tT])) { const L = { pitch: PT_N[tT], zone: nm(tz, side), finishPitch: PT_N[fin], pitcher: '山田 太郎' };   // D44 の追記：{finishPitch} が要求の球種と同じ場合も掃く
-      const PVS = [null, ...[...Array(13).keys()].flatMap(pz => KS.flatMap(k => [{ z: pz, t: tT, k }, { z: pz, t: oT, k }]))];
+      const PT2 = brkR ? TYPES : [tT, oT], PVS = [null, ...[...Array(13).keys()].flatMap(pz => KS.flatMap(k => PT2.map(t => ({ z: pz, t, k }))))];
       for (const [cb0, cs0] of CNTS) for (const pv of (cb0 + cs0 === 0 ? [null] : PVS)) {
         L.prevPitch = pv ? PT_N[pv.t] : PT_N.sl; const n0 = cb0 + cs0 === 0 ? 1 : cb0 + cs0 + 1;
         for (const mask of [0, 1]) {
@@ -90,7 +106,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
             const o = prg2Reason({ code, template: T.id, text: orig, phase: ph }, 'G3', { has: () => false }, 'select', { atoms: A, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
             res.calls++; st.calls++; if (o.ok) continue;
             if (o.why === 'skip') { res.skip++; st.skip++; } else { res.slots++; st.slots++; }
-            const k5 = p5(o.text, ph, x, pv, A, o.variantId); if (!k5.length) continue;
+            const k5 = p5(o.text, ph, x, pv, A, o.variantId, T.id); if (!k5.length) continue;
             res.bad++; st.bad++; st.tpl[T.id] = (st.tpl[T.id] || 0) + 1; for (const k of k5) st.kinds[k] = (st.kinds[k] || 0) + 1;
             if (res.ex.length < 40 && !res.ex.some(e => e.code === code && e.kinds === k5.join('+'))) res.ex.push({ code, tpl: T.id, why: o.why, kinds: k5.join('+'), side, req, ag, reject: rj, pv, cnt: [cb0, cs0], mask, fin, text: o.text });
           } } } } } }

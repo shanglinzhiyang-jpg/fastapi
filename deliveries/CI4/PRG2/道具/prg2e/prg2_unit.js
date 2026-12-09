@@ -30,6 +30,14 @@
 //    G2 に (5) tsu_secondary_setup の finishSame（TSU-13。{pitch}＝{finishPitch}。adapted の条件で 2 ストライクの 4 つ。D44 の追記の審査の前は 8 つ）と、
 //       (6) finishDiff（TSU-01・NIS-01・TAN-05 の {finishPitch} が要求の球種と違う。tan_finish は 0-2・1-2〔審査の前は 2 ストライクの 4 つ〕、nis_finish は 2 ストライクの 4 つ、tsu_weapon は 12 のカウント全部）を足した。
 //       選んだ文が hF・hW にかからないこと。足した 10 規則の形が全部とおること。
+//  ・PRG-2.4 の D45（O57zh4f の組み立て・試験の前に足した。計画 §10 D45。厳しくする向きだけ）：
+//    F13 の選ばない既存の文面に XSEQ-01-1〜3・TSU-13 を足した（9 つ → 13）。
+//    F45B PAIR-07-1〜5 の条件つきの除外 (B)：前の球の球種 8×要求の球種 8×前の球が指定の球かどうか×段（要求・合意）で prg2TplFb を呼び、候補に残るのが
+//       「前の球がチェンジアップ・指定の球でない・要求（合意の段は合意）の球種が ct・sl・sh・sk」の 8 つ（段 2×球種 4）だけ。前の球の事実が無い時も外す。
+//       あわせて、選ぶ（select）で前の球がチェンジアップでない行は PAIR-07 を選ばず、記録に固定（record）では記録の文面のまま。
+//    F45D D45 で外した文面（drop 15 本）が索引に無く、外さなかった代わりの文面 5 本（R.seq_tunnel_pair/301〜304・R.tsu_secondary_setup/305）が索引にある。
+//       「ボール先行」の語を持つ新しい文面で requires behind の物は forbids に two を持つ。
+//    G3 は prg2_g3.js の版 D45（p1〜p5 の線と PAIR-07 の前の球の球種 8 つ）。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
 // CI4 PRG2 PRG-1：単体の試験（U・F は PRG-0 の prg0_unit.js を写した物）と PRG-1 の足し（計画 §6 U・P4、§10 D11・D13・D13 の追記）。
@@ -147,7 +155,7 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
   put('F8b_exception_kinds_no_reason', ['select', 'record'].every(m => f8[m].length === 1 && f8[m][0] === 'F8:9') && f8.alog.slice(0, 4).every(n => n === 0) && f8.alog[4] > 0 && f8.liveSame && f8.liveCtrl, f8);
   // F13（計画 §10 D16。PRG-0 の P8 の指摘）：選ばない既存の文面 9 つ。選ぶ（select）では、記録の文面がそれでも、ほかの文面を履歴で全部除いても選ばれない。
   //   記録の文面に固定する（record）では記録の文面のまま。候補がほかに無いときは記録の文（why skip）。試験の側の一覧はエンジンの一覧を読まずに書く。
-  const SKIP = ['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2'];
+  const SKIP = ['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2', 'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13'];   // D45：4 つ足した
   const f13 = E(`(() => { const X = prg2Index(), L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: 'フォーク', zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, out = { n: 0, found: 0, selBad: [], recBad: [], allExclBad: [], skipWhy: 0 };
     for (const id of ${JSON.stringify(SKIP)}) { const T = X.tpl.get(id); if (!T) continue; out.found++; const code = [...X.rules.keys()].find(k => X.rules.get(k).rule === T.rule);
       const lab = {}; for (const k of T.slots) lab[k] = L[k]; const r = { code, template: id, text: prg2Fill(T.text, lab), phase: T.rule[3] === 'agreement' ? 'agreement' : 'request' };
@@ -158,6 +166,34 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
         const c = prg2Reason(r2, 'F13b:' + id, { has: t => t !== target }, 'select', null); if (c.ok && c.variantId === id) out.allExclBad.push(id); break; } }
     return out; })()`);
   put('F13_skip_templates_not_selected', f13.found === SKIP.length && f13.n === SKIP.length && !f13.selBad.length && !f13.recBad.length && !f13.allExclBad.length, f13);
+  // F45B（D45 の (B)）：PAIR-07-1〜5 の条件つきの除外。試験の側の期待は角度を PT_M から計算せずに、計画 D45 の表（ch→ct・sl・sh・sk が残る）で書く
+  const f45b = E(`(() => { const T8 = ['st', 'sl', 'cv', 'fk', 'ch', 'sk', 'sh', 'ct'], KEEP = new Set(['ct', 'sl', 'sh', 'sk']), out = { n: 0, kept: [], bad: [], noFacts: 0, sel: { n: 0, bad: [] }, rec: { n: 0, bad: [] } };
+    for (const id of ['PAIR-07-1', 'PAIR-07-2', 'PAIR-07-3', 'PAIR-07-4', 'PAIR-07-5']) {
+      if (prg2TplFb(id, {}, null, 'request') !== true || prg2TplFb(id, {}, { facts: null }, 'request') !== true) out.bad.push({ id, why: 'no facts not excluded' }); else out.noFacts++;
+      for (const ph of ['request', 'agreement']) for (const pT of [...T8, null]) for (const pF of [false, true]) for (const t of T8) {
+        const fx = { pT, pF, rT: ph === 'agreement' ? 'st' : t, aT: ph === 'agreement' ? t : 'st' }, ex = prg2TplFb(id, {}, { facts: fx }, ph), want = !(pT === 'ch' && !pF && KEEP.has(t));
+        out.n++; if (ex !== want) out.bad.push({ id, ph, pT, pF, t, ex }); else if (!ex && id === 'PAIR-07-1') out.kept.push(ph + ':' + pT + '>' + t); } }
+    // 選ぶ・記録に固定：change_to_break の記録の文面 PAIR-07-1、要求はスライダー。前の球がチェンジアップ（指定でない）なら候補に残りうる。ほかの球種・指定の球なら選ばない
+    const X = prg2Index(), T = X.tpl.get('PAIR-07-1'), L = { pitch: PT_N.sl, prevPitch: PT_N.ch, finishPitch: PT_N.fk, zone: lvCourse(7, 'R'), pitcher: '山田 太郎' }, lab = {}; for (const k of T.slots) lab[k] = L[k];
+    const r = { code: 'change_to_break', template: T.id, text: prg2Fill(T.text, lab), phase: 'request' };
+    for (const pT of T8) for (const pF of [0, 1]) { const x = { side: 'R', req: ['sl', 7], ag: ['sl', 7], before: [1, 1], n: 3 }, F = prg2Facts(x, { z: 3, t: pT, k: 'ball', f: pF }), A = prg2Atoms(x, { t: pT, z: 3, k: 'ball', az: 3 }, null, null);
+      const o = prg2Reason(r, 'F14:' + pT + pF, { has: () => false }, 'select', { atoms: A, slots: prg2RowSlots(x), usedT: new Set(), usedM: new Set(), facts: F }); out.sel.n++;
+      if (!(pT === 'ch' && !pF) && /^PAIR-07/.test(String(o.variantId)) && o.ok) out.sel.bad.push({ pT, pF, got: o.variantId });
+      if (!o.ok && /異なる変化方向/.test(String(o.text)) && !(pT === 'ch' && !pF)) out.sel.bad.push({ pT, pF, why: 'fallback ' + o.why });
+      const b = prg2Reason(r, 'F14r:' + pT + pF, { has: () => false }, 'record', { atoms: A, slots: prg2RowSlots(x), usedT: new Set(), usedM: new Set(), facts: F }); out.rec.n++; if (b.variantId !== T.id || b.text !== r.text) out.rec.bad.push({ pT, pF, got: b.variantId }); }
+    return out; })()`);
+  put('F45B_D45_pair07_direction', f45b.n === 5 * 2 * 9 * 2 * 8 && !f45b.bad.length && f45b.noFacts === 5 && f45b.kept.length === 8 && f45b.sel.n === 16 && !f45b.sel.bad.length && f45b.rec.n === 16 && !f45b.rec.bad.length, f45b);
+  // F45D（D45 の辞書）：外した文面が索引に無く、代わりの文面がある。「ボール先行」の新しい文面で requires behind の物は forbids two を持つ
+  const DROP45 = ['R.seq_tunnel_pair/1', 'R.seq_tunnel_pair/2', 'R.seq_tunnel_pair/3', 'R.seq_tunnel_pair/4', 'R.seq_tunnel_pair/101', 'R.seq_tunnel_pair/102', 'R.seq_tunnel_pair/103', 'S.hid_recover/3', 'R.read_low/201',
+    'R.pitch_fork_high_avoid/201', 'R.seq_same_zone_new_shape/21', 'S.tan_samecount/1', 'R.two_ball_zone/102', 'R.agree_reject_risky/101', 'R.agree_reject_risky/102'], ADD45 = ['R.seq_tunnel_pair/301', 'R.seq_tunnel_pair/302', 'R.seq_tunnel_pair/303', 'R.seq_tunnel_pair/304', 'R.tsu_secondary_setup/305'];
+  const f45d = E(`(() => { const X = prg2Index(), out = { dropLeft: [], addMissing: [], ball: 0, ballBad: [] };
+    for (const id of ${JSON.stringify(DROP45)}) if (X.newIds.has(id)) out.dropLeft.push(id);
+    for (const id of ${JSON.stringify(ADD45)}) if (!X.newIds.has(id)) out.addMissing.push(id);
+    const all = []; for (const [, vs] of X.newR) all.push(...vs); for (const [, ms] of X.anchor) for (const M of ms) all.push(...M.vars);
+    const seen = new Set(); for (const V of all) { if (seen.has(V.id)) continue; seen.add(V.id); if (!/ボール(?:が|球が)?先行/.test(V.text)) continue; out.ball++;
+      if ((V.req || []).includes('behind') && !(V.fb || []).includes('two')) out.ballBad.push(V.id); }
+    return out; })()`);
+  put('F45D_D45_dictionary', !f45d.dropLeft.length && !f45d.addMissing.length && f45d.ball > 0 && !f45d.ballBad.length, f45d);
   // F9：投げる前と投げたあと（全部の行）。生中継の試合の記録の参照（CI4_LIVE）を写しの ctx に置いて、prg2LiveWhy に投げる前の判断の形（d.audit）を渡す
   const f9 = E(`(() => { const g = window.__G0, rows = g.rows, ctx = {}; let n = 0, nNew = 0, bad = []; PRG2_MEMO.clear(); const nf0 = PRG2_ST.liveNoFacts;
     const after = prg2Game({ key: g.key, rows }, 'select');
