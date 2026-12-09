@@ -1,0 +1,94 @@
+{
+ "dict": "prg2-d2.4",
+ "existing": {
+  "meanings": 415,
+  "variants": 1035
+ },
+ "added": {
+  "meanings": 47,
+  "variants": 364
+ },
+ "invalid": 0,
+ "dupRejected": {
+  "exact": 0,
+  "slot": 0,
+  "order": 0,
+  "jaccard": 0
+ },
+ "existingDupPairs": {
+  "withinRule": 1350,
+  "crossRule": 0
+ },
+ "near": {
+  "clusters": 205,
+  "members": 825,
+  "pairs": 1350,
+  "existingPairs": 1350,
+  "newInClusters": 0
+ },
+ "rejected": 1052,
+ "proposed": {
+  "meanings": 144,
+  "variants": 1319
+ },
+ "dirs": {
+  "新": {
+   "meanings": 30,
+   "variants": 526
+  },
+  "新2": {
+   "meanings": 114,
+   "variants": 737
+  },
+  "新3": {
+   "meanings": 0,
+   "variants": 25
+  },
+  "新4": {
+   "meanings": 0,
+   "variants": 31
+  }
+ },
+ "overlay": {
+  "forbids": 16,
+  "drop": 23
+ },
+ "registered": 1399,
+ "meaningCodes": 462,
+ "byFamily": {
+  "R": 289,
+  "G": 7,
+  "O": 2,
+  "S": 66
+ },
+ "meaningsByFamily": {
+  "G": 7,
+  "O": 1,
+  "S": 39
+ },
+ "withForbids": 16,
+ "rejectedByKind": {
+  "上書き（D40）": 23,
+  "版7(25)": 35,
+  "版7(23)": 14,
+  "版4(10)": 21,
+  "O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）": 13,
+  "O. の意味は状況の原子を requires に持つ（版3": 1,
+  "版4(13)": 738,
+  "版4(14)": 2,
+  "版6(22)": 2,
+  "版6(21)": 45,
+  "版5(16)": 24,
+  "登録されていない意味": 13,
+  "事実の語に根拠の原子が無い": 1,
+  "版4(9)・版6": 47,
+  "版5(17)・版6": 5,
+  "版4": 62,
+  "版7(24)": 6
+ },
+ "gateDup": {
+  "言いかえ（規則ごと）": 47,
+  "言いかえ（ふくまれる）": 5,
+  "版7(24)": 6
+ }
+}

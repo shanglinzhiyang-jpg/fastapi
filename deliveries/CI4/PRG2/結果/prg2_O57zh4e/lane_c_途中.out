@@ -1,0 +1,22 @@
+==> sh_O57zh4e_d1 14:09:04 others=[1]
+EXIT sh_O57zh4e_d1 0 end=14:09:39 others_end=[4]
+{"file":"dot-npb.O57zh4e.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[55,28,45,527,32,51],"errors":[]}
+==> sh_O57zh3f_d1 14:09:39 others=[4]
+EXIT sh_O57zh3f_d1 0 end=14:10:59 others_end=[4]
+{"file":"dot-npb.O57zh3f.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[60,40,53,34,662,48],"errors":[]}
+==> sh_O57zh4e_d0 14:10:59 others=[4]
+EXIT sh_O57zh4e_d0 0 end=14:13:58 others_end=[3]
+{"file":"dot-npb.O57zh4e.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+==> sh_O57zh3f_d0 14:13:58 others=[3]
+EXIT sh_O57zh3f_d0 0 end=14:17:02 others_end=[3]
+{"file":"dot-npb.O57zh3f.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+B2A_COMPOSE state {"same": true, "diff": 0}
+==> qa_O57zh3f 14:17:02 others=[3]
+EXIT qa_O57zh3f 0 end=14:19:30 others_end=[3]
+==> qa_O57zh4e 14:19:30 others=[3]
+EXIT qa_O57zh4e 0 end=14:22:24 others_end=[3]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D22 → after A0/B18/C402/D20  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> ui 14:22:24 others=[3]
