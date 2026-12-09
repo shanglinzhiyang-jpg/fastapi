@@ -51,6 +51,6 @@ const strip = r => { const o = Object.assign({}, r); delete o.ok; delete o.ms; d
   res.sec = Math.round((Date.now() - t0) / 1000);
   res.pass = res.diff === 0 && res.recDiff === 0 && res.compared > 0 && Object.values(res.modes).every(m => m.games >= Math.min(maxG, 1) && m.lazy[0] === 'function' && m.lazy[1] === 'undefined');
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
-  console.log('PRG2_EQUIV', res.pass ? 'PASS' : 'FAIL', JSON.stringify({ diff: res.diff, recDiff: res.recDiff, compared: res.compared, modes: Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, lazy: m.lazy }])) }));
+  process.stdout.write('PRG2_EQUIV ' + (res.pass ? 'PASS' : 'FAIL') + ' ' + JSON.stringify({ diff: res.diff, recDiff: res.recDiff, compared: res.compared, modes: Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, lazy: m.lazy }])) }));
   process.exit(0);
-})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
+})().catch(e => { process.stderr.write('ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // quiet のヘッドレスは console.error を飲むので stderr に直に書く

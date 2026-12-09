@@ -1,0 +1,20 @@
+INFO T2 G_2004 -1785604s
+INFO T2 T_2011 -1785604s
+INFO T2 H_2007 -1785604s
+INFO T2 custom_C_2016_events -1785604s
+FAIL T2_newSeason_strict {"distinct":true,"cases":[{"tag":"G_2004","cfg":{"team":"G"},"team":"G","year":2004,"wantEvents":false,"lgYear":null,"day":2,"date0":"2004-04-01","yearDate":2004,"optEv":"off","events":false,"npbCfg":{"lucky":"auto"},"warnings":[],"before":{"mode":"strict","inSave":true,"key":"strict","myGames":0,"Sy":null},"after":{"mode":"strict","inSave":true,"Sy":2004,"date":"2004-04-04","myGames":2}},{"tag":"
+INFO T3 2004/601/default -1785604s
+INFO T3 2004/601/legacy -1785604s
+INFO T3 2011/602/default -1785604s
+INFO T3 2011/602/legacy -1785604s
+PASS T3_same_as_base [{"y":2004,"seed":601,"mode":"default","new":{"m0":"strict","i0":true,"m1":"strict","i1":true,"save":"8c5e812e82c81e9e","bytes":9585995,"rng":"1430066483","hasKey":true,"myGames":30,"y":2004},"base":{"m0":"strict","i0":true,"m1":"strict","i1":true,"save":"8c5e812e82c81e9e","bytes":9585995,"rng":"1430066483","hasKey":true,"myGames":30,"y":2004},"modeOk":true,"same":true},{"y":2004,"seed":601,"mode"
+PASS T4_old_save_legacy {"made":{"mode":"legacy","inSave":false},"file":{"sha16":"5659769755f48bc3","bytes":6413728,"hasKey":false},"fileHasKey":false,"games0":3,"baseLoad":{"mode":"legacy","inSave":false},"baseAfter":{"mode":"legacy","inSave":false},"newLoad":{"mode":"legacy","inSave":false},"newAfter":{"mode":"legacy","inSave":false},"base":{"save":"f2fde04899c531aa","bytes":8375298,"rng":"3228616858","hasKey":false,"m
+INFO T4 -1785604s
+PASS U1_new_league_strict {"after":"strict","made":true}
+PASS U2_existing_keyless_stays {"after":null,"same":true}
+PASS U3_create_false_untouched {"after":null}
+PASS U4_shadow_stays {"after":"shadow"}
+PASS U5_no_league_create_false {"ret":null,"npb":null}
+PASS T5_okN {"new":{"createFalse":{"ret":null,"same":true,"key":null,"arr":true},"createTrue":{"rebuilt":true,"playersObj":true,"teamsObj":true,"nPlayers":820,"key":"strict","getCi4Mode":{"mode":"strict","inSave":true}},"teamsArrRef":{"rebuilt":true,"key":"strict"}},"base":{"createFalse":{"ret":null,"same":true,"key":null,"arr":true},"createTrue":{"rebuilt":true,"playersObj":true,"teamsObj":true,"nPlayers":82
+INFO T5 -1785604s
+B2A6_HL 8/9 FAIL T2_newSeason_strict

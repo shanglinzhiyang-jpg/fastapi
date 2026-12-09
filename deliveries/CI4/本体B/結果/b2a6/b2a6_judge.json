@@ -1,0 +1,733 @@
+[
+ {
+  "id": "T1",
+  "st": "PASS",
+  "why": "exit 0・refused／WARNING 0・ガードが土台と同じ（凍結区間の sha256 も同じ）・モジュールの差 zzci4b・zzci4d・ヘッドレスの差 README.md・engine.js・乱数を呼ぶ所 0",
+  "info": {
+   "moduleDiff": [
+    "tm_O53_99_zzci4b.js",
+    "tm_O53_99_zzci4d.js"
+   ],
+   "headlessDiff": [
+    "README.md",
+    "engine.js"
+   ],
+   "rngGrep": 0,
+   "rbcExit": 0,
+   "refusedOrWarning": 0,
+   "sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+  }
+ },
+ {
+  "id": "T2",
+  "st": "PASS",
+  "why": "4つの別々の設定（G_2004→2004-04-01・T_2011→2011-04-01・H_2007→2007-04-01・custom_C_2016_events→2016-04-01）で最初の試合の前に strict・inSave 真、dateOf・lgYear・最初の試合のあとの N.S.y が設定の年",
+  "info": [
+   {
+    "tag": "G_2004",
+    "year": 2004,
+    "lgYear": null,
+    "yearDate": 2004,
+    "date0": "2004-04-01",
+    "optEv": "off",
+    "before": {
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "Sy": null
+    },
+    "after": {
+     "mode": "strict",
+     "inSave": true,
+     "Sy": 2004,
+     "date": "2004-04-04",
+     "myGames": 2,
+     "gamesAdvanced": 2,
+     "advWarnings": [
+      "1試合の予定が2試合になった（シーズンの区切り）"
+     ]
+    }
+   },
+   {
+    "tag": "T_2011",
+    "year": 2011,
+    "lgYear": 2011,
+    "yearDate": 2011,
+    "date0": "2011-04-01",
+    "optEv": "off",
+    "before": {
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "Sy": null
+    },
+    "after": {
+     "mode": "strict",
+     "inSave": true,
+     "Sy": 2011,
+     "date": "2011-04-04",
+     "myGames": 2,
+     "gamesAdvanced": 2,
+     "advWarnings": [
+      "1試合の予定が2試合になった（シーズンの区切り）"
+     ]
+    }
+   },
+   {
+    "tag": "H_2007",
+    "year": 2007,
+    "lgYear": 2007,
+    "yearDate": 2007,
+    "date0": "2007-04-01",
+    "optEv": "off",
+    "before": {
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "Sy": null
+    },
+    "after": {
+     "mode": "strict",
+     "inSave": true,
+     "Sy": 2007,
+     "date": "2007-04-04",
+     "myGames": 2,
+     "gamesAdvanced": 2,
+     "advWarnings": [
+      "1試合の予定が2試合になった（シーズンの区切り）"
+     ]
+    }
+   },
+   {
+    "tag": "custom_C_2016_events",
+    "year": 2016,
+    "lgYear": 2016,
+    "yearDate": 2016,
+    "date0": "2016-04-01",
+    "optEv": "auto",
+    "before": {
+     "mode": "strict",
+     "inSave": true,
+     "key": "strict",
+     "myGames": 0,
+     "Sy": null
+    },
+    "after": {
+     "mode": "strict",
+     "inSave": true,
+     "Sy": 2016,
+     "date": "2016-04-04",
+     "myGames": 2,
+     "gamesAdvanced": 2,
+     "advWarnings": [
+      "1試合の予定が2試合になった（シーズンの区切り）"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "T3",
+  "st": "PASS",
+  "why": "新版と土台で、既定（strict）・setCi4Mode legacy の 30 試合（2004／601・2011／602）のセーブの文字・乱数の状態が同じ（モードも出力で確かめた）",
+  "info": [
+   {
+    "y": 2004,
+    "seed": 601,
+    "mode": "default",
+    "save": "8c5e812e82c81e9e",
+    "rng": "1430066483"
+   },
+   {
+    "y": 2004,
+    "seed": 601,
+    "mode": "legacy",
+    "save": "05aa2bdcac308825",
+    "rng": "3481121923"
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "mode": "default",
+    "save": "731b1521458b4703",
+    "rng": "4261015818"
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "mode": "legacy",
+    "save": "e3ac0f54bad57800",
+    "rng": "2958080798"
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "st": "PASS",
+  "why": "土台のキーの無いセーブを新版で読むと legacy・inSave 偽、10 試合のあとも legacy で、セーブの文字・乱数が土台と同じ・キーが増えない",
+  "info": {
+   "newLoad": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "save": "f2fde04899c531aa",
+   "rng": "3228616858"
+  }
+ },
+ {
+  "id": "T5",
+  "st": "PASS",
+  "why": "N.L.players が配列のリーグ（create 真）：元の getN が作りなおし、新版は strict を置く・土台は置かない（直ったことの確かめ）。create 偽は両方とも null で何も変えない。新版で U1〜U5 が全部通る",
+  "info": {
+   "new": {
+    "createFalse": {
+     "ret": null,
+     "same": true,
+     "key": null,
+     "arr": true
+    },
+    "createTrue": {
+     "rebuilt": true,
+     "playersObj": true,
+     "teamsObj": true,
+     "nPlayers": 820,
+     "key": "strict",
+     "getCi4Mode": {
+      "mode": "strict",
+      "inSave": true
+     }
+    },
+    "teamsArrRef": {
+     "rebuilt": true,
+     "key": "strict"
+    }
+   },
+   "base": {
+    "createFalse": {
+     "ret": null,
+     "same": true,
+     "key": null,
+     "arr": true
+    },
+    "createTrue": {
+     "rebuilt": true,
+     "playersObj": true,
+     "teamsObj": true,
+     "nPlayers": 820,
+     "key": null,
+     "getCi4Mode": {
+      "mode": "legacy",
+      "inSave": false
+     }
+    },
+    "teamsArrRef": {
+     "rebuilt": true,
+     "key": null
+    }
+   },
+   "U": {
+    "U1_new_league_strict": true,
+    "U2_existing_keyless_stays": true,
+    "U3_create_false_untouched": true,
+    "U4_shadow_stays": true,
+    "U5_no_league_create_false": true
+   }
+  }
+ },
+ {
+  "id": "T6",
+  "st": "FAIL",
+  "why": "通らない：T6d[320]・T6d[360]・T6d[390]・T6d[412]",
+  "info": {
+   "T6d[320]": {
+    "text": {
+     "new": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     },
+     "old": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     }
+    },
+    "orphan": {
+     "new": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 11368
+      }
+     },
+     "old": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 14145
+      }
+     }
+    },
+    "wrapLines": {
+     "new": [
+      2,
+      2,
+      4,
+      3
+     ],
+     "old": [
+      2,
+      2,
+      4,
+      3
+     ]
+    },
+    "noteOrphan": [
+     true,
+     true
+    ],
+    "ellipsisAnywhere": [
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…"
+     ],
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "スポーツ紙を読む…",
+      "日米野球・親善試…"
+     ]
+    ]
+   },
+   "T6d[360]": {
+    "text": {
+     "new": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     },
+     "old": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     }
+    },
+    "orphan": {
+     "new": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 10440
+      }
+     },
+     "old": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 9632
+      }
+     }
+    },
+    "wrapLines": {
+     "new": [
+      2,
+      2,
+      4,
+      3
+     ],
+     "old": [
+      2,
+      2,
+      4,
+      3
+     ]
+    },
+    "noteOrphan": [
+     true,
+     true
+    ],
+    "ellipsisAnywhere": [
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…"
+     ],
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "スポーツ紙を読む…",
+      "日米野球・親善試…"
+     ]
+    ]
+   },
+   "T6d[390]": {
+    "text": {
+     "new": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     },
+     "old": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     }
+    },
+    "orphan": {
+     "new": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 8352
+      }
+     },
+     "old": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 11451
+      }
+     }
+    },
+    "wrapLines": {
+     "new": [
+      2,
+      2,
+      4,
+      3
+     ],
+     "old": [
+      2,
+      2,
+      4,
+      3
+     ]
+    },
+    "noteOrphan": [
+     true,
+     true
+    ],
+    "ellipsisAnywhere": [
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…"
+     ],
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "スポーツ紙を読む…",
+      "日米野球・親善試…"
+     ]
+    ]
+   },
+   "T6d[412]": {
+    "text": {
+     "new": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     },
+     "old": {
+      "legacy": "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "strict": "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる",
+      "ok": true
+     }
+    },
+    "orphan": {
+     "new": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 8584
+      }
+     },
+     "old": {
+      "legacy": {
+       "ok": true,
+       "lines": [
+        "いまの捕手リードAI（1035 FINAL）だけ。モードを",
+        "選んでいない前の版のセーブはこれ"
+       ],
+       "n": 2
+      },
+      "shadow": {
+       "ok": true,
+       "lines": [
+        "1035 FINAL のまま、新しい評価を横で計算して記録",
+        "する（試合は legacy と同じ）"
+       ],
+       "n": 2
+      },
+      "strict": {
+       "ok": false,
+       "why": "説明の全部の文字を続けて描いた所が見つからない（いちばん長く合った所：74／78 文字）",
+       "best": {
+        "n": 74,
+        "lines": [
+         "新しいゲームの初期値。ど真ん中（中央）を自動で要",
+         "求・合意しない。監督の配球サインの中央は投げる。",
+         "失投の中央は起こる。legacy とくらべて試合の結果"
+        ],
+        "next": "縦画面で表示中"
+       },
+       "recorded": 9369
+      }
+     }
+    },
+    "wrapLines": {
+     "new": [
+      2,
+      2,
+      4,
+      3
+     ],
+     "old": [
+      2,
+      2,
+      4,
+      3
+     ]
+    },
+    "noteOrphan": [
+     true,
+     true
+    ],
+    "ellipsisAnywhere": [
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…"
+     ],
+     [
+      "1か月すすめる ▶…",
+      "首脳陣・他球団の…",
+      "一軍・二軍の入れ…",
+      "スポーツ紙を読む…",
+      "日米野球・親善試…"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "T7",
+  "st": "PASS",
+  "why": "b2a5_ui.js の 8 項目が全部 PASS（土台 O57zh3d の結果と同じ項目）",
+  "info": {
+   "checks": {
+    "進めた": "PASS",
+    "1 タイルの値が得点圏打率（RAB／RH）": "PASS",
+    "1b 終盤接戦の打率と取りちがえていない例がある": "PASS",
+    "2 得点圏40打数以上は「規定未満」と書かない（順位が出る）": "PASS",
+    "2b 得点圏の打数が少ない選手は「規定未満」": "PASS",
+    "3 指標タブで二軍成績をタップすると開く・もう一度でとじる": "PASS",
+    "3b 画面の二軍成績のカードをタップした（写真で開いたのを見る）": "PASS",
+    "誤り 0": "PASS"
+   },
+   "baseFile": "/home/user/fastapi/deliveries/CI4/本体B/結果/b2a5/ui_after.json"
+  }
+ },
+ {
+  "id": "T8",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t8_reg.txt",
+  "info": null
+ },
+ {
+  "id": "T9",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t9_review.txt",
+  "info": null
+ }
+]
