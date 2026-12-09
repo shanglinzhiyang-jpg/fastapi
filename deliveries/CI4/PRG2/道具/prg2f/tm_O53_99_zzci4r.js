@@ -40,7 +40,7 @@ const PRG2_MEMO_MAX = 8;      // メモに持つ試合の数（D2）
 const PRG2_MEMO = new Map();  // 試合の鍵 → { key, ref（記録の行の WeakRef。無い環境では rows に強く持つ）, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
 const PRG2_WEAK = typeof WeakRef === 'function';
 function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
-const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0, tplFb: 0, claimSkip: 0, lastForced: 0 };
+const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0, tplFb: 0, claimSkip: 0, lastForced: 0, lastForced2: 0 };
 // 近い文の組の鍵（D18）：組に入る文面は組の代表、入らない文面は自分の ID。文と混ざらないよう頭に \u0001 を付ける
 // PRG-2.2（計画 §10 D41 の C4）：鍵は辞書の索引の中に覚える（索引と一緒に捨てる。P12 のメモリの量りに入る）。値は前と同じ
 function prg2NK(id) { const C = prg2Index().nk; let k = C.get(id); if (k === undefined) { k = '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); C.set(id, k); } return k; }
@@ -51,6 +51,10 @@ function prg2NK(id) { const C = prg2Index().nk; let k = C.get(id); if (k === und
 // D46 の (C)：1035 の FinalFacts で前の球 h.last（l）か前の前の球 h.prev（v）を読む条件（道具/prg2f/prg2_lastconds.py が engine.js の式から作った表。CI4 の ci4Facts の式と同じ 42 条件はちがい 0）。
 //   これらを要件に持つ規則は、表示の前の球が指定の球（1035 は前の球を書きかえない）なら新しい文面を候補にしない（lastForced）
 const PRG2_LAST_CONDS = new Set(['abort', 'adapted', 'armMiss', 'chaseRecovered', 'checkSwing', 'cycle', 'directional', 'driftCenter', 'earlySlow', 'edgeTake', 'edgeTakeTwice', 'foul', 'foulKnown', 'foulOppo', 'foulPull', 'foulUnknown', 'gloveMiss', 'hardContact', 'hardFoul', 'last', 'lastCalled', 'lastChange', 'lastCurve', 'lastFast', 'lastFork', 'lastGround', 'lastOK', 'lastSlider', 'lastTake', 'lastWild', 'lateFast', 'lostWeak', 'miss', 'missedSetup', 'missedWhiff', 'prevHigh', 'prevInner', 'prevLow', 'prevOuter', 'prevWeapon', 'reached', 'recovery', 'repeatGood', 'repeated', 'repeatedMiss', 'runFast', 'softContact', 'speedAdapt', 'success', 'takeCenter', 'variedSuccess', 'velocityLoss', 'verticalMiss', 'whiff']);   // D46 の追記 3：cycle・repeated（h.cycle・h.repeat＝直前の球の並び）を足して 54 条件
+// D46 の追記 5：上の条件のうち、前の前の球 h.prev（v）か打席の流れ h.repeat・h.cycle（any）を読む物（道具/prg2f/prg2_condepth.py が engine.js の FinalFacts の式から作った表。追記 4 の PRG2_TPL_FB の notPF2・notPFany と同じ分け方）。
+//   これらを要件に持つ規則は、前の球に加えて、前の前の球が指定の球（v・any）か、この打席の前の行に指定の球がある（any）時も、前の球を言う新しい文面を候補にしない（lastForced2）
+const PRG2_LAST_V = new Set(['adapted', 'armMiss', 'chaseRecovered', 'directional', 'driftCenter', 'edgeTakeTwice', 'gloveMiss', 'recovery', 'repeatGood', 'repeatedMiss', 'runFast', 'speedAdapt', 'verticalMiss']);
+const PRG2_LAST_ANY = new Set(['cycle', 'lostWeak', 'repeated', 'variedSuccess']);
 // D46 の (B)：1035 の「緩い球」（目的 slow の定義 m[0] ≤ −8。PT_M は読むだけ）。球種が分からない・PT_M に無い時は false（照らせない＝候補にしない）
 function prg2Slow(t) { const M = typeof PT_M !== 'undefined' ? PT_M : null, m = M && t ? M[t] : null; return !!m && m[0] <= -8; }
 // D46 の追記：前の球の語（門 版9 (g6) の PREV6_RX＝prg2_gate2 の PREV_RX3＋足した語と同じ。単体試験で門の語と照らす）
@@ -292,11 +296,13 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   //   別の（もっと前の）球と比べて決めている。そこで、この時は新しい文面（前の球のことを言う物）を候補にしない（1035 の文面と記録の文は残す。数は lastForced）
   const lastDep = mode !== 'record' && Array.isArray(R.rule[4]) && R.rule[4].some(c => PRG2_LAST_CONDS.has(c));   // D46 の (C)：前の球を読む条件の全部
   const lastOnly = lastDep && R.rule[4].includes('last');   // D46 の追記 3：条件 last の規則（どれも条件つきでない既存の文面が残るので、記録の文にもどらない）
+  const lastDepV = lastDep && R.rule[4].some(c => PRG2_LAST_V.has(c)), lastDepAny = lastDep && R.rule[4].some(c => PRG2_LAST_ANY.has(c));   // D46 の追記 5
   const cands = [], add = (mid, id, text, L) => { const cm = mode !== 'record' ? prg2ClaimMask(X, text) : 0;
     if (!X.newIds.has(id)) { let ks = X.ts.get(text); if (ks === undefined) { ks = [...String(text).matchAll(/\{(\w+)\}/g)].map(m => m[1]); if (X.ts.size >= 4096) X.ts.clear(); X.ts.set(text, ks); } if (!ks.every(k => L[k] != null)) return;
       if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; PRG2_ST.claimSkip++; return; }
       cands.push({ id, m: mid, t: null, src: text, L, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }
     if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }   // D46 の追記：前の球を言う新しい文面だけ。追記 3：条件 last の規則は D45 のとおり新しい文面を全部（D43 の線 lfNew＝0）
+    if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && ((lastDepV && F().pF2) || (lastDepAny && (F().pF2 || F().pFany)))) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced2++; return; }   // D46 の追記 5：前の前の球・打席の流れを読む規則
     const t = prg2Fill(text, L); if (t == null) return; if (PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; }
     if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };

@@ -48,6 +48,7 @@
 //       道具/prg2f の 前の球を読む条件.tsv（季節の道具と G3 が読む表）の両方と同じ。表は <out.json>.lastconds.tsv に書く。
 //    F46C 条件つきの除外 (B)：XPITCH-10・XBAT-09・SIDE-02・REACT-02・SPEED-04（追記 2）・SPEED-02・TAN-14・ABE-08 の 27 文面に、作った行の事実を 215 形当て、
 //       残す・外すが計画のとおり（照らせない時は外す）。外す形では選ぶ（select）で選ばれず、記録に固定（record）では記録の文面のまま。PT_M の緩い球の区分も確かめる。
+//    F46D 前の前の球・打席の流れ（D46 の追記 5）：PRG2_LAST_V・PRG2_LAST_ANY が prg2_condepth.py の表と同じで、その規則の前の球を言う新しい文面が pF2・pFany の時に候補にならない
 //    G3 は prg2_g3.js の版 D46（toolSub）で、足した形（前の球が指定の球・前の前の球・relFirst・priorSame・緩い球とそうでない前の球・XBAT-09 の 1 球目と 2 球目以降）がどれも呼ばれ、bad 0。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
@@ -646,6 +647,32 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       const q = prg2Reason(r, 'F46C:' + id, { has: () => false }, 'record', rc()); if (q.variantId === id && q.text === orig) out.rec++; else out.bad.push({ id, why: 'record mode changed', got: q.variantId }); }
     return out; })()`);
   put('F46C_tpl_fb_d46', f46c.ptm && f46c.ids === 27 && f46c.n === 215 && f46c.keep + f46c.excl === f46c.n && !f46c.bad.length && f46c.sel === 27 && f46c.rec === 27, f46c);   // 27 文面（XPITCH-10 3・XBAT-09 2・SIDE-02 5・REACT-02 5・SPEED-04 5・SPEED-02 5・TAN-14・ABE-08）
+  // F46D（D46 の追記 5。試験の道具。試験の前に書いた）：表示の層の PRG2_LAST_V・PRG2_LAST_ANY が、prg2_condepth.py が engine.js の 1035 の FinalFacts の式から作った表
+  //   （PRG2_LAST_CONDS のうち v＝前の前の球・any＝打席の流れ h.repeat・h.cycle）と同じ。あわせて、v・any の条件を要件に持つ規則の前の球を言う新しい文面（R.）が、
+  //   前の前の球が指定の球（pF2）の時と、この打席の前の行に指定の球がある（pFany。any の規則だけ）時に候補にならず（lastForced2 が数えられ、選ばれた文面が前の球を言う新しい文面でない）、
+  //   どれも指定の球でない時は lastForced2 が数えられないことを見る。前の球（pv）はどの形でも指定でない（pF は今までの lastForced の形）
+  const f46d = (() => { const cp = require('child_process'), conds = E('[...PRG2_LAST_CONDS].sort()');
+    const r = cp.spawnSync('python3', ['-I', path.join(__dirname, 'prg2_condepth.py'), path.join(path.resolve(hd), 'engine.js'), ...conds], { encoding: 'utf8', timeout: 120000 });
+    const tab = {}; for (const ln of String(r.stdout || '').split('\n')) { const a = ln.trim().split(/\s+/); if (a[0]) tab[a[0]] = a[1] || ''; }
+    const gv = conds.filter(c => tab[c] === 'v').sort(), ga = conds.filter(c => tab[c] === 'any').sort(), unk = conds.filter(c => !['l', 'v', 'any'].includes(tab[c]));
+    const ev = E('[...PRG2_LAST_V].sort()'), ea = E('[...PRG2_LAST_ANY].sort()');
+    const beh = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, bad: [], used: { v: [], any: [] } };
+      const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: 'フォーク', zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
+      const kindOf = R => R.rule[4].some(c => PRG2_LAST_ANY.has(c)) ? 'any' : R.rule[4].some(c => PRG2_LAST_V.has(c)) ? 'v' : null;
+      const run = (code, R, v, f2, fany) => { const T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)); if (!T) return null; const lab = {}; for (const k of T.slots) lab[k] = L[k];
+        const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: 'request' }, olds = new Set(R.rule[6].map(tp => { const V = X.tpl.get(tp[0]), l2 = {}; for (const k of V.slots) l2[k] = L[k]; return prg2Fill(V.text, l2); }));
+        const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'strike', f: 0 }, { z: 9, t: 'sl', k: 'ball', f: f2 }, { relFirst: false, priorSame: null, pFany: fany });
+        const s0 = PRG2_ST.lastForced2, s1 = PRG2_ST.lastForced, o = prg2Reason(r, 'F46D:' + code + ':' + v.id + ':' + f2 + fany, { has: t => olds.has(t) }, 'select', { atoms: new Set(v.req), slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
+        return { d2: PRG2_ST.lastForced2 - s0, d1: PRG2_ST.lastForced - s1, got: o.variantId, ok: o.ok, pc: X.newIds.has(o.variantId) && X.prevClaim.has(o.variantId) }; };
+      for (const [code, R] of X.rules) { const k = kindOf(R); if (!k || R.rule[4].includes('last') || out.used[k].length >= 3) continue;
+        const v = (X.newR.get('R.' + code) || []).find(v => X.prevClaim.has(v.id) && v.slots.every(s => L[s] != null)); if (!v) continue;
+        out.used[k].push(code + ' ' + v.id);
+        const forms = [['none', 0, false, false], ['pF2', 1, false, true]].concat(k === 'any' ? [['pFany', 0, true, true]] : [['pFanyOnly', 0, true, false]]);
+        for (const [nm, f2, fany, want] of forms) { out.n++; const g = run(code, R, v, f2, fany); if (!g) { out.bad.push({ code, nm, why: 'no template' }); continue; }
+          const good = want ? (g.d2 > 0 && !g.pc && g.d1 === 0) : (g.d2 === 0 && g.d1 === 0); if (good) out.ok++; else out.bad.push({ code, v: v.id, nm, g }); } }
+      return out; })()`);
+    return { exit: r.status, stderr: String(r.stderr || '').slice(0, 300), unk, gv, ga, ev, ea, vEq: JSON.stringify(gv) === JSON.stringify(ev), aEq: JSON.stringify(ga) === JSON.stringify(ea), beh }; })();
+  put('F46D_last_depth_d46', f46d.exit === 0 && !f46d.unk.length && f46d.vEq && f46d.aEq && f46d.gv.length === 13 && f46d.ga.length === 4 && f46d.beh.used.v.length > 0 && f46d.beh.used.any.length > 0 && f46d.beh.n > 0 && f46d.beh.ok === f46d.beh.n && !f46d.beh.bad.length, f46d);
   // G3（D44）：記録の文にもどる形の掃き出し（prg2_g3.js と同じ G3_SRC）。合格は P5 の線にかかる数 0
   //   D46：版 D46（(p6)〜(p12)・前の球が指定の球・前の前の球・relFirst・priorSame・XBAT-09 の 1 球目と 2 球目以降）。足した形がどれも 1 回以上呼ばれたことも見る
   const g3 = E(require('./prg2_g3.js').G3_SRC);
