@@ -408,7 +408,12 @@ else:
         if 'tacticBad' not in cl: e.append('分類 tacticBad の数が無い（道具が古い）')
         # D30：道具が D30 版で、CI4 のモードが列の名前とはじめも終わりも同じ
         cm = o.get('ci4Mode') or {}
-        if o.get('toolVer') != 'D43': e.append(f'道具の版が D43 でない（{o.get("toolVer")}）')
+        if o.get('toolVer') != 'D44c': e.append(f'道具の版が D44c でない（{o.get("toolVer")}）')
+        # D44 の追記 3（試験の前・厳しくする向き）：シーズンの終わりの getCenterStats（読むだけ）。出力があり、呼んだあとのセーブ・乱数が fp と同じ
+        cs = o.get('centerStats') or {}
+        if not cs or cs.get('error') or cs.get('empty') or not isinstance(cs.get('all'), dict): e.append(f'getCenterStats の出力が無い（{cs.get("error") if cs else "無し"}）')
+        fpa, fp0 = o.get('fpAfterCenter') or {}, o.get('fp') or {}
+        if fpa.get('save') != fp0.get('save') or fpa.get('rng') != fp0.get('rng'): e.append('getCenterStats のあとでセーブか乱数が変わった')
         if o.get('mode') != MODE_OF.get(s) or cm.get('start') != MODE_OF.get(s) or cm.get('end') != MODE_OF.get(s): e.append(f'CI4 のモードが列の名前 {MODE_OF.get(s)} とちがう（指定 {o.get("mode")}・はじめ {cm.get("start")}・終わり {cm.get("end")}）')
         # PRG-1 の足し（計画 §10 D11・D13・D16）
         nw = a.get('nw') or {}

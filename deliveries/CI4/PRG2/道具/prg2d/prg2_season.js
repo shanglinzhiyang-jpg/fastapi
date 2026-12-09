@@ -1,6 +1,7 @@
 // D42（2026-12-09。PRG-2.2 の正式の試験の前。計画 §10 D40・D42）：道具の版 D42。
 // D44 の追記（PRG-2.3・O57zh4e の試験の前。厳しくする向きだけ）：P5 に hF を足した（表示した文が TAN-01・TAN-11・XSEQ-10-1〜3 で {finishPitch} が要求の球種と同じ、または照らせない＝食いちがい）。
 // D44 の追記 2（同じく試験の前）：hF に TSU-13 を足し、hW を足した（表示した文が TSU-01・NIS-01・TAN-05 で {finishPitch} が要求の球種と違う、または照らせない＝食いちがい）。
+// D44 の追記 3（同じく試験の前・厳しくする向き。道具の版 D44c）：シーズンの終わりに getCenterStats（読むだけ）を呼んで centerStats に残す。fpAfterCenter は呼んだあとのセーブ・乱数（fp と同じが決まり）。
 //   ・辞書：門に落ちた文面の表は <辞書の親>/結果/prg2c_build。上書きの表（<dir>/上書き_*.tsv の drop・forbids）をこの道具の中でも当て、文面の forbids を照らす（dictChk に forbids を足した）。
 //   ・別の実装の原子 IA に要求のコースの区分 reqHigh・reqLow・reqInner・reqOuter（要求のコースの lvCourse の名前の「高め」「低め」「内角」「外角」）を足した。
 //   ・選ばれた新しい文面：文面の forbids の原子が別の実装の原子にあれば数える（nw.vfbBad。0 が決まり）。
@@ -340,9 +341,15 @@ const CHK = `window.__prg1chk = function (N, key) {
   let dict = null; if (call) dict = (await run(H, 'getReasonDictionary', {}));
   const e1r = e1 ? H.ev('JSON.parse(JSON.stringify(globalThis.__PRG1_E1))') : null;
   const ci4End = await run(H, 'getCi4Mode', {});
-  const o = { tool: 'prg2_season', toolVer: 'D43', ci4Mode: { start: ci4M.mode, startInSave: ci4M.inSave, end: ci4End.mode }, hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
+  const o = { tool: 'prg2_season', toolVer: 'D44c', ci4Mode: { start: ci4M.mode, startInSave: ci4M.inSave, end: ci4End.mode }, hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
     lastDate: lastAdv && lastAdv.nextDate, agg: { ...agg, callMs: q(agg.callMs), chkMs: q(agg.chkMs) }, dict: dict ? { registered: dict.registered, meanings: dict.meanings, stats: dict.stats, memo: dict.memo } : null, dictChk, e1: e1r,
     errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
+  // D44 の追記 3（PRG-2.3・O57zh4e の試験の前。厳しくする向き）：シーズンの終わりに getCenterStats（読むだけの命令）を呼び、strict の実際の中央の球の数を残す。
+  //   fp（セーブ・乱数）を作ったあとに呼ぶ。all.actual＝実際に区画 4 に来た球（指定の球・手動・失投をふくむ）、all.offToCenter＝要求が区画 4 でないのに区画 4 に来た球（中央の失投）、all.req＝要求が区画 4。
+  try { const cAll = await run(H, 'getCenterStats', { year }), cCnt = await run(H, 'getCenterStats', { year, by: 'count' });
+    o.centerStats = { y: cAll.y, all: cAll.all, empty: !!cAll.empty, byCount: (cCnt.rows || []).map(r => ({ key: r.key, n: r.n, req: r.req, actual: r.actual, offToCenter: r.offToCenter })) };
+    o.fpAfterCenter = { save: hh(H.saveText()), rng: String(H._rngState()) };   // 読むだけの確かめ（fp と同じが決まり）
+  } catch (e) { o.centerStats = { error: String(e && e.message || e) }; }
   fs.writeFileSync(outP + '.json', JSON.stringify(o));
   const nwBad = ['sRuleBad', 'sMainBad', 'reqBad', 'ruleBad', 'anchorBad', 'phaseBad', 'mReqBad', 'fbBad', 'vfbBad', 'onceBad', 'mutexBad', 'unknown', 'center'].reduce((s, k) => s + agg.nw[k], 0) + agg.nw.slotT[1] + agg.nw.slotRow[1];
   console.log('PRG2_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} new=${agg.nw.n}(R ${agg.nw.nR}・意味 ${agg.nw.nM}・S ${agg.nw.nS}・O ${agg.nw.nO}) newBad=${nwBad} iaEngOnly=${agg.ia.engOnlyRows} firedV=${Object.keys(agg.fired.v).length} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} skipSel=${agg.skipSel} p5=e${agg.p5.e}/side${agg.p5.eSide}/f${agg.p5.f}/g2${agg.p5.g2}/fork${agg.p5.gFork}/skip${agg.p5.skip} p9=${agg.p9.sameBad}/${agg.p9.tierBad} e1=${e1r ? [e1r.rows, e1r.noSnap, e1r.bad, e1r.err] : '-'} dictChk=${JSON.stringify(dictChk)} ms=${o.ms}`);

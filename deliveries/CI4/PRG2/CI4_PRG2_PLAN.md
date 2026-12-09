@@ -626,3 +626,9 @@
   - **数え方**：D44 の追記のカウントごとの文面（15 本）は、報告・P7 で新しい事実・新しい文面に数えず、「カウントごとの代わりの文面」として別に数える（D43 の安全な代わりの文面 22 と同じ。審査役の指摘）。
   - **O57zh4d の strict の中央の表**（114r）：道具/prg2c/prg2_center114.py で 8 シーズンの gz と季節の出力から数えた（結果/prg2_O57zh4d/center114.json）。季節の道具の数（rows − center.rows ＝ 出力の無い例外の行 ＋ 例外でない行のうち要求か合意が区画 4）から、strict の 4 シーズンでは例外でない全部の行（理由の無い行もふくむ）で要求か合意が区画 4 の行は 0。実際の中央の球は gz に無いので未集計。
   - **O57zh4e の季節の道具に足す（試験の前・厳しくする向き）**：シーズンの終わりに getCenterStats（読むだけの命令）を呼んで出力に残し、strict の実際の中央の球の数も報告に書く（数えられなければ「未集計」と書く）。
+
+### D44 の追記 3 の実装（O57zh4e の正式の試験の前・厳しくする向きだけ）
+- 道具/prg2d/prg2_season.js（道具の版 D44c）：シーズンの終わり（fp を作ったあと）に getCenterStats（読むだけ）を `{year}` と `{year, by:'count'}` で呼び、出力の centerStats に残す。呼んだあとのセーブ・乱数を fpAfterCenter に残す。
+- 道具/prg2d/prg2_judge2.py（O57zh4e の判定だけ。O57zh4d の判定は 道具/prg2c のまま）：道具の版を D44c に。centerStats が無い・空・誤りなら不合格、fpAfterCenter が fp とちがえば不合格（足しただけ。ゆるめた所は無い）。
+- 数の意味：getCenterStats は plog の全部の公式戦（全球団）の球を数える。all.req＝要求が区画 4、all.actual＝実際に区画 4 に来た球、all.offToCenter＝要求が区画 4 でないのに区画 4 に来た球（中央の失投）。季節の道具の center（行の数）は PRG2 の出力の行。手動の指定は CI4 の記録で別に数える。
+- 試運転（headless172d・2 試合・strict。門の表だけ prg2c_build に向けた写しの道具）：req 0/3760・actual 102/3760・offToCenter 102/3760、fp と fpAfterCenter は同じ（結果/prg2_O57zh4e/cs_smoke/cs_smoke_172d.json）。
