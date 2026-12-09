@@ -375,6 +375,8 @@ else:
     ub = [k for k, v in U.items() if not v.get('pass')]
     st = T('p3_selftest.log') or ''
     if len(U) < 5: put('U', 'FAIL', f'U1〜U5 がそろわない：{sorted(U)}')
+    elif any(k not in U for k in ('F45B_D45_pair07_direction', 'F45D_D45_dictionary', 'G3_fallback_sweep')): put('U', 'FAIL', 'D45 の単体（F45B・F45D・G3）がそろわない：' + ','.join(k for k in ('F45B_D45_pair07_direction', 'F45D_D45_dictionary', 'G3_fallback_sweep') if k not in U))   # D45：厳しくする向き
+    elif 'GATE4_SELFTEST PASS' not in st or 'GATE4_SELFTEST FAIL' in st: put('U', 'FAIL', '門 版8 の自己試験（GATE4_SELFTEST）が PASS でない')   # D45：門 版8
     elif any(k not in U for k in ('U8_req_zone_atoms_equal_1035', 'V1_variant_forbids', 'T1_template_conditional_exclusion')): put('U', 'FAIL', 'D42 の単体（U8・V1・T1）がそろわない：' + ','.join(k for k in ('U8_req_zone_atoms_equal_1035', 'V1_variant_forbids', 'T1_template_conditional_exclusion') if k not in U))
     elif ub or 'PRG2_BUILD_SELFTEST PASS' not in st or 'GATE3_SELFTEST FAIL' in st or 'GATE3_SELFTEST PASS' not in st or 'SELFTEST_OK' not in st: put('U', 'FAIL', '；'.join((['落ちた単体：' + ','.join(ub)] if ub else []) + ([] if 'PRG2_BUILD_SELFTEST PASS' in st and 'GATE3_SELFTEST FAIL' not in st and 'GATE3_SELFTEST PASS' in st and 'SELFTEST_OK' in st else ['門の試し（prg2_build・gate2・gate3 版7）が PASS でない'])))
     else: put('U', 'PASS', 'D42 の U8（要求のコースの区分）・V1（文面の forbids）・T1（既存の文面の条件つきの除外）・選び方（FNV-1a の決まった答え）・つなぎ（文面と記録の読みもどし・作りなおし）・別のインスタンスで同じ・メモの上限・重複の門の試し（言いかえだけ・名前だけ・語順だけ）・門の試し（prg2_build・gate2・gate3 版7）が全部 PASS', {'U': sorted(U)})

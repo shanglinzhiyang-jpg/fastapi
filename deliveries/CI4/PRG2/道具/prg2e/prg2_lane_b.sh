@@ -7,7 +7,7 @@ trap 'echo "PRG2_LANE_B_DONE $(date +%T)"' EXIT
 [ -f $S/$HD/engine.js ] && [ -f $S/$BHD/engine.js ] || { echo "STOP $HD・$BHD が無い"; exit 1; }
 cp -p $S/out/prg2/build_$NAME/p1_build.json $H/p1_build.json && echo "COPY p1_build"
 cp -p $S/out/prg2/build_$NAME/build_$NAME.log $H/build.log 2>/dev/null; cp -p $P/結果/prg2e_build/build.json $H/build.json && echo "COPY build.json"   # 計画 §10 D42：PRG-2.2 の組み立ての出力
-python3 -I $T/prg2_build3.py --selftest $S/$BHD/engine.js > $H/p3_selftest.log 2>&1;   # D42：門 版7（prg2_build・gate2・gate3 の自己試験）
+python3 -I $T/prg2_build4.py --selftest $S/$BHD/engine.js > $H/p3_selftest.log 2>&1;   # D45：門 版8（prg2_build・gate2・gate3・gate4 の自己試験）。D42 は版7（prg2_build3）
  echo "EXIT p3_selftest $?"; cat $H/p3_selftest.log | cut -c1-300
 run hl unit 1800 node $T/prg2_unit.js $S/$HD $H/unit.json
 mkdir -p $H/save_work; run hl save 3600 node $T/prg2_save.js $S/$HD $S/$BHD $H/save_work $H/save.json   # 計画 §10 D27：詳しいの表示の確かめを直した写し
