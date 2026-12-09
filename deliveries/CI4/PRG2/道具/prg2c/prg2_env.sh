@@ -11,7 +11,8 @@ S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
 # 計画 §10 D40（PRG-2.2。組み立ての前）：版を O57zh4c・headless172c（コード prg2-2.1・辞書 prg2-d2.2・門 版7）にした。土台は O57zh3f・headless171f のまま（P1・P2・P12 の比べは土台とする）。
 #   O57zh4b（PRG-2.1）とのちがいは報告で別に見せる。出力は $S/out/prg2/prg2c/t（O57zh4b の出力は $S/out/prg2/prg2b/t のまま）。道具は 道具/prg2c（道具/prg2 の写し。O57zh4b の判定しなおしのため 道具/prg2 は変えない）
 # 計画 §10 D42（試験の前）：辞書の dir に 新3（PRG-2.2 の上書きの表と文面）を足した。シーズンの道具はこの並びの TSV と上書きの表を読む。
-NAME=O57zh4c; HD=headless172c; BN=O57zh3f; BHD=headless171f; BT=$S/out/ci4b2a7/t
+# 計画 §10 D43（組み立ての前）：版を O57zh4d・headless172d（コード prg2-2.2・辞書 prg2-d2.3・門 版7）にした。O57zh4c は正式の試験の前の確かめで不具合が見つかり、正式の試験に使わない（結果はまだ無いので H・Q は同じ所）。
+NAME=O57zh4d; HD=headless172d; BN=O57zh3f; BHD=headless171f; BT=$S/out/ci4b2a7/t
 H=$S/out/prg2/prg2c/t; Q=$S/out/prg2/prg2c/q; mkdir -p $H $Q
 export PRG2_NAME=$NAME PRG2_HD=$HD
 P=/home/user/fastapi/deliveries/CI4/PRG2; T=$P/道具/prg2c; T1=$P/道具/prg1; T0=$P/道具/prg0; DICT=$P/辞書/新,$P/辞書/新2,$P/辞書/新3; D=/home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き
