@@ -1,0 +1,30 @@
+==> build_prg2c O57zh4e headless172e (土台 O57zh4d headless172d) 12:42:39
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true, "paraphrase-only": true, "fact-word-no-atom": true, "fact-word-ok": true, "prev-word-needs-atom": true, "prev-word-ok": true, "unavailable-atom": true, "unavailable-slot": true, "center-word": true, "no-pinch-hit-word": true, "tier-not-allowed": true, "no-anchor": true, "bad-anchor": true, "phase-mismatch": true, "meaning-ok": true, "anchored-variant-ok": true, "slot-count-neutral": true, "agree-slot-in-request": true, "agree-atom-in-request": true, "agree-word-in-request": true, "agree-ok": true, "mind-assertion": true, "prev-descriptor-mismatch": true, "prev-descriptor-ok": true, "inning-digits": true, "count-digits": true, "newpitcher-cond-not-ground": true, "newpitcher-atom-ok": true, "style-atom": true, "finish-slot": true, "requires-not-expressed": true, "requires-expressed-by-slot": true, "prev-requires-not-expressed": true, "prevtype-expressed": true, "prevtype-wrong-word": true, "meaning-requires-not-expressed": true, "meaning-agree-atom-in-request": true}
+SELFTEST_OK 0 ['C.t_cs', 'C.t_impl', 'C.t_para/1', 'F.t_empty', 'G.t_impl', 'O.t_dp', 'O.t_empty', 'O.t_mixanc', 'O.t_same', 'O.t_tie', 'R.12cap', 'R.count_02_edge_finish/91', 'R.count_02_edge_finish/95', 'R.high_to_low/95', 'R.setup_fast/91', 'R.setup_fast/95', 'R.weak_pitch/91', 'R.weak_pitch/92', 'R.weak_pitch/93', 'R.weak_pitch/96', 'R.weak_pitch/97', 'R.直前/28', 'R.直前/29', 'S.t_mix', 'S.t_name/1', 'S.t_none', 'S.t_ok', 'S.t_only/1', 'S.t_same/1'] O.t_new 通過 S.t_cs は (10) を通る S.t_name/2・R.setup_fast/92・/94 は版6を通る
+GATE3_SELFTEST PASS height-no-fb 版7(25)：forbids が足りない：reqHigh
+GATE3_SELFTEST PASS height-unknown 版7(25)：高さを変える語があるが、前の球の高さの区分が分からない
+GATE3_SELFTEST PASS side-no-fb 版7(25)：forbids が足りない：reqOuter
+GATE3_SELFTEST PASS tail 版7(23)：終わりの文が「前の球は…だった。」だけ
+GATE3_SELFTEST PASS fb-unknown 版7(C1)：forbids の原子が語彙に無い：reqMiddle
+GATE3_SELFTEST PASS ag-reqatom 版7(C2)：合意の段の文面に要求のコースの区分の原子
+GATE3_SELFTEST PASS ag-rechoose 版7(25)：forbids が足りない：kept
+GATE3_SELFTEST PASS height-with-fb-not-v7 
+GATE3_SELFTEST PASS no-change-height-not-v7 
+GATE3_SELFTEST PASS prefix-one (['R.weak_pitch/911'], {'R.weak_pitch/912': '版7(24)：頭にカウントの状態だけの句の文面が、意味 R.weak_pitch に 2 つ以上（残すのは R.weak_pitch/911）'})
+PRG2_BUILD3 {"dict": "prg2-d2.4", "existing": {"meanings": 415, "variants": 1035}, "added": {"meanings": 48, "variants": 350}, "invalid": 0, "dupRejected": {"exact": 0, "slot": 0, "order": 0, "jaccard": 0}, "existingDupPairs": {"withinRule": 1350, "crossRule": 0}, "near": {"clusters": 205, "members": 825, "pairs": 1350, "existingPairs": 1350, "newInClusters": 0}, "rejected": 1050, "proposed": {"meanings": 144, "variants": 1304}, "dirs": {"新": {"meanings": 30, "variants": 526}, "新2": {"meanings": 114, "variants": 737}, "新3": {"meanings": 0, "variants": 25}, "新4": {"meanings": 0, "variants": 16}}, "overlay": {"forbids": 14, "drop": 22}, "registered": 1385, "meaningCodes": 463, "byFamily": {"R": 274, "G": 7, "O": 2, "S": 67}, "meaningsByFamily": {"G": 7, "O": 1, "S": 40}, "withForbids": 14, "rejectedByKind": {"上書き（D40）": 22, "版7(25)": 35, "版7(23)": 14, "版4(10)": 21, "O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）": 13, "O. の意味は状況の原子を requires に持つ（版3": 1, "版4(13)": 738, "版4(14)": 2, "版6(22)": 2, "版6(21)": 45, "版5(16)": 24, "登録されていない意味": 13, "事実の語に根拠の原子が無い": 1, "版4(9)・版6": 47, "版5(17)・版6": 5, "版4": 61, "版7(24)": 6}, "gateDup": {"言いかえ（規則ごと）": 47, "言いかえ（ふくまれる）": 5, "版7(24)": 6}}
+SYNTAX OK
+-- 土台の mods との差
+Files work/prg2/mods_O57zh4d/tm_O53_99_zzci4r.js and work/prg2/mods_O57zh4e/tm_O53_99_zzci4r.js differ
+ALREADY
+O57zh4e 61a68b30909e030f
+EXIT rbc 0
+PATCH_HL_PRG2D_OK
+-- P1 の土台 O57zh3f（work/ci4b2a7/mods_O57zh3f・headless171f）の mods との差
+Files work/ci4b2a7/mods_O57zh3f/tm_O53_99_zzci4a.js and work/prg2/mods_O57zh4e/tm_O53_99_zzci4a.js differ
+Files work/ci4b2a7/mods_O57zh3f/tm_O53_99_zzci4r.js and work/prg2/mods_O57zh4e/tm_O53_99_zzci4r.js differ
+P1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "guardsSame": true, "moduleDiff": ["tm_O53_99_zzci4a.js", "tm_O53_99_zzci4r.js"], "headlessDiff": ["README.md", "engine.js"], "wrapped": [], "rngGrep": 0, "stateWriteGrep": 0}
+html diff lines 15（O57zh4d と）
+html diff lines 168（P1 の土台 O57zh3f と）
+"output_sha256": "61a68b30909e030f3ade213601868b3abd3d44aa39e8baba4dd506489180fcb0"
+refused/WARNING 0
+BUILD_PRG2C_DONE O57zh4e 12:43:14

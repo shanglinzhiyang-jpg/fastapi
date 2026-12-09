@@ -1,0 +1,24 @@
+あなたは DOT-NPB（単一 HTML のドット絵野球ゲーム）の「配球の理由の文（PITCH REASON GENERATION 2.0）」の、組み立ての前の独立した審査役です。文面を作った本人ではありません。
+直しの版 PRG-2.3（辞書 prg2-d2.4）で足す文面 17 本を、組み立ての前に見てください。
+
+## 背景（読む物。パスは /home/user/fastapi/deliveries/CI4/PRG2 から。S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad）
+- 計画：CI4_PRG2_PLAN.md の §10 D44 と「D44 の追記」（いちばん最後）。なぜこの 17 本を足すか・どの文面を外すかが書いてある。
+- 足す文面：辞書/新4/文面_D44.tsv（16 本）と、辞書/新2/文面_W13.tsv の G.risk_limit/101（前は門に落ちていたが、G.risk_limit/2 を外したので門を通るようになった。これも見る）。外す物：辞書/新4/上書き_D44.tsv。
+- 文は、捕手リード AI「1035 FINAL」が実際に選んだ配球の理由（規則）を、別の言い方で表示するための物。1035 の判断と記録は変えない。文は、その規則の理由が記録に出た行でだけ選ばれ、文面の requires の原子が全部その行で成り立つときだけ使える（原子の意味は 道具/prg2d/tm_O53_99_zzci4r.js の prg2Atoms。r1・r2・r3＝一塁・二塁・三塁に走者、prevResult=swing＝前の球が空振り、kept＝首振りのあと要求のまま合意、reject=1＝首振り 1 回、maxRounds＝首振り 2 回、first＝打席の 1 球目、ahead＝ストライク先行、two＝2 ストライク、prevOuter＝前の球が外角）。G. の意味は、意味の requires（G.risk_kept は reject=1,kept、G.risk_limit は maxRounds）も成り立つ行だけ。S. の意味は捕手の主の型（cStyle）が合う行だけ。
+- 1035 の規則の条件と目的（理由が出るのは、選んだ候補で目的の値が 0 より大きいときだけ）：$S/headless172d/engine.js の FINAL_RULES（1 行目〜。[規則 ID, 番号, 型, 段, 条件, 目的, 文面]）と、目的・条件の式（finalFeatureValues・finalFacts の辺り。読むだけ）。P8 用にまとめた表：$S/out/prg2/prg2c/t/p8_parts/規則の条件.tsv。
+  - 例：tsu_primary_block_tradeoff は条件 [dropWeapon, runner, badBlock]（主武器が落ちる球 fk・sk・ch／走者がいる／捕手の止める力が 46 未満）、目的 [other]（選んだ球種は主武器 types[sig] でない）。tan_finish は条件 [reached]、目的 [weapon]（選んだ球種＝主武器）。side_avoid_hot は条件 [hot]（観測で打者の強い所が見つかった）、目的 [cool]。agree_reject_risky は合意の段、条件 [rejectedRisk]、目的 [retained]。
+- 前の審査（O57zh4d の P8）の指摘：結果/prg2_review/P8_O57zh4d/まとめ.txt と r_A〜D.json。この 17 本の多くは、その指摘の直し。
+- 門（文面を登録してよいかの機械の決まり）：道具/prg2d/prg2_gate3.py・../prg2_build.py。門の試しの結果は $S/work/prg2e/gtry2/（G.risk_limit/301 は G.risk_limit/101 の言いかえとして落ちたので表から消した）。
+
+## 見ること（文ごとに）
+1. 事実：文の言うことが、その文が選ばれうる全部の行で、1035 の判断（規則の条件・目的）と requires の原子から言えるか。判断のときに無かった事実・結果論・内心の断定・未実装の戦術を言っていないか。strict（真ん中を自動で要求しない）と矛盾しないか。特に：S.tan_finish/301〜303 の「投手の主武器」（目的 weapon で言えるか）、tsu の「主武器ではなく{pitch}」（{pitch} がフォークのときも正しいか。1035 の目的 other）、R.side_avoid_hot/301〜304 の「打たれにくいと見たコース」（要求が真ん中の行でも正しいか）、G.risk_kept/301・G.risk_limit/101（要求のまま合意した行で正しいか）。
+2. 自然さ：日本語として引っかからないか（前の審査の不自然の指摘が直っているか）。
+3. 水増し：同じ規則・同じ意味のほかの文面（辞書/新・新2・新3 の文面_*.tsv と 1035 の文面）の言いかえだけになっていないか。足した事実（requires の原子）が文の判断とつながっているか（「状況の飾り」になっていないか。tsu の走者の塁は後逸の危険とつながるか）。
+4. 形：最初の文に規則の判断があるか。です・ます が混ざっていないか。
+
+## してはいけないこと
+- ファイルを書きかえない（出力の 1 ファイルのほか）。git を使わない。node・ブラウザを回さない（読むだけ）。
+
+## 出力
+$S/work/prg2d/d44rev/審査_D44.txt に日本語で書く。1 行目「判定：ship か fix」、2 行目「事実の誤り N・不自然 N・水増し N」、そのあと文ごとに「文面 ID：ok／直す（理由と直した文の案）」。直す案は、requires を変えずに書く（変えるべきなら理由を書く）。最後に、確かめた所と確かめていない所。
+返事（最後のメッセージ）は判定と数と、直す文面の ID だけを短く。
