@@ -1,0 +1,126 @@
+判定：fix
+事実の誤り 0・不自然 0・水増し 0（文面 R.tsu_weapon/301 と、上書きの表の最後の 1 行）。ほかに道具の説明・数え方の不正確 1（(3) の reached の絞りで落とす形を「起こりえない形」に数えている）
+
+（審査役：文面と道具を作った本人ではない独立の審査役。読んだだけ。node・ブラウザ・git・門は使っていない。
+ python3 -I は読むだけで使い、数は画面に出しただけ〔ほかのファイルは作っていない〕。書いたのはこのファイル 1 つと、そのフォルダ d44rev3 だけ。
+ $S は /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad。ほかの相対の道は deliveries/CI4/PRG2/ から。
+ 数は O57zh4d の 8 シーズンの gz〔$S/out/prg2/prg2c/t/h1〜h8.games.jsonl.gz〕から数えた。1035 は凍結なので、条件と目的は O57zh4e でも同じとみた）
+
+== (1) R.tsu_weapon/301：ok ==
+文：打席の初球から、{pitcher}固有の決め球を配球の軸に置いて、この打者への組み立てを始める。（requires first）
+- 1035 の判断と合うか：合う。
+  - 規則 tsu_weapon は、条件が knownWeapon（types.length>0。FinalFacts の引数の 59 番目）、目的が weapon（finalFeatureValues の weapon は t===f.weapon。f.weapon は types[publicSignature]）。
+    finalEvidence は、目的の値が 0 より大きい時だけ理由に出す。だからこの理由が出る行では、要求の球種は投手の公開の主武器になる。
+    「{pitcher}固有の決め球を配球の軸に置いて」は TSU-01「{pitcher}固有の決め球{finishPitch}を軸にする」と同じ主張。
+    {finishPitch}（future?future.t:weapon＝続きの計画の次の球）を言わないので、finishDiff の行でも食いちがわない。
+  - 「打席の初球から」：原子 first は prg2Atoms で x.n===1（打席の 1 球目）。1035 の first（n===0、n は st.cnt.n）と同じ。
+    0-0 というカウントではなく打席の 1 球目なので、投手が打席の途中で代わっても食いちがわない。
+  - 「から」は時の起点で、「初球だから主武器を選んだ」という因果は言っていない。1035 の tsu_weapon はカウントを見ないので、因果を言えば誤りになる。この文は言っていない。
+- 「この打者への組み立てを始める」は初球だけで言えるか：言える。
+  requires first なので、打席の 1 球目にしか出ない。1035 も打席ごとに h.last・h.prev を消し、続きの計画 h.plan も消す（finalSetup。legacy のとき以外）。
+  計画の id も打席ごと（finalNegotiate の plan.id に st.pa が入る）。だから、この打席の組み立てはこの球から始まる。
+  小さな点（数えない）：初球の行の 43%（h2・h4 の初球 20,937 行のうち、同じ組の捕手・投手・打者が同じ試合でもう対戦していた行 8,946）は 2 打席目以降で、
+  1035 も前の打席（h.prior）を材料にする。「この打者への組み立て」を試合を通しての組み立てと読むと、「始める」が少し引っかかる。
+  頭の「打席の初球から」でこの打席のことと読めるので数えない。直すなら「この打席の組み立てを始める」（新しい番号にして、門にもう一度かける。/301 と Jaccard 0.89 なので、並べずに置きかえる）。
+- 日本語：自然。「初球から…始める」の「から」は「軸に置いて」にかかるので、意味の重なりではない。
+- 水増しか：ちがう。
+  足す事実は first だけ（門の印は {first, newBatter, cnt=0-0}）。前の審査の (a)(b) に照らすと、
+  (a) tsu_weapon は初球に、指定の球をはさまずに出る（8 シーズンで 4 行。まれだが、珍しい道だけではない）。
+  (b) S.tsu_weapon/4 を外したあとは、初球をほかに覆う文面が無い。
+  だから代わりの文面として許される。報告では「カウントごとの代わりの文面」（はじめに.txt の 15 本）に入れる。はじめに.txt と計画 D44 の追記 3 はそうしている。
+- 近い文：Jaccard（prg2_lib の式）は S.tsu_weapon/4 と 0.28、R.tsu_weapon/101 と 0.22、/304 と 0.22、/302 と 0.11、/303 と 0.12、TSU-01 と 0.17。重複の門の型（dup_kind）にはどれも当たらない。
+- 同じ球の理由との並び：初球の行は、もともと「初球」を言う理由が 2 つ以上並ぶことが多い（8 シーズンの初球 83,037 行のうち、2 つ 16,597・3 つ 3,526・4 つ 245）。
+  /301 の書き出し「打席の初球から、」は、ほかの文面の「初球は」「…場面の初球は」「初球のサインに」とちがう。前の審査で数えた「同じ書き出しが続く」形ではないので、数えない。
+
+== (2) S.tsu_weapon/4 を外して R.tsu_weapon/301 に置きかえたこと：ok ==
+- 読みの確かめ：
+  門の rule_sig（版6）は requires から cStyle を除き、sig_closure で first に newBatter と cnt=0-0 を足す。
+  S.tsu_weapon/4（文面の first ＋ 意味の cStyle=13）も R.tsu_weapon/301（first）も、印は {first, newBatter, cnt=0-0} で同じになる。
+  入力の順は 新2 → 新4 なので、後の R. が 版4(9) で落ちる（gtry5 の落ちた理由がそのとおり）。forbids は印に入らないので、R. に forbids cStyle=13 を付けても通らない。
+- 置きかえた結果（gtry8 の build.json）：
+  R.tsu_weapon/301 は通った。S.tsu_weapon/4 は上書きの drop で外れ、意味 S.tsu_weapon は「版4：門を通った文面が無い意味」になった。
+  新しい意味 48 → 47、意味コード 463 → 462、登録 1,399（gtry7 と同じ数。−1＋1）、上書きの drop 22 → 23、新4 の文面 30 → 31。計画 D44 の追記 3 と はじめに.txt の数に合う。
+- 8 シーズンの初球の tsu_weapon は 4 行：
+  主の型 13 が 3 行。3 行とも finishDiff（記録の文の {finishPitch} が要求の球種とちがう）。表示は S.tsu_weapon/4 が 2 行、TSU-01 が 1 行（P15 の誤りの形）。
+  型 5 が 1 行。finishSame なので TSU-01 は除かれない。
+  つまり 8 シーズンでは、穴（型 13 でない・初球・finishDiff）で記録の文にもどった行は 0。
+  ただ tsu_weapon が finishDiff になる割合は高い（2 球目以降で 931／1,327＝70%、初球で 3／4）ので、型 13 でない初球ではふつうに起こりうる。
+  また G2 (6) と G3 は捕手の型を 1（style [1,0,0]）にして行を作るので、S. の文面はどちらでも使われない。置きかえなければ tsu_weapon の 0-0 で必ず落ちる（計画のとおり）。
+- もっとよい手（門をゆるめない手）はあるか：見つからなかった。考えた案と、だめな理由：
+  (a) S.tsu_weapon/4 を残し、R.tsu_weapon/301 を足さない：型 13 でない初球の穴が残り、G2・G3 も落ちる。
+  (b) 初球の行でいつも立つ別の原子（cnt=0-0・newBatter）で R. の文面を書く：印が S.tsu_weapon/4 の印にふくまれるので、版5(17) で落ちる。
+  (c) アウトの数・走者など、tsu_weapon の判断にかかわらない原子で R. の文面を何本かに分けて印をずらす：初球の穴をふさぐためだけの形の事実なので、水増し。
+  (d) S.tsu_weapon の文面を 新4 で R.tsu_weapon/301 より後に、first とほかの原子で足して意味コードを残す：門は通るが、足す原子は形だけで、ほかの文面がすでに覆う行の言いかえになる（水増し）。
+  意味コードが 1 つ減るのは、水増しを足さないことの正直な結果なので ok。
+- 失うもの：型 13 の捕手の初球で、型の言葉「決め球の活用を重んじる」が出なくなる（8 シーズンで表示 2 回）。型の名前は門の印の事実に数えない（版6(18)）ので、事実は失わない。
+- 小さな点（数えない）：
+  ・新2/意味_S2.tsv・意味_S3.tsv の S.tsu_shape・S.tsu_trust・S.tsu_count・S.tsu_ready・S.tsu_blockswap・S.tsu_today・S.tsu_block の mutex に、S.tsu_weapon が残っている。
+    使われない意味なので害は無い（gtry8 も通っている）。
+  ・上書きの表の why と報告に、上の 8 シーズンの数（初球 4 行・S.tsu_weapon/4 の表示 2 回・穴でもどった行 0・finishDiff の割合）を足すと、
+    なぜ置きかえたか（G2・G3 が落ちることと、まれだが試合で起こる行があること）が分かりやすい。
+
+== (3) 総当たりの道具の条件の絞り：直す（軽い。説明と数え方だけで、合否の線は変えない） ==
+- adapted＝s===2&&n>2：ok。指定の球をはさんでも成り立つ。
+  1035：adapted＝!!v&&v.t===l.t&&(v.k==='swing'||v.k==='strike')&&(l.k==='foul'||l.k==='inplay')（FinalFacts の引数の 174 番目）。
+  v と l は、同じ打席の指定でない最後の 2 球（finalCommit は !forced かつ duelLearning の時だけ finalMark を呼ぶ。finalMark は ibb・source M でも書かない。
+  打席が変われば finalSetup が消す。打席の番号は leadAtBat の ++lg.pa で、打席の途中の指示のやりなおし redo は pa を持ちこまない）。
+  v が空振りか見逃しのストライクなら、v の時は s≤1（2 ストライクなら三振で打席が終わる）で、v のあと s≥1。l が打球なら打席が終わるので、そのあとの球で l が打球のことは無い。
+  だから l はファウルで、l のあと s＝2。ストライクは打席の中で減らないので、間に指定の球が何球あっても、いまは s===2。前の 2 球が要るので n>2 も正しい。
+  8 シーズンの adapted の行 96（ito_repeat_limit_read 38・tsu_secondary_setup 57・tsu_alternate 1）は 0-2 が 39・1-2 が 26・2-2 が 24・3-2 が 7 で、全部 2 ストライク。
+  単体 G2 (5) を 2 ストライクの 4 カウントにしたのも ok（R.tsu_secondary_setup/301〔ahead：0-2・1-2〕・/311〔behind：3-2〕・/304〔2-2〕で 4 つとも覆う）。
+- reached＝s===2&&b<=1&&n>1：「前の球が指定の球でない」形では、b<=1 がかならず成り立つ。ok。
+  1035：reach＝!!l&&l.ok&&l.hyp==='布石'&&s===2。l.hyp はその球の計画の意図（finalMark の hyp:d.audit?.plan?.intent）。
+  意図は f.setup&&!f.urgent?'布石':'決着'（finalNegotiate）。setup＝s<2&&b<3&&types.length>1、urgent＝pressure||b>=2||s===2（FinalFacts の 89 番目・118 番目）。
+  だから布石の球は b≤1・s≤1 でしか投げない。前の球が l（指定でない球）なら、いまのカウントは l の結果だけで決まる。
+  s≤1 から 1 球で s＝2 になるのは、s＝1 でストライク・空振り・ファウルの時だけで、b は変わらない。だから b≤1 で、カウントは 0-2・1-2 のちょうど 2 つ。
+  8 シーズンの reached の行 324（R.tan_finish 293・S.tan_finish 31）は 0-2 が 180・1-2 が 144。単体 G2 (6) の tan_finish を 0-2・1-2 にしたのも、この形の中では正しい。
+- 本当の試合の行を落としうる形が残っていないか：残っている（1 つ）。
+  布石の球のあとに指定の球（ウエスト・エンドランなど。finalMark を呼ばないので l は布石の球のまま）がはさまると、2-2・3-2 でも reached が立つ。
+  例 1：1-1 の布石の球がファウル → 1-2 → 指定の球がボール → 2-2 でいまの球。
+  例 2：l.ok は狙いのコースに届いたかだけで、結果を見ない。1-1 の布石の球が狙いどおりの外のボール → 2-1 → 指定の球がストライク → 2-2 でも立つ。
+  8 シーズンで 0（指定の球は 1-2 で 8 球・2-1 で 18 球しかない）。前の審査は、この形に文面を足さない（R.tan_finish/302・/303 を外す）と決めた。
+  計画 D44 の追記 3 も「G3 に入らない。起きれば P5 の hW に出る（隠れない）」と書いている。だから絞ること自体は、前の審査の扱いと合っている。
+- 直す所：
+  (a) prg2_g3.js の 59〜60 行のコメント「G3 は前の球が指定の球の形を掃かない（前の球＝布石の球）ので、いまの b は 1 以下」は不正確。
+      G3 は前の球に指定の印（prg2Facts の pF）を付けないだけで、前の球のコース・球種・結果は全部掃く。
+      tan_finish は前の球を材料にする規則（要件 last）ではないので、候補は pF で変わらない（prg2Reason の lastDep）。
+      つまり前の式（s===2&&n>1）は、指定の球をはさむ 2-2・3-2 の形を、試合と同じ候補で掃いていた。今回の絞りは、起こりうる形を G3 から外した（厳しさを下げる向き）。
+  (b) その形が condOut に入る。condOut は prg2_g3.js の頭の説明（5〜8 行）と 結果/prg2_O57zh4e/g3/README.txt で「1035 の条件で起こりえない形」とされているので、
+      起こりうる形が「起こりえない形」に数えられる。また頭の説明の 8 行目「前の球が指定の球などで 1035 の l と記録の前の球がずれうるので、絞ると本当の行を落としうる」と、
+      前の球＝l を前提にした新しい reached の絞りが食いちがう。
+  案：合否の線は変えない。reached の絞りで落とす形のうち、前の式なら掃いていた形（s===2&&b>=2&&n>1）を condOut に入れず、別の数（例 forcedOnly）に数える。
+      できればその形も掃いて、記録の文にもどる数（skip・bad）を別の欄に出す。報告には「指定の球をはさむ時だけ起こる形：tan_finish の 2-2・3-2 で N。
+      合否に入れない（審査_D44追記 の扱い）。試合では 8 シーズン 0。P5 の hW で見張る」と書く。59〜60 行のコメント・頭の説明・README も同じ言い方に直す。
+      単体 G2 (6) のコメント（「指定の球をはさまなければ b は 1 以下」）は正しいので、そのままでよい。
+  (c) 行の確かめ（prg2_g3_rowcheck.py）は、本当の行の確かめとして正しい（式も G3 と同じ）。
+      ただ 結果/prg2_O57zh4e/g3/ にあるのは絞る前の g3_rowcheck_172d.json で、絞ったあとの g3_rowcheck_172d_b.json は作業場所（$S/out/prg2/prg2d/g3/）にしかない。
+      中身は同じだった（cmp で同じ）。README に「絞ったあとも同じ数」と書き、_b も置く。
+      reached 293 は R. の行だけで、S.tan_finish の 31 行は viaAnchor の数に入っている（合わせて 324）ことも書くと、前の審査の 324 と読みちがえない。
+
+== 確かめた所 ==
+- 依頼の 3 点と、前の審査 $S/work/prg2d/d44rev2/審査_D44追記.txt（全部）。
+- 辞書/新4/文面_D44追記.tsv・上書き_D44.tsv・はじめに.txt。文面_D44追記_審査前.tsv・上書き_D44_追記審査前.tsv（$S/work/prg2e/）との差。
+  辞書/新2/文面_S2.tsv の S.tsu_weapon/1〜/4、意味_S2.tsv・意味_S3.tsv（anchor・requires・mutex）、文面_W13.tsv の R.tsu_weapon/101、既存の文面.tsv の TSU-01。
+- 計画 CI4_PRG2_PLAN.md の D44 の追記 2・追記 3（600〜640 行のあたり）。
+- $S/headless172d/engine.js（読むだけ）：
+  FINAL_RULES の tsu_weapon・tan_finish・nis_finish・tan_setup・tsu_secondary_setup と、条件に reached・adapted・first を持つ規則の一覧。
+  finalFacts（first＝n===0、setup、reach）、FinalFacts の引数の並び（python で、first・two・ahead・ballsAhead・knownWeapon・setup・prevWeapon・reached・pressure・urgent・adapted・secondWeapon の位置を照らした）。
+  finalFeatureValues の weapon・secondSetup・setupShape。finalWords・finalEvidence（目的の値が 0 より大きい時だけ、{finishPitch}＝future?future.t:weapon）。
+  finalNegotiate の plan（intent・id）。finalCommit の forced と finalMark を呼ぶ条件。finalMark（ibb・source M で書かない、hyp、prev＝last）。
+  finalSetup（打席が変われば h.last・h.prev・h.plan を消す）。leadAtBat の pa（rd&&rd.pa||++lg.pa）と redo（pa を持たない）。PT_N。
+- 道具/prg2d/tm_O53_99_zzci4r.js：prg2Atoms（first＝x.n===1・cStyle）、prg2RowSlots（{pitch} は無い）、prg2Facts（pF）、prg2Reason（R. の文面・むすんだ意味・forbids・lastDep）、PRG2_TPL_FB と prg2TplFb の finishDiff。
+- 道具/prg2d/prg2_gate2.py の rule_sig・sig_closure・sig_within・(9)(17) の順の比べ。prg2_gate3.py の (24) PREFIX_RX（/301 の書き出しは当たらない）。prg2_lib.py の jaccard・dup_kind（python で /301 と近い文を計った）。
+- $S/work/prg2e/gtry5（R.tsu_weapon/301 が 版4(9) で落ちた理由）・gtry7・gtry8 の build.json と 門に落ちた文面.tsv。
+- 道具/prg2d/prg2_g3.js の全部、$S/work/prg2e/g3_before_reached.js との差。prg2_g3_rowcheck.py の全部と rowcheck_before_reached.py との差。
+  prg2_unit.js の G2 の全部（(5)(6) をふくむ）と unit_before_review2.js との差。
+  $S/out/prg2/prg2d/g3/ の g3_172d_d.json・g3_rowcheck_172d.json・_b.json、結果/prg2_O57zh4e/g3/README.txt。
+- gz の数（python3 -I で読むだけ）：初球の tsu_weapon の 4 行（型・finishDiff・表示した文面）、tsu_weapon の finishDiff の割合、
+  reached・adapted の行のカウントの内訳（辞書の anchor で S. の行も規則にもどした）、初球の行で「初球」を言う理由の数、2 打席目以降の初球の割合（h2・h4 だけ）。
+
+== 確かめていない所 ==
+- node を動かしていないので、絞ったあとの G3 と単体 G2 は回していない。今ある G3 の出力（g3_172d_d.json）は絞る前で、しかも headless172d（finishDiff などの足しが無い版。tan_finish・tsu_weapon は掃く規則に入っていない）。
+  絞ったあとの G3 の数（condOut がいくつ増えるか、forcedOnly に当たる形がいくつか）は見ていない。
+- 門は回していない（gtry8 の出力を読んだだけ）。案の「この打席の」に直した文も、門にはかけていない。
+- 指定の球をはさんで reached が立つ形の起こる見こみは、指定の球の数（1-2 で 8・2-1 で 18）と 8 シーズンで 0 からの見こみで、数えてはいない。
+- aik_finish（もう 1 つの reached の規則）が、新しい組み立ての G3 で掃く規則に入るかは見ていない（入れば同じ扱い）。
+- 画面に理由が並ぶ様子は写真で見ていない。O57zh4e の出力は見ていない。runner は gz に走者の欄が無いので、行では確かめられない（前の審査と同じ）。

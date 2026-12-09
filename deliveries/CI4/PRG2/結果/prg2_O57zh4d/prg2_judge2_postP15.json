@@ -1,0 +1,2585 @@
+{
+ "judge": "prg2_judge2.py",
+ "dir": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/prg2/prg2c/t",
+ "results": [
+  {
+   "id": "P1",
+   "st": "PASS",
+   "why": "exit 0・refused／WARNING 0・凍結区間の sha256 が土台 O57zh3f と同じ・差は zzci4a・zzci4r／README・engine（・headless-api）だけ・包み 0・乱数 0・N/S/V への書きこみ 0・1035 の区間の関数の呼び出し 0・FINAL_RULES は読むだけ",
+   "info": {
+    "regionFuncs": 142,
+    "calls": [],
+    "finalRulesWrites": 0,
+    "html": "dot-npb.O57zh4d.html"
+   }
+  },
+  {
+   "id": "P2",
+   "st": "PASS",
+   "why": "same_hl SAME-ALL PASS・state_hash（6日・描く／描かない）が土台と同じ・ブラウザの表示の入り切り（生中継・3日）が同じ・1シーズンの呼ぶ／呼ばない／土台でセーブの文字・乱数の状態・リーグの成績が同じ",
+   "info": {
+    "fp": {
+     "save": "a647f5a793a0cf47",
+     "rng": "1671863677",
+     "saveBytes": 15310525
+    },
+    "lg": {
+     "PA": 67330,
+     "BB": 6140,
+     "K": 11920,
+     "HR": 2076,
+     "R": 8056,
+     "OUT": 45175,
+     "ER": 7647,
+     "teamGames": 1680,
+     "bbPA": 0.09119263329867815,
+     "kPA": 0.177038467250854,
+     "hrPA": 0.030833209564829944,
+     "era": 4.570426120641948,
+     "rG": 4.795238095238095
+    },
+    "h1games": 139
+   }
+  },
+  {
+   "id": "P3",
+   "st": "PASS",
+   "why": "既存 415 規則・1,035 文面が元の ID と文のまま（移行表 415 行）・門の試しが止める／落とす・新しい文面の禁止の語・型・助詞の重ね・内心の断定 0・S. の意味の形（cStyle・anchor の型）のちがい 0・§4 の数を出した",
+   "info": {
+    "registered": 1384,
+    "existing": {
+     "meanings": 415,
+     "variants": 1035
+    },
+    "added": {
+     "meanings": 48,
+     "variants": 349
+    },
+    "meaningCodes": 463,
+    "dupRejected": {
+     "exact": 0,
+     "slot": 0,
+     "order": 0,
+     "jaccard": 0
+    },
+    "invalid": 0,
+    "existingDupPairs（参考）": {
+     "withinRule": 1350,
+     "crossRule": 0
+    },
+    "existingBannedWord（参考・合否に使わない）": 5,
+    "existingDoubleParticle（参考・合否に使わない）": 0,
+    "newBanned": 0,
+    "newDoubleParticle": 0,
+    "migrationRows": 415,
+    "existingRows": 1035,
+    "newRows": 1288,
+    "sMeanings": 40,
+    "sShapeBad": [],
+    "rulesParsed": 415,
+    "newMindAssert": 0,
+    "newBadIds": [],
+    "gateRejectedByKind": {
+     "上書き（D40）": 6,
+     "版7(25)": 35,
+     "版7(23)": 14,
+     "版4(10)": 21,
+     "O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）": 13,
+     "O. の意味は状況の原子を requires に持つ（版3": 1,
+     "版4(13)": 738,
+     "版4(14)": 2,
+     "版6(22)": 2,
+     "版6(21)": 45,
+     "版5(16)": 24,
+     "登録されていない意味": 13,
+     "事実の語に根拠の原子が無い": 1,
+     "言いかえだけ": 53,
+     "版4": 61,
+     "版7(24)": 6
+    },
+    "gateRejected": 1035,
+    "note": "重複の門の数（dupRejected）は完全一致・差し込みだけ・語順だけ・Jaccard、言いかえだけは gateRejectedByKind。下書きは門を通るまで書きなおしてから出したので、下書きの途中で落ちた数は残っていない"
+   }
+  },
+  {
+   "id": "P4",
+   "st": "PARTIAL",
+   "why": "PRG-2 の場面（F1〜F14・F8b・A1・A2・N0〜N2・E1・U6・U7・S1・S2・C1）は全部 PASS。§6.1 の残り（CI-258 熟練度の比べ・262・263 は根拠が記録に無いので無効・269〜271 の条件つきの計画と矛盾・比べ）は PRG-3 以降",
+   "info": {
+    "covered": [
+     "CI-234（F5）",
+     "CI-237〜247 のカウントの事実（A1 の原子・N2 の requires）",
+     "CI-248〜250 の前の球（A1：前の球は同じ打席の直前の行だけ）",
+     "CI-253〜255 の打者・投手の交代（A1 newBatter・newPitcher）",
+     "CI-256・257 の型（S1 cStyle・S2 主の型だけ。N1 の S. の意味の出る／出てはいけない）",
+     "CI-259〜261 の走者・アウト（A1 dpPossible・r3・loaded）",
+     "CI-264〜267（N1 の段・F7 主体は段・forced は tactic）",
+     "CI-268 例外（F8・F8b）",
+     "CI-272（F1）",
+     "CI-273（F2）",
+     "CI-274・275（F9・F12）",
+     "新しい意味の出る／出てはいけない（N1）"
+    ],
+    "F": [
+     "F10_cap600_keeps_record",
+     "F11_switch_off_keeps_old",
+     "F12_tiers",
+     "F13_skip_templates_not_selected",
+     "F14_near_dup_avoided",
+     "F1_CI272_no_repeat_with_alternative",
+     "F2_CI273_single_variant_reused",
+     "F3_text_mismatch_keeps_record",
+     "F4_unknown_template_keeps_record",
+     "F5_CI234_unknown_pitch_name_keeps_record",
+     "F6_unrecoverable_slot_not_selected",
+     "F7_forced_actor_by_phase",
+     "F8_exception_no_reason",
+     "F9_before_equals_after_all_rows"
+    ],
+    "N": [
+     "F8b_exception_kinds_no_reason",
+     "F13_skip_templates_not_selected",
+     "A1_atoms_fixture",
+     "A2_row_slots_fixture",
+     "N0_dict_has_new",
+     "N1_new_meaning_gating",
+     "N2_new_variant_requires",
+     "E1_decision_snapshot_equals_record",
+     "U6_zone_copy_equals_1035",
+     "F7_forced_actor_by_phase",
+     "F14_near_dup_avoided",
+     "U7_near_map",
+     "S1_cstyle_atom",
+     "S2_style_family_main_only",
+     "C1_new_variant_no_center"
+    ]
+   }
+  },
+  {
+   "id": "P5",
+   "st": "FAIL",
+   "why": "h1：P5(gFork) の食いちがい 1/7767；h2：P5(eSide) の食いちがい 19/1215；h3：P5(gFork) の食いちがい 6/8105；h4：P5(eSide) の食いちがい 10/923・P5(f) の食いちがい 45/12560・P5(gFork) の食いちがい 2/8140；h6：P5(f) の食いちがい 43/13252；h8：P5(eSide) の食いちがい 8/908・P5(f) の食いちがい 54/12705",
+   "info": {
+    "seasons": {
+     "h1": {
+      "mode": "strict",
+      "year": 2004,
+      "seed": 601,
+      "opts": {
+       "duelLearning": 0
+      },
+      "games": 139,
+      "lost": 1,
+      "rows": 44190,
+      "reasons": 118240,
+      "a": 0,
+      "b": "0/73625",
+      "c": {
+       "pitch": [
+        51787,
+        0
+       ],
+       "zone": [
+        1680,
+        0
+       ],
+       "pitcher": [
+        1043,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 44166,
+       "zone4Slot": 0
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 24,
+       "excReasons": 18,
+       "phase": 0,
+       "forcedRows": 107,
+       "forcedReasons": 304,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 44614,
+       "nR": 39084,
+       "nM": 5530,
+       "nS": 2159,
+       "nO": 0,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 44614,
+       "slotT": [
+        36423,
+        0
+       ],
+       "slotRow": [
+        1836,
+        0
+       ]
+      },
+      "iaRows": 44190,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 118240,
+       "e": [
+        0,
+        0
+       ],
+       "eNoPrev": 0,
+       "eSide": [
+        0,
+        0
+       ],
+       "eSideNoPrev": 0,
+       "f": [
+        13770,
+        0
+       ],
+       "fAtom": 0,
+       "fDirect": 0,
+       "fOnly": 0,
+       "fW": {
+        "sel": 384,
+        "pitch": 48,
+        "zone": 239
+       },
+       "g2": [
+        46279,
+        0
+       ],
+       "gFork": [
+        7767,
+        1
+       ],
+       "forkPitch": 8534,
+       "skip": 1,
+       "slots": 0,
+       "hZ": [
+        0,
+        0
+       ],
+       "hT": [
+        0,
+        0
+       ],
+       "hS": [
+        0,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [
+       {
+        "game": "2004/R/36/15/S/G",
+        "k": "gFork",
+        "id": "2004/R/36/15/S/G:59:1:p348:p392:p6:0",
+        "j": 0,
+        "v": "TSU-11",
+        "t": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+       }
+      ],
+      "skipSel": 0,
+      "e1": {
+       "rows": 42006,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 24,
+      "bad": [
+       "P5(gFork) の食いちがい 1/7767"
+      ]
+     },
+     "h2": {
+      "mode": "legacy",
+      "year": 2004,
+      "seed": 602,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 1,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 140,
+      "lost": 0,
+      "rows": 44761,
+      "reasons": 121973,
+      "a": 0,
+      "b": "0/88736",
+      "c": {
+       "pitch": [
+        49134,
+        0
+       ],
+       "zone": [
+        3949,
+        0
+       ],
+       "pitcher": [
+        2580,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 42924,
+       "zone4Slot": 126
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 24,
+       "excReasons": 29,
+       "phase": 0,
+       "forcedRows": 134,
+       "forcedReasons": 372,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 33218,
+       "nR": 31303,
+       "nM": 1915,
+       "nS": 975,
+       "nO": 2,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 33218,
+       "slotT": [
+        25589,
+        0
+       ],
+       "slotRow": [
+        373,
+        0
+       ]
+      },
+      "iaRows": 44761,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 121973,
+       "e": [
+        2949,
+        0
+       ],
+       "eNoPrev": 595,
+       "eSide": [
+        1215,
+        19
+       ],
+       "eSideNoPrev": 300,
+       "f": [
+        5128,
+        0
+       ],
+       "fAtom": 0,
+       "fDirect": 0,
+       "fOnly": 0,
+       "fW": {
+        "sel": 98,
+        "pitch": 10,
+        "zone": 38
+       },
+       "g2": [
+        48581,
+        0
+       ],
+       "gFork": [
+        8163,
+        0
+       ],
+       "forkPitch": 10104,
+       "skip": 19,
+       "slots": 0,
+       "hZ": [
+        966,
+        0
+       ],
+       "hT": [
+        614,
+        0
+       ],
+       "hS": [
+        921,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [
+       {
+        "game": "2004/R/35/11/YB/G",
+        "k": "eSide",
+        "id": "2004/R/35/11/YB/G:47:3:p225:p252:p2:0",
+        "j": 0,
+        "v": "SIDE-05-5",
+        "t": "着目点：打者の得意な側を警戒。選択方針：反対側のど真ん中を使う。",
+        "prev": 10,
+        "to": 4,
+        "band": "C"
+       },
+       {
+        "game": "2004/R/38/20/G/T",
+        "k": "eSide",
+        "id": "2004/R/38/20/G/T:3:2:p2:p42:p80:0",
+        "j": 1,
+        "v": "SIDE-05-5",
+        "t": "着目点：打者の得意な側を警戒。選択方針：反対側のど真ん中を使う。",
+        "prev": 10,
+        "to": 4,
+        "band": "C"
+       },
+       {
+        "game": "2004/R/38/20/G/T",
+        "k": "eSide",
+        "id": "2004/R/38/20/G/T:42:2:p2:p42:p76:0",
+        "j": 0,
+        "v": "SIDE-05-4",
+        "t": "判断材料は「打者の得意な側を警戒」。方針は「反対側のど真ん中を使う」。",
+        "prev": 7,
+        "to": 4,
+        "band": "C"
+       },
+       {
+        "game": "2004/R/39/21/D/G",
+        "k": "eSide",
+        "id": "2004/R/39/21/D/G:67:9:p2:p51:p149:0",
+        "j": 0,
+        "v": "SIDE-05-5",
+        "t": "着目点：打者の得意な側を警戒。選択方針：反対側のど真ん中を使う。",
+        "prev": 9,
+        "to": 4,
+        "band": "C"
+       },
+       {
+        "game": "2004/R/42/29/C/G",
+        "k": "eSide",
+        "id": "2004/R/42/29/C/G:52:6:p2:p49:p279:0",
+        "j": 0,
+        "v": "SIDE-05-2",
+        "t": "反対側のど真ん中を使う。根拠：打者の得意な側を警戒。",
+        "prev": 9,
+        "to": 4,
+        "band": "C"
+       },
+       {
+        "game": "2004/R/42/29/C/G",
+        "k": "eSide",
+        "id": "2004/R/42/29/C/G:52:8:p2:p49:p279:0",
+        "j": 2,
+        "v": "SIDE-05-4",
+        "t": "判断材料は「打者の得意な側を警戒」。方針は「反対側のど真ん中を使う」。",
+        "prev": 7,
+        "to": 4,
+        "band": "C"
+       }
+      ],
+      "skipSel": 0,
+      "e1": {
+       "rows": 41548,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 24,
+      "bad": [
+       "P5(eSide) の食いちがい 19/1215"
+      ]
+     },
+     "h3": {
+      "mode": "strict",
+      "year": 2007,
+      "seed": 602,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 45493,
+      "reasons": 132505,
+      "a": 0,
+      "b": "0/95746",
+      "c": {
+       "pitch": [
+        54089,
+        0
+       ],
+       "zone": [
+        3350,
+        0
+       ],
+       "pitcher": [
+        2671,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 45453,
+       "zone4Slot": 0
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 40,
+       "excReasons": 2,
+       "phase": 0,
+       "forcedRows": 88,
+       "forcedReasons": 264,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 36753,
+       "nR": 32627,
+       "nM": 4126,
+       "nS": 949,
+       "nO": 4,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 36753,
+       "slotT": [
+        29046,
+        0
+       ],
+       "slotRow": [
+        1480,
+        0
+       ]
+      },
+      "iaRows": 45493,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 132505,
+       "e": [
+        2918,
+        0
+       ],
+       "eNoPrev": 494,
+       "eSide": [
+        1072,
+        0
+       ],
+       "eSideNoPrev": 197,
+       "f": [
+        12914,
+        0
+       ],
+       "fAtom": 0,
+       "fDirect": 0,
+       "fOnly": 0,
+       "fW": {
+        "sel": 213,
+        "pitch": 34,
+        "zone": 104
+       },
+       "g2": [
+        50846,
+        0
+       ],
+       "gFork": [
+        8105,
+        6
+       ],
+       "forkPitch": 10283,
+       "skip": 6,
+       "slots": 0,
+       "hZ": [
+        989,
+        0
+       ],
+       "hT": [
+        593,
+        0
+       ],
+       "hS": [
+        1019,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [
+       {
+        "game": "2007/R/65/84/G/S",
+        "k": "gFork",
+        "id": "2007/R/65/84/G/S:69:2:p3:p50:p351:0",
+        "j": 0,
+        "v": "TSU-11",
+        "t": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+       },
+       {
+        "game": "2007/R/65/84/G/S",
+        "k": "gFork",
+        "id": "2007/R/65/84/G/S:73:7:p3:p50:p353:0",
+        "j": 0,
+        "v": "TSU-11",
+        "t": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+       },
+       {
+        "game": "2007/R/84/131/S/G",
+        "k": "gFork",
+        "id": "2007/R/84/131/S/G:76:7:p3:p50:p350:0",
+        "j": 0,
+        "v": "TSU-11",
+        "t": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+       },
+       {
+        "game": "2007/R/87/136/D/G",
+        "k": "gFork",
+        "id": "2007/R/87/136/D/G:75:1:p3:p50:p145:0",
+        "j": 0,
+        "v": "TSU-11",
+        "t": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+       },
+       {
+        "game": "2007/R/87/136/D/G",
+        "k": "gFork",
+        "id": "2007/R/87/136/D/G:78:1:p3:p50:p144:0",
+        "j": 0,
+        "v": "TSU-11",
+        "t": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+       },
+       {
+        "game": "2007/R/89/141/C/G",
+        "k": "gFork",
+        "id": "2007/R/89/141/C/G:63:2:p3:p50:p291:0",
+        "j": 0,
+        "v": "TSU-11",
+        "t": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+       }
+      ],
+      "skipSel": 0,
+      "e1": {
+       "rows": 43476,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 40,
+      "bad": [
+       "P5(gFork) の食いちがい 6/8105"
+      ]
+     },
+     "h4": {
+      "mode": "legacy",
+      "year": 2007,
+      "seed": 601,
+      "opts": {
+       "batterBrain": 2,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 44553,
+      "reasons": 129764,
+      "a": 0,
+      "b": "0/93909",
+      "c": {
+       "pitch": [
+        52408,
+        0
+       ],
+       "zone": [
+        3789,
+        0
+       ],
+       "pitcher": [
+        2724,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 42662,
+       "zone4Slot": 88
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 48,
+       "excReasons": 27,
+       "phase": 0,
+       "forcedRows": 112,
+       "forcedReasons": 335,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 35798,
+       "nR": 31879,
+       "nM": 3919,
+       "nS": 949,
+       "nO": 6,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 35798,
+       "slotT": [
+        28436,
+        0
+       ],
+       "slotRow": [
+        1424,
+        0
+       ]
+      },
+      "iaRows": 44553,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 129764,
+       "e": [
+        2441,
+        0
+       ],
+       "eNoPrev": 327,
+       "eSide": [
+        923,
+        10
+       ],
+       "eSideNoPrev": 143,
+       "f": [
+        12560,
+        45
+       ],
+       "fAtom": 45,
+       "fDirect": 45,
+       "fOnly": 0,
+       "fW": {
+        "sel": 309,
+        "pitch": 27,
+        "zone": 92
+       },
+       "g2": [
+        49812,
+        0
+       ],
+       "gFork": [
+        8140,
+        2
+       ],
+       "forkPitch": 10825,
+       "skip": 57,
+       "slots": 0,
+       "hZ": [
+        925,
+        0
+       ],
+       "hT": [
+        583,
+        0
+       ],
+       "hS": [
+        950,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [
+       {
+        "game": "2007/R/32/4/T/G",
+        "k": "sel",
+        "id": "2007/R/32/4/T/G:82:3:p2:p49:p75:0",
+        "j": 3,
+        "v": "XAGREE-07-3",
+        "t": "投手の代案は長打や四球の危険が大きいと評価したため、別候補のスライダーで合意する。",
+        "req": [
+         "sl",
+         4
+        ],
+        "ag": [
+         "sl",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2007/R/32/6/G/D",
+        "k": "sel",
+        "id": "2007/R/32/6/G/D:4:2:p2:p40:p149:0",
+        "j": 2,
+        "v": "XAGREE-07-2",
+        "t": "別候補のストレートで合意する。判断根拠：投手の代案は長打や四球の危険が大きいと評価した。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2007/R/34/9/YB/G",
+        "k": "eSide",
+        "id": "2007/R/34/9/YB/G:67:9:p2:p50:p219:0",
+        "j": 0,
+        "v": "SIDE-05-4",
+        "t": "判断材料は「打者の得意な側を警戒」。方針は「反対側のど真ん中を使う」。",
+        "prev": 1,
+        "to": 4,
+        "band": "C"
+       },
+       {
+        "game": "2007/R/34/10/YB/G",
+        "k": "eSide",
+        "id": "2007/R/34/10/YB/G:90:7:p213:p254:p8:0",
+        "j": 1,
+        "v": "SIDE-05-3",
+        "t": "状況：打者の得意な側を警戒／狙い：反対側のど真ん中を使う",
+        "prev": 4,
+        "to": 4,
+        "band": "C"
+       },
+       {
+        "game": "2007/R/34/10/YB/G",
+        "k": "sel",
+        "id": "2007/R/34/10/YB/G:91:2:p213:p254:p2:0",
+        "j": 3,
+        "v": "XAGREE-07-2",
+        "t": "別候補のストレートで合意する。判断根拠：投手の代案は長打や四球の危険が大きいと評価した。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2007/R/34/11/YB/G",
+        "k": "sel",
+        "id": "2007/R/34/11/YB/G:68:2:p213:p254:p13:0",
+        "j": 3,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       }
+      ],
+      "skipSel": 0,
+      "e1": {
+       "rows": 42544,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 48,
+      "bad": [
+       "P5(eSide) の食いちがい 10/923",
+       "P5(f) の食いちがい 45/12560",
+       "P5(gFork) の食いちがい 2/8140"
+      ]
+     },
+     "h5": {
+      "mode": "strict",
+      "year": 2011,
+      "seed": 601,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 1,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 43411,
+      "reasons": 119040,
+      "a": 0,
+      "b": "0/88065",
+      "c": {
+       "pitch": [
+        49460,
+        0
+       ],
+       "zone": [
+        3942,
+        0
+       ],
+       "pitcher": [
+        2611,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 43379,
+       "zone4Slot": 0
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 32,
+       "excReasons": 0,
+       "phase": 0,
+       "forcedRows": 152,
+       "forcedReasons": 434,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 30975,
+       "nR": 29355,
+       "nM": 1620,
+       "nS": 795,
+       "nO": 1,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 30975,
+       "slotT": [
+        24793,
+        0
+       ],
+       "slotRow": [
+        291,
+        0
+       ]
+      },
+      "iaRows": 43411,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 119040,
+       "e": [
+        2477,
+        0
+       ],
+       "eNoPrev": 347,
+       "eSide": [
+        930,
+        0
+       ],
+       "eSideNoPrev": 166,
+       "f": [
+        5050,
+        0
+       ],
+       "fAtom": 0,
+       "fDirect": 0,
+       "fOnly": 0,
+       "fW": {
+        "sel": 115,
+        "pitch": 10,
+        "zone": 34
+       },
+       "g2": [
+        47111,
+        0
+       ],
+       "gFork": [
+        4159,
+        0
+       ],
+       "forkPitch": 4871,
+       "skip": 0,
+       "slots": 0,
+       "hZ": [
+        838,
+        0
+       ],
+       "hT": [
+        499,
+        0
+       ],
+       "hS": [
+        864,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [],
+      "skipSel": 0,
+      "e1": {
+       "rows": 40788,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 32,
+      "bad": []
+     },
+     "h6": {
+      "mode": "legacy",
+      "year": 2011,
+      "seed": 602,
+      "opts": {
+       "duelLearning": 0
+      },
+      "games": 144,
+      "lost": 0,
+      "rows": 42495,
+      "reasons": 113607,
+      "a": 0,
+      "b": "0/73183",
+      "c": {
+       "pitch": [
+        51282,
+        0
+       ],
+       "zone": [
+        2318,
+        0
+       ],
+       "pitcher": [
+        1437,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 40457,
+       "zone4Slot": 12
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 67,
+       "excReasons": 55,
+       "phase": 0,
+       "forcedRows": 183,
+       "forcedReasons": 524,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 40381,
+       "nR": 35492,
+       "nM": 4889,
+       "nS": 1778,
+       "nO": 0,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 40381,
+       "slotT": [
+        34088,
+        0
+       ],
+       "slotRow": [
+        1599,
+        0
+       ]
+      },
+      "iaRows": 42495,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 113607,
+       "e": [
+        0,
+        0
+       ],
+       "eNoPrev": 0,
+       "eSide": [
+        0,
+        0
+       ],
+       "eSideNoPrev": 0,
+       "f": [
+        13252,
+        43
+       ],
+       "fAtom": 43,
+       "fDirect": 43,
+       "fOnly": 0,
+       "fW": {
+        "sel": 429,
+        "pitch": 35,
+        "zone": 257
+       },
+       "g2": [
+        44255,
+        0
+       ],
+       "gFork": [
+        3604,
+        0
+       ],
+       "forkPitch": 3990,
+       "skip": 43,
+       "slots": 0,
+       "hZ": [
+        0,
+        0
+       ],
+       "hT": [
+        0,
+        0
+       ],
+       "hS": [
+        0,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [
+       {
+        "game": "2011/R/32/5/T/G",
+        "k": "sel",
+        "id": "2011/R/32/5/T/G:65:3:p2:p49:p73:0",
+        "j": 3,
+        "v": "XAGREE-07-2",
+        "t": "別候補のストレートで合意する。判断根拠：投手の代案は長打や四球の危険が大きいと評価した。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2011/R/34/10/YB/G",
+        "k": "sel",
+        "id": "2011/R/34/10/YB/G:41:7:p2:p40:p212:0",
+        "j": 3,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2011/R/38/20/G/T",
+        "k": "sel",
+        "id": "2011/R/38/20/G/T:94:6:p2:p49:p72:0",
+        "j": 3,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2011/R/39/23/D/G",
+        "k": "sel",
+        "id": "2011/R/39/23/D/G:8:2:p2:p38:p147:0",
+        "j": 3,
+        "v": "XAGREE-07-2",
+        "t": "別候補のストレートで合意する。判断根拠：投手の代案は長打や四球の危険が大きいと評価した。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2011/R/40/25/G/YB",
+        "k": "sel",
+        "id": "2011/R/40/25/G/YB:44:1:p2:p49:p216:0",
+        "j": 2,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のカーブで合意する。",
+        "req": [
+         "cv",
+         4
+        ],
+        "ag": [
+         "cv",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2011/R/46/38/G/H",
+        "k": "sel",
+        "id": "2011/R/46/38/G/H:60:8:p416:p457:p10:0",
+        "j": 3,
+        "v": "XAGREE-07-3",
+        "t": "投手の代案は長打や四球の危険が大きいと評価したため、別候補のスライダーで合意する。",
+        "req": [
+         "sl",
+         4
+        ],
+        "ag": [
+         "sl",
+         4
+        ],
+        "reject": 1
+       }
+      ],
+      "skipSel": 0,
+      "e1": {
+       "rows": 39857,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 67,
+      "bad": [
+       "P5(f) の食いちがい 43/13252"
+      ]
+     },
+     "h7": {
+      "mode": "strict",
+      "year": 2013,
+      "seed": 602,
+      "opts": {
+       "batterBrain": 2,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 140,
+      "lost": 0,
+      "rows": 42964,
+      "reasons": 125066,
+      "a": 0,
+      "b": "0/89195",
+      "c": {
+       "pitch": [
+        51264,
+        0
+       ],
+       "zone": [
+        4894,
+        0
+       ],
+       "pitcher": [
+        2485,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 42908,
+       "zone4Slot": 0
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 56,
+       "excReasons": 0,
+       "phase": 0,
+       "forcedRows": 181,
+       "forcedReasons": 548,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 35871,
+       "nR": 32166,
+       "nM": 3705,
+       "nS": 674,
+       "nO": 0,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 35871,
+       "slotT": [
+        29523,
+        0
+       ],
+       "slotRow": [
+        1397,
+        0
+       ]
+      },
+      "iaRows": 42964,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 125066,
+       "e": [
+        2494,
+        0
+       ],
+       "eNoPrev": 342,
+       "eSide": [
+        889,
+        0
+       ],
+       "eSideNoPrev": 143,
+       "f": [
+        12247,
+        0
+       ],
+       "fAtom": 0,
+       "fDirect": 0,
+       "fOnly": 0,
+       "fW": {
+        "sel": 258,
+        "pitch": 31,
+        "zone": 97
+       },
+       "g2": [
+        48531,
+        0
+       ],
+       "gFork": [
+        5562,
+        0
+       ],
+       "forkPitch": 6971,
+       "skip": 0,
+       "slots": 0,
+       "hZ": [
+        825,
+        0
+       ],
+       "hT": [
+        466,
+        0
+       ],
+       "hS": [
+        891,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [],
+      "skipSel": 0,
+      "e1": {
+       "rows": 40900,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 56,
+      "bad": []
+     },
+     "h8": {
+      "mode": "legacy",
+      "year": 2013,
+      "seed": 601,
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "games": 140,
+      "lost": 0,
+      "rows": 43654,
+      "reasons": 126978,
+      "a": 0,
+      "b": "0/90600",
+      "c": {
+       "pitch": [
+        53026,
+        0
+       ],
+       "zone": [
+        4326,
+        0
+       ],
+       "pitcher": [
+        2612,
+        0
+       ]
+      },
+      "center": {
+       "slot": 0,
+       "words": 0,
+       "rows": 41631,
+       "zone4Slot": 93
+      },
+      "cls": {
+       "exc": 0,
+       "excRows": 46,
+       "excReasons": 8,
+       "phase": 0,
+       "forcedRows": 122,
+       "forcedReasons": 362,
+       "tacticBad": 0,
+       "actorBad": 0
+      },
+      "origAuditFail（参考：1035 の記録の文そのもの）": {},
+      "new": {
+       "n": 36316,
+       "nR": 32456,
+       "nM": 3860,
+       "nS": 788,
+       "nO": 5,
+       "sRuleBad": 0,
+       "sMainBad": 0,
+       "keptInView": 36316,
+       "slotT": [
+        29922,
+        0
+       ],
+       "slotRow": [
+        1442,
+        0
+       ]
+      },
+      "iaRows": 43654,
+      "iaOnly（参考：控えめ）": {},
+      "p5（D42）": {
+       "shown": 126978,
+       "e": [
+        2646,
+        0
+       ],
+       "eNoPrev": 370,
+       "eSide": [
+        908,
+        8
+       ],
+       "eSideNoPrev": 150,
+       "f": [
+        12705,
+        54
+       ],
+       "fAtom": 54,
+       "fDirect": 54,
+       "fOnly": 0,
+       "fW": {
+        "sel": 314,
+        "pitch": 22,
+        "zone": 79
+       },
+       "g2": [
+        50210,
+        0
+       ],
+       "gFork": [
+        5488,
+        0
+       ],
+       "forkPitch": 6492,
+       "skip": 62,
+       "slots": 0,
+       "hZ": [
+        775,
+        0
+       ],
+       "hT": [
+        417,
+        0
+       ],
+       "hS": [
+        904,
+        0
+       ],
+       "hD": [
+        0,
+        0
+       ],
+       "hNoPrev": 0,
+       "lfReasons": 0,
+       "lfNew": 0,
+       "lfRec": 0,
+       "lfOld": 0,
+       "lfXseq": 0
+      },
+      "p5ex": [
+       {
+        "game": "2004/R/32/5/T/G",
+        "k": "sel",
+        "id": "2004/R/32/5/T/G:37:3:p2:p47:p77:0",
+        "j": 3,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のカットボールで合意する。",
+        "req": [
+         "ct",
+         4
+        ],
+        "ag": [
+         "ct",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2004/R/33/7/G/D",
+        "k": "sel",
+        "id": "2004/R/33/7/G/D:71:3:p141:p184:p4:0",
+        "j": 3,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2004/R/35/12/G/C",
+        "k": "sel",
+        "id": "2004/R/35/12/G/C:7:1:p276:p315:p2:0",
+        "j": 3,
+        "v": "XAGREE-07-3",
+        "t": "投手の代案は長打や四球の危険が大きいと評価したため、別候補のシンカーで合意する。",
+        "req": [
+         "sk",
+         4
+        ],
+        "ag": [
+         "sk",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2004/R/35/12/G/C",
+        "k": "sel",
+        "id": "2004/R/35/12/G/C:10:2:p276:p315:p12:0",
+        "j": 3,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のシンカーで合意する。",
+        "req": [
+         "sk",
+         4
+        ],
+        "ag": [
+         "sk",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2004/R/36/14/G/C",
+        "k": "sel",
+        "id": "2004/R/36/14/G/C:3:4:p2:p38:p284:0",
+        "j": 3,
+        "v": "XAGREE-07-1",
+        "t": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。",
+        "req": [
+         "st",
+         4
+        ],
+        "ag": [
+         "st",
+         4
+        ],
+        "reject": 1
+       },
+       {
+        "game": "2004/R/37/17/S/G",
+        "k": "eSide",
+        "id": "2004/R/37/17/S/G:6:3:p347:p383:p8:0",
+        "j": 0,
+        "v": "SIDE-05-4",
+        "t": "判断材料は「打者の得意な側を警戒」。方針は「反対側のど真ん中を使う」。",
+        "prev": 10,
+        "to": 4,
+        "band": "C"
+       }
+      ],
+      "skipSel": 0,
+      "e1": {
+       "rows": 41299,
+       "noSnap": 0,
+       "bad": 0,
+       "err": 0
+      },
+      "excRowsNoOutput": 46,
+      "bad": [
+       "P5(eSide) の食いちがい 8/908",
+       "P5(f) の食いちがい 54/12705"
+      ]
+     }
+    },
+    "p5sum（D42）": {
+     "shown": 987173,
+     "e.n": 15925,
+     "e.bad": 0,
+     "eNoPrev": 2475,
+     "eSide.n": 5937,
+     "eSide.bad": 37,
+     "eSideNoPrev": 1099,
+     "f.n": 87626,
+     "f.bad": 142,
+     "fAtom": 142,
+     "fDirect": 142,
+     "fOnly": 0,
+     "g2.n": 385625,
+     "g2.bad": 0,
+     "gFork.n": 50988,
+     "gFork.bad": 9,
+     "forkPitch": 62070,
+     "skip": 188,
+     "slots": 0,
+     "hZ.n": 5318,
+     "hZ.bad": 0,
+     "hT.n": 3172,
+     "hT.bad": 0,
+     "hS.n": 5549,
+     "hS.bad": 0,
+     "hD.n": 0,
+     "hD.bad": 0,
+     "hNoPrev": 0,
+     "lfReasons": 0,
+     "lfNew": 0,
+     "lfRec": 0,
+     "lfOld": 0,
+     "lfXseq": 0
+    }
+   }
+  },
+  {
+   "id": "D7",
+   "st": "PASS",
+   "why": "A（記録の文面に固定）：数えた理由 987173・記録の文と同じでない 0",
+   "info": {
+    "A": [
+     987173,
+     0
+    ]
+   }
+  },
+  {
+   "id": "P6",
+   "st": "PASS",
+   "why": "シーズンごとに Repeat-8（文字の完全一致）≦ 2% かつ 1035 より小さい・近い文の反復（重複の門の定義）が 1035 より小さい・gz と道具の窓が同じ",
+   "info": {
+    "perSeason": {
+     "h1": {
+      "opts": {
+       "duelLearning": 0
+      },
+      "n": 108798,
+      "exactPrg2": 0.011277780841559587,
+      "exactOrig": 0.172181473924153,
+      "nearPrg2_text": 0.14952480744131327,
+      "nearOrig_text": 0.44124892001691207,
+      "nearKeyPrg2（道具・組の鍵）": 0.20723726539090792,
+      "nearKeyOrig（道具・組の鍵）": 0.5770786227688008,
+      "nearFlag（モジュールの印）": 0.20723726539090792,
+      "gzExactPrg2": 1227,
+      "gzN": 108798,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.03509810554803789,
+       "allExactO": 0.18723782138024359,
+       "allNearP": 0.16630581867388364,
+       "allNearO": 0.4402571041948579
+      },
+      "nearEx": [
+       {
+        "id": "2004/R/30/0/G/S:2:4:p2:p42:p352:0",
+        "text": "この球場の長打傾向を考慮した。被本塁打リスクの小さいシュートを選ぶ。",
+        "nearTo": "被本塁打リスクの小さいストレートを選ぶ。判断根拠：この球場の長打傾向を考慮した。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:2:6:p2:p42:p352:0",
+        "text": "無死で出塁拡大を防ぎたい。確実にアウトを取る方針で勝負する。",
+        "nearTo": "状況：無死で出塁拡大を防ぎたい／狙い：確実にアウトを取る方針で勝負する"
+       },
+       {
+        "id": "2004/R/30/0/G/S:3:3:p2:p42:p351:0",
+        "text": "2ストライクと追い込み、早めの勝負型のリードとして、内角に勝負の機会があるとみてストレートを選ぶ。",
+        "nearTo": "2ストライクと追い込み、早めの勝負型のリードとして、内角に勝負の機会があるとみてシュートを選ぶ。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:3:7:p2:p42:p351:0",
+        "text": "判断材料は「高めの直球で空振りが見込める」。方針は「高めの速球を使う」。",
+        "nearTo": "高めの速球を使う。根拠：高めの直球で空振りが見込める。"
+       }
+      ]
+     },
+     "h2": {
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 1,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "n": 111970,
+      "exactPrg2": 0.0027864606591051174,
+      "exactOrig": 0.07408234348486202,
+      "nearPrg2_text": 0.10494775386264178,
+      "nearOrig_text": 0.27322497097436815,
+      "nearKeyPrg2（道具・組の鍵）": 0.14682504242207733,
+      "nearKeyOrig（道具・組の鍵）": 0.377735107618112,
+      "nearFlag（モジュールの印）": 0.14682504242207733,
+      "gzExactPrg2": 312,
+      "gzN": 111970,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.017651447451485166,
+       "allExactO": 0.08371524845662565,
+       "allNearP": 0.1132873668762759,
+       "allNearO": 0.27312601969288286
+      },
+      "nearEx": [
+       {
+        "id": "2004/R/30/0/G/S:4:5:p347:p383:p7:0",
+        "text": "ボール先行のカウントで、球種とコースの組合せごとの標本が少ない点を考え、期待値を高く見すぎずにスライダーを選択する。",
+        "nearTo": "ボール先行のカウントで、球種とコースの組合せごとの標本が少ない点を考え、期待値を高く見すぎずにストレートを選択する。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:13:1:p2:p42:p349:0",
+        "text": "弱い打球を見込めるストレートを使う。判断根拠：空振りだけで仕留めるのは難しいと推定。",
+        "nearTo": "空振りだけで仕留めるのは難しいと推定。そこで、弱い打球を見込めるストレートを使う。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:16:6:p347:p383:p4:0",
+        "text": "ボール先行のカウントだが、左右の際に見逃しストライクを取れる見込みがあるので、低め外角を狙うカットボールを使う。",
+        "nearTo": "ボール先行のカウントだが、左右の際に見逃しストライクを取れる見込みがあるので、低め外角を狙うスライダーを使う。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:17:2:p347:p383:p42:0",
+        "text": "左右の際で見逃しストライクの獲得が期待できるため、内角を狙ってストレートを使う。",
+        "nearTo": "外角を狙ってストレートを使う。判断根拠：左右の際で見逃しストライクの獲得が期待できる。"
+       }
+      ]
+     },
+     "h3": {
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "n": 120064,
+      "exactPrg2": 0.002165511727078891,
+      "exactOrig": 0.07631763059701492,
+      "nearPrg2_text": 0.11202358742004265,
+      "nearOrig_text": 0.28111673773987206,
+      "nearKeyPrg2（道具・組の鍵）": 0.1658198960554371,
+      "nearKeyOrig（道具・組の鍵）": 0.4049257062899787,
+      "nearFlag（モジュールの印）": 0.1658198960554371,
+      "gzExactPrg2": 260,
+      "gzN": 120064,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.020640730538470247,
+       "allExactO": 0.08775517904984717,
+       "allNearP": 0.1227274442473869,
+       "allNearO": 0.27960454322478395
+      },
+      "nearEx": [
+       {
+        "id": "2007/R/30/0/G/S:3:1:p2:p40:p353:0",
+        "text": "再評価したストレートで合意する。判断根拠：合意形成を続けるより安全な候補を選ぶ必要がある。",
+        "nearTo": "合意形成を続けるより安全な候補を選ぶ必要があるため、再評価したストレートで合意する。"
+       },
+       {
+        "id": "2007/R/30/0/G/S:5:1:p2:p40:p354:0",
+        "text": "弱点を断定せずストレートを選ぶ。判断根拠：細かなコース別データの標本が少ない。",
+        "nearTo": "細かなコース別データの標本が少ないため、弱点を断定せずストレートを選ぶ。"
+       },
+       {
+        "id": "2007/R/30/0/G/S:7:6:p2:p40:p348:0",
+        "text": "状況：直前のファウルから対応の改善がうかがえる／狙い：球種やコースを変更する",
+        "nearTo": "判断材料は「直前のファウルから対応の改善がうかがえる」。方針は「球種やコースを変更する」。"
+       },
+       {
+        "id": "2007/R/30/0/G/S:7:8:p2:p40:p348:0",
+        "text": "判断材料は「直前のファウルから対応の改善がうかがえる」。方針は「球種やコースを変更する」。",
+        "nearTo": "状況：直前のファウルから対応の改善がうかがえる／狙い：球種やコースを変更する"
+       }
+      ]
+     },
+     "h4": {
+      "opts": {
+       "batterBrain": 2,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "n": 117142,
+      "exactPrg2": 0.0023048949138652236,
+      "exactOrig": 0.07526762390944323,
+      "nearPrg2_text": 0.10855201379522289,
+      "nearOrig_text": 0.2786361851428181,
+      "nearKeyPrg2（道具・組の鍵）": 0.15877311297399738,
+      "nearKeyOrig（道具・組の鍵）": 0.39694558740673713,
+      "nearFlag（モジュールの印）": 0.15877311297399738,
+      "gzExactPrg2": 270,
+      "gzN": 117142,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.02313430535433556,
+       "allExactO": 0.08920810086002282,
+       "allNearP": 0.12105052248697636,
+       "allNearO": 0.2778890909651367
+      },
+      "nearEx": [
+       {
+        "id": "2007/R/30/0/G/S:4:2:p2:p40:p355:0",
+        "text": "捕手が難しい低めの球を止められる見込み。後逸リスクを許容してフォークを使う。",
+        "nearTo": "捕手が難しい低めの球を止められる見込み。そこで、後逸リスクを許容してフォークを使う。"
+       },
+       {
+        "id": "2007/R/30/0/G/S:4:4:p2:p40:p355:0",
+        "text": "状況：序盤で打者との対戦情報が少ない／狙い：反応を観察して次の打席へつなげる",
+        "nearTo": "反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。"
+       },
+       {
+        "id": "2007/R/30/0/G/S:4:5:p2:p40:p355:0",
+        "text": "別の有効球を選ぶ。根拠：決め球の質が落ちていると推定。",
+        "nearTo": "判断材料は「決め球の質が落ちていると推定」。方針は「別の有効球を選ぶ」。"
+       },
+       {
+        "id": "2007/R/30/0/G/S:9:1:p348:p378:p2:0",
+        "text": "球種とコースの組合せは標本が少ないため、過大評価せずストレートを選ぶ。",
+        "nearTo": "球種とコースの組合せは標本が少ないため、過大評価せずシュートを選ぶ。"
+       }
+      ]
+     },
+     "h5": {
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 1,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "n": 108922,
+      "exactPrg2": 0.0019188042819632397,
+      "exactOrig": 0.06661647784653238,
+      "nearPrg2_text": 0.1022474798479646,
+      "nearOrig_text": 0.26372082774829697,
+      "nearKeyPrg2（道具・組の鍵）": 0.14716035328032903,
+      "nearKeyOrig（道具・組の鍵）": 0.37514918932814306,
+      "nearFlag（モジュールの印）": 0.14716035328032903,
+      "gzExactPrg2": 209,
+      "gzN": 108922,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.019690860215053764,
+       "allExactO": 0.07983030913978495,
+       "allNearP": 0.11369287634408602,
+       "allNearO": 0.26490255376344085
+      },
+      "nearEx": [
+       {
+        "id": "2011/R/30/0/G/S:2:1:p2:p37:p350:0",
+        "text": "細かなコース別データの標本が少ないため、弱点を断定せずストレートを選ぶ。",
+        "nearTo": "弱点を断定せずストレートを選ぶ。判断根拠：細かなコース別データの標本が少ない。"
+       },
+       {
+        "id": "2011/R/30/0/G/S:7:4:p346:p383:p10:0",
+        "text": "ボールを使える余裕があり長打の危険を抑えたい。そこで、際のストレートで決着を狙う。",
+        "nearTo": "ボールを使える余裕があり長打の危険を抑えたい。際のストレートで決着を狙う。"
+       },
+       {
+        "id": "2011/R/30/0/G/S:11:2:p2:p37:p356:0",
+        "text": "着目点：高めを見せた後。選択方針：低めで目線を変える。",
+        "nearTo": "低めで目線を変える。根拠：高めを見せた後。"
+       },
+       {
+        "id": "2011/R/30/0/G/S:12:1:p2:p37:p349:0",
+        "text": "細かなコース別データの標本が少ない。弱点を断定せずストレートを選ぶ。",
+        "nearTo": "弱点を断定せずストレートを選ぶ。判断根拠：細かなコース別データの標本が少ない。"
+       }
+      ]
+     },
+     "h6": {
+      "opts": {
+       "duelLearning": 0
+      },
+      "n": 104281,
+      "exactPrg2": 0.008937390320384346,
+      "exactOrig": 0.15501385679078644,
+      "nearPrg2_text": 0.1460764664704021,
+      "nearOrig_text": 0.4227807558423874,
+      "nearKeyPrg2（道具・組の鍵）": 0.20577094580987906,
+      "nearKeyOrig（道具・組の鍵）": 0.5625377585562087,
+      "nearFlag（モジュールの印）": 0.20577094580987906,
+      "gzExactPrg2": 932,
+      "gzN": 104281,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.03513867983486933,
+       "allExactO": 0.1727798463122871,
+       "allNearP": 0.16484899698081984,
+       "allNearO": 0.42298449919459186
+      },
+      "nearEx": [
+       {
+        "id": "2011/R/30/0/G/S:6:2:p346:p383:p8:0",
+        "text": "ボール先行のカウントで、球種とコースの組合せごとの標本が少ない点を考え、期待値を高く見すぎずにストレートを選択する。",
+        "nearTo": "ボール先行のカウントで、球種とコースの組合せごとの標本が少ない点を考え、期待値を高く見すぎずにシンカーを選択する。"
+       },
+       {
+        "id": "2011/R/30/0/G/S:8:1:p2:p37:p353:0",
+        "text": "再提案したストレートで合意する。判断根拠：投手の代案より捕手側の候補を有効と評価した。",
+        "nearTo": "投手の代案より捕手側の候補を有効と評価した。再提案したストレートで合意する。"
+       },
+       {
+        "id": "2011/R/30/0/G/S:8:2:p2:p37:p353:0",
+        "text": "判断材料は「内角への詰まりが期待できる」。方針は「内角のストレートを要求する」。",
+        "nearTo": "内角のストレートを要求する。根拠：内角への詰まりが期待できる。"
+       },
+       {
+        "id": "2011/R/30/0/G/S:8:3:p2:p37:p353:0",
+        "text": "投手の代案より捕手側の候補を有効と評価したため、再提案したストレートで合意する。",
+        "nearTo": "投手の代案より捕手側の候補を有効と評価した。再提案したストレートで合意する。"
+       }
+      ]
+     },
+     "h7": {
+      "opts": {
+       "batterBrain": 2,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "n": 115313,
+      "exactPrg2": 0.0026623190793752657,
+      "exactOrig": 0.07083329719979534,
+      "nearPrg2_text": 0.1029892553311422,
+      "nearOrig_text": 0.2671077848984937,
+      "nearKeyPrg2（道具・組の鍵）": 0.15874185911389002,
+      "nearKeyOrig（道具・組の鍵）": 0.4031722355675423,
+      "nearFlag（モジュールの印）": 0.15874185911389002,
+      "gzExactPrg2": 307,
+      "gzN": 115313,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.01696704140213967,
+       "allExactO": 0.08066141077511074,
+       "allNearP": 0.11176498808629044,
+       "allNearO": 0.2663553643676139
+      },
+      "nearEx": [
+       {
+        "id": "2004/R/30/0/G/S:7:4:p2:p38:p347:0",
+        "text": "低めの際にストレートを要求する。判断根拠：低めの境界で捕球技術による判定獲得が期待できる。",
+        "nearTo": "低めの境界で捕球技術による判定獲得が期待できるため、低めの際にストレートを要求する。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:8:3:p2:p38:p348:0",
+        "text": "着目点：低めへの意識が強まった可能性。選択方針：高めで目線を変える。",
+        "nearTo": "状況：低めへの意識が強まった可能性／狙い：高めで目線を変える"
+       },
+       {
+        "id": "2004/R/30/0/G/S:9:2:p2:p47:p380:0",
+        "text": "逆方向へのファウルから打点の遅れがうかがえる。打点への対応を難しくするストレートを選ぶ。",
+        "nearTo": "逆方向へのファウルから打点の遅れがうかがえる。そこで、打点への対応を難しくするストレートを選ぶ。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:11:3:p347:p380:p6:0",
+        "text": "この組み合わせの経験がまだ少ない。投手の既知の得意球であるスライダーを軸にする。",
+        "nearTo": "投手の既知の得意球であるスライダーを軸にする。判断根拠：この組み合わせの経験がまだ少ない。"
+       }
+      ]
+     },
+     "h8": {
+      "opts": {
+       "batterBrain": 1,
+       "pitcherBrain": 2,
+       "counterLead": 2,
+       "pitchEngine": 1
+      },
+      "n": 116983,
+      "exactPrg2": 0.002231093406734312,
+      "exactOrig": 0.07064274296265269,
+      "nearPrg2_text": 0.10060436131745638,
+      "nearOrig_text": 0.26559414615798876,
+      "nearKeyPrg2（道具・組の鍵）": 0.16058743578126736,
+      "nearKeyOrig（道具・組の鍵）": 0.40929023875263926,
+      "nearFlag（モジュールの印）": 0.16058743578126736,
+      "gzExactPrg2": 261,
+      "gzN": 116983,
+      "approx": false,
+      "allReasons": {
+       "allExactP": 0.016672179432657627,
+       "allExactO": 0.08070689410764069,
+       "allNearP": 0.10959378790026619,
+       "allNearO": 0.26488053048559596
+      },
+      "nearEx": [
+       {
+        "id": "2004/R/30/0/G/S:2:2:p2:p38:p349:0",
+        "text": "この組み合わせの経験がまだ少ないため、投手の既知の得意球であるストレートを軸にする。",
+        "nearTo": "この組み合わせの経験がまだ少ない。投手の既知の得意球であるストレートを軸にする。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:2:2:p2:p38:p349:0",
+        "text": "投手の代案より捕手側の候補を有効と評価した。再提案したストレートで合意する。",
+        "nearTo": "投手の代案より捕手側の候補を有効と評価したため、再提案したストレートで合意する。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:2:5:p2:p38:p349:0",
+        "text": "状況：直前のファウルから対応の改善がうかがえる／狙い：球種やコースを変更する",
+        "nearTo": "球種やコースを変更する。根拠：直前のファウルから対応の改善がうかがえる。"
+       },
+       {
+        "id": "2004/R/30/0/G/S:2:5:p2:p38:p349:0",
+        "text": "判断材料は「外角が続いている」。方針は「内角へ切り替える」。",
+        "nearTo": "内角へ切り替える。根拠：外角が続いている。"
+       }
+      ]
+     }
+    },
+    "sum（参考。合否はシーズンごと）": {
+     "n": 903473,
+     "prg2": 3778,
+     "orig": 84861,
+     "rateP": 0.004181641288671604,
+     "rateO": 0.09392754404392827
+    },
+    "note": "「節の集まり」（clPrg2・clOrig）は「。」で切って並べただけで、計画 §4 の節の定義ではない（PRG-0 の P15 の指摘4）。合否にも参考にも使わない"
+   }
+  },
+  {
+   "id": "P7",
+   "st": "FAIL",
+   "why": "登録数 1384 が 2,000 に届かない",
+   "info": {
+    "registered": {
+     "existing": 1035,
+     "new": 349,
+     "new_PRG2（新2・新3）": 294,
+     "total": 1384,
+     "buildJson": 1384
+    },
+    "firedConfirmed_PRG2（新2・新3）": {
+     "realGames": 285,
+     "fixtureOnly": 2,
+     "neither": 7,
+     "neitherList": [
+      "R.agree_reject_risky/101",
+      "R.agree_reject_risky/102",
+      "S.hid_recover/3",
+      "S.ito_repeat/2",
+      "S.sat_take/1",
+      "S.tan_deceive/1",
+      "S.tan_reroute/3"
+     ],
+     "rate（試合＋場面）": 0.9761904761904762,
+     "rate（試合だけ）": 0.9693877551020408,
+     "denominator": 294
+    },
+    "firedConfirmed": {
+     "existing_realGames": 950,
+     "new_realGames": 339,
+     "new_fixtureOnly": 2,
+     "new_neither": 8,
+     "new_neitherList": [
+      "G.risk_limit/2",
+      "R.agree_reject_risky/101",
+      "R.agree_reject_risky/102",
+      "S.hid_recover/3",
+      "S.ito_repeat/2",
+      "S.sat_take/1",
+      "S.tan_deceive/1",
+      "S.tan_reroute/3"
+     ],
+     "new_rate（試合＋場面）": 0.9770773638968482,
+     "new_rate（試合だけ）": 0.9713467048710601,
+     "new_firedButFailedCheck": [],
+     "denominatorNew": 349,
+     "new_realGames_allCondsChecked（skip の無い発火あり）": 170,
+     "new_realGames_partialOnly（どの発火にも skip あり）": 169,
+     "existing_realGames_allCondsChecked": 516,
+     "auditNone（確かめの欄が無い発火。数えない）": 0,
+     "definition": "試合＝ok かつ audit.fail が空の並び（None は数えない）かつ nw.badV 0。全部の条件を確かめた＝そのうち audit.skip も空の並びの発火が1回以上"
+    },
+    "meaningCodes": {
+     "R": 415,
+     "new": 48,
+     "meaningsWithNewVariants": 200,
+     "firedMeanings_R": 371,
+     "firedMeanings_new": 46,
+     "firedMeanings_S": 39,
+     "firedMeanings_O": 1,
+     "byFamily（登録した新しい文面）": {
+      "R": 272,
+      "G": 7,
+      "O": 2,
+      "S": 68
+     },
+     "meaningsByFamily": {
+      "G": 7,
+      "O": 1,
+      "S": 40
+     }
+    },
+    "duplicates": {
+     "dupRejected（完全一致・差し込みだけ・語順だけ・Jaccard）": {
+      "exact": 0,
+      "slot": 0,
+      "order": 0,
+      "jaccard": 0
+     },
+     "gateRejected（言いかえだけ・ほか）": 1035
+    },
+    "fixtureExcluded（D30：場面だけに数えなかった物）": {
+     "badVinGames": [],
+     "fixtureCheck": {},
+     "noCondInGames（D42：条件が試合で成り立たなかった）": [
+      "G.risk_limit/2",
+      "R.agree_reject_risky/101",
+      "R.agree_reject_risky/102",
+      "S.hid_recover/3",
+      "S.ito_repeat/2",
+      "S.sat_take/1",
+      "S.tan_deceive/1",
+      "S.tan_reroute/3"
+     ]
+    },
+    "fixtureOnlyCond（D42：場面だけの文面の、条件が試合で成り立った回数）": {
+     "R.runner_loaded/21": 9,
+     "S.tan_risk/3": 1
+    },
+    "perRule（D30：参考。合否に使わない）": {
+     "rules": 183,
+     "top20": [
+      {
+       "rule": "seq_same_pitch_new_height",
+       "meanings": 1,
+       "sigs": 6,
+       "variants": 6
+      },
+      {
+       "rule": "tan_height",
+       "meanings": 2,
+       "sigs": 6,
+       "variants": 6
+      },
+      {
+       "rule": "agree_limit_fallback",
+       "meanings": 4,
+       "sigs": 6,
+       "variants": 6
+      },
+      {
+       "rule": "seq_vertical_same_speed",
+       "meanings": 1,
+       "sigs": 6,
+       "variants": 6
+      },
+      {
+       "rule": "tan_setup",
+       "meanings": 2,
+       "sigs": 5,
+       "variants": 5
+      },
+      {
+       "rule": "tan_no_setup_high_leverage",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "tan_risk",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "agree_reject_risky",
+       "meanings": 3,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "agree_trust_not_override",
+       "meanings": 3,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "field_park_hr",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "bat_zone_sample_sparse",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "tan_tunnel_setup",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "height_avoid_hot",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "run_scoring_position_gap",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "safe_unknown_not_claim",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "read_take",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "side_avoid_hot",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "inside_jam",
+       "meanings": 1,
+       "sigs": 3,
+       "variants": 3
+      },
+      {
+       "rule": "count_01_no_free_ball",
+       "meanings": 1,
+       "sigs": 3,
+       "variants": 3
+      },
+      {
+       "rule": "power_hitter",
+       "meanings": 1,
+       "sigs": 3,
+       "variants": 3
+      }
+     ],
+     "sigsEqualVariants": 183,
+     "note": "門の (9) で同じ規則の中の印は重ならないので、印の数＝文面の数になるはず"
+    },
+    "invalid": 0,
+    "uniqueDisplayedSentences": 12752,
+    "diversity": {
+     "rowsWithReasons": 332069,
+     "meanDistinctMeaningsPerRow_PRG2": 2.97279481071705,
+     "meanDistinctSentencesPerRow_1035record": 2.97279481071705,
+     "note": "1つの記録の理由に1つの文（理由を足さない・減らさない）ので、独立の根拠の数は 1035 の記録と同じ。新しい意味（C.・G.・F.・S.・O.）は記録の規則の代わりの文としてだけ出る"
+    },
+    "note_existing（PRG-0 の P8 の審査）": "既存の 1,035 文面は、中身の違う文 415（単独 210、2つの文の順番や札だけを変えた 5 型×105 組・3 型×100 組）。1,035 を「1,035 種類の理由」とは言わない"
+   }
+  },
+  {
+   "id": "P8",
+   "st": "FAIL",
+   "why": "判定が ship でない：fix；事実と合わない文 2；意味の重複（水増し）の文面 1；試合で選ばれなかった新しい文面 9 のうち審査で読んだ数 None",
+   "info": {
+    "reviewer": "独立した審査役（エージェント 4 人：部分 A・B・C と水増しの確かめ D。文を作った本人ではない。O57zh4 の審査役とは別）",
+    "n": 329,
+    "verdict": "fix",
+    "factualErrors": 2,
+    "unnatural": 7,
+    "dupVariants": 1,
+    "dictReviewed": null,
+    "dictFactualErrors": null,
+    "dictUnnatural": null,
+    "dictDupVariants": null
+   }
+  },
+  {
+   "id": "P9",
+   "st": "PASS",
+   "why": "ヘッドレス 60 試合で10回同じ・表示の量で意味と段が同じ・ブラウザの生中継の投げる前＝投げたあと（全部の球）・再描画で同じ・生中継の S. の文が主の型と合う・単体 F9・F12",
+   "info": {
+    "headlessChecked": 60
+   }
+  },
+  {
+   "id": "P10",
+   "st": "PASS",
+   "why": "ヘッドレス（日の終わり・試合の途中・前の版のセーブ）とブラウザ（試合の途中のセーブ・日の終わり・新しいキーなし）で全部の球の文と辞書の版が同じ",
+   "info": null
+  },
+  {
+   "id": "P11",
+   "st": "PASS",
+   "why": "ブラウザのモジュールとヘッドレスの prg2GameText が同じ試合の記録で同じ意味 ID・文面 ID・文、ヘッドレスの命令 getPitchReasons の全文が詳細ログの一球の頁の文と同じ（390・320）。D42：3 試合・各 2 球の頁も命令の行と同じ（390）",
+   "info": {
+    "browserHeadless": {
+     "same": true,
+     "n": 357
+    },
+    "cmdAlog": {
+     "cmdRows": 341,
+     "games": 1,
+     "cmp": {
+      "320": {
+       "lines": 4,
+       "hit": "2005/R/35/12/G/C:1:1:p2:p970:p284:0",
+       "sample": [
+        "要求：細かなコース別データの標本が少ない。弱点を断定せずフォークを選ぶ。",
+        "要求：確実にアウトを取る方針で勝負する。根拠：無死で出塁拡大を防ぎたい。"
+       ]
+      },
+      "390": {
+       "lines": 4,
+       "hit": "2005/R/35/12/G/C:1:1:p2:p970:p284:0",
+       "sample": [
+        "要求：細かなコース別データの標本が少ない。弱点を断定せずフォークを選ぶ。",
+        "要求：確実にアウトを取る方針で勝負する。根拠：無死で出塁拡大を防ぎたい。"
+       ]
+      }
+     },
+     "src": "S.ai1035.recent（記録が詳しく残った試合の直近"
+    },
+    "cmdAlog3（D42）": {
+     "daySteps": 3,
+     "k0": [
+      "2005/R/34/10/YB/G",
+      "2005/R/34/11/YB/G"
+     ],
+     "keys": [
+      "2005/R/35/12/G/C",
+      "2005/R/35/13/G/C",
+      "2005/R/36/14/G/C"
+     ],
+     "cmdRows": 801,
+     "per": [
+      {
+       "name": "公式戦36広島　1－3　巨人255球›",
+       "pages": 2,
+       "hits": [
+        "2005/R/36/14/G/C#2005/R/36/14/G/C:1:1:p2:p42:p291:0",
+        "2005/R/36/14/G/C#2005/R/36/14/G/C:1:2:p2:p42:p291:0"
+       ]
+      },
+      {
+       "name": "公式戦35広島　4－3　巨人265球›",
+       "pages": 2,
+       "hits": [
+        "2005/R/35/13/G/C#2005/R/35/13/G/C:1:1:p2:p47:p291:0",
+        "2005/R/35/13/G/C#2005/R/35/13/G/C:1:2:p2:p47:p291:0"
+       ]
+      },
+      {
+       "name": "公式戦35広島　7－1　巨人357球›",
+       "pages": 2,
+       "hits": [
+        "2005/R/35/12/G/C#2005/R/35/12/G/C:1:1:p2:p970:p284:0",
+        "2005/R/35/12/G/C#2005/R/35/12/G/C:2:1:p2:p970:p283:0"
+       ]
+      }
+     ],
+     "alogSteps": [
+      [
+       "games",
+       0,
+       15
+      ],
+      [
+       "pitchList",
+       0,
+       64,
+       0,
+       ""
+      ],
+      [
+       "backToPitches",
+       0,
+       3
+      ],
+      [
+       "backToGames",
+       0,
+       1
+      ],
+      [
+       "games",
+       1,
+       15
+      ],
+      [
+       "pitchList",
+       1,
+       74,
+       0,
+       ""
+      ],
+      [
+       "backToPitches",
+       1,
+       3
+      ],
+      [
+       "backToGames",
+       1,
+       1
+      ],
+      [
+       "games",
+       2,
+       15
+      ],
+      [
+       "pitchList",
+       2,
+       85,
+       0,
+       ""
+      ],
+      [
+       "backToPitches",
+       2,
+       1
+      ],
+      [
+       "backToPitches",
+       2,
+       2
+      ],
+      [
+       "backToGames",
+       2,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "P12",
+   "st": "UNVERIFIED",
+   "why": "入力が無い：p12_perf.json",
+   "info": null
+  },
+  {
+   "id": "P13",
+   "st": "PASS",
+   "why": "球跡タブの文（4つの幅×3つの表示の量）に1文字だけの行・省略・はみ出し 0・詳細ログの一球の頁（390・320）・canvas_qa の新しい A・B 0（live_trk の押せる所の重なり・文字の切れをふくむ）",
+   "info": null
+  },
+  {
+   "id": "P14",
+   "st": "UNVERIFIED",
+   "why": "全体の回帰試験はまだ（r116〜r125 の再開のあとに回す）",
+   "info": null
+  },
+  {
+   "id": "P15",
+   "st": "FAIL",
+   "why": "「判定：ship」と「重大 0・中 0・軽 N」の行がそろわない",
+   "info": "判定：fix"
+  },
+  {
+   "id": "P16",
+   "st": "UNVERIFIED",
+   "why": "入力が無い：p16_ledger.tsv",
+   "info": null
+  },
+  {
+   "id": "U",
+   "st": "PASS",
+   "why": "D42 の U8（要求のコースの区分）・V1（文面の forbids）・T1（既存の文面の条件つきの除外）・選び方（FNV-1a の決まった答え）・つなぎ（文面と記録の読みもどし・作りなおし）・別のインスタンスで同じ・メモの上限・重複の門の試し（言いかえだけ・名前だけ・語順だけ）・門の試し（prg2_build・gate2・gate3 版7）が全部 PASS",
+   "info": {
+    "U": [
+     "T1_template_conditional_exclusion",
+     "U1_fnv",
+     "U2_tpl_roundtrip",
+     "U3_record_roundtrip",
+     "U4_other_instance_same",
+     "U5_memo_cap",
+     "U6_zone_copy_equals_1035",
+     "U7_near_map",
+     "U8_req_zone_atoms_equal_1035",
+     "V1_variant_forbids"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "PASS": 10,
+  "PARTIAL": 1,
+  "FAIL": 4,
+  "UNVERIFIED": 3
+ }
+}

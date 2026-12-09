@@ -346,8 +346,10 @@ const CHK = `window.__prg1chk = function (N, key) {
     errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
   // D44 の追記 3（PRG-2.3・O57zh4e の試験の前。厳しくする向き）：シーズンの終わりに getCenterStats（読むだけの命令）を呼び、strict の実際の中央の球の数を残す。
   //   fp（セーブ・乱数）を作ったあとに呼ぶ。all.actual＝実際に区画 4 に来た球（指定の球・手動・失投をふくむ）、all.offToCenter＝要求が区画 4 でないのに区画 4 に来た球（中央の失投）、all.req＝要求が区画 4。
-  try { const cAll = await run(H, 'getCenterStats', { year }), cCnt = await run(H, 'getCenterStats', { year, by: 'count' });
-    o.centerStats = { y: cAll.y, all: cAll.all, empty: !!cAll.empty, byCount: (cCnt.rows || []).map(r => ({ key: r.key, n: r.n, req: r.req, actual: r.actual, offToCenter: r.offToCenter })) };
+  //   試運転で分かったこと：leagueYear 2013 の季節は、ゲームの中の暦（plog の年）が 2004 のまま。{year} で空なら、年を指定せずに聞きなおす（記録のある年）。
+  try { let cAll = await run(H, 'getCenterStats', { year }); if (cAll.empty) cAll = await run(H, 'getCenterStats', {});
+    const cCnt = await run(H, 'getCenterStats', { year: cAll.y, by: 'count' });
+    o.centerStats = { yAsked: year, y: cAll.y, years: cAll.years, all: cAll.all, empty: !!cAll.empty, byCount: (cCnt.rows || []).map(r => ({ key: r.key, n: r.n, req: r.req, actual: r.actual, offToCenter: r.offToCenter })) };
     o.fpAfterCenter = { save: hh(H.saveText()), rng: String(H._rngState()) };   // 読むだけの確かめ（fp と同じが決まり）
   } catch (e) { o.centerStats = { error: String(e && e.message || e) }; }
   fs.writeFileSync(outP + '.json', JSON.stringify(o));

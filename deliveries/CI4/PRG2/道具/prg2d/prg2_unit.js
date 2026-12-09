@@ -493,7 +493,7 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
   put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7 && Object.keys(g2.d44By).length === 10, g2);   // D44 の追記：6 規則（side_avoid_hot・agree_reject_risky・tsu・tan_setup・tan_tunnel_setup・seq_finish_reserve）の足した形が全部とおる。D44 の追記 2：tsu_secondary_setup・tan_finish・nis_finish・tsu_weapon を足して 10 規則
   // G3（D44）：記録の文にもどる形の掃き出し（prg2_g3.js と同じ G3_SRC）。合格は P5 の線にかかる数 0
   const g3 = E(require('./prg2_g3.js').G3_SRC);
-  put('G3_fallback_sweep', g3.rules > 0 && g3.calls > 10000 && g3.bad === 0, { rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, goalOut: g3.goalOut, condOut: g3.condOut, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 8), ms: g3.ms });
+  put('G3_fallback_sweep', g3.rules > 0 && g3.calls > 10000 && g3.bad === 0, { rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, goalOut: g3.goalOut, condOut: g3.condOut, forcedOnly: g3.forcedOnly, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 8), ms: g3.ms });
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');
