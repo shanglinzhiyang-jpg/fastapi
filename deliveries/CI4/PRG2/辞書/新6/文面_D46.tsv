@@ -49,6 +49,13 @@ R.read_low/312	R.read_low	ストライク先行で、低めの球をよく振っ
 R.read_low/313	R.read_low	{count}から、この打者が低めの球をよく振っていることを考え、高めで攻める。	standard	条件つき	状況重視	reqHigh,behind	
 R.read_low/314	R.read_low	{count}の平行カウントで、この打者は低めの球をよく振っているとみて、高めを選ぶ。	standard	状況から	データ重視	reqHigh,cnt=1-1	
 R.read_low/315	R.read_low	{count}の平行カウントで、高めに要求する。この打者は低めの球をよく振っているからだ。	standard	条件つき	実行重視	reqHigh,cnt=2-2	
+R.agree_reject_risky/321	R.agree_reject_risky	初球で投手が一度首を振って出した代案は、長打や四球の危険が大きいので、最初の要求どおり{pitch}で合意する。	standard	状況から	状況重視	reject=1,first	
+R.agree_reject_risky/322	R.agree_reject_risky	ストライク先行で投手が一度首を振ったが、出された代案は長打や四球の危険が大きいので、要求どおりの{pitch}で合意する。	standard	状況から	実行重視	reject=1,ahead	two
+R.agree_reject_risky/323	R.agree_reject_risky	{count}のボール先行で、投手が一度首を振って出した代案は長打や四球の危険が大きいとみて、要求のまま{pitch}で合意する。	standard	条件つき	状況重視	reject=1,behind	two
+R.agree_reject_risky/324	R.agree_reject_risky	{count}の平行カウントで、投手が一度首を振って出した代案は危険が大きいので、要求どおりの{pitch}で合意する。	standard	条件つき	データ重視	reject=1,cnt=1-1	
+R.agree_reject_risky/325	R.agree_reject_risky	追い込んだ場面で投手が一度首を振ったが、出された代案は長打や四球の危険が大きいので、要求どおり{pitch}で合意する。	standard	状況から	実行重視	reject=1,two	
+R.tan_finish/311	R.tan_finish	{count}と追い込んだので、ここまでの布石を受けて、投手の主武器で勝負する。	standard	状況から	実行重視	cnt=0-2	
+R.tan_finish/312	R.tan_finish	{count}まで来たところで、ここまでの布石の仕上げとして、投手の主武器を使う。	standard	条件つき	状況重視	cnt=1-2	
 R.early_swing/335	R.early_swing	フルカウントでも、緩い球を選んで打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=3-2	
 R.slow_again/335	R.slow_again	フルカウントでも、球速の遅い球を選んで、この打者を打ち取りにいく。	standard	条件つき	実行重視	cnt=3-2	
 R.bat_pinch_hitter/315	R.bat_pinch_hitter	フルカウントで、事前の評価で有効とされる{pitch}を選んで勝負する。	standard	条件つき	状況重視	cnt=3-2	
@@ -57,3 +64,4 @@ R.abe_lead/312	R.abe_lead	フルカウントになったが、3点以上のリ�
 R.tan_prior_count_reverse/316	R.tan_prior_count_reverse	フルカウントは前の打席にもあったので、その時の配球を踏まえて{pitch}で勝負する。	standard	条件つき	状況重視	cnt=3-2	
 R.change_to_break/335	R.change_to_break	フルカウントで、変化球の{pitch}を選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
 R.outside_to_inside/335	R.outside_to_inside	フルカウントになったので、内角のコースを選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.tsu_secondary_setup/324	R.tsu_secondary_setup	フルカウントでも、主武器とも第二の決め球ともちがう{pitch}を選んで、この打者と勝負する。	standard	条件つき	状況重視	cnt=3-2	

@@ -13,7 +13,7 @@ z = open(zz, encoding='utf-8').read()
 def jconst(name):
     m = re.search(r'const ' + name + r' = Object\.freeze\((\[.*?\])\);\n', z, re.S); return json.loads(m.group(1))
 NV, NM = jconst('PRG2_NEW_VARIANTS'), jconst('PRG2_NEW_MEANINGS')
-skip = set(re.findall(r"'([A-Z]+-[\w-]+)'", re.search(r'const PRG2_SKIP_TPL = new Set\(\[(.*?)\]\);', z).group(1)))
+skip = set(re.findall(r"'([A-Z]+-[\w-]+)'", re.search(r'const PRG2_SKIP_TPL = new Set\(\[(.*?)\]\);', z, re.S).group(1)))   # D46 の追記 5：読みの直し（追記 4 で PRG2_SKIP_TPL が複数行になったので re.S）
 fbtxt = re.search(r'const PRG2_TPL_FB = Object\.freeze\(\{(.*?)\}\);\n', z, re.S).group(1)
 fb = {m.group(1): m.group(2) for m in re.finditer(r"'([A-Z]+-[\w-]+)': \{([^}]*)\}", fbtxt)}
 KINDS = [  # （種類, 語）。線のある種類（D46）は先に

@@ -197,9 +197,13 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
   // F45D（D45 の辞書）：外した文面が索引に無く、代わりの文面がある。「ボール先行」の新しい文面で requires behind の物は forbids two を持つ
   const DROP45 = ['R.seq_tunnel_pair/1', 'R.seq_tunnel_pair/2', 'R.seq_tunnel_pair/3', 'R.seq_tunnel_pair/4', 'R.seq_tunnel_pair/101', 'R.seq_tunnel_pair/102', 'R.seq_tunnel_pair/103', 'S.hid_recover/3', 'R.read_low/201',
     'R.pitch_fork_high_avoid/201', 'R.seq_same_zone_new_shape/21', 'S.tan_samecount/1', 'R.two_ball_zone/102', 'R.agree_reject_risky/101', 'R.agree_reject_risky/102'], ADD45 = ['R.seq_tunnel_pair/301', 'R.seq_tunnel_pair/302', 'R.seq_tunnel_pair/303', 'R.seq_tunnel_pair/304', 'R.change_to_break/311', 'R.change_to_break/312', 'R.change_to_break/313'];   // 組み立ての前の審査：/305 をやめ change_to_break の 3 本
+  // D46 の追記 5（試験の道具。試験の前に書いた）：D46 の追記 1 で change_to_break/311〜313 を版9 (g6) で落ちる文面として上書き（drop）で先に落とした（辞書/新6/上書き_D46.tsv）。
+  //   この 3 本は D46 では索引に無いのが正しいので、ADD45 の「ある」の照らしから外し、「無い」を照らす（dropLeft に数える）。ほかの照らしは変えない
+  const D46DROP = ['R.change_to_break/311', 'R.change_to_break/312', 'R.change_to_break/313'];
   const f45d = E(`(() => { const X = prg2Index(), out = { dropLeft: [], addMissing: [], ball: 0, ballBad: [] };
-    for (const id of [...${JSON.stringify(DROP45)}, 'R.tsu_secondary_setup/305']) if (X.newIds.has(id)) out.dropLeft.push(id);
-    for (const id of ${JSON.stringify(ADD45)}) if (!X.newIds.has(id)) out.addMissing.push(id);
+    for (const id of [...${JSON.stringify(DROP45)}, 'R.tsu_secondary_setup/305', ...${JSON.stringify(D46DROP)}]) if (X.newIds.has(id)) out.dropLeft.push(id);
+    for (const id of ${JSON.stringify(ADD45.filter(id => !D46DROP.includes(id)))}) if (!X.newIds.has(id)) out.addMissing.push(id);
+    out.d46Drop = ${JSON.stringify(D46DROP)}.length;
     const all = []; for (const [, vs] of X.newR) all.push(...vs); for (const [, ms] of X.anchor) for (const M of ms) all.push(...M.vars);
     const seen = new Set(); for (const V of all) { if (seen.has(V.id)) continue; seen.add(V.id); if (!/ボール(?:が|球が)?先行/.test(V.text)) continue; out.ball++;
       if ((V.req || []).includes('behind') && !(V.fb || []).includes('two')) out.ballBad.push(V.id); }
@@ -482,11 +486,19 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'swing', f }), at = new Set(['prevResult=swing', 'prevHigh', 'prevType=st', 'reqLow', 'cnt=1-1']), s0 = PRG2_ST.lastForced;
       const o = prg2Reason(r, 'G1h:' + code + f, { has: t => olds.has(t) }, 'select', { atoms: at, slots: RS, usedT: new Set(), usedM: new Set(), facts: F }), d = PRG2_ST.lastForced - s0;
       const q = prg2Reason(r, 'G1h:' + code + f, { has: () => false }, 'record', { atoms: at, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
-      const isNew = X.newIds.has(o.variantId), last = R.rule[4].includes('last'), good = o.ok && isNew === wantNew && (last && f ? d > 0 : d === 0) && q.variantId === T.id && q.text === orig && (!isNew || !bad(o.text, F, 'request'));
-      if (good) out.lf++; else { out.badN++; out.bad.push({ code, f, why: 'lastForced', ok: o.ok, w: o.why, got: o.variantId, isNew, d, rec: q.variantId }); } };
+      // D46 の追記 5（試験の道具。試験の前に書いた）：前の球が指定の球（f）で、規則の既存の文面が全部 PRG2_TPL_FB の notPF・notPF2・notPFany か PRG2_SKIP_TPL（D46 の追記 4）なら、
+      //   新しい文面（追記 3 の lastOnly）も既存の文面も候補に残らず、記録の文（1035 が書いた文）にもどる（skip）のが追記 4 の設計。その時は skip・lastForced が数えられ・記録に固定が変わらないことを見る。
+      //   そうでない時は前のとおり（既存の文面が選ばれる）に加え、選ばれた既存の文面が指定の球のあとで外す物（notPF など）でないことも見る（厳しくする向き）
+      const fbOf = id => { const g = PRG2_TPL_FB[id]; return !!(g && (g.notPF || g.notPF2 || g.notPFany)); };
+      const fbAll = !!f && R.rule[6].every(tp => PRG2_SKIP_TPL.has(tp[0]) || fbOf(tp[0])), recOk = q.variantId === T.id && q.text === orig;
+      const isNew = X.newIds.has(o.variantId), last = R.rule[4].includes('last');
+      const good = fbAll ? (!o.ok && o.why === 'skip' && last && d > 0 && recOk)
+        : (o.ok && isNew === wantNew && (last && f ? d > 0 : d === 0) && recOk && (!isNew || !bad(o.text, F, 'request')) && !(f && !isNew && fbOf(o.variantId)));
+      if (fbAll) out.lfFbAll = (out.lfFbAll || 0) + 1;
+      if (good) out.lf++; else { out.badN++; out.bad.push({ code, f, why: 'lastForced', fbAll, ok: o.ok, w: o.why, got: o.variantId, isNew, d, rec: q.variantId }); } };
     lf('seq_same_pitch_new_height', 0, true); lf('seq_same_pitch_new_height', 1, false); lf('seq_vertical_same_speed', 0, true); lf('seq_vertical_same_speed', 1, false); lf('height_avoid_hot', 1, true);
     return out; })()`);
-  put('G1_claim_guard', g1.n > 2000 && g1.words === 41 && g1.integ === 4 && g1.rec === 4 && g1.seqN === 737 && g1.lf === 5 && g1.badN === 0, g1);
+  put('G1_claim_guard', g1.n > 2000 && g1.words === 41 && g1.integ === 4 && g1.rec === 4 && g1.seqN === 737 && g1.lf === 5 && g1.lfFbAll === 2 && g1.badN === 0, g1);   // D46 の追記 5：lfFbAll（seq_same_pitch_new_height・seq_vertical_same_speed の f＝1）
   // G2（D43）：代わりの文面の足りぐあい（照らしで既存の文面を除く行でも、その規則の意味の、主張の食いちがわない文が選ばれる）
   const g2 = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, byRule: {}, badN: 0, bad: [], d44: 0, d44By: {} };
     const bad = (t, F, ph) => prg2ClaimBad(prg2ClaimMask(X, t), F, ph, () => t);
