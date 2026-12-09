@@ -1,0 +1,151 @@
+門	id	meaningId	requires	意味のrequires	版8では登録	理由	text
+g5	C.ahead_push/1	C.ahead_push		ahead	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（ahead_attack：ahead←条件 ahead；abe_ahead：ahead←条件 ahead；count_01_no_free_ball：ahead←条件 c01（cnt=0-1））	{count}とストライク先行。外す球は挟まず、{pitch}で早めにもう一つストライクを取りにいく。
+g5	C.ahead_push/5	C.ahead_push		ahead	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（ahead_attack：ahead←条件 ahead；abe_ahead：ahead←条件 ahead；count_01_no_free_ball：ahead←条件 c01（cnt=0-1））	{outs}、カウントはストライク先行。早めに打者を追い詰めるため、{pitch}でストライクをもう一つ重ねる。
+g5	C.ahead_push/6	C.ahead_push		ahead	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（ahead_attack：ahead←条件 ahead；abe_ahead：ahead←条件 ahead；count_01_no_free_ball：ahead←条件 c01（cnt=0-1））	{inning}、ストライクが先行しています。ボールで遊ばず、{pitch}で早めに次のストライクを取りにいきます。
+g5	C.behind_power/1	C.behind_power		behind	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：behind（power_count：behind←条件 ballsAhead）	{count}とボール先行。長打力のある打者に甘い球は禁物で、制球と長打回避を両立できる球を選ぶ。
+g5	C.behind_power/2	C.behind_power		behind	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：behind（power_count：behind←条件 ballsAhead）	{outs}、ボールが先行した不利なカウント。甘く入る球を警戒し、ストライクが取れて長打にもなりにくい球を選ぶ。
+g5	C.behind_power/3	C.behind_power		behind	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：behind（power_count：behind←条件 ballsAhead）	走者{runners}でカウントが悪い。長打のある打者が相手なので、制球しやすく長打になりにくい球を求める。
+g5	C.behind_zone/1	C.behind_zone		behind	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：behind（two_ball_zone：behind←条件 ballsAhead）	{count}とボールが先行した。カウントを立て直すため、{zone}へストライクを取りにいく。
+g5	C.behind_zone/2	C.behind_zone		behind	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：behind（two_ball_zone：behind←条件 ballsAhead）	{outs}、ボール先行のカウント。まずは{zone}でストライクを取り、カウントを整える。
+g5	C.behind_zone/3	C.behind_zone		behind	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：behind（two_ball_zone：behind←条件 ballsAhead）	走者{runners}でボールが先行している。ここは{zone}へ投げてストライクを稼ぎ、カウントを戻したい。
+g5	C.behind_zone/5	C.behind_zone		behind	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：behind（two_ball_zone：behind←条件 ballsAhead）	{inning}、カウントはボール先行です。{zone}へストライクを投げ込んで、カウントを取り戻します。
+g5	C.c01_shortcut/1	C.c01_shortcut		cnt=0-1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=0-1（abe_01_finish_shortcut：cnt=0-1←条件 c01）	{count}とストライクが先行。布石を重ねる必要はないとみて、この{pitch}で積極的にアウトを取りにいく。
+g5	C.c01_shortcut/2	C.c01_shortcut		cnt=0-1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=0-1（abe_01_finish_shortcut：cnt=0-1←条件 c01）	{outs}、{count}。遠回りの配球を重ねるより、いまの{pitch}で打ち取りにいく方を選ぶ。
+g5	C.c02_edge/1	C.c02_edge		cnt=0-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=0-2（count_02_edge_finish：cnt=0-2←条件 c02；abe_02_edge_attack：cnt=0-2←条件 c02）	{count}と追い込み、ボール球を使える余裕がある。甘くならない際への{pitch}で決着を狙う。
+g5	C.c02_edge/4	C.c02_edge		cnt=0-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=0-2（count_02_edge_finish：cnt=0-2←条件 c02；abe_02_edge_attack：cnt=0-2←条件 c02）	{outs}、{count}と打者を追い込んだ。ボールにしてもよい余裕を生かし、際に{pitch}を投げて勝負を決める。
+g5	C.c02_edge/5	C.c02_edge		cnt=0-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=0-2（count_02_edge_finish：cnt=0-2←条件 c02；abe_02_edge_attack：cnt=0-2←条件 c02）	走者{runners}で{count}です。追い込んだ余裕から甘い球は避け、際への{pitch}で決着をつけにいきます。
+g5	C.c10_edge/1	C.c10_edge	prevResult=ball	cnt=1-0	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=ball,cnt=1-0（count_10_recover_edge：prevResult=ball←条件 c10（cnt=1-0）・cnt=1-0←条件 c10）	前の球がボールになって{count}。ストライクは欲しいが甘くはしたくないので、投げ切れる際の{pitch}でカウントを戻す。
+g5	C.c10_edge/2	C.c10_edge		cnt=1-0	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=1-0（count_10_recover_edge：cnt=1-0←条件 c10）	{outs}、カウントは{count}。甘い球でストライクを取りにいくのは避け、際へ投げ切れる{pitch}で立て直す。
+g5	C.c10_edge/3	C.c10_edge		cnt=1-0	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=1-0（count_10_recover_edge：cnt=1-0←条件 c10）	走者{runners}で{count}となった。甘さを抑えながらストライクを奪うため、投げ切れる際の{pitch}を選ぶ。
+g5	C.c10_edge/4	C.c10_edge		cnt=1-0	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=1-0（count_10_recover_edge：cnt=1-0←条件 c10）	{inning}、{count}です。カウントを戻したい場面でも甘い球は避けたいので、際に投げ切れる{pitch}でストライクを取りにいきます。
+g5	C.c11/1	C.c11		cnt=1-1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=1-1（count_11_value：cnt=1-1←条件 c11）	{count}の平行カウント。次にストライクを取れば打席の主導権を握りやすく、{pitch}で投手側のカウントにしにいく。
+g5	C.c11/4	C.c11		cnt=1-1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=1-1（count_11_value：cnt=1-1←条件 c11）	{outs}、カウントは{count}。この1球をストライクにして打席の主導権を握るため、{pitch}を選ぶ。
+g5	C.c11/5	C.c11		cnt=1-1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=1-1（count_11_value：cnt=1-1←条件 c11）	走者{runners}で{count}です。ここでストライクを取れれば打者より先手を取れるので、{pitch}で投手側のカウントを目指します。
+g5	C.c22/1	C.c22		cnt=2-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=2-2（count_22_walk_tradeoff：cnt=2-2←条件 c22）	{count}。三振を奪える機会と、カウントが一杯になる負担を比べ、投げ切れる{pitch}で勝負する。
+g5	C.c22/4	C.c22		cnt=2-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=2-2（count_22_walk_tradeoff：cnt=2-2←条件 c22）	{outs}で{count}。三振の可能性とカウントが一杯になる重さを比べ、狙いどおり投げられる{pitch}でいく。
+g5	C.c22/5	C.c22		cnt=2-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=2-2（count_22_walk_tradeoff：cnt=2-2←条件 c22）	走者{runners}、{count}です。三振の好機はありますが、ボールを増やす負担もあるので、制球しやすい{pitch}で勝負します。
+g5	C.first_probe/1	C.first_probe		first	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：first（first_pitch_probe：first←条件 first）	打席の1球目。この打者との対戦情報はまだ少ないので、まず{pitch}を投げて反応を確かめる。
+g5	C.first_probe/2	C.first_probe		first	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：first（first_pitch_probe：first←条件 first）	{outs}で迎えた初球。対戦の材料が少ない相手なので、{pitch}への反応を見るところから始める。
+g5	C.first_probe/3	C.first_probe		first	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：first（first_pitch_probe：first←条件 first）	走者{runners}で迎えた初球。この打者との対戦情報が乏しいため、{pitch}を使って反応を探る。
+g5	C.first_probe/4	C.first_probe		first	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：first（first_pitch_probe：first←条件 first）	{inning}、この打者への初球です。反応を確かめるために、対戦情報の少ない今は{pitch}から入ります。
+g5	C.first_probe/5	C.first_probe	newBatter	first	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：newBatter,first（first_pitch_probe：newBatter←条件 first（first）・first←条件 first）	新しい打者が打席に入ったばかりの初球。対戦の情報が乏しいぶん、{pitch}を見せて反応を確かめる。
+g5	C.full/1	C.full		cnt=3-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=3-2（abe_32_attack_control：cnt=3-2←条件 c32；full_count_balance：cnt=3-2←条件 full）	フルカウントまで来た。四球は避けたいので、ここは{pitch}で勝負を決めにいく。
+g5	C.full/2	C.full		cnt=3-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=3-2（abe_32_attack_control：cnt=3-2←条件 c32；full_count_balance：cnt=3-2←条件 full）	{outs}でフルカウント。四球を避けながら、{pitch}で決着をつけにいく。
+g5	C.full/3	C.full		cnt=3-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=3-2（abe_32_attack_control：cnt=3-2←条件 c32；full_count_balance：cnt=3-2←条件 full）	走者{runners}、カウントはフルカウント。歩かせるわけにはいかない場面で、{pitch}を勝負球にする。
+g5	C.full/5	C.full		cnt=3-2	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=3-2（abe_32_attack_control：cnt=3-2←条件 c32；full_count_balance：cnt=3-2←条件 full）	{inning}、フルカウントです。四球を出さないよう、{pitch}で勝負します。
+g5	C.two_empty/1	C.two_empty		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（run_empty_block_relax：two←条件 two）	{count}。塁上に走者がいないので、後逸しても失うものは比較的小さく、三振を取りにいける{pitch}を使う。
+g5	C.two_empty/2	C.two_empty		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（run_empty_block_relax：two←条件 two）	{outs}、走者のいない場面で2ストライク。後ろにそらしても進む走者がいないため、{pitch}で三振を取りにいく。
+g5	C.two_empty/3	C.two_empty		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（run_empty_block_relax：two←条件 two）	{inning}、追い込んで走者もいない。後逸のリスクが比較的小さい今、三振を奪える{pitch}を選ぶ。
+g5	C.two_high/1	C.two_high		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（high_fast：two←条件 two）	{count}まで追い込んだ。ここは高めの速球を使い、空振りを取りにいく。
+g5	C.two_high/2	C.two_high		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（high_fast：two←条件 two）	{outs}で2ストライク。高めの直球なら空振りが見込めるとみて、速球を高めに求める。
+g5	C.two_high/3	C.two_high		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（high_fast：two←条件 two）	走者{runners}、打者は2ストライク。空振りを奪うため、高めへ速球を要求する。
+g5	C.two_high/4	C.two_high		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（high_fast：two←条件 two）	{inning}、追い込んでからの一球です。空振りが見込める高めへ、速球を投げ込みます。
+g5	C.two_no_waste/1	C.two_no_waste		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_no_waste：two←条件 two）	{count}まで来た。ここからは意味の薄いボール球で時間をかけず、正面から打者と勝負する。
+g5	C.two_no_waste/2	C.two_no_waste		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_no_waste：two←条件 two）	{outs}で2ストライク。無駄な遊び球を使わず、打者との勝負にいく。
+g5	C.two_no_waste/3	C.two_no_waste		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_no_waste：two←条件 two）	走者{runners}、カウントは2ストライクです。遊び球を減らして、打者との勝負に集中します。
+g5	C.two_whiff/1	C.two_whiff		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（two_strike_chase：two←条件 two；best_whiff：two←条件 two）	{count}と追い込んだ。空振りが見込める{pitch}を、勝負を決める一球に使う。
+g5	C.two_whiff/2	C.two_whiff		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（two_strike_chase：two←条件 two；best_whiff：two←条件 two）	{outs}で2ストライク。三振を奪いにいく場面で、空振りの見込みがある{pitch}を選ぶ。
+g5	C.two_whiff/3	C.two_whiff		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（two_strike_chase：two←条件 two；best_whiff：two←条件 two）	走者{runners}、カウントは2ストライク。{pitch}なら空振りが取れる見込みがあり、これで決めにいく。
+g5	C.two_whiff/4	C.two_whiff		two	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（two_strike_chase：two←条件 two；best_whiff：two←条件 two）	{inning}、打者を追い込んでいる。空振りを奪える見込みが立つ{pitch}を、ここでの決め球にする。
+g5	O.dp_ground/3	O.dp_ground		dpPossible	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：dpPossible（runner_first_dp：dpPossible←条件 dp；one_out_dp：dpPossible←条件 dp）	{count}、一塁に走者がいて、ダブルプレーの可能性がある。打球をゴロにさせる配球で併殺を狙う。
+g5	O.dp_ground/5	O.dp_ground		dpPossible	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：dpPossible（runner_first_dp：dpPossible←条件 dp；one_out_dp：dpPossible←条件 dp）	ゴロを打たせて併殺を取りたい。{inning}、一塁に走者がいて、ゲッツーでアウトを二つ重ねられる場面だ。
+g5	O.fast_change/1	O.fast_change		prevType=st	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevType=st（fast_to_change：prevType=st←条件 lastFast）	前の球は直球。直球の速さを意識させておき、球速を落としたチェンジアップで緩急を生む。
+g5	O.fast_change/3	O.fast_change		prevType=st	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevType=st（fast_to_change：prevType=st←条件 lastFast）	{count}。前の球で直球を見せた。続くチェンジアップとの緩急で、打者のタイミングを外しにいく。
+g5	O.fast_change/6	O.fast_change		prevType=st	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevType=st（fast_to_change：prevType=st←条件 lastFast）	走者{runners}。チェンジアップで緩急をつけます。前の球に直球を投げ、打者に直球のタイミングを意識させています。
+g5	O.foul_change/1	O.foul_change		prevResult=foul	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（foul_timing：prevResult=foul←条件 foul）	前の球はファウルで、打者の対応がよくなってきた様子がある。そこで球種やコースを変更する。
+g5	O.foul_change/3	O.foul_change		prevResult=foul	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（foul_timing：prevResult=foul←条件 foul）	{count}。前の球のファウルから、打者の対応が上向いている様子がうかがえる。同じ攻めを続けず、球種やコースを変える。
+g5	O.foul_change/5	O.foul_change		prevResult=foul	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（foul_timing：prevResult=foul←条件 foul）	{outs}で、前の球はファウル。打者が対応してきている可能性があるので、球種やコースを変更して攻め直す。
+g5	O.foul_change/6	O.foul_change		prevResult=foul	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（foul_timing：prevResult=foul←条件 foul）	球種やコースを変えて攻めます。{inning}、前の球のファウルに打者の対応の改善が見えたためです。
+g5	O.foul_unclear/1	O.foul_unclear		prevResult=foul	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（react_foul_unclear：prevResult=foul←条件 foulUnknown）	前の球はファウル。ただ、それだけでは打者のタイミングが合っているかを断定できず、危険の小さい{pitch}で反応を見る。
+g5	O.foul_unclear/3	O.foul_unclear		prevResult=foul	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（react_foul_unclear：prevResult=foul←条件 foulUnknown）	{count}。前の球がファウルになったが、タイミングを読み取るには材料が足りない。リスクの低い{pitch}で確かめる。
+g5	O.foul_unclear/5	O.foul_unclear		prevResult=foul	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（react_foul_unclear：prevResult=foul←条件 foulUnknown）	危険を抑えた{pitch}で反応を確かめる。走者{runners}、前の球はファウルだったが、それだけでタイミングが合ったとは言えない。
+g5	O.late_tie/3	O.late_tie		late,tie	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：late,tie（late_tie：late←条件 tieLate・tie←条件 tieLate）	走者{runners}で迎えた終盤の同点。これ以上走者を増やしたくないので、出塁リスクの低い候補を優先する。
+g5	O.late_tie/4	O.late_tie		late,tie	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：late,tie（late_tie：late←条件 tieLate・tie←条件 tieLate）	{count}、試合は終盤で同点。ここで打者を塁に出したくないので、出塁の可能性が低い候補を選ぶ。
+g5	O.miss_switch/1	O.miss_switch		prevMissed	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（command_pitch_bad：prevMissed←条件 lastWild）	前の球は狙いから外れた。{prevPitch}の制球が落ち着かないので、ここは制球の利く{pitch}に球種を切り替える。
+g5	O.miss_switch/4	O.miss_switch		prevMissed	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（command_pitch_bad：prevMissed←条件 lastWild）	{count}。前の球はコースがずれた。{prevPitch}の制球が定まらないので、制球しやすい{pitch}へ移る。
+g5	O.miss_switch/6	O.miss_switch		prevMissed	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（command_pitch_bad：prevMissed←条件 lastWild）	制球しやすい{pitch}に切り替えます。走者{runners}の場面で、前の球は狙ったところに行かず、{prevPitch}の制球が不安定なためです。
+g5	O.prev_high_low/1	O.prev_high_low		prevHigh	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevHigh（high_to_low：prevHigh←条件 prevHigh）	前の球は高めだった。高めを見せたあとの一球として、低めに投げて打者の目線を変える。
+g5	O.prev_high_low/3	O.prev_high_low		prevHigh	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevHigh（high_to_low：prevHigh←条件 prevHigh）	{count}。低めで目線を変える一球にする。前の球が高めで、その高さを見せたあとだからだ。
+g5	O.prev_high_low/6	O.prev_high_low		prevHigh	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevHigh（high_to_low：prevHigh←条件 prevHigh）	{inning}、前の球では高めを見せました。その次の一球なので、低めに投げて打者の目線を変えます。
+g5	O.prev_in_out/1	O.prev_in_out		prevInner	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevInner（inside_to_outside：prevInner←条件 prevInner）	前の球で内角を意識させた。続く一球は外角に投げて、打者の打点をずらしにいく。
+g5	O.prev_in_out/6	O.prev_in_out		prevInner	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevInner（inside_to_outside：prevInner←条件 prevInner）	外角で打点をずらす一球。走者{runners}の場面で、前の球には内角を使い、打者に内側を意識させている。
+g5	O.prev_low_high/1	O.prev_low_high		prevLow	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevLow（low_to_high：prevLow←条件 prevLow）	前の球は低めに投げた。打者の意識が低めに強く向いた可能性があるので、次は高めで目線を変える。
+g5	O.prev_low_high/6	O.prev_low_high		prevLow	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevLow（low_to_high：prevLow←条件 prevLow）	{outs}の場面で、前の球は低めを攻めました。低めへの意識が強まった可能性に備えて、高めで目線を変えます。
+g5	O.prev_out_in/1	O.prev_out_in		prevOuter	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevOuter（outside_to_inside：prevOuter←条件 prevOuter）	前の球も外角だった。外角が続いている配球なので、ここで内角へ切り替えて攻め方を変える。
+g5	O.prev_out_in/6	O.prev_out_in		prevOuter	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevOuter（outside_to_inside：prevOuter←条件 prevOuter）	{inning}、前の球まで外角が続いています。ここは配球を内角へ切り替えます。
+g5	O.third_catch/2	O.third_catch		r3	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：r3（runner_third_block：r3←条件 third）	{count}、三塁に走者を背負う。後逸の危険が大きい場面なので、捕球しやすい球を選ぶ。
+g5	O.third_catch/6	O.third_catch		r3	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：r3（runner_third_block：r3←条件 third）	捕球しやすい球を優先します。{inning}、三塁走者がいる場面で、後逸の危険を小さくしたいからです。
+g5	R.agree_limit_fallback/1	R.agree_limit_fallback	maxRounds		いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：maxRounds（agree_limit_fallback：maxRounds←条件 maxRounds）	首振りが上限の二度に達した。交渉を長引かせるより安全な候補を選ぶ必要があり、再評価した{pitch}で合意する。
+g5	R.agree_limit_fallback/4	R.agree_limit_fallback	maxRounds		いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：maxRounds（agree_limit_fallback：maxRounds←条件 maxRounds）	投手が二度首を振った。交渉を重ねるより安全な候補を選ぶべきと判断し、再評価した{agZone}への{pitch}で合意する。
+g5	R.agree_limit_fallback/6	R.agree_limit_fallback	maxRounds		いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：maxRounds（agree_limit_fallback：maxRounds←条件 maxRounds）	走者{runners}で首振りが上限に達した。話し合いを長引かせず、より安全な候補として再評価した{pitch}で合意する。
+g5	R.count_10_recover_edge/2	R.count_10_recover_edge	prevResult=ball		いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=ball（count_10_recover_edge：prevResult=ball←条件 c10（cnt=1-0））	前の球がボールになった。ストライクは取りたいが甘い球は禁物。制球できる範囲で際を突く{pitch}を求め、カウントを戻す。
+g5	R.pitch_vertical_miss/21	R.pitch_vertical_miss	prevMissed		いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（pitch_vertical_miss：prevMissed←条件 verticalMiss）	前の球は狙いからずれた。高さが上下にばらついていると推定されるので、少々高さを誤っても痛手になりにくい{pitch}を求める。
+g5	R.run_fast_first/1	R.run_fast_first	r1		いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：r1（run_fast_first：r1←条件 fastRunner）	一塁に足の速い走者がいる。スタートを警戒し、送球の準備と両立できる{pitch}を要求する。
+g5	R.run_fast_first/2	R.run_fast_first	r1		いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：r1（run_fast_first：r1←条件 fastRunner）	{count}、一塁には俊足の走者。スタートに備えて、送球に移りやすい{pitch}を要求する。
+g5	S.abe_ahead/1	S.abe_ahead	ahead	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（abe_ahead：ahead←条件 ahead）	早めの勝負を重んじるリード。ストライクが先行しているうちに、{pitch}でさらに打者を追い詰める。
+g5	S.abe_ahead/3	S.abe_ahead	ahead	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（abe_ahead：ahead←条件 ahead）	走者{runners}、カウントはストライク先行。早めの勝負を軸にした組み立てで、つかんだ先行を手放さず、{pitch}で勝負を早める。
+g5	S.abe_ahead/4	S.abe_ahead	ahead	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（abe_ahead：ahead←条件 ahead）	{outs}の場面で、ストライクが先行しています。早めの勝負を重んじる捕手として、このカウントの流れのまま、{pitch}で早めに勝負をかけます。
+g5	S.abe_edge/1	S.abe_edge	two	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_02_edge_attack：two←条件 c02）	早めの勝負を重んじるリード。2ストライクを取った今のうちに、甘く入らない際を{pitch}で突き、打者を仕留めにいく。
+g5	S.abe_edge/3	S.abe_edge	two	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_02_edge_attack：two←条件 c02）	走者{runners}、打者は追い込まれている。早めの勝負を軸に、甘いコースは避けつつ、際を突く{pitch}で一気に決めにいく。
+g5	S.abe_edge/4	S.abe_edge	two	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_02_edge_attack：two←条件 c02）	{outs}で2ストライクです。早めの勝負を重んじる捕手として、ここで勝負を決めるため、甘く入らない際へ{pitch}を求めます。
+g5	S.abe_full/1	S.abe_full	cnt=3-2	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=3-2（abe_32_attack_control：cnt=3-2←条件 c32）	早めの勝負を重んじるリード。フルカウントでも勝負から引かず、歩かせないことを頭に置いて、アウトにできる公算の大きい{pitch}でこの打席を終わらせる。
+g5	S.abe_full/3	S.abe_full	cnt=3-2	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=3-2（abe_32_attack_control：cnt=3-2←条件 c32）	走者{runners}でフルカウント。早めの勝負を軸にした組み立てで、四球のリスクと打ち取る見込みの両方をにらみ、{pitch}で勝負を決めにいく。
+g5	S.abe_full/4	S.abe_full	cnt=3-2	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：cnt=3-2（abe_32_attack_control：cnt=3-2←条件 c32）	{outs}でフルカウントです。早めの勝負を重んじる捕手として、ボール球で逃げることはせず、打ち取れる見込みの高い{pitch}で決着を狙います。
+g5	S.abe_lead/1	S.abe_lead	big	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：big（abe_lead：big←条件 big）	早めの勝負を重んじるリード。3点以上の点差がある今は、球数を抑える意味でも、ストライクを先行させて打者と勝負する。
+g5	S.abe_lead/2	S.abe_lead	big	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：big（abe_lead：big←条件 big）	{count}。点差に余裕がある展開なので、早めの勝負型のリードとして、ストライクを先行させて球数を節約する。
+g5	S.abe_lead/3	S.abe_lead	big	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：big（abe_lead：big←条件 big）	走者{runners}でも、3点以上の点差がある。早めの勝負を軸にした組み立てで、ボール球を重ねず、ストライクを先に取りにいく。
+g5	S.abe_lead/4	S.abe_lead	big	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：big（abe_lead：big←条件 big）	{outs}の場面です。早めの勝負を重んじる捕手として、点差がついている今は球数をかけないよう、カウントをストライクから整えます。
+g5	S.abe_nowaste/1	S.abe_nowaste	two	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_no_waste：two←条件 two）	早めの勝負を重んじるリード。2ストライクまで来たので、意味の薄い遊び球は挟まず、そのまま決着をつけにいく。
+g5	S.abe_nowaste/2	S.abe_nowaste	two	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_no_waste：two←条件 two）	{count}と追い込み、早めの勝負型のリードとして、ボール球で様子を見る一球は省き、打者との決着を急ぐ。
+g5	S.abe_nowaste/3	S.abe_nowaste	two	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_no_waste：two←条件 two）	走者{runners}で2ストライク。早めの勝負を軸にした組み立てで、外すだけの球に頼らず、この打者を打ち取りにいく。
+g5	S.abe_nowaste/4	S.abe_nowaste	two	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（abe_no_waste：two←条件 two）	{outs}、打者は追い込まれています。早めの勝負を重んじる捕手として、無駄に一球外すことはせず、ここで勝負をかけます。
+g5	S.abe_shortcut/1	S.abe_shortcut	ahead	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（abe_01_finish_shortcut：ahead←条件 c01（cnt=0-1））	早めの勝負を重んじるリード。ストライク先行の今、遠回りの布石は要らないと見て、{pitch}で打ち取りにいく。
+g5	S.abe_threeball/1	S.abe_threeball	three	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：three（abe_threeball：three←条件 three）	早めの勝負を重んじるリード。3ボールになっても四球で主導権を手放さないよう、投手が狙いどおりに投げられる球を選ぶ。
+g5	S.abe_threeball/3	S.abe_threeball	three	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：three（abe_threeball：three←条件 three）	走者{runners}で3ボール。四球を出せば主導権まで失う。早めの勝負を軸にした組み立てとして、制球しやすい球をゾーンへ投げ込ませる。
+g5	S.abe_threeball/4	S.abe_threeball	three	cStyle=1	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：three（abe_threeball：three←条件 three）	{outs}、カウントは3ボールです。早めの勝負を重んじる捕手として、四球にはせず勝負を続けられるよう、制球できる球を求めます。
+g5	S.fur_first/2	S.fur_first	first	cStyle=3	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：first（fur_first：first←条件 first）	走者{runners}で迎えた初球。弱点分析型のリードとして、これまでの観測ではっきりした弱点を、打席の入りから突く。
+g5	S.fur_first/3	S.fur_first	first	cStyle=3	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：first（fur_first：first←条件 first）	{outs}、打席の1球目。弱点の見立てに確かな裏付けがあるなら、弱点分析を軸にした組み立てで、最初の球から勝負をかける。
+g5	S.fur_first/4	S.fur_first	first	cStyle=3	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：first（fur_first：first←条件 first）	{inning}、打者への初球です。弱点分析を重んじる捕手として、観測で確かめた弱点を、様子見をせずに一球目から攻めます。
+g5	S.hos_detail/2	S.hos_detail	prevResult=foul	cStyle=6	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（hos_missing_detail：prevResult=foul←条件 foulUnknown）	前の球はファウルだったが、その打球から読み取れる情報は乏しい。事前スカウト型のリードとして、確かな資料に立ち返り、{pitch}を選ぶ。
+g5	S.joh_miss/2	S.joh_miss	prevMissed	cStyle=4	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（joh_miss：prevMissed←条件 miss）	前の球は狙ったところに行かなかった。{count}、「失投幅を見て勝負」型のリードとして、失投の方向を踏まえて要求位置を直す。
+g5	S.joh_miss/3	S.joh_miss	prevMissed	cStyle=4	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（joh_miss：prevMissed←条件 miss）	走者{runners}で、前の球が狙いからずれました。主な型の「失投幅を見て勝負」に沿って、ずれた向きを踏まえ要求の位置を修正します。
+g5	S.nis_miss/2	S.nis_miss		cStyle=11,prevMissed	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（nis_route_miss_dependency：prevMissed←条件 missedSetup）	{count}。前の球が狙いを外れたため、アウトから逆算した計画を機械的にはなぞらず、{pitch}を選ぶ。
+g5	S.nis_miss/3	S.nis_miss		cStyle=11,prevMissed	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevMissed（nis_route_miss_dependency：prevMissed←条件 missedSetup）	{outs}の場面です。前の球が狙った位置からずれたので、アウトから逆算した元の道筋に固執せず{pitch}を選びます。
+g5	S.nis_strikeout/4	S.nis_strikeout	two	cStyle=11	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（nis_route_02_finish：two←条件 c02）	{outs}、打者を追い込んでいます。アウトから逆算する捕手として、三振への経路を見比べ、ここで{pitch}を使う方を選びます。
+g5	S.sat_foul_dir/2	S.sat_foul_dir	prevResult=foul	cStyle=12	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（sat_foul_direction_known：prevResult=foul←条件 foulKnown）	{count}、前の球はファウル。打球がどちらへ飛んだかが分かったので、仮説の更新型の捕手として、打者のタイミングについての読みを新しくして{pitch}にする。
+g5	S.sat_foul_dir/3	S.sat_foul_dir	prevResult=foul	cStyle=12	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（sat_foul_direction_known：prevResult=foul←条件 foulKnown）	走者{runners}。前の球のファウルの方向が判断材料に加わった。仮説の更新を軸にした組み立てで、タイミングの仮説を直し、それに合う{pitch}を選ぶ。
+g5	S.sat_foul_dir/4	S.sat_foul_dir	prevResult=foul	cStyle=12	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（sat_foul_direction_known：prevResult=foul←条件 foulKnown）	{outs}の場面で、前の球はファウルでした。仮説の更新を重んじる捕手として、打球の方向を新しい材料に加え、振り出しの早さ遅さの見立てを更新して{pitch}を要求します。
+g5	S.sat_foul_open/2	S.sat_foul_open	prevResult=foul	cStyle=12	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（sat_foul_direction_missing：prevResult=foul←条件 foulUnknown）	{count}、前の球はファウル。仮説の更新を重んじるリードとして、向きの分からないファウルからは結論を出さず、危険の小さい{pitch}で反応を確かめ直す。
+g5	S.sat_foul_open/3	S.sat_foul_open	prevResult=foul	cStyle=12	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（sat_foul_direction_missing：prevResult=foul←条件 foulUnknown）	走者{runners}。前の球のファウルからは、打者の狙い球までは読み取れない。仮説の更新を軸にした組み立てで、安全な{pitch}を使ってこの球への反応を見る。
+g5	S.sat_foul_open/4	S.sat_foul_open	prevResult=foul	cStyle=12	いいえ	版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：prevResult=foul（sat_foul_direction_missing：prevResult=foul←条件 foulUnknown）	{outs}の場面で、前の球はファウルでした。仮説の更新を重んじる捕手として、この一打だけで見立ては変えず、安全な{pitch}で材料を増やします。
+g6	R.command_bad/22	R.command_bad	two		はい	版9(g6)：前の球の語「続いている」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面だが、要求した位置からのずれが続いているので、投げやすい{zone}を求める。
+g6	R.command_bad/23	R.command_bad			いいえ	版9(g6)：前の球の語「続いている」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{count}。要求とのずれが続いているため、投手が投げやすい{zone}に構える。
+g6	R.command_bad/24	R.command_bad	behind		いいえ	版9(g6)：前の球の語「続いている」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	投げやすい{zone}を要求します。ボール先行のカウントで、制球のずれが続いているためです。
+g6	R.command_recover/21	R.command_recover	two		いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面。直前の投球で制球が戻ってきた様子があり、無理のないコースで勝負する。
+g6	R.command_recover/22	R.command_recover			いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{count}。直前の一球に制球の回復がうかがえるので、無理をしないコースから攻める。
+g6	R.command_recover/23	R.command_recover	behind		いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	無理のないコースから勝負します。ボール先行のカウントですが、直前の投球で制球が戻りつつあります。
+g6	R.curve_to_fast/22	R.curve_to_fast	two		はい	版9(g6)：前の球の語「見せておいた」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面で、緩いカーブを見せておいたので、直球を投げて速度の差をつける。
+g6	R.fork_to_fast/22	R.fork_to_fast	two		はい	版9(g6)：前の球の語「見せたあと」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面で、フォークを見せたあとなので、直球で打者のタイミングを変える。
+g6	R.foul_timing/21	R.foul_timing	two		いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面。直前のファウルに対応の改善が見えるので、球種やコースを変えて攻め直す。
+g6	R.foul_timing/24	R.foul_timing			いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	球種やコースを入れかえます。{outs}の場面で、直前のファウルから打者の対応の上向きがうかがえるためです。
+g6	R.high_to_low/23	R.high_to_low			いいえ	版9(g6)：前の球の語「見せたあと」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{outs}の場面。高めを見せたあとなので、今度は低めで打者の目線を下げる。
+g6	R.sat_probe_value_limit/1	R.sat_probe_value_limit	two		はい	版9(g6)：前の球の語「続けて」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ今、これ以上観察を続けても得るものは小さい。{pitch}で決着をつけにいく。
+g6	R.seq_break_direction_reverse/21	R.seq_break_direction_reverse	two		はい	版9(g6)：前の球の語「直前」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面で、直前とは逆の方向へ曲がる見込みの{pitch}で打者の軌道の予測を外す。
+g6	R.seq_break_direction_reverse/22	R.seq_break_direction_reverse			いいえ	版9(g6)：前の球の語「直前」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{count}。{pitch}は直前と違う向きに変化する見込みがあり、軌道の予測を外せる。
+g6	R.speed_gap/21	R.speed_gap	two		はい	版9(g6)：前の球の語「直前」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面で、直前とは球速の違う{pitch}を使い、打者のタイミングを崩しにいく。
+g6	R.speed_gap/22	R.speed_gap	behind		いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	ボール先行でも、直前の投球と球速に差がつく{pitch}を選び、タイミングを外しにいく。
+g6	R.speed_gap/23	R.speed_gap			いいえ	版9(g6)：前の球の語「直前」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{count}から{pitch}を要求する。直前との速度差で、打者のタイミングをずらせるからだ。
+g6	R.speed_gap/24	R.speed_gap			いいえ	版9(g6)：前の球の語「直前」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	走者{runners}の場面。直前とスピードの差が出る{pitch}を使い、緩急で打者のタイミングを狂わせる。
+g6	R.speed_gap/25	R.speed_gap			いいえ	版9(g6)：前の球の語「直前」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{outs}の場面。打者のタイミングをずらすため、直前と球速の差をつけやすい{pitch}を選びます。
+g6	R.take_edge/22	R.take_edge	two		いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面。直前の境界の球を見送られたので、ここはゾーン内で勝負する。
+g6	R.whiff_repeat/21	R.whiff_repeat	two		いいえ	版9(g6)：前の球の語「直前の」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	追い込んだ場面。直前の{prevPitch}で空振りを奪っており、有効だったこの球をもう一度使う。
+g6	R.whiff_repeat/22	R.whiff_repeat			いいえ	版9(g6)：前の球の語「続けて」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{count}。{prevPitch}で空振りを取ったばかりなので、効いた球を続けて使う。
+g6	S.sat_settle/2	S.sat_settle		cStyle=12	いいえ	版9(g6)：前の球の語「続けて」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い	{outs}。仮説の更新のために観察を続けても利点は小さい。ここは{pitch}で勝負を決めにいく。
+g7	F.reliever_obs/1	F.reliever_obs			いいえ	版9(g7)：救援の投手の「今日の状態」が「まだ」と言うが、requires に relFirst が無い	{count}。救援の投手は今日の状態がまだ見えておらず、制球しやすい{pitch}で調子を確かめる。
+g7	F.reliever_obs/3	F.reliever_obs	newPitcher		いいえ	版9(g7)：救援の投手の「この日の出来」が「まだ」と言うが、requires に relFirst が無い	投手が代わったばかりで、この日の出来はまだ読めない。決めつけはせず、制球しやすい{pitch}から様子を見る。
+g7	F.reliever_obs/5	F.reliever_obs			いいえ	版9(g7)：救援の投手の「当日の出来」が「まだ」と言うが、requires に relFirst が無い	{inning}、救援で上がった投手の状態はまだ未知数。制球しやすい{pitch}を投げさせて、当日の出来を確かめる。
+g7	O.reliever_new/3	O.reliever_new		newPitcher	いいえ	版9(g7)：救援の投手の「当日の状態」が「まだ」と言うが、requires に relFirst が無い	{inning}、交代したばかりの投手です。当日の状態をまだ確かめていないので、制球しやすい{pitch}から入って様子を見ます。
+g7	O.reliever_new/4	O.reliever_new		newPitcher	いいえ	版9(g7)：救援の投手の「当日の状態」が「まだ」と言うが、requires に relFirst が無い	制球しやすい{pitch}から状態を確認する。{outs}で継投に入り、マウンドの投手の当日の状態がまだ見えていない。
+g7	R.bat_pinch_hitter/1	R.bat_pinch_hitter	two		いいえ	版9(g7)：「まだ観測できていない」と言うが、この打席の球のあと：two	追い込んではいるが、この打者の今日の反応はまだ観測できていない。事前の評価で有効とされた{pitch}を使う。
+g7	R.pitch_new_reliever_unknown/1	R.pitch_new_reliever_unknown	newPitcher		いいえ	版9(g7)：救援の投手の「当日の状態」が「まだ」と言うが、requires に relFirst が無い	マウンドに上がったばかりの投手で、当日の状態はまだ分からない。まず制球しやすい{pitch}で確かめる。
+g7	R.pitch_new_reliever_unknown/2	R.pitch_new_reliever_unknown	first		いいえ	版9(g7)：救援の投手の「今日の状態」が「まだ」と言うが、requires に relFirst が無い	救援の投手は今日の状態がまだ見えない。この打者への初球は、制球しやすい{pitch}で状態を確かめる。

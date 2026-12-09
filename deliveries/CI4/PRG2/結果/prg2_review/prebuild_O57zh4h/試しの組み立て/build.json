@@ -1,0 +1,122 @@
+{
+ "dict": "prg2-d2.7",
+ "existing": {
+  "meanings": 415,
+  "variants": 1035
+ },
+ "added": {
+  "meanings": 44,
+  "variants": 381
+ },
+ "invalid": 0,
+ "dupRejected": {
+  "exact": 0,
+  "slot": 0,
+  "order": 0,
+  "jaccard": 0
+ },
+ "existingDupPairs": {
+  "withinRule": 1350,
+  "crossRule": 0
+ },
+ "near": {
+  "clusters": 205,
+  "members": 825,
+  "pairs": 1350,
+  "existingPairs": 1350,
+  "newInClusters": 0
+ },
+ "rejected": 1087,
+ "proposed": {
+  "meanings": 144,
+  "variants": 1368
+ },
+ "dirs": {
+  "新": {
+   "meanings": 30,
+   "variants": 526
+  },
+  "新2": {
+   "meanings": 114,
+   "variants": 737
+  },
+  "新3": {
+   "meanings": 0,
+   "variants": 25
+  },
+  "新4": {
+   "meanings": 0,
+   "variants": 31
+  },
+  "新5": {
+   "meanings": 0,
+   "variants": 16
+  },
+  "新6": {
+   "meanings": 0,
+   "variants": 33
+  }
+ },
+ "overlay": {
+  "forbids": 64,
+  "drop": 55,
+  "requires": 4
+ },
+ "registered": 1416,
+ "meaningCodes": 459,
+ "byFamily": {
+  "R": 310,
+  "G": 6,
+  "O": 2,
+  "S": 63
+ },
+ "meaningsByFamily": {
+  "G": 6,
+  "O": 1,
+  "S": 37
+ },
+ "withForbids": 66,
+ "rejectedByKind": {
+  "上書き": 55,
+  "版9(g5)": 119,
+  "版9(g7)": 8,
+  "版9(g6)": 23,
+  "版8(g1)": 59,
+  "版8(g3)": 1,
+  "版7(25)": 33,
+  "版7(23)": 11,
+  "版4(10)": 21,
+  "O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）": 13,
+  "O. の意味は状況の原子を requires に持つ（版3": 1,
+  "版4(13)": 565,
+  "版4(14)": 2,
+  "版6(22)": 2,
+  "版6(21)": 34,
+  "版5(16)": 16,
+  "登録されていない意味": 6,
+  "requires の事実が文に無い（印だけの水増し）": 2,
+  "版4(9)・版6": 45,
+  "版5(17)・版6": 4,
+  "版4": 65,
+  "版7(24)": 2
+ },
+ "gateDup": {
+  "言いかえ（規則ごと）": 45,
+  "言いかえ（ふくまれる）": 4,
+  "版7(24)": 2
+ },
+ "gate9": {
+  "g5": {
+   "dropped": 119,
+   "registeredUnderV8": 0
+  },
+  "g6": {
+   "dropped": 23,
+   "registeredUnderV8": 6
+  },
+  "g7": {
+   "dropped": 8,
+   "registeredUnderV8": 0
+  }
+ }
+}
