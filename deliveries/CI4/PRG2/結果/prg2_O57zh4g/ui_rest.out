@@ -1,0 +1,21 @@
+lane C done 18:03:50
+KEEP ui_1回目
+==> ui 18:03:50 others=[5]
+EXIT ui 0 end=18:20:11 others_end=[5]
+PASS P11-cmd-alog {"cmdRows":341,"games":1,"cmp":{"320":{"lines":4,"hit":"2005/R/35/12/G/C:1:1:p2:p970:p284:0","sample":["要求：細かなコース別データの標本が少ない。弱点を断定せずフォークを選ぶ。","要求：確実にアウトを取る方針で勝負する。根拠�
+PASS P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":95077,"steps":273,"stepRand":302,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":109082,"steps":273,"errs":[],"stepRand":302},"reseed":
+PASS P2-display-rand-caller {"A":{"total":69429,"prg2Any":0,"prg2Ex":[],"top":[["burst",35674],["RND",13981],["draw",8820],["camFlash",5800],["step",2423],["newConf",2290],["launch",415],["hit",26]]},"B":{"total":83102,"prg2Any":0,"prg2Ex":[],"top":[["burst",40933],["draw",14132],["RND",13981],["cam
+INFO P2-display-onoff-old(INFO) {"A0":{"rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","steps":273,"done":true,"stepRand":301,"rcnt":103394},"B0":{"rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","steps":273,"done":true,"stepRand":301,"rcnt":103149},"sameStepRand":true,"sameRows":true,"rowsSa
+PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detail_s.png","p13_trk_390_short.png","p13_trk_390_short_s.png","p13_trk_390_standard.png","p13_trk_390_standar
+SUMMARY {"PASS":11,"INFO":2}
+KEEP ui_2回目
+==> ui 18:20:11 others=[5]
+EXIT ui 0 end=18:34:53 others_end=[4]
+PASS P11-cmd-alog {"cmdRows":341,"games":1,"cmp":{"320":{"lines":4,"hit":"2005/R/35/12/G/C:1:1:p2:p970:p284:0","sample":["要求：細かなコース別データの標本が少ない。弱点を断定せずフォークを選ぶ。","要求：確実にアウトを取る方針で勝負する。根拠�
+PASS P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":107623,"steps":273,"stepRand":302,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":109966,"steps":273,"errs":[],"stepRand":302},"reseed"
+PASS P2-display-rand-caller {"A":{"total":81072,"prg2Any":0,"prg2Ex":[],"top":[["burst",40628],["RND",13981],["draw",12984],["camFlash",6736],["step",3493],["newConf",2760],["launch",460],["hit",30]]},"B":{"total":83430,"prg2Any":0,"prg2Ex":[],"top":[["burst",40405],["draw",15120],["RND",13981],["ca
+INFO P2-display-onoff-old(INFO) {"A0":{"rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","steps":273,"done":true,"stepRand":299,"rcnt":112137},"B0":{"rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","steps":273,"done":true,"stepRand":299,"rcnt":112621},"sameStepRand":true,"sameRows":true,"rowsSa
+PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detail_s.png","p13_trk_390_short.png","p13_trk_390_short_s.png","p13_trk_390_standard.png","p13_trk_390_standar
+SUMMARY {"PASS":11,"INFO":2}
+KEEP ui_3回目（ui.json・ui/ は 3 回目のまま。写真は ui/ にある＝場所が足りないので写さない）
+PRG2_UI_REST_DONE 18:34:53
