@@ -704,7 +704,8 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       const dt = prg2Show(o, 'detail'); chk('a.detail', dt.startsWith(H) && dt.includes('R.' + code + '／' + T.id + '／') && !dt.includes(orig) && !dt.includes('記録の文'), { dt });
       chk('a.record', !q.hidden && q.text === orig && q.variantId === T.id, { qt: q.text, qv: q.variantId }); chk('a.recordShow', prg2Show(q, 'detail').indexOf(H) < 0);
       // D46 の追記 7（審査 3 回目の軽 4・中 3。試験の道具。試験の前に書いた）：断りの文の原因の印 hc（skip）と、一球の頁（alog）に渡す写し（prg2AlogOut）
-      chk('a.hc', o.hc === 'skip', { hc: o.hc }); const ya = prg2AlogOut([o])[0]; out.alog = { a: { text: ya.text, orig: ya.orig, ok: ya.ok, hidden: !!ya.hidden }, qSame: prg2AlogOut([q])[0] === q, oKeep: o.orig === orig && o.ok === false && ya !== o }; }
+      // 追記 7 の試し（try_h_gate7）の単体で直した期待（道具の読みの直し。本番の試験の前）：(a) は why 'skip' の道で、既存の文面は条件で選ぶ守り（guard）、新しい文面は前の球を言う新しい文面の除外（last）で外れるので、印は 'guard+last'（初めに 'skip' と書いたのは道の名と印の取りちがえ）
+      chk('a.hc', o.hc === 'guard+last', { hc: o.hc }); const ya = prg2AlogOut([o])[0]; out.alog = { a: { text: ya.text, orig: ya.orig, ok: ya.ok, hidden: !!ya.hidden }, qSame: prg2AlogOut([q])[0] === q, oKeep: o.orig === orig && o.ok === false && ya !== o }; }
     // (b) slots の形：記録の文面が PRG2_SKIP_TPL（HID-02）で、記録の文が文面で読めない行
     { const id = 'HID-02', T = X.tpl.get(id), code = T ? [...X.rules.keys()].find(k => X.rules.get(k).rule === T.rule) : null;
       if (!T || !code) chk('b.tpl', false, { id }); else { const R = X.rules.get(code), r = { code, template: id, text: '文面で読めない記録の文。', phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' };
