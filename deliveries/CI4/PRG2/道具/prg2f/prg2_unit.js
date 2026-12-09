@@ -39,6 +39,16 @@
 //       あわせて R.tsu_secondary_setup/305 が索引に無い。
 //       「ボール先行」の語を持つ新しい文面で requires behind の物は forbids に two を持つ。
 //    G3 は prg2_g3.js の版 D45（p1〜p5 の線と PAIR-07 の前の球の球種 8 つ）。
+//  ・PRG-2.5 の D46（O57zh4h の組み立て・試験の前に足した。計画 §10 D46・D46 の追記 1・追記 2。厳しくする向きだけ。道具/prg2f は prg2e の写し）：
+//    F46A 行の事実 (A)：表示の層が prg2Game の中で作る行の事実（prg2LazyRc に渡る prg2Cx の値・prg2Facts の relFirst・priorSame・pz2・pT2・pF2・pN・pz・pT・pF・原子 relFirst）を、
+//       試験の道具の別の実装（prg2_season.js の cxRows）と、試験の側で手で書いた答え（relFirst の 6 行・priorSame の 6 行・前の前の球の 7 行・前の球が指定の球の 2 行）と照らす。
+//       合成の試合の行 29（先発・試合の途中の交代・打席の途中の交代・同じ投手と打者の打席のくりかえし・別の投手との打席のくりかえし・同じカウントの 2 球・指定の球・例外の行・null の行）。
+//       救援の投手がまた投げる形（B-C-B）は参考（合否に使わない。計画の定義と prg2Cx が分かれうる形）。
+//    F46B 前の球を読む条件 (C)：prg2_lastconds.py を engine.js に当てて作った表（終了コード 0＝CI4 の ci4Facts とちがい 0）の条件が、表示の層の PRG2_LAST_CONDS と、
+//       道具/prg2f の 前の球を読む条件.tsv（季節の道具と G3 が読む表）の両方と同じ。表は <out.json>.lastconds.tsv に書く。
+//    F46C 条件つきの除外 (B)：XPITCH-10・XBAT-09・SIDE-02・REACT-02・SPEED-04（追記 2）・SPEED-02・TAN-14・ABE-08 の 27 文面に、作った行の事実を 215 形当て、
+//       残す・外すが計画のとおり（照らせない時は外す）。外す形では選ぶ（select）で選ばれず、記録に固定（record）では記録の文面のまま。PT_M の緩い球の区分も確かめる。
+//    G3 は prg2_g3.js の版 D46（toolSub）で、足した形（前の球が指定の球・前の前の球・relFirst・priorSame・緩い球とそうでない前の球・XBAT-09 の 1 球目と 2 球目以降）がどれも呼ばれ、bad 0。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
 // CI4 PRG2 PRG-1：単体の試験（U・F は PRG-0 の prg0_unit.js を写した物）と PRG-1 の足し（計画 §6 U・P4、§10 D11・D13・D13 の追記）。
@@ -528,9 +538,106 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       one(code, 'diff' + b + s, prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [b, s] }, null), CA(b, s), undefined, { L: { pitch: PT_N.st, finishPitch: PT_N.fk, zone: lvCourse(7, 'R') }, filled: true });
     return out; })()`);
   put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7 && Object.keys(g2.d44By).length === 10, g2);   // D44 の追記：6 規則（side_avoid_hot・agree_reject_risky・tsu・tan_setup・tan_tunnel_setup・seq_finish_reserve）の足した形が全部とおる。D44 の追記 2：tsu_secondary_setup・tan_finish・nis_finish・tsu_weapon を足して 10 規則
+  // F46A（D46 の (A)）：表示の層の行の事実（prg2Game が prg2LazyRc に渡す prg2Cx の値と、prg2Facts の relFirst・priorSame・pz2・pT2・pF2・pN・pz・pT・pF、原子 relFirst）を、
+  //   試験の道具の別の実装（prg2_season.js の cxRows）と、試験の側で手で書いた答えの両方と照らす。合成の試合の行：先発・試合の途中の交代・打席の途中の交代・同じ投手との打席のくりかえし・
+  //   別の投手との打席のくりかえし・同じカウントの球が 2 つ・指定の球・例外の行・null の行。prg2LazyRc の包みは試験のプロセスの中だけ（元を先に呼び、読むだけ。終わったら元にもどす）
+  const { cxRows } = require('./prg2_season.js');
+  const f46a = (() => {
+    const mk = (team, pa, n, p, b, before, actual, o = {}) => ({ id: 'F46A:' + team + pa + '.' + n, team, pa, n, p, b, before, actual, side: o.side || 'R', forced: !!o.forced, exception: o.exc || null, k: o.k || 'ball',
+      req: actual.slice(), ag: actual.slice(), reason: [], mask: 0, outs: 0, inn: 1, diff: 0, bt: team === 'V' ? 1 : 0, source: o.exc ? 'M' : 'C', style: [1, 0, 0] });
+    const rows = [mk('H', 1, 1, 'P1', 'B1', [0, 0], ['st', 3]), mk('H', 1, 2, 'P1', 'B1', [0, 1], ['sl', 5]), mk('H', 1, 3, 'P1', 'B1', [1, 1], ['st', 7], { forced: 1 }), mk('H', 1, 4, 'P1', 'B1', [1, 2], ['st', 2], { k: 'foul' }), mk('H', 1, 5, 'P1', 'B1', [1, 2], ['fk', 7]),
+      mk('H', 2, 1, 'P1', 'B2', [0, 0], ['cv', 1], { exc: 'MANUAL' }), mk('H', 2, 2, 'P1', 'B2', [0, 1], ['st', 5]),
+      mk('V', 1, 1, 'Q1', 'C1', [0, 0], ['st', 4], { side: 'L' }), mk('V', 1, 2, 'Q1', 'C1', [1, 0], ['fk', 7], { side: 'L' }), null,
+      mk('H', 3, 1, 'P1', 'B1', [0, 0], ['sl', 4]), mk('H', 3, 2, 'P1', 'B1', [0, 1], ['ch', 6]), mk('H', 3, 3, 'P1', 'B1', [1, 1], ['st', 3]), mk('H', 3, 4, 'P1', 'B1', [1, 2], ['cv', 7]),
+      mk('H', 4, 1, 'P2', 'B3', [0, 0], ['st', 4]), mk('H', 4, 2, 'P2', 'B3', [0, 1], ['sl', 2], { forced: 1 }), mk('H', 4, 3, 'P2', 'B3', [0, 2], ['st', 5]), mk('H', 5, 1, 'P2', 'B4', [0, 0], ['st', 4]),
+      mk('H', 6, 1, 'P2', 'B5', [0, 0], ['ch', 7]), mk('H', 6, 2, 'P2', 'B5', [1, 0], ['st', 3]), mk('H', 6, 3, 'P3', 'B5', [1, 1], ['sl', 5]), mk('H', 6, 4, 'P3', 'B5', [1, 2], ['st', 1]),
+      mk('H', 7, 1, 'P3', 'B6', [0, 0], ['st', 4]), mk('H', 8, 1, 'P3', 'B1', [0, 0], ['cv', 6]),
+      mk('H', 9, 1, 'P3', 'B5', [0, 0], ['st', 4]), mk('H', 9, 2, 'P3', 'B5', [1, 0], ['st', 4]), mk('H', 9, 3, 'P3', 'B5', [1, 1], ['ch', 7]), mk('H', 9, 4, 'P3', 'B5', [1, 2], ['sl', 8]),
+      mk('V', 2, 1, 'Q2', 'C2', [0, 0], ['st', 4], { side: 'L' }), mk('V', 3, 1, 'Q2', 'C3', [0, 0], ['sl', 4], { side: 'L' })];
+    // 手で書いた答え（計画 D46 の (A) の定義から）
+    const WANT_REL = new Set(['H4.1', 'H4.2', 'H4.3', 'H6.3', 'H6.4', 'V2.1'].map(s => 'F46A:' + s));
+    const WANT_PRI = { 'F46A:H3.1': ['st'], 'F46A:H3.2': ['sl'], 'F46A:H3.3': ['st'], 'F46A:H3.4': ['fk', 'st'], 'F46A:H9.3': ['sl'], 'F46A:H9.4': ['st'] };
+    const WANT_P2 = { 'F46A:H1.3': ['st', 3, false], 'F46A:H1.4': ['sl', 5, false], 'F46A:H1.5': ['st', 7, true], 'F46A:H4.3': ['st', 4, false], 'F46A:H6.3': ['ch', 7, false], 'F46A:H6.4': ['st', 3, false], 'F46A:H3.4': ['ch', 6, false] };
+    const WANT_PF = new Set(['F46A:H1.4', 'F46A:H4.3']);
+    const eng = rs => E(`(() => { const rows = ${JSON.stringify(rs)}, cap = [], orig = prg2LazyRc;
+      prg2LazyRc = function (x, pv, pv2, lt, cx) { const rc = orig.apply(this, arguments); try { const f = rc.facts, a = rc.atoms; cap.push({ id: x.id, relFirst: f.relFirst, priorSame: f.priorSame, pz: f.pz, pT: f.pT, pF: f.pF, pz2: f.pz2, pT2: f.pT2, pF2: f.pF2, pN: f.pN, aRel: a.has('relFirst'), cxRel: cx ? cx.relFirst : null }); } catch (e) { cap.push({ id: x && x.id, err: String(e && e.message || e) }); } return rc; };
+      try { prg2Game({ key: 'F46A:' + rows.length + ':' + (rows[0] && rows[0].id), rows }, 'select'); } finally { prg2LazyRc = orig; }
+      return { cap: JSON.parse(JSON.stringify(cap)), restored: prg2LazyRc === orig }; })()`);
+    const srt = a => Array.isArray(a) ? [...a].sort() : null, J = v => JSON.stringify(v);
+    const out = { n: 0, bad: [], want: { rel: 0, pri: 0, p2: 0, pF: 0 }, cover: { relT: 0, priT: 0, pN2: 0, pF2: 0, exc: 0 }, restored: false, ret: null };
+    const Z = eng(rows), T = cxRows(rows), byT = new Map(); rows.forEach((x, i) => { if (x) byT.set(x.id, T[i]); }); out.restored = Z.restored;
+    if (Z.cap.length !== rows.filter(Boolean).length) out.bad.push({ why: 'rows', eng: Z.cap.length, rows: rows.filter(Boolean).length });
+    for (const z of Z.cap) { out.n++; const t = byT.get(z.id); if (!t || z.err) { out.bad.push({ id: z.id, why: 'no tool row / err', err: z.err }); continue; }
+      const tf = { relFirst: t.relFirst, priorSame: srt(t.priorSame), pz: t.p1 ? t.p1[1] : null, pT: t.p1 ? t.p1[0] : null, pF: !!(t.p1 && t.p1[2]), pz2: t.p2 ? t.p2[1] : null, pT2: t.p2 ? t.p2[0] : null, pF2: !!(t.p2 && t.p2[2]), pN: t.nPrev };
+      const zf = { relFirst: z.relFirst, priorSame: srt(z.priorSame), pz: z.pz, pT: z.pT, pF: z.pF, pz2: z.pz2, pT2: z.pT2, pF2: z.pF2, pN: z.pN };
+      for (const k of Object.keys(tf)) if (J(tf[k]) !== J(zf[k])) out.bad.push({ id: z.id, k, eng: zf[k], tool: tf[k] });
+      if (z.aRel !== z.relFirst || z.cxRel !== z.relFirst) out.bad.push({ id: z.id, k: 'atom relFirst', atom: z.aRel, cx: z.cxRel, facts: z.relFirst });
+      if (t.relFirst !== WANT_REL.has(z.id)) out.bad.push({ id: z.id, k: 'want relFirst', want: WANT_REL.has(z.id), tool: t.relFirst }); else out.want.rel++;
+      if (J(srt(t.priorSame)) !== J(WANT_PRI[z.id] || null)) out.bad.push({ id: z.id, k: 'want priorSame', want: WANT_PRI[z.id] || null, tool: t.priorSame }); else out.want.pri++;
+      if (WANT_P2[z.id]) { if (J([tf.pT2, tf.pz2, tf.pF2]) !== J(WANT_P2[z.id])) out.bad.push({ id: z.id, k: 'want p2', want: WANT_P2[z.id], tool: [tf.pT2, tf.pz2, tf.pF2] }); else out.want.p2++; }
+      if (tf.pF !== WANT_PF.has(z.id)) out.bad.push({ id: z.id, k: 'want pF', want: WANT_PF.has(z.id), tool: tf.pF }); else out.want.pF++;
+      if (t.relFirst) out.cover.relT++; if (t.priorSame) out.cover.priT++; if (t.nPrev === 2) out.cover.pN2++; if (tf.pF2) out.cover.pF2++; }
+    out.cover.exc = rows.filter(x => x && x.exception).length;
+    // 参考（合否に使わない）：救援の投手がいったん下がって同じ試合でまた投げる形（B-C-B）。計画の定義（その投手が最初に出た打席）では偽、表示の層の prg2Cx（直前の投手が別なら真）では真になりうる
+    const ret = [mk('V', 1, 1, 'Q1', 'C1', [0, 0], ['st', 4]), mk('V', 2, 1, 'Q2', 'C2', [0, 0], ['st', 4]), mk('V', 3, 1, 'Q3', 'C3', [0, 0], ['st', 4]), mk('V', 4, 1, 'Q2', 'C4', [0, 0], ['st', 4])];
+    const Zr = eng(ret), Tr = cxRows(ret); out.ret = { id: 'F46A:V4.1', eng: (Zr.cap.find(z => z.id === 'F46A:V4.1') || {}).relFirst, tool: Tr[3] && Tr[3].relFirst, note: '参考：B-C-B の形。合否に使わない' };
+    return out; })();
+  put('F46A_row_facts_vs_tool', f46a.n === 29 && !f46a.bad.length && f46a.restored && f46a.want.rel === 29 && f46a.want.pri === 29 && f46a.want.p2 === 7 && f46a.want.pF === 29 && f46a.cover.relT === 6 && f46a.cover.priT === 6 && f46a.cover.pN2 > 5 && f46a.cover.pF2 > 0 && f46a.cover.exc === 1, f46a);
+  // F46B（D46 の (C)）：表示の層の PRG2_LAST_CONDS が、prg2_lastconds.py が engine.js の 1035 の FinalFacts の式から作った表（「1035が前の球を読む」が True の条件）と同じ。
+  //   prg2_lastconds.py は CI4 の ci4Facts の式と照らし、共通の条件でちがえば終了コード 1（それも不合格）。道具/prg2f の 前の球を読む条件.tsv（季節の道具・G3 が読む表）とも同じ
+  const f46b = (() => { const cp = require('child_process'), S = require('./prg2_season.js'), tsvOut = outF + '.lastconds.tsv';
+    const r = cp.spawnSync('python3', ['-I', path.join(__dirname, 'prg2_lastconds.py'), path.join(path.resolve(hd), 'engine.js'), tsvOut], { encoding: 'utf8', timeout: 120000 });
+    let gen = null, com = null, err = null; try { gen = S.readLastConds(tsvOut); com = S.readLastConds(path.join(__dirname, '前の球を読む条件.tsv')); } catch (e) { err = String(e && e.message || e); }
+    const eng = E('[...PRG2_LAST_CONDS].sort()'), same = (a, b) => !!a && !!b && JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+    const lver = require('./prg2_g3.js').LVER || null;
+    return { exit: r.status, out: String(r.stdout || '').slice(0, 600), stderr: String(r.stderr || '').slice(0, 300), err, nEng: eng.length, nGen: gen ? gen.length : null, nCommitted: com ? com.length : null,
+      genEqEng: same(gen, eng), committedEqEng: same(com, eng), engOnly: gen ? eng.filter(c => !gen.includes(c)) : null, genOnly: gen ? gen.filter(c => !eng.includes(c)) : null, notVerifiedInG3: lver ? eng.filter(c => !lver.includes(c)) : null }; })();
+  put('F46B_last_conds_table', f46b.exit === 0 && !f46b.err && f46b.nEng > 0 && f46b.genEqEng && f46b.committedEqEng, f46b);
+  // F46C（D46 の (B)）：PRG2_TPL_FB に足した条件つきの除外を、作った行の事実で prg2TplFb に当て、残す・外すを確かめる（答えは計画 D46 の (B) から試験の側で書いた）。
+  //   照らせない（行の事実・原子が無い）時は外す。あわせて、外す形の行の事実で、選ぶ（select）ではその文面が選ばれず、記録に固定（record）では記録の文面のまま
+  const f46c = E(`(() => { const X = prg2Index(), out = { n: 0, keep: 0, excl: 0, bad: [], ids: 0, sel: 0, rec: 0, ptm: null };
+    const SLOW = ['sl', 'cv', 'fk', 'ch', 'sk'], NSLOW = ['st', 'sh', 'ct'];   // 計画 D46 の (B)：1035 の緩い球（PT_M[t][0] ≦ −8）とそうでない球
+    out.ptm = SLOW.every(t => PT_M[t] && PT_M[t][0] <= -8) && NSLOW.every(t => PT_M[t] && PT_M[t][0] > -8);
+    const fx = o => Object.assign({ pV: 'M', pH: 'C', rV: 'M', rH: 'C', aV: 'M', aH: 'C', rq: ['st', 4], ag: ['st', 4], two: false, pz: 4, pT: 'st', pF: false, rz: 4, az: 4, rT: 'st', aT: 'st', pz2: 4, pH2: 'C', pT2: 'st', pF2: false, pN: 2, relFirst: false, priorSame: null }, o);
+    const AT = (...a) => new Set(a), lab = { pitch: PT_N.st, zone: lvCourse(4, 'R') };
+    const one = (id, name, rc, phase, keep) => { out.n++; if (!PRG2_TPL_FB[id]) { out.bad.push({ id, name, why: 'not in PRG2_TPL_FB' }); return; }
+      let ex; try { ex = prg2TplFb(id, lab, rc, phase); } catch (e) { out.bad.push({ id, name, err: String(e && e.message || e) }); return; }
+      if (ex === !keep) { if (keep) out.keep++; else out.excl++; } else out.bad.push({ id, name, phase, want: keep ? 'keep' : 'exclude', got: ex ? 'exclude' : 'keep' }); };
+    const R_ = 'request', A_ = 'agreement', EXCL = {};
+    for (let k = 1; k <= 3; k++) { const id = 'XPITCH-10-' + k; EXCL[id] = { facts: fx({ relFirst: false }), atoms: AT('relFirst') };
+      one(id, 'relFirst', { facts: fx({ relFirst: true }), atoms: AT() }, R_, true); one(id, 'notRelFirst', EXCL[id], R_, false); one(id, 'noFacts', { atoms: AT('relFirst') }, R_, false); }
+    for (let k = 1; k <= 2; k++) { const id = 'XBAT-09-' + k; EXCL[id] = { facts: fx({ pN: 1 }), atoms: AT('first') };
+      one(id, 'first', { facts: fx({ pN: 0 }), atoms: AT('first', 'cnt=0-0') }, R_, true); one(id, 'pN1', EXCL[id], R_, false); one(id, 'pN2', { facts: fx({ pN: 2 }), atoms: AT('first') }, R_, false);
+      one(id, 'noFirstAtom', { facts: fx({ pN: 0 }), atoms: AT('cnt=0-0') }, R_, false); one(id, 'noFacts', { atoms: AT('first') }, R_, false); }
+    for (let k = 1; k <= 5; k++) { const id = 'SIDE-02-' + k; EXCL[id] = { facts: fx({ pH: 'O', pH2: 'C' }), atoms: AT('prevOuter') };
+      one(id, 'outer2', { facts: fx({ pH: 'O', pH2: 'O' }), atoms: AT('prevOuter') }, R_, true); one(id, 'prev2NotOuter', EXCL[id], R_, false); one(id, 'prevNotOuter', { facts: fx({ pH: 'C', pH2: 'O' }), atoms: AT() }, R_, false);
+      one(id, 'prevForced', { facts: fx({ pH: 'O', pH2: 'O', pF: true }), atoms: AT('prevOuter') }, R_, false); one(id, 'prev2Forced', { facts: fx({ pH: 'O', pH2: 'O', pF2: true }), atoms: AT('prevOuter') }, R_, false);
+      one(id, 'noPrev2', { facts: fx({ pH: 'O', pH2: null, pz2: null, pN: 1 }), atoms: AT('prevOuter') }, R_, false); one(id, 'noFacts', { atoms: AT('prevOuter') }, R_, false); }
+    for (const id of [1, 2, 3, 4, 5].flatMap(k => ['REACT-02-' + k, 'SPEED-04-' + k])) { EXCL[id] = { facts: fx({ pT: 'sh' }), atoms: AT('prevType=sh') };   // D46 の追記 2：SPEED-04 も slowPrev
+      for (const t of SLOW) one(id, 'slow:' + t, { facts: fx({ pT: t }), atoms: AT() }, R_, true); for (const t of NSLOW) one(id, 'notSlow:' + t, { facts: fx({ pT: t }), atoms: AT() }, R_, false);
+      one(id, 'slowForced', { facts: fx({ pT: 'sl', pF: true }), atoms: AT() }, R_, false); one(id, 'noPrev', { facts: fx({ pT: null, pN: 0 }), atoms: AT() }, R_, false); one(id, 'noFacts', { atoms: AT() }, R_, false); }
+    for (let k = 1; k <= 5; k++) { const id = 'SPEED-02-' + k; EXCL[id] = { facts: fx({ pT: 'cv', rT: 'st' }), atoms: AT() };
+      one(id, 'slowSlow', { facts: fx({ pT: 'cv', rT: 'sl' }), atoms: AT() }, R_, true); one(id, 'tgtFast', EXCL[id], R_, false); one(id, 'tgtSh', { facts: fx({ pT: 'cv', rT: 'sh' }), atoms: AT() }, R_, false);
+      one(id, 'prevSh', { facts: fx({ pT: 'sh', rT: 'sl' }), atoms: AT() }, R_, false); one(id, 'prevForced', { facts: fx({ pT: 'cv', pF: true, rT: 'sl' }), atoms: AT() }, R_, false);
+      one(id, 'agreeSlow', { facts: fx({ pT: 'cv', rT: 'st', aT: 'sl' }), atoms: AT() }, A_, true); one(id, 'agreeNotSlow', { facts: fx({ pT: 'cv', rT: 'sl', aT: 'ct' }), atoms: AT() }, A_, false); one(id, 'noFacts', { atoms: AT() }, R_, false); }
+    { const id = 'TAN-14'; EXCL[id] = { facts: fx({ priorSame: ['st', 'sl'], rT: 'sl' }), atoms: AT() };
+      one(id, 'diff', { facts: fx({ priorSame: ['st'], rT: 'sl' }), atoms: AT() }, R_, true); one(id, 'contains', EXCL[id], R_, false); one(id, 'none', { facts: fx({ priorSame: null, rT: 'sl' }), atoms: AT() }, R_, false);
+      one(id, 'empty', { facts: fx({ priorSame: [], rT: 'sl' }), atoms: AT() }, R_, false); one(id, 'noTarget', { facts: fx({ priorSame: ['st'], rT: null, rq: null }), atoms: AT() }, R_, false);
+      one(id, 'agreeDiff', { facts: fx({ priorSame: ['sl'], rT: 'sl', aT: 'cv' }), atoms: AT() }, A_, true); one(id, 'agreeContains', { facts: fx({ priorSame: ['cv'], rT: 'sl', aT: 'cv' }), atoms: AT() }, A_, false); one(id, 'noFacts', { atoms: AT() }, R_, false); }
+    { const id = 'ABE-08'; EXCL[id] = { facts: fx({}), atoms: AT('behind', 'cnt=2-1') };
+      one(id, 'ahead', { facts: fx({}), atoms: AT('ahead', 'cnt=0-1') }, R_, true); one(id, 'behind', EXCL[id], R_, false); one(id, 'noAtoms', { facts: fx({}) }, R_, false); }
+    // 選ぶ・記録に固定（T1 と同じ形。外す形の行の事実で）
+    for (const id of Object.keys(EXCL)) { const T = X.tpl.get(id); if (!T) { out.bad.push({ id, why: 'no tpl' }); continue; } out.ids++;
+      const code = [...X.rules.keys()].find(k => X.rules.get(k).rule === T.rule), lb = {}; for (const k of T.slots) lb[k] = k === 'pitch' ? PT_N.st : k === 'zone' ? lvCourse(0, 'R') : 'X';
+      const orig = prg2Fill(T.text, lb), r = { code, template: id, text: orig, phase: 'request' }, rc = () => ({ atoms: EXCL[id].atoms, slots: {}, facts: EXCL[id].facts, usedT: new Set(), usedM: new Set() });
+      const o = prg2Reason(r, 'F46C:' + id, { has: () => false }, 'select', rc()); if (o.ok && o.variantId === id) out.bad.push({ id, why: 'selected although excluded' }); else out.sel++;
+      const q = prg2Reason(r, 'F46C:' + id, { has: () => false }, 'record', rc()); if (q.variantId === id && q.text === orig) out.rec++; else out.bad.push({ id, why: 'record mode changed', got: q.variantId }); }
+    return out; })()`);
+  put('F46C_tpl_fb_d46', f46c.ptm && f46c.ids === 27 && f46c.n === 215 && f46c.keep + f46c.excl === f46c.n && !f46c.bad.length && f46c.sel === 27 && f46c.rec === 27, f46c);   // 27 文面（XPITCH-10 3・XBAT-09 2・SIDE-02 5・REACT-02 5・SPEED-04 5・SPEED-02 5・TAN-14・ABE-08）
   // G3（D44）：記録の文にもどる形の掃き出し（prg2_g3.js と同じ G3_SRC）。合格は P5 の線にかかる数 0
+  //   D46：版 D46（(p6)〜(p12)・前の球が指定の球・前の前の球・relFirst・priorSame・XBAT-09 の 1 球目と 2 球目以降）。足した形がどれも 1 回以上呼ばれたことも見る
   const g3 = E(require('./prg2_g3.js').G3_SRC);
-  put('G3_fallback_sweep', g3.rules > 0 && g3.calls > 10000 && g3.bad === 0, { rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, goalOut: g3.goalOut, condOut: g3.condOut, forcedOnly: g3.forcedOnly, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 8), ms: g3.ms });
+  put('G3_fallback_sweep', g3.toolSub === 'D46' && g3.rules > 0 && g3.calls > 10000 && g3.bad === 0 && !!g3.d46 && Object.values(g3.d46).every(v => v > 0), { toolSub: g3.toolSub, rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, badForced: g3.badForced, selBad: g3.selBad, selEx: (g3.selEx || []).slice(0, 8), d46: g3.d46, lastUnverified: g3.lastUnverified, goalOut: g3.goalOut, condOut: g3.condOut, forcedOnly: g3.forcedOnly, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 12), ms: g3.ms });
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');

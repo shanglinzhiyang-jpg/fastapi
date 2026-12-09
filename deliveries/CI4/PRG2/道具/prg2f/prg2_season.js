@@ -1,3 +1,24 @@
+// D46（PRG-2.5・O57zh4h の試験の前。計画 §10 D46。厳しくする向きだけ。道具/prg2f は prg2e の写し。prg2e は変えない）：道具の版 D46。書いた時刻は commit を見ること。
+//   ・行の事実の別の実装 CX_SRC（cxRows。エンジンの prg2Cx・prg2Facts を使わない）：同じ守備の球団・同じ打席の 1 つ前・2 つ前の行（球の番号 n がちょうど 1・2 つ前の行だけ）の
+//     実投球 [球種, コース, 指定の球, 打者の左右]、relFirst（いまの投手がこの試合でこの守備の球団の最初の投手でなく、いまの打席がその投手がこの試合で最初に出た打席）、
+//     priorSame（同じ試合・同じ守備の球団・同じ投手・同じ打者のひとつ前の打席の、いまと同じカウント〔before が整数の時だけ〕の行の実投球の球種の集まり。無ければ null）、
+//     first（n が 1 で同じ打席の前の行が無い）。この試合の前の行だけから作る（この行の実投球・あとの行は読まない）。例外の行・指定の球の行も次の行のための写しに入れる。
+//   ・gz の行の 15 番目から（添え字 14〜23）に、記録の行の mask・outs・inn・diff・reject と、上の別の実装の prev1・prev2（[球種, コース, 指定の球 1/0]）・relFirst（1/0）・
+//     priorSame（球種の並び か null）・first（1/0）を書く（前の 14 個は変えない）。試合の行に cols（列の名前の並び）を足した。
+//   ・P5 に (p6)〜(p12) を足した（D46_SRC。語と表は道具の側の物。どれも [分母, 食いちがい] で、線は食いちがい 0。例外の行の記録の文もふくめ、例外の行の分は pExc と excBy に別に書く）：
+//     p6＝「外角が続いている」など（SIDE-02 の語）で、同じ打席の前の 2 行の実投球が両方外角（打者の左右が同じ・lvCourse の名前に外角）でない、
+//     p7＝「直前の緩い球」「緩い球に泳」「緩い球への対応が遅れ」（REACT-02・SPEED-02 の語）と「遅い球を意識させ」（SPEED-04。計画 D46 の追記 2）で、前の行が無い・指定の球・実投球が PT_M[t][0] > −8。「緩い球を継続／続け」は要求（合意の段は合意）の球種も PT_M[t][0] ≦ −8、
+//     p8＝「交代直後」「代わった・上がった・交代したばかり」・救援の「今日・当日の状態・調子・出来」「状態は未知」で relFirst が立たない、
+//     p9＝「…から入る」で first でない、p10＝「まだ観測できていない」「反応はまだつかめ…」で first でない、
+//     p11＝TAN-14 の語（前打席の同じカウント…異なる）か TAN-14 で、priorSame が無い・空か、要求（合意）の球種が priorSame に入る、
+//     p12＝「X を見せた後・見せたあと・見せておいた・見せてある・見せている・意識させた後…」「見せた X のあと」で X が球種の名・直球・速い球・横の変化・落ちる球・緩い球・高め・低め・内角・外角を言い、
+//       前の行の実投球と合わない（前の行が無い時も食いちがい。指定の球の行も実投球で照らす。分類できない X は p12u に数えるだけ）。
+//     参考（線なし）：p6f・p12f（合っているが前の行に指定の球がある）、p12u、i12s（SPEED-04「遅い球を意識させた後」の分母と食いちがい。D46 の追記 2 で p7 の線に入ったので、p7 の内訳として出すだけ）。
+//     p5d＝表示した文の数と、そのうち上書きの表で外した文面（drop。新5・新6 の全部）が選ばれた数（線 0。D45 の p5 は変えない）。
+//   ・lastDep を広げた (C) の照らし：lfReasons2・lfNew2・lfRec2・lfOld2（D43 の lf* と同じ数え方で、規則の要件が前の球を読む条件〔--lastconds の表。既定は同じ dir の 前の球を読む条件.tsv の
+//     「1035が前の球を読む」が True の物〕のどれかを持つ物）。lfNew2p＝そのうち前の球を言う新しい文面（requires か意味の requires に prev の原子、または前の球の語）の数（参考）。
+//   ・辞書：門に落ちた文面の表は <辞書の親>/結果/<--build の名前>（既定 prg2f_build）。dictChk に engExtraV・engExtraM（エンジンにあって TSV〔門と上書きの drop のあと〕に無い文面・意味の数）を足した。
+//   ・require('./prg2_season.js') で CX_SRC・D46_SRC・cxRows・readLastConds を読める（単体試験・G3 が同じ定義を使う）。シーズンを回すのは node で直に呼んだ時だけ。
 // D45（PRG-2.4・O57zh4f の試験の前。計画 §10 D45。厳しくする向きだけ）：道具の版 D45。
 //   ・gz の行の最後（14 番目）に、記録の行の実投球の [球種, コース] を書く（近似をやめる。判定の台本・P15 の数えが使う）。
 //   ・P5 に (p1)〜(p5) を足した。どれも [分母, 食いちがい] で、線は食いちがい 0：
@@ -34,6 +55,7 @@
 // CI4 PRG2 PRG-1：1シーズンの記録を集めて、足した文面・意味を確かめる道具（計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §6・§10 D11・D13・D15）。
 // PRG-0 の prg0_season.js を写して、PRG-1 の確かめを足した。ゲームのコードは変えない（読むだけ。E1 の包みは試験のプロセスの中だけ）。
 // node prg1_season.js <headlessDir> <outPrefix> --mode strict|legacy --dict <辞書/新 の dir> [--year 2004] [--seed 601] [--team G] [--opts '{...}'] [--call 1|0] [--games 0] [--e1 1|0]
+//   （D46 の prg2_season.js は加えて [--build prg2f_build] [--lastconds <前の球を読む条件.tsv>]）
 //  PRG-0 と同じ所：新しいシーズン → モード → AI の設定 → 自分の球団の試合を1試合ずつ。--call 1 で試合ごとに getPitchReasons（audit つき・standard）を呼び、
 //    行を <outPrefix>.games.jsonl.gz に書く。D8 の (a)〜(d)・中央・分類・A・Repeat-8・P9（20 試合ごと）。--call 0 は呼ばない（P2 の比べ）。
 //  PRG-1 で足した所（__prg1chk。エンジンの中で読むだけ）：
@@ -59,8 +81,83 @@ const hr = () => Number(process.hrtime.bigint()) / 1e6;
 const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
 // TSV（1行目は見出し）
 const readTsv = p => { const L = fs.readFileSync(p, 'utf8').split('\n').filter(s => s.length); const h = L[0].split('\t'); return L.slice(1).map(s => { const c = s.split('\t'), o = {}; h.forEach((k, i) => { o[k] = c[i] == null ? '' : c[i]; }); return o; }); };
-// PRG-2：--dict はコンマで区切った dir の並び（辞書/新,辞書/新2）。dir ごとに名前の順で読む
-const loadDict = dirs => { const M = [], V = [], OV = []; for (const dir of String(dirs).split(',').filter(Boolean)) { const fsx = fs.readdirSync(dir).sort();
+// D46 の (A) の別の実装（試験の道具の側。エンジンの prg2Cx・prg2Facts・prg2Game を使わない）。rows＝試合の記録の行の並び（両球団・記録の順。null をふくみうる）。
+//   返す並びは rows と同じ添え字：{ p1, p2, relFirst, priorSame, first, nPrev }（null の行は null）。p1・p2＝同じ守備の球団・同じ打席で球の番号 n がちょうど 1・2 つ前の行の
+//   [実投球の球種, 実投球のコース（整数でなければ null）, 指定の球 1/0, 打者の左右]。nPrev＝同じ打席の前の行の数（2 まで。n の抜けは見ない）。
+//   文字に \ と ${ と ` を使わない（季節の道具の CHK・G3 の中にそのまま入れる）
+const CX_SRC = `(rows) => {
+  const out = [], pa = new Map(), p0 = new Map(), pfa = new Map(), bh = new Map(), isI = v => Number.isInteger(v);
+  const snap = q => q ? [Array.isArray(q.actual) && q.actual[0] ? q.actual[0] : null, Array.isArray(q.actual) && isI(q.actual[1]) ? q.actual[1] : null, q.forced ? 1 : 0, q.side == null ? null : q.side] : null;
+  for (const x of rows || []) {
+    if (!x) { out.push(null); continue; }
+    const P = pa.get(x.team), same = P && P.pa === x.pa ? P.a : [];
+    const l1 = same.length ? same[same.length - 1] : null, l2 = same.length > 1 ? same[same.length - 2] : null;
+    const q1 = l1 && l1.n === x.n - 1 ? l1 : null, q2 = q1 && l2 && l2.n === x.n - 2 ? l2 : null;
+    const pk = x.team + '|' + x.p, fa = pfa.has(pk) ? pfa.get(pk) : x.pa;
+    const relFirst = p0.has(x.team) && x.p != null && p0.get(x.team) !== x.p && fa === x.pa;
+    const bf = Array.isArray(x.before) ? x.before : null, b = bf && isI(bf[0]) ? bf[0] : null, s = bf && isI(bf[1]) ? bf[1] : null;
+    const hk = x.team + '|' + x.p + '|' + x.b, H = bh.get(hk) || []; let priorSame = null;
+    if (b != null && s != null) { let e0 = null; for (let i = H.length - 1; i >= 0; i--) if (H[i].pa !== x.pa) { e0 = H[i]; break; } const a0 = e0 ? e0.c[b + '-' + s] : null; if (a0 && a0.length) priorSame = a0.slice(); }
+    out.push({ p1: snap(q1), p2: snap(q2), relFirst, priorSame, first: x.n === 1 && !same.length, nPrev: Math.min(2, same.length) });
+    if (P && P.pa === x.pa) { P.a.push(x); if (P.a.length > 2) P.a.shift(); } else pa.set(x.team, { pa: x.pa, a: [x] });
+    if (!p0.has(x.team)) p0.set(x.team, x.p);
+    if (!pfa.has(pk)) pfa.set(pk, x.pa);
+    let e = H.length ? H[H.length - 1] : null; if (!e || e.pa !== x.pa) { e = { pa: x.pa, c: {} }; H.push(e); bh.set(hk, H); }
+    const t = Array.isArray(x.actual) ? x.actual[0] : null; if (b != null && s != null && t) { const c = e.c[b + '-' + s] || (e.c[b + '-' + s] = []); if (!c.includes(t)) c.push(t); }
+  }
+  return out; }`;
+const cxRows = new Function('return ' + CX_SRC)();
+// D46：P5 (p6)〜(p12) の照らし（道具の側の語と表。エンジンの PRG2_TPL_FB・PRG2_PREV_WORDS・prg2Slow を使わない。読むのは 1035 の PT_N・PT_M と lvCourse の名前だけ）。
+//   エンジンの中で評価する（季節の道具の CHK と G3 が同じ物を使う）。返す関数 (vt, c)：vt＝表示した文、c＝{ q1, q2（[球種, コース, 指定の球, 左右] か null）, side, tT（要求か合意の球種）,
+//   relFirst, priorSame, first, tpl（表示した文の文面 ID）}。返り値 { n: 分母に入る照らし, bad: 食いちがい, info: 参考の数 }。文字に \ と ${ と ` を使わない
+const D46_SRC = `(() => {
+  const P6 = /外角(?:の球)?が続|外角を続け|外角続き/, P7 = /直前の緩い球|緩い球に泳|緩い球への対応が遅れ|遅い球を意識させ/, P7T = /緩い球を継続|緩い球を続け/;   // D46 の追記 2：SPEED-04「遅い球を意識させた後」も (p7)
+  const P8 = /交代直後|(?:交代し|代わっ|上がっ)たばかり|(?:救援|リリーフ|継投|新しい投手|マウンドの投手)[^。]*?(?:今日|当日|この日)の(?:状態|調子|出来)|(?:救援|リリーフ)[^。]*?状態は(?:まだ)?未知/;
+  const P9 = /から入(?:る|り|っ)/, P10 = /まだ観測でき(?:てい)?ない|反応(?:は|が)まだ(?:観測|つかめ|見られ|見え|分から)/, P11 = /前(?:の)?打席の同じカウント[^。]*?異な/;
+  const P12A = /([^、。「」／：]*?)(?:を|は)(?:先に|すでに|まず|その前に|この打席で)?(?:見せ|意識させ)(?:た後|たあと|たその|たので|たから|た。|た」|た$|ておいた|てある|てあり|ている|ていま|ました|て意識させ)/g;
+  const P12B = /見せた([^、。「」／：]{1,8}?)のあと/g, I12S = /遅い球を意識させ/;
+  const PTN = Object.entries(PT_N), slow = t => !!(t && PT_M[t] && PT_M[t][0] <= -8);
+  const deg = t => { const m = t && PT_M[t]; return m && (Math.abs(m[1]) + Math.abs(m[2]) > 0) ? Math.atan2(m[1], m[2]) * 180 / Math.PI : null; };
+  const nm = (z, s) => { try { return String(lvCourse(z, s) || ''); } catch (e) { return ''; } };
+  const cls = X => { const c = []; for (const [k, n] of PTN) if (n && X.includes(n)) c.push(['t', k]);
+    if (/直球|速球|速い球/.test(X)) c.push(['t', 'st']);
+    if (/横の変化|横に曲が|横の曲が|横変化/.test(X)) c.push(['lat']); if (/落ちる|縦の変化|縦に落ち|落差/.test(X)) c.push(['drop']); if (/緩い/.test(X)) c.push(['slow']);
+    for (const w of ['高め', '低め', '内角', '外角']) if (X.includes(w)) c.push(['z', w]); return c; };
+  const ok12 = (c, q, side) => { const t = q[0], z = q[1];
+    if (c[0] === 't') return t === c[1];
+    if (c[0] === 'lat') { const d = deg(t); return d != null && Math.abs(d) >= 45; }
+    if (c[0] === 'drop') { const d = deg(t); return d != null && PT_M[t][2] > 0 && Math.abs(d) < 45; }
+    if (c[0] === 'slow') return slow(t);
+    if (!Number.isInteger(z)) return false; const w = nm(z, q[3]);
+    if (c[1] === '高め' || c[1] === '低め') return w.includes(c[1]);
+    return q[3] === side && w.includes(c[1]); };
+  const C = new Map(), words = vt => { let w = C.get(vt); if (w) return w;
+    w = { p6: P6.test(vt), p7: P7.test(vt), p7t: P7T.test(vt), p8: P8.test(vt), p9: P9.test(vt), p10: P10.test(vt), p11: P11.test(vt), i12s: I12S.test(vt), p12: [], p12u: 0 };
+    for (const re of [P12A, P12B]) { re.lastIndex = 0; let m; while ((m = re.exec(vt))) { const cs = cls(m[1] || ''); if (cs.length) w.p12.push([m[1], cs]); else w.p12u++; } }
+    w.any = w.p6 || w.p7 || w.p7t || w.p8 || w.p9 || w.p10 || w.p11 || w.i12s || w.p12.length > 0 || w.p12u > 0;
+    if (C.size >= 8192) C.clear(); C.set(vt, w); return w; };
+  return (vt, c) => { const r = { n: [], bad: [], info: [] }; vt = String(vt || ''); const w = words(vt); if (!w.any && c.tpl !== 'TAN-14') return r;
+    const q1 = c.q1 || null, q2 = c.q2 || null, side = c.side, tT = c.tT || null;
+    if (w.p6) { r.n.push('p6'); const ok = !!q1 && !!q2 && [q1, q2].every(q => q[3] === side && Number.isInteger(q[1]) && nm(q[1], q[3]).includes('外角')); if (!ok) r.bad.push('p6'); else if (q1[2] || q2[2]) r.info.push('p6f'); }
+    if (w.p7 || w.p7t) { r.n.push('p7'); if (!q1 || q1[2] || !slow(q1[0]) || (w.p7t && !slow(tT))) r.bad.push('p7'); }
+    if (w.p8) { r.n.push('p8'); if (!c.relFirst) r.bad.push('p8'); }
+    if (w.p9) { r.n.push('p9'); if (!c.first) r.bad.push('p9'); }
+    if (w.p10) { r.n.push('p10'); if (!c.first) r.bad.push('p10'); }
+    if (w.p11 || c.tpl === 'TAN-14') { r.n.push('p11'); const ps = c.priorSame; if (!Array.isArray(ps) || !ps.length || !tT || ps.includes(tT)) r.bad.push('p11'); }
+    if (w.p12.length) { r.n.push('p12'); if (!q1 || !w.p12.every(e => e[1].every(k => ok12(k, q1, side)))) r.bad.push('p12'); else if (q1[2]) r.info.push('p12f'); }
+    if (w.p12u) r.info.push('p12u');
+    if (w.i12s) { r.info.push('i12sN'); if (!q1 || q1[2] || !slow(q1[0])) r.info.push('i12sBad'); }
+    return r; };
+})()`;
+// D46：P5 に足す数（CHK の o.p5 と集計の agg.p5 の初めの値。同じ物を使う）
+const P5D46 = { p6: [0, 0], p7: [0, 0], p8: [0, 0], p9: [0, 0], p10: [0, 0], p11: [0, 0], p12: [0, 0], p5d: [0, 0], i12s: [0, 0], p6f: 0, p12f: 0, p12u: 0, lfReasons2: 0, lfNew2: 0, lfNew2p: 0, lfRec2: 0, lfOld2: 0, excBy: {} };
+// D46：gz の行の列の名前（添え字 0〜13 は D45 までと同じ。14〜23 を足した）
+const GZ_COLS = ['id', 'team', 'pa', 'n', 'side', 'forced', 'exception', 'req', 'ag', 'pitcher', 'reasons', 'before', 'style0', 'actual', 'mask', 'outs', 'inn', 'diff', 'reject', 'prev1[球種,コース,指定の球]', 'prev2[球種,コース,指定の球]', 'relFirst', 'priorSame', 'first'];
+// D46 の (C)：前の球を読む条件の表（prg2_lastconds.py が engine.js から作った TSV。「1035が前の球を読む」が True の条件）
+const readLastConds = p => { if (!p || !fs.existsSync(p)) throw new Error('STOP 前の球を読む条件の表が無い：' + p);
+  const r = readTsv(p).filter(o => o['1035が前の球を読む'] === 'True').map(o => o['条件']).filter(Boolean).sort(); if (!r.length) throw new Error('STOP 前の球を読む条件の表が空：' + p); return r; };
+// PRG-2：--dict はコンマで区切った dir の並び（辞書/新,辞書/新2）。dir ごとに名前の順で読む。D46：門に落ちた文面の表の dir の名前 bdir（既定 prg2f_build）
+const loadDict = (dirs, bdir) => { const M = [], V = [], OV = []; for (const dir of String(dirs).split(',').filter(Boolean)) { const fsx = fs.readdirSync(dir).sort();
   for (const f of fsx) { if (/^意味_.*\.tsv$/.test(f)) M.push(...readTsv(path.join(dir, f))); if (/^文面_.*\.tsv$/.test(f)) V.push(...readTsv(path.join(dir, f))); if (/^上書き_.*\.tsv$/.test(f)) OV.push(...readTsv(path.join(dir, f))); } }
   // D42：上書きの表（drop は外す・forbids は原子を足す）をこの道具の中でも当てる（組み立ての prg2_build3.py と別の実装）
   const byV = new Map(V.map(v => [v.variantId, v])), drop = new Set();
@@ -69,11 +166,11 @@ const loadDict = dirs => { const M = [], V = [], OV = []; for (const dir of Stri
     else throw new Error('STOP 上書きの表の action が分からない：' + o.action); }
   // 計画 §10 D35（1 回目のシーズンのあと）：門に落ちた意味・文面（組み立てに入っていない。<辞書の親>/結果/prg2_build/門に落ちた文面.tsv）は照らさない。判定の reg_sets と同じ。
   //   前は落ちた物も TSV の行として照らし、エンジンに無いので「ちがう」に数えていた（1 回目：文面 882・意味 45＝門に落ちた数と同じ）
-  const d0 = String(dirs).split(',').filter(Boolean)[0], rp = d0 ? path.join(path.dirname(path.resolve(d0)), '..', '結果', 'prg2e_build', '門に落ちた文面.tsv') : null;
+  const d0 = String(dirs).split(',').filter(Boolean)[0], rp = d0 ? path.join(path.dirname(path.resolve(d0)), '..', '結果', bdir || 'prg2f_build', '門に落ちた文面.tsv') : null;
   if (!rp || !fs.existsSync(rp)) throw new Error('STOP 門に落ちた文面.tsv が無い：' + rp);
   const rj = new Set(fs.readFileSync(rp, 'utf8').split('\n').slice(1).filter(l => l.trim()).map(l => l.split('\t')[0]));
   for (const d of drop) if (!rj.has(d)) throw new Error('STOP 上書きの表で外した文面が門に落ちた文面の表に無い：' + d);
-  return { M: M.filter(m => !rj.has(m.meaningId)), V: V.filter(v => !rj.has(v.variantId) && !drop.has(v.variantId)), rejected: rj.size, overlay: OV.length }; };
+  return { M: M.filter(m => !rj.has(m.meaningId)), V: V.filter(v => !rj.has(v.variantId) && !drop.has(v.variantId)), rejected: rj.size, overlay: OV.length, drop: [...drop].sort(), rejPath: rp }; };
 const E1 = `(() => { const P = new WeakMap(), st = { rows: 0, noSnap: 0, bad: 0, byField: {}, ex: [], err: 0 }; globalThis.__PRG1_E1 = st;
   const fe = finalEvidence; finalEvidence = function (r) { const out = fe.apply(this, arguments); try { const s0 = r && r.st; if (Array.isArray(out) && s0 && s0.cnt && s0.F && s0.F.T && s0.b && s0.p) { const sn = { pa: s0.pa, n: (s0.cnt.n | 0) + 1, before: [s0.cnt.b, s0.cnt.s], mask: s0.bit, outs: s0.outs, diff: s0.diff, inn: s0.inn, bt: +s0.bottom, side: s0.side, b: s0.b.id, p: s0.p.id, team: s0.F.T.id, style0: s0.prof ? s0.prof.main : null }; for (const x of out) if (x && typeof x === 'object') P.set(x, sn); } } catch (e) { st.err++; } return out; };
   const fc = finalCommit; finalCommit = function (s1, q) { const ret = fc.apply(this, arguments); try { const t = q && q.final1035; if (t && Array.isArray(t.reason) && t.reason.length) { st.rows++; const sn = P.get(t.reason[0]); if (!sn) st.noSnap++; else { let b = false; for (const k of Object.keys(sn)) { const tv = k === 'style0' ? (Array.isArray(t.style) ? t.style[0] : null) : t[k]; if (JSON.stringify(sn[k]) !== JSON.stringify(tv)) { st.byField[k] = (st.byField[k] || 0) + 1; b = true; if (st.ex.length < 6) st.ex.push({ id: t.id, k, snap: sn[k], rec: tv }); } } if (b) st.bad++; } } } catch (e) { st.err++; } return ret; };
@@ -85,8 +182,14 @@ const CHK = `window.__prg1chk = function (N, key) {
   const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [], ...${JSON.stringify(P5D46)} } };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
+  // D46：行の事実の別の実装（CX_SRC）・P5 (p6)〜(p12)（D46_SRC）・前の球を読む条件（Node が表から渡す）・上書きの表の drop（Node が辞書から渡す）
+  const CXF = ${CX_SRC}, D46 = ${D46_SRC};
+  const LASTC = new Set(window.__PRG1_LASTC || []); if (!LASTC.size) throw new Error('STOP 前の球を読む条件の表が無い（__PRG1_LASTC）');
+  const LASTCR = new Set(FINAL_RULES.filter(r => Array.isArray(r[4]) && r[4].some(c => LASTC.has(c))).map(r => r[0])), DROP = new Set(window.__PRG1_DROP || []);
+  const PREV_A = new Set(['prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'prevMissed', 'samePrevTake2']);
+  const PREV_W = /前の球|前球|直前|1球前|一球前|ひとつ前|一つ前|1つ前|前の投球|前の1球|前の一球|さっきの球|先ほどの球|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから/;
   // ---- この道具の中の別の実装：差し込みの読みもどし・行の欄の値・事実の原子 ----
   const esc = s => String(s).replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
   const RX = new Map(), capt = (tid, ttext, text) => { let c = RX.get(tid); if (!c) { let re = '', i = 0; const keys = [], seen = new Map();
@@ -134,8 +237,18 @@ const CHK = `window.__prg1chk = function (N, key) {
   const vb = (z, s) => { const w = nm(z, s); return /高め/.test(w) ? 'H' : /低め/.test(w) ? 'L' : 'M'; }, hb = (z, s) => { const w = nm(z, s); return /内角/.test(w) ? 'I' : /外角/.test(w) ? 'O' : 'C'; };
   const snapE = r => r ? { t: Array.isArray(r.actual) ? r.actual[0] || null : null, z: Array.isArray(r.actual) && Number.isFinite(r.actual[1]) ? r.actual[1] : null, k: typeof r.k === 'string' ? r.k : null, az: Array.isArray(r.ag) && Number.isFinite(r.ag[1]) ? r.ag[1] : null } : null;
   const TT = D.tplText, VV = D.vars, MM = D.means;
-  const viewO = { ...g, rows: [] }, viewN = { ...g, rows: [] }, pa = new Map(), lt = new Map();
+  // D46：前の球を言う新しい文面（requires か意味の requires に前の球の原子、または文に前の球の語。道具の側の語の表）
+  const prevClaimV = (id, vt) => { const V = VV[id]; if (!V) return false; const Mi = MM[V.meaningId], rq = [...V.req, ...(Mi ? Mi.req : [])];
+    return rq.some(t => /^prev(?:Type|Result)=/.test(t) || PREV_A.has(t)) || PREV_W.test(V.text) || PREV_W.test(String(vt || '')); };
+  // D46：P5 (p6)〜(p12) を 1 つの文に当てて数える。exc＝例外の行の記録の文（x5 が excBy にも数える）
+  const d46c = (vt, x, cx, tT, tpl, x5) => { const r = D46(vt, { q1: cx ? cx.p1 : null, q2: cx ? cx.p2 : null, side: x.side, tT, relFirst: !!(cx && cx.relFirst), priorSame: cx ? cx.priorSame : null, first: !!(cx && cx.first), tpl });
+    for (const k of r.n) o.p5[k][0]++;
+    for (const k of r.bad) { o.p5[k][1]++; x5(k, { p1: cx ? cx.p1 : null, p2: cx ? cx.p2 : null, rel: cx ? cx.relFirst : null, prior: cx ? cx.priorSame : null, first: cx ? cx.first : null, to: tT }); }
+    for (const k of r.info) { if (k === 'i12sN') o.p5.i12s[0]++; else if (k === 'i12sBad') o.p5.i12s[1]++; else o.p5[k]++; }
+    return r.bad.length; };
+  const viewO = { ...g, rows: [] }, viewN = { ...g, rows: [] }, pa = new Map(), lt = new Map(), CXA = CXF(g.rows); let gi = -1;
   for (const x of g.rows) {
+    gi++; const cx = x ? CXA[gi] : null;
     if (!x) { viewO.rows.push(x); viewN.rows.push(x); continue; }
     const P = pa.get(x.team), same = P && P.pa === x.pa ? P.a : [], P1 = same[same.length - 1] || null, P2 = same[same.length - 2] || null, LT = lt.get(x.team) || null;
     const ia = IA(x, P1, P2, LT);
@@ -152,12 +265,13 @@ const CHK = `window.__prg1chk = function (N, key) {
         // D45 の組み立ての前の審査（指摘 3）：例外の行は記録の文のまま出る（D15）。その記録の文も (p1)〜(p5) の線に数える（線から外さない）。例外の行の分は pExc にも別に書く
         { const pk = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) ? P1 : null;
           rs.forEach((r, j) => { const vt = r && typeof r.text === 'string' ? r.text : '', ph = r && r.phase === 'agreement' ? 'agreement' : 'request', tT = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[0] : null) : (Array.isArray(x.req) ? x.req[0] : null);
-            const x5 = (k, e) => { o.p5.ex.length < 30 && o.p5.ex.push({ k, id: x.id, j, v: r && r.template, exc: x.exception, t: vt.slice(0, 60), ...e }); }; let bad = 0; o.p5.pExc[0]++;
+            const x5 = (k, e) => { o.p5.excBy[k] = (o.p5.excBy[k] || 0) + 1; o.p5.ex.length < 30 && o.p5.ex.push({ k, id: x.id, j, v: r && r.template, exc: x.exception, t: vt.slice(0, 60), ...e }); }; let bad = 0; o.p5.pExc[0]++;   // D46：excBy＝例外の行の食いちがいの照らしごとの数
             if (P1_TRAJ.test(vt)) { o.p5.p1[0]++; if (P1_PREV.test(vt)) { o.p5.p1[1]++; bad++; x5('p1', {}); } }
             if (P2_DIR.test(vt)) { o.p5.p2[0]++; const a = brkDeg('ch'), b = brkDeg(tT), okB = !!pk && pk.actual[0] === 'ch' && !pk.forced && a != null && b != null && Math.abs(a - b) >= 45; if (!okB) { o.p5.p2[1]++; bad++; x5('p2', { prev: pk ? pk.actual : null, forced: pk ? !!pk.forced : null, to: tT }); } }
             if (P3_BALL.test(vt)) { o.p5.p3[0]++; const bf = Array.isArray(x.before) ? x.before : null; if (!bf || !(Number(bf[0]) > Number(bf[1]))) { o.p5.p3[1]++; bad++; x5('p3', { before: bf }); } }
             if (P4_FIN.test(vt)) { o.p5.p4[0]++; if (P4_FINP.test(vt) || (r && r.template === 'TSU-13')) { o.p5.p4[1]++; bad++; x5('p4', {}); } }
             o.p5.p5[0]++; if (r && P5_EXCL.has(String(r.template))) { o.p5.p5[1]++; bad++; x5('p5', { tpl: r.template, exc: true }); }
+            bad += d46c(vt, x, cx, tT, r ? String(r.template) : '', x5);   // D46：例外の行の記録の文も (p6)〜(p12) の線に数える
             if (bad) o.p5.pExc[1]++; }); }
         if (same.length && P.pa === x.pa) { same.push(x); if (same.length > 2) same.shift(); } else pa.set(x.team, { pa: x.pa, a: [x] }); lt.set(x.team, x); continue; } }
     const manual = (x.req && x.req[1] === 4) || (x.ag && x.ag[1] === 4);   // D30（P15 の7）：名前は manual だが、要求か合意が区画 4 の球（監督の指定ではない。監督の指定・手動は例外の球で cls.exc に数える）
@@ -202,12 +316,17 @@ const CHK = `window.__prg1chk = function (N, key) {
           if (P2_DIR.test(vt)) { o.p5.p2[0]++; const a = brkDeg('ch'), b = brkDeg(tT), okB = !!pk && pk.actual[0] === 'ch' && !pk.forced && a != null && b != null && Math.abs(a - b) >= 45; if (!okB) { o.p5.p2[1]++; x5('p2', { prev: pk ? pk.actual : null, forced: pk ? !!pk.forced : null, to: tT }); } }
           if (P3_BALL.test(vt)) { o.p5.p3[0]++; const bf = Array.isArray(x.before) ? x.before : null; if (!bf || !(Number(bf[0]) > Number(bf[1]))) { o.p5.p3[1]++; x5('p3', { before: bf }); } }
           if (P4_FIN.test(vt)) { o.p5.p4[0]++; if (P4_FINP.test(vt) || (y.ok && y.variantId === 'TSU-13')) { o.p5.p4[1]++; x5('p4', {}); } }
-          o.p5.p5[0]++; if ((y.ok && P5_EXCL.has(String(y.variantId))) || (!y.ok && P5_EXCL.has(String(r.template)))) { o.p5.p5[1]++; x5('p5', { tpl: r.template, ok: !!y.ok, why: y.why }); } }
+          o.p5.p5[0]++; if ((y.ok && P5_EXCL.has(String(y.variantId))) || (!y.ok && P5_EXCL.has(String(r.template)))) { o.p5.p5[1]++; x5('p5', { tpl: r.template, ok: !!y.ok, why: y.why }); }
+          // D46：P5 (p6)〜(p12)（表示した文。記録の文にもどった物は記録の文面で TAN-14 を見る）と p5d（上書きの表で外した文面が選ばれた）
+          d46c(vt, x, cx, tT, y.ok ? String(y.variantId) : String(r.template), x5);
+          o.p5.p5d[0]++; if (y.ok && DROP.has(String(y.variantId))) { o.p5.p5d[1]++; x5('p5d', { v: y.variantId }); } }
         // D43 の追記 2：P5(h)
         { const pk = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) ? P1 : null, pzz = pk && Number.isInteger(pk.actual[1]) ? pk.actual[1] : null, ptt = pk ? pk.actual[0] || null : null;
           const tT = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[0] : null) : (Array.isArray(x.req) ? x.req[0] : null);
           for (const [rx, k, badF] of HCL) if (rx.test(vt)) { o.p5[k][0]++; if (!pk) o.p5.hNoPrev++; if (badF(pzz, tz, ptt, tT, spd)) { o.p5[k][1]++; x5(k, { prev: pk ? pk.actual : null, to: [tT, tz], forced: pk ? !!pk.forced : null }); } }
-          if (pk && pk.forced && LASTR.has(r.code)) { o.p5.lfReasons++; if (isNew) { o.p5.lfNew++; x5('lfNew', { code: r.code }); } else if (!y.ok) o.p5.lfRec++; else o.p5.lfOld++; if (/^XSEQ-/.test(String(r.template))) o.p5.lfXseq++; } } }
+          if (pk && pk.forced && LASTR.has(r.code)) { o.p5.lfReasons++; if (isNew) { o.p5.lfNew++; x5('lfNew', { code: r.code }); } else if (!y.ok) o.p5.lfRec++; else o.p5.lfOld++; if (/^XSEQ-/.test(String(r.template))) o.p5.lfXseq++; }
+          // D46 の (C)：要件に前の球を読む条件（表の 52 条件）を持つ規則で、表示の前の球が指定の球の行。lfNew2p＝前の球を言う新しい文面が出た数（D46 の追記 1 の lastDep が外す物）
+          if (pk && pk.forced && LASTCR.has(r.code)) { o.p5.lfReasons2++; if (isNew) { o.p5.lfNew2++; if (prevClaimV(y.variantId, vt)) { o.p5.lfNew2p++; x5('lfNew2p', { code: r.code, v: y.variantId }); } } else if (!y.ok) o.p5.lfRec2++; else o.p5.lfOld2++; } } }
       if (y.ok && SKIP_TPL.includes(y.variantId)) { o.skipSel++; o.ex.length < 20 && o.ex.push({ k: 'skipSel', id: x.id, j, v: y.variantId }); }   // 選ばない既存の文面（計画 §10 D16）が選ばれた数。0 が決まり
       if (y.ok) { o.fired.v[y.variantId] = (o.fired.v[y.variantId] || 0) + 1; o.fired.m[y.meaningId] = (o.fired.m[y.meaningId] || 0) + 1; } else o.fired.fb[y.why] = (o.fired.fb[y.why] || 0) + 1;
       if ((y.phase === 'agreement') !== (r.phase === 'agreement')) o.cls.phase++;
@@ -281,10 +400,13 @@ const CHK = `window.__prg1chk = function (N, key) {
   o.rep = rep;
   return JSON.parse(JSON.stringify(o));
 };`;
-(async () => {
+module.exports = { CX_SRC, D46_SRC, cxRows, readLastConds, GZ_COLS, P5D46 };   // D46：単体試験（F46A）・G3 が同じ定義を読む
+if (require.main === module) (async () => {
   const mode = opt('mode', 'legacy'), year = Number(opt('year', 2004)), seed = Number(opt('seed', 601)), team = opt('team', 'G'), opts = opt('opts', null), call = opt('call', '1') === '1', maxG = Number(opt('games', 0));
   const dictDir = opt('dict', null), e1 = opt('e1', '1') === '1';
+  const bdir = opt('build', 'prg2f_build'), lastCF = opt('lastconds', path.join(__dirname, '前の球を読む条件.tsv'));   // D46
   if (call && !dictDir) throw new Error('--dict が要る（辞書/新 の dir）');
+  const lastC = call ? readLastConds(lastCF) : null;
   const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
   const H = new DotHeadless({ seed, quiet: true }), cfg = { team }; if (year !== 2004) cfg.leagueYear = year;
   const t0 = hr();
@@ -299,7 +421,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   let dictChk = null;
   if (call) {
     // 辞書を TSV から読み、エンジンに入った辞書と照らす（ID・意味・文・requires、意味の段・anchor・requires・forbids・mutex）
-    const { M: dm, V: dv } = loadDict(dictDir), sp = s => String(s || '').split(',').map(t => t.trim()).filter(Boolean);
+    const { M: dm, V: dv, drop: dDrop, rejPath } = loadDict(dictDir, bdir), sp = s => String(s || '').split(',').map(t => t.trim()).filter(Boolean);
     const means = {}, vars = {}; for (const m of dm) means[m.meaningId] = { phase: m.phase, anchor: sp(m.anchor), req: sp(m.requires), fb: sp(m.forbids), mutex: sp(m.mutex) };
     for (const v of dv) vars[v.variantId] = { meaningId: v.meaningId, text: v.text, req: sp(v.requires), fb: sp(v.forbids) };
     const eng = H.ev(`({ M: PRG2_NEW_MEANINGS.map(m => [m.meaningId, m.phase, m.anchor, m.requires, m.forbids, m.mutex]), V: PRG2_NEW_VARIANTS.map(v => [v.variantId, v.meaningId, v.text, v.requires, v.forbids || '']), T: Object.fromEntries(FINAL_RULES.flatMap(r => r[6].map(t => [t[0], t[1]]))) })`);
@@ -307,8 +429,11 @@ const CHK = `window.__prg1chk = function (N, key) {
     let vBad = 0, mBad = 0; const eV = new Map(eng.V.map(v => [v[0], v])), eM = new Map(eng.M.map(m => [m[0], m]));
     for (const v of dv) { const e = eV.get(v.variantId); if (!e || e[1] !== v.meaningId || e[2] !== v.text || key([e[3], e[4]]) !== key([v.requires, v.forbids])) vBad++; }
     for (const m of dm) { const e = eM.get(m.meaningId); if (!e || e[1] !== m.phase || key([e[2], e[3], e[4], e[5]]) !== key([m.anchor, m.requires, m.forbids, m.mutex])) mBad++; }
-    dictChk = { withForbids: dv.filter(v => sp(v.forbids).length).length, tsvMeanings: dm.length, tsvVariants: dv.length, engMeanings: eng.M.length, engVariants: eng.V.length, variantBad: vBad, meaningBad: mBad, existingTemplates: Object.keys(eng.T).length };
-    H.ev(`window.__PRG1_DICT = ${JSON.stringify({ means, vars, tplText: eng.T })};`);
+    // D46：エンジンにあって TSV（門に落ちた物と上書きの drop を除いた後）に無い文面・意味（逆向きの照らし。0 が決まり）
+    const dvIds = new Set(dv.map(v => v.variantId)), dmIds = new Set(dm.map(m => m.meaningId)), engExtraV = eng.V.filter(v => !dvIds.has(v[0])).map(v => v[0]), engExtraM = eng.M.filter(m => !dmIds.has(m[0])).map(m => m[0]);
+    dictChk = { withForbids: dv.filter(v => sp(v.forbids).length).length, tsvMeanings: dm.length, tsvVariants: dv.length, engMeanings: eng.M.length, engVariants: eng.V.length, variantBad: vBad, meaningBad: mBad, existingTemplates: Object.keys(eng.T).length,
+      engExtraV: engExtraV.length, engExtraM: engExtraM.length, engExtraEx: [...engExtraV, ...engExtraM].slice(0, 10), build: bdir, rejectedTable: rejPath, drop: dDrop.length, lastConds: lastC.length, lastCondsFile: lastCF };
+    H.ev(`window.__PRG1_DICT = ${JSON.stringify({ means, vars, tplText: eng.T })}; window.__PRG1_LASTC = ${JSON.stringify(lastC)}; window.__PRG1_DROP = ${JSON.stringify(dDrop)};`);
     H.ev(CHK);
   }
   if (e1) H.ev(E1);
@@ -317,7 +442,7 @@ const CHK = `window.__prg1chk = function (N, key) {
     cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [], ...JSON.parse(JSON.stringify(P5D46)) } };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   const addMap = (dst, src) => { for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v; };
   let lastAdv = null;
@@ -346,17 +471,20 @@ const CHK = `window.__prg1chk = function (N, key) {
       addMap(agg.nw.slotBy, C.nw.slotBy); addMap(agg.nw.badV, C.nw.badV); for (const e of C.nw.ex) if (agg.nw.ex.length < 40) agg.nw.ex.push({ game: g.key, ...e });
       agg.ia.rows += C.ia.rows; agg.ia.engOnlyRows += C.ia.engOnlyRows; agg.ia.err += C.ia.err || 0; addMap(agg.ia.engOnly, C.ia.engOnly); addMap(agg.ia.iaOnly, C.ia.iaOnly); for (const e of C.ia.ex) if (agg.ia.ex.length < 20) agg.ia.ex.push({ game: g.key, ...e });
       for (const [k, v] of Object.entries(C.p5)) { if (typeof v === 'number') agg.p5[k] += v; else if (Array.isArray(v) && k !== 'ex') { agg.p5[k][0] += v[0]; agg.p5[k][1] += v[1]; } }   // D42
-      addMap(agg.p5.fW, C.p5.fW); for (const e of C.p5.ex) if (agg.p5.ex.length < 40) agg.p5.ex.push({ game: g.key, ...e });
+      addMap(agg.p5.fW, C.p5.fW); addMap(agg.p5.excBy, C.p5.excBy); for (const e of C.p5.ex) if (agg.p5.ex.length < 40) agg.p5.ex.push({ game: g.key, ...e });
       agg.skipSel += C.skipSel; addMap(agg.fired.cond, C.fired.cond); addMap(agg.fired.v, C.fired.v); addMap(agg.fired.m, C.fired.m); addMap(agg.fired.fb, C.fired.fb);
       // 主体（計画 §10 D18：段で決める。要求 C・合意 P。forced は主体を変えず、行の tactic で出す）
       const styleOf = new Map(g.rows.filter(Boolean).map(z => [String(z.id), Array.isArray(z.style) ? z.style[0] : null]));   // PRG-2：記録の行の主の型
       const actOf = new Map(g.rows.filter(Boolean).map(z => [String(z.id), Array.isArray(z.actual) ? [z.actual[0] || null, Number.isInteger(z.actual[1]) ? z.actual[1] : null] : null]));   // D45：記録の行の実投球
+      // D46：記録の行の mask・outs・inn・diff・reject と、別の実装（cxRows）の prev1・prev2・relFirst・priorSame・first（gz の添え字 14〜23）
+      const nz = v => v == null ? null : v, cxA = cxRows(g.rows), xOf = new Map();
+      g.rows.forEach((z, i) => { if (!z) return; const c = cxA[i]; xOf.set(String(z.id), [nz(z.mask), nz(z.outs), nz(z.inn), nz(z.diff), nz(z.reject), c.p1 ? c.p1.slice(0, 3) : null, c.p2 ? c.p2.slice(0, 3) : null, c.relFirst ? 1 : 0, c.priorSame, c.first ? 1 : 0]); });
       const rows = G.rows.map(x => { if (x.forced) { agg.cls.forcedRows++; agg.cls.forcedReasons += x.reasons.length; } if (x.tactic !== !!x.forced) agg.cls.tacticBad++;
         for (const y of x.reasons) { const want = y.phase === 'agreement' ? 'P' : 'C'; if (y.actor !== want) agg.cls.actorBad++; }
-        return [x.id, x.team, x.pa, x.n, x.side, x.forced ? 1 : 0, x.exception, x.req, x.ag, x.pitcher, x.reasons.map(y => [y.meaningId, y.variantId, y.phase, y.actor, y.full, y.orig, y.ok ? 1 : 0, y.why, y.cand, y.excluded ? 1 : 0, y.audit ? y.audit.fail : null, y.audit ? y.audit.skip : null]), x.before || null, styleOf.has(String(x.id)) ? styleOf.get(String(x.id)) : null, actOf.has(String(x.id)) ? actOf.get(String(x.id)) : null]; });
+        return [x.id, x.team, x.pa, x.n, x.side, x.forced ? 1 : 0, x.exception, x.req, x.ag, x.pitcher, x.reasons.map(y => [y.meaningId, y.variantId, y.phase, y.actor, y.full, y.orig, y.ok ? 1 : 0, y.why, y.cand, y.excluded ? 1 : 0, y.audit ? y.audit.fail : null, y.audit ? y.audit.skip : null]), x.before || null, styleOf.has(String(x.id)) ? styleOf.get(String(x.id)) : null, actOf.has(String(x.id)) ? actOf.get(String(x.id)) : null, ...(xOf.get(String(x.id)) || [null, null, null, null, null, null, null, null, null, null])]; });
       // seq：記録の全部の行（理由の無い行・例外の行もふくむ）の [id, 守備の球団, 例外の行は記録の文の並び・ほかは 0]。判定の台本が直前8行の窓を作る（計画 §10 D18）
       const seq = g.rows.filter(Boolean).map(x => [x.id, x.team, x.exception ? (Array.isArray(x.reason) ? x.reason : []).map(r => r && typeof r.text === 'string' ? r.text : '') : 0]);
-      gz.write(JSON.stringify({ key: G.key, y: G.y, round: G.round, day: G.day, home: G.home, away: G.away, rowsAll: G.rowsAll, n: G.n, rows, seq }) + '\n');
+      gz.write(JSON.stringify({ key: G.key, y: G.y, round: G.round, day: G.day, home: G.home, away: G.away, rowsAll: G.rowsAll, n: G.n, cols: GZ_COLS, rows, seq }) + '\n');
       if (agg.games % 20 === 1) {
         const ref = JSON.stringify((await run(H, 'getPitchReasons', { game: g.key, tier: 'standard', audit: false })).games[0].rows); let same = 0;
         for (let i = 0; i < 10; i++) { H.ev('PRG2_MEMO.clear()'); const s = JSON.stringify((await run(H, 'getPitchReasons', { game: g.key, tier: 'standard', audit: false })).games[0].rows); if (s === ref) same++; }
@@ -374,7 +502,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   let dict = null; if (call) dict = (await run(H, 'getReasonDictionary', {}));
   const e1r = e1 ? H.ev('JSON.parse(JSON.stringify(globalThis.__PRG1_E1))') : null;
   const ci4End = await run(H, 'getCi4Mode', {});
-  const o = { tool: 'prg2_season', toolVer: 'D45', ci4Mode: { start: ci4M.mode, startInSave: ci4M.inSave, end: ci4End.mode }, hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
+  const o = { tool: 'prg2_season', toolVer: 'D46', ci4Mode: { start: ci4M.mode, startInSave: ci4M.inSave, end: ci4End.mode }, hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
     lastDate: lastAdv && lastAdv.nextDate, agg: { ...agg, callMs: q(agg.callMs), chkMs: q(agg.chkMs) }, dict: dict ? { registered: dict.registered, meanings: dict.meanings, stats: dict.stats, memo: dict.memo } : null, dictChk, e1: e1r,
     errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
   // D44 の追記 3（PRG-2.3・O57zh4e の試験の前。厳しくする向き）：シーズンの終わりに getCenterStats（読むだけの命令）を呼び、strict の実際の中央の球の数を残す。
@@ -387,6 +515,6 @@ const CHK = `window.__prg1chk = function (N, key) {
   } catch (e) { o.centerStats = { error: String(e && e.message || e) }; }
   fs.writeFileSync(outP + '.json', JSON.stringify(o));
   const nwBad = ['sRuleBad', 'sMainBad', 'reqBad', 'ruleBad', 'anchorBad', 'phaseBad', 'mReqBad', 'fbBad', 'vfbBad', 'onceBad', 'mutexBad', 'unknown', 'center'].reduce((s, k) => s + agg.nw[k], 0) + agg.nw.slotT[1] + agg.nw.slotRow[1];
-  console.log('PRG2_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} new=${agg.nw.n}(R ${agg.nw.nR}・意味 ${agg.nw.nM}・S ${agg.nw.nS}・O ${agg.nw.nO}) newBad=${nwBad} iaEngOnly=${agg.ia.engOnlyRows} firedV=${Object.keys(agg.fired.v).length} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} skipSel=${agg.skipSel} p5=e${agg.p5.e}/side${agg.p5.eSide}/f${agg.p5.f}/g2${agg.p5.g2}/fork${agg.p5.gFork}/skip${agg.p5.skip} p9=${agg.p9.sameBad}/${agg.p9.tierBad} e1=${e1r ? [e1r.rows, e1r.noSnap, e1r.bad, e1r.err] : '-'} dictChk=${JSON.stringify(dictChk)} ms=${o.ms}`);
+  console.log('PRG2_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} new=${agg.nw.n}(R ${agg.nw.nR}・意味 ${agg.nw.nM}・S ${agg.nw.nS}・O ${agg.nw.nO}) newBad=${nwBad} iaEngOnly=${agg.ia.engOnlyRows} firedV=${Object.keys(agg.fired.v).length} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} skipSel=${agg.skipSel} p5=e${agg.p5.e}/side${agg.p5.eSide}/f${agg.p5.f}/g2${agg.p5.g2}/fork${agg.p5.gFork}/skip${agg.p5.skip} d46=${['p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p5d'].map(k => k + ':' + agg.p5[k]).join('/')} lf2=${agg.p5.lfNew2p}/${agg.p5.lfNew2}/${agg.p5.lfReasons2} pExc=${agg.p5.pExc} p9=${agg.p9.sameBad}/${agg.p9.tierBad} e1=${e1r ? [e1r.rows, e1r.noSnap, e1r.bad, e1r.err] : '-'} dictChk=${JSON.stringify(dictChk)} ms=${o.ms}`);
   process.exit(0);
 })().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
