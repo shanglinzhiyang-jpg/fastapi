@@ -1,0 +1,4 @@
+variantId	meaningId	text	tier	form	tone	requires
+R.side_avoid_hot/206	R.side_avoid_hot	打者の強い所が観測で見つかっているので、打たれにくいと見たコースを選んで要求する。	standard	状況から	データ重視	
+R.agree_reject_risky/203	R.agree_reject_risky	首振りのあとも、投手の案は危険が大きく候補に残らなかったので、要求を変えずに{pitch}で合意する。	standard	状況から	状況重視	kept
+R.tsu_primary_block_tradeoff/201	R.tsu_primary_block_tradeoff	走者がいて、落ちる決め球は後逸から失点につながる危険が大きいと見たので、この球では決め球を使わない。	standard	状況から	状況重視	

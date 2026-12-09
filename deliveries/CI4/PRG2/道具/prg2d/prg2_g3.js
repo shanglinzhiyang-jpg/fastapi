@@ -1,0 +1,86 @@
+// CI4 PRG2 PRG-2.3（計画 §10 D44）：単体 G3「記録の文にもどる形の掃き出し」。
+//  照らし（prg2ClaimMask）・選ばない既存の文面（PRG2_SKIP_TPL）・条件つきの除外（PRG2_TPL_FB）で既存の文面が除かれうる規則について、
+//  区画 0〜12×打者の左右×球種 8×前の球（無し／区画 0〜12×結果 4×球種 2）×2 ストライクの有無×走者の有無（合意の段は要求と合意の組 4×首振り 1・2）で
+//  prg2Reason（選ぶ）を呼び、候補が無くなって記録の文にもどる（why 'skip'・'slots'）場合のうち、その記録の文が P5 の線
+//  （prg2_season.js の e・eSide・f・g2・gFork・hZ・hT・hS・hD と同じ語と同じ比べ方）にかかる数を規則ごとに数える。合格は 0（D44）。
+//  記録の文は、その規則の文面のどれか（差し込みが全部そろう物）を当てた物（1035 はどの文面も記録の文にしうる）。
+//  ゲームの状態・記録・乱数には触らない（索引の控えと PRG2_ST の数だけが動く。試験のプロセスの中だけ）。
+//  使い方：node prg2_g3.js <headlessDir> <out.json>（prg2_unit.js も同じ G3_SRC を読む）。書いた時刻はファイルの保存の時刻を見ること。
+const fs = require('fs'), path = require('path');
+const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
+  const TYPES = ['st', 'sl', 'cu', 'fk', 'ch', 'sk', 'sh', 'ct'].filter(t => PT_N[t]), KS = ['swing', 'strike', 'foul', 'ball'];
+  const HRX = /別の高さ|高さを変え(?!ず)|高さの異なる|高さの違う|高さの違い|高さをずら(?!さ)/, SRX = /反対側|逆側|逆サイド|反対のコース/;
+  const AGR = [[/別の候補|別候補|選び直|見直した/, 'sel'], [/球種を変え(?!ず)|球種だけ/, 'pitch'], [/コースを変え(?!ず)|コースだけ/, 'zone']], TWO_RX = /早めに追い込|追い込みにいく|追い込みに行く/, FORK_RX = /代わりにフォーク/;
+  const PTNR = Object.values(PT_N).join('|'), spd = (a, b) => a && b && PT_M[a] && PT_M[b] ? Math.abs(PT_M[a][0] - PT_M[b][0]) <= 5 : null;
+  const HCL = [[/(?:前の球|直前)[^。]*(?:コースを変え(?!ず)|別のコース|コースを移)/, 'hZ', (pz, tz) => pz == null || !Number.isInteger(tz) || pz === tz],
+    [new RegExp('前の球で[^。]*(?:取った|された|なった)(?:' + PTNR + ')'), 'hT', (pz, tz, pt, tt) => !pt || !tt || pt !== tt],
+    [/(?:前の球|直前)[^。]*(?:同じ速度帯|速度帯の近い|速度帯は近い|速度帯[をは](?:大きく変え(?:ない|ず)|ほぼ保))/, 'hS', (pz, tz, pt, tt) => spd(pt, tt) !== true],
+    [/(?:前の球|直前)[^。]*速度帯の(?:異なる|違う|ちがう)/, 'hD', (pz, tz, pt, tt) => spd(pt, tt) !== false]];
+  const nm = (z, s) => { try { return String(lvCourse(z, s) || ''); } catch (e) { return ''; } };
+  const vb = (z, s) => { const w = nm(z, s); return /高め/.test(w) ? 'H' : /低め/.test(w) ? 'L' : 'M'; }, hb = (z, s) => { const w = nm(z, s); return /内角/.test(w) ? 'I' : /外角/.test(w) ? 'O' : 'C'; };
+  // P5 の線（prg2_season.js D42・D43 と同じ。前の球は同じ打席の 1 球前で、左右は同じ）
+  const p5 = (vt, ph, x, pv, A) => { const out = [], tz = ph === 'agreement' ? x.ag[1] : x.req[1], tT = ph === 'agreement' ? x.ag[0] : x.req[0], pz = pv ? pv.z : null;
+    if (HRX.test(vt) && pz != null && vb(pz, x.side) === vb(tz, x.side)) out.push('e');
+    if (SRX.test(vt) && pz != null && hb(pz, x.side) === hb(tz, x.side)) out.push('eSide');
+    if (ph === 'agreement') { const sp = x.req[0] === x.ag[0], sz = x.req[1] === x.ag[1];
+      for (const [rx, k] of AGR) { if (!rx.test(vt)) continue; const atom = k === 'sel' ? A.has('kept') : k === 'pitch' ? (A.has('kept') || A.has('zoneOnly')) : (A.has('kept') || A.has('pitchOnly'));
+        const dir = k === 'sel' ? (sp && sz) : k === 'pitch' ? sp : sz, only = (k === 'pitch' && /球種だけ/.test(vt) && !sz) || (k === 'zone' && /コースだけ/.test(vt) && !sp); if (atom || dir || only) { out.push('f'); break; } } }
+    if (A.has('two') && TWO_RX.test(vt)) out.push('g2');
+    if (FORK_RX.test(vt)) out.push('gFork');
+    for (const [rx, k, bad] of HCL) if (rx.test(vt) && bad(pz, tz, pv ? pv.t : null, tT)) out.push(k);
+    return out; };
+  // 1035 の finalEvidence は、選んだ候補で規則の目的（rule[5]。finalGoal は目的の値の積）が 0 より大きいときだけ理由に出す。
+  //   コース・球種・前の球だけで決まる目的は、その形の場合だけを掃く（出ない形を数えない）。決まらない目的（cool・other・retained・alt など）はしぼらない。
+  //   式は 1035 の finalFeatureValues と同じ（finalHigh・finalLow・finalInner・finalOuter は 1035 の区間の関数を読むだけ。duelBand は同じ式 z<9?floor(z/3):3 を書いた）
+  const DB = z => z < 9 ? Math.floor(z / 3) : 3, PS = (a, b) => PT_M[a] && PT_M[b] ? Math.abs(PT_M[a][0] - PT_M[b][0]) : null;
+  const GOAL = { high: (t, z, s) => finalHigh(z), low: (t, z, s) => finalLow(z), fork: t => t === 'fk', slider: t => t === 'sl', changeup: t => t === 'ch', fast: t => t === 'st',
+    noncenter: (t, z) => z !== 4, center: (t, z) => z === 4, in: (t, z) => z < 9, outside: (t, z) => z >= 9, inner: (t, z, s) => finalInner(z, s), outer: (t, z, s) => finalOuter(z, s),
+    edge: (t, z) => z < 9 && z !== 4, drop: t => ['fk', 'sk', 'ch'].includes(t),
+    same: (t, z, s, l) => !!l && t === l.t, change: (t, z, s, l) => !!l && t !== l.t, sameZone: (t, z, s, l) => !!l && z === l.z, newZone: (t, z, s, l) => !!l && z !== l.z,
+    sameBand: (t, z, s, l) => !!l && DB(z) === DB(l.z), newBand: (t, z, s, l) => !!l && DB(z) !== DB(l.z), sameSpeed: (t, z, s, l) => !!l && PS(t, l.t) != null && PS(t, l.t) <= 5,
+    newSide: (t, z, s, l) => !!l && ((finalInner(z, s) && finalOuter(l.z, s)) || (finalOuter(z, s) && finalInner(l.z, s))) };
+  const goalOK = (R, t, z, s, l) => (R.rule[5] || []).every(g => !GOAL[g] || GOAL[g](t, z, s, l));
+  // 合意の段の条件（rule[4]）と目的 alt のうち、要求と合意と首振りの回数だけで決まる物（1035 の finalNegotiate の式：change＝合意≠要求、
+  //   pitchOnly＝change かつ同じコース、zoneOnly＝change かつ同じ球種、catcherRetain＝要求のまま、agreeAlt・目的 alt＝投手の案＝要求とちがう、maxRounds＝首振り 2 回）
+  const eq = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const COND = { pitchOnly: (q, a) => !eq(q, a) && q[1] === a[1], zoneOnly: (q, a) => !eq(q, a) && q[0] === a[0], catcherRetain: (q, a) => eq(q, a), agreeAlt: (q, a) => !eq(q, a), maxRounds: (q, a, rj) => rj === 2 };
+  const agOK = (R, q, a, rj) => (R.rule[4] || []).every(c => !COND[c] || COND[c](q, a, rj)) && (!(R.rule[5] || []).includes('alt') || !eq(q, a));
+  // 掃く規則：既存の文面に照らしのビットか、選ばない・条件つきの除外の物がある規則
+  const fbKeys = typeof PRG2_TPL_FB !== 'undefined' ? new Set(Object.keys(PRG2_TPL_FB)) : new Set();
+  const rules = []; for (const [code, R] of X.rules) { const ts = R.rule[6].map(tp => X.tpl.get(tp[0])).filter(Boolean); if (ts.some(T => prg2ClaimMask(X, T.text) || PRG2_SKIP_TPL.has(T.id) || fbKeys.has(T.id))) rules.push(code); }
+  const res = { rules: rules.length, goalOut: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, byRule: {}, ex: [] };
+  for (const code of rules) { const R = X.rules.get(code), ph = R.rule[3] === 'agreement' ? 'agreement' : 'request', st = { calls: 0, skip: 0, slots: 0, bad: 0, kinds: {}, tpl: {} }; res.byRule[code] = st;
+    const combos = ph === 'agreement' ? [['kept', 1], ['kept', 2], ['pitchOnly', 1], ['zoneOnly', 1], ['both', 1], ['pitchOnly', 2], ['zoneOnly', 2], ['both', 2]] : [['req', 0]];
+    for (const side of ['R', 'L']) for (let tz = 0; tz <= 12; tz++) for (const tT of TYPES) for (const [cb, rj] of combos) {
+      const oT = tT === 'st' ? 'cu' : 'st', oz = tz === 4 ? 0 : 4;
+      const req = cb === 'req' || cb === 'kept' ? [tT, tz] : cb === 'pitchOnly' ? [oT, tz] : cb === 'zoneOnly' ? [tT, oz] : [oT, oz], ag = [tT, tz];
+      const L = { pitch: PT_N[tT], zone: nm(tz, side), finishPitch: PT_N.fk, pitcher: '山田 太郎' };
+      for (const pv of [null, ...[...Array(13).keys()].flatMap(pz => KS.flatMap(k => [{ z: pz, t: tT, k }, { z: pz, t: oT, k }]))]) {
+        L.prevPitch = pv ? PT_N[pv.t] : PT_N.sl;
+        for (const two of [false, true]) for (const mask of [0, 1]) {
+          if (!goalOK(R, tT, tz, side, pv) || (ph === 'agreement' && !agOK(R, req, ag, rj))) { res.goalOut++; continue; }
+          const x = { id: 'G3', side, req, ag, before: two ? [1, 2] : [1, 1], mask, outs: 1, inn: 5, diff: 1, bt: 0, n: pv ? 2 : 1, reject: rj, source: 'C', style: [1, 0, 0] };
+          const A = prg2Atoms(x, pv ? { t: pv.t, z: pv.z, k: pv.k, az: pv.z } : null, null, null), F = prg2Facts(x, pv ? { z: pv.z, t: pv.t, k: pv.k, f: 0 } : null), RS = prg2RowSlots(x);
+          for (const tp of R.rule[6]) { const T = X.tpl.get(tp[0]); if (!T) continue; if (!T.slots.every(k => L[k] != null)) { res.notCovered++; continue; }
+            const lab = {}; for (const k of T.slots) lab[k] = L[k]; const orig = prg2Fill(T.text, lab); if (orig == null) { res.notCovered++; continue; }
+            const o = prg2Reason({ code, template: T.id, text: orig, phase: ph }, 'G3', { has: () => false }, 'select', { atoms: A, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
+            res.calls++; st.calls++; if (o.ok) continue;
+            if (o.why === 'skip') { res.skip++; st.skip++; } else { res.slots++; st.slots++; }
+            const k5 = p5(o.text, ph, x, pv, A); if (!k5.length) continue;
+            res.bad++; st.bad++; st.tpl[T.id] = (st.tpl[T.id] || 0) + 1; for (const k of k5) st.kinds[k] = (st.kinds[k] || 0) + 1;
+            if (res.ex.length < 40 && !res.ex.some(e => e.code === code && e.kinds === k5.join('+'))) res.ex.push({ code, tpl: T.id, why: o.why, kinds: k5.join('+'), side, req, ag, reject: rj, pv, two, mask, text: o.text });
+          } } } } }
+  for (const k of Object.keys(res.byRule)) if (!res.byRule[k].bad && !res.byRule[k].skip && !res.byRule[k].slots) delete res.byRule[k].tpl;
+  res.badRules = Object.entries(res.byRule).filter(([, v]) => v.bad).map(([k, v]) => ({ code: k, bad: v.bad, kinds: v.kinds, tpl: v.tpl }));
+  res.ms = Date.now() - t0; return res; })()`;
+module.exports = { G3_SRC };
+if (require.main === module) (async () => {
+  const [hd, outF] = process.argv.slice(2);
+  const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js');
+  const H = new DotHeadless({ seed: 601, quiet: true });
+  const r0 = await H.run({ command: 'newSeason', args: { team: 'G' } }); if (!r0 || r0.ok === false) throw new Error('newSeason');
+  const g3 = H.ev(G3_SRC);
+  fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), ...g3 }, null, 1));
+  console.log('PRG2_G3', path.basename(hd), 'rules', g3.rules, 'goalOut', g3.goalOut, 'calls', g3.calls, 'skip', g3.skip, 'slots', g3.slots, 'bad', g3.bad, 'badRules', JSON.stringify(g3.badRules.map(r => [r.code, r.bad, r.kinds])), 'ms', g3.ms);
+  process.exit(0);
+})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
