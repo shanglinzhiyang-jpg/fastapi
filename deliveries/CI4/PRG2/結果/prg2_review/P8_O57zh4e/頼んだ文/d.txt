@@ -1,0 +1,6 @@
+
+## あなたの部分（D：水増しだけを見る）
+表：/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/prg2/prg2d/t/p8_dict_new.md（PRG-2 の新しい文面を意味ごとに、同じ規則の既存の文面と並べた物。全部読む）。
+見る物は水増し（意味の重複）だけ：新しい文面が、同じ意味・同じ規則の既存の文面かほかの新しい文面の、言いかえ・語順の入れかえ・選手名や球種名の差しかえだけで、足した事実（requires の原子）も判断の面も増えていない物。門に落ちた文面.tsv にある物（登録されていない）は数えない。規則の条件から必ず真になる原子は足した事実に数えない。
+出力：/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/prg2/prg2d/t/p8_parts/r_D.json に JSON を 1 つ書く：{"reviewer":"独立した審査役（エージェント）","part":"D","meaningsRead":数,"variantsRead":数,"dupVariants":数,"items":[{"variantId":"…","kind":"dup","text":"文","pairWith":"重なる相手の文面 ID","why":"理由"}],"notes":["…"]}
+書き終えたら、最後の返事として meaningsRead・variantsRead・dupVariants と、dup の文面 ID を短く返す。
