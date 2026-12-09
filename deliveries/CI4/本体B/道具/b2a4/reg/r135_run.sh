@@ -1,6 +1,7 @@
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
 cd $S/harness
-H=../out/dot-npb.O57zh3d.html HD=../headless171d O=$S/out/r135
+H=../out/dot-npb.O57zh3e.html HD=../headless171e O=$S/out/r135
+# 12-09：r135 は始まる前に O57zh3e・headless171e（本体B-2a-6＝カードの修正＋B-2a-4 の審査の軽い直し）に置きかえた（計画 CI4_BODY_B2a6_PLAN.md T8）。命令の行の O57zh3d→O57zh3e・headless171d→headless171e だけ。
 # r135：選手カードの修正3件（得点圏打率のタイル・規定の判定・指標タブの二軍成績。表示だけ。r133 と比べる） の版 O57zh3d・headless171d の全体の回帰試験。r133 と比べる。台本は r115 の写しで、命令の行の版の名前・出力の場所だけを置きかえた（work/mk_reg116.py。下の注は前の回のまま）。書いた時刻はファイルの保存の時刻を見ること。
 # r115：CI4 本体A-3 の版 O57zf3・headless152w（本体A-2〔O57zf2〕の審査 A2-T14 の直し：shadow の試合の鍵と1球の鍵に試合ID、取り消しの印に reset の回の番号。ゲームの動きは legacy と同じ）の全体の回帰試験（計画 deliveries/CI4/本体A-3/CI4_BODY_A3_PLAN.md の A3-T11）。r114（O57zf1）と比べる。台本は r114 の写しで、命令の行の版の名前・出力の場所だけを置きかえた（下の注は前の回のまま）。書いた時刻はファイルの保存の時刻を見ること。
 # r114：CI4 本体 第A段の版 O57zf1・headless152u（モード legacy／shadow と CIShadow v0。ゲームの動きは legacy と同じ）の全体の回帰試験。r113 と比べる。台本は r110 の写しで、命令の行の版の名前・出力の場所だけを置きかえた（下の注は前の回のまま）。
@@ -42,7 +43,7 @@ laneB() {
  tb dhdbl 3000 node off_dhdbl.js $H $O/dhdbl.json $O/dhshots
  tb pq_ui 2000 env PQ_C46=1 node pq_ui.js $H ../out/dot-npb.O56t.html $S/out/r76/pq_state.json $O/pq_ui.json $O/pqshots
  tb obemb 2000 node obemb_ui.js $H ../out/dot-npb.O56r.html $O/obemb.json $O/obembshots
- tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57zh3d.html $S/headless171d $S/work/eq44/start.json 10 $O/eq10.json 7
+ tb eq10 3000 node off_hl_equiv.js $S/out/dot-npb.O57zh3e.html $S/headless171e $S/work/eq44/start.json 10 $O/eq10.json 7
  tb bp4_ui 2000 node bp4_ui.js $H $O/bp4_ui.json $O/bp4_ui_tx_error.png
 }
 laneC() {
