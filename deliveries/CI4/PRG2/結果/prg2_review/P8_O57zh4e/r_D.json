@@ -1,0 +1,30 @@
+{
+ "reviewer": "独立した審査役（エージェント）",
+ "part": "D",
+ "meaningsRead": 182,
+ "variantsRead": 311,
+ "dupVariants": 1,
+ "items": [
+  {
+   "variantId": "R.read_low/201",
+   "kind": "dup",
+   "text": "打者は低めの変化球を警戒している可能性があるので、ここは高めを使う。",
+   "pairWith": "READ-05-1",
+   "why": "足した事実が無い：requires は reqHigh だけ。規則の条件.tsv では R.read_low の目的は high（真偽の目的。high＝高め）で、手引きの追記のとおり 1035 は要求の段で目的の値が 0 より大きいときだけこの理由を出す。だから理由が出る行ではいつも要求のコースが高め（prg2Atoms の reqHigh は PRG2_ZN.high＝1035 の finalHigh と同じ区分）で、reqHigh は規則から必ず真になる。判断の面も増えていない：既存の READ-05-1「低めの変化球を警戒している可能性。高さを変える。」と同じ材料（低めの変化球への警戒）と同じ判断（低めから高さを変える＝高め）で、「高さを変える」を「ここは高めを使う」にし「ので」でつないだ言いかえ。自信は中くらい：(1) 規則の条件.tsv の「条件から決まる原子」の列だけを規則の条件と読むなら reqHigh は足した事実になり、水増しにならない。(2) この文面は 新3/文面_D43 の安全な代わり（PRG2_CLAIM のビット1）で、前の球も高めの行では READ-05 が候補から除かれ記録の文にもどるのを防ぐ。プロジェクトの照らし方では READ-05 の「高さを変える」は前の球との比べの主張なので、主張の中身がちがうと見ることもできる。直すなら、前の球も高めの行だけを受け持つ形（例：requires prevHigh で「前の球に続いて…」と前の球の事実を言う）にすれば、足した事実ができ、除かれる行もそのまま覆える。"
+  }
+ ],
+ "notes": [
+  "読んだ物：手引き（全部）、表 p8_dict_new.md（全部。182 の意味、新しい文面 311 本、既存の文面の行 535）、規則の条件.tsv（表の R. の意味 139 と、G.・O.・S. の意味の anchor の行）、門に落ちた文面.tsv（表の 311 本はどれも載っていない）、辞書 新3・新4 の はじめに.txt と 上書き_D40.tsv・上書き_D44.tsv（全部）、文面_D40.tsv・文面_D43.tsv（全部）、辞書の各 TSV の列の頭。",
+  "選び方のコード 道具/prg2d/tm_O53_99_zzci4r.js：埋めこみの辞書（PRG2_NEW_MEANINGS 47・PRG2_NEW_VARIANTS 364）、prg2Atoms（この版に prg2RowFacts という名の関数は無く、原子を作るのは prg2Atoms）、can・prg2Reason・PRG2_CLAIM・prg2ClaimBad・PRG2_TPL_FB を読んだ。表の 311 本は全部が埋めこみの辞書にあり、文と requires は表と一致。forbids は 14 本（上書き_D40・D44 のとおり）。のこりの 53 本は PRG-1（辞書/新）の登録の文面で、同じ意味の中の『ほかの新しい文面』として一緒に照らした。",
+  "ci4Facts の条件の中身（catcherRetain・rejectedRisk・maxRounds・setup・shortcut・abort・lastWild・repeatedMiss・adapted・reached・lastTake・success など）は、頼まれた読む物の一覧の外の deliveries/CI4/第2段.2c3/道具/tm_O53_99_zzci4a.js の ci4Facts と条件の説明で確かめた（読んだだけ。ファイルは変えていない）。前の審査の結果、見本 A〜C、out/ の下のほかの物は読んでいない。node・試験の道具は動かしていない。",
+  "同じ意味の中で requires と forbids がまったく同じ文面の組は、登録の新しい文面 364 本の中に 1 組も無い。",
+  "311 本すべてで、requires の原子が 規則の条件の『条件から決まる原子』・真偽の目的・ci4Facts の条件の中身から必ず真になるかを見た。原子が全部必ず真になるのは、G.limit_kept/101・G.risk_kept/301・G.risk_limit/101（文面の requires なし）と R.read_low/201（reqHigh）・R.pitch_fork_high_avoid/201（reqLow：目的 low×fork）だけ。一部だけ必ず真の物（R.agree_catcher_retain/105 の kept、R.agree_limit_fallback/102・103・105 の maxRounds、S.tan_finish/302・303 の two、S.ish_zone_fix/2 の prevMissed など）は、のこりの原子（first・two・behind・前の球の結果など）が足した事実になる。",
+  "G.* の 3 本は水増しでない：意味の requires で既存の XAGREE-08（G.limit_kept：kept を足す。maxRounds は規則の条件から真）、XAGREE-07・XAGREE-10（G.risk_kept：reject=1 と kept、G.risk_limit：maxRounds。rejectedRisk は首振りの回数を決めない）に事実を足し、文でもそれを言っている。G.risk_kept/301 と R.agree_trust_not_override/101 は言い方が近いが、G は kept（要求のまま）を足している。",
+  "R.pitch_fork_high_avoid/201 は数えなかった（自信は中くらい）：reqLow は目的 low×fork から必ず真で足した事実は無いが、既存の XPITCH-06 は『代わりに{pitch}を選ぶ』（別の球にかえる）で、この文面は『低めへ要求する』（同じ球を低めに）と判断がちがうので言いかえではない。/202 は two を足しているので別。",
+  "文が requires の原子を言っているかを 311 本すべてで語から見た。全部言っている（R.tsu_secondary_setup/311 の behind は {count} で言う。adapted はいつも 2 ストライクなので出る行は 3-2 だけ）。S. の 66 本は全部、捕手の主の型の名を言っている。前回外された R.agree_pitcher_quality_alt/101 と同じ形（原子を文で言わない言いかえ）は見つからなかった。",
+  "形の上では水増しでないが、足した事実がカウントや前の球の結果だけの薄い物：カウントごとの代わりの文面（R.nis_finish/301〜303、R.tsu_weapon/301〜304、R.tsu_secondary_setup/301・304・311、R.tan_setup/301、R.tan_tunnel_setup/301・311、R.seq_finish_reserve/311）と、前の球の結果の語だけを入れかえた同じ型の組（R.height_avoid_hot/202〜205、R.side_avoid_hot/301〜304、R.seq_vertical_same_speed/202〜205、R.seq_same_pitch_new_height/202〜205、R.tan_height/202〜205、S.aik_batter・S.hos_observe・S.tan_cycle・S.tan_memory の各組）。どれも原子が互いにちがって同じ行で同時に成り立たず、規則の条件から決まらないので、手引きの決まりでは水増しに数えない。",
+  "試合で出ない文面（前回外された R.tan_finish/302・303 の形）は、見本と試合の数を読んでいないので数では確かめていない。条件とカウントの組み合わせから考えて、出えない requires の文面（例：setup の規則で two・three を要る物、0-1 の規則で前の球が ball の物）は見つからなかった。",
+  "既存の 1035 の文面どうし（同じ規則の -1〜-5 の型）は作りの上で互いの言いかえ（組み立ての記録の existingDupPairs withinRule 1350、PRG2_NEAR の組）だが、この部分 D は新しい文面だけを見るので数えていない。",
+  "meaningsRead は表の意味の見出しの数（182）、variantsRead は表の新しい文面の数（311）。表の既存の文面の行 535 と PRG-1 の新しい文面 53 本も、照らす相手として読んだ。"
+ ]
+}
