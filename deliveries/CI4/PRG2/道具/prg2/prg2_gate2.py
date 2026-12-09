@@ -11,6 +11,11 @@
 #        (8) O. の意味は、むすんだ規則（anchor）のどれについても、その規則の条件から決まらない状況の原子を requires に持つ
 #        （O.・R. の審査の指摘：requires が anchor の規則の条件そのもの〔prevHigh の規則に prevHigh など〕の O. の意味は、規則の言いかえを新しい意味に数えていた）。
 #        requires が空で anchor の規則の条件だけで通る道（4 の後半）もなくした。条件から決まる原子は COND2ATOM と OCOND_IMPLIES の和。
+#  版4（2026-12-09。PRG-1 の P8・P15 の指摘。厳しくする向きだけ。計画 §10 D30）：(9) 言いかえの門（文面の印）を意味ごとでなく、むすんだ規則ごとに比べる。
+#        (10) 新しい意味（C.・F.・G.・S.・O.）は、むすんだ規則のどれについても、その規則の条件から決まらない原子を requires に持つ（S. の cStyle=k は数える）。
+#        (11) 状況の差し込み（{count}・{outs}・{runners}・{inning}）は、規則の条件か requires にかかわる時だけ、種類のちがいに数える。
+#        (12) 1つの規則・段に足す文面は 6 まで（意味ごとの 6 は残す）。(13) 最初の文に規則の判断（選ぶ球・コースの差し込みか判断の語）がある。
+#        (14) {pitch}・{agPitch} と同じ文に球種の名前を書かない（「フォークの代わりに{pitch}」）。
 #  書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 import sys, os, re, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +51,50 @@ def o_new_atoms(codes, anchor, req):
     return {a for a in req if (a in O_ATOMS or a.startswith(O_PREFIX)) and a not in imp}   # 版2（S2 担当の指摘）：1035 の条件 tie は「有力候補の期待損失に大きな差がない」（safe_candidate_tie）で同点ではないので外した
 
 
+# 版4（D30）
+AGREE_IMPLIES = {'maxRounds': {'maxRounds'}, 'zoneOnly': {'zoneOnly'}, 'pitchOnly': {'pitchOnly'}, 'catcherRetain': {'kept'}}
+CTX_SLOTS = {'count': ({'first', 'two', 'three', 'ahead', 'behind'}, ('cnt=',)), 'outs': ({'dpPossible'}, ('outs=',)),
+             'runners': ({'r1', 'r2', 'r3', 'loaded', 'dpPossible'}, ()), 'inning': ({'late', 'close'}, ())}
+CHOICE_SLOTS = ('{pitch}', '{zone}', '{agPitch}', '{agZone}')
+DECIDE_RX = re.compile(r'選|狙|ねら|使|避|攻め|攻める|勝負|優先|要求|見せ|誘|外す|外し|外へ|置く|置き|置い|入れ|決め|かわ|ずら|確かめ|探|慎重|無理|急が|頼|任せ|合意|戻'
+                       r'|変え|続け|重ね|散ら|揺さぶ|仕留|打ち取|防|抑え|封じ|備え|警戒|試|残す|残し|控え|捨て|投げ')
+PITCH_NAMES = re.compile(r'直球|ストレート|速球|スライダー|カーブ|フォーク|チェンジアップ|シュート|シンカー|カット|スプリット|ツーシーム|ナックル|スクリュー|パーム')
+MAX_PER_RULE_TIER = 6
+
+
+def implied(codes, a):
+    out = set()
+    for c in codes[a][4] or []: out |= set(B.COND2ATOM.get(c, [])) | OCOND_IMPLIES.get(c, set()) | AGREE_IMPLIES.get(c, set())
+    return out
+
+
+def ctx_relevant(slot, grounds):
+    at, pre = CTX_SLOTS[slot]
+    return any(g in at or g.startswith(pre) for g in grounds) if pre else any(g in at for g in grounds)
+
+
+def rule_sig(codes, a, req, text):
+    """(9)(11)：規則 a から見た文面の印（足す事実の原子＝requires から規則の条件で決まる物を除く, 種類のちがいに数える差し込み）"""
+    imp = implied(codes, a); grounds = imp | set(req)
+    sl = frozenset(x for x in L.slots_of(text) if x not in CTX_SLOTS or ctx_relevant(x, grounds))
+    return (frozenset(x for x in req if x not in imp), sl)
+
+
+def first_judges(text):
+    """(13)：最初の文（最初の「。」まで）に選ぶ球・コースの差し込みか判断の語がある。前の球の語があれば判断の語はその後ろ。過去の形（〜た）なら判断と数えない"""
+    f = text.split('。')[0]
+    if any(c in f for c in CHOICE_SLOTS): return True
+    last = None
+    for m in re.finditer(PREV_RX3, f): last = m
+    tail = f[last.end():] if last else f
+    return bool(DECIDE_RX.search(tail)) and not f.rstrip().endswith('た')
+
+
+def pitch_name_clash(text):
+    """(14)：{pitch}・{agPitch} と同じ文に球種の名前"""
+    return [s for s in text.split('。') if ('{pitch}' in s or '{agPitch}' in s) and PITCH_NAMES.search(s)]
+
+
 def split(s):
     return [a for a in (s or '').split(',') if a]
 
@@ -70,6 +119,9 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
             if not okA: rej.append((mid, 'O. の意味は状況の原子を requires に持つ（版3：anchor の規則の条件だけでは通さない）')); continue
             same = [a for a in anc if a in codes and not o_new_atoms(codes, a, req)]
             if same: rej.append((mid, 'O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）：' + ','.join(same))); continue
+        # 版4（D30 の10）：どの家族の新しい意味も、むすんだ規則のどれについても、その規則の条件から決まらない原子を requires に持つ（S. の cStyle=k は数える）
+        noNew = [a for a in anc if a in codes and not (set(req) - implied(codes, a))]
+        if noNew: rej.append((mid, '版4(10)：requires が、むすんだ規則の条件から決まる原子だけ（新しい事実が無い）：' + ','.join(noNew))); continue
         mm = dict(m); mm['requires'] = ','.join(a for a in req if not a.startswith('cStyle'))
         keepM.append((m, mm))
     byId = {mm['meaningId']: (m, mm) for m, mm in keepM}
@@ -89,12 +141,38 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
         if not mid.startswith('R.'):
             k = next((kk for a in anc for _, t in codes[a][6] for kk in [L.dup_kind(text, t)] if kk), None)
             if k: dupA[k] += 1; rej.append((vid, '重複の門（むすんだ規則の既存の文面）：' + k)); continue
+        # 版4（D30 の13・14）
+        if not first_judges(text): rej.append((vid, '版4(13)：最初の文に規則の判断が無い（短文の表示は最初の文だけ）')); continue
+        pc = pitch_name_clash(text)
+        if pc: rej.append((vid, '版4(14)：{pitch}・{agPitch} と同じ文に球種の名前：' + pc[0])); continue
         keepV.append(v)
     okM2, okV, rej2, dup = B.gate(R, [mm for _, mm in keepM], keepV, tiers)
     dup = dup + dupA
     okIds = {m['meaningId'] for m in okM2}
-    okM = [m for m, mm in keepM if mm['meaningId'] in okIds]
-    return okM, okV, rej + rej2, dup
+    # 版4（D30 の9・11・12）：版3 までを通った文面に、規則ごとの言いかえの門と規則ごとの上限を、入力の順に当てる
+    mreq = {m.get('meaningId'): split(m.get('requires')) for m, _ in keepM}
+    manc = {m.get('meaningId'): split(m.get('anchor')) for m, _ in keepM}
+    rsig = collections.defaultdict(set); per = collections.Counter(); fin = []; rej3 = []
+    for r in R:
+        for _, t in r[6]: rsig[r[0]].add(rule_sig(codes, r[0], [], t))
+    for v in okV:
+        vid, mid, text, tier = v.get('variantId', ''), v.get('meaningId', ''), v.get('text', ''), v.get('tier', '')
+        anc = [mid[2:]] if mid.startswith('R.') else manc.get(mid, [])
+        req = split(v.get('requires')) + ([] if mid.startswith('R.') else mreq.get(mid, []))
+        sg = {a: rule_sig(codes, a, req, text) for a in anc}
+        hit = [a for a in anc if sg[a] in rsig[a]]
+        if hit: dup['言いかえ（規則ごと）'] += 1; rej3.append((vid, '版4(9)(11)：言いかえだけ（むすんだ規則 ' + ','.join(hit) + ' の文面と、足す事実も種類のちがいに数える差し込みも同じ）')); continue
+        full = [a for a in anc if per[(a, tier)] >= MAX_PER_RULE_TIER]
+        if full: rej3.append((vid, f'版4(12)：1つの規則・段に足す文面が {MAX_PER_RULE_TIER} をこえる：' + ','.join(full))); continue
+        for a in anc: rsig[a].add(sg[a]); per[(a, tier)] += 1
+        fin.append(v)
+    used = {v['meaningId'] for v in fin}
+    for m, mm in keepM:
+        if mm['meaningId'] in okIds and mm['meaningId'] not in used: rej3.append((mm['meaningId'], '版4：門を通った文面が無い意味（意味コードに数えない）'))
+    useM = [(m, mm) for m, mm in keepM if mm['meaningId'] in okIds and mm['meaningId'] in used]
+    okM3, okV3, rej4, _ = B.gate(R, [mm for _, mm in useM], fin, tiers)
+    if rej4 or len(okV3) != len(fin) or len(okM3) != len(useM): raise SystemExit('STOP 版4の残りがもう一度 prg2_build.gate を通らない：' + repr(rej4[:3]))
+    return [m for m, _ in useM], fin, rej + rej2 + rej3, dup
 
 
 def selftest(engine_js):
@@ -138,11 +216,45 @@ def selftest(engine_js):
           {'meaningId': 'O.t_dp', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': dpR[0], 'requires': 'dpPossible', 'forbids': '', 'claimKind': '状況', 'mutex': ''},
           {'meaningId': 'O.t_mixanc', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': hl[0] + ',' + dpR[0], 'requires': 'dpPossible', 'forbids': '', 'claimKind': '状況', 'mutex': ''},
           {'meaningId': 'O.t_empty', 'family': 'O', 'phase': 'request', 'actor': 'C', 'anchor': hl[0], 'requires': '', 'forbids': '', 'claimKind': '状況', 'mutex': ''}]
-    okM4, _, rj4, _ = gate2(R, OM, [])
+    TNEW = '前の球は高めで空振りだったので、続けて目線を変える{pitch}を選ぶ。'   # 版4：文面の無い意味は数えないので、O.t_new に文面を1つ付ける
+    okM4, _, rj4, _ = gate2(R, OM, [{'variantId': 'O.t_new/1', 'meaningId': 'O.t_new', 'text': TNEW, 'tier': 'standard', 'requires': ''}])
     g4 = {i for i, _ in rj4}; ok4 = {m['meaningId'] for m in okM4}
     assert {'O.t_same', 'O.t_dp', 'O.t_mixanc', 'O.t_empty'} <= g4 and 'O.t_new' in ok4, (rj4, ok4)
     got |= {'O.t_same', 'O.t_dp', 'O.t_mixanc', 'O.t_empty'}
-    print('SELFTEST_OK', len(okM), sorted(got), 'O.t_new 通過')
+    # 版4（D30）
+    def MM(mid, anc, req, phase='request'): return {'meaningId': mid, 'family': mid[0], 'phase': phase, 'actor': 'C', 'anchor': anc, 'requires': req, 'forbids': '', 'claimKind': '状況', 'mutex': ''}
+    def VV(vid, mid, text, req=''): return {'variantId': vid, 'meaningId': mid, 'text': text, 'tier': 'standard', 'requires': req}
+    codes = {r[0]: r for r in R}
+    wp = [r for r in R if r[2] == -1 and r[3] == 'request' and not implied(codes, r[0]) and any(L.slots_of(t) == ['pitch'] for _, t in r[6])][0][0]
+    # (9)：別の意味の名前で同じ印（足す事実 prevResult=swing・差し込み {pitch}）は落ちる。(12) とは別の印の R. は通る
+    m9 = [MM('O.t_new', hl[0], 'prevHigh,prevResult=swing'), MM('C.t_para', hl[0], 'prevResult=swing')]
+    v9 = [VV('O.t_new/1', 'O.t_new', TNEW), VV('C.t_para/1', 'C.t_para', '前の球の空振りを生かして、目線を変える{pitch}をここで選んでいく。'),
+          VV('R.' + hl[0] + '/91', 'R.' + hl[0], '{zone}へ目線を変えて、打者の見え方をずらしていく。高めのあとの組み立て。')]
+    okM9, okV9, rj9, dup9 = gate2(R, m9, v9); r9 = dict(rj9)
+    assert '版4(9)' in r9.get('C.t_para/1', '') and 'C.t_para' in r9 and {v['variantId'] for v in okV9} == {'O.t_new/1', 'R.' + hl[0] + '/91'} and dup9['言いかえ（規則ごと）'] == 1, (rj9, okV9)
+    # (11)：状況の差し込み {count} だけのちがい（規則の条件に count が無い）は言いかえ。(13)：最初の文が状況だけ。(14)：フォークの代わりに{pitch}
+    for vid, txt, w in (('R.' + wp + '/91', '{count}でも考えは変えず、打者が合っていない{pitch}を軸にして攻めていく。', '版4(9)'),
+                        ('R.' + wp + '/92', '{count}。打者が合っていない{pitch}を軸にして、ここも攻めていく。', '版4(13)'),
+                        ('R.' + wp + '/93', 'フォークの代わりに{pitch}を選び、打者が合っていない球種で攻める。', '版4(14)')):
+        _, okVx, rjx, _ = gate2(R, [], [VV(vid, 'R.' + wp, txt)])
+        assert not okVx and w in dict(rjx).get(vid, ''), (vid, rjx)
+        got.add(vid)
+    # (12)：上限を 1 にすると、同じ規則の2つ目（別の印）が落ちる
+    global MAX_PER_RULE_TIER
+    keep, MAX_PER_RULE_TIER = MAX_PER_RULE_TIER, 1
+    try:
+        _, okV12, rj12, _ = gate2(R, m9[:1], [v9[0], v9[2]])
+    finally:
+        MAX_PER_RULE_TIER = keep
+    assert [v['variantId'] for v in okV12] == ['O.t_new/1'] and '版4(12)' in dict(rj12).get('R.' + hl[0] + '/91', ''), rj12
+    # (10)：規則の条件から決まる原子だけの C.・G.・F. は落ちる。S. の cStyle=k は (10) では落ちない
+    two = [r for r in R if list(r[4] or []) == ['two'] and r[3] == 'request'][0][0]
+    s0 = [r[0] for r in R if r[2] == 0 and r[3] == 'request'][0]
+    _, _, rj10, _ = gate2(R, [MM('C.t_impl', two, 'two'), MM('G.t_impl', 'agree_limit_fallback', 'maxRounds', 'agreement'), MM('F.t_empty', 'bat_zone_sample_sparse', ''), MM('S.t_cs', s0, 'cStyle=0')], [])
+    r10 = dict(rj10)
+    assert all('版4(10)' in r10.get(k, '') for k in ('C.t_impl', 'G.t_impl', 'F.t_empty')) and '版4(10)' not in r10.get('S.t_cs', ''), rj10
+    got |= {'C.t_para/1', 'R.12cap', 'C.t_impl', 'G.t_impl', 'F.t_empty'}
+    print('SELFTEST_OK', len(okM), sorted(got), 'O.t_new 通過', 'S.t_cs は (10) を通る')
 
 
 if __name__ == '__main__':
