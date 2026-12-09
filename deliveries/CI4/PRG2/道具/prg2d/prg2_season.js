@@ -1,4 +1,5 @@
 // D42（2026-12-09。PRG-2.2 の正式の試験の前。計画 §10 D40・D42）：道具の版 D42。
+// D44 の追記（PRG-2.3・O57zh4e の試験の前。厳しくする向きだけ）：P5 に hF を足した（表示した文が TAN-01・TAN-11・XSEQ-10-1〜3 で {finishPitch} が要求の球種と同じ、または照らせない＝食いちがい）。
 //   ・辞書：門に落ちた文面の表は <辞書の親>/結果/prg2c_build。上書きの表（<dir>/上書き_*.tsv の drop・forbids）をこの道具の中でも当て、文面の forbids を照らす（dictChk に forbids を足した）。
 //   ・別の実装の原子 IA に要求のコースの区分 reqHigh・reqLow・reqInner・reqOuter（要求のコースの lvCourse の名前の「高め」「低め」「内角」「外角」）を足した。
 //   ・選ばれた新しい文面：文面の forbids の原子が別の実装の原子にあれば数える（nw.vfbBad。0 が決まり）。
@@ -73,7 +74,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
   // ---- この道具の中の別の実装：差し込みの読みもどし・行の欄の値・事実の原子 ----
   const esc = s => String(s).replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
@@ -112,7 +113,7 @@ const CHK = `window.__prg1chk = function (N, key) {
     [/(?:前の球|直前)[^。]*(?:同じ速度帯|速度帯の近い|速度帯は近い|速度帯[をは](?:大きく変え(?:ない|ず)|ほぼ保))/, 'hS', (pz, tz, pt, tt, sp) => sp(pt, tt) !== true],
     [/(?:前の球|直前)[^。]*速度帯の(?:異なる|違う|ちがう)/, 'hD', (pz, tz, pt, tt, sp) => sp(pt, tt) !== false]];
   const spd = (a, b) => a && b && PT_M[a] && PT_M[b] ? Math.abs(PT_M[a][0] - PT_M[b][0]) <= 5 : null;
-  const AGR = [[/別の候補|別候補|選び直|見直した/, 'sel'], [/球種を変え(?!ず)|球種だけ/, 'pitch'], [/コースを変え(?!ず)|コースだけ/, 'zone']], TWO_RX = /早めに追い込|追い込みにいく|追い込みに行く/, FORK_RX = /代わりにフォーク/;
+  const AGR = [[/別の候補|別候補|選び直|見直した/, 'sel'], [/球種を変え(?!ず)|球種だけ/, 'pitch'], [/コースを変え(?!ず)|コースだけ/, 'zone']], TWO_RX = /早めに追い込|追い込みにいく|追い込みに行く/, FORK_RX = /代わりにフォーク/, FINSAME = new Set(['TAN-01', 'TAN-11', 'XSEQ-10-1', 'XSEQ-10-2', 'XSEQ-10-3']);
   const vb = (z, s) => { const w = nm(z, s); return /高め/.test(w) ? 'H' : /低め/.test(w) ? 'L' : 'M'; }, hb = (z, s) => { const w = nm(z, s); return /内角/.test(w) ? 'I' : /外角/.test(w) ? 'O' : 'C'; };
   const snapE = r => r ? { t: Array.isArray(r.actual) ? r.actual[0] || null : null, z: Array.isArray(r.actual) && Number.isFinite(r.actual[1]) ? r.actual[1] : null, k: typeof r.k === 'string' ? r.k : null, az: Array.isArray(r.ag) && Number.isFinite(r.ag[1]) ? r.ag[1] : null } : null;
   const TT = D.tplText, VV = D.vars, MM = D.means;
@@ -162,6 +163,9 @@ const CHK = `window.__prg1chk = function (N, key) {
         if (ia.has('two')) { o.p5.g2[0]++; if (TWO_RX.test(vt)) { o.p5.g2[1]++; x5('g2', {}); } }
         if (/フォーク/.test(vt)) { o.p5.gFork[0]++; if (FORK_RX.test(vt)) { o.p5.gFork[1]++; x5('gFork', {}); } }
         if (Array.isArray(x.req) && PT_N[x.req[0]] === 'フォーク') o.p5.forkPitch++;
+        // D44 の追記：P5 hF。表示した文が TAN-01・TAN-11・XSEQ-10-1〜3 で、{finishPitch} の名が要求の球種の名と同じ（「次のストレートを生かすために先に異なる軌道（この球もストレート）」の形）
+        if (FINSAME.has(String(y.variantId))) { o.p5.hF[0]++; const T5 = X.tpl.get(String(y.variantId)), l5 = T5 ? prg2Capture(T5, vt) : null, rn = Array.isArray(x.req) ? PT_N[x.req[0]] : null;
+          if (!l5 || l5.finishPitch == null || rn == null || l5.finishPitch === rn) { o.p5.hF[1]++; x5('hF', { fin: l5 ? l5.finishPitch : null, req: x.req }); } }
         // D43 の追記 2：P5(h)
         { const pk = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) ? P1 : null, pzz = pk && Number.isInteger(pk.actual[1]) ? pk.actual[1] : null, ptt = pk ? pk.actual[0] || null : null;
           const tT = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[0] : null) : (Array.isArray(x.req) ? x.req[0] : null);
@@ -276,7 +280,7 @@ const CHK = `window.__prg1chk = function (N, key) {
     cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   const addMap = (dst, src) => { for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v; };
   let lastAdv = null;

@@ -1,5 +1,8 @@
 // CI4 PRG2 PRG-2：prg1_ui.js の写し（prg1_ui.js は変えない。計画 §10 D22）。足した所：P9-live-before-after の数に、型の家族 S.・状況の家族 O. を選んだ行の数を足し、
 //   P9-live-style（S. の文を選んだ球だけで、投げる前の文〔zzci4a の写し CI4_PRE の style〕と投げたあとの文が同じ。S. の球が 0 なら未確認）を足した。出力の印 PRG2_ を PRG2_ にした。
+//  D44（PRG-2.3・O57zh4e の前。計画 §10 D44 の本文と追記）：P2-display-onoff は、A・B（と C）とも測る lvStep の直前に window.__reseed('step'＋手の番号) を呼ぶ（画面の描画が引いた数を次の手に持ちこさない）。
+//     合否の線（行・試合のハッシュ・進めた数・stepRand が A と B で同じ、prg2LiveWhy の乱数 0、3 日の sim の乱数の数・ハッシュ・セーブが同じ）は変えない。
+//     前の数え方（まき直さない）も同じ回で A0（入り）・B0（切り）として測り、P2-display-onoff-old(INFO) に残す（合否には使わない）。
 // --- 以下は prg1_ui.js の説明 ---
 // CI4 PRG2 PRG-1：prg0_ui.js（版2・計画 §10 D12 の直しの入った物）を写した。変えた所：P9-live-before-after に、新しい文面・新しい意味を選んだ行の数・投げる前の写しが無かった数（liveNoFacts）・
 //   例外の数・選ばない文面に戻った数を出し、新しい文面を選んだ行が 0 のときは合格にしない（計画 §10 D13 の追記・D16）。出力の印 PRG0_ を PRG2_ にした。書いた時刻はファイルの保存の時刻を見ること。
@@ -83,7 +86,7 @@ async function linesOf(p, texts) {
   const miss = out.some(o => !o.found);
   return { recorded: L.length, W: T.W, out, sample: miss ? L.map(r => [String(r[0]).slice(0, 48), r[1], r[2], r[3]]).slice(0, 120) : undefined };
 }
-async function liveRun(b, label, off, doShots) {
+async function liveRun(b, label, off, doShots, rs = true) {   // D44：rs は測る lvStep の直前の種のまき直し（既定で入り。A0・B0 は前の数え方で切り）
   const { p, errs } = await boot(b, { width: 390, height: 844 }, off);
   if (!off) await p.evaluate(src => window.__tmEval(src), HOOK);
   await p.evaluate(() => { window.__reseed('live'); const ev = window.__tmEval, G = window.__game, sc = G.stack.at(-1), N = G.state.npb; window.__lvP = ev('kmLiveRound')(sc, G, N); });
@@ -100,7 +103,7 @@ async function liveRun(b, label, off, doShots) {
     if (s.busy) { await W(p, 300); continue; }
     if (s.tab !== 'trk') await p.evaluate(() => { window.__lv.tab = 'trk'; });
     if (!shotDone && s.side === 'pit' && s.lc && s.lcHas && L.pit >= 20) { shotDone = true; L.shots = await shotsAt(p, s.lcId); }
-    await p.evaluate(side => { const V = window.__lv; const c0 = window.__rcnt; const pr = window.__tmEval('lvStep')(V, side === 'pit' ? 'pitch' : 'pa'); window.__stepRand = (window.__stepRand || 0) + window.__rcnt - c0; if (pr && pr.catch) pr.catch(() => { }); }, s.side); L.steps++; if (s.side === 'pit') L.pit++;
+    await p.evaluate(([side, n, rs]) => { const V = window.__lv; if (rs) window.__reseed('step' + n); const c0 = window.__rcnt; const pr = window.__tmEval('lvStep')(V, side === 'pit' ? 'pitch' : 'pa'); window.__stepRand = (window.__stepRand || 0) + window.__rcnt - c0; if (pr && pr.catch) pr.catch(() => { }); }, [s.side, L.steps, rs]); L.steps++; if (s.side === 'pit') L.pit++;
     await W(p, s.side === 'pit' ? 380 : 500);
   }
   L.ms = Date.now() - t0;
@@ -272,6 +275,11 @@ async function alogPage(p, key) {
   const B = await liveRun(b, 'B', true, false); await B.p.context().close();
   R.data.onoff = { A: { key: A.fin.key, rows: sha(A.fin.rowsJ), hash: sha(A.fin.hash), rcnt: A.fin.rcnt, steps: A.L.steps }, B: { key: B.fin.key, rows: sha(B.fin.rowsJ), hash: sha(B.fin.hash), rcnt: B.fin.rcnt, steps: B.L.steps, errs: B.errs.slice(0, 3) } };
   R.data.onoff.A.stepRand = A.fin.stepRand; R.data.onoff.A.plRand = A.fin.plRand; R.data.onoff.B.stepRand = B.fin.stepRand;
+  // D44：前の数え方（種をまき直さない stepRand）を同じ回で測って参考に残す（合否には使わない）。A0＝表示の入り、B0＝切り
+  const A0 = await liveRun(b, 'A0', false, false, false); await A0.p.context().close(); const B0 = await liveRun(b, 'B0', true, false, false); await B0.p.context().close();
+  R.data.onoff.reseed = '測る lvStep の直前に window.__reseed(\'step\'＋手の番号)（A・B・C）';
+  R.data.onoff.old = { A0: { rows: sha(A0.fin.rowsJ), hash: sha(A0.fin.hash), steps: A0.L.steps, done: A0.L.done, stepRand: A0.fin.stepRand, rcnt: A0.fin.rcnt }, B0: { rows: sha(B0.fin.rowsJ), hash: sha(B0.fin.hash), steps: B0.L.steps, done: B0.L.done, stepRand: B0.fin.stepRand, rcnt: B0.fin.rcnt },
+    sameStepRand: A0.fin.stepRand === B0.fin.stepRand, sameRows: A0.fin.rowsJ === B0.fin.rowsJ && A0.fin.hash === B0.fin.hash, rowsSameAsA: A0.fin.rowsJ === A.fin.rowsJ };
   const DA = await days3(b, false), DB = await days3(b, true), sd = jdiff(JSON.parse(DA.save), JSON.parse(DB.save), '', []), sdBad = sd.filter(x => !SAVEPATHS_OK.some(re => re.test(x)));
   R.data.onoff.days3 = { A: { sim: DA.sim, ui: DA.ui, hash: sha(DA.hash), hashAfterText: sha(DA.hashAfterText), save: sha(DA.save), tx: DA.tx, idbWait: DA.idbWait, errs: DA.errs }, B: { sim: DB.sim, ui: DB.ui, hash: sha(DB.hash), save: sha(DB.save), idbWait: DB.idbWait, errs: DB.errs }, saveDiff: sd, saveDiffBad: sdBad };
   const liveOk = A.fin.rowsJ === B.fin.rowsJ && A.fin.hash === B.fin.hash && A.L.steps === B.L.steps && A.fin.stepRand === B.fin.stepRand && A.fin.plRand === 0;
@@ -281,6 +289,7 @@ async function alogPage(p, key) {
   // C：写真（A と同じ進め方で、途中の守りの球で撮る）
   const Cr = await liveRun(b, 'C', false, true); await Cr.p.context().close();
   R.data.shots = Cr.L.shots; R.data.onoff.C = { rows: sha(Cr.fin.rowsJ), hash: sha(Cr.fin.hash), rcnt: Cr.fin.rcnt, steps: Cr.L.steps };
+  C('P2-display-onoff-old(INFO)', '参考（D44）：前の数え方（種をまき直さない）の A0（入り）と B0（切り）の 1球の処理の中で引いた乱数の数・試合の記録・状態のハッシュ。合否には使わない', null, R.data.onoff.old);
   C('P2-shots-same(INFO)', '参考：写真を撮った回（C）も、試合の記録・状態のハッシュが A と同じ', null, { same: Cr.fin.rowsJ === A.fin.rowsJ && Cr.fin.hash === A.fin.hash, rcntA: A.fin.rcnt, rcntC: Cr.fin.rcnt });
   const LN = Cr.L.shots ? Object.entries(Cr.L.shots.lines) : [];
   const lnBad = LN.filter(([, v]) => !v.out.length || !(v.tierWait && v.tierWait.ok) || v.out.some(o => !o.found || o.one || o.trunc || (o.over && o.over.length)));

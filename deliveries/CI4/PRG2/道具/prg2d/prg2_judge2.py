@@ -429,7 +429,7 @@ else:
         elif not dc.get('withForbids'): e.append('辞書の照らしに forbids を持つ文面が 0（道具の版か辞書がちがう）')
         # D42：P5(e)(f)(g)
         q5 = a.get('p5') or {}
-        for k in ('e', 'eSide', 'f', 'g2', 'gFork', 'hZ', 'hT', 'hS', 'hD'):   # D43 の追記 2：hZ・hT・hS・hD
+        for k in ('e', 'eSide', 'f', 'g2', 'gFork', 'hZ', 'hT', 'hS', 'hD', 'hF'):   # D43 の追記 2：hZ・hT・hS・hD。D44 の追記：hF（finishSame の形）
             v5 = q5.get(k)
             if not isinstance(v5, list) or len(v5) != 2: e.append(f'P5({k}) の数が無い'); continue
             if v5[1]: e.append(f'P5({k}) の食いちがい {v5[1]}/{v5[0]}')

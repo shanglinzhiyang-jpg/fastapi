@@ -1,4 +1,4 @@
-// CI4 PRG2 PRG-2.3（計画 §10 D44）：単体 G3「記録の文にもどる形の掃き出し」。
+// CI4 PRG2 PRG-2.3（計画 §10 D44）：単体 G3「記録の文にもどる形の掃き出し」。D44 の追記：P5 の hF（finishSame の形）と、{finishPitch} が要求の球種と同じ場合の掃き出しを足した。
 //  照らし（prg2ClaimMask）・選ばない既存の文面（PRG2_SKIP_TPL）・条件つきの除外（PRG2_TPL_FB）で既存の文面が除かれうる規則について、
 //  区画 0〜12×打者の左右×球種 8×前の球（無し／区画 0〜12×結果 4×球種 2）×2 ストライクの有無×走者の有無（合意の段は要求と合意の組 4×首振り 1・2）で
 //  prg2Reason（選ぶ）を呼び、候補が無くなって記録の文にもどる（why 'skip'・'slots'）場合のうち、その記録の文が P5 の線
@@ -19,7 +19,8 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   const nm = (z, s) => { try { return String(lvCourse(z, s) || ''); } catch (e) { return ''; } };
   const vb = (z, s) => { const w = nm(z, s); return /高め/.test(w) ? 'H' : /低め/.test(w) ? 'L' : 'M'; }, hb = (z, s) => { const w = nm(z, s); return /内角/.test(w) ? 'I' : /外角/.test(w) ? 'O' : 'C'; };
   // P5 の線（prg2_season.js D42・D43 と同じ。前の球は同じ打席の 1 球前で、左右は同じ）
-  const p5 = (vt, ph, x, pv, A) => { const out = [], tz = ph === 'agreement' ? x.ag[1] : x.req[1], tT = ph === 'agreement' ? x.ag[0] : x.req[0], pz = pv ? pv.z : null;
+  const FINSAME = new Set(['TAN-01', 'TAN-11', 'XSEQ-10-1', 'XSEQ-10-2', 'XSEQ-10-3']);
+  const p5 = (vt, ph, x, pv, A, vid) => { const out = [], tz = ph === 'agreement' ? x.ag[1] : x.req[1], tT = ph === 'agreement' ? x.ag[0] : x.req[0], pz = pv ? pv.z : null;
     if (HRX.test(vt) && pz != null && vb(pz, x.side) === vb(tz, x.side)) out.push('e');
     if (SRX.test(vt) && pz != null && hb(pz, x.side) === hb(tz, x.side)) out.push('eSide');
     if (ph === 'agreement') { const sp = x.req[0] === x.ag[0], sz = x.req[1] === x.ag[1];
@@ -28,6 +29,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
     if (A.has('two') && TWO_RX.test(vt)) out.push('g2');
     if (FORK_RX.test(vt)) out.push('gFork');
     for (const [rx, k, bad] of HCL) if (rx.test(vt) && bad(pz, tz, pv ? pv.t : null, tT)) out.push(k);
+    if (vid && FINSAME.has(vid)) { const T5 = X.tpl.get(vid), l5 = T5 ? prg2Capture(T5, vt) : null; if (!l5 || l5.finishPitch == null || l5.finishPitch === PT_N[tT]) out.push('hF'); }   // D44 の追記：hF
     return out; };
   // 1035 の finalEvidence は、選んだ候補で規則の目的（rule[5]。finalGoal は目的の値の積）が 0 より大きいときだけ理由に出す。
   //   コース・球種・前の球だけで決まる目的は、その形の場合だけを掃く（出ない形を数えない）。決まらない目的（cool・other・retained・alt など）はしぼらない。
@@ -54,7 +56,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
     for (const side of ['R', 'L']) for (let tz = 0; tz <= 12; tz++) for (const tT of TYPES) for (const [cb, rj] of combos) {
       const oT = tT === 'st' ? 'cu' : 'st', oz = tz === 4 ? 0 : 4;
       const req = cb === 'req' || cb === 'kept' ? [tT, tz] : cb === 'pitchOnly' ? [oT, tz] : cb === 'zoneOnly' ? [tT, oz] : [oT, oz], ag = [tT, tz];
-      const L = { pitch: PT_N[tT], zone: nm(tz, side), finishPitch: PT_N.fk, pitcher: '山田 太郎' };
+      for (const fin of (tT === 'fk' ? ['fk'] : ['fk', tT])) { const L = { pitch: PT_N[tT], zone: nm(tz, side), finishPitch: PT_N[fin], pitcher: '山田 太郎' };   // D44 の追記：{finishPitch} が要求の球種と同じ場合も掃く
       for (const pv of [null, ...[...Array(13).keys()].flatMap(pz => KS.flatMap(k => [{ z: pz, t: tT, k }, { z: pz, t: oT, k }]))]) {
         L.prevPitch = pv ? PT_N[pv.t] : PT_N.sl;
         for (const two of [false, true]) for (const mask of [0, 1]) {
@@ -66,10 +68,10 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
             const o = prg2Reason({ code, template: T.id, text: orig, phase: ph }, 'G3', { has: () => false }, 'select', { atoms: A, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
             res.calls++; st.calls++; if (o.ok) continue;
             if (o.why === 'skip') { res.skip++; st.skip++; } else { res.slots++; st.slots++; }
-            const k5 = p5(o.text, ph, x, pv, A); if (!k5.length) continue;
+            const k5 = p5(o.text, ph, x, pv, A, o.variantId); if (!k5.length) continue;
             res.bad++; st.bad++; st.tpl[T.id] = (st.tpl[T.id] || 0) + 1; for (const k of k5) st.kinds[k] = (st.kinds[k] || 0) + 1;
             if (res.ex.length < 40 && !res.ex.some(e => e.code === code && e.kinds === k5.join('+'))) res.ex.push({ code, tpl: T.id, why: o.why, kinds: k5.join('+'), side, req, ag, reject: rj, pv, two, mask, text: o.text });
-          } } } } }
+          } } } } } }
   for (const k of Object.keys(res.byRule)) if (!res.byRule[k].bad && !res.byRule[k].skip && !res.byRule[k].slots) delete res.byRule[k].tpl;
   res.badRules = Object.entries(res.byRule).filter(([, v]) => v.bad).map(([k, v]) => ({ code: k, bad: v.bad, kinds: v.kinds, tpl: v.tpl }));
   res.ms = Date.now() - t0; return res; })()`;

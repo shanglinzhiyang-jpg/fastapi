@@ -21,6 +21,10 @@
 //       ちがう帯なら選ばれる。記録に固定（record）では除かない。
 //    G2 代わりの文面の足りぐあい：照らしで除く文面を持つ規則ごとに、前の球の結果 4 つ（空振り・見逃し・ファウル・ボール）で同じ帯の行を作り、
 //       その規則の意味（またはその規則にむすんだ意味）の文で、主張が食いちがわない物が選ばれる（記録の文にもどらない）。read_low は要求が高め、abe_ahead は 2 ストライク、agree_reject_risky は要求のまま（首振り 1・2）。
+//  ・PRG-2.3 の D44（O57zh4e の前に足した。計画 §10 D44 とその追記。厳しくする向きだけ）：
+//    G2 に 6 規則の形を足した：side_avoid_hot（区画 4・前の球の結果 4 つ）、agree_reject_risky（要求＝合意＝区画 4・kept・首振り 1・2）、tsu_primary_block_tradeoff（{pitch} フォーク・走者 r1・r2・r3）、
+//       tan_setup・tan_tunnel_setup・seq_finish_reserve（{finishPitch} が要求の球種と同じ＝finishSame。初球・先行・ボール先行）。記録の文にもどらず、選んだ文が照らしと hF に食いちがわないこと。足した形が試されなければ不合格。
+//    G3 記録の文にもどる形の掃き出し（prg2_g3.js の G3_SRC）：P5 の線にかかる数 0。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
 // CI4 PRG2 PRG-1：単体の試験（U・F は PRG-0 の prg0_unit.js を写した物）と PRG-1 の足し（計画 §6 U・P4、§10 D11・D13・D13 の追記）。
@@ -432,17 +436,22 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     return out; })()`);
   put('G1_claim_guard', g1.n > 2000 && g1.words === 41 && g1.integ === 4 && g1.rec === 4 && g1.seqN === 737 && g1.lf === 5 && g1.badN === 0, g1);
   // G2（D43）：代わりの文面の足りぐあい（照らしで既存の文面を除く行でも、その規則の意味の、主張の食いちがわない文が選ばれる）
-  const g2 = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, byRule: {}, badN: 0, bad: [] };
+  const g2 = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, byRule: {}, badN: 0, bad: [], d44: 0, d44By: {} };
     const bad = (t, F, ph) => prg2ClaimBad(prg2ClaimMask(X, t), F, ph, () => t);
     const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: PT_N.st, zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール2ストライク', outs: '一死', runners: '走者なし', inning: '5回表', agPitch: PT_N.st, agZone: lvCourse(0, 'R') };
-    const one = (code, tag, F, atoms, wantM) => { const R = X.rules.get(code); if (!R) { out.badN++; out.bad.push({ code, why: 'no rule' }); return; } const ph = R.rule[3] === 'agreement' ? 'agreement' : 'request';
-      for (const tp of R.rule[6]) { const T = X.tpl.get(tp[0]); if (!T.slots.every(k => L[k] != null) || !bad(T.text, F, ph) && !(prg2ClaimMask(X, T.text) & 256)) continue;
-        const lab = {}; for (const k of T.slots) lab[k] = L[k]; const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: ph };
-        const o = prg2Reason(r, 'G2:' + code + tag + T.id, { has: () => false }, 'select', { atoms: new Set(atoms), slots: RS, usedT: new Set(), usedM: new Set(), facts: F }); out.n++; out.byRule[code] = (out.byRule[code] || 0) + 1;
+    // D44 の追記：ov（差し込みの値と行の差し込みの上書き。ov.filled は差し込んだ文で除かれる文面を選ぶ〔「代わりに{pitch}」のフォーク・finishSame〕）。上書きの無い呼び方は前のまま
+    const FINSAME = new Set(['TAN-01', 'TAN-11', 'XSEQ-10-1', 'XSEQ-10-2', 'XSEQ-10-3']), hF = (id, t, LL) => { if (!FINSAME.has(id)) return false; const l5 = prg2Capture(X.tpl.get(id), t); return !l5 || l5.finishPitch == null || l5.finishPitch === LL.pitch; };
+    const one = (code, tag, F, atoms, wantM, ov) => { const R = X.rules.get(code); if (!R) { out.badN++; out.bad.push({ code, why: 'no rule' }); return; } const ph = R.rule[3] === 'agreement' ? 'agreement' : 'request';
+      const LL = ov && ov.L ? { ...L, ...ov.L } : L, RR = ov && ov.RS ? { ...RS, ...ov.RS } : RS, fl = !!(ov && ov.filled); let tried = 0;
+      for (const tp of R.rule[6]) { const T = X.tpl.get(tp[0]); if (!T.slots.every(k => LL[k] != null)) continue;
+        const lab = {}; for (const k of T.slots) lab[k] = LL[k]; const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: ph };
+        if (fl ? !(bad(orig, F, ph) || hF(T.id, orig, LL)) : (!bad(T.text, F, ph) && !(prg2ClaimMask(X, T.text) & 256))) continue; tried++;
+        const o = prg2Reason(r, 'G2:' + code + tag + T.id, { has: () => false }, 'select', { atoms: new Set(atoms), slots: RR, usedT: new Set(), usedM: new Set(), facts: F }); out.n++; out.byRule[code] = (out.byRule[code] || 0) + 1;
         if (!o.ok) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'fallback to record text: ' + o.why }); continue; }
         if (!(wantM ? wantM(o.meaningId) : true) || wantM === undefined && !(o.meaningId === 'R.' + code || (X.anchor.get(code) || []).some(M => M.id === o.meaningId))) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'other meaning', got: o.meaningId }); continue; }
-        if (bad(o.text, F, ph)) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'picked text false', got: o.variantId }); continue; }
-        out.ok++; } };
+        if (bad(o.text, F, ph) || hF(o.variantId, o.text, LL)) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'picked text false', got: o.variantId }); continue; }
+        out.ok++; if (ov) { out.d44++; out.d44By[code] = (out.d44By[code] || 0) + 1; } }
+      if (ov && !tried) { out.badN++; out.bad.push({ code, tag, why: 'D44 case not exercised (no excluded template)' }); } };
     // D43 の追記 2：前の球は要求と同じ帯（高さ・横）で別のコース（区画 9「高めボール」→ 1「高め」）・同じ球種（直球）。高さ・横の主張は食いちがい、コースを変えた・同じ球種・速度帯の主張は成り立つ
     const same = (pz, z, k) => prg2Facts({ side: 'R', req: ['st', z], ag: ['st', z], before: [1, 1] }, { z: pz, t: 'st', k, f: 0 });
     for (const code of ['height_avoid_hot', 'side_avoid_hot', 'seq_vertical_same_speed', 'tan_height', 'seq_same_pitch_new_height']) for (const k of ['swing', 'strike', 'foul', 'ball']) {
@@ -451,8 +460,21 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     one('read_low', 'H', same(1, 0, 'ball'), ['reqHigh', 'prevHigh', 'prevResult=ball', 'prevType=st', 'cnt=1-1']);
     one('abe_ahead', 'two', prg2Facts({ side: 'R', req: ['st', 8], ag: ['st', 8], before: [0, 2] }, null), ['cnt=0-2', 'two', 'ahead', 'reqLow']);
     for (const [rj, at] of [[1, ['reject=1', 'kept']], [2, ['reject=2', 'maxRounds', 'kept']]]) one('agree_reject_risky', 'kept' + rj, prg2Facts({ side: 'R', req: ['st', 3], ag: ['st', 3], before: [1, 1], reject: rj }, null), [...at, 'cnt=1-1'], () => true);
+    // D44 の追記：(1) side_avoid_hot を区画 4（真ん中。legacy だけで出る）・前の球は区画 1（同じ横の帯）・結果 4 つ。差し込み {zone} は真ん中の名
+    const Z4 = lvCourse(4, 'R');
+    for (const k of ['swing', 'strike', 'foul', 'ball']) one('side_avoid_hot', 'c4' + k, prg2Facts({ side: 'R', req: ['st', 4], ag: ['st', 4], before: [1, 1] }, { z: 1, t: 'st', k, f: 0 }), ['prevResult=' + k, 'prevHigh', 'prevType=st', 'cnt=1-1'], undefined, { L: { zone: Z4 } });
+    // (2) agree_reject_risky を要求＝合意＝区画 4・kept・首振り 1 と 2。差し込み {agZone} も真ん中の名
+    for (const [rj, at] of [[1, ['reject=1', 'kept']], [2, ['reject=2', 'maxRounds', 'kept']]]) one('agree_reject_risky', 'c4kept' + rj, prg2Facts({ side: 'R', req: ['st', 4], ag: ['st', 4], before: [1, 1], reject: rj }, null), [...at, 'cnt=1-1'], () => true, { L: { zone: Z4, pitch: PT_N.st }, RS: { agZone: Z4, agPitch: PT_N.st }, filled: true });
+    // (3) tsu_primary_block_tradeoff を {pitch} フォーク・走者 r1・r2・r3（「代わりにフォーク」は gFork）
+    for (const [rn, mk] of [['r1', 1], ['r2', 2], ['r3', 4]]) one('tsu_primary_block_tradeoff', 'fk' + rn, prg2Facts({ side: 'R', req: ['fk', 7], ag: ['fk', 7], before: [1, 1], mask: mk }, null), [rn, 'cnt=1-1'], undefined, { L: { pitch: PT_N.fk, zone: lvCourse(7, 'R') }, filled: true });
+    // (4) finishSame：TAN-01・TAN-11・XSEQ-10-1〜3 の {finishPitch} が要求の球種（カーブ）と同じ。初球・ストライク先行・ボール先行
+    for (const code of ['tan_setup', 'tan_tunnel_setup', 'seq_finish_reserve']) for (const [tg, bf, at] of [['first', [0, 0], ['first', 'cnt=0-0']], ['ahead', [0, 1], ['ahead', 'cnt=0-1']], ['behind', [1, 0], ['behind', 'cnt=1-0']]])
+      one(code, 'fin' + tg, prg2Facts({ side: 'R', req: ['cu', 7], ag: ['cu', 7], before: bf }, null), at, undefined, { L: { pitch: PT_N.cu, finishPitch: PT_N.cu, zone: lvCourse(7, 'R') }, filled: true });
     return out; })()`);
-  put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7, g2);
+  put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7 && Object.keys(g2.d44By).length === 6, g2);   // D44 の追記：6 規則（side_avoid_hot・agree_reject_risky・tsu・tan_setup・tan_tunnel_setup・seq_finish_reserve）の足した形が全部とおる
+  // G3（D44）：記録の文にもどる形の掃き出し（prg2_g3.js と同じ G3_SRC）。合格は P5 の線にかかる数 0
+  const g3 = E(require('./prg2_g3.js').G3_SRC);
+  put('G3_fallback_sweep', g3.rules > 0 && g3.calls > 10000 && g3.bad === 0, { rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, goalOut: g3.goalOut, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 8), ms: g3.ms });
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');
