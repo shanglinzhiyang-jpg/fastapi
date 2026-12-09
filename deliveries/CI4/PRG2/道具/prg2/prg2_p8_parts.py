@@ -8,7 +8,7 @@
 import os, re, shutil, sys
 H, ENGINE = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))   # prg2_lib・prg2_build は 道具/ にある（O57zh4 のときは 道具/ で回した）
 import prg2_lib as L, prg2_build as B
 P = os.path.join(H, 'p8_parts'); os.makedirs(P, exist_ok=True)
 R = L.load_final_rules(ENGINE)
