@@ -25,6 +25,11 @@
 //    G2 に 6 規則の形を足した：side_avoid_hot（区画 4・前の球の結果 4 つ）、agree_reject_risky（要求＝合意＝区画 4・kept・首振り 1・2）、tsu_primary_block_tradeoff（{pitch} フォーク・走者 r1・r2・r3）、
 //       tan_setup・tan_tunnel_setup・seq_finish_reserve（{finishPitch} が要求の球種と同じ＝finishSame。初球・先行・ボール先行）。記録の文にもどらず、選んだ文が照らしと hF に食いちがわないこと。足した形が試されなければ不合格。
 //    G3 記録の文にもどる形の掃き出し（prg2_g3.js の G3_SRC）：P5 の線にかかる数 0。
+//  ・D44 の追記 2（O57zh4e の組み立て・試験の前。厳しくする向きだけ）：G2 の (4) の球種を 'cu' から 'cv' に直した（PT_N にカーブは 'cv'。前の版は差し込みが無く、
+//       (4) の 9 つの形が「試されていない」で落ちていた）。(4) のカウントは setup の条件（2 ストライク未満・3 ボール未満）の中で 初球・0-1・1-0・1-1・2-1。
+//    G2 に (5) tsu_secondary_setup の finishSame（TSU-13。{pitch}＝{finishPitch}。adapted の条件で前の 2 球がいるカウント 8 つ）と、
+//       (6) finishDiff（TSU-01・NIS-01・TAN-05 の {finishPitch} が要求の球種と違う。tan_finish・nis_finish は 2 ストライクの 4 つ、tsu_weapon は 12 のカウント全部）を足した。
+//       選んだ文が hF・hW にかからないこと。足した 10 規則の形が全部とおること。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
 // CI4 PRG2 PRG-1：単体の試験（U・F は PRG-0 の prg0_unit.js を写した物）と PRG-1 の足し（計画 §6 U・P4、§10 D11・D13・D13 の追記）。
@@ -440,7 +445,8 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     const bad = (t, F, ph) => prg2ClaimBad(prg2ClaimMask(X, t), F, ph, () => t);
     const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: PT_N.st, zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール2ストライク', outs: '一死', runners: '走者なし', inning: '5回表', agPitch: PT_N.st, agZone: lvCourse(0, 'R') };
     // D44 の追記：ov（差し込みの値と行の差し込みの上書き。ov.filled は差し込んだ文で除かれる文面を選ぶ〔「代わりに{pitch}」のフォーク・finishSame〕）。上書きの無い呼び方は前のまま
-    const FINSAME = new Set(['TAN-01', 'TAN-11', 'XSEQ-10-1', 'XSEQ-10-2', 'XSEQ-10-3']), hF = (id, t, LL) => { if (!FINSAME.has(id)) return false; const l5 = prg2Capture(X.tpl.get(id), t); return !l5 || l5.finishPitch == null || l5.finishPitch === LL.pitch; };
+    const FINSAME = new Set(['TAN-01', 'TAN-11', 'XSEQ-10-1', 'XSEQ-10-2', 'XSEQ-10-3', 'TSU-13']), FINDIFF = new Set(['TSU-01', 'NIS-01', 'TAN-05']);   // D44 の追記 2：TSU-13・FINDIFF
+    const hF = (id, t, LL) => { const fs = FINSAME.has(id), fd = FINDIFF.has(id); if (!fs && !fd) return false; const l5 = prg2Capture(X.tpl.get(id), t); if (!l5 || l5.finishPitch == null) return true; return fs ? l5.finishPitch === LL.pitch : l5.finishPitch !== LL.pitch; };
     const one = (code, tag, F, atoms, wantM, ov) => { const R = X.rules.get(code); if (!R) { out.badN++; out.bad.push({ code, why: 'no rule' }); return; } const ph = R.rule[3] === 'agreement' ? 'agreement' : 'request';
       const LL = ov && ov.L ? { ...L, ...ov.L } : L, RR = ov && ov.RS ? { ...RS, ...ov.RS } : RS, fl = !!(ov && ov.filled); let tried = 0;
       for (const tp of R.rule[6]) { const T = X.tpl.get(tp[0]); if (!T.slots.every(k => LL[k] != null)) continue;
@@ -469,12 +475,23 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     for (const [rn, mk] of [['r1', 1], ['r2', 2], ['r3', 4]]) one('tsu_primary_block_tradeoff', 'fk' + rn, prg2Facts({ side: 'R', req: ['fk', 7], ag: ['fk', 7], before: [1, 1], mask: mk }, null), [rn, 'cnt=1-1'], undefined, { L: { pitch: PT_N.fk, zone: lvCourse(7, 'R') }, filled: true });
     // (4) finishSame：TAN-01・TAN-11・XSEQ-10-1〜3 の {finishPitch} が要求の球種（カーブ）と同じ。初球・ストライク先行・ボール先行
     for (const code of ['tan_setup', 'tan_tunnel_setup', 'seq_finish_reserve']) for (const [tg, bf, at] of [['first', [0, 0], ['first', 'cnt=0-0']], ['ahead', [0, 1], ['ahead', 'cnt=0-1']], ['behind', [1, 0], ['behind', 'cnt=1-0']]])
-      one(code, 'fin' + tg, prg2Facts({ side: 'R', req: ['cu', 7], ag: ['cu', 7], before: bf }, null), at, undefined, { L: { pitch: PT_N.cu, finishPitch: PT_N.cu, zone: lvCourse(7, 'R') }, filled: true });
+      one(code, 'fin' + tg, prg2Facts({ side: 'R', req: ['cv', 7], ag: ['cv', 7], before: bf }, null), at, undefined, { L: { pitch: PT_N.cv, finishPitch: PT_N.cv, zone: lvCourse(7, 'R') }, filled: true });
+    // D44 の追記 2：(4) に 1-1・2-1 を足す（setup の条件の中。1-1 は辞書/新4 の文面_D44追記の /301 など）
+    const CA = (b, s) => { const a = ['cnt=' + b + '-' + s]; if (s === 2) a.push('two'); if (b === 3) a.push('three'); if (s > b) a.push('ahead'); if (b > s) a.push('behind'); if (!b && !s) a.push('first'); return a; };
+    for (const code of ['tan_setup', 'tan_tunnel_setup', 'seq_finish_reserve']) for (const [b, s] of [[1, 1], [2, 1]])
+      one(code, 'fin' + b + s, prg2Facts({ side: 'R', req: ['cv', 7], ag: ['cv', 7], before: [b, s] }, null), CA(b, s), undefined, { L: { pitch: PT_N.cv, finishPitch: PT_N.cv, zone: lvCourse(7, 'R') }, filled: true });
+    // (5) TSU-13 の finishSame（{pitch}＝{finishPitch}＝スライダー）。adapted は前の 2 球がいるので、カウントの合計が 2 以上
+    for (const [b, s] of [[1, 1], [2, 0], [0, 2], [2, 1], [1, 2], [2, 2], [3, 1], [3, 2]])
+      one('tsu_secondary_setup', 'fin' + b + s, prg2Facts({ side: 'R', req: ['sl', 7], ag: ['sl', 7], before: [b, s] }, null), CA(b, s), undefined, { L: { pitch: PT_N.sl, finishPitch: PT_N.sl, zone: lvCourse(7, 'R') }, filled: true });
+    // (6) finishDiff：{finishPitch}＝フォーク、要求の球種＝ストレート。tan_finish（reached）・nis_finish（two）は 2 ストライク、tsu_weapon（knownWeapon）は全部のカウント
+    const C12 = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0], [3, 1], [3, 2]];
+    for (const [code, cs] of [['tan_finish', C12.filter(c => c[1] === 2)], ['nis_finish', C12.filter(c => c[1] === 2)], ['tsu_weapon', C12]]) for (const [b, s] of cs)
+      one(code, 'diff' + b + s, prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [b, s] }, null), CA(b, s), undefined, { L: { pitch: PT_N.st, finishPitch: PT_N.fk, zone: lvCourse(7, 'R') }, filled: true });
     return out; })()`);
-  put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7 && Object.keys(g2.d44By).length === 6, g2);   // D44 の追記：6 規則（side_avoid_hot・agree_reject_risky・tsu・tan_setup・tan_tunnel_setup・seq_finish_reserve）の足した形が全部とおる
+  put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7 && Object.keys(g2.d44By).length === 10, g2);   // D44 の追記：6 規則（side_avoid_hot・agree_reject_risky・tsu・tan_setup・tan_tunnel_setup・seq_finish_reserve）の足した形が全部とおる。D44 の追記 2：tsu_secondary_setup・tan_finish・nis_finish・tsu_weapon を足して 10 規則
   // G3（D44）：記録の文にもどる形の掃き出し（prg2_g3.js と同じ G3_SRC）。合格は P5 の線にかかる数 0
   const g3 = E(require('./prg2_g3.js').G3_SRC);
-  put('G3_fallback_sweep', g3.rules > 0 && g3.calls > 10000 && g3.bad === 0, { rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, goalOut: g3.goalOut, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 8), ms: g3.ms });
+  put('G3_fallback_sweep', g3.rules > 0 && g3.calls > 10000 && g3.bad === 0, { rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, goalOut: g3.goalOut, condOut: g3.condOut, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 8), ms: g3.ms });
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');

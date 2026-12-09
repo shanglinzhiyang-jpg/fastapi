@@ -3,6 +3,8 @@
 //  D44（PRG-2.3・O57zh4e の前。計画 §10 D44 の本文と追記）：P2-display-onoff は、A・B（と C）とも測る lvStep の直前に window.__reseed('step'＋手の番号) を呼ぶ（画面の描画が引いた数を次の手に持ちこさない）。
 //     合否の線（行・試合のハッシュ・進めた数・stepRand が A と B で同じ、prg2LiveWhy の乱数 0、3 日の sim の乱数の数・ハッシュ・セーブが同じ）は変えない。
 //     前の数え方（まき直さない）も同じ回で A0（入り）・B0（切り）として測り、P2-display-onoff-old(INFO) に残す（合否には使わない）。
+//  D44 の追記 2（O57zh4e の試験の前。O57zh4d の P15 の指摘 5。厳しくする向きだけ）：P2-display-rand-caller を足した。A・B の生中継の全部の Math.random の呼び出しのスタックを見て、
+//     prg2* の関数がある呼び出しが 0 を合格とする（まき直しは 1 球の処理の中の数をそろえるが、画面の層が引いた数を隠しうるので、呼んだ場所で確かめる）。
 // --- 以下は prg1_ui.js の説明 ---
 // CI4 PRG2 PRG-1：prg0_ui.js（版2・計画 §10 D12 の直しの入った物）を写した。変えた所：P9-live-before-after に、新しい文面・新しい意味を選んだ行の数・投げる前の写しが無かった数（liveNoFacts）・
 //   例外の数・選ばない文面に戻った数を出し、新しい文面を選んだ行が 0 のときは合格にしない（計画 §10 D13 の追記・D16）。出力の印 PRG0_ を PRG2_ にした。書いた時刻はファイルの保存の時刻を見ること。
@@ -61,7 +63,11 @@ async function boot(b, vp, initOff) {
   const p = await (await b.newContext({ viewport: vp, deviceScaleFactor: 2 })).newPage(); const errs = [];
   p.on('pageerror', e => errs.push('pageerror: ' + (e.stack || e.message).slice(0, 300))); p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 300)); });
   await p.addInitScript(off => { let x = 1; window.__rcnt = 0; window.__reseed = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } x = h || 1; }; window.__reseed('boot');
-    Math.random = () => { window.__rcnt++; x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { }; if (off) window.__PRG2_OFF = true;
+    window.__rcall = { on: false, total: 0, prg2Any: 0, direct: {}, prg2Ex: [] };   // D44 の追記 2：呼んだ場所の数え（A・B だけ入れる）
+    Math.random = () => { window.__rcnt++; const RC = window.__rcall; if (RC.on) { const lim = Error.stackTraceLimit; Error.stackTraceLimit = 60; const st = String(new Error().stack || ''); Error.stackTraceLimit = lim;
+      const SL = st.split('\n'); RC.total++; const m = /^\s*at\s+([^\s(]+)/.exec(SL[2] || ''); const k = m ? m[1] : '(anon)'; RC.direct[k] = (RC.direct[k] || 0) + 1;
+      if (SL.some(l => /^\s*at\s+(?:[\w$]+\.)*(?:prg2|hlPrg2)[\w$]*[\s(]/.test(l))) { RC.prg2Any++; if (RC.prg2Ex.length < 5) RC.prg2Ex.push(SL.slice(2, 10).map(q => q.trim()).join(' | ')); } }
+      x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; window.__TM_TEST = 1; window.confirm = () => true; window.alert = () => { }; if (off) window.__PRG2_OFF = true;
     try { localStorage.removeItem('dotnpb_prg2'); } catch (e) { } }, !!initOff);
   await p.goto('file://' + path.resolve(html), { waitUntil: 'load', timeout: 180000 }); await W(p, 1200);
   await p.evaluate(j => { window.__reseed('load'); const G = window.__game; G.state = JSON.parse(j); G.stack = []; G.morningNotes = []; window.__tmEval('openNPB')(G); }, stJ); await W(p, 1500);
@@ -89,6 +95,7 @@ async function linesOf(p, texts) {
 async function liveRun(b, label, off, doShots, rs = true) {   // D44：rs は測る lvStep の直前の種のまき直し（既定で入り。A0・B0 は前の数え方で切り）
   const { p, errs } = await boot(b, { width: 390, height: 844 }, off);
   if (!off) await p.evaluate(src => window.__tmEval(src), HOOK);
+  if (label === 'A' || label === 'B') await p.evaluate(() => { window.__rcall.on = true; });   // D44 の追記 2：A・B は Math.random を呼んだ場所を数える（スタックに prg2* の関数がある呼び出し＝PRG2 の道で引いた数）
   await p.evaluate(() => { window.__reseed('live'); const ev = window.__tmEval, G = window.__game, sc = G.stack.at(-1), N = G.state.npb; window.__lvP = ev('kmLiveRound')(sc, G, N); });
   await W(p, 2500);
   for (let k = 0; k < 10; k++) { const lv = await p.evaluate(() => !!window.__lv); const m = await p.evaluate(() => { const sc = window.__game.stack.at(-1); return sc.modal ? { t: String(sc.modal.title || ''), items: (sc.modal.items || []).map(x => String(x && (x.label || x.t || x))) } : null; });
@@ -109,7 +116,8 @@ async function liveRun(b, label, off, doShots, rs = true) {   // D44：rs は測
   L.ms = Date.now() - t0;
   const fin = await p.evaluate(src => { const G = window.__game, N = G.state.npb, rec = (N.S.ai1035 && N.S.ai1035.recent) || [], g = rec[rec.length - 1] || null;
     return { key: g && g.key, rowsJ: g ? JSON.stringify(g.rows) : null, game: g ? JSON.parse(JSON.stringify({ key: g.key, rows: g.rows, flags: g.flags, tuning: g.tuning })) : null, my: N.mgr && N.mgr.team,
-      hash: new Function('G', src)(G), rcnt: window.__rcnt, stepRand: window.__stepRand || 0, plRand: window.__plRand == null ? null : window.__plRand }; }, HASHSRC);
+      hash: new Function('G', src)(G), rcnt: window.__rcnt, stepRand: window.__stepRand || 0, plRand: window.__plRand == null ? null : window.__plRand,
+      rcall: window.__rcall.on ? { total: window.__rcall.total, prg2Any: window.__rcall.prg2Any, prg2Ex: window.__rcall.prg2Ex, top: Object.entries(window.__rcall.direct).sort((a, b) => b[1] - a[1]).slice(0, 15) } : null }; }, HASHSRC);
   let pl = null; if (!off) pl = await p.evaluate(() => ({ rows: [...window.__pl.values()], calls: window.__plCalls, diff: window.__plDiff }));
   return { p, errs, L, fin, pl };
 }
@@ -286,6 +294,10 @@ async function alogPage(p, key) {
   const daysOk = DA.hash === DB.hash && DA.hash === DA.hashAfterText && JSON.stringify(DA.sim) === JSON.stringify(DB.sim) && sdBad.length === 0 && DA.tx > 0;
   C('P2-display-onoff', '新しい文の表示の入り（A）と切り（B：__PRG2_OFF）で、(1) 同じ生中継の試合の記録・状態のハッシュ・進めた数・1球の処理の中で引いた乱数の数が同じ、PRG2 の道（prg2LiveWhy）の中で引いた乱数 0、(2) 3日（state_hash と同じ進め方）の状態のハッシュ・1日の処理の中で引いた乱数の数・セーブの文字（実時間の欄 SAVEPATHS_OK だけ除く）が同じ。Math.random の総数は画面のフレームの数で変わるので参考',
     A.L.done && B.L.done ? liveOk && daysOk : 'UNV', R.data.onoff);
+  // D44 の追記 2（O57zh4d の P15 の指摘 5。試験の前に足した厳しくする基準）：Math.random を呼んだ場所。スタックに prg2* の関数（zzci4r の関数と、試験の包み prg2LiveWhy）がある呼び出しが A・B とも 0
+  R.data.onoff.caller = { A: A.fin.rcall, B: B.fin.rcall };
+  C('P2-display-rand-caller', 'A（入り）と B（切り）の生中継の全部の Math.random の呼び出しのスタックを見て、prg2* の関数（理由の生成 2.0 の道）がある呼び出しが 0。呼んだ関数の上位 15 も残す（まき直しで隠れる画面の層の引き方を見るため）',
+    A.L.done && B.L.done && A.fin.rcall && B.fin.rcall ? A.fin.rcall.total > 0 && A.fin.rcall.prg2Any === 0 && B.fin.rcall.prg2Any === 0 : 'UNV', R.data.onoff.caller);
   // C：写真（A と同じ進め方で、途中の守りの球で撮る）
   const Cr = await liveRun(b, 'C', false, true); await Cr.p.context().close();
   R.data.shots = Cr.L.shots; R.data.onoff.C = { rows: sha(Cr.fin.rowsJ), hash: sha(Cr.fin.hash), rcnt: Cr.fin.rcnt, steps: Cr.L.steps };

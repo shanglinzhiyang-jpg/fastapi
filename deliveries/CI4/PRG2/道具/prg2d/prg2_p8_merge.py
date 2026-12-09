@@ -2,8 +2,11 @@
 # n＝A・B・C の n の和、事実の誤り・不自然は A・B・C の数の和、水増しは A・B・C・D の指摘の文面 ID の和〔重なりは 1 つ〕、verdict は A・B・C が全部 ship かつ水増し 0 のときだけ ship）。
 # O57zh4 のときは同じ決めを手で足した（結果/prg2_review/P8_O57zh4/p8_review.json）。O57zh4b から台本にした。書いた時刻はファイルの保存の時刻を見ること。
 # 既存の文面（1035 の文）の問題も、手引きのとおり数にふくめる（existing の内訳と、新しい文面だけの数は参考として別に書く。合否は数にふくめた方で決める）。
+# D44 の追記 2（O57zh4e の P8 の前。O57zh4d の P15 の指摘 4）：既存の文面の指摘（kind existing）に subKind が無いとき、理由（why）の語で factual・unnatural・dup に分けて
+#   factualIds・unnaturalIds に入れる（O57zh4d では C の無作為-36 TAN-01 が subKind なしで factualIds から落ち、台帳 P16 に結ばれなかった）。数（審査役が書いた数）は変えない。
+#   分けた物は existingNoSubKind に別に書く。PRG-2.3 の手引きは existing に subKind を必ず書くよう求める。factualIds の組に理由（why）を足す（台帳が中身で CI に結ぶため）。
 # 使い方：python3 -I prg2_p8_merge.py <p8_parts のフォルダ> <出力 p8_review.json>
-import json, os, sys
+import json, os, re, sys
 P, OUT = sys.argv[1], sys.argv[2]
 R = {k: json.load(open(os.path.join(P, f'r_{k}.json'))) for k in 'ABCD'}
 parts = {k: {x: R[k].get(x) for x in ('n', 'verdict', 'factualErrors', 'unnatural', 'dupVariants', 'existingIssues', 'meaningsRead', 'variantsRead')} for k in 'ABCD'}
@@ -11,9 +14,17 @@ n = sum(int(R[k].get('n') or 0) for k in 'ABC')
 fact = sum(int(R[k].get('factualErrors') or 0) for k in 'ABC')
 unn = sum(int(R[k].get('unnatural') or 0) for k in 'ABC')
 def items(k): return [it for it in (R[k].get('items') or []) if isinstance(it, dict)]
-def kind(it): return it.get('subKind') or it.get('kind')
+def kind(it):
+    if it.get('subKind'): return it.get('subKind')
+    if it.get('kind') == 'existing':   # D44 の追記 2：subKind の無い既存の文面の指摘は理由の語で分ける
+        w = str(it.get('why') or '')
+        if re.search(r'factualErrors|事実の誤り|事実の型', w): return 'factual'
+        if re.search(r'unnatural|不自然', w): return 'unnatural'
+        if re.search(r'dupVariants|水増し', w): return 'dup'
+    return it.get('kind')
+noSub = [(k, it.get('id'), it.get('variantId'), kind(it)) for k in 'ABC' for it in items(k) if it.get('kind') == 'existing' and not it.get('subKind')]
 dupIds = sorted({it.get('variantId') for k in 'ABCD' for it in items(k) if it.get('kind') == 'dup' or (it.get('kind') == 'existing' and kind(it) == 'dup') or k == 'D'} - {None})
-factIds = [(k, it.get('id'), it.get('variantId'), it.get('kind')) for k in 'ABC' for it in items(k) if not it.get('dict') and kind(it) == 'factual']
+factIds = [(k, it.get('id'), it.get('variantId'), it.get('kind'), str(it.get('why') or '')[:400]) for k in 'ABC' for it in items(k) if not it.get('dict') and kind(it) == 'factual']
 unnIds = [(k, it.get('id'), it.get('variantId'), it.get('kind')) for k in 'ABC' for it in items(k) if not it.get('dict') and kind(it) == 'unnatural']
 exist = {'factual': sum(1 for x in factIds if x[3] == 'existing'), 'unnatural': sum(1 for x in unnIds if x[3] == 'existing')}
 abcShip = all((R[k].get('verdict') == 'ship') for k in 'ABC')
@@ -23,6 +34,7 @@ out = {'reviewer': '独立した審査役（エージェント 4 人：部分 A�
        'n': n, 'verdict': verdict, 'factualErrors': fact, 'unnatural': unn, 'dupVariants': len(dupIds),
        'dictReviewed': c.get('dictReviewed'), 'dictFactualErrors': c.get('dictFactualErrors'), 'dictUnnatural': c.get('dictUnnatural'), 'dictDupVariants': c.get('dictDupVariants'),
        'parts': parts, 'factualIds': factIds, 'unnaturalIds': unnIds, 'dupIds': dupIds,
+       'existingNoSubKind（subKind が無く、理由の語で分けた既存の文面の指摘）': noSub,
        'existingInCounts（既存の 1035 の文面で、数にふくめた物）': exist,
        'newVariantsOnly（参考・合否に使わない）': {'factual': fact - exist['factual'], 'unnatural': unn - exist['unnatural'], 'dup': len(dupIds)},
        'note': '数は A・B・C の和（既存の文面の問題も手引きのとおり数にふくめた）。水増しは A・B・C・D の指摘の文面 ID の和。verdict は A・B・C が全部 ship かつ事実の誤り 0・不自然 3% 以下・水増し 0 のときだけ ship'}

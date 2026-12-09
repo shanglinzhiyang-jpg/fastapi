@@ -13,6 +13,11 @@
 #     「事実の誤り：なし」の行だけなら 0。「事実の誤り：」の行が 1 つも無いときは、P15 の誤りを確かめられないので、上の 3 組の CI と CI-284 を「未実施」にする。
 #   ・結んだ誤りが 1 つでもある CI は FAIL。列「結んだ事実の誤り」に数と出どころを書く（判定の P16 はこの列の 0 でない行があれば FAIL）。
 #   ・p8_review.json・p8_sample.json が無いときも、上の 3 組の CI と CI-284 を「未実施」にする（PASS にしない）。
+#  D44 の追記 2（O57zh4e の試験の前。O57zh4d の P15 の指摘 4。書いた時刻は git の commit を見ること）：
+#   ・CI-248〜250（前の球）の試験に P5 を足した（P5 の e・eSide・hZ〜hD の照らしが落ちたら FAIL になる）。
+#   ・CI-269（次の球の計画）を P5 に結んだ（P5 の hF・hW：{finishPitch}＝次の球の計画を言う記録の文の食いちがい）。条件つきの次の球の計画の専用の場面は作っていないので条件つき。
+#   ・P8 の事実の誤りは、審査役の理由（factualIds の 5 つ目の欄 why）と文の語で組に分ける（中身で結ぶ）。requires の原子・意味 ID は、理由と文のどちらでも組が決まらないときだけ使う
+#     （O57zh4d では S.tan_finish/3 が requires の原子 prevResult で前の球の組に結ばれた）。組に plan（{finishPitch}・決め球・主武器・次の球の計画）を足し、CI-269 に結ぶ。
 #  状態の決め方：
 #   ・MAP の状態が「未実施」の CI は未実施（場面〔fixture〕を作っていない、または PRG-3 以降）。
 #   ・対応する試験のどれかが FAIL → FAIL。どれかが UNVERIFIED（入力が無い・まだ）→ 未実施。
@@ -38,7 +43,7 @@ MAP = {
     235: ([], '未実施', '直球を持たない投手の場面（fixture）を作っていない。門の版6(22) で {pitch} のある文面に球種の名前を書かないことは決めた'),
     236: ([], '未実施', '観測が十分／少ない場面（fixture）を作っていない'),
     **{k: (['P4', 'P5'], '条件つき', CNT) for k in range(237, 248)},
-    **{k: (['P4'], '条件つき', PREV) for k in range(248, 251)},
+    **{k: (['P4', 'P5'], '条件つき', PREV + '。8 シーズンの前の球の照らし（P5 の e・eSide・hZ〜hD）も見る') for k in range(248, 251)},   # D44 の追記 2：P5 を足した
     251: ([], '未実施', '狙い球が未観測の場面（fixture）を作っていない'),
     252: ([], '未実施', '観測が十分／少ない場面（fixture）を作っていない'),
     **{k: (['P4'], '条件つき', CHG) for k in range(253, 256)},
@@ -50,7 +55,7 @@ MAP = {
     263: ([], '未実施', '審判の観測の意味は作っていない（根拠が記録に無い）'),
     **{k: (['P4', 'P5'], 'PASS', ACT) for k in range(264, 268)},
     268: (['P4', 'P5'], 'PASS', '単体 F8・F8b と、8 シーズンで例外の球に PRG2 の理由 0'),
-    269: ([], '未実施', '条件つきの次の球の計画の場面は作っていない（PRG-3 以降）'),
+    269: (['P5'], '条件つき', '次の球の計画を言う記録の文（{finishPitch}：TAN-01・TAN-11・XSEQ-10-1〜3・TSU-13 が要求と同じ球、TSU-01・NIS-01・TAN-05 が要求とちがう球）の表示の食いちがいを 8 シーズンで見る（P5 の hF・hW）。条件つきの次の球の計画の専用の場面は作っていない（PRG-3 以降）'),   # D44 の追記 2
     270: (['P5'], 'PASS', '8 シーズンで strict の自動の中央の主張 0・新しい文面の確かめの不成立 0（中央の語の文は選ばない）。矛盾する根拠の同時表示の専用の場面は作っていないが、照らしは全部の球に当てる'),
     271: ([], '未実施', '比べの根拠なしの専用の場面は作っていない（PRG-3 以降）'),
     272: (['P4', 'P6'], 'PASS', '単体 F1 と、8 シーズンの Repeat-8 ≦ 2% かつ 1035 より小さい'),
@@ -70,19 +75,29 @@ MAP = {
 assert sorted(MAP) == list(range(229, 285)), sorted(set(range(229, 285)) - set(MAP))
 OKP4 = {'PASS', 'PARTIAL'}
 # ---- D42：P8・P15 の事実の誤りを CI に結ぶ ----
-G_CNT, G_PREV, G_AGR = list(range(237, 248)), list(range(248, 251)), list(range(264, 268))
+G_CNT, G_PREV, G_AGR, G_PLAN = list(range(237, 248)), list(range(248, 251)), list(range(264, 268)), [269]
 CNT_AT = re.compile(r'^(cnt=|two$|ahead$|behind$|full$|first$|even$|three$)')
 CNT_RX = re.compile(r'追い込|カウント|ボール先行|ストライク先行|初球|フルカウント|[0-3０-３]ボール|[0-2０-２]ストライク|ツーストライク|スリーボール|有利|不利')
 PREV_RX = re.compile(r'前の球|前の一球|直前|前の打席|同じ球種を続|続けて|別の高さ|高さを変え|高さの異なる|高さの違|反対側|逆側|逆サイド|反対のコース')
 AGR_RX = re.compile(r'首を振|首振り|合意|サイン|選び直|別の候補|別候補|見直した')
+PLAN_RX = re.compile(r'finishPitch|決め球|主武器|次の球の計画|続きの計画|future')   # D44 の追記 2
+PLAN_TPL = {'TAN-01', 'TAN-05', 'TAN-11', 'NIS-01', 'TSU-01', 'TSU-13', 'XSEQ-10-1', 'XSEQ-10-2', 'XSEQ-10-3'}
+def groups_text(text, vid=''):
+    g = set()
+    if CNT_RX.search(text) or str(vid).startswith('COUNT-'): g.add('cnt')
+    if PREV_RX.search(text): g.add('prev')
+    if AGR_RX.search(text): g.add('agr')
+    if PLAN_RX.search(text) or str(vid) in PLAN_TPL: g.add('plan')
+    return g
 def groups(item, text):
     g = set(); req = [a for a in str((item or {}).get('requires') or '').split(',') if a]
     vid = str((item or {}).get('variantId') or ''); mid = str((item or {}).get('meaningId') or '')
     if any(CNT_AT.match(a) for a in req) or vid.startswith('COUNT-') or 'count' in mid or CNT_RX.search(text): g.add('cnt')
     if any(a.startswith('prev') for a in req) or 'seq_' in mid or 'prev' in mid or PREV_RX.search(text): g.add('prev')
     if (item or {}).get('phase') == 'agreement' or AGR_RX.search(text): g.add('agr')
+    if PLAN_RX.search(text) or vid in PLAN_TPL: g.add('plan')
     return g
-GCI = {'cnt': G_CNT, 'prev': G_PREV, 'agr': G_AGR}
+GCI = {'cnt': G_CNT, 'prev': G_PREV, 'agr': G_AGR, 'plan': G_PLAN}
 link = {ci: [] for ci in range(229, 285)}; unk = set()
 def J0(n):
     f = os.path.join(HD, n)
@@ -93,10 +108,12 @@ if p8 is None or smp is None: unk.add('P8')
 else:
     arr = {'層': smp.get('stratified') or [], '無作為': smp.get('random') or []}
     for fi in p8.get('factualIds') or []:
-        part, sid, vid, kind = (list(fi) + [None] * 4)[:4]; m = re.match(r'^(層|無作為)-(\d+)$', str(sid or '')); it = None
+        part, sid, vid, kind, why = (list(fi) + [None] * 5)[:5]; m = re.match(r'^(層|無作為)-(\d+)$', str(sid or '')); it = None
         if m and 1 <= int(m.group(2)) <= len(arr[m.group(1)]): it = arr[m.group(1)][int(m.group(2)) - 1]
         if it is not None and vid and it.get('variantId') != vid: it = None   # 見本の行と文面 ID が合わないときは文面 ID だけで分ける
-        g = groups(it or {'variantId': vid}, (it or {}).get('text') or ''); tag = f'P8:{part}:{sid}:{vid}'
+        g = groups_text(str(why or ''), vid) if why else set()   # D44 の追記 2：審査役の理由（中身）で分ける
+        if not g: g = groups(it or {'variantId': vid}, (it or {}).get('text') or '')
+        tag = f'P8:{part}:{sid}:{vid}'
         if not g: link[284].append(tag + '（どの組にも入らない）')
         for k in g:
             for ci in GCI[k]: link[ci].append(tag)
@@ -116,7 +133,7 @@ else:
         if not g: link[284].append(tag + '（どの組にも入らない）')
         for kk in g:
             for ci in GCI[kk]: link[ci].append(tag)
-LINKED = set(G_CNT + G_PREV + G_AGR + [284])
+LINKED = set(G_CNT + G_PREV + G_AGR + G_PLAN + [284])
 rows = []
 for ci in range(229, 285):
     tests, st0, why = MAP[ci]
