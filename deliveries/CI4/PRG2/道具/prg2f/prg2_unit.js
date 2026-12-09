@@ -241,8 +241,12 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     const on = prg2LiveWhy(L, V, null, x); return { off: a, alogOff: b, pref1035: c, onChanged: on !== L, onHasPrg2: !!on.prg2 }; })()`);
   put('F11_switch_off_keeps_old', f11.off && f11.alogOff && (f11.pref1035 === true || f11.pref1035 === null) && f11.onChanged, f11);
   // F12：表示の長さ
-  const f12 = E(`(() => { const o = prg2Game({ key: window.__G0.key, rows: window.__G0.rows }, 'select'); let n = 0, bad = 0; for (const R of o.res.values()) for (const y of R.out) { n++; const s = prg2Show(y, 'short'), d = prg2Show(y, 'detail'), t = prg2Show(y, 'standard');
-    const i = y.text.indexOf('。'); if (t !== y.text || s !== (i >= 0 ? y.text.slice(0, i + 1) : y.text) || !d.startsWith(y.text) || !d.includes(y.meaningId) || !d.includes(y.variantId) || (y.text !== y.orig && !d.includes(y.orig))) bad++; } return { n, bad }; })()`);
+  const f12 = E(`(() => { const o = prg2Game({ key: window.__G0.key, rows: window.__G0.rows }, 'select'); let n = 0, bad = 0, hid = 0; for (const R of o.res.values()) for (const y of R.out) { n++; const s = prg2Show(y, 'short'), d = prg2Show(y, 'detail'), t = prg2Show(y, 'standard');
+    // D46 の追記 6（試験の道具の直し。正式の試験の前。試しの単体で 4 件の断りの文の行に当たって分かった）：断りの文（hidden）の行は、詳細でも記録の文を出さない設計なので、
+    //   記録の文をふくまない・断りの文で始まり規則と文面の ID をふくむ・短文と標準は断りの文だけ、を見る（前の決まりの「記録の文をふくむ」はこの行では逆）
+    const i = y.text.indexOf('。');
+    if (y.hidden) { hid++; if (y.text !== PRG2_HIDE_TEXT || t !== y.text || s !== y.text || !d.startsWith(y.text) || !d.includes(y.meaningId) || !d.includes(y.variantId) || (y.orig && d.includes(y.orig))) bad++; continue; }
+    if (t !== y.text || s !== (i >= 0 ? y.text.slice(0, i + 1) : y.text) || !d.startsWith(y.text) || !d.includes(y.meaningId) || !d.includes(y.variantId) || (y.text !== y.orig && !d.includes(y.orig))) bad++; } return { n, bad, hid }; })()`);
   put('F12_tiers', f12.n > 0 && f12.bad === 0, f12);
   // ======================== PRG-1 の足し（計画 §10 D11・D13・D13 の追記） ========================
   // A1：事実の原子（場面ごとに、あるべき原子の集まりを試験の側で書く。モジュールの prg2Atoms の答えと比べる）
