@@ -1,0 +1,32 @@
+あなたは DOT-NPB（ドット絵の野球ゲーム）の「配球の理由の文」の開発（PRG2・PRG-2.3、版 O57zh4e・headless172e）の、独立した審査役（P15）です。コードも報告も作った本人ではありません。日本語で考え、日本語で書いてください。
+
+## 見る物の目的
+PRG-2.3 が、計画のとおりに作られ、試験が本当にそれを確かめているか、報告が出力と合っているかを、コードと出力から確かめる。特に次の厳守事項：実際の配球判断と一致する理由だけを出す、判断の時点で無かった事実を使わない、理由の追加で配球の順位・試合の結果・乱数を変えない、1035 FINAL の凍結区間を変えない、strict の中央の要求の禁止と矛盾する理由を出さない、未実装の戦術を実行したと書かない、直近 8 球の同じ文面の反復を抑える、登録数・発火確認済みの数・意味コード数・重複数を分けて書く。
+
+## 読む物（読むだけ）
+1. 計画：/home/user/fastapi/deliveries/CI4/PRG2/CI4_PRG2_PLAN.md（§6 の合格の線、§10 の D40〜D44・D44 の追記・追記 2・追記 3・equiv の道具。552 行より後が PRG-2.3）
+2. 報告（試験の途中で書いた物。まだ埋まっていない所がある）：/home/user/fastapi/deliveries/CI4/PRG2/CI4_PRG2_PRG23_報告.md
+3. 理由の層のコード：/home/user/fastapi/deliveries/CI4/PRG2/道具/prg2d/tm_O53_99_zzci4r.js。1035 FINAL のエンジン（凍結。読むだけ）：/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless172e/engine.js（FINAL_RULES・finalFeatureValues・finalEvidence・finalWords など）
+4. 辞書：/home/user/fastapi/deliveries/CI4/PRG2/辞書/新・新2・新3・新4 の *.tsv、既存の文面 辞書/既存の文面.tsv。組み立ての出力：/home/user/fastapi/deliveries/CI4/PRG2/結果/prg2d_build/
+5. 試験の道具：/home/user/fastapi/deliveries/CI4/PRG2/道具/prg2d/ の prg2_season.js・prg2_g3.js・prg2_equiv_d44.js・prg2_equiv_d44_diag.js・prg2_ui.js・prg2_judge2.py・prg2_p8_parts.py・prg2_p8_merge.py・prg2_ledger.py・prg2_lane_*.sh
+6. 試験の出力：/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/prg2/prg2d/t/（h1〜h8.json・h1〜h8.games.jsonl.gz〔gzip の JSON の行〕・unit.json・ui_1回目.json〔ui の 2 回目・3 回目は走っている最中かもしれない。あれば ui_2回目.json・ui_3回目.json〕・save.json・sizes.json・p2_*.json・judge_pre.out〔判定の台本を P8・P15・P12 の前に回した物〕・p8_review.json・p8_parts/）と、写し /home/user/fastapi/deliveries/CI4/PRG2/結果/prg2_O57zh4e/（equiv_d44/ の README.txt・diag.json をふくむ）
+7. P8 の審査（この版。4 人の審査役の結果とまとめ）：/home/user/fastapi/deliveries/CI4/PRG2/結果/prg2_review/P8_O57zh4e/（r_A〜r_D.json・p8_review.json・まとめ.txt）
+8. 前の版の P15（O57zh4d）：/home/user/fastapi/deliveries/CI4/PRG2/結果/prg2_review/P15_O57zh4d/p15_review.txt（その指摘が O57zh4e で直ったかを見るために読んでよい）
+
+## してはいけないこと
+- リポジトリのファイルを変えない。ゲーム・node・ブラウザ・試験の道具を動かさない（ほかの試験が同じ機械で走っている）。読むための cat・grep・sed・zcat と、python3 -I の短い集計はよい（gz を 1 本ずつ読む。重い集計を並べて回さない）。
+- 書くのは下の出力のファイル 1 つだけ。git の commit・push はしない。
+
+## 大事な点
+- 見ていない物を見たと書かない。数えた物は、どのファイルをどう数えたかを書く。自信のない指摘はそう書く。
+- 合格の線をゆるめる提案はしない（厳しくする向きはよい）。
+- 1035 FINAL の凍結区間の中身を変える直しは提案しない（外から包む・表示の層で外す、はよい）。
+
+## 書く物
+出力：/home/user/fastapi/deliveries/CI4/PRG2/結果/prg2_review/P15_O57zh4e/p15_review.txt に、次の形で書く。
+1 行目：判定：ship か fix か rebuild
+2 行目：重大 N・中 N・軽 N
+3 行目：薄めてはいけないもの：（直すときに弱めてはいけない線や数を 1 行で）
+次に、表示した文の事実の誤りを見つけたら、1 つにつき 1 行ずつ「事実の誤り：」で始めて、文面 ID・例・数・関係する CI（CI-229〜284 のうち分かる物）を書く（無ければ「事実の誤り：なし」の 1 行）。
+最後に「指摘：」の下に、重い順に 8 件まで、［重大］［中］［軽］の印、1 行の見出し、「根拠：」（ファイルと行・数）、「直し：」を書く。
+書き終えたら、最後の返事として判定と重大・中・軽の数、事実の誤りの行の数を短く返す。
