@@ -6,6 +6,12 @@
 //  ・N1（新しい意味）は S.・O. もふくめて同じ形で回す（requires に cStyle がある S. は、cStyle を抜くと選ばれないことも N1 の req の確かめで見る）。
 //  ・F9 の写し（CI4_PRE）に主の型 style を足した（1回目の試験 04:34 のあとの直し。zzci4a の写しには PRG-2 で style が入ったのに、この道具の写しに入れ忘れていて、
 //    型の家族 S. を選ぶ 13 行が投げる前だけ R. になった。判定の条件は変えていない。計画 §10 D34）。
+//  ・PRG-2.2（計画 §10 D40・D42。O57zh4c の正式の試験の前に足した）：
+//    U8 要求のコースの区分の原子 reqHigh・reqLow・reqInner・reqOuter が、全部のコース（0〜12）と打者の左右で 1035 の区間の finalHigh・finalLow・finalInner・finalOuter と同じ（試験の側だけが区間の関数を呼ぶ）。
+//       要求が無い・コースが整数でない時は作らない。
+//    V1 文面の forbids：forbids を持つ新しい文面ごとに、requires だけなら選ばれ、forbids の原子を 1 つ足すと選ばれない（原子ごと）。行の事実が無い時も選ばれない。
+//    T1 既存の文面の条件つきの除外（PRG2_TPL_FB）：COUNT-02-1〜5 は 2 ストライク（原子 two）で選ばれず、two が無ければ選ばれる。XPITCH-06-1・-3 は差し込みの球種がフォークの時は選ばれず、
+//       ほかの球種なら選ばれる。記録に固定（record）では除かない。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
 // CI4 PRG2 PRG-1：単体の試験（U・F は PRG-0 の prg0_unit.js を写した物）と PRG-1 の足し（計画 §6 U・P4、§10 D11・D13・D13 の追記）。
@@ -308,6 +314,41 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     for (const M of X.newM.values()) for (const V of M.vars) if (V.slots.includes('zone') || V.slots.includes('agZone')) { const code = M.anchor.find(k => T0(k, V.slots)); if (!code) { untested++; continue; } one(V, M.id, code, [...new Set([...M.req, ...V.req])]); }
     return { n, untested, skipCount: PRG2_ST.centerSkip - st0, badN: bad.length, bad: bad.slice(0, 10) }; })()`);
   put('C1_new_variant_no_center', c1.n > 0 && c1.badN === 0 && c1.untested === 0 && c1.skipCount >= c1.n, c1);
+  // U8（D42）：要求のコースの区分の原子
+  const u8 = E(`(() => { const bad = []; let n = 0; const rq = x => [...prg2Atoms(x, null, null, null)].filter(a => a.startsWith('req')).sort();
+      for (let z = 0; z <= 12; z++) for (const sd of ['R', 'L']) { n++; const w = [];
+        if (finalHigh(z)) w.push('reqHigh'); if (finalLow(z)) w.push('reqLow'); if (finalInner(z, sd)) w.push('reqInner'); if (finalOuter(z, sd)) w.push('reqOuter'); w.sort();
+        const g = rq({ req: ['st', z], side: sd }); if (JSON.stringify(g) !== JSON.stringify(w)) bad.push({ z, sd, got: g, want: w }); }
+      for (const x of [{ side: 'R' }, { req: null, side: 'R' }, { req: ['st', 2.5], side: 'R' }, { req: ['st'], side: 'L' }, { req: 'st', side: 'L' }]) { n++; const g = rq(x); if (g.length) bad.push({ x, got: g, want: [] }); }
+      return { n, badN: bad.length, bad }; })()`);
+  put('U8_req_zone_atoms_equal_1035', u8.n === 31 && u8.badN === 0, u8);
+  // V1（D42）：文面の forbids（新しい R. の文面と新しい意味の文面）
+  const v1 = E(`(() => { const X = prg2Index(), L = { pitch: 'カーブ', prevPitch: 'スライダー', zone: lvCourse(0, 'R'), pitcher: '山田 太郎', finishPitch: 'フォーク' }, RS = { count: '2ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
+    const T0 = (code, need) => { const R = X.rules.get(code); if (!R) return null; for (const tp of R.rule[6]) { const t = X.tpl.get(tp[0]); if (t.slots.every(k => L[k] != null) && need.every(k => t.slots.includes(k) || RS[k] != null)) { const lab = {}; for (const k of t.slots) lab[k] = L[k]; return { lab, r: { code, template: t.id, text: prg2Fill(t.text, lab), phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' } }; } } return null; };
+    let n = 0, pos = 0, neg = 0, negN = 0, noAt = 0, noAtN = 0, untested = 0; const bad = [], ids = [];
+    const one = (V, mid, code, A) => { const F = T0(code, V.slots); if (!F) { untested++; return; } n++; ids.push(V.id);
+      const target = prg2Fill(V.text, Object.assign({}, RS, F.lab)), hist = { has: t => t !== target }, ok = o => o.variantId === V.id && o.meaningId === mid;
+      const go = atoms => prg2Reason(F.r, 'V1:' + V.id, hist, 'select', { atoms: atoms ? new Set(atoms) : null, slots: RS, usedT: new Set(), usedM: new Set() });
+      if (ok(go(A))) pos++; else bad.push({ id: V.id, why: 'not picked with requires only' });
+      for (const f of V.fb) { negN++; if (!ok(go([...A, f]))) neg++; else bad.push({ id: V.id, why: 'picked with forbid ' + f }); }
+      if (!A.length) { noAtN++; if (!ok(go(null))) noAt++; else bad.push({ id: V.id, why: 'picked without row facts' }); } };
+    for (const [mid, vs] of X.newR) for (const V of vs) if (V.fb.length) one(V, mid, mid.slice(2), V.req);
+    for (const M of X.newM.values()) for (const V of M.vars) if (V.fb.length) { const A = [...new Set([...M.req, ...V.req])]; const code = M.anchor.find(k => T0(k, V.slots)); if (!code) { untested++; continue; } one(V, M.id, code, A); }
+    return { n, pos, negN, neg, noAtN, noAt, untested, ids, badN: bad.length, bad: bad.slice(0, 10) }; })()`);
+  put('V1_variant_forbids', v1.n > 0 && v1.untested === 0 && v1.badN === 0 && v1.pos === v1.n && v1.neg === v1.negN && v1.negN > 0 && v1.noAt === v1.noAtN, v1);
+  // T1（D42）：既存の文面の条件つきの除外 PRG2_TPL_FB
+  const t1 = E(`(() => { const X = prg2Index(), out = { n: 0, neg: 0, pos: 0, rec: 0, bad: [] };
+    const one = (id, pitch, atoms, wantOut) => { const T = X.tpl.get(id); if (!T) { out.bad.push({ id, why: 'no tpl' }); return; } out.n++;
+      const code = [...X.rules.keys()].find(k => X.rules.get(k).rule === T.rule), lab = {}; for (const k of T.slots) lab[k] = k === 'pitch' ? pitch : k === 'zone' ? lvCourse(0, 'R') : 'X';
+      const orig = prg2Fill(T.text, lab), r = { code, template: id, text: orig, phase: 'request' }, hist = { has: t => t !== orig };
+      const go = mode => prg2Reason(r, 'T1:' + id, hist, mode, { atoms: new Set(atoms), slots: {}, usedT: new Set(), usedM: new Set() });
+      const o = go('select'), picked = o.ok && o.variantId === id;
+      if (wantOut) { if (picked) out.bad.push({ id, pitch, atoms, why: 'picked although excluded' }); else out.neg++; } else { if (picked) out.pos++; else out.bad.push({ id, pitch, atoms, why: 'not picked', got: o.variantId, w: o.why }); }
+      const q = go('record'); if (q.variantId === id && q.text === orig) out.rec++; else out.bad.push({ id, why: 'record mode changed', got: q.variantId }); };
+    for (let k = 1; k <= 5; k++) { one('COUNT-02-' + k, 'カーブ', ['cnt=1-2', 'two', 'ahead'], true); one('COUNT-02-' + k, 'カーブ', ['cnt=1-0', 'ahead'], false); }
+    for (const id of ['XPITCH-06-1', 'XPITCH-06-3']) { one(id, 'フォーク', ['cnt=0-0'], true); one(id, PT_N.st, ['cnt=0-0'], false); }
+    return out; })()`);
+  put('T1_template_conditional_exclusion', t1.n === 14 && t1.neg === 7 && t1.pos === 7 && t1.rec === 14 && !t1.bad.length, t1);
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');

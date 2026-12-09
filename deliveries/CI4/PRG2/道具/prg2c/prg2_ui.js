@@ -3,6 +3,9 @@
 // --- 以下は prg1_ui.js の説明 ---
 // CI4 PRG2 PRG-1：prg0_ui.js（版2・計画 §10 D12 の直しの入った物）を写した。変えた所：P9-live-before-after に、新しい文面・新しい意味を選んだ行の数・投げる前の写しが無かった数（liveNoFacts）・
 //   例外の数・選ばない文面に戻った数を出し、新しい文面を選んだ行が 0 のときは合格にしない（計画 §10 D13 の追記・D16）。出力の印 PRG0_ を PRG2_ にした。書いた時刻はファイルの保存の時刻を見ること。
+//   D42（計画 §10 D40・D42。PRG-2.2 の正式の試験の前）：P11-cmd-alog3 を足した。生中継の試合と今までの確かめのあと、ブラウザでヘッドレスの _stepGame と同じ処理
+//     （kmPending・kmPlayOne・G.soloNextDay）で日を進めて自分の試合の記録を 3 つにし、詳細ログの試合の一覧の上から 3 試合で、理由のある一球の頁を 2 つずつ開いて（縦 390）、
+//     ヘッドレスの命令 getPitchReasons（同じ 3 試合の記録を S.ai1035.recent に入れる）の行と照らす。前の P11-cmd-alog（生中継の試合・1 球の頁・390 と 320）はそのまま。
 //   版2（計画 §10 D18・PRG-0 の P15 指摘6）：P11-cmd-alog を足した（ヘッドレスの命令 getPitchReasons の入口を通した全文と、詳細ログの一球の頁の文を照らす）。
 // CI4 PRG2 PRG-0：ブラウザの試験（計画 §6 の P2〔表示の入り切り〕・P9〔投げる前と投げたあと・再描画〕・P11〔ブラウザとヘッドレス〕・P13〔写真・1文字だけの行〕、§10 D1・D3・D5）。
 // node prg0_ui.js <html> <headlessDir> <状態.json（ブラウザの形）> <outDir> <out.json> [--livems 900000]
@@ -137,6 +140,26 @@ async function shotsAt(p, lcId) {
   return out;
 }
 // 詳細ログの一球の頁（AI戦略 → 配球記録 → 詳細ログ → 試合 → 打席 → 一球）
+// D42：詳細ログの試合の一覧の上から nG 試合で、理由のある一球の頁を nP 個ずつ集める（縦 390）
+async function alogMulti(p, nG, nP) {
+  await p.setViewportSize({ width: 390, height: HOF(390) }); await W(p, 300);
+  return await p.evaluate(async ([nG, nP]) => { const sleep = ms => new Promise(r => setTimeout(r, ms)), steps = [];
+    const d0 = document.querySelector('#npb-ai-strategy'); if (d0) d0.remove(); const ev = window.__tmEval, G = window.__game, sc = G.stack[G.stack.length - 1]; ev('finalCenter')(sc, ev('CUR_N')); await sleep(700);
+    const d = document.querySelector('#npb-ai-strategy'); if (!d) return { err: 'AI戦略の窓が無い', steps };
+    const el = [...d.querySelectorAll('.aicards button, button')].find(x => /配球記録/.test(x.textContent)); if (el) { el.click(); await sleep(500); }
+    for (let i = 0; i < 10 && !d.querySelector('#alog-panel'); i++) await sleep(300);
+    const ap = d.querySelector('#alog-panel'); if (!ap) return { err: '詳細ログの欄が無い', steps };
+    const ob = [...ap.querySelectorAll('button')].find(x => /詳細ログを開く/.test(x.textContent)); if (!ob) return { err: '開くボタンが無い', steps }; ob.click(); await sleep(700);
+    const games = [];
+    for (let gi = 0; gi < nG; gi++) { const gb = [...d.querySelectorAll('main .aiui-grow')]; steps.push(['games', gi, gb.length]); if (!gb[gi]) break;
+      const name = gb[gi].textContent.slice(0, 60); gb[gi].click(); await sleep(900); const pages = [];
+      for (let bi = 0; bi < 30 && pages.length < nP; bi++) { const pb = [...d.querySelectorAll('main button.aiui-lrow')]; if (!pb[bi]) break; pb[bi].click(); await sleep(500);
+        for (let i = 0; i < 12 && pages.length < nP; i++) { const L = [...d.querySelectorAll('main .hrv-line')].map(x => x.textContent).filter(t => /^(要求|合意)：/.test(t)); if (L.length) pages.push(L);
+          const nx = [...d.querySelectorAll('main button')].find(x => /次の球/.test(x.textContent)); if (!nx || nx.disabled) break; nx.click(); await sleep(350); }
+        const back = d.querySelector('header>button'); if (back) { back.click(); await sleep(500); } }
+      games.push({ name, pages }); const back2 = d.querySelector('header>button'); if (back2) { back2.click(); await sleep(700); } }
+    return { games, steps }; }, [nG, nP]);
+}
 async function alogPage(p, key) {
   const out = {};
   for (const w of [390, 320]) {
@@ -213,6 +236,27 @@ async function alogPage(p, key) {
       cmp[w] = { lines: L.length, hit: hit ? hit.id : null, sample: L.slice(0, 2).map(t => t.slice(0, 60)) }; }
     p11c = { cmdRows: rows.length, games: (r.games || []).length, cmp, src: r.source && r.source.slice(0, 30) }; } catch (e) { p11c = { err: String(e && e.message || e) }; }
   R.data.p11cmd = p11c;
+  // D42：P11-cmd-alog3（3 試合・各 2 球の頁）。ここまでの確かめ（P9・P11・D5・P11-cmd-alog）の後で日を進める（前の確かめの値は進める前に取ってある）
+  let p11m = null; try {
+    const ext = await A.p.evaluate(async () => { const G = window.__game, N = G.state.npb, ev = window.__tmEval, sleep = ms => new Promise(r => setTimeout(r, ms)); let steps = 0;
+      const rec = () => (N.S.ai1035 && N.S.ai1035.recent) || [];
+      while (rec().length < 3 && steps < 60) { steps++; let pend = 0; try { pend = Number(ev('kmPending')(G, N)) || 0; } catch (e) { pend = 0; }
+        let free = false; if (pend === 1) { try { free = !!ev('dhMyFreeDue')(N, N.S); } catch (e) { free = false; } }
+        try { if (pend >= 2 || free) { const sc = { queue: [], say() { } }; ev('kmPlayOne')(sc, G, N); } else G.soloNextDay(); } catch (e) { return { err: String(e && e.message || e), steps }; }
+        G.morningNotes = []; const sc = G.stack.at(-1); if (sc && sc.modal) { try { sc.endModal(0); } catch (e) { sc.modal = null; } } await sleep(50); }
+      return { steps, n: rec().length, games: rec().slice(-3).map(g => JSON.parse(JSON.stringify(g))) }; });
+    if (ext.err || ext.n < 3) throw new Error('日を進めて記録を 3 試合にできない：' + JSON.stringify({ err: ext.err, steps: ext.steps, n: ext.n }));
+    const am = await alogMulti(A.p, 3, 2); if (am.err) throw new Error('詳細ログ：' + am.err);
+    const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js'); const H3 = new DotHeadless({ seed: 1, quiet: true });
+    const ns = await H3.run({ command: 'newSeason', args: { team: 'G' } }); if (!ns || ns.ok === false) throw new Error('newSeason ' + JSON.stringify(ns && ns.error));
+    const N3 = H3._N(); N3.S = N3.S || {}; N3.S.ai1035 = N3.S.ai1035 || {}; N3.S.ai1035.recent = ext.games; let rows = [];
+    for (const g of ext.games) { const r = await H3.run({ command: 'getPitchReasons', args: { game: g.key, limit: 5000 } }); if (!r || r.ok === false) throw new Error('getPitchReasons ' + JSON.stringify(r && r.error)); rows = rows.concat(((r.games && r.games[0] && r.games[0].rows) || []).map(x => ({ key: g.key, ...x }))); }
+    const per = am.games.map(G0 => ({ name: G0.name, pages: G0.pages.length, hits: G0.pages.map(L => { const h = rows.find(rw => rw.reasons.length === L.length && rw.reasons.every((y, j) => L[j] === (y.phase === 'agreement' ? '合意' : '要求') + '：' + y.full)); return h ? h.key + '#' + h.id : null; }) }));
+    p11m = { daySteps: ext.steps, keys: ext.games.map(g => g.key), cmdRows: rows.length, per, alogSteps: am.steps };
+  } catch (e) { p11m = { err: String(e && e.message || e) }; }
+  R.data.p11cmd3 = p11m;
+  C('P11-cmd-alog3', 'D42：ブラウザで日を進めて自分の試合の記録を 3 つにし、詳細ログの試合の一覧の上から 3 試合で理由のある一球の頁を 2 つずつ開いた要求・合意の行が、ヘッドレスの命令 getPitchReasons（同じ 3 試合の記録）の行と同じ（縦 390）',
+    !!(p11m && !p11m.err && p11m.per && p11m.per.length === 3 && p11m.per.every(g => g.pages === 2 && g.hits.every(Boolean)) && new Set(p11m.per.flatMap(g => g.hits.map(h => h.split('#')[0]))).size === 3), p11m);
   C('P11-cmd-alog', 'ヘッドレスの命令 getPitchReasons（' + R.hd + '。S.ai1035.recent に同じ試合の記録を入れて呼ぶ）の全文が、ブラウザの詳細ログの一球の頁に出た要求・合意の行と同じ（縦 390・320）',
     !!(p11c && !p11c.err && p11c.cmdRows > 100 && [390, 320].every(w => p11c.cmp[w] && p11c.cmp[w].lines > 0 && p11c.cmp[w].hit != null)), p11c);
   await A.p.context().close();

@@ -317,10 +317,23 @@ function prg2Dict(N) {
 }
 // 試験用：記録の形の試合（{ key, rows, flags, tuning }）を直接わたす（ブラウザとヘッドレスで同じ答えか P11）
 function prg2GameText(g, mode) { const M = prg2Game(g, mode === 'record' ? 'record' : 'select'), o = []; for (const x of g.rows || []) { const R = x && M.res.get(String(x.id)); if (R) o.push([String(x.id), R.out.map(r => [r.meaningId, r.variantId, r.text, r.ok ? 1 : 0])]); } return o; }
+// PRG-2.2（計画 §10 D41 の C4 (5)）：結果の写しを、JSON の往復と同じ答えになる文字列を作らない写しにした（undefined は消す・並びの中は null、NaN・Infinity は null、-0 は 0、toJSON を使う、
+//  キーの順は Object.keys のまま）。headless172b の 3 つの結果で JSON の往復と同じ文字列になることを確かめた（道具/prg2c/clonebench.js。1 回の写しが 10.5〜14.9 ms から 3.6〜5.1 ms）。
+//  結果は毎回新しく作る木で、輪は無い
+function prg2Clone(v) {
+  if (v === null) return null; const t = typeof v;
+  if (t === 'string' || t === 'boolean') return v;
+  if (t === 'number') return Number.isFinite(v) ? (v === 0 ? 0 : v) : null;
+  if (t === 'bigint') throw new TypeError('BigInt'); if (t !== 'object') return undefined;
+  if (typeof v.toJSON === 'function') return prg2Clone(v.toJSON());
+  if (Array.isArray(v)) { const o = new Array(v.length); for (let i = 0; i < v.length; i++) { const y = prg2Clone(v[i]); o[i] = y === undefined ? null : y; } return o; }
+  const o = {}; for (const k of Object.keys(v)) { const y = prg2Clone(v[k]); if (y !== undefined) { if (k === '__proto__') Object.defineProperty(o, k, { value: y, enumerable: true, writable: true, configurable: true }); else o[k] = y; } }
+  return o;
+}
 function hlPrg2(N, what, a) {
   try {
-    if (what === 'reasons') return JSON.parse(JSON.stringify(prg2Reasons(N, a || {})));
-    if (what === 'dict') return JSON.parse(JSON.stringify(prg2Dict(N)));
+    if (what === 'reasons') return prg2Clone(prg2Reasons(N, a || {}));
+    if (what === 'dict') return prg2Clone(prg2Dict(N));
     return { error: '知らない種類：' + what };
   } catch (e) { return { error: String(e && e.message || e) }; }
 }
