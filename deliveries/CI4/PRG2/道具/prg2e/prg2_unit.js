@@ -35,7 +35,8 @@
 //    F45B PAIR-07-1〜5 の条件つきの除外 (B)：前の球の球種 8×要求の球種 8×前の球が指定の球かどうか×段（要求・合意）で prg2TplFb を呼び、候補に残るのが
 //       「前の球がチェンジアップ・指定の球でない・要求（合意の段は合意）の球種が ct・sl・sh・sk」の 8 つ（段 2×球種 4）だけ。前の球の事実が無い時も外す。
 //       あわせて、選ぶ（select）で前の球がチェンジアップでない行は PAIR-07 を選ばず、記録に固定（record）では記録の文面のまま。
-//    F45D D45 で外した文面（drop 15 本）が索引に無く、外さなかった代わりの文面 5 本（R.seq_tunnel_pair/301〜304・R.tsu_secondary_setup/305）が索引にある。
+//    F45D D45 で外した文面（drop 15 本）が索引に無く、代わりの文面 7 本（R.seq_tunnel_pair/301〜304・R.change_to_break/311〜313。組み立ての前の審査で /305 をやめた）が索引にある。
+//       あわせて R.tsu_secondary_setup/305 が索引に無い。
 //       「ボール先行」の語を持つ新しい文面で requires behind の物は forbids に two を持つ。
 //    G3 は prg2_g3.js の版 D45（p1〜p5 の線と PAIR-07 の前の球の球種 8 つ）。
 // node prg2_unit.js <headlessDir> <out.json>
@@ -185,9 +186,9 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
   put('F45B_D45_pair07_direction', f45b.n === 5 * 2 * 9 * 2 * 8 && !f45b.bad.length && f45b.noFacts === 5 && f45b.kept.length === 8 && f45b.sel.n === 16 && !f45b.sel.bad.length && f45b.rec.n === 16 && !f45b.rec.bad.length, f45b);
   // F45D（D45 の辞書）：外した文面が索引に無く、代わりの文面がある。「ボール先行」の新しい文面で requires behind の物は forbids two を持つ
   const DROP45 = ['R.seq_tunnel_pair/1', 'R.seq_tunnel_pair/2', 'R.seq_tunnel_pair/3', 'R.seq_tunnel_pair/4', 'R.seq_tunnel_pair/101', 'R.seq_tunnel_pair/102', 'R.seq_tunnel_pair/103', 'S.hid_recover/3', 'R.read_low/201',
-    'R.pitch_fork_high_avoid/201', 'R.seq_same_zone_new_shape/21', 'S.tan_samecount/1', 'R.two_ball_zone/102', 'R.agree_reject_risky/101', 'R.agree_reject_risky/102'], ADD45 = ['R.seq_tunnel_pair/301', 'R.seq_tunnel_pair/302', 'R.seq_tunnel_pair/303', 'R.seq_tunnel_pair/304', 'R.tsu_secondary_setup/305'];
+    'R.pitch_fork_high_avoid/201', 'R.seq_same_zone_new_shape/21', 'S.tan_samecount/1', 'R.two_ball_zone/102', 'R.agree_reject_risky/101', 'R.agree_reject_risky/102'], ADD45 = ['R.seq_tunnel_pair/301', 'R.seq_tunnel_pair/302', 'R.seq_tunnel_pair/303', 'R.seq_tunnel_pair/304', 'R.change_to_break/311', 'R.change_to_break/312', 'R.change_to_break/313'];   // 組み立ての前の審査：/305 をやめ change_to_break の 3 本
   const f45d = E(`(() => { const X = prg2Index(), out = { dropLeft: [], addMissing: [], ball: 0, ballBad: [] };
-    for (const id of ${JSON.stringify(DROP45)}) if (X.newIds.has(id)) out.dropLeft.push(id);
+    for (const id of [...${JSON.stringify(DROP45)}, 'R.tsu_secondary_setup/305']) if (X.newIds.has(id)) out.dropLeft.push(id);
     for (const id of ${JSON.stringify(ADD45)}) if (!X.newIds.has(id)) out.addMissing.push(id);
     const all = []; for (const [, vs] of X.newR) all.push(...vs); for (const [, ms] of X.anchor) for (const M of ms) all.push(...M.vars);
     const seen = new Set(); for (const V of all) { if (seen.has(V.id)) continue; seen.add(V.id); if (!/ボール(?:が|球が)?先行/.test(V.text)) continue; out.ball++;

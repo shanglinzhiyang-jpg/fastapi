@@ -85,7 +85,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
   // ---- この道具の中の別の実装：差し込みの読みもどし・行の欄の値・事実の原子 ----
   const esc = s => String(s).replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
@@ -149,6 +149,16 @@ const CHK = `window.__prg1chk = function (N, key) {
     if (x.exception) { o.cls.excRows++; if (out.length) o.cls.exc++;
       // 例外の球（計画 §10 D15）：PRG2 の出力 0 が決まり。出力が無ければ理由ごとの確かめは飛ばし（記録の文のまま出る）、数だけ別に数える
       if (!out.length) { o.cls.excReasons += rs.length; viewO.rows.push(x); viewN.rows.push(x);
+        // D45 の組み立ての前の審査（指摘 3）：例外の行は記録の文のまま出る（D15）。その記録の文も (p1)〜(p5) の線に数える（線から外さない）。例外の行の分は pExc にも別に書く
+        { const pk = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) ? P1 : null;
+          rs.forEach((r, j) => { const vt = r && typeof r.text === 'string' ? r.text : '', ph = r && r.phase === 'agreement' ? 'agreement' : 'request', tT = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[0] : null) : (Array.isArray(x.req) ? x.req[0] : null);
+            const x5 = (k, e) => { o.p5.ex.length < 30 && o.p5.ex.push({ k, id: x.id, j, v: r && r.template, exc: x.exception, t: vt.slice(0, 60), ...e }); }; let bad = 0; o.p5.pExc[0]++;
+            if (P1_TRAJ.test(vt)) { o.p5.p1[0]++; if (P1_PREV.test(vt)) { o.p5.p1[1]++; bad++; x5('p1', {}); } }
+            if (P2_DIR.test(vt)) { o.p5.p2[0]++; const a = brkDeg('ch'), b = brkDeg(tT), okB = !!pk && pk.actual[0] === 'ch' && !pk.forced && a != null && b != null && Math.abs(a - b) >= 45; if (!okB) { o.p5.p2[1]++; bad++; x5('p2', { prev: pk ? pk.actual : null, forced: pk ? !!pk.forced : null, to: tT }); } }
+            if (P3_BALL.test(vt)) { o.p5.p3[0]++; const bf = Array.isArray(x.before) ? x.before : null; if (!bf || !(Number(bf[0]) > Number(bf[1]))) { o.p5.p3[1]++; bad++; x5('p3', { before: bf }); } }
+            if (P4_FIN.test(vt)) { o.p5.p4[0]++; if (P4_FINP.test(vt) || (r && r.template === 'TSU-13')) { o.p5.p4[1]++; bad++; x5('p4', {}); } }
+            o.p5.p5[0]++; if (r && P5_EXCL.has(String(r.template))) { o.p5.p5[1]++; bad++; x5('p5', { tpl: r.template, exc: true }); }
+            if (bad) o.p5.pExc[1]++; }); }
         if (same.length && P.pa === x.pa) { same.push(x); if (same.length > 2) same.shift(); } else pa.set(x.team, { pa: x.pa, a: [x] }); lt.set(x.team, x); continue; } }
     const manual = (x.req && x.req[1] === 4) || (x.ag && x.ag[1] === 4);   // D30（P15 の7）：名前は manual だが、要求か合意が区画 4 の球（監督の指定ではない。監督の指定・手動は例外の球で cls.exc に数える）
     rs.forEach((r, j) => {
@@ -307,7 +317,7 @@ const CHK = `window.__prg1chk = function (N, key) {
     cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [] } };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   const addMap = (dst, src) => { for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v; };
   let lastAdv = null;

@@ -18,7 +18,8 @@
 //   p2＝「異なる変化方向」の語で (B)（前の球の実投球がチェンジアップ・指定の球でない・チェンジアップと今の球の変化の向きの角度の差 45 度以上）を満たさない、
 //   p3＝「ボール先行」の語でカウントが b>s でない、p4＝「第二の決め球」のすぐあとに球種の名、p5＝記録の文（もどった文）の文面が D45 で除いた物（XSEQ-01-1〜3・TSU-13）。
 //   (2) 条件つきの除外 brk（PAIR-07-1〜5）を持つ規則（change_to_break）は、前の球の球種を 2 つ（要求の球種と別の 1 つ）でなく 8 つ全部で掃く（前の球の球種 8×要求の球種 8）。
-//   ほかの規則の掃き方は D44 と同じ（数は前の版とくらべられる）。G3 の前の球は指定の球にならない（pF は偽）。
+//   (3) 組み立ての前の審査（指摘 1）：カウントに 1-0・2-1・3-0 を足し、12 のカウント全部を掃く（呼ぶ数は D44 より増える）。
+//   G3 の前の球は指定の球にならない（pF は偽）。例外の行（MANUAL・MANAGER・CENTER-02・FORK-HIGH）は PRG2 を通らないので掃かない（季節の道具の P5 で記録の文を数える）。
 const fs = require('fs'), path = require('path');
 const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   const TYPES = ['st', 'sl', 'cv', 'fk', 'ch', 'sk', 'sh', 'ct'].filter(t => PT_N[t]), KS = ['swing', 'strike', 'foul', 'ball'];
@@ -80,7 +81,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   const CNDF = { ...CNDC, reached: (b, s, n) => s === 2 && b >= 2 && n > 2 };
   const condOK = (R, b, s, n, mask) => (R.rule[4] || []).every(c => !CNDC[c] || CNDC[c](b, s, n, mask));
   const condForced = (R, b, s, n, mask) => (R.rule[4] || []).includes('reached') && (R.rule[4] || []).every(c => !CNDF[c] || CNDF[c](b, s, n, mask));
-  const CNTS = [[0, 0], [0, 1], [1, 1], [2, 0], [0, 2], [1, 2], [2, 2], [3, 1], [3, 2]];
+  const CNTS = [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [0, 2], [1, 2], [2, 2], [3, 1], [3, 2]];   // D45 の組み立ての前の審査（指摘 1）：1-0・2-1・3-0 を足して 12 のカウント全部
   const agOK = (R, q, a, rj) => (R.rule[4] || []).every(c => !COND[c] || COND[c](q, a, rj)) && (!(R.rule[5] || []).includes('alt') || !eq(q, a));
   // 掃く規則：既存の文面に照らしのビットか、選ばない・条件つきの除外の物がある規則
   const fbKeys = typeof PRG2_TPL_FB !== 'undefined' ? new Set(Object.keys(PRG2_TPL_FB)) : new Set();

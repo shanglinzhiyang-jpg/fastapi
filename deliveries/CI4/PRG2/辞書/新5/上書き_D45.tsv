@@ -54,3 +54,4 @@ R.trailing/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requ
 R.ump_tight/23	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
 S.nom_shape/5	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
 S.tsu_count/3	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.change_to_break/312	forbids	two	D45 の組み立ての前の審査（指摘 1）：behind の代わりの文面。3-2 は R.change_to_break/22（requires two）が受けるので two を禁じる
