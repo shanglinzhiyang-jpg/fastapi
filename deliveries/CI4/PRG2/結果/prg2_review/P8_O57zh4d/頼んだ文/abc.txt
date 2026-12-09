@@ -1,0 +1,5 @@
+
+## あなたの部分
+見本：__F__（層-__R__。全部の項目を 1 つずつ読む）。
+出力：__O__ に、手引きの「書く物」の形の JSON を 1 つ書く（part は "__P__"、n は読んだ文の数）。
+書き終えたら、最後の返事として verdict・factualErrors・unnatural・dupVariants・existingIssues の数と、事実の誤りの項目の id を短く返す。

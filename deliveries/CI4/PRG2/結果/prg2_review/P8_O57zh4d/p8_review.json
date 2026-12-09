@@ -1,0 +1,113 @@
+{
+ "reviewer": "独立した審査役（エージェント 4 人：部分 A・B・C と水増しの確かめ D。文を作った本人ではない。O57zh4 の審査役とは別）",
+ "n": 329,
+ "verdict": "fix",
+ "factualErrors": 2,
+ "unnatural": 7,
+ "dupVariants": 1,
+ "dictReviewed": null,
+ "dictFactualErrors": null,
+ "dictUnnatural": null,
+ "dictDupVariants": null,
+ "parts": {
+  "A": {
+   "n": 110,
+   "verdict": "ship",
+   "factualErrors": 0,
+   "unnatural": 3,
+   "dupVariants": 0,
+   "existingIssues": 7,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "B": {
+   "n": 110,
+   "verdict": "fix",
+   "factualErrors": 1,
+   "unnatural": 1,
+   "dupVariants": 0,
+   "existingIssues": 5,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "C": {
+   "n": 109,
+   "verdict": "fix",
+   "factualErrors": 1,
+   "unnatural": 3,
+   "dupVariants": 0,
+   "existingIssues": 2,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "D": {
+   "n": null,
+   "verdict": null,
+   "factualErrors": null,
+   "unnatural": null,
+   "dupVariants": 1,
+   "existingIssues": null,
+   "meaningsRead": 178,
+   "variantsRead": 294
+  }
+ },
+ "factualIds": [
+  [
+   "B",
+   "層-165",
+   "S.tan_finish/3",
+   "factual"
+  ]
+ ],
+ "unnaturalIds": [
+  [
+   "A",
+   "層-13",
+   "R.agree_new_battery/102",
+   "unnatural"
+  ],
+  [
+   "A",
+   "層-38",
+   "R.early_plan/104",
+   "unnatural"
+  ],
+  [
+   "A",
+   "層-106",
+   "R.seq_same_zone_new_shape/23",
+   "unnatural"
+  ],
+  [
+   "B",
+   "層-171",
+   "S.tan_samecount/3",
+   "unnatural"
+  ],
+  [
+   "C",
+   "無作為-6",
+   "R.no_out_efficiency/3",
+   "unnatural"
+  ],
+  [
+   "C",
+   "選ばれなかった-7",
+   "S.tan_deceive/1",
+   "unnatural"
+  ]
+ ],
+ "dupIds": [
+  "R.agree_pitcher_quality_alt/101"
+ ],
+ "existingInCounts（既存の 1035 の文面で、数にふくめた物）": {
+  "factual": 0,
+  "unnatural": 0
+ },
+ "newVariantsOnly（参考・合否に使わない）": {
+  "factual": 2,
+  "unnatural": 7,
+  "dup": 1
+ },
+ "note": "数は A・B・C の和（既存の文面の問題も手引きのとおり数にふくめた）。水増しは A・B・C・D の指摘の文面 ID の和。verdict は A・B・C が全部 ship かつ事実の誤り 0・不自然 3% 以下・水増し 0 のときだけ ship"
+}

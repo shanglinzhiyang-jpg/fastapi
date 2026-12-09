@@ -1,0 +1,26 @@
+{
+ "reviewer": "独立した審査役（エージェント）",
+ "part": "D",
+ "meaningsRead": 178,
+ "variantsRead": 294,
+ "dupVariants": 1,
+ "items": [
+  {
+   "variantId": "R.agree_pitcher_quality_alt/101",
+   "kind": "dup",
+   "text": "首振りで元の球種の感覚への不安が伝わったので、今の球質が見込める{pitch}に切り替えて合意する。",
+   "pairWith": "XAGREE-02-3",
+   "why": "既存 XAGREE-02-3「投手が元の球種の感覚に不安を示したため、現在の球質が見込める{pitch}で合意する。」の言いかえだけ。文面の requires は reject=1 だが、文に「一度」が無く、その原子を文の事実として使っていない（同じ形の R.agree_pitcher_command_alt/101・R.agree_reject_risky/101・R.agree_trust_not_override/101 は「一度首を振って」と書いているので足した事実に数えた）。残りの「首振りで」「切り替えて」は規則の条件から必ず真：1035 の rejectQuality は shook&&change&&why==='form'（協議の後も change&&agreed===alt&&why==='form' で、首振りの区画の中だけで立つ）なので、首を振った・球を変えたは規則が動いた時点で決まる。「現在の→今の」「示した→伝わった」は言いかえ。判断の面（球質を優先して合意）も増えていない。確かめた所：辞書/新2/文面_W13.tsv の行、規則の条件.tsv（rejectQuality の条件から決まる原子は空）、1035 の条件の定義は deliveries/作業の控え/scratch/work/ci4e/sec1035_part.js の finalNegotiate（作業の控えの写しで、いまのゲームの HTML の中は見ていない。1035 は凍結なので同じと見たが、ここは確かめていない）。自信は中〜高：requires に reject=1 がある事自体を『足した事実』と読む立場なら水増しにならない。直すなら「一度首を振って」と書くか、文面を外す。"
+  }
+ ],
+ "notes": [
+  "やり方：登録の集まりを、辞書/新・新2・新3 の 文面_*.tsv（1288 件）から 門に落ちた文面.tsv の 1035 件を引いて作った（349 件）。これは 道具/prg2c/tm_O53_99_zzci4r.js に埋めこまれた辞書（PRG2_BUILD の added.variants 349）と、ID・文・requires が全部一致した。表の 294 件は全部登録されていて、門に落ちた物は表に無い。表の意味に属するのに表に出ていない登録済みの 新/ の文面 31 件（例 R.safe_unknown_not_claim/1・/2・/6、R.tan_setup/1・/5）も『ほかの新しい文面』として比べる相手に入れた。",
+  "原子での照らし（python3 -I の短い集計）：各文面の『足した原子』を（文面の requires ∪ 意味の requires）から、むすんだ規則の条件から決まる原子（規則の条件.tsv。S./O./G. は anchor の規則。anchor が 2 つの意味は両方に共通の物）を引いて作った。three→behind、loaded→r1・r2・r3、close→late、cnt=→カウントの原子、maxRounds↔reject=2 は同じ物として扱った。結果：足した原子が空の物は 0 件。同じ規則（その規則にむすんだ S./O./G. の意味をふくむ）の中で足した原子の組が同じ新しい文面どうしは 0 組（型の名前 cStyle を数えなくても 0 組なので、型の名前の扱いで結論は変わらない）。",
+  "足した原子が文に本当に書かれているかを 294 件全部で照らし、書かれていないのは R.agree_pitcher_quality_alt/101 の reject=1 だけだった（R.agree_reject_risky/102・R.agree_trust_not_override/102 も「一度」が無いが、behind が文にあるので足した事実はある）。これを items の 1 件とした。",
+  "規則の条件から決まる原子が表で空の規則のうち、言いかえに見えやすい物は 1035 の条件の定義を見た（sec1035_part.js、作業の控えの写し）：wild は組の外れの率（pair.misses>.57）で直前の球の外れを決めないので R.command_bad/21 の prevMissed は足した事実。pressure は close か満塁なので、S.ish_pinch/3・S.hid_pinch/2・S.sat_settle/3 の close,late と、S.ish_pinch/2・S.hid_recover/3・S.ito_pressure/3 の loaded は足した事実。rejectCommand・rejectedRisk は首振り 2 回でも立つので「一度」は足した事実。lastTake は前の球を振らなかったことだけで、見逃しのストライクかボールかは決めない（S.sat_take/1・/2 は足した事実）。",
+  "数に入れなかったが薄い物（minor）：(1) R.ahead_attack/101 は cnt=0-1 を {count} の差し込みで出し、「早くもう一つストライクを取る」は 0-1 での「早めに追い込む」と同じ判断。条件 ahead からは 0-1 は決まらず、文が 0-1 に合わせて書かれているので足した事実ありとした（差し込みを事実に数えない立場なら境目）。(2) R.agree_pitcher_command_alt/101・R.agree_reject_risky/101・R.agree_trust_not_override/101 は既存に「一度」を足しただけ。(3) R.tan_height/202〜205・R.seq_vertical_same_speed/202〜205・R.seq_same_pitch_new_height/202〜205・R.side_avoid_hot/202〜205・R.height_avoid_hot/202〜205 は前の球の結果の前置きだけを足した物。どれも requires の原子を文に書いているので水増しではない。ただし R.tan_height/202〜205 は TAN-08 の判断（目線の誘導・高さを変える）を言わず「前の球との組み合わせ」とぼかしていて、意味の写しの面では弱い（水増しとは別の話。この部分では数えない）。",
+  "範囲の外（表に無いので数えない）：R.ish_agreement_edge/1（辞書/新/文面_B.tsv、登録済み、requires reject=1）も「投手の首振りを受け」と書くだけで「一度」が無い。agreeEdge は首振りの後だけ立つので、ISH-15 に {agZone} の差し込みを足しただけに見える。同じ形の水増しのおそれがあるので、まとめ役が別に見るとよい（自信は中。表の範囲の外なので深くは見ていない）。",
+  "規則がちがうので数えなかった似た文：R.abe_ahead/201（2ストライクからストライク先行を生かして打ち取る）と R.ahead_attack/201（ストライク先行で追い込んだので勝負を決める）は、どちらも条件 ahead・requires two でほぼ同じ判断。既存の ABE-01 と COUNT-02 がもともと似ているため。同じ規則の中の重なりではないので水増しには数えていない。",
+  "読んだ物：表 p8_dict_new.md の全部（178 の意味、新しい文面 294 件、既存の文面の行 534 件、新しい意味の定義 41 件）、手引き、規則の条件.tsv、辞書/新・新2・新3 の文面・意味の tsv と 上書き_D40.tsv、門に落ちた文面.tsv、tm_O53_99_zzci4r.js の prg2Atoms・prg2Reason（can）・PRG2_BUILD。前の審査の結果（結果/prg2_review/ の下、prg1_review、prg0、報告、PLAN の審査の節、辞書/新/審査の記録_PRG1.md）は読んでいない。node・ゲーム・試験の道具は動かしていない。"
+ ]
+}

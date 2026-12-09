@@ -1,0 +1,14 @@
+P8（O57zh4d・PRG-2.2）の 4 人の審査のまとめ。数は prg2_p8_merge.py の出力 p8_review.json と同じ。
+
+判定：fix（A ship・B fix・C fix、D は水増しの確かめ）
+n 329（A・B・C の和）
+事実の誤り 2：B 層-165 S.tan_finish/3（新しい文面）、C 無作為-36 TAN-01（既存の 1035 の文面。C が手引きのとおり数にふくめた）
+不自然 7（2.13%）：A 3（R.agree_new_battery/102・R.early_plan/104・R.seq_same_zone_new_shape/23）、B 1（S.tan_samecount/3）、C 3（R.no_out_efficiency/3・S.tan_deceive/1・既存の XSEQ-10-3）
+水増し 1：D の R.agree_pitcher_quality_alt/101
+
+注：p8_review.json の「existingInCounts」は 0/0 と出ているが、C は既存の 2 件に kind を existing、subKind を付けずに書いたため、道具の内訳の数え方に入らなかった。
+実際に数にふくめた既存の物は 事実 1（TAN-01）・不自然 1（XSEQ-10-3）で、新しい文面だけなら 事実 1・不自然 6・水増し 1。合否は数にふくめた方で決める（手引きのとおり）。どちらの数え方でも fix。
+道具はあとから直していない（この注で書く）。
+
+既存の 1035 の文面の崩れの原因（C の指摘）：1035 は {finishPitch} に「予想した次の球」を入れるが、規則の目的は「決め球」で比べるので、次の球が今の球と同じ球種だと文が崩れる（TAN-01・TAN-11・XSEQ-10-1〜3）。
+表示の層で PRG2_TPL_FB と同じ仕組みで外す案が出ている（記録の文と判断は変えない）→ PRG-2.3 の候補（計画 D44 の追記に書く）。
