@@ -170,10 +170,10 @@ def selftest(engine_js):
         ('g7-reliever', [], mk('R.pitch_new_reliever_unknown/975', 'R.pitch_new_reliever_unknown', T7R), '版9(g7)'),
     ]
     keep = [
-        ('g5-ok', [], mk('R.tan_finish/981', 'R.tan_finish', '一塁に走者を置いて追い込んだので、ここまでの布石を受けて{pitch}で勝負する。', 'two,r1')),
+        ('g5-ok', [], mk('R.tan_finish/981', 'R.tan_finish', '一塁に走者を置いて追い込んだので、ここまでの布石を受けて投手の主武器で勝負する。', 'two,r1')),
         ('g5-compound-ok', [], mk('R.agree_reject_risky/982', 'R.agree_reject_risky', '一度首を振られたが、投手の案は危険が大きいので、要求のまま{pitch}で合意する。', 'reject=1,kept')),
-        ('g5-meaning-ok', [MM('C.t_g5b', 'tan_finish', 'two,r1')], mk('C.t_g5b/1', 'C.t_g5b', '一塁に走者を置いて追い込んだので、ここまでの布石を受けて{pitch}で勝負する。')),
-        ('g6-ok', [], mk('R.' + free[0] + '/983', 'R.' + free[0], T6, 'two,prevHigh')),
+        ('g5-meaning-ok', [MM('C.t_g5b', 'tan_finish', 'two,r1')], mk('C.t_g5b/1', 'C.t_g5b', '一塁に走者を置いて追い込んだので、ここまでの布石を受けて投手の主武器で勝負する。')),
+        ('g6-ok', [], mk('R.' + free[0] + '/983', 'R.' + free[0], '追い込んだので、前の球で高めを見せておいた流れを使って目線を変える。次は低めの{pitch}で勝負する。', 'two,prevHigh')),
         ('g7-obs-ok', [], mk('R.bat_pinch_hitter/984', 'R.bat_pinch_hitter', '打席の1球目で、' + T7, 'first')),
         ('g7-reliever-ok', [], mk('R.pitch_new_reliever_unknown/985', 'R.pitch_new_reliever_unknown', T7R, 'relFirst')),
     ]
