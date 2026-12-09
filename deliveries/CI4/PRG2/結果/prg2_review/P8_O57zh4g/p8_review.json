@@ -1,0 +1,111 @@
+{
+ "reviewer": "独立した審査役（エージェント 4 人：部分 A・B・C と水増しの確かめ D。文を作った本人ではない。O57zh4 の審査役とは別）",
+ "n": 328,
+ "verdict": "fix",
+ "factualErrors": 2,
+ "unnatural": 1,
+ "dupVariants": 2,
+ "dictReviewed": null,
+ "dictFactualErrors": null,
+ "dictUnnatural": null,
+ "dictDupVariants": null,
+ "parts": {
+  "A": {
+   "n": 110,
+   "verdict": "ship",
+   "factualErrors": 0,
+   "unnatural": 0,
+   "dupVariants": 0,
+   "existingIssues": 0,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "B": {
+   "n": 110,
+   "verdict": "fix",
+   "factualErrors": 2,
+   "unnatural": 0,
+   "dupVariants": 0,
+   "existingIssues": 0,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "C": {
+   "n": 108,
+   "verdict": "fix",
+   "factualErrors": 0,
+   "unnatural": 1,
+   "dupVariants": 1,
+   "existingIssues": 0,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "D": {
+   "n": null,
+   "verdict": null,
+   "factualErrors": null,
+   "unnatural": null,
+   "dupVariants": 1,
+   "existingIssues": null,
+   "meaningsRead": 178,
+   "variantsRead": 317
+  }
+ },
+ "factualIds": [
+  [
+   "B",
+   "層-114",
+   "R.slider_to_fast/22",
+   "factual",
+   "「横に曲がる球を見せたあと」は前の球の球種の事実。文面の requires は two だけで、prevType=sl などの原子が無い。手引きの 4（条件から決まる原子はカウント・走者・アウト・点差・回だけで、前の球の事実は requires の原子が要る）により、規則の条件 lastSlider は裏づけにならない。場面の欄にも前の球は無い。目的 fast は選んだ球（直球）のことで、前の球は決めない。1035 の lastSlider は同じ打席の最後の指定でない球（finalHistory.last。指定の球では書きかわらない）で見るので、記録の文（PAIR-04）と同じ主張で、多くの行では実際には正しいはず。ただし表示の直前の球が指定の球（forced）だと、文の「見せたあと」と表示の前の球が食いちがう。prg2Reason の lastDep は R.rule[4].inclu"
+  ],
+  [
+   "B",
+   "層-191",
+   "R.high_to_low/21",
+   "factual",
+   "「高めを見せておいた」は前の球のコースの事実。文面の requires は two だけで prevHigh が無い。手引きの 4 により規則の条件 prevHigh は前の球の事実の裏づけにならず、場面の欄にも前の球は無い。目的 low は選んだ球のコース（要求 cv 6＝低め）のことで、前の球は決めない。1035 の prevHigh は同じ打席の最後の指定でない球で見るので、記録の文（HEIGHT-01）と同じ主張で多くの行では正しいはずだが、表示の直前の球が指定の球だと食いちがう。lastDep も条件 ['prevHigh'] では効かない。同じ規則にむすぶ O.prev_high_low は prevHigh を requires に持つ。直し：requires に prevHigh を足す。この行の実際の前の球は見ていない。判定は手引きの裏づけの規則による。"
+  ]
+ ],
+ "unnaturalIds": [
+  [
+   "C",
+   "選ばれなかった-6",
+   "S.tan_deceive/311",
+   "unnatural"
+  ]
+ ],
+ "dupIds": [
+  "G.risk_kept/301",
+  "R.tan_finish/301"
+ ],
+ "existingNoSubKind（subKind が無く、理由の語で分けた既存の文面の指摘）": [],
+ "existingInCounts（既存の 1035 の文面で、数にふくめた物）": {
+  "factual": 0,
+  "unnatural": 0
+ },
+ "newVariantsOnly（参考・合否に使わない）": {
+  "factual": 2,
+  "unnatural": 1,
+  "dup": 2
+ },
+ "existingCounted（D45：審査役が既存の指摘を数に入れたか）": {
+  "A": true,
+  "B": true,
+  "C": true
+ },
+ "rawCounts（審査役の書いた数）": {
+  "factual": {
+   "A": 0,
+   "B": 2,
+   "C": 0
+  },
+  "unnatural": {
+   "A": 0,
+   "B": 0,
+   "C": 1
+  }
+ },
+ "countListMismatch（D45：既存を入れたと言うのに数が既存の指摘の一覧より小さい部分。0 でなければ報告に書く）": [],
+ "note": "数は A・B・C の和（既存の文面の問題も手引きのとおり数にふくめた）。水増しは A・B・C・D の指摘の文面 ID の和。verdict は A・B・C が全部 ship かつ事実の誤り 0・不自然 3% 以下・水増し 0 のときだけ ship"
+}

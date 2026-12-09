@@ -1,0 +1,260 @@
+{
+ "h1": {
+  "mode": "strict",
+  "year": 2004,
+  "seed": 601,
+  "opts": {
+   "duelLearning": 0
+  },
+  "games": 139,
+  "lost": 1,
+  "allRows": 44190,
+  "excRows": 24,
+  "excWithOutput": 0,
+  "centerRows": 44166,
+  "nonExcRows": 44166,
+  "nonExcZone4": 0,
+  "gz": {
+   "seqRows": 44190,
+   "gzRows": 41692,
+   "autoRows": 41585,
+   "autoReqTextRows": 40484,
+   "autoReqDoMannaka": 0,
+   "autoAgTextRows": 13694,
+   "autoAgDoMannaka": 0,
+   "centerWord": 820,
+   "forcedRows": 107,
+   "seqExc": 24
+  }
+ },
+ "h2": {
+  "mode": "legacy",
+  "year": 2004,
+  "seed": 602,
+  "opts": {
+   "batterBrain": 1,
+   "pitcherBrain": 1,
+   "counterLead": 2,
+   "pitchEngine": 1
+  },
+  "games": 140,
+  "lost": 0,
+  "allRows": 44761,
+  "excRows": 24,
+  "excWithOutput": 0,
+  "centerRows": 42924,
+  "nonExcRows": 44737,
+  "nonExcZone4": 1813,
+  "gz": {
+   "seqRows": 44761,
+   "gzRows": 41540,
+   "autoRows": 41406,
+   "autoReqTextRows": 41347,
+   "autoReqDoMannaka": 115,
+   "autoReqZone4": 1525,
+   "autoAgZone4": 1685,
+   "autoAgTextRows": 5114,
+   "autoAgDoMannaka": 0,
+   "centerWord": 652,
+   "doMannaka": 117,
+   "forcedRows": 134,
+   "seqExc": 24,
+   "forcedZone4": 3
+  }
+ },
+ "h3": {
+  "mode": "strict",
+  "year": 2007,
+  "seed": 602,
+  "opts": {
+   "batterBrain": 1,
+   "pitcherBrain": 2,
+   "counterLead": 2,
+   "pitchEngine": 1
+  },
+  "games": 144,
+  "lost": 0,
+  "allRows": 45493,
+  "excRows": 40,
+  "excWithOutput": 0,
+  "centerRows": 45453,
+  "nonExcRows": 45453,
+  "nonExcZone4": 0,
+  "gz": {
+   "seqRows": 45493,
+   "seqExc": 40,
+   "gzRows": 43474,
+   "autoRows": 43386,
+   "autoReqTextRows": 42638,
+   "autoReqDoMannaka": 0,
+   "autoAgTextRows": 12821,
+   "autoAgDoMannaka": 0,
+   "centerWord": 315,
+   "forcedRows": 88
+  }
+ },
+ "h4": {
+  "mode": "legacy",
+  "year": 2007,
+  "seed": 601,
+  "opts": {
+   "batterBrain": 2,
+   "pitcherBrain": 2,
+   "counterLead": 2,
+   "pitchEngine": 1
+  },
+  "games": 144,
+  "lost": 0,
+  "allRows": 44553,
+  "excRows": 48,
+  "excWithOutput": 0,
+  "centerRows": 42662,
+  "nonExcRows": 44505,
+  "nonExcZone4": 1843,
+  "gz": {
+   "seqRows": 44553,
+   "gzRows": 42536,
+   "autoRows": 42424,
+   "autoReqTextRows": 41728,
+   "autoReqDoMannaka": 79,
+   "autoAgTextRows": 12478,
+   "autoAgDoMannaka": 5,
+   "centerWord": 644,
+   "autoReqZone4": 1494,
+   "autoAgZone4": 1694,
+   "doMannaka": 84,
+   "forcedRows": 112,
+   "seqExc": 48,
+   "forcedZone4": 9
+  }
+ },
+ "h5": {
+  "mode": "strict",
+  "year": 2011,
+  "seed": 601,
+  "opts": {
+   "batterBrain": 1,
+   "pitcherBrain": 1,
+   "counterLead": 2,
+   "pitchEngine": 1
+  },
+  "games": 144,
+  "lost": 0,
+  "allRows": 43411,
+  "excRows": 32,
+  "excWithOutput": 0,
+  "centerRows": 43379,
+  "nonExcRows": 43379,
+  "nonExcZone4": 0,
+  "gz": {
+   "seqRows": 43411,
+   "gzRows": 40788,
+   "autoRows": 40636,
+   "autoReqTextRows": 40576,
+   "autoReqDoMannaka": 0,
+   "forcedRows": 152,
+   "autoAgTextRows": 5033,
+   "autoAgDoMannaka": 0,
+   "centerWord": 366,
+   "seqExc": 32
+  }
+ },
+ "h6": {
+  "mode": "legacy",
+  "year": 2011,
+  "seed": 602,
+  "opts": {
+   "duelLearning": 0
+  },
+  "games": 144,
+  "lost": 0,
+  "allRows": 42495,
+  "excRows": 67,
+  "excWithOutput": 0,
+  "centerRows": 40457,
+  "nonExcRows": 42428,
+  "nonExcZone4": 1971,
+  "gz": {
+   "seqRows": 42495,
+   "gzRows": 39842,
+   "autoRows": 39659,
+   "autoReqTextRows": 38522,
+   "autoReqDoMannaka": 12,
+   "autoAgTextRows": 13185,
+   "autoAgDoMannaka": 0,
+   "centerWord": 1122,
+   "autoAgZone4": 1815,
+   "autoReqZone4": 1086,
+   "forcedRows": 183,
+   "doMannaka": 12,
+   "seqExc": 67,
+   "forcedZone4": 4
+  }
+ },
+ "h7": {
+  "mode": "strict",
+  "year": 2013,
+  "seed": 602,
+  "opts": {
+   "batterBrain": 2,
+   "pitcherBrain": 2,
+   "counterLead": 2,
+   "pitchEngine": 1
+  },
+  "games": 140,
+  "lost": 0,
+  "allRows": 42964,
+  "excRows": 56,
+  "excWithOutput": 0,
+  "centerRows": 42908,
+  "nonExcRows": 42908,
+  "nonExcZone4": 0,
+  "gz": {
+   "seqRows": 42964,
+   "gzRows": 40900,
+   "autoRows": 40719,
+   "autoReqTextRows": 39946,
+   "autoReqDoMannaka": 0,
+   "autoAgTextRows": 12149,
+   "autoAgDoMannaka": 0,
+   "centerWord": 247,
+   "forcedRows": 181,
+   "seqExc": 56
+  }
+ },
+ "h8": {
+  "mode": "legacy",
+  "year": 2013,
+  "seed": 601,
+  "opts": {
+   "batterBrain": 1,
+   "pitcherBrain": 2,
+   "counterLead": 2,
+   "pitchEngine": 1
+  },
+  "games": 140,
+  "lost": 0,
+  "allRows": 43654,
+  "excRows": 46,
+  "excWithOutput": 0,
+  "centerRows": 41631,
+  "nonExcRows": 43608,
+  "nonExcZone4": 1977,
+  "gz": {
+   "seqRows": 43654,
+   "gzRows": 41297,
+   "autoRows": 41175,
+   "autoReqTextRows": 40306,
+   "autoReqDoMannaka": 87,
+   "autoAgTextRows": 12627,
+   "autoAgDoMannaka": 3,
+   "autoReqZone4": 1418,
+   "autoAgZone4": 1795,
+   "centerWord": 548,
+   "doMannaka": 91,
+   "forcedRows": 122,
+   "seqExc": 46,
+   "forcedZone4": 4
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "toolVer": 1,
+ "html": "dot-npb.O57zh4g.html",
+ "checks": [
+  {
+   "id": "P10-ui-midgame-resume",
+   "d": "ブラウザ：試合の途中（ゲームのイニングのセーブ・3回表の頭）のセーブを新しい文脈で読み、生中継を3回表の頭から再開した所で、そこまでの記録の行の文（意味 ID・文面 ID・文・照らしの成否）が、もとの試合の同じ行と同じ",
+   "st": "PASS",
+   "v": {
+    "started": true,
+    "resumed": {
+     "inn": 3,
+     "bottom": false,
+     "outs": 0,
+     "last": {
+      "inn": 3,
+      "bottom": false,
+      "loaded": true
+     },
+     "flash": "セーブした3回表の頭から再開"
+    },
+    "atResume": {
+     "key": "2005/R/35/12/G/C",
+     "n": 87,
+     "reasons": 259
+    },
+    "prefix": {
+     "same": 87,
+     "diff": [],
+     "diffN": 0,
+     "miss": 0
+    },
+    "end": {
+     "steps": 204,
+     "done": true,
+     "timeout": false
+    },
+    "gameReasons": 1045,
+    "dict": "prg2-d2.6",
+    "v": "prg2-2.4",
+    "errs": []
+   }
+  },
+  {
+   "id": "P10-ui-midgame-full",
+   "d": "ブラウザ：再開した試合を同じ進め方で最後まで進めると、その試合の全部の球の文と辞書の版が、止めずに進めたもとの試合と同じ",
+   "st": "PASS",
+   "v": {
+    "endA": true,
+    "endB": true,
+    "rowsA": 357,
+    "rowsB": 357,
+    "reasonsA": 1045,
+    "reasonsB": 1045,
+    "dict": [
+     "prg2-d2.6",
+     "prg2-d2.6"
+    ],
+    "v": [
+     "prg2-2.4",
+     "prg2-2.4"
+    ],
+    "diff": []
+   }
+  },
+  {
+   "id": "P10-ui-dayend",
+   "d": "ブラウザ：日の終わりのゲームのセーブ（IndexedDB）を新しい文脈で読むと、残っている試合全部の文と辞書の版がセーブの前と同じ",
+   "st": "PASS",
+   "v": {
+    "saved": true,
+    "games": 3,
+    "reasons": 2763,
+    "dict": "prg2-d2.6",
+    "v": "prg2-2.4",
+    "hashA": "951cd90a1f1cc911",
+    "hashD": "951cd90a1f1cc911",
+    "errs": []
+   }
+  },
+  {
+   "id": "P10-ui-nokey",
+   "d": "ブラウザのセーブ（試合の途中・日の終わり）に \"prg2\" の文字が無い（新しいキーなし）",
+   "st": "PASS",
+   "v": {
+    "mid": false,
+    "day": false
+   }
+  }
+ ],
+ "data": {
+  "A": {
+   "started": true,
+   "toInn4": {
+    "steps": 104,
+    "s": {
+     "inn": 4,
+     "bottom": false
+    }
+   },
+   "save": {
+    "k": 4,
+    "r": {
+     "ok": true,
+     "inn": 3,
+     "bottom": false
+    },
+    "n": 268
+   },
+   "atSave": {
+    "key": "2005/R/35/12/G/C",
+    "n": 123,
+    "reasons": 368
+   },
+   "end": {
+    "steps": 169,
+    "done": true,
+    "timeout": false
+   },
+   "keyA": "2005/R/35/12/G/C",
+   "games": 3,
+   "gameReasons": 1045,
+   "dict": "prg2-d2.6",
+   "v": "prg2-2.4",
+   "saved": true,
+   "midBytes": 10187636,
+   "dayBytes": 10260037,
+   "errs": []
+  },
+  "B": {
+   "started": true,
+   "resumed": {
+    "inn": 3,
+    "bottom": false,
+    "outs": 0,
+    "last": {
+     "inn": 3,
+     "bottom": false,
+     "loaded": true
+    },
+    "flash": "セーブした3回表の頭から再開"
+   },
+   "atResume": {
+    "key": "2005/R/35/12/G/C",
+    "n": 87,
+    "reasons": 259
+   },
+   "prefix": {
+    "same": 87,
+    "diff": [],
+    "diffN": 0,
+    "miss": 0
+   },
+   "end": {
+    "steps": 204,
+    "done": true,
+    "timeout": false
+   },
+   "gameReasons": 1045,
+   "dict": "prg2-d2.6",
+   "v": "prg2-2.4",
+   "errs": []
+  },
+  "D": {
+   "games": 3,
+   "reasons": 2763,
+   "dict": "prg2-d2.6",
+   "v": "prg2-2.4",
+   "hashA": "951cd90a1f1cc911",
+   "hashD": "951cd90a1f1cc911",
+   "errs": []
+  }
+ },
+ "summary": {
+  "PASS": 4
+ }
+}

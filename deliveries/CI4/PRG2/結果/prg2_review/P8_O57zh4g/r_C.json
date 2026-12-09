@@ -1,0 +1,92 @@
+{
+ "reviewer": "独立した審査役（エージェント）",
+ "part": "C",
+ "n": 108,
+ "verdict": "fix",
+ "factualErrors": 0,
+ "unnatural": 1,
+ "dupVariants": 1,
+ "existingIssues": 0,
+ "existingCounted": true,
+ "items": [
+  {
+   "id": "無作為-79",
+   "variantId": "G.risk_kept/301",
+   "isNew": true,
+   "kind": "dup",
+   "text": "一度首を振られ、投手の希望と危険性をはかりにかけたうえで、危険が許容範囲に収まるチェンジアップで、要求のまま合意する。",
+   "why": "意味 G.risk_kept の anchor は R.agree_reject_risky と R.agree_trust_not_override（意味_C.tsv。規則の条件.tsv ではどちらも条件 rejectedRisk）。同じ規則 R.agree_trust_not_override の新しい文面 R.agree_trust_not_override/101（requires reject=1。辞書で登録あり・門に落ちていない）「投手が一度首を振ったので、その希望を尊重しながら危険性も比べ、許容できる範囲の{pitch}で合意する。」の言いかえ（一度首を振った→一度首を振られ／希望を尊重しながら危険性も比べ→希望と危険性をはかりにかけ／許容できる範囲の→危険が許容範囲に収まる）に「要求のまま」を足しただけに見える。G.risk_kept の requires は reject=1,kept だが、上書き_D45 の R.agree_reject_risky/101 の理由（計画 D45 の 8）のとおり、投手の案が選べない（refused）と合意は r.first にもどり、reject=1 なら必ず kept。1035 の写し（/home/user/fastapi/deliveries/作業の控え/scratch/work/ci4e/sec1035_part.js の finalNegotiate。古い控えの写しで、いまの本体そのものは見ていない）でも、refused のときは選び直しの輪（!refused&&n.rejects<2）を通らず n.agreed=top のままなのを見た。だから rejectedRisk かつ reject=1 の行では kept は必ず真で、/101 に対して足した事実にならない（上書き_D45 で reqHigh・reqLow を『目的から必ず真』として水増しにした R.read_low/201・R.pitch_fork_high_avoid/201 と同じ考え方）。判断の面（希望と危険の比べ・許容範囲）も同じ。ただし、この見本の行の規則 R.agree_reject_risky だけを見れば、記録の文 XAGREE-07 に対して reject=1 を足しているので水増しではない。規則ごとに見るか文面ごとに見るかで分かれるので、自信は中くらい。事実の面は、場面の要求＝合意 ['ch',3]（kept）・意味の requires reject=1（一度首を振られ）と合っていて誤りは無い。"
+  },
+  {
+   "id": "選ばれなかった-6",
+   "variantId": "S.tan_deceive/311",
+   "isNew": true,
+   "kind": "unnatural",
+   "text": "前の球はファウルで、前球の伏線を重んじるリードとして、ここは打者の読みの偏りを崩す球種を選ぶ。",
+   "why": "「前の球はファウルで、前球の伏線を…」と同じ語が続けて出て、型の名前の「前球」がいま言ったファウルの球を指すように読める（ファウルを伏線にしたのか、と引っかかる）。上書き_D45 で不自然として外した S.tan_samecount/1（「前の球はボール球で、前球の伏線を重んじるリードとして…」の語の重ね）と同じ形。事実の面は、requires prevResult=foul・意味の requires cStyle=2（前球の伏線）・anchor R.tan_deception の目的 change（前の球とちがう球種）と合う。S.tan_reroute/3 も「前の球」「前球」が続くが、前の球が狙いを外れた→伏線の組み立てが成り立たなかった、と同じ球を指す筋が通るので数えない。言い方の好みに近い面もあるので、自信は中くらい。"
+  },
+  {
+   "id": "無作為-9",
+   "variantId": "R.tan_height/203",
+   "isNew": true,
+   "kind": "minor",
+   "text": "前の球で見逃しストライクを取り、続く一球は前の球との組み合わせで決める。",
+   "why": "誤りではないが、記録の文の判断（目的 newBand＝前の球とちがう高さの帯、つまり「高さを変える」）を言わず「前の球との組み合わせで決める」とぼかしているので、何を決めたかが伝わらない。「前の球」も 1 文に 2 回（後ろは「その球」でよい）。requires prevResult=strike はカウント 2-0→2-1 と合う。"
+  },
+  {
+   "id": "無作為-27",
+   "variantId": "XRECV-07-1",
+   "isNew": false,
+   "kind": "minor",
+   "text": "高めの境界が取られやすい可能性がある。高めの際でストレートを使う。",
+   "why": "1035 の文（記録の文と同じ）。「高めの際で…使う」は「際に」のほうが自然。読めるので数えない。コース 2（左打者の高め）・目的 high×edge とは合う。"
+  },
+  {
+   "id": "無作為-49",
+   "variantId": "SETUP-03-5",
+   "isNew": false,
+   "kind": "minor",
+   "text": "着目点：遅いカットボールを候補に設定。選択方針：直球を見せる。",
+   "why": "1035 の文。規則の条件 finishSlow は「次の球がストレートでない」だけなので、カットボールを「遅い」と言うのはやや強い。球速の表 PT_M は見つけられず見ていないので、言い過ぎかどうかは確かめていない（数えない）。"
+  },
+  {
+   "id": "無作為-59・無作為-90",
+   "variantId": "G.retain_once/6",
+   "isNew": true,
+   "kind": "minor",
+   "text": "追い込んだカウントで一度首を振られたが、投手の代案より有効なストレートを再提案し、要求どおりで合意。",
+   "why": "「要求どおりで合意。」は「要求どおりに合意する。」のほうが自然で、体言止めもほかの文と調子がちがう。事実（two・reject=1・kept）は場面と合う。"
+  },
+  {
+   "id": "無作為-77",
+   "variantId": "R.outside_contact/101",
+   "isNew": true,
+   "kind": "minor",
+   "text": "2ストライクと追い込み、外角なら打球が弱くなる見込みがあるので、外で打ち取りにいく。",
+   "why": "「2ストライクと追い込み」は「2ストライクに追い込み」がふつう。読めるので数えない。右打者のコース 8＝外角・two は合う。"
+  },
+  {
+   "id": "選ばれなかった-5",
+   "variantId": "S.sat_take/1",
+   "isNew": true,
+   "kind": "minor",
+   "text": "前の球は見逃しのストライクだったので、仮説の更新を重んじる捕手として、この見逃しを踏まえて打者の狙いの仮説を修正する。",
+   "why": "型の名前「仮説の更新」と「仮説を修正する」で「仮説」が重なる。型の名前を出す形なので数えない。事実（prevResult=strike・cStyle=12・anchor R.sat_take）は合う。"
+  }
+ ],
+ "notes": [
+  "読んだ文：無作為-1〜100 の 100 と、試合で選ばれなかった新しい文面 8、合わせて 108（n）。数えたのは表示された文（見本の「文」）と選ばれなかった文面だけで、「記録の文」は照らしの相手として読んだ。",
+  "見本の「新しい文面 いいえ」でも、文面 ID が 1035 の形（英字-数字）でない物（R.count_11_value/4・R.abe_inside/2・R.safe_unknown_not_claim/1・R.outside_contact/2・G.retain_once/6）は、新しい辞書の文として isNew を true とし、同じ目で見た（見本の印は今回足した文面かどうかの印と読んだ）。",
+  "文面の requires・forbids のうちカウント・何球目・要求・合意で決まる物（two・three・ahead・behind・first・reqLow・cnt=・kept）を、場面の欄と python3 -I で全部照らした：食いちがい 0（forbids two の文面がフルカウントで出た物も無い）。r2・prevResult・reject=1 は場面に無いので、カウントの動き（例：無作為-35 の 1-0→1-1、無作為-9 の 2-0→2-1）と矛盾しないことだけを見た。",
+  "strict の行で要求・合意が区画 4（真ん中）の物は無い。区画 4 は legacy の 無作為-32（XSAFE-02-1、3 ボールの例外の文。legacy なので可）と 無作為-62（RUNNER-04-1。文に中央の主張なし）だけ。",
+  "コースの語（内角・外角・高め・低め・際・ゾーン外）は、選び方のコードの PRG2_ZN（0〜2 と 9 が高め、6〜8 と 10 が低め、右打者の内角は 0・3・6・11、外角は 2・5・8・12、左打者は内外が逆）で全部照らし、食いちがい 0。",
+  "目的が真偽の規則（weapon・inner・outer・low・high・fast・same・change・newBand・tunnel・jam・in など）は、選んだ球で目的が真になることと文が合うのを見た。例：無作為-93 のシュート＝主武器（目的 weapon）、無作為-31 の「主武器と横の曲がりが近く落ち方の違う」＝目的 tunnel（PT_M の横 [1] の差 0.40 以下・縦 [2] の差 0.15 以上）、無作為-72 の目的 gap は 1035 の finalFeatureValues（作業の控えの写し）で直前の球との球速の差なので「直前とは球速の違う」は裏づけあり。",
+  "記録の文（1035）には誤りのある物がある：無作為-14 の XPITCH-06-3（フォークを選んで「代わりにフォーク」）、無作為-22 の COUNT-02（2 ストライクで「早めに追い込む」）、無作為-31 の XSEQ-01（前の球と軌道を比べる。手引きの追記では事実の誤り）、無作為-79 の XAGREE-07（要求のままの行で「別候補の」）。どれも表示の候補から外れていて（PRG2_TPL_FB の pitch・atoms、PRG2_SKIP_TPL、PRG2_CLAIM のビット 256・4）、見本で表示された文はそれぞれ食いちがいなく置きかわっているので、数には入れていない。表示された既存の文面（1035 の文）では、数える誤りは見つからなかった（existingIssues 0。existingCounted は、既存の文面も同じ目で見て数にふくめる扱いにした、の意味で true）。",
+  "無作為-3 は forced 1（監督の指定）だが、文は記録の文と同じ「内角の勝負機会を評価してストレートを選ぶ」。指定の球の行でも 1035 が理由を出す作りなので数えていない。",
+  "同じ形の気づき：辞書の S.tan_risk/1（見本の外）も「前の球はボール球で、前球の伏線を重んじるリードでも」と、選ばれなかった-6（S.tan_deceive/311）と同じ語の重ね。直すなら一緒に見るとよい。",
+  "上書き_D44 の S.tan_deceive/1 の理由は「/301 に置きかえ」だが、辞書にあるのは S.tan_deceive/311（/301 は無い）。書きまちがいと思われる。",
+  "catcherRetain の行（R.agree_catcher_retain・G.retain_once）でも、1035 の finalNegotiate を読むかぎり kept は必ず真に近い。ただ R.agree_catcher_retain/105 は first、G.retain_once/6 は two と reject=1 を足しているので水増しには数えていない。",
+  "水増しの 1 件（G.risk_kept/301）を直すなら、R.agree_reject_risky の見方（投手の代案は長打や四球の危険が大きい）で言う形にして R.agree_trust_not_override/101 とちがう判断の面にするか、どちらか一方にまとめるのがよいと思う。",
+  "読まなかった物：手引き・依頼で読まないとされた前の審査の結果・報告・計画・下書き・納品・ほかの審査役の r_*.json は開いていない。1035 の条件の中身を見るために、依頼の一覧に無い /home/user/fastapi/deliveries/作業の控え/scratch/work/ci4e/sec1035_part.js（1035 の部分の古い写し）を読んだ。"
+ ]
+}
