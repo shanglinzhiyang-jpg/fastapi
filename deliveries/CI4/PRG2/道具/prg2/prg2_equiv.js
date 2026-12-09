@@ -38,8 +38,9 @@ const strip = r => { const o = Object.assign({}, r); delete o.ok; delete o.ms; d
           if (A !== B) { m.diff++; if (res.ex.length < 20) { let i = 0; while (i < A.length && A[i] === B[i]) i++; res.ex.push({ mode, game: g.key, md, tier, at: i, post: A.slice(Math.max(0, i - 120), i + 120), pre: B.slice(Math.max(0, i - 120), i + 120) }); } }
         }
         for (const md of ['select', 'record']) {
-          const ex = `(() => { PRG2_MEMO.clear(); const g = N.S.ai1035.recent.find(z => z && z.key === ${JSON.stringify(g.key)}); return JSON.stringify(prg2GameText(g, '${md}')); })()`;
-          const A = HA.ev(ex), B = HB.ev(ex); m.calls++; allText.update(A);
+          // N はエンジンの中の名前で ev から見えないので、関数を受け取り、_N() の記録を渡す
+          const fA = HA.ev('((g, md) => { PRG2_MEMO.clear(); return JSON.stringify(prg2GameText(g, md)); })'), fB = HB.ev('((g, md) => { PRG2_MEMO.clear(); return JSON.stringify(prg2GameText(g, md)); })');
+          const A = fA(g, md), B = fB(gB, md); m.calls++; allText.update(A);
           if (A !== B) { m.diff++; if (res.ex.length < 20) res.ex.push({ mode, game: g.key, md, what: 'prg2GameText がちがう' }); }
         }
       }
