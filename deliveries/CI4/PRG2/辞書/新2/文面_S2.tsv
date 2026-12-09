@@ -1,0 +1,104 @@
+variantId	meaningId	text	tier	form	tone	requires
+S.hid_keep/1	S.hid_keep	投手の立て直しを重んじるリード。いま安定して投げられている球を、そのまま続けて要求する。	standard	目的から	実行重視	
+S.hid_keep/2	S.hid_keep	{count}。投手の立て直しを第一に考え、安定して投げ込めている球を続けさせる。	standard	状況から	状況重視	
+S.hid_keep/3	S.hid_keep	{outs}の場面。投手の立て直しを軸にした組み立てで、うまく投げられた球を変えずに続ける。	standard	状況から	データ重視	
+S.hid_keep/4	S.hid_keep	前の球は見逃しのストライク。投手の立て直しを重んじ、安定して投げられた球を続けて使う。	standard	状況から	データ重視	prevResult=strike
+S.hid_basic/1	S.hid_basic	投手の立て直しを優先するリード。難しい球への不安が大きいので、基本となる球に戻す。	standard	目的から	実行重視	
+S.hid_basic/3	S.hid_basic	{outs}。難しい球への不安が高い今は、投手の立て直し型のリードで、基本球を中心に組み直す。	standard	条件つき	データ重視	
+S.hid_basic/4	S.hid_basic	{inning}、難しい球を求めるより基本の球へ戻すのが、投手の立て直しを重んじる捕手の判断です。不安の大きい球は避けます。	standard	比べ	丁寧	
+S.hid_young/1	S.hid_young	投手の立て直しを重んじる捕手の考え方。経験の浅い投手なので、実行しやすい球を求める。	standard	目的から	状況重視	
+S.hid_young/2	S.hid_young	{count}。投手の立て直しを重んじるリード。経験の浅い投手なので、狙いどおり投げやすい球を要求する。	standard	状況から	実行重視	
+S.hid_young/3	S.hid_young	走者{runners}の場面。投手の立て直しを重んじる捕手として、経験の少ない投手には実行しやすい球を求める。	standard	条件つき	データ重視	
+S.hid_young/4	S.hid_young	{inning}、マウンドには経験の浅い投手がいます。投手の立て直しを優先し、無理なく投げられる球を要求します。	standard	状況から	丁寧	
+S.hid_pinch/1	S.hid_pinch	ピンチの場面。投手の立て直しを重んじる捕手は、投手が実際に投げ切れるかどうかを重く見る。	standard	状況から	状況重視	
+S.hid_pinch/2	S.hid_pinch	終盤の接戦でのピンチ。投手の立て直しを軸に、投手が実行できる球かどうかを重視して選ぶ。	standard	状況から	データ重視	close,late
+S.hid_pinch/3	S.hid_pinch	{outs}の場面。投手の立て直しを重んじるリードで、ピンチでも投手が投げ切れるかを第一に考え、実行の見込みが高い球を選ぶ。	standard	目的から	実行重視	
+S.nom_shape/1	S.nom_shape	次打席への布石を重んじるリード。先々の勝負球を生かすため、ここで軌道のちがう球を見せておく。	standard	目的から	実行重視	
+S.nom_shape/2	S.nom_shape	{count}。次打席への布石を考える捕手は、いずれ使う勝負球に向けて、異なる軌道を打者の目に残す。	standard	状況から	データ重視	
+S.nom_shape/5	S.nom_shape	ボール先行のカウント。次打席への布石を大切にし、将来の勝負球とは別の軌道を見せておく。	standard	状況から	状況重視	behind
+S.nom_deck/1	S.nom_deck	次打席への布石を重んじる捕手は、次の打者まで含めて失点を抑えにいく。いまの打者との勝負に{pitch}を使う。	standard	目的から	状況重視	
+S.nom_deck/2	S.nom_deck	{count}。次打者を含めた失点の抑え方を考え、次打席への布石型のリードでこの打者と{pitch}で勝負する。	standard	状況から	データ重視	
+S.nom_deck/3	S.nom_deck	走者{runners}。次の打者まで見渡して失点を防ぐため、次打席への布石を重んじ、ここは{pitch}で勝負する。	standard	状況から	実行重視	
+S.nom_order/1	S.nom_order	打順が一巡した。次打席への布石を重んじるリードで、打線の対応が変わってきた可能性を配球の計画に織り込む。	standard	状況から	状況重視	
+S.nom_order/2	S.nom_order	打順が二巡目以降に入っての初球。次打席への布石を考える捕手として、打線の対応の変化もありうると見て計画を組み直す。	standard	状況から	データ重視	first
+S.nom_order/3	S.nom_order	{inning}、打線は二巡目以降に入っています。次打席への布石を軸に、相手の対応が変わった可能性も考えて配球を組みます。	standard	状況から	丁寧	
+S.nom_memory/1	S.nom_memory	次打席への布石を重んじるリード。次の対戦で同じ組み立てを読まれる可能性まで考えて、ここは{pitch}を使う。	standard	目的から	データ重視	
+S.nom_memory/2	S.nom_memory	この打者への初球。次打席への布石を見すえ、次の対戦で組み立てを読まれないことも考えて{pitch}を選ぶ。	standard	状況から	実行重視	first
+S.nom_memory/3	S.nom_memory	{count}。同じ配球の流れを次に読まれるおそれも踏まえるのが次打席への布石。その考えから{pitch}を使う。	standard	状況から	状況重視	
+S.nom_memory/4	S.nom_memory	{outs}の場面です。次打席への布石を考え、次の対戦で手の内を読まれる可能性も考慮して{pitch}を要求します。	standard	条件つき	丁寧	
+S.ito_guard/1	S.ito_guard	有効球の反復を軸にする捕手でも、一球うまくいっただけで有効球とは決めない。これまでの球質も見て{pitch}を使う。	standard	条件つき	データ重視	
+S.ito_guard/2	S.ito_guard	{count}。有効球の反復を重んじつつ、一度の成功で有効と断定はせず、これまでの球の質も合わせて{pitch}を選ぶ。	standard	状況から	状況重視	
+S.ito_guard/3	S.ito_guard	追い込んだ場面。有効球の反復型のリードだが、成功一つで決めつけず、これまでの球質も考えて{pitch}を投げさせる。	standard	状況から	実行重視	two
+S.ito_guard/5	S.ito_guard	走者{runners}の場面。有効球の反復を考えるリードで、一球の成功に頼らず、これまでに投げてきた球の質も合わせて{pitch}を使う。	standard	状況から	状況重視	
+S.ito_command/1	S.ito_command	有効球の反復を重んじるリード。制球の安定している有効な球を、配球の軸に据える。	standard	目的から	実行重視	
+S.ito_command/2	S.ito_command	{count}。有効球の反復型の捕手らしく、狙いどおりに制球できている有効球を中心に組み立てる。	standard	状況から	データ重視	
+S.ito_command/3	S.ito_command	{outs}の場面。制球が安定した有効球を軸にするのが、この捕手の有効球の反復という考え方だ。	standard	状況から	状況重視	
+S.ito_command/4	S.ito_command	初球から有効球の反復を意識した入り。コントロールの落ち着いた有効球を軸にする。	standard	目的から	実行重視	first
+S.ito_limit/1	S.ito_limit	有効球の反復を重んじるリードだが、同じ球種を読まれる危険が高まったため、ここで配球を変える。	standard	比べ	状況重視	
+S.ito_limit/2	S.ito_limit	{count}。有効球の反復にも限りがある。同じ球種を予測されるリスクが増したので、組み立てを切りかえる。	standard	状況から	データ重視	
+S.ito_limit/3	S.ito_limit	{outs}の場面。有効球の反復を重んじるリードでも、同じ球種を読まれる危険が増したので、ここは別の配球へ移る。	standard	状況から	実行重視	
+S.ito_limit/4	S.ito_limit	走者{runners}。同球種を続けると予測される危険が大きくなったため、有効球の反復型の捕手でも配球を変えます。	standard	条件つき	丁寧	
+S.ito_repeat/1	S.ito_repeat	有効球の反復を重んじるリード。ここまで有効に働いている{pitch}を、そのまま続けて使う。	standard	目的から	実行重視	
+S.ito_repeat/2	S.ito_repeat	前の球は空振り。有効球の反復を軸にする捕手は、ここまで通用している{pitch}を続けて要求する。	standard	状況から	状況重視	prevResult=swing
+S.ito_repeat/3	S.ito_repeat	前の球で見逃しのストライクを取った。有効球の反復型のリードとして、ここまで有効だった{pitch}を継続する。	standard	状況から	データ重視	prevResult=strike
+S.ito_repeat/4	S.ito_repeat	{count}。ここまで効いている{pitch}を続けるのが、この捕手の有効球の反復だ。	standard	条件つき	状況重視	
+S.yan_fit/1	S.yan_fit	守備の活用を重んじるリード。投手の持ち味と守備の相性がよい球を、候補の中から選ぶ。	standard	目的から	状況重視	
+S.yan_fit/2	S.yan_fit	{count}。守備の活用を軸にした組み立てで、投手の特長が守りとうまく合う候補を選ぶ。	standard	状況から	データ重視	
+S.yan_fit/3	S.yan_fit	{outs}の場面。投手の持ち味と後ろの守りとの相性を考えて球を選ぶのが、この捕手の守備の活用だ。	standard	状況から	実行重視	
+S.yan_fit/4	S.yan_fit	{inning}です。守備の活用を考え、守りとの組み合わせで投手の良さが出る候補を選びます。	standard	条件つき	丁寧	
+S.yan_runner/1	S.yan_runner	走者{runners}。守備の活用を重んじる捕手は、走者の位置に合わせて避けたい打球を決めてから球を選ぶ。	standard	状況から	状況重視	
+S.yan_runner/2	S.yan_runner	一塁に走者がいる。守備の活用を軸に、この走者の位置から避けたい打球を想定して配球する。	standard	状況から	実行重視	r1
+S.yan_runner/3	S.yan_runner	二塁に走者。走者の位置に応じて打たれたくない打球を設定するのが、守備の活用型のリードだ。	standard	目的から	データ重視	r2
+S.yan_runner/4	S.yan_runner	塁上の走者の位置しだいで、避けたい打球は変わります。{outs}の場面、守備の活用を考えて打たせたくない打球を決めておきます。	standard	条件つき	丁寧	
+S.yan_ground/1	S.yan_ground	守備の活用を重んじるリード。投手のゴロを打たせる力を生かすため、低めへ投げさせる。	standard	目的から	実行重視	
+S.yan_ground/2	S.yan_ground	{count}。守備の活用型の捕手として、ゴロを誘える投手の持ち味を引き出す低めを求める。	standard	状況から	データ重視	
+S.yan_ground/3	S.yan_ground	走者{runners}の場面。守備の活用を軸に、投手のゴロ誘導の特性が出る低めを選ぶ。	standard	状況から	状況重視	
+S.yan_ground/4	S.yan_ground	{outs}の場面です。ゴロを打たせる投手の持ち味が生きるのは低めなので、守備の活用を考えてそこへ要求します。	standard	条件つき	丁寧	
+S.yan_twoout/1	S.yan_twoout	二死で一塁に走者。守備の活用を考えても、ここで要るのはアウト一つ。打者をアウトにしやすい{pitch}を選ぶ。	standard	状況から	実行重視	
+S.yan_twoout/2	S.yan_twoout	{count}。二死なので一つのアウトで足りる。守備の活用を重んじ、打者を打ち取りやすい{pitch}を選ぶ。	standard	条件つき	状況重視	
+S.nis_back/1	S.nis_back	アウトから逆算するリード。最後に使う決め球から逆にたどり、そこへつながる球を選ぶ。	standard	目的から	データ重視	
+S.nis_back/2	S.nis_back	打席の初球。アウトから逆算する捕手は、決め球にどうつなぐかを先に考えて候補を選ぶ。	standard	状況から	実行重視	first
+S.nis_back/3	S.nis_back	{count}。アウトから逆算する考えで、決め球へ自然につながる一球を候補から選ぶ。	standard	状況から	状況重視	
+S.nis_back/4	S.nis_back	{outs}の場面。決め球までの道筋に合う球をいま選ぶのが、アウトから逆算する組み立てだ。	standard	目的から	データ重視	
+S.nis_direct/1	S.nis_direct	アウトから逆算すると、遠回りの一球を入れる意味は薄い。{pitch}で直接打ち取りにいく。	standard	条件つき	実行重視	
+S.nis_direct/2	S.nis_direct	{count}。アウトから逆算する捕手は、余分な球を挟む利点は小さいと判断し、{pitch}で直接勝負する。	standard	状況から	データ重視	
+S.nis_direct/3	S.nis_direct	{outs}の場面。アウトから逆算して決め球までの経路を見ると、もう一球挟む利点は乏しい。{pitch}で勝負に出る。	standard	状況から	状況重視	
+S.nis_finish/1	S.nis_finish	追い込んだ場面。アウトから逆算するリードで、打ち取りたい形から決め球を先に決めておく。	standard	状況から	実行重視	
+S.nis_finish/2	S.nis_finish	{count}。アウトから逆算型の捕手は、どう打ち取るかを先に描き、そこから決め球を定める。	standard	状況から	データ重視	
+S.nis_finish/3	S.nis_finish	{outs}で2ストライク。狙う結果を先に置き、そこから決め球を設定するのがアウトから逆算する考え方だ。	standard	目的から	状況重視	
+S.nis_finish/4	S.nis_finish	走者{runners}、打者は追い込まれています。アウトから逆算し、欲しい結果から決め球を先に選びます。	standard	状況から	丁寧	
+S.nis_miss/1	S.nis_miss	前の球が狙ったところに行かなかった。アウトから逆算するリードでも、元の決め球へそのまま進まず{pitch}を選ぶ。	standard	状況から	状況重視	
+S.nis_miss/2	S.nis_miss	{count}。前の球が狙いを外れたため、アウトから逆算した計画を機械的にはなぞらず、{pitch}を選ぶ。	standard	条件つき	データ重視	
+S.nis_miss/3	S.nis_miss	{outs}の場面です。前の球が狙った位置からずれたので、アウトから逆算した元の道筋に固執せず{pitch}を選びます。	standard	条件つき	丁寧	
+S.sat_prior/1	S.sat_prior	仮説の更新を重んじるリード。前の打席で観察した反応を、いまの打者への見立てに反映させる。	standard	目的から	データ重視	
+S.sat_prior/2	S.sat_prior	この打席の初球。前の打席で見えたことを今の仮説に取り込んで入るのが、仮説の更新型の捕手だ。	standard	状況から	状況重視	first
+S.sat_prior/3	S.sat_prior	{count}。前打席の観察を踏まえて仮説の更新を進め、現在の打者像に反映する。	standard	状況から	データ重視	
+S.sat_prior/4	S.sat_prior	{outs}の場面。仮説の更新を軸にした組み立てで、前の打席の観察結果を今の仮説に生かす。	standard	状況から	実行重視	
+S.sat_prior/5	S.sat_prior	走者{runners}です。前の打席で観察した材料を今の読みに反映させるのが、仮説の更新を重んじる捕手の判断です。	standard	条件つき	丁寧	
+S.sat_settle/1	S.sat_settle	仮説の更新を重んじるリード。これ以上観察を続ける利点は小さいと判断し、{pitch}で決着を狙う。	standard	目的から	データ重視	
+S.sat_settle/2	S.sat_settle	{outs}。仮説の更新のために観察を続けても利点は小さい。ここは{pitch}で勝負を決めにいく。	standard	状況から	実行重視	
+S.sat_settle/3	S.sat_settle	終盤の接戦。仮説の更新型のリードでも、観察を重ねる利点は乏しく、{pitch}で決着をつけにいく。	standard	状況から	状況重視	close,late
+S.sat_settle/4	S.sat_settle	走者{runners}の場面です。これ以上観察する利点は小さいので、仮説の更新はここで区切り、{pitch}で決着を狙います。	standard	条件つき	丁寧	
+S.sat_test/1	S.sat_test	仮説の更新を重んじるリード。危険が許せる範囲に収まる候補を使い、打者についての仮説を確かめる。	standard	目的から	データ重視	
+S.sat_test/2	S.sat_test	初球。仮説の更新型の捕手らしく、リスクが許容範囲に収まる球で、立てた仮説を試す。	standard	状況から	実行重視	first
+S.sat_test/3	S.sat_test	{count}。リスクが許容の範囲にある候補を選び、仮説の更新につながる反応を確かめる。	standard	状況から	状況重視	
+S.sat_test/4	S.sat_test	{outs}の場面です。仮説の更新を進めるため、危険が許容内に収まる球を使って打者の反応を検証します。	standard	目的から	丁寧	
+S.sat_take/1	S.sat_take	前の球は見逃しのストライク。仮説の更新を重んじる捕手は、この見逃しを踏まえて打者の狙いの仮説を修正する。	standard	状況から	データ重視	prevResult=strike
+S.sat_take/2	S.sat_take	前の球は見送ってボール。仮説の更新型のリードとして、この見送りを材料に打者の狙いの見立てを直す。	standard	状況から	状況重視	prevResult=ball
+S.sat_take/3	S.sat_take	{count}、前の球を見逃した。その観測から打者の狙いについての仮説を直すのが、仮説の更新を軸にした組み立てだ。	standard	目的から	実行重視	prevResult=strike
+S.tsu_shape/1	S.tsu_shape	決め球の活用を重んじるリード。決め球とは軌道のちがう球を、先に打者に見せておく。	standard	目的から	実行重視	
+S.tsu_shape/2	S.tsu_shape	初球から決め球の活用を考えた配球。のちの決め球と異なる軌道を、まず見せる。	standard	状況から	データ重視	first
+S.tsu_shape/3	S.tsu_shape	走者{runners}。最後の決め球を引き立てるため、まず軌道の異なる球を打者の目に入れる。決め球の活用を軸にした配球だ。	standard	目的から	データ重視	
+S.tsu_shape/4	S.tsu_shape	ボール先行のカウントです。決め球の活用を見すえて、軌道の似ていない球を先に投げておきます。	standard	状況から	丁寧	behind
+S.tsu_weapon/1	S.tsu_weapon	決め球の活用を重んじるリード。{pitcher}ならではの決め球を中心に、この打者を攻める。	standard	目的から	実行重視	
+S.tsu_weapon/2	S.tsu_weapon	{count}。決め球の活用型の捕手は、{pitcher}固有の決め球を軸に組み立てる。	standard	状況から	データ重視	
+S.tsu_weapon/3	S.tsu_weapon	走者{runners}です。決め球の活用を考え、{pitcher}ならではの決め球を配球の中心に置きます。	standard	状況から	丁寧	
+S.tsu_weapon/4	S.tsu_weapon	初球から{pitcher}固有の決め球を意識する。決め球の活用を重んじる組み立てで、その球を軸に据える。	standard	目的から	実行重視	first
+S.tsu_trust/1	S.tsu_trust	決め球の活用を重んじるリード。投手の球種への感覚と、これまでのサインのやりとりの傾向を踏まえて決め球を選ぶ。	standard	目的から	データ重視	
+S.tsu_trust/2	S.tsu_trust	{count}。決め球の活用型の捕手として、この投手と組んできた経験から分かる球種の感覚と、受け入れやすい球の傾向をもとに決め球を選ぶ。	standard	状況から	状況重視	
+S.tsu_trust/3	S.tsu_trust	{outs}の場面。決め球の活用を軸に、投手が持つ球種の感覚と、このバッテリーで要求が通りやすい球の傾向を踏まえて決め球を選ぶ。	standard	状況から	実行重視	
+S.tsu_count/1	S.tsu_count	決め球の活用を重んじるリード。まずは決め球が通用するカウントを作ることを優先する。	standard	目的から	実行重視	
+S.tsu_count/2	S.tsu_count	打席の初球。決め球の活用型の捕手は、最後に決め球が生きるカウントを作るところから入る。	standard	状況から	状況重視	first
+S.tsu_count/3	S.tsu_count	ボール先行のカウント。決め球の活用を考え、決め球を使える状況に向けてカウントを整える。	standard	状況から	データ重視	behind
+S.tsu_count/4	S.tsu_count	{outs}の場面です。決め球の活用を軸に、決め球が効くカウントへ持ち込む一球を選びます。	standard	状況から	丁寧	
+S.tsu_count/5	S.tsu_count	{count}。決め球が通用するカウントづくりを進めるのが、この捕手の決め球の活用だ。	standard	条件つき	データ重視	

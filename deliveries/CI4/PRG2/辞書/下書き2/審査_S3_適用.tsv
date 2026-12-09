@@ -1,0 +1,21 @@
+何を	ID	中身
+書きなおした	S.abe_edge/1	早めの勝負を重んじるリード。追い込んだこのカウントのうちに、甘くならない際へ{pitch}を投げさせ、打者を仕留めにいく。 → 早めの勝負を重んじるリード。2ストライクを取った今のうちに、甘く入らない際を{pitch}で突き、打者を仕留めにいく。
+書きなおした	S.tan_deceive/1	前の球はファウル。前球の伏線を重んじるリードで、同じ球種を続けてきたところで球種を切り替え、打者の予測の偏りを崩す。 → 前の球はファウル。前球の伏線を重んじるリードで、ここは球種を切り替え、打者の球種の読みが一方に偏る可能性を崩す。
+書きなおした	S.tan_deceive/2	{count}、前の球はボール球。前球の伏線型のリードとして、同じ球種が続いた流れを伏線に使い、打者の球種の読みの偏りを崩す。 → {count}、前の球はボール球。前球の伏線型のリードとして、球種を切り替え、打者の読みが偏っている可能性を崩す。
+書きなおした	S.tan_deceive/4	前の球は空振りでした。同じ球種が続いたあとなので、前球の伏線を重んじる捕手として、打者の球種の読みが偏ったところを突き、別の球種を使います。 → 前の球は空振りでした。前球の伏線を重んじる捕手として、打者の球種の読みが偏っている可能性を突き、別の球種を使います。
+書きなおした	S.tan_reverse/2	{count}、前の球はボール球。直球への反応が目立つ打者なので、前球の伏線型のリードで、狙いの偏りの逆を突く遅い球にする。 → {count}、前の球はボール球。直球への反応が目立つ打者なので、前球の伏線型のリードで、狙いが偏っている可能性の逆を突く遅い球にする。
+書きなおした	S.joh_tail/1	失投幅を見て勝負するリード。長打力のある打者には一球の失投が大きな傷になるので、うまく決まったときの結果だけでなく、甘く入ったときの損失も比べて{pitch}を選ぶ。 → 失投幅を見て勝負するリード。長打力のある打者には一球の失投が大きな傷になるので、平均の見込みだけでなく、甘く入ったときの大きな損失も比べて{pitch}を選ぶ。
+書きなおした	S.joh_tail/4	{outs}の場面です。パワーのある打者なので、失投幅を見て勝負する捕手として、狙いどおりの場合と甘く抜けた場合の損失を並べて比べ、{pitch}を選びます。 → {outs}の場面です。パワーのある打者なので、失投幅を見て勝負する捕手として、平均の見込みと甘く抜けた場合の大きな損失を候補ごとに比べ、{pitch}を選びます。
+書きなおした	S.joh_bias/3	走者{runners}。失投幅を見て勝負するリードとして、投手の球の外れ方から、外れても安全な側の{zone}を選ぶ。 → 走者{runners}。失投幅を見て勝負するリードとして、投手の球の外れ方から、外れても危険が増えにくい側の{zone}を選ぶ。
+書きなおした	S.yan_soft/4	{outs}の場面です。守備の活用を重んじる捕手として、ミートのうまい打者には、後ろの野手が打ち取りやすい弱い打球を誘う球を選びます。 → {outs}の場面です。守備の活用を重んじる捕手として、ミートのうまい打者には、野手が処理しやすい弱い打球を誘う球を選びます。
+書きなおした	S.tsu_ready/2	{count}。決め球を生かせるかは投げ切れるかどうかで決まる。決め球の活用型の捕手として、調子のよい決め球の出来を評価する。 → {count}。決め球を生かせるかは投げ切れるかどうかで決まる。決め球の活用型の捕手として、決め球の調子のよさを踏まえ、投げ切れる状態かを評価する。
+mutex を足した	S.abe_edge	C.two_whiff,C.two_high,C.two_empty,C.two_no_waste,F.sample_two
+mutex を足した	S.abe_shortcut	C.ahead_push,F.sample_mid
+mutex を足した	S.abe_nowaste	C.two_whiff,C.two_high,C.two_empty,C.c02_edge,C.c22,C.full,F.sample_two
+mutex を足した	S.abe_full	C.two_whiff,C.two_high,C.two_empty,C.two_no_waste,C.behind_zone,F.sample_two
+mutex を足した	S.abe_firsttake	C.first_probe,F.sample_first
+mutex を足した	S.abe_threeball	C.full,C.behind_zone,C.behind_power
+mutex を足した	S.tan_finish	C.two_whiff,C.two_high,C.two_empty,F.sample_two
+mutex を足した	S.fur_uncertain	F.sample_first,F.sample_mid,F.sample_two
+mutex を足した	S.fur_first	C.first_probe,F.sample_first
+mutex を足した	S.nis_strikeout	C.c02_edge,C.two_whiff,C.two_high,C.two_empty,F.sample_two

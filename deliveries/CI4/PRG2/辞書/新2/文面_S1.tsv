@@ -1,0 +1,96 @@
+variantId	meaningId	text	tier	form	tone	requires
+S.ish_axis/1	S.ish_axis	投手の感覚を重んじるリード。投手が自信を持っていると見られる{pitch}を軸に組み立てる。	standard	目的から	状況重視	
+S.ish_axis/2	S.ish_axis	{count}。投手の感覚を軸にした組み立てで、投手が自信を持つと推定される{pitch}を配球の中心に据える。	standard	状況から	データ重視	
+S.ish_axis/3	S.ish_axis	走者{runners}。投手の感覚型のリードで、投手が自信のある球とみられる{pitch}を組み立ての軸にする。	standard	状況から	実行重視	
+S.ish_axis/4	S.ish_axis	初球です。投手の感覚を重んじるリードとして、投手が自信を持つと推定される{pitch}を軸に、ここから組み立てます。	standard	状況から	丁寧	first
+S.ish_axis/5	S.ish_axis	{outs}で2ストライク。投手の感覚を重んじる捕手として、投手が自信を持つと推定される{pitch}を勝負の軸にする。	standard	状況から	実行重視	two
+S.ish_low/1	S.ish_low	{count}。投手の感覚を重んじるリードで、制球が安定しているいまは、低めで扱いやすい球を選ぶ。	standard	状況から	状況重視	
+S.ish_zone_fix/1	S.ish_zone_fix	前の球が狙いから外れた。投手の感覚を重んじるリードで、外れ方の傾向を踏まえて{zone}へ要求を調整し、制球を立て直す。	standard	状況から	実行重視	prevMissed
+S.ish_zone_fix/2	S.ish_zone_fix	前の球は狙いを外れてボール球になった。投手の感覚型のリードとして、制球を立て直すため、外れ方の傾向から{zone}へ要求を合わせ直す。	standard	目的から	データ重視	prevMissed,prevResult=ball
+S.ish_zone_fix/3	S.ish_zone_fix	{count}。投手の感覚を軸にした組み立てで、制球の立て直しを優先し、外れ方の傾向を踏まえて{zone}へ要求を動かす。	standard	条件つき	状況重視	
+S.ish_pinch/2	S.ish_pinch	満塁のピンチ。投手の感覚型のリードで、この場面だけで投手の不調とは見なさず、確かめてある得意球の{pitch}で勝負する。	standard	状況から	状況重視	loaded
+S.ish_pinch/3	S.ish_pinch	終盤の接戦でピンチを迎えた。投手の感覚を軸にした組み立てで、ピンチを投手の不調の表れと決めつけず、確認できている得意球{pitch}で勝負する。	standard	状況から	データ重視	close,late
+S.ish_pinch/4	S.ish_pinch	{inning}、ピンチの場面です。投手の感覚を重んじる捕手として、それだけで投手が不調とは決めつけず、確認済みの得意球{pitch}で勝負します。	standard	目的から	丁寧	
+S.abe_inside/1	S.abe_inside	早めの勝負を重んじるリード。内角で勝負できる機会があると評価し、{pitch}を選ぶ。	standard	目的から	実行重視	
+S.abe_inside/2	S.abe_inside	打席の1球目。早めの勝負を軸にした組み立てで、内角の勝負機会を評価して{pitch}を要求する。	standard	状況から	状況重視	first
+S.abe_inside/3	S.abe_inside	2ストライクと追い込んだ。早めの勝負型のリードとして、内角に勝負の機会があるとみて{pitch}を選ぶ。	standard	条件つき	実行重視	two
+S.abe_inside/4	S.abe_inside	ボール先行のカウント。早めの勝負を重んじるリードで、内角に攻めどころがあると評価し、{pitch}を使う。	standard	状況から	データ重視	behind
+S.abe_inside/6	S.abe_inside	{count}です。早めの勝負型のリードとして、内角を攻める機会があると見て、{pitch}を選びます。	standard	状況から	丁寧	
+S.abe_finish/1	S.abe_finish	早めの勝負を重んじるリード。決め球が通用する状態にあるので、早い決着を狙う。	standard	目的から	実行重視	
+S.abe_finish/2	S.abe_finish	{count}。決め球が通用しているとみて、早めの勝負型のリードで打席を早く終わらせにいく。	standard	状況から	データ重視	
+S.abe_finish/3	S.abe_finish	2ストライクと追い込んだ。決め球が通用する状態なので、早めの勝負を軸にした組み立てで決着をつけにいく。	standard	条件つき	実行重視	two
+S.abe_weak/1	S.abe_weak	早めの勝負を重んじるリード。打者に有効な弱点が見つかったので、布石を短くして勝負に出る。	standard	目的から	実行重視	
+S.abe_weak/2	S.abe_weak	{count}。有効な弱点が見えたため、早めの勝負型のリードで布石を短く切り上げ、打者と勝負する。	standard	状況から	データ重視	
+S.abe_weak/3	S.abe_weak	初球から勝負にいく。打者の有効な弱点が見つかっており、早めの勝負を軸にした組み立てで布石を短縮する。	standard	目的から	状況重視	first
+S.abe_first/1	S.abe_first	早めの勝負を重んじるリード。初球からストライクを取りにいき、打席の主導権を握る。	standard	目的から	実行重視	
+S.abe_first/2	S.abe_first	{outs}で迎えた初球。早めの勝負型のリードで、まずストライクを奪って主導権を握りにいく。	standard	状況から	状況重視	
+S.abe_first/3	S.abe_first	走者{runners}で迎えた初球。早めの勝負を軸にした組み立てで、ストライクから入ることを狙い、主導権を取りにいく。	standard	状況から	データ重視	
+S.tan_setup/1	S.tan_setup	前の球はボール球。前球の伏線を重んじるリードで、次の決め球を生かすため、先に異なる軌道を見せておく。	standard	目的から	実行重視	prevResult=ball
+S.tan_setup/2	S.tan_setup	前の球がファウルになったところで、前球の伏線型のリードとして、決め球との軌道の違いを後で生かせるよう、別の軌道の球を先に見せる。	standard	条件つき	データ重視	prevResult=foul
+S.tan_setup/3	S.tan_setup	前の球は見逃しのストライク。前球の伏線を軸にした組み立てで、決め球と軌道の異なる球を先に見せ、次につなげる。	standard	状況から	状況重視	prevResult=strike
+S.tan_setup/4	S.tan_setup	前の球は空振り。前球の伏線を重んじる捕手として、決め球を生かすために、その前に違う軌道を見せておく。	standard	条件つき	実行重視	prevResult=swing
+S.tan_height/1	S.tan_height	前の球は高め。前球の伏線を重んじるリードで、目線の誘導を優先し、この球で高さを変える。	standard	状況から	実行重視	prevHigh
+S.tan_height/2	S.tan_height	前の球は低め。前球の伏線型のリードとして、打者の目線を動かすことを優先し、高さを変えていく。	standard	目的から	状況重視	prevLow
+S.tan_height/3	S.tan_height	前の球を空振りしたあと、前球の伏線を軸にした組み立てで、高さを変えて打者の目線を誘導することを優先する。	standard	条件つき	データ重視	prevResult=swing
+S.tan_height/4	S.tan_height	前の球はファウルでした。{count}、前球の伏線を重んじる捕手として、目線を誘導するために高さを変えます。	standard	条件つき	丁寧	prevResult=foul
+S.tan_reroute/1	S.tan_reroute	前の球が狙いから外れた。前球の伏線を重んじるリードだが、狙った意識の誘導が成り立たなかったため、決め球への道筋を組み直す。	standard	状況から	状況重視	prevMissed
+S.tan_reroute/2	S.tan_reroute	前の球は狙いから外れてボール球になった。前球の伏線型のリードで、布石が思うように成立しなかったため、決め球までの計画を組み直す。	standard	条件つき	データ重視	prevMissed,prevResult=ball
+S.tan_reroute/3	S.tan_reroute	前の球は狙いを外れ、ファウルになった。前球の伏線を軸にした組み立てで、意識の誘導が成り立たなかったため、決め球への経路を組み直す。	standard	状況から	実行重視	prevMissed,prevResult=foul
+S.tan_reroute/4	S.tan_reroute	{count}。前の球は狙ったところに行かず、意識づけの布石が成り立ちませんでした。前球の伏線を重んじる捕手として、組み立てを考え直します。	standard	目的から	丁寧	prevMissed
+S.tan_cycle/1	S.tan_cycle	前の球はボール球。前球の伏線を重んじるリードで、球種を交互に使うと読まれる可能性を考え、あえて{pitch}を続ける。	standard	比べ	データ重視	prevResult=ball
+S.tan_cycle/2	S.tan_cycle	前の球はファウル。前球の伏線型のリードとして、球種を交互に使うと予想される可能性に備え、{pitch}をもう一球続ける。	standard	目的から	実行重視	prevResult=foul
+S.tan_cycle/3	S.tan_cycle	前の球は見逃しのストライク。前球の伏線を軸にした組み立てで、球種が交互に来ると思われる可能性を逆手に取り、あえて{pitch}を続ける。	standard	条件つき	状況重視	prevResult=strike
+S.tan_cycle/4	S.tan_cycle	前の球は空振りでした。{count}、前球の伏線を重んじる捕手として、球種を交互に使うと思われる可能性を考え、{pitch}を続けます。	standard	状況から	丁寧	prevResult=swing
+S.fur_shrink/1	S.fur_shrink	弱点分析を重んじるリードだが、球種とコースの組合せは標本がまだ少ない。数字を過大に評価せず、{pitch}を選ぶ。	standard	比べ	データ重視	
+S.fur_shrink/2	S.fur_shrink	{count}。弱点分析型のリードでも、球種とコースを組み合わせた標本は少ないので、その評価を割り引いて{pitch}を選ぶ。	standard	状況から	実行重視	
+S.fur_shrink/3	S.fur_shrink	打席の1球目。弱点分析を軸にした組み立てでも、球種とコースの組合せごとの観測はまだ乏しく、過大評価を避けて{pitch}を選ぶ。	standard	条件つき	状況重視	first
+S.fur_shrink/4	S.fur_shrink	走者{runners}の場面。弱点分析を重んじる捕手でも、球種とコースを掛け合わせたデータは標本が少ないので、その数字に頼りすぎず{pitch}を選ぶ。	standard	状況から	データ重視	
+S.fur_shrink/5	S.fur_shrink	追い込んだ場面。弱点分析型のリードで、球種とコースの組合せの標本が少ない点を考え、過大評価をせずに{pitch}を選ぶ。	standard	状況から	実行重視	two
+S.fur_pitchweak/1	S.fur_pitchweak	弱点分析を重んじるリード。球種ごとの弱点の推定をもとに、{pitch}を優先する。	standard	目的から	データ重視	
+S.fur_pitchweak/2	S.fur_pitchweak	{count}。弱点分析型のリードで、球種別に見た打者の弱点の推定から{pitch}を選ぶ。	standard	状況から	実行重視	
+S.fur_pitchweak/3	S.fur_pitchweak	走者{runners}の場面。弱点分析を軸にした組み立てで、球種別の弱点推定が示す{pitch}を優先して使う。	standard	条件つき	状況重視	
+S.fur_pitchweak/4	S.fur_pitchweak	2ストライクと追い込んでいます。弱点分析を重んじる捕手として、球種別の弱点推定に沿って{pitch}を優先します。	standard	状況から	丁寧	two
+S.fur_joint/1	S.fur_joint	弱点分析を重んじるリード。球種とコースを組み合わせて見た打者の弱点を狙う。	standard	目的から	データ重視	
+S.fur_joint/2	S.fur_joint	{count}。弱点分析型のリードで、球種とコースの組合せから見える弱点を攻める。	standard	状況から	実行重視	
+S.fur_update/1	S.fur_update	弱点分析を重んじるリード。事前に苦手とみていた球に打者が対応してきた可能性があり、新しい推定に基づいて{pitch}を使う。	standard	状況から	データ重視	
+S.fur_update/2	S.fur_update	{count}。弱点分析型のリードで、苦手とされていた球への対応が改善した可能性を考え、推定を改めて{pitch}を選ぶ。	standard	比べ	実行重視	
+S.fur_update/3	S.fur_update	走者{runners}です。弱点分析を軸にした組み立てとして、事前に苦手とみた球への対応が良くなった可能性に備え、新しい推定から{pitch}を使います。	standard	条件つき	丁寧	
+S.joh_finish/1	S.joh_finish	2ストライクと追い込んだ。「失投幅を見て勝負」が持ち味の捕手として、決め球の失投リスクを比べたうえで{pitch}を選ぶ。	standard	状況から	実行重視	
+S.joh_finish/2	S.joh_finish	{count}。失投幅を見て勝負するリードで、決め球ごとの失投の危険を比較し、{pitch}を選ぶ。	standard	比べ	データ重視	
+S.joh_finish/3	S.joh_finish	前の球はファウル。主な型は「失投幅を見て勝負」で、追い込んだ今、決め球の失投リスクを比べて{pitch}を選ぶ。	standard	条件つき	状況重視	prevResult=foul
+S.joh_margin/1	S.joh_margin	失投幅を見て勝負するリード。狙いを外れて甘く入った場合の損失まで比べ、長打につながりにくい球を選ぶ。	standard	比べ	データ重視	
+S.joh_margin/2	S.joh_margin	{count}。主な型は「失投幅を見て勝負」。失投したときの大きな損失も見込んで、長打になりにくい球を選ぶ。	standard	状況から	実行重視	
+S.joh_margin/3	S.joh_margin	走者{runners}。「失投幅を見て勝負」型のリードで、狙いから外れても大きな損失になりにくい球を選ぶ。	standard	条件つき	状況重視	
+S.joh_margin/4	S.joh_margin	打席の1球目。失投幅を見て勝負する捕手として、狙いが外れたときに長打を招きにくい球から入る。	standard	状況から	実行重視	first
+S.joh_attack/1	S.joh_attack	ストライク先行のカウント。失投幅を見て勝負するリードで、危険度が許容範囲に収まるとみて、積極的に勝負する。	standard	状況から	実行重視	
+S.joh_attack/2	S.joh_attack	{count}。「失投幅を見て勝負」型のリードとして、危険度を許容できる範囲と判断し、積極的に攻める。	standard	条件つき	データ重視	
+S.joh_miss/1	S.joh_miss	前の球が狙いから外れた。失投幅を見て勝負するリードで、その外れた方向を踏まえ、要求する位置を修正する。	standard	状況から	実行重視	prevMissed
+S.joh_miss/2	S.joh_miss	前の球は狙ったところに行かなかった。{count}、「失投幅を見て勝負」型のリードとして、失投の方向を踏まえて要求位置を直す。	standard	条件つき	データ重視	prevMissed
+S.joh_miss/3	S.joh_miss	走者{runners}で、前の球が狙いからずれました。主な型の「失投幅を見て勝負」に沿って、ずれた向きを踏まえ要求の位置を修正します。	standard	目的から	丁寧	prevMissed
+S.aik_tie/1	S.aik_tie	状況適応を重んじるリード。候補どうしの差は小さく、いまの配球方針に合う{pitch}を使う。	standard	比べ	データ重視	
+S.aik_tie/2	S.aik_tie	{count}。状況適応型のリードで、候補間の差がわずかなため、現在の方針と食いちがわない{pitch}を選ぶ。	standard	状況から	実行重視	
+S.aik_tie/3	S.aik_tie	打席の初球。状況適応を軸にした組み立てで、候補の差がほとんどないので、配球方針と整合する{pitch}から入る。	standard	状況から	状況重視	first
+S.aik_tie/4	S.aik_tie	走者{runners}。状況適応を重んじる捕手として、候補の間に大きな差がないため、今の方針に沿った{pitch}を使う。	standard	条件つき	状況重視	
+S.aik_tie/5	S.aik_tie	追い込んだ場面。状況適応型のリードで、候補の優劣がほぼ並ぶため、配球方針との整合を優先して{pitch}を選ぶ。	standard	比べ	実行重視	two
+S.aik_runner/1	S.aik_runner	走者{runners}。状況適応を重んじるリードで、この走者の状況に合わせて、打たせる打球の目標を切り替える。	standard	状況から	状況重視	
+S.aik_runner/2	S.aik_runner	併殺が取れる場面。状況適応型のリードとして、走者の状況に合わせて打球の目標を変える。	standard	条件つき	実行重視	dpPossible
+S.aik_runner/3	S.aik_runner	三塁に走者がいる。状況適応を軸にした組み立てで、走者状況に応じて狙う打球を変更する。	standard	状況から	データ重視	r3
+S.aik_runner/4	S.aik_runner	満塁の場面。主な型の状況適応に沿い、この走者の状況に合わせて打球の目標を切り替える。	standard	状況から	状況重視	loaded
+S.aik_batter/1	S.aik_batter	前の球は空振り。状況適応を重んじるリードで、打者の反応に合わせて配球の比重を変える。	standard	状況から	実行重視	prevResult=swing
+S.aik_batter/2	S.aik_batter	前の球はファウル。状況適応型のリードとして、打者の反応を見て配球の重みを変えていく。	standard	条件つき	データ重視	prevResult=foul
+S.aik_batter/3	S.aik_batter	前の球を見逃してストライクとなったあと、状況適応を軸にした組み立てで、打者の反応に応じて配球の比重を動かす。	standard	条件つき	状況重視	prevResult=strike
+S.aik_batter/4	S.aik_batter	前の球はボール球でした。{count}、状況適応を重んじる捕手として、打者の反応に合わせて配球の比重を変えます。	standard	目的から	丁寧	prevResult=ball
+S.hos_similar/1	S.hos_similar	事前スカウトを重んじるリード。球質の近い投手との対戦データを参考に、{pitch}を選ぶ。	standard	目的から	データ重視	
+S.hos_similar/2	S.hos_similar	{count}。事前スカウト型のリードで、この投手と球質が似た投手の対戦記録をもとに{pitch}を選ぶ。	standard	状況から	データ重視	
+S.hos_similar/3	S.hos_similar	打席の1球目。事前スカウトを軸にした組み立てで、球質の近い投手の対戦データを手がかりに{pitch}から入る。	standard	状況から	実行重視	first
+S.hos_similar/4	S.hos_similar	走者{runners}です。主な型は事前スカウトで、似た球質の投手との対戦データを踏まえて{pitch}を選びます。	standard	条件つき	丁寧	
+S.hos_prior/1	S.hos_prior	事前スカウトを重んじるリード。事前の分析で有効とされた{pitch}を試してみる。	standard	目的から	実行重視	
+S.hos_prior/2	S.hos_prior	{count}。事前スカウト型のリードで、スカウティングの資料で有効と出ていた{pitch}を試す。	standard	状況から	データ重視	
+S.hos_prior/3	S.hos_prior	打席の1球目。事前スカウトを軸にした組み立てで、事前の資料が有効と示した{pitch}を試す。	standard	条件つき	状況重視	first
+S.hos_prior/4	S.hos_prior	走者{runners}の場面です。事前スカウトを重んじる捕手として、事前の調べで効果があるとされた{pitch}を試します。	standard	状況から	丁寧	
+S.hos_observe/1	S.hos_observe	前の球は空振り。事前スカウトを重んじるリードで、当日の反応を事前の評価と照らし合わせる。	standard	状況から	データ重視	prevResult=swing
+S.hos_observe/2	S.hos_observe	前の球はファウル。事前スカウト型のリードとして、この日の打者の反応を事前評価と比べながら配球する。	standard	条件つき	状況重視	prevResult=foul
+S.hos_observe/3	S.hos_observe	前の球は見逃しのストライク。事前スカウトを軸にした組み立てで、当日の反応と事前の評価を比較していく。	standard	状況から	実行重視	prevResult=strike
+S.hos_observe/4	S.hos_observe	前の球はボール球でした。{count}、事前スカウトを重んじる捕手として、当日の反応を事前評価と比べます。	standard	目的から	丁寧	prevResult=ball
+S.hos_recent/1	S.hos_recent	事前スカウトを重んじるリード。最近の対戦で見えた傾向を、事前の評価に反映させる。	standard	目的から	データ重視	
+S.hos_recent/2	S.hos_recent	{count}。事前スカウト型のリードで、直近の対戦傾向を事前評価に織り込んで要求する。	standard	状況から	実行重視	
