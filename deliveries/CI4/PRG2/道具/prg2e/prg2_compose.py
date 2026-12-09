@@ -18,11 +18,12 @@ def p12(qdir, outF, quiet):
     hd = {'new': os.environ.get('PRG2_HD', 'headless172'), 'base': 'headless171f'}   # 計画 §10 D36 の追記：版のヘッドレスは prg2_env.sh の値（headless172b）。無ければ headless172
     # 前の行の土台：計画 §10 D31（前は headless171e＝D29、headless171c＝D28）   # PRG-2（計画 §10 D22：O57zh4。土台 PRG-1 の O57zh3b）
     runs = {}
+    K = int(os.environ.get('PRG2_P12_K', '3'))   # D45：回数（prg2_quiet.sh が 5 を渡す。前の版は 3）
     for tag, h, m in (('base_nocall', hd['base'], 'nocall'), ('new_nocall', hd['new'], 'nocall'), ('new_call', hd['new'], 'call')):
-        runs[tag] = [load(os.path.join(qdir, f'perf_{h}_{m}_{k}.json')) for k in (1, 2, 3)]
+        runs[tag] = [load(os.path.join(qdir, f'perf_{h}_{m}_{k}.json')) for k in range(1, K + 1)]
     ok = all(all(v) for v in runs.values())
     med = lambda tag, key: statistics.median([x[key] for x in runs[tag]]) if ok else None
-    o = {'quiet': int(quiet), 'complete': ok}
+    o = {'quiet': int(quiet), 'complete': ok, 'k': K}
     for tag in runs:
         o[tag] = {'cpuMs': [x and x.get('cpuMs') for x in runs[tag]], 'ms': [x and x.get('ms') for x in runs[tag]],
                   'games': [x and x.get('games') for x in runs[tag]], 'calls': [x and x.get('calls') for x in runs[tag]],
@@ -34,16 +35,16 @@ def p12(qdir, outF, quiet):
     else:
         o['ratioCpu'] = None; o['ratioWall'] = None
     sb = [x.get('saveBytes') for v in runs.values() for x in v if x]
-    o['saveBytesAllSame'] = (len(sb) == 9 and len(set(sb)) == 1) if sb else None
+    o['saveBytesAllSame'] = (len(sb) == 3 * K and len(set(sb)) == 1) if sb else None
     o['saveBytes'] = sorted(set(sb)) if sb else None
     gm = [x.get('games') for v in runs.values() for x in v if x]
-    o['gamesAllSame'] = (len(gm) == 9 and len(set(gm)) == 1) if gm else None
+    o['gamesAllSame'] = (len(gm) == 3 * K and len(set(gm)) == 1) if gm else None
     row, mem = load(os.path.join(qdir, 'row.json')), load(os.path.join(qdir, 'mem.json'))
     o['row'] = row; o['mem'] = mem
     o['rowP99Ms'] = row['rowMs']['p99'] if row and row.get('rowMs') else None
     o['memJudgeMB'] = mem.get('judgeMB') if mem else None
-    o['note'] = ('時間は新しいシーズン（巨人・strict・種 601・2004）を自分の試合1試合ずつシーズンの終わりまで。1回ごとに別のプロセス、順を周ごとに入れかえて3周。'
-                 '比は3回の中央値どうし。判定は CPU 時間の比（ratioCpu）、実時間の比（ratioWall）は参考。quiet=0（静かにならず測らない）のとき比は null')
+    o['note'] = ('時間は新しいシーズン（巨人・strict・種 601・2004）を自分の試合1試合ずつシーズンの終わりまで。1回ごとに別のプロセス、順を周ごとに入れかえて K 周（D45 は 5 組のラテン方格）。'
+                 '比は K 回の中央値どうし。判定は CPU 時間の比（ratioCpu）、実時間の比（ratioWall）は参考。quiet=0（静かにならず測らない）のとき比は null')
     json.dump(o, open(outF, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('PRG2_COMPOSE p12', json.dumps({'quiet': o['quiet'], 'ratioCpu': o['ratioCpu'], 'ratioWall': o['ratioWall'], 'saveBytesAllSame': o['saveBytesAllSame'],
                                           'rowP99Ms': o['rowP99Ms'], 'memJudgeMB': o['memJudgeMB']}, ensure_ascii=False))
