@@ -52,7 +52,7 @@ S.tan_deceive/2	S.tan_deceive	{count}、前の球はボール球で、前球の�
 S.tan_deceive/3	S.tan_deceive	前の球は見逃しのストライクで、打者が同じ球種を待つ可能性があるなら、前球の伏線を軸にした組み立てで、その予測を外す球種を選ぶ。	standard	条件つき	状況重視	prevResult=strike
 S.tan_deceive/4	S.tan_deceive	前の球は空振りで、前球の伏線を重んじる捕手として、打者の球種の読みが偏っている可能性を突き、別の球種を使います。	standard	状況から	丁寧	prevResult=swing
 S.tan_samecount/1	S.tan_samecount	前の球はボール球で、前球の伏線を重んじるリードとして、前の打席の同じカウントで投げた配球を伏線と見なし、今回はそれと異なる{pitch}を使う。	standard	目的から	実行重視	prevResult=ball
-S.tan_samecount/2	S.tan_samecount	{count}、前の球はファウルで、前の打席にもこのカウントがあったので、前球の伏線型のリードとして、そのときの配球を逆手に取り、異なる{pitch}を選ぶ。	standard	状況から	データ重視	prevResult=foul
+S.tan_samecount/2	S.tan_samecount	{count}、前の球はファウルで、前球の伏線型のリードとして、前の打席の同じカウントでの配球を逆手に取り、異なる{pitch}を選ぶ。	standard	状況から	データ重視	prevResult=foul
 S.tan_samecount/3	S.tan_samecount	前の球は見逃しのストライクで、前の打席の同じカウントの記憶が打者に残っているなら、前球の伏線を軸にした組み立てでそれを利用し、ちがう{pitch}にする。	standard	条件つき	状況重視	prevResult=strike
 S.tan_samecount/4	S.tan_samecount	前の球は空振りで、前球の伏線を重んじる捕手として、前の打席で同じカウントのときに使った配球を踏まえ、今回は異なる{pitch}を選びます。	standard	状況から	丁寧	prevResult=swing
 S.tan_risk/1	S.tan_risk	前の球はボール球で、前球の伏線を重んじるリードでも、この場面で布石を重ねる危険は大きいので、伏線づくりを切り上げ、すぐに勝負へ移る。	standard	条件つき	状況重視	prevResult=ball
@@ -61,24 +61,24 @@ S.tan_risk/3	S.tan_risk	前の球は見逃しのストライクで、重要な�
 S.tan_risk/4	S.tan_risk	前の球は空振りで、満塁のこの場面では伏線を張る間の危険が重いので、前球の伏線を重んじる捕手でも、ここは勝負を急ぎます。	standard	状況から	丁寧	prevResult=swing,loaded
 S.tan_out/1	S.tan_out	前の球はファウルで、前球の伏線を重んじるリードだが、ここは打者の意識を誘う配球より目の前のアウトが大事なので、{pitch}で勝負する。	standard	目的から	実行重視	prevResult=foul
 S.tan_out/2	S.tan_out	前の球はボール球になり、終盤の接戦のここは、前球の伏線型のリードとして意識づけを続けたいところだが、このアウト一つを優先して{pitch}で打ち取りにいく。	standard	状況から	データ重視	prevResult=ball,close,late
-S.tan_out/3	S.tan_out	{count}、前の球は見逃しのストライクで、重要な場面なら前球の伏線を軸にした組み立てでも、布石の積み重ねより目先のアウトを取りにいき、{pitch}を選ぶ。	standard	条件つき	状況重視	prevResult=strike
+S.tan_out/3	S.tan_out	{count}、前の球は見逃しのストライクで、重要な場面なので、前球の伏線を軸にした組み立てでも布石の積み重ねより目先のアウトを取りにいき、{pitch}を選ぶ。	standard	条件つき	状況重視	prevResult=strike
 S.tan_out/4	S.tan_out	走者{runners}、前の球は空振りで、前球の伏線を重んじる捕手ですが、ここでは打者の意識づけより目の前のアウト一つを取ることを優先し、{pitch}で勝負します。	standard	状況から	丁寧	prevResult=swing
 S.tan_finish/1	S.tan_finish	前の球は空振りで、前球の伏線を重んじるリードとして、ここまで重ねた布石を土台に決め球へ移る。	standard	目的から	実行重視	prevResult=swing
 S.tan_finish/2	S.tan_finish	前の球は見逃しのストライクで追い込んだので、前球の伏線型のリードとして、積み上げてきた伏線の仕上げに決め球を使う。	standard	状況から	データ重視	prevResult=strike,two
 S.tan_finish/3	S.tan_finish	前の球はファウルで、2ストライクのいま、前球の伏線を軸にした組み立てとして布石の段階を終え、決め球で勝負する。	standard	条件つき	状況重視	prevResult=foul,two
 S.tan_finish/4	S.tan_finish	{count}、前の球は空振りでした。前球の伏線を重んじる捕手として、ここまでの配球で張った伏線を回収するように、決め球を投じます。	standard	状況から	丁寧	prevResult=swing
 S.tan_memory/1	S.tan_memory	前の球はボール球で、前球の伏線を重んじるリードらしく、前の打席の配球を伏線として使い、打者の意表を突く。	standard	目的から	実行重視	prevResult=ball
-S.tan_memory/2	S.tan_memory	{count}、前の球はファウルで、この打者とは前の打席でも対戦しているので、前球の伏線型のリードとして、そのときの配球の記憶を逆手に取り、意表を突く球を選ぶ。	standard	状況から	データ重視	prevResult=foul
+S.tan_memory/2	S.tan_memory	{count}、前の球はファウルで、前球の伏線型のリードとして、前の打席の配球の記憶を逆手に取り、意表を突く球を選ぶ。	standard	状況から	データ重視	prevResult=foul
 S.tan_memory/3	S.tan_memory	前の球は見逃しのストライクで、前の打席に見せた配球もあるので、前球の伏線を軸にした組み立てとして、その印象の裏をかく球を選ぶ。	standard	条件つき	状況重視	prevResult=strike
 S.tan_memory/4	S.tan_memory	走者{runners}、前の球は空振りで、前球の伏線を重んじる捕手として、前の打席でどう攻めたかを踏まえ、打者の予想を外す球を選びます。	standard	状況から	丁寧	prevResult=swing
 S.tan_reverse/1	S.tan_reverse	この打者は直球によく振ってきているので、前球の伏線を重んじるリードとして、速い球に狙いが偏った可能性を逆手に取り、遅い球を選ぶ。前の球はファウルだった。	standard	目的から	実行重視	prevResult=foul
-S.tan_reverse/2	S.tan_reverse	直球への反応が目立つ打者なので、前球の伏線型のリードとして、狙いが偏っている可能性の逆を突く遅い球を選ぶ。前の球はボール球で、カウントは{count}。	standard	状況から	データ重視	prevResult=ball
+S.tan_reverse/2	S.tan_reverse	{count}のここは、直球への反応が目立つ打者なので、前球の伏線型のリードとして、狙いが偏っている可能性の逆を突く遅い球を選ぶ。前の球はボール球だった。	standard	状況から	データ重視	prevResult=ball
 S.tan_reverse/3	S.tan_reverse	打者の振る球が直球に偏っているなら、前球の伏線を軸にした組み立てでその逆を選び、遅い球を投げさせる。前の球は見逃しのストライクだった。	standard	条件つき	状況重視	prevResult=strike
 S.tan_reverse/4	S.tan_reverse	これまでの打者の振り方は直球寄りなので、前球の伏線を重んじる捕手として、その流れの逆をいく遅い球を選びます。前の球は空振りでした。	standard	状況から	丁寧	prevResult=swing
 S.fur_uncertain/1	S.fur_uncertain	弱点分析を重んじるリードだが、この打者の観測はまだ少なく弱点の見立てが固まっていないので、危険の小さい球を選んで反応を見る。	standard	目的から	データ重視	
 S.fur_uncertain/2	S.fur_uncertain	{count}。弱点分析型のリードでも、数球の観測では推定がぶれやすい。打たれても痛手の小さい観察用の球を選ぶ。	standard	状況から	実行重視	
 S.fur_uncertain/3	S.fur_uncertain	走者{runners}。弱点分析を軸にした組み立てだが、推定の不確かさが大きい。ここはリスクを抑えた球で打者の反応を集める。	standard	条件つき	状況重視	
-S.fur_uncertain/4	S.fur_uncertain	打席の初球はこの対戦の観測がまだ少ないので、弱点分析を重んじる捕手として推定の不確かさを見込み、危険の小さい球で様子を確かめます。	standard	状況から	丁寧	first
+S.fur_uncertain/4	S.fur_uncertain	打席の初球で、この対戦の観測がまだ少ないので、弱点分析を重んじる捕手として推定の不確かさを見込み、危険の小さい球で様子を確かめます。	standard	状況から	丁寧	first
 S.fur_first/1	S.fur_first	弱点分析を重んじるリードで、観測で見つけた打者の弱点は確度が高いので、初球からそこを攻める。	standard	目的から	データ重視	first
 S.fur_first/2	S.fur_first	走者{runners}で迎えた初球。弱点分析型のリードとして、これまでの観測ではっきりした弱点を、打席の入りから突く。	standard	状況から	実行重視	first
 S.fur_first/3	S.fur_first	{outs}、打席の1球目。弱点の見立てに確かな裏付けがあるなら、弱点分析を軸にした組み立てで、最初の球から勝負をかける。	standard	条件つき	状況重視	first
@@ -148,10 +148,9 @@ S.nis_route/2	S.nis_route	{count}。アウトから逆算する考えで、ア�
 S.nis_route/3	S.nis_route	走者{runners}。布石を置ける段階なので、アウトから逆算する捕手として、アウトまでの配球経路を比べ、安全な経路を選ぶ。	standard	条件つき	状況重視	
 S.nis_route/4	S.nis_route	{outs}の場面です。アウトから逆算し、打ち取るまでの組み立てを複数比べたうえで、リスクの小さい経路を選びます。	standard	状況から	丁寧	
 S.nis_strikeout/1	S.nis_strikeout	アウトから逆算するリードで、三振という結末からさかのぼって経路を比べ、追い込んだ今は{pitch}を使う手が有効と判断する。	standard	目的から	データ重視	two
-S.nis_strikeout/2	S.nis_strikeout	{count}のここは、アウトから逆算型の捕手として、三振を奪う道筋を何通りか検討し、このカウントで{pitch}を投じる方が効くと判断する。	standard	状況から	実行重視	
 S.nis_strikeout/3	S.nis_strikeout	走者{runners}。三振までの道のりを逆にたどって比べれば、今のカウントでは{pitch}が有効になる。アウトから逆算した判断だ。	standard	条件つき	状況重視	
 S.nis_strikeout/4	S.nis_strikeout	{outs}、打者を追い込んでいます。アウトから逆算する捕手として、三振への経路を見比べ、ここで{pitch}を使う方を選びます。	standard	状況から	丁寧	two
-S.sat_foul_open/1	S.sat_foul_open	前の球はファウルだったが、仮説の更新を重んじるリードでも、ファウル一つでは狙い球の仮説を書きかえる決め手にならないので、安全な{pitch}でもう少し反応を集める。	standard	目的から	データ重視	prevResult=foul
+S.sat_foul_open/1	S.sat_foul_open	前の球はファウルで、仮説の更新を重んじるリードでも、ファウル一つでは狙い球の仮説を書きかえる決め手にならないので、安全な{pitch}でもう少し反応を集める。	standard	目的から	データ重視	prevResult=foul
 S.sat_foul_open/2	S.sat_foul_open	{count}、前の球はファウル。仮説の更新を重んじるリードとして、向きの分からないファウルからは結論を出さず、危険の小さい{pitch}で反応を確かめ直す。	standard	状況から	実行重視	prevResult=foul
 S.sat_foul_open/3	S.sat_foul_open	走者{runners}。前の球のファウルからは、打者の狙い球までは読み取れない。仮説の更新を軸にした組み立てで、安全な{pitch}を使ってこの球への反応を見る。	standard	条件つき	状況重視	prevResult=foul
 S.sat_foul_open/4	S.sat_foul_open	{outs}の場面で、前の球はファウルでした。仮説の更新を重んじる捕手として、この一打だけで見立ては変えず、安全な{pitch}で材料を増やします。	standard	状況から	丁寧	prevResult=foul

@@ -16,6 +16,10 @@
 #        (11) 状況の差し込み（{count}・{outs}・{runners}・{inning}）は、規則の条件か requires にかかわる時だけ、種類のちがいに数える。
 #        (12) 1つの規則・段に足す文面は 6 まで（意味ごとの 6 は残す）。(13) 最初の文に規則の判断（選ぶ球・コースの差し込みか判断の語）がある。
 #        (14) {pitch}・{agPitch} と同じ文に球種の名前を書かない（「フォークの代わりに{pitch}」）。
+#  版5（2026-12-09。W13 の審査〔審査_W13_R.tsv・審査_W13_S.tsv〕の drop 5 が通っていた抜け穴。厳しくする向きだけ。計画 §10 D33）：
+#        (15) 状況の差し込みの値が規則の条件か requires で一つに決まるとき（count：first・cnt=…、outs：outs=…、runners：loaded・条件 firstThird・secondOnly）は、種類のちがいに数えない。
+#        (16) (13) は、最初の文から型の名前（STYLE_NAMES）を除いた文でも通ることを求める（今の (13) と両方）。
+#        (17) 文面の印が、むすんだ規則にすでにある文面（既存と、先に通った文面）の印にふくまれる（同じか少ないだけ）なら言いかえとして落とす（(9) の「同じ」を「ふくまれる」に広げる）。
 #  書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 import sys, os, re, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -73,11 +77,32 @@ def ctx_relevant(slot, grounds):
     return any(g in at or g.startswith(pre) for g in grounds) if pre else any(g in at for g in grounds)
 
 
+FIXED_RUN_CONDS = {'firstThird', 'secondOnly'}   # 走者の形がちょうど決まる 1035 の条件（エンジンの bit === 5・bit === 2）。loaded は原子で見る
+
+
+def ctx_fixed(slot, grounds, conds):
+    """版5(15)：差し込みの値が規則の条件か requires で一つに決まる"""
+    if slot == 'count': return 'first' in grounds or any(g.startswith('cnt=') for g in grounds)
+    if slot == 'outs': return any(g.startswith('outs=') for g in grounds)
+    if slot == 'runners': return 'loaded' in grounds or bool(set(conds or []) & FIXED_RUN_CONDS)
+    return False
+
+
 def rule_sig(codes, a, req, text):
-    """(9)(11)：規則 a から見た文面の印（足す事実の原子＝requires から規則の条件で決まる物を除く, 種類のちがいに数える差し込み）"""
-    imp = implied(codes, a); grounds = imp | set(req)
-    sl = frozenset(x for x in L.slots_of(text) if x not in CTX_SLOTS or ctx_relevant(x, grounds))
+    """(9)(11)(15)：規則 a から見た文面の印（足す事実の原子＝requires から規則の条件で決まる物を除く, 種類のちがいに数える差し込み）"""
+    imp = implied(codes, a); grounds = imp | set(req); conds = codes[a][4] or []
+    sl = frozenset(x for x in L.slots_of(text) if x not in CTX_SLOTS or (ctx_relevant(x, grounds) and not ctx_fixed(x, grounds, conds)))
     return (frozenset(x for x in req if x not in imp), sl)
+
+
+def sig_within(x, y):
+    """版5(17)：印 x が印 y にふくまれる（足す事実も種類のちがいに数える差し込みも y の部分）"""
+    return x[0] <= y[0] and x[1] <= y[1]
+
+
+def strip_style(text):
+    for n in STYLE_NAMES: text = text.replace(n, '')
+    return text
 
 
 def first_judges(text):
@@ -143,6 +168,7 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
             if k: dupA[k] += 1; rej.append((vid, '重複の門（むすんだ規則の既存の文面）：' + k)); continue
         # 版4（D30 の13・14）
         if not first_judges(text): rej.append((vid, '版4(13)：最初の文に規則の判断が無い（短文の表示は最初の文だけ）')); continue
+        if not first_judges(strip_style(text)): rej.append((vid, '版5(16)：最初の文の判断の語が型の名前の中だけ（型の名前を除くと判断が無い）')); continue
         pc = pitch_name_clash(text)
         if pc: rej.append((vid, '版4(14)：{pitch}・{agPitch} と同じ文に球種の名前：' + pc[0])); continue
         keepV.append(v)
@@ -162,6 +188,8 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
         sg = {a: rule_sig(codes, a, req, text) for a in anc}
         hit = [a for a in anc if sg[a] in rsig[a]]
         if hit: dup['言いかえ（規則ごと）'] += 1; rej3.append((vid, '版4(9)(11)：言いかえだけ（むすんだ規則 ' + ','.join(hit) + ' の文面と、足す事実も種類のちがいに数える差し込みも同じ）')); continue
+        sub = [a for a in anc if any(sig_within(sg[a], y) for y in rsig[a])]
+        if sub: dup['言いかえ（ふくまれる）'] += 1; rej3.append((vid, '版5(17)：言いかえだけ（むすんだ規則 ' + ','.join(sub) + ' にある文面の印に、足す事実も差し込みもふくまれる）')); continue
         full = [a for a in anc if per[(a, tier)] >= MAX_PER_RULE_TIER]
         if full: rej3.append((vid, f'版4(12)：1つの規則・段に足す文面が {MAX_PER_RULE_TIER} をこえる：' + ','.join(full))); continue
         for a in anc: rsig[a].add(sg[a]); per[(a, tier)] += 1
@@ -254,7 +282,29 @@ def selftest(engine_js):
     r10 = dict(rj10)
     assert all('版4(10)' in r10.get(k, '') for k in ('C.t_impl', 'G.t_impl', 'F.t_empty')) and '版4(10)' not in r10.get('S.t_cs', ''), rj10
     got |= {'C.t_para/1', 'R.12cap', 'C.t_impl', 'G.t_impl', 'F.t_empty'}
-    print('SELFTEST_OK', len(okM), sorted(got), 'O.t_new 通過', 'S.t_cs は (10) を通る')
+    # 版5（D33）
+    # (15)：条件 c02 の規則では {count} の値が決まるので、印に入らない。cnt の決まらない規則（wp）では入る。走者の形が決まる条件では {runners} も入らない
+    c02 = 'count_02_edge_finish'; assert 'c02' in codes[c02][4], codes[c02][4]
+    assert rule_sig(codes, c02, [], '{count}で{pitch}を選ぶ。') == rule_sig(codes, c02, [], '{pitch}を選ぶ。')
+    assert rule_sig(codes, wp, ['two'], '{count}で{pitch}を選ぶ。') != rule_sig(codes, wp, ['two'], '{pitch}を選ぶ。')
+    assert rule_sig(codes, 'runner_loaded', [], '走者{runners}で選ぶ。') == rule_sig(codes, 'runner_loaded', [], '選ぶ。')
+    v15 = 'R.' + c02 + '/91'
+    _, okV15, rj15, _ = gate2(R, [], [VV(v15, 'R.' + c02, '{count}でも考えは変えず、{pitch}で外の際を攻めていく。')])
+    assert not okV15 and '版4(9)' in dict(rj15).get(v15, ''), rj15
+    # (16)：最初の文の判断の語が型の名前（早めの勝負）の中だけなら落ちる。型の名前の外に判断の語があれば通る
+    k1r = [r[0] for r in R if r[2] == 1 and r[3] == 'request'][0]
+    m16 = [MM('S.t_name', k1r, 'cStyle=1,prevResult=swing')]
+    v16 = [VV('S.t_name/1', 'S.t_name', '早めの勝負を重んじるリード。前の球の空振りを見て、{zone}へ{pitch}を投げこむ。'),
+           VV('S.t_name/2', 'S.t_name', '早めの勝負を重んじるリードで、前の球の空振りを見て{pitch}で攻める。')]
+    _, okV16, rj16, _ = gate2(R, m16, v16)
+    assert '版5(16)' in dict(rj16).get('S.t_name/1', '') and 'S.t_name/2' in {v['variantId'] for v in okV16}, (rj16, okV16)
+    # (17)：既存の文面の差し込み {finishPitch} を言葉に開いただけ（印が既存の印にふくまれる）なら落ちる。条件から決まらない原子（behind）を足せば通る
+    sf = 'setup_fast'; assert all(L.slots_of(t) == ['finishPitch'] for _, t in codes[sf][6])
+    _, okV17, rj17, dup17 = gate2(R, [], [VV('R.' + sf + '/91', 'R.' + sf, '最後は遅い球で仕留める組み立てなので、いまは直球を見せておく。'),
+                                         VV('R.' + sf + '/92', 'R.' + sf, 'ボール先行のカウントで、遅い球を決め球の候補に据えたうえで、ここは直球を見せる。', 'behind')])
+    assert '版5(17)' in dict(rj17).get('R.' + sf + '/91', '') and [v['variantId'] for v in okV17] == ['R.' + sf + '/92'] and dup17['言いかえ（ふくまれる）'] == 1, (rj17, okV17)
+    got |= {v15, 'S.t_name/1', 'R.' + sf + '/91'}
+    print('SELFTEST_OK', len(okM), sorted(got), 'O.t_new 通過', 'S.t_cs は (10) を通る', 'S.t_name/2・R.setup_fast/92 は版5を通る')
 
 
 if __name__ == '__main__':

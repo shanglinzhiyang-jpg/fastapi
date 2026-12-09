@@ -132,7 +132,7 @@ R.slider_to_fast/24	R.slider_to_fast	横の変化を見せたあとなので、�
 R.slider_to_fast/25	R.slider_to_fast	直球で軌道を変えます。走者{runners}の場面で、横の変化はすでに見せてあります。	standard	目的から	丁寧	
 R.seq_break_direction_reverse/21	R.seq_break_direction_reverse	追い込んだ場面で、直前とは逆の方向へ曲がる見込みの{pitch}で打者の軌道の予測を外す。	standard	状況から	実行重視	two
 R.seq_break_direction_reverse/22	R.seq_break_direction_reverse	{count}。{pitch}は直前と違う向きに変化する見込みがあり、軌道の予測を外せる。	standard	状況から	データ重視	
-R.seq_break_direction_reverse/23	R.seq_break_direction_reverse	変化の向きが異なる{pitch}を使い、打者の軌道の予測を外す。前の球はスライダーだった。	standard	状況から	状況重視	prevType=sl
+R.seq_break_direction_reverse/23	R.seq_break_direction_reverse	直前の球とは変化の向きが異なる{pitch}を使い、打者の軌道の予測を外す。前の球はスライダーだった。	standard	状況から	状況重視	prevType=sl
 R.seq_break_direction_reverse/24	R.seq_break_direction_reverse	軌道の予測を外しにいく。前の球がシュートだったので、反対方向へ変化する{pitch}を選ぶ。	standard	目的から	実行重視	prevType=sh
 R.fast_to_change/21	R.fast_to_change	追い込んで直球に合わせる意識を持たせたところで、チェンジアップを投げて緩急で揺さぶる。	standard	状況から	実行重視	two
 R.fast_to_change/22	R.fast_to_change	{count}。直球でタイミングを意識させてあり、ここはチェンジアップの緩急を使う。	standard	状況から	データ重視	
@@ -142,7 +142,7 @@ R.seq_horizontal_same_height/21	R.seq_horizontal_same_height	追い込んだ場�
 R.seq_horizontal_same_height/22	R.seq_horizontal_same_height	{count}。同じ高さを保ちながら、反対側の{zone}を使って打者の打点を動かす。	standard	状況から	データ重視	
 R.seq_horizontal_same_height/23	R.seq_horizontal_same_height	前の球は内角だったので、高さを変えずに打点をずらせる反対側の{zone}を使う。	standard	状況から	状況重視	prevInner
 R.seq_horizontal_same_height/24	R.seq_horizontal_same_height	反対側の{zone}へ投げる。前の球が外角だったので、高さは保ったまま打点を変えにいく。	standard	目的から	実行重視	prevOuter
-R.prior_small/21	R.prior_small	追い込んだ場面だが、過去の対戦情報が少ないので、事前の評価だけに頼らず、今回の反応も合わせて判断する。	standard	状況から	データ重視	two
+R.prior_small/21	R.prior_small	追い込んだ場面で、過去の対戦情報が少ないので、事前の評価だけに頼らず、今回の反応も合わせて判断する。	standard	状況から	データ重視	two
 R.prior_small/22	R.prior_small	{count}。この打者との過去の対戦はわずかで、事前評価と今回の反応の両方を材料にする。	standard	状況から	データ重視	
 R.prior_small/23	R.prior_small	{outs}の場面。前の打席までの対戦情報は少数にとどまり、事前評価に今回の反応を加えて組み立てる。	standard	条件つき	状況重視	
 R.fast_to_fork/22	R.fast_to_fork	追い込んだ場面で直球を意識させてあるので、フォークを投げて速度と落差を利用する。	standard	状況から	状況重視	two

@@ -6,7 +6,7 @@ S.hid_keep/4	S.hid_keep	前の球は見逃しのストライクで、投手の�
 S.hid_basic/1	S.hid_basic	投手の立て直しを優先するリード。難しい球への不安が大きいので、基本となる球に戻す。	standard	目的から	実行重視	
 S.hid_basic/3	S.hid_basic	{outs}。難しい球への不安が高い今は、投手の立て直し型のリードで、基本球を中心に組み直す。	standard	条件つき	データ重視	
 S.hid_basic/4	S.hid_basic	{inning}、難しい球を求めるより基本の球へ戻すのが、投手の立て直しを重んじる捕手の判断です。不安の大きい球は避けます。	standard	比べ	丁寧	
-S.hid_young/1	S.hid_young	投手の立て直しを重んじる捕手として、経験の浅い投手には実行しやすい球を要求する。	standard	目的から	状況重視	
+S.hid_young/1	S.hid_young	経験の浅い投手なので、投手の立て直しを重んじる捕手として、実行しやすい球を要求する。	standard	目的から	状況重視	
 S.hid_young/2	S.hid_young	{count}。投手の立て直しを重んじるリード。経験の浅い投手なので、狙いどおり投げやすい球を要求する。	standard	状況から	実行重視	
 S.hid_young/3	S.hid_young	走者{runners}の場面。投手の立て直しを重んじる捕手として、経験の少ない投手には実行しやすい球を求める。	standard	条件つき	データ重視	
 S.hid_young/4	S.hid_young	{inning}、マウンドには経験の浅い投手がいます。投手の立て直しを優先し、無理なく投げられる球を要求します。	standard	状況から	丁寧	
