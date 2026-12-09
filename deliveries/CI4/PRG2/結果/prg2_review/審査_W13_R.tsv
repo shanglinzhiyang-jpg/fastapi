@@ -1,0 +1,264 @@
+variantId	判定	観点	理由	直した文
+R.speed_gap/21	ok		two は正しい。判断は既存と同じ。	
+R.inside_to_outside/21	ok		two は正しい。条件 prevInner の「内角を意識させた」。判断は既存と同じ。	
+R.inside_to_outside/24	ok		behind は正しい。判断は既存と同じ。	
+R.seq_vertical_same_speed/21	ok		two は正しい。判断は既存と同じ。	
+R.seq_vertical_same_speed/23	ok		prevHigh は正しい。判断は既存と同じ。	
+R.low_to_high/21	ok		two は正しい。判断は既存と同じ。	
+R.outside_to_inside/21	ok		two・prevOuter は正しく、「前の球は外角だった」は前の1球だけを言う（前の審査の言いすぎは無い）。2文目は門（「内角」）による入れかえ。	
+R.high_to_low/21	ok		two は正しい。「高めを見せておいた」は条件 prevHigh。判断は既存と同じ。	
+R.react_foul_unclear/21	ok		two は正しい。判断は既存と同じ。	
+R.seq_same_pitch_new_height/21	ok		two は正しい。判断は既存と同じ。	
+R.seq_same_pitch_new_height/23	ok		prevHigh は正しい。判断は既存と同じ。	
+R.seq_same_pitch_new_height/24	ok		prevLow は正しい。判断は既存と同じ。	
+R.command_pitch_bad/21	ok		two は正しい。{prevPitch}の制球が不安定（条件 lastWild）→制球しやすい{pitch}は既存と同じ。	
+R.read_take/21	ok		two は正しい。「取る」→「狙う」は既存の文と同じ語。	
+R.read_take/22	ok		behind は正しい。判断は既存と同じ。	
+R.seq_same_zone_new_shape/21	ok		two は正しい。判断は既存と同じ。	
+R.seq_same_zone_new_shape/23	ok		prevOuter は正しく、目的 sameZone なので「同じ外角」も正しい。	
+R.seq_same_zone_new_shape/24	ok		prevInner は正しい。判断は既存と同じ。	
+R.slider_to_fast/22	ok		two は正しい。判断は既存と同じ。	
+R.slider_to_fast/24	ok		prevType=sl（条件）・prevResult=swing は正しい。2文目の付け足しは門（「直球」）による入れかえで、事実・判断は old と同じ。	
+R.seq_break_direction_reverse/21	ok		two は正しい。判断は既存と同じ。	
+R.seq_break_direction_reverse/23	fix	e	入れかえで1文目が「変化の向きが異なる{pitch}を使い」となり、何と異なるのかが2文目まで出ない（短文の表示は1文目だけ）。規則の文の「直前とは」を1文目に入れる。	直前の球とは変化の向きが異なる{pitch}を使い、打者の軌道の予測を外す。前の球はスライダーだった。
+R.fast_to_change/21	ok		two は正しい。2文を1文にしただけで、判断（チェンジアップで緩急）は既存と同じ。	
+R.fast_to_change/24	ok		behind は正しい。文の順を戻しただけ。です・ます体は old と同じ。	
+R.seq_horizontal_same_height/21	ok		two は正しい。判断は既存と同じ。	
+R.seq_horizontal_same_height/23	ok		prevInner は正しい。判断は既存と同じ。	
+R.prior_small/21	fix	e	「追い込んだ場面だが」の「だが」は、過去の対戦情報が少ないことと逆接の関係が無く筋が通らない（W13 で足したつなぎ）。「で、」にする。「だけに頼らず」への言いかえは既存（併用する）と同じ判断なので残す。	追い込んだ場面で、過去の対戦情報が少ないので、事前の評価だけに頼らず、今回の反応も合わせて判断する。
+R.fast_to_fork/22	ok		two は正しい。判断は既存と同じ。	
+R.curve_to_fast/22	ok		two は正しい。条件 lastCurve の「緩いカーブを見せた」。{pitch} の無い文なので「直球」と書いてよい。	
+R.change_to_break/22	ok		two は正しい。条件 lastChange（前の球がチェンジアップ）を「緩い球」と言う。「変化球の{pitch}」は目的 breaking（直球以外）と合い、前の審査の言いすぎ（違う方向）は無い。	
+R.pitch_vertical_miss/22	ok		two は正しい。「追い込んだ場面だが、上下のばらつき→高さの誤差に強い{pitch}」の逆接は筋が通る。	
+R.fork_to_fast/22	ok		two は正しい。判断は既存と同じ。	
+R.react_foul_pull/22	ok		two は正しい。判断は既存と同じ。	
+R.runner_loaded/21	ok		behind・loaded は正しい。判断は既存と同じ。	
+R.command_good/21	ok		two は正しい。判断（境界付近を狙う）は既存と同じ。	
+R.command_good/23	ok		behind は正しい。「ボール先行でも制球が安定→境界付近」の譲歩は筋が通る。	
+R.ump_side/21	ok		two は正しい。判断は既存と同じ。	
+R.height_avoid_hot/21	ok		two は正しい。判断は既存と同じ。	
+R.ump_tight/21	ok		two は正しい。判断は既存と同じ。	
+R.ump_tight/23	ok		behind は正しい。判断は既存と同じ。	
+R.side_avoid_hot/21	ok		two は正しい。判断は既存と同じ。	
+R.read_inside/21	ok		two は正しい。判断は既存と同じ。	
+R.read_inside/23	ok		behind は正しい。判断は既存と同じ。	
+R.setup_cancel/21	ok		prevResult=foul で、条件 abort が打者の反応（ファウル）のことと分かる。判断は既存と同じ。	
+R.setup_cancel/22	ok		prevResult=ball で見送りの反応と分かる。判断は既存と同じ。	
+R.ump_low/21	ok		two は正しい。判断は既存と同じ。	
+R.read_low/21	ok		two は正しい。判断（高さを変える）は既存と同じ。	
+R.best_matchup/21	ok		two は正しい。判断は既存と同じ。	
+R.repeat_effective/21	ok		prevResult=swing は条件 success（空振りか見逃し）の片方で正しい。「で、」のつなぎで因果を言い切っていない。	
+R.repeat_effective/22	ok		prevResult=strike は正しい。判断は既存と同じ。	
+R.repeat_effective/23	ok		two は正しい。判断は既存と同じ。	
+R.safe_no_result_bias/21	ok		two は正しい。前の打席の安打は条件 priorGoodHit。判断は既存と同じ。	
+R.weak_inside/21	ok		two は正しい。判断は既存と同じ。	
+R.setup_slow/21	ok		first は正しい。「その前に」が落ちたが、判断（速球を決め球に置き、緩い球で速度差）は同じ。	
+R.weak_low/21	ok		two は正しい。判断は既存と同じ。	
+R.recv_ump_high/21	ok		two は正しい。判断は既存と同じ。	
+R.command_bad/21	ok		prevMissed「前の球も狙いから外れ」は正しく、「も・続いている」は条件 wild（外れが続いた）と合う。{zone} は strict で中央にならない。	
+R.command_bad/22	ok		two は正しい。「追い込んだ場面だが、ずれが続くので投げやすい{zone}」の逆接は筋が通る。	
+R.react_foul_oppo/22	ok		two は正しい。「打点を合わせにくい」で前の審査の不自然は直っている。	
+R.pitch_stamina_vs_quality/21	ok		two は正しい。球数がかさむは条件 tired。判断は既存と同じ。	
+R.weak_high/21	ok		two は正しい。判断は既存と同じ。	
+R.recv_miss_catch/22	ok		two は正しい。判断は既存と同じ。	
+R.read_break/21	ok		two は正しい。「ここは直球で勝負する」はこの球だけの判断。	
+R.best_command/21	ok		two は正しい。投げ切りを優先し制球の安定した{pitch}を選ぶは既存と同じ。	
+R.read_outside/21	ok		two は正しい。「攻めを内角へ切り替える」は既存と同じ。	
+R.read_outside/23	ok		behind は正しい。判断は既存と同じ。	
+R.bat_zone_sample_sparse/101	ok		two は正しい。標本が少ない→弱点を決めつけず{pitch}は既存と同じ。	
+R.bat_zone_sample_sparse/102	ok		first は正しい。判断は既存と同じ。	
+R.bat_zone_sample_sparse/104	ok		behind は正しい。判断は既存と同じ。	
+R.bat_zone_sample_sparse/106	ok		prevResult=foul は正しい。「ファウルだったが」の逆接は old の「それでも」と同じ向き。判断は既存と同じ。	
+R.bat_platoon_weapon/101	ok		two は正しい。左右の相性で{pitch}を選ぶは既存と同じ。	
+R.bat_platoon_weapon/104	ok		behind は正しい。判断は既存と同じ。	
+R.ump_unknown/101	ok		first は正しい。判断は既存と同じ。	
+R.ump_unknown/102	ok		two は正しい。判断は既存と同じ。	
+R.ump_unknown/103	ok		prevResult=strike は正しい。判断は既存と同じ。	
+R.ump_unknown/104	ok		ahead は正しい。判断は既存と同じ。	
+R.agree_new_battery/101	fix	e	「追い込んだ場面だが」の「だが」は、組んだ経験が浅いこと・得意球を軸にすることと逆接の関係が無く、筋が通らない（W13 で足したつなぎ。old は「追い込んだ場面。」）。「で、」にする。	追い込んだ場面で、この投手と組んだ経験はまだ浅いので、得意球と分かっている{pitch}を軸に攻める。
+R.agree_new_battery/102	ok		first は正しい。判断（投手の得意球{pitch}を軸に入る）は既存と同じ。語順を変えただけ。	
+R.agree_new_battery/104	ok		ahead は正しい。判断は既存と同じ。	
+R.inside_jam/101	ok		two は正しい。判断は既存と同じ。	
+R.inside_jam/104	ok		behind は正しい。判断は既存と同じ。	
+R.inside_jam/106	ok		prevResult=foul は正しい。2文目の付け足しは門（「内角」）による入れかえで、事実・判断は old と同じ。	
+R.recv_frame_low/101	ok		two は正しい。判断は既存と同じ。	
+R.recv_frame_low/102	ok		behind は正しい。「ボール先行だが、捕球技術で低めの際」の逆接は筋が通る。	
+R.recv_frame_low/104	ok		three は正しい。判断は既存と同じ。	
+R.recv_frame_low/105	ok		prevResult=ball は正しい。2文目の付け足しは門（「低め」）による入れかえで、事実・判断は old と同じ。	
+R.no_out_efficiency/101	ok		条件 noneOut の「無死」・two は正しい。判断は既存と同じ。	
+R.no_out_efficiency/105	ok		behind・noneOut は正しい。判断は既存と同じ。	
+R.setup_fast/102	drop	f	vreq が空で、足したのは {count} だけ。{count} は規則の条件（setup・finishSlow）にも requires にもかかわらない状況の差し込みで、計画 D30 の(11)では種類のちがいに数えない。残りは既存の文（遅い決め球を候補に→直球を見せる）の言いかえ。	
+R.setup_fast/103	ok		behind は正しい。判断は既存と同じ。	
+R.setup_fast/104	ok		ahead は正しい。判断は既存と同じ。	
+R.seq_finish_reserve/103	ok		behind は正しい。決め球の条件が整わない（条件 setup）。判断は既存と同じ。	
+R.tan_tunnel_setup/102	drop	f	足したのは {count} だけで、{count} は条件 setup にかかわらない（D30 の(11)）。残りは既存の文（決め球との軌道の違いを生かすため先に{pitch}を見せる）の言いかえ。	
+R.best_pitch/102	ok		behind は正しい。「ボール先行のカウントでも得意球の球質を頼りに勝負」の譲歩は筋が通る。	
+R.best_pitch/104	ok		ahead は正しい。判断（得意球の球質で勝負）は既存と同じ。	
+R.first_pitch_probe/104	ok		tie・first（条件）は正しい。判断（{pitch}で反応を確かめる）は既存と同じ。	
+R.bat_contact_vs_power/105	ok		behind は正しい。判断（弱い打球を見込める{pitch}）は既存と同じ。	
+R.power_hitter/101	ok		two は正しい。判断は既存と同じ。	
+R.power_hitter/102	ok		first は正しい。判断は既存と同じ。	
+R.power_hitter/105	ok		ahead は正しい。「ストライク先行でも長打力を考えて」の譲歩は筋が通る。	
+R.two_strike_chase/101	ok		条件 two の {count}。判断は既存と同じ。	
+R.two_strike_chase/102	ok		prevResult=foul は正しい。2文目の付け足しは門（「空振り」）による入れかえで、事実・判断は old と同じ。	
+R.two_strike_chase/103	ok		prevResult=swing は正しい（2ストライクでの空振りは三振なので、前の空振りで追い込んだことになる）。	
+R.big_lead/101	ok		behind・big は正しい。「ボール先行だが点差に余裕」は逆接として筋が通る。「出さず」→「避けて」は同じ意味。	
+R.big_lead/105	ok		late・big は正しい。判断（四球を出さず早い決着）は既存と同じ。	
+R.run_scoring_position_gap/101	ok		r2 は正しい。判断は既存と同じ。	
+R.run_scoring_position_gap/103	ok		two は正しい。「追い込んだが、長打は防ぐ」の逆接は筋が通る。	
+R.run_scoring_position_gap/105	ok		behind は正しい。判断は既存と同じ。	
+R.low_ground/101	ok		two は正しい。判断は既存と同じ。	
+R.low_ground/104	ok		behind は正しい。「ボール先行だが、低めならゴロ」の逆接は筋が通る。	
+R.low_ground/105	ok		first は正しい。語順を変えただけで判断は old と同じ。	
+R.count_11_value/101	ok		c11 の {count}「並行カウント」は正しい。判断は既存と同じ。	
+R.count_11_value/102	ok		prevResult=ball は正しい（0-1 から 1-1）。「{count}になったが」の逆接は自然。	
+R.count_11_value/103	ok		prevResult=foul は正しい（1-0 から 1-1 で「カウントが並び」）。判断は既存と同じ。	
+R.ahead_attack/101	ok		cnt=0-1 の {count} は正しい。判断（{pitch}で早めにもう一つストライク）は既存（早めに追い込む）と同じ。	
+R.ahead_attack/102	ok		prevResult=strike は正しい。ahead は規則の条件。判断は既存と同じ。	
+R.count_02_edge_finish/102	ok		prevResult=swing と c02 から「空振りでボールを使える余裕ができた」は正しい。判断（際の{pitch}で決める）は既存と同じ。	
+R.count_02_edge_finish/103	ok		prevResult=foul は正しい。2文目の付け足しは、門が「ボール球」を前の球の語と見るための入れかえで、事実・判断は old と同じ。	
+R.count_02_edge_finish/105	ok		prevResult=strike は正しい。2文目の付け足しは同じ理由の入れかえで、事実・判断は old と同じ。	
+R.early_plan/102	ok		two は正しい。「観察し」→「確かめて」は同じ意味。「追い込んだ場面でも」の譲歩は自然。	
+R.early_plan/104	ok		ahead は正しい。「観察して」→「探り」は同じ意味。	
+R.yan_pitcher/101	ok		two は正しい。判断は既存と同じ。	
+R.yan_pitcher/102	ok		behind は正しい。判断は既存と同じ。	
+R.bat_on_deck_comparison/103	ok		behind は正しい。次打者まで含めた比較→今の打者に{pitch}は既存と同じ。	
+R.bat_on_deck_comparison/104	ok		two は正しい。判断は既存と同じ。	
+R.two_ball_zone/101	ok		条件 ballsAhead の {count}。{zone} は strict で中央にならない。判断は既存と同じ。	
+R.two_ball_zone/102	ok		prevResult=ball は正しい。判断は既存と同じ。	
+R.run_first_twoouts/101	ok		two・二死・{runners}（条件）は正しい。判断は既存と同じ。	
+R.run_first_twoouts/104	ok		first・二死一塁（条件）は正しい。「いるが」の逆接は筋が通る。	
+R.setup_high/102	drop	f	足したのは {count} だけで、{count} は条件（setup・finishLow）にかかわらない（D30 の(11)）。残りは既存の文（低めの決め球につなぐため高めで目線を変える）の言いかえ。	
+R.fatigue_command/101	ok		three は正しい。「求める」→「要求する」は同じ意味。疲労の語は規則の文にある。	
+R.count_10_recover_edge/101	ok		c10 の {count}。「甘く入るのは避け、投げ切れる際へ」は既存と同じで strict と合う。	
+R.count_10_recover_edge/102	ok		prevResult=ball は正しい（初球がボールで 1-0）。「{pitch}を求め」→「{pitch}で」は同じ判断。	
+R.abe_01_finish_shortcut/101	ok		条件 c01 なので {count} は「0ボール1ストライク」で正しい。判断（布石を重ねず{pitch}でアウトを取りにいく）は既存の文と同じ。old の「。」を「のここは、」にしただけ。	
+R.abe_01_finish_shortcut/102	ok		prevResult=strike「見逃しのストライク」は正しい（c01 で前の球はストライク）。判断は既存と同じ。つなぎの変更だけ。	
+R.best_whiff/101	ok		条件 two の {count}。判断（空振りが見込める{pitch}を決め球に）は既存と同じ。	
+R.best_whiff/103	ok		prevResult=foul は正しい。前の球の文が2文目の付け足しになったのは、門が「空振り」を前の球の語と見るための入れかえで、事実・判断は old と同じ。	
+R.run_third_twoouts/102	ok		条件 third・twoOut の {runners}・二死は正しい。判断は既存と同じ。	
+R.bat_pinch_hitter/101	ok		two は正しい。代打の語は使わず、当日の反応が未観測（条件 pinch・sparse）だけを言う。「追い込んではいるが」の譲歩は自然。	
+R.bat_pinch_hitter/103	ok		behind は正しい。判断は既存と同じ。	
+R.abe_power_override/101	ok		behind は正しい。「甘い球は要求せず、長打になりにくい{pitch}へ変える」は既存と同じで strict の中央要求禁止とも合う。	
+R.yan_ground/101	ok		two は正しい。判断は既存と同じ。	
+R.yan_ground/103	ok		behind は正しい。判断は既存と同じ。	
+R.power_count/102	ok		条件 ballsAhead の {count}。判断は既存と同じ。	
+R.yan_twoout_no_dp/101	ok		条件 twoOut・firstBase の {runners}・二死は正しい。判断は既存と同じ。	
+R.abe_no_waste/101	ok		条件 two の {count}。「追い込んでも遊び球は挟まず勝負」は既存（遊び球を減らし打者と勝負）と同じで、「ても」の譲歩も自然。	
+R.abe_no_waste/102	ok		prevResult=foul は正しい。判断は既存と同じ。	
+R.nis_route_skip_inefficient/102	ok		behind は正しい。判断は既存と同じ。	
+R.runner_second_hold/101	ok		outs=0・二塁の走者（条件 second）は正しい。判断は既存と同じ。	
+R.runner_second_hold/102	ok		outs=1 は正しい。判断は既存と同じ。	
+R.abe_lead/101	ok		条件 big（3点以上のリード）と first は正しい。「先行させる」を「ストライクを取ることを優先する」にしたが、判断の向き（まずストライク）は既存と同じ。	
+R.abe_lead/102	ok		behind・big は正しい。「ボール先行だが、リードと球数を考えてストライク優先」は、悪いカウントと点差の余裕を比べる逆接として R.big_lead/101 と同じく筋が通る。「先に取りにいく」→「優先する」は同じ判断。	
+R.yan_weak/101	ok		two は正しい。判断は既存と同じ。	
+R.recv_steal_block_tradeoff/101	ok		two は正しい。盗塁の語を使わず「走者への備え」と言う。判断は既存と同じ。	
+R.ish_block_confidence/101	ok		two は正しい。判断は既存と同じ。	
+R.run_slow_first/101	ok		two は正しい。判断は既存と同じ。	
+R.tan_risk/102	ok		close・late は正しい。判断は既存と同じ。	
+R.fur_uncertain/101	ok		two は正しい。「危険の小さい球を選んで様子を観察する」は既存（危険の小さい観察球を選ぶ）と同じ。	
+R.nis_route/102	ok		behind は正しい。判断は既存と同じ。	
+R.fatigue_lead/101	ok		two・big は正しい。判断（四球を出さず球数を抑える）は既存と同じ。	
+R.fatigue_lead/102	ok		three・big は正しい。判断は既存と同じ。	
+R.tsu_weapon/101	ok		two は正しい。判断（固有の決め球を軸に）は既存と同じ。	
+R.tsu_weapon/102	drop	f	足したのは {count} だけで、{count} は条件 knownWeapon にかかわらない（D30 の(11)）。残りは既存の文（{pitcher}固有の決め球を軸にする）の言いかえ。	
+R.one_out_third/101	ok		two・一死三塁（条件）は正しい。判断は既存と同じ。	
+R.one_out_third/102	ok		条件 third の {runners}・一死は正しい。判断は既存と同じ。	
+R.yan_pitcher_ground_not_forced/101	fix	e	「ボールが先行したいまは」は「先行したい（〜したい）」と読みちがえやすい（old は「{count}とボールが先行。…いまは」で起きなかった、1文にしたための切れ目）。「先行したので、…いまは」に分ける。条件 ballsAhead の {count}・判断（ゴロにこだわらず{pitch}で勝負）は既存と同じ。	{count}とボールが先行したので、ゴロを打たせる持ち味を生かしたくても、いまはこだわらずに{pitch}で勝負する。
+R.joh_attack/101	ok		条件 ahead の {count}。判断（危険度が許容範囲で積極的に勝負）は既存と同じ。	
+R.tsu_new_pitcher_repertoire/101	ok		newPitcher・first は記録で確かめられ「投手が代わった直後の初球」は正しい。判断は既存と同じ。	
+R.agree_catcher_retain/101	ok		kept（条件 catcherRetain）・reject=1「一度首を振った」は正しい。「要求どおり」は kept と合う。判断は既存と同じ。	
+R.agree_catcher_retain/103	ok		two・kept は正しい（kept は首振り1回以上で要求と合意が同じ）。「首を振ったが…要求のまま」は自然。	
+R.abe_inside/101	ok		two「追い込んだカウント」は正しい。判断（内角の勝負機会を評価して{pitch}を選ぶ）は既存と同じ。	
+R.abe_inside/103	ok		behind「ボールが先行した」は正しい。判断は既存と同じ。	
+R.fur_joint_shrink/101	ok		first は正しい。判断は既存と同じ。	
+R.fur_joint_shrink/102	ok		two は正しい。判断は既存と同じ。	
+R.fur_joint_shrink/106	ok		behind は正しい。判断は既存と同じ。	
+R.safe_unknown_not_claim/104	ok		prevResult=foul は正しい。判断は既存と同じ。	
+R.field_park_hr/104	ok		two は正しい。判断（被弾リスクの小さい{pitch}）は既存と同じ。	
+R.field_park_hr/105	ok		behind は正しい。「カウントも」は2つの危険を並べるだけで、事実は増えていない。	
+R.field_park_hr/106	ok		late・close は正しい。判断は既存と同じ。	
+R.outside_contact/101	ok		two は正しい。判断は既存と同じ。	
+R.agree_limit_fallback/102	ok		maxRounds（首振り2回）「二度続いた」・two は正しい。判断（安全な候補で合意）は既存と同じ。	
+R.agree_limit_fallback/103	ok		maxRounds・first は正しい。「交渉は上限」は条件そのもの。判断は既存と同じ。	
+R.agree_limit_fallback/104	ok		maxRounds「二度首を振った」は正しい。{agZone} は合意したコース（strict では中央を出さない）。判断は既存と同じ。	
+R.recv_frame_side/101	ok		two は正しい。判断は既存と同じ。	
+R.recv_frame_side/102	ok		behind は正しい。判断は既存と同じ。	
+R.high_fast/101	ok		条件 two の {count}。{pitch} の無い文なので「直球」と書いてよい。判断は既存と同じ。	
+R.high_fast/102	ok		cnt=3-2「フルカウント」は正しい。判断は既存と同じ。	
+R.high_fast/103	ok		prevResult=foul は正しい。2文目の付け足しは門（「高め」「空振り」）による入れかえで、事実・判断は old と同じ。	
+R.high_fast/104	ok		ahead は正しい（条件 two とあわせて 0-2・1-2）。判断は既存と同じ。	
+R.tan_setup/103	ok		behind は正しい。「ボール先行だが、先に違う軌道を見せる」の逆接は筋が通る。	
+R.two_out_batter/102	ok		two・二死（条件）は正しい。判断は既存と同じ。	
+R.two_out_batter/104	ok		r2「得点圏」は正しい。判断は既存と同じ。	
+R.two_out_batter/105	ok		first は正しい。判断は既存と同じ。	
+R.safe_candidate_tie/101	ok		first は正しい。条件 tie は期待損失の差が小さいこと。判断は既存と同じ。	
+R.safe_candidate_tie/102	ok		two は正しい。判断は既存と同じ。	
+R.safe_candidate_tie/103	ok		behind は正しい。判断は既存と同じ。	
+R.pitch_fork_high_avoid/101	ok		two は正しい。1文目に「避ける」、{pitch} は2文目なので (14) に当たらない。判断は既存と同じ。	
+R.command_miss_cost/101	ok		behind は正しい。「甘いコースに抜けにくい要求」は既存（中央に抜けにくい要求）と同じで strict と合う。	
+R.command_miss_cost/103	ok		two は正しい。判断は既存と同じ。	
+R.trailing/103	ok		behind（ボール先行）は正しい。条件 behind は点差のビハインドで「追加点を防ぐ」と合い、ビハインドの語は使っていない。	
+R.seq_tunnel_pair/101	ok		prevType=st は正しい。2文目の付け足しは (14)（{pitch} と「直球」が同じ文）を避けた入れかえで、1文目に「直前の球と」があるので意味は通る。	
+R.seq_tunnel_pair/102	ok		prevHigh は正しい。「その球と」は規則の文（直前の球と似た軌道）と合う。	
+R.seq_tunnel_pair/103	ok		prevLow は正しい。判断は既存と同じ。	
+R.agree_reject_risky/101	ok		reject=1 は正しい。代案の危険→別候補の{pitch}で合意は既存と同じ。	
+R.agree_reject_risky/102	ok		behind・reject=1 は正しい。判断は既存と同じ。	
+R.agree_reject_risky/104	ok		reject=1 は正しい。{agZone} を足しただけで判断は既存と同じ。	
+R.runner_first_dp/101	ok		dp の {runners}・{outs}。判断は既存と同じ。	
+R.runner_first_dp/102	ok		outs=1・dp は正しい。「打たせたい」→「打たせる球を選ぶ」は同じ判断。	
+R.runner_first_dp/103	ok		outs=0・dp は正しい。判断は既存と同じ。	
+R.runner_first_dp/104	fix	e	「打者のゴロを狙う」は日本語として不自然（old は「ゴロを打たせにいく」）。「打者の」を除く。	追い込んだ場面で一塁に走者がいるので、併殺を意識してゴロを狙う。
+R.agree_trust_not_override/101	ok		reject=1 は正しい。希望を尊重しつつ危険を比べ許容範囲の{pitch}で合意は既存と同じ。	
+R.agree_trust_not_override/102	ok		behind・reject=1 は正しい。判断は既存と同じ。	
+R.agree_trust_not_override/103	ok		reject=2「首振りが二度続いた」は正しい。判断は既存と同じ。	
+R.one_out_dp/101	ok		条件 oneOut・dp の {runners}。一死の併殺でイニング終了は正しい。	
+R.one_out_dp/103	ok		first・一死一塁（条件）は正しい。判断は既存と同じ。	
+R.runner_third_block/102	ok		two・三塁の走者（条件 third）は正しい。判断は既存と同じ。	
+R.runner_third_block/103	ok		loaded は正しい。「三塁にも」は規則の三塁走者を示す重ねで old と同じ。	
+R.runner_third_block/104	fix	e	{runners} は条件 third で必ず三塁をふくむ（「三塁」「一・三塁」「満塁」など）ので、1文にしたことで「走者三塁で三塁走者がいる以上」と同じことを2度言う形になった。	走者{runners}の場面で、三塁走者の生還につながる後逸は避けたいので、捕球のしやすさを優先して球を選ぶ。
+R.run_empty_block_relax/101	ok		条件 two の {count}・走者なし（条件 empty）は正しい。判断は既存と同じ。	
+R.run_empty_block_relax/102	ok		cnt=3-2 は正しい。判断は既存と同じ。	
+R.recv_block_good/102	ok		two は正しい。判断は既存と同じ。	
+R.recv_block_good/103	ok		r3 は条件 runner への足しで正しい。判断は既存と同じ。	
+R.count_22_walk_tradeoff/101	ok		c22 の {count}。三振の好機とボールが増える負担を比べる、は既存と同じ。	
+R.count_22_walk_tradeoff/102	ok		prevResult=foul は正しい。判断は既存と同じ。	
+R.count_22_walk_tradeoff/103	ok		prevResult=ball は正しい（1-2 から 2-2 の並行カウント）。判断は既存と同じ。	
+R.field_infield/101	ok		dp で {outs}・一塁の走者は正しい。判断は既存と同じ。	
+R.field_infield/102	ok		dp の {runners}。判断は既存と同じ。	
+R.field_infield/103	ok		two・dp「併殺が取れる状況」は正しい。判断は既存と同じ。	
+R.count_01_no_free_ball/101	ok		c01 の {count}。判断（無意味に外さず{pitch}でストライク）は既存と同じ。	
+R.count_01_no_free_ball/102	ok		prevResult=strike は正しい（c01）。判断は既存と同じ。	
+R.count_01_no_free_ball/103	ok		prevResult=swing は正しい（0-0 からの空振りで 0-1）。判断は既存と同じ。	
+R.count_01_no_free_ball/104	ok		prevResult=foul は正しい。判断は既存と同じ。	
+R.pitch_new_reliever_unknown/102	ok		first は正しい。救援の投手は条件 reliever。判断は既存と同じ。	
+R.pitch_new_reliever_unknown/103	ok		ahead は正しい。判断は既存と同じ。	
+R.late_close/101	ok		条件 close の {inning}・点差が小さい展開は正しい。判断は既存と同じ。	
+R.late_close/103	ok		tie は正しい（終盤は条件 close）。判断は既存と同じ。	
+R.recv_frame_fatigue/102	ok		two は正しい。疲労の語は規則の文にある。判断は既存と同じ。	
+R.abe_02_edge_attack/101	ok		c02 の {count}。判断（甘くならない際の{pitch}で早めに仕留める）は既存と同じで strict とも合う。	
+R.abe_02_edge_attack/102	ok		prevResult=swing と c02 から「前の球の空振りで追い込んだ」は正しい（0-1 からの空振りで 0-2）。「ので」のつなぎは自然。	
+R.abe_02_edge_attack/103	ok		prevResult=strike と c02 から「見逃しのストライクで追い込んだ」は正しい。判断は既存と同じ。	
+R.aik_tie_preference/101	ok		two は正しい。条件 tie は候補の差が小さいこと（同点ではない）で、文もそう言う。判断は既存と同じ。	
+R.score_lead_one_hr/102	ok		first・走者なし・1点差（条件 oneLead・empty）は正しい。「走者のいない初球だが、ソロでも追いつかれる」の逆接は筋が通る。	
+R.yan_runner/102	ok		r3 は条件 runner への足しで正しい。判断は既存と同じ。	
+R.best_ground/101	ok		条件 dp で「一塁に走者」は正しい。first も正しい。判断（ゴロを誘う{pitch}を低めに）は既存と同じ。	
+R.best_ground/102	ok		dp で {outs}（無死か一死）と一塁の走者は正しい。「{pitch}は…なので」を連体修飾にしただけ。	
+R.best_ground/103	ok		dp の {runners}（一塁をふくむ）。判断は既存と同じ。	
+R.score_lead_three_empty/102	ok		two・走者なし（条件 empty）は正しい。判断は既存と同じ。	
+R.abe_32_attack_control/102	ok		c32＋prevResult=foul は正しい。前の球の文が2文目の付け足しになったのは、門が「見込みの高い」の「高い」を前の球の語と見るための入れかえで、事実・判断は old と同じ。少し唐突だが誤りではない。	
+R.seq_setup_no_extra_pitch/101	ok		behind は正しい。判断は既存と同じ。	
+R.ish_pressure_no_assume/102	ok		two は正しい。判断は既存と同じ。	
+R.late_tie/101	ok		条件 tieLate の {inning}・同点は正しい。判断は既存と同じ。	
+R.run_fast_first/101	ok		r1 は正しい。送球の語は規則の文にある。牽制などの作戦は言っていない。	
+R.recv_block_bad/102	ok		two は正しい。判断は既存と同じ。	
+R.run_first_third_dp/101	ok		条件 firstThird・dp の {outs}。「併殺でイニングを終えるか失点を抑える」は既存の「または」と同じで、無死でも誤りでない。	
+R.run_first_third_dp/102	ok		first は正しい。判断は既存と同じ。	
+R.score_bullpen_cost/102	ok		two は正しい。判断は既存と同じ。	
+R.joh_finish/101	ok		条件 two の {count}。判断は既存と同じ。	
+R.joh_margin/101	ok		first「打席の1球目」は正しい。判断は既存と同じ。	
+R.tan_no_setup_high_leverage/101	ok		first は正しい。判断は既存と同じ。	
+R.agree_pitcher_command_alt/101	ok		reject=1 は正しい。「制球に不安→投げやすさを優先し{pitch}で合意」は既存（実行しやすい{pitch}で合意）と同じ。	
+R.agree_pitcher_quality_alt/101	ok		reject=1（首振り）は正しい。球種の感覚の不安→球質が見込める{pitch}で合意は既存と同じ。	
+R.nis_route_02_finish/101	ok		c02 の {count}。判断は既存と同じ。	
+R.three_ball_control/101	ok		条件 three の {count}。判断は既存と同じ。	

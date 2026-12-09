@@ -3,5 +3,5 @@ T2	PASS	B-2a-6 の T2 PASS：4つの別々の設定（G_2004→2004-04-01・T_20
 T3	PASS	縦 320・360・390・412 で (a)「プレーの設定」の写真・CI4 の行の右が strict、(b) 新しいゲームのカーソル＝✓＝strict、(c) 前の版のセーブのカーソル＝✓＝legacy、(d) 新しい説明の文・1文字だけの行 0・省略 0、(e) Enter だけではモードが変わらない、(f) 1日進めて誤り 0
 T4	PASS	b2a5_ui.js の 8 項目が全部 PASS（B-2a-5 の O57zh3d の結果と同じ項目）
 T5	UNVERIFIED	入力が無い：t8_reg.txt
-T6	UNVERIFIED	入力が無い：t9_review.txt
-B2A7_JUDGE 合格 4・不合格 0・未確認 2
+T6	PASS	判定：ship・重大 0・中 0・軽 5（基準 ship・重大 0・中 0）
+B2A7_JUDGE 合格 5・不合格 0・未確認 1
