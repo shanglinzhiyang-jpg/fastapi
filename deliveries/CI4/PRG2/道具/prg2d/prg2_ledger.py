@@ -13,6 +13,7 @@
 #     「事実の誤り：なし」の行だけなら 0。「事実の誤り：」の行が 1 つも無いときは、P15 の誤りを確かめられないので、上の 3 組の CI と CI-284 を「未実施」にする。
 #   ・結んだ誤りが 1 つでもある CI は FAIL。列「結んだ事実の誤り」に数と出どころを書く（判定の P16 はこの列の 0 でない行があれば FAIL）。
 #   ・p8_review.json・p8_sample.json が無いときも、上の 3 組の CI と CI-284 を「未実施」にする（PASS にしない）。
+#  D44c（O57zh4e の試験の前・厳しくする向き。書いた時刻は git の commit を見ること）：結んだ事実の誤りが 1 つでもある CI は、組（LINKED）の外でも FAIL にする。
 #  D44 の追記 2（O57zh4e の試験の前。O57zh4d の P15 の指摘 4。書いた時刻は git の commit を見ること）：
 #   ・CI-248〜250（前の球）の試験に P5 を足した（P5 の e・eSide・hZ〜hD の照らしが落ちたら FAIL になる）。
 #   ・CI-269（次の球の計画）を P5 に結んだ（P5 の hF・hW：{finishPitch}＝次の球の計画を言う記録の文の食いちがい）。条件つきの次の球の計画の専用の場面は作っていないので条件つき。
@@ -145,9 +146,8 @@ for ci in range(229, 285):
     elif all(s == 'PASS' or (t == 'P4' and s in OKP4) for t, s in got): st = st0
     else: st = '未実施'
     lk = link[ci]
-    if ci in LINKED:
-        if lk: st = 'FAIL'
-        elif unk and st != 'FAIL': st = '未実施'; why = why + f'（D42：{"・".join(sorted(unk))} の事実の誤りを確かめられない）'
+    if lk: st = 'FAIL'   # D44c：結んだ事実の誤りがあれば、組の外の CI（P15 の行に CI 番号が書かれた物）も FAIL（O57zh4d では CI-269 が 4 件結ばれて「未実施」のままだった）
+    elif ci in LINKED and unk and st != 'FAIL': st = '未実施'; why = why + f'（D42：{"・".join(sorted(unk))} の事実の誤りを確かめられない）'
     rows.append([f'CI-{ci}', st, '・'.join(f'{t}={s}' for t, s in got), why, (f'{len(lk)}：' + '・'.join(lk)) if lk else ('0' if ci in LINKED and not unk else ('-' if ci not in LINKED else '未確認'))])
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('CI\t状態\t試験の結果\t根拠・条件\t結んだ事実の誤り（D42）\n' + ''.join('\t'.join(r) + '\n' for r in rows))

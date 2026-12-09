@@ -1,0 +1,57 @@
+CI	状態	試験の結果	根拠・条件	結んだ事実の誤り（D42）
+CI-229	PASS	P3=PASS	既存 415 規則・1,035 文面が元の ID と文のまま（移行表 415 行・build.json）	-
+CI-230	PASS	P3=PASS	移行表 415 行：R.<code> と元の規則・文面 ID の対応を保つ	-
+CI-231	PASS	P2=PASS	新しい文面を足した版で、表示の入り切り（ブラウザ）・毎試合 getPitchReasons を呼ぶ／呼ばない（ヘッドレス1シーズン）で試合・状態・乱数が土台と同じ	-
+CI-232	PASS	P3=PASS	門の試し：既存の ID・新しい ID の重複で組み立てを止める	-
+CI-233	PASS	P3=PASS・P4=PARTIAL	門の試し：知らない差し込みの文面を無効にする。単体 F4・F6	-
+CI-234	PASS	P4=PARTIAL	単体 F5：球種名が PT_N に無い記録は記録の文のまま	-
+CI-235	未実施		直球を持たない投手の場面（fixture）を作っていない。門の版6(22) で {pitch} のある文面に球種の名前を書かないことは決めた	-
+CI-236	未実施		観測が十分／少ない場面（fixture）を作っていない	-
+CI-237	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-238	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-239	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-240	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-241	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-242	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-243	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-244	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-245	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-246	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-247	FAIL	P4=PARTIAL・P5=FAIL	12 カウントの事実は単体 A1（原子）・N1・N2（requires）と 8 シーズンの新しい文面の requires の照らし（P5）で見る。12 カウントそれぞれの「出てはいけない意図」の専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-248	FAIL	P4=PARTIAL	前の球は同じ打席の直前の行だけ（単体 A1）。球速の差は数を使わない（{velDiff} は門で禁止）。要求と実投球がちがう・ファウルの取りちがえの専用の場面は作っていない	2：P8:B:層-165:S.tan_finish/3・P15:4
+CI-249	FAIL	P4=PARTIAL	前の球は同じ打席の直前の行だけ（単体 A1）。球速の差は数を使わない（{velDiff} は門で禁止）。要求と実投球がちがう・ファウルの取りちがえの専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-250	FAIL	P4=PARTIAL	前の球は同じ打席の直前の行だけ（単体 A1）。球速の差は数を使わない（{velDiff} は門で禁止）。要求と実投球がちがう・ファウルの取りちがえの専用の場面は作っていない	1：P8:B:層-165:S.tan_finish/3
+CI-251	未実施		狙い球が未観測の場面（fixture）を作っていない	-
+CI-252	未実施		観測が十分／少ない場面（fixture）を作っていない	-
+CI-253	条件つき	P4=PARTIAL	打者・投手の交代の原子（A1 newBatter・newPitcher）は PASS。左右の変更・代打の専用の場面は作っていない	-
+CI-254	条件つき	P4=PARTIAL	打者・投手の交代の原子（A1 newBatter・newPitcher）は PASS。左右の変更・代打の専用の場面は作っていない	-
+CI-255	条件つき	P4=PARTIAL	打者・投手の交代の原子（A1 newBatter・newPitcher）は PASS。左右の変更・代打の専用の場面は作っていない	-
+CI-256	FAIL	P3=PASS・P4=PARTIAL・P5=FAIL・P9=PASS	型の家族 S.：意味は cStyle=k がちょうど1つで anchor は型 k の規則だけ（P3）、単体 S1_cstyle_atom・S2_style_family_main_only（P4）、8 シーズンで記録の規則の型・主の型とのちがい 0（P5 の sRuleBad・sMainBad）、ブラウザの生中継で S. の文の主の型が意味の型と同じ（P9-live-style）	-
+CI-257	FAIL	P4=PARTIAL・P5=FAIL	主の型（記録の行の style[0]）だけを使い、副の型・対戦の型は読まない（単体 S2_style_family_main_only・P5 の sMainBad 0）	-
+CI-258	未実施		型の熟練度の比べは作っていない（記録に無い比べを出さない。PRG-3 以降）	-
+CI-259	FAIL	P4=PARTIAL・P5=FAIL	走者・アウトの原子（A1 dpPossible・r3・loaded）と、8 シーズンの走者・アウトの事実の照らし（P5）。併殺できないアウト・三塁走者なし・満塁 3 ボールの専用の場面は作っていない	-
+CI-260	FAIL	P4=PARTIAL・P5=FAIL	走者・アウトの原子（A1 dpPossible・r3・loaded）と、8 シーズンの走者・アウトの事実の照らし（P5）。併殺できないアウト・三塁走者なし・満塁 3 ボールの専用の場面は作っていない	-
+CI-261	FAIL	P4=PARTIAL・P5=FAIL	走者・アウトの原子（A1 dpPossible・r3・loaded）と、8 シーズンの走者・アウトの事実の照らし（P5）。併殺できないアウト・三塁走者なし・満塁 3 ボールの専用の場面は作っていない	-
+CI-262	未実施		物理の連携の意味は作っていない（根拠が記録に無い）	-
+CI-263	未実施		審判の観測の意味は作っていない（根拠が記録に無い）	-
+CI-264	FAIL	P4=PARTIAL・P5=FAIL	単体 N1（段の決まり）・F7（主体は段で決まる・forced は tactic）と、8 シーズンの分類（P5：主体・戦術・段のまちがい 0）	0
+CI-265	FAIL	P4=PARTIAL・P5=FAIL	単体 N1（段の決まり）・F7（主体は段で決まる・forced は tactic）と、8 シーズンの分類（P5：主体・戦術・段のまちがい 0）	0
+CI-266	FAIL	P4=PARTIAL・P5=FAIL	単体 N1（段の決まり）・F7（主体は段で決まる・forced は tactic）と、8 シーズンの分類（P5：主体・戦術・段のまちがい 0）	0
+CI-267	FAIL	P4=PARTIAL・P5=FAIL	単体 N1（段の決まり）・F7（主体は段で決まる・forced は tactic）と、8 シーズンの分類（P5：主体・戦術・段のまちがい 0）	0
+CI-268	FAIL	P4=PARTIAL・P5=FAIL	単体 F8・F8b と、8 シーズンで例外の球に PRG2 の理由 0	-
+CI-269	未実施		条件つきの次の球の計画の場面は作っていない（PRG-3 以降）	4：P15:1・P15:2・P15:3・P15:5
+CI-270	FAIL	P5=FAIL	8 シーズンで strict の自動の中央の主張 0・新しい文面の確かめの不成立 0（中央の語の文は選ばない）。矛盾する根拠の同時表示の専用の場面は作っていないが、照らしは全部の球に当てる	2：P15:1・P15:4
+CI-271	未実施		比べの根拠なしの専用の場面は作っていない（PRG-3 以降）	-
+CI-272	PASS	P4=PARTIAL・P6=PASS	単体 F1 と、8 シーズンの Repeat-8 ≦ 2% かつ 1035 より小さい	-
+CI-273	PASS	P4=PARTIAL	単体 F2：文面が1つの意味は使いまわす	-
+CI-274	PASS	P9=PASS	同じ球を10回作って同じ（ヘッドレス 60 試合）・毎フレームの作りなおしで同じ（ブラウザ）	-
+CI-275	PASS	P9=PASS	短文・標準・詳細で意味 ID と段が同じ（単体 F12・ヘッドレス）	-
+CI-276	PASS	P2=PASS	表示の入り切り・呼ぶ／呼ばないで試合の記録・状態・乱数が同じ	-
+CI-277	PASS	P10=PASS	試合の途中・日の終わりの保存と読みこみで辞書の版・意味 ID・文面 ID・文が同じ（ヘッドレス・ブラウザ）	-
+CI-278	PASS	P10=PASS	前の版のセーブ：記録の文を保ち、新しい文は辞書の版つきで「記録から作る」と示す	-
+CI-279	条件つき	P11=PASS	ブラウザとヘッドレスの命令が同じ記録で同じ意味 ID・文面 ID・文。常駐（サーバーの形）の比べはしていない	-
+CI-280	FAIL	P7=FAIL	登録数・発火確認済み（試合・場面）・確かめの不成立のある発火を別々に数える	-
+CI-281	FAIL	P6=PASS・P7=FAIL	分母・文面の数・意味の数・重複数・Repeat-8 を別々に出す	-
+CI-282	PASS	P13=PASS	縦 412・390・360・320 の球跡タブの文・詳細ログの一球の頁（390・320）で1文字だけの行・省略・はみ出し 0、canvas_qa の新しい A・B 0	-
+CI-283	未実施	P12=UNVERIFIED	静かな時間の1シーズン：呼ばない・毎試合呼ぶの CPU 時間の比が 1.05 以下、1行の時間 p99 ≦ 2 ms、メモリ ≦ 8 MB、セーブの大きさが土台と同じ	-
+CI-284	条件つき		CI-229〜284 の台帳：欠け・重なり 0、未実施・条件つき・不合格を書いた。CI-001〜284 の全部の台帳は PRG-4	0
