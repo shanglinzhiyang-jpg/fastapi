@@ -1,0 +1,1404 @@
+区分	文面	意味	規則	文	1035の条件	1035の目的	requires	forbids	表示の層の除外	主張の種類（道具の下書き）	線のある種類	支える物（審査役が書く）	照らせない理由（審査役が書く）
+既存	COUNT-01-1	R.first_pitch_probe	first_pitch_probe	初球で対戦情報が少ない。{pitch}で反応を確かめる。	first,sparse	probe				カウント・打者の傾向			
+既存	COUNT-01-2	R.first_pitch_probe	first_pitch_probe	{pitch}で反応を確かめる。根拠：初球で対戦情報が少ない。	first,sparse	probe				カウント・打者の傾向			
+既存	COUNT-01-3	R.first_pitch_probe	first_pitch_probe	状況：初球で対戦情報が少ない／狙い：{pitch}で反応を確かめる	first,sparse	probe				カウント・打者の傾向			
+既存	COUNT-01-4	R.first_pitch_probe	first_pitch_probe	判断材料は「初球で対戦情報が少ない」。方針は「{pitch}で反応を確かめる」。	first,sparse	probe				カウント・打者の傾向			
+既存	COUNT-01-5	R.first_pitch_probe	first_pitch_probe	着目点：初球で対戦情報が少ない。選択方針：{pitch}で反応を確かめる。	first,sparse	probe				カウント・打者の傾向			
+既存	COUNT-02-1	R.ahead_attack	ahead_attack	ストライク先行で投手有利。{pitch}で早めに追い込む。	ahead	strike			atoms: ['two']	カウント			
+既存	COUNT-02-2	R.ahead_attack	ahead_attack	{pitch}で早めに追い込む。根拠：ストライク先行で投手有利。	ahead	strike			atoms: ['two']	カウント			
+既存	COUNT-02-3	R.ahead_attack	ahead_attack	状況：ストライク先行で投手有利／狙い：{pitch}で早めに追い込む	ahead	strike			atoms: ['two']	カウント			
+既存	COUNT-02-4	R.ahead_attack	ahead_attack	判断材料は「ストライク先行で投手有利」。方針は「{pitch}で早めに追い込む」。	ahead	strike			atoms: ['two']	カウント			
+既存	COUNT-02-5	R.ahead_attack	ahead_attack	着目点：ストライク先行で投手有利。選択方針：{pitch}で早めに追い込む。	ahead	strike			atoms: ['two']	カウント			
+既存	COUNT-03-1	R.two_strike_chase	two_strike_chase	2ストライクで空振りが見込める。ゾーン外の{pitch}で空振りを誘う。	two	outside,whiff				カウント・打者の傾向			
+既存	COUNT-03-2	R.two_strike_chase	two_strike_chase	ゾーン外の{pitch}で空振りを誘う。根拠：2ストライクで空振りが見込める。	two	outside,whiff				カウント・打者の傾向			
+既存	COUNT-03-3	R.two_strike_chase	two_strike_chase	状況：2ストライクで空振りが見込める／狙い：ゾーン外の{pitch}で空振りを誘う	two	outside,whiff				カウント・打者の傾向			
+既存	COUNT-03-4	R.two_strike_chase	two_strike_chase	判断材料は「2ストライクで空振りが見込める」。方針は「ゾーン外の{pitch}で空振りを誘う」。	two	outside,whiff				カウント・打者の傾向			
+既存	COUNT-03-5	R.two_strike_chase	two_strike_chase	着目点：2ストライクで空振りが見込める。選択方針：ゾーン外の{pitch}で空振りを誘う。	two	outside,whiff				カウント・打者の傾向			
+既存	COUNT-04-1	R.two_ball_zone	two_ball_zone	ボールが先行している。{zone}へストライクを取りにいく。	ballsAhead	in				カウント			
+既存	COUNT-04-2	R.two_ball_zone	two_ball_zone	{zone}へストライクを取りにいく。根拠：ボールが先行している。	ballsAhead	in				カウント			
+既存	COUNT-04-3	R.two_ball_zone	two_ball_zone	状況：ボールが先行している／狙い：{zone}へストライクを取りにいく	ballsAhead	in				カウント			
+既存	COUNT-04-4	R.two_ball_zone	two_ball_zone	判断材料は「ボールが先行している」。方針は「{zone}へストライクを取りにいく」。	ballsAhead	in				カウント			
+既存	COUNT-04-5	R.two_ball_zone	two_ball_zone	着目点：ボールが先行している。選択方針：{zone}へストライクを取りにいく。	ballsAhead	in				カウント			
+既存	COUNT-05-1	R.three_ball_control	three_ball_control	3ボールで四球を避けたい。制球しやすい{pitch}を選ぶ。	three	in,command				カウント・投手の状態			
+既存	COUNT-05-2	R.three_ball_control	three_ball_control	制球しやすい{pitch}を選ぶ。根拠：3ボールで四球を避けたい。	three	in,command				カウント・投手の状態			
+既存	COUNT-05-3	R.three_ball_control	three_ball_control	状況：3ボールで四球を避けたい／狙い：制球しやすい{pitch}を選ぶ	three	in,command				カウント・投手の状態			
+既存	COUNT-05-4	R.three_ball_control	three_ball_control	判断材料は「3ボールで四球を避けたい」。方針は「制球しやすい{pitch}を選ぶ」。	three	in,command				カウント・投手の状態			
+既存	COUNT-05-5	R.three_ball_control	three_ball_control	着目点：3ボールで四球を避けたい。選択方針：制球しやすい{pitch}を選ぶ。	three	in,command				カウント・投手の状態			
+既存	COUNT-06-1	R.full_count_balance	full_count_balance	フルカウントで四球と長打の両方を警戒。{pitch}で勝負する。	full	balanced				カウント			
+既存	COUNT-06-2	R.full_count_balance	full_count_balance	{pitch}で勝負する。根拠：フルカウントで四球と長打の両方を警戒。	full	balanced				カウント			
+既存	COUNT-06-3	R.full_count_balance	full_count_balance	状況：フルカウントで四球と長打の両方を警戒／狙い：{pitch}で勝負する	full	balanced				カウント			
+既存	COUNT-06-4	R.full_count_balance	full_count_balance	判断材料は「フルカウントで四球と長打の両方を警戒」。方針は「{pitch}で勝負する」。	full	balanced				カウント			
+既存	COUNT-06-5	R.full_count_balance	full_count_balance	着目点：フルカウントで四球と長打の両方を警戒。選択方針：{pitch}で勝負する。	full	balanced				カウント			
+既存	WEAK-01-1	R.weak_pitch	weak_pitch	打者は{pitch}への対応が苦手と推定。その球種を軸に攻める。	samples	weak				打者の傾向			
+既存	WEAK-01-3	R.weak_pitch	weak_pitch	状況：打者は{pitch}への対応が苦手と推定／狙い：その球種を軸に攻める	samples	weak				打者の傾向			
+既存	WEAK-01-4	R.weak_pitch	weak_pitch	判断材料は「打者は{pitch}への対応が苦手と推定」。方針は「その球種を軸に攻める」。	samples	weak				打者の傾向			
+既存	WEAK-01-5	R.weak_pitch	weak_pitch	着目点：打者は{pitch}への対応が苦手と推定。選択方針：その球種を軸に攻める。	samples	weak				打者の傾向			
+既存	WEAK-02-1	R.weak_low	weak_low	低めへの対応が弱いと推定。低めの{pitch}を要求する。	samples	weak,low				そのほか			
+既存	WEAK-02-2	R.weak_low	weak_low	低めの{pitch}を要求する。根拠：低めへの対応が弱いと推定。	samples	weak,low				そのほか			
+既存	WEAK-02-3	R.weak_low	weak_low	状況：低めへの対応が弱いと推定／狙い：低めの{pitch}を要求する	samples	weak,low				そのほか			
+既存	WEAK-02-4	R.weak_low	weak_low	判断材料は「低めへの対応が弱いと推定」。方針は「低めの{pitch}を要求する」。	samples	weak,low				そのほか			
+既存	WEAK-02-5	R.weak_low	weak_low	着目点：低めへの対応が弱いと推定。選択方針：低めの{pitch}を要求する。	samples	weak,low				そのほか			
+既存	WEAK-03-1	R.weak_high	weak_high	高めへの対応が弱いと推定。高めの{pitch}を使う。	samples	weak,high				そのほか			
+既存	WEAK-03-2	R.weak_high	weak_high	高めの{pitch}を使う。根拠：高めへの対応が弱いと推定。	samples	weak,high				そのほか			
+既存	WEAK-03-3	R.weak_high	weak_high	状況：高めへの対応が弱いと推定／狙い：高めの{pitch}を使う	samples	weak,high				そのほか			
+既存	WEAK-03-4	R.weak_high	weak_high	判断材料は「高めへの対応が弱いと推定」。方針は「高めの{pitch}を使う」。	samples	weak,high				そのほか			
+既存	WEAK-03-5	R.weak_high	weak_high	着目点：高めへの対応が弱いと推定。選択方針：高めの{pitch}を使う。	samples	weak,high				そのほか			
+既存	WEAK-04-1	R.weak_inside	weak_inside	内角への対応が弱いと推定。内角を狙う。	samples	weak,inner				そのほか			
+既存	WEAK-04-2	R.weak_inside	weak_inside	内角を狙う。根拠：内角への対応が弱いと推定。	samples	weak,inner				そのほか			
+既存	WEAK-04-3	R.weak_inside	weak_inside	状況：内角への対応が弱いと推定／狙い：内角を狙う	samples	weak,inner				そのほか			
+既存	WEAK-04-4	R.weak_inside	weak_inside	判断材料は「内角への対応が弱いと推定」。方針は「内角を狙う」。	samples	weak,inner				そのほか			
+既存	WEAK-04-5	R.weak_inside	weak_inside	着目点：内角への対応が弱いと推定。選択方針：内角を狙う。	samples	weak,inner				そのほか			
+既存	WEAK-05-1	R.weak_outside	weak_outside	外角への対応が弱いと推定。外角の{pitch}を選ぶ。	samples	weak,outer				そのほか			
+既存	WEAK-05-2	R.weak_outside	weak_outside	外角の{pitch}を選ぶ。根拠：外角への対応が弱いと推定。	samples	weak,outer				そのほか			
+既存	WEAK-05-3	R.weak_outside	weak_outside	状況：外角への対応が弱いと推定／狙い：外角の{pitch}を選ぶ	samples	weak,outer				そのほか			
+既存	WEAK-05-4	R.weak_outside	weak_outside	判断材料は「外角への対応が弱いと推定」。方針は「外角の{pitch}を選ぶ」。	samples	weak,outer				そのほか			
+既存	WEAK-05-5	R.weak_outside	weak_outside	着目点：外角への対応が弱いと推定。選択方針：外角の{pitch}を選ぶ。	samples	weak,outer				そのほか			
+既存	WEAK-06-1	R.weak_speed	weak_speed	速い球への対応が遅いと推定。球速を生かして勝負する。	samples	weak,fast				そのほか			
+既存	WEAK-06-2	R.weak_speed	weak_speed	球速を生かして勝負する。根拠：速い球への対応が遅いと推定。	samples	weak,fast				そのほか			
+既存	WEAK-06-3	R.weak_speed	weak_speed	状況：速い球への対応が遅いと推定／狙い：球速を生かして勝負する	samples	weak,fast				そのほか			
+既存	WEAK-06-4	R.weak_speed	weak_speed	判断材料は「速い球への対応が遅いと推定」。方針は「球速を生かして勝負する」。	samples	weak,fast				そのほか			
+既存	WEAK-06-5	R.weak_speed	weak_speed	着目点：速い球への対応が遅いと推定。選択方針：球速を生かして勝負する。	samples	weak,fast				そのほか			
+既存	WEAK-07-1	R.weak_slow	weak_slow	遅い球へのタイミングが合いにくいと推定。緩い{pitch}を使う。	samples	weak,slow				打者の傾向			
+既存	WEAK-07-2	R.weak_slow	weak_slow	緩い{pitch}を使う。根拠：遅い球へのタイミングが合いにくいと推定。	samples	weak,slow				打者の傾向			
+既存	WEAK-07-3	R.weak_slow	weak_slow	状況：遅い球へのタイミングが合いにくいと推定／狙い：緩い{pitch}を使う	samples	weak,slow				打者の傾向			
+既存	WEAK-07-4	R.weak_slow	weak_slow	判断材料は「遅い球へのタイミングが合いにくいと推定」。方針は「緩い{pitch}を使う」。	samples	weak,slow				打者の傾向			
+既存	WEAK-07-5	R.weak_slow	weak_slow	着目点：遅い球へのタイミングが合いにくいと推定。選択方針：緩い{pitch}を使う。	samples	weak,slow				打者の傾向			
+既存	WEAK-08-1	R.weak_break	weak_break	変化への対応が遅いと推定。変化量を生かした{pitch}を選ぶ。	samples	weak,breaking				そのほか			
+既存	WEAK-08-2	R.weak_break	weak_break	変化量を生かした{pitch}を選ぶ。根拠：変化への対応が遅いと推定。	samples	weak,breaking				そのほか			
+既存	WEAK-08-3	R.weak_break	weak_break	状況：変化への対応が遅いと推定／狙い：変化量を生かした{pitch}を選ぶ	samples	weak,breaking				そのほか			
+既存	WEAK-08-4	R.weak_break	weak_break	判断材料は「変化への対応が遅いと推定」。方針は「変化量を生かした{pitch}を選ぶ」。	samples	weak,breaking				そのほか			
+既存	WEAK-08-5	R.weak_break	weak_break	着目点：変化への対応が遅いと推定。選択方針：変化量を生かした{pitch}を選ぶ。	samples	weak,breaking				そのほか			
+既存	READ-01-1	R.read_fast	read_fast	打者が直球を意識している可能性。速度差のある{pitch}を選ぶ。	fastRead	slow				打者の傾向			
+既存	READ-01-2	R.read_fast	read_fast	速度差のある{pitch}を選ぶ。根拠：打者が直球を意識している可能性。	fastRead	slow				打者の傾向			
+既存	READ-01-3	R.read_fast	read_fast	状況：打者が直球を意識している可能性／狙い：速度差のある{pitch}を選ぶ	fastRead	slow				打者の傾向			
+既存	READ-01-4	R.read_fast	read_fast	判断材料は「打者が直球を意識している可能性」。方針は「速度差のある{pitch}を選ぶ」。	fastRead	slow				打者の傾向			
+既存	READ-01-5	R.read_fast	read_fast	着目点：打者が直球を意識している可能性。選択方針：速度差のある{pitch}を選ぶ。	fastRead	slow				打者の傾向			
+既存	READ-02-1	R.read_break	read_break	打者が変化球を待っている可能性。直球で勝負する。	breakRead	fast				打者の傾向			
+既存	READ-02-2	R.read_break	read_break	直球で勝負する。根拠：打者が変化球を待っている可能性。	breakRead	fast				打者の傾向			
+既存	READ-02-3	R.read_break	read_break	状況：打者が変化球を待っている可能性／狙い：直球で勝負する	breakRead	fast				打者の傾向			
+既存	READ-02-4	R.read_break	read_break	判断材料は「打者が変化球を待っている可能性」。方針は「直球で勝負する」。	breakRead	fast				打者の傾向			
+既存	READ-02-5	R.read_break	read_break	着目点：打者が変化球を待っている可能性。選択方針：直球で勝負する。	breakRead	fast				打者の傾向			
+既存	READ-03-1	R.read_outside	read_outside	外角待ちの可能性。内角へ切り替える。	outerRead	inner				打者の傾向			
+既存	READ-03-2	R.read_outside	read_outside	内角へ切り替える。根拠：外角待ちの可能性。	outerRead	inner				打者の傾向			
+既存	READ-03-3	R.read_outside	read_outside	状況：外角待ちの可能性／狙い：内角へ切り替える	outerRead	inner				打者の傾向			
+既存	READ-03-4	R.read_outside	read_outside	判断材料は「外角待ちの可能性」。方針は「内角へ切り替える」。	outerRead	inner				打者の傾向			
+既存	READ-03-5	R.read_outside	read_outside	着目点：外角待ちの可能性。選択方針：内角へ切り替える。	outerRead	inner				打者の傾向			
+既存	READ-04-1	R.read_inside	read_inside	内角を警戒している可能性。外角を使う。	innerRead	outer				そのほか			
+既存	READ-04-2	R.read_inside	read_inside	外角を使う。根拠：内角を警戒している可能性。	innerRead	outer				そのほか			
+既存	READ-04-3	R.read_inside	read_inside	状況：内角を警戒している可能性／狙い：外角を使う	innerRead	outer				そのほか			
+既存	READ-04-4	R.read_inside	read_inside	判断材料は「内角を警戒している可能性」。方針は「外角を使う」。	innerRead	outer				そのほか			
+既存	READ-04-5	R.read_inside	read_inside	着目点：内角を警戒している可能性。選択方針：外角を使う。	innerRead	outer				そのほか			
+既存	READ-05-1	R.read_low	read_low	低めの変化球を警戒している可能性。高さを変える。	lowRead	high				そのほか			
+既存	READ-05-2	R.read_low	read_low	高さを変える。根拠：低めの変化球を警戒している可能性。	lowRead	high				そのほか			
+既存	READ-05-3	R.read_low	read_low	状況：低めの変化球を警戒している可能性／狙い：高さを変える	lowRead	high				そのほか			
+既存	READ-05-4	R.read_low	read_low	判断材料は「低めの変化球を警戒している可能性」。方針は「高さを変える」。	lowRead	high				そのほか			
+既存	READ-05-5	R.read_low	read_low	着目点：低めの変化球を警戒している可能性。選択方針：高さを変える。	lowRead	high				そのほか			
+既存	READ-06-1	R.read_take	read_take	見送りを選びやすいと推定。ゾーン内でストライクを狙う。	takes	in,called				カウント			
+既存	READ-06-2	R.read_take	read_take	ゾーン内でストライクを狙う。根拠：見送りを選びやすいと推定。	takes	in,called				カウント			
+既存	READ-06-3	R.read_take	read_take	状況：見送りを選びやすいと推定／狙い：ゾーン内でストライクを狙う	takes	in,called				カウント			
+既存	READ-06-4	R.read_take	read_take	判断材料は「見送りを選びやすいと推定」。方針は「ゾーン内でストライクを狙う」。	takes	in,called				カウント			
+既存	READ-06-5	R.read_take	read_take	着目点：見送りを選びやすいと推定。選択方針：ゾーン内でストライクを狙う。	takes	in,called				カウント			
+既存	REACT-01-1	R.late_swing	late_swing	直前の速球に振り遅れた。速球でさらに追い込む。	lateFast	fast				前の球・カウント・打者の傾向	前の球		
+既存	REACT-01-2	R.late_swing	late_swing	速球でさらに追い込む。根拠：直前の速球に振り遅れた。	lateFast	fast				前の球・カウント・打者の傾向	前の球		
+既存	REACT-01-3	R.late_swing	late_swing	状況：直前の速球に振り遅れた／狙い：速球でさらに追い込む	lateFast	fast				前の球・カウント・打者の傾向	前の球		
+既存	REACT-01-4	R.late_swing	late_swing	判断材料は「直前の速球に振り遅れた」。方針は「速球でさらに追い込む」。	lateFast	fast				前の球・カウント・打者の傾向	前の球		
+既存	REACT-01-5	R.late_swing	late_swing	着目点：直前の速球に振り遅れた。選択方針：速球でさらに追い込む。	lateFast	fast				前の球・カウント・打者の傾向	前の球		
+既存	REACT-02-1	R.early_swing	early_swing	直前の緩い球に泳いだ。速度差を維持してタイミングを外す。	earlySlow	slow			slowPrev: true	前の球・打者の傾向	前の球		
+既存	REACT-02-2	R.early_swing	early_swing	速度差を維持してタイミングを外す。根拠：直前の緩い球に泳いだ。	earlySlow	slow			slowPrev: true	前の球・打者の傾向	前の球		
+既存	REACT-02-3	R.early_swing	early_swing	状況：直前の緩い球に泳いだ／狙い：速度差を維持してタイミングを外す	earlySlow	slow			slowPrev: true	前の球・打者の傾向	前の球		
+既存	REACT-02-4	R.early_swing	early_swing	判断材料は「直前の緩い球に泳いだ」。方針は「速度差を維持してタイミングを外す」。	earlySlow	slow			slowPrev: true	前の球・打者の傾向	前の球		
+既存	REACT-02-5	R.early_swing	early_swing	着目点：直前の緩い球に泳いだ。選択方針：速度差を維持してタイミングを外す。	earlySlow	slow			slowPrev: true	前の球・打者の傾向	前の球		
+既存	REACT-03-1	R.foul_timing	foul_timing	直前のファウルから対応の改善がうかがえる。球種やコースを変更する。	foul	change				前の球	前の球		
+既存	REACT-03-2	R.foul_timing	foul_timing	球種やコースを変更する。根拠：直前のファウルから対応の改善がうかがえる。	foul	change				前の球	前の球		
+既存	REACT-03-3	R.foul_timing	foul_timing	状況：直前のファウルから対応の改善がうかがえる／狙い：球種やコースを変更する	foul	change				前の球	前の球		
+既存	REACT-03-4	R.foul_timing	foul_timing	判断材料は「直前のファウルから対応の改善がうかがえる」。方針は「球種やコースを変更する」。	foul	change				前の球	前の球		
+既存	REACT-03-5	R.foul_timing	foul_timing	着目点：直前のファウルから対応の改善がうかがえる。選択方針：球種やコースを変更する。	foul	change				前の球	前の球		
+既存	REACT-04-1	R.whiff_repeat	whiff_repeat	直前の{prevPitch}で空振りを奪った。有効だった球を再度使う。	whiff	same				前の球・打者の傾向	前の球		
+既存	REACT-04-2	R.whiff_repeat	whiff_repeat	有効だった球を再度使う。根拠：直前の{prevPitch}で空振りを奪った。	whiff	same				前の球・打者の傾向	前の球		
+既存	REACT-04-3	R.whiff_repeat	whiff_repeat	状況：直前の{prevPitch}で空振りを奪った／狙い：有効だった球を再度使う	whiff	same				前の球・打者の傾向	前の球		
+既存	REACT-04-4	R.whiff_repeat	whiff_repeat	判断材料は「直前の{prevPitch}で空振りを奪った」。方針は「有効だった球を再度使う」。	whiff	same				前の球・打者の傾向	前の球		
+既存	REACT-04-5	R.whiff_repeat	whiff_repeat	着目点：直前の{prevPitch}で空振りを奪った。選択方針：有効だった球を再度使う。	whiff	same				前の球・打者の傾向	前の球		
+既存	REACT-05-1	R.take_edge	take_edge	直前の境界球を見送られた。ゾーン内で勝負する。	edgeTake	in				前の球	前の球		
+既存	REACT-05-2	R.take_edge	take_edge	ゾーン内で勝負する。根拠：直前の境界球を見送られた。	edgeTake	in				前の球	前の球		
+既存	REACT-05-3	R.take_edge	take_edge	状況：直前の境界球を見送られた／狙い：ゾーン内で勝負する	edgeTake	in				前の球	前の球		
+既存	REACT-05-4	R.take_edge	take_edge	判断材料は「直前の境界球を見送られた」。方針は「ゾーン内で勝負する」。	edgeTake	in				前の球	前の球		
+既存	REACT-05-5	R.take_edge	take_edge	着目点：直前の境界球を見送られた。選択方針：ゾーン内で勝負する。	edgeTake	in				前の球	前の球		
+既存	REACT-06-1	R.hard_foul	hard_foul	直前に強いファウルを打たれた。同じ狙いを避けて組み立て直す。	hardFoul	change				前の球	前の球		
+既存	REACT-06-2	R.hard_foul	hard_foul	同じ狙いを避けて組み立て直す。根拠：直前に強いファウルを打たれた。	hardFoul	change				前の球	前の球		
+既存	REACT-06-3	R.hard_foul	hard_foul	状況：直前に強いファウルを打たれた／狙い：同じ狙いを避けて組み立て直す	hardFoul	change				前の球	前の球		
+既存	REACT-06-4	R.hard_foul	hard_foul	判断材料は「直前に強いファウルを打たれた」。方針は「同じ狙いを避けて組み立て直す」。	hardFoul	change				前の球	前の球		
+既存	REACT-06-5	R.hard_foul	hard_foul	着目点：直前に強いファウルを打たれた。選択方針：同じ狙いを避けて組み立て直す。	hardFoul	change				前の球	前の球		
+既存	WEAPON-01-1	R.best_pitch	best_pitch	{pitcher}の{pitch}は得意球。球質を生かして勝負する。	knownWeapon	weapon				打者の傾向			
+既存	WEAPON-01-2	R.best_pitch	best_pitch	球質を生かして勝負する。根拠：{pitcher}の{pitch}は得意球。	knownWeapon	weapon				打者の傾向			
+既存	WEAPON-01-3	R.best_pitch	best_pitch	状況：{pitcher}の{pitch}は得意球／狙い：球質を生かして勝負する	knownWeapon	weapon				打者の傾向			
+既存	WEAPON-01-4	R.best_pitch	best_pitch	判断材料は「{pitcher}の{pitch}は得意球」。方針は「球質を生かして勝負する」。	knownWeapon	weapon				打者の傾向			
+既存	WEAPON-01-5	R.best_pitch	best_pitch	着目点：{pitcher}の{pitch}は得意球。選択方針：球質を生かして勝負する。	knownWeapon	weapon				打者の傾向			
+既存	WEAPON-02-1	R.best_command	best_command	{pitch}は制球が安定している。狙ったコースに投げ切ることを優先する。	stable	command				投手の状態			
+既存	WEAPON-02-2	R.best_command	best_command	狙ったコースに投げ切ることを優先する。根拠：{pitch}は制球が安定している。	stable	command				投手の状態			
+既存	WEAPON-02-3	R.best_command	best_command	状況：{pitch}は制球が安定している／狙い：狙ったコースに投げ切ることを優先する	stable	command				投手の状態			
+既存	WEAPON-02-4	R.best_command	best_command	判断材料は「{pitch}は制球が安定している」。方針は「狙ったコースに投げ切ることを優先する」。	stable	command				投手の状態			
+既存	WEAPON-02-5	R.best_command	best_command	着目点：{pitch}は制球が安定している。選択方針：狙ったコースに投げ切ることを優先する。	stable	command				投手の状態			
+既存	WEAPON-03-1	R.best_whiff	best_whiff	{pitch}で空振りが見込める。決め球として使用する。	two	whiff				打者の傾向			
+既存	WEAPON-03-2	R.best_whiff	best_whiff	決め球として使用する。根拠：{pitch}で空振りが見込める。	two	whiff				打者の傾向			
+既存	WEAPON-03-3	R.best_whiff	best_whiff	状況：{pitch}で空振りが見込める／狙い：決め球として使用する	two	whiff				打者の傾向			
+既存	WEAPON-03-4	R.best_whiff	best_whiff	判断材料は「{pitch}で空振りが見込める」。方針は「決め球として使用する」。	two	whiff				打者の傾向			
+既存	WEAPON-03-5	R.best_whiff	best_whiff	着目点：{pitch}で空振りが見込める。選択方針：決め球として使用する。	two	whiff				打者の傾向			
+既存	WEAPON-04-1	R.best_ground	best_ground	{pitch}はゴロを誘いやすい。低めで打球を抑える。	dp	low,ground				そのほか			
+既存	WEAPON-04-2	R.best_ground	best_ground	低めで打球を抑える。根拠：{pitch}はゴロを誘いやすい。	dp	low,ground				そのほか			
+既存	WEAPON-04-3	R.best_ground	best_ground	状況：{pitch}はゴロを誘いやすい／狙い：低めで打球を抑える	dp	low,ground				そのほか			
+既存	WEAPON-04-4	R.best_ground	best_ground	判断材料は「{pitch}はゴロを誘いやすい」。方針は「低めで打球を抑える」。	dp	low,ground				そのほか			
+既存	WEAPON-04-5	R.best_ground	best_ground	着目点：{pitch}はゴロを誘いやすい。選択方針：低めで打球を抑える。	dp	low,ground				そのほか			
+既存	WEAPON-05-1	R.best_matchup	best_matchup	{pitch}が打者との相性で優位と推定。有効球を優先する。	samples	weak,quality				打者の傾向			
+既存	WEAPON-05-2	R.best_matchup	best_matchup	有効球を優先する。根拠：{pitch}が打者との相性で優位と推定。	samples	weak,quality				打者の傾向			
+既存	WEAPON-05-3	R.best_matchup	best_matchup	状況：{pitch}が打者との相性で優位と推定／狙い：有効球を優先する	samples	weak,quality				打者の傾向			
+既存	WEAPON-05-4	R.best_matchup	best_matchup	判断材料は「{pitch}が打者との相性で優位と推定」。方針は「有効球を優先する」。	samples	weak,quality				打者の傾向			
+既存	WEAPON-05-5	R.best_matchup	best_matchup	着目点：{pitch}が打者との相性で優位と推定。選択方針：有効球を優先する。	samples	weak,quality				打者の傾向			
+既存	COMMAND-01-1	R.command_good	command_good	当日の制球が安定していると推定。境界付近を狙う。	stable	edge,command				投手の状態			
+既存	COMMAND-01-2	R.command_good	command_good	境界付近を狙う。根拠：当日の制球が安定していると推定。	stable	edge,command				投手の状態			
+既存	COMMAND-01-3	R.command_good	command_good	状況：当日の制球が安定していると推定／狙い：境界付近を狙う	stable	edge,command				投手の状態			
+既存	COMMAND-01-4	R.command_good	command_good	判断材料は「当日の制球が安定していると推定」。方針は「境界付近を狙う」。	stable	edge,command				投手の状態			
+既存	COMMAND-01-5	R.command_good	command_good	着目点：当日の制球が安定していると推定。選択方針：境界付近を狙う。	stable	edge,command				投手の状態			
+既存	COMMAND-02-1	R.command_bad	command_bad	要求位置からのズレが続いている。投げやすい{zone}を要求する。	wild	in,command				前の前の球・続いている	前の前の球・続いている		
+既存	COMMAND-02-2	R.command_bad	command_bad	投げやすい{zone}を要求する。根拠：要求位置からのズレが続いている。	wild	in,command				前の前の球・続いている	前の前の球・続いている		
+既存	COMMAND-02-3	R.command_bad	command_bad	状況：要求位置からのズレが続いている／狙い：投げやすい{zone}を要求する	wild	in,command				前の前の球・続いている	前の前の球・続いている		
+既存	COMMAND-02-4	R.command_bad	command_bad	判断材料は「要求位置からのズレが続いている」。方針は「投げやすい{zone}を要求する」。	wild	in,command				前の前の球・続いている	前の前の球・続いている		
+既存	COMMAND-02-5	R.command_bad	command_bad	着目点：要求位置からのズレが続いている。選択方針：投げやすい{zone}を要求する。	wild	in,command				前の前の球・続いている	前の前の球・続いている		
+既存	COMMAND-03-1	R.command_pitch_bad	command_pitch_bad	{prevPitch}の制球が不安定。制球しやすい{pitch}へ切り替える。	lastWild	change,command				投手の状態			
+既存	COMMAND-03-2	R.command_pitch_bad	command_pitch_bad	制球しやすい{pitch}へ切り替える。根拠：{prevPitch}の制球が不安定。	lastWild	change,command				投手の状態			
+既存	COMMAND-03-3	R.command_pitch_bad	command_pitch_bad	状況：{prevPitch}の制球が不安定／狙い：制球しやすい{pitch}へ切り替える	lastWild	change,command				投手の状態			
+既存	COMMAND-03-4	R.command_pitch_bad	command_pitch_bad	判断材料は「{prevPitch}の制球が不安定」。方針は「制球しやすい{pitch}へ切り替える」。	lastWild	change,command				投手の状態			
+既存	COMMAND-03-5	R.command_pitch_bad	command_pitch_bad	着目点：{prevPitch}の制球が不安定。選択方針：制球しやすい{pitch}へ切り替える。	lastWild	change,command				投手の状態			
+既存	COMMAND-04-1	R.command_miss_cost	command_miss_cost	失投時の長打リスクが高い。中央に抜けにくい要求を優先する。	power	tail				そのほか			
+既存	COMMAND-04-2	R.command_miss_cost	command_miss_cost	中央に抜けにくい要求を優先する。根拠：失投時の長打リスクが高い。	power	tail				そのほか			
+既存	COMMAND-04-3	R.command_miss_cost	command_miss_cost	状況：失投時の長打リスクが高い／狙い：中央に抜けにくい要求を優先する	power	tail				そのほか			
+既存	COMMAND-04-4	R.command_miss_cost	command_miss_cost	判断材料は「失投時の長打リスクが高い」。方針は「中央に抜けにくい要求を優先する」。	power	tail				そのほか			
+既存	COMMAND-04-5	R.command_miss_cost	command_miss_cost	着目点：失投時の長打リスクが高い。選択方針：中央に抜けにくい要求を優先する。	power	tail				そのほか			
+既存	COMMAND-05-1	R.command_recover	command_recover	直前の投球で制球の回復がうかがえる。無理のないコースから勝負する。	recovery	in,command				前の球・投手の状態	前の球		
+既存	COMMAND-05-2	R.command_recover	command_recover	無理のないコースから勝負する。根拠：直前の投球で制球の回復がうかがえる。	recovery	in,command				前の球・投手の状態	前の球		
+既存	COMMAND-05-3	R.command_recover	command_recover	状況：直前の投球で制球の回復がうかがえる／狙い：無理のないコースから勝負する	recovery	in,command				前の球・投手の状態	前の球		
+既存	COMMAND-05-4	R.command_recover	command_recover	判断材料は「直前の投球で制球の回復がうかがえる」。方針は「無理のないコースから勝負する」。	recovery	in,command				前の球・投手の状態	前の球		
+既存	COMMAND-05-5	R.command_recover	command_recover	着目点：直前の投球で制球の回復がうかがえる。選択方針：無理のないコースから勝負する。	recovery	in,command				前の球・投手の状態	前の球		
+既存	FATIGUE-01-1	R.fatigue_count	fatigue_count	球数が増え疲労が懸念される。早めの決着を狙う。	tired	finish				投手の状態			
+既存	FATIGUE-01-2	R.fatigue_count	fatigue_count	早めの決着を狙う。根拠：球数が増え疲労が懸念される。	tired	finish				投手の状態			
+既存	FATIGUE-01-3	R.fatigue_count	fatigue_count	状況：球数が増え疲労が懸念される／狙い：早めの決着を狙う	tired	finish				投手の状態			
+既存	FATIGUE-01-4	R.fatigue_count	fatigue_count	判断材料は「球数が増え疲労が懸念される」。方針は「早めの決着を狙う」。	tired	finish				投手の状態			
+既存	FATIGUE-01-5	R.fatigue_count	fatigue_count	着目点：球数が増え疲労が懸念される。選択方針：早めの決着を狙う。	tired	finish				投手の状態			
+既存	FATIGUE-02-1	R.fatigue_command	fatigue_command	疲労による制球低下を警戒。制球負担の少ない球を要求する。	tired	wield				投手の状態			
+既存	FATIGUE-02-2	R.fatigue_command	fatigue_command	制球負担の少ない球を要求する。根拠：疲労による制球低下を警戒。	tired	wield				投手の状態			
+既存	FATIGUE-02-3	R.fatigue_command	fatigue_command	状況：疲労による制球低下を警戒／狙い：制球負担の少ない球を要求する	tired	wield				投手の状態			
+既存	FATIGUE-02-4	R.fatigue_command	fatigue_command	判断材料は「疲労による制球低下を警戒」。方針は「制球負担の少ない球を要求する」。	tired	wield				投手の状態			
+既存	FATIGUE-02-5	R.fatigue_command	fatigue_command	着目点：疲労による制球低下を警戒。選択方針：制球負担の少ない球を要求する。	tired	wield				投手の状態			
+既存	FATIGUE-03-1	R.fatigue_weapon	fatigue_weapon	決め球の質が落ちていると推定。別の有効球を選ぶ。	weaponLoss	other				そのほか			
+既存	FATIGUE-03-2	R.fatigue_weapon	fatigue_weapon	別の有効球を選ぶ。根拠：決め球の質が落ちていると推定。	weaponLoss	other				そのほか			
+既存	FATIGUE-03-3	R.fatigue_weapon	fatigue_weapon	状況：決め球の質が落ちていると推定／狙い：別の有効球を選ぶ	weaponLoss	other				そのほか			
+既存	FATIGUE-03-4	R.fatigue_weapon	fatigue_weapon	判断材料は「決め球の質が落ちていると推定」。方針は「別の有効球を選ぶ」。	weaponLoss	other				そのほか			
+既存	FATIGUE-03-5	R.fatigue_weapon	fatigue_weapon	着目点：決め球の質が落ちていると推定。選択方針：別の有効球を選ぶ。	weaponLoss	other				そのほか			
+既存	FATIGUE-04-1	R.fatigue_lead	fatigue_lead	点差に余裕があり投手の消耗も考慮。四球を避けながら球数を抑える。	tired,big	in,finish				点差・投手の状態			
+既存	FATIGUE-04-2	R.fatigue_lead	fatigue_lead	四球を避けながら球数を抑える。根拠：点差に余裕があり投手の消耗も考慮。	tired,big	in,finish				点差・投手の状態			
+既存	FATIGUE-04-3	R.fatigue_lead	fatigue_lead	状況：点差に余裕があり投手の消耗も考慮／狙い：四球を避けながら球数を抑える	tired,big	in,finish				点差・投手の状態			
+既存	FATIGUE-04-4	R.fatigue_lead	fatigue_lead	判断材料は「点差に余裕があり投手の消耗も考慮」。方針は「四球を避けながら球数を抑える」。	tired,big	in,finish				点差・投手の状態			
+既存	FATIGUE-04-5	R.fatigue_lead	fatigue_lead	着目点：点差に余裕があり投手の消耗も考慮。選択方針：四球を避けながら球数を抑える。	tired,big	in,finish				点差・投手の状態			
+既存	PAIR-01-1	R.fast_to_fork	fast_to_fork	直球を意識させた後。フォークで速度と落差を利用する。	lastFast	fork				そのほか			
+既存	PAIR-01-2	R.fast_to_fork	fast_to_fork	フォークで速度と落差を利用する。根拠：直球を意識させた後。	lastFast	fork				そのほか			
+既存	PAIR-01-3	R.fast_to_fork	fast_to_fork	状況：直球を意識させた後／狙い：フォークで速度と落差を利用する	lastFast	fork				そのほか			
+既存	PAIR-01-4	R.fast_to_fork	fast_to_fork	判断材料は「直球を意識させた後」。方針は「フォークで速度と落差を利用する」。	lastFast	fork				そのほか			
+既存	PAIR-01-5	R.fast_to_fork	fast_to_fork	着目点：直球を意識させた後。選択方針：フォークで速度と落差を利用する。	lastFast	fork				そのほか			
+既存	PAIR-02-1	R.fork_to_fast	fork_to_fast	フォークを見せた後。直球でタイミングを変える。	lastFork	fast				前の球・打者の傾向	前の球		
+既存	PAIR-02-2	R.fork_to_fast	fork_to_fast	直球でタイミングを変える。根拠：フォークを見せた後。	lastFork	fast				前の球・打者の傾向	前の球		
+既存	PAIR-02-3	R.fork_to_fast	fork_to_fast	状況：フォークを見せた後／狙い：直球でタイミングを変える	lastFork	fast				前の球・打者の傾向	前の球		
+既存	PAIR-02-4	R.fork_to_fast	fork_to_fast	判断材料は「フォークを見せた後」。方針は「直球でタイミングを変える」。	lastFork	fast				前の球・打者の傾向	前の球		
+既存	PAIR-02-5	R.fork_to_fast	fork_to_fast	着目点：フォークを見せた後。選択方針：直球でタイミングを変える。	lastFork	fast				前の球・打者の傾向	前の球		
+既存	PAIR-03-1	R.fast_to_slider	fast_to_slider	直球を続けた後。スライダーで横の変化を使う。	runFast	slider				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-03-2	R.fast_to_slider	fast_to_slider	スライダーで横の変化を使う。根拠：直球を続けた後。	runFast	slider				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-03-3	R.fast_to_slider	fast_to_slider	状況：直球を続けた後／狙い：スライダーで横の変化を使う	runFast	slider				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-03-4	R.fast_to_slider	fast_to_slider	判断材料は「直球を続けた後」。方針は「スライダーで横の変化を使う」。	runFast	slider				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-03-5	R.fast_to_slider	fast_to_slider	着目点：直球を続けた後。選択方針：スライダーで横の変化を使う。	runFast	slider				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-04-1	R.slider_to_fast	slider_to_fast	横の変化を見せた後。直球で軌道を変える。	lastSlider	fast				前の球	前の球		
+既存	PAIR-04-2	R.slider_to_fast	slider_to_fast	直球で軌道を変える。根拠：横の変化を見せた後。	lastSlider	fast				前の球	前の球		
+既存	PAIR-04-3	R.slider_to_fast	slider_to_fast	状況：横の変化を見せた後／狙い：直球で軌道を変える	lastSlider	fast				前の球	前の球		
+既存	PAIR-04-4	R.slider_to_fast	slider_to_fast	判断材料は「横の変化を見せた後」。方針は「直球で軌道を変える」。	lastSlider	fast				前の球	前の球		
+既存	PAIR-04-5	R.slider_to_fast	slider_to_fast	着目点：横の変化を見せた後。選択方針：直球で軌道を変える。	lastSlider	fast				前の球	前の球		
+既存	PAIR-05-1	R.curve_to_fast	curve_to_fast	緩いカーブを見せた後。直球で速度差をつける。	lastCurve	fast				前の球	前の球		
+既存	PAIR-05-2	R.curve_to_fast	curve_to_fast	直球で速度差をつける。根拠：緩いカーブを見せた後。	lastCurve	fast				前の球	前の球		
+既存	PAIR-05-3	R.curve_to_fast	curve_to_fast	状況：緩いカーブを見せた後／狙い：直球で速度差をつける	lastCurve	fast				前の球	前の球		
+既存	PAIR-05-4	R.curve_to_fast	curve_to_fast	判断材料は「緩いカーブを見せた後」。方針は「直球で速度差をつける」。	lastCurve	fast				前の球	前の球		
+既存	PAIR-05-5	R.curve_to_fast	curve_to_fast	着目点：緩いカーブを見せた後。選択方針：直球で速度差をつける。	lastCurve	fast				前の球	前の球		
+既存	PAIR-06-1	R.fast_to_change	fast_to_change	直球のタイミングを意識させた後。チェンジアップで緩急をつける。	lastFast	changeup				打者の傾向			
+既存	PAIR-06-2	R.fast_to_change	fast_to_change	チェンジアップで緩急をつける。根拠：直球のタイミングを意識させた後。	lastFast	changeup				打者の傾向			
+既存	PAIR-06-3	R.fast_to_change	fast_to_change	状況：直球のタイミングを意識させた後／狙い：チェンジアップで緩急をつける	lastFast	changeup				打者の傾向			
+既存	PAIR-06-4	R.fast_to_change	fast_to_change	判断材料は「直球のタイミングを意識させた後」。方針は「チェンジアップで緩急をつける」。	lastFast	changeup				打者の傾向			
+既存	PAIR-06-5	R.fast_to_change	fast_to_change	着目点：直球のタイミングを意識させた後。選択方針：チェンジアップで緩急をつける。	lastFast	changeup				打者の傾向			
+既存	PAIR-07-1	R.change_to_break	change_to_break	緩い球を見せた後。異なる変化方向の{pitch}を使う。	lastChange	breaking			brk: true	前の球	前の球		
+既存	PAIR-07-2	R.change_to_break	change_to_break	異なる変化方向の{pitch}を使う。根拠：緩い球を見せた後。	lastChange	breaking			brk: true	前の球	前の球		
+既存	PAIR-07-3	R.change_to_break	change_to_break	状況：緩い球を見せた後／狙い：異なる変化方向の{pitch}を使う	lastChange	breaking			brk: true	前の球	前の球		
+既存	PAIR-07-4	R.change_to_break	change_to_break	判断材料は「緩い球を見せた後」。方針は「異なる変化方向の{pitch}を使う」。	lastChange	breaking			brk: true	前の球	前の球		
+既存	PAIR-07-5	R.change_to_break	change_to_break	着目点：緩い球を見せた後。選択方針：異なる変化方向の{pitch}を使う。	lastChange	breaking			brk: true	前の球	前の球		
+既存	PAIR-08-1	R.repeat_effective	repeat_effective	同じ球種がなお有効と判断。無理に球種を変えず継続する。	success	same				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-08-2	R.repeat_effective	repeat_effective	無理に球種を変えず継続する。根拠：同じ球種がなお有効と判断。	success	same				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-08-3	R.repeat_effective	repeat_effective	状況：同じ球種がなお有効と判断／狙い：無理に球種を変えず継続する	success	same				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-08-4	R.repeat_effective	repeat_effective	判断材料は「同じ球種がなお有効と判断」。方針は「無理に球種を変えず継続する」。	success	same				前の前の球・続いている	前の前の球・続いている		
+既存	PAIR-08-5	R.repeat_effective	repeat_effective	着目点：同じ球種がなお有効と判断。選択方針：無理に球種を変えず継続する。	success	same				前の前の球・続いている	前の前の球・続いている		
+既存	SIDE-01-1	R.inside_to_outside	inside_to_outside	内角を意識させた後。外角で打点をずらす。	prevInner	outer				点差			
+既存	SIDE-01-2	R.inside_to_outside	inside_to_outside	外角で打点をずらす。根拠：内角を意識させた後。	prevInner	outer				点差			
+既存	SIDE-01-3	R.inside_to_outside	inside_to_outside	状況：内角を意識させた後／狙い：外角で打点をずらす	prevInner	outer				点差			
+既存	SIDE-01-4	R.inside_to_outside	inside_to_outside	判断材料は「内角を意識させた後」。方針は「外角で打点をずらす」。	prevInner	outer				点差			
+既存	SIDE-01-5	R.inside_to_outside	inside_to_outside	着目点：内角を意識させた後。選択方針：外角で打点をずらす。	prevInner	outer				点差			
+既存	SIDE-02-1	R.outside_to_inside	outside_to_inside	外角が続いている。内角へ切り替える。	prevOuter	inner			outer2: true	前の前の球・続いている	前の前の球・続いている		
+既存	SIDE-02-2	R.outside_to_inside	outside_to_inside	内角へ切り替える。根拠：外角が続いている。	prevOuter	inner			outer2: true	前の前の球・続いている	前の前の球・続いている		
+既存	SIDE-02-3	R.outside_to_inside	outside_to_inside	状況：外角が続いている／狙い：内角へ切り替える	prevOuter	inner			outer2: true	前の前の球・続いている	前の前の球・続いている		
+既存	SIDE-02-4	R.outside_to_inside	outside_to_inside	判断材料は「外角が続いている」。方針は「内角へ切り替える」。	prevOuter	inner			outer2: true	前の前の球・続いている	前の前の球・続いている		
+既存	SIDE-02-5	R.outside_to_inside	outside_to_inside	着目点：外角が続いている。選択方針：内角へ切り替える。	prevOuter	inner			outer2: true	前の前の球・続いている	前の前の球・続いている		
+既存	SIDE-03-1	R.inside_jam	inside_jam	内角への詰まりが期待できる。内角の{pitch}を要求する。	power	inner,jam				打者の傾向			
+既存	SIDE-03-2	R.inside_jam	inside_jam	内角の{pitch}を要求する。根拠：内角への詰まりが期待できる。	power	inner,jam				打者の傾向			
+既存	SIDE-03-3	R.inside_jam	inside_jam	状況：内角への詰まりが期待できる／狙い：内角の{pitch}を要求する	power	inner,jam				打者の傾向			
+既存	SIDE-03-4	R.inside_jam	inside_jam	判断材料は「内角への詰まりが期待できる」。方針は「内角の{pitch}を要求する」。	power	inner,jam				打者の傾向			
+既存	SIDE-03-5	R.inside_jam	inside_jam	着目点：内角への詰まりが期待できる。選択方針：内角の{pitch}を要求する。	power	inner,jam				打者の傾向			
+既存	SIDE-04-1	R.outside_contact	outside_contact	外角で弱い打球が見込める。外角で打ち取る。	contact	outer,soft				そのほか			
+既存	SIDE-04-2	R.outside_contact	outside_contact	外角で打ち取る。根拠：外角で弱い打球が見込める。	contact	outer,soft				そのほか			
+既存	SIDE-04-3	R.outside_contact	outside_contact	状況：外角で弱い打球が見込める／狙い：外角で打ち取る	contact	outer,soft				そのほか			
+既存	SIDE-04-4	R.outside_contact	outside_contact	判断材料は「外角で弱い打球が見込める」。方針は「外角で打ち取る」。	contact	outer,soft				そのほか			
+既存	SIDE-04-5	R.outside_contact	outside_contact	着目点：外角で弱い打球が見込める。選択方針：外角で打ち取る。	contact	outer,soft				そのほか			
+既存	SIDE-05-1	R.side_avoid_hot	side_avoid_hot	打者の得意な側を警戒。反対側の{zone}を使う。	hot	cool				打者の傾向			
+既存	SIDE-05-2	R.side_avoid_hot	side_avoid_hot	反対側の{zone}を使う。根拠：打者の得意な側を警戒。	hot	cool				打者の傾向			
+既存	SIDE-05-3	R.side_avoid_hot	side_avoid_hot	状況：打者の得意な側を警戒／狙い：反対側の{zone}を使う	hot	cool				打者の傾向			
+既存	SIDE-05-4	R.side_avoid_hot	side_avoid_hot	判断材料は「打者の得意な側を警戒」。方針は「反対側の{zone}を使う」。	hot	cool				打者の傾向			
+既存	SIDE-05-5	R.side_avoid_hot	side_avoid_hot	着目点：打者の得意な側を警戒。選択方針：反対側の{zone}を使う。	hot	cool				打者の傾向			
+既存	SIDE-06-1	R.side_repeat	side_repeat	前球と同じ側でも有効性が高い。同じ側を継続する。	repeatGood	sameZone				前の球・前の前の球・続いている	前の球・前の前の球・続いている		
+既存	SIDE-06-2	R.side_repeat	side_repeat	同じ側を継続する。根拠：前球と同じ側でも有効性が高い。	repeatGood	sameZone				前の球・前の前の球・続いている	前の球・前の前の球・続いている		
+既存	SIDE-06-3	R.side_repeat	side_repeat	状況：前球と同じ側でも有効性が高い／狙い：同じ側を継続する	repeatGood	sameZone				前の球・前の前の球・続いている	前の球・前の前の球・続いている		
+既存	SIDE-06-4	R.side_repeat	side_repeat	判断材料は「前球と同じ側でも有効性が高い」。方針は「同じ側を継続する」。	repeatGood	sameZone				前の球・前の前の球・続いている	前の球・前の前の球・続いている		
+既存	SIDE-06-5	R.side_repeat	side_repeat	着目点：前球と同じ側でも有効性が高い。選択方針：同じ側を継続する。	repeatGood	sameZone				前の球・前の前の球・続いている	前の球・前の前の球・続いている		
+既存	HEIGHT-01-1	R.high_to_low	high_to_low	高めを見せた後。低めで目線を変える。	prevHigh	low				前の球	前の球		
+既存	HEIGHT-01-2	R.high_to_low	high_to_low	低めで目線を変える。根拠：高めを見せた後。	prevHigh	low				前の球	前の球		
+既存	HEIGHT-01-3	R.high_to_low	high_to_low	状況：高めを見せた後／狙い：低めで目線を変える	prevHigh	low				前の球	前の球		
+既存	HEIGHT-01-4	R.high_to_low	high_to_low	判断材料は「高めを見せた後」。方針は「低めで目線を変える」。	prevHigh	low				前の球	前の球		
+既存	HEIGHT-01-5	R.high_to_low	high_to_low	着目点：高めを見せた後。選択方針：低めで目線を変える。	prevHigh	low				前の球	前の球		
+既存	HEIGHT-02-1	R.low_to_high	low_to_high	低めへの意識が強まった可能性。高めで目線を変える。	prevLow	high				そのほか			
+既存	HEIGHT-02-2	R.low_to_high	low_to_high	高めで目線を変える。根拠：低めへの意識が強まった可能性。	prevLow	high				そのほか			
+既存	HEIGHT-02-3	R.low_to_high	low_to_high	状況：低めへの意識が強まった可能性／狙い：高めで目線を変える	prevLow	high				そのほか			
+既存	HEIGHT-02-4	R.low_to_high	low_to_high	判断材料は「低めへの意識が強まった可能性」。方針は「高めで目線を変える」。	prevLow	high				そのほか			
+既存	HEIGHT-02-5	R.low_to_high	low_to_high	着目点：低めへの意識が強まった可能性。選択方針：高めで目線を変える。	prevLow	high				そのほか			
+既存	HEIGHT-03-1	R.low_ground	low_ground	低めでゴロが見込める。低めの{pitch}で打ち取る。	grounder	low,ground				そのほか			
+既存	HEIGHT-03-2	R.low_ground	low_ground	低めの{pitch}で打ち取る。根拠：低めでゴロが見込める。	grounder	low,ground				そのほか			
+既存	HEIGHT-03-3	R.low_ground	low_ground	状況：低めでゴロが見込める／狙い：低めの{pitch}で打ち取る	grounder	low,ground				そのほか			
+既存	HEIGHT-03-4	R.low_ground	low_ground	判断材料は「低めでゴロが見込める」。方針は「低めの{pitch}で打ち取る」。	grounder	low,ground				そのほか			
+既存	HEIGHT-03-5	R.low_ground	low_ground	着目点：低めでゴロが見込める。選択方針：低めの{pitch}で打ち取る。	grounder	low,ground				そのほか			
+既存	HEIGHT-04-1	R.high_fast	high_fast	高めの直球で空振りが見込める。高めの速球を使う。	two	high,fast				打者の傾向			
+既存	HEIGHT-04-2	R.high_fast	high_fast	高めの速球を使う。根拠：高めの直球で空振りが見込める。	two	high,fast				打者の傾向			
+既存	HEIGHT-04-3	R.high_fast	high_fast	状況：高めの直球で空振りが見込める／狙い：高めの速球を使う	two	high,fast				打者の傾向			
+既存	HEIGHT-04-4	R.high_fast	high_fast	判断材料は「高めの直球で空振りが見込める」。方針は「高めの速球を使う」。	two	high,fast				打者の傾向			
+既存	HEIGHT-04-5	R.high_fast	high_fast	着目点：高めの直球で空振りが見込める。選択方針：高めの速球を使う。	two	high,fast				打者の傾向			
+既存	HEIGHT-05-1	R.low_chase	low_chase	低い変化球への追いかけが見込める。低めのボール球で誘う。	two,chases	below,breaking				カウント			
+既存	HEIGHT-05-2	R.low_chase	low_chase	低めのボール球で誘う。根拠：低い変化球への追いかけが見込める。	two,chases	below,breaking				カウント			
+既存	HEIGHT-05-3	R.low_chase	low_chase	状況：低い変化球への追いかけが見込める／狙い：低めのボール球で誘う	two,chases	below,breaking				カウント			
+既存	HEIGHT-05-4	R.low_chase	low_chase	判断材料は「低い変化球への追いかけが見込める」。方針は「低めのボール球で誘う」。	two,chases	below,breaking				カウント			
+既存	HEIGHT-05-5	R.low_chase	low_chase	着目点：低い変化球への追いかけが見込める。選択方針：低めのボール球で誘う。	two,chases	below,breaking				カウント			
+既存	HEIGHT-06-1	R.height_avoid_hot	height_avoid_hot	打者の得意な高さを警戒。別の高さを選ぶ。	hot	coolHeight				打者の傾向			
+既存	HEIGHT-06-2	R.height_avoid_hot	height_avoid_hot	別の高さを選ぶ。根拠：打者の得意な高さを警戒。	hot	coolHeight				打者の傾向			
+既存	HEIGHT-06-3	R.height_avoid_hot	height_avoid_hot	状況：打者の得意な高さを警戒／狙い：別の高さを選ぶ	hot	coolHeight				打者の傾向			
+既存	HEIGHT-06-4	R.height_avoid_hot	height_avoid_hot	判断材料は「打者の得意な高さを警戒」。方針は「別の高さを選ぶ」。	hot	coolHeight				打者の傾向			
+既存	HEIGHT-06-5	R.height_avoid_hot	height_avoid_hot	着目点：打者の得意な高さを警戒。選択方針：別の高さを選ぶ。	hot	coolHeight				打者の傾向			
+既存	SPEED-01-1	R.speed_gap	speed_gap	直前と速度差をつけられる。{pitch}でタイミングをずらす。	last	gap				前の球・打者の傾向	前の球		
+既存	SPEED-01-2	R.speed_gap	speed_gap	{pitch}でタイミングをずらす。根拠：直前と速度差をつけられる。	last	gap				前の球・打者の傾向	前の球		
+既存	SPEED-01-3	R.speed_gap	speed_gap	状況：直前と速度差をつけられる／狙い：{pitch}でタイミングをずらす	last	gap				前の球・打者の傾向	前の球		
+既存	SPEED-01-4	R.speed_gap	speed_gap	判断材料は「直前と速度差をつけられる」。方針は「{pitch}でタイミングをずらす」。	last	gap				前の球・打者の傾向	前の球		
+既存	SPEED-01-5	R.speed_gap	speed_gap	着目点：直前と速度差をつけられる。選択方針：{pitch}でタイミングをずらす。	last	gap				前の球・打者の傾向	前の球		
+既存	SPEED-02-1	R.slow_again	slow_again	緩い球への対応が遅れていると推定。緩い球を継続する。	earlySlow	slow			slowPrev: true, slowTgt: true	前の前の球・続いている	前の前の球・続いている		
+既存	SPEED-02-2	R.slow_again	slow_again	緩い球を継続する。根拠：緩い球への対応が遅れていると推定。	earlySlow	slow			slowPrev: true, slowTgt: true	前の前の球・続いている	前の前の球・続いている		
+既存	SPEED-02-3	R.slow_again	slow_again	状況：緩い球への対応が遅れていると推定／狙い：緩い球を継続する	earlySlow	slow			slowPrev: true, slowTgt: true	前の前の球・続いている	前の前の球・続いている		
+既存	SPEED-02-4	R.slow_again	slow_again	判断材料は「緩い球への対応が遅れていると推定」。方針は「緩い球を継続する」。	earlySlow	slow			slowPrev: true, slowTgt: true	前の前の球・続いている	前の前の球・続いている		
+既存	SPEED-02-5	R.slow_again	slow_again	着目点：緩い球への対応が遅れていると推定。選択方針：緩い球を継続する。	earlySlow	slow			slowPrev: true, slowTgt: true	前の前の球・続いている	前の前の球・続いている		
+既存	SPEED-03-1	R.fast_again	fast_again	速球への対応が遅れていると推定。球速で押す。	lateFast	fast				そのほか			
+既存	SPEED-03-2	R.fast_again	fast_again	球速で押す。根拠：速球への対応が遅れていると推定。	lateFast	fast				そのほか			
+既存	SPEED-03-3	R.fast_again	fast_again	状況：速球への対応が遅れていると推定／狙い：球速で押す	lateFast	fast				そのほか			
+既存	SPEED-03-4	R.fast_again	fast_again	判断材料は「速球への対応が遅れていると推定」。方針は「球速で押す」。	lateFast	fast				そのほか			
+既存	SPEED-03-5	R.fast_again	fast_again	着目点：速球への対応が遅れていると推定。選択方針：球速で押す。	lateFast	fast				そのほか			
+既存	SPEED-04-1	R.speed_reverse	speed_reverse	遅い球を意識させた後。速い球へ切り替える。	slowRead	fast			slowPrev: true	そのほか			
+既存	SPEED-04-2	R.speed_reverse	speed_reverse	速い球へ切り替える。根拠：遅い球を意識させた後。	slowRead	fast			slowPrev: true	そのほか			
+既存	SPEED-04-3	R.speed_reverse	speed_reverse	状況：遅い球を意識させた後／狙い：速い球へ切り替える	slowRead	fast			slowPrev: true	そのほか			
+既存	SPEED-04-4	R.speed_reverse	speed_reverse	判断材料は「遅い球を意識させた後」。方針は「速い球へ切り替える」。	slowRead	fast			slowPrev: true	そのほか			
+既存	SPEED-04-5	R.speed_reverse	speed_reverse	着目点：遅い球を意識させた後。選択方針：速い球へ切り替える。	slowRead	fast			slowPrev: true	そのほか			
+既存	SPEED-05-1	R.speed_avoid	speed_avoid	打者が現在の速度帯に対応している可能性。異なる速度帯を選ぶ。	hardContact	gap				打者の傾向			
+既存	SPEED-05-2	R.speed_avoid	speed_avoid	異なる速度帯を選ぶ。根拠：打者が現在の速度帯に対応している可能性。	hardContact	gap				打者の傾向			
+既存	SPEED-05-3	R.speed_avoid	speed_avoid	状況：打者が現在の速度帯に対応している可能性／狙い：異なる速度帯を選ぶ	hardContact	gap				打者の傾向			
+既存	SPEED-05-4	R.speed_avoid	speed_avoid	判断材料は「打者が現在の速度帯に対応している可能性」。方針は「異なる速度帯を選ぶ」。	hardContact	gap				打者の傾向			
+既存	SPEED-05-5	R.speed_avoid	speed_avoid	着目点：打者が現在の速度帯に対応している可能性。選択方針：異なる速度帯を選ぶ。	hardContact	gap				打者の傾向			
+既存	SETUP-01-1	R.setup_high	setup_high	低めの{finishPitch}を決め球候補に設定。高めで目線を変える。	setup,finishLow	high				そのほか			
+既存	SETUP-01-2	R.setup_high	setup_high	高めで目線を変える。根拠：低めの{finishPitch}を決め球候補に設定。	setup,finishLow	high				そのほか			
+既存	SETUP-01-3	R.setup_high	setup_high	状況：低めの{finishPitch}を決め球候補に設定／狙い：高めで目線を変える	setup,finishLow	high				そのほか			
+既存	SETUP-01-4	R.setup_high	setup_high	判断材料は「低めの{finishPitch}を決め球候補に設定」。方針は「高めで目線を変える」。	setup,finishLow	high				そのほか			
+既存	SETUP-01-5	R.setup_high	setup_high	着目点：低めの{finishPitch}を決め球候補に設定。選択方針：高めで目線を変える。	setup,finishLow	high				そのほか			
+既存	SETUP-02-1	R.setup_inside	setup_inside	外角の{finishPitch}を候補に設定。内角を意識させる。	setup,finishOuter	inner				そのほか			
+既存	SETUP-02-2	R.setup_inside	setup_inside	内角を意識させる。根拠：外角の{finishPitch}を候補に設定。	setup,finishOuter	inner				そのほか			
+既存	SETUP-02-3	R.setup_inside	setup_inside	状況：外角の{finishPitch}を候補に設定／狙い：内角を意識させる	setup,finishOuter	inner				そのほか			
+既存	SETUP-02-4	R.setup_inside	setup_inside	判断材料は「外角の{finishPitch}を候補に設定」。方針は「内角を意識させる」。	setup,finishOuter	inner				そのほか			
+既存	SETUP-02-5	R.setup_inside	setup_inside	着目点：外角の{finishPitch}を候補に設定。選択方針：内角を意識させる。	setup,finishOuter	inner				そのほか			
+既存	SETUP-03-1	R.setup_fast	setup_fast	遅い{finishPitch}を候補に設定。直球を見せる。	setup,finishSlow	fast				そのほか			
+既存	SETUP-03-2	R.setup_fast	setup_fast	直球を見せる。根拠：遅い{finishPitch}を候補に設定。	setup,finishSlow	fast				そのほか			
+既存	SETUP-03-3	R.setup_fast	setup_fast	状況：遅い{finishPitch}を候補に設定／狙い：直球を見せる	setup,finishSlow	fast				そのほか			
+既存	SETUP-03-4	R.setup_fast	setup_fast	判断材料は「遅い{finishPitch}を候補に設定」。方針は「直球を見せる」。	setup,finishSlow	fast				そのほか			
+既存	SETUP-03-5	R.setup_fast	setup_fast	着目点：遅い{finishPitch}を候補に設定。選択方針：直球を見せる。	setup,finishSlow	fast				そのほか			
+既存	SETUP-04-1	R.setup_slow	setup_slow	速球を決め球候補に設定。緩い球で速度差を作る。	setup,finishFast	slow				そのほか			
+既存	SETUP-04-2	R.setup_slow	setup_slow	緩い球で速度差を作る。根拠：速球を決め球候補に設定。	setup,finishFast	slow				そのほか			
+既存	SETUP-04-3	R.setup_slow	setup_slow	状況：速球を決め球候補に設定／狙い：緩い球で速度差を作る	setup,finishFast	slow				そのほか			
+既存	SETUP-04-4	R.setup_slow	setup_slow	判断材料は「速球を決め球候補に設定」。方針は「緩い球で速度差を作る」。	setup,finishFast	slow				そのほか			
+既存	SETUP-04-5	R.setup_slow	setup_slow	着目点：速球を決め球候補に設定。選択方針：緩い球で速度差を作る。	setup,finishFast	slow				そのほか			
+既存	SETUP-05-1	R.setup_repeat	setup_repeat	有効球を次球にも使う計画。同じ軌道を先に意識させる。	setup,success	same				そのほか			
+既存	SETUP-05-2	R.setup_repeat	setup_repeat	同じ軌道を先に意識させる。根拠：有効球を次球にも使う計画。	setup,success	same				そのほか			
+既存	SETUP-05-3	R.setup_repeat	setup_repeat	状況：有効球を次球にも使う計画／狙い：同じ軌道を先に意識させる	setup,success	same				そのほか			
+既存	SETUP-05-4	R.setup_repeat	setup_repeat	判断材料は「有効球を次球にも使う計画」。方針は「同じ軌道を先に意識させる」。	setup,success	same				そのほか			
+既存	SETUP-05-5	R.setup_repeat	setup_repeat	着目点：有効球を次球にも使う計画。選択方針：同じ軌道を先に意識させる。	setup,success	same				そのほか			
+既存	SETUP-06-1	R.setup_cancel	setup_cancel	打者の反応が想定と異なった。決め球候補を再検討する。	abort	change				打者の傾向			
+既存	SETUP-06-2	R.setup_cancel	setup_cancel	決め球候補を再検討する。根拠：打者の反応が想定と異なった。	abort	change				打者の傾向			
+既存	SETUP-06-3	R.setup_cancel	setup_cancel	状況：打者の反応が想定と異なった／狙い：決め球候補を再検討する	abort	change				打者の傾向			
+既存	SETUP-06-4	R.setup_cancel	setup_cancel	判断材料は「打者の反応が想定と異なった」。方針は「決め球候補を再検討する」。	abort	change				打者の傾向			
+既存	SETUP-06-5	R.setup_cancel	setup_cancel	着目点：打者の反応が想定と異なった。選択方針：決め球候補を再検討する。	abort	change				打者の傾向			
+既存	RUNNER-01-1	R.runner_first_dp	runner_first_dp	一塁に走者がいて二死未満。併殺を意識してゴロを狙う。	dp	low,ground				走者・アウト			
+既存	RUNNER-01-2	R.runner_first_dp	runner_first_dp	併殺を意識してゴロを狙う。根拠：一塁に走者がいて二死未満。	dp	low,ground				走者・アウト			
+既存	RUNNER-01-3	R.runner_first_dp	runner_first_dp	状況：一塁に走者がいて二死未満／狙い：併殺を意識してゴロを狙う	dp	low,ground				走者・アウト			
+既存	RUNNER-01-4	R.runner_first_dp	runner_first_dp	判断材料は「一塁に走者がいて二死未満」。方針は「併殺を意識してゴロを狙う」。	dp	low,ground				走者・アウト			
+既存	RUNNER-01-5	R.runner_first_dp	runner_first_dp	着目点：一塁に走者がいて二死未満。選択方針：併殺を意識してゴロを狙う。	dp	low,ground				走者・アウト			
+既存	RUNNER-02-1	R.runner_second_hold	runner_second_hold	二塁走者の進塁を警戒。進塁打になりにくい球を選ぶ。	second,beforeTwo	whiff				走者			
+既存	RUNNER-02-2	R.runner_second_hold	runner_second_hold	進塁打になりにくい球を選ぶ。根拠：二塁走者の進塁を警戒。	second,beforeTwo	whiff				走者			
+既存	RUNNER-02-3	R.runner_second_hold	runner_second_hold	状況：二塁走者の進塁を警戒／狙い：進塁打になりにくい球を選ぶ	second,beforeTwo	whiff				走者			
+既存	RUNNER-02-4	R.runner_second_hold	runner_second_hold	判断材料は「二塁走者の進塁を警戒」。方針は「進塁打になりにくい球を選ぶ」。	second,beforeTwo	whiff				走者			
+既存	RUNNER-02-5	R.runner_second_hold	runner_second_hold	着目点：二塁走者の進塁を警戒。選択方針：進塁打になりにくい球を選ぶ。	second,beforeTwo	whiff				走者			
+既存	RUNNER-03-1	R.runner_third_k	runner_third_k	三塁走者の生還を防ぎたい。三振を狙える{pitch}を選ぶ。	third,beforeTwo	whiff				走者・打者の傾向			
+既存	RUNNER-03-2	R.runner_third_k	runner_third_k	三振を狙える{pitch}を選ぶ。根拠：三塁走者の生還を防ぎたい。	third,beforeTwo	whiff				走者・打者の傾向			
+既存	RUNNER-03-3	R.runner_third_k	runner_third_k	状況：三塁走者の生還を防ぎたい／狙い：三振を狙える{pitch}を選ぶ	third,beforeTwo	whiff				走者・打者の傾向			
+既存	RUNNER-03-4	R.runner_third_k	runner_third_k	判断材料は「三塁走者の生還を防ぎたい」。方針は「三振を狙える{pitch}を選ぶ」。	third,beforeTwo	whiff				走者・打者の傾向			
+既存	RUNNER-03-5	R.runner_third_k	runner_third_k	着目点：三塁走者の生還を防ぎたい。選択方針：三振を狙える{pitch}を選ぶ。	third,beforeTwo	whiff				走者・打者の傾向			
+既存	RUNNER-04-1	R.runner_third_block	runner_third_block	三塁走者がおり後逸リスクが高い。捕球しやすい球を優先する。	third	block				走者			
+既存	RUNNER-04-2	R.runner_third_block	runner_third_block	捕球しやすい球を優先する。根拠：三塁走者がおり後逸リスクが高い。	third	block				走者			
+既存	RUNNER-04-3	R.runner_third_block	runner_third_block	状況：三塁走者がおり後逸リスクが高い／狙い：捕球しやすい球を優先する	third	block				走者			
+既存	RUNNER-04-4	R.runner_third_block	runner_third_block	判断材料は「三塁走者がおり後逸リスクが高い」。方針は「捕球しやすい球を優先する」。	third	block				走者			
+既存	RUNNER-04-5	R.runner_third_block	runner_third_block	着目点：三塁走者がおり後逸リスクが高い。選択方針：捕球しやすい球を優先する。	third	block				走者			
+既存	RUNNER-05-1	R.runner_loaded	runner_loaded	満塁で押し出しを警戒。ストライクを取りやすい球を使う。	loaded	in,command				カウント・走者			
+既存	RUNNER-05-2	R.runner_loaded	runner_loaded	ストライクを取りやすい球を使う。根拠：満塁で押し出しを警戒。	loaded	in,command				カウント・走者			
+既存	RUNNER-05-3	R.runner_loaded	runner_loaded	状況：満塁で押し出しを警戒／狙い：ストライクを取りやすい球を使う	loaded	in,command				カウント・走者			
+既存	RUNNER-05-4	R.runner_loaded	runner_loaded	判断材料は「満塁で押し出しを警戒」。方針は「ストライクを取りやすい球を使う」。	loaded	in,command				カウント・走者			
+既存	RUNNER-05-5	R.runner_loaded	runner_loaded	着目点：満塁で押し出しを警戒。選択方針：ストライクを取りやすい球を使う。	loaded	in,command				カウント・走者			
+既存	RUNNER-06-1	R.runner_steal	runner_steal	走者の盗塁リスクを考慮。送球準備に適した投球を選ぶ。	fastRunner	throwReady				走者			
+既存	RUNNER-06-2	R.runner_steal	runner_steal	送球準備に適した投球を選ぶ。根拠：走者の盗塁リスクを考慮。	fastRunner	throwReady				走者			
+既存	RUNNER-06-3	R.runner_steal	runner_steal	状況：走者の盗塁リスクを考慮／狙い：送球準備に適した投球を選ぶ	fastRunner	throwReady				走者			
+既存	RUNNER-06-4	R.runner_steal	runner_steal	判断材料は「走者の盗塁リスクを考慮」。方針は「送球準備に適した投球を選ぶ」。	fastRunner	throwReady				走者			
+既存	RUNNER-06-5	R.runner_steal	runner_steal	着目点：走者の盗塁リスクを考慮。選択方針：送球準備に適した投球を選ぶ。	fastRunner	throwReady				走者			
+既存	OUTS-01-1	R.no_out_efficiency	no_out_efficiency	無死で出塁拡大を防ぎたい。確実にアウトを取る方針で勝負する。	noneOut	finish				走者・アウト			
+既存	OUTS-01-2	R.no_out_efficiency	no_out_efficiency	確実にアウトを取る方針で勝負する。根拠：無死で出塁拡大を防ぎたい。	noneOut	finish				走者・アウト			
+既存	OUTS-01-3	R.no_out_efficiency	no_out_efficiency	状況：無死で出塁拡大を防ぎたい／狙い：確実にアウトを取る方針で勝負する	noneOut	finish				走者・アウト			
+既存	OUTS-01-4	R.no_out_efficiency	no_out_efficiency	判断材料は「無死で出塁拡大を防ぎたい」。方針は「確実にアウトを取る方針で勝負する」。	noneOut	finish				走者・アウト			
+既存	OUTS-01-5	R.no_out_efficiency	no_out_efficiency	着目点：無死で出塁拡大を防ぎたい。選択方針：確実にアウトを取る方針で勝負する。	noneOut	finish				走者・アウト			
+既存	OUTS-02-1	R.one_out_dp	one_out_dp	一死一塁で併殺が成立する。低めでゴロを狙う。	oneOut,dp	low,ground				走者・アウト			
+既存	OUTS-02-2	R.one_out_dp	one_out_dp	低めでゴロを狙う。根拠：一死一塁で併殺が成立する。	oneOut,dp	low,ground				走者・アウト			
+既存	OUTS-02-3	R.one_out_dp	one_out_dp	状況：一死一塁で併殺が成立する／狙い：低めでゴロを狙う	oneOut,dp	low,ground				走者・アウト			
+既存	OUTS-02-4	R.one_out_dp	one_out_dp	判断材料は「一死一塁で併殺が成立する」。方針は「低めでゴロを狙う」。	oneOut,dp	low,ground				走者・アウト			
+既存	OUTS-02-5	R.one_out_dp	one_out_dp	着目点：一死一塁で併殺が成立する。選択方針：低めでゴロを狙う。	oneOut,dp	low,ground				走者・アウト			
+既存	OUTS-03-1	R.one_out_third	one_out_third	一死三塁で犠飛を警戒。空振りや浅い打球を狙う。	oneOut,third	whiff				走者・アウト・打者の傾向			
+既存	OUTS-03-2	R.one_out_third	one_out_third	空振りや浅い打球を狙う。根拠：一死三塁で犠飛を警戒。	oneOut,third	whiff				走者・アウト・打者の傾向			
+既存	OUTS-03-3	R.one_out_third	one_out_third	状況：一死三塁で犠飛を警戒／狙い：空振りや浅い打球を狙う	oneOut,third	whiff				走者・アウト・打者の傾向			
+既存	OUTS-03-4	R.one_out_third	one_out_third	判断材料は「一死三塁で犠飛を警戒」。方針は「空振りや浅い打球を狙う」。	oneOut,third	whiff				走者・アウト・打者の傾向			
+既存	OUTS-03-5	R.one_out_third	one_out_third	着目点：一死三塁で犠飛を警戒。選択方針：空振りや浅い打球を狙う。	oneOut,third	whiff				走者・アウト・打者の傾向			
+既存	OUTS-04-1	R.two_out_batter	two_out_batter	二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。	twoOut	finish				走者・アウト・打者の傾向			
+既存	OUTS-04-2	R.two_out_batter	two_out_batter	打者を仕留める球を優先する。根拠：二死で進塁打より打者のアウトが重要。	twoOut	finish				走者・アウト・打者の傾向			
+既存	OUTS-04-3	R.two_out_batter	two_out_batter	状況：二死で進塁打より打者のアウトが重要／狙い：打者を仕留める球を優先する	twoOut	finish				走者・アウト・打者の傾向			
+既存	OUTS-04-4	R.two_out_batter	two_out_batter	判断材料は「二死で進塁打より打者のアウトが重要」。方針は「打者を仕留める球を優先する」。	twoOut	finish				走者・アウト・打者の傾向			
+既存	OUTS-04-5	R.two_out_batter	two_out_batter	着目点：二死で進塁打より打者のアウトが重要。選択方針：打者を仕留める球を優先する。	twoOut	finish				走者・アウト・打者の傾向			
+既存	SCORE-01-1	R.late_close	late_close	終盤の接戦で失点の影響が大きい。長打リスクを抑える。	close	tail				点差・イニング・終盤			
+既存	SCORE-01-2	R.late_close	late_close	長打リスクを抑える。根拠：終盤の接戦で失点の影響が大きい。	close	tail				点差・イニング・終盤			
+既存	SCORE-01-3	R.late_close	late_close	状況：終盤の接戦で失点の影響が大きい／狙い：長打リスクを抑える	close	tail				点差・イニング・終盤			
+既存	SCORE-01-4	R.late_close	late_close	判断材料は「終盤の接戦で失点の影響が大きい」。方針は「長打リスクを抑える」。	close	tail				点差・イニング・終盤			
+既存	SCORE-01-5	R.late_close	late_close	着目点：終盤の接戦で失点の影響が大きい。選択方針：長打リスクを抑える。	close	tail				点差・イニング・終盤			
+既存	SCORE-02-1	R.big_lead	big_lead	点差に余裕がある。四球を避けて早い決着を狙う。	big	strike,finish				点差			
+既存	SCORE-02-2	R.big_lead	big_lead	四球を避けて早い決着を狙う。根拠：点差に余裕がある。	big	strike,finish				点差			
+既存	SCORE-02-3	R.big_lead	big_lead	状況：点差に余裕がある／狙い：四球を避けて早い決着を狙う	big	strike,finish				点差			
+既存	SCORE-02-4	R.big_lead	big_lead	判断材料は「点差に余裕がある」。方針は「四球を避けて早い決着を狙う」。	big	strike,finish				点差			
+既存	SCORE-02-5	R.big_lead	big_lead	着目点：点差に余裕がある。選択方針：四球を避けて早い決着を狙う。	big	strike,finish				点差			
+既存	SCORE-03-1	R.trailing	trailing	ビハインドで追加点を防ぎたい。出塁を抑える球を選ぶ。	behind	balanced				走者・点差			
+既存	SCORE-03-2	R.trailing	trailing	出塁を抑える球を選ぶ。根拠：ビハインドで追加点を防ぎたい。	behind	balanced				走者・点差			
+既存	SCORE-03-3	R.trailing	trailing	状況：ビハインドで追加点を防ぎたい／狙い：出塁を抑える球を選ぶ	behind	balanced				走者・点差			
+既存	SCORE-03-4	R.trailing	trailing	判断材料は「ビハインドで追加点を防ぎたい」。方針は「出塁を抑える球を選ぶ」。	behind	balanced				走者・点差			
+既存	SCORE-03-5	R.trailing	trailing	着目点：ビハインドで追加点を防ぎたい。選択方針：出塁を抑える球を選ぶ。	behind	balanced				走者・点差			
+既存	SCORE-04-1	R.early_plan	early_plan	序盤で打者との対戦情報が少ない。反応を観察して次の打席へつなげる。	early,sparse	probe				イニング・終盤・打者の傾向			
+既存	SCORE-04-2	R.early_plan	early_plan	反応を観察して次の打席へつなげる。根拠：序盤で打者との対戦情報が少ない。	early,sparse	probe				イニング・終盤・打者の傾向			
+既存	SCORE-04-3	R.early_plan	early_plan	状況：序盤で打者との対戦情報が少ない／狙い：反応を観察して次の打席へつなげる	early,sparse	probe				イニング・終盤・打者の傾向			
+既存	SCORE-04-4	R.early_plan	early_plan	判断材料は「序盤で打者との対戦情報が少ない」。方針は「反応を観察して次の打席へつなげる」。	early,sparse	probe				イニング・終盤・打者の傾向			
+既存	SCORE-04-5	R.early_plan	early_plan	着目点：序盤で打者との対戦情報が少ない。選択方針：反応を観察して次の打席へつなげる。	early,sparse	probe				イニング・終盤・打者の傾向			
+既存	SCORE-05-1	R.late_tie	late_tie	終盤同点で走者を出したくない。出塁リスクの低い候補を優先する。	tieLate	balanced				走者・点差・イニング・終盤			
+既存	SCORE-05-2	R.late_tie	late_tie	出塁リスクの低い候補を優先する。根拠：終盤同点で走者を出したくない。	tieLate	balanced				走者・点差・イニング・終盤			
+既存	SCORE-05-3	R.late_tie	late_tie	状況：終盤同点で走者を出したくない／狙い：出塁リスクの低い候補を優先する	tieLate	balanced				走者・点差・イニング・終盤			
+既存	SCORE-05-4	R.late_tie	late_tie	判断材料は「終盤同点で走者を出したくない」。方針は「出塁リスクの低い候補を優先する」。	tieLate	balanced				走者・点差・イニング・終盤			
+既存	SCORE-05-5	R.late_tie	late_tie	着目点：終盤同点で走者を出したくない。選択方針：出塁リスクの低い候補を優先する。	tieLate	balanced				走者・点差・イニング・終盤			
+既存	HISTORY-01-1	R.prior_hit	prior_hit	前打席で{prevPitch}を安打にされた。同じ攻め方を避ける。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-01-2	R.prior_hit	prior_hit	同じ攻め方を避ける。根拠：前打席で{prevPitch}を安打にされた。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-01-3	R.prior_hit	prior_hit	状況：前打席で{prevPitch}を安打にされた／狙い：同じ攻め方を避ける	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-01-4	R.prior_hit	prior_hit	判断材料は「前打席で{prevPitch}を安打にされた」。方針は「同じ攻め方を避ける」。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-01-5	R.prior_hit	prior_hit	着目点：前打席で{prevPitch}を安打にされた。選択方針：同じ攻め方を避ける。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-02-1	R.prior_whiff	prior_whiff	前打席で{prevPitch}が有効だった。同じ武器を活用する。	priorWhiff	priorSame				前の打席	前の打席		
+既存	HISTORY-02-2	R.prior_whiff	prior_whiff	同じ武器を活用する。根拠：前打席で{prevPitch}が有効だった。	priorWhiff	priorSame				前の打席	前の打席		
+既存	HISTORY-02-3	R.prior_whiff	prior_whiff	状況：前打席で{prevPitch}が有効だった／狙い：同じ武器を活用する	priorWhiff	priorSame				前の打席	前の打席		
+既存	HISTORY-02-4	R.prior_whiff	prior_whiff	判断材料は「前打席で{prevPitch}が有効だった」。方針は「同じ武器を活用する」。	priorWhiff	priorSame				前の打席	前の打席		
+既存	HISTORY-02-5	R.prior_whiff	prior_whiff	着目点：前打席で{prevPitch}が有効だった。選択方針：同じ武器を活用する。	priorWhiff	priorSame				前の打席	前の打席		
+既存	HISTORY-03-1	R.prior_take	prior_take	前打席で低い変化球を見極められた。ストライクを取る球を増やす。	priorLowTake	in				前の打席・カウント	前の打席		
+既存	HISTORY-03-2	R.prior_take	prior_take	ストライクを取る球を増やす。根拠：前打席で低い変化球を見極められた。	priorLowTake	in				前の打席・カウント	前の打席		
+既存	HISTORY-03-3	R.prior_take	prior_take	状況：前打席で低い変化球を見極められた／狙い：ストライクを取る球を増やす	priorLowTake	in				前の打席・カウント	前の打席		
+既存	HISTORY-03-4	R.prior_take	prior_take	判断材料は「前打席で低い変化球を見極められた」。方針は「ストライクを取る球を増やす」。	priorLowTake	in				前の打席・カウント	前の打席		
+既存	HISTORY-03-5	R.prior_take	prior_take	着目点：前打席で低い変化球を見極められた。選択方針：ストライクを取る球を増やす。	priorLowTake	in				前の打席・カウント	前の打席		
+既存	HISTORY-04-1	R.prior_read	prior_read	前打席で配球に対応された可能性。組み立てを変更する。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-04-2	R.prior_read	prior_read	組み立てを変更する。根拠：前打席で配球に対応された可能性。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-04-3	R.prior_read	prior_read	状況：前打席で配球に対応された可能性／狙い：組み立てを変更する	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-04-4	R.prior_read	prior_read	判断材料は「前打席で配球に対応された可能性」。方針は「組み立てを変更する」。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-04-5	R.prior_read	prior_read	着目点：前打席で配球に対応された可能性。選択方針：組み立てを変更する。	priorHit	priorChange				前の打席	前の打席		
+既存	HISTORY-05-1	R.prior_setup	prior_setup	前打席で意識させた球がある。その記憶を利用して別の球を選ぶ。	priorSetup	priorChange				前の打席	前の打席		
+既存	HISTORY-05-3	R.prior_setup	prior_setup	状況：前打席で意識させた球がある／狙い：その記憶を利用して別の球を選ぶ	priorSetup	priorChange				前の打席	前の打席		
+既存	HISTORY-05-4	R.prior_setup	prior_setup	判断材料は「前打席で意識させた球がある」。方針は「その記憶を利用して別の球を選ぶ」。	priorSetup	priorChange				前の打席	前の打席		
+既存	HISTORY-05-5	R.prior_setup	prior_setup	着目点：前打席で意識させた球がある。選択方針：その記憶を利用して別の球を選ぶ。	priorSetup	priorChange				前の打席	前の打席		
+既存	HISTORY-06-1	R.prior_small	prior_small	過去の対戦情報は少数にとどまる。事前評価と今回の反応を併用する。	prior,sparse	priorBlend				イニング・終盤・打者の傾向			
+既存	HISTORY-06-2	R.prior_small	prior_small	事前評価と今回の反応を併用する。根拠：過去の対戦情報は少数にとどまる。	prior,sparse	priorBlend				イニング・終盤・打者の傾向			
+既存	HISTORY-06-3	R.prior_small	prior_small	状況：過去の対戦情報は少数にとどまる／狙い：事前評価と今回の反応を併用する	prior,sparse	priorBlend				イニング・終盤・打者の傾向			
+既存	HISTORY-06-4	R.prior_small	prior_small	判断材料は「過去の対戦情報は少数にとどまる」。方針は「事前評価と今回の反応を併用する」。	prior,sparse	priorBlend				イニング・終盤・打者の傾向			
+既存	HISTORY-06-5	R.prior_small	prior_small	着目点：過去の対戦情報は少数にとどまる。選択方針：事前評価と今回の反応を併用する。	prior,sparse	priorBlend				イニング・終盤・打者の傾向			
+既存	POWER-01-1	R.power_hitter	power_hitter	打者の長打力が高い。長打リスクの低いコースを選ぶ。	power	tail				打者の傾向			
+既存	POWER-01-2	R.power_hitter	power_hitter	長打リスクの低いコースを選ぶ。根拠：打者の長打力が高い。	power	tail				打者の傾向			
+既存	POWER-01-3	R.power_hitter	power_hitter	状況：打者の長打力が高い／狙い：長打リスクの低いコースを選ぶ	power	tail				打者の傾向			
+既存	POWER-01-4	R.power_hitter	power_hitter	判断材料は「打者の長打力が高い」。方針は「長打リスクの低いコースを選ぶ」。	power	tail				打者の傾向			
+既存	POWER-01-5	R.power_hitter	power_hitter	着目点：打者の長打力が高い。選択方針：長打リスクの低いコースを選ぶ。	power	tail				打者の傾向			
+既存	POWER-02-1	R.power_hot	power_hot	打者の得意コースで長打が懸念される。得意コースを避ける。	power,hot	cool				打者の傾向			
+既存	POWER-02-2	R.power_hot	power_hot	得意コースを避ける。根拠：打者の得意コースで長打が懸念される。	power,hot	cool				打者の傾向			
+既存	POWER-02-3	R.power_hot	power_hot	状況：打者の得意コースで長打が懸念される／狙い：得意コースを避ける	power,hot	cool				打者の傾向			
+既存	POWER-02-4	R.power_hot	power_hot	判断材料は「打者の得意コースで長打が懸念される」。方針は「得意コースを避ける」。	power,hot	cool				打者の傾向			
+既存	POWER-02-5	R.power_hot	power_hot	着目点：打者の得意コースで長打が懸念される。選択方針：得意コースを避ける。	power,hot	cool				打者の傾向			
+既存	POWER-03-1	R.power_miss	power_miss	要求から外れた場合の長打リスクが高い。失投分布も考慮して要求を決める。	power,wild	tail				そのほか			
+既存	POWER-03-2	R.power_miss	power_miss	失投分布も考慮して要求を決める。根拠：要求から外れた場合の長打リスクが高い。	power,wild	tail				そのほか			
+既存	POWER-03-3	R.power_miss	power_miss	状況：要求から外れた場合の長打リスクが高い／狙い：失投分布も考慮して要求を決める	power,wild	tail				そのほか			
+既存	POWER-03-4	R.power_miss	power_miss	判断材料は「要求から外れた場合の長打リスクが高い」。方針は「失投分布も考慮して要求を決める」。	power,wild	tail				そのほか			
+既存	POWER-03-5	R.power_miss	power_miss	着目点：要求から外れた場合の長打リスクが高い。選択方針：失投分布も考慮して要求を決める。	power,wild	tail				そのほか			
+既存	POWER-04-1	R.power_count	power_count	不利なカウントで甘い球を警戒。制球と長打回避を両立する候補を選ぶ。	power,ballsAhead	balanced				カウント・投手の状態			
+既存	POWER-04-2	R.power_count	power_count	制球と長打回避を両立する候補を選ぶ。根拠：不利なカウントで甘い球を警戒。	power,ballsAhead	balanced				カウント・投手の状態			
+既存	POWER-04-3	R.power_count	power_count	状況：不利なカウントで甘い球を警戒／狙い：制球と長打回避を両立する候補を選ぶ	power,ballsAhead	balanced				カウント・投手の状態			
+既存	POWER-04-4	R.power_count	power_count	判断材料は「不利なカウントで甘い球を警戒」。方針は「制球と長打回避を両立する候補を選ぶ」。	power,ballsAhead	balanced				カウント・投手の状態			
+既存	POWER-04-5	R.power_count	power_count	着目点：不利なカウントで甘い球を警戒。選択方針：制球と長打回避を両立する候補を選ぶ。	power,ballsAhead	balanced				カウント・投手の状態			
+既存	POWER-05-1	R.power_repeat	power_repeat	同じ軌道が続き長打リスクが上がったと推定。球種やコースを変える。	power,repeated	change				そのほか			
+既存	POWER-05-2	R.power_repeat	power_repeat	球種やコースを変える。根拠：同じ軌道が続き長打リスクが上がったと推定。	power,repeated	change				そのほか			
+既存	POWER-05-3	R.power_repeat	power_repeat	状況：同じ軌道が続き長打リスクが上がったと推定／狙い：球種やコースを変える	power,repeated	change				そのほか			
+既存	POWER-05-4	R.power_repeat	power_repeat	判断材料は「同じ軌道が続き長打リスクが上がったと推定」。方針は「球種やコースを変える」。	power,repeated	change				そのほか			
+既存	POWER-05-5	R.power_repeat	power_repeat	着目点：同じ軌道が続き長打リスクが上がったと推定。選択方針：球種やコースを変える。	power,repeated	change				そのほか			
+既存	FIELD-01-1	R.field_infield	field_infield	内野守備と併殺機会を評価。ゴロを誘いやすい球を使う。	dp,goodDefense	ground				走者			
+既存	FIELD-01-2	R.field_infield	field_infield	ゴロを誘いやすい球を使う。根拠：内野守備と併殺機会を評価。	dp,goodDefense	ground				走者			
+既存	FIELD-01-3	R.field_infield	field_infield	状況：内野守備と併殺機会を評価／狙い：ゴロを誘いやすい球を使う	dp,goodDefense	ground				走者			
+既存	FIELD-01-4	R.field_infield	field_infield	判断材料は「内野守備と併殺機会を評価」。方針は「ゴロを誘いやすい球を使う」。	dp,goodDefense	ground				走者			
+既存	FIELD-01-5	R.field_infield	field_infield	着目点：内野守備と併殺機会を評価。選択方針：ゴロを誘いやすい球を使う。	dp,goodDefense	ground				走者			
+既存	FIELD-02-1	R.field_outfield	field_outfield	外野の守備範囲を考慮。処理しやすい飛球を狙う。	goodDefense,flyer	fly				そのほか			
+既存	FIELD-02-2	R.field_outfield	field_outfield	処理しやすい飛球を狙う。根拠：外野の守備範囲を考慮。	goodDefense,flyer	fly				そのほか			
+既存	FIELD-02-3	R.field_outfield	field_outfield	状況：外野の守備範囲を考慮／狙い：処理しやすい飛球を狙う	goodDefense,flyer	fly				そのほか			
+既存	FIELD-02-4	R.field_outfield	field_outfield	判断材料は「外野の守備範囲を考慮」。方針は「処理しやすい飛球を狙う」。	goodDefense,flyer	fly				そのほか			
+既存	FIELD-02-5	R.field_outfield	field_outfield	着目点：外野の守備範囲を考慮。選択方針：処理しやすい飛球を狙う。	goodDefense,flyer	fly				そのほか			
+既存	FIELD-03-1	R.field_shift	field_shift	現在の守備シフトを考慮。シフトと整合する打球方向を狙う。	shift	shiftFit				そのほか			
+既存	FIELD-03-2	R.field_shift	field_shift	シフトと整合する打球方向を狙う。根拠：現在の守備シフトを考慮。	shift	shiftFit				そのほか			
+既存	FIELD-03-3	R.field_shift	field_shift	状況：現在の守備シフトを考慮／狙い：シフトと整合する打球方向を狙う	shift	shiftFit				そのほか			
+既存	FIELD-03-4	R.field_shift	field_shift	判断材料は「現在の守備シフトを考慮」。方針は「シフトと整合する打球方向を狙う」。	shift	shiftFit				そのほか			
+既存	FIELD-03-5	R.field_shift	field_shift	着目点：現在の守備シフトを考慮。選択方針：シフトと整合する打球方向を狙う。	shift	shiftFit				そのほか			
+既存	FIELD-04-1	R.field_weak	field_weak	守備側の不利な打球方向を警戒。別の打球傾向を持つ候補を選ぶ。	weakDefense	whiff				そのほか			
+既存	FIELD-04-2	R.field_weak	field_weak	別の打球傾向を持つ候補を選ぶ。根拠：守備側の不利な打球方向を警戒。	weakDefense	whiff				そのほか			
+既存	FIELD-04-3	R.field_weak	field_weak	状況：守備側の不利な打球方向を警戒／狙い：別の打球傾向を持つ候補を選ぶ	weakDefense	whiff				そのほか			
+既存	FIELD-04-4	R.field_weak	field_weak	判断材料は「守備側の不利な打球方向を警戒」。方針は「別の打球傾向を持つ候補を選ぶ」。	weakDefense	whiff				そのほか			
+既存	FIELD-04-5	R.field_weak	field_weak	着目点：守備側の不利な打球方向を警戒。選択方針：別の打球傾向を持つ候補を選ぶ。	weakDefense	whiff				そのほか			
+既存	UMPIRE-01-1	R.ump_low	ump_low	低め境界の判定が広い可能性。低めの際を利用する。	umpLow	low,edge				球審			
+既存	UMPIRE-01-2	R.ump_low	ump_low	低めの際を利用する。根拠：低め境界の判定が広い可能性。	umpLow	low,edge				球審			
+既存	UMPIRE-01-3	R.ump_low	ump_low	状況：低め境界の判定が広い可能性／狙い：低めの際を利用する	umpLow	low,edge				球審			
+既存	UMPIRE-01-4	R.ump_low	ump_low	判断材料は「低め境界の判定が広い可能性」。方針は「低めの際を利用する」。	umpLow	low,edge				球審			
+既存	UMPIRE-01-5	R.ump_low	ump_low	着目点：低め境界の判定が広い可能性。選択方針：低めの際を利用する。	umpLow	low,edge				球審			
+既存	UMPIRE-02-1	R.ump_side	ump_side	{zone}側の境界判定が広い可能性。そのコースを使う。	umpSide	umpEdge				球審			
+既存	UMPIRE-02-3	R.ump_side	ump_side	状況：{zone}側の境界判定が広い可能性／狙い：そのコースを使う	umpSide	umpEdge				球審			
+既存	UMPIRE-02-4	R.ump_side	ump_side	判断材料は「{zone}側の境界判定が広い可能性」。方針は「そのコースを使う」。	umpSide	umpEdge				球審			
+既存	UMPIRE-02-5	R.ump_side	ump_side	着目点：{zone}側の境界判定が広い可能性。選択方針：そのコースを使う。	umpSide	umpEdge				球審			
+既存	UMPIRE-03-1	R.ump_tight	ump_tight	境界付近が厳しいと推定。ゾーン内を選ぶ。	umpTight	in				そのほか			
+既存	UMPIRE-03-2	R.ump_tight	ump_tight	ゾーン内を選ぶ。根拠：境界付近が厳しいと推定。	umpTight	in				そのほか			
+既存	UMPIRE-03-3	R.ump_tight	ump_tight	状況：境界付近が厳しいと推定／狙い：ゾーン内を選ぶ	umpTight	in				そのほか			
+既存	UMPIRE-03-4	R.ump_tight	ump_tight	判断材料は「境界付近が厳しいと推定」。方針は「ゾーン内を選ぶ」。	umpTight	in				そのほか			
+既存	UMPIRE-03-5	R.ump_tight	ump_tight	着目点：境界付近が厳しいと推定。選択方針：ゾーン内を選ぶ。	umpTight	in				そのほか			
+既存	UMPIRE-04-1	R.ump_unknown	ump_unknown	球審の判定傾向はまだ不確か。観測を続けながら基準ゾーンを優先する。	umpSparse	in				前の前の球・続いている・球審	前の前の球・続いている		
+既存	UMPIRE-04-2	R.ump_unknown	ump_unknown	観測を続けながら基準ゾーンを優先する。根拠：球審の判定傾向はまだ不確か。	umpSparse	in				前の前の球・続いている・球審	前の前の球・続いている		
+既存	UMPIRE-04-3	R.ump_unknown	ump_unknown	状況：球審の判定傾向はまだ不確か／狙い：観測を続けながら基準ゾーンを優先する	umpSparse	in				前の前の球・続いている・球審	前の前の球・続いている		
+既存	UMPIRE-04-4	R.ump_unknown	ump_unknown	判断材料は「球審の判定傾向はまだ不確か」。方針は「観測を続けながら基準ゾーンを優先する」。	umpSparse	in				前の前の球・続いている・球審	前の前の球・続いている		
+既存	UMPIRE-04-5	R.ump_unknown	ump_unknown	着目点：球審の判定傾向はまだ不確か。選択方針：観測を続けながら基準ゾーンを優先する。	umpSparse	in				前の前の球・続いている・球審	前の前の球・続いている		
+既存	ISH-01	R.ish_confidence	ish_confidence	投手が自信を持つと推定される{pitch}を軸にする。	knownWeapon	quality				そのほか			
+既存	ISH-02	R.ish_unstable	ish_unstable	制球が不安定なため無理のない要求に切り替える。	wild	wield				投手の状態			
+既存	ISH-03	R.ish_recovery	ish_recovery	直前の失投を踏まえ投げやすい球でリズムを取り戻す。	miss	wield				前の球	前の球		
+既存	ISH-04	R.ish_agreement	ish_agreement	投手の代案が許容リスク内なら尊重する。	agreeAlt	alt				そのほか			
+既存	ISH-05	R.ish_repertoire	ish_repertoire	投手固有の球種への慣れを生かす。	knownWeapon	weapon				そのほか			
+既存	ISH-06	R.ish_low	ish_low	低めで安定して処理できる球を選ぶ。	stable	low,command				そのほか			
+既存	ISH-07	R.ish_trust	ish_trust	過去の合意傾向を踏まえて要求を調整する。	pairKnown	command				そのほか			
+既存	ISH-08	R.ish_pressure	ish_pressure	ピンチでも投手が実行しやすい候補を優先する。	pressure	wield				そのほか			
+既存	ISH-09	R.ish_confidence_shift	ish_confidence_shift	得意球の感覚低下を受けて組み立てを変更する。	weaponLoss	other				打者の傾向			
+既存	ISH-10	R.ish_risk	ish_risk	安全策が読まれる懸念が高まりコースを変更する。	repeated	newZone				そのほか			
+既存	ABE-01	R.abe_ahead	abe_ahead	先行カウントの優位を生かし{pitch}で早めに追い込む。	ahead	finish				カウント			
+既存	ABE-02	R.abe_first	abe_first	初球からストライクを狙い主導権を握る。	first	in				カウント			
+既存	ABE-03	R.abe_weak	abe_weak	有効な弱点が見つかったので布石を短縮して勝負する。	weakSeen	weak				打者の傾向			
+既存	ABE-04	R.abe_whiff	abe_whiff	直前の空振りを生かし次球も積極的に攻める。	whiff	same				前の球・打者の傾向	前の球		
+既存	ABE-05	R.abe_inside	abe_inside	内角の勝負機会を評価して{pitch}を選ぶ。	opportunity	inner				そのほか			
+既存	ABE-06	R.abe_threeball	abe_threeball	四球で主導権を渡さないよう制球可能な球を選ぶ。	three	in,command				投手の状態			
+既存	ABE-07	R.abe_finish	abe_finish	決め球が通用する状態のため早期決着を狙う。	weaponReady	weapon,finish				投手の状態			
+既存	ABE-08	R.abe_lead	abe_lead	点差と球数を考慮しストライクを先行させる。	big	strike			atoms: ['behind']	カウント・点差・投手の状態			
+既存	ABE-09	R.abe_correction	abe_correction	長打リスクが許容範囲を超えたので攻め方を変更する。	power,unsafe	tail				そのほか			
+既存	ABE-10	R.abe_no_waste	abe_no_waste	無意味な遊び球を減らし打者と勝負する。	two	finish				打者の傾向			
+既存	TAN-01	R.tan_setup	tan_setup	次の{finishPitch}を生かすために先に異なる軌道を見せる。	setup	setupShape			finishSame: true	そのほか			
+既存	TAN-02	R.tan_memory	tan_memory	前打席の配球記憶を利用して意表を突く。	prior	priorChange				前の打席	前の打席		
+既存	TAN-03	R.tan_repeat	tan_repeat	あえて同じ球を続け打者の意識を誘導する。	setup,success	same				前の前の球・続いている・打者の傾向	前の前の球・続いている		
+既存	TAN-04	R.tan_reverse	tan_reverse	打者の狙いが偏った可能性を利用して逆を選ぶ。	fastRead	slow				打者の傾向			
+既存	TAN-05	R.tan_finish	tan_finish	これまでの布石から{finishPitch}へ移行する。	reached	weapon			finishDiff: true	そのほか			
+既存	TAN-06	R.tan_deception	tan_deception	球種予測の偏りを崩す候補を選ぶ。	repeated	change				そのほか			
+既存	TAN-07	R.tan_cancel	tan_cancel	布石が成立しなかったため計画を組み直す。	abort	change				そのほか			
+既存	TAN-08	R.tan_height	tan_height	目線の誘導を優先し高さを変える。	last	newBand				そのほか			
+既存	TAN-09	R.tan_nextpa	tan_nextpa	次打席への影響も評価して現在の球を選ぶ。	prior	priorChange				そのほか			
+既存	TAN-10	R.tan_risk	tan_risk	布石段階の危険が大きくなったため即時勝負に切り替える。	pressure,setup	finish				そのほか			
+既存	FUR-01	R.fur_pitchweak	fur_pitchweak	球種別の弱点推定から{pitch}を優先する。	samples	weak				打者の傾向			
+既存	FUR-02	R.fur_zoneweak	fur_zoneweak	コース別の弱点推定から{zone}を選ぶ。	samples	weakZone				打者の傾向			
+既存	FUR-03	R.fur_joint	fur_joint	球種とコースを組み合わせた弱点を狙う。	samples	weakJoint				点差・打者の傾向			
+既存	FUR-04	R.fur_newobs	fur_newobs	直前の反応で弱点推定を更新する。	whiff	weak				前の球・打者の傾向	前の球		
+既存	FUR-05	R.fur_small	fur_small	標本が少ないため事前分布に寄せて判断する。	sparse	priorBlend				そのほか			
+既存	FUR-06	R.fur_counter	fur_counter	相手が弱点に対応し始めた可能性を考慮する。	adapted	change				打者の傾向			
+既存	FUR-07	R.fur_matchup	fur_matchup	投手の球質と打者の苦手領域が重なる球を選ぶ。	samples	weak,quality				打者の傾向			
+既存	FUR-08	R.fur_first	fur_first	弱点の確度が高く初球から攻める。	first,weakSeen	weak				カウント・打者の傾向			
+既存	FUR-09	R.fur_reject	fur_reject	分析上の優位が低下し別候補を選ぶ。	lostWeak	change				そのほか			
+既存	FUR-10	R.fur_uncertain	fur_uncertain	推定の不確実性が高いため危険の小さい観察球を選ぶ。	sparse	probe				そのほか			
+既存	JOH-01	R.joh_scatter	joh_scatter	失投分布を評価し中央へのズレが危険な候補を避ける。	wild	tail				そのほか			
+既存	JOH-02	R.joh_margin	joh_margin	狙いを外しても長打につながりにくい候補を選ぶ。	always	tail				そのほか			
+既存	JOH-03	R.joh_attack	joh_attack	危険度が許容範囲内のため積極的に勝負する。	ahead	in,tail				そのほか			
+既存	JOH-04	R.joh_edge	joh_edge	制球が安定しており境界を使う。	stable	edge				投手の状態			
+既存	JOH-05	R.joh_miss	joh_miss	直前の失投方向を踏まえ要求位置を修正する。	miss	correct				前の球	前の球		
+既存	JOH-06	R.joh_power	joh_power	強打者への甘い失投を警戒し球種を選び直す。	power	tail				打者の傾向			
+既存	JOH-07	R.joh_finish	joh_finish	決め球の失投リスクを比較して{pitch}を選ぶ。	two	weapon,tail				そのほか			
+既存	JOH-08	R.joh_zone	joh_zone	四球回避と失投リスクの両方を評価する。	three	balanced				そのほか			
+既存	JOH-09	R.joh_block	joh_block	後逸リスクを踏まえ捕球可能な候補を選ぶ。	runner	block				そのほか			
+既存	JOH-10	R.joh_replan	joh_replan	球質や制球の悪化を受けて積極策を見直す。	unstable	in,command				投手の状態			
+既存	AIK-01	R.aik_aggressive	aik_aggressive	投手有利のため積極策に切り替える。	attack	finish				そのほか			
+既存	AIK-02	R.aik_careful	aik_careful	長打の危険が高まり慎重策へ切り替える。	caution	tail				そのほか			
+既存	AIK-03	R.aik_balance	aik_balance	四球と長打の両リスクが小さい候補を選ぶ。	always	balanced				そのほか			
+既存	AIK-04	R.aik_pitcher	aik_pitcher	投手状態の変化を受けて方針を調整する。	recovery	command				投手の状態			
+既存	AIK-05	R.aik_batter	aik_batter	打者の反応に合わせて配球の比重を変える。	last	response				打者の傾向			
+既存	AIK-06	R.aik_runner	aik_runner	走者状況に合わせて打球目標を変更する。	runner	ground				走者			
+既存	AIK-07	R.aik_late	aik_late	終盤の点差を踏まえ危険管理を強める。	close	tail				点差・イニング・終盤			
+既存	AIK-08	R.aik_reset	aik_reset	既存計画の有効性が低下して組み直す。	abort	change				そのほか			
+既存	AIK-09	R.aik_finish	aik_finish	候補の利点が揃ったため勝負へ移る。	reached	finish				そのほか			
+既存	AIK-10	R.aik_hysteresis	aik_hysteresis	一球の結果だけで方針を変えず観測を続ける。	steady	mode				前の前の球・続いている	前の前の球・続いている		
+既存	HOS-01	R.hos_prior	hos_prior	事前スカウティングで有効とされた{pitch}を試す。	priorData	film				そのほか			
+既存	HOS-02	R.hos_split	hos_split	左右別対戦データを踏まえて要求する。	priorData	split				そのほか			
+既存	HOS-03	R.hos_recent	hos_recent	最近の対戦傾向を事前評価へ反映する。	priorData,samples	blend				そのほか			
+既存	HOS-04	R.hos_observe	hos_observe	当日の反応を事前評価と比較する。	priorData,last	blend				観測（まだ分からない）・打者の傾向	観測（まだ分からない）		
+既存	HOS-05	R.hos_shrink	hos_shrink	観測数が少ないため過去データを補助に使う。	priorData,sparse	priorBlend				そのほか			
+既存	HOS-06	R.hos_update	hos_update	事前想定と異なる反応を受け評価を更新する。	conflict	blend				打者の傾向			
+既存	HOS-07	R.hos_zone	hos_zone	コース別データの優位を利用する。	samples	weakZone				そのほか			
+既存	HOS-08	R.hos_sequence	hos_sequence	過去の連続配球への反応を参考にする。	priorSetup	priorChange				前の前の球・続いている・打者の傾向	前の前の球・続いている		
+既存	HOS-09	R.hos_decline	hos_decline	古いデータの重みを下げて現在の傾向を優先する。	aged	blend				そのほか			
+既存	HOS-10	R.hos_conflict	hos_conflict	事前情報と当日の観察が矛盾し慎重に候補を選ぶ。	conflict	tail				そのほか			
+既存	HID-01	R.hid_young	hid_young	経験の少ない投手に実行しやすい球を要求する。	young	wield				そのほか			
+既存	HID-02	R.hid_wild	hid_wild	ボールが続き制球を立て直す球を選ぶ。	wild	in,command				投手の状態			
+既存	HID-03	R.hid_hit	hid_hit	被安打後も投手が得意とする球を軸にする。	priorHit	weapon				打者の傾向			
+既存	HID-04	R.hid_simplify	hid_simplify	組み立てを簡潔にして要求の負担を抑える。	wild	wield				そのほか			
+既存	HID-05	R.hid_repeat	hid_repeat	安定して投げられた球を継続する。	lastOK	same,command				前の前の球・続いている	前の前の球・続いている		
+既存	HID-06	R.hid_pressure	hid_pressure	ピンチで投手の実行可能性を重視する。	pressure	wield				そのほか			
+既存	HID-07	R.hid_learn	hid_learn	試合中の成功経験を踏まえて要求範囲を広げる。	stable,samples	edge				そのほか			
+既存	HID-08	R.hid_fallback	hid_fallback	難しい球への不安が高く基本球へ戻す。	unstable	fast				そのほか			
+既存	HID-09	R.hid_agreement	hid_agreement	投手の納得できる代案を比較する。	agreeAlt	alt				そのほか			
+既存	HID-10	R.hid_attack	hid_attack	制球回復の観測を受けて勝負球を増やす。	recovery	finish				投手の状態			
+既存	NOM-01	R.nom_next	nom_next	現在の打席だけでなく次の打席の読みを評価する。	prior	future				そのほか			
+既存	NOM-02	R.nom_lineup	nom_lineup	次打者との比較から現在の勝負方針を決める。	always	deck				打者の傾向			
+既存	NOM-03	R.nom_memory	nom_memory	打者が覚えている配球を利用する。	prior	priorChange				打者の傾向			
+既存	NOM-04	R.nom_setup	nom_setup	将来の勝負球のために異なる軌道を見せる。	setup	setupShape				そのほか			
+既存	NOM-05	R.nom_avoid	nom_avoid	相手の強みと試合全体の失点リスクを考慮する。	power	tail				点差			
+既存	NOM-06	R.nom_count	nom_count	カウントの価値と以後の選択肢を比較する。	always	path				カウント			
+既存	NOM-07	R.nom_repeat	nom_repeat	有効球を見せすぎないよう使用頻度を調整する。	repeated	other				そのほか			
+既存	NOM-08	R.nom_adjust	nom_adjust	打順一巡後の適応を受けて計画を更新する。	prior,adapted	change				そのほか			
+既存	NOM-09	R.nom_close	nom_close	接戦では長期的な布石より現在のアウトを優先する。	close	finish				アウト			
+既存	NOM-10	R.nom_uncertain	nom_uncertain	打者情報の確度に応じて長期計画の比重を変える。	sparse	probe				打者の傾向			
+既存	ITO-01	R.ito_repeat	ito_repeat	ここまで有効だった{pitch}を継続する。	success	same				前の前の球・続いている	前の前の球・続いている		
+既存	ITO-02	R.ito_whiff	ito_whiff	空振りを奪った球がなお有効と評価する。	whiff	same				打者の傾向			
+既存	ITO-03	R.ito_ground	ito_ground	弱い打球を誘った球を再利用する。	lastGround	same,low				そのほか			
+既存	ITO-04	R.ito_command	ito_command	制球が安定している有効球を軸にする。	stable	same,command				投手の状態			
+既存	ITO-05	R.ito_finish	ito_finish	実績のある決め球を優先する。	two,success	same,finish				そのほか			
+既存	ITO-06	R.ito_walk	ito_walk	四球を避けるため投げ切れる有効球を選ぶ。	three	in,command				そのほか			
+既存	ITO-07	R.ito_adapt	ito_adapt	相手の対応が改善したため反復を止める。	adapted	change				そのほか			
+既存	ITO-08	R.ito_fatigue	ito_fatigue	球質低下を考慮し別の有効球へ移る。	weaponLoss	other				そのほか			
+既存	ITO-09	R.ito_limit	ito_limit	同球種の予測リスクが高まり配球を変える。	repeated	change				そのほか			
+既存	ITO-10	R.ito_pressure	ito_pressure	重要場面では有効性が確認できた球を優先する。	pressure,weakSeen	weak				そのほか			
+既存	YAN-01	R.yan_ground	yan_ground	投手のゴロ誘導特性を生かして低めを選ぶ。	grounder	ground,low				そのほか			
+既存	YAN-02	R.yan_dp	yan_dp	内野守備と併殺機会を評価してゴロを狙う。	dp,goodDefense	ground				走者			
+既存	YAN-03	R.yan_fly	yan_fly	飛球型投手の特性と外野守備を考慮する。	flyer,goodDefense	fly				そのほか			
+既存	YAN-04	R.yan_shift	yan_shift	守備シフトと整合する打球方向を狙う。	shift	shiftFit				そのほか			
+既存	YAN-05	R.yan_weak	yan_weak	弱い打球が見込める球を優先する。	contact	soft				そのほか			
+既存	YAN-06	R.yan_runner	yan_runner	走者の位置に応じて避けたい打球を設定する。	runner	soft				走者			
+既存	YAN-07	R.yan_k	yan_k	三振が必要な場面では凡打誘導から切り替える。	third,beforeTwo	whiff				打者の傾向			
+既存	YAN-08	R.yan_pitcher	yan_pitcher	投手の持ち味と守備の相性が良い候補を選ぶ。	goodDefense	soft				そのほか			
+既存	YAN-09	R.yan_field	yan_field	守備力の弱い方向への打球リスクを避ける。	weakDefense	whiff				そのほか			
+既存	YAN-10	R.yan_adjust	yan_adjust	強い打球が続き打球目標を変更する。	hardContact	change				そのほか			
+既存	NIS-01	R.nis_finish	nis_finish	打ち取りたい結果から{finishPitch}を先に設定する。	two	weapon			finishDiff: true	そのほか			
+既存	NIS-02	R.nis_setup	nis_setup	決め球へつながる候補を逆算して選ぶ。	setup	setupShape				そのほか			
+既存	NIS-03	R.nis_count	nis_count	目標カウントへ進むための球を選ぶ。	ahead	path				カウント			
+既存	NIS-04	R.nis_route	nis_route	複数の配球経路を比較して安全な経路を選ぶ。	setup	path				そのほか			
+既存	NIS-05	R.nis_alternate	nis_alternate	決め球が使いにくく代替経路へ移る。	weaponLoss	other				そのほか			
+既存	NIS-06	R.nis_chase	nis_chase	空振りを狙えるカウントへ進める。	ahead	whiff				カウント・打者の傾向			
+既存	NIS-07	R.nis_ground	nis_ground	ゴロを誘う終点から配球を組み立てる。	dp	low,ground				そのほか			
+既存	NIS-08	R.nis_cancel	nis_cancel	想定したカウントから外れ計画を再構築する。	abort	change				カウント			
+既存	NIS-09	R.nis_shorten	nis_shorten	早期に目標を達成できるため経路を短縮する。	two	finish				そのほか			
+既存	NIS-10	R.nis_risk	nis_risk	布石の危険が大きくなり別の打ち取り方を選ぶ。	unsafe	finish				そのほか			
+既存	SAT-01	R.sat_probe	sat_probe	打者の狙いを区別できる観察球を選ぶ。	sparse	probe				打者の傾向			
+既存	SAT-02	R.sat_whiff	sat_whiff	空振りの観測で仮説の確度を更新する。	whiff	weak				打者の傾向			
+既存	SAT-03	R.sat_take	sat_take	見逃しの観測を踏まえ狙いの仮説を修正する。	lastTake	response				そのほか			
+既存	SAT-04	R.sat_foul	sat_foul	ファウルの観測を新しい判断材料にする。	foul	change				そのほか			
+既存	SAT-05	R.sat_conflict	sat_conflict	観測が仮説と矛盾し別の組み立てを試す。	conflict	change				そのほか			
+既存	SAT-06	R.sat_uncertain	sat_uncertain	観測数が少なく断定せず複数の可能性を残す。	sparse	probe				そのほか			
+既存	SAT-07	R.sat_confirm	sat_confirm	複数の観測が一致し有効球を優先する。	confirmed	weak				そのほか			
+既存	SAT-08	R.sat_test	sat_test	リスクが許容範囲内の候補で仮説を検証する。	investigating	probe				そのほか			
+既存	SAT-09	R.sat_prior	sat_prior	前打席の観察を現在の仮説に反映する。	prior	priorBlend				前の打席	前の打席		
+既存	SAT-10	R.sat_stop	sat_stop	十分な観測を得たため観察から勝負へ移る。	confirmed	finish				そのほか			
+既存	TSU-01	R.tsu_weapon	tsu_weapon	{pitcher}固有の決め球{finishPitch}を軸にする。	knownWeapon	weapon			finishDiff: true	そのほか			
+既存	TSU-02	R.tsu_setup	tsu_setup	決め球が通用するためのカウントを作る。	setup	strike				カウント			
+既存	TSU-03	R.tsu_trajectory	tsu_trajectory	決め球と異なる軌道を先に見せる。	setup	setupShape				そのほか			
+既存	TSU-04	R.tsu_comfort	tsu_comfort	投手が決め球を投げ切れる状態か評価する。	weaponReady	weapon,command				投手の状態			
+既存	TSU-05	R.tsu_block	tsu_block	落ちる決め球の後逸リスクを評価する。	runner,dropWeapon	block				そのほか			
+既存	TSU-06	R.tsu_finish	tsu_finish	決め球の有効性が高く勝負に移る。	two,weaponReady	weapon,finish				そのほか			
+既存	TSU-07	R.tsu_repeat	tsu_repeat	決め球がまだ読まれていないと推定し再利用する。	success,prevWeapon	weapon				そのほか			
+既存	TSU-08	R.tsu_alternate	tsu_alternate	主武器への対応が進み第二の決め球を検討する。	adapted,prevWeapon	other				そのほか			
+既存	TSU-09	R.tsu_fatigue	tsu_fatigue	決め球の質が低下し別球種へ切り替える。	weaponLoss	other				そのほか			
+既存	TSU-10	R.tsu_trust	tsu_trust	投手の球種感覚と合意傾向を踏まえて決め球を選ぶ。	pairKnown	weapon,command				そのほか			
+既存	XCOUNT-01-1	R.count_00_take_prior	count_00_take_prior	初球を見送る傾向があると推定。ゾーン内の{pitch}で先行する。	c00,firstTake	in,called				カウント			
+既存	XCOUNT-01-2	R.count_00_take_prior	count_00_take_prior	ゾーン内の{pitch}で先行する。判断根拠：初球を見送る傾向があると推定。	c00,firstTake	in,called				カウント			
+既存	XCOUNT-01-3	R.count_00_take_prior	count_00_take_prior	初球を見送る傾向があると推定。そこで、ゾーン内の{pitch}で先行する。	c00,firstTake	in,called				カウント			
+既存	XCOUNT-02-1	R.count_00_swing_prior	count_00_swing_prior	初球から強く振る傾向を警戒。甘いコースを避けて{pitch}で入る。	c00,firstSwing	tail				カウント・打者の傾向			
+既存	XCOUNT-02-2	R.count_00_swing_prior	count_00_swing_prior	甘いコースを避けて{pitch}で入る。判断根拠：初球から強く振る傾向を警戒。	c00,firstSwing	tail				カウント・打者の傾向			
+既存	XCOUNT-02-3	R.count_00_swing_prior	count_00_swing_prior	初球から強く振る傾向を警戒。そこで、甘いコースを避けて{pitch}で入る。	c00,firstSwing	tail				カウント・打者の傾向			
+既存	XCOUNT-03-1	R.count_01_no_free_ball	count_01_no_free_ball	先行したカウントをさらに有利にできる。無意味に外さず{pitch}で追い込む。	c01	strike				カウント			
+既存	XCOUNT-03-2	R.count_01_no_free_ball	count_01_no_free_ball	無意味に外さず{pitch}で追い込む。判断根拠：先行したカウントをさらに有利にできる。	c01	strike				カウント			
+既存	XCOUNT-03-3	R.count_01_no_free_ball	count_01_no_free_ball	先行したカウントをさらに有利にできるため、無意味に外さず{pitch}で追い込む。	c01	strike				カウント			
+既存	XCOUNT-04-1	R.count_02_edge_finish	count_02_edge_finish	ボールを使える余裕があり長打の危険を抑えたい。際の{pitch}で決着を狙う。	c02	edge,finish				そのほか			
+既存	XCOUNT-04-2	R.count_02_edge_finish	count_02_edge_finish	際の{pitch}で決着を狙う。判断根拠：ボールを使える余裕があり長打の危険を抑えたい。	c02	edge,finish				そのほか			
+既存	XCOUNT-04-3	R.count_02_edge_finish	count_02_edge_finish	ボールを使える余裕があり長打の危険を抑えたい。そこで、際の{pitch}で決着を狙う。	c02	edge,finish				そのほか			
+既存	XCOUNT-05-1	R.count_02_center_exception	count_02_center_exception	中央の危険を含めても代替候補より期待損失が小さいという評価。例外的に中央の{pitch}で勝負する。	c02,approveCenter	center				打者の傾向			
+既存	XCOUNT-05-2	R.count_02_center_exception	count_02_center_exception	例外的に中央の{pitch}で勝負する。判断根拠：中央の危険を含めても代替候補より期待損失が小さいという評価。	c02,approveCenter	center				打者の傾向			
+既存	XCOUNT-05-3	R.count_02_center_exception	count_02_center_exception	中央の危険を含めても代替候補より期待損失が小さいという評価。そこで、例外的に中央の{pitch}で勝負する。	c02,approveCenter	center				打者の傾向			
+既存	XCOUNT-06-1	R.count_10_recover_edge	count_10_recover_edge	ストライクを取りたいが甘い球は避けたい。投げ切れる際の{pitch}でカウントを戻す。	c10	edge,command				カウント			
+既存	XCOUNT-06-2	R.count_10_recover_edge	count_10_recover_edge	投げ切れる際の{pitch}でカウントを戻す。判断根拠：ストライクを取りたいが甘い球は避けたい。	c10	edge,command				カウント			
+既存	XCOUNT-06-3	R.count_10_recover_edge	count_10_recover_edge	ストライクを取りたいが甘い球は避けたい。そこで、投げ切れる際の{pitch}でカウントを戻す。	c10	edge,command				カウント			
+既存	XCOUNT-07-1	R.count_11_value	count_11_value	次のストライクで打席の主導権を握りやすい。{pitch}で有利なカウントを目指す。	c11	strike				カウント			
+既存	XCOUNT-07-2	R.count_11_value	count_11_value	{pitch}で有利なカウントを目指す。判断根拠：次のストライクで打席の主導権を握りやすい。	c11	strike				カウント			
+既存	XCOUNT-07-3	R.count_11_value	count_11_value	次のストライクで打席の主導権を握りやすい。そこで、{pitch}で有利なカウントを目指す。	c11	strike				カウント			
+既存	XCOUNT-08-1	R.count_12_chase_budget	count_12_chase_budget	もう一球外しても直ちに四球にならない。追いかけが見込める{pitch}で空振りを狙う。	c12,chases	outside,whiff				前の前の球・続いている・打者の傾向	前の前の球・続いている		
+既存	XCOUNT-08-2	R.count_12_chase_budget	count_12_chase_budget	追いかけが見込める{pitch}で空振りを狙う。判断根拠：もう一球外しても直ちに四球にならない。	c12,chases	outside,whiff				前の前の球・続いている・打者の傾向	前の前の球・続いている		
+既存	XCOUNT-08-3	R.count_12_chase_budget	count_12_chase_budget	もう一球外しても直ちに四球にならないため、追いかけが見込める{pitch}で空振りを狙う。	c12,chases	outside,whiff				前の前の球・続いている・打者の傾向	前の前の球・続いている		
+既存	XCOUNT-09-1	R.count_22_walk_tradeoff	count_22_walk_tradeoff	三振の機会とフルカウント移行の負担を比較。制球可能な{pitch}で勝負する。	c22	balanced				カウント・打者の傾向・投手の状態			
+既存	XCOUNT-09-2	R.count_22_walk_tradeoff	count_22_walk_tradeoff	制球可能な{pitch}で勝負する。判断根拠：三振の機会とフルカウント移行の負担を比較。	c22	balanced				カウント・打者の傾向・投手の状態			
+既存	XCOUNT-09-3	R.count_22_walk_tradeoff	count_22_walk_tradeoff	三振の機会とフルカウント移行の負担を比較。そこで、制球可能な{pitch}で勝負する。	c22	balanced				カウント・打者の傾向・投手の状態			
+既存	XCOUNT-10-1	R.count_32_foul_escape	count_32_foul_escape	ファウルで粘られる展開を警戒。ストライクを狙える異なる軌道の{pitch}を使う。	c32,foul	change				カウント			
+既存	XCOUNT-10-2	R.count_32_foul_escape	count_32_foul_escape	ストライクを狙える異なる軌道の{pitch}を使う。判断根拠：ファウルで粘られる展開を警戒。	c32,foul	change				カウント			
+既存	XCOUNT-10-3	R.count_32_foul_escape	count_32_foul_escape	ファウルで粘られる展開を警戒。そこで、ストライクを狙える異なる軌道の{pitch}を使う。	c32,foul	change				カウント			
+既存	XSEQ-02-1	R.seq_vertical_same_speed	seq_vertical_same_speed	速度帯を大きく変えずに目線を動かせる。高さの異なる{pitch}を使う。	last	sameSpeed,newBand				そのほか			
+既存	XSEQ-02-2	R.seq_vertical_same_speed	seq_vertical_same_speed	高さの異なる{pitch}を使う。判断根拠：速度帯を大きく変えずに目線を動かせる。	last	sameSpeed,newBand				そのほか			
+既存	XSEQ-02-3	R.seq_vertical_same_speed	seq_vertical_same_speed	速度帯を大きく変えずに目線を動かせる。そこで、高さの異なる{pitch}を使う。	last	sameSpeed,newBand				そのほか			
+既存	XSEQ-03-1	R.seq_horizontal_same_height	seq_horizontal_same_height	高さを維持しながら打点を変えられる。反対側の{zone}を使う。	last	sameBand,newSide				点差			
+既存	XSEQ-03-2	R.seq_horizontal_same_height	seq_horizontal_same_height	反対側の{zone}を使う。判断根拠：高さを維持しながら打点を変えられる。	last	sameBand,newSide				点差			
+既存	XSEQ-03-3	R.seq_horizontal_same_height	seq_horizontal_same_height	高さを維持しながら打点を変えられる。そこで、反対側の{zone}を使う。	last	sameBand,newSide				点差			
+既存	XSEQ-04-1	R.seq_break_direction_reverse	seq_break_direction_reverse	直前とは異なる方向へ変化する見込み。{pitch}で軌道の予測を外す。	last	oppositeBreak				前の球	前の球		
+既存	XSEQ-04-2	R.seq_break_direction_reverse	seq_break_direction_reverse	{pitch}で軌道の予測を外す。判断根拠：直前とは異なる方向へ変化する見込み。	last	oppositeBreak				前の球	前の球		
+既存	XSEQ-04-3	R.seq_break_direction_reverse	seq_break_direction_reverse	直前とは異なる方向へ変化する見込み。そこで、{pitch}で軌道の予測を外す。	last	oppositeBreak				前の球	前の球		
+既存	XSEQ-05-1	R.seq_same_pitch_new_height	seq_same_pitch_new_height	球種を変えずに打者の目線を動かせる。{pitch}を異なる高さに要求する。	last	same,newBand				打者の傾向			
+既存	XSEQ-05-2	R.seq_same_pitch_new_height	seq_same_pitch_new_height	{pitch}を異なる高さに要求する。判断根拠：球種を変えずに打者の目線を動かせる。	last	same,newBand				打者の傾向			
+既存	XSEQ-05-3	R.seq_same_pitch_new_height	seq_same_pitch_new_height	球種を変えずに打者の目線を動かせる。そこで、{pitch}を異なる高さに要求する。	last	same,newBand				打者の傾向			
+既存	XSEQ-06-1	R.seq_same_zone_new_shape	seq_same_zone_new_shape	打者が同じコースで異なる軌道に対応する必要がある。同じ側に{pitch}を使う。	last	newShape,sameZone				打者の傾向			
+既存	XSEQ-06-2	R.seq_same_zone_new_shape	seq_same_zone_new_shape	同じ側に{pitch}を使う。判断根拠：打者が同じコースで異なる軌道に対応する必要がある。	last	newShape,sameZone				打者の傾向			
+既存	XSEQ-06-3	R.seq_same_zone_new_shape	seq_same_zone_new_shape	打者が同じコースで異なる軌道に対応する必要があるため、同じ側に{pitch}を使う。	last	newShape,sameZone				打者の傾向			
+既存	XSEQ-07-1	R.seq_avoid_pattern_cycle	seq_avoid_pattern_cycle	球種の交互使用が予測されやすくなった可能性。予定された順番を崩して{pitch}を選ぶ。	cycle	same				そのほか			
+既存	XSEQ-07-2	R.seq_avoid_pattern_cycle	seq_avoid_pattern_cycle	予定された順番を崩して{pitch}を選ぶ。判断根拠：球種の交互使用が予測されやすくなった可能性。	cycle	same				そのほか			
+既存	XSEQ-07-3	R.seq_avoid_pattern_cycle	seq_avoid_pattern_cycle	球種の交互使用が予測されやすくなった可能性。そこで、予定された順番を崩して{pitch}を選ぶ。	cycle	same				そのほか			
+既存	XSEQ-08-1	R.seq_setup_no_extra_pitch	seq_setup_no_extra_pitch	布石を追加しなくても決め球が通用する見込み。計画を短縮し{pitch}で勝負する。	setup,urgent	finish				そのほか			
+既存	XSEQ-08-2	R.seq_setup_no_extra_pitch	seq_setup_no_extra_pitch	計画を短縮し{pitch}で勝負する。判断根拠：布石を追加しなくても決め球が通用する見込み。	setup,urgent	finish				そのほか			
+既存	XSEQ-08-3	R.seq_setup_no_extra_pitch	seq_setup_no_extra_pitch	布石を追加しなくても決め球が通用する見込み。そこで、計画を短縮し{pitch}で勝負する。	setup,urgent	finish				そのほか			
+既存	XSEQ-09-1	R.seq_setup_failed_location	seq_setup_failed_location	直前の球が意図した位置に届かず布石が成立しなかった。新たな組み立てで{pitch}を選ぶ。	missedSetup	change				前の球	前の球		
+既存	XSEQ-09-2	R.seq_setup_failed_location	seq_setup_failed_location	新たな組み立てで{pitch}を選ぶ。判断根拠：直前の球が意図した位置に届かず布石が成立しなかった。	missedSetup	change				前の球	前の球		
+既存	XSEQ-09-3	R.seq_setup_failed_location	seq_setup_failed_location	直前の球が意図した位置に届かず布石が成立しなかった。そこで、新たな組み立てで{pitch}を選ぶ。	missedSetup	change				前の球	前の球		
+既存	XSEQ-10-1	R.seq_finish_reserve	seq_finish_reserve	{finishPitch}を使う条件がまだ整っていない。先に{pitch}で有利な状況を作る。	setup	reserve			finishSame: true	そのほか			
+既存	XSEQ-10-2	R.seq_finish_reserve	seq_finish_reserve	先に{pitch}で有利な状況を作る。判断根拠：{finishPitch}を使う条件がまだ整っていない。	setup	reserve			finishSame: true	そのほか			
+既存	XSEQ-10-3	R.seq_finish_reserve	seq_finish_reserve	{finishPitch}を使う条件がまだ整っていないため、先に{pitch}で有利な状況を作る。	setup	reserve			finishSame: true	そのほか			
+既存	XREACT-01-1	R.react_foul_pull	react_foul_pull	引っ張り側へのファウルから早い打点の可能性を考慮。速度または打点を変える{pitch}を使う。	foulPull	gap				点差			
+既存	XREACT-01-2	R.react_foul_pull	react_foul_pull	速度または打点を変える{pitch}を使う。判断根拠：引っ張り側へのファウルから早い打点の可能性を考慮。	foulPull	gap				点差			
+既存	XREACT-01-3	R.react_foul_pull	react_foul_pull	引っ張り側へのファウルから早い打点の可能性を考慮。そこで、速度または打点を変える{pitch}を使う。	foulPull	gap				点差			
+既存	XREACT-02-1	R.react_foul_oppo	react_foul_oppo	逆方向へのファウルから打点の遅れがうかがえる。打点への対応を難しくする{pitch}を選ぶ。	foulOppo	fast				そのほか			
+既存	XREACT-02-2	R.react_foul_oppo	react_foul_oppo	打点への対応を難しくする{pitch}を選ぶ。判断根拠：逆方向へのファウルから打点の遅れがうかがえる。	foulOppo	fast				そのほか			
+既存	XREACT-02-3	R.react_foul_oppo	react_foul_oppo	逆方向へのファウルから打点の遅れがうかがえる。そこで、打点への対応を難しくする{pitch}を選ぶ。	foulOppo	fast				そのほか			
+既存	XREACT-03-1	R.react_foul_unclear	react_foul_unclear	ファウルだけではタイミングを断定できない。危険の小さい{pitch}で反応を確かめる。	foulUnknown	probe				打者の傾向			
+既存	XREACT-03-2	R.react_foul_unclear	react_foul_unclear	危険の小さい{pitch}で反応を確かめる。判断根拠：ファウルだけではタイミングを断定できない。	foulUnknown	probe				打者の傾向			
+既存	XREACT-03-3	R.react_foul_unclear	react_foul_unclear	ファウルだけではタイミングを断定できないため、危険の小さい{pitch}で反応を確かめる。	foulUnknown	probe				打者の傾向			
+既存	XREACT-04-1	R.react_take_center	react_take_center	甘めの球を見送った反応を判断材料にした。ゾーン内の{pitch}で再びストライクを狙う。	takeCenter	in,called				カウント・打者の傾向			
+既存	XREACT-04-2	R.react_take_center	react_take_center	ゾーン内の{pitch}で再びストライクを狙う。判断根拠：甘めの球を見送った反応を判断材料にした。	takeCenter	in,called				カウント・打者の傾向			
+既存	XREACT-04-3	R.react_take_center	react_take_center	甘めの球を見送った反応を判断材料にしたため、ゾーン内の{pitch}で再びストライクを狙う。	takeCenter	in,called				カウント・打者の傾向			
+既存	XREACT-05-1	R.react_take_close_twice	react_take_close_twice	際どい球を続けて見極められた。ゾーンに近い{pitch}へ切り替える。	edgeTakeTwice	edge,called				前の前の球・続いている	前の前の球・続いている		
+既存	XREACT-05-2	R.react_take_close_twice	react_take_close_twice	ゾーンに近い{pitch}へ切り替える。判断根拠：際どい球を続けて見極められた。	edgeTakeTwice	edge,called				前の前の球・続いている	前の前の球・続いている		
+既存	XREACT-05-3	R.react_take_close_twice	react_take_close_twice	際どい球を続けて見極められた。そこで、ゾーンに近い{pitch}へ切り替える。	edgeTakeTwice	edge,called				前の前の球・続いている	前の前の球・続いている		
+既存	XREACT-06-1	R.react_chase_recovery	react_chase_recovery	ゾーン外への反応が確認できた。追いかけられる範囲の{pitch}を使う。	chaseRecovered	in				打者の傾向			
+既存	XREACT-06-2	R.react_chase_recovery	react_chase_recovery	追いかけられる範囲の{pitch}を使う。判断根拠：ゾーン外への反応が確認できた。	chaseRecovered	in				打者の傾向			
+既存	XREACT-06-3	R.react_chase_recovery	react_chase_recovery	ゾーン外への反応が確認できた。そこで、追いかけられる範囲の{pitch}を使う。	chaseRecovered	in				打者の傾向			
+既存	XREACT-07-1	R.react_whiff_miss_not_proof	react_whiff_miss_not_proof	空振りは奪ったが要求と実投球が異なった。成功の理由を決めつけず{pitch}を選ぶ。	missedWhiff	command				打者の傾向			
+既存	XREACT-07-2	R.react_whiff_miss_not_proof	react_whiff_miss_not_proof	成功の理由を決めつけず{pitch}を選ぶ。判断根拠：空振りは奪ったが要求と実投球が異なった。	missedWhiff	command				打者の傾向			
+既存	XREACT-07-3	R.react_whiff_miss_not_proof	react_whiff_miss_not_proof	空振りは奪ったが要求と実投球が異なった。そこで、成功の理由を決めつけず{pitch}を選ぶ。	missedWhiff	command				打者の傾向			
+既存	XREACT-08-1	R.react_contact_soft_location	react_contact_soft_location	前打席の弱い打球につながった位置と球種を確認した。同じ打球傾向を見込める{pitch}を使う。	softContact	soft				前の打席	前の打席		
+既存	XREACT-08-2	R.react_contact_soft_location	react_contact_soft_location	同じ打球傾向を見込める{pitch}を使う。判断根拠：前打席の弱い打球につながった位置と球種を確認した。	softContact	soft				前の打席	前の打席		
+既存	XREACT-08-3	R.react_contact_soft_location	react_contact_soft_location	前打席の弱い打球につながった位置と球種を確認したため、同じ打球傾向を見込める{pitch}を使う。	softContact	soft				前の打席	前の打席		
+既存	XREACT-09-1	R.react_check_swing	react_check_swing	直前のスイングを止めた反応から迷いの可能性を考慮。{pitch}で判断を難しくする。	checkSwing	probe				前の球・打者の傾向	前の球		
+既存	XREACT-09-2	R.react_check_swing	react_check_swing	{pitch}で判断を難しくする。判断根拠：直前のスイングを止めた反応から迷いの可能性を考慮。	checkSwing	probe				前の球・打者の傾向	前の球		
+既存	XREACT-09-3	R.react_check_swing	react_check_swing	直前のスイングを止めた反応から迷いの可能性を考慮。そこで、{pitch}で判断を難しくする。	checkSwing	probe				前の球・打者の傾向	前の球		
+既存	XREACT-10-1	R.react_adjust_speed_band	react_adjust_speed_band	打者が現在の速度帯に合わせ始めたと推定。異なる速度帯の{pitch}へ移る。	speedAdapt	gap				打者の傾向			
+既存	XREACT-10-2	R.react_adjust_speed_band	react_adjust_speed_band	異なる速度帯の{pitch}へ移る。判断根拠：打者が現在の速度帯に合わせ始めたと推定。	speedAdapt	gap				打者の傾向			
+既存	XREACT-10-3	R.react_adjust_speed_band	react_adjust_speed_band	打者が現在の速度帯に合わせ始めたと推定。そこで、異なる速度帯の{pitch}へ移る。	speedAdapt	gap				打者の傾向			
+既存	XPITCH-01-1	R.pitch_center_drift	pitch_center_drift	中央側に抜ける傾向が観測されている。甘い位置に集まりにくい{zone}を要求する。	driftCenter	tail				そのほか			
+既存	XPITCH-01-2	R.pitch_center_drift	pitch_center_drift	甘い位置に集まりにくい{zone}を要求する。判断根拠：中央側に抜ける傾向が観測されている。	driftCenter	tail				そのほか			
+既存	XPITCH-01-3	R.pitch_center_drift	pitch_center_drift	中央側に抜ける傾向が観測されているため、甘い位置に集まりにくい{zone}を要求する。	driftCenter	tail				そのほか			
+既存	XPITCH-02-1	R.pitch_arm_side_miss	pitch_arm_side_miss	腕側へ外れる傾向を考慮した。失投時の損失が小さい{zone}を選ぶ。	armMiss	correct				そのほか			
+既存	XPITCH-02-2	R.pitch_arm_side_miss	pitch_arm_side_miss	失投時の損失が小さい{zone}を選ぶ。判断根拠：腕側へ外れる傾向を考慮した。	armMiss	correct				そのほか			
+既存	XPITCH-02-3	R.pitch_arm_side_miss	pitch_arm_side_miss	腕側へ外れる傾向を考慮したため、失投時の損失が小さい{zone}を選ぶ。	armMiss	correct				そのほか			
+既存	XPITCH-03-1	R.pitch_glove_side_miss	pitch_glove_side_miss	グラブ側へ外れる傾向を考慮した。要求位置のずれも見込んで{zone}を選ぶ。	gloveMiss	correct				そのほか			
+既存	XPITCH-03-2	R.pitch_glove_side_miss	pitch_glove_side_miss	要求位置のずれも見込んで{zone}を選ぶ。判断根拠：グラブ側へ外れる傾向を考慮した。	gloveMiss	correct				そのほか			
+既存	XPITCH-03-3	R.pitch_glove_side_miss	pitch_glove_side_miss	グラブ側へ外れる傾向を考慮したため、要求位置のずれも見込んで{zone}を選ぶ。	gloveMiss	correct				そのほか			
+既存	XPITCH-04-1	R.pitch_vertical_miss	pitch_vertical_miss	上下方向の制球のばらつきが大きいと推定。高さの誤差に強い{pitch}を要求する。	verticalMiss	correct				投手の状態			
+既存	XPITCH-04-2	R.pitch_vertical_miss	pitch_vertical_miss	高さの誤差に強い{pitch}を要求する。判断根拠：上下方向の制球のばらつきが大きいと推定。	verticalMiss	correct				投手の状態			
+既存	XPITCH-04-3	R.pitch_vertical_miss	pitch_vertical_miss	上下方向の制球のばらつきが大きいと推定。そこで、高さの誤差に強い{pitch}を要求する。	verticalMiss	correct				投手の状態			
+既存	XPITCH-05-1	R.pitch_fork_high_exception	pitch_fork_high_exception	高めのフォークに伴う長打リスクも比較した上で有効と評価。例外的に高めのフォークを要求する。	approveFork	fork,high				そのほか			
+既存	XPITCH-05-2	R.pitch_fork_high_exception	pitch_fork_high_exception	例外的に高めのフォークを要求する。判断根拠：高めのフォークに伴う長打リスクも比較した上で有効と評価。	approveFork	fork,high				そのほか			
+既存	XPITCH-05-3	R.pitch_fork_high_exception	pitch_fork_high_exception	高めのフォークに伴う長打リスクも比較した上で有効と評価。そこで、例外的に高めのフォークを要求する。	approveFork	fork,high				そのほか			
+既存	XPITCH-06-1	R.pitch_fork_high_avoid	pitch_fork_high_avoid	高めに残るフォークの長打リスクが大きい。代わりに{pitch}を選ぶ。	hasFork	low,fork			pitch: ['フォーク']	そのほか			
+既存	XPITCH-06-3	R.pitch_fork_high_avoid	pitch_fork_high_avoid	高めに残るフォークの長打リスクが大きいため、代わりに{pitch}を選ぶ。	hasFork	low,fork			pitch: ['フォーク']	そのほか			
+既存	XPITCH-07-1	R.pitch_velocity_loss	pitch_velocity_loss	直球の球速が落ちていると推定。球速以外の武器を生かす{pitch}を選ぶ。	velocityLoss	other				そのほか			
+既存	XPITCH-07-2	R.pitch_velocity_loss	pitch_velocity_loss	球速以外の武器を生かす{pitch}を選ぶ。判断根拠：直球の球速が落ちていると推定。	velocityLoss	other				そのほか			
+既存	XPITCH-07-3	R.pitch_velocity_loss	pitch_velocity_loss	直球の球速が落ちていると推定。そこで、球速以外の武器を生かす{pitch}を選ぶ。	velocityLoss	other				そのほか			
+既存	XPITCH-08-1	R.pitch_break_loss	pitch_break_loss	変化球の変化量低下が確認された。現在も有効な{pitch}へ切り替える。	breakLoss	other				そのほか			
+既存	XPITCH-08-2	R.pitch_break_loss	pitch_break_loss	現在も有効な{pitch}へ切り替える。判断根拠：変化球の変化量低下が確認された。	breakLoss	other				そのほか			
+既存	XPITCH-08-3	R.pitch_break_loss	pitch_break_loss	変化球の変化量低下が確認された。そこで、現在も有効な{pitch}へ切り替える。	breakLoss	other				そのほか			
+既存	XPITCH-09-1	R.pitch_stamina_vs_quality	pitch_stamina_vs_quality	球数は増えているが有効性の低下はまだ観測されていない。通用している{pitch}を継続する。	tired,stable	quality				前の前の球・続いている・観測（まだ分からない）・投手の状態	前の前の球・続いている・観測（まだ分からない）		
+既存	XPITCH-09-2	R.pitch_stamina_vs_quality	pitch_stamina_vs_quality	通用している{pitch}を継続する。判断根拠：球数は増えているが有効性の低下はまだ観測されていない。	tired,stable	quality				前の前の球・続いている・観測（まだ分からない）・投手の状態	前の前の球・続いている・観測（まだ分からない）		
+既存	XPITCH-09-3	R.pitch_stamina_vs_quality	pitch_stamina_vs_quality	球数は増えているが有効性の低下はまだ観測されていないため、通用している{pitch}を継続する。	tired,stable	quality				前の前の球・続いている・観測（まだ分からない）・投手の状態	前の前の球・続いている・観測（まだ分からない）		
+既存	XPITCH-10-1	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	交代直後で新しい投手の当日の状態がまだ分からない。制球しやすい{pitch}から状態を確認する。	reliever,sparse	probe			relFirst: true	投手交代・観測（まだ分からない）・投手の状態	投手交代・観測（まだ分からない）		
+既存	XPITCH-10-2	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	制球しやすい{pitch}から状態を確認する。判断根拠：交代直後で新しい投手の当日の状態がまだ分からない。	reliever,sparse	probe			relFirst: true	投手交代・観測（まだ分からない）・投手の状態	投手交代・観測（まだ分からない）		
+既存	XPITCH-10-3	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	交代直後で新しい投手の当日の状態がまだ分からないため、制球しやすい{pitch}から状態を確認する。	reliever,sparse	probe			relFirst: true	投手交代・観測（まだ分からない）・投手の状態	投手交代・観測（まだ分からない）		
+既存	XBAT-01-1	R.bat_contact_vs_power	bat_contact_vs_power	空振りだけで仕留めるのは難しいと推定。弱い打球を見込める{pitch}を使う。	contact	soft				打者の傾向			
+既存	XBAT-01-2	R.bat_contact_vs_power	bat_contact_vs_power	弱い打球を見込める{pitch}を使う。判断根拠：空振りだけで仕留めるのは難しいと推定。	contact	soft				打者の傾向			
+既存	XBAT-01-3	R.bat_contact_vs_power	bat_contact_vs_power	空振りだけで仕留めるのは難しいと推定。そこで、弱い打球を見込める{pitch}を使う。	contact	soft				打者の傾向			
+既存	XBAT-02-1	R.bat_power_low_contact	bat_power_low_contact	長打力は高いが空振りを奪える余地もある。甘い球を避けて{pitch}で三振を狙う。	power,whiffs	whiff				打者の傾向			
+既存	XBAT-02-2	R.bat_power_low_contact	bat_power_low_contact	甘い球を避けて{pitch}で三振を狙う。判断根拠：長打力は高いが空振りを奪える余地もある。	power,whiffs	whiff				打者の傾向			
+既存	XBAT-02-3	R.bat_power_low_contact	bat_power_low_contact	長打力は高いが空振りを奪える余地もあるため、甘い球を避けて{pitch}で三振を狙う。	power,whiffs	whiff				打者の傾向			
+既存	XBAT-03-1	R.bat_chase_low	bat_chase_low	低めのボール球を見極めやすい打者と推定。無理に低めへ外さず{pitch}で攻める。	lowAvoid	in				カウント・打者の傾向			
+既存	XBAT-03-2	R.bat_chase_low	bat_chase_low	無理に低めへ外さず{pitch}で攻める。判断根拠：低めのボール球を見極めやすい打者と推定。	lowAvoid	in				カウント・打者の傾向			
+既存	XBAT-03-3	R.bat_chase_low	bat_chase_low	低めのボール球を見極めやすい打者と推定。そこで、無理に低めへ外さず{pitch}で攻める。	lowAvoid	in				カウント・打者の傾向			
+既存	XBAT-04-1	R.bat_chase_high	bat_chase_high	高めへの追いかけが見込める。高めの{pitch}で空振りを誘う。	highChase	above,whiff				打者の傾向			
+既存	XBAT-04-2	R.bat_chase_high	bat_chase_high	高めの{pitch}で空振りを誘う。判断根拠：高めへの追いかけが見込める。	highChase	above,whiff				打者の傾向			
+既存	XBAT-04-3	R.bat_chase_high	bat_chase_high	高めへの追いかけが見込める。そこで、高めの{pitch}で空振りを誘う。	highChase	above,whiff				打者の傾向			
+既存	XBAT-05-1	R.bat_platoon_weapon	bat_platoon_weapon	投打の左右と球種の相性を比較した。今回の対戦に適した{pitch}を選ぶ。	platoon	platoonFit				イニング・終盤			
+既存	XBAT-05-2	R.bat_platoon_weapon	bat_platoon_weapon	今回の対戦に適した{pitch}を選ぶ。判断根拠：投打の左右と球種の相性を比較した。	platoon	platoonFit				イニング・終盤			
+既存	XBAT-05-3	R.bat_platoon_weapon	bat_platoon_weapon	投打の左右と球種の相性を比較したため、今回の対戦に適した{pitch}を選ぶ。	platoon	platoonFit				イニング・終盤			
+既存	XBAT-06-1	R.bat_zone_sample_sparse	bat_zone_sample_sparse	細かなコース別データの標本が少ない。弱点を断定せず{pitch}を選ぶ。	sparse	priorBlend				点差・打者の傾向			
+既存	XBAT-06-2	R.bat_zone_sample_sparse	bat_zone_sample_sparse	弱点を断定せず{pitch}を選ぶ。判断根拠：細かなコース別データの標本が少ない。	sparse	priorBlend				点差・打者の傾向			
+既存	XBAT-06-3	R.bat_zone_sample_sparse	bat_zone_sample_sparse	細かなコース別データの標本が少ないため、弱点を断定せず{pitch}を選ぶ。	sparse	priorBlend				点差・打者の傾向			
+既存	XBAT-07-1	R.bat_second_strike_change	bat_second_strike_change	追い込まれた打者の対応方針の変化を考慮。現在のカウントに合う{pitch}を選ぶ。	two,countAdapt	response				カウント・打者の傾向			
+既存	XBAT-07-2	R.bat_second_strike_change	bat_second_strike_change	現在のカウントに合う{pitch}を選ぶ。判断根拠：追い込まれた打者の対応方針の変化を考慮。	two,countAdapt	response				カウント・打者の傾向			
+既存	XBAT-07-3	R.bat_second_strike_change	bat_second_strike_change	追い込まれた打者の対応方針の変化を考慮。そこで、現在のカウントに合う{pitch}を選ぶ。	two,countAdapt	response				カウント・打者の傾向			
+既存	XBAT-08-1	R.bat_bunt_possible	bat_bunt_possible	バントの可能性を考慮した。処理しやすい打球を見込む{pitch}を使う。	bunting	fieldable				そのほか			
+既存	XBAT-08-2	R.bat_bunt_possible	bat_bunt_possible	処理しやすい打球を見込む{pitch}を使う。判断根拠：バントの可能性を考慮した。	bunting	fieldable				そのほか			
+既存	XBAT-08-3	R.bat_bunt_possible	bat_bunt_possible	バントの可能性を考慮したため、処理しやすい打球を見込む{pitch}を使う。	bunting	fieldable				そのほか			
+既存	XBAT-09-1	R.bat_pinch_hitter	bat_pinch_hitter	代打のため当日の反応はまだ観測できていない。事前評価で有効とされる{pitch}から入る。	pinch,sparse	film			firstPitch: true	代打・観測（まだ分からない）・打者の傾向	代打・観測（まだ分からない）		
+既存	XBAT-09-2	R.bat_pinch_hitter	bat_pinch_hitter	事前評価で有効とされる{pitch}から入る。判断根拠：代打のため当日の反応はまだ観測できていない。	pinch,sparse	film			firstPitch: true	代打・観測（まだ分からない）・打者の傾向	代打・観測（まだ分からない）		
+既存	XBAT-10-1	R.bat_on_deck_comparison	bat_on_deck_comparison	次打者まで含めた失点リスクを比較した。現在の打者に対して{pitch}を要求する。	deckDiff	deck				点差・打者の傾向			
+既存	XBAT-10-2	R.bat_on_deck_comparison	bat_on_deck_comparison	現在の打者に対して{pitch}を要求する。判断根拠：次打者まで含めた失点リスクを比較した。	deckDiff	deck				点差・打者の傾向			
+既存	XBAT-10-3	R.bat_on_deck_comparison	bat_on_deck_comparison	次打者まで含めた失点リスクを比較したため、現在の打者に対して{pitch}を要求する。	deckDiff	deck				点差・打者の傾向			
+既存	XRUN-01-1	R.run_first_third_dp	run_first_third_dp	一三塁で併殺によるイニング終了または失点抑制を評価。ゴロが見込める{pitch}を使う。	firstThird,dp	ground				走者・点差			
+既存	XRUN-01-2	R.run_first_third_dp	run_first_third_dp	ゴロが見込める{pitch}を使う。判断根拠：一三塁で併殺によるイニング終了または失点抑制を評価。	firstThird,dp	ground				走者・点差			
+既存	XRUN-01-3	R.run_first_third_dp	run_first_third_dp	一三塁で併殺によるイニング終了または失点抑制を評価。そこで、ゴロが見込める{pitch}を使う。	firstThird,dp	ground				走者・点差			
+既存	XRUN-02-1	R.run_first_twoouts	run_first_twoouts	二死のため併殺を狙う必要はない。打者を仕留める{pitch}を選ぶ。	firstBase,twoOut	finish				走者・アウト・打者の傾向			
+既存	XRUN-02-2	R.run_first_twoouts	run_first_twoouts	打者を仕留める{pitch}を選ぶ。判断根拠：二死のため併殺を狙う必要はない。	firstBase,twoOut	finish				走者・アウト・打者の傾向			
+既存	XRUN-03-1	R.run_second_noout	run_second_noout	無死二塁で三塁への進塁を抑えたい。進塁打の危険が小さい{pitch}を使う。	secondOnly,noneOut	whiff				走者・アウト			
+既存	XRUN-03-2	R.run_second_noout	run_second_noout	進塁打の危険が小さい{pitch}を使う。判断根拠：無死二塁で三塁への進塁を抑えたい。	secondOnly,noneOut	whiff				走者・アウト			
+既存	XRUN-03-3	R.run_second_noout	run_second_noout	無死二塁で三塁への進塁を抑えたい。そこで、進塁打の危険が小さい{pitch}を使う。	secondOnly,noneOut	whiff				走者・アウト			
+既存	XRUN-04-1	R.run_third_twoouts	run_third_twoouts	二死三塁では打者をアウトにすればイニングが終わる。後逸にも配慮して{pitch}を選ぶ。	third,twoOut	block,finish				走者・アウト・打者の傾向			
+既存	XRUN-04-2	R.run_third_twoouts	run_third_twoouts	後逸にも配慮して{pitch}を選ぶ。判断根拠：二死三塁では打者をアウトにすればイニングが終わる。	third,twoOut	block,finish				走者・アウト・打者の傾向			
+既存	XRUN-04-3	R.run_third_twoouts	run_third_twoouts	二死三塁では打者をアウトにすればイニングが終わる。そこで、後逸にも配慮して{pitch}を選ぶ。	third,twoOut	block,finish				走者・アウト・打者の傾向			
+既存	XRUN-05-1	R.run_loaded_twoouts	run_loaded_twoouts	満塁だが打者一人を抑えれば終わる。四球と長打を避ける候補として{pitch}を選ぶ。	loaded,twoOut	balanced				走者・打者の傾向			
+既存	XRUN-05-2	R.run_loaded_twoouts	run_loaded_twoouts	四球と長打を避ける候補として{pitch}を選ぶ。判断根拠：満塁だが打者一人を抑えれば終わる。	loaded,twoOut	balanced				走者・打者の傾向			
+既存	XRUN-05-3	R.run_loaded_twoouts	run_loaded_twoouts	満塁だが打者一人を抑えれば終わる。そこで、四球と長打を避ける候補として{pitch}を選ぶ。	loaded,twoOut	balanced				走者・打者の傾向			
+既存	XRUN-06-1	R.run_loaded_threeballs	run_loaded_threeballs	次のボールで押し出しになる。制球しやすい{pitch}でストライクを狙う。	loaded,three	in,command				カウント・投手の状態			
+既存	XRUN-06-2	R.run_loaded_threeballs	run_loaded_threeballs	制球しやすい{pitch}でストライクを狙う。判断根拠：次のボールで押し出しになる。	loaded,three	in,command				カウント・投手の状態			
+既存	XRUN-06-3	R.run_loaded_threeballs	run_loaded_threeballs	次のボールで押し出しになる。そこで、制球しやすい{pitch}でストライクを狙う。	loaded,three	in,command				カウント・投手の状態			
+既存	XRUN-07-1	R.run_fast_first	run_fast_first	一塁走者のスタートを警戒。送球準備と両立できる{pitch}を要求する。	fastRunner	throwReady				走者			
+既存	XRUN-07-2	R.run_fast_first	run_fast_first	送球準備と両立できる{pitch}を要求する。判断根拠：一塁走者のスタートを警戒。	fastRunner	throwReady				走者			
+既存	XRUN-07-3	R.run_fast_first	run_fast_first	一塁走者のスタートを警戒。そこで、送球準備と両立できる{pitch}を要求する。	fastRunner	throwReady				走者			
+既存	XRUN-08-1	R.run_slow_first	run_slow_first	盗塁リスクが比較的小さいと推定。走者より打者への有効性を優先して{pitch}を選ぶ。	slowRunner	finish				走者・打者の傾向			
+既存	XRUN-08-2	R.run_slow_first	run_slow_first	走者より打者への有効性を優先して{pitch}を選ぶ。判断根拠：盗塁リスクが比較的小さいと推定。	slowRunner	finish				走者・打者の傾向			
+既存	XRUN-08-3	R.run_slow_first	run_slow_first	盗塁リスクが比較的小さいと推定。そこで、走者より打者への有効性を優先して{pitch}を選ぶ。	slowRunner	finish				走者・打者の傾向			
+既存	XRUN-09-1	R.run_scoring_position_gap	run_scoring_position_gap	得点圏の走者を長打で返される危険を考慮。強い打球を抑える{pitch}を選ぶ。	scoring	tail				走者			
+既存	XRUN-09-2	R.run_scoring_position_gap	run_scoring_position_gap	強い打球を抑える{pitch}を選ぶ。判断根拠：得点圏の走者を長打で返される危険を考慮。	scoring	tail				走者			
+既存	XRUN-09-3	R.run_scoring_position_gap	run_scoring_position_gap	得点圏の走者を長打で返される危険を考慮。そこで、強い打球を抑える{pitch}を選ぶ。	scoring	tail				走者			
+既存	XRUN-10-1	R.run_empty_block_relax	run_empty_block_relax	走者がいないため後逸による進塁リスクは比較的小さい。三振を狙える{pitch}を使う。	empty,two	drop,whiff				走者・打者の傾向			
+既存	XRUN-10-2	R.run_empty_block_relax	run_empty_block_relax	三振を狙える{pitch}を使う。判断根拠：走者がいないため後逸による進塁リスクは比較的小さい。	empty,two	drop,whiff				走者・打者の傾向			
+既存	XGAME-01-1	R.score_lead_one_hr	score_lead_one_hr	一発で同点となる点差。本塁打リスクを抑える{pitch}を選ぶ。	oneLead,empty	tail				走者・点差			
+既存	XGAME-01-2	R.score_lead_one_hr	score_lead_one_hr	本塁打リスクを抑える{pitch}を選ぶ。判断根拠：一発で同点となる点差。	oneLead,empty	tail				走者・点差			
+既存	XGAME-01-3	R.score_lead_one_hr	score_lead_one_hr	一発で同点となる点差。そこで、本塁打リスクを抑える{pitch}を選ぶ。	oneLead,empty	tail				走者・点差			
+既存	XGAME-02-1	R.score_lead_three_empty	score_lead_three_empty	走者がいないため単打の失点影響は比較的小さい。長打リスクを抑えつつ{pitch}で早めのアウトを狙う。	big,empty	finish				走者・点差・アウト			
+既存	XGAME-02-2	R.score_lead_three_empty	score_lead_three_empty	長打リスクを抑えつつ{pitch}で早めのアウトを狙う。判断根拠：走者がいないため単打の失点影響は比較的小さい。	big,empty	finish				走者・点差・アウト			
+既存	XGAME-03-1	R.score_tying_runner	score_tying_runner	出塁している走者が同点につながる。生還リスクを抑える{pitch}を要求する。	tying	tail				走者・点差			
+既存	XGAME-03-2	R.score_tying_runner	score_tying_runner	生還リスクを抑える{pitch}を要求する。判断根拠：出塁している走者が同点につながる。	tying	tail				走者・点差			
+既存	XGAME-03-3	R.score_tying_runner	score_tying_runner	出塁している走者が同点につながる。そこで、生還リスクを抑える{pitch}を要求する。	tying	tail				走者・点差			
+既存	XGAME-04-1	R.score_walkoff_runner	score_walkoff_runner	走者の生還で試合が終わる可能性がある。失点を最も抑えやすい{pitch}を選ぶ。	walkoff	balanced				走者・点差			
+既存	XGAME-04-2	R.score_walkoff_runner	score_walkoff_runner	失点を最も抑えやすい{pitch}を選ぶ。判断根拠：走者の生還で試合が終わる可能性がある。	walkoff	balanced				走者・点差			
+既存	XGAME-04-3	R.score_walkoff_runner	score_walkoff_runner	走者の生還で試合が終わる可能性があるため、失点を最も抑えやすい{pitch}を選ぶ。	walkoff	balanced				走者・点差			
+既存	XGAME-05-1	R.score_bullpen_cost	score_bullpen_cost	ブルペンの残り負担も考慮した。無駄球を抑えられる{pitch}を選ぶ。	thinPen	finish				そのほか			
+既存	XGAME-05-2	R.score_bullpen_cost	score_bullpen_cost	無駄球を抑えられる{pitch}を選ぶ。判断根拠：ブルペンの残り負担も考慮した。	thinPen	finish				そのほか			
+既存	XGAME-05-3	R.score_bullpen_cost	score_bullpen_cost	ブルペンの残り負担も考慮したため、無駄球を抑えられる{pitch}を選ぶ。	thinPen	finish				そのほか			
+既存	XGAME-06-1	R.field_dp_alignment	field_dp_alignment	併殺を狙える守備配置になっている。内野で処理しやすいゴロを見込む{pitch}を使う。	dp,dpShift	ground				走者			
+既存	XGAME-06-2	R.field_dp_alignment	field_dp_alignment	内野で処理しやすいゴロを見込む{pitch}を使う。判断根拠：併殺を狙える守備配置になっている。	dp,dpShift	ground				走者			
+既存	XGAME-06-3	R.field_dp_alignment	field_dp_alignment	併殺を狙える守備配置になっているため、内野で処理しやすいゴロを見込む{pitch}を使う。	dp,dpShift	ground				走者			
+既存	XGAME-07-1	R.field_infield_in	field_infield_in	内野前進守備では強いゴロも危険になり得る。処理可能な打球を見込む{pitch}を選ぶ。	inShift	soft				そのほか			
+既存	XGAME-07-2	R.field_infield_in	field_infield_in	処理可能な打球を見込む{pitch}を選ぶ。判断根拠：内野前進守備では強いゴロも危険になり得る。	inShift	soft				そのほか			
+既存	XGAME-07-3	R.field_infield_in	field_infield_in	内野前進守備では強いゴロも危険になり得る。そこで、処理可能な打球を見込む{pitch}を選ぶ。	inShift	soft				そのほか			
+既存	XGAME-08-1	R.field_outfield_deep	field_outfield_deep	外野の深い守備配置を考慮した。強い長打を抑える{pitch}を選ぶ。	deepShift	tail				そのほか			
+既存	XGAME-08-2	R.field_outfield_deep	field_outfield_deep	強い長打を抑える{pitch}を選ぶ。判断根拠：外野の深い守備配置を考慮した。	deepShift	tail				そのほか			
+既存	XGAME-08-3	R.field_outfield_deep	field_outfield_deep	外野の深い守備配置を考慮したため、強い長打を抑える{pitch}を選ぶ。	deepShift	tail				そのほか			
+既存	XGAME-09-1	R.field_park_hr	field_park_hr	この球場の長打傾向を考慮した。被本塁打リスクの小さい{pitch}を選ぶ。	hitterPark	tail				走者			
+既存	XGAME-09-2	R.field_park_hr	field_park_hr	被本塁打リスクの小さい{pitch}を選ぶ。判断根拠：この球場の長打傾向を考慮した。	hitterPark	tail				走者			
+既存	XGAME-09-3	R.field_park_hr	field_park_hr	この球場の長打傾向を考慮したため、被本塁打リスクの小さい{pitch}を選ぶ。	hitterPark	tail				走者			
+既存	XGAME-10-1	R.field_wind_fly	field_wind_fly	風による飛球の伸び方を考慮した。危険な方向への飛球を抑える{pitch}を選ぶ。	wind	windFit				そのほか			
+既存	XGAME-10-2	R.field_wind_fly	field_wind_fly	危険な方向への飛球を抑える{pitch}を選ぶ。判断根拠：風による飛球の伸び方を考慮した。	wind	windFit				そのほか			
+既存	XGAME-10-3	R.field_wind_fly	field_wind_fly	風による飛球の伸び方を考慮したため、危険な方向への飛球を抑える{pitch}を選ぶ。	wind	windFit				そのほか			
+既存	XRECV-01-1	R.recv_block_good	recv_block_good	捕手が難しい低めの球を止められる見込み。後逸リスクを許容して{pitch}を使う。	runner,goodBlock	drop,low				そのほか			
+既存	XRECV-01-2	R.recv_block_good	recv_block_good	後逸リスクを許容して{pitch}を使う。判断根拠：捕手が難しい低めの球を止められる見込み。	runner,goodBlock	drop,low				そのほか			
+既存	XRECV-01-3	R.recv_block_good	recv_block_good	捕手が難しい低めの球を止められる見込み。そこで、後逸リスクを許容して{pitch}を使う。	runner,goodBlock	drop,low				そのほか			
+既存	XRECV-02-1	R.recv_block_bad	recv_block_bad	難しい低めの球で後逸する危険が大きい。処理しやすい{pitch}へ切り替える。	runner,badBlock	block				そのほか			
+既存	XRECV-02-2	R.recv_block_bad	recv_block_bad	処理しやすい{pitch}へ切り替える。判断根拠：難しい低めの球で後逸する危険が大きい。	runner,badBlock	block				そのほか			
+既存	XRECV-02-3	R.recv_block_bad	recv_block_bad	難しい低めの球で後逸する危険が大きいため、処理しやすい{pitch}へ切り替える。	runner,badBlock	block				そのほか			
+既存	XRECV-03-1	R.recv_frame_low	recv_frame_low	低めの境界で捕球技術による判定獲得が期待できる。低めの際に{pitch}を要求する。	goodFrame	low,edge				打者の傾向・球審			
+既存	XRECV-03-2	R.recv_frame_low	recv_frame_low	低めの際に{pitch}を要求する。判断根拠：低めの境界で捕球技術による判定獲得が期待できる。	goodFrame	low,edge				打者の傾向・球審			
+既存	XRECV-03-3	R.recv_frame_low	recv_frame_low	低めの境界で捕球技術による判定獲得が期待できるため、低めの際に{pitch}を要求する。	goodFrame	low,edge				打者の傾向・球審			
+既存	XRECV-04-1	R.recv_frame_side	recv_frame_side	左右の際で見逃しストライクの獲得が期待できる。{zone}を狙って{pitch}を使う。	goodFrame	sideEdge				カウント・打者の傾向			
+既存	XRECV-04-2	R.recv_frame_side	recv_frame_side	{zone}を狙って{pitch}を使う。判断根拠：左右の際で見逃しストライクの獲得が期待できる。	goodFrame	sideEdge				カウント・打者の傾向			
+既存	XRECV-04-3	R.recv_frame_side	recv_frame_side	左右の際で見逃しストライクの獲得が期待できるため、{zone}を狙って{pitch}を使う。	goodFrame	sideEdge				カウント・打者の傾向			
+既存	XRECV-05-1	R.recv_frame_fatigue	recv_frame_fatigue	捕球技術への疲労の影響を考慮した。際どい判定に依存しすぎない{pitch}を選ぶ。	tiredCatcher	in,command				投手の状態・球審			
+既存	XRECV-05-2	R.recv_frame_fatigue	recv_frame_fatigue	際どい判定に依存しすぎない{pitch}を選ぶ。判断根拠：捕球技術への疲労の影響を考慮した。	tiredCatcher	in,command				投手の状態・球審			
+既存	XRECV-05-3	R.recv_frame_fatigue	recv_frame_fatigue	捕球技術への疲労の影響を考慮したため、際どい判定に依存しすぎない{pitch}を選ぶ。	tiredCatcher	in,command				投手の状態・球審			
+既存	XRECV-06-1	R.recv_miss_catch	recv_miss_catch	要求から外れた場合の捕球の難しさも考慮した。処理可能性の高い{pitch}を選ぶ。	wild,runner	block				そのほか			
+既存	XRECV-06-2	R.recv_miss_catch	recv_miss_catch	処理可能性の高い{pitch}を選ぶ。判断根拠：要求から外れた場合の捕球の難しさも考慮した。	wild,runner	block				そのほか			
+既存	XRECV-06-3	R.recv_miss_catch	recv_miss_catch	要求から外れた場合の捕球の難しさも考慮したため、処理可能性の高い{pitch}を選ぶ。	wild,runner	block				そのほか			
+既存	XRECV-07-1	R.recv_ump_high	recv_ump_high	高めの境界が取られやすい可能性がある。高めの際で{pitch}を使う。	umpHigh	high,edge				そのほか			
+既存	XRECV-07-2	R.recv_ump_high	recv_ump_high	高めの際で{pitch}を使う。判断根拠：高めの境界が取られやすい可能性がある。	umpHigh	high,edge				そのほか			
+既存	XRECV-07-3	R.recv_ump_high	recv_ump_high	高めの境界が取られやすい可能性があるため、高めの際で{pitch}を使う。	umpHigh	high,edge				そのほか			
+既存	XRECV-08-1	R.recv_ump_changed	recv_ump_changed	これまでの球審傾向と異なる判定が続いた。判定への依存を調整して{pitch}を選ぶ。	umpChanged	in				球審			
+既存	XRECV-08-2	R.recv_ump_changed	recv_ump_changed	判定への依存を調整して{pitch}を選ぶ。判断根拠：これまでの球審傾向と異なる判定が続いた。	umpChanged	in				球審			
+既存	XRECV-08-3	R.recv_ump_changed	recv_ump_changed	これまでの球審傾向と異なる判定が続いた。そこで、判定への依存を調整して{pitch}を選ぶ。	umpChanged	in				球審			
+既存	XRECV-09-1	R.recv_abs_mode	recv_abs_mode	捕球による見逃し判定の変化がないモード。実投球位置の価値を基準に{pitch}を選ぶ。	abs	in				球審			
+既存	XRECV-09-2	R.recv_abs_mode	recv_abs_mode	実投球位置の価値を基準に{pitch}を選ぶ。判断根拠：捕球による見逃し判定の変化がないモード。	abs	in				球審			
+既存	XRECV-09-3	R.recv_abs_mode	recv_abs_mode	捕球による見逃し判定の変化がないモード。そこで、実投球位置の価値を基準に{pitch}を選ぶ。	abs	in				球審			
+既存	XRECV-10-1	R.recv_steal_block_tradeoff	recv_steal_block_tradeoff	盗塁対応と後逸防止の両方を評価した。捕球後の処理と両立する{pitch}を選ぶ。	fastRunner	throwReady,block				走者			
+既存	XRECV-10-2	R.recv_steal_block_tradeoff	recv_steal_block_tradeoff	捕球後の処理と両立する{pitch}を選ぶ。判断根拠：盗塁対応と後逸防止の両方を評価した。	fastRunner	throwReady,block				走者			
+既存	XRECV-10-3	R.recv_steal_block_tradeoff	recv_steal_block_tradeoff	盗塁対応と後逸防止の両方を評価したため、捕球後の処理と両立する{pitch}を選ぶ。	fastRunner	throwReady,block				走者			
+既存	XAGREE-01-1	R.agree_pitcher_command_alt	agree_pitcher_command_alt	投手が元の要求の制球に不安を示した。実行しやすい{pitch}で合意する。	rejectCommand	alt,command				投手の状態			
+既存	XAGREE-01-2	R.agree_pitcher_command_alt	agree_pitcher_command_alt	実行しやすい{pitch}で合意する。判断根拠：投手が元の要求の制球に不安を示した。	rejectCommand	alt,command				投手の状態			
+既存	XAGREE-01-3	R.agree_pitcher_command_alt	agree_pitcher_command_alt	投手が元の要求の制球に不安を示したため、実行しやすい{pitch}で合意する。	rejectCommand	alt,command				投手の状態			
+既存	XAGREE-02-1	R.agree_pitcher_quality_alt	agree_pitcher_quality_alt	投手が元の球種の感覚に不安を示した。現在の球質が見込める{pitch}で合意する。	rejectQuality	alt,quality				そのほか			
+既存	XAGREE-02-2	R.agree_pitcher_quality_alt	agree_pitcher_quality_alt	現在の球質が見込める{pitch}で合意する。判断根拠：投手が元の球種の感覚に不安を示した。	rejectQuality	alt,quality				そのほか			
+既存	XAGREE-02-3	R.agree_pitcher_quality_alt	agree_pitcher_quality_alt	投手が元の球種の感覚に不安を示したため、現在の球質が見込める{pitch}で合意する。	rejectQuality	alt,quality				そのほか			
+既存	XAGREE-03-1	R.agree_pitcher_read_alt	agree_pitcher_read_alt	投手が打者の狙いについて異なる見方を示した。代案の危険性を比較し{pitch}で合意する。	rejectRead	alt,change				打者の傾向			
+既存	XAGREE-03-2	R.agree_pitcher_read_alt	agree_pitcher_read_alt	代案の危険性を比較し{pitch}で合意する。判断根拠：投手が打者の狙いについて異なる見方を示した。	rejectRead	alt,change				打者の傾向			
+既存	XAGREE-03-3	R.agree_pitcher_read_alt	agree_pitcher_read_alt	投手が打者の狙いについて異なる見方を示したため、代案の危険性を比較し{pitch}で合意する。	rejectRead	alt,change				打者の傾向			
+既存	XAGREE-04-1	R.agree_catcher_retain	agree_catcher_retain	投手の代案より捕手側の候補を有効と評価した。再提案した{pitch}で合意する。	catcherRetain	retained				そのほか			
+既存	XAGREE-04-2	R.agree_catcher_retain	agree_catcher_retain	再提案した{pitch}で合意する。判断根拠：投手の代案より捕手側の候補を有効と評価した。	catcherRetain	retained				そのほか			
+既存	XAGREE-04-3	R.agree_catcher_retain	agree_catcher_retain	投手の代案より捕手側の候補を有効と評価したため、再提案した{pitch}で合意する。	catcherRetain	retained				そのほか			
+既存	XAGREE-05-1	R.agree_zone_only	agree_zone_only	球種の方針は一致したが要求位置を調整した。{zone}の{pitch}で合意する。	zoneOnly	alt,newZone				そのほか			
+既存	XAGREE-05-2	R.agree_zone_only	agree_zone_only	{zone}の{pitch}で合意する。判断根拠：球種の方針は一致したが要求位置を調整した。	zoneOnly	alt,newZone				そのほか			
+既存	XAGREE-05-3	R.agree_zone_only	agree_zone_only	球種の方針は一致したが要求位置を調整したため、{zone}の{pitch}で合意する。	zoneOnly	alt,newZone				そのほか			
+既存	XAGREE-06-1	R.agree_pitch_only	agree_pitch_only	コースの方針を維持したまま球種を見直した。{pitch}で合意する。	pitchOnly	alt,change				そのほか			
+既存	XAGREE-06-2	R.agree_pitch_only	agree_pitch_only	{pitch}で合意する。判断根拠：コースの方針を維持したまま球種を見直した。	pitchOnly	alt,change				そのほか			
+既存	XAGREE-06-3	R.agree_pitch_only	agree_pitch_only	コースの方針を維持したまま球種を見直したため、{pitch}で合意する。	pitchOnly	alt,change				そのほか			
+既存	XAGREE-07-1	R.agree_reject_risky	agree_reject_risky	投手の代案は長打や四球の危険が大きいと評価した。別候補の{pitch}で合意する。	rejectedRisk	retained				そのほか			
+既存	XAGREE-07-2	R.agree_reject_risky	agree_reject_risky	別候補の{pitch}で合意する。判断根拠：投手の代案は長打や四球の危険が大きいと評価した。	rejectedRisk	retained				そのほか			
+既存	XAGREE-07-3	R.agree_reject_risky	agree_reject_risky	投手の代案は長打や四球の危険が大きいと評価したため、別候補の{pitch}で合意する。	rejectedRisk	retained				そのほか			
+既存	XAGREE-08-1	R.agree_limit_fallback	agree_limit_fallback	合意形成を続けるより安全な候補を選ぶ必要がある。再評価した{pitch}で合意する。	maxRounds	retained				前の前の球・続いている	前の前の球・続いている		
+既存	XAGREE-08-2	R.agree_limit_fallback	agree_limit_fallback	再評価した{pitch}で合意する。判断根拠：合意形成を続けるより安全な候補を選ぶ必要がある。	maxRounds	retained				前の前の球・続いている	前の前の球・続いている		
+既存	XAGREE-08-3	R.agree_limit_fallback	agree_limit_fallback	合意形成を続けるより安全な候補を選ぶ必要があるため、再評価した{pitch}で合意する。	maxRounds	retained				前の前の球・続いている	前の前の球・続いている		
+既存	XAGREE-09-1	R.agree_new_battery	agree_new_battery	この組み合わせの経験がまだ少ない。投手の既知の得意球である{pitch}を軸にする。	newPair	weapon				観測（まだ分からない）・打者の傾向	観測（まだ分からない）		
+既存	XAGREE-09-2	R.agree_new_battery	agree_new_battery	投手の既知の得意球である{pitch}を軸にする。判断根拠：この組み合わせの経験がまだ少ない。	newPair	weapon				観測（まだ分からない）・打者の傾向	観測（まだ分からない）		
+既存	XAGREE-09-3	R.agree_new_battery	agree_new_battery	この組み合わせの経験がまだ少ないため、投手の既知の得意球である{pitch}を軸にする。	newPair	weapon				観測（まだ分からない）・打者の傾向	観測（まだ分からない）		
+既存	XAGREE-10-1	R.agree_trust_not_override	agree_trust_not_override	投手の希望を尊重しつつ危険性も比較した。許容範囲内の{pitch}で合意する。	rejectedRisk	retained				そのほか			
+既存	XAGREE-10-2	R.agree_trust_not_override	agree_trust_not_override	許容範囲内の{pitch}で合意する。判断根拠：投手の希望を尊重しつつ危険性も比較した。	rejectedRisk	retained				そのほか			
+既存	XAGREE-10-3	R.agree_trust_not_override	agree_trust_not_override	投手の希望を尊重しつつ危険性も比較したため、許容範囲内の{pitch}で合意する。	rejectedRisk	retained				そのほか			
+既存	XSAFE-01-1	R.safe_hot_center_avoid	safe_hot_center_avoid	中央付近は打者の長打リスクが高いと推定。中央を避けた{zone}を要求する。	hotCenter	noncenter,tail				打者の傾向			
+既存	XSAFE-01-2	R.safe_hot_center_avoid	safe_hot_center_avoid	中央を避けた{zone}を要求する。判断根拠：中央付近は打者の長打リスクが高いと推定。	hotCenter	noncenter,tail				打者の傾向			
+既存	XSAFE-01-3	R.safe_hot_center_avoid	safe_hot_center_avoid	中央付近は打者の長打リスクが高いと推定。そこで、中央を避けた{zone}を要求する。	hotCenter	noncenter,tail				打者の傾向			
+既存	XSAFE-02-1	R.safe_threeball_center_exception	safe_threeball_center_exception	四球回避の価値が中央の危険を上回ると評価。例外的に中央の{pitch}を要求する。	three,approveCenter	center				そのほか			
+既存	XSAFE-02-2	R.safe_threeball_center_exception	safe_threeball_center_exception	例外的に中央の{pitch}を要求する。判断根拠：四球回避の価値が中央の危険を上回ると評価。	three,approveCenter	center				そのほか			
+既存	XSAFE-02-3	R.safe_threeball_center_exception	safe_threeball_center_exception	四球回避の価値が中央の危険を上回ると評価。そこで、例外的に中央の{pitch}を要求する。	three,approveCenter	center				そのほか			
+既存	XSAFE-03-1	R.safe_center_weak_exception	safe_center_weak_exception	中央でもこの球種への対応が弱いと推定。危険性を比較した上で中央の{pitch}を選ぶ。	approveCenter,weakSeen	center,weak				そのほか			
+既存	XSAFE-03-2	R.safe_center_weak_exception	safe_center_weak_exception	危険性を比較した上で中央の{pitch}を選ぶ。判断根拠：中央でもこの球種への対応が弱いと推定。	approveCenter,weakSeen	center,weak				そのほか			
+既存	XSAFE-03-3	R.safe_center_weak_exception	safe_center_weak_exception	中央でもこの球種への対応が弱いと推定。そこで、危険性を比較した上で中央の{pitch}を選ぶ。	approveCenter,weakSeen	center,weak				そのほか			
+既存	XSAFE-04-1	R.safe_no_waste_02	safe_no_waste_02	大きく外す球では反応を引き出しにくいと推定。有効な範囲の{pitch}で勝負する。	c02,noChase	edge				打者の傾向			
+既存	XSAFE-04-2	R.safe_no_waste_02	safe_no_waste_02	有効な範囲の{pitch}で勝負する。判断根拠：大きく外す球では反応を引き出しにくいと推定。	c02,noChase	edge				打者の傾向			
+既存	XSAFE-04-3	R.safe_no_waste_02	safe_no_waste_02	大きく外す球では反応を引き出しにくいと推定。そこで、有効な範囲の{pitch}で勝負する。	c02,noChase	edge				打者の傾向			
+既存	XSAFE-05-1	R.safe_avoid_hot_repeat	safe_avoid_hot_repeat	打者の得意領域に配球が偏る危険を考慮。異なる{zone}で{pitch}を使う。	repeated,hot	cool				打者の傾向			
+既存	XSAFE-05-3	R.safe_avoid_hot_repeat	safe_avoid_hot_repeat	打者の得意領域に配球が偏る危険を考慮。そこで、異なる{zone}で{pitch}を使う。	repeated,hot	cool				打者の傾向			
+既存	XSAFE-06-1	R.safe_decisive_unavailable	safe_decisive_unavailable	予定していた決め球の有効性が低下した。代替の{pitch}を選ぶ。	weaponLoss	other				そのほか			
+既存	XSAFE-06-2	R.safe_decisive_unavailable	safe_decisive_unavailable	代替の{pitch}を選ぶ。判断根拠：予定していた決め球の有効性が低下した。	weaponLoss	other				そのほか			
+既存	XSAFE-06-3	R.safe_decisive_unavailable	safe_decisive_unavailable	予定していた決め球の有効性が低下したため、代替の{pitch}を選ぶ。	weaponLoss	other				そのほか			
+既存	XSAFE-07-1	R.safe_unknown_not_claim	safe_unknown_not_claim	打者の狙いを裏付ける情報はまだ不足している。確認できる投手の能力を基準に{pitch}を要求する。	sparse	wield				打者の傾向			
+既存	XSAFE-07-2	R.safe_unknown_not_claim	safe_unknown_not_claim	確認できる投手の能力を基準に{pitch}を要求する。判断根拠：打者の狙いを裏付ける情報はまだ不足している。	sparse	wield				打者の傾向			
+既存	XSAFE-07-3	R.safe_unknown_not_claim	safe_unknown_not_claim	打者の狙いを裏付ける情報はまだ不足しているため、確認できる投手の能力を基準に{pitch}を要求する。	sparse	wield				打者の傾向			
+既存	XSAFE-08-1	R.safe_plan_overruled	safe_plan_overruled	当初の配球計画は危険性の許容範囲を超えた。安全性を再評価して{pitch}を選ぶ。	unsafePlan	safe				そのほか			
+既存	XSAFE-08-2	R.safe_plan_overruled	safe_plan_overruled	安全性を再評価して{pitch}を選ぶ。判断根拠：当初の配球計画は危険性の許容範囲を超えた。	unsafePlan	safe				そのほか			
+既存	XSAFE-08-3	R.safe_plan_overruled	safe_plan_overruled	当初の配球計画は危険性の許容範囲を超えた。そこで、安全性を再評価して{pitch}を選ぶ。	unsafePlan	safe				そのほか			
+既存	XSAFE-09-1	R.safe_no_result_bias	safe_no_result_bias	前打席は安打になったが投球の内容は有効と評価した。結果だけで判断せず{pitch}を再利用する。	priorGoodHit	priorSame				前の打席	前の打席		
+既存	XSAFE-09-2	R.safe_no_result_bias	safe_no_result_bias	結果だけで判断せず{pitch}を再利用する。判断根拠：前打席は安打になったが投球の内容は有効と評価した。	priorGoodHit	priorSame				前の打席	前の打席		
+既存	XSAFE-09-3	R.safe_no_result_bias	safe_no_result_bias	前打席は安打になったが投球の内容は有効と評価したため、結果だけで判断せず{pitch}を再利用する。	priorGoodHit	priorSame				前の打席	前の打席		
+既存	XSAFE-10-1	R.safe_candidate_tie	safe_candidate_tie	有力候補の期待損失に大きな差がない。捕手の配球方針に沿って{pitch}を選ぶ。	tie	styleFit				打者の傾向			
+既存	XSAFE-10-2	R.safe_candidate_tie	safe_candidate_tie	捕手の配球方針に沿って{pitch}を選ぶ。判断根拠：有力候補の期待損失に大きな差がない。	tie	styleFit				打者の傾向			
+既存	XSAFE-10-3	R.safe_candidate_tie	safe_candidate_tie	有力候補の期待損失に大きな差がないため、捕手の配球方針に沿って{pitch}を選ぶ。	tie	styleFit				打者の傾向			
+既存	ISH-11	R.ish_new_battery_calibration	ish_new_battery_calibration	投手の希望と事前の制球情報が一致した{pitch}から組み立てる。	newPair,knownWish	wish,command				投手の状態			
+既存	ISH-12	R.ish_miss_recovery_zone	ish_miss_recovery_zone	投手の制球を立て直すため、外れ方の傾向を踏まえて{zone}へ要求を調整する。	repeatedMiss	correct				投手の状態			
+既存	ISH-13	R.ish_block_confidence	ish_block_confidence	捕球で支えられると判断し、投手が得意とする低めの{pitch}を使う。	goodBlock,dropWeapon	low,weapon				打者の傾向			
+既存	ISH-14	R.ish_pressure_no_assume	ish_pressure_no_assume	ピンチだけで投手の不調と決めつけず、確認済みの得意球{pitch}で勝負する。	pressure,sparse	weapon				打者の傾向			
+既存	ISH-15	R.ish_agreement_edge	ish_agreement_edge	投手の感覚を尊重しつつ、投げ切れると判断した際の{pitch}で合意する。	agreeEdge	alt,edge				そのほか			
+既存	ABE-11	R.abe_02_edge_attack	abe_02_edge_attack	追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。	c02	edge,finish				カウント			
+既存	ABE-12	R.abe_01_finish_shortcut	abe_01_finish_shortcut	布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。	c01,shortcut	finish				前の前の球・続いている・アウト	前の前の球・続いている		
+既存	ABE-13	R.abe_take_first_strike	abe_take_first_strike	初球の見送り傾向を利用して{pitch}で先手を取る。	c00,firstTake	in,command				カウント			
+既存	ABE-14	R.abe_power_override	abe_power_override	早い勝負を優先しても甘い球は要求しない。長打リスクの低い{pitch}へ変更する。	power,unsafe	tail				そのほか			
+既存	ABE-15	R.abe_32_attack_control	abe_32_attack_control	フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。	c32	balanced				カウント			
+既存	TAN-11	R.tan_tunnel_setup	tan_tunnel_setup	{finishPitch}との軌道の違いを生かすため、先に{pitch}を見せる。	setup	tunnel			finishSame: true	そのほか			
+既存	TAN-12	R.tan_repeat_break_cycle	tan_repeat_break_cycle	球種を交互に使うと思われる可能性を考慮し、あえて{pitch}を続ける。	cycle	same				前の前の球・続いている	前の前の球・続いている		
+既存	TAN-13	R.tan_missed_setup_abort	tan_missed_setup_abort	前球で狙った意識誘導が成立しなかったため、決め球への経路を組み直す。	missedSetup	change				前の球	前の球		
+既存	TAN-14	R.tan_prior_count_reverse	tan_prior_count_reverse	前打席の同じカウントでの配球記憶を踏まえ、異なる{pitch}を使う。	priorCount	priorChange			priorDiff: true	前の打席・カウント	前の打席		
+既存	TAN-15	R.tan_no_setup_high_leverage	tan_no_setup_high_leverage	ここでは意識誘導を続けるより目の前のアウトが重要。{pitch}で勝負する。	pressure,setup	finish				前の前の球・続いている・アウト	前の前の球・続いている		
+既存	FUR-11	R.fur_joint_shrink	fur_joint_shrink	球種とコースの組合せは標本が少ないため、過大評価せず{pitch}を選ぶ。	sparse	priorBlend				そのほか			
+既存	FUR-12	R.fur_weak_vs_command	fur_weak_vs_command	打者の弱点でも投げ切れなければ意味がない。実行可能な{pitch}へ変更する。	weakCommand	command				打者の傾向			
+既存	FUR-13	R.fur_count_split	fur_count_split	現在のカウントでの打者の対応傾向を踏まえ、{pitch}を要求する。	countSample	countWeak				カウント・打者の傾向			
+既存	FUR-14	R.fur_weakness_conflict	fur_weakness_conflict	事前に苦手とみていた球への対応が改善した可能性。新しい推定に基づき{pitch}を使う。	conflict	blend				打者の傾向			
+既存	FUR-15	R.fur_hot_exception_test	fur_hot_exception_test	得意コースを避け、投手の球質と打者の苦手球が重なる{pitch}を優先する。	hot,weakSeen	cool,weak				打者の傾向			
+既存	JOH-11	R.joh_tail_risk	joh_tail_risk	平均的な結果だけでなく、甘く抜けた場合の大きな損失も比較して{pitch}を選ぶ。	power	tail				そのほか			
+既存	JOH-12	R.joh_bias_correct	joh_bias_correct	投手の外れ方を踏まえ、失投しても危険が増えにくい{zone}を選ぶ。	directional	correct				そのほか			
+既存	JOH-13	R.joh_02_no_center	joh_02_no_center	追い込んでいるのに中央の危険を取る必要はない。{pitch}で決着を狙う。	c02,unsafeCenter	edge				カウント			
+既存	JOH-14	R.joh_30_tradeoff	joh_30_tradeoff	四球を避けたいが甘い失投も警戒し、両方の危険が小さい{pitch}を選ぶ。	c30	balanced				そのほか			
+既存	JOH-15	R.joh_block_tail	joh_block_tail	止められない失投が起きた場合まで考慮し、捕球しやすい{pitch}に変更する。	runner,badBlock	block				そのほか			
+既存	AIK-11	R.aik_hysteresis_release	aik_hysteresis_release	一球の結果ではなく複数の反応を確認したため、配球方針を切り替える。	modeChanged	mode				打者の傾向			
+既存	AIK-12	R.aik_count_switch_02	aik_count_switch_02	追い込んだことで観察の比重を下げ、{pitch}でアウトを狙う。	c02,last	finish				カウント・アウト			
+既存	AIK-13	R.aik_runner_switch	aik_runner_switch	走者の状況が変わったため、今のアウトの取り方に適した{pitch}へ変更する。	runnerChanged	mode				走者・アウト			
+既存	AIK-14	R.aik_uncertain_stable	aik_uncertain_stable	判断材料がまだ一致していないため、無理に方針を変えず{pitch}を選ぶ。	conflict,steady	mode				そのほか			
+既存	AIK-15	R.aik_tie_preference	aik_tie_preference	候補間の差が小さいため、現在の配球方針と整合する{pitch}を使う。	tie	mode				そのほか			
+既存	HOS-11	R.hos_recency_weight	hos_recency_weight	以前の対戦より直近の観測を重視し、今の打者に有効と推定する{pitch}を使う。	aged,samples	blend				前の打席・打者の傾向	前の打席		
+既存	HOS-12	R.hos_pitcher_split	hos_pitcher_split	投手の球質が近い対戦データを参考に、{pitch}を選ぶ。	similarPitcher	split				そのほか			
+既存	HOS-13	R.hos_today_disagree	hos_today_disagree	事前の資料と当日の反応に差があるため、推定を更新して{pitch}を要求する。	conflict,samples	blend				観測（まだ分からない）・打者の傾向	観測（まだ分からない）		
+既存	HOS-14	R.hos_missing_detail	hos_missing_detail	詳しい打球情報はまだ得られていない。確度の高い資料を基準に{pitch}を選ぶ。	foulUnknown	probe				そのほか			
+既存	HOS-15	R.hos_opponent_adjust	hos_opponent_adjust	対戦を重ねる中で打者が組み立てに対応した可能性。以前の配球を修正する。	prior,adapted	change				前の前の球・続いている・打者の傾向	前の前の球・続いている		
+既存	HID-11	R.hid_small_step_edge	hid_small_step_edge	投手の制球が戻りつつあるため、無理のない範囲で際の{pitch}へ広げる。	recovery	edge,command				投手の状態			
+既存	HID-12	R.hid_3ball_reset	hid_3ball_reset	四球を避けるため、複雑な要求を控えて投げ慣れた{pitch}で立て直す。	three,unstable	fast,command				そのほか			
+既存	HID-13	R.hid_bad_result_good_execution	hid_bad_result_good_execution	安打になっても投球内容は崩れていない。投手の有効球{pitch}を維持する。	priorGoodHit	priorSame				そのほか			
+既存	HID-14	R.hid_shake_reduce_load	hid_shake_reduce_load	投手が投げにくさを示したため、負担の少ない{pitch}に組み立てを変える。	rejectCommand	alt,command				そのほか			
+既存	HID-15	R.hid_pressure_recovery	hid_pressure_recovery	ピンチでも要求を難しくしすぎず、投げ切れる{pitch}で立て直す。	pressure,miss	in,command				そのほか			
+既存	NOM-11	R.nom_next_pa_memory_cost	nom_next_pa_memory_cost	次の対戦で同じ組み立てを読まれる可能性も考慮して{pitch}を使う。	prior	future				そのほか			
+既存	NOM-12	R.nom_order_turn	nom_order_turn	打順が一巡し、打線の対応傾向が変化した可能性を配球計画に反映する。	orderTurn	future				そのほか			
+既存	NOM-13	R.nom_on_deck_risk	nom_on_deck_risk	次打者まで含めて失点を抑えるため、現在の打者との勝負に{pitch}を使う。	deckDiff	deck				点差・打者の傾向			
+既存	NOM-14	R.nom_future_cost_cap	nom_future_cost_cap	次打席への布石に価値があっても、今の失点リスクが大きいため{pitch}で勝負する。	unsafePlan	safe				点差			
+既存	NOM-15	R.nom_pitch_usage_budget	nom_pitch_usage_budget	決め球への慣れを抑えるため、現在も通用する別の{pitch}を使う。	overuse	other				そのほか			
+既存	ITO-11	R.ito_repeat_same_result_diff	ito_repeat_same_result_diff	結果が毎回同じでなくても内容は有効。{pitch}を軸に攻める。	variedSuccess	same				そのほか			
+既存	ITO-12	R.ito_repeat_limit_read	ito_repeat_limit_read	ここまで通用した球でも読まれる危険が増えたため、{pitch}へ切り替える。	repeated,adapted	change				そのほか			
+既存	ITO-13	R.ito_reuse_location_change	ito_reuse_location_change	有効な{pitch}は残し、コースだけ変えて打者の対応を難しくする。	success,repeatGood	same,newZone				打者の傾向			
+既存	ITO-14	R.ito_weak_sample_guard	ito_weak_sample_guard	一球の成功だけで有効球と断定せず、これまでの球質も考慮して{pitch}を使う。	sparse	priorBlend				そのほか			
+既存	ITO-15	R.ito_endgame_verified	ito_endgame_verified	重要な場面で新しい組み立てを試すより、通用している{pitch}を優先する。	close,confirmed	weak				そのほか			
+既存	YAN-11	R.yan_twoout_no_dp	yan_twoout_no_dp	二死のため併殺ではなく、打者をアウトにしやすい{pitch}を選ぶ。	twoOut,firstBase	finish				走者・アウト・打者の傾向			
+既存	YAN-12	R.yan_infield_in_contact	yan_infield_in_contact	前進守備で強いゴロが抜ける危険を考慮し、弱い打球または三振を狙う{pitch}を使う。	inShift	soft				打者の傾向			
+既存	YAN-13	R.yan_runner_third_fly_avoid	yan_runner_third_fly_avoid	犠牲フライを避けたい場面。深い飛球になりにくい{pitch}を選ぶ。	third,beforeTwo	whiff				そのほか			
+既存	YAN-14	R.yan_pitcher_ground_not_forced	yan_pitcher_ground_not_forced	投手の持ち味を生かしたいが、現在はゴロに固執せず{pitch}で勝負する。	grounder,ballsAhead	balanced				そのほか			
+既存	YAN-15	R.yan_defense_change	yan_defense_change	守備陣の配置が変わったため、新しい守備に合う打球を見込める{pitch}を使う。	defenseChanged	shiftFit				そのほか			
+既存	NIS-11	R.nis_route_02_finish	nis_route_02_finish	三振までの経路を比較し、今のカウントで{pitch}を使う方が有効と判断する。	c02	finish				カウント・打者の傾向			
+既存	NIS-12	R.nis_route_32_rebuild	nis_route_32_rebuild	フルカウントになったため、外すことを前提にした経路を破棄して{pitch}へ切り替える。	c32,priorOutside	in				カウント			
+既存	NIS-13	R.nis_target_changed	nis_target_changed	必要なアウトの取り方が変わったため、決め球までの経路を再設計する。	runnerChanged	path				アウト			
+既存	NIS-14	R.nis_route_miss_dependency	nis_route_miss_dependency	前球が計画した位置に届いていないため、元の決め球へ機械的に進まず{pitch}を選ぶ。	missedSetup	change				前の球	前の球		
+既存	NIS-15	R.nis_route_skip_inefficient	nis_route_skip_inefficient	決め球までに余分な一球を挟む利点が小さいため、{pitch}で直接勝負する。	shortcut	finish				そのほか			
+既存	SAT-11	R.sat_foul_direction_known	sat_foul_direction_known	ファウルの方向を新しい判断材料にし、打者のタイミング仮説を更新して{pitch}を選ぶ。	foulKnown	response				打者の傾向			
+既存	SAT-12	R.sat_foul_direction_missing	sat_foul_direction_missing	ファウルだけでは狙い球を特定できない。安全な{pitch}で追加の反応を確かめる。	foulUnknown	probe				打者の傾向			
+既存	SAT-13	R.sat_disconfirm_chase	sat_disconfirm_chase	低めを追うという仮説に反する反応が続いたため、別の{pitch}へ変更する。	chaseRecovered	in				打者の傾向			
+既存	SAT-14	R.sat_probe_value_limit	sat_probe_value_limit	これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。	urgent,investigating	finish				そのほか			
+既存	SAT-15	R.sat_take_not_proof	sat_take_not_proof	見逃しただけで待ち球は断定できない。複数の可能性を残して{pitch}を選ぶ。	lastCalled,sparse	probe				打者の傾向			
+既存	TSU-11	R.tsu_primary_block_tradeoff	tsu_primary_block_tradeoff	投手の主武器でも後逸による失点リスクが大きい。代わりに{pitch}を使う。	dropWeapon,runner,badBlock	other				点差			
+既存	TSU-12	R.tsu_primary_repeat_quality	tsu_primary_repeat_quality	投手固有の決め球{pitch}がまだ通用すると評価し、再び使う。	weaponReady,prevWeapon,whiff	weapon				そのほか			
+既存	TSU-14	R.tsu_execution_over_reputation	tsu_execution_over_reputation	普段の決め球でも今日投げ切れないなら無理に使わない。{pitch}へ切り替える。	weaponLoss	other				そのほか			
+既存	TSU-15	R.tsu_new_pitcher_repertoire	tsu_new_pitcher_repertoire	投手交代に合わせて前の決め球計画を破棄し、新しい投手の武器{pitch}を軸にする。	newPitcher	weapon				投手交代	投手交代		
+新しい	R.bat_platoon_weapon/2	R.bat_platoon_weapon	bat_platoon_weapon	初球は{pitch}でいく。投打の左右の組み合わせに対して、どの球種が合うかを比べて決めた。	platoon	platoonFit	first			カウント			
+新しい	R.agree_new_battery/6	R.agree_new_battery	agree_new_battery	3ボールになっても、軸は投手の得意球{pitch}。この組み合わせで積んだ経験がまだ少ないためだ。	newPair	weapon	three			観測（まだ分からない）・カウント・打者の傾向	観測（まだ分からない）		
+新しい	R.inside_jam/2	R.inside_jam	inside_jam	初球は内角に{pitch}を求める。打者を詰まらせる効果が見込めると判断した。	power	inner,jam	first			カウント・打者の傾向			
+新しい	R.setup_fast/1	R.setup_fast	setup_fast	初球はまず直球を見せる。決め球の候補に遅い球を置いているので、その前段の一球にする。	setup,finishSlow	fast	first			カウント			
+新しい	R.seq_finish_reserve/1	R.seq_finish_reserve	seq_finish_reserve	初球から決め球は使わない。決め球を生かす条件がまだ整っていないので、先に{pitch}で投手側に流れを作る。	setup	reserve	first			カウント			
+新しい	R.seq_finish_reserve/4	R.seq_finish_reserve	seq_finish_reserve	{pitch}を先に投げて、決め球につなぐ形を作る。ストライク先行でも、決め球を出す条件はまだ整っていない。	setup	reserve	ahead			カウント			
+新しい	R.tan_tunnel_setup/1	R.tan_tunnel_setup	tan_tunnel_setup	初球は{pitch}を見せておく。あとで投げる決め球との軌道の違いを生かすための一球になる。	setup	tunnel	first			カウント			
+新しい	R.tan_tunnel_setup/3	R.tan_tunnel_setup	tan_tunnel_setup	ボール先行のカウントでも、決め球との軌道の差を使うために、先に{pitch}を見せておく。	setup	tunnel	behind	two		カウント			
+新しい	R.best_pitch/1	R.best_pitch	best_pitch	初球から{pitcher}の得意球{pitch}でいく。持ち味の球質を生かして打者と勝負する。	knownWeapon	weapon	first			カウント・打者の傾向			
+新しい	R.bat_contact_vs_power/1	R.bat_contact_vs_power	bat_contact_vs_power	追い込んでも、この打者を空振りで仕留めるのは難しいと推定。弱い打球に打ち取れる{pitch}を選ぶ。	contact	soft	two			カウント・打者の傾向			
+新しい	R.big_lead/4	R.big_lead	big_lead	初球から四球を避けて、早めに決着をつけたい。点差に余裕のある展開だ。	big	strike,finish	first			カウント・点差			
+新しい	R.run_scoring_position_gap/2	R.run_scoring_position_gap	run_scoring_position_gap	三塁に走者を置いた場面。長打を許せば還されるため、強い当たりを抑えられる{pitch}を選ぶ。	scoring	tail	r3			走者			
+新しい	R.count_11_value/4	R.count_11_value	count_11_value	{pitch}でもう一つストライクを取りにいく。前の球は見逃しでカウントが並び、次のストライクで主導権を握りやすい。	c11	strike	prevResult=strike			前の球・カウント	前の球		
+新しい	R.run_first_twoouts/3	R.run_first_twoouts	run_first_twoouts	打者を打ち取る{pitch}を投げる。ボール先行のカウントだが、二死なので必要なアウトは打者からの一つだけ。	firstBase,twoOut	finish	behind	two		カウント・アウト・打者の傾向			
+新しい	R.setup_high/1	R.setup_high	setup_high	初球は高めを使う。決め球の候補を低めの球にしているので、先に打者の目線を上げておく。	setup,finishLow	high	first			カウント・打者の傾向			
+新しい	R.fatigue_command/2	R.fatigue_command	fatigue_command	追い込んではいるが、疲れで制球が甘くなることを警戒。投げやすく制球の負担が軽い球を要求する。	tired	wield	two			カウント・投手の状態			
+新しい	R.best_whiff/2	R.best_whiff	best_whiff	3ボールからでも、{pitch}は空振りが見込める球。決め球として投げさせる。	two	whiff	three			カウント・打者の傾向			
+新しい	R.run_third_twoouts/1	R.run_third_twoouts	run_third_twoouts	三塁に走者を置いて二死、カウントは追い込んだ。打者を打ち取れば終わるので、後逸の危険にも気を配って{pitch}を選ぶ。	third,twoOut	block,finish	two			カウント・走者・アウト・打者の傾向			
+新しい	R.abe_power_override/3	R.abe_power_override	abe_power_override	3ボールでも甘い球は要求しない。勝負を急ぎたい場面だが、長打を浴びにくい{pitch}に切り替える。	power,unsafe	tail	three			カウント			
+新しい	R.power_count/1	R.power_count	power_count	3ボールで、甘く入れば長打を浴びる危険がある。制球のしやすさと長打の回避を両立できる候補を選ぶ。	power,ballsAhead	balanced	three			カウント・投手の状態			
+新しい	R.yan_twoout_no_dp/2	R.yan_twoout_no_dp	yan_twoout_no_dp	一塁に走者がいても二死なので、追い込んだ打者からアウトを取りやすい{pitch}を選ぶ。	twoOut,firstBase	finish	two			カウント・走者・アウト・打者の傾向			
+新しい	R.nis_route_skip_inefficient/1	R.nis_route_skip_inefficient	nis_route_skip_inefficient	初球から{pitch}で勝負する。決め球の前に余分な一球を挟んでも得るものは小さいと判断した。	shortcut	finish	first			カウント			
+新しい	R.runner_second_hold/3	R.runner_second_hold	runner_second_hold	進塁打になりにくい球を選ぶ。走者{runners}で追い込んでおり、二塁走者の進塁を警戒する。	second,beforeTwo	whiff	two			カウント・走者			
+新しい	R.tan_risk/1	R.tan_risk	tan_risk	初球からすぐ勝負にいく。布石を打つ段階での危険が大きくなったと判断した。	pressure,setup	finish	first			カウント			
+新しい	R.runner_steal/1	R.runner_steal	runner_steal	追い込んだ場面でも走者の足を考え、捕手が送球に移りやすい投球を選ぶ。	fastRunner	throwReady	two			カウント・走者			
+新しい	R.nis_route/1	R.nis_route	nis_route	初球の段階で、いくつかの配球の組み立てを比べ、危険の少ない経路を選ぶ。	setup	path	first			カウント			
+新しい	R.joh_tail_risk/1	R.joh_tail_risk	joh_tail_risk	追い込んだ場面でも、平均的な結果だけでなく、甘く抜けたときの大きな損失まで比べて{pitch}を選ぶ。	power	tail	two			カウント			
+新しい	R.abe_inside/2	R.abe_inside	abe_inside	内角の勝負機会があると評価し、打席の1球目から{pitch}を要求する。	opportunity	inner	first			そのほか			
+新しい	R.safe_unknown_not_claim/1	R.safe_unknown_not_claim	safe_unknown_not_claim	追い込んだが、打者の狙いを裏付ける材料はまだ少ない。確かめられる投手の能力を基準に{pitch}を要求する。	sparse	wield	two			観測（まだ分からない）・カウント・打者の傾向	観測（まだ分からない）		
+新しい	R.safe_unknown_not_claim/2	R.safe_unknown_not_claim	safe_unknown_not_claim	初球の段階では、打者の狙いを示す情報がまだ乏しい。確認できている投手の能力から{pitch}を求める。	sparse	wield	first			カウント・打者の傾向			
+新しい	R.safe_unknown_not_claim/6	R.safe_unknown_not_claim	safe_unknown_not_claim	投手の確かな能力を基準に{pitch}を要求する。ボール先行のカウントで、打者の狙いを裏付ける情報はまだ足りない。	sparse	wield	behind	two		カウント・打者の傾向			
+新しい	R.field_park_hr/3	R.field_park_hr	field_park_hr	初球から球場の長打傾向を考慮し、本塁打になりにくい{pitch}を選ぶ。	hitterPark	tail	first			カウント・走者			
+新しい	R.outside_contact/2	R.outside_contact	outside_contact	初球から外角を攻める。弱い打球に抑えられる見込みのあるコースで打ち取る。	contact	outer,soft	first			カウント			
+新しい	R.recv_frame_side/4	R.recv_frame_side	recv_frame_side	初球、{zone}を狙って{pitch}を使う。左右のぎりぎりで見逃しのストライクが期待できる。	goodFrame	sideEdge	first			カウント・打者の傾向			
+新しい	R.tan_setup/1	R.tan_setup	tan_setup	初球は、決め球とは違う軌道をまず見せておく。次の決め球を生かすための布石にする。	setup	setupShape	first			カウント			
+新しい	R.tan_setup/5	R.tan_setup	tan_setup	ストライク先行のカウントで、決め球につなげる見せ球を入れる。先に異なる軌道を見せて、次の決め球を生かす。	setup	setupShape	ahead			カウント			
+新しい	R.command_miss_cost/5	R.command_miss_cost	command_miss_cost	打席の1球目から、甘いゾーンに抜けにくい要求を優先する。失投すれば長打になるリスクが高いため。	power	tail	first			そのほか			
+新しい	R.one_out_dp/2	R.one_out_dp	one_out_dp	一死で一塁に走者を置いて追い込んだ。併殺が取れるので、低めに集めてゴロを狙う。	oneOut,dp	low,ground	two			カウント・走者・アウト			
+新しい	R.recv_frame_fatigue/3	R.recv_frame_fatigue	recv_frame_fatigue	初球、際どいコースの判定には頼りすぎない。捕手の疲労が捕球技術に響く可能性を考え、{pitch}を選ぶ。	tiredCatcher	in,command	first			カウント・投手の状態・球審			
+新しい	R.field_outfield/3	R.field_outfield	field_outfield	2ストライクから、外野の守備範囲を計算に入れ、外野手がさばきやすい飛球を打たせる。	goodDefense,flyer	fly	two			カウント			
+新しい	R.ish_confidence/1	R.ish_confidence	ish_confidence	2ストライクを取ったところで、投手が自信を持っているとみられる{pitch}を配球の軸にする。	knownWeapon	quality	two			カウント			
+新しい	R.ish_confidence/3	R.ish_confidence	ish_confidence	ボールが先行したカウントで、投手の自信がある球と推定される{pitch}を軸にする。	knownWeapon	quality	behind	two		カウント			
+新しい	R.fatigue_count/2	R.fatigue_count	fatigue_count	初球から早めの決着を狙う。投手の球数が増え、疲れが懸念されるため。	tired	finish	first			カウント・投手の状態			
+新しい	R.nis_setup/1	R.nis_setup	nis_setup	打席の1球目から、最後の決め球へつながる流れを逆算して候補を選ぶ。	setup	setupShape	first			そのほか			
+新しい	R.ish_agreement/1	R.ish_agreement	ish_agreement	投手が一度首を振って示した{agPitch}は、許容できるリスクの範囲内。投手の代案として尊重する。	agreeAlt	alt	reject=1			打者の傾向			
+新しい	R.ish_agreement_edge/1	R.ish_agreement_edge	ish_agreement_edge	投手の首振りを受け、{agZone}の際へ投げ切れると判断した。投手の感覚を尊重して{pitch}で合意する。	agreeEdge	alt,edge	reject=1			打者の傾向			
+新しい	G.retain_once/6	G.retain_once	agree_catcher_retain	追い込んだカウントで一度首を振られたが、投手の代案より有効な{pitch}を再提案し、要求どおりで合意。	catcherRetain	retained	reject=1,kept,two			カウント・打者の傾向			
+新しい	G.retain_twice/2	G.retain_twice	agree_catcher_retain	二度の首振りを受けても、{agZone}の{pitch}が投手の案より有効という評価は変わらず、最初の要求のまま合意に至る。	catcherRetain	retained	reject=2,kept			打者の傾向			
+新しい	G.limit_pitch/1	G.limit_pitch	agree_limit_fallback	首振りが上限の二度に達し、協議を続けるより安全な候補を選ぶ。コースは変えず、球種だけ変えた{pitch}で合意する。	maxRounds	retained	maxRounds,pitchOnly	kept,zoneOnly		前の前の球・続いている・打者の傾向	前の前の球・続いている		
+新しい	G.limit_zone/3	G.limit_zone	agree_limit_fallback	{count}、これ以上の首振りは重ねられない。安全な候補として、同じ{pitch}でコースを変えて合意する。	maxRounds	retained	maxRounds,zoneOnly	kept,pitchOnly		前の前の球・続いている・カウント・打者の傾向	前の前の球・続いている		
+新しい	O.take2_zone/2	O.take2_zone	read_take	ボール先行のカウントで、同じ球種の外れ球は二球続けて見送られている。見送りやすいと見て、ゾーンに投げてストライクを狙う。	takes	in,called	samePrevTake2,behind	two		前の前の球・続いている・カウント	前の前の球・続いている		
+新しい	O.take2_zone/4	O.take2_zone	read_take	3ボールまで来て同じコースの外れ球を続けて見送られたので、ゾーンの中に投げ、見送りやすい打者からストライクを奪う。	takes	in,called	samePrevTake2,three			前の前の球・続いている・カウント・打者の傾向	前の前の球・続いている		
+新しい	R.inside_to_outside/21	R.inside_to_outside	inside_to_outside	追い込んだ場面で、内角を意識させたあとなので、今度は外角で打者の打点をずらす。	prevInner	outer	two			カウント・点差・打者の傾向			
+新しい	R.inside_to_outside/24	R.inside_to_outside	inside_to_outside	ボール先行のカウントでも、内角を意識させたあとの外角で、打者の打点をずらしにいく。	prevInner	outer	behind	two		カウント・点差・打者の傾向			
+新しい	R.seq_vertical_same_speed/23	R.seq_vertical_same_speed	seq_vertical_same_speed	前の球は高めで、速度帯を大きく変えないまま、高さの異なる{pitch}で目線を動かす。	last	sameSpeed,newBand	prevHigh	reqHigh		前の球	前の球		
+新しい	R.seq_vertical_same_speed/24	R.seq_vertical_same_speed	seq_vertical_same_speed	高さの違う{pitch}で目線を動かしにいく。前の球が低めだったので、速度帯は近いまま高さを変える。	last	sameSpeed,newBand	prevLow	reqLow		前の球	前の球		
+新しい	R.low_to_high/21	R.low_to_high	low_to_high	追い込んだ場面で、打者の意識が低めに強く向いている可能性があるので、高めで目線を変える。	prevLow	high	two			カウント・打者の傾向			
+新しい	R.seq_same_pitch_new_height/23	R.seq_same_pitch_new_height	seq_same_pitch_new_height	前の球は高めだったので、球種は変えずに{pitch}を別の高さに要求して目線を動かす。	last	same,newBand	prevHigh	reqHigh		前の球	前の球		
+新しい	R.seq_same_pitch_new_height/24	R.seq_same_pitch_new_height	seq_same_pitch_new_height	前の球が低めに来たので、同じ球種の{pitch}を今度は別の高さに要求して、打者の目線を動かす。	last	same,newBand	prevLow	reqLow		前の球・打者の傾向	前の球		
+新しい	R.command_pitch_bad/21	R.command_pitch_bad	command_pitch_bad	追い込んだ場面だが、{prevPitch}の制球が定まらないので、制球しやすい{pitch}に切り替えて勝負する。	lastWild	change,command	two			カウント・投手の状態			
+新しい	R.command_pitch_bad/24	R.command_pitch_bad	command_pitch_bad	制球しやすい{pitch}へ切り替える。ボール先行のカウントで、{prevPitch}の制球が乱れているからだ。	lastWild	change,command	behind	two		カウント・投手の状態			
+新しい	R.read_take/21	R.read_take	read_take	追い込んだ場面で、この打者はバットを出さずに見送ることが多いと推定し、ゾーンの中でストライクを狙う。	takes	in,called	two			カウント・打者の傾向			
+新しい	R.read_take/24	R.read_take	read_take	初球はゾーン内でストライクを狙う。見送りの多い打者と推定できるためだ。	takes	in,called	first			カウント・打者の傾向			
+新しい	R.seq_same_zone_new_shape/24	R.seq_same_zone_new_shape	seq_same_zone_new_shape	前の球が内角だったので、同じ内角へ今度は軌道の違う{pitch}を投げ、打者に対応を迫る。	last	newShape,sameZone	prevInner			前の球・打者の傾向	前の球		
+新しい	R.slider_to_fast/24	R.slider_to_fast	slider_to_fast	横の変化を見せたあとなので、直球で軌道を変えにいく。前の球のスライダーでは空振りを取った。	lastSlider	fast	prevType=sl,prevResult=swing			前の球・打者の傾向	前の球		
+新しい	R.fast_to_change/21	R.fast_to_change	fast_to_change	追い込んで直球に合わせる意識を持たせたところで、チェンジアップを投げて緩急で揺さぶる。	lastFast	changeup	two			カウント			
+新しい	R.seq_horizontal_same_height/23	R.seq_horizontal_same_height	seq_horizontal_same_height	前の球は内角だったので、高さを変えずに打点をずらせる反対側の{zone}を使う。	last	sameBand,newSide	prevInner	reqInner		前の球・点差	前の球		
+新しい	R.prior_small/21	R.prior_small	prior_small	追い込んだ場面で、過去の対戦情報が少ないので、事前の評価だけに頼らず、今回の反応も合わせて判断する。	prior,sparse	priorBlend	two			カウント・イニング・終盤・打者の傾向			
+新しい	R.fast_to_fork/22	R.fast_to_fork	fast_to_fork	追い込んだ場面で直球を意識させてあるので、フォークを投げて速度と落差を利用する。	lastFast	fork	two			カウント			
+新しい	R.pitch_vertical_miss/22	R.pitch_vertical_miss	pitch_vertical_miss	追い込んだ場面だが、上下方向の制球にばらつきが出ているので、高さが多少ずれても通用しやすい{pitch}を選ぶ。	verticalMiss	correct	two			カウント・投手の状態			
+新しい	R.react_foul_pull/22	R.react_foul_pull	react_foul_pull	追い込んだ場面で、引っ張り方向のファウルから打点が早い可能性を見て、速度か打点を変える{pitch}を投げる。	foulPull	gap	two			カウント・点差			
+新しい	R.runner_loaded/21	R.runner_loaded	runner_loaded	ボール先行で走者は満塁のため、押し出しの危険を考えて、ストライクを取りにいきやすい球を使う。	loaded	in,command	behind	two		カウント・走者			
+新しい	R.runner_third_k/21	R.runner_third_k	runner_third_k	三塁に走者を置いて追い込んだ。生還を許したくないので、三振を奪える{pitch}を選ぶ。	third,beforeTwo	whiff	two			カウント・走者・打者の傾向			
+新しい	R.command_good/21	R.command_good	command_good	追い込んだ場面で、今日は制球が安定していると見て、ストライクゾーンの境界付近を狙う。	stable	edge,command	two			カウント・投手の状態			
+新しい	R.command_good/23	R.command_good	command_good	ボール先行でも、この日の制球は安定していると判断し、境界付近へ投げて勝負する。	stable	edge,command	behind	two		カウント・投手の状態			
+新しい	R.command_good/25	R.command_good	command_good	初球はゾーンのぎりぎりを攻める。きょうの投手は狙ったところへ投げられていると推定した。	stable	edge,command	first			カウント			
+新しい	R.ump_side/21	R.ump_side	ump_side	追い込んだ場面で、{zone}側は境界の判定が広い可能性があるので、そのコースへ投げる。	umpSide	umpEdge	two			カウント・球審			
+新しい	R.ump_side/25	R.ump_side	ump_side	初球は{zone}側を使う。その側では境界の判定が広い可能性がある。	umpSide	umpEdge	first			カウント・球審			
+新しい	R.ump_tight/21	R.ump_tight	ump_tight	追い込んだ場面で、境界付近の判定が厳しいとみて、ゾーン内に投げて勝負する。	umpTight	in	two			カウント・球審			
+新しい	R.ump_tight/23	R.ump_tight	ump_tight	ボール先行のカウントで境界の判定も辛い傾向なので、ゾーンの内側を選んでストライクを取る。	umpTight	in	behind	two		カウント・球審			
+新しい	R.read_inside/21	R.read_inside	read_inside	追い込んだ場面で、打者が内角を警戒している可能性があるので、外角を使う。	innerRead	outer	two			カウント・打者の傾向			
+新しい	R.setup_cancel/21	R.setup_cancel	setup_cancel	前の球はファウルで、打者の反応が想定と違ったので、決め球の候補を考え直す。	abort	change	prevResult=foul			前の球・打者の傾向	前の球		
+新しい	R.setup_cancel/22	R.setup_cancel	setup_cancel	前の球はボール球になり、反応が想定と異なったため、決め球候補を再検討する。	abort	change	prevResult=ball			前の球・カウント・打者の傾向	前の球		
+新しい	R.setup_cancel/24	R.setup_cancel	setup_cancel	決め球の候補を見直す。追い込んではいるが、予定していた組み立てがここで途切れた。	abort	change	two			カウント			
+新しい	R.ump_low/21	R.ump_low	ump_low	追い込んだ場面で、低めの境界がストライクになりやすい可能性があるので、低めの際を使う。	umpLow	low,edge	two			カウント			
+新しい	R.best_matchup/21	R.best_matchup	best_matchup	追い込んだ場面で、この打者との相性では{pitch}が勝ると推定し、有効な球を優先する。	samples	weak,quality	two			カウント・打者の傾向			
+新しい	R.repeat_effective/21	R.repeat_effective	repeat_effective	前の球は空振りで、同じ球種がまだ通用すると判断し、球種を無理に変えずに続ける。	success	same	prevResult=swing			前の球・前の前の球・続いている・打者の傾向	前の球・前の前の球・続いている		
+新しい	R.repeat_effective/22	R.repeat_effective	repeat_effective	前の球は見逃しのストライクで、同じ球種がなお有効とみて、球種を変えずに継続する。	success	same	prevResult=strike			前の球・前の前の球・続いている・カウント	前の球・前の前の球・続いている		
+新しい	R.repeat_effective/23	R.repeat_effective	repeat_effective	追い込んだ場面で、同じ球種がなお効いていると判断し、無理に変えずに続ける。	success	same	two			前の前の球・続いている・カウント	前の前の球・続いている		
+新しい	R.safe_no_result_bias/21	R.safe_no_result_bias	safe_no_result_bias	追い込んだ場面で、前の打席は安打を許したが投球の内容は有効と評価したので、結果に引きずられず{pitch}をもう一度使う。	priorGoodHit	priorSame	two			前の打席・カウント	前の打席		
+新しい	R.safe_no_result_bias/23	R.safe_no_result_bias	safe_no_result_bias	初球に{pitch}を使う。前の打席は安打になったが、投球の内容は有効と評価しており、結果だけで外さない。	priorGoodHit	priorSame	first			前の打席・カウント	前の打席		
+新しい	R.weak_inside/21	R.weak_inside	weak_inside	追い込んだ場面で、内角の球への対応が弱いと推定されるので、内角を攻める。	samples	weak,inner	two			カウント			
+新しい	R.setup_slow/21	R.setup_slow	setup_slow	決め球の候補に速球を置いているので、初球は緩い球を投げて速度差を作っておく。	setup,finishFast	slow	first			カウント			
+新しい	R.weak_low/21	R.weak_low	weak_low	2ストライクと追い込み、打者は低めの球に弱いと推定されるため、{pitch}を低めに要求する。	samples	weak,low	two			カウント・打者の傾向			
+新しい	R.recv_ump_high/21	R.recv_ump_high	recv_ump_high	2ストライクと追い込み、高めの際を取ってもらえる可能性を見て、そこへ{pitch}を投げる。	umpHigh	high,edge	two			カウント			
+新しい	R.command_bad/21	R.command_bad	command_bad	前の球も狙いから外れて要求位置からのずれが続いているので、投げやすい{zone}を要求する。	wild	in,command	prevMissed			前の球・前の前の球・続いている	前の球・前の前の球・続いている		
+新しい	R.react_foul_oppo/22	R.react_foul_oppo	react_foul_oppo	追い込んだ場面で、流したファウルに打点の遅れが見えるため、打点を合わせにくい{pitch}を使う。	foulOppo	fast	two			カウント・点差			
+新しい	R.pitch_stamina_vs_quality/21	R.pitch_stamina_vs_quality	pitch_stamina_vs_quality	追い込んだ場面で、球数はかさんでいるが効き目が落ちた形跡はまだ無いので、通用している{pitch}を続ける。	tired,stable	quality	two			前の前の球・続いている・カウント・投手の状態	前の前の球・続いている		
+新しい	R.weak_high/21	R.weak_high	weak_high	カウントは2ストライクで、高めへの対応が弱いと推定されるので、高めに{pitch}を投げる。	samples	weak,high	two			カウント			
+新しい	R.recv_miss_catch/22	R.recv_miss_catch	recv_miss_catch	追い込んだ場面で、投球が要求を外れた場合でも捕りやすいよう、処理しやすい{pitch}を選ぶ。	wild,runner	block	two			カウント			
+新しい	R.read_break/21	R.read_break	read_break	追い込んだ場面で、変化球を待たれている可能性に備え、ここは直球で勝負する。	breakRead	fast	two			カウント・打者の傾向			
+新しい	R.best_command/21	R.best_command	best_command	追い込んだ場面で、ここは構えたコースへの投げ切りを優先し、コントロールの安定している{pitch}を選ぶ。	stable	command	two			カウント			
+新しい	R.read_outside/21	R.read_outside	read_outside	2ストライクと追い込み、外角待ちの可能性があるため、ここは攻めを内角へ切り替える。	outerRead	inner	two			カウント・打者の傾向			
+新しい	R.read_outside/23	R.read_outside	read_outside	ボール先行のカウントで、打者は外角を待つ傾向かもしれないので、攻めを内角に切り替える。	outerRead	inner	behind	two		カウント・打者の傾向			
+新しい	R.weak_outside/21	R.weak_outside	weak_outside	外角の{pitch}で勝負する。追い込んだ場面で、打者の外角への対応が弱いと推定した。	samples	weak,outer	two			カウント・打者の傾向			
+新しい	S.ish_zone_fix/2	S.ish_zone_fix	ish_miss_recovery_zone	前の球は狙いを外れてボール球になったので、投手の感覚型のリードとして制球を立て直すため、外れ方の傾向から{zone}へ要求を合わせ直す。	repeatedMiss	correct	cStyle=0,prevMissed,prevResult=ball			前の球・カウント・点差・投手の状態	前の球		
+新しい	S.ish_pinch/2	S.ish_pinch	ish_pressure_no_assume	満塁のピンチでも、投手の感覚型のリードとして、この場面だけで投手の不調とは見なさず、確かめてある得意球の{pitch}で勝負する。	pressure,sparse	weapon	cStyle=0,loaded			走者・点差・打者の傾向			
+新しい	S.abe_inside/3	S.abe_inside	abe_inside	2ストライクと追い込み、早めの勝負型のリードとして、内角に勝負の機会があるとみて{pitch}を選ぶ。	opportunity	inner	cStyle=1,two			カウント・点差			
+新しい	S.abe_finish/3	S.abe_finish	abe_finish	2ストライクと追い込み、決め球が通用する状態なので、早めの勝負を軸にした組み立てで決着をつけにいく。	weaponReady	weapon,finish	cStyle=1,two			カウント・投手の状態			
+新しい	S.abe_weak/3	S.abe_weak	abe_weak	初球から勝負にいく。打者の有効な弱点が見つかっており、早めの勝負を軸にした組み立てで布石を短縮する。	weakSeen	weak	cStyle=1,first			カウント・打者の傾向			
+新しい	S.tan_setup/1	S.tan_setup	tan_setup,tan_tunnel_setup	前の球はボール球で、前球の伏線を重んじるリードとして、次の決め球を生かすため、先に異なる軌道を見せておく。	setup | setup	setupShape | tunnel	cStyle=2,prevResult=ball			前の球・カウント・点差	前の球		
+新しい	S.tan_setup/2	S.tan_setup	tan_setup,tan_tunnel_setup	前の球がファウルになったところで、前球の伏線型のリードとして、決め球との軌道の違いを後で生かせるよう、別の軌道の球を先に見せる。	setup | setup	setupShape | tunnel	cStyle=2,prevResult=foul			前の球・点差	前の球		
+新しい	S.tan_height/1	S.tan_height	tan_height	前の球は高めで、前球の伏線を重んじるリードとして、目線の誘導を優先し、この球で高さを変える。	last	newBand	cStyle=2,prevHigh	reqHigh		前の球・点差	前の球		
+新しい	S.tan_height/2	S.tan_height	tan_height	前の球は低めで、前球の伏線型のリードとして、打者の目線を動かすことを優先し、高さを変えていく。	last	newBand	cStyle=2,prevLow	reqLow		前の球・点差・打者の傾向	前の球		
+新しい	S.tan_reroute/2	S.tan_reroute	tan_missed_setup_abort,tan_cancel	前の球は狙いから外れてボール球になり、前球の伏線型のリードで布石が思うように成立しなかったため、決め球までの計画を組み直す。	missedSetup | abort	change | change	cStyle=2,prevMissed,prevResult=ball			前の球・カウント・点差	前の球		
+新しい	S.tan_reroute/3	S.tan_reroute	tan_missed_setup_abort,tan_cancel	前の球は狙いを外れてファウルになり、前球の伏線を軸にした組み立てで意識の誘導が成り立たなかったため、決め球への経路を組み直す。	missedSetup | abort	change | change	cStyle=2,prevMissed,prevResult=foul			前の球	前の球		
+新しい	S.tan_cycle/1	S.tan_cycle	tan_repeat_break_cycle	前の球はボール球で、前球の伏線を重んじるリードとして、球種を交互に使うと読まれる可能性を考え、あえて{pitch}を続ける。	cycle	same	cStyle=2,prevResult=ball			前の球・前の前の球・続いている・カウント・点差	前の球・前の前の球・続いている		
+新しい	S.tan_cycle/2	S.tan_cycle	tan_repeat_break_cycle	前の球はファウルで、前球の伏線型のリードとして、球種を交互に使うと予想される可能性に備え、{pitch}をもう一球続ける。	cycle	same	cStyle=2,prevResult=foul			前の球・前の前の球・続いている・点差	前の球・前の前の球・続いている		
+新しい	S.tan_cycle/3	S.tan_cycle	tan_repeat_break_cycle	前の球は見逃しのストライクで、前球の伏線を軸にした組み立てとして、球種が交互に来ると思われる可能性を逆手に取り、あえて{pitch}を続ける。	cycle	same	cStyle=2,prevResult=strike			前の球・前の前の球・続いている・カウント	前の球・前の前の球・続いている		
+新しい	S.fur_shrink/3	S.fur_shrink	fur_joint_shrink	打席の1球目は、弱点分析を軸にした組み立てでも、球種とコースの組合せごとの観測はまだ乏しいので、過大評価を避けて{pitch}を選ぶ。	sparse	priorBlend	cStyle=3,first			打者の傾向			
+新しい	S.fur_shrink/5	S.fur_shrink	fur_joint_shrink	追い込んだ場面で、弱点分析型のリードとして、球種とコースの組合せの標本が少ない点を考え、過大評価をせずに{pitch}を選ぶ。	sparse	priorBlend	cStyle=3,two			カウント・点差・打者の傾向			
+新しい	S.joh_finish/3	S.joh_finish	joh_finish	前の球はファウルで、追い込んだ今は、主な型の「失投幅を見て勝負」に沿って決め球の失投リスクを比べ、{pitch}を選ぶ。	two	weapon,tail	cStyle=4,prevResult=foul			前の球・カウント	前の球		
+新しい	S.joh_margin/4	S.joh_margin	joh_margin	打席の1球目は、失投幅を見て勝負する捕手として、狙いが外れたときに長打を招きにくい球を選んで入る。	always	tail	cStyle=4,first			そのほか			
+新しい	S.aik_tie/3	S.aik_tie	aik_tie_preference	打席の初球は、状況適応を軸にした組み立てで、候補の差がほとんどないので、配球方針と整合する{pitch}から入る。	tie	mode	cStyle=5,first			カウント			
+新しい	S.aik_tie/5	S.aik_tie	aik_tie_preference	追い込んだ場面で、状況適応型のリードとして、候補の優劣がほぼ並ぶため、配球方針との整合を優先して{pitch}を選ぶ。	tie	mode	cStyle=5,two			カウント・点差			
+新しい	S.aik_runner/2	S.aik_runner	aik_runner	併殺が取れる場面なので、状況適応型のリードとして、走者の状況に合わせて打球の目標を変える。	runner	ground	cStyle=5,dpPossible			走者・点差			
+新しい	S.aik_runner/3	S.aik_runner	aik_runner	三塁に走者がいるので、状況適応を軸にした組み立てで、走者状況に応じて狙う打球を変更する。	runner	ground	cStyle=5,r3			走者			
+新しい	S.aik_runner/4	S.aik_runner	aik_runner	満塁の場面なので、主な型の状況適応に沿い、この走者の状況に合わせて打球の目標を変える。	runner	ground	cStyle=5,loaded			走者			
+新しい	S.aik_batter/1	S.aik_batter	aik_batter	前の球が空振りだったので、状況適応を重んじるリードとして、打者の反応に合わせて配球の比重を変える。	last	response	cStyle=5,prevResult=swing			前の球・点差・打者の傾向	前の球		
+新しい	S.aik_batter/2	S.aik_batter	aik_batter	前の球はファウルだったので、状況適応型のリードとして、打者の反応を見て配球の重みを変えていく。	last	response	cStyle=5,prevResult=foul			前の球・点差・打者の傾向	前の球		
+新しい	S.aik_batter/3	S.aik_batter	aik_batter	前の球を見逃してストライクとなったあと、状況適応を軸にした組み立てで、打者の反応に応じて配球の比重を変える。	last	response	cStyle=5,prevResult=strike			前の球・カウント・打者の傾向	前の球		
+新しい	S.hos_similar/3	S.hos_similar	hos_pitcher_split	打席の1球目は、事前スカウトを軸にした組み立てで、球質の近い投手の対戦データを手がかりに{pitch}から入る。	similarPitcher	split	cStyle=6,first			そのほか			
+新しい	S.hos_prior/3	S.hos_prior	hos_prior	打席の1球目は、事前スカウトを軸にした組み立てで、事前の資料が有効と示した{pitch}を試す。	priorData	film	cStyle=6,first			そのほか			
+新しい	S.hos_observe/1	S.hos_observe	hos_observe	前の球が空振りだったので、事前スカウトを重んじるリードとして、当日の反応を事前の評価と照らし合わせて確かめる。	priorData,last	blend	cStyle=6,prevResult=swing			前の球・観測（まだ分からない）・点差・打者の傾向	前の球・観測（まだ分からない）		
+新しい	S.hos_observe/2	S.hos_observe	hos_observe	前の球はファウルで、事前スカウト型のリードとして、この日の打者の反応を事前評価と比べながら球を選ぶ。	priorData,last	blend	cStyle=6,prevResult=foul			前の球・点差・打者の傾向	前の球		
+新しい	S.hos_observe/3	S.hos_observe	hos_observe	前の球は見逃しのストライクで、事前スカウトを軸にした組み立てとして、当日の反応を事前の評価と比べて確かめていく。	priorData,last	blend	cStyle=6,prevResult=strike			前の球・観測（まだ分からない）・カウント・打者の傾向	前の球・観測（まだ分からない）		
+新しい	S.hid_keep/4	S.hid_keep	hid_repeat	前の球は見逃しのストライクで、投手の立て直しを重んじて、安定して投げられた球を続けて使う。	lastOK	same,command	cStyle=7,prevResult=strike	prevMissed		前の球・前の前の球・続いている・カウント	前の球・前の前の球・続いている		
+新しい	S.nom_shape/5	S.nom_shape	nom_setup	ボール先行のカウントでも、次打席への布石を大切にし、将来の勝負球とは別の軌道を見せておく。	setup	setupShape	cStyle=8,behind	two		カウント			
+新しい	S.nom_order/2	S.nom_order	nom_order_turn	打順が二巡目以降に入っての初球なので、次打席への布石を考える捕手として、打線の対応が変わる可能性に備えて計画を組み直す。	orderTurn	future	cStyle=8,first			カウント			
+新しい	S.nom_memory/2	S.nom_memory	nom_next_pa_memory_cost	この打者への初球は、次打席への布石を見すえ、次の対戦で組み立てを読まれないことも考えて{pitch}を選ぶ。	prior	future	cStyle=8,first			カウント・打者の傾向			
+新しい	S.ito_guard/3	S.ito_guard	ito_weak_sample_guard	追い込んだ場面で、有効球の反復型のリードではあるが、成功一つで決めつけず、これまでの球質も考えて{pitch}を投げさせる。	sparse	priorBlend	cStyle=9,two			カウント・点差			
+新しい	S.ito_repeat/2	S.ito_repeat	ito_repeat	前の球で空振りを取り、有効球の反復を軸にする捕手として、ここまで通用している{pitch}を続けて要求する。	success	same	cStyle=9,prevResult=swing			前の球・前の前の球・続いている・打者の傾向	前の球・前の前の球・続いている		
+新しい	S.ito_repeat/3	S.ito_repeat	ito_repeat	前の球で見逃しのストライクを取り、有効球の反復型のリードとして、ここまで有効だった{pitch}を継続する。	success	same	cStyle=9,prevResult=strike			前の球・前の前の球・続いている・カウント・点差	前の球・前の前の球・続いている		
+新しい	S.yan_runner/2	S.yan_runner	yan_runner	一塁に走者がいるので、守備の活用を軸に、この走者の位置から避けたい打球を想定して配球する。	runner	soft	cStyle=10,r1			走者			
+新しい	S.yan_runner/3	S.yan_runner	yan_runner	二塁に走者がいるので、守備の活用型のリードとして、走者の位置に応じて打たれたくない打球を設定して球を選ぶ。	runner	soft	cStyle=10,r2			走者・点差			
+新しい	S.sat_prior/2	S.sat_prior	sat_prior	この打席の初球は、仮説の更新型の捕手として、前の打席で見えたことを今の仮説に取り込んで球を選ぶ。	prior	priorBlend	cStyle=12,first			前の打席・カウント	前の打席		
+新しい	S.sat_settle/3	S.sat_settle	sat_probe_value_limit	終盤の接戦なので、仮説の更新型のリードでも、観察を重ねる利点は乏しく、{pitch}で決着をつけにいく。	urgent,investigating	finish	cStyle=12,close,late			前の前の球・続いている・点差・イニング・終盤	前の前の球・続いている		
+新しい	S.sat_test/2	S.sat_test	sat_test	初球は、仮説の更新型の捕手らしく、リスクが許容範囲に収まる球で、立てた仮説を試す。	investigating	probe	cStyle=12,first			カウント			
+新しい	S.sat_take/1	S.sat_take	sat_take	前の球は見逃しのストライクだったので、仮説の更新を重んじる捕手として、この見逃しを踏まえて打者の狙いの仮説を修正する。	lastTake	response	cStyle=12,prevResult=strike			前の球・カウント・打者の傾向	前の球		
+新しい	S.sat_take/2	S.sat_take	sat_take	前の球は見送ってボールだったので、仮説の更新型のリードとして、この見送りを材料に打者の狙いの見立てを直す。	lastTake	response	cStyle=12,prevResult=ball			前の球・点差・打者の傾向	前の球		
+新しい	S.tsu_count/2	S.tsu_count	tsu_setup	打席の初球は、決め球の活用型の捕手として、最後に決め球が生きるカウントを作るところから入る。	setup	strike	cStyle=13,first			カウント			
+新しい	S.tsu_count/3	S.tsu_count	tsu_setup	ボール先行のカウントなので、決め球の活用を考え、決め球を使える状況に向けてカウントを整える。	setup	strike	cStyle=13,behind	two		カウント			
+新しい	S.tan_deceive/3	S.tan_deceive	tan_deception	前の球は見逃しのストライクで、打者が同じ球種を待つ可能性があるなら、前球の伏線を軸にした組み立てで、その予測を外す球種を選ぶ。	repeated	change	cStyle=2,prevResult=strike			前の球・カウント・打者の傾向	前の球		
+新しい	S.tan_risk/1	S.tan_risk	tan_risk	前の球はボール球で、前球の伏線を重んじるリードでも、この場面で布石を重ねる危険は大きいので、伏線づくりを切り上げ、すぐに勝負へ移る。	pressure,setup	finish	cStyle=2,prevResult=ball			前の球・前の前の球・続いている・カウント・点差	前の球・前の前の球・続いている		
+新しい	S.tan_risk/2	S.tan_risk	tan_risk	前の球はファウルで、終盤の接戦では布石の段階にとどまる危険が増したため、前球の伏線型のリードでも即座に勝負を選ぶ。	pressure,setup	finish	cStyle=2,prevResult=foul,close,late			前の球・点差・イニング・終盤	前の球		
+新しい	S.tan_risk/3	S.tan_risk	tan_risk	前の球は見逃しのストライクで、重要な場面で布石に時間をかけるのは危ないと判断し、前球の伏線を軸にした組み立てから、この球で勝負する形に切り替える。	pressure,setup	finish	cStyle=2,prevResult=strike			前の球・カウント	前の球		
+新しい	S.tan_out/1	S.tan_out	tan_no_setup_high_leverage	前の球はファウルで、前球の伏線を重んじるリードだが、ここは打者の意識を誘う配球より目の前のアウトが大事なので、{pitch}で勝負する。	pressure,setup	finish	cStyle=2,prevResult=foul			前の球・点差・アウト・打者の傾向	前の球		
+新しい	S.tan_out/2	S.tan_out	tan_no_setup_high_leverage	前の球はボール球になり、終盤の接戦のここは、前球の伏線型のリードとして意識づけを続けたいところだが、このアウト一つを優先して{pitch}で打ち取りにいく。	pressure,setup	finish	cStyle=2,prevResult=ball,close,late			前の球・前の前の球・続いている・カウント・点差・イニング・終盤・アウト	前の球・前の前の球・続いている		
+新しい	S.tan_out/3	S.tan_out	tan_no_setup_high_leverage	{count}、前の球は見逃しのストライクで、重要な場面なので、前球の伏線を軸にした組み立てでも布石の積み重ねより目先のアウトを取りにいき、{pitch}を選ぶ。	pressure,setup	finish	cStyle=2,prevResult=strike			前の球・前の前の球・続いている・カウント・アウト	前の球・前の前の球・続いている		
+新しい	S.tan_memory/1	S.tan_memory	tan_memory	前の球はボール球で、前球の伏線を重んじるリードらしく、前の打席の配球を伏線として使い、打者の意表を突く。	prior	priorChange	cStyle=2,prevResult=ball			前の球・前の打席・カウント・点差・打者の傾向	前の球・前の打席		
+新しい	S.tan_memory/2	S.tan_memory	tan_memory	{count}、前の球はファウルで、前球の伏線型のリードとして、前の打席の配球の記憶を逆手に取り、意表を突く球を選ぶ。	prior	priorChange	cStyle=2,prevResult=foul			前の球・前の打席・カウント・点差	前の球・前の打席		
+新しい	S.tan_memory/3	S.tan_memory	tan_memory	前の球は見逃しのストライクで、前の打席に見せた配球もあるので、前球の伏線を軸にした組み立てとして、その印象の裏をかく球を選ぶ。	prior	priorChange	cStyle=2,prevResult=strike			前の球・前の打席・カウント	前の球・前の打席		
+新しい	S.ito_pressure/3	S.ito_pressure	ito_pressure	満塁の場面なので、有効球の反復を軸にした組み立てで、この打者の弱点を突けると確認できた球を先に使う。	pressure,weakSeen	weak	cStyle=9,loaded			走者・点差・打者の傾向			
+新しい	R.bat_zone_sample_sparse/101	R.bat_zone_sample_sparse	bat_zone_sample_sparse	追い込んではいるが、コース別に分けた標本はまだ少ないので、弱点を決めつけずに{pitch}を選ぶ。	sparse	priorBlend	two			観測（まだ分からない）・カウント・点差・打者の傾向	観測（まだ分からない）		
+新しい	R.bat_zone_sample_sparse/102	R.bat_zone_sample_sparse	bat_zone_sample_sparse	初球の時点では、この打者のコースごとのデータがまだ少ないため、弱いコースを断定しないで{pitch}から入る。	sparse	priorBlend	first			観測（まだ分からない）・カウント・打者の傾向	観測（まだ分からない）		
+新しい	R.bat_zone_sample_sparse/104	R.bat_zone_sample_sparse	bat_zone_sample_sparse	ボール先行のカウントで、コースごとに見るとデータの標本が足りないため、弱点を断定せずに{pitch}を投げる。	sparse	priorBlend	behind	two		カウント・点差・打者の傾向			
+新しい	R.bat_zone_sample_sparse/106	R.bat_zone_sample_sparse	bat_zone_sample_sparse	前の球はファウルだったが、コース別に見た標本はまだ少ないので、弱点を断定しないまま{pitch}を選択する。	sparse	priorBlend	prevResult=foul			前の球・観測（まだ分からない）・点差・打者の傾向	前の球・観測（まだ分からない）		
+新しい	R.bat_platoon_weapon/101	R.bat_platoon_weapon	bat_platoon_weapon	追い込んだ場面で、投手と打者の左右から球種ごとの相性を比べ、この対戦に合う{pitch}を選ぶ。	platoon	platoonFit	two			カウント・打者の傾向			
+新しい	R.ump_unknown/102	R.ump_unknown	ump_unknown	追い込んだ場面でも、球審がどこまでストライクを取るかは不確かなので、判定を観測しつつ基準のゾーンを優先する。	umpSparse	in	two			カウント・球審			
+新しい	R.ump_unknown/103	R.ump_unknown	ump_unknown	前の球は見逃しでストライクの判定だったが、球審の傾向を決めるにはまだ観測が足りないので、基準ゾーンを優先する。	umpSparse	in	prevResult=strike			前の球・観測（まだ分からない）・カウント・球審	前の球・観測（まだ分からない）		
+新しい	R.ump_unknown/104	R.ump_unknown	ump_unknown	ストライク先行のカウントで、球審の癖に合わせるより、傾向が分かるまでは基準のゾーンを優先して観測を続ける。	umpSparse	in	ahead	two		前の前の球・続いている・カウント・球審	前の前の球・続いている		
+新しい	R.agree_new_battery/101	R.agree_new_battery	agree_new_battery	追い込んだ場面で、この投手と組んだ経験はまだ浅いので、得意球と分かっている{pitch}を軸に攻める。	newPair	weapon	two			カウント・打者の傾向			
+新しい	R.inside_jam/101	R.inside_jam	inside_jam	追い込んだ場面で、内角を突けば詰まった打球が期待できるので、{pitch}を内角に要求する。	power	inner,jam	two			カウント・打者の傾向			
+新しい	R.inside_jam/104	R.inside_jam	inside_jam	ボール先行のカウントでも、内角なら詰まらせることが期待できるので、{pitch}を内角へ投げさせる。	power	inner,jam	behind	two		カウント・打者の傾向			
+新しい	R.recv_frame_low/101	R.recv_frame_low	recv_frame_low	追い込んだ場面で、低めの境界の球は捕球の技術でストライクの判定を得られる見込みがあるので、低めいっぱいに{pitch}を求める。	goodFrame	low,edge	two			カウント・球審			
+新しい	R.recv_frame_low/102	R.recv_frame_low	recv_frame_low	ボール先行のカウントだが、捕球技術によって低めの際どい球を判定で取れると見て、低めの際に{pitch}を要求する。	goodFrame	low,edge	behind	two		カウント・球審			
+新しい	R.recv_frame_low/104	R.recv_frame_low	recv_frame_low	3ボールの場面だが、低めの境目なら捕球技術で判定を得られる期待があるので、{pitch}を低めの際へ投げてもらう。	goodFrame	low,edge	three			カウント・打者の傾向・球審			
+新しい	R.no_out_efficiency/101	R.no_out_efficiency	no_out_efficiency	無死で追い込んだここは、走者を増やす展開を避けたいので、アウトを一つ取ることを優先して勝負する。	noneOut	finish	two			カウント・走者・アウト			
+新しい	R.no_out_efficiency/105	R.no_out_efficiency	no_out_efficiency	ボール先行でも、無死で歩かせるよりはアウトを取りにいき、出塁を広げないことを優先して勝負する。	noneOut	finish	behind	two		カウント・走者・アウト			
+新しい	R.setup_fast/103	R.setup_fast	setup_fast	ボール先行のカウントで、遅い球を決め球の候補に据えたうえで、ここは直球を見せる。	setup,finishSlow	fast	behind	two		カウント			
+新しい	R.setup_fast/104	R.setup_fast	setup_fast	ストライク先行のいま、決め球には遅い球を考えているので、その布石として直球を見せる。	setup,finishSlow	fast	ahead			カウント			
+新しい	R.seq_finish_reserve/103	R.seq_finish_reserve	seq_finish_reserve	ボール先行のカウントで、決め球を使う条件はまだ整わないので、先に{pitch}でカウントを立て直す。	setup	reserve	behind	two		カウント			
+新しい	R.best_pitch/102	R.best_pitch	best_pitch	ボール先行のカウントでも、{pitcher}が得意とする{pitch}の球質を頼りに勝負する。	knownWeapon	weapon	behind	two		カウント・打者の傾向			
+新しい	R.best_pitch/104	R.best_pitch	best_pitch	ストライク先行の場面で、{pitcher}の得意な{pitch}を使い、球質の良さで押していく。	knownWeapon	weapon	ahead			カウント・打者の傾向			
+新しい	R.first_pitch_probe/104	R.first_pitch_probe	first_pitch_probe	同点で迎えたこの打者の初球は、対戦の情報がまだ少ないので、{pitch}を使って反応を確かめる。	first,sparse	probe	tie			観測（まだ分からない）・カウント・点差・打者の傾向	観測（まだ分からない）		
+新しい	R.bat_contact_vs_power/105	R.bat_contact_vs_power	bat_contact_vs_power	ボール先行のカウントで、空振りで決めにいくのは難しい打者と見て、打球を弱くできる{pitch}を投げる。	contact	soft	behind	two		カウント・打者の傾向			
+新しい	R.power_hitter/101	R.power_hitter	power_hitter	追い込んではいるが、相手は長打力のある打者なので、長打になりにくいコースを選んで投げる。	power	tail	two			カウント・打者の傾向			
+新しい	R.power_hitter/102	R.power_hitter	power_hitter	長打力の高い打者なので、初球は長打を浴びにくいコースを選んで入る。	power	tail	first			カウント・打者の傾向			
+新しい	R.power_hitter/105	R.power_hitter	power_hitter	ストライク先行のカウントでも、相手の長打力の高さを考え、長打になりにくいコースへ投げさせる。	power	tail	ahead	two		カウント			
+新しい	R.two_strike_chase/103	R.two_strike_chase	two_strike_chase	前の球の空振りで追い込み、2ストライクからは空振りが見込めるため、ゾーン外に{pitch}を投げる。	two	outside,whiff	prevResult=swing			前の球・カウント・打者の傾向	前の球		
+新しい	R.big_lead/101	R.big_lead	big_lead	ボール先行だが点差には余裕があるので、四球を避けて早めに決着をつけにいく。	big	strike,finish	behind	two		カウント・点差			
+新しい	R.big_lead/105	R.big_lead	big_lead	終盤で点差にはまだ余裕があるので、四球を出さないことを優先し、早い決着を目指す。	big	strike,finish	late			点差・イニング・終盤			
+新しい	R.run_scoring_position_gap/101	R.run_scoring_position_gap	run_scoring_position_gap	二塁に走者がいるので、長打で還される危険を考え、強い打球になりにくい{pitch}を選ぶ。	scoring	tail	r2			走者			
+新しい	R.run_scoring_position_gap/103	R.run_scoring_position_gap	run_scoring_position_gap	走者{runners}で追い込んだが、長打で走者を還されないよう、強い打球を防ぐ{pitch}を選択する。	scoring	tail	two			カウント・走者			
+新しい	R.run_scoring_position_gap/105	R.run_scoring_position_gap	run_scoring_position_gap	ボール先行のカウントで、塁上の走者を長打で返されないよう、打球を強くさせない{pitch}を選ぶ。	scoring	tail	behind	two		カウント・走者			
+新しい	R.low_ground/101	R.low_ground	low_ground	追い込んだ場面で、低めに投げればゴロになりやすいと見て、{pitch}を低めに投げて打ち取る。	grounder	low,ground	two			カウント			
+新しい	R.low_ground/104	R.low_ground	low_ground	ボール先行のカウントだが、低めならゴロが見込めるので、低めに{pitch}を投げて打たせて取る。	grounder	low,ground	behind	two		カウント			
+新しい	R.low_ground/105	R.low_ground	low_ground	低めに集めればゴロが見込めるため、初球から低めを突いて{pitch}で打ち取りにいく。	grounder	low,ground	first			カウント			
+新しい	R.count_11_value/102	R.count_11_value	count_11_value	前の球がボール球で{count}になったが、次でストライクを奪えば主導権を握りやすいので、{pitch}で投手主導のカウントを目指す。	c11	strike	prevResult=ball			前の球・カウント	前の球		
+新しい	R.count_11_value/103	R.count_11_value	count_11_value	前の球のファウルでカウントが並び、ここでストライクを取れば打席の主導権を握りやすいので、{pitch}を選ぶ。	c11	strike	prevResult=foul			前の球・カウント	前の球		
+新しい	R.ahead_attack/101	R.ahead_attack	ahead_attack	{count}とストライクが先行したので、投手が主導権を握っているうちに{pitch}で早くもう一つストライクを取る。	ahead	strike	cnt=0-1			カウント			
+新しい	R.ahead_attack/102	R.ahead_attack	ahead_attack	前の球で見逃しのストライクを取り、ストライク先行で投手が主導しているので、{pitch}で早めに次のストライクを取る。	ahead	strike	prevResult=strike	two		前の球・カウント	前の球		
+新しい	R.count_02_edge_finish/102	R.count_02_edge_finish	count_02_edge_finish	前の球で空振りを奪ってボールを使える余裕ができたので、長打の危険を抑えるため、際の{pitch}で決めにいく。	c02	edge,finish	prevResult=swing			前の球・打者の傾向	前の球		
+新しい	R.early_plan/102	R.early_plan	early_plan	追い込んだ場面でも、序盤で打者のデータは少ないので、反応を確かめて次の打席への材料にする。	early,sparse	probe	two			カウント・イニング・終盤・打者の傾向			
+新しい	R.yan_pitcher/101	R.yan_pitcher	yan_pitcher	追い込んだ場面で、投手の持ち味と後ろを守る野手の力がかみ合う候補を選ぶ。	goodDefense	soft	two			カウント			
+新しい	R.bat_on_deck_comparison/103	R.bat_on_deck_comparison	bat_on_deck_comparison	ボール先行のカウントで、次の打者も含めた失点の危険を比較し、目の前の打者に{pitch}を投げる。	deckDiff	deck	behind	two		カウント・点差・打者の傾向			
+新しい	R.run_first_twoouts/101	R.run_first_twoouts	run_first_twoouts	二死走者{runners}で追い込み、打者一人を打ち取れば終わる場面なので、仕留めにいく{pitch}を選ぶ。	firstBase,twoOut	finish	two			カウント・走者・アウト・打者の傾向			
+新しい	R.run_first_twoouts/104	R.run_first_twoouts	run_first_twoouts	二死で一塁に走者がいるが、打者一人を打ち取れば終わるので、初球から仕留めにいく{pitch}を選ぶ。	firstBase,twoOut	finish	first			カウント・走者・アウト・打者の傾向			
+新しい	R.fatigue_command/101	R.fatigue_command	fatigue_command	3ボールのいま、疲労で制球が落ちるおそれがあるため、制球の負担が小さい球を要求する。	tired	wield	three			カウント・投手の状態			
+新しい	R.abe_01_finish_shortcut/102	R.abe_01_finish_shortcut	abe_01_finish_shortcut	前の球で見逃しのストライクを取り、ここは布石を積む必要はないと見て、{pitch}を使って積極的に打ち取りにいく。	c01,shortcut	finish	prevResult=strike			前の球・カウント	前の球		
+新しい	R.abe_power_override/101	R.abe_power_override	abe_power_override	ボール先行のカウントで、早く勝負したくても甘い球は要求せず、長打になりにくい{pitch}へ変える。	power,unsafe	tail	behind	two		カウント			
+新しい	R.yan_ground/101	R.yan_ground	yan_ground	追い込んだ場面で、ゴロを打たせる投手の持ち味を生かし、低めに投げさせる。	grounder	ground,low	two			カウント			
+新しい	R.abe_no_waste/102	R.abe_no_waste	abe_no_waste	前の球はファウルで、追い込んだこの場面では、無駄な遊び球を使わずに打者と勝負する。	two	finish	prevResult=foul			前の球・カウント・打者の傾向	前の球		
+新しい	R.nis_route_skip_inefficient/102	R.nis_route_skip_inefficient	nis_route_skip_inefficient	ボール先行のカウントで、決め球までに一球挟む利点は小さいので、{pitch}でそのまま勝負する。	shortcut	finish	behind	two		カウント			
+新しい	R.runner_second_hold/101	R.runner_second_hold	runner_second_hold	無死で二塁に走者がいるので、先の塁へ進めさせないよう、進塁打になりにくい球を選ぶ。	second,beforeTwo	whiff	outs=0			走者・アウト			
+新しい	R.runner_second_hold/102	R.runner_second_hold	runner_second_hold	一死で二塁に走者がいるので、進塁を許さないよう、進塁打を打たれにくい球を要求する。	second,beforeTwo	whiff	outs=1			走者・アウト			
+新しい	R.abe_lead/101	R.abe_lead	abe_lead	3点以上リードした場面の初球は、点差と球数を考え、まずストライクを取ることを優先する。	big	strike	first			カウント・点差・投手の状態			
+新しい	R.abe_lead/102	R.abe_lead	abe_lead	ボール先行のカウントだが、リードしている点差と球数を考慮し、ストライクを取ることを優先する。	big	strike	behind	two		カウント・点差・投手の状態			
+新しい	R.yan_weak/101	R.yan_weak	yan_weak	追い込んだ場面で、打球を弱くできる見込みのある球を優先して投げる。	contact	soft	two			カウント			
+新しい	R.recv_steal_block_tradeoff/101	R.recv_steal_block_tradeoff	recv_steal_block_tradeoff	追い込んだ場面で、走者への備えと後逸の防止を両方評価し、捕球後の処理とも両立できる{pitch}を選ぶ。	fastRunner	throwReady,block	two			カウント・走者			
+新しい	R.ish_block_confidence/101	R.ish_block_confidence	ish_block_confidence	追い込んだ場面で、低めの球も捕手が止められると見て、投手の得意な低めの{pitch}で攻める。	goodBlock,dropWeapon	low,weapon	two			カウント・打者の傾向			
+新しい	R.run_slow_first/101	R.run_slow_first	run_slow_first	追い込んだ場面で、走者を警戒する必要は比較的小さいと推定し、打者に有効な{pitch}を優先して選ぶ。	slowRunner	finish	two			カウント・走者・打者の傾向			
+新しい	R.fur_uncertain/101	R.fur_uncertain	fur_uncertain	追い込んではいるが、打者についての推定はまだ不確かなので、危険の小さい球を選んで様子を観察する。	sparse	probe	two			カウント・打者の傾向			
+新しい	R.nis_route/102	R.nis_route	nis_route	ボール先行のカウントで、複数の配球の道筋を比べ、より安全な道を選ぶ。	setup	path	behind	two		カウント			
+新しい	R.fatigue_lead/101	R.fatigue_lead	fatigue_lead	追い込んだ場面で、点差に余裕があり投手の疲れも考えて、四球を出さずに球数を少なく抑える。	tired,big	in,finish	two			カウント・点差・投手の状態			
+新しい	R.fatigue_lead/102	R.fatigue_lead	fatigue_lead	3ボールになったが点差には余裕があるので、投手の消耗も考え、四球を避けて球数を抑える。	tired,big	in,finish	three			カウント・点差・投手の状態			
+新しい	R.tsu_weapon/101	R.tsu_weapon	tsu_weapon	追い込んだ場面で、{pitcher}が持つ固有の決め球を配球の軸に据える。	knownWeapon	weapon	two			カウント			
+新しい	R.one_out_third/101	R.one_out_third	one_out_third	三塁に走者がいる一死で追い込み、犠牲フライを防ぐため、空振りか浅い打球を狙う。	oneOut,third	whiff	two			カウント・走者・アウト・打者の傾向			
+新しい	R.tsu_new_pitcher_repertoire/101	R.tsu_new_pitcher_repertoire	tsu_new_pitcher_repertoire	投手が代わった直後の初球なので、前の投手での決め球の計画は捨て、新しい投手の武器である{pitch}を軸にする。	newPitcher	weapon	newPitcher,first			投手交代・カウント	投手交代		
+新しい	R.agree_catcher_retain/105	R.agree_catcher_retain	agree_catcher_retain	初球のサインに投手が首を振ったが、代案より捕手の候補が有効と判断し、要求を通して{pitch}で合意する。	catcherRetain	retained	first,kept			カウント・打者の傾向			
+新しい	R.abe_inside/103	R.abe_inside	abe_inside	ボールが先行したカウントで、内角に勝負どころがあると評価し、{pitch}を要求する。	opportunity	inner	behind	two		カウント			
+新しい	R.fur_joint_shrink/106	R.fur_joint_shrink	fur_joint_shrink	ボール先行のカウントで、球種とコースの組合せごとの標本が少ない点を考え、期待値を高く見すぎずに{pitch}を選択する。	sparse	priorBlend	behind	two		カウント・点差・打者の傾向			
+新しい	R.safe_unknown_not_claim/104	R.safe_unknown_not_claim	safe_unknown_not_claim	前の球はファウルだったが、打者の狙いを裏付けるにはまだ情報が足りないので、投手の能力を基準に{pitch}を要求する。	sparse	wield	prevResult=foul			前の球・打者の傾向	前の球		
+新しい	R.field_park_hr/104	R.field_park_hr	field_park_hr	追い込んだ場面でも、この球場では長打が出やすいので、被弾のリスクが小さい{pitch}を選ぶ。	hitterPark	tail	two			カウント			
+新しい	R.field_park_hr/105	R.field_park_hr	field_park_hr	本塁打の出やすい球場でカウントもボール先行なので、一発のリスクを避けられる{pitch}を選ぶ。	hitterPark	tail	behind	two		カウント・走者			
+新しい	R.field_park_hr/106	R.field_park_hr	field_park_hr	終盤の僅差で、しかも長打が出やすい球場なので、本塁打を打たれにくい{pitch}を選択する。	hitterPark	tail	late,close			走者・イニング・終盤			
+新しい	R.outside_contact/101	R.outside_contact	outside_contact	2ストライクと追い込み、外角なら打球が弱くなる見込みがあるので、外で打ち取りにいく。	contact	outer,soft	two			カウント			
+新しい	R.agree_limit_fallback/102	R.agree_limit_fallback	agree_limit_fallback	追い込んだ場面で首振りが二度続いたので、これ以上の交渉より安全な候補を優先し、見直した{pitch}で合意する。	maxRounds	retained	maxRounds,two	kept,zoneOnly		カウント・打者の傾向			
+新しい	R.agree_limit_fallback/103	R.agree_limit_fallback	agree_limit_fallback	初球のサインに二度首を振られて交渉は上限に達したので、合意形成を続けるより安全な策として、{pitch}を選び直して合意する。	maxRounds	retained	maxRounds,first	kept,zoneOnly		前の前の球・続いている・カウント・打者の傾向	前の前の球・続いている		
+新しい	R.agree_limit_fallback/105	R.agree_limit_fallback	agree_limit_fallback	ボール先行のなかで首振りが上限に達したので、交渉を続けず、安全な候補を再評価して{pitch}で合意する。	maxRounds	retained	maxRounds,behind	two		前の前の球・続いている・カウント・打者の傾向	前の前の球・続いている		
+新しい	R.recv_frame_side/101	R.recv_frame_side	recv_frame_side	追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、{zone}へ{pitch}を投げさせる。	goodFrame	sideEdge	two			カウント・打者の傾向			
+新しい	R.recv_frame_side/102	R.recv_frame_side	recv_frame_side	ボール先行のカウントだが、左右の際に見逃しストライクを取れる見込みがあるので、{zone}を狙う{pitch}を使う。	goodFrame	sideEdge	behind	two		カウント			
+新しい	R.high_fast/102	R.high_fast	high_fast	フルカウントで、高めの直球は空振りを取れる見込みがあるので、高めの速球で勝負する。	two	high,fast	cnt=3-2			カウント・打者の傾向			
+新しい	R.high_fast/104	R.high_fast	high_fast	ストライク先行で追い込んでおり、直球の高めなら空振りが取れる見込みなので、高めの速球を選ぶ。	two	high,fast	ahead			カウント・打者の傾向			
+新しい	R.tan_setup/103	R.tan_setup	tan_setup	カウントはボール先行だが、次に使う決め球を生かすため、先に違う軌道の球を見せる。	setup	setupShape	behind	two		カウント			
+新しい	R.two_out_batter/102	R.two_out_batter	two_out_batter	二死から追い込み、進塁よりも目の前の打者をアウトにすることを重く見て、仕留める球を選ぶ。	twoOut	finish	two			カウント・走者・アウト・打者の傾向			
+新しい	R.two_out_batter/104	R.two_out_batter	two_out_batter	二死で走者は得点圏だが、ここは進塁打の心配より打者のアウトが重要なので、打ち取る球を選ぶ。	twoOut	finish	r2			走者・アウト・打者の傾向			
+新しい	R.two_out_batter/105	R.two_out_batter	two_out_batter	二死で迎えた打者への初球は、進塁打を防ぐことより打者のアウトが重要なので、仕留める球を優先する。	twoOut	finish	first			カウント・走者・アウト・打者の傾向			
+新しい	R.safe_candidate_tie/101	R.safe_candidate_tie	safe_candidate_tie	初球の有力候補は期待損失がほぼ横並びなので、捕手の配球方針に従って{pitch}を選ぶ。	tie	styleFit	first			カウント・打者の傾向			
+新しい	R.safe_candidate_tie/102	R.safe_candidate_tie	safe_candidate_tie	2ストライクで、有力な候補どうしの期待損失の差は小さいので、配球方針に沿う{pitch}を選ぶ。	tie	styleFit	two			カウント・打者の傾向			
+新しい	R.safe_candidate_tie/103	R.safe_candidate_tie	safe_candidate_tie	ボール先行のカウントで、候補の期待損失に大差がないため、捕手の方針どおり{pitch}を選ぶ。	tie	styleFit	behind	two		カウント・打者の傾向			
+新しい	R.command_miss_cost/101	R.command_miss_cost	command_miss_cost	カウントが悪い状況で、失投が長打になるリスクも高いので、甘いコースに抜けにくい要求を優先する。	power	tail	behind			カウント			
+新しい	R.command_miss_cost/103	R.command_miss_cost	command_miss_cost	追い込んでいても、失投すれば長打を浴びるリスクが高いので、甘いところへ入りにくい要求を選ぶ。	power	tail	two			カウント			
+新しい	R.trailing/103	R.trailing	trailing	ボールが先行しているカウントで、追加点を防ぐため、四球や安打で出塁されにくい球を選ぶ。	behind	balanced	behind	two		カウント・走者・点差			
+新しい	R.runner_first_dp/102	R.runner_first_dp	runner_first_dp	一死で一塁に走者がいてゲッツーを取れる場面なので、打者にゴロを打たせる球を選ぶ。	dp	low,ground	outs=1			走者・アウト・打者の傾向			
+新しい	R.runner_first_dp/103	R.runner_first_dp	runner_first_dp	無死で一塁に走者がいて、併殺でアウトを二つ取れる可能性があるので、ゴロを狙う。	dp	low,ground	outs=0			走者・アウト			
+新しい	R.runner_first_dp/104	R.runner_first_dp	runner_first_dp	追い込んだ場面で一塁に走者がいるので、併殺を意識してゴロを狙う。	dp	low,ground	two			カウント・走者			
+新しい	R.agree_trust_not_override/101	R.agree_trust_not_override	agree_trust_not_override	投手が一度首を振ったので、その希望を尊重しながら危険性も比べ、許容できる範囲の{pitch}で合意する。	rejectedRisk	retained	reject=1			打者の傾向			
+新しい	R.agree_trust_not_override/102	R.agree_trust_not_override	agree_trust_not_override	ボール先行での首振りに対し、投手の希望は尊重しつつリスクも比較して、許容範囲に収まる{pitch}で合意する。	rejectedRisk	retained	behind,reject=1	two		カウント・打者の傾向			
+新しい	R.one_out_dp/103	R.one_out_dp	one_out_dp	一死で一塁に走者がいる場面の初球は、ゲッツーを取れる状況なので、低めを使ってゴロを打たせにいく。	oneOut,dp	low,ground	first			カウント・走者・アウト			
+新しい	R.runner_third_block/102	R.runner_third_block	runner_third_block	2ストライクでも三塁に走者がいるので、後逸の危険を避けて捕りやすい球を選ぶ。	third	block	two			カウント・走者			
+新しい	R.runner_third_block/103	R.runner_third_block	runner_third_block	満塁で三塁にも走者がいて後逸のリスクが高いので、捕手が捕球しやすい球を優先する。	third	block	loaded			走者			
+新しい	R.run_empty_block_relax/102	R.run_empty_block_relax	run_empty_block_relax	フルカウントでも走者がいないため後逸による進塁のリスクは小さく、三振を取りにいける{pitch}を選ぶ。	empty,two	drop,whiff	cnt=3-2			カウント・走者・打者の傾向			
+新しい	R.recv_block_good/102	R.recv_block_good	recv_block_good	追い込んだ場面で、捕手が低めの難しい球を止められる見込みがあるので、後逸を恐れずに{pitch}を使う。	runner,goodBlock	drop,low	two			カウント			
+新しい	R.recv_block_good/103	R.recv_block_good	recv_block_good	三塁に走者がいても、低めの難しい球なら捕手が止められる見込みなので、後逸の危険を許容して{pitch}を投げる。	runner,goodBlock	drop,low	r3			走者			
+新しい	R.count_22_walk_tradeoff/102	R.count_22_walk_tradeoff	count_22_walk_tradeoff	前の球はファウルで、三振の機会と、次にボールを出したときの負担を比べ、制球の利く{pitch}で勝負する。	c22	balanced	prevResult=foul			前の球・打者の傾向・投手の状態	前の球		
+新しい	R.field_infield/103	R.field_infield	field_infield	追い込んだ場面で併殺が取れる状況なので、内野の守備を生かせるよう、ゴロを誘いやすい球を使う。	dp,goodDefense	ground	two			カウント・走者			
+新しい	R.count_01_no_free_ball/102	R.count_01_no_free_ball	count_01_no_free_ball	前の球で見逃しのストライクを取ったので、無駄に外さず、{pitch}でさらにカウントを進める。	c01	strike	prevResult=strike			前の球・カウント	前の球		
+新しい	R.count_01_no_free_ball/103	R.count_01_no_free_ball	count_01_no_free_ball	前の球は空振りで、ストライク先行のカウントをもう一歩進めるため、外す球は使わず{pitch}で攻める。	c01	strike	prevResult=swing			前の球・カウント・打者の傾向	前の球		
+新しい	R.count_01_no_free_ball/104	R.count_01_no_free_ball	count_01_no_free_ball	前の球はファウルで、先行したカウントをさらに良くできる場面なので、無意味に外さず{pitch}を投げる。	c01	strike	prevResult=foul			前の球・カウント	前の球		
+新しい	R.pitch_new_reliever_unknown/102	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	救援の投手は今日の状態がまだ見えないので、この打者への初球は制球しやすい{pitch}で状態を確かめる。	reliever,sparse	probe	first,relFirst			投手交代・観測（まだ分からない）・カウント・打者の傾向・投手の状態	投手交代・観測（まだ分からない）		
+新しい	R.pitch_new_reliever_unknown/103	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	ストライク先行のカウントで、救援で上がった投手の当日の状態がつかめていないため、制球しやすい{pitch}から確認する。	reliever,sparse	probe	ahead,relFirst			投手交代・観測（まだ分からない）・カウント・投手の状態	投手交代・観測（まだ分からない）		
+新しい	R.late_close/103	R.late_close	late_close	終盤の同点の場面は失点の影響が大きいので、長打になるリスクを抑えにいく。	close	tail	tie			点差・イニング・終盤			
+新しい	R.recv_frame_fatigue/102	R.recv_frame_fatigue	recv_frame_fatigue	2ストライクのカウントで、捕手の疲労が捕球に及ぼす影響を考え、際どい判定に依存しない{pitch}を選ぶ。	tiredCatcher	in,command	two			カウント・投手の状態・球審			
+新しい	R.abe_02_edge_attack/102	R.abe_02_edge_attack	abe_02_edge_attack	前の球で空振りを奪って追い込んだので、甘くならない際への{pitch}で早めに勝負を決める。	c02	edge,finish	prevResult=swing			前の球・カウント・打者の傾向	前の球		
+新しい	R.abe_02_edge_attack/103	R.abe_02_edge_attack	abe_02_edge_attack	前の球で見逃しのストライクを取り、追い込んだこのカウントのうちに、甘くならない際へ{pitch}を投げて早めに決着をつける。	c02	edge,finish	prevResult=strike			前の球・カウント	前の球		
+新しい	R.score_lead_one_hr/102	R.score_lead_one_hr	score_lead_one_hr	走者のいない場面の初球だが、ソロ本塁打でも追いつかれる点差なので、一発の危険が小さい{pitch}を選ぶ。	oneLead,empty	tail	first			カウント・走者・点差			
+新しい	R.yan_runner/102	R.yan_runner	yan_runner	三塁に走者がいるので、その位置に応じて避けたい打球をあらかじめ設定しておく。	runner	soft	r3			走者			
+新しい	R.best_ground/101	R.best_ground	best_ground	一塁に走者がいる場面の初球は、ゴロを打たせやすい{pitch}を低めに投げ、打球を抑える。	dp	low,ground	first			カウント・走者			
+新しい	R.score_lead_three_empty/102	R.score_lead_three_empty	score_lead_three_empty	追い込んだ場面で走者はおらず、単打の失点への影響は小さいので、長打に注意しながら{pitch}で早めに打ち取る。	big,empty	finish	two			カウント・走者・点差			
+新しい	R.seq_setup_no_extra_pitch/101	R.seq_setup_no_extra_pitch	seq_setup_no_extra_pitch	ボール先行のカウントで、これ以上布石を重ねなくても決め球は通用する見込みなので、計画を縮めて{pitch}で勝負する。	setup,urgent	finish	behind	two		前の前の球・続いている・カウント	前の前の球・続いている		
+新しい	R.recv_block_bad/102	R.recv_block_bad	recv_block_bad	2ストライクでも、難しい低めの球は後逸のおそれが大きいので、処理しやすい{pitch}に切り替える。	runner,badBlock	block	two			カウント			
+新しい	R.run_first_third_dp/102	R.run_first_third_dp	run_first_third_dp	一・三塁の場面での初球は、併殺でイニング終了か失点の抑制を見込み、ゴロになりやすい{pitch}を使う。	firstThird,dp	ground	first			カウント・走者・点差			
+新しい	R.score_bullpen_cost/102	R.score_bullpen_cost	score_bullpen_cost	2ストライクのカウントで、控え投手の残りが少ないブルペンの負担を考え、無駄球にならない{pitch}を選ぶ。	thinPen	finish	two			カウント			
+新しい	R.tan_no_setup_high_leverage/101	R.tan_no_setup_high_leverage	tan_no_setup_high_leverage	初球から意識づけの球を挟むより、目の前のアウトを取ることが重要な場面なので、{pitch}で勝負する。	pressure,setup	finish	first			カウント・アウト			
+新しい	R.agree_pitcher_command_alt/101	R.agree_pitcher_command_alt	agree_pitcher_command_alt	投手が一度首を振って元の要求では制球に不安があると示したので、投げやすさを優先し、{pitch}で合意する。	rejectCommand	alt,command	reject=1			打者の傾向・投手の状態			
+新しい	G.limit_kept/101	G.limit_kept	agree_limit_fallback	首振りが上限の二度に達したので、協議を続けるより安全な候補を選ぶ形で再評価し、要求どおりの{pitch}で合意する。	maxRounds	retained	maxRounds,kept			前の前の球・続いている・打者の傾向	前の前の球・続いている		
+新しい	G.risk_limit/101	G.risk_limit	agree_reject_risky,agree_trust_not_override	首振りは上限の二度に達し、比べてみると投手の案は危険が許容範囲を超えるため、範囲内に収まる{pitch}で合意する。	rejectedRisk | rejectedRisk	retained | retained	maxRounds			打者の傾向			
+新しい	R.ahead_attack/201	R.ahead_attack	ahead_attack	ストライク先行で追い込んだので、主導権を握ったまま{pitch}で勝負を決めにいく。	ahead	strike	two			カウント			
+新しい	R.pitch_fork_high_avoid/202	R.pitch_fork_high_avoid	pitch_fork_high_avoid	追い込んでいても{pitch}は低めに要求する。高めに残れば長打を浴びるおそれがあるからだ。	hasFork	low,fork	reqLow,two			カウント			
+新しい	R.abe_ahead/201	R.abe_ahead	abe_ahead	ストライク先行のカウントを生かし、2ストライクから{pitch}で打ち取りにいく。	ahead	finish	two			カウント			
+新しい	R.height_avoid_hot/202	R.height_avoid_hot	height_avoid_hot	前の球で空振りを取ったあとも、打者の得意な高さを警戒し、より打たれにくいと見た高さを選ぶ。	hot	coolHeight	prevResult=swing			前の球・打者の傾向	前の球		
+新しい	R.height_avoid_hot/203	R.height_avoid_hot	height_avoid_hot	前の球で見逃しストライクを取ったところで、打者の得意な高さを警戒し、打たれにくいと見た高さへ要求する。	hot	coolHeight	prevResult=strike			前の球・カウント・打者の傾向	前の球		
+新しい	R.height_avoid_hot/204	R.height_avoid_hot	height_avoid_hot	前の球をファウルにされたあとは、打者が得意とする高さを警戒し、打たれにくいと見た高さで勝負する。	hot	coolHeight	prevResult=foul			前の球・打者の傾向	前の球		
+新しい	R.height_avoid_hot/205	R.height_avoid_hot	height_avoid_hot	前の球がボールになったあとも、観測した打者の得意な高さを警戒し、打たれにくいと見た高さを選ぶ。	hot	coolHeight	prevResult=ball			前の球・打者の傾向	前の球		
+新しい	R.seq_vertical_same_speed/202	R.seq_vertical_same_speed	seq_vertical_same_speed	前の球で空振りを取ったあと、その球とほぼ同じ速度帯の{pitch}を、コースを変えて使う。	last	sameSpeed,newBand	prevResult=swing			前の球・打者の傾向	前の球		
+新しい	R.seq_vertical_same_speed/203	R.seq_vertical_same_speed	seq_vertical_same_speed	前の球で見逃しストライクを取り、続けて速度帯の近い{pitch}を要求する。	last	sameSpeed,newBand	prevResult=strike			前の球・前の前の球・続いている・カウント	前の球・前の前の球・続いている		
+新しい	R.seq_vertical_same_speed/204	R.seq_vertical_same_speed	seq_vertical_same_speed	前の球をファウルにされたあとも、速度帯は大きく変えないまま{pitch}で攻める。	last	sameSpeed,newBand	prevResult=foul			前の球	前の球		
+新しい	R.seq_vertical_same_speed/205	R.seq_vertical_same_speed	seq_vertical_same_speed	前の球がボールになったあとは、速度帯をほぼ保ち、コースを移して{pitch}を要求する。	last	sameSpeed,newBand	prevResult=ball			前の球	前の球		
+新しい	R.tan_height/202	R.tan_height	tan_height	前の球で空振りを取ったあと、その球との組み合わせを重んじてこの球を選ぶ。	last	newBand	prevResult=swing			前の球・打者の傾向	前の球		
+新しい	R.tan_height/203	R.tan_height	tan_height	前の球で見逃しストライクを取り、続く一球は前の球との組み合わせで決める。	last	newBand	prevResult=strike			前の球・前の前の球・続いている・カウント	前の球・前の前の球・続いている		
+新しい	R.tan_height/204	R.tan_height	tan_height	前の球をファウルにされたあとも、前の球とのつながりを重んじてこの球を選ぶ。	last	newBand	prevResult=foul			前の球	前の球		
+新しい	R.tan_height/205	R.tan_height	tan_height	前の球がボールになったあとも、その球からの組み立てを優先してこの球を選ぶ。	last	newBand	prevResult=ball			前の球	前の球		
+新しい	R.seq_same_pitch_new_height/202	R.seq_same_pitch_new_height	seq_same_pitch_new_height	前の球で空振りを取った{pitch}を、コースを変えてもう一度要求する。	last	same,newBand	prevResult=swing			前の球・打者の傾向	前の球		
+新しい	R.seq_same_pitch_new_height/203	R.seq_same_pitch_new_height	seq_same_pitch_new_height	前の球で見逃しストライクを取った{pitch}を、今度はコースを変えて要求する。	last	same,newBand	prevResult=strike			前の球・カウント	前の球		
+新しい	R.seq_same_pitch_new_height/204	R.seq_same_pitch_new_height	seq_same_pitch_new_height	前の球でファウルにされた{pitch}を、別のコースへもう一度要求する。	last	same,newBand	prevResult=foul			前の球	前の球		
+新しい	R.seq_same_pitch_new_height/205	R.seq_same_pitch_new_height	seq_same_pitch_new_height	前の球でボールになった{pitch}を続け、今度はコースを移して要求する。	last	same,newBand	prevResult=ball			前の球・前の前の球・続いている	前の球・前の前の球・続いている		
+新しい	R.side_avoid_hot/301	R.side_avoid_hot	side_avoid_hot	前の球で空振りを取ったあとも、打者の得意な側を警戒し、より打たれにくいと見たコースを使う。	hot	cool	prevResult=swing			前の球・打者の傾向	前の球		
+新しい	R.side_avoid_hot/302	R.side_avoid_hot	side_avoid_hot	前の球で見逃しストライクを取ったところで、打者の得意な側を警戒して、打たれにくいと見たコースへ要求する。	hot	cool	prevResult=strike			前の球・カウント・打者の傾向	前の球		
+新しい	R.side_avoid_hot/303	R.side_avoid_hot	side_avoid_hot	前の球をファウルにされたあと、打者の得意な側を警戒し、打たれにくいと見たコースを選ぶ。	hot	cool	prevResult=foul			前の球・打者の傾向	前の球		
+新しい	R.side_avoid_hot/304	R.side_avoid_hot	side_avoid_hot	前の球がボールになったあとも、打者の得意な側を警戒して、打たれにくいと見たコースを使う。	hot	cool	prevResult=ball			前の球・打者の傾向	前の球		
+新しい	R.tsu_primary_block_tradeoff/311	R.tsu_primary_block_tradeoff	tsu_primary_block_tradeoff	一塁に走者がいて、主武器を後逸すれば進塁から失点につながる危険が大きいので、この球では主武器を要求しない。	dropWeapon,runner,badBlock	other	r1			走者・点差			
+新しい	R.tsu_primary_block_tradeoff/312	R.tsu_primary_block_tradeoff	tsu_primary_block_tradeoff	二塁に走者がいて、主武器を後逸すれば走者が進んで失点の危険が大きくなるので、この球では主武器を要求しない。	dropWeapon,runner,badBlock	other	r2			走者・点差			
+新しい	R.tsu_primary_block_tradeoff/313	R.tsu_primary_block_tradeoff	tsu_primary_block_tradeoff	三塁に走者がいて、主武器を後逸すればそのまま失点につながるので、この球では主武器を要求しない。	dropWeapon,runner,badBlock	other	r3			走者・点差			
+新しい	S.tan_finish/311	S.tan_finish	tan_finish	前の球は空振りで、前球の伏線を重んじるリードとして、ここまで重ねた布石を土台に、投手の主武器で決めにいく。	reached	weapon	cStyle=2,prevResult=swing			前の球・前の前の球・続いている・点差・打者の傾向	前の球・前の前の球・続いている		
+新しい	S.tan_finish/302	S.tan_finish	tan_finish	前の球は見逃しのストライクで追い込んだので、前球の伏線型のリードとして、積み上げてきた伏線の仕上げに投手の主武器を使う。	reached	weapon	cStyle=2,prevResult=strike,two			前の球・カウント・点差	前の球		
+新しい	S.tan_finish/303	S.tan_finish	tan_finish	前の球はファウルで、2ストライクのいま、前球の伏線を軸にした組み立てとして布石の段階を終え、投手の主武器で勝負する。	reached	weapon	cStyle=2,prevResult=foul,two			前の球・カウント	前の球		
+新しい	R.agree_new_battery/301	R.agree_new_battery	agree_new_battery	このバッテリーは組んだ回数が少ないので、初球は投手が得意と分かっている{pitch}から入る。	newPair	weapon	first			カウント・打者の傾向			
+新しい	R.early_plan/301	R.early_plan	early_plan	ストライク先行のカウントで、対戦情報が少ない序盤のうちに打者の反応を探り、その結果を次の打席へつなげる。	early,sparse	probe	ahead	two		カウント・イニング・終盤・打者の傾向			
+新しい	R.seq_same_zone_new_shape/301	R.seq_same_zone_new_shape	seq_same_zone_new_shape	前の球は外角だったので、同じ外角へ軌道の違う{pitch}を投げ、打者の対応を難しくする。	last	newShape,sameZone	prevOuter			前の球・打者の傾向	前の球		
+新しい	R.no_out_efficiency/301	R.no_out_efficiency	no_out_efficiency	アウトを取ることを第一に、初球から勝負にいく。無死なので走者を出したくない。	noneOut	finish	first			カウント・走者・アウト			
+新しい	R.tan_setup/301	R.tan_setup	tan_setup	{count}の平行カウントで、投手の主武器とは軌道の違う球を先に見せ、主武器を生かす布石にする。	setup	setupShape	cnt=1-1			カウント			
+新しい	R.tan_tunnel_setup/301	R.tan_tunnel_setup	tan_tunnel_setup	ストライク先行のうちに{pitch}を見せておき、あとで投手の主武器との軌道の違いを生かす。	setup	tunnel	ahead			カウント			
+新しい	R.tan_tunnel_setup/311	R.tan_tunnel_setup	tan_tunnel_setup	先に{pitch}を見せておき、{count}と並んだいまのうちに、投手の主武器との軌道の違いを生かす下地を作る。	setup	tunnel	cnt=1-1			カウント			
+新しい	R.seq_finish_reserve/311	R.seq_finish_reserve	seq_finish_reserve	主武器はまだ温存し、{count}から{pitch}で投手が主導できる形を作る。	setup	reserve	cnt=1-1			カウント			
+新しい	R.nis_finish/301	R.nis_finish	nis_finish	ストライク先行で追い込んだので、打ち取りたい結果から逆算し、投手の主武器で勝負する。	two	weapon	ahead			カウント			
+新しい	R.nis_finish/302	R.nis_finish	nis_finish	{count}まで来たところで、打ち取りたい結果から逆算し、投手の主武器で決めにいく。	two	weapon	cnt=2-2			カウント			
+新しい	R.nis_finish/303	R.nis_finish	nis_finish	フルカウントでも、打ち取りたい結果から逆算して、最後は投手の主武器で勝負する。	two	weapon	cnt=3-2			カウント			
+新しい	R.tsu_weapon/301	R.tsu_weapon	tsu_weapon	打席の初球から、{pitcher}固有の決め球を配球の軸に置いて、この打者への組み立てを始める。	knownWeapon	weapon	first			カウント・打者の傾向			
+新しい	R.tsu_weapon/302	R.tsu_weapon	tsu_weapon	カウントがストライク先行なので、{pitcher}固有の決め球を使ってさらに押していく。	knownWeapon	weapon	ahead	two		カウント			
+新しい	R.tsu_weapon/303	R.tsu_weapon	tsu_weapon	ボール先行でも逃げずに、{pitcher}が持つ固有の決め球を軸に勝負する。	knownWeapon	weapon	behind	two		カウント			
+新しい	R.tsu_weapon/304	R.tsu_weapon	tsu_weapon	{count}の平行カウントで、{pitcher}固有の決め球を配球の中心に置く。	knownWeapon	weapon	cnt=1-1			カウント			
+新しい	R.tsu_secondary_setup/301	R.tsu_secondary_setup	tsu_secondary_setup	ストライク先行のうちに、主武器への意識を利用して、第二の決め球へつなぐ{pitch}を選ぶ。	adapted,secondWeapon	secondSetup	ahead			カウント			
+新しい	R.tsu_secondary_setup/311	R.tsu_secondary_setup	tsu_secondary_setup	{count}でも、主武器への意識を利用して、第二の決め球へつなぐ{pitch}を使う。	adapted,secondWeapon	secondSetup	behind			カウント			
+新しい	R.tsu_secondary_setup/304	R.tsu_secondary_setup	tsu_secondary_setup	{count}と追い込んだ場面で、主武器への意識を利用し、第二の決め球へつなぐ{pitch}を選ぶ。	adapted,secondWeapon	secondSetup	cnt=2-2			カウント			
+新しい	R.seq_tunnel_pair/301	R.seq_tunnel_pair	seq_tunnel_pair	打席の初球から、主武器と横の曲がりが近く落ち方の違う{pitch}を見せ、見極めを難しくする。	setup	tunnel	first			カウント			
+新しい	R.seq_tunnel_pair/302	R.seq_tunnel_pair	seq_tunnel_pair	ストライク先行のうちに、主武器と横の曲がりが近く落ち方の違う{pitch}を使い、見分けを難しくする。	setup	tunnel	ahead			カウント			
+新しい	R.seq_tunnel_pair/303	R.seq_tunnel_pair	seq_tunnel_pair	{count}から、主武器と横の曲がりが近く落ち方の異なる{pitch}を選び、見分けをつけにくくする。	setup	tunnel	behind			カウント			
+新しい	R.seq_tunnel_pair/304	R.seq_tunnel_pair	seq_tunnel_pair	{count}の平行カウントで、主武器と横の曲がりが近く落ち方の異なる{pitch}を使い、見極めを難しくする。	setup	tunnel	cnt=1-1			カウント			
+新しい	R.read_low/301	R.read_low	read_low	打席の初球は、打者が低めの変化球を警戒している可能性を考え、高めに要求する。	lowRead	high	reqHigh,first			カウント・打者の傾向			
+新しい	R.read_low/302	R.read_low	read_low	ストライク先行で、低めの変化球を警戒している可能性のある打者に、高めを突く。	lowRead	high	reqHigh,ahead			カウント・打者の傾向			
+新しい	R.read_low/303	R.read_low	read_low	{count}から、打者が低めの変化球を警戒している可能性を考え、高めで攻める。	lowRead	high	reqHigh,behind			カウント・打者の傾向			
+新しい	R.read_low/304	R.read_low	read_low	{count}の平行カウントで、打者は低めの変化球を警戒している可能性があるとみて、高めを選ぶ。	lowRead	high	reqHigh,cnt=1-1			カウント・打者の傾向			
+新しい	R.read_low/305	R.read_low	read_low	{count}の平行カウントで、高めに要求する。打者が低めの変化球を警戒している可能性があるからだ。	lowRead	high	reqHigh,cnt=2-2			カウント・打者の傾向			
+新しい	R.pitch_fork_high_avoid/301	R.pitch_fork_high_avoid	pitch_fork_high_avoid	打席の初球から、{pitch}は低めに要求する。高めに浮くと長打を浴びやすいからだ。	hasFork	low,fork	reqLow,first			カウント			
+新しい	R.pitch_fork_high_avoid/302	R.pitch_fork_high_avoid	pitch_fork_high_avoid	ストライク先行の場面で、{pitch}は低めに要求する。高めに抜ければ長打を浴びやすい。	hasFork	low,fork	reqLow,ahead	two		カウント			
+新しい	R.pitch_fork_high_avoid/303	R.pitch_fork_high_avoid	pitch_fork_high_avoid	{count}から{pitch}を低めに要求する。高めに残ると長打のおそれがある。	hasFork	low,fork	reqLow,behind	two		カウント			
+新しい	R.pitch_fork_high_avoid/304	R.pitch_fork_high_avoid	pitch_fork_high_avoid	{count}の平行カウントで、{pitch}を低めに要求する。高めに浮くと長打になりやすいからだ。	hasFork	low,fork	reqLow,cnt=1-1			カウント			
+新しい	R.change_to_break/331	R.change_to_break	change_to_break	ストライク先行のうちに、変化球の{pitch}を選んで打ち取りにいく。	lastChange	breaking	ahead			カウント			
+新しい	R.change_to_break/332	R.change_to_break	change_to_break	{count}でボール先行だが、変化球の{pitch}を選んで攻める。	lastChange	breaking	behind	two		カウント			
+新しい	R.change_to_break/333	R.change_to_break	change_to_break	{count}の並行カウントで、変化球の{pitch}を使っていく。	lastChange	breaking	cnt=1-1			カウント			
+新しい	R.change_to_break/334	R.change_to_break	change_to_break	{count}の勝負どころで、変化球の{pitch}を選んで勝負する。	lastChange	breaking	cnt=2-2			カウント			
+新しい	R.outside_to_inside/331	R.outside_to_inside	outside_to_inside	ストライク先行のこのカウントで、内角のコースを選んで攻めていく。	prevOuter	inner	ahead			カウント			
+新しい	R.outside_to_inside/332	R.outside_to_inside	outside_to_inside	{count}でボール先行だが、内角のコースを選んで攻めていく。	prevOuter	inner	behind	two		カウント			
+新しい	R.outside_to_inside/333	R.outside_to_inside	outside_to_inside	{count}の並行カウントで、内角のコースを選んで攻める。	prevOuter	inner	cnt=1-1			カウント			
+新しい	R.outside_to_inside/334	R.outside_to_inside	outside_to_inside	{count}の勝負どころで、内角のコースを選んで勝負する。	prevOuter	inner	cnt=2-2			カウント			
+新しい	R.early_swing/331	R.early_swing	early_swing	ストライク先行のうちに、緩い球を選んでタイミングを外しにいく。	earlySlow	slow	ahead			カウント・打者の傾向			
+新しい	R.early_swing/332	R.early_swing	early_swing	{count}でボール先行だが、緩い球を選んでタイミングを外す。	earlySlow	slow	behind	two		カウント・打者の傾向			
+新しい	R.early_swing/333	R.early_swing	early_swing	{count}の並行カウントで、緩い球を使ってタイミングを外す。	earlySlow	slow	cnt=1-1			カウント・打者の傾向			
+新しい	R.early_swing/334	R.early_swing	early_swing	{count}の勝負どころで、緩い球を選んでタイミングを外しにいく。	earlySlow	slow	cnt=2-2			カウント・打者の傾向			
+新しい	R.slow_again/331	R.slow_again	slow_again	ストライク先行のうちに、球速の遅い球で攻めて打ち取りにいく。	earlySlow	slow	ahead			カウント			
+新しい	R.slow_again/332	R.slow_again	slow_again	{count}でボール先行だが、球速の遅い球を選んで攻めていく。	earlySlow	slow	behind	two		カウント			
+新しい	R.slow_again/333	R.slow_again	slow_again	{count}の並行カウントで、球速の遅い球を選んで攻める。	earlySlow	slow	cnt=1-1			カウント			
+新しい	R.slow_again/334	R.slow_again	slow_again	{count}の勝負どころで、球速の遅い球で打ち取りにいく。	earlySlow	slow	cnt=2-2			カウント			
+新しい	R.change_to_break/322	R.change_to_break	change_to_break	3ボールになっても、前の球のチェンジアップのあとは変化球で攻める。	lastChange	breaking	prevType=ch,three			前の球・カウント	前の球		
+新しい	R.outside_to_inside/322	R.outside_to_inside	outside_to_inside	3ボールになっても、内角を選んで攻める。前の球は外角に投げている。	prevOuter	inner	prevOuter,three			前の球・カウント	前の球		
+新しい	R.pitch_new_reliever_unknown/313	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	{count}から、救援の投手の状態を確かめるため、制球しやすい{pitch}を選ぶ。	reliever,sparse	probe	behind	two		投手交代・カウント・投手の状態	投手交代		
+新しい	R.pitch_new_reliever_unknown/314	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	{count}で、救援の投手の状態を確かめるため、制球しやすい{pitch}を使う。	reliever,sparse	probe	cnt=1-1			投手交代・カウント・投手の状態	投手交代		
+新しい	R.pitch_new_reliever_unknown/315	R.pitch_new_reliever_unknown	pitch_new_reliever_unknown	{count}、救援の投手の状態を確かめるため、制球しやすい{pitch}で勝負する。	reliever,sparse	probe	cnt=2-2			投手交代・カウント・投手の状態	投手交代		
+新しい	R.bat_pinch_hitter/311	R.bat_pinch_hitter	bat_pinch_hitter	ストライク先行のうちに、事前の評価で有効とされる{pitch}をこの打者に使う。	pinch,sparse	film	ahead			カウント・打者の傾向			
+新しい	R.bat_pinch_hitter/312	R.bat_pinch_hitter	bat_pinch_hitter	{count}でボール先行だが、事前の評価で有効とされる{pitch}を選ぶ。	pinch,sparse	film	behind	two		カウント			
+新しい	R.bat_pinch_hitter/313	R.bat_pinch_hitter	bat_pinch_hitter	{count}の並行カウントで、事前の評価で有効とされる{pitch}を使う。	pinch,sparse	film	cnt=1-1			カウント			
+新しい	R.bat_pinch_hitter/314	R.bat_pinch_hitter	bat_pinch_hitter	{count}の勝負どころで、事前の評価で有効とされる{pitch}で勝負する。	pinch,sparse	film	cnt=2-2			カウント			
+新しい	S.hid_pinch/302	S.hid_pinch	hid_pressure	終盤の接戦なので、投手の立て直しを軸に、投手が実行できる球かどうかを重視して選ぶ。	pressure	wield	cStyle=7,close,late			イニング・終盤			
+新しい	S.ish_pinch/303	S.ish_pinch	ish_pressure_no_assume	終盤の接戦でも、投手の感覚を軸にした組み立てで、この場面だけで投手の不調と決めつけず、確認できている得意球{pitch}で勝負する。	pressure,sparse	weapon	cStyle=0,close,late			イニング・終盤・打者の傾向			
+新しい	R.ish_pressure_no_assume/302	R.ish_pressure_no_assume	ish_pressure_no_assume	追い込んだ場面で、緊迫した場面だけを理由に投手の不調と決めつけることはせず、確かめてある得意球の{pitch}で勝負する。	pressure,sparse	weapon	two			カウント・打者の傾向			
+新しい	R.ish_pressure/301	R.ish_pressure	ish_pressure	3ボールになっても、緊迫した場面なので、投手が無理なく投げ切れる候補を優先する。	pressure	wield	three			カウント			
+新しい	R.speed_reverse/311	R.speed_reverse	speed_reverse	この打者は遅い球に手を出すことが多いので、ストライク先行のうちに速い球で攻める。	slowRead	fast	ahead			カウント・打者の傾向			
+新しい	R.speed_reverse/312	R.speed_reverse	speed_reverse	{count}でボール先行だが、遅い球に手を出すことが多いこの打者には、速い球を選ぶ。	slowRead	fast	behind	two		カウント・打者の傾向			
+新しい	R.speed_reverse/313	R.speed_reverse	speed_reverse	{count}の並行カウントで、遅い球に手を出すことが多いこの打者に、速い球を使う。	slowRead	fast	cnt=1-1			カウント・打者の傾向			
+新しい	R.speed_reverse/314	R.speed_reverse	speed_reverse	追い込んだ場面で、遅い球に手を出すことが多いこの打者に、速い球で勝負する。	slowRead	fast	two			カウント・打者の傾向			
