@@ -19,7 +19,7 @@ D=out/off/$N
 [ -f $HD/ai-physics.js ] && cp $HD/ai-physics.js $D/headless/
 # 書類（md と小さい表だけ。写真・試験の生の出力は git の deliveries/CI4/ にある）
 P=$D/書類; mkdir -p $P
-cp $C/新要素報告_納品112.md $C/新要素報告_納品109.md $P/
+cp $C/新要素報告_納品112.md $C/新要素報告_納品108.md $P/
 for d in 本体B PRG2; do
   [ -d "$C/$d" ] || continue
   (cd "$C" && find "$d" -type f \( -name '*.md' -o -name '*.tsv' -o -name '*.txt' \) -size -2M -print0 | xargs -0 -I{} cp --parents {} $S/$P/)
