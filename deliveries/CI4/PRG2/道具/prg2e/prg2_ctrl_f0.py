@@ -39,7 +39,10 @@ for d in ('新4', '新5'):
             if l.split('\t')[iv] in have: out.append(l); kept_ov += 1
             else: skipped_ov += 1
         open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
-r = subprocess.run([sys.executable, '-I', os.path.join(here, 'prg2_build4.py'), base_eng, d0, m0, os.path.join(work, 'build'), '--dict', 'prg2-d2.5', '--new', '新,新2,新3,新4,新5'], capture_output=True, text=True)
+        # 文面の無いフォルダは組み立てが止める（「TSV が無い」）ので、しぼった上書きの表は 新3 の所に名前を変えて置き、新4・新5 は組み立てに渡さない（当てる順は 新3 の表のあと）
+        shutil.copyfile(p, os.path.join(d0, '新3', '上書き_zz_ctrl_' + d + '_' + os.path.basename(p)[len('上書き_'):]))
+    shutil.rmtree(os.path.join(d0, d))
+r = subprocess.run([sys.executable, '-I', os.path.join(here, 'prg2_build4.py'), base_eng, d0, m0, os.path.join(work, 'build'), '--dict', 'prg2-d2.5', '--new', '新,新2,新3'], capture_output=True, text=True)
 open(os.path.join(work, 'build4.log'), 'w', encoding='utf-8').write(r.stdout + r.stderr)
 if r.returncode != 0: sys.exit('STOP prg2_build4 の誤り（build4.log）')
 A = open(mod, encoding='utf-8').read().split('\n'); B = open(m0, encoding='utf-8').read().split('\n')
