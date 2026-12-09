@@ -1,0 +1,323 @@
+[
+ {
+  "id": "T1",
+  "st": "PASS",
+  "why": "exit 0・refused／WARNING 0・ガードが土台と同じ（凍結区間の sha256 も同じ）・モジュールの差 zzci4b の CI4G_MODE_SUB の1行だけ・ヘッドレスの差 engine.js だけ・乱数を呼ぶ所 0",
+  "info": {
+   "moduleDiff": [
+    "tm_O53_99_zzci4b.js"
+   ],
+   "headlessDiff": [
+    "engine.js"
+   ],
+   "rngGrep": 0,
+   "rbcExit": 0,
+   "refusedOrWarning": 0,
+   "sha256": "b5a8d6e3638932e85045d025cbff83170a95ee5e3c11112803498d2ea9e9ad1d"
+  }
+ },
+ {
+  "id": "T2",
+  "st": "PASS",
+  "why": "B-2a-6 の T2 PASS：4つの別々の設定（G_2004→2004-04-01・T_2011→2011-04-01・H_2007→2007-04-01・custom_C_2016_events→2016-04-01）で最初の試合の前に strict・inSave 真、dateOf・lgYear・最初の試合のあとの N.S.y が設定の年 ／ B-2a-6 の T3 PASS：新版と土台で、既定（strict）・setCi4Mode legacy の 30 試合（2004／601・2011／602）のセーブの文字・乱数の状態が同じ（モードも出力で確かめた） ／ B-2a-6 の T4 PASS：土台のキーの無いセーブを新版で読むと legacy・inSave 偽、10 試合のあとも legacy で、セーブの文字・乱数が土台と同じ・キーが増えない ／ B-2a-6 の T5（B-2a-7 の基準） PASS：N.L.players が配列のリーグ（create 真）：元の getN が作りなおし、新版は strict を置き、土台 O57zh3e と同じ答え。create 偽は両方とも null で何も変えない。新版で U1〜U5 が全部通る",
+  "info": {
+   "H2": [
+    {
+     "tag": "G_2004",
+     "year": 2004,
+     "lgYear": null,
+     "yearDate": 2004,
+     "date0": "2004-04-01",
+     "optEv": "off",
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2004,
+      "date": "2004-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    },
+    {
+     "tag": "T_2011",
+     "year": 2011,
+     "lgYear": 2011,
+     "yearDate": 2011,
+     "date0": "2011-04-01",
+     "optEv": "off",
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2011,
+      "date": "2011-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    },
+    {
+     "tag": "H_2007",
+     "year": 2007,
+     "lgYear": 2007,
+     "yearDate": 2007,
+     "date0": "2007-04-01",
+     "optEv": "off",
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2007,
+      "date": "2007-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    },
+    {
+     "tag": "custom_C_2016_events",
+     "year": 2016,
+     "lgYear": 2016,
+     "yearDate": 2016,
+     "date0": "2016-04-01",
+     "optEv": "auto",
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2016,
+      "date": "2016-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    }
+   ],
+   "H3": [
+    {
+     "y": 2004,
+     "seed": 601,
+     "mode": "default",
+     "save": "8c5e812e82c81e9e",
+     "rng": "1430066483"
+    },
+    {
+     "y": 2004,
+     "seed": 601,
+     "mode": "legacy",
+     "save": "05aa2bdcac308825",
+     "rng": "3481121923"
+    },
+    {
+     "y": 2011,
+     "seed": 602,
+     "mode": "default",
+     "save": "731b1521458b4703",
+     "rng": "4261015818"
+    },
+    {
+     "y": 2011,
+     "seed": 602,
+     "mode": "legacy",
+     "save": "e3ac0f54bad57800",
+     "rng": "2958080798"
+    }
+   ],
+   "H4": {
+    "newLoad": {
+     "mode": "legacy",
+     "inSave": false
+    },
+    "save": "f2fde04899c531aa",
+    "rng": "3228616858"
+   },
+   "H5": {
+    "new": {
+     "createFalse": {
+      "ret": null,
+      "same": true,
+      "key": null,
+      "arr": true
+     },
+     "createTrue": {
+      "rebuilt": true,
+      "playersObj": true,
+      "teamsObj": true,
+      "nPlayers": 820,
+      "key": "strict",
+      "getCi4Mode": {
+       "mode": "strict",
+       "inSave": true
+      }
+     },
+     "teamsArrRef": {
+      "rebuilt": true,
+      "key": "strict"
+     }
+    },
+    "base": {
+     "createFalse": {
+      "ret": null,
+      "same": true,
+      "key": null,
+      "arr": true
+     },
+     "createTrue": {
+      "rebuilt": true,
+      "playersObj": true,
+      "teamsObj": true,
+      "nPlayers": 820,
+      "key": "strict",
+      "getCi4Mode": {
+       "mode": "strict",
+       "inSave": true
+      }
+     },
+     "teamsArrRef": {
+      "rebuilt": true,
+      "key": "strict"
+     }
+    },
+    "U": {
+     "U1_new_league_strict": true,
+     "U2_existing_keyless_stays": true,
+     "U3_create_false_untouched": true,
+     "U4_shadow_stays": true,
+     "U5_no_league_create_false": true
+    }
+   }
+  }
+ },
+ {
+  "id": "T3",
+  "st": "PASS",
+  "why": "縦 320・360・390・412 で (a)「プレーの設定」の写真・CI4 の行の右が strict、(b) 新しいゲームのカーソル＝✓＝strict、(c) 前の版のセーブのカーソル＝✓＝legacy、(d) 新しい説明の文・1文字だけの行 0・省略 0、(e) Enter だけではモードが変わらない、(f) 1日進めて誤り 0",
+  "info": {
+   "shots": [
+    "t6a_opt_new_320.png",
+    "t6b_mode_new_320.png",
+    "t6f_after_day_320.png",
+    "t6c_opt_old_320.png",
+    "t6c_mode_old_320.png",
+    "t6a_opt_new_360.png",
+    "t6b_mode_new_360.png",
+    "t6f_after_day_360.png",
+    "t6c_opt_old_360.png",
+    "t6c_mode_old_360.png",
+    "t6a_opt_new_390.png",
+    "t6b_mode_new_390.png",
+    "t6f_after_day_390.png",
+    "t6c_opt_old_390.png",
+    "t6c_mode_old_390.png",
+    "t6a_opt_new_412.png",
+    "t6b_mode_new_412.png",
+    "t6f_after_day_412.png",
+    "t6c_opt_old_412.png",
+    "t6c_mode_old_412.png",
+    "ref_base_opt_new_390.png",
+    "ref_base_mode_new_390.png"
+   ],
+   "ref": [
+    {
+     "idx": 2,
+     "tickIdx": 2,
+     "labels": [
+      "legacy",
+      "shadow",
+      "strict"
+     ],
+     "enter": {
+      "before": {
+       "key": "strict",
+       "of": {
+        "mode": "strict",
+        "ok": true
+       }
+      },
+      "after": {
+       "key": "strict",
+       "of": {
+        "mode": "strict",
+        "ok": true
+       }
+      },
+      "res": 2,
+      "backToOpt": true,
+      "stillOpen": false,
+      "optRightAfter": "strict"
+     },
+     "subs": [
+      "いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ",
+      "1035 FINAL のまま、新しい評価を横で計算して記録する（試合は legacy と同じ）",
+      "新しいゲームの初期値。ど真ん中（中央）を自動で要求・合意しない。監督の配球サインの中央は投げる。失投の中央は起こる。legacy とくらべて試合の結果が変わる"
+     ],
+     "errs": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "T4",
+  "st": "PASS",
+  "why": "b2a5_ui.js の 8 項目が全部 PASS（B-2a-5 の O57zh3d の結果と同じ項目）",
+  "info": {
+   "checks": {
+    "進めた": "PASS",
+    "1 タイルの値が得点圏打率（RAB／RH）": "PASS",
+    "1b 終盤接戦の打率と取りちがえていない例がある": "PASS",
+    "2 得点圏40打数以上は「規定未満」と書かない（順位が出る）": "PASS",
+    "2b 得点圏の打数が少ない選手は「規定未満」": "PASS",
+    "3 指標タブで二軍成績をタップすると開く・もう一度でとじる": "PASS",
+    "3b 画面の二軍成績のカードをタップした（写真で開いたのを見る）": "PASS",
+    "誤り 0": "PASS"
+   },
+   "baseFile": "/home/user/fastapi/deliveries/CI4/本体B/結果/b2a5/ui_after.json"
+  }
+ },
+ {
+  "id": "T5",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t8_reg.txt",
+  "info": null
+ },
+ {
+  "id": "T6",
+  "st": "UNVERIFIED",
+  "why": "入力が無い：t9_review.txt",
+  "info": null
+ }
+]

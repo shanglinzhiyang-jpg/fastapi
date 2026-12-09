@@ -1,0 +1,5 @@
+11c11,12
+<   const okN = N => !!(N && typeof N === 'object' && N.L && typeof N.L === 'object' && N.L.players && typeof N.L.players === 'object' && N.L.teams && typeof N.L.teams === 'object');
+---
+>   const isO = v => !!v && typeof v === 'object' && !Array.isArray(v); // 元の getN の isObj と同じ判定（配列を除く。B-2a-6 G3）
+>   const okN = N => isO(N) && isO(N.L) && isO(N.L.players) && isO(N.L.teams);

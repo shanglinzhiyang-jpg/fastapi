@@ -1,0 +1,486 @@
+{
+ "tool": "b2a6_hl",
+ "ver": 1,
+ "hdNew": "headless171f",
+ "hdBase": "headless171e",
+ "games": 30,
+ "games4": 10,
+ "T2_newSeason_strict": true,
+ "T3_same_as_base": true,
+ "T4_old_save_legacy": true,
+ "U1_new_league_strict": true,
+ "U2_existing_keyless_stays": true,
+ "U3_create_false_untouched": true,
+ "U4_shadow_stays": true,
+ "U5_no_league_create_false": true,
+ "T5_okN": false,
+ "why": {
+  "T2_newSeason_strict": {
+   "distinct": true,
+   "cases": [
+    {
+     "tag": "G_2004",
+     "cfg": {
+      "team": "G"
+     },
+     "team": "G",
+     "year": 2004,
+     "wantEvents": false,
+     "lgYear": null,
+     "day": 2,
+     "date0": "2004-04-01",
+     "yearDate": 2004,
+     "optEv": "off",
+     "events": false,
+     "npbCfg": {
+      "lucky": "auto"
+     },
+     "warnings": [],
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2004,
+      "date": "2004-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    },
+    {
+     "tag": "T_2011",
+     "cfg": {
+      "team": "T",
+      "leagueYear": 2011
+     },
+     "team": "T",
+     "year": 2011,
+     "wantEvents": false,
+     "lgYear": 2011,
+     "day": 842,
+     "date0": "2011-04-01",
+     "yearDate": 2011,
+     "optEv": "off",
+     "events": false,
+     "npbCfg": {
+      "lucky": "auto"
+     },
+     "warnings": [],
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2011,
+      "date": "2011-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    },
+    {
+     "tag": "H_2007",
+     "cfg": {
+      "team": "H",
+      "leagueYear": 2007
+     },
+     "team": "H",
+     "year": 2007,
+     "wantEvents": false,
+     "lgYear": 2007,
+     "day": 362,
+     "date0": "2007-04-01",
+     "yearDate": 2007,
+     "optEv": "off",
+     "events": false,
+     "npbCfg": {
+      "lucky": "auto"
+     },
+     "warnings": [],
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2007,
+      "date": "2007-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    },
+    {
+     "tag": "custom_C_2016_events",
+     "cfg": {
+      "team": "C",
+      "name": "試験 監督",
+      "league": {
+       "G": 2016,
+       "T": 2016,
+       "D": 2016,
+       "YB": 2016,
+       "C": 2016,
+       "S": 2016,
+       "H": 2016,
+       "L": 2016,
+       "F": 2016,
+       "M": 2016,
+       "Bu": 2016,
+       "BW": 2016
+      },
+      "events": "on",
+      "luckyZone": true,
+      "games": 130,
+      "doubleHeader": true,
+      "ceDH": "on",
+      "extraInnings": 15
+     },
+     "team": "C",
+     "year": 2016,
+     "wantEvents": true,
+     "lgYear": 2016,
+     "day": 1442,
+     "date0": "2016-04-01",
+     "yearDate": 2016,
+     "optEv": "auto",
+     "events": true,
+     "npbCfg": {
+      "lucky": "on",
+      "dblh": "on",
+      "ceDH": "on",
+      "games": 130
+     },
+     "warnings": [],
+     "before": {
+      "mode": "strict",
+      "inSave": true,
+      "key": "strict",
+      "myGames": 0,
+      "Sy": null
+     },
+     "after": {
+      "mode": "strict",
+      "inSave": true,
+      "Sy": 2016,
+      "date": "2016-04-04",
+      "myGames": 2,
+      "gamesAdvanced": 2,
+      "advWarnings": [
+       "1試合の予定が2試合になった（シーズンの区切り）"
+      ]
+     }
+    }
+   ]
+  },
+  "T3_same_as_base": [
+   {
+    "y": 2004,
+    "seed": 601,
+    "mode": "default",
+    "new": {
+     "m0": "strict",
+     "i0": true,
+     "m1": "strict",
+     "i1": true,
+     "save": "8c5e812e82c81e9e",
+     "bytes": 9585995,
+     "rng": "1430066483",
+     "hasKey": true,
+     "myGames": 30,
+     "y": 2004
+    },
+    "base": {
+     "m0": "strict",
+     "i0": true,
+     "m1": "strict",
+     "i1": true,
+     "save": "8c5e812e82c81e9e",
+     "bytes": 9585995,
+     "rng": "1430066483",
+     "hasKey": true,
+     "myGames": 30,
+     "y": 2004
+    },
+    "modeOk": true,
+    "same": true
+   },
+   {
+    "y": 2004,
+    "seed": 601,
+    "mode": "legacy",
+    "new": {
+     "m0": "legacy",
+     "i0": false,
+     "m1": "legacy",
+     "i1": false,
+     "save": "05aa2bdcac308825",
+     "bytes": 9472613,
+     "rng": "3481121923",
+     "hasKey": false,
+     "myGames": 30,
+     "y": 2004
+    },
+    "base": {
+     "m0": "legacy",
+     "i0": false,
+     "m1": "legacy",
+     "i1": false,
+     "save": "05aa2bdcac308825",
+     "bytes": 9472613,
+     "rng": "3481121923",
+     "hasKey": false,
+     "myGames": 30,
+     "y": 2004
+    },
+    "modeOk": true,
+    "same": true
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "mode": "default",
+    "new": {
+     "m0": "strict",
+     "i0": true,
+     "m1": "strict",
+     "i1": true,
+     "save": "731b1521458b4703",
+     "bytes": 10049950,
+     "rng": "4261015818",
+     "hasKey": true,
+     "myGames": 30,
+     "y": 2011
+    },
+    "base": {
+     "m0": "strict",
+     "i0": true,
+     "m1": "strict",
+     "i1": true,
+     "save": "731b1521458b4703",
+     "bytes": 10049950,
+     "rng": "4261015818",
+     "hasKey": true,
+     "myGames": 30,
+     "y": 2011
+    },
+    "modeOk": true,
+    "same": true
+   },
+   {
+    "y": 2011,
+    "seed": 602,
+    "mode": "legacy",
+    "new": {
+     "m0": "legacy",
+     "i0": false,
+     "m1": "legacy",
+     "i1": false,
+     "save": "e3ac0f54bad57800",
+     "bytes": 9777154,
+     "rng": "2958080798",
+     "hasKey": false,
+     "myGames": 30,
+     "y": 2011
+    },
+    "base": {
+     "m0": "legacy",
+     "i0": false,
+     "m1": "legacy",
+     "i1": false,
+     "save": "e3ac0f54bad57800",
+     "bytes": 9777154,
+     "rng": "2958080798",
+     "hasKey": false,
+     "myGames": 30,
+     "y": 2011
+    },
+    "modeOk": true,
+    "same": true
+   }
+  ],
+  "T4_old_save_legacy": {
+   "made": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "file": {
+    "sha16": "c9f304f57e08290d",
+    "bytes": 6413728,
+    "hasKey": false
+   },
+   "fileHasKey": false,
+   "games0": 3,
+   "baseLoad": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "baseAfter": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "newLoad": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "newAfter": {
+    "mode": "legacy",
+    "inSave": false
+   },
+   "base": {
+    "save": "f2fde04899c531aa",
+    "bytes": 8375298,
+    "rng": "3228616858",
+    "hasKey": false,
+    "myGames": 13,
+    "y": 2004
+   },
+   "new": {
+    "save": "f2fde04899c531aa",
+    "bytes": 8375298,
+    "rng": "3228616858",
+    "hasKey": false,
+    "myGames": 13,
+    "y": 2004
+   },
+   "same": true,
+   "removed": true
+  },
+  "U1_new_league_strict": {
+   "after": "strict",
+   "made": true
+  },
+  "U2_existing_keyless_stays": {
+   "after": null,
+   "same": true
+  },
+  "U3_create_false_untouched": {
+   "after": null
+  },
+  "U4_shadow_stays": {
+   "after": "shadow"
+  },
+  "U5_no_league_create_false": {
+   "ret": null,
+   "npb": null
+  },
+  "T5_okN": {
+   "new": {
+    "createFalse": {
+     "ret": null,
+     "same": true,
+     "key": null,
+     "arr": true
+    },
+    "createTrue": {
+     "rebuilt": true,
+     "playersObj": true,
+     "teamsObj": true,
+     "nPlayers": 820,
+     "key": "strict",
+     "getCi4Mode": {
+      "mode": "strict",
+      "inSave": true
+     }
+    },
+    "teamsArrRef": {
+     "rebuilt": true,
+     "key": "strict"
+    }
+   },
+   "base": {
+    "createFalse": {
+     "ret": null,
+     "same": true,
+     "key": null,
+     "arr": true
+    },
+    "createTrue": {
+     "rebuilt": true,
+     "playersObj": true,
+     "teamsObj": true,
+     "nPlayers": 820,
+     "key": "strict",
+     "getCi4Mode": {
+      "mode": "strict",
+      "inSave": true
+     }
+    },
+    "teamsArrRef": {
+     "rebuilt": true,
+     "key": "strict"
+    }
+   }
+  }
+ },
+ "ref": {
+  "baseAdvance1": {
+   "myGames": 2,
+   "gamesAdvanced": 2,
+   "steps": 1,
+   "roundSteps": 0,
+   "daySteps": 1,
+   "date": "2004-04-04",
+   "warnings": [
+    "1試合の予定が2試合になった（シーズンの区切り）"
+   ]
+  },
+  "uBase": {
+   "U1_new_league_strict": {
+    "ok": true,
+    "w": {
+     "after": "strict",
+     "made": true
+    }
+   },
+   "U2_existing_keyless_stays": {
+    "ok": true,
+    "w": {
+     "after": null,
+     "same": true
+    }
+   },
+   "U3_create_false_untouched": {
+    "ok": true,
+    "w": {
+     "after": null
+    }
+   },
+   "U4_shadow_stays": {
+    "ok": true,
+    "w": {
+     "after": "shadow"
+    }
+   },
+   "U5_no_league_create_false": {
+    "ok": true,
+    "w": {
+     "ret": null,
+     "npb": null
+    }
+   }
+  }
+ },
+ "sec": 307
+}

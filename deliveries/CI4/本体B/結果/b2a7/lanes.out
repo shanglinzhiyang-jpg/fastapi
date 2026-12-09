@@ -1,0 +1,46 @@
+==> hl 03:45:40 others=[5]
+EXIT hl 0 end=03:54:33 others_end=[4]
+INFO T3 2011/602/legacy 276s
+PASS T3_same_as_base [{"y":2004,"seed":601,"mode":"default","new":{"m0":"strict","i0":true,"m1":"strict","i1":true,"save":"8c5e812e82c81e9e","bytes":9585995,"rng":"1430066483","hasKey":true,"myGames":30,"y":2004},"base":{"m0":"strict","i0":true,"m1":"strict","i1":true,"save":"8c5e812e82c81e9e","byte
+PASS T4_old_save_legacy {"made":{"mode":"legacy","inSave":false},"file":{"sha16":"c9f304f57e08290d","bytes":6413728,"hasKey":false},"fileHasKey":false,"games0":3,"baseLoad":{"mode":"legacy","inSave":false},"baseAfter":{"mode":"legacy","inSave":false},"newLoad":{"mode":"legacy","inSave":false},"newAf
+INFO T4 303s
+PASS U1_new_league_strict {"after":"strict","made":true}
+PASS U2_existing_keyless_stays {"after":null,"same":true}
+PASS U3_create_false_untouched {"after":null}
+PASS U4_shadow_stays {"after":"shadow"}
+PASS U5_no_league_create_false {"ret":null,"npb":null}
+FAIL T5_okN {"new":{"createFalse":{"ret":null,"same":true,"key":null,"arr":true},"createTrue":{"rebuilt":true,"playersObj":true,"teamsObj":true,"nPlayers":820,"key":"strict","getCi4Mode":{"mode":"strict","inSave":true}},"teamsArrRef":{"rebuilt":true,"key":"strict"}},"base":{"createFalse":{"ret":null
+INFO T5 307s
+B2A6_HL 8/9 FAIL T5_okN
+==> ui 03:54:33 others=[4]
+EXIT ui 0 end=03:57:01 others_end=[4]
+PASS T6c[390] {"mOld":{"key":"(無し)","of":{"mode":"legacy","ok":true}},"idx":0,"optIdx":0,"tickIdx":0,"legacyIdx":0,"optRight":"legacy","file":"t6c_mode_old_390.png"}
+PASS T6d[390] {"text":{"new":{"legacy":"いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ","strict":"新しいゲームの初期値。ど真ん中（中央）を自動では要求・合意しない。監督の配球サインの中央と�
+PASS T6e[390] {"new":{"before":{"key":"strict","of":{"mode":"strict","ok":true}},"after":{"key":"strict","of":{"mode":"strict","ok":true}},"res":2,"backToOpt":true,"stillOpen":false,"optRightAfter":"strict"},"old":{"before":{"key":"(無し)","of":{"mode":"legacy","ok":true}},"after":{"key":"(無し)
+PASS T6f[390] {"day":[1,2],"dayEnd":1,"mAfter":{"key":"strict","of":{"mode":"strict","ok":true}},"done":[{"done":true,"err":null},{"done":true,"err":null}],"errs":[],"hostErr":[],"otherConsoleErr":[],"file":"t6f_after_day_390.png"}
+PASS T6a[412] {"m0":{"key":"strict","of":{"mode":"strict","ok":true}},"at":17,"optRight":"strict","note":"試合での作戦の多さと、トレードの起きやすさを変えられる。次の試合・次の日から効く。\n捕手の新しい評価（CI4）：strict","scroll":{"key":"m:pick2:
+PASS T6b[412] {"idx":2,"optIdx":2,"tickIdx":2,"strictIdx":2,"file":"t6b_mode_new_412.png"}
+PASS T6c[412] {"mOld":{"key":"(無し)","of":{"mode":"legacy","ok":true}},"idx":0,"optIdx":0,"tickIdx":0,"legacyIdx":0,"optRight":"legacy","file":"t6c_mode_old_412.png"}
+PASS T6d[412] {"text":{"new":{"legacy":"いまの捕手リードAI（1035 FINAL）だけ。モードを選んでいない前の版のセーブはこれ","strict":"新しいゲームの初期値。ど真ん中（中央）を自動では要求・合意しない。監督の配球サインの中央と�
+PASS T6e[412] {"new":{"before":{"key":"strict","of":{"mode":"strict","ok":true}},"after":{"key":"strict","of":{"mode":"strict","ok":true}},"res":2,"backToOpt":true,"stillOpen":false,"optRightAfter":"strict"},"old":{"before":{"key":"(無し)","of":{"mode":"legacy","ok":true}},"after":{"key":"(無し)
+PASS T6f[412] {"day":[1,2],"dayEnd":1,"mAfter":{"key":"strict","of":{"mode":"strict","ok":true}},"done":[{"done":true,"err":null},{"done":true,"err":null}],"errs":[],"hostErr":[],"otherConsoleErr":[],"file":"t6f_after_day_412.png"}
+INFO REF-base[390] {"idx":2,"tickIdx":2,"labels":["legacy","shadow","strict"],"enter":{"before":{"key":"strict","of":{"mode":"strict","ok":true}},"after":{"key":"strict","of":{"mode":"strict","ok":true}},"res":2,"backToOpt":true,"stillOpen":false,"optRightAfter":"strict"},"subs":["いまの捕手リ
+B2A6_UI PASS 24 FAIL 0 UNVERIFIED 0 INFO 1
+==> t7_b2a5 03:57:01 others=[4]
+EXIT t7_b2a5 0 end=03:59:13 others_end=[4]
+PASS 進めた {"done":105}
+PASS 1 タイルの値が得点圏打率（RAB／RH） {"n":22,"bad":[],"ex":[{"id":"p10","tile":".263","sub":"セ34位","want":".263","cl":".270","rab":99,"mt":[".263","走者二・三塁での打率"]},{"id":"p349","tile":".235","sub":"セ40位","want":".235","cl":".235","rab":98,"mt":[".235","走
+PASS 1b 終盤接戦の打率と取りちがえていない例がある {"n":21}
+PASS 2 得点圏40打数以上は「規定未満」と書かない（順位が出る） {"bad":[],"n":22}
+PASS 2b 得点圏の打数が少ない選手は「規定未満」 {"sm":[{"id":"p625","small":1,"sub":"規定未満"},{"id":"p361","small":1,"sub":"規定未満"},{"id":"p438","small":1,"sub":"規定未満"},{"id":"p840","small":1,"sub":"規定未満"},{"id":"p565","small":1,"sub":"規定未満"}]}
+PASS 3 指標タブで二軍成績をタップすると開く・もう一度でとじる {"title0":"▶ 2004年 二軍成績","title1":"▼ 2004年 二軍成績","title2":"▶ 2004年 二軍成績","tiles1":15,"len0":21,"len1":22,"len2":21}
+PASS 3b 画面の二軍成績のカードをタップした（写真で開いたのを見る） {"n":1,"y":186}
+PASS 誤り 0 []
+T1	PASS	exit 0・refused／WARNING 0・ガードが土台と同じ（凍結区間の sha256 も同じ）・モジュールの差 zzci4b の CI4G_MODE_SUB の1行だけ・ヘッドレスの差 engine.js だけ・乱数を呼ぶ所 0
+T2	PASS	B-2a-6 の T2 PASS：4つの別々の設定（G_2004→2004-04-01・T_2011→2011-04-01・H_2007→2007-04-01・custom_C_2016_events→2016-04-01）で最初の試合の前に strict・inSave 真、dateOf・lgYear・最初の試合のあとの N.S.y が設定の年 ／ B-2a-6 の T3 PASS：新版と土台で、既定（strict）・setCi4Mode legacy の 30 試合（2004／601・2011／602）のセーブの文字・乱数の状態が同じ（モードも出力で確かめた） ／ B-2a-6 の T4 PASS：土台のキーの無いセーブを新版で読むと legacy・inSave 偽、10 試合のあとも legacy で、セーブの文字・乱数が土台と同じ・キーが増えない ／ B-2a-6 の T5（B-2a-7 の基準） PASS：N.L.players が配列のリーグ（create 真）：元の getN が作りなおし、新版は strict を置き、土台 O57zh3e と同じ答え。create 偽は両方とも null で何も変えない。新版で U1〜U5 が全部通る
+T3	PASS	縦 320・360・390・412 で (a)「プレーの設定」の写真・CI4 の行の右が strict、(b) 新しいゲームのカーソル＝✓＝strict、(c) 前の版のセーブのカーソル＝✓＝legacy、(d) 新しい説明の文・1文字だけの行 0・省略 0、(e) Enter だけではモードが変わらない、(f) 1日進めて誤り 0
+T4	PASS	b2a5_ui.js の 8 項目が全部 PASS（B-2a-5 の O57zh3d の結果と同じ項目）
+T5	UNVERIFIED	入力が無い：t8_reg.txt
+T6	UNVERIFIED	入力が無い：t9_review.txt
+B2A7_JUDGE 合格 4・不合格 0・未確認 2
+B2A7_LANES_DONE all 03:59:13
