@@ -1,9 +1,9 @@
 variantId	meaningId	text	tier	form	tone	requires
-R.read_low/301	R.read_low	打席の初球は、打者が低めの変化球を警戒している可能性を考え、高めの{pitch}を使う。	standard	状況から	状況重視	reqHigh,first
-R.read_low/302	R.read_low	ストライク先行のうちに、低めの変化球を警戒している可能性のある打者へ、高めの{pitch}を使う。	standard	目的から	実行重視	reqHigh,ahead
-R.read_low/303	R.read_low	{count}から、打者が低めの変化球を警戒している可能性を考え、高めの{pitch}で攻める。	standard	条件つき	状況重視	reqHigh,behind
-R.read_low/304	R.read_low	{count}の平行カウントで、低めの変化球への警戒を考え、高めの{pitch}を選ぶ。	standard	状況から	データ重視	reqHigh,cnt=1-1
-R.read_low/305	R.read_low	{count}の平行カウントでも、打者が低めの変化球を警戒している可能性を考え、高めの{pitch}を選ぶ。	standard	条件つき	実行重視	reqHigh,cnt=2-2
+R.read_low/301	R.read_low	打席の初球は、打者が低めの変化球を警戒している可能性を考え、高めに要求する。	standard	状況から	状況重視	reqHigh,first
+R.read_low/302	R.read_low	ストライク先行のうちに、低めの変化球を警戒している可能性のある打者へ、高めを突く。	standard	目的から	実行重視	reqHigh,ahead
+R.read_low/303	R.read_low	{count}から、打者が低めの変化球を警戒している可能性を考え、高めで攻める。	standard	条件つき	状況重視	reqHigh,behind
+R.read_low/304	R.read_low	{count}の平行カウントで、低めの変化球への警戒を考え、高めを選ぶ。	standard	状況から	データ重視	reqHigh,cnt=1-1
+R.read_low/305	R.read_low	{count}の平行カウントでも、打者が低めの変化球を警戒している可能性を考え、高めを選ぶ。	standard	条件つき	実行重視	reqHigh,cnt=2-2
 R.pitch_fork_high_avoid/301	R.pitch_fork_high_avoid	打席の初球から、{pitch}は低めに要求する。高めに浮くと長打を浴びやすいからだ。	standard	状況から	状況重視	reqLow,first
 R.pitch_fork_high_avoid/302	R.pitch_fork_high_avoid	ストライク先行のうちも、{pitch}は低めに要求する。高めに抜ければ長打を浴びやすい。	standard	目的から	実行重視	reqLow,ahead
 R.pitch_fork_high_avoid/303	R.pitch_fork_high_avoid	{count}から{pitch}を使うなら、低めに要求する。高めに残ると長打のおそれがある。	standard	条件つき	データ重視	reqLow,behind

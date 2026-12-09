@@ -8,6 +8,12 @@
 #         R. の文面は文面の requires で、新しい意味はその意味の requires（S. の cStyle=k は除く）で、むすんだ規則のどれか 1 つについて見る。requires が空の文面は見ない。
 #  ・(g3) 前の球（前の球・直前の球・1球前・ひとつ前の球・その球）と軌道や変化の向きを比べる主張の文面を落とす
 #         （1035 の目的 tunnel・setupShape は主武器と比べる。前の球と軌道を比べる規則は無い。O57zh4e の P15 の事実の誤り）。「異なる変化方向」も落とす。
+#  ・(g4)（D45 の追記 2 で足した。O57zh4g の組み立ての前。厳しくする向きだけ。落とす理由の文字は「版8(g4)」）：新しい文面の差し込み（{…}）が、選ぶときに埋まらなければ落とす。
+#         選ぶとき（表示の層 zzci4r の prg2Reason）、新しい文面の差し込みの値は、記録の文面（規則の文面のうち記録の文に使われた 1 つ）から取り出した値と、
+#         行の差し込み（prg2RowSlots：count・outs・runners・inning・agPitch・agZone）だけから来る。そこで、規則の文面のどれか 1 つについて
+#         「文面の差し込み ⊆ その文面の差し込み ∪ 行の差し込み」でなければ、その文面はどの行でも選ばれない（登録だけされて発火しない）。
+#         R. の文面はその規則で、新しい意味の文面はむすんだ規則のどれか 1 つで見る。O57zh4f の試しの組み立ての U の G2 で、read_low（文面 READ-05 に差し込みが無い）の
+#         D45b の文面 5 件の {pitch} が埋まらず、記録の文にもどっていたので足した。
 import re, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..'))
@@ -25,6 +31,14 @@ PREV_ANY_RX = re.compile(PREV_RX)
 TRAJ_ANY_RX = re.compile(r'似た軌道|同じような軌道|同じ軌道|軌道が[^。]*?重な|軌道を途中まで|途中まで[^。]*?軌道')
 DIR_RX = re.compile(r'異なる変化方向|変化の向きが(?:違|異|ちが)|変化方向の(?:違|異|ちが)')
 split = G3.split
+ROW_SLOTS = frozenset({'count', 'outs', 'runners', 'inning', 'agPitch', 'agZone'})   # zzci4r の prg2RowSlots と同じ（D45 の追記 2）
+SLOT_RX = re.compile(r'\{(\w+)\}')
+
+
+def fillable(text, rule):
+    need = set(SLOT_RX.findall(text)) - ROW_SLOTS
+    if not need: return True
+    return any(need <= set(SLOT_RX.findall(tt)) for _, tt in (rule[6] if rule else []))
 
 
 def goal_atoms(goals):
@@ -59,6 +73,9 @@ def gate4(R, newM, newV, tiers=B.ALLOWED_TIERS):
             for a in (split(M.get('anchor')) if M else []):
                 if a in rules: conds |= set(B.cond_atoms(rules[a][4]))
         known = set(req) | conds
+        # (g4)
+        rs = [rules.get(mid[2:])] if mid.startswith('R.') else [rules.get(a) for a in (split(M.get('anchor')) if M else []) if a in rules]
+        if not any(fillable(text, r) for r in rs if r): rej.append((vid, '版8(g4)：差し込みが、規則の文面の差し込みと行の差し込み（count・outs・runners・inning・agPitch・agZone）で埋まらない（選ばれない）')); continue
         # (g3)
         if TRAJ_RX.search(text) or (PREV_ANY_RX.search(text) and TRAJ_ANY_RX.search(text)): rej.append((vid, '版8(g3)：前の球と軌道を比べる主張（1035 は主武器と比べる）')); continue
         if DIR_RX.search(text): rej.append((vid, '版8(g3)：変化の向きのちがいの主張（照らせない）')); continue
@@ -84,6 +101,8 @@ def selftest(engine_js):
     byG = lambda g: [r for r in R if r[3] == 'request' and g in r[5]][0]
     hp = byG('high'); lw = byG('low'); tn = [r for r in R if r[0] == 'seq_tunnel_pair'][0]
     any_req = [r for r in R if r[3] == 'request' and not (set(r[5]) & set(GOAL2ATOM))][0]
+    nos = [r for r in R if r[0] == 'read_low'][0]   # D45 の追記 2：文面 READ-05 に差し込みが無い規則
+    assert not any(SLOT_RX.findall(tt) for _, tt in nos[6]), 'read_low の文面に差し込みがある'
     mk = lambda vid, mid, text, req='', fb='': {'variantId': vid, 'meaningId': mid, 'text': text, 'tier': 'standard', 'form': '状況から', 'tone': '状況重視', 'requires': req, 'forbids': fb}
     cases = [
         ('g1-no-two', mk('R.' + any_req[0] + '/951', 'R.' + any_req[0], 'ボール先行のカウントで、満塁なので{pitch}でストライクを取りにいく。', 'behind,loaded'), '版8(g1)：「ボール先行」と言うが、3-2'),
@@ -93,6 +112,7 @@ def selftest(engine_js):
         ('g3-traj', mk('R.' + tn[0] + '/955', 'R.' + tn[0], '1球前は低めで、その球と途中まで同じような軌道で入る{pitch}で打者の判断を難しくする。', 'prevLow'), '版8(g3)'),
         ('g3-traj2', mk('R.' + tn[0] + '/957', 'R.' + tn[0], '直前の球は直球。途中まで似た軌道から別の位置へ変化する{pitch}で、打者の見極めを難しくする。', 'prevType=st'), '版8(g3)'),
         ('g3-dir', mk('R.' + any_req[0] + '/956', 'R.' + any_req[0], '緩い球を見せたあとなので、異なる変化方向の{pitch}を使う。', 'two'), '版8(g3)'),
+        ('g4-slot', mk('R.' + nos[0] + '/958', 'R.' + nos[0], '{count}から、高めの{pitch}を使う。', 'behind'), '版8(g4)'),
     ]
     out = []
     for name, v, want in cases:
@@ -104,6 +124,7 @@ def selftest(engine_js):
         ('g1-ok', mk('R.' + any_req[0] + '/961', 'R.' + any_req[0], 'ボール先行のカウントで、満塁なので{pitch}でストライクを取りにいく。', 'behind,loaded', 'two')),
         ('g2-ok', mk('R.' + hp[0] + '/962', 'R.' + hp[0], '追い込んだので、高めに{pitch}を要求して空振りを狙う。', 'reqHigh,two')),
         ('g3-ok', mk('R.' + tn[0] + '/963', 'R.' + tn[0], '主武器ではない{pitch}で、主武器と横の曲がりは近く落ち方の異なる球を選び、見極めを難しくする。')),
+        ('g4-ok', mk('R.' + nos[0] + '/964', 'R.' + nos[0], '{count}から、打者が低めの変化球を警戒している可能性を考え、高めで攻める。', 'reqHigh,behind')),
     ]
     for name, v in keep:
         _, okV, rj, _ = gate4(R, [], [v])
