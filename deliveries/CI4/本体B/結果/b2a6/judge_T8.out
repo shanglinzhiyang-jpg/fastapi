@@ -1,0 +1,10 @@
+T1	PASS	exit 0・refused／WARNING 0・ガードが土台と同じ（凍結区間の sha256 も同じ）・モジュールの差 zzci4b・zzci4d・ヘッドレスの差 README.md・engine.js・乱数を呼ぶ所 0
+T2	PASS	4つの別々の設定（G_2004→2004-04-01・T_2011→2011-04-01・H_2007→2007-04-01・custom_C_2016_events→2016-04-01）で最初の試合の前に strict・inSave 真、dateOf・lgYear・最初の試合のあとの N.S.y が設定の年
+T3	PASS	新版と土台で、既定（strict）・setCi4Mode legacy の 30 試合（2004／601・2011／602）のセーブの文字・乱数の状態が同じ（モードも出力で確かめた）
+T4	PASS	土台のキーの無いセーブを新版で読むと legacy・inSave 偽、10 試合のあとも legacy で、セーブの文字・乱数が土台と同じ・キーが増えない
+T5	PASS	N.L.players が配列のリーグ（create 真）：元の getN が作りなおし、新版は strict を置く・土台は置かない（直ったことの確かめ）。create 偽は両方とも null で何も変えない。新版で U1〜U5 が全部通る
+T6	FAIL	通らない：T6d[320]・T6d[360]・T6d[390]・T6d[412]
+T7	PASS	b2a5_ui.js の 8 項目が全部 PASS（土台 O57zh3d の結果と同じ項目）
+T8	PASS	r133→r135：比べた項目 821・新しく不合格 0・消えた項目 0、same_hl_legacy SAME-ALL PASS（same_hl は FAIL でもよい）
+T9	PASS	判定：ship・重大 0・中 0・軽 5（基準 ship・重大 0・中 0）
+B2A6_JUDGE 合格 8・不合格 1・未確認 0

@@ -720,9 +720,20 @@
  },
  {
   "id": "T8",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t8_reg.txt",
-  "info": null
+  "st": "PASS",
+  "why": "r133→r135：比べた項目 821・新しく不合格 0・消えた項目 0、same_hl_legacy SAME-ALL PASS（same_hl は FAIL でもよい）",
+  "info": {
+   "rows": {
+    "r133→r135": [
+     821,
+     0,
+     0
+    ]
+   },
+   "same_hl_legacy": [
+    "PASS"
+   ]
+  }
  },
  {
   "id": "T9",
