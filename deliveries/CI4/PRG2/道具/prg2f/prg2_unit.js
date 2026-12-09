@@ -659,16 +659,19 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     const beh = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, bad: [], used: { v: [], any: [] } };
       const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: 'フォーク', zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
       const kindOf = R => R.rule[4].some(c => PRG2_LAST_ANY.has(c)) ? 'any' : R.rule[4].some(c => PRG2_LAST_V.has(c)) ? 'v' : null;
-      const run = (code, R, v, f2, fany) => { const T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)); if (!T) return null; const lab = {}; for (const k of T.slots) lab[k] = L[k];
+      const run = (code, R, v, f2, fany, mreq) => { const T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)); if (!T) return null; const lab = {}; for (const k of T.slots) lab[k] = L[k];
         const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: 'request' }, olds = new Set(R.rule[6].map(tp => { const V = X.tpl.get(tp[0]), l2 = {}; for (const k of V.slots) l2[k] = L[k]; return prg2Fill(V.text, l2); }));
         const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'strike', f: 0 }, { z: 9, t: 'sl', k: 'ball', f: f2 }, { relFirst: false, priorSame: null, pFany: fany });
-        const s0 = PRG2_ST.lastForced2, s1 = PRG2_ST.lastForced, o = prg2Reason(r, 'F46D:' + code + ':' + v.id + ':' + f2 + fany, { has: t => olds.has(t) }, 'select', { atoms: new Set(v.req), slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
+        const s0 = PRG2_ST.lastForced2, s1 = PRG2_ST.lastForced, o = prg2Reason(r, 'F46D:' + code + ':' + v.id + ':' + f2 + fany, { has: t => olds.has(t) }, 'select', { atoms: new Set([...(mreq || []), ...(v.req || [])]), slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
         return { d2: PRG2_ST.lastForced2 - s0, d1: PRG2_ST.lastForced - s1, got: o.variantId, ok: o.ok, pc: X.newIds.has(o.variantId) && X.prevClaim.has(o.variantId) }; };
       for (const [code, R] of X.rules) { const k = kindOf(R); if (!k || R.rule[4].includes('last') || out.used[k].length >= 3) continue;
-        const v = (X.newR.get('R.' + code) || []).find(v => X.prevClaim.has(v.id) && v.slots.every(s => L[s] != null)); if (!v) continue;
+        // D46 の追記 5（試験の道具の読みの直し。正式の試験の前）：R. の文面だけを探していたので、v・any の規則に前の球を言う R. の新しい文面が無い組み立て（O57zh4h の試し）では空振りした。
+        //   表示の層の守り（lastForced2）は、同じ規則にむすんだ意味（S. など）の文面にもかかるので、むすんだ意味の文面も探す（意味の requires〔cStyle など〕を原子に足す）
+        const pool = (X.newR.get('R.' + code) || []).map(v => ({ v, mreq: [] })).concat(...(X.anchor.get(code) || []).map(M => M.vars.map(v => ({ v, mreq: M.req || [] }))));
+        const hit = pool.find(p => X.prevClaim.has(p.v.id) && p.v.slots.every(s => L[s] != null)); if (!hit) continue; const v = hit.v;
         out.used[k].push(code + ' ' + v.id);
         const forms = [['none', 0, false, false], ['pF2', 1, false, true]].concat(k === 'any' ? [['pFany', 0, true, true]] : [['pFanyOnly', 0, true, false]]);
-        for (const [nm, f2, fany, want] of forms) { out.n++; const g = run(code, R, v, f2, fany); if (!g) { out.bad.push({ code, nm, why: 'no template' }); continue; }
+        for (const [nm, f2, fany, want] of forms) { out.n++; const g = run(code, R, v, f2, fany, hit.mreq); if (!g) { out.bad.push({ code, nm, why: 'no template' }); continue; }
           const good = want ? (g.d2 > 0 && !g.pc && g.d1 === 0) : (g.d2 === 0 && g.d1 === 0); if (good) out.ok++; else out.bad.push({ code, v: v.id, nm, g }); } }
       return out; })()`);
     return { exit: r.status, stderr: String(r.stderr || '').slice(0, 300), unk, gv, ga, ev, ea, vEq: JSON.stringify(gv) === JSON.stringify(ev), aEq: JSON.stringify(ga) === JSON.stringify(ea), beh }; })();

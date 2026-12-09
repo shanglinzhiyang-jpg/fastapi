@@ -12,6 +12,7 @@
 #  ・(h) lfNew の注（D46 の追記 1）：D43 の線「表示の前の球が指定の球の行で、要件 last の規則の新しい文面 lfNew＝0」は、追記 1 の lastDep（前の球を言う新しい文面だけを外す）と両立しない
 #    （前の球を言わない新しい文面は、前の球が指定の球の行でも候補に残る設計になった）。そのため lfNew・lfNew2 は参考に移し、線は lfNew2p＝0 にした（規則の範囲は last だけから 52 条件に広げた）。
 #    前の球を言わない新しい文面が前の球を言っていないことは (p12)・P15・G3 で見る（追記 1）。これは D43 の線の中身を変えるので、計画の追記に書くこと（追記 1 は「線は変えない」と書いている）。
+#  ・D46 の追記 5（試験の前・厳しくする向き）：U に F46D_last_depth_d46・G1_claim_guard・G2_safe_variant_coverage を入れた（どれも単体試験にあったが、名前の形のため U・P4 のどちらにも数えていなかった）。
 #  ・D46 の追記 3（試験の前）：表示の層で、条件 last の規則は D45 の形（前の球が指定の球の行で新しい文面を全部外す）にもどしたので、lfNew＝0 を線にもどした（D43 の線のまま。lfNew2p＝0 の線も残す）。
 #    前の球を読む条件の数は 54（cycle・repeated を足した）。
 #  ・P5C（新）主張の表の線：結果/prg2_O57zh4h/主張の表.tsv（環境の PRG2_CLAIMS で変えられる）を読む。無ければ UNVERIFIED。
@@ -422,7 +423,7 @@ else:
     else: put('P4', 'PARTIAL', 'PRG-2 の場面（F1〜F14・F8b・A1・A2・N0〜N2・E1・U6・U7・S1・S2・C1）は全部 PASS。§6.1 の残り（CI-258 熟練度の比べ・262・263 は根拠が記録に無いので無効・269〜271 の条件つきの計画と矛盾・比べ）は PRG-3 以降', {'covered': cov, 'F': sorted(F), 'N': NEED})
     for k in ('V1_variant_forbids', 'T1_template_conditional_exclusion', 'F45B_D45_pair07_direction', 'F45D_D45_dictionary', 'G3_fallback_sweep'):   # D42：U8 は U の名前で数える。V1・T1 も U に入れる（落ちた単体の数えの前に）。読み方の直し（O57zh4g の仮の判定のあと・正式の判定の前）：D45 の F45B・F45D・G3 は名前が U\d+_・F\d+_ に合わないので U に入らず、下の「そろわない」で必ず FAIL になっていた。ほかの単体と同じく U に入れ、pass で見る（線は変えない）
         if k in res: U[k] = res[k]
-    F46U = ('F46A_row_facts_vs_tool', 'F46B_last_conds_table', 'F46C_tpl_fb_d46')   # D46：(A) 行の事実・(C) 前の球を読む条件の表・(B) 条件つきの除外。judge3 の読み方の直しと同じく U に入れて pass で見る
+    F46U = ('F46A_row_facts_vs_tool', 'F46B_last_conds_table', 'F46C_tpl_fb_d46', 'F46D_last_depth_d46', 'G1_claim_guard', 'G2_safe_variant_coverage')   # D46 の追記 5（試験の前・厳しくする向き）：F46D（前の前の球・打席の流れの守り）と、名前が U\d+_・F\d+_ に合わず U にも P4 にも入っていなかった G1・G2 を U に入れる。 D46：(A) 行の事実・(C) 前の球を読む条件の表・(B) 条件つきの除外。judge3 の読み方の直しと同じく U に入れて pass で見る
     for k in F46U:
         if k in res: U[k] = res[k]
     ub = [k for k, v in U.items() if not v.get('pass')]
