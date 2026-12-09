@@ -1,0 +1,117 @@
+{
+ "reviewer": "独立した審査役（エージェント 4 人：部分 A・B・C と水増しの確かめ D。文を作った本人ではない。O57zh4 の審査役とは別）",
+ "n": 300,
+ "verdict": "fix",
+ "factualErrors": 2,
+ "unnatural": 6,
+ "dupVariants": 0,
+ "dictReviewed": 10,
+ "dictFactualErrors": 0,
+ "dictUnnatural": 2,
+ "dictDupVariants": 0,
+ "parts": {
+  "A": {
+   "n": 100,
+   "verdict": "ship",
+   "factualErrors": 0,
+   "unnatural": 2,
+   "dupVariants": 0,
+   "existingIssues": 1,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "B": {
+   "n": 100,
+   "verdict": "fix",
+   "factualErrors": 1,
+   "unnatural": 2,
+   "dupVariants": 0,
+   "existingIssues": 8,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "C": {
+   "n": 100,
+   "verdict": "fix",
+   "factualErrors": 1,
+   "unnatural": 2,
+   "dupVariants": 0,
+   "existingIssues": 3,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "D": {
+   "n": null,
+   "verdict": null,
+   "factualErrors": null,
+   "unnatural": null,
+   "dupVariants": 0,
+   "existingIssues": null,
+   "meaningsRead": 179,
+   "variantsRead": 297
+  }
+ },
+ "factualIds": [
+  [
+   "B",
+   "層-106",
+   "R.seq_same_pitch_new_height/23",
+   "factual"
+  ],
+  [
+   "C",
+   "無作為-63",
+   "COUNT-02-1",
+   "existing"
+  ]
+ ],
+ "unnaturalIds": [
+  [
+   "A",
+   "層-1",
+   "G.risk_kept/101",
+   "unnatural"
+  ],
+  [
+   "A",
+   "層-37",
+   "R.count_22_walk_tradeoff/103",
+   "unnatural"
+  ],
+  [
+   "B",
+   "層-105",
+   "R.seq_horizontal_same_height/24",
+   "unnatural"
+  ],
+  [
+   "B",
+   "層-172",
+   "S.tan_samecount/2",
+   "unnatural"
+  ],
+  [
+   "C",
+   "無作為-4",
+   "XPITCH-06-1",
+   "existing"
+  ],
+  [
+   "C",
+   "無作為-55",
+   "XPITCH-06-1",
+   "existing"
+  ]
+ ],
+ "dupIds": [],
+ "existingInCounts（既存の 1035 の文面で、数にふくめた物）": {
+  "factual": 1,
+  "unnatural": 2
+ },
+ "newVariantsOnly（参考・合否に使わない）": {
+  "factual": 1,
+  "unnatural": 4,
+  "dup": 0
+ },
+ "note": "数は A・B・C の和（既存の文面の問題も手引きのとおり数にふくめた）。水増しは A・B・C・D の指摘の文面 ID の和。verdict は A・B・C が全部 ship かつ事実の誤り 0・不自然 3% 以下・水増し 0 のときだけ ship"
+}
