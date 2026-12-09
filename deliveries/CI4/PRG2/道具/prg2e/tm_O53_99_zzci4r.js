@@ -27,7 +27,7 @@
 //    記録の文・試合・乱数・セーブは変えない。記録の文面に固定する A（record）は照らさない。
 //  ・書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 // =============================================================================================
-const PRG2_V = 'prg2-2.3';  // 2.3（O57zh4e。計画 §10 D44 と D44 の追記・追記 2）：既存の文面の条件つきの除外に finishSame（差し込みの {finishPitch} が要求の球種と同じ TAN-01・TAN-11・XSEQ-10・TSU-13 を表示の候補にしない）と finishDiff（目的 weapon の TSU-01・NIS-01・TAN-05 で {finishPitch} が要求の球種とちがえば候補にしない）。辞書 prg2-d2.4（コースの差し込みを持たない置きかえ・tsu の走者の塁・P8 の直し）。2.2（O57zh4d。計画 §10 D43）：文の主張と行の事実の照らし PRG2_CLAIM（表示だけ）・既存の文面の差し込みの守り。2.1（O57zh4c。計画 §10 D40）：文面の forbids・要求のコースの区分の原子 reqHigh・reqLow・reqInner・reqOuter・既存の文面の条件つきの除外 PRG2_TPL_FB。2.0（O57zh4）：事実の原子 cStyle（捕手の主の型）・型の家族 S.・状況の家族 O.（計画 §10 D22）。1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
+const PRG2_V = 'prg2-2.4';  // 2.4（O57zh4f。計画 §10 D45）：既存の XSEQ-01-1〜3（前の球と軌道を比べる主張）と TSU-13（{finishPitch} を第二の決め球と呼ぶ）を全部の行で表示の候補にしない（PRG2_SKIP_TPL）。PAIR-07-1〜5（異なる変化方向）は、同じ打席の直前の行の実投球がチェンジアップ・その行が指定の球でない・要求（合意の段は合意）の球種の変化の向きが 1035 の PT_M でチェンジアップと 45 度以上ちがう、の 3 つがそろう行だけで候補にする（PRG2_TPL_FB の brk）。辞書 prg2-d2.5（門 版8・新5）。記録の文・判断・乱数・セーブは変えない。2.3（O57zh4e。計画 §10 D44 と D44 の追記・追記 2）：既存の文面の条件つきの除外に finishSame（差し込みの {finishPitch} が要求の球種と同じ TAN-01・TAN-11・XSEQ-10・TSU-13 を表示の候補にしない）と finishDiff（目的 weapon の TSU-01・NIS-01・TAN-05 で {finishPitch} が要求の球種とちがえば候補にしない）。辞書 prg2-d2.4（コースの差し込みを持たない置きかえ・tsu の走者の塁・P8 の直し）。2.2（O57zh4d。計画 §10 D43）：文の主張と行の事実の照らし PRG2_CLAIM（表示だけ）・既存の文面の差し込みの守り。2.1（O57zh4c。計画 §10 D40）：文面の forbids・要求のコースの区分の原子 reqHigh・reqLow・reqInner・reqOuter・既存の文面の条件つきの除外 PRG2_TPL_FB。2.0（O57zh4）：事実の原子 cStyle（捕手の主の型）・型の家族 S.・状況の家族 O.（計画 §10 D22）。1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
 /* PRG2-DATA-BEGIN（prg2_build.py が書く。手で直さない） */
 const PRG2_DICT = "prg2-d2.4";
 const PRG2_BUILD = Object.freeze({"dict":"prg2-d2.4","existing":{"meanings":415,"variants":1035},"added":{"meanings":47,"variants":364},"invalid":0,"dupRejected":{"exact":0,"slot":0,"order":0,"jaccard":0},"existingDupPairs":{"withinRule":1350,"crossRule":0},"near":{"clusters":205,"members":825,"pairs":1350,"existingPairs":1350,"newInClusters":0}});
@@ -46,7 +46,9 @@ const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 
 function prg2NK(id) { const C = prg2Index().nk; let k = C.get(id); if (k === undefined) { k = '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); C.set(id, k); } return k; }
 // 表示の層で選ばない既存の文面（PRG-0 の P8 の審査の指摘。計画 §10 D16）：「ため」の二重（-3 型）・指す物が後ろにしか無い「その／異なる／代わりに」で始まる（-2 型）。
 // 文面は辞書と記録に残す（消さない）。記録の文面に固定する A（record）と、候補がほかに無いときは記録の文のまま出す。
-const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2']);
+// PRG-2.4（計画 §10 D45 の (A)・(C)）：XSEQ-01-1〜3「直前の球と途中まで似た軌道」は、1035 の条件 setup が前の球を要件にせず、目的 tunnel が主武器と比べるので照らせる行が無い。
+//   TSU-13「第二の決め球{finishPitch}」は {finishPitch}（続きの計画の次の球か主武器）が 1035 の第二の決め球と同じかを判断の前の欄で照らせない。どちらも全部の行で候補にしない
+const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2', 'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13']);
 function prg2Off() { try { return typeof window !== 'undefined' && !!window.__PRG2_OFF; } catch (e) { return false; } }
 function prg2Pref() { try { return typeof localStorage !== 'undefined' && localStorage.getItem('dotnpb_prg2') === '1035' ? '1035' : 'new'; } catch (e) { return 'new'; } }
 function prg2SetPref(v) { try { if (typeof localStorage !== 'undefined') localStorage.setItem('dotnpb_prg2', v === '1035' ? '1035' : 'new'); } catch (e) { } }
@@ -148,8 +150,14 @@ const PRG2_TPL_FB = Object.freeze({ 'COUNT-02-1': { atoms: ['two'] }, 'COUNT-02-
   //   次の球が要求の球種と同じだと「次のストレートを生かすために先に異なる軌道（この球もストレート）」のように崩れるので、その時は表示の候補にしない（記録の文と判断は変えない）
   'TAN-01': { finishSame: true }, 'TAN-11': { finishSame: true }, 'XSEQ-10-1': { finishSame: true }, 'XSEQ-10-2': { finishSame: true }, 'XSEQ-10-3': { finishSame: true },
   // D44 の追記 2（O57zh4d の P15 指摘1）：TSU-13（目的 secondSetup＝要求は第二の決め球でない）も finishSame。目的 weapon（要求＝主武器）の TSU-01・NIS-01・TAN-05 は finishDiff（{finishPitch} が要求の球種とちがえば除く）
-  'TSU-13': { finishSame: true }, 'TSU-01': { finishDiff: true }, 'NIS-01': { finishDiff: true }, 'TAN-05': { finishDiff: true } });
-function prg2TplFb(id, lab, rc) { const f = PRG2_TPL_FB[id]; if (!f) return false;
+  'TSU-13': { finishSame: true }, 'TSU-01': { finishDiff: true }, 'NIS-01': { finishDiff: true }, 'TAN-05': { finishDiff: true },
+  // PRG-2.4（計画 §10 D45 の (B)）：PAIR-07「異なる変化方向の{pitch}」は、直前の行の実投球がチェンジアップ（1035 の条件 lastChange）・その行が指定の球でない（1035 は指定の球のあと前の球を書きかえない）・
+  //   要求（合意の段は合意）の球種の変化の向き atan2(横, 縦)（1035 の PT_M の [1]・[2] を読むだけ）がチェンジアップと 45 度以上ちがう、がそろう行だけで候補にする
+  'PAIR-07-1': { brk: true }, 'PAIR-07-2': { brk: true }, 'PAIR-07-3': { brk: true }, 'PAIR-07-4': { brk: true }, 'PAIR-07-5': { brk: true } });
+// D45 の (B)：変化の向き（度）。PT_M に無い・変化の無い（[横, 縦] が 0）球種は null（照らせない＝候補にしない）
+function prg2BrkDeg(t) { const M = typeof PT_M !== 'undefined' ? PT_M : null, m = M && t ? M[t] : null; if (!m || !(Math.abs(m[1]) + Math.abs(m[2]) > 0)) return null; return Math.atan2(m[1], m[2]) * 180 / Math.PI; }
+function prg2TplFb(id, lab, rc, phase) { const f = PRG2_TPL_FB[id]; if (!f) return false;
+  if (f.brk) { const fx = rc && rc.facts; if (!fx || fx.pT !== 'ch' || fx.pF) return true; const a = prg2BrkDeg('ch'), b = prg2BrkDeg(phase === 'agreement' ? fx.aT : fx.rT); if (a == null || b == null || Math.abs(a - b) < 45) return true; }
   if (f.pitch && lab && f.pitch.includes(lab.pitch)) return true;
   if (f.atoms) { const at = rc && rc.atoms; if (!at) return true; if (f.atoms.some(a => at.has(a))) return true; }
   // D44：要求の球種の名（差し込みの {pitch} があればそれ、無ければ行の事実の要求の球種 rT）と {finishPitch} が同じなら除く。照らせない時も除く（atoms と同じ守り）
@@ -226,7 +234,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
     if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };
   let skipped = 0;
-  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc)) { skipped++; PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
+  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc, phase)) { skipped++; PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
   const usedM = rc && rc.usedM, usedT = rc && rc.usedT, nR = X.newR.get(base.meaningId), nA = X.anchor.get(code);
   // D30（速さ）：行の事実（原子・行の差し込み）は、この理由に新しい候補がある時だけ読む（無い時は使わない）

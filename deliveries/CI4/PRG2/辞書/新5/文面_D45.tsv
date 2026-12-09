@@ -1,0 +1,6 @@
+variantId	meaningId	text	tier	form	tone	requires
+R.seq_tunnel_pair/301	R.seq_tunnel_pair	打席の初球から、主武器ではない{pitch}で、主武器と横の曲がりは近く落ち方の異なる球を見せ、見極めを難しくする。	standard	状況から	状況重視	first
+R.seq_tunnel_pair/302	R.seq_tunnel_pair	ストライク先行のうちに、主武器と横の曲がりは近く落ち方の違う{pitch}を使い、主武器との見分けを難しくする。	standard	目的から	実行重視	ahead
+R.seq_tunnel_pair/303	R.seq_tunnel_pair	{count}でも、主武器と横の曲がりが近く落ち方の異なる{pitch}を選び、主武器との見分けをつけにくくする。	standard	条件つき	状況重視	behind
+R.seq_tunnel_pair/304	R.seq_tunnel_pair	{count}の平行カウントで、主武器ではない{pitch}を使い、主武器と横の曲がりは近く落ち方の異なる軌道で見極めを難しくする。	standard	状況から	データ重視	cnt=1-1
+R.tsu_secondary_setup/305	R.tsu_secondary_setup	{count}の平行カウントで、主武器への意識を利用して、第二の決め球へつなぐ{pitch}を選ぶ。	standard	状況から	状況重視	cnt=1-1

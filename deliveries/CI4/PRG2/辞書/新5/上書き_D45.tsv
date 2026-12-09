@@ -1,0 +1,56 @@
+variantId	action	value	why
+R.seq_tunnel_pair/1	drop		O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2）
+R.seq_tunnel_pair/2	drop		O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2）
+R.seq_tunnel_pair/3	drop		O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2）
+R.seq_tunnel_pair/4	drop		O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2）
+R.seq_tunnel_pair/101	drop		O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2）
+R.seq_tunnel_pair/102	drop		O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2）
+R.seq_tunnel_pair/103	drop		O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2）
+S.hid_recover/3	drop		O57zh4e の P15：「際を突かせる難しい要求は避け」は目的 in×command が際を決めないので照らせない（計画 D45 の 7）
+R.read_low/201	drop		O57zh4e の P15：水増し（requires の reqHigh は規則の目的 high から必ず真。計画 D45 の 6）
+R.pitch_fork_high_avoid/201	drop		O57zh4e の P15：水増し（requires の reqLow は規則の目的 low から必ず真。計画 D45 の 6）
+R.seq_same_zone_new_shape/21	drop		O57zh4e の P15：不自然（計画 D45 の 7）
+S.tan_samecount/1	drop		O57zh4e の P15：不自然（「前の球はボール球で、前球の伏線を重んじる…」の語の重ね。計画 D45 の 7）
+R.two_ball_zone/102	drop		計画 D45 の 5 のとおり外す（実装の前に数えた：8 シーズンで 715 回、どれも b>s〔規則の条件 ballsAhead〕、3-2 は 1 回。計画の「b>s を要件にしていない」は誤り。外すのは計画どおり）
+R.agree_reject_risky/101	drop		計画 D45 の 8：1035 の finalNegotiate（読むだけ）では、投手の案が選べない（refused）と合意は r.first にもどり、要求も r.first なので reject=1 のときは必ず要求のまま（kept）。forbids kept の文面は出る行が無い
+R.agree_reject_risky/102	drop		計画 D45 の 8：/101 と同じ（reject=1 で refused なら必ず kept。forbids kept なので出ない）
+O.take2_zone/2	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.abe_inside/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.abe_lead/102	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.abe_power_override/101	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.agree_limit_fallback/105	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.agree_trust_not_override/102	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.bat_contact_vs_power/105	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.bat_on_deck_comparison/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.bat_pinch_hitter/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.bat_zone_sample_sparse/104	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.best_pitch/102	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.big_lead/101	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.command_good/23	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.command_pitch_bad/24	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.field_park_hr/105	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.fur_joint_shrink/106	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.inside_jam/104	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.inside_to_outside/24	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.ish_confidence/3	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.low_ground/104	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.nis_route/102	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.nis_route_skip_inefficient/102	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.no_out_efficiency/105	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.read_outside/23	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.recv_frame_low/102	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.recv_frame_side/102	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.run_first_twoouts/3	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.run_scoring_position_gap/105	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.runner_loaded/21	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.safe_candidate_tie/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.safe_unknown_not_claim/6	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.seq_finish_reserve/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.seq_setup_no_extra_pitch/101	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.setup_fast/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.tan_setup/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.tan_tunnel_setup/3	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.trailing/103	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+R.ump_tight/23	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+S.nom_shape/5	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
+S.tsu_count/3	forbids	two	O57zh4e の P15：「ボール先行」と言い requires が behind だけで、3-2（2 ストライク）でも出た。two を禁じて 3-2 を外す（計画 D45 の 5・門 版8 の g1）
