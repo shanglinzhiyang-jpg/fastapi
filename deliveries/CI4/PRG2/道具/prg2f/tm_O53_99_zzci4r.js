@@ -470,7 +470,7 @@ function prg2Reasons(N, a) {
     for (const x of g.rows) { if (!x || (A.team != null && x.team !== A.team)) continue; const R = M.res.get(String(x.id)); if (!R || !R.out.length) continue;
       const av = au ? au.get(String(x.id)) : null;
       rows.push({ id: x.id, pa: x.pa, n: x.n, team: x.team, side: x.side, before: x.before, forced: !!x.forced, tactic: !!x.forced, exception: x.exception || null, req: x.req, ag: x.ag, pitcher: pn(x.p),
-        reasons: R.out.map((o, j) => ({ meaningId: o.meaningId, variantId: o.variantId, rule: o.rule || null, phase: o.phase, actor: o.actor, text: prg2Show(o, tier), full: o.text, orig: o.orig, ok: o.ok, why: o.why, cand: o.cand, excluded: o.excluded, near: !!o.near,
+        reasons: R.out.map((o, j) => ({ meaningId: o.meaningId, variantId: o.variantId, rule: o.rule || null, phase: o.phase, actor: o.actor, text: prg2Show(o, tier), full: o.text, orig: o.orig, ok: o.ok, why: o.why, hidden: !!o.hidden, cand: o.cand, excluded: o.excluded, near: !!o.near,
           audit: av && av[j] ? { fail: av[j].fail.slice(), skip: av[j].skip.slice(), known: av[j].known } : null })) });
       if (rows.length >= lim) break; }
     games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, rowsAll: g.rows.length, n: rows.length, rows });

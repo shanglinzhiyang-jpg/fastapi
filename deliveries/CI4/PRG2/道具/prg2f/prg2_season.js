@@ -38,6 +38,7 @@
 //   ・P5(e)(f)(g)（表示された文＝PRG2 の出力の文。記録の文にもどった物もふくむ）：p5.e 高さを変える語と、前の球と的（要求の段は要求、合意の段は合意のコース）の高さの帯（高め・低め・それ以外）が同じ、
 //     p5.eSide 反対側の語と横の帯（内角・外角・それ以外）が同じ、p5.f 合意の段の語（選び直し・球種を変え・コースを変え・球種だけ・コースだけ）と要求・合意の食いちがい（D40 の原子の定義と、要求と合意を直に比べる定義の両方）、
 //     p5.g2 2 ストライクの行の「早めに追い込む」「追い込みにいく」、p5.gFork「代わりにフォーク」、p5.skip 既存の文面の条件つきの除外で記録の文にもどった数（why 'skip'）。
+//     D46 の追記 6：p5.hide 断りの文（候補が全部外れた行で、記録の文の代わりに出す決まった文）の数、p5.recShown 候補が全部外れた行で記録の文が出た数（線 0）。
 //   ・P5(h)（計画 §10 D43 の追記 2。道具の版 D43）：前の球と比べる主張を、表示の前の球（同じ打席の 1 球前の行の実投球。指定の球もふくむ）と照らす。p5.hZ「前の球…コースを変え・別のコース・コースを移」で
 //     前の球と的のコースが同じ、p5.hT「前の球で〜た{球種}」で球種がちがう、p5.hS「前の球…速度帯が近い」で速度帯（PT_M の速さの差 ≦ 5。1035 の sameSpeed と同じ）が近くない、p5.hD「前の球…速度帯の異なる」で近い。
 //     前の球が無い・球種が分からない時も食いちがいに数える（hNoPrev は前の球が無かった数）。
@@ -182,7 +183,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [], ...${JSON.stringify(P5D46)} } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hide: 0, recShown: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [], ...${JSON.stringify(P5D46)} } };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
   // D46：行の事実の別の実装（CX_SRC）・P5 (p6)〜(p12)（D46_SRC）・前の球を読む条件（Node が表から渡す）・上書きの表の drop（Node が辞書から渡す）
   const CXF = ${CX_SRC}, D46 = ${D46_SRC};
@@ -289,6 +290,8 @@ const CHK = `window.__prg1chk = function (N, key) {
       // D42：P5(e)(f)(g)。表示された文（y.text。記録の文にもどった物もふくむ）
       { const vt = String(y.text || ''), ph = y.phase === 'agreement' ? 'agreement' : 'request', V5 = isNew ? VV[y.variantId] : null, vq = V5 ? V5.req : [], x5 = (k, e) => { o.p5.ex.length < 30 && o.p5.ex.push({ k, id: x.id, j, v: y.variantId, t: vt.slice(0, 60), ...e }); };
         o.p5.shown++; if (!y.ok && y.why === 'skip') o.p5.skip++; if (!y.ok && y.why === 'slots') o.p5.slots++;
+        // D46 の追記 6（審査 2 回目の重 1）：hide＝断りの文の数、recShown＝候補が全部外れた行（skip）で記録の文が出た数（線 0）
+        if (y.hidden) o.p5.hide++; else if (!y.ok && y.why === 'skip') { o.p5.recShown++; x5('recShown', { tpl: r.template }); }
         const tz = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[1] : null) : (Array.isArray(x.req) ? x.req[1] : null), pz = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) && Number.isInteger(P1.actual[1]) ? P1.actual[1] : null;
         if (HRX.test(vt)) { o.p5.e[0]++; const pb = pz != null ? vb(pz, P1.side) : (vq.includes('prevHigh') ? 'H' : vq.includes('prevLow') ? 'L' : null);
           if (pb == null) o.p5.eNoPrev++; else if (Number.isInteger(tz) && pb === vb(tz, x.side)) { o.p5.e[1]++; x5('e', { prev: pz, to: tz, band: pb }); } }
@@ -385,7 +388,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   const MA = prg2Game(g, 'record'); let aN = 0, aBad = 0, aExc = 0;
   for (const x of g.rows) { if (!x) continue; const R = MA.res.get(String(x.id)); if (!R) continue; if (x.exception && !R.out.length) { aExc += (x.reason || []).length; continue; } (x.reason || []).forEach((r, j) => { const y = R.out[j]; aN++; if (!y || y.text !== r.text || y.variantId !== r.template) aBad++; }); }
   o.A = [aN, aBad]; o.Aexc = aExc;
-  const rep = { win: PRG2_WIN, n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, wins = new Map();
+  const rep = { win: PRG2_WIN, n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, hideN: 0, hideRep: 0, ex: [] }, wins = new Map();   // D46 の追記 6：hideN・hideRep＝断りの文の数と、直前 8 行に同じ断りの文が出ていた数（候補が無い行なので single の中。報告に書く）
   const cl = s => String(s || '').split('。').map(t => t.trim()).filter(Boolean).sort().join('|');
   for (const x of g.rows) { if (!x) continue; const R = M.res.get(String(x.id)), out = R ? R.out : [], rs = Array.isArray(x.reason) ? x.reason : [];
     const w = wins.get(x.team) || { p: [], o: [], cp: [], co: [], kp: [], ko: [] }, hp = new Set(w.p.flat()), ho = new Set(w.o.flat()), hcp = new Set(w.cp.flat()), hco = new Set(w.co.flat()), hkp = new Set(w.kp.flat()), hko = new Set(w.ko.flat());
@@ -393,7 +396,7 @@ const CHK = `window.__prg1chk = function (N, key) {
       if (y.cand >= 2) { rep.n++; if (hp.has(y.text)) { rep.prg2++; rep.ex.length < 10 && rep.ex.push({ id: x.id, j, t: y.text.slice(0, 40), excl: y.excluded }); } if (ho.has(ot)) rep.orig++; if (hcp.has(cl(y.text))) rep.clPrg2++; if (hco.has(cl(ot))) rep.clOrig++; if (y.excluded) rep.excluded++;
         // 近い文の組の鍵（計画 §10 D18）：PRG2 の文面と 1035 の記録の文面のそれぞれで、直前8行に同じ組が出ていたか。nearFlag はモジュールの印
         if (hkp.has(prg2NK(y.variantId))) rep.nearKeyPrg2++; if (rs[j] && hko.has(prg2NK(rs[j].template))) rep.nearKeyOrig++; if (y.near) rep.nearFlag++; }
-      else { rep.single++; if (hp.has(y.text)) rep.singleRepPrg2++; if (ho.has(ot)) rep.singleRepOrig++; } });
+      else { rep.single++; if (hp.has(y.text)) rep.singleRepPrg2++; if (ho.has(ot)) rep.singleRepOrig++; if (y.hidden) { rep.hideN++; if (hp.has(y.text)) rep.hideRep++; } } });
     w.p.push(out.length ? out.map(y => y.text) : rs.map(r => r && typeof r.text === 'string' ? r.text : '')); w.o.push(rs.map(r => r && typeof r.text === 'string' ? r.text : '')); w.cp.push(out.map(y => cl(y.text))); w.co.push(rs.map(r => cl(r && r.text))); w.kp.push(out.length ? out.map(y => prg2NK(y.variantId)) : rs.map(r => prg2NK(r && r.template))); w.ko.push(rs.map(r => prg2NK(r && r.template)));
     for (const k of ['p', 'o', 'cp', 'co', 'kp', 'ko']) if (w[k].length > PRG2_WIN) w[k].shift();
     wins.set(x.team, w); }
@@ -442,7 +445,7 @@ if (require.main === module) (async () => {
     cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
-    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [], ...JSON.parse(JSON.stringify(P5D46)) } };
+    p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hide: 0, recShown: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [], ...JSON.parse(JSON.stringify(P5D46)) } };
   const addArr = (dst, k, v) => { const t = dst[k] || (dst[k] = v.map(() => 0)); v.forEach((x, i) => { t[i] += x || 0; }); };
   const addMap = (dst, src) => { for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v; };
   let lastAdv = null;

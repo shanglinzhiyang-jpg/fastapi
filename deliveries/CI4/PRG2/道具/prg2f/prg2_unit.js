@@ -484,7 +484,7 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     out.lf = 0; const lf = (code, f, wantNew) => { const R = X.rules.get(code); if (!R) { out.badN++; out.bad.push({ code, why: 'no rule' }); return; }
       const T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)), lab = {}; for (const k of T.slots) lab[k] = L[k];
       const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: 'request' }, olds = new Set(R.rule[6].map(tp => { const V = X.tpl.get(tp[0]), l2 = {}; for (const k of V.slots) l2[k] = L[k]; return prg2Fill(V.text, l2); }));
-      const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'swing', f }), at = new Set(['prevResult=swing', 'prevHigh', 'prevType=st', 'reqLow', 'cnt=1-1']), s0 = PRG2_ST.lastForced;
+      const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'swing', f }), at = new Set(['prevResult=swing', 'prevHigh', 'prevType=st', 'reqLow', 'cnt=1-1']), s0 = PRG2_ST.lastForced, o0 = PRG2_ST.lastForcedOld;
       const o = prg2Reason(r, 'G1h:' + code + f, { has: t => olds.has(t) }, 'select', { atoms: at, slots: RS, usedT: new Set(), usedM: new Set(), facts: F }), d = PRG2_ST.lastForced - s0;
       const q = prg2Reason(r, 'G1h:' + code + f, { has: () => false }, 'record', { atoms: at, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
       // D46 の追記 5（試験の道具。試験の前に書いた）：前の球が指定の球（f）で、規則の既存の文面が全部 PRG2_TPL_FB の notPF・notPF2・notPFany か PRG2_SKIP_TPL（D46 の追記 4）なら、
@@ -492,14 +492,18 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       //   そうでない時は前のとおり（既存の文面が選ばれる）に加え、選ばれた既存の文面が指定の球のあとで外す物（notPF など）でないことも見る（厳しくする向き）
       const fbOf = id => { const g = PRG2_TPL_FB[id]; return !!(g && (g.notPF || g.notPF2 || g.notPFany)); };
       const fbAll = !!f && R.rule[6].every(tp => PRG2_SKIP_TPL.has(tp[0]) || fbOf(tp[0])), recOk = q.variantId === T.id && q.text === orig;
-      const isNew = X.newIds.has(o.variantId), last = R.rule[4].includes('last');
-      const good = fbAll ? (!o.ok && o.why === 'skip' && last && d > 0 && recOk)
-        : (o.ok && isNew === wantNew && (last && f ? d > 0 : d === 0) && recOk && (!isNew || !bad(o.text, F, 'request')) && !(f && !isNew && fbOf(o.variantId)));
-      if (fbAll) out.lfFbAll = (out.lfFbAll || 0) + 1;
-      if (good) out.lf++; else { out.badN++; out.bad.push({ code, f, why: 'lastForced', fbAll, ok: o.ok, w: o.why, got: o.variantId, isNew, d, rec: q.variantId }); } };
+      const isNew = X.newIds.has(o.variantId), last = R.rule[4].includes('last'), dOld = PRG2_ST.lastForcedOld - o0;
+      // D46 の追記 6（審査 2 回目の重 1・中 4。試験の道具。試験の前に書いた）：前の球を読む条件（PRG2_LAST_CONDS）の規則で、前の球が指定の球（f）なら、
+      //   既存の文面は条件で選ぶ守り（lastForcedOld）で全部外れ、条件 last の規則は新しい文面も外れるので、記録の文の代わりに断りの文（PRG2_HIDE_TEXT・hidden・orig は記録の文のまま）を出す。
+      //   前の追記 5 の fbAll（記録の文にもどる skip）はこの形にふくまれる（どちらも断りの文。記録の文を出さない）。lastDep でない規則（height_avoid_hot）と f＝0 は前のとおり、lastForcedOld は 0
+      const lastDep = R.rule[4].some(c => PRG2_LAST_CONDS.has(c)), hideWant = !!f && last;
+      const good = hideWant ? (!o.ok && o.hidden === true && o.why === 'skip' && o.text === PRG2_HIDE_TEXT && o.orig === orig && d > 0 && dOld > 0 && recOk && !q.hidden)
+        : (o.ok && !o.hidden && isNew === wantNew && (last && f ? d > 0 : d === 0) && (f && lastDep ? dOld > 0 : dOld === 0) && recOk && (!isNew || !bad(o.text, F, 'request')) && !(f && !isNew && fbOf(o.variantId)) && !(f && lastDep && !isNew));
+      if (fbAll) out.lfFbAll = (out.lfFbAll || 0) + 1; if (hideWant) out.lfHide = (out.lfHide || 0) + (good ? 1 : 0);
+      if (good) out.lf++; else { out.badN++; out.bad.push({ code, f, why: 'lastForced', fbAll, hideWant, ok: o.ok, hidden: !!o.hidden, w: o.why, got: o.variantId, isNew, d, dOld, rec: q.variantId }); } };
     lf('seq_same_pitch_new_height', 0, true); lf('seq_same_pitch_new_height', 1, false); lf('seq_vertical_same_speed', 0, true); lf('seq_vertical_same_speed', 1, false); lf('height_avoid_hot', 1, true);
     return out; })()`);
-  put('G1_claim_guard', g1.n > 2000 && g1.words === 41 && g1.integ === 4 && g1.rec === 4 && g1.seqN === 737 && g1.lf === 5 && g1.lfFbAll === 2 && g1.badN === 0, g1);   // D46 の追記 5：lfFbAll（seq_same_pitch_new_height・seq_vertical_same_speed の f＝1）
+  put('G1_claim_guard', g1.n > 2000 && g1.words === 41 && g1.integ === 4 && g1.rec === 4 && g1.seqN === 737 && g1.lf === 5 && g1.lfFbAll === 2 && g1.lfHide === 2 && g1.badN === 0, g1);   // D46 の追記 6：lfHide（条件 last の 2 規則の f＝1 で断りの文）   // D46 の追記 5：lfFbAll（seq_same_pitch_new_height・seq_vertical_same_speed の f＝1）
   // G2（D43）：代わりの文面の足りぐあい（照らしで既存の文面を除く行でも、その規則の意味の、主張の食いちがわない文が選ばれる）
   const g2 = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, byRule: {}, badN: 0, bad: [], d44: 0, d44By: {} };
     const bad = (t, F, ph) => prg2ClaimBad(prg2ClaimMask(X, t), F, ph, () => t);
@@ -662,8 +666,8 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       const run = (code, R, v, f2, fany, mreq) => { const T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)); if (!T) return null; const lab = {}; for (const k of T.slots) lab[k] = L[k];
         const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: 'request' }, olds = new Set(R.rule[6].map(tp => { const V = X.tpl.get(tp[0]), l2 = {}; for (const k of V.slots) l2[k] = L[k]; return prg2Fill(V.text, l2); }));
         const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'strike', f: 0 }, { z: 9, t: 'sl', k: 'ball', f: f2 }, { relFirst: false, priorSame: null, pFany: fany });
-        const s0 = PRG2_ST.lastForced2, s1 = PRG2_ST.lastForced, o = prg2Reason(r, 'F46D:' + code + ':' + v.id + ':' + f2 + fany, { has: t => olds.has(t) }, 'select', { atoms: new Set([...(mreq || []), ...(v.req || [])]), slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
-        return { d2: PRG2_ST.lastForced2 - s0, d1: PRG2_ST.lastForced - s1, got: o.variantId, ok: o.ok, pc: X.newIds.has(o.variantId) && X.prevClaim.has(o.variantId) }; };
+        const s0 = PRG2_ST.lastForced2, s1 = PRG2_ST.lastForced, s3 = PRG2_ST.lastForcedOld, o = prg2Reason(r, 'F46D:' + code + ':' + v.id + ':' + f2 + fany, { has: t => olds.has(t) }, 'select', { atoms: new Set([...(mreq || []), ...(v.req || [])]), slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
+        return { d2: PRG2_ST.lastForced2 - s0, d1: PRG2_ST.lastForced - s1, d3: PRG2_ST.lastForcedOld - s3, got: o.variantId, ok: o.ok, hidden: !!o.hidden, isNew: X.newIds.has(o.variantId), hideOk: !o.hidden || (o.text === PRG2_HIDE_TEXT && o.orig === orig), pc: X.newIds.has(o.variantId) && X.prevClaim.has(o.variantId) }; };
       for (const [code, R] of X.rules) { const k = kindOf(R); if (!k || R.rule[4].includes('last') || out.used[k].length >= 3) continue;
         // D46 の追記 5（試験の道具の読みの直し。正式の試験の前）：R. の文面だけを探していたので、v・any の規則に前の球を言う R. の新しい文面が無い組み立て（O57zh4h の試し）では空振りした。
         //   表示の層の守り（lastForced2）は、同じ規則にむすんだ意味（S. など）の文面にもかかるので、むすんだ意味の文面も探す（意味の requires〔cStyle など〕を原子に足す）
@@ -672,14 +676,69 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
         out.used[k].push(code + ' ' + v.id);
         const forms = [['none', 0, false, false], ['pF2', 1, false, true]].concat(k === 'any' ? [['pFany', 0, true, true]] : [['pFanyOnly', 0, true, false]]);
         for (const [nm, f2, fany, want] of forms) { out.n++; const g = run(code, R, v, f2, fany, hit.mreq); if (!g) { out.bad.push({ code, nm, why: 'no template' }); continue; }
-          const good = want ? (g.d2 > 0 && !g.pc && g.d1 === 0) : (g.d2 === 0 && g.d1 === 0); if (good) out.ok++; else out.bad.push({ code, v: v.id, nm, g }); } }
+          // D46 の追記 6（試験の道具。試験の前に書いた）：want の形では、条件で選ぶ守りで既存の文面が全部外れ（d3＞0）、出る文は新しい文面（前の球を言わない物）か断りの文（hidden・記録の文は orig に残る）。
+          //   want でない形（none・v の規則の pFanyOnly）は d3＝0 で、断りの文にならない
+          const good = want ? (g.d2 > 0 && !g.pc && g.d1 === 0 && g.d3 > 0 && (g.ok ? g.isNew && !g.hidden : g.hidden) && g.hideOk) : (g.d2 === 0 && g.d1 === 0 && g.d3 === 0 && !g.hidden && g.ok);
+          if (g.hidden) out.hid = (out.hid || 0) + 1; if (good) out.ok++; else out.bad.push({ code, v: v.id, nm, g }); } }
       return out; })()`);
     return { exit: r.status, stderr: String(r.stderr || '').slice(0, 300), unk, gv, ga, ev, ea, vEq: JSON.stringify(gv) === JSON.stringify(ev), aEq: JSON.stringify(ga) === JSON.stringify(ea), beh }; })();
   put('F46D_last_depth_d46', f46d.exit === 0 && !f46d.unk.length && f46d.vEq && f46d.aEq && f46d.gv.length === 13 && f46d.ga.length === 4 && f46d.beh.used.v.length > 0 && f46d.beh.used.any.length > 0 && f46d.beh.n > 0 && f46d.beh.ok === f46d.beh.n && !f46d.beh.bad.length, f46d);
+  // H1（D46 の追記 6。審査 2 回目の重 1。試験の道具。試験の前に書いた）：候補が全部外れた行の断りの文。選ぶ形では記録の文の代わりに PRG2_HIDE_TEXT を出し（hidden。orig は記録の文のまま）、
+  //   短文・標準・詳細のどれでも記録の文を出さない（詳細は規則と文面の ID だけ）。記録に固定（record）は記録の文のまま。断りの文は主張の語（照らしの mask）・前の球の語・中央の名前をふくまない。
+  //   記録の文が文面で読めない行（slots）も、記録の文面が PRG2_SKIP_TPL なら断りの文、そうでなく旗も守りも当たらない規則は前のとおり記録の文（slots。G3 で別に数える）
+  const h1 = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, bad: [] }, H = PRG2_HIDE_TEXT;
+    const chk = (k, c, e) => { out.n++; if (c) out.ok++; else out.bad.push({ k, ...(e || {}) }); };
+    const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: 'フォーク', zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール1ストライク', outs: '一死', runners: '走者なし', inning: '5回表', agPitch: PT_N.st, agZone: lvCourse(7, 'R') };
+    chk('mask0', prg2ClaimMask(X, H) === 0); chk('noPrevWords', !PRG2_PREV_WORDS.test(H)); chk('noCenter', !PRG2_CENTER_RE.test(H)); chk('noSlot', !/\\{\\w+\\}/.test(H));
+    // (a) skip の形：前の球を読む条件 last の規則で前の球が指定の球（G1 の (h) と同じ行）
+    { const code = 'seq_same_pitch_new_height', R = X.rules.get(code), T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)), lab = {}; for (const k of T.slots) lab[k] = L[k];
+      const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' };
+      const F = prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [1, 1] }, { z: 9, t: 'st', k: 'swing', f: 1 }), rc = () => ({ atoms: new Set(['prevResult=swing', 'prevHigh', 'prevType=st', 'reqLow', 'cnt=1-1']), slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
+      const h0 = PRG2_ST.hide, o = prg2Reason(r, 'H1a', { has: () => false }, 'select', rc()), q = prg2Reason(r, 'H1a', { has: () => false }, 'record', rc());
+      chk('a.hidden', o.hidden === true && o.ok === false && o.why === 'skip', { why: o.why, ok: o.ok }); chk('a.text', o.text === H); chk('a.orig', o.orig === orig); chk('a.count', PRG2_ST.hide - h0 === 1, { d: PRG2_ST.hide - h0 });
+      chk('a.short', prg2Show(o, 'short') === H); chk('a.standard', prg2Show(o, 'standard') === H);
+      const dt = prg2Show(o, 'detail'); chk('a.detail', dt.startsWith(H) && dt.includes('R.' + code + '／' + T.id + '／') && !dt.includes(orig) && !dt.includes('記録の文'), { dt });
+      chk('a.record', !q.hidden && q.text === orig && q.variantId === T.id, { qt: q.text, qv: q.variantId }); chk('a.recordShow', prg2Show(q, 'detail').indexOf(H) < 0); }
+    // (b) slots の形：記録の文面が PRG2_SKIP_TPL（HID-02）で、記録の文が文面で読めない行
+    { const id = 'HID-02', T = X.tpl.get(id), code = T ? [...X.rules.keys()].find(k => X.rules.get(k).rule === T.rule) : null;
+      if (!T || !code) chk('b.tpl', false, { id }); else { const R = X.rules.get(code), r = { code, template: id, text: '文面で読めない記録の文。', phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' };
+        const o = prg2Reason(r, 'H1b', { has: () => false }, 'select', { atoms: new Set(), slots: RS, usedT: new Set(), usedM: new Set(), facts: null }), q = prg2Reason(r, 'H1b', { has: () => false }, 'record', { atoms: new Set(), slots: RS, usedT: new Set(), usedM: new Set(), facts: null });
+        chk('b.hidden', o.hidden === true && o.why === 'slots' && o.text === H && o.orig === r.text, { why: o.why }); chk('b.record', !q.hidden && q.text === r.text && q.why === 'slots', { why: q.why }); } }
+    // (c) slots の形で、記録の文面が外す物でなく、規則が前の球を読まず、旗も無い時は記録の文のまま（前のとおり）
+    { let done = 0; for (const [code, R] of X.rules) { if (done) break; if (R.rule[4].some(c => PRG2_LAST_CONDS.has(c))) continue;
+        const tp = R.rule[6].find(tp => !PRG2_SKIP_TPL.has(tp[0]) && !PRG2_TPL_FB[tp[0]]); if (!tp) continue; done = 1;
+        const r = { code, template: tp[0], text: '文面で読めない記録の文。', phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' }, o = prg2Reason(r, 'H1c', { has: () => false }, 'select', { atoms: new Set(), slots: RS, usedT: new Set(), usedM: new Set(), facts: null });
+        chk('c.slotsKeep', !o.hidden && o.why === 'slots' && o.text === r.text, { code, why: o.why, hidden: !!o.hidden }); }
+      chk('c.found', done === 1); }
+    return out; })()`);
+  put('H1_hide_text_d46', h1.n === 17 && h1.ok === h1.n && !h1.bad.length, h1);
+  // H2（D46 の追記 6。審査 2 回目の中 4。試験の道具。試験の前に書いた）：条件で選ぶ守り。前の球を読む条件（PRG2_LAST_CONDS）を要件に持つ全部の規則で、条件が読む深さ
+  //   （l＝前の行 pF・v＝前の前の行 pF2・any＝この打席の前の行 pFany。表の PRG2_LAST_V・PRG2_LAST_ANY）に指定の球がある時だけ、既存の文面を全部外す（lastForcedOld が外せる既存の文面の数だけ数えられる）。
+  //   外れた時に選ばれる文は既存の文面でない（新しい文面か断りの文）。深さに指定の球が無い形は lastForcedOld 0。行の事実が無い時（facts null）も外す。前の球を読まない規則は数えない
+  const h2 = E(`(() => { const X = prg2Index(), out = { rules: 0, l: 0, v: 0, any: 0, n: 0, ok: 0, hid: 0, newSel: 0, noTpl: 0, other: 0, bad: [] };
+    const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: 'フォーク', zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
+    const forms = [['none', 0, 0, false, false], ['pF', 1, 0, false, true], ['pF2', 0, 1, false, null], ['pFany', 0, 0, true, null], ['noFacts', 0, 0, false, true]];
+    for (const [code, R] of X.rules) { const dep = R.rule[4].some(c => PRG2_LAST_CONDS.has(c)), ph = R.rule[3] === 'agreement' ? 'agreement' : 'request';
+      const T = R.rule[6].map(tp => X.tpl.get(tp[0])).find(T => T.slots.every(k => L[k] != null)); if (!T) { if (dep) out.noTpl++; continue; }
+      const lab0 = {}; for (const k of T.slots) lab0[k] = L[k]; const orig = prg2Fill(T.text, lab0), lab = prg2Capture(T, orig); if (!lab) { out.bad.push({ code, why: 'capture' }); continue; }
+      const nOld = R.rule[6].filter(tp => { const V = X.tpl.get(tp[0]); return V.slots.every(k => lab[k] != null) && !PRG2_SKIP_TPL.has(V.id); }).length, olds = new Set(R.rule[6].map(tp => tp[0]));
+      const k = !dep ? null : R.rule[4].some(c => PRG2_LAST_ANY.has(c)) ? 'any' : R.rule[4].some(c => PRG2_LAST_V.has(c)) ? 'v' : 'l';
+      if (!dep) { if (out.other >= 40) continue; out.other++; } else { out.rules++; out[k]++; }
+      const r = { code, template: T.id, text: orig, phase: ph };
+      for (const [nm, f1, f2, fany, w0] of forms) { if (!dep && nm !== 'pF') continue;
+        const want = !dep ? false : w0 !== null ? w0 : nm === 'pF2' ? (k === 'v' || k === 'any') : k === 'any';
+        const F = nm === 'noFacts' ? null : prg2Facts({ side: 'R', req: ['st', 7], ag: ['sl', 6], before: [1, 1] }, { z: 9, t: 'st', k: 'strike', f: f1 }, { z: 3, t: 'sl', k: 'ball', f: f2 }, { relFirst: false, priorSame: null, pFany: fany });
+        const s3 = PRG2_ST.lastForcedOld, o = prg2Reason(r, 'H2:' + code + ':' + nm, { has: () => false }, 'select', { atoms: new Set(), slots: RS, usedT: new Set(), usedM: new Set(), facts: F }), d3 = PRG2_ST.lastForcedOld - s3;
+        out.n++; const oldSel = !o.hidden && olds.has(o.variantId) && o.ok;
+        const good = want ? (d3 === nOld && !oldSel && (o.hidden ? o.text === PRG2_HIDE_TEXT && o.orig === orig : o.ok)) : d3 === 0;
+        if (want && o.hidden) out.hid++; if (want && !o.hidden && o.ok) out.newSel++;
+        if (good) out.ok++; else if (out.bad.length < 20) out.bad.push({ code, k, nm, want, d3, nOld, hidden: !!o.hidden, ok: o.ok, why: o.why, got: o.variantId }); } }
+    return out; })()`);
+  put('H2_cond_guard_d46', h2.rules > 0 && h2.l > 0 && h2.v > 0 && h2.any > 0 && h2.other > 0 && h2.n > 0 && h2.ok === h2.n && !h2.bad.length, h2);
   // G3（D44）：記録の文にもどる形の掃き出し（prg2_g3.js と同じ G3_SRC）。合格は P5 の線にかかる数 0
   //   D46：版 D46（(p6)〜(p12)・前の球が指定の球・前の前の球・relFirst・priorSame・XBAT-09 の 1 球目と 2 球目以降）。足した形がどれも 1 回以上呼ばれたことも見る
   const g3 = E(require('./prg2_g3.js').G3_SRC);
-  put('G3_fallback_sweep', g3.toolSub === 'D46' && g3.rules > 0 && g3.calls > 10000 && g3.bad === 0 && !!g3.d46 && Object.values(g3.d46).every(v => v > 0), { toolSub: g3.toolSub, rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, bad: g3.bad, badForced: g3.badForced, selBad: g3.selBad, selEx: (g3.selEx || []).slice(0, 8), d46: g3.d46, lastUnverified: g3.lastUnverified, goalOut: g3.goalOut, condOut: g3.condOut, forcedOnly: g3.forcedOnly, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 12), ms: g3.ms });
+  put('G3_fallback_sweep', g3.toolSub === 'D46' && g3.add6 === 1 && g3.rules > 0 && g3.calls > 10000 && g3.bad === 0 && g3.recShown === 0 && !!g3.d46 && Object.values(g3.d46).every(v => v > 0), { toolSub: g3.toolSub, add6: g3.add6, rules: g3.rules, calls: g3.calls, skip: g3.skip, slots: g3.slots, hide: g3.hide, recShown: g3.recShown, hideRules: (g3.hideRules || []).slice(0, 12), bad: g3.bad, badForced: g3.badForced, selBad: g3.selBad, selEx: (g3.selEx || []).slice(0, 8), d46: g3.d46, lastUnverified: g3.lastUnverified, goalOut: g3.goalOut, condOut: g3.condOut, forcedOnly: g3.forcedOnly, notCovered: g3.notCovered, badRules: g3.badRules, ex: g3.ex.slice(0, 12), ms: g3.ms });
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');

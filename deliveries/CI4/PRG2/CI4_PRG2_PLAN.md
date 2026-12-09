@@ -909,3 +909,17 @@
   - equiv（prg2_equiv_d46.js）：対照で記録の文、新しい版で断りの文になった行を「hide」に分ける。
   - 対照（prg2_ctrl_g0.py）：断りの文と条件で選ぶ守りを外す（対照は D45 の表示）。
   - 判定（prg2_judge4.py）：P5 に recShown＝0 を足す。hide の数を書く（線は付けない）。P6（直近 8 球の反復）では断りの文も文として数える（ゆるめない）。U に H1・H2 を入れる。
+
+#### D46 の追記 6 の補足（試験の道具を書いたときに決めたこと。どれも正式の試験の前。書いた時刻は commit を見ること）
+
+- ゲームの表示の層：ヘッドレスの理由の書き出し（prg2Reasons。getPitchReasons）に `hidden`（断りの文なら真）を足す。画面の文・記録・判断は変えない。断りの文かどうかを、ヘッドレスを使う側が文字の比べなしで分かるようにするため。
+- 単体（prg2_unit.js）：
+  - G1 の (h)：条件 last の 2 規則で前の球が指定の球の時は、断りの文（hidden・PRG2_HIDE_TEXT・orig は記録の文）・lastForced と lastForcedOld が数えられる・記録に固定は変わらない、を見る（lfHide＝2）。前の球を読まない規則（height_avoid_hot）と f＝0 は lastForcedOld＝0。
+  - F46D：want の形で lastForcedOld＞0、出る文は前の球を言わない新しい文面か断りの文。want でない形（none・v の規則の pFanyOnly）は lastForcedOld＝0・断りの文にならない・選べている（ok）。「選べている」は前の F46D に無かった条件（厳しくする向き）。
+  - H1（断りの文）：17 項目。主張の mask 0・前の球の語なし・中央の名前なし・差し込みなし、skip の形（短文・標準・詳細・記録に固定）、slots の形（記録の文面が PRG2_SKIP_TPL の HID-02）、旗も守りも無い規則の slots は記録の文のまま。
+  - H2（条件で選ぶ守り）：前の球を読む条件の規則の全部で、形 none・pF・pF2・pFany・事実なし（noFacts）ごとに、守りが効くはずの形だけ lastForcedOld が外せる既存の文面の数と同じで、既存の文面が選ばれない。前の球を読まない規則（40 まで）は 0。
+  - G3 の合格に recShown＝0 と add6＝1（道具の版）を足す。
+- equiv（prg2_equiv_d46.js。ver 2）：分け方に hide（O57zh4h が断りの文で、原因が fb の表か守りの形）と guard（対照が既存の文面を選び、O57zh4h は守りで別の文）を足す。守りの形は行の記録（g.rows の同じ球団・同じ打席の前の行の forced）から、prg2Game と同じ数え方で作る。原因の無い断りの文（hideNoCause）は 0 が合格の条件。対照に PRG2_HIDE_TEXT が無いことも見る。
+- 対照（prg2_ctrl_g0.py）：PRG2_HIDE_TEXT・hide・oldForced の行を外し、slots と候補なしの行を D45 の形にもどす。PRG2_SKIP_TPL の追記 6 の 7 文面も外す（equiv は O57zh4h にだけある SKIP の文面を fb に数える）。
+- 季節の道具：p5.hide・p5.recShown に加え、反復の数えに rep.hideN・rep.hideRep（断りの文の数と、直前 8 行に同じ断りの文が出ていた数）を足す。断りの文は候補の無い行なので、P6 の Repeat-8（候補が 2 つ以上の行）の分母には入らない（前からの P6 の定義のまま）。断りの文は gz の全部の理由の率（allReasons）には文として入る。P6 の報告に hideN・hideRep を書く（線の外。ゆるめない：除く処理は足さない）。
+- 判定：P5 に recShown＝0 の線と、hide・recShown の数が無ければ不合格。U に H1・H2。P5C の語と主張の表の語（prg2_claims.py）に 続き・続いた・続かな。

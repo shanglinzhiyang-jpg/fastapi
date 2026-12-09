@@ -10,6 +10,7 @@
 #       行の事実を作るコード（prg2Cx・relFirst の原子）は残す（上の除外が無ければ表示に効かない。relFirst を requires に持つ新しい文面は両方に同じ形である）。
 #       D46 の追記 5：lastForced2 の除外の行（前の前の球・打席の流れ）も外す
 #       D46 の追記 3・4：lastDep の除外の行（lastOnly をふくむ形）を D45 の形に、PRG2_TPL_FB の追記 4 の項目（notPF・notPF2・notPFany・miss2）と PRG2_SKIP_TPL の追記 4 の 11 文面も外す
+#       D46 の追記 6：断りの文（PRG2_HIDE_TEXT）・条件で選ぶ守り（oldForced）・PRG2_SKIP_TPL の追記 6 の 7 文面も外す（記録の文にもどる D45 の形）
 #   (3) 取りちがえの確かめのため、関数 prg2CtrlG0 を足す（O57zh4h には無い。prg2_equiv_d46.js が確かめる）。
 #  ほかは変えない。ゲームのコード（O57zh4h の HTML・headless172h）は変えない（headless172h を写し、写しの engine.js の中だけ置きかえる）。
 #  使い方：python3 -I prg2_ctrl_g0.py <O57zh4h の zzci4r.js> <土台の engine.js（組み立てと同じ headless172g）> <辞書の dir> <headless172h> <作る headless172h0> <作業の dir>
@@ -88,10 +89,25 @@ SK2 = [s2 for s2 in A if 'PRG2_ST.lastForced2++; return; }' in s2]
 if len(SK2) != 1: sys.exit(f'STOP lastForced2 の除外の行が {len(SK2)} 行')
 rep.append([SK2[0], '    // 対照 headless172h0：D46 の追記 5 の lastForced2 の除外は外した'])
 # D46 の追記 4：PRG2_SKIP_TPL に足した HISTORY-03・XPITCH-09・XREACT-08 の 11 文面を外し、D45 の形（'TSU-13']); で閉じる）にもどす
+# D46 の追記 6（試験の前に足した）：PRG2_SKIP_TPL の追記 6 の 7 文面（HID-02・YAN-10・POWER-05-1〜5）も外す（区間は追記 4 の行のあとの 3 行。終わりは ']);'）
 k0 = [i for i, s in enumerate(A) if s.endswith("'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13',")]
-if len(k0) != 1 or not A[k0[0] + 3].startswith("  'HISTORY-03-1'") or not A[k0[0] + 3].endswith("]);"): sys.exit('STOP PRG2_SKIP_TPL の追記 4 の区間が見つからない')
-skipAdded = re.findall(r"'([A-Z]+-\d+-\d+)'", A[k0[0] + 3])
-rep.append(['\n'.join(A[k0[0]:k0[0] + 4]), A[k0[0]][:-1] + ']);  // 対照 headless172h0：D46 の追記 4 の 11 文面を外した'])
+if len(k0) != 1 or not A[k0[0] + 3].startswith("  'HISTORY-03-1'") or not A[k0[0] + 6].startswith("  'HID-02'") or not A[k0[0] + 6].endswith("]);"): sys.exit('STOP PRG2_SKIP_TPL の追記 4・6 の区間が見つからない')
+skipAdded = re.findall(r"'([A-Z]+-\d+(?:-\d+)?)'", A[k0[0] + 3] + A[k0[0] + 6])
+if len(skipAdded) != 18: sys.exit(f'STOP PRG2_SKIP_TPL の追記 4・6 の文面が {len(skipAdded)} 個（18 のはず）')
+rep.append(['\n'.join(A[k0[0]:k0[0] + 7]), A[k0[0]][:-1] + ']);  // 対照 headless172h0：D46 の追記 4 の 11 文面・追記 6 の 7 文面を外した'])
+# D46 の追記 6（試験の前に足した）：断りの文（PRG2_HIDE_TEXT・hide）と条件で選ぶ守り（oldForced・lastForcedOld）を外し、D45 の形（記録の文にもどる）にする。PRG2_HIDE_TEXT は対照に無い（equiv が確かめる）
+def one(pred, what):
+    x = [s2 for s2 in A if pred(s2)]
+    if len(x) != 1: sys.exit(f'STOP {what} の行が {len(x)} 行')
+    return x[0]
+rep.append([one(lambda s2: s2.startswith("const PRG2_HIDE_TEXT = "), 'PRG2_HIDE_TEXT'), '// 対照 headless172h0：D46 の追記 6 の断りの文は外した'])
+rep.append([one(lambda s2: s2.startswith("  let ofv; const oldForced = "), 'oldForced'), '  // 対照 headless172h0：D46 の追記 6 の条件で選ぶ守りは外した'])
+rep.append([one(lambda s2: s2.startswith("  const hide = (why) => { PRG2_ST.hide++;"), 'hide'), '  // 対照 headless172h0：D46 の追記 6 の断りの文は外した'])
+rep.append([one(lambda s2: s2.startswith("  if (!lab) { PRG2_ST.fbSlots++; if (mode !== 'record' && (PRG2_SKIP_TPL.has(T.id) || oldForced()"), 'slots の断りの文'), "  if (!lab) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }   // 対照 headless172h0：D45 の形"])
+LP = one(lambda s2: s2.startswith("  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]);") and ' if (oldForced()) { skipped++; PRG2_ST.lastForcedOld++; continue; }' in s2, '既存の文面の輪')
+rep.append([LP, LP.replace(' if (oldForced()) { skipped++; PRG2_ST.lastForcedOld++; continue; }', '', 1)])
+NC = one(lambda s2: s2.startswith("  if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return mode !== 'record' ? hide('skip')"), '候補なしの断りの文')
+rep.append([NC, "  if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }   // 対照 headless172h0：D45 の形"])
 rep.append(['const PRG2_V = ', None])
 shutil.copytree(hd, hd0)
 p = os.path.join(hd0, 'engine.js'); s = open(p, encoding='utf-8').read()

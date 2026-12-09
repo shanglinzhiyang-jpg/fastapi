@@ -12,6 +12,7 @@
 #  ・(h) lfNew の注（D46 の追記 1）：D43 の線「表示の前の球が指定の球の行で、要件 last の規則の新しい文面 lfNew＝0」は、追記 1 の lastDep（前の球を言う新しい文面だけを外す）と両立しない
 #    （前の球を言わない新しい文面は、前の球が指定の球の行でも候補に残る設計になった）。そのため lfNew・lfNew2 は参考に移し、線は lfNew2p＝0 にした（規則の範囲は last だけから 52 条件に広げた）。
 #    前の球を言わない新しい文面が前の球を言っていないことは (p12)・P15・G3 で見る（追記 1）。これは D43 の線の中身を変えるので、計画の追記に書くこと（追記 1 は「線は変えない」と書いている）。
+#  ・D46 の追記 6（試験の前・厳しくする向き）：P5 に recShown（候補が全部外れた行で記録の文が出た数）＝0 の線と hide（断りの文）の数、U に H1_hide_text_d46・H2_cond_guard_d46、P5C の語に 続き・続いた・続かな
 #  ・D46 の追記 5（試験の前・厳しくする向き）：U に F46D_last_depth_d46・G1_claim_guard・G2_safe_variant_coverage を入れた（どれも単体試験にあったが、名前の形のため U・P4 のどちらにも数えていなかった）。
 #  ・D46 の追記 3（試験の前）：表示の層で、条件 last の規則は D45 の形（前の球が指定の球の行で新しい文面を全部外す）にもどしたので、lfNew＝0 を線にもどした（D43 の線のまま。lfNew2p＝0 の線も残す）。
 #    前の球を読む条件の数は 54（cycle・repeated を足した）。
@@ -423,7 +424,7 @@ else:
     else: put('P4', 'PARTIAL', 'PRG-2 の場面（F1〜F14・F8b・A1・A2・N0〜N2・E1・U6・U7・S1・S2・C1）は全部 PASS。§6.1 の残り（CI-258 熟練度の比べ・262・263 は根拠が記録に無いので無効・269〜271 の条件つきの計画と矛盾・比べ）は PRG-3 以降', {'covered': cov, 'F': sorted(F), 'N': NEED})
     for k in ('V1_variant_forbids', 'T1_template_conditional_exclusion', 'F45B_D45_pair07_direction', 'F45D_D45_dictionary', 'G3_fallback_sweep'):   # D42：U8 は U の名前で数える。V1・T1 も U に入れる（落ちた単体の数えの前に）。読み方の直し（O57zh4g の仮の判定のあと・正式の判定の前）：D45 の F45B・F45D・G3 は名前が U\d+_・F\d+_ に合わないので U に入らず、下の「そろわない」で必ず FAIL になっていた。ほかの単体と同じく U に入れ、pass で見る（線は変えない）
         if k in res: U[k] = res[k]
-    F46U = ('F46A_row_facts_vs_tool', 'F46B_last_conds_table', 'F46C_tpl_fb_d46', 'F46D_last_depth_d46', 'G1_claim_guard', 'G2_safe_variant_coverage')   # D46 の追記 5（試験の前・厳しくする向き）：F46D（前の前の球・打席の流れの守り）と、名前が U\d+_・F\d+_ に合わず U にも P4 にも入っていなかった G1・G2 を U に入れる。 D46：(A) 行の事実・(C) 前の球を読む条件の表・(B) 条件つきの除外。judge3 の読み方の直しと同じく U に入れて pass で見る
+    F46U = ('F46A_row_facts_vs_tool', 'F46B_last_conds_table', 'F46C_tpl_fb_d46', 'F46D_last_depth_d46', 'G1_claim_guard', 'G2_safe_variant_coverage', 'H1_hide_text_d46', 'H2_cond_guard_d46')   # D46 の追記 6：H1・H2 を足した（試験の前・厳しくする向き）   # D46 の追記 5（試験の前・厳しくする向き）：F46D（前の前の球・打席の流れの守り）と、名前が U\d+_・F\d+_ に合わず U にも P4 にも入っていなかった G1・G2 を U に入れる。 D46：(A) 行の事実・(C) 前の球を読む条件の表・(B) 条件つきの除外。judge3 の読み方の直しと同じく U に入れて pass で見る
     for k in F46U:
         if k in res: U[k] = res[k]
     ub = [k for k, v in U.items() if not v.get('pass')]
@@ -527,6 +528,10 @@ else:
         if isinstance(q5.get('lfNew2p'), (int, float)) and q5.get('lfNew2p'): e.append(f'P5(h) 前の球を読む条件の規則で、前の球が指定の球の行に、前の球を言う新しい文面が出た {q5.get("lfNew2p")}/{q5.get("lfReasons2")}')
         # D46 の追記 3：条件 last の規則は D45 の形（前の球が指定の球の行で新しい文面を全部外す）にもどしたので、D43 の線 lfNew＝0 を線にもどす（lfNew2 は参考のまま）
         if isinstance(q5.get('lfNew'), (int, float)) and q5.get('lfNew'): e.append(f'P5(h) 前の球が指定の球の行に、要件 last の規則の新しい文面が出た {q5.get("lfNew")}（D43 の線）')
+        # D46 の追記 6（試験の前・厳しくする向き。審査 2 回目の重 1）：候補が全部外れた行（why 'skip'）で記録の文が出た数 recShown＝0 を線にする。断りの文の数 hide は数があることを見る（報告に書く）
+        for k in ('hide', 'recShown'):
+            if not isinstance(q5.get(k), (int, float)): e.append(f'P5 の {k} の数が無い（追記 6 の季節の道具でない）')
+        if isinstance(q5.get('recShown'), (int, float)) and q5.get('recShown'): e.append(f'P5 候補が全部外れた行で記録の文が出た {q5.get("recShown")}（追記 6 の線 0）')
         for k, v5 in (q5.get('excBy') or {}).items(): p5exc[k] += v5 if isinstance(v5, (int, float)) else 0
         for k, v5 in q5.items():
             if isinstance(v5, list) and len(v5) == 2 and k != 'ex': p5sum[k + '.n'] += v5[0]; p5sum[k + '.bad'] += v5[1]
@@ -553,7 +558,7 @@ else:
         a0 = h0.get('agg') or {}
         if a0.get('reasons') or h0.get('errors') or (a0.get('lost', 0) + a0.get('games', 0)) < 10: bad.append(f'h0（AI1）：理由 {a0.get("reasons")}・誤り {len(h0.get("errors") or [])}・進めた試合 {a0.get("lost", 0) + a0.get("games", 0)}')
     d46s = '・'.join(f'{k} {p5sum[k + ".bad"]}/{p5sum[k + ".n"]}' for k in ('p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p5d', 'i12s'))
-    put('P5', 'FAIL' if bad else 'PASS', '；'.join(bad) or f'道具が照らした主張の範囲で 0（道具が語と表を持つ主張だけの 0。語を持たない主張は P5C の主張の表で見る）：8 シーズンで P5(e) 高さ {p5sum["e.bad"]}/{p5sum["e.n"]}・横 {p5sum["eSide.bad"]}/{p5sum["eSide.n"]}・(f) {p5sum["f.bad"]}/{p5sum["f.n"]}・(g) 2 ストライク {p5sum["g2.bad"]}/{p5sum["g2.n"]}・代わりにフォーク {p5sum["gFork.bad"]}/{p5sum["gFork.n"]}（記録の文にもどった skip {p5sum["skip"]}）・(h) コースを変えた {p5sum["hZ.bad"]}/{p5sum["hZ.n"]}・同じ球種 {p5sum["hT.bad"]}/{p5sum["hT.n"]}・速度帯が近い {p5sum["hS.bad"]}/{p5sum["hS.n"]}・速度帯が異なる {p5sum["hD.bad"]}/{p5sum["hD.n"]}・前の球が指定の球の行の要件 last の理由 {p5sum["lfReasons"]}（新しい文面 {p5sum["lfNew"]}〔D46 の追記 3 で線にもどした〕・記録の文 {p5sum["lfRec"]}・1035 の文面 {p5sum["lfOld"]}・うち XSEQ の記録 {p5sum["lfXseq"]}）・(D45) p1 前の球と軌道 {p5sum["p1.bad"]}/{p5sum["p1.n"]}・p2 変化方向 {p5sum["p2.bad"]}/{p5sum["p2.n"]}・p3 ボール先行で b≦s {p5sum["p3.bad"]}/{p5sum["p3.n"]}・p4 第二の決め球＋球種 {p5sum["p4.bad"]}/{p5sum["p4.n"]}・p5 外した文面 {p5sum["p5.bad"]}/{p5sum["p5.n"]}・(D46) p6 外角が続く・p7 緩い球（SPEED-04 をふくむ）・p8 交代直後・p9 から入る・p10 まだ観測できていない・p11 TAN-14・p12 見せたあと・p5d drop・i12s SPEED-04：{d46s}（例外の行の記録の文 {p5sum["pExc.bad"]}/{p5sum["pExc.n"]}）・(h) 前の球を読む 52 条件の規則で前の球が指定の球の行の理由 {p5sum["lfReasons2"]}（前の球を言う新しい文面 {p5sum["lfNew2p"]}・新しい文面の全部 {p5sum["lfNew2"]}〔参考〕・記録の文 {p5sum["lfRec2"]}・1035 の文面 {p5sum["lfOld2"]}）・(a)(b)(c) 0・(d) PRG2 の通らない数 ≦ 1035 の記録の文・出力の無い理由 0・誤り 0・strict の自動の中央の主張 0・分類のまちがい 0（例外の行の出力 0）・新しい文面の確かめ（requires・規則・anchor・段・forbids・1回・mutex・差し込み・中央・S. の規則の型・主の型）0（新しい文面を選んだ理由 {newSel}・うち S. {selS}・O. {selO}）・原子の照らし 0・E1 0・選ばない文面 0・辞書が同じ・AI の設定の組 4 つ・AI1 は理由 0', {'seasons': per, 'p5sum（D42）': dict(p5sum), 'p5excBy（D46）': dict(p5exc), 'scope（D46）': '0 は道具（prg2_season.js D46）が語と表を持つ主張の範囲。参考の数：p6f・p12f（合っているが前の行に指定の球）・p12u（見せたあとの形で分類できない語）・lfNew・lfNew2'})
+    put('P5', 'FAIL' if bad else 'PASS', '；'.join(bad) or f'断りの文 {p5sum["hide"]}・候補が全部外れた行で記録の文 {p5sum["recShown"]}（追記 6 の線 0）；道具が照らした主張の範囲で 0（道具が語と表を持つ主張だけの 0。語を持たない主張は P5C の主張の表で見る）：8 シーズンで P5(e) 高さ {p5sum["e.bad"]}/{p5sum["e.n"]}・横 {p5sum["eSide.bad"]}/{p5sum["eSide.n"]}・(f) {p5sum["f.bad"]}/{p5sum["f.n"]}・(g) 2 ストライク {p5sum["g2.bad"]}/{p5sum["g2.n"]}・代わりにフォーク {p5sum["gFork.bad"]}/{p5sum["gFork.n"]}（記録の文にもどった skip {p5sum["skip"]}）・(h) コースを変えた {p5sum["hZ.bad"]}/{p5sum["hZ.n"]}・同じ球種 {p5sum["hT.bad"]}/{p5sum["hT.n"]}・速度帯が近い {p5sum["hS.bad"]}/{p5sum["hS.n"]}・速度帯が異なる {p5sum["hD.bad"]}/{p5sum["hD.n"]}・前の球が指定の球の行の要件 last の理由 {p5sum["lfReasons"]}（新しい文面 {p5sum["lfNew"]}〔D46 の追記 3 で線にもどした〕・記録の文 {p5sum["lfRec"]}・1035 の文面 {p5sum["lfOld"]}・うち XSEQ の記録 {p5sum["lfXseq"]}）・(D45) p1 前の球と軌道 {p5sum["p1.bad"]}/{p5sum["p1.n"]}・p2 変化方向 {p5sum["p2.bad"]}/{p5sum["p2.n"]}・p3 ボール先行で b≦s {p5sum["p3.bad"]}/{p5sum["p3.n"]}・p4 第二の決め球＋球種 {p5sum["p4.bad"]}/{p5sum["p4.n"]}・p5 外した文面 {p5sum["p5.bad"]}/{p5sum["p5.n"]}・(D46) p6 外角が続く・p7 緩い球（SPEED-04 をふくむ）・p8 交代直後・p9 から入る・p10 まだ観測できていない・p11 TAN-14・p12 見せたあと・p5d drop・i12s SPEED-04：{d46s}（例外の行の記録の文 {p5sum["pExc.bad"]}/{p5sum["pExc.n"]}）・(h) 前の球を読む 52 条件の規則で前の球が指定の球の行の理由 {p5sum["lfReasons2"]}（前の球を言う新しい文面 {p5sum["lfNew2p"]}・新しい文面の全部 {p5sum["lfNew2"]}〔参考〕・記録の文 {p5sum["lfRec2"]}・1035 の文面 {p5sum["lfOld2"]}）・(a)(b)(c) 0・(d) PRG2 の通らない数 ≦ 1035 の記録の文・出力の無い理由 0・誤り 0・strict の自動の中央の主張 0・分類のまちがい 0（例外の行の出力 0）・新しい文面の確かめ（requires・規則・anchor・段・forbids・1回・mutex・差し込み・中央・S. の規則の型・主の型）0（新しい文面を選んだ理由 {newSel}・うち S. {selS}・O. {selO}）・原子の照らし 0・E1 0・選ばない文面 0・辞書が同じ・AI の設定の組 4 つ・AI1 は理由 0', {'seasons': per, 'p5sum（D42）': dict(p5sum), 'p5excBy（D46）': dict(p5exc), 'scope（D46）': '0 は道具（prg2_season.js D46）が語と表を持つ主張の範囲。参考の数：p6f・p12f（合っているが前の行に指定の球）・p12u（見せたあとの形で分類できない語）・lfNew・lfNew2'})
     put('D7', 'FAIL' if A[1] or not A[0] else 'PASS', f'A（記録の文面に固定）：数えた理由 {A[0]}・記録の文と同じでない {A[1]}', {'A': A})
     # P6（D18）：シーズンごと。文字の完全一致（道具の rep）と、近い文（gz から prg2_near で数える）
     import prg2_near as NEARMOD
@@ -566,7 +571,8 @@ else:
         ns = NEARMOD.season(gzp, nr=nrm); rp_, ro_ = r_.get('prg2', 0) / n_, r_.get('orig', 0) / n_
         p6per[s] = {'opts': HS[s].get('opts'), 'n': n_, 'exactPrg2': rp_, 'exactOrig': ro_, 'nearPrg2_text': ns['rate']['nearP'], 'nearOrig_text': ns['rate']['nearO'],
                     'nearKeyPrg2（道具・組の鍵）': (r_.get('nearKeyPrg2') or 0) / n_, 'nearKeyOrig（道具・組の鍵）': (r_.get('nearKeyOrig') or 0) / n_, 'nearFlag（モジュールの印）': (r_.get('nearFlag') or 0) / n_,
-                    'gzExactPrg2': ns['exactP'], 'gzN': ns['n'], 'approx': ns['approx'], 'allReasons': ns['rateAll'], 'nearEx': ns['ex'][:4]}
+                    'gzExactPrg2': ns['exactP'], 'gzN': ns['n'], 'approx': ns['approx'], 'allReasons': ns['rateAll'], 'nearEx': ns['ex'][:4],
+                    'hide（追記 6。断りの文の数・直前 8 行に同じ断りの文）': [r_.get('hideN'), r_.get('hideRep')]}
         e_ = []
         if ns['approx']: e_.append('gz に seq が無い（窓を作れない）')
         if ns['n'] != n_ or ns['exactP'] != r_.get('prg2', 0) or ns['exactO'] != r_.get('orig', 0): e_.append(f'窓のくいちがい：gz の完全一致 {ns["exactP"]}/{ns["exactO"]}/{ns["n"]}・道具 {r_.get("prg2")}/{r_.get("orig")}/{n_}')
@@ -575,7 +581,8 @@ else:
         if ns['rate']['nearP'] is None or not ns['rate']['nearP'] < ns['rate']['nearO']: e_.append(f'近い文 {ns["rate"]["nearP"]} が 1035 {ns["rate"]["nearO"]} より小さくない')
         if e_: p6bad.append(f'{s}：' + '・'.join(e_))
     n = rep['n']
-    put('P6', 'FAIL' if p6bad or not n else 'PASS', '；'.join(p6bad) or 'シーズンごとに Repeat-8（文字の完全一致）≦ 2% かつ 1035 より小さい・近い文の反復（重複の門の定義）が 1035 より小さい・gz と道具の窓が同じ',
+    hN_, hR_ = sum(((HS[s].get('agg') or {}).get('rep') or {}).get('hideN') or 0 for s in SEASONS), sum(((HS[s].get('agg') or {}).get('rep') or {}).get('hideRep') or 0 for s in SEASONS)   # D46 の追記 6：断りの文の反復（候補の無い行。線の外・報告に書く）
+    put('P6', 'FAIL' if p6bad or not n else 'PASS', '；'.join(p6bad) or f'シーズンごとに Repeat-8（文字の完全一致）≦ 2% かつ 1035 より小さい・近い文の反復（重複の門の定義）が 1035 より小さい・gz と道具の窓が同じ（候補の無い行の断りの文：8 シーズンで {hN_}・直前 8 行に同じ断りの文 {hR_}。線の外）',
         {'perSeason': p6per, 'sum（参考。合否はシーズンごと）': {'n': n, 'prg2': rep.get('prg2'), 'orig': rep.get('orig'), 'rateP': rep['prg2'] / n if n else None, 'rateO': rep['orig'] / n if n else None},
          'note': '「節の集まり」（clPrg2・clOrig）は「。」で切って並べただけで、計画 §4 の節の定義ではない（PRG-0 の P15 の指摘4）。合否にも参考にも使わない'})
 
@@ -716,7 +723,7 @@ else:
 # ---- P5C 主張の表の線（D46。P15 中 3 の直し。計画 D46 の「主張の表」） ----
 # 線のある種類の語（prg2_claims.py の下書きの語に、表示の層の PRG2_PREV_WORDS・門 (g6) の語を足した。判定の側の表。表の欄と合わせて、どちらかが当たれば線のある種類に数える）
 CL_LINE = (('前の球', r'前の球|前球|直前|1球前|一球前|ひとつ前|一つ前|1つ前|前の投球|前の1球|前の一球|さっきの|先ほどの球|見せたあと|見せた後|見せておい|見せたので|見せた[^。]{0,12}(?:あと|後)|見せてから|前に投げ|今の球'),
-           ('前の前の球・続いている', r'続いて|続け|続く|連続|継続|重ね|二球|2球|もう一球|同じ球を'),
+           ('前の前の球・続いている', r'続いて|続け|続く|続き|続いた|続かな|連続|継続|重ね|二球|2球|もう一球|同じ球を'),   # D46 の追記 6（審査 2 回目の重 2）：続き・続いた・続かな を足した
            ('前の打席', r'前打席|前の打席|前回|以前の打席|配球記憶|前の対戦|過去の打席'),
            ('投手交代', r'交代|救援|継投|代わったばかり|マウンドに上が|新しい投手|リリーフ'),
            ('代打', r'代打'),
