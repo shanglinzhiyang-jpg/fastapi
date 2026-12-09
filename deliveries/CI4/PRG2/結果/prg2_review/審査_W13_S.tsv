@@ -1,0 +1,165 @@
+variantId	判定	観点	理由	直した文
+O.take2_zone/4	ok		read_take（takes＝よく見送る）の「ゾーン内でストライクを狙う」と同じ判断。「同じコースの外れ球を続けて見送られた」は samePrevTake2（2球）、「3ボール」は three で確かめられる。2文を「ので」でつないだだけ	
+S.ish_axis/1	ok		ish_confidence（自信のある{pitch}を軸にする）と同じ判断。型0は cStyle=0。語順の変更だけ	
+S.ish_axis/4	ok		ish_confidence と同じ判断。「初球から」は first。「初球です。」を「初球から、」にしただけで意味は同じ	
+S.ish_axis/5	ok		ish_confidence と同じ判断。「2ストライク」は two。語順の変更だけ	
+S.ish_low/1	ok		ish_low「低めで安定して処理できる球を選ぶ」と同じ判断。「制球が安定」は条件 stable。{count} は状況だけ	
+S.ish_zone_fix/1	ok		ish_miss_recovery_zone（repeatedMiss）と同じ判断。「前の球が狙いから外れた」は prevMissed。「ので」の因果は規則の筋と合う	
+S.ish_zone_fix/2	ok		ish_miss_recovery_zone と同じ判断。prevMissed・prevResult=ball（ボール球）	
+S.ish_zone_fix/3	ok		ish_miss_recovery_zone と同じ判断（立て直しを優先し{zone}へ要求を動かす）。{count} は状況だけ	
+S.ish_pinch/2	ok		ish_pressure_no_assume と同じ判断。満塁は loaded（条件 pressure の中身）、「確かめてある得意球」は既存の文の「確認済みの得意球」	
+S.ish_pinch/3	ok		ish_pressure_no_assume と同じ判断。終盤の接戦は close・late。「それ」はピンチを指し、old と意味は同じ	
+S.ish_pinch/4	ok		ish_pressure_no_assume と同じ判断。ピンチは条件 pressure。{inning} は状況だけ	
+S.abe_inside/2	ok		abe_inside（opportunity）と同じ判断。1球目は first	
+S.abe_inside/3	ok		abe_inside と同じ判断。2ストライクは two	
+S.abe_finish/3	ok		abe_finish「決め球が通用する状態のため早期決着を狙う」と同じ判断。2ストライクは two。最初の文に判断（決着をつけにいく）がある	
+S.tan_setup/1	ok		tan_setup・tan_tunnel_setup（setup）と同じ判断。ボール球は prevResult=ball。「で、」のつなぎで因果は足していない	
+S.tan_height/1	ok		tan_height（last・札 newBand）と同じ判断。高めは prevHigh（前の1球）。高めの次に高さを変えるのは札と合う	
+S.tan_height/2	ok		tan_height と同じ判断。低めは prevLow	
+S.tan_height/4	ok		tan_height と同じ判断。ファウルは prevResult=foul。{count} は状況だけ	
+S.tan_reroute/1	ok		tan_missed_setup_abort（missedSetup）・tan_cancel と同じ判断。外れたは prevMissed。「だが」を除いたが事実・判断は同じ	
+S.tan_reroute/2	ok		tan_missed_setup_abort と同じ判断。prevMissed・prevResult=ball	
+S.tan_reroute/3	ok		tan_missed_setup_abort と同じ判断。prevMissed・prevResult=foul	
+S.tan_cycle/1	ok		tan_repeat_break_cycle（cycle）「あえて{pitch}を続ける」と同じ判断。prevResult=ball	
+S.tan_cycle/2	ok		tan_repeat_break_cycle と同じ判断。prevResult=foul	
+S.tan_cycle/3	ok		tan_repeat_break_cycle と同じ判断。prevResult=strike（見逃しのストライク）。「組み立てとして」は自然な範囲	
+S.tan_cycle/4	ok		tan_repeat_break_cycle と同じ判断。prevResult=swing。{count} は状況だけ	
+S.fur_shrink/1	ok		fur_joint_shrink（sparse）と同じ判断（過大評価せず{pitch}）。「標本がまだ少ない」は条件 sparse	
+S.fur_shrink/3	ok		fur_joint_shrink と同じ判断。1球目は first	
+S.fur_shrink/5	ok		fur_joint_shrink と同じ判断。追い込んだは two	
+S.fur_pitchweak/1	ok		fur_pitchweak（samples）と同じ判断。語順の変更だけ	
+S.fur_pitchweak/4	ok		fur_pitchweak と同じ判断。2ストライクは two	
+S.fur_joint/1	ok		fur_joint（samples）と同じ判断	
+S.fur_update/1	ok		fur_weakness_conflict（conflict）と同じ判断。「可能性があるので」は既存の文の「改善した可能性」と同じ強さで、言い切っていない	
+S.joh_finish/1	ok		joh_finish（two）と同じ判断。2ストライクは条件 two で決まる	
+S.joh_finish/2	ok		joh_finish と同じ判断。{count} は条件 two にかかわり、ボールの数も示す点で /1 とちがう	
+S.joh_finish/3	ok		joh_finish と同じ判断。ファウルは prevResult=foul、追い込んだは条件 two。「に沿って」は語順の変更	
+S.joh_margin/4	ok		joh_margin（always・札 tail）と同じ判断。1球目は first。「球から入る」→「球を選んで入る」は同じ意味	
+S.joh_attack/1	ok		joh_attack（ahead）と同じ判断。ストライク先行は条件 ahead	
+S.joh_attack/2	ok		joh_attack と同じ判断。{count} は条件 ahead にかかわり、実際のカウントを示す点で /1 とちがう	
+S.joh_miss/1	ok		joh_miss（miss）と同じ判断。prevMissed	
+S.aik_tie/1	ok		aik_tie_preference（tie）と同じ判断。「候補どうしの差は小さい」は条件 tie	
+S.aik_tie/3	ok		aik_tie_preference と同じ判断。初球は first	
+S.aik_tie/5	ok		aik_tie_preference と同じ判断。追い込んだは two	
+S.aik_runner/1	ok		aik_runner（runner）と同じ判断。「切り替える」→「変える」は同じ意味	
+S.aik_runner/2	ok		aik_runner と同じ判断。併殺が取れるは dpPossible	
+S.aik_runner/3	ok		aik_runner と同じ判断。三塁に走者は r3	
+S.aik_runner/4	ok		aik_runner と同じ判断。満塁は loaded	
+S.aik_batter/1	ok		aik_batter（last・札 response）と同じ判断。空振りは prevResult=swing。反応に合わせる規則なので「ので」の因果も合う	
+S.aik_batter/2	ok		aik_batter と同じ判断。prevResult=foul	
+S.aik_batter/3	ok		aik_batter と同じ判断。prevResult=strike。「動かす」→「変える」だけ	
+S.aik_batter/4	ok		aik_batter と同じ判断。prevResult=ball。{count} は状況だけ	
+S.hos_similar/1	ok		hos_pitcher_split（similarPitcher）と同じ判断	
+S.hos_similar/3	ok		hos_pitcher_split と同じ判断。1球目は first	
+S.hos_prior/1	ok		hos_prior（priorData）と同じ判断	
+S.hos_prior/3	ok		hos_prior と同じ判断。1球目は first	
+S.hos_observe/1	ok		hos_observe「当日の反応を事前評価と比較する」と同じ判断。prevResult=swing。足した「確かめる」は判断の語で、事実は足していない	
+S.hos_observe/2	ok		hos_observe と同じ判断。prevResult=foul。「配球する」→「球を選ぶ」	
+S.hos_observe/3	ok		hos_observe と同じ判断。prevResult=strike	
+S.hos_observe/4	ok		hos_observe と同じ判断。prevResult=ball。{count} は状況だけ	
+S.hos_recent/1	ok		hos_recent（priorData・samples）と同じ判断。「反映させる」→「取り入れる」	
+S.hid_keep/1	ok		hid_repeat（lastOK）「安定して投げられた球を継続する」と同じ判断。「いま安定して」は既存の文の「安定して」の範囲	
+S.hid_keep/4	ok		hid_repeat と同じ判断。prevResult=strike	
+S.hid_young/1	fix	g	old は「経験の浅い投手なので」（この投手が条件 young に当たる）。new の「経験の浅い投手には…要求する」は型の一般の方針にも読め、この球の理由がぼやける。順を入れかえて old の事実を戻す	経験の浅い投手なので、投手の立て直しを重んじる捕手として、実行しやすい球を要求する。
+S.hid_pinch/1	ok		hid_pressure（pressure）と同じ判断。old の「捕手は〜重く見る」（型の一般化）が「捕手として」になり、むしろ良くなった	
+S.hid_pinch/2	ok		hid_pressure と同じ判断。close・late	
+S.nom_shape/1	ok		nom_setup（setup）と同じ判断	
+S.nom_shape/5	ok		nom_setup と同じ判断。ボール先行は behind。「でも」は事実を足さないつなぎ	
+S.nom_order/1	ok		nom_order_turn（orderTurn）と同じ判断。「織り込む」→「取り入れる」	
+S.nom_order/2	ok		nom_order_turn と同じ判断。初球は first。「変化もありうると見て」→「変わる可能性に備えて」は同じ強さ	
+S.nom_memory/1	ok		nom_next_pa_memory_cost（prior）と同じ判断	
+S.nom_memory/2	ok		nom_next_pa_memory_cost と同じ判断。初球は first	
+S.ito_guard/3	ok		ito_weak_sample_guard（sparse）と同じ判断。追い込んだは two	
+S.ito_command/1	ok		ito_command（stable）と同じ判断。「軸に据える」→「軸として使う」	
+S.ito_command/4	ok		ito_command と同じ判断。初球は first。「投げさせる」は判断の語を足しただけ	
+S.ito_repeat/1	ok		ito_repeat（success）と同じ判断	
+S.ito_repeat/2	ok		ito_repeat と同じ判断。prevResult=swing	
+S.ito_repeat/3	ok		ito_repeat と同じ判断。prevResult=strike	
+S.yan_fit/1	ok		yan_pitcher（goodDefense）と同じ判断	
+S.yan_runner/2	ok		yan_runner（runner）と同じ判断。一塁に走者は r1	
+S.yan_runner/3	ok		yan_runner と同じ判断。二塁に走者は r2。old の「〜のが守備の活用型のリードだ」（型の一般化）が、この球の判断の形に直った	
+S.yan_ground/1	ok		yan_ground（grounder）と同じ判断	
+S.yan_twoout/1	ok		yan_twoout_no_dp（twoOut・firstBase）と同じ判断。二死・一塁の走者は条件で決まる	
+S.nis_back/1	ok		nis_setup（setup）と同じ判断	
+S.nis_back/2	ok		nis_setup と同じ判断。初球は first。old の型の一般化（「捕手は」）が「捕手として」に直った	
+S.nis_finish/1	ok		nis_finish（two）と同じ判断。追い込んだは条件 two	
+S.nis_finish/2	ok		nis_finish と同じ判断。{count} は条件 two にかかわり、ボールの数を示す点で /1 とちがう	
+S.nis_miss/1	ok		nis_route_miss_dependency（missedSetup）と同じ判断。前の球が狙いに行かなかったは意味の requires の prevMissed	
+S.sat_prior/1	ok		sat_prior（prior）と同じ判断	
+S.sat_prior/2	ok		sat_prior と同じ判断。初球は first。old の「〜のが仮説の更新型の捕手だ」（型の一般化）が直った	
+S.sat_settle/1	ok		sat_probe_value_limit と同じ判断（観察の利点が小さい→{pitch}で決着）	
+S.sat_settle/3	ok		sat_probe_value_limit と同じ判断。close・late は条件 urgent の中身	
+S.sat_test/1	ok		sat_test（investigating）と同じ判断	
+S.sat_test/2	ok		sat_test と同じ判断。初球は first	
+S.sat_take/1	ok		sat_take（lastTake）と同じ判断。prevResult=strike	
+S.sat_take/2	ok		sat_take と同じ判断。prevResult=ball（見送り）	
+S.tsu_shape/4	ok		tsu_trajectory（setup）と同じ判断。behind。「ですが」は事実を足さないつなぎ	
+S.tsu_count/2	ok		tsu_setup（setup・札 strike）と同じ判断。first	
+S.tsu_count/3	ok		tsu_setup と同じ判断。behind。ボール先行だからカウントを整えるのは札 strike と合う	
+S.ish_repertoire/1	ok		ish_repertoire（knownWeapon）と同じ判断	
+S.ish_pair/1	ok		ish_trust（pairKnown）と同じ判断。組んできた経験は条件 pairKnown。要求の段の話で、この球の首振り・合意は言っていない	
+S.abe_edge/2	ok		abe_02_edge_attack（c02）と同じ判断。cnt=0-2。注：{count} は c02 でいつも「0ボール2ストライク」なので、一覧の外の /1（two）と事実・判断が同じ。/1 の最初の文は型の名前だけ（(13) は型の名前の「勝負」で通る）なので、どちらかを外すなら /1 の方	
+S.abe_shortcut/2	ok		abe_01_finish_shortcut（c01・shortcut）と同じ判断。注：{count} は c01 でいつも「0ボール1ストライク」で、一覧の外の /1（ahead）と事実・判断が同じ。外すなら最初の文が型の名前だけの /1 の方	
+S.abe_shortcut/3	ok		abe_01_finish_shortcut と同じ判断。走者{runners}の事実で /2 とちがう。「でも」は事実を足さないつなぎ	
+S.abe_nowaste/2	ok		abe_no_waste（two）と同じ判断。{count} はボールの数を示す	
+S.abe_full/2	ok		abe_32_attack_control（c32）と同じ判断。注：{count} は c32 でいつも「3ボール2ストライク」で、一覧の外の /1（cnt=3-2）と事実・判断が同じ。外すなら最初の文が型の名前だけの /1 の方	
+S.abe_ahead/2	ok		abe_ahead（ahead）と同じ判断。{count} は実際のカウントを示す	
+S.abe_threeball/2	ok		abe_threeball（three）と同じ判断。{count}	
+S.tan_deceive/1	ok		tan_deception（repeated）と同じ判断。前の球の並び（同じ球種が続いた）は言わない（S3 の直しのまま）。prevResult=foul	
+S.tan_deceive/2	ok		tan_deception と同じ判断。prevResult=ball	
+S.tan_deceive/3	ok		tan_deception と同じ判断。prevResult=strike。「待つ可能性があるなら」と言い切らない	
+S.tan_deceive/4	ok		tan_deception と同じ判断。prevResult=swing	
+S.tan_samecount/1	ok		tan_prior_count_reverse（priorCount）と同じ判断。prevResult=ball	
+S.tan_samecount/2	fix	e	最初の文が「{count}、前の球は…で、…あったので、…として、…取り、…選ぶ」と6つの句をつないで重い（読点5）。「前の打席にもこのカウントがあった」と「そのときの配球」を「前の打席の同じカウントでの配球」にまとめる（事実は条件 priorCount で同じ）	{count}、前の球はファウルで、前球の伏線型のリードとして、前の打席の同じカウントでの配球を逆手に取り、異なる{pitch}を選ぶ。
+S.tan_samecount/3	ok		tan_prior_count_reverse と同じ判断。prevResult=strike。「残っているなら」と言い切らない	
+S.tan_samecount/4	ok		tan_prior_count_reverse と同じ判断。prevResult=swing	
+S.tan_risk/1	ok		tan_risk（pressure・setup）と同じ判断。prevResult=ball	
+S.tan_risk/2	ok		tan_risk と同じ判断。prevResult=foul・close・late。語順の入れかえだけ	
+S.tan_risk/3	ok		tan_risk と同じ判断。prevResult=strike。重要な場面は条件 pressure	
+S.tan_risk/4	ok		tan_risk と同じ判断。prevResult=swing・loaded	
+S.tan_out/1	ok		tan_no_setup_high_leverage と同じ判断。prevResult=foul	
+S.tan_out/2	ok		tan_no_setup_high_leverage と同じ判断。prevResult=ball・close・late	
+S.tan_out/3	fix	e	「重要な場面なら」の仮定の形で、選んだ球の理由なのに条件の文に読める（条件 pressure はこの規則でいつも成り立ち、/1 などは言い切っている）。読点4で重いので「なので」にし、読点を1つ減らす	{count}、前の球は見逃しのストライクで、重要な場面なので、前球の伏線を軸にした組み立てでも布石の積み重ねより目先のアウトを取りにいき、{pitch}を選ぶ。
+S.tan_out/4	ok		tan_no_setup_high_leverage と同じ判断。prevResult=swing。{runners} は状況だけ	
+S.tan_finish/1	ok		tan_finish（reached）と同じ判断。prevResult=swing	
+S.tan_finish/2	ok		tan_finish と同じ判断。「見逃しのストライクで追い込んだ」は strike・two（見逃しの3つ目なら打席が終わるので、この球で2ストライクになったと言える）	
+S.tan_finish/3	ok		tan_finish と同じ判断。prevResult=foul・two	
+S.tan_memory/1	ok		tan_memory（prior）と同じ判断。prevResult=ball	
+S.tan_memory/2	fix	e	最初の文が6つの句（読点5）で重い。「この打者とは前の打席でも対戦しているので」と「そのときの配球の記憶」が同じ事実（条件 prior）を2回言っている。1つにまとめる	{count}、前の球はファウルで、前球の伏線型のリードとして、前の打席の配球の記憶を逆手に取り、意表を突く球を選ぶ。
+S.tan_memory/3	ok		tan_memory と同じ判断。prevResult=strike。「配球もあるので」の「も」は軽い言い方で、事実は足していない	
+S.tan_memory/4	ok		tan_memory と同じ判断。prevResult=swing。{runners} は状況だけ	
+S.tan_reverse/1	ok		tan_reverse（fastRead・札 slow）と同じ判断。prevResult=foul。前の球の事実を2文目に回した（門の前の球の語の決まりのため）。少し付け足しに読めるが、事実・判断は同じ	
+S.tan_reverse/2	fix	e	判断のあとに「前の球はボール球で、カウントは{count}。」と状況を2つ並べた文が付き、付け足しに読める。{count} を最初の文の頭に戻す（前の球の語は最初の文に入れない）	{count}のここは、直球への反応が目立つ打者なので、前球の伏線型のリードとして、狙いが偏っている可能性の逆を突く遅い球を選ぶ。前の球はボール球だった。
+S.tan_reverse/3	ok		tan_reverse と同じ判断。prevResult=strike。「偏っているなら」と言い切らない	
+S.tan_reverse/4	ok		tan_reverse と同じ判断。prevResult=swing	
+S.fur_uncertain/1	ok		fur_uncertain（sparse）と同じ判断。「球で」→「球を選んで」	
+S.fur_uncertain/4	fix	e	「打席の初球はこの対戦の観測がまだ少ないので」は、初球だから観測が少ないとも読める（条件 sparse は対戦の観測5球未満で、初球とは別の事実）。「初球で、」と区切る	打席の初球で、この対戦の観測がまだ少ないので、弱点分析を重んじる捕手として推定の不確かさを見込み、危険の小さい球で様子を確かめます。
+S.fur_first/1	ok		fur_first（first・weakSeen）と同じ判断	
+S.joh_block/1	ok		joh_block（runner）と同じ判断	
+S.aik_release/1	ok		aik_hysteresis_release（modeChanged）と同じ判断	
+S.hos_split/1	ok		hos_split（priorData）と同じ判断	
+S.hos_detail/1	ok		hos_missing_detail（foulUnknown）と同じ判断	
+S.hid_learn/1	ok		hid_learn（stable・samples）と同じ判断。「この試合で成功も重ねている」は既存の文の「試合中の成功経験」の範囲	
+S.hid_step/1	ok		hid_small_step_edge（recovery）と同じ判断	
+S.hid_execution/1	ok		hid_bad_result_good_execution（priorGoodHit）と同じ判断	
+S.hid_hit/1	ok		hid_hit（priorHit）と同じ判断。「動かさず」→「変えず」	
+S.hid_recover/1	ok		hid_pressure_recovery（pressure・miss）と同じ判断	
+S.hid_recover/2	ok		hid_pressure_recovery と同じ判断。prevMissed。「ゾーンに」は札 in	
+S.hid_recover/3	ok		hid_pressure_recovery と同じ判断。loaded	
+S.hid_recover/4	ok		hid_pressure_recovery と同じ判断。close・late	
+S.nom_lineup/1	ok		nom_lineup（always・札 deck）と同じ判断	
+S.nom_repeat/1	ok		nom_repeat（repeated）と同じ判断	
+S.ito_pressure/1	ok		ito_pressure（pressure・weakSeen）と同じ判断。語順の入れかえだけ	
+S.ito_pressure/3	ok		ito_pressure と同じ判断。loaded	
+S.ito_pressure/4	ok		ito_pressure と同じ判断。close・late	
+S.yan_soft/1	ok		yan_weak（contact）と同じ判断	
+S.nis_route/1	ok		nis_route（setup）と同じ判断	
+S.nis_strikeout/1	ok		nis_route_02_finish（c02）と同じ判断。two は c02 で決まる	
+S.nis_strikeout/2	drop	f	/1 と事実・判断が同じ。{count} は条件 c02 でいつも「0ボール2ストライク」で、/1 の「追い込んだ今」と同じ事実。「経路を比べ」→「道筋を何通りか検討し」、「有効」→「効く」の言いかえだけ（門は c02 の規則でも {count} を新しい種類に数えるので通っている）	
+S.sat_foul_open/1	fix	e	「ファウルだったが、…リードでも、」と逆接が2つ重なり、「が」が何と対になるか分からない。「ファウルで、」にする	前の球はファウルで、仮説の更新を重んじるリードでも、ファウル一つでは狙い球の仮説を書きかえる決め手にならないので、安全な{pitch}でもう少し反応を集める。
+S.sat_foul_dir/1	ok		sat_foul_direction_known（foulKnown）と同じ判断。prevResult=foul	
+S.tsu_blockswap/1	ok		tsu_primary_block_tradeoff（dropWeapon・runner・badBlock）と同じ判断	
+S.tsu_block/1	ok		tsu_block（runner・dropWeapon）「後逸リスクを評価する」と同じ判断	
+F.sample_first/105	ok		bat_zone_sample_sparse（sparse）と同じ判断。初球は first、新しい打者は newBatter	
+F.sample_two/101	ok		bat_zone_sample_sparse と同じ判断。{count} は意味の requires の two。「でも」は事実を足さないつなぎ	
+G.risk_kept/101	ok		agree_reject_risky・agree_trust_not_override（rejectedRisk）と同じ判断。一度首を振ったは reject=1、要求どおりは kept。首振りは合意の前の事実	
