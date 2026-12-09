@@ -1,0 +1,14 @@
+SKIP p2_same_hl（SKIP で外した。前の回の出力を使う）
+==> h5 11:03:04 others=[4]
+EXIT h5 0 end=11:12:15 others_end=[6]
+PRG2_SEASON headless172d strict 2011 601 call games=144 lost=0 rows=43411 reasons=119040 a=0 b=0/88065 new=30975(R 29355・意味 1620・S 795・O 1) newBad=0 iaEngOnly=0 firedV=1143 center={"slot":0,"words":0,"rows":43379,"zone4Slot":0} A=119040,0 rep8=209/7256/108922 skipSel=0 p5=e2477,0/side930,0
+==> h6 11:12:15 others=[6]
+EXIT h6 0 end=11:18:41 others_end=[5]
+PRG2_SEASON headless172d legacy 2011 602 call games=144 lost=0 rows=42495 reasons=113607 a=0 b=0/73183 new=40381(R 35492・意味 4889・S 1778・O 0) newBad=0 iaEngOnly=0 firedV=574 center={"slot":0,"words":0,"rows":40457,"zone4Slot":12} A=113607,0 rep8=932/16165/104281 skipSel=0 p5=e0,0/side0,0/f1
+==> h7 11:18:41 others=[5]
+EXIT h7 0 end=11:38:19 others_end=[3]
+PRG2_SEASON headless172d strict 2013 602 call games=140 lost=0 rows=42964 reasons=125066 a=0 b=0/89195 new=35871(R 32166・意味 3705・S 674・O 0) newBad=0 iaEngOnly=0 firedV=1157 center={"slot":0,"words":0,"rows":42908,"zone4Slot":0} A=125066,0 rep8=307/8168/115313 skipSel=0 p5=e2494,0/side889,0
+==> h8 11:38:19 others=[3]
+EXIT h8 0 end=11:46:13 others_end=[2]
+PRG2_SEASON headless172d legacy 2013 601 call games=140 lost=0 rows=43654 reasons=126978 a=0 b=0/90600 new=36316(R 32456・意味 3860・S 788・O 5) newBad=0 iaEngOnly=0 firedV=1164 center={"slot":0,"words":0,"rows":41631,"zone4Slot":93} A=126978,0 rep8=261/8264/116983 skipSel=0 p5=e2646,0/side908,
+PRG2_LANE_A2_DONE 11:46:13

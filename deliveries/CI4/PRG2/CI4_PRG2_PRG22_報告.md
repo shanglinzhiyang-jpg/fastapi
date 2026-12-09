@@ -45,7 +45,7 @@
 | 試験 | 結果 | 中身 |
 |---|---|---|
 | P1 組み立て | （列 B） | |
-| P2 試合を変えない | （途中） | ヘッドレス：same_hl `SAME-ALL PASS`（列 A2）・同じ文の確かめ equiv（下の行）。ブラウザ：state_hash は描く・描かないとも土台 O57zh3f と同じ（`B2A_COMPOSE state same`、ちがい 0）。表示の入り切り（列 C の ui の P2-display-onoff）：**3 回のうち 1 回 FAIL**（1 回目 PASS〔A 300・B 300〕、2 回目 FAIL〔A 300・B 299〕、3 回目 PASS〔A 299・B 299〕。数は 1 球の処理の中で引いた Math.random の数。試合の記録・状態のハッシュ・進めた数は 3 回とも同じ。§7）。呼ぶ／呼ばない（列 A）はまだ |
+| P2 試合を変えない | **FAIL（表示の入り切りが 3 回のうち 1 回 FAIL）**。ほかは PASS | ヘッドレス：same_hl `SAME-ALL PASS`（列 A2）・同じ文の確かめ equiv（下の行）。ブラウザ：state_hash は描く・描かないとも土台 O57zh3f と同じ（`B2A_COMPOSE state same`、ちがい 0）。表示の入り切り（列 C の ui の P2-display-onoff）：**3 回のうち 1 回 FAIL**（1 回目 PASS〔A 300・B 300〕、2 回目 FAIL〔A 300・B 299〕、3 回目 PASS〔A 299・B 299〕。数は 1 球の処理の中で引いた Math.random の数。試合の記録・状態のハッシュ・進めた数は 3 回とも同じ。§7）。呼ぶ／呼ばない（列 A）：2004・種 601・AI5 の 1 シーズンで、命令を呼ぶ h1・呼ばない p2_nocall_new・土台 O57zh3f で呼ばない p2_nocall_base の状態の指紋（セーブの文字のハッシュ a647f5a793a0cf47・乱数 1671863677・大きさ 15,310,525）とリーグの成績が 3 つとも同じ |
 | P3 既存を保つ・門 | （列 B・判定） | |
 | P4 場面 | （単体） | |
 | P5 8 シーズン | （列 A・A2） | (e)(f)(g)(h) の誤り 0 と分母、claimSkip、記録の文にもどった数、lfReasons・lfRec・lfOld・lfXseq をシーズンごとに |

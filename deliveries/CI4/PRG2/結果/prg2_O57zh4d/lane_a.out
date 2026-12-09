@@ -1,0 +1,20 @@
+SKIP h0_ai1（SKIP で外した。前の回の出力を使う）
+==> h1 11:03:04 others=[7]
+EXIT h1 0 end=11:13:21 others_end=[5]
+PRG2_SEASON headless172d strict 2004 601 call games=139 lost=1 rows=44190 reasons=118240 a=0 b=0/73625 new=44614(R 39084・意味 5530・S 2159・O 0) newBad=0 iaEngOnly=0 firedV=569 center={"slot":0,"words":0,"rows":44166,"zone4Slot":0} A=118240,0 rep8=1227/18733/108798 skipSel=0 p5=e0,0/side0,0/f1
+==> p2_nocall_new 11:13:21 others=[5]
+EXIT p2_nocall_new 0 end=11:20:44 others_end=[5]
+PRG2_SEASON headless172d strict 2004 601 nocall games=0 lost=0 rows=0 reasons=0 a=0 b=0/0 new=0(R 0・意味 0・S 0・O 0) newBad=0 iaEngOnly=0 firedV=0 center={"slot":0,"words":0,"rows":0,"zone4Slot":0} A=0,0 rep8=0/0/0 skipSel=0 p5=e0,0/side0,0/f0,0/g20,0/fork0,0/skip0 p9=0/0 e1=- dictChk=null ms
+==> p2_nocall_base 11:20:44 others=[5]
+EXIT p2_nocall_base 0 end=11:40:55 others_end=[3]
+PRG2_SEASON headless171f strict 2004 601 nocall games=0 lost=0 rows=0 reasons=0 a=0 b=0/0 new=0(R 0・意味 0・S 0・O 0) newBad=0 iaEngOnly=0 firedV=0 center={"slot":0,"words":0,"rows":0,"zone4Slot":0} A=0,0 rep8=0/0/0 skipSel=0 p5=e0,0/side0,0/f0,0/g20,0/fork0,0/skip0 p9=0/0 e1=- dictChk=null ms
+==> h2 11:40:55 others=[3]
+EXIT h2 0 end=11:48:17 others_end=[1]
+PRG2_SEASON headless172d legacy 2004 602 call games=140 lost=0 rows=44761 reasons=121973 a=0 b=0/88736 new=33218(R 31303・意味 1915・S 975・O 2) newBad=0 iaEngOnly=0 firedV=1109 center={"slot":0,"words":0,"rows":42924,"zone4Slot":126} A=121973,0 rep8=312/8295/111970 skipSel=0 p5=e2949,0/side121
+==> h3 11:48:17 others=[1]
+EXIT h3 0 end=11:51:40 others_end=[1]
+PRG2_SEASON headless172d strict 2007 602 call games=144 lost=0 rows=45493 reasons=132505 a=0 b=0/95746 new=36753(R 32627・意味 4126・S 949・O 4) newBad=0 iaEngOnly=0 firedV=1183 center={"slot":0,"words":0,"rows":45453,"zone4Slot":0} A=132505,0 rep8=260/9163/120064 skipSel=0 p5=e2918,0/side1072,
+==> h4 11:51:40 others=[1]
+EXIT h4 0 end=11:54:56 others_end=[1]
+PRG2_SEASON headless172d legacy 2007 601 call games=144 lost=0 rows=44553 reasons=129764 a=0 b=0/93909 new=35798(R 31879・意味 3919・S 949・O 6) newBad=0 iaEngOnly=0 firedV=1215 center={"slot":0,"words":0,"rows":42662,"zone4Slot":88} A=129764,0 rep8=270/8817/117142 skipSel=0 p5=e2441,0/side923,
+PRG2_LANE_A_DONE 11:54:56
