@@ -27,6 +27,7 @@
 //    記録の文・試合・乱数・セーブは変えない。記録の文面に固定する A（record）は照らさない。
 //  ・書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 // =============================================================================================
+// D46 の追記 6（2.5 のまま）：候補が全部外れた行は記録の文でなく断りの文 PRG2_HIDE_TEXT（重 1）、前の球を読む条件の規則は深さに指定の球があれば既存の文面を全部外す（中 4。lastForcedOld）、HID-02・YAN-10・POWER-05 を PRG2_SKIP_TPL に（重 2）
 const PRG2_V = 'prg2-2.5';  // 2.5（O57zh4h。計画 §10 D46）：前の球・前の打席・投手交代・代打を言う既存の文面を、表示の行の事実と照らせる行だけで候補にする（PRG2_TPL_FB の relFirst・firstPitch・outer2・slowPrev・slowTgt・priorDiff。ABE-08 はボール先行で外す）。行の事実に relFirst（救援の投手の最初の打者）・priorSame（同じ投手と打者のひとつ前の打席の同じカウントの球種）・同じ打席の 2 つ前の行を足した（prg2Cx。この試合の前の行だけから作る）。lastDep を 1035 で前の球（h.last・h.prev）を読む条件の全部（PRG2_LAST_CONDS。prg2_lastconds.py が 1035 の FinalFacts の式から作った 52 条件。追記 3 で h.repeat・h.cycle を読む 2 条件を足して 54）に広げた（D46 の追記 1：その行で外すのは、前の球を言う新しい文面〔prevClaim〕だけ）。SPEED-04 は前の球の主張として slowPrev（D46 の追記 2）。辞書 prg2-d2.7（門 版9・新6）。記録の文・判断・乱数・セーブは変えない。2.4（O57zh4f。計画 §10 D45）：既存の XSEQ-01-1〜3（前の球と軌道を比べる主張）と TSU-13（{finishPitch} を第二の決め球と呼ぶ）を全部の行で表示の候補にしない（PRG2_SKIP_TPL）。PAIR-07-1〜5（異なる変化方向）は、同じ打席の直前の行の実投球がチェンジアップ・その行が指定の球でない・要求（合意の段は合意）の球種の変化の向きが 1035 の PT_M でチェンジアップと 45 度以上ちがう、の 3 つがそろう行だけで候補にする（PRG2_TPL_FB の brk）。辞書 prg2-d2.5（門 版8・新5）。記録の文・判断・乱数・セーブは変えない。2.3（O57zh4e。計画 §10 D44 と D44 の追記・追記 2）：既存の文面の条件つきの除外に finishSame（差し込みの {finishPitch} が要求の球種と同じ TAN-01・TAN-11・XSEQ-10・TSU-13 を表示の候補にしない）と finishDiff（目的 weapon の TSU-01・NIS-01・TAN-05 で {finishPitch} が要求の球種とちがえば候補にしない）。辞書 prg2-d2.4（コースの差し込みを持たない置きかえ・tsu の走者の塁・P8 の直し）。2.2（O57zh4d。計画 §10 D43）：文の主張と行の事実の照らし PRG2_CLAIM（表示だけ）・既存の文面の差し込みの守り。2.1（O57zh4c。計画 §10 D40）：文面の forbids・要求のコースの区分の原子 reqHigh・reqLow・reqInner・reqOuter・既存の文面の条件つきの除外 PRG2_TPL_FB。2.0（O57zh4）：事実の原子 cStyle（捕手の主の型）・型の家族 S.・状況の家族 O.（計画 §10 D22）。1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
 /* PRG2-DATA-BEGIN（prg2_build.py が書く。手で直さない） */
 const PRG2_DICT = "prg2-d2.6";
@@ -40,7 +41,7 @@ const PRG2_MEMO_MAX = 8;      // メモに持つ試合の数（D2）
 const PRG2_MEMO = new Map();  // 試合の鍵 → { key, ref（記録の行の WeakRef。無い環境では rows に強く持つ）, n, res: Map(行の id → 結果), win: Map(球団 → [文の集まり…]) }
 const PRG2_WEAK = typeof WeakRef === 'function';
 function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
-const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0, tplFb: 0, claimSkip: 0, lastForced: 0, lastForced2: 0 };
+const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0, tplFb: 0, claimSkip: 0, lastForced: 0, lastForced2: 0, lastForcedOld: 0, hide: 0 };
 // 近い文の組の鍵（D18）：組に入る文面は組の代表、入らない文面は自分の ID。文と混ざらないよう頭に \u0001 を付ける
 // PRG-2.2（計画 §10 D41 の C4）：鍵は辞書の索引の中に覚える（索引と一緒に捨てる。P12 のメモリの量りに入る）。値は前と同じ
 function prg2NK(id) { const C = prg2Index().nk; let k = C.get(id); if (k === undefined) { k = '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); C.set(id, k); } return k; }
@@ -62,7 +63,12 @@ const PRG2_PREV_WORDS = /前の球|前球|直前の|直前に|1球前|一球前|
 const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2', 'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13',
   // D46 の追記 4（主張の表の審査・既存の文面で支えなし）：HISTORY-03「前打席で低い変化球を見極められた」（条件 priorLowTake はゾーン内の低めの見逃しもふくみ、球種を見ない）、
   //   XPITCH-09「有効性の低下はまだ観測されていない…継続する」（条件 stable は制球の値）、XREACT-08「前打席の弱い打球」（条件はいまの打席の h.last を読む。成り立たない）
-  'HISTORY-03-1', 'HISTORY-03-2', 'HISTORY-03-3', 'HISTORY-03-4', 'HISTORY-03-5', 'XPITCH-09-1', 'XPITCH-09-2', 'XPITCH-09-3', 'XREACT-08-1', 'XREACT-08-2', 'XREACT-08-3']);
+  'HISTORY-03-1', 'HISTORY-03-2', 'HISTORY-03-3', 'HISTORY-03-4', 'HISTORY-03-5', 'XPITCH-09-1', 'XPITCH-09-2', 'XPITCH-09-3', 'XREACT-08-1', 'XREACT-08-2', 'XREACT-08-3',
+  // D46 の追記 6（審査 2 回目の重 2。「続き」「続いた」の語の主張で支えなし）：HID-02「ボールが続き」（条件 wild はズレの指数平均でボールの続きを言わない）、YAN-10「強い打球が続き」（条件 hardContact は 1 球）、
+  //   POWER-05「同じ軌道が続き」（条件 repeated は球種だけで軌道を言わない）
+  'HID-02', 'YAN-10', 'POWER-05-1', 'POWER-05-2', 'POWER-05-3', 'POWER-05-4', 'POWER-05-5']);
+// D46 の追記 6（審査 2 回目の重 1）：候補が全部外れた行では、新しい文の表示に記録の文（その行で外した文面）を出さず、この断りの文を出す（理由ではない。記録・判断は変えない。今までの文の表示では記録の文のまま）
+const PRG2_HIDE_TEXT = '（照らして合う理由の文が無いため、この理由は出していません）';
 function prg2Off() { try { return typeof window !== 'undefined' && !!window.__PRG2_OFF; } catch (e) { return false; } }
 function prg2Pref() { try { return typeof localStorage !== 'undefined' && localStorage.getItem('dotnpb_prg2') === '1035' ? '1035' : 'new'; } catch (e) { return 'new'; } }
 function prg2SetPref(v) { try { if (typeof localStorage !== 'undefined') localStorage.setItem('dotnpb_prg2', v === '1035' ? '1035' : 'new'); } catch (e) { } }
@@ -285,7 +291,6 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   const ck = T.id + '\u0000' + orig; let cv = X.cap.get(ck);
   if (cv === undefined) { const l0 = prg2Capture(T, orig); cv = l0 && prg2Fill(T.text, l0) === orig ? l0 : null; if (X.cap.size >= 4096) X.cap.clear(); X.cap.set(ck, cv); }
   const lab = cv;
-  if (!lab) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   // PRG-2（計画 §10 D26）：新しい文面（新・新2）は、差し込んだあとの文が中央の名前（中央・真ん中）をふくむ時は候補にしない（legacy の自動の中央の合意で「ど真ん中へ」と出ていた。PRG-1 の P5）。
   //   既存の 1035 の文面はそのまま（記録の文と同じ物を出せる）。中央の主張は記録の文だけに残る
   // D41（C4）：点数の頭（行・段）は1回だけ数える。既存の文面（中央の照らしをしない物）は、文が要るときに当てる（差し込みの値は前に照らしてあるので当てそこなわない）
@@ -297,6 +302,11 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   const lastDep = mode !== 'record' && Array.isArray(R.rule[4]) && R.rule[4].some(c => PRG2_LAST_CONDS.has(c));   // D46 の (C)：前の球を読む条件の全部
   const lastOnly = lastDep && R.rule[4].includes('last');   // D46 の追記 3：条件 last の規則（どれも条件つきでない既存の文面が残るので、記録の文にもどらない）
   const lastDepV = lastDep && R.rule[4].some(c => PRG2_LAST_V.has(c)), lastDepAny = lastDep && R.rule[4].some(c => PRG2_LAST_ANY.has(c));   // D46 の追記 5
+  // D46 の追記 6（審査 2 回目の中 4。語でなく条件で選ぶ守り）：前の球を読む条件の規則は、条件が読む深さ（l＝前の行・v＝前の前の行・any＝この打席の前の行）に指定の球があれば、既存の文面を全部候補にしない（照らせない時も外す）
+  let ofv; const oldForced = () => ofv !== undefined ? ofv : (ofv = !!lastDep && (() => { const f = F(); if (!f) return true; return !!(f.pF || ((lastDepV || lastDepAny) && f.pF2) || (lastDepAny && f.pFany)); })());   // 要る時だけ読む（D30 の速さ）
+  const hide = (why) => { PRG2_ST.hide++; return { ...base, why, text: PRG2_HIDE_TEXT, hidden: true }; };   // D46 の追記 6（重 1）
+  // D46 の追記 6：記録の文が文面で読めない行（slots）も、記録の文面が全部の行で外す物・条件で選ぶ守り・旗に当たる時は断りの文（照らせない時は外す）
+  if (!lab) { PRG2_ST.fbSlots++; if (mode !== 'record' && (PRG2_SKIP_TPL.has(T.id) || oldForced() || prg2TplFb(T.id, null, rc, phase))) return hide('slots'); return { ...base, why: 'slots' }; }
   const cands = [], add = (mid, id, text, L) => { const cm = mode !== 'record' ? prg2ClaimMask(X, text) : 0;
     if (!X.newIds.has(id)) { let ks = X.ts.get(text); if (ks === undefined) { ks = [...String(text).matchAll(/\{(\w+)\}/g)].map(m => m[1]); if (X.ts.size >= 4096) X.ts.clear(); X.ts.set(text, ks); } if (!ks.every(k => L[k] != null)) return;
       if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; PRG2_ST.claimSkip++; return; }
@@ -307,7 +317,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
     if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };
   let skipped = 0;
-  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc, phase)) { skipped++; PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
+  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } if (oldForced()) { skipped++; PRG2_ST.lastForcedOld++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc, phase)) { skipped++; PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
   const usedM = rc && rc.usedM, usedT = rc && rc.usedT, nR = X.newR.get(base.meaningId), nA = X.anchor.get(code);
   // D30（速さ）：行の事実（原子・行の差し込み）は、この理由に新しい候補がある時だけ読む（無い時は使わない）
@@ -320,7 +330,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
     if (usedM && (usedM.has(M.id) || M.mutex.some(z => usedM.has(z)) || prg2MutexHit(X, M.id, usedM))) continue;
     for (const V of M.vars) if (can(V)) add(M.id, V.id, V.text, L2);
   }
-  if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
+  if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return mode !== 'record' ? hide('skip') : { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }   // D46 の追記 6：記録の文を出さず断りの文
   let pick = null, excluded = false;
   if (mode === 'record') pick = cands.find(x => x.id === T.id) || null;
   else { cands.sort((a, b) => a.h - b.h || (a.id < b.id ? -1 : 1)); const free = x => !hist.has(tx(x)) && !(usedT && usedT.has(tx(x))), p0 = cands.find(free) || null;
@@ -386,6 +396,7 @@ function prg2Game(g, mode) {
 function prg2Tier(N) { const t = N && N.ai1035Text; return t === 'short' || t === 'detail' ? t : 'standard'; }
 function prg2Show(o, tier) {
   if (tier === 'short') { const i = o.text.indexOf('。'); return i >= 0 ? o.text.slice(0, i + 1) : o.text; }
+  if (tier === 'detail' && o.hidden) return o.text + `〔${o.meaningId}／${o.variantId}／${PRG2_DICT}〕`;   // D46 の追記 6：断りの文は記録の規則と文面の ID だけを付ける（記録の文は出さない。今までの文の表示で見られる）
   if (tier === 'detail') return o.text + `〔${o.meaningId}／${o.variantId}／${PRG2_DICT}${o.rule && o.meaningId !== 'R.' + o.rule ? '／記録の規則 R.' + o.rule : ''}〕` + (o.text !== o.orig ? `　記録の文：${o.orig}` : '') + (o.ok ? '' : '　（記録の文のまま）');
   return o.text;
 }
