@@ -1,0 +1,8 @@
+h1 strict lf 0 0 0 nS 2137 nNew 46290 rep8 1154/106960=1.079% orig 17.076% near 22363/61962
+h2 legacy lf 0 0 0 nS 958 nNew 34308 rep8 297/111354=0.267% orig 7.393% near 16367/42135
+h3 strict lf 0 0 0 nS 946 nNew 37759 rep8 241/119349=0.202% orig 7.574% near 19870/48433
+h4 legacy lf 0 0 0 nS 945 nNew 36858 rep8 252/116566=0.216% orig 7.501% near 18557/46338
+h5 strict lf 0 0 0 nS 776 nNew 31842 rep8 177/108381=0.163% orig 6.609% near 15962/40713
+h6 legacy lf 0 0 0 nS 1767 nNew 41930 rep8 858/102613=0.836% orig 15.307% near 21261/57957
+h7 strict lf 0 0 0 nS 670 nNew 37088 rep8 275/114618=0.240% orig 6.996% near 18218/46261
+h8 legacy lf 0 0 0 nS 770 nNew 37705 rep8 243/116370=0.209% orig 7.018% near 18733/47684
