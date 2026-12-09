@@ -113,7 +113,19 @@
 | P15 独立した審査 | （試験の途中） | 新しい審査役 1 人 |
 | P16 台帳 | （試験の途中） | |
 | U 単体 | （試験の途中） | F45B・F45D・G2・G3（D45-2）・N2 |
-| equiv 同じ文の確かめ | （試験の途中） | 対照 headless172g0。決まりは O57zh4f のときと同じ（`道具/prg2e/prg2_equiv_d45.js`） |
+| equiv 同じ文の確かめ | **PASS**（決まりどおり）。carry0 を other に数える厳しい読み方では FAIL（§4.2） | 対照 headless172g0。決まりは O57zh4f のときと同じ（`道具/prg2e/prg2_equiv_d45.js`） |
+
+### 4.2 equiv（同じ文の確かめ）
+- 記録：`結果/prg2_O57zh4g/equiv_d45/`（equiv_d45.json・equiv_d45.log）。各モード 20 試合、乱数の種 601。
+- 記録の文：cand を除く中身のちがい 0（strict 6,216 行・legacy 6,036 行、recDiff 0）。cand は O57zh4g が少ない行 0（strict 多い 3,378・同じ 51,327、legacy 多い 2,988・同じ 51,468）。
+- 選ぶ文：other 0。
+  - strict：add 2,178・skip 0・fb 189・carry 69・carry0 3。
+  - legacy：add 1,968・skip 0・fb 276・carry 84・carry0 12。
+- carry0 の数：strict 1 理由・legacy 4 理由（表示の量 3 つで 3・12）。O57zh4f のときは strict 2・legacy 3 理由だった。
+  - どれも、同じ行のほかの理由に新しい文面が足された行で、直近 8 球の反復を抑える選び方の結果、この理由の文面が変わった物。両方の文面とも辞書にあって条件を満たす。
+  - strict の 1 件：change_to_break。O57zh4g は PAIR-07-2（記録の文「異なる変化方向のシンカーを使う」）、対照は R.change_to_break/22。
+  - legacy の 4 件：tan_setup（R.tan_setup/103 と S.tan_setup/1）、tan_tunnel_setup（TAN-11 と R/3）、seq_finish_reserve 2 件（XSEQ-10-1 と R/103・R/1）。
+- 決まり（計画 D45）は carry0 を other に数えないので PASS。厳しい読み方の FAIL も隠さずに書く（O57zh4f のときと同じ扱い）。
 
 ## 5. O57zh4f（渡さない）：正式の試験を止めた理由と、止めるまでの結果
 - **U の不合格（37/39）**（`結果/prg2_O57zh4f/unit.json`）：

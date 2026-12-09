@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 12000 MiB＋4000／上限 13500・空き 12679 MiB・browser 0 big 0 zh 0 meas 0 hl 3）
+heavy.sh: hl を 165 秒待って始めた
+PRG2_EQUIV_D45 PASS strict=FAIL {"strict":{"games":20,"rows":6216,"reasons":18235,"recDiff":0,"cand":{"more":3378,"same":51327,"less":0,"lenDiff":0},"recGameDiff":0,"rowsDiff":2262,"cls":{"add":2178,"skip":0,"fb":189,"carry":69,"carry0":3,"other":0},"marker":["undefined","function"]},"legacy":{"games":20,"rows":6036,"reasons":18152,"recDiff":0,"cand":{"more":2988,"same":51468,"less":0,"lenDiff":0},"recGameDiff":0,"rowsDiff":2175,"cls":{"add":1968,"skip":0,"fb":276,"carry":84,"carry0":12,"other":0},"marker":["undefined","function"]}}
