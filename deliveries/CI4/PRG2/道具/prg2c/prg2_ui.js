@@ -3,6 +3,9 @@
 // --- 以下は prg1_ui.js の説明 ---
 // CI4 PRG2 PRG-1：prg0_ui.js（版2・計画 §10 D12 の直しの入った物）を写した。変えた所：P9-live-before-after に、新しい文面・新しい意味を選んだ行の数・投げる前の写しが無かった数（liveNoFacts）・
 //   例外の数・選ばない文面に戻った数を出し、新しい文面を選んだ行が 0 のときは合格にしない（計画 §10 D13 の追記・D16）。出力の印 PRG0_ を PRG2_ にした。書いた時刻はファイルの保存の時刻を見ること。
+//   D43 の試験のあとの直し（O57zh4d の列 C の 1 回目〔ui_1回目.json〕で P11-cmd-alog3 が FAIL。1 回目の結果は残す）：詳細ログは「次の球」を押すたびに戻る先を 1 つ積む
+//     （tm_O37_10_alog.js の go）。1 試合ぶん見たあと「戻る」を 2 回だけ押していたので試合の一覧まで戻れず、2 試合目の一覧が 0 件だった（道具の誤り）。
+//     戻るは、球の一覧（button.aiui-lrow）・試合の一覧（.aiui-grow）が出るまで押す（40 回まで。押した数を steps に書く）。照らしの決まりは変えない。
 //   D42（計画 §10 D40・D42。PRG-2.2 の正式の試験の前）：P11-cmd-alog3 を足した。生中継の試合と今までの確かめのあと、ブラウザでヘッドレスの _stepGame と同じ処理
 //     （kmPending・kmPlayOne・G.soloNextDay）で日を進めて自分の試合の記録を 3 つにし、詳細ログの試合の一覧の上から 3 試合で、理由のある一球の頁を 2 つずつ開いて（縦 390）、
 //     ヘッドレスの命令 getPitchReasons（同じ 3 試合の記録を S.ai1035.recent に入れる）の行と照らす。前の P11-cmd-alog（生中継の試合・1 球の頁・390 と 320）はそのまま。
@@ -156,8 +159,8 @@ async function alogMulti(p, nG, nP) {
       for (let bi = 0; bi < 30 && pages.length < nP; bi++) { const pb = [...d.querySelectorAll('main button.aiui-lrow')]; if (!pb[bi]) break; pb[bi].click(); await sleep(500);
         for (let i = 0; i < 12 && pages.length < nP; i++) { const L = [...d.querySelectorAll('main .hrv-line')].map(x => x.textContent).filter(t => /^(要求|合意)：/.test(t)); if (L.length) pages.push(L);
           const nx = [...d.querySelectorAll('main button')].find(x => /次の球/.test(x.textContent)); if (!nx || nx.disabled) break; nx.click(); await sleep(350); }
-        const back = d.querySelector('header>button'); if (back) { back.click(); await sleep(500); } }
-      games.push({ name, pages }); const back2 = d.querySelector('header>button'); if (back2) { back2.click(); await sleep(700); } }
+        let nb = 0; for (; nb < 40 && !d.querySelector('main button.aiui-lrow'); nb++) { const back = d.querySelector('header>button'); if (!back) break; back.click(); await sleep(350); } steps.push(['backToPitches', gi, nb]); }
+      games.push({ name, pages }); let nb2 = 0; for (; nb2 < 40 && !d.querySelector('main .aiui-grow'); nb2++) { const back2 = d.querySelector('header>button'); if (!back2) break; back2.click(); await sleep(400); } steps.push(['backToGames', gi, nb2]); }
     return { games, steps }; }, [nG, nP]);
 }
 async function alogPage(p, key) {
