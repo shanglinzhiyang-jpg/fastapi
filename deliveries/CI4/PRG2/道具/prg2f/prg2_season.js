@@ -39,6 +39,8 @@
 //     p5.eSide 反対側の語と横の帯（内角・外角・それ以外）が同じ、p5.f 合意の段の語（選び直し・球種を変え・コースを変え・球種だけ・コースだけ）と要求・合意の食いちがい（D40 の原子の定義と、要求と合意を直に比べる定義の両方）、
 //     p5.g2 2 ストライクの行の「早めに追い込む」「追い込みにいく」、p5.gFork「代わりにフォーク」、p5.skip 既存の文面の条件つきの除外で記録の文にもどった数（why 'skip'）。
 //     D46 の追記 6：p5.hide 断りの文（候補が全部外れた行で、記録の文の代わりに出す決まった文）の数、p5.recShown 候補が全部外れた行で記録の文が出た数（線 0）。
+//     D46 の追記 7（審査 3 回目の軽 5・軽 7）：p5.skip・p5.slots・lfRec・lfRec2 は記録の文にもどった数なので断りの文の行を除く。断りの文の行は lfHide・lfHide2 に数え、
+//     p5.hideBy に「道（why：skip・slots）:原因の印（hc：skip・guard・flag・claim・last の + つなぎ）」ごとに数える。agg.rep に hideN・hideRep を足した（シーズンの合計で落ちていた）。
 //   ・P5(h)（計画 §10 D43 の追記 2。道具の版 D43）：前の球と比べる主張を、表示の前の球（同じ打席の 1 球前の行の実投球。指定の球もふくむ）と照らす。p5.hZ「前の球…コースを変え・別のコース・コースを移」で
 //     前の球と的のコースが同じ、p5.hT「前の球で〜た{球種}」で球種がちがう、p5.hS「前の球…速度帯が近い」で速度帯（PT_M の速さの差 ≦ 5。1035 の sameSpeed と同じ）が近くない、p5.hD「前の球…速度帯の異なる」で近い。
 //     前の球が無い・球種が分からない時も食いちがいに数える（hNoPrev は前の球が無かった数）。
@@ -151,7 +153,7 @@ const D46_SRC = `(() => {
     return r; };
 })()`;
 // D46：P5 に足す数（CHK の o.p5 と集計の agg.p5 の初めの値。同じ物を使う）
-const P5D46 = { p6: [0, 0], p7: [0, 0], p8: [0, 0], p9: [0, 0], p10: [0, 0], p11: [0, 0], p12: [0, 0], p5d: [0, 0], i12s: [0, 0], p6f: 0, p12f: 0, p12u: 0, lfReasons2: 0, lfNew2: 0, lfNew2p: 0, lfRec2: 0, lfOld2: 0, excBy: {} };
+const P5D46 = { p6: [0, 0], p7: [0, 0], p8: [0, 0], p9: [0, 0], p10: [0, 0], p11: [0, 0], p12: [0, 0], p5d: [0, 0], i12s: [0, 0], p6f: 0, p12f: 0, p12u: 0, lfReasons2: 0, lfNew2: 0, lfNew2p: 0, lfRec2: 0, lfOld2: 0, excBy: {}, lfHide: 0, lfHide2: 0, hideBy: {} };   // 追記 7（審査 3 回目の軽 5・軽 7）：lfHide・lfHide2・hideBy
 // D46：gz の行の列の名前（添え字 0〜13 は D45 までと同じ。14〜23 を足した）
 const GZ_COLS = ['id', 'team', 'pa', 'n', 'side', 'forced', 'exception', 'req', 'ag', 'pitcher', 'reasons', 'before', 'style0', 'actual', 'mask', 'outs', 'inn', 'diff', 'reject', 'prev1[球種,コース,指定の球]', 'prev2[球種,コース,指定の球]', 'relFirst', 'priorSame', 'first'];
 // D46 の (C)：前の球を読む条件の表（prg2_lastconds.py が engine.js から作った TSV。「1035が前の球を読む」が True の条件）
@@ -289,9 +291,9 @@ const CHK = `window.__prg1chk = function (N, key) {
       if (!y) { o.noOut++; o.ex.length < 20 && o.ex.push({ k: 'noOut', id: x.id, j }); return; }
       // D42：P5(e)(f)(g)。表示された文（y.text。記録の文にもどった物もふくむ）
       { const vt = String(y.text || ''), ph = y.phase === 'agreement' ? 'agreement' : 'request', V5 = isNew ? VV[y.variantId] : null, vq = V5 ? V5.req : [], x5 = (k, e) => { o.p5.ex.length < 30 && o.p5.ex.push({ k, id: x.id, j, v: y.variantId, t: vt.slice(0, 60), ...e }); };
-        o.p5.shown++; if (!y.ok && y.why === 'skip') o.p5.skip++; if (!y.ok && y.why === 'slots') o.p5.slots++;
+        o.p5.shown++; if (!y.ok && !y.hidden && y.why === 'skip') o.p5.skip++; if (!y.ok && !y.hidden && y.why === 'slots') o.p5.slots++;   // 追記 7（審査 3 回目の軽 5）：skip・slots は記録の文にもどった数なので、断りの文の行（hidden）を除く
         // D46 の追記 6（審査 2 回目の重 1）：hide＝断りの文の数、recShown＝候補が全部外れた行（skip）で記録の文が出た数（線 0）
-        if (y.hidden) o.p5.hide++; else if (!y.ok && y.why === 'skip') { o.p5.recShown++; x5('recShown', { tpl: r.template }); }
+        if (y.hidden) { o.p5.hide++; const hk = String(y.why) + ':' + String(y.hc || '?'); o.p5.hideBy[hk] = (o.p5.hideBy[hk] || 0) + 1; } else if (!y.ok && y.why === 'skip') { o.p5.recShown++; x5('recShown', { tpl: r.template }); }
         const tz = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[1] : null) : (Array.isArray(x.req) ? x.req[1] : null), pz = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) && Number.isInteger(P1.actual[1]) ? P1.actual[1] : null;
         if (HRX.test(vt)) { o.p5.e[0]++; const pb = pz != null ? vb(pz, P1.side) : (vq.includes('prevHigh') ? 'H' : vq.includes('prevLow') ? 'L' : null);
           if (pb == null) o.p5.eNoPrev++; else if (Number.isInteger(tz) && pb === vb(tz, x.side)) { o.p5.e[1]++; x5('e', { prev: pz, to: tz, band: pb }); } }
@@ -327,9 +329,9 @@ const CHK = `window.__prg1chk = function (N, key) {
         { const pk = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) ? P1 : null, pzz = pk && Number.isInteger(pk.actual[1]) ? pk.actual[1] : null, ptt = pk ? pk.actual[0] || null : null;
           const tT = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[0] : null) : (Array.isArray(x.req) ? x.req[0] : null);
           for (const [rx, k, badF] of HCL) if (rx.test(vt)) { o.p5[k][0]++; if (!pk) o.p5.hNoPrev++; if (badF(pzz, tz, ptt, tT, spd)) { o.p5[k][1]++; x5(k, { prev: pk ? pk.actual : null, to: [tT, tz], forced: pk ? !!pk.forced : null }); } }
-          if (pk && pk.forced && LASTR.has(r.code)) { o.p5.lfReasons++; if (isNew) { o.p5.lfNew++; x5('lfNew', { code: r.code }); } else if (!y.ok) o.p5.lfRec++; else o.p5.lfOld++; if (/^XSEQ-/.test(String(r.template))) o.p5.lfXseq++; }
+          if (pk && pk.forced && LASTR.has(r.code)) { o.p5.lfReasons++; if (isNew) { o.p5.lfNew++; x5('lfNew', { code: r.code }); } else if (y.hidden) o.p5.lfHide++; else if (!y.ok) o.p5.lfRec++; else o.p5.lfOld++; if (/^XSEQ-/.test(String(r.template))) o.p5.lfXseq++; }
           // D46 の (C)：要件に前の球を読む条件（表の 52 条件）を持つ規則で、表示の前の球が指定の球の行。lfNew2p＝前の球を言う新しい文面が出た数（D46 の追記 1 の lastDep が外す物）
-          if (pk && pk.forced && LASTCR.has(r.code)) { o.p5.lfReasons2++; if (isNew) { o.p5.lfNew2++; if (prevClaimV(y.variantId, vt)) { o.p5.lfNew2p++; x5('lfNew2p', { code: r.code, v: y.variantId }); } } else if (!y.ok) o.p5.lfRec2++; else o.p5.lfOld2++; } } }
+          if (pk && pk.forced && LASTCR.has(r.code)) { o.p5.lfReasons2++; if (isNew) { o.p5.lfNew2++; if (prevClaimV(y.variantId, vt)) { o.p5.lfNew2p++; x5('lfNew2p', { code: r.code, v: y.variantId }); } } else if (y.hidden) o.p5.lfHide2++; else if (!y.ok) o.p5.lfRec2++; else o.p5.lfOld2++; } } }
       if (y.ok && SKIP_TPL.includes(y.variantId)) { o.skipSel++; o.ex.length < 20 && o.ex.push({ k: 'skipSel', id: x.id, j, v: y.variantId }); }   // 選ばない既存の文面（計画 §10 D16）が選ばれた数。0 が決まり
       if (y.ok) { o.fired.v[y.variantId] = (o.fired.v[y.variantId] || 0) + 1; o.fired.m[y.meaningId] = (o.fired.m[y.meaningId] || 0) + 1; } else o.fired.fb[y.why] = (o.fired.fb[y.why] || 0) + 1;
       if ((y.phase === 'agreement') !== (r.phase === 'agreement')) o.cls.phase++;
@@ -442,7 +444,7 @@ if (require.main === module) (async () => {
   if (e1) H.ev(E1);
   const gz = call ? zlib.createGzip({ level: 6 }) : null, ws = call ? fs.createWriteStream(outP + '.games.jsonl.gz') : null; if (gz) gz.pipe(ws);
   const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, noOut: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 },
-    cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
+    cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, hideN: 0, hideRep: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, vfbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {}, cond: {} }, skipSel: 0,
     p5: { shown: 0, e: [0, 0], eNoPrev: 0, eSide: [0, 0], eSideNoPrev: 0, f: [0, 0], fAtom: 0, fDirect: 0, fOnly: 0, fW: { sel: 0, pitch: 0, zone: 0 }, g2: [0, 0], gFork: [0, 0], forkPitch: 0, skip: 0, slots: 0, hide: 0, recShown: 0, hZ: [0, 0], hT: [0, 0], hS: [0, 0], hD: [0, 0], hF: [0, 0], hW: [0, 0], p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0], p5: [0, 0], pExc: [0, 0], hNoPrev: 0, lfReasons: 0, lfNew: 0, lfRec: 0, lfOld: 0, lfXseq: 0, ex: [], ...JSON.parse(JSON.stringify(P5D46)) } };
@@ -474,7 +476,7 @@ if (require.main === module) (async () => {
       addMap(agg.nw.slotBy, C.nw.slotBy); addMap(agg.nw.badV, C.nw.badV); for (const e of C.nw.ex) if (agg.nw.ex.length < 40) agg.nw.ex.push({ game: g.key, ...e });
       agg.ia.rows += C.ia.rows; agg.ia.engOnlyRows += C.ia.engOnlyRows; agg.ia.err += C.ia.err || 0; addMap(agg.ia.engOnly, C.ia.engOnly); addMap(agg.ia.iaOnly, C.ia.iaOnly); for (const e of C.ia.ex) if (agg.ia.ex.length < 20) agg.ia.ex.push({ game: g.key, ...e });
       for (const [k, v] of Object.entries(C.p5)) { if (typeof v === 'number') agg.p5[k] += v; else if (Array.isArray(v) && k !== 'ex') { agg.p5[k][0] += v[0]; agg.p5[k][1] += v[1]; } }   // D42
-      addMap(agg.p5.fW, C.p5.fW); addMap(agg.p5.excBy, C.p5.excBy); for (const e of C.p5.ex) if (agg.p5.ex.length < 40) agg.p5.ex.push({ game: g.key, ...e });
+      addMap(agg.p5.fW, C.p5.fW); addMap(agg.p5.excBy, C.p5.excBy); addMap(agg.p5.hideBy, C.p5.hideBy); for (const e of C.p5.ex) if (agg.p5.ex.length < 40) agg.p5.ex.push({ game: g.key, ...e });
       agg.skipSel += C.skipSel; addMap(agg.fired.cond, C.fired.cond); addMap(agg.fired.v, C.fired.v); addMap(agg.fired.m, C.fired.m); addMap(agg.fired.fb, C.fired.fb);
       // 主体（計画 §10 D18：段で決める。要求 C・合意 P。forced は主体を変えず、行の tactic で出す）
       const styleOf = new Map(g.rows.filter(Boolean).map(z => [String(z.id), Array.isArray(z.style) ? z.style[0] : null]));   // PRG-2：記録の行の主の型

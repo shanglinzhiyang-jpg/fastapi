@@ -448,6 +448,7 @@ else:
     selS = selO = 0
     hasO = any(r['meaningId'].startswith('O.') for dn in NEW2S for p in glob.glob(os.path.join(DIC, dn, '意味_*.tsv')) for r in tsv(p))
     p5exc = collections.Counter()   # D46：例外の行の食いちがいの照らしごとの数（excBy）の 8 シーズンの合計
+    p5hide = collections.Counter()   # D46 の追記 7（審査 3 回目の軽 7）：断りの文の「道:原因の印」ごとの数（hideBy）の 8 シーズンの合計（線の外・報告に書く）
     p5sum = collections.Counter()   # D42：P5(e)(f)(g) の 8 シーズンの合計（参考。合否はシーズンごと）
     tot = collections.Counter(); A = [0, 0]; rep = collections.Counter()
     for s in SEASONS:
@@ -532,6 +533,15 @@ else:
         for k in ('hide', 'recShown'):
             if not isinstance(q5.get(k), (int, float)): e.append(f'P5 の {k} の数が無い（追記 6 の季節の道具でない）')
         if isinstance(q5.get('recShown'), (int, float)) and q5.get('recShown'): e.append(f'P5 候補が全部外れた行で記録の文が出た {q5.get("recShown")}（追記 6 の線 0）')
+        # D46 の追記 7（試験の前・厳しくする向き。審査 3 回目の軽 5・軽 7）：lfHide・lfHide2・hideBy が無ければ追記 7 の季節の道具でない。hideBy の合計は hide と同じ（数えもれ 0）
+        for k in ('lfHide', 'lfHide2'):
+            if not isinstance(q5.get(k), (int, float)): e.append(f'P5 の {k} の数が無い（追記 7 の季節の道具でない）')
+        hb5 = q5.get('hideBy')
+        if not isinstance(hb5, dict): e.append('P5 の hideBy が無い（追記 7 の季節の道具でない）')
+        else:
+            if isinstance(q5.get('hide'), (int, float)) and sum(v for v in hb5.values() if isinstance(v, (int, float))) != q5.get('hide'): e.append(f'P5 の hideBy の合計 {sum(v for v in hb5.values() if isinstance(v, (int, float)))} が hide {q5.get("hide")} と違う')
+            for k, v5 in hb5.items(): p5hide[k] += v5 if isinstance(v5, (int, float)) else 0
+        if not isinstance(((a.get('rep') or {}).get('hideN')), (int, float)): e.append('agg.rep の hideN が無い（追記 7 の季節の道具でない）')
         for k, v5 in (q5.get('excBy') or {}).items(): p5exc[k] += v5 if isinstance(v5, (int, float)) else 0
         for k, v5 in q5.items():
             if isinstance(v5, list) and len(v5) == 2 and k != 'ex': p5sum[k + '.n'] += v5[0]; p5sum[k + '.bad'] += v5[1]
@@ -558,7 +568,7 @@ else:
         a0 = h0.get('agg') or {}
         if a0.get('reasons') or h0.get('errors') or (a0.get('lost', 0) + a0.get('games', 0)) < 10: bad.append(f'h0（AI1）：理由 {a0.get("reasons")}・誤り {len(h0.get("errors") or [])}・進めた試合 {a0.get("lost", 0) + a0.get("games", 0)}')
     d46s = '・'.join(f'{k} {p5sum[k + ".bad"]}/{p5sum[k + ".n"]}' for k in ('p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p5d', 'i12s'))
-    put('P5', 'FAIL' if bad else 'PASS', '；'.join(bad) or f'断りの文 {p5sum["hide"]}・候補が全部外れた行で記録の文 {p5sum["recShown"]}（追記 6 の線 0）；道具が照らした主張の範囲で 0（道具が語と表を持つ主張だけの 0。語を持たない主張は P5C の主張の表で見る）：8 シーズンで P5(e) 高さ {p5sum["e.bad"]}/{p5sum["e.n"]}・横 {p5sum["eSide.bad"]}/{p5sum["eSide.n"]}・(f) {p5sum["f.bad"]}/{p5sum["f.n"]}・(g) 2 ストライク {p5sum["g2.bad"]}/{p5sum["g2.n"]}・代わりにフォーク {p5sum["gFork.bad"]}/{p5sum["gFork.n"]}（記録の文にもどった skip {p5sum["skip"]}）・(h) コースを変えた {p5sum["hZ.bad"]}/{p5sum["hZ.n"]}・同じ球種 {p5sum["hT.bad"]}/{p5sum["hT.n"]}・速度帯が近い {p5sum["hS.bad"]}/{p5sum["hS.n"]}・速度帯が異なる {p5sum["hD.bad"]}/{p5sum["hD.n"]}・前の球が指定の球の行の要件 last の理由 {p5sum["lfReasons"]}（新しい文面 {p5sum["lfNew"]}〔D46 の追記 3 で線にもどした〕・記録の文 {p5sum["lfRec"]}・1035 の文面 {p5sum["lfOld"]}・うち XSEQ の記録 {p5sum["lfXseq"]}）・(D45) p1 前の球と軌道 {p5sum["p1.bad"]}/{p5sum["p1.n"]}・p2 変化方向 {p5sum["p2.bad"]}/{p5sum["p2.n"]}・p3 ボール先行で b≦s {p5sum["p3.bad"]}/{p5sum["p3.n"]}・p4 第二の決め球＋球種 {p5sum["p4.bad"]}/{p5sum["p4.n"]}・p5 外した文面 {p5sum["p5.bad"]}/{p5sum["p5.n"]}・(D46) p6 外角が続く・p7 緩い球（SPEED-04 をふくむ）・p8 交代直後・p9 から入る・p10 まだ観測できていない・p11 TAN-14・p12 見せたあと・p5d drop・i12s SPEED-04：{d46s}（例外の行の記録の文 {p5sum["pExc.bad"]}/{p5sum["pExc.n"]}）・(h) 前の球を読む 52 条件の規則で前の球が指定の球の行の理由 {p5sum["lfReasons2"]}（前の球を言う新しい文面 {p5sum["lfNew2p"]}・新しい文面の全部 {p5sum["lfNew2"]}〔参考〕・記録の文 {p5sum["lfRec2"]}・1035 の文面 {p5sum["lfOld2"]}）・(a)(b)(c) 0・(d) PRG2 の通らない数 ≦ 1035 の記録の文・出力の無い理由 0・誤り 0・strict の自動の中央の主張 0・分類のまちがい 0（例外の行の出力 0）・新しい文面の確かめ（requires・規則・anchor・段・forbids・1回・mutex・差し込み・中央・S. の規則の型・主の型）0（新しい文面を選んだ理由 {newSel}・うち S. {selS}・O. {selO}）・原子の照らし 0・E1 0・選ばない文面 0・辞書が同じ・AI の設定の組 4 つ・AI1 は理由 0', {'seasons': per, 'p5sum（D42）': dict(p5sum), 'p5excBy（D46）': dict(p5exc), 'scope（D46）': '0 は道具（prg2_season.js D46）が語と表を持つ主張の範囲。参考の数：p6f・p12f（合っているが前の行に指定の球）・p12u（見せたあとの形で分類できない語）・lfNew・lfNew2'})
+    put('P5', 'FAIL' if bad else 'PASS', '；'.join(bad) or f'断りの文 {p5sum["hide"]}（道:原因ごと {dict(sorted(p5hide.items()))}。追記 7）・候補が全部外れた行で記録の文 {p5sum["recShown"]}（追記 6 の線 0）；道具が照らした主張の範囲で 0（道具が語と表を持つ主張だけの 0。語を持たない主張は P5C の主張の表で見る）：8 シーズンで P5(e) 高さ {p5sum["e.bad"]}/{p5sum["e.n"]}・横 {p5sum["eSide.bad"]}/{p5sum["eSide.n"]}・(f) {p5sum["f.bad"]}/{p5sum["f.n"]}・(g) 2 ストライク {p5sum["g2.bad"]}/{p5sum["g2.n"]}・代わりにフォーク {p5sum["gFork.bad"]}/{p5sum["gFork.n"]}（記録の文にもどった skip {p5sum["skip"]}）・(h) コースを変えた {p5sum["hZ.bad"]}/{p5sum["hZ.n"]}・同じ球種 {p5sum["hT.bad"]}/{p5sum["hT.n"]}・速度帯が近い {p5sum["hS.bad"]}/{p5sum["hS.n"]}・速度帯が異なる {p5sum["hD.bad"]}/{p5sum["hD.n"]}・前の球が指定の球の行の要件 last の理由 {p5sum["lfReasons"]}（新しい文面 {p5sum["lfNew"]}〔D46 の追記 3 で線にもどした〕・記録の文 {p5sum["lfRec"]}・断りの文 {p5sum["lfHide"]}・1035 の文面 {p5sum["lfOld"]}・うち XSEQ の記録 {p5sum["lfXseq"]}）・(D45) p1 前の球と軌道 {p5sum["p1.bad"]}/{p5sum["p1.n"]}・p2 変化方向 {p5sum["p2.bad"]}/{p5sum["p2.n"]}・p3 ボール先行で b≦s {p5sum["p3.bad"]}/{p5sum["p3.n"]}・p4 第二の決め球＋球種 {p5sum["p4.bad"]}/{p5sum["p4.n"]}・p5 外した文面 {p5sum["p5.bad"]}/{p5sum["p5.n"]}・(D46) p6 外角が続く・p7 緩い球（SPEED-04 をふくむ）・p8 交代直後・p9 から入る・p10 まだ観測できていない・p11 TAN-14・p12 見せたあと・p5d drop・i12s SPEED-04：{d46s}（例外の行の記録の文 {p5sum["pExc.bad"]}/{p5sum["pExc.n"]}）・(h) 前の球を読む 52 条件の規則で前の球が指定の球の行の理由 {p5sum["lfReasons2"]}（前の球を言う新しい文面 {p5sum["lfNew2p"]}・新しい文面の全部 {p5sum["lfNew2"]}〔参考〕・記録の文 {p5sum["lfRec2"]}・断りの文 {p5sum["lfHide2"]}・1035 の文面 {p5sum["lfOld2"]}）・(a)(b)(c) 0・(d) PRG2 の通らない数 ≦ 1035 の記録の文・出力の無い理由 0・誤り 0・strict の自動の中央の主張 0・分類のまちがい 0（例外の行の出力 0）・新しい文面の確かめ（requires・規則・anchor・段・forbids・1回・mutex・差し込み・中央・S. の規則の型・主の型）0（新しい文面を選んだ理由 {newSel}・うち S. {selS}・O. {selO}）・原子の照らし 0・E1 0・選ばない文面 0・辞書が同じ・AI の設定の組 4 つ・AI1 は理由 0', {'seasons': per, 'p5sum（D42）': dict(p5sum), 'p5excBy（D46）': dict(p5exc), 'p5hideBy（追記 7）': dict(p5hide), 'scope（D46）': '0 は道具（prg2_season.js D46）が語と表を持つ主張の範囲。参考の数：p6f・p12f（合っているが前の行に指定の球）・p12u（見せたあとの形で分類できない語）・lfNew・lfNew2'})
     put('D7', 'FAIL' if A[1] or not A[0] else 'PASS', f'A（記録の文面に固定）：数えた理由 {A[0]}・記録の文と同じでない {A[1]}', {'A': A})
     # P6（D18）：シーズンごと。文字の完全一致（道具の rep）と、近い文（gz から prg2_near で数える）
     import prg2_near as NEARMOD

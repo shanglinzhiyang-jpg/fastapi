@@ -245,7 +245,7 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     // D46 の追記 6（試験の道具の直し。正式の試験の前。試しの単体で 4 件の断りの文の行に当たって分かった）：断りの文（hidden）の行は、詳細でも記録の文を出さない設計なので、
     //   記録の文をふくまない・断りの文で始まり規則と文面の ID をふくむ・短文と標準は断りの文だけ、を見る（前の決まりの「記録の文をふくむ」はこの行では逆）
     const i = y.text.indexOf('。');
-    if (y.hidden) { hid++; if (y.text !== PRG2_HIDE_TEXT || t !== y.text || s !== y.text || !d.startsWith(y.text) || !d.includes(y.meaningId) || !d.includes(y.variantId) || (y.orig && d.includes(y.orig))) bad++; continue; }
+    if (y.hidden) { hid++; if (y.text !== PRG2_HIDE_TEXT || t !== y.text || s !== y.text || !d.startsWith(y.text) || !d.includes(y.meaningId) || !d.includes(y.variantId) || (y.orig && d.includes(y.orig)) || d.includes('記録の文')) bad++; continue; }   // 追記 7（審査 3 回目の軽 6。厳しくする向き）：「記録の文」の語も出さない
     if (t !== y.text || s !== (i >= 0 ? y.text.slice(0, i + 1) : y.text) || !d.startsWith(y.text) || !d.includes(y.meaningId) || !d.includes(y.variantId) || (y.text !== y.orig && !d.includes(y.orig))) bad++; } return { n, bad, hid }; })()`);
   put('F12_tiers', f12.n > 0 && f12.bad === 0, f12);
   // ======================== PRG-1 の足し（計画 §10 D11・D13・D13 の追記） ========================
@@ -702,12 +702,14 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       chk('a.hidden', o.hidden === true && o.ok === false && o.why === 'skip', { why: o.why, ok: o.ok }); chk('a.text', o.text === H); chk('a.orig', o.orig === orig); chk('a.count', PRG2_ST.hide - h0 === 1, { d: PRG2_ST.hide - h0 });
       chk('a.short', prg2Show(o, 'short') === H); chk('a.standard', prg2Show(o, 'standard') === H);
       const dt = prg2Show(o, 'detail'); chk('a.detail', dt.startsWith(H) && dt.includes('R.' + code + '／' + T.id + '／') && !dt.includes(orig) && !dt.includes('記録の文'), { dt });
-      chk('a.record', !q.hidden && q.text === orig && q.variantId === T.id, { qt: q.text, qv: q.variantId }); chk('a.recordShow', prg2Show(q, 'detail').indexOf(H) < 0); }
+      chk('a.record', !q.hidden && q.text === orig && q.variantId === T.id, { qt: q.text, qv: q.variantId }); chk('a.recordShow', prg2Show(q, 'detail').indexOf(H) < 0);
+      // D46 の追記 7（審査 3 回目の軽 4・中 3。試験の道具。試験の前に書いた）：断りの文の原因の印 hc（skip）と、一球の頁（alog）に渡す写し（prg2AlogOut）
+      chk('a.hc', o.hc === 'skip', { hc: o.hc }); const ya = prg2AlogOut([o])[0]; out.alog = { a: { text: ya.text, orig: ya.orig, ok: ya.ok, hidden: !!ya.hidden }, qSame: prg2AlogOut([q])[0] === q, oKeep: o.orig === orig && o.ok === false && ya !== o }; }
     // (b) slots の形：記録の文面が PRG2_SKIP_TPL（HID-02）で、記録の文が文面で読めない行
     { const id = 'HID-02', T = X.tpl.get(id), code = T ? [...X.rules.keys()].find(k => X.rules.get(k).rule === T.rule) : null;
       if (!T || !code) chk('b.tpl', false, { id }); else { const R = X.rules.get(code), r = { code, template: id, text: '文面で読めない記録の文。', phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' };
         const o = prg2Reason(r, 'H1b', { has: () => false }, 'select', { atoms: new Set(), slots: RS, usedT: new Set(), usedM: new Set(), facts: null }), q = prg2Reason(r, 'H1b', { has: () => false }, 'record', { atoms: new Set(), slots: RS, usedT: new Set(), usedM: new Set(), facts: null });
-        chk('b.hidden', o.hidden === true && o.why === 'slots' && o.text === H && o.orig === r.text, { why: o.why }); chk('b.record', !q.hidden && q.text === r.text && q.why === 'slots', { why: q.why }); } }
+        chk('b.hidden', o.hidden === true && o.why === 'slots' && o.text === H && o.orig === r.text, { why: o.why }); chk('b.hc', o.hc === 'skip', { hc: o.hc }); chk('b.record', !q.hidden && q.text === r.text && q.why === 'slots', { why: q.why }); } }
     // (c) slots の形で、記録の文面が外す物でなく、規則が前の球を読まず、旗も無い時は記録の文のまま（前のとおり）
     { let done = 0; for (const [code, R] of X.rules) { if (done) break; if (R.rule[4].some(c => PRG2_LAST_CONDS.has(c))) continue;
         const tp = R.rule[6].find(tp => !PRG2_SKIP_TPL.has(tp[0]) && !PRG2_TPL_FB[tp[0]]); if (!tp) continue; done = 1;
@@ -715,7 +717,13 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
         chk('c.slotsKeep', !o.hidden && o.why === 'slots' && o.text === r.text, { code, why: o.why, hidden: !!o.hidden }); }
       chk('c.found', done === 1); }
     return out; })()`);
-  put('H1_hide_text_d46', h1.n === 17 && h1.ok === h1.n && !h1.bad.length, h1);
+  // D46 の追記 7（審査 3 回目の中 3。試験の道具。試験の前に書いた）：一球の頁（alog）の注の式（PRG-0 D5。engine.js にそのまま 1 回あること）を、断りの文の行の写しに当てると
+  //   記録の文も「（記録の文のまま）」も出ない。ほかの行（記録に固定）は同じ物を返し、prg2Reason の結果（orig は記録の文）は変えない
+  { const ALOG_OLD = "${y.text !== y.orig ? `・記録の文：${y.orig}` : ''}${y.ok ? '' : '（記録の文のまま）'}", eng = fs.readFileSync(path.join(path.resolve(hd), 'engine.js'), 'utf8');
+    const note = y => (y.text !== y.orig ? `・記録の文：${y.orig}` : '') + (y.ok ? '' : '（記録の文のまま）'), ck = (k, c, x) => { h1.n++; if (c) h1.ok++; else h1.bad.push({ k, ...(x || {}) }); };
+    const nOld = eng.split(ALOG_OLD).length - 1, al = h1.alog || {}, ya = al.a || {}; ck('alog.expr', nOld === 1, { nOld });
+    ck('alog.hidNote', ya.hidden === true && note(ya) === '' && ya.text === ya.orig && ya.ok === true, { note: ya.text != null ? note(ya) : null }); ck('alog.keep', al.qSame === true && al.oKeep === true, { qSame: al.qSame, oKeep: al.oKeep }); }
+  put('H1_hide_text_d46', h1.n === 22 && h1.ok === h1.n && !h1.bad.length, h1);
   // H2（D46 の追記 6。審査 2 回目の中 4。試験の道具。試験の前に書いた）：条件で選ぶ守り。前の球を読む条件（PRG2_LAST_CONDS）を要件に持つ全部の規則で、条件が読む深さ
   //   （l＝前の行 pF・v＝前の前の行 pF2・any＝この打席の前の行 pFany。表の PRG2_LAST_V・PRG2_LAST_ANY）に指定の球がある時だけ、既存の文面を全部外す（lastForcedOld が外せる既存の文面の数だけ数えられる）。
   //   外れた時に選ばれる文は既存の文面でない（新しい文面か断りの文）。深さに指定の球が無い形は lastForcedOld 0。行の事実が無い時（facts null）も外す。前の球を読まない規則は数えない

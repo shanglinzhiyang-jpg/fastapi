@@ -304,20 +304,20 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   const lastDepV = lastDep && R.rule[4].some(c => PRG2_LAST_V.has(c)), lastDepAny = lastDep && R.rule[4].some(c => PRG2_LAST_ANY.has(c));   // D46 の追記 5
   // D46 の追記 6（審査 2 回目の中 4。語でなく条件で選ぶ守り）：前の球を読む条件の規則は、条件が読む深さ（l＝前の行・v＝前の前の行・any＝この打席の前の行）に指定の球があれば、既存の文面を全部候補にしない（照らせない時も外す）
   let ofv; const oldForced = () => ofv !== undefined ? ofv : (ofv = !!lastDep && (() => { const f = F(); if (!f) return true; return !!(f.pF || ((lastDepV || lastDepAny) && f.pF2) || (lastDepAny && f.pFany)); })());   // 要る時だけ読む（D30 の速さ）
-  const hide = (why) => { PRG2_ST.hide++; return { ...base, why, text: PRG2_HIDE_TEXT, hidden: true }; };   // D46 の追記 6（重 1）
+  const hide = (why, hc) => { PRG2_ST.hide++; return { ...base, why, text: PRG2_HIDE_TEXT, hidden: true, hc: hc || (sk ? Object.keys(sk).sort().join('+') : '') }; };   // D46 の追記 6（重 1）。追記 7：hc＝原因の印
   // D46 の追記 6：記録の文が文面で読めない行（slots）も、記録の文面が全部の行で外す物・条件で選ぶ守り・旗に当たる時は断りの文（照らせない時は外す）
-  if (!lab) { PRG2_ST.fbSlots++; if (mode !== 'record' && (PRG2_SKIP_TPL.has(T.id) || oldForced() || prg2TplFb(T.id, null, rc, phase))) return hide('slots'); return { ...base, why: 'slots' }; }
+  if (!lab) { PRG2_ST.fbSlots++; if (mode !== 'record') { const hc = PRG2_SKIP_TPL.has(T.id) ? 'skip' : oldForced() ? 'guard' : prg2TplFb(T.id, null, rc, phase) ? 'flag' : null; if (hc) return hide('slots', hc); } return { ...base, why: 'slots' }; }
   const cands = [], add = (mid, id, text, L) => { const cm = mode !== 'record' ? prg2ClaimMask(X, text) : 0;
     if (!X.newIds.has(id)) { let ks = X.ts.get(text); if (ks === undefined) { ks = [...String(text).matchAll(/\{(\w+)\}/g)].map(m => m[1]); if (X.ts.size >= 4096) X.ts.clear(); X.ts.set(text, ks); } if (!ks.every(k => L[k] != null)) return;
-      if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; PRG2_ST.claimSkip++; return; }
+      if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; skc('claim'); PRG2_ST.claimSkip++; return; }
       cands.push({ id, m: mid, t: null, src: text, L, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }
-    if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }   // D46 の追記：前の球を言う新しい文面だけ。追記 3：条件 last の規則は D45 のとおり新しい文面を全部（D43 の線 lfNew＝0）
-    if (lastDep && X.prevClaim.has(id) && F() && ((lastDepV && F().pF2) || (lastDepAny && (F().pF2 || F().pFany)))) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced2++; return; }   // D46 の追記 5：前の前の球・打席の流れを読む規則（条件 last と重なる規則は無い）の、前の球を言う新しい文面だけ
+    if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF) { skipped++; skc('last'); PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }   // D46 の追記：前の球を言う新しい文面だけ。追記 3：条件 last の規則は D45 のとおり新しい文面を全部（D43 の線 lfNew＝0）
+    if (lastDep && X.prevClaim.has(id) && F() && ((lastDepV && F().pF2) || (lastDepAny && (F().pF2 || F().pFany)))) { skipped++; skc('last'); PRG2_ST.claimSkip++; PRG2_ST.lastForced2++; return; }   // D46 の追記 5：前の前の球・打席の流れを読む規則（条件 last と重なる規則は無い）の、前の球を言う新しい文面だけ
     const t = prg2Fill(text, L); if (t == null) return; if (PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; }
-    if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }
+    if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; skc('claim'); PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };
-  let skipped = 0;
-  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } if (oldForced()) { skipped++; PRG2_ST.lastForcedOld++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc, phase)) { skipped++; PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
+  let skipped = 0, sk = null; const skc = k => { (sk || (sk = {}))[k] = 1; };   // D46 の追記 7（審査 3 回目の軽 7）：断りの文の原因の印（skip＝PRG2_SKIP_TPL・flag＝旗・guard＝条件で選ぶ守り・claim＝主張の照らし・last＝前の球を言う新しい文面の除外）
+  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; skc('skip'); continue; } if (oldForced()) { skipped++; skc('guard'); PRG2_ST.lastForcedOld++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc, phase)) { skipped++; skc('flag'); PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
   const usedM = rc && rc.usedM, usedT = rc && rc.usedT, nR = X.newR.get(base.meaningId), nA = X.anchor.get(code);
   // D30（速さ）：行の事実（原子・行の差し込み）は、この理由に新しい候補がある時だけ読む（無い時は使わない）
@@ -433,8 +433,12 @@ function prg2LiveWhy(L, V, d, t) {
 // o＝残した試合（{ meta, rows }）、r＝その行。返り値は r.reason と同じ順の結果（切っているときは null）
 function prg2AlogRow(N, o, r) {
   if (!o || !Array.isArray(o.rows) || !r || !prg2On()) return null;
-  try { const M = prg2Game({ key: (o.meta && o.meta.key) || 'alog', rows: o.rows }, prg2Mode()), x = M.res.get(String(r.id)); return x ? x.out : null; } catch (e) { PRG2_ST.err++; return null; }
+  try { const M = prg2Game({ key: (o.meta && o.meta.key) || 'alog', rows: o.rows }, prg2Mode()), x = M.res.get(String(r.id)); return x ? prg2AlogOut(x.out) : null; } catch (e) { PRG2_ST.err++; return null; }
 }
+// D46 の追記 7（審査 3 回目の中 3）：一球の頁（alog。PRG-0 D5 の注）は「文が記録の文と違えば『記録の文：…』、候補が無ければ『（記録の文のまま）』」を付ける。
+//   断りの文の行（hidden）は、この頁に渡す写しだけ orig を断りの文、ok を真にして、記録の文も「（記録の文のまま）」も出さない（追記 6 の「詳細でも記録の文を出さない」と同じ）。
+//   alog のモジュールは変えない（モジュールの差は zzci4a・zzci4r だけのまま）。ほかの行は同じ物を返す。prg2Reasons・球跡タブの結果は変えない
+function prg2AlogOut(out) { return Array.isArray(out) ? out.map(y => y && y.hidden ? { ...y, orig: y.text, ok: true } : y) : out; }
 function prg2AlogToggle(P, go, s) {
   if (typeof document === 'undefined' || prg2Off()) return;
   try { const on = prg2Pref() === 'new', b = document.createElement('button'); b.type = 'button'; b.className = 'aiui-ibtn';
@@ -470,7 +474,7 @@ function prg2Reasons(N, a) {
     for (const x of g.rows) { if (!x || (A.team != null && x.team !== A.team)) continue; const R = M.res.get(String(x.id)); if (!R || !R.out.length) continue;
       const av = au ? au.get(String(x.id)) : null;
       rows.push({ id: x.id, pa: x.pa, n: x.n, team: x.team, side: x.side, before: x.before, forced: !!x.forced, tactic: !!x.forced, exception: x.exception || null, req: x.req, ag: x.ag, pitcher: pn(x.p),
-        reasons: R.out.map((o, j) => ({ meaningId: o.meaningId, variantId: o.variantId, rule: o.rule || null, phase: o.phase, actor: o.actor, text: prg2Show(o, tier), full: o.text, orig: o.orig, ok: o.ok, why: o.why, hidden: !!o.hidden, cand: o.cand, excluded: o.excluded, near: !!o.near,
+        reasons: R.out.map((o, j) => ({ meaningId: o.meaningId, variantId: o.variantId, rule: o.rule || null, phase: o.phase, actor: o.actor, text: prg2Show(o, tier), full: o.text, orig: o.orig, ok: o.ok, why: o.why, hidden: !!o.hidden, hc: o.hidden ? (o.hc || '') : null, cand: o.cand, excluded: o.excluded, near: !!o.near,
           audit: av && av[j] ? { fail: av[j].fail.slice(), skip: av[j].skip.slice(), known: av[j].known } : null })) });
       if (rows.length >= lim) break; }
     games.push({ key: g.key, y: g.y, round: g.round, day: g.day, home: g.home, away: g.away, rowsAll: g.rows.length, n: rows.length, rows });

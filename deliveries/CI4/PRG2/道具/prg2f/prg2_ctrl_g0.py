@@ -11,6 +11,8 @@
 #       D46 の追記 5：lastForced2 の除外の行（前の前の球・打席の流れ）も外す
 #       D46 の追記 3・4：lastDep の除外の行（lastOnly をふくむ形）を D45 の形に、PRG2_TPL_FB の追記 4 の項目（notPF・notPF2・notPFany・miss2）と PRG2_SKIP_TPL の追記 4 の 11 文面も外す
 #       D46 の追記 6：断りの文（PRG2_HIDE_TEXT）・条件で選ぶ守り（oldForced）・PRG2_SKIP_TPL の追記 6 の 7 文面も外す（記録の文にもどる D45 の形）
+#       D46 の追記 7（試験の前）：モジュールの行に原因の印（skc・hc）が入ったので、hide・slots・既存の文面の輪・lastDep の除外の行の型を合わせた（外す物は追記 6 と同じ）。
+#         skc と sk の宣言の行（let skipped = 0, sk = null; …）は対照にも残る（断りの文が無いので表示に効かない）。prg2AlogOut も残る（hidden の行が無いので同じ物を返す）
 #   (3) 取りちがえの確かめのため、関数 prg2CtrlG0 を足す（O57zh4h には無い。prg2_equiv_d46.js が確かめる）。
 #  ほかは変えない。ゲームのコード（O57zh4h の HTML・headless172h）は変えない（headless172h を写し、写しの engine.js の中だけ置きかえる）。
 #  使い方：python3 -I prg2_ctrl_g0.py <O57zh4h の zzci4r.js> <土台の engine.js（組み立てと同じ headless172g）> <辞書の dir> <headless172h> <作る headless172h0> <作業の dir>
@@ -81,7 +83,7 @@ rep.append(['\n'.join(blk), blk[0][:-1] + ' });  // 対照 headless172h0（試�
 LD = "  const lastDep = mode !== 'record' && Array.isArray(R.rule[4]) && R.rule[4].some(c => PRG2_LAST_CONDS.has(c));   // D46 の (C)：前の球を読む条件の全部"
 if A.count(LD) != 1: sys.exit('STOP lastDep の行が見つからない')
 rep.append([LD, "  const lastDep = mode !== 'record' && Array.isArray(R.rule[4]) && R.rule[4].includes('last');   // 対照 headless172h0：D45 の形"])
-SKL = [s for s in A if 'if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }' in s]   # D46 の追記 3 の形
+SKL = [s for s in A if "if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF) { skipped++; skc('last'); PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }" in s]   # D46 の追記 3 の形（追記 7：skc('last') をふくむ）
 if len(SKL) != 1: sys.exit(f'STOP lastDep の除外の行が {len(SKL)} 行')
 rep.append([SKL[0], SKL[0].replace('if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF)', 'if (lastDep && F() && F().pF)').split('   // D46')[0] + '   // 対照 headless172h0：D45 の形（prevClaim なし）'])
 # D46 の追記 5（試験の前に足した）：前の前の球・打席の流れの除外の行（lastForced2）を対照では外す（D45 には無い。lastDepV・lastDepAny の行は残しても効かない）
@@ -102,10 +104,10 @@ def one(pred, what):
     return x[0]
 rep.append([one(lambda s2: s2.startswith("const PRG2_HIDE_TEXT = "), 'PRG2_HIDE_TEXT'), '// 対照 headless172h0：D46 の追記 6 の断りの文は外した'])
 rep.append([one(lambda s2: s2.startswith("  let ofv; const oldForced = "), 'oldForced'), '  // 対照 headless172h0：D46 の追記 6 の条件で選ぶ守りは外した'])
-rep.append([one(lambda s2: s2.startswith("  const hide = (why) => { PRG2_ST.hide++;"), 'hide'), '  // 対照 headless172h0：D46 の追記 6 の断りの文は外した'])
-rep.append([one(lambda s2: s2.startswith("  if (!lab) { PRG2_ST.fbSlots++; if (mode !== 'record' && (PRG2_SKIP_TPL.has(T.id) || oldForced()"), 'slots の断りの文'), "  if (!lab) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }   // 対照 headless172h0：D45 の形"])
-LP = one(lambda s2: s2.startswith("  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]);") and ' if (oldForced()) { skipped++; PRG2_ST.lastForcedOld++; continue; }' in s2, '既存の文面の輪')
-rep.append([LP, LP.replace(' if (oldForced()) { skipped++; PRG2_ST.lastForcedOld++; continue; }', '', 1)])
+rep.append([one(lambda s2: s2.startswith("  const hide = (why, hc) => { PRG2_ST.hide++;"), 'hide'), '  // 対照 headless172h0：D46 の追記 6 の断りの文は外した'])
+rep.append([one(lambda s2: s2.startswith("  if (!lab) { PRG2_ST.fbSlots++; if (mode !== 'record') { const hc = PRG2_SKIP_TPL.has(T.id) ? 'skip' : oldForced() ? 'guard' : prg2TplFb(T.id, null, rc, phase) ? 'flag' : null; if (hc) return hide('slots', hc); }"), 'slots の断りの文'), "  if (!lab) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }   // 対照 headless172h0：D45 の形"])
+LP = one(lambda s2: s2.startswith("  for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]);") and " if (oldForced()) { skipped++; skc('guard'); PRG2_ST.lastForcedOld++; continue; }" in s2, '既存の文面の輪')
+rep.append([LP, LP.replace(" if (oldForced()) { skipped++; skc('guard'); PRG2_ST.lastForcedOld++; continue; }", '', 1)])
 NC = one(lambda s2: s2.startswith("  if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return mode !== 'record' ? hide('skip')"), '候補なしの断りの文')
 rep.append([NC, "  if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }   // 対照 headless172h0：D45 の形"])
 rep.append(['const PRG2_V = ', None])

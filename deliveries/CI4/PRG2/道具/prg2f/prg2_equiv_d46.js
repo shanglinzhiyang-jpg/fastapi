@@ -15,6 +15,8 @@
 //       guard ：O57zh4h は断りの文でなく、対照が既存の文面（1035 の文面）を選んだ行で、その規則が前の球を読む条件の規則で、行の記録（g.rows の同じ球団・同じ打席の前の行の forced）で
 //               条件の深さ（l＝前の行・v＝前の行か前の前の行・any＝この打席の前の行のどれか）に指定の球がある
 //     skip の分け方（対照が記録の文にもどった行）は前のとおり先に見る（O57zh4h はその行で断りの文か別の候補）
+//   D46 の追記 7（試験の前・厳しくする向き。審査 3 回目の軽 6）：hide の守りの原因は対照の文面が既存の文面（OLD）の時だけ。hide を原因ごと（hideBy の fb・guard）に数える。
+//     guard は O57zh4h の文面が既存の文面でない時だけ（守りの行で同じ規則の別の既存の文面が出た物は guard に入れず、other か carry になる）
 //  node prg2_equiv_d46.js <headless172h> <headless172h0> <辞書の dir> <out.json> [--games 20] [--seed 601] [--team G] [--modes strict,legacy]
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k); return i > 2 ? a[i + 1] : d; };
@@ -36,7 +38,7 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
   const t0 = Date.now(), res = { tool: 'prg2_equiv_d46', ver: 2, add6: 1, hdF: path.basename(hdA), hdF0: path.basename(hdB), seed, team, games: maxG, addVariants: ADD.size, modes: {}, ex: { other: [], carry0: [], skip: [], fb: [], add: [], hide: [], guard: [], recDiff: [], candLess: [] } };
   for (const mode of modes) {
     const mk = hd => { const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js'); return new DotHeadless({ seed, quiet: true }); };
-    const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, recCalls: 0, recDiff: 0, rowsDiff: 0, cand: { more: 0, same: 0, less: 0, lenDiff: 0 }, cls: { add: 0, skip: 0, fb: 0, hide: 0, guard: 0, carry: 0, carry0: 0, other: 0 }, byTier: {}, recGameDiff: 0, hideNoCause: 0 };
+    const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, recCalls: 0, recDiff: 0, rowsDiff: 0, cand: { more: 0, same: 0, less: 0, lenDiff: 0 }, cls: { add: 0, skip: 0, fb: 0, hide: 0, guard: 0, carry: 0, carry0: 0, other: 0 }, byTier: {}, recGameDiff: 0, hideNoCause: 0, hideBy: { fb: 0, guard: 0 } };
     for (const H of [HA, HB]) { await run(H, 'newSeason', { team }); await run(H, 'setCi4Mode', { mode }); const g = await run(H, 'getCi4Mode', {}); if (g.mode !== mode) throw new Error('STOP モード ' + g.mode); }
     m.v = [HA.ev('PRG2_V'), HB.ev('PRG2_V')]; m.dict = [HA.ev('PRG2_DICT'), HB.ev('PRG2_DICT')]; m.marker = [HA.ev('typeof prg2CtrlG0'), HB.ev('typeof prg2CtrlG0')];
     { const pc = HA.ev('(prg2Index(), PRG2_IDX.prevClaim ? [...PRG2_IDX.prevClaim] : null)'); if (!Array.isArray(pc)) throw new Error('STOP O57zh4h の prevClaim が読めない'); for (const v of pc) FB.add(v); m.prevClaim = pc.length;
@@ -90,9 +92,12 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
               if (ADD.has(x.variantId) || ADD.has(y.variantId)) c = 'add';
               else if (y.why === 'skip') c = 'skip';
               else if (x.hidden) { const code = String(y.meaningId || '').startsWith('R.') ? y.meaningId.slice(2) : null;   // D46 の追記 6
-                if (x.full === hideTxt && !y.hidden && (FB.has(y.variantId) || guardOn(DP.get(String(ra.id)), code))) c = 'hide'; else m.hideNoCause++; }
+                // 追記 7（審査 3 回目の軽 6。厳しくする向き）：原因を旗（対照の文面が FB の表）と守り（対照の文面が既存の文面 OLD で、行の深さで守りが働く）に分けて数える。
+                //   守りは既存の文面だけを外すので、守りの原因は OLD.has(y.variantId) を要る
+                const hf = FB.has(y.variantId), hg = OLD.has(y.variantId) && guardOn(DP.get(String(ra.id)), code);
+                if (x.full === hideTxt && !y.hidden && (hf || hg)) { c = 'hide'; m.hideBy[hf ? 'fb' : 'guard']++; } else m.hideNoCause++; }
               else if (FB.has(y.variantId) && x.variantId !== y.variantId) c = 'fb';
-              else if (OLD.has(y.variantId) && x.variantId !== y.variantId && guardOn(DP.get(String(ra.id)), String(y.meaningId || '').slice(2))) c = 'guard';
+              else if (OLD.has(y.variantId) && !OLD.has(x.variantId) && x.variantId !== y.variantId && guardOn(DP.get(String(ra.id)), String(y.meaningId || '').slice(2))) c = 'guard';
               if (c) { rowCause = true; m.cls[c]++; bt[c]++; if (res.ex[c].length < 8) res.ex[c].push({ mode, tier, row: ra.id, f: [x.variantId, x.text, x.why], f0: [y.variantId, y.text, y.why] }); }
               else pend.push([x, y]);
             }
@@ -120,6 +125,6 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
   res.pass = base && M.every(m => m.cls.other === 0);
   res.strictPass = base && M.every(m => m.cls.other === 0 && m.cls.carry0 === 0);
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
-  process.stdout.write('PRG2_EQUIV_D46 ' + (res.pass ? 'PASS' : 'FAIL') + ' strict=' + (res.strictPass ? 'PASS' : 'FAIL') + ' ' + JSON.stringify(Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, recDiff: m.recDiff, cand: m.cand, recGameDiff: m.recGameDiff, rowsDiff: m.rowsDiff, cls: m.cls, hideNoCause: m.hideNoCause, kindRules: m.kindRules, hideCtrl: m.hideCtrl, marker: m.marker, prevClaim: m.prevClaim }]))) + '\n');
+  process.stdout.write('PRG2_EQUIV_D46 ' + (res.pass ? 'PASS' : 'FAIL') + ' strict=' + (res.strictPass ? 'PASS' : 'FAIL') + ' ' + JSON.stringify(Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, recDiff: m.recDiff, cand: m.cand, recGameDiff: m.recGameDiff, rowsDiff: m.rowsDiff, cls: m.cls, hideNoCause: m.hideNoCause, hideBy: m.hideBy, kindRules: m.kindRules, hideCtrl: m.hideCtrl, marker: m.marker, prevClaim: m.prevClaim }]))) + '\n');
   process.exit(0);
 })().catch(e => { process.stderr.write('ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });
