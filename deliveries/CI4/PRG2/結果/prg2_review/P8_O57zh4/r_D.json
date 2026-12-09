@@ -1,0 +1,742 @@
+{
+ "reviewer": "独立した審査役（エージェント）",
+ "part": "D",
+ "meaningsRead": 239,
+ "variantsRead": 432,
+ "dupVariants": 103,
+ "items": [
+  {
+   "variantId": "F.sample_first/105",
+   "meaningId": "F.sample_first",
+   "comparedWith": "R.bat_zone_sample_sparse/102",
+   "text": "新しい打者が打席に入ったばかりで、コース別の標本が少ないうちは弱点を決めつけず、初球に{pitch}を選ぶ。",
+   "why": "【第1段】同じ規則 bat_zone_sample_sparse。意味の requires first に文面の newBatter を足すが、newBatter（同じ守備の球団の直前の行と打者がちがう。prg2Atoms）は打席の初球なら必ず真で、新しい事実にならない（PRG-1 の P8 でも F.sample_first/5 が同じ理由で数えられた）。事実は first だけで R.bat_zone_sample_sparse/102 と同じ。文も「初球・コース別の標本が少ない・弱点を決めつけず{pitch}」の言いかえ。"
+  },
+  {
+   "variantId": "F.sample_two/101",
+   "meaningId": "F.sample_two",
+   "comparedWith": "R.bat_zone_sample_sparse/101",
+   "text": "{count}でも、コース別の標本はまだ少ないので、弱点を断定せずに{pitch}を選ぶ。",
+   "why": "【第1段】同じ規則 bat_zone_sample_sparse で、事実は意味の requires two だけ（R.bat_zone_sample_sparse/101 の requires two と同じ）。「{count}でも」と「追い込んではいるが」のちがいと「断定せず／決めつけず」の言いかえだけで、ほぼ同じ文。どちらか一方だけ残せばよい。"
+  },
+  {
+   "variantId": "R.agree_reject_risky/104",
+   "meaningId": "R.agree_reject_risky",
+   "comparedWith": "R.agree_reject_risky/101",
+   "text": "首振りの末に出た投手の代案は長打や四球を招く危険が大きいと判断し、{agZone}への{pitch}という別の候補で合意する。",
+   "why": "【第1段】requires は /101 と同じ reject=1。「代案は長打や四球の危険が大きい→別の候補の{pitch}で合意」を言いかえ、{agZone} を足しただけ（合意のコースは判断そのもので、足した事実でも判断の面でもない）。"
+  },
+  {
+   "variantId": "R.agree_trust_not_override/103",
+   "meaningId": "R.agree_trust_not_override",
+   "comparedWith": "G.risk_limit/2（PRG-1 で登録・同じ規則 agree_trust_not_override に anchor）",
+   "text": "首振りが二度続いたので、投手の希望を尊重しながら候補ごとの危険性も比べ、許容範囲に入る{pitch}で合意する。",
+   "why": "【第1段】requires reject=2 は maxRounds と同じ原子の組（prg2Atoms は reject===2 のときだけ maxRounds を立てる）で、G.risk_limit/2 の requires maxRounds と同じ。文も「二度首を振られた・投手の希望と危険性を比べ・許容範囲の{pitch}で合意」で同じ。PRG-1 の P8 でも G.risk_limit/1 と R.agree_trust_not_override/3 の重複が指摘されていた。"
+  },
+  {
+   "variantId": "R.agree_limit_fallback/104",
+   "meaningId": "R.agree_limit_fallback",
+   "comparedWith": "XAGREE-08-1",
+   "text": "投手が二度首を振ったので、交渉を重ねるより安全な候補を選ぶべきと判断し、再評価した{agZone}への{pitch}で合意する。",
+   "why": "【第1段】requires maxRounds は規則の条件 maxRounds（首振り2回）そのもので必ず真（PRG-1 の P8 で R.agree_limit_fallback/1 が同じ理由）。「投手が二度首を振った」は条件の言い直し、ほかは既存の「合意形成を続けるより安全な候補→再評価した{pitch}で合意」の言いかえに {agZone} を足しただけ。"
+  },
+  {
+   "variantId": "R.count_10_recover_edge/102",
+   "meaningId": "R.count_10_recover_edge",
+   "comparedWith": "XCOUNT-06-1",
+   "text": "前の球がボールになり、ストライクは取りたいが甘い球は禁物なので、制球できる範囲で際を突く{pitch}でカウントを戻す。",
+   "why": "【第1段】条件 c10（1ボール0ストライク）では打席の前の球は必ずボールなので、requires prevResult=ball は必ず真（PRG-1 の P8 で R.count_10_recover_edge/2 が同じ理由）。ほかは既存の「ストライクを取りたいが甘い球は避けたい・投げ切れる際の{pitch}でカウントを戻す」の言いかえ。"
+  },
+  {
+   "variantId": "R.run_fast_first/101",
+   "meaningId": "R.run_fast_first",
+   "comparedWith": "XRUN-07-1",
+   "text": "一塁に足の速い走者がいるので、スタートを警戒し、送球の準備と両立できる{pitch}を要求する。",
+   "why": "【第1段】条件 fastRunner は一塁走者の足についての条件で r1 は必ず真（PRG-1 の P8 で R.run_fast_first/1 が同じ理由）。既存もすでに「一塁走者」と書いており、「スタートを警戒・送球準備と両立できる{pitch}を要求」まで同じ。ほぼ同じ文。"
+  },
+  {
+   "variantId": "R.best_ground/103",
+   "meaningId": "R.best_ground",
+   "comparedWith": "R.best_ground/102・WEAPON-04-1",
+   "text": "走者{runners}の場面で、ゴロになりやすい{pitch}を使い、低めで打球を抑えにいく。",
+   "why": "【第1段】/102 と同じく requires なし。「走者{runners}の場面で」と「{outs}で一塁に走者がいるので」のちがい（どちらも条件 dp の言い直し）と「ゴロになりやすい／ゴロを誘いやすい」の言いかえだけ。"
+  },
+  {
+   "variantId": "R.field_infield/102",
+   "meaningId": "R.field_infield",
+   "comparedWith": "R.field_infield/101・FIELD-01-1",
+   "text": "走者{runners}の場面で、守りの堅い内野と併殺の可能性を踏まえ、ゴロになりやすい球を選ぶ。",
+   "why": "【第1段】/101 と同じく requires なし。「走者{runners}の場面で」と「{outs}で一塁に走者がいるので」のちがい（どちらも条件 dp の言い直し）と「守りの堅い内野／内野の守備力」の言いかえだけ。"
+  },
+  {
+   "variantId": "R.abe_no_waste/101",
+   "meaningId": "R.abe_no_waste",
+   "comparedWith": "ABE-10",
+   "text": "{count}と追い込んでも、意味のない遊び球は挟まず、打者と勝負する。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{count}と追い込んでも」は条件 two（2ストライク）の言い直しで、あとは既存の「無意味な遊び球を減らし打者と勝負する」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.best_ground/102",
+   "meaningId": "R.best_ground",
+   "comparedWith": "WEAPON-04-1",
+   "text": "{outs}で一塁に走者がいるので、ゴロを誘いやすい{pitch}を低めに集めて打球を抑える。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{outs}で一塁に走者がいるので」は条件 dp（一塁に走者・2アウトまで）の言い直しで、あとは既存の「ゴロを誘いやすい{pitch}・低めで打球を抑える」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.best_whiff/101",
+   "meaningId": "R.best_whiff",
+   "comparedWith": "WEAPON-03-1",
+   "text": "{count}と追い込み、{pitch}なら空振りを取れる見込みがあるので、決め球として使う。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{count}と追い込み」は条件 two の言い直しで、あとは既存の「{pitch}で空振りが見込める・決め球として使う」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.field_infield/101",
+   "meaningId": "R.field_infield",
+   "comparedWith": "FIELD-01-1",
+   "text": "{outs}で一塁に走者がいるので、内野の守備力と併殺の機会を評価し、ゴロを打たせやすい球を使う。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{outs}で一塁に走者がいるので」は条件 dp の言い直し（既存もすでに「併殺機会」と書く）で、あとは既存の「内野守備と併殺機会を評価・ゴロを誘いやすい球」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.high_fast/101",
+   "meaningId": "R.high_fast",
+   "comparedWith": "HEIGHT-04-1",
+   "text": "{count}のここは、高めの直球なら空振りが見込めるので、高めに速球を投げる。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。足したのは「{count}のここは」だけ（条件 two のときのカウント）。あとは既存の「高めの直球で空振りが見込める・高めの速球」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.late_close/101",
+   "meaningId": "R.late_close",
+   "comparedWith": "SCORE-01-1",
+   "text": "{inning}、点差の小さい展開で失点の重みが大きいので、長打のリスクを抑える。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{inning}、点差の小さい展開」は条件 close（7回以降で2点差以内）の言い直しで、あとは既存の「失点の影響が大きい・長打リスクを抑える」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.late_tie/101",
+   "meaningId": "R.late_tie",
+   "comparedWith": "SCORE-05-1",
+   "text": "{inning}の同点で走者を出したくない場面なので、出塁される危険の小さい候補を優先する。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{inning}の同点」は条件 tieLate（7回以降の同点）の言い直しで、あとは既存の「走者を出したくない・出塁リスクの低い候補を優先」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.one_out_dp/101",
+   "meaningId": "R.one_out_dp",
+   "comparedWith": "OUTS-02-1",
+   "text": "一死走者{runners}で、併殺ならイニングを終えられる場面なので、低めを使ってゴロを打たせる。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「一死走者{runners}」は条件 oneOut・dp の言い直し。「併殺ならイニングを終えられる」は一死の併殺から必ず言えることで、比べた物は増えていない（この1件は自信がやや低い）。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.one_out_third/102",
+   "meaningId": "R.one_out_third",
+   "comparedWith": "OUTS-03-1",
+   "text": "一死走者{runners}の場面で、犠飛を許さないよう、空振りや浅い打球になる球を狙う。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「一死走者{runners}」は条件 oneOut・third の言い直しで、あとは既存の「犠飛を警戒・空振りや浅い打球を狙う」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.power_count/102",
+   "meaningId": "R.power_count",
+   "comparedWith": "POWER-04-1",
+   "text": "{count}とボールが先行しているので、甘く入る球を警戒し、制球しやすく長打も避けられる候補を選ぶ。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{count}とボールが先行している」は条件 ballsAhead の言い直しで、あとは既存の「甘い球を警戒・制球と長打回避を両立する候補」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.run_empty_block_relax/101",
+   "meaningId": "R.run_empty_block_relax",
+   "comparedWith": "XRUN-10-1",
+   "text": "{count}で塁上に走者はおらず、後逸しても進塁の心配が小さいので、三振を狙える{pitch}を使う。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{count}で塁上に走者はおらず」は条件 two・empty の言い直しで、あとは既存の「後逸による進塁リスクは小さい・三振を狙える{pitch}」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.run_first_third_dp/101",
+   "meaningId": "R.run_first_third_dp",
+   "comparedWith": "XRUN-01-1",
+   "text": "{outs}一・三塁なので、併殺でイニングを終えるか失点を抑える形を評価し、ゴロが見込める{pitch}を使う。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{outs}一・三塁」は条件 firstThird・dp の言い直しで、あとは既存の「併殺でイニング終了か失点抑制を評価・ゴロが見込める{pitch}」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.run_third_twoouts/102",
+   "meaningId": "R.run_third_twoouts",
+   "comparedWith": "XRUN-04-1",
+   "text": "二死走者{runners}で、打者をアウトにすればこの回は終わるので、捕り損ねて後ろにそらさないことも考えて{pitch}を選ぶ。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「二死走者{runners}」は条件 third・twoOut の言い直しで、あとは既存の「打者をアウトにすれば回が終わる・後逸にも配慮して{pitch}」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.runner_first_dp/101",
+   "meaningId": "R.runner_first_dp",
+   "comparedWith": "RUNNER-01-1",
+   "text": "走者{runners}で{outs}なので、併殺を頭に置き、打者にゴロを打たせる配球を選ぶ。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「走者{runners}で{outs}」は条件 dp の言い直しで、あとは既存の「併殺を意識してゴロを狙う」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.runner_third_block/104",
+   "meaningId": "R.runner_third_block",
+   "comparedWith": "RUNNER-04-1",
+   "text": "走者{runners}の場面で、三塁走者の生還につながる後逸は避けたいので、捕球のしやすさを優先して球を選ぶ。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「走者{runners}の場面で」は条件 third の言い直し、「三塁走者の生還につながる後逸」は既存の「三塁走者がおり後逸リスクが高い」の言い直しで、判断（捕球しやすい球を優先）も同じ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.three_ball_control/101",
+   "meaningId": "R.three_ball_control",
+   "comparedWith": "COUNT-05-1",
+   "text": "{count}なので、四球を出さないよう、制球の利く{pitch}を選ぶ。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。足したのは「{count}なので」だけ（条件 three の言い直し）。あとは既存の「四球を避けたい・制球しやすい{pitch}」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.two_ball_zone/101",
+   "meaningId": "R.two_ball_zone",
+   "comparedWith": "COUNT-04-1",
+   "text": "{count}とボールが先行しているので、{zone}にストライクを投げ込みにいく。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{count}とボールが先行しているので」は条件 ballsAhead の言い直しで、あとは既存の「{zone}へストライクを取りにいく」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.two_strike_chase/101",
+   "meaningId": "R.two_strike_chase",
+   "comparedWith": "COUNT-03-1",
+   "text": "{count}と追い込み、空振りが見込めるので、ゾーンの外へ{pitch}を投げて振らせる。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{count}と追い込み」は条件 two の言い直しで、あとは既存の「空振りが見込める・ゾーン外の{pitch}で誘う」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.yan_pitcher_ground_not_forced/101",
+   "meaningId": "R.yan_pitcher_ground_not_forced",
+   "comparedWith": "YAN-14",
+   "text": "{count}とボールが先行したので、ゴロを打たせる持ち味を生かしたくても、いまはこだわらずに{pitch}で勝負する。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「{count}とボールが先行したので」は条件 ballsAhead の言い直し（ゴロにこだわらない理由として書くが、規則が動く条件そのもの）で、あとは既存の言いかえ（この1件は自信がやや低い）。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "R.yan_twoout_no_dp/101",
+   "meaningId": "R.yan_twoout_no_dp",
+   "comparedWith": "YAN-11",
+   "text": "二死で走者{runners}だが、アウト一つで攻撃が終わるため、打者からアウトを取りやすい{pitch}を選ぶ。",
+   "why": "【第2段】requires なし（足した事実の原子が無い）。「二死で走者{runners}」「アウト一つで攻撃が終わる」は条件 twoOut・firstBase の言い直しで、あとは既存の「併殺ではなく打者をアウトにしやすい{pitch}」の言いかえ。PRG-1 の P8 の第2段（条件の言い直しの差し込みだけ）と同じ種類。"
+  },
+  {
+   "variantId": "S.abe_ahead/2",
+   "meaningId": "S.abe_ahead",
+   "comparedWith": "ABE-01",
+   "text": "{count}とカウントの先手を取っている今は、早めの勝負型のリードとして、{pitch}で一気に打者を追い詰めにいく。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.abe_ahead の requires は cStyle=1（主の型「早めの勝負」）だけで、文面の requires ahead は規則 abe_ahead の条件 ahead（ストライクが先行）で必ず真。文から型の名前を除くと、規則 abe_ahead の既存 ABE-01「先行カウントの優位を生かし{pitch}で早めに追い込む。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（abe_ahead はもともと型 1 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.abe_edge/2",
+   "meaningId": "S.abe_edge",
+   "comparedWith": "ABE-11",
+   "text": "{count}で、ボールを一つも与えていない今が決めどころなので、早めの勝負型のリードとして、際いっぱいの{pitch}で打席を終わらせにいく。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.abe_edge の requires は cStyle=1（主の型「早めの勝負」）だけで、文面の requires cnt=0-2 は規則 abe_02_edge_attack の条件 c02（0ボール2ストライク）で必ず真。文から型の名前を除くと、規則 abe_02_edge_attack の既存 ABE-11「追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（abe_02_edge_attack はもともと型 1 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.abe_full/2",
+   "meaningId": "S.abe_full",
+   "comparedWith": "ABE-15",
+   "text": "{count}から四球で終わらせるわけにはいかないので、早めの勝負型のリードとして、打ち取る確率の高い{pitch}でこの打席に決着をつける。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.abe_full の requires は cStyle=1（主の型「早めの勝負」）だけで、文面の requires は無い。文から型の名前を除くと、規則 abe_32_attack_control の既存 ABE-15「フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（abe_32_attack_control はもともと型 1 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.abe_shortcut/2",
+   "meaningId": "S.abe_shortcut",
+   "comparedWith": "ABE-12・R.abe_01_finish_shortcut/3（PRG-1）",
+   "text": "{count}で、布石を積み上げなくても打ち取れる球があると判断し、早めの勝負型のリードらしく{pitch}で一気にアウトを狙う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.abe_shortcut の requires は cStyle=1（主の型「早めの勝負」）だけで、文面の requires は無い。文から型の名前を除くと、規則 abe_01_finish_shortcut の既存 ABE-12「布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（abe_01_finish_shortcut はもともと型 1 の規則で、その考えは既存の文が言っている）。PRG-1 で登録の R.abe_01_finish_shortcut/3（requires ahead は条件 c01 で必ず真）とも同じ原子の組で同じ判断。"
+  },
+  {
+   "variantId": "S.abe_threeball/2",
+   "meaningId": "S.abe_threeball",
+   "comparedWith": "ABE-06",
+   "text": "{count}から歩かせれば打席の流れを相手に渡すことになるので、早めの勝負型のリードとして、制球の利く球でストライクゾーンを攻める。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.abe_threeball の requires は cStyle=1（主の型「早めの勝負」）だけで、文面の requires three は規則 abe_threeball の条件 three（3ボール）で必ず真。文から型の名前を除くと、規則 abe_threeball の既存 ABE-06「四球で主導権を渡さないよう制球可能な球を選ぶ。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（abe_threeball はもともと型 1 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.aik_release/1",
+   "meaningId": "S.aik_release",
+   "comparedWith": "AIK-11",
+   "text": "状況適応を重んじるリードで、一球の結果では動かず、いくつもの反応を確かめたうえで配球の方針を切り替える。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.aik_release の requires は cStyle=5（主の型「状況適応」）だけで、文面の requires は無い。文から型の名前を除くと、規則 aik_hysteresis_release の既存 AIK-11「一球の結果ではなく複数の反応を確認したため、配球方針を切り替える。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（aik_hysteresis_release はもともと型 5 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.aik_runner/1",
+   "meaningId": "S.aik_runner",
+   "comparedWith": "AIK-06",
+   "text": "走者{runners}なので、状況適応を重んじるリードとして、この走者の状況に合わせて打たせる打球の目標を変える。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.aik_runner の requires は cStyle=5（主の型「状況適応」）だけで、文面の requires は無い。文から型の名前を除くと、規則 aik_runner の既存 AIK-06「走者状況に合わせて打球目標を変更する。」の言いかえ（ほかに足したのは差し込み {runners} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（aik_runner はもともと型 5 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.aik_tie/1",
+   "meaningId": "S.aik_tie",
+   "comparedWith": "AIK-15",
+   "text": "状況適応を重んじるリードで、候補どうしの差は小さいので、いまの配球方針に合う{pitch}を使う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.aik_tie の requires は cStyle=5（主の型「状況適応」）だけで、文面の requires は無い。文から型の名前を除くと、規則 aik_tie_preference の既存 AIK-15「候補間の差が小さいため、現在の配球方針と整合する{pitch}を使う。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（aik_tie_preference はもともと型 5 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.fur_first/1",
+   "meaningId": "S.fur_first",
+   "comparedWith": "FUR-08",
+   "text": "弱点分析を重んじるリードで、観測で見つけた打者の弱点は確度が高いので、初球からそこを攻める。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.fur_first の requires は cStyle=3（主の型「弱点分析」）だけで、文面の requires first は規則 fur_first の条件 first,weakSeen（打席の初球・観測で打者の弱い所が見つかった）で必ず真。文から型の名前を除くと、規則 fur_first の既存 FUR-08「弱点の確度が高く初球から攻める。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（fur_first はもともと型 3 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.fur_joint/1",
+   "meaningId": "S.fur_joint",
+   "comparedWith": "FUR-03",
+   "text": "弱点分析を重んじるリードで、球種とコースを組み合わせて見た打者の弱点を狙う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.fur_joint の requires は cStyle=3（主の型「弱点分析」）だけで、文面の requires は無い。文から型の名前を除くと、規則 fur_joint の既存 FUR-03「球種とコースを組み合わせた弱点を狙う。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（fur_joint はもともと型 3 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.fur_pitchweak/1",
+   "meaningId": "S.fur_pitchweak",
+   "comparedWith": "FUR-01",
+   "text": "弱点分析を重んじるリードで、球種ごとの弱点の推定をもとに{pitch}を優先する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.fur_pitchweak の requires は cStyle=3（主の型「弱点分析」）だけで、文面の requires は無い。文から型の名前を除くと、規則 fur_pitchweak の既存 FUR-01「球種別の弱点推定から{pitch}を優先する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（fur_pitchweak はもともと型 3 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.fur_shrink/1",
+   "meaningId": "S.fur_shrink",
+   "comparedWith": "FUR-11",
+   "text": "弱点分析を重んじるリードだが、球種とコースの組合せは標本がまだ少ないので、数字を過大に評価せずに{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.fur_shrink の requires は cStyle=3（主の型「弱点分析」）だけで、文面の requires は無い。文から型の名前を除くと、規則 fur_joint_shrink の既存 FUR-11「球種とコースの組合せは標本が少ないため、過大評価せず{pitch}を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（fur_joint_shrink はもともと型 3 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.fur_uncertain/1",
+   "meaningId": "S.fur_uncertain",
+   "comparedWith": "FUR-10",
+   "text": "弱点分析を重んじるリードだが、この打者の観測はまだ少なく弱点の見立てが固まっていないので、危険の小さい球を選んで反応を見る。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.fur_uncertain の requires は cStyle=3（主の型「弱点分析」）だけで、文面の requires は無い。文から型の名前を除くと、規則 fur_uncertain の既存 FUR-10「推定の不確実性が高いため危険の小さい観察球を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（fur_uncertain はもともと型 3 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.fur_update/1",
+   "meaningId": "S.fur_update",
+   "comparedWith": "FUR-14",
+   "text": "弱点分析を重んじるリードで、事前に苦手とみていた球に打者が対応してきた可能性があるので、新しい推定に基づいて{pitch}を使う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.fur_update の requires は cStyle=3（主の型「弱点分析」）だけで、文面の requires は無い。文から型の名前を除くと、規則 fur_weakness_conflict の既存 FUR-14「事前に苦手とみていた球への対応が改善した可能性。新しい推定に基づき{pitch}を使う。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（fur_weakness_conflict はもともと型 3 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_basic/1",
+   "meaningId": "S.hid_basic",
+   "comparedWith": "HID-08",
+   "text": "投手の立て直しを優先するリード。難しい球への不安が大きいので、基本となる球に戻す。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_basic の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_fallback の既存 HID-08「難しい球への不安が高く基本球へ戻す。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_fallback はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_execution/1",
+   "meaningId": "S.hid_execution",
+   "comparedWith": "HID-13",
+   "text": "投手の立て直しを重んじるリードで、前の打席は安打になったが投球内容は崩れていないので、結果に引きずられず有効な{pitch}を維持する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_execution の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_bad_result_good_execution の既存 HID-13「安打になっても投球内容は崩れていない。投手の有効球{pitch}を維持する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_bad_result_good_execution はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_hit/1",
+   "meaningId": "S.hid_hit",
+   "comparedWith": "HID-03",
+   "text": "投手の立て直しを重んじるリードで、前の打席で安打を打たれても配球の軸は変えず、投手が得意とする球で組み立てる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_hit の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_hit の既存 HID-03「被安打後も投手が得意とする球を軸にする。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_hit はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_keep/1",
+   "meaningId": "S.hid_keep",
+   "comparedWith": "HID-05",
+   "text": "投手の立て直しを重んじるリードで、いま安定して投げられている球をそのまま続けて要求する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_keep の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_repeat の既存 HID-05「安定して投げられた球を継続する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_repeat はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_learn/1",
+   "meaningId": "S.hid_learn",
+   "comparedWith": "HID-07",
+   "text": "投手の立て直しを重んじるリードで、制球が安定し、この試合で成功も重ねているので、要求の範囲を際まで広げる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_learn の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_learn の既存 HID-07「試合中の成功経験を踏まえて要求範囲を広げる。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_learn はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_pinch/1",
+   "meaningId": "S.hid_pinch",
+   "comparedWith": "HID-06",
+   "text": "ピンチの場面なので、投手の立て直しを重んじる捕手として、投手が実際に投げ切れる球かどうかを重く見る。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_pinch の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_pressure の既存 HID-06「ピンチで投手の実行可能性を重視する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_pressure はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_recover/1",
+   "meaningId": "S.hid_recover",
+   "comparedWith": "HID-15",
+   "text": "投手の立て直しを重んじるリードで、ピンチだからといって要求を厳しくせず、投手が投げ切れる{pitch}で投球を整えさせる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_recover の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_pressure_recovery の既存 HID-15「ピンチでも要求を難しくしすぎず、投げ切れる{pitch}で立て直す。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_pressure_recovery はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_recover/2",
+   "meaningId": "S.hid_recover",
+   "comparedWith": "HID-15・S.hid_recover/1",
+   "text": "前の球は狙いから外れたので、投手の立て直し型のリードとして、ピンチの中でも要求の難度を上げず、ゾーンに投げ切れる{pitch}で立て直す。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_recover の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires prevMissed は規則 hid_pressure_recovery の条件 miss（前の球が要求の区画を外れた）なので prevMissed は必ず真。文から型の名前を除くと、規則 hid_pressure_recovery の既存 HID-15「ピンチでも要求を難しくしすぎず、投げ切れる{pitch}で立て直す。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_pressure_recovery はもともと型 7 の規則で、その考えは既存の文が言っている）。同じ意味の S.hid_recover/1 とも同じ原子の組で、同じ判断の言いかえ。"
+  },
+  {
+   "variantId": "S.hid_step/1",
+   "meaningId": "S.hid_step",
+   "comparedWith": "HID-11",
+   "text": "投手の立て直しを重んじるリードで、戻りかけた制球を崩さないよう、要求は少しだけ広げ、際の{pitch}にとどめる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_step の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_small_step_edge の既存 HID-11「投手の制球が戻りつつあるため、無理のない範囲で際の{pitch}へ広げる。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_small_step_edge はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hid_young/1",
+   "meaningId": "S.hid_young",
+   "comparedWith": "HID-01",
+   "text": "経験の浅い投手なので、投手の立て直しを重んじる捕手として、実行しやすい球を要求する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hid_young の requires は cStyle=7（主の型「投手の立て直し」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hid_young の既存 HID-01「経験の少ない投手に実行しやすい球を要求する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hid_young はもともと型 7 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hos_detail/1",
+   "meaningId": "S.hos_detail",
+   "comparedWith": "HOS-14",
+   "text": "事前スカウトを重んじるリードで、打球についての詳しい情報はまだ手元にないので、信頼できる事前の資料を拠り所に{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hos_detail の requires は cStyle=6（主の型「事前スカウト」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hos_missing_detail の既存 HOS-14「詳しい打球情報はまだ得られていない。確度の高い資料を基準に{pitch}を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hos_missing_detail はもともと型 6 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hos_prior/1",
+   "meaningId": "S.hos_prior",
+   "comparedWith": "HOS-01",
+   "text": "事前スカウトを重んじるリードで、事前の分析で有効とされた{pitch}を試してみる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hos_prior の requires は cStyle=6（主の型「事前スカウト」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hos_prior の既存 HOS-01「事前スカウティングで有効とされた{pitch}を試す。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hos_prior はもともと型 6 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hos_recent/1",
+   "meaningId": "S.hos_recent",
+   "comparedWith": "HOS-03",
+   "text": "事前スカウトを重んじるリードで、最近の対戦で見えた傾向を事前の評価に取り入れる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hos_recent の requires は cStyle=6（主の型「事前スカウト」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hos_recent の既存 HOS-03「最近の対戦傾向を事前評価へ反映する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hos_recent はもともと型 6 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hos_similar/1",
+   "meaningId": "S.hos_similar",
+   "comparedWith": "HOS-12",
+   "text": "事前スカウトを重んじるリードで、球質の近い投手との対戦データを参考に{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hos_similar の requires は cStyle=6（主の型「事前スカウト」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hos_pitcher_split の既存 HOS-12「投手の球質が近い対戦データを参考に、{pitch}を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hos_pitcher_split はもともと型 6 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.hos_split/1",
+   "meaningId": "S.hos_split",
+   "comparedWith": "HOS-02",
+   "text": "事前スカウトを重んじるリードで、事前に用意した左右別の対戦データをもとに要求を決める。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.hos_split の requires は cStyle=6（主の型「事前スカウト」）だけで、文面の requires は無い。文から型の名前を除くと、規則 hos_split の既存 HOS-02「左右別対戦データを踏まえて要求する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（hos_split はもともと型 6 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ish_axis/1",
+   "meaningId": "S.ish_axis",
+   "comparedWith": "ISH-01",
+   "text": "投手の感覚を重んじるリードで、投手が自信を持っていると見られる{pitch}を軸に組み立てる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ish_axis の requires は cStyle=0（主の型「投手の感覚」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ish_confidence の既存 ISH-01「投手が自信を持つと推定される{pitch}を軸にする。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ish_confidence はもともと型 0 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ish_block/3",
+   "meaningId": "S.ish_block",
+   "comparedWith": "ISH-13",
+   "text": "走者{runners}でも、投手の感覚を軸にした組み立てで、投手が得意とする低めの{pitch}を選ぶ。低めの球は捕手の捕球で支えられると見た。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ish_block の requires は cStyle=0（主の型「投手の感覚」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ish_block_confidence の既存 ISH-13「捕球で支えられると判断し、投手が得意とする低めの{pitch}を使う。」の言いかえ（ほかに足したのは差し込み {runners} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ish_block_confidence はもともと型 0 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ish_low/1",
+   "meaningId": "S.ish_low",
+   "comparedWith": "ISH-06",
+   "text": "{count}で制球が安定しているいまは、投手の感覚を重んじるリードとして、低めで扱いやすい球を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ish_low の requires は cStyle=0（主の型「投手の感覚」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ish_low の既存 ISH-06「低めで安定して処理できる球を選ぶ。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ish_low はもともと型 0 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ish_pair/1",
+   "meaningId": "S.ish_pair",
+   "comparedWith": "ISH-07",
+   "text": "投手の感覚を重んじるリードで、この投手と組んできた経験からつかんだ、投手が受け入れやすいサインの傾向に沿って要求を整える。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ish_pair の requires は cStyle=0（主の型「投手の感覚」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ish_trust の既存 ISH-07「過去の合意傾向を踏まえて要求を調整する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ish_trust はもともと型 0 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ish_repertoire/1",
+   "meaningId": "S.ish_repertoire",
+   "comparedWith": "ISH-05",
+   "text": "投手の感覚を重んじるリードで、投手が自分の持ち球に慣れていることを生かし、その投手ならではの球種を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ish_repertoire の requires は cStyle=0（主の型「投手の感覚」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ish_repertoire の既存 ISH-05「投手固有の球種への慣れを生かす。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ish_repertoire はもともと型 0 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ish_zone_fix/1",
+   "meaningId": "S.ish_zone_fix",
+   "comparedWith": "ISH-12",
+   "text": "前の球が狙いから外れたので、投手の感覚を重んじるリードとして、外れ方の傾向を踏まえて{zone}へ要求を調整し、制球を立て直す。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ish_zone_fix の requires は cStyle=0（主の型「投手の感覚」）だけで、文面の requires prevMissed は規則 ish_miss_recovery_zone の条件 repeatedMiss（前の2球が続けて要求の区画を外れた）なので prevMissed は必ず真。文から型の名前を除くと、規則 ish_miss_recovery_zone の既存 ISH-12「投手の制球を立て直すため、外れ方の傾向を踏まえて{zone}へ要求を調整する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ish_miss_recovery_zone はもともと型 0 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ito_command/1",
+   "meaningId": "S.ito_command",
+   "comparedWith": "ITO-04",
+   "text": "有効球の反復を重んじるリードで、制球の安定している有効な球を配球の軸として使う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ito_command の requires は cStyle=9（主の型「有効球の反復」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ito_command の既存 ITO-04「制球が安定している有効球を軸にする。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ito_command はもともと型 9 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ito_guard/1",
+   "meaningId": "S.ito_guard",
+   "comparedWith": "ITO-14",
+   "text": "有効球の反復を軸にする捕手でも、一球うまくいっただけで有効球とは決めない。これまでの球質も見て{pitch}を使う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ito_guard の requires は cStyle=9（主の型「有効球の反復」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ito_weak_sample_guard の既存 ITO-14「一球の成功だけで有効球と断定せず、これまでの球質も考慮して{pitch}を使う。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ito_weak_sample_guard はもともと型 9 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ito_limit/1",
+   "meaningId": "S.ito_limit",
+   "comparedWith": "ITO-09",
+   "text": "有効球の反復を重んじるリードだが、同じ球種を読まれる危険が高まったため、ここで配球を変える。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ito_limit の requires は cStyle=9（主の型「有効球の反復」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ito_limit の既存 ITO-09「同球種の予測リスクが高まり配球を変える。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ito_limit はもともと型 9 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ito_pressure/1",
+   "meaningId": "S.ito_pressure",
+   "comparedWith": "ITO-10",
+   "text": "重要な場面なので、有効球の反復を重んじるリードとして、この打者に効くと確かめられた球を優先する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ito_pressure の requires は cStyle=9（主の型「有効球の反復」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ito_pressure の既存 ITO-10「重要場面では有効性が確認できた球を優先する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ito_pressure はもともと型 9 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.ito_repeat/1",
+   "meaningId": "S.ito_repeat",
+   "comparedWith": "ITO-01",
+   "text": "有効球の反復を重んじるリードで、ここまで有効に働いている{pitch}をそのまま続けて使う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.ito_repeat の requires は cStyle=9（主の型「有効球の反復」）だけで、文面の requires は無い。文から型の名前を除くと、規則 ito_repeat の既存 ITO-01「ここまで有効だった{pitch}を継続する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（ito_repeat はもともと型 9 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.joh_attack/1",
+   "meaningId": "S.joh_attack",
+   "comparedWith": "JOH-03",
+   "text": "ストライク先行のカウントで、失投幅を見て勝負するリードとして、危険度が許容範囲に収まるとみて積極的に勝負する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.joh_attack の requires は cStyle=4（主の型「失投幅を見て勝負」）だけで、文面の requires は無い。文から型の名前を除くと、規則 joh_attack の既存 JOH-03「危険度が許容範囲内のため積極的に勝負する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（joh_attack はもともと型 4 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.joh_attack/2",
+   "meaningId": "S.joh_attack",
+   "comparedWith": "JOH-03・S.joh_attack/1",
+   "text": "{count}のここは、「失投幅を見て勝負」型のリードとして、危険度を許容できる範囲と判断し、積極的に攻める。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.joh_attack の requires は cStyle=4（主の型「失投幅を見て勝負」）だけで、文面の requires は無い。文から型の名前を除くと、規則 joh_attack の既存 JOH-03「危険度が許容範囲内のため積極的に勝負する。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（joh_attack はもともと型 4 の規則で、その考えは既存の文が言っている）。同じ意味の S.joh_attack/1 とも同じ原子の組で、同じ判断の言いかえ。"
+  },
+  {
+   "variantId": "S.joh_block/1",
+   "meaningId": "S.joh_block",
+   "comparedWith": "JOH-09",
+   "text": "走者{runners}なので、失投幅を見て勝負するリードとして、投球がそれたときの後逸まで考え、捕手が捕りやすい候補を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.joh_block の requires は cStyle=4（主の型「失投幅を見て勝負」）だけで、文面の requires は無い。文から型の名前を除くと、規則 joh_block の既存 JOH-09「後逸リスクを踏まえ捕球可能な候補を選ぶ。」の言いかえ（ほかに足したのは差し込み {runners} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（joh_block はもともと型 4 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.joh_finish/1",
+   "meaningId": "S.joh_finish",
+   "comparedWith": "JOH-07",
+   "text": "2ストライクと追い込み、「失投幅を見て勝負」が持ち味の捕手として、決め球の失投リスクを比べたうえで{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.joh_finish の requires は cStyle=4（主の型「失投幅を見て勝負」）だけで、文面の requires は無い。文から型の名前を除くと、規則 joh_finish の既存 JOH-07「決め球の失投リスクを比較して{pitch}を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（joh_finish はもともと型 4 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.joh_finish/2",
+   "meaningId": "S.joh_finish",
+   "comparedWith": "JOH-07・S.joh_finish/1",
+   "text": "{count}のここは、失投幅を見て勝負するリードで、決め球ごとの失投の危険を比較し、{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.joh_finish の requires は cStyle=4（主の型「失投幅を見て勝負」）だけで、文面の requires は無い。文から型の名前を除くと、規則 joh_finish の既存 JOH-07「決め球の失投リスクを比較して{pitch}を選ぶ。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（joh_finish はもともと型 4 の規則で、その考えは既存の文が言っている）。同じ意味の S.joh_finish/1 とも同じ原子の組で、同じ判断の言いかえ。"
+  },
+  {
+   "variantId": "S.joh_miss/1",
+   "meaningId": "S.joh_miss",
+   "comparedWith": "JOH-05",
+   "text": "前の球が狙いから外れたので、失投幅を見て勝負するリードとして、その外れた方向を踏まえ、要求する位置を修正する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.joh_miss の requires は cStyle=4（主の型「失投幅を見て勝負」）だけで、文面の requires prevMissed は規則 joh_miss の条件 miss（前の球が要求の区画を外れた）なので prevMissed は必ず真。文から型の名前を除くと、規則 joh_miss の既存 JOH-05「直前の失投方向を踏まえ要求位置を修正する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（joh_miss はもともと型 4 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nis_back/1",
+   "meaningId": "S.nis_back",
+   "comparedWith": "NIS-02",
+   "text": "アウトから逆算するリードで、最後に使う決め球から逆にたどり、そこへつながる球を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nis_back の requires は cStyle=11（主の型「アウトから逆算」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nis_setup の既存 NIS-02「決め球へつながる候補を逆算して選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nis_setup はもともと型 11 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nis_direct/1",
+   "meaningId": "S.nis_direct",
+   "comparedWith": "NIS-15",
+   "text": "アウトから逆算すると、遠回りの一球を入れる意味は薄い。{pitch}で直接打ち取りにいく。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nis_direct の requires は cStyle=11（主の型「アウトから逆算」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nis_route_skip_inefficient の既存 NIS-15「決め球までに余分な一球を挟む利点が小さいため、{pitch}で直接勝負する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nis_route_skip_inefficient はもともと型 11 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nis_finish/1",
+   "meaningId": "S.nis_finish",
+   "comparedWith": "NIS-01",
+   "text": "追い込んだ場面で、アウトから逆算するリードとして、打ち取りたい形から決め球を先に決めておく。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nis_finish の requires は cStyle=11（主の型「アウトから逆算」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nis_finish の既存 NIS-01「打ち取りたい結果から{finishPitch}を先に設定する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nis_finish はもともと型 11 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nis_finish/2",
+   "meaningId": "S.nis_finish",
+   "comparedWith": "NIS-01・S.nis_finish/1",
+   "text": "{count}のここは、アウトから逆算型の捕手として、どう打ち取るかを先に描き、そこから決め球を定める。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nis_finish の requires は cStyle=11（主の型「アウトから逆算」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nis_finish の既存 NIS-01「打ち取りたい結果から{finishPitch}を先に設定する。」の言いかえ（ほかに足したのは差し込み {count} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nis_finish はもともと型 11 の規則で、その考えは既存の文が言っている）。同じ意味の S.nis_finish/1 とも同じ原子の組で、同じ判断の言いかえ。"
+  },
+  {
+   "variantId": "S.nis_miss/1",
+   "meaningId": "S.nis_miss",
+   "comparedWith": "NIS-14",
+   "text": "前の球が狙ったところに行かなかったので、アウトから逆算するリードでも、元の決め球へそのまま進まず{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nis_miss の requires は cStyle=11（主の型「アウトから逆算」）だけで、文面の requires prevMissed は規則 nis_route_miss_dependency の条件 missedSetup（前の球の布石が要求の区画を外れた）なので prevMissed は必ず真。文から型の名前を除くと、規則 nis_route_miss_dependency の既存 NIS-14「前球が計画した位置に届いていないため、元の決め球へ機械的に進まず{pitch}を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nis_route_miss_dependency はもともと型 11 の規則で、その考えは既存の文が言っている）。意味の requires の prevMissed が門の版4(10)を通ったのは、門の表（OCOND_IMPLIES）に missedSetup→prevMissed が無いため。"
+  },
+  {
+   "variantId": "S.nis_route/1",
+   "meaningId": "S.nis_route",
+   "comparedWith": "NIS-04",
+   "text": "アウトから逆算するリードで、打ち取りまでの攻め筋を何通りか並べ、その中から危険の少ない道を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nis_route の requires は cStyle=11（主の型「アウトから逆算」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nis_route の既存 NIS-04「複数の配球経路を比較して安全な経路を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nis_route はもともと型 11 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nis_strikeout/1",
+   "meaningId": "S.nis_strikeout",
+   "comparedWith": "NIS-11",
+   "text": "アウトから逆算するリードで、三振という結末からさかのぼって経路を比べ、追い込んだ今は{pitch}を使う手が有効と判断する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nis_strikeout の requires は cStyle=11（主の型「アウトから逆算」）だけで、文面の requires two は規則 nis_route_02_finish の条件 c02（0ボール2ストライク）で必ず真。文から型の名前を除くと、規則 nis_route_02_finish の既存 NIS-11「三振までの経路を比較し、今のカウントで{pitch}を使う方が有効と判断する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nis_route_02_finish はもともと型 11 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nom_deck/1",
+   "meaningId": "S.nom_deck",
+   "comparedWith": "NOM-13",
+   "text": "次打席への布石を重んじる捕手は、次の打者まで含めて失点を抑えにいく。いまの打者との勝負に{pitch}を使う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nom_deck の requires は cStyle=8（主の型「次打席への布石」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nom_on_deck_risk の既存 NOM-13「次打者まで含めて失点を抑えるため、現在の打者との勝負に{pitch}を使う。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nom_on_deck_risk はもともと型 8 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nom_lineup/1",
+   "meaningId": "S.nom_lineup",
+   "comparedWith": "NOM-02",
+   "text": "次打席への布石を重んじるリードで、この先の打順まで見すえ、次に控える打者と比べたうえで、いまの打者への攻め方を決める。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nom_lineup の requires は cStyle=8（主の型「次打席への布石」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nom_lineup の既存 NOM-02「次打者との比較から現在の勝負方針を決める。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nom_lineup はもともと型 8 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nom_memory/1",
+   "meaningId": "S.nom_memory",
+   "comparedWith": "NOM-11",
+   "text": "次打席への布石を重んじるリードで、次の対戦で同じ組み立てを読まれる可能性まで考えて、ここは{pitch}を使う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nom_memory の requires は cStyle=8（主の型「次打席への布石」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nom_next_pa_memory_cost の既存 NOM-11「次の対戦で同じ組み立てを読まれる可能性も考慮して{pitch}を使う。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nom_next_pa_memory_cost はもともと型 8 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nom_order/1",
+   "meaningId": "S.nom_order",
+   "comparedWith": "NOM-12",
+   "text": "打順が一巡したので、次打席への布石を重んじるリードとして、打線の対応が変わってきた可能性を配球の計画に取り入れる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nom_order の requires は cStyle=8（主の型「次打席への布石」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nom_order_turn の既存 NOM-12「打順が一巡し、打線の対応傾向が変化した可能性を配球計画に反映する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nom_order_turn はもともと型 8 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nom_repeat/1",
+   "meaningId": "S.nom_repeat",
+   "comparedWith": "NOM-07",
+   "text": "次打席への布石を重んじるリードで、次の打席でも有効球が通じるよう、ここで見せすぎず、使う頻度を抑える。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nom_repeat の requires は cStyle=8（主の型「次打席への布石」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nom_repeat の既存 NOM-07「有効球を見せすぎないよう使用頻度を調整する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nom_repeat はもともと型 8 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.nom_shape/1",
+   "meaningId": "S.nom_shape",
+   "comparedWith": "NOM-04",
+   "text": "次打席への布石を重んじるリードで、先々の勝負球を生かすため、ここで軌道のちがう球を見せておく。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.nom_shape の requires は cStyle=8（主の型「次打席への布石」）だけで、文面の requires は無い。文から型の名前を除くと、規則 nom_setup の既存 NOM-04「将来の勝負球のために異なる軌道を見せる。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（nom_setup はもともと型 8 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.sat_foul_dir/1",
+   "meaningId": "S.sat_foul_dir",
+   "comparedWith": "SAT-11",
+   "text": "前の球はファウルだったので、仮説の更新を重んじるリードとして、その打球の向きを手がかりに打者のタイミングの見立てを改め、{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.sat_foul_dir の requires は cStyle=12（主の型「仮説の更新」）だけで、文面の requires prevResult=foul は規則 sat_foul_direction_known の条件 foulKnown（エンジンの式は foul〔前の球がファウル〕のときだけ真）なので prevResult=foul は必ず真。文から型の名前を除くと、規則 sat_foul_direction_known の既存 SAT-11「ファウルの方向を新しい判断材料にし、打者のタイミング仮説を更新して{pitch}を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（sat_foul_direction_known はもともと型 12 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.sat_foul_open/1",
+   "meaningId": "S.sat_foul_open",
+   "comparedWith": "SAT-12",
+   "text": "前の球はファウルで、仮説の更新を重んじるリードでも、ファウル一つでは狙い球の仮説を書きかえる決め手にならないので、安全な{pitch}でもう少し反応を集める。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.sat_foul_open の requires は cStyle=12（主の型「仮説の更新」）だけで、文面の requires prevResult=foul は規則 sat_foul_direction_missing の条件 foulUnknown（前の球がファウルで向きが分からない）なので prevResult=foul は必ず真。文から型の名前を除くと、規則 sat_foul_direction_missing の既存 SAT-12「ファウルだけでは狙い球を特定できない。安全な{pitch}で追加の反応を確かめる。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（sat_foul_direction_missing はもともと型 12 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.sat_prior/1",
+   "meaningId": "S.sat_prior",
+   "comparedWith": "SAT-09",
+   "text": "仮説の更新を重んじるリードで、前の打席で観察した反応を、いまの打者への見立てに取り入れる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.sat_prior の requires は cStyle=12（主の型「仮説の更新」）だけで、文面の requires は無い。文から型の名前を除くと、規則 sat_prior の既存 SAT-09「前打席の観察を現在の仮説に反映する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（sat_prior はもともと型 12 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.sat_settle/1",
+   "meaningId": "S.sat_settle",
+   "comparedWith": "SAT-14",
+   "text": "仮説の更新を重んじるリードだが、これ以上観察を続ける利点は小さいと判断し、{pitch}で決着を狙う。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.sat_settle の requires は cStyle=12（主の型「仮説の更新」）だけで、文面の requires は無い。文から型の名前を除くと、規則 sat_probe_value_limit の既存 SAT-14「これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（sat_probe_value_limit はもともと型 12 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.sat_test/1",
+   "meaningId": "S.sat_test",
+   "comparedWith": "SAT-08",
+   "text": "仮説の更新を重んじるリードで、危険が許せる範囲に収まる候補を使い、打者についての仮説を確かめる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.sat_test の requires は cStyle=12（主の型「仮説の更新」）だけで、文面の requires は無い。文から型の名前を除くと、規則 sat_test の既存 SAT-08「リスクが許容範囲内の候補で仮説を検証する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（sat_test はもともと型 12 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.tan_reroute/1",
+   "meaningId": "S.tan_reroute",
+   "comparedWith": "TAN-13（規則 tan_missed_setup_abort）",
+   "text": "前の球が狙いから外れたため、前球の伏線を重んじるリードで狙った意識の誘導が成り立たず、決め球への道筋を組み直す。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.tan_reroute の requires は cStyle=2（主の型「前球の伏線」）だけで、文面の requires prevMissed は規則 tan_missed_setup_abort の条件 missedSetup（前の球の布石が要求の区画を外れた）なので prevMissed は必ず真。文から型の名前を除くと、規則 tan_missed_setup_abort の既存 TAN-13「前球で狙った意識誘導が成立しなかったため、決め球への経路を組み直す。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（tan_missed_setup_abort はもともと型 2 の規則で、その考えは既存の文が言っている）。この意味はもう一つの anchor tan_cancel（abort：外れた・ボール・ファウルのどれか）にもむすぶので、そちらから見れば prevMissed は事実の一つになる。tan_missed_setup_abort が動いたときに TAN-13 と同じになる点で数えた（自信はやや低い）。"
+  },
+  {
+   "variantId": "S.tsu_block/1",
+   "meaningId": "S.tsu_block",
+   "comparedWith": "TSU-05",
+   "text": "走者{runners}なので、決め球の活用を重んじるリードとして、落ちる決め球を使った場合に後逸する危険がどれほどかを見積もる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.tsu_block の requires は cStyle=13（主の型「決め球の活用」）だけで、文面の requires は無い。文から型の名前を除くと、規則 tsu_block の既存 TSU-05「落ちる決め球の後逸リスクを評価する。」の言いかえ（ほかに足したのは差し込み {runners} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（tsu_block はもともと型 13 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.tsu_blockswap/1",
+   "meaningId": "S.tsu_blockswap",
+   "comparedWith": "TSU-11",
+   "text": "走者{runners}で、落ちる決め球を捕手がそらせば点につながるので、決め球の活用を重んじるリードでも、その危険を重く見て主武器の代わりに{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.tsu_blockswap の requires は cStyle=13（主の型「決め球の活用」）だけで、文面の requires は無い。文から型の名前を除くと、規則 tsu_primary_block_tradeoff の既存 TSU-11「投手の主武器でも後逸による失点リスクが大きい。代わりに{pitch}を使う。」の言いかえ（ほかに足したのは差し込み {runners} と状況の言い直しだけ）で、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（tsu_primary_block_tradeoff はもともと型 13 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.yan_fit/1",
+   "meaningId": "S.yan_fit",
+   "comparedWith": "YAN-08",
+   "text": "守備の活用を重んじるリードで、投手の持ち味と守備の相性がよい球を候補の中から選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.yan_fit の requires は cStyle=10（主の型「守備の活用」）だけで、文面の requires は無い。文から型の名前を除くと、規則 yan_pitcher の既存 YAN-08「投手の持ち味と守備の相性が良い候補を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（yan_pitcher はもともと型 10 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.yan_ground/1",
+   "meaningId": "S.yan_ground",
+   "comparedWith": "YAN-01",
+   "text": "守備の活用を重んじるリードで、投手のゴロを打たせる力を生かすため、低めへ投げさせる。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.yan_ground の requires は cStyle=10（主の型「守備の活用」）だけで、文面の requires は無い。文から型の名前を除くと、規則 yan_ground の既存 YAN-01「投手のゴロ誘導特性を生かして低めを選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（yan_ground はもともと型 10 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.yan_soft/1",
+   "meaningId": "S.yan_soft",
+   "comparedWith": "YAN-05",
+   "text": "守備の活用を重んじるリードで、バットに当てるのがうまい打者なので、弱い打球を打たせて野手に処理させる球を優先する。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.yan_soft の requires は cStyle=10（主の型「守備の活用」）だけで、文面の requires は無い。文から型の名前を除くと、規則 yan_weak の既存 YAN-05「弱い打球が見込める球を優先する。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（yan_weak はもともと型 10 の規則で、その考えは既存の文が言っている）。"
+  },
+  {
+   "variantId": "S.yan_twoout/1",
+   "meaningId": "S.yan_twoout",
+   "comparedWith": "YAN-11・R.yan_twoout_no_dp/101",
+   "text": "二死で一塁に走者がいて、守備の活用を考えても、ここで要るのはアウト一つなので、打者をアウトにしやすい{pitch}を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。意味 S.yan_twoout の requires は cStyle=10（主の型「守備の活用」）だけで、文面の requires は無い。文から型の名前を除くと、規則 yan_twoout_no_dp の既存 YAN-11「二死のため併殺ではなく、打者をアウトにしやすい{pitch}を選ぶ。」の言いかえで、足した事実も判断の面（何を重んじたか・何を比べたか）も増えていない（yan_twoout_no_dp はもともと型 10 の規則で、その考えは既存の文が言っている）。同じ規則の新しい文面 R.yan_twoout_no_dp/101 とも、「守備の活用を考えても」を除いて同じ。"
+  },
+  {
+   "variantId": "S.abe_inside/2",
+   "meaningId": "S.abe_inside",
+   "comparedWith": "R.abe_inside/2（PRG-1 で登録）",
+   "text": "打席の1球目から、早めの勝負を軸にした組み立てで、内角の勝負機会を評価して{pitch}を要求する。",
+   "why": "【第1段】型の名前を足しただけ。同じ規則 abe_inside。文面の requires first は R.abe_inside/2 と同じで、ちがいは意味の cStyle=1（主の型「早めの勝負」）だけ。型の名前「早めの勝負を軸にした組み立てで」を除くと「打席の1球目から・内角の勝負機会を評価・{pitch}を要求」で、R.abe_inside/2 の語順の入れかえだけ。"
+  },
+  {
+   "variantId": "S.ish_axis/5",
+   "meaningId": "S.ish_axis",
+   "comparedWith": "R.ish_confidence/1（PRG-1 で登録）",
+   "text": "{outs}で2ストライクのいま、投手の感覚を重んじる捕手として、投手が自信を持つと推定される{pitch}を勝負の軸にする。",
+   "why": "【第1段】型の名前を足しただけ。同じ規則 ish_confidence。文面の requires two は R.ish_confidence/1 と同じで、ちがいは意味の cStyle=0（主の型「投手の感覚」）と差し込み {outs}（ish_confidence の条件にも requires にもかかわらない）だけ。型の名前を除くと「2ストライク・投手が自信を持つと推定される{pitch}を軸にする」で同じ判断。"
+  },
+  {
+   "variantId": "S.nis_back/2",
+   "meaningId": "S.nis_back",
+   "comparedWith": "R.nis_setup/1（PRG-1 で登録）",
+   "text": "打席の初球は、アウトから逆算する捕手として、決め球にどうつなぐかを先に考えて候補を選ぶ。",
+   "why": "【第1段】型の名前を足しただけ。同じ規則 nis_setup。文面の requires first は R.nis_setup/1 と同じで、ちがいは意味の cStyle=11（主の型「アウトから逆算」）だけ。型の名前を除くと「打席の初球・決め球へつながる流れを逆算して候補を選ぶ」で同じ。"
+  }
+ ],
+ "notes": [
+  "数え方：文面の「足した事実」を、文面の requires と意味の requires から、むすんだ規則の条件で必ず真になる原子を除いた物（実効の原子）として比べた。必ず真の表は p8_parts/規則の条件.tsv の5列目に、門（prg2_gate2.py）の OCOND_IMPLIES・AGREE_IMPLIES と、エンジンの条件の定義（mods_O57zh4/tm_O53_99_zzci4a.js の CI4_COND_JP と ci4Facts の式）から分かる物を足した：miss・repeatedMiss・missedSetup→prevMissed、foulKnown・foulOppo・hardFoul→prevResult=foul、whiff→prevResult=swing、lastCalled→prevResult=strike、c10→prevResult=ball、fastRunner→r1、maxRounds⇔reject=2、newBatter⇔first（初球）。比べた相手は同じ規則にむすぶすべての文面（既存の 1035 の文、PRG-1 で登録の新しい文面 60 件〔今の組み立ての PRG2_NEW_VARIANTS にあって表に無い物〕、ほかの意味の PRG-2 の文面）。",
+  "門に落ちた文面.tsv の ID と表の文面は一つも重ならなかった（表の 432 件はすべて今の組み立ての PRG2_NEW_VARIANTS に登録されていて、文と requires も一致）。なので 432 件すべてを数えた。",
+  "内訳：第1段（確か）83 件＝型の名前を足しただけの S. が 74 件、同じ実効の原子で同じ判断の組が 6 件（F.sample_first/105・F.sample_two/101・R.agree_reject_risky/104・R.agree_trust_not_override/103・R.best_ground/103・R.field_infield/102）、足した原子が規則の条件で必ず真の物が 3 件（R.agree_limit_fallback/104・R.count_10_recover_edge/102・R.run_fast_first/101）。第2段 20 件＝requires なしで、規則の条件の言い直しと差し込み（{count}・{outs}・{runners}・{inning}）だけの R. の文面（PRG-1 の P8 も同じ種類を第2段で数えていた）。第2段を数えないとしても 83 件で、0 にはならない。家族ごと：R 27・S 74・F 2。",
+  "S. の家族：表の S. の文面 165 件のうち 71 件は、型の原子 cStyle=k のほかに実効の原子が無く（文面の requires が無いか、anchor の規則の条件で必ず真）、文は anchor の規則の既存の文に「〇〇を重んじるリードで」などの型の名前を付けただけ。anchor の規則はもともと型 k の規則なので、型の名前は判断の面を足さない。門は意味の requires の cStyle=k を規則ごとの言いかえの比べ（版4(9)・版5(17)）の印に入れるので、S. の文面はこの形でもすべて門を通る。ほかに 3 件（S.abe_inside/2・S.ish_axis/5・S.nis_back/2）は、同じ規則の PRG-1 の R. の文面と同じ原子で、型の名前だけがちがう。",
+  "水増しを除くと、PRG-2 の文面が1つも残らない新しい意味が 45 ある（意味コードに数えるなら影響する）：F.sample_first・F.sample_two・S.abe_ahead・S.abe_edge・S.abe_full・S.abe_shortcut・S.abe_threeball・S.aik_release・S.fur_first・S.fur_joint・S.fur_update・S.hid_basic・S.hid_execution・S.hid_hit・S.hid_learn・S.hid_step・S.hid_young・S.hos_detail・S.hos_recent・S.hos_split・S.ish_block・S.ish_low・S.ish_pair・S.ish_repertoire・S.ito_limit・S.joh_attack・S.joh_block・S.joh_miss・S.nis_back・S.nis_direct・S.nis_finish・S.nis_miss・S.nis_route・S.nis_strikeout・S.nom_deck・S.nom_lineup・S.nom_repeat・S.sat_foul_dir・S.sat_foul_open・S.tsu_block・S.tsu_blockswap・S.yan_fit・S.yan_ground・S.yan_soft・S.yan_twoout。",
+  "門の表の抜け：門の OCOND_IMPLIES に miss・repeatedMiss・missedSetup→prevMissed、foulKnown・foulOppo・hardFoul→prevResult=foul が無く、reject=2 と maxRounds、c10 と prevResult=ball、fastRunner と r1 を同じと見ない。S.nis_miss（意味の requires prevMissed、anchor nis_route_miss_dependency＝missedSetup）が版4(10)を通ったのはこのため。fastRunner→r1・c10→prevResult=ball・newBatter→first・maxRounds の4つは PRG-1 の P8 で指摘済みなのに、同じ形の文面（R.run_fast_first/101・R.count_10_recover_edge/102・F.sample_first/105・R.agree_limit_fallback/104）がまた登録されている。",
+  "数えなかった物（手引きどおり原子が別なので言いかえではない、とした物）：(1) 前の球の結果を文の前か後ろに付けただけで、判断とのつながりが書かれていない文面が多い（例 R.abe_32_attack_control/102・R.high_fast/103・R.inside_jam/106・R.two_strike_chase/102・S.tan_cycle/1〜4・S.tan_reverse/1〜4・S.tan_memory/1〜4 など。同じ意味の中で prevResult の値だけ変えた4つ組）。手引きの例（prevResult=strike と foul は別）に従って数えていないが、読み手には差が小さい。(2) G.risk_kept/101・/102 は、R.agree_reject_risky・R.agree_trust_not_override の文面と kept だけがちがう。rejectedRisk のもとで kept は必ず真ではないので、PRG-1 の P8 と同じく数えていない。/101（代案が許容範囲をこえた）と /102（希望と危険を比べ、要求が許容範囲）は2つの anchor の判断をそれぞれ言うので、たがいの水増しともしていない。(3) R.agree_trust_not_override/101 と G.risk_kept/102 は文が近いが、kept のちがいがあるので数えていない。",
+  "PRG-2 の新しい文面ではないので数えていないが、PRG-1 の P8 で水増しとされた R.abe_01_finish_shortcut/3（ahead は c01 で必ず真）・G.retain_once/2・G.retain_twice/1（kept は catcherRetain で必ず真）が、今の組み立てにも登録されたまま。",
+  "担当外で目についた物（事実・不自然の数には入れていない）：R.pitch_fork_high_avoid/101「…高めに残ったときのフォークは長打の危険が大きいので避ける。代わりに{pitch}を選ぶ。」は、1035 の選んだ球がフォークのとき「代わりにフォークを選ぶ」になる。PRG-1 の P8 がこの規則で見つけた自己矛盾と同じ形で、門の版4(14)は同じ文の中しか見ないので通っている。ほかに、です・ます調の文面（R.best_command/23・R.command_bad/24・R.fast_to_change/24・R.best_matchup/24・R.side_avoid_hot/24・R.take_edge/24・R.recv_ump_high/23・R.recv_miss_catch/23・R.pitch_stamina_vs_quality/23、S. の /4 の多く）がだ・である調の文面とまじる。S.aik_runner/4「主な型の状況適応に沿い」・S.joh_finish/3「主な型の「失投幅を見て勝負」に沿って」はやや硬い。",
+  "自信の低い物：R.one_out_dp/101・R.yan_pitcher_ground_not_forced/101（条件の言い直しが判断の理由の形で書かれている）、S.tan_reroute/1（もう一つの anchor から見れば事実が一つある）。この3件を除いても 100 件。"
+ ]
+}

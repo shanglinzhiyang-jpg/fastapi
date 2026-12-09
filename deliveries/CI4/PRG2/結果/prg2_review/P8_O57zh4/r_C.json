@@ -1,0 +1,169 @@
+{
+ "reviewer": "独立した審査役（エージェント）",
+ "part": "C",
+ "n": 100,
+ "verdict": "fix",
+ "factualErrors": 0,
+ "unnatural": 1,
+ "dupVariants": 1,
+ "existingIssues": 1,
+ "existingBreakdown": {
+  "factual": 0,
+  "unnatural": 1,
+  "dup": 0,
+  "inReadSentences": 0
+ },
+ "dictReviewed": 15,
+ "dictFactualErrors": 0,
+ "dictUnnatural": 0,
+ "dictDupVariants": 1,
+ "items": [
+  {
+   "id": "無作為-83",
+   "variantId": "F.sample_first/105",
+   "isNew": true,
+   "kind": "dup",
+   "text": "新しい打者が打席に入ったばかりで、コース別の標本が少ないうちは弱点を決めつけず、初球にストレートを選ぶ。",
+   "why": "同じ規則 bat_zone_sample_sparse の新しい文面 R.bat_zone_sample_sparse/102（requires first。無作為-11 で表示：「初球の時点では、この打者のコースごとのデータがまだ少ないため、弱いコースを断定しないで{pitch}から入る。」）と、事実も判断の面も同じ（初球・コース別の標本が少ない・弱点を断定しない・球を選ぶ）。F.sample_first の意味の requires は first（新/意味_C.tsv）。文面の requires の newBatter は、打席の1球目ならほぼ必ず成り立つ（prg2Atoms：同じ守備の球団の直前の行と打者がちがう時。first なのに newBatter でないのは、前の回が打席の途中の走者アウトで終わり同じ打者が次の回の先頭で打ち直す時だけ）。「新しい打者が打席に入ったばかり」は「初球」の言いかえで、事実を足していない。2つは同じ行でいつも両方とも候補になる（無作為-11・-83 とも候補の文面 5＝XBAT-06 の 3 つ＋この 2 つ。JS に組みこまれた有効な辞書 PRG2_NEW_VARIANTS で確かめた）。門（prg2_gate2.py 版5(17)）は newBatter を別の原子と数えるので通している。PRG-1 の審査で指摘された『同じ規則の言いかえを別の意味の名前で通す』と同じ形。直し：どちらか1つにまとめるか、F.sample_first に first から決まらない原子を足す。自信：高い。"
+  },
+  {
+   "id": "無作為-47",
+   "variantId": "R.ump_unknown/101",
+   "isNew": true,
+   "kind": "unnatural",
+   "text": "初球の時点では球審の判定の傾向がまだ見えていないので、観測を続けながら基準どおりのゾーンを優先する。",
+   "why": "一つ一つの事実には裏づけがある（first は文面の requires、球審の傾向が不確かは規則の条件 umpSparse）。ただ「初球の時点では…まだ見えていないので」と、打席の初球であることを球審の傾向が見えない理由につないでいる。球審の判定は試合の全部の球で観測する物で、この球は打席 33（試合の中ほど）。読み手は『打席の初球だから球審の傾向が見えない』というつながりに引っかかる。厳しく読めば、裏づけの無い因果の主張（事実の誤り）とも取れる。直し：requires を first にせず、試合の早い回を表す原子にするか、「初球」と球審をつながない文にする。自信：中。"
+  },
+  {
+   "id": "無作為-88（記録の文）",
+   "variantId": "TAN-11",
+   "isNew": false,
+   "kind": "existing",
+   "text": "ストレートとの軌道の違いを生かすため、先にストレートを見せる。",
+   "why": "表示された文ではなく、同じ球の記録の文（1035 の TAN-11「{finishPitch}との軌道の違いを生かすため、先に{pitch}を見せる。」に finishPitch＝pitch＝ストレートが入った物）。「X との軌道の違いを生かすため先に X を見せる」という自己矛盾。この行の候補は TAN-11 と R.tan_tunnel_setup/3 の 2 つで、今回は /3 が表示された。ただハッシュや直前 8 行の除外しだいで、TAN-11 がこの形で表示されうる。直し：finishPitch と pitch が同じ時は TAN-11 を候補にしない。100 文の表示の文ではないので unnatural の数には入れず、existingIssues だけに数えた。"
+  },
+  {
+   "id": "無作為-86",
+   "variantId": "R.runner_third_block/104",
+   "isNew": true,
+   "kind": "minor",
+   "text": "走者満塁の場面で、三塁走者の生還につながる後逸は避けたいので、捕球のしやすさを優先して球を選ぶ。",
+   "why": "表示された文そのものは正しい（{runners}＝満塁。規則の条件 third→r3）。ただし同じ行の候補 8（RUNNER-04 の 5 つ＋/102＋/103＋/104）に R.runner_third_block/103（requires loaded：「満塁で三塁にも走者がいて後逸のリスクが高いので、捕手が捕球しやすい球を優先する。」）がある。/104 は三塁に走者がいる行ならいつも候補で、満塁なら「走者満塁」と出る。だから /103 が出せる行では、いつも /104 が同じ事実・同じ判断を言える。無作為-83 と同じ考えなら /103 は水増し。/103 は見本の 100 文に入っていないので数には入れていない。"
+  },
+  {
+   "id": "無作為-8",
+   "variantId": "R.low_to_high/24",
+   "isNew": true,
+   "kind": "minor",
+   "text": "高めで目線を変える。ストライク先行のカウントで、低めへの意識が強まっている可能性に備えた。",
+   "why": "事実は正しい（ahead＝[0,2]。sk 9 は高めのボールで PRG2_ZN の high）。「可能性に備えた」は守りの言い方で、低めへの意識を突く狙いと少しずれる。『可能性を踏まえた』のほうが自然。意味は通るので数に入れない。"
+  },
+  {
+   "id": "無作為-50",
+   "variantId": "G.risk_kept/101",
+   "isNew": true,
+   "kind": "minor",
+   "text": "投手は一度首を振ったが、その案は比べると危険が許容範囲を超えていたので、要求どおりのチェンジアップで合意する。",
+   "why": "事実は正しい（reject=1・kept は意味の requires、要求 ch3＝合意 ch3）。「その案は比べると」は何と比べたかが抜けていて少しぎこちない（PRG-1 の /1 は「その案を比べると」）。意味は通るので数に入れない。"
+  },
+  {
+   "id": "無作為-60",
+   "variantId": "R.inside_jam/104",
+   "isNew": true,
+   "kind": "minor",
+   "text": "ボール先行のカウントでも、内角なら詰まらせることが期待できるので、ストレートを内角へ投げさせる。",
+   "why": "カウント [3,2]。behind（b>s）の定義には合うが、フルカウントを「ボール先行のカウント」と呼ぶのは野球ではあまり言わない。behind を requires にする「ボール先行」の文面は、forbids に cnt=3-2 を足すとよい。内角は st0・右打者で PRG2_ZN の inner に合う。"
+  },
+  {
+   "id": "無作為-96",
+   "variantId": "R.setup_cancel/22",
+   "isNew": true,
+   "kind": "minor",
+   "text": "前の球はボール球になり、反応が想定と異なったため、決め球候補を再検討する。",
+   "why": "事実は正しい（prevResult=ball）。既存の文の「打者の反応」から「打者の」が落ち、誰の反応かが少しぼやける。意味は通る。"
+  },
+  {
+   "id": "無作為-11",
+   "variantId": "R.bat_zone_sample_sparse/102",
+   "isNew": true,
+   "kind": "minor",
+   "text": "初球の時点では、この打者のコースごとのデータがまだ少ないため、弱いコースを断定しないでストレートから入る。",
+   "why": "無作為-83 の水増しの相手（数は -83 の 1 つで数えた）。「初球の時点では…まだ少ない」は無作為-47 と同じ形だが、打者のデータなら打席の中で観測が増えるので、読み手が引っかかるほどではないと判断した。"
+  },
+  {
+   "id": "無作為-2",
+   "variantId": "XSEQ-01-1",
+   "isNew": false,
+   "kind": "minor",
+   "text": "直前の球と途中まで似た軌道から異なる位置に変化する見込み。スライダーで見極めを難しくする。",
+   "why": "既存の文面。打席の1球目（[0,0]）で「直前の球」は前の打者への球を指すと読める。規則 seq_tunnel_pair が動いたことによる 1035 自身の主張なので、手引きの 4 で裏づけられると判断し、数に入れない。自信なし。"
+  },
+  {
+   "id": "無作為-92",
+   "variantId": "SPEED-04-5",
+   "isNew": false,
+   "kind": "minor",
+   "text": "着目点：遅い球を意識させた後。選択方針：速い球へ切り替える。",
+   "why": "既存の文面。打席の1球目で「遅い球を意識させた後」。規則 speed_reverse（条件 slowRead）の主張なので数に入れない。無作為-2 と同じく、打席をまたぐ事実だと読み手に分かりにくい。自信なし。"
+  },
+  {
+   "id": "辞書",
+   "variantId": "R.agree_trust_not_override/103",
+   "isNew": true,
+   "kind": "dup",
+   "text": "首振りが二度続いたので、投手の希望を尊重しながら候補ごとの危険性も比べ、許容範囲に入る{pitch}で合意する。",
+   "why": "辞書の文の水増し（dictDupVariants に数えた）。同じ規則 agree_trust_not_override に anchor のある有効な文面 G.risk_limit/2（意味 G.risk_limit：requires maxRounds、anchor agree_reject_risky,agree_trust_not_override）は「二度首を振られても、危険の大きい案は選ばない。希望と危険性を比べ、許容範囲にある{agZone}の{pitch}で合意する。」。maxRounds は reject=2 と同じ時に立つ（prg2Atoms：rj===2）。だから /103 が候補になる行では G.risk_limit/2 もいつも候補になり（mutex の G.retain_twice・G.limit_* を同じ行のほかの理由がもう使った時をのぞく）、/103 の事実（二度の首振り・希望と危険の比較・許容範囲で合意）を全部ふくみ、そのうえコースも言う。/103 が足した事実（reject=2）は G.risk_limit/2 にもうある。門は reject=2 と maxRounds を別の原子と数えるので通している。判断の面（『尊重しながら』と『危険の大きい案は選ばない』）が別だと見る読み方もありうるので、自信：中。"
+  },
+  {
+   "id": "辞書",
+   "variantId": "S.hid_recover/3",
+   "isNew": true,
+   "kind": "minor",
+   "text": "満塁のピンチなので、際を突かせる難しい要求は避け、投手の立て直しを軸にした組み立てで、ストライクゾーンへ投げ切れる{pitch}を求める。",
+   "why": "loaded（文面の requires）・ピンチ（規則の条件 pressure）・型 7 は裏づけがある。「ストライクゾーンへ」は規則 hid_pressure_recovery の候補の印 in（FINAL_RULES の 6 番目の欄 ['in','command']）に合う。「際を突かせる難しい要求は避け」はコースについての主張で、HID-15 は「要求を難しくしすぎず」としか言わない。要求がゾーンの角（際）になった行では、配球の図と食いちがうおそれがある。場面が無いので判定はできない。自信なし。"
+  },
+  {
+   "id": "辞書",
+   "variantId": "S.tan_reverse/3",
+   "isNew": true,
+   "kind": "minor",
+   "text": "打者の振る球が直球に偏っているなら、前球の伏線を軸にした組み立てでその逆を選び、遅い球を投げさせる。前の球は見逃しのストライクだった。",
+   "why": "事実は正しい（prevResult=strike、型 2、規則 tan_reverse の印 slow で遅い球）。理由の文なのに「偏っているなら」と仮定で言っていること、最後の「前の球は…だった。」が前の文の理由につながらないことが少しぎこちない。最後に前の球の事実を足す形は、S.tan_reverse/1・2・4、R.recv_frame_low/105、R.inside_jam/106 にもある。"
+  },
+  {
+   "id": "辞書",
+   "variantId": "S.ito_command/4",
+   "isNew": true,
+   "kind": "minor",
+   "text": "初球から有効球の反復を意識し、コントロールの落ち着いた有効球を軸にして投げさせる。",
+   "why": "事実は正しい（first、型 9、ITO-04）。打席の1球目に「反復」と言うのと、「有効球」が2回出るのが少しくどい（1つ目は型の名前）。"
+  },
+  {
+   "id": "辞書",
+   "variantId": "S.tan_deceive/1",
+   "isNew": true,
+   "kind": "minor",
+   "text": "前の球はファウルで、前球の伏線を重んじるリードとして、ここは球種を変え、打者の球種の読みが一方に偏る可能性を崩す。",
+   "why": "事実は正しい（prevResult=foul、型 2、規則 tan_deception の印 change で「球種を変え」）。「偏る可能性を崩す」は『偏りを崩す』『可能性を突く』のほうが自然。"
+  },
+  {
+   "id": "辞書",
+   "variantId": "S.tan_risk/4",
+   "isNew": true,
+   "kind": "minor",
+   "text": "前の球は空振りで、満塁のこの場面では伏線を張る間の危険が重いので、前球の伏線を重んじる捕手でも、ここは勝負を急ぎます。",
+   "why": "事実は正しい（prevResult=swing・loaded、型 2、TAN-10）。「危険が重い」は『危険が大きい』のほうがふつう。"
+  }
+ ],
+ "notes": [
+  "読んだ物：審査の手引き（全部）、見本_C.md（無作為-1〜100 と辞書の 15 文面の全部）、規則の条件.tsv、辞書/新・新2 の意味_*.tsv と文面_*.tsv、辞書/既存の文面.tsv、道具/prg2/tm_O53_99_zzci4r.js。手引きに書いてある関数名 prg2RowFacts はこの版の JS に無く、同じ働きの関数は prg2Atoms（99 行目）だったので、そちらを読んだ。ほかに PRG2_ZN・PRG2_RUN・prg2Reason も読んだ。",
+  "水増しは、JS に組みこまれた有効な辞書 PRG2_NEW_VARIANTS（492 文面）と既存の文面で比べた。新2/文面_W13.tsv の /1xx は PRG-1 の文面（/1〜/6）を置きかえた物で、置きかえられた側（例：F.sample_first/5、R.bat_zone_sample_sparse/2）は有効な辞書に無い。見本の各行の『候補の文面』の数が、有効な辞書から数えた数と全部合うことも確かめた（例：無作為-86 の 8＝RUNNER-04 の 5 つ＋/102・/103・/104）。",
+  "見本の 100 文の内訳：PRG-2 の新しい文面 27、PRG-1 の文面 4（G.retain_once/6 が 2、R.outside_contact/2、R.tan_tunnel_setup/3）、1035 の既存の文面 69。strict の試合は 64 文で、自分から真ん中を要求・合意したと書く文は 0。",
+  "事実：新しい文面 31 文の requires の原子（two・three・ahead・behind・first・kept・prevResult=…・newBatter）は全部、場面のカウント・何球目と合う。コースの語（内角・外角・高め・低め・ゾーン外・際）は全部、要求のコース番号と PRG2_ZN（9 は高め・10 は低め・11 は右打者の内角／左打者の外角・12 はその逆）で合う。走者の差し込み（一・三塁、満塁）は規則の条件 third（r3）と矛盾しない。この球の結果を使う文、記録に無い戦術を書く文は無かった。",
+  "辞書の 15 文面：requires（文面・意味）、anchor の規則の条件、1035 の FINAL_RULES の候補の印（ゲームの本体 out/dot-npb.O57zh4.html の 27050 行を grep で読んだだけ）で裏づけを確かめた。tan_reverse は印 slow で「遅い球」、tan_deception は change で「球種を変え／別の球種」、ito_repeat・tan_repeat_break_cycle は same で「続けて／続けます」、hid_pressure_recovery は in・command で「ストライクゾーンへ投げ切れる」に合う。事実の誤り 0。",
+  "門（prg2_gate2.py 版5(17)『言いかえだけ（ふくまれる）』）は、原子の名前で比べるので次を見落とす：(1) 意味が同じなのに名前がちがう原子（first と newBatter、maxRounds と reject=2）。(2) 原子と差し込みで同じ事実を言う物（loaded と {runners}＝満塁、two と {count}）。(3) 入力の順で、先に登録した文面があとの文面にふくまれる時。直し：意味が同じ原子を1つにそろえ、ふくむ・ふくまれるを両方の向きで調べる。",
+  "見本の外で同じ形の物（数に入れていない）：R.bat_zone_sample_sparse/101（requires two：「追い込んではいるが、…弱点を決めつけずに{pitch}を選ぶ。」）は、F.sample_two/101（意味の requires two と {count}：「{count}でも、コース別の標本はまだ少ないので、弱点を断定せずに{pitch}を選ぶ。」）にふくまれる。R.runner_third_block/103 は /104 にふくまれる（items の無作為-86）。",
+  "existing の内訳：1 件。不自然（自己矛盾）1、事実の誤り 0。TAN-11 で finishPitch と pitch が同じになる時の物で、記録の文で見つけた。表示の文ではないので、factualErrors・unnatural・dupVariants には入れていない。打席の1球目で『直前の球』『遅い球を意識させた後』と言う既存の文面 2 つ（無作為-2・-92）は、規則自身の主張なので minor にした。",
+  "判定：100 文で事実の誤り 0、不自然 1（1%、3% 以下）、水増し 1（F.sample_first/105）。辞書の 15 文面で水増し 1（R.agree_trust_not_override/103）。水増しが 0 でないので fix。どちらも文面を1つ外すか、ほかと重ならない原子を足せば直る。作り直し（rebuild）は要らないと判断した。"
+ ]
+}
