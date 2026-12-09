@@ -1,0 +1,39 @@
+{
+ "pre": "zzci4r_preperf.js",
+ "post": "tm_O53_99_zzci4r.js",
+ "preSha": "5071cf8478885c1ba7274fbde8479ae7a043f6bf43e245a3a7df2ed31c0dbd4c",
+ "hunks": [
+  [
+   "//  ・PRG-2（計画 §10 D26）：新しい文面は、差し込んだ文が中央の名前をふくむ時は候補にしない（PRG2_CENTER_RE。PRG-1 の legacy で「ど真ん中へ…で合意」が出た）。\n//  ・PRG-2（計画 §10 D30。速さの直し。出る文は前と同じ）：mutex の逆の索引（mrev）・行の事実（原子・行の差し込み）は、その理由に新しい候補がある時だけ作る（prg2LazyRc）。",
+   "//  ・PRG-2（計画 §10 D26）：新しい文面は、差し込んだ文が中央の名前をふくむ時は候補にしない（PRG2_CENTER_RE。PRG-1 の legacy で「ど真ん中へ…で合意」が出た）。"
+  ],
+  [
+   "  // D30（速さ）：mutex の逆の索引（意味 ID → その ID を mutex に持つ意味の集まり）。「使った意味のどれかが、この意味を mutex に持つ」を集まりの照らしにする（前と同じ答え）\n  const mrev = new Map(); for (const o of newM.values()) for (const z of o.mutex) { const S0 = mrev.get(z) || new Set(); S0.add(o.id); mrev.set(z, S0); }\n  Object.assign(PRG2_IDX, { newR, anchor, newM, mrev, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)) });",
+   "  Object.assign(PRG2_IDX, { newR, anchor, newM, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)) });"
+  ],
+  [
+   "}\n// D30（速さ）：行の事実を初めて読んだ時に作る（作り方・値は前と同じ。pv・pv2・lt は呼んだ時の写しを持つ）\nfunction prg2LazyRc(x, pv, pv2, lt) { let A, Sl, a = false, b = false; return { get atoms() { if (!a) { A = prg2Atoms(x, pv, pv2, lt); a = true; } return A; }, get slots() { if (!b) { Sl = prg2RowSlots(x); b = true; } return Sl; } }; }\nfunction prg2MutexHit(X, id, usedM) { const r = X.mrev.get(id); if (!r) return false; for (const u of usedM) if (r.has(u)) return true; return false; }",
+   "}"
+  ],
+  [
+   "  const usedM = rc && rc.usedM, usedT = rc && rc.usedT, nR = X.newR.get(base.meaningId), nA = X.anchor.get(code);\n  // D30（速さ）：行の事実（原子・行の差し込み）は、この理由に新しい候補がある時だけ読む（無い時は使わない）\n  let at = null, L2 = lab; if ((nR && nR.length) || (nA && nA.length)) { at = rc && rc.atoms ? rc.atoms : null; L2 = rc && rc.slots ? Object.assign({}, rc.slots, lab) : lab; }",
+   "  const at = rc && rc.atoms ? rc.atoms : null, L2 = rc && rc.slots ? Object.assign({}, rc.slots, lab) : lab, usedM = rc && rc.usedM, usedT = rc && rc.usedT;"
+  ],
+  [
+   "  for (const V of nR || []) if (can(V)) add(base.meaningId, V.id, V.text, L2);\n  for (const M of nA || []) {",
+   "  for (const V of X.newR.get(base.meaningId) || []) if (can(V)) add(base.meaningId, V.id, V.text, L2);\n  for (const M of X.anchor.get(code) || []) {"
+  ],
+  [
+   "    if (usedM && (usedM.has(M.id) || M.mutex.some(z => usedM.has(z)) || prg2MutexHit(X, M.id, usedM))) continue;",
+   "    if (usedM && (usedM.has(M.id) || M.mutex.some(z => usedM.has(z)) || [...usedM].some(u => { const U = X.newM.get(u); return !!U && U.mutex.includes(M.id); }))) continue;"
+  ],
+  [
+   "  const rs = Array.isArray(x.reason) ? x.reason : [], out = [], c = { get atoms() { return rc ? rc.atoms : null; }, get slots() { return rc ? rc.slots : null; }, usedT: new Set(), usedM: new Set() };   // D30：読んだ時だけ行の事実を作る",
+   "  const rs = Array.isArray(x.reason) ? x.reason : [], out = [], c = { atoms: rc ? rc.atoms : null, slots: rc ? rc.slots : null, usedT: new Set(), usedM: new Set() };"
+  ],
+  [
+   "    const rc = PRG2_NEW_VARIANTS.length ? prg2LazyRc(x, same ? same[same.length - 1] : null, same && same.length > 1 ? same[same.length - 2] : null, M.lt.get(x.team) || null) : null;   // D30：要る時だけ作る",
+   "    const rc = PRG2_NEW_VARIANTS.length ? { atoms: prg2Atoms(x, same ? same[same.length - 1] : null, same && same.length > 1 ? same[same.length - 2] : null, M.lt.get(x.team) || null), slots: prg2RowSlots(x) } : null;"
+  ]
+ ]
+}
