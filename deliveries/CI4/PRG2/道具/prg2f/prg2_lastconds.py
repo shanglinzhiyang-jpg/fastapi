@@ -29,6 +29,9 @@ for m in re.finditer(r'(?:const|let)\s+([^;]+);', ff):
             k, ex = part.split('=', 1); k = k.strip()
             if re.fullmatch(r'[A-Za-z_$][\w$]*', k): loc[k] = ex
 dep = {'l', 'v'}
+# D46 の追記 3：h の中で直前の球の並びを表す欄（h.repeat＝同じ球種が続いた数、h.cycle＝球種が交互に来た並び）を読む条件も「前の球を読む」に数える。
+#   1035 は指定の球のあと h を書きかえないので、表示の前の球（指定の球）とずれる（主張の表の審査：S.tan_cycle・S.tan_deceive）。球数の集計（h.slowSw など）は数えない
+HSEQ = re.compile(r'(?<![\w$])h\.(?:repeat|cycle)\b')
 changed = True
 while changed:
     changed = False
@@ -37,7 +40,7 @@ while changed:
 eng = {}
 for i, ex in enumerate(args):
     n = name_of.get(i)
-    if n and n not in ('h', 'l', 'v'): eng[n] = bool(ids(ex) & dep)
+    if n and n not in ('h', 'l', 'v'): eng[n] = bool(ids(ex) & dep) or bool(HSEQ.search(ex))
 # CI4 の ci4Facts
 c = t.index('function ci4Facts(x, h, G, first) {'); cj = t.index('// 合意の段階の事実（finalNegotiate）', c); cb = t[c:cj]
 cdep = {'l', 'v', 'last', 'lastTake', 'whiff', 'foul', 'miss', 'lastFast', 'bt'}
@@ -46,7 +49,7 @@ for p in split_top(cb[cb.index('const F = {') + len('const F = {'):]):
     p = re.sub(r'//[^\n]*', '', p).strip()
     if not p: continue
     k, ex = (p.split(':', 1) + [p])[:2] if ':' in p else (p, p)
-    ci4[k.strip()] = bool(ids(ex) & cdep)
+    ci4[k.strip()] = bool(ids(ex) & cdep) or bool(HSEQ.search(ex))
 common = sorted(set(eng) & set(ci4)); diff = [k for k in common if eng[k] != ci4[k]]
 rows = sorted(k for k in eng if eng[k])
 with open(sys.argv[2], 'w', encoding='utf-8') as f:

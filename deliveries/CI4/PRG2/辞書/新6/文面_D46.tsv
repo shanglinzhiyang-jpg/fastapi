@@ -15,8 +15,24 @@ R.slow_again/331	R.slow_again	ストライク先行のうちに、球速の遅�
 R.slow_again/332	R.slow_again	{count}でボール先行だが、球速の遅い球を選んで攻めていく。	standard	条件つき	実行重視	behind	two
 R.slow_again/333	R.slow_again	{count}の並行カウントで、球速の遅い球を選んで攻める。	standard	条件つき	実行重視	cnt=1-1	
 R.slow_again/334	R.slow_again	{count}の勝負どころで、球速の遅い球で打ち取りにいく。	standard	条件つき	実行重視	cnt=2-2	
+R.early_swing/335	R.early_swing	フルカウントでも、緩い球を選んで打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=3-2	
+R.slow_again/335	R.slow_again	フルカウントでも、球速の遅い球を選んで、この打者を打ち取りにいく。	standard	条件つき	実行重視	cnt=3-2	
+R.bat_pinch_hitter/315	R.bat_pinch_hitter	フルカウントで、事前の評価で有効とされる{pitch}を選んで勝負する。	standard	条件つき	状況重視	cnt=3-2	
+R.pitch_new_reliever_unknown/316	R.pitch_new_reliever_unknown	この打者への初球は、救援の投手が制球しやすい{pitch}を選ぶ。	standard	条件つき	状況重視	first	
+R.pitch_new_reliever_unknown/317	R.pitch_new_reliever_unknown	ストライク先行のうちに、救援の投手が制球しやすい{pitch}を使う。	standard	条件つき	状況重視	ahead	
+R.pitch_new_reliever_unknown/318	R.pitch_new_reliever_unknown	フルカウントでも、救援の投手が制球しやすい{pitch}を選んで勝負する。	standard	条件つき	状況重視	cnt=3-2	
+R.speed_reverse/315	R.speed_reverse	この打者は遅い球に手を出すことが多いので、初球は速い球を選ぶ。	standard	状況から	データ重視	first	
+R.abe_lead/312	R.abe_lead	フルカウントになったが、3点以上のリードがあるので、ストライクを狙って勝負する。	standard	状況から	状況重視	cnt=3-2,big	
+R.tan_prior_count_reverse/311	R.tan_prior_count_reverse	打席の初球で、前の打席の同じカウントの配球を踏まえて{pitch}を選ぶ。	standard	条件つき	状況重視	first	
+R.tan_prior_count_reverse/312	R.tan_prior_count_reverse	ストライク先行のこのカウントは前の打席にもあったので、その配球を踏まえて{pitch}を使う。	standard	条件つき	状況重視	ahead	
+R.tan_prior_count_reverse/313	R.tan_prior_count_reverse	{count}のボール先行は前の打席にもあったカウントなので、その時の配球を踏まえて{pitch}を選ぶ。	standard	条件つき	状況重視	behind	two
+R.tan_prior_count_reverse/314	R.tan_prior_count_reverse	{count}の並行カウントは前の打席にもあったので、その時の配球を踏まえて{pitch}を使う。	standard	条件つき	状況重視	cnt=1-1	
+R.tan_prior_count_reverse/315	R.tan_prior_count_reverse	{count}と追い込んだこのカウントは前の打席にもあったので、その時の配球を踏まえて{pitch}で勝負する。	standard	条件つき	状況重視	cnt=2-2	
+R.tan_prior_count_reverse/316	R.tan_prior_count_reverse	フルカウントは前の打席にもあったので、その時の配球を踏まえて{pitch}で勝負する。	standard	条件つき	状況重視	cnt=3-2	
 R.change_to_break/322	R.change_to_break	3ボールになっても、前の球のチェンジアップのあとは変化球で攻める。	standard	条件つき	状況重視	prevType=ch,three	
 R.outside_to_inside/322	R.outside_to_inside	3ボールになっても、内角を選んで攻める。前の球は外角に投げている。	standard	条件つき	状況重視	prevOuter,three	
+R.change_to_break/335	R.change_to_break	フルカウントで、変化球の{pitch}を選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.outside_to_inside/335	R.outside_to_inside	フルカウントになったので、内角のコースを選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
 R.pitch_new_reliever_unknown/313	R.pitch_new_reliever_unknown	{count}から、救援の投手の状態を確かめるため、制球しやすい{pitch}を選ぶ。	standard	条件つき	状況重視	behind	two
 R.pitch_new_reliever_unknown/314	R.pitch_new_reliever_unknown	{count}で、救援の投手の状態を確かめるため、制球しやすい{pitch}を使う。	standard	条件つき	状況重視	cnt=1-1	
 R.pitch_new_reliever_unknown/315	R.pitch_new_reliever_unknown	{count}、救援の投手の状態を確かめるため、制球しやすい{pitch}で勝負する。	standard	条件つき	状況重視	cnt=2-2	

@@ -56,7 +56,7 @@ COMPOUND5 = (('rejectedRisk', 'reject=1', 'kept'),)   # (条件, requires の原
 # (g6)・(g7)
 PREV_ATOMS = frozenset({'prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'prevMissed', 'samePrevTake2'})
 # D46 の追記（試験の前・厳しくする向き）：「見せた緩い球のあとに」のように、見せた と あと の間に語をはさむ形と「見せてから」も前の球の語に数える
-PREV6_RX = re.compile(G2.PREV_RX3 + r'|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから')
+PREV6_RX = re.compile(G2.PREV_RX3 + r'|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから|意識させた|意識させて(?:ある|おいた|いる)|意識を持たせた')   # D46 の追記 3：「意識させた（あと）」「意識させてある」「意識を持たせた」を足した（主張の表の審査で前の球の主張と読まれた語。SPEED-04 と同じ形）
 OBS7_RX = re.compile(r'まだ(?:観測できていない|見えない|分からない|わからない)')
 REL7_RX = re.compile(REL_WORDS)
 TODAY7_RX = re.compile(r'(?:今日|当日|この日)の(?:状態|調子|出来)')
@@ -167,6 +167,7 @@ def selftest(engine_js):
         ('g5-c02-closure', [], mk('R.count_02_edge_finish/972', 'R.count_02_edge_finish', 'ストライク先行なので、{pitch}で外の際を攻めていく。', 'ahead'), '版9(g5)'),
         ('g5-meaning-C', [MM('C.t_g5', 'tan_finish', 'two')], mk('C.t_g5/1', 'C.t_g5', '追い込んだので、ここまでの布石を受けて{pitch}で勝負する。'), '版9(g5)'),
         ('g6-prev', [], mk('R.' + free[0] + '/973', 'R.' + free[0], T6, 'two'), '版9(g6)'),
+        ('g6-ishiki', [], mk('R.' + free[0] + '/976', 'R.' + free[0], '内角を意識させたあとなので、外角の{pitch}で打ち取りにいく。', 'two'), '版9(g6)'),   # D46 の追記 3
         ('g7-obs', [], mk('R.bat_pinch_hitter/974', 'R.bat_pinch_hitter', '追い込んではいるが、' + T7, 'two'), '版9(g7)'),
         ('g7-reliever', [], mk('R.pitch_new_reliever_unknown/975', 'R.pitch_new_reliever_unknown', T7R), '版9(g7)'),
     ]
@@ -175,6 +176,7 @@ def selftest(engine_js):
         ('g5-compound-ok', [], mk('R.agree_reject_risky/982', 'R.agree_reject_risky', '一度首を振られたが、投手の案は危険が大きいので、要求のまま{pitch}で合意する。', 'reject=1,kept')),
         ('g5-meaning-ok', [MM('C.t_g5b', 'tan_finish', 'two,r1')], mk('C.t_g5b/1', 'C.t_g5b', '一塁に走者を置いて追い込んだので、ここまでの布石を受けて投手の主武器で勝負する。')),
         ('g6-ok', [], mk('R.' + free[0] + '/983', 'R.' + free[0], '追い込んだので、前の球で高めを見せておいた流れを使って目線を変える。次は低めの{pitch}で勝負する。', 'two,prevHigh')),
+        ('g6-ishiki-ok', [], mk('R.' + free[0] + '/986', 'R.' + free[0], '追い込んだので、打者に低めを意識させるために低めの{pitch}を選ぶ。', 'two')),   # D46 の追記 3：これから意識させる（前の球の主張でない）は落とさない
         ('g7-obs-ok', [], mk('R.bat_pinch_hitter/984', 'R.bat_pinch_hitter', '打席の1球目で、' + T7, 'first')),
         ('g7-reliever-ok', [], mk('R.pitch_new_reliever_unknown/985', 'R.pitch_new_reliever_unknown', T7R, 'relFirst')),
     ]

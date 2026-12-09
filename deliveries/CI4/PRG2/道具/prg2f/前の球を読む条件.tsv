@@ -4,6 +4,7 @@ adapted	True	True
 armMiss	True	
 chaseRecovered	True	True
 checkSwing	True	True
+cycle	True	True
 directional	True	
 driftCenter	True	
 earlySlow	True	True
@@ -41,6 +42,7 @@ prevWeapon	True
 reached	True	True
 recovery	True	
 repeatGood	True	True
+repeated	True	True
 repeatedMiss	True	True
 runFast	True	True
 softContact	True	True
