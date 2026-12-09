@@ -5,7 +5,8 @@
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad
 # PRG-2：版 O57zh4・headless172（prg2-2.0・辞書 prg2-d2）。土台 O57zh3b・headless171b（PRG-1。土台の出力は $S/out/prg2/prg1/t）
 # 計画 §10 D28（組み立ての前）：土台を本体B-2a-4 の O57zh3c・headless171c にした（新しいゲームの初期値 strict）。BT（state_hash・canvas_qa の土台の出力を使いまわす場所）は B-2a-4 の出力にした。そこに sh_O57zh3c・qa_O57zh3c が無いので、列 C は土台の物を新しく取る
-NAME=O57zh4; HD=headless172; BN=O57zh3c; BHD=headless171c; BT=$S/out/ci4b2a4/t
+# 計画 §10 D29（組み立ての前）：土台を本体B-2a-6 の O57zh3e・headless171e にした。BT は B-2a-6 の出力（sh_O57zh3e・qa_O57zh3e が無ければ列 C がその場で作る）。
+NAME=O57zh4; HD=headless172; BN=O57zh3e; BHD=headless171e; BT=$S/out/ci4b2a6/t
 H=$S/out/prg2/prg2/t; Q=$S/out/prg2/prg2/q; mkdir -p $H $Q
 P=/home/user/fastapi/deliveries/CI4/PRG2; T=$P/道具/prg2; T1=$P/道具/prg1; T0=$P/道具/prg0; DICT=$P/辞書/新,$P/辞書/新2; D=/home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き
 K=/home/user/fastapi/.claude/skills/dot-npb-design/scripts; ST=$S/out/r76/pq_state.json
