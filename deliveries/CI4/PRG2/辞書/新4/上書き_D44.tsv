@@ -6,10 +6,10 @@ R.side_avoid_hot/203	drop		同上。/302 に置きかえ
 R.side_avoid_hot/204	drop		同上。/303 に置きかえ
 R.side_avoid_hot/205	drop		同上。/304 に置きかえ
 G.risk_kept/102	drop		{agZone} が真ん中の行で中央の守りに除かれ、記録の文「別候補の」にもどっていた。G.risk_kept/301 に置きかえ（計画 D44 の追記 (A)）
-G.risk_limit/2	drop		同上。G.risk_limit/301 に置きかえ
-S.tan_finish/1	drop		O57zh4d の P8 の事実の誤り（審査役 B、/3）と同じ形：「決め球」が記録の {finishPitch} と食いちがう。規則の目的 weapon に合わせ「投手の主武器」にした /301 に置きかえ（計画 D44 の追記 (C)）
+G.risk_limit/2	drop		同上。代わりは 新2/文面_W13.tsv の G.risk_limit/101（前は「G.risk_limit/301 に置きかえ」と書いたが、/301 は辞書に無い。O57zh4d の P15 の指摘 8(c) で直した）
+S.tan_finish/1	drop		言いかえ：「決め球」→「投手の主武器」（1035 の語では同じ中身）。/311 に置きかえ。O57zh4d の P15 の指摘 2：1035 の式（規則の目的 weapon＝要求が主武器）では /3 は判断と合い、食いちがうのは記録の文 TAN-05。言いかえの理由は事実の誤りではない（前の理由の文を直した）
 S.tan_finish/2	drop		同上。/302 に置きかえ
-S.tan_finish/3	drop		O57zh4d の P8 の事実の誤り（審査役 B 層-165）。/303 に置きかえ
+S.tan_finish/3	drop		同上（O57zh4d の P8 で審査役 B が事実の誤りとした 層-165。P8 の数は審査役の判定のまま残す）。/303 に置きかえ
 R.agree_new_battery/102	drop		O57zh4d の P8 の不自然（審査役 A：初球を「中心に入る」）。/301 に置きかえ
 R.early_plan/104	drop		O57zh4d の P8 の不自然（審査役 A：「少ない対戦情報を次の打席へつなげる」）。/301 に置きかえ
 R.seq_same_zone_new_shape/23	drop		O57zh4d の P8 の不自然（審査役 A：「軌道の違う」と「異なる軌道」のくり返し）。/301 に置きかえ
