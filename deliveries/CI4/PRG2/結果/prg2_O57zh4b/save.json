@@ -1,0 +1,71 @@
+{
+ "toolVer": 2,
+ "hdNew": "headless172b",
+ "hdOld": "headless171f",
+ "seed": 601,
+ "year": 2004,
+ "dayEndSame": true,
+ "callNoSaveChange": true,
+ "noPrg2Key": true,
+ "detailDict": true,
+ "midGameSame": true,
+ "oldSaveLoads": true,
+ "oldSaveOrigKept": true,
+ "oldSaveDictShown": true,
+ "oldSaveSameAsNative": true,
+ "why": {
+  "dayEnd": {
+   "games": 3,
+   "reasons": 2786,
+   "dict": [
+    "prg2-d2.1",
+    "prg2-d2.1"
+   ],
+   "v": [
+    "prg2-2.0",
+    "prg2-2.0"
+   ],
+   "diff": [],
+   "s0": "b1a6516403257752",
+   "s1": "b1a6516403257752",
+   "saveBytes": 6525791,
+   "detail": {
+    "n": 2786,
+    "bad": 0,
+    "newMeaning": 88
+   }
+  },
+  "midGame": {
+   "keyA": "2004/R/31/2/G/S",
+   "keyC": "2004/R/31/2/G/S",
+   "reasons": 997,
+   "stepsA": 89,
+   "stepsBeforeExport": 25,
+   "midDone": false,
+   "stepsAfterResume": 64,
+   "diff": [],
+   "saveSame": true,
+   "sA": "0ffcc41f5debd0aa",
+   "sC": "0ffcc41f5debd0aa"
+  },
+  "oldSave": {
+   "loadWarnings": [
+    "セーブを作ったエンジンと、いまのエンジンが違う（そのまま続ける）"
+   ],
+   "games": 3,
+   "reasons": 2786,
+   "miss": 0,
+   "origBad": 0,
+   "dict": "prg2-d2.1",
+   "v": "prg2-2.0",
+   "source": "S.ai1035.recent（記録が詳しく残った試合の直近3つ。各600球まで）。文は表示のときに記録から作る（セーブしない）",
+   "detail": {
+    "n": 2786,
+    "bad": 0,
+    "newMeaning": 88
+   },
+   "diffNative": [],
+   "oldSaveBytes": 6526267
+  }
+ }
+}

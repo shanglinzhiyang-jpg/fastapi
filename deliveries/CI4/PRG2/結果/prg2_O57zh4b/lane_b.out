@@ -1,0 +1,18 @@
+COPY p1_build
+COPY build.json
+EXIT p3_selftest 0
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true, "paraphrase-only": true, "fact-word-no-atom": true, "fact-word-ok": true, "prev-word-needs-atom": true, "prev-word-ok": t
+SELFTEST_OK 0 ['C.t_cs', 'C.t_impl', 'C.t_para/1', 'F.t_empty', 'G.t_impl', 'O.t_dp', 'O.t_empty', 'O.t_mixanc', 'O.t_same', 'O.t_tie', 'R.12cap', 'R.count_02_edge_finish/91', 'R.count_02_edge_finish/95', 'R.high_to_low/95', 'R.setup_fast/91', 'R.setup_fast/95', 'R.weak_pitch/91', 'R.weak_pitch/92',
+==> unit 05:38:28 others=[8]
+EXIT unit 0 end=05:38:55 others_end=[3]
+PASS N2_new_variant_requires {"n":270,"pos":270,"posIds":["R.bat_platoon_weapon/2","R.bat_platoon_weapon/101","R.bat_platoon_weapon/104","R.agree_new_battery/6","R.agree_new_battery/101","R.agree_new_battery/102","R.agree_new_battery/104","R.inside_jam/2","R.inside_jam/101","R.inside_jam/104","R.ins
+PASS N1_new_meaning_gating {"meanings":50,"n":83,"pos":83,"posIds":["G.retain_once/6","G.retain_twice/2","G.limit_kept/3","G.limit_pitch/1","G.limit_zone/3","G.risk_kept/101","G.risk_limit/2","O.take2_zone/2","O.take2_zone/4","S.ish_zone_fix/2","S.ish_pinch/2","S.ish_pinch/3","S.abe_inside/3","S.abe
+PASS S1_cstyle_atom {"n":9,"bad":[]}
+PASS S2_style_family_main_only {"meanings":42,"n":74,"pos":74,"posIds":["S.ish_zone_fix/2","S.ish_pinch/2","S.ish_pinch/3","S.abe_inside/3","S.abe_finish/3","S.abe_weak/3","S.tan_setup/1","S.tan_setup/2","S.tan_height/1","S.tan_height/2","S.tan_height/3","S.tan_reroute/2","S.tan_reroute/3","S.tan_cy
+PASS C1_new_variant_no_center {"n":16,"untested":0,"skipCount":16,"badN":0,"bad":[]}
+PRG2_UNIT 31/31 FAIL none
+==> save 05:38:55 others=[3]
+EXIT save 0 end=05:41:06 others_end=[8]
+PRG0_SAVE_PASS {"dayEndSame":true,"callNoSaveChange":true,"noPrg2Key":true,"detailDict":true,"midGameSame":true,"oldSaveLoads":true,"oldSaveOrigKept":true,"oldSaveDictShown":true,"oldSaveSameAsNative":true}
+PRG2_SIZES {"html": {"base": 51809772, "new": 51772984, "diff": -36788}, "engine": {"base": 24689136, "new": 24652348, "diff": -36788}}
+PRG2_LANE_B_DONE 05:41:06

@@ -1,0 +1,57 @@
+{
+ "dict": "prg2-d2.1",
+ "existing": {
+  "meanings": 415,
+  "variants": 1035
+ },
+ "added": {
+  "meanings": 50,
+  "variants": 353
+ },
+ "invalid": 0,
+ "dupRejected": {
+  "exact": 0,
+  "slot": 0,
+  "order": 0,
+  "jaccard": 0
+ },
+ "existingDupPairs": {
+  "withinRule": 1350,
+  "crossRule": 0
+ },
+ "near": {
+  "clusters": 205,
+  "members": 825,
+  "pairs": 1350,
+  "existingPairs": 1350,
+  "newInClusters": 0
+ },
+ "rejected": 1004,
+ "proposed": {
+  "meanings": 144,
+  "variants": 1263
+ },
+ "dirs": {
+  "新": {
+   "meanings": 30,
+   "variants": 526
+  },
+  "新2": {
+   "meanings": 114,
+   "variants": 737
+  }
+ },
+ "registered": 1388,
+ "meaningCodes": 465,
+ "byFamily": {
+  "R": 270,
+  "G": 7,
+  "O": 2,
+  "S": 74
+ },
+ "meaningsByFamily": {
+  "G": 7,
+  "O": 1,
+  "S": 42
+ }
+}
