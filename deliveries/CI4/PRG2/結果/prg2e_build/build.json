@@ -1,12 +1,12 @@
 {
- "dict": "prg2-d2.5",
+ "dict": "prg2-d2.6",
  "existing": {
   "meanings": 415,
   "variants": 1035
  },
  "added": {
   "meanings": 45,
-  "variants": 360
+  "variants": 369
  },
  "invalid": 0,
  "dupRejected": {
@@ -29,7 +29,7 @@
  "rejected": 1065,
  "proposed": {
   "meanings": 144,
-  "variants": 1326
+  "variants": 1335
  },
  "dirs": {
   "新": {
@@ -50,17 +50,17 @@
   },
   "新5": {
    "meanings": 0,
-   "variants": 7
+   "variants": 16
   }
  },
  "overlay": {
-  "forbids": 57,
+  "forbids": 59,
   "drop": 38
  },
- "registered": 1395,
+ "registered": 1404,
  "meaningCodes": 460,
  "byFamily": {
-  "R": 287,
+  "R": 296,
   "G": 7,
   "O": 2,
   "S": 64
@@ -70,7 +70,7 @@
   "O": 1,
   "S": 37
  },
- "withForbids": 55,
+ "withForbids": 57,
  "rejectedByKind": {
   "上書き": 38,
   "版8(g1)": 68,

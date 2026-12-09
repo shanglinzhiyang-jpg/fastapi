@@ -1,0 +1,23 @@
+{
+ "hd": "headless172g",
+ "hd0": "headless172g0",
+ "replaced": 8,
+ "variantsNew": {
+  "f": 369,
+  "f0": 322
+ },
+ "onlyF": 47,
+ "removedTsv": [
+  "新4/文面_D44.tsv",
+  "新4/文面_D44追記.tsv",
+  "新5/文面_D45.tsv",
+  "新5/文面_D45b.tsv"
+ ],
+ "overlayKept": 72,
+ "overlaySkipped": 5,
+ "fbLines": 3,
+ "engineSha": {
+  "f": "229bdbe563faca80",
+  "f0": "051ee92f108d2d99"
+ }
+}
