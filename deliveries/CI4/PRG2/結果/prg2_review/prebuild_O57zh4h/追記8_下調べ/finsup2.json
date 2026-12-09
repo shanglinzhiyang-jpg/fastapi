@@ -1,0 +1,1062 @@
+[
+{
+"dir": "新",
+"v": "R.inside_jam/5",
+"rule": "inside_jam",
+"req": "",
+"sup": false,
+"safe": false,
+"text": "走者{runners}の場面。内角で詰まらせる打ち取り方が期待できるため、内角の{pitch}を選ぶ。",
+"old": "内角への詰まりが期待できる。内角の{pitch}を要求する。"
+},
+{
+"dir": "新",
+"v": "R.setup_fast/2",
+"rule": "setup_fast",
+"req": "",
+"sup": false,
+"safe": false,
+"text": "{count}。最後は遅い球で仕留める組み立てを候補にしており、いまは直球を見せておく。",
+"old": "遅い{finishPitch}を候補に設定。直球を見せる。"
+},
+{
+"dir": "新",
+"v": "R.bat_contact_vs_power/1",
+"rule": "bat_contact_vs_power",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "追い込んでも、この打者を空振りで仕留めるのは難しいと推定。弱い打球に打ち取れる{pitch}を選ぶ。",
+"old": "空振りだけで仕留めるのは難しいと推定。弱い打球を見込める{pitch}を使う。"
+},
+{
+"dir": "新",
+"v": "R.bat_contact_vs_power/4",
+"rule": "bat_contact_vs_power",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "弱い打球を打たせるため{pitch}を使う。{outs}の場面で、空振りだけで仕留めきるのは難しいと推定した。",
+"old": "空振りだけで仕留めるのは難しいと推定。弱い打球を見込める{pitch}を使う。"
+},
+{
+"dir": "新",
+"v": "R.bat_contact_vs_power/5",
+"rule": "bat_contact_vs_power",
+"req": "behind",
+"sup": true,
+"safe": false,
+"text": "ボール先行のカウント。空振りで決めにいくのは難しい打者と見て、打球を弱くできる{pitch}を投げる。",
+"old": "空振りだけで仕留めるのは難しいと推定。弱い打球を見込める{pitch}を使う。"
+},
+{
+"dir": "新",
+"v": "R.big_lead/1",
+"rule": "big_lead",
+"req": "behind",
+"sup": true,
+"safe": false,
+"text": "ボール先行だが、点差には余裕がある。四球を出さず、早めに決着をつけにいく。",
+"old": "点差に余裕がある。四球を避けて早い決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.big_lead/4",
+"rule": "big_lead",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "初球から四球を避けて、早めに決着をつけたい。点差に余裕のある展開だ。",
+"old": "点差に余裕がある。四球を避けて早い決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.low_ground/1",
+"rule": "low_ground",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "追い込んだ場面。低めに投げればゴロになりやすいと見て、{pitch}を低めに投げて打ち取る。",
+"old": "低めでゴロが見込める。低めの{pitch}で打ち取る。"
+},
+{
+"dir": "新",
+"v": "R.low_ground/2",
+"rule": "low_ground",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "低めの{pitch}を打たせて、ゴロで打ち取りにいく。{count}の今、低めならゴロが期待できる。",
+"old": "低めでゴロが見込める。低めの{pitch}で打ち取る。"
+},
+{
+"dir": "新",
+"v": "R.low_ground/5",
+"rule": "low_ground",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "初球から低めを突く。低めに集めればゴロが見込めるため、{pitch}で打ち取りにいく。",
+"old": "低めでゴロが見込める。低めの{pitch}で打ち取る。"
+},
+{
+"dir": "新",
+"v": "R.count_02_edge_finish/1",
+"rule": "count_02_edge_finish",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{count}で、ボール球を使える余裕がある。長打は避けたいので、際どいコースに{pitch}を投げて決着を狙う。",
+"old": "ボールを使える余裕があり長打の危険を抑えたい。際の{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.count_02_edge_finish/2",
+"rule": "count_02_edge_finish",
+"req": "prevResult=swing",
+"sup": true,
+"safe": false,
+"text": "前の球で空振りを奪い、ボールを使える余裕ができた。長打の危険を抑えるため、際の{pitch}で決めにいく。",
+"old": "ボールを使える余裕があり長打の危険を抑えたい。際の{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.count_02_edge_finish/4",
+"rule": "count_02_edge_finish",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "際の{pitch}で決着をつけにいく。走者{runners}で追い込み、ボールを使える余裕がある一方、長打は避けたい。",
+"old": "ボールを使える余裕があり長打の危険を抑えたい。際の{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.count_02_edge_finish/5",
+"rule": "count_02_edge_finish",
+"req": "prevResult=strike",
+"sup": true,
+"safe": false,
+"text": "前の球は見逃しのストライク。ボール球を使う余地はあるが長打は防ぎたいので、際どいところへ{pitch}を投げて決着を狙う。",
+"old": "ボールを使える余裕があり長打の危険を抑えたい。際の{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.run_first_twoouts/1",
+"rule": "run_first_twoouts",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "二死走者{runners}で追い込んだ。打者一人を打ち取れば終わる場面なので、仕留めにいく{pitch}を選ぶ。",
+"old": "二死のため併殺を狙う必要はない。打者を仕留める{pitch}を選ぶ。"
+},
+{
+"dir": "新",
+"v": "R.run_first_twoouts/2",
+"rule": "run_first_twoouts",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{count}、二死で一塁に走者。アウトをあと一つ取れば攻撃が終わるので、打者を仕留める{pitch}を選択する。",
+"old": "二死のため併殺を狙う必要はない。打者を仕留める{pitch}を選ぶ。"
+},
+{
+"dir": "新",
+"v": "R.run_first_twoouts/3",
+"rule": "run_first_twoouts",
+"req": "behind",
+"sup": true,
+"safe": false,
+"text": "打者を打ち取る{pitch}を投げる。ボール先行のカウントだが、二死なので必要なアウトは打者からの一つだけ。",
+"old": "二死のため併殺を狙う必要はない。打者を仕留める{pitch}を選ぶ。"
+},
+{
+"dir": "新",
+"v": "R.run_first_twoouts/4",
+"rule": "run_first_twoouts",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "二死で一塁に走者。打者一人を打ち取れば終わるので、初球から仕留めにいく{pitch}を選ぶ。",
+"old": "二死のため併殺を狙う必要はない。打者を仕留める{pitch}を選ぶ。"
+},
+{
+"dir": "新",
+"v": "R.abe_01_finish_shortcut/2",
+"rule": "abe_01_finish_shortcut",
+"req": "prevResult=strike",
+"sup": true,
+"safe": false,
+"text": "前の球は見逃しのストライク。ここで布石を積む必要はなく、{pitch}を使って積極的に打ち取りにいく。",
+"old": "布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。"
+},
+{
+"dir": "新",
+"v": "R.run_third_twoouts/1",
+"rule": "run_third_twoouts",
+"req": "two",
+"sup": false,
+"safe": true,
+"text": "三塁に走者を置いて二死、カウントは追い込んだ。打者を打ち取れば終わるので、後逸の危険にも気を配って{pitch}を選ぶ。",
+"old": "二死三塁では打者をアウトにすればイニングが終わる。後逸にも配慮して{pitch}を選ぶ。"
+},
+{
+"dir": "新",
+"v": "R.outside_contact/1",
+"rule": "outside_contact",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "2ストライクと追い込んだ。外角なら打球が弱くなる見込みがあり、外で打ち取りにいく。",
+"old": "外角で弱い打球が見込める。外角で打ち取る。"
+},
+{
+"dir": "新",
+"v": "R.outside_contact/2",
+"rule": "outside_contact",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "初球から外角を攻める。弱い打球に抑えられる見込みのあるコースで打ち取る。",
+"old": "外角で弱い打球が見込める。外角で打ち取る。"
+},
+{
+"dir": "新",
+"v": "R.outside_contact/3",
+"rule": "outside_contact",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{count}。外角に投げれば弱い当たりにとどめられる見込みなので、外角で打ち取る。",
+"old": "外角で弱い打球が見込める。外角で打ち取る。"
+},
+{
+"dir": "新",
+"v": "R.outside_contact/5",
+"rule": "outside_contact",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{outs}の場面。弱い打球が見込める外角を使い、そのコースで打者を打ち取る。",
+"old": "外角で弱い打球が見込める。外角で打ち取る。"
+},
+{
+"dir": "新",
+"v": "R.two_out_batter/1",
+"rule": "two_out_batter",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "二死、走者{runners}。進塁打を気にするより打者のアウトが大事で、打者を仕留める球を優先する。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新",
+"v": "R.two_out_batter/2",
+"rule": "two_out_batter",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "二死から追い込んだ。進塁よりも目の前の打者をアウトにすることを重く見て、仕留める球を選ぶ。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新",
+"v": "R.two_out_batter/3",
+"rule": "two_out_batter",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "二死で{count}。打者を打ち取ればイニングが終わる場面で、進塁打より打者のアウトを優先して仕留めにいく。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新",
+"v": "R.two_out_batter/4",
+"rule": "two_out_batter",
+"req": "r2",
+"sup": true,
+"safe": false,
+"text": "二死で走者は得点圏。ここは進塁打の心配より打者のアウトが重要で、打ち取る球を選ぶ。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新",
+"v": "R.two_out_batter/5",
+"rule": "two_out_batter",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "二死で迎えた打者への初球。進塁打を防ぐことより打者のアウトが重要で、仕留める球を優先する。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新",
+"v": "R.abe_02_edge_attack/1",
+"rule": "abe_02_edge_attack",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{count}。カウントの余裕を生かし、甘く入らない際の{pitch}で早めに仕留める。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新",
+"v": "R.abe_02_edge_attack/2",
+"rule": "abe_02_edge_attack",
+"req": "prevResult=swing",
+"sup": true,
+"safe": false,
+"text": "前の球で空振りを奪った。追い込んだ今、甘くならない際への{pitch}で早めに勝負を決める。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新",
+"v": "R.abe_02_edge_attack/3",
+"rule": "abe_02_edge_attack",
+"req": "prevResult=strike",
+"sup": true,
+"safe": false,
+"text": "前の球は見逃しのストライク。追い込んだこのカウントのうちに、甘くならない際へ{pitch}を投げて早めに決着をつける。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新",
+"v": "R.score_lead_three_empty/2",
+"rule": "score_lead_three_empty",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "追い込んだ場面で走者はいない。単打の失点への影響は小さいので、長打に注意しながら{pitch}で早めに打ち取る。",
+"old": "走者がいないため単打の失点影響は比較的小さい。長打リスクを抑えつつ{pitch}で早めのアウトを狙う。"
+},
+{
+"dir": "新",
+"v": "R.abe_32_attack_control/1",
+"rule": "abe_32_attack_control",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "走者{runners}でフルカウント。四球を出さず、打ち取れる見込みが高い{pitch}で勝負を決める。",
+"old": "フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.abe_32_attack_control/2",
+"rule": "abe_32_attack_control",
+"req": "prevResult=foul",
+"sup": true,
+"safe": false,
+"text": "前の球はファウル。フルカウントから四球を避けつつ、打ち取る見込みの高い{pitch}で決着をつける。",
+"old": "フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.fatigue_count/1",
+"rule": "fatigue_count",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{inning}、投手の球数がかさみ疲労が気になる。この打者との勝負は早めに決着させたい。",
+"old": "球数が増え疲労が懸念される。早めの決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.fatigue_count/2",
+"rule": "fatigue_count",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "初球から早めの決着を狙う。投手の球数が増え、疲れが懸念されるため。",
+"old": "球数が増え疲労が懸念される。早めの決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.sat_probe_value_limit/1",
+"rule": "sat_probe_value_limit",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "追い込んだ今、これ以上観察を続けても得るものは小さい。{pitch}で決着をつけにいく。",
+"old": "これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "R.sat_probe_value_limit/2",
+"rule": "sat_probe_value_limit",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{count}の場面。これ以上観察を重ねる利点は小さく、{pitch}で打者との決着を狙う。",
+"old": "これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。"
+},
+{
+"dir": "新",
+"v": "C.two_whiff/1",
+"rule": "two_strike_chase,best_whiff",
+"req": "two",
+"sup": false,
+"safe": true,
+"text": "{count}と追い込んだ。空振りが見込める{pitch}を、勝負を決める一球に使う。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.two_whiff/3",
+"rule": "two_strike_chase,best_whiff",
+"req": "two",
+"sup": false,
+"safe": true,
+"text": "走者{runners}、カウントは2ストライク。{pitch}なら空振りが取れる見込みがあり、これで決めにいく。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.c02_edge/1",
+"rule": "count_02_edge_finish,abe_02_edge_attack",
+"req": "cnt=0-2",
+"sup": false,
+"safe": true,
+"text": "{count}と追い込み、ボール球を使える余裕がある。甘くならない際への{pitch}で決着を狙う。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.c02_edge/2",
+"rule": "count_02_edge_finish,abe_02_edge_attack",
+"req": "prevResult=swing,cnt=0-2",
+"sup": false,
+"safe": true,
+"text": "前の球の空振りで{count}。カウントに余裕があるので、際いっぱいの{pitch}で早めに仕留めにいく。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.c02_edge/3",
+"rule": "count_02_edge_finish,abe_02_edge_attack",
+"req": "prevResult=foul,cnt=0-2",
+"sup": false,
+"safe": true,
+"text": "前の球はファウルで{count}。長打を避けるため甘いコースは使わず、際の{pitch}で打ち取りにいく。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.c02_edge/4",
+"rule": "count_02_edge_finish,abe_02_edge_attack",
+"req": "cnt=0-2",
+"sup": false,
+"safe": true,
+"text": "{outs}、{count}と打者を追い込んだ。ボールにしてもよい余裕を生かし、際に{pitch}を投げて勝負を決める。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.c02_edge/5",
+"rule": "count_02_edge_finish,abe_02_edge_attack",
+"req": "cnt=0-2",
+"sup": false,
+"safe": true,
+"text": "走者{runners}で{count}です。追い込んだ余裕から甘い球は避け、際への{pitch}で決着をつけにいきます。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.full/1",
+"rule": "abe_32_attack_control,full_count_balance",
+"req": "cnt=3-2",
+"sup": false,
+"safe": true,
+"text": "フルカウントまで来た。四球は避けたいので、ここは{pitch}で勝負を決めにいく。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.full/2",
+"rule": "abe_32_attack_control,full_count_balance",
+"req": "cnt=3-2",
+"sup": false,
+"safe": true,
+"text": "{outs}でフルカウント。四球を避けながら、{pitch}で決着をつけにいく。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.full/4",
+"rule": "abe_32_attack_control,full_count_balance",
+"req": "prevResult=foul,cnt=3-2",
+"sup": false,
+"safe": true,
+"text": "前の球はファウルで、カウントはフルカウント。四球を避けつつ、{pitch}で打ち取りにいく。",
+"old": ""
+},
+{
+"dir": "新",
+"v": "C.c01_shortcut/2",
+"rule": "abe_01_finish_shortcut",
+"req": "cnt=0-1",
+"sup": true,
+"safe": false,
+"text": "{outs}、{count}。遠回りの配球を重ねるより、いまの{pitch}で打ち取りにいく方を選ぶ。",
+"old": "布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。"
+},
+{
+"dir": "新",
+"v": "C.c01_shortcut/3",
+"rule": "abe_01_finish_shortcut",
+"req": "prevResult=foul,cnt=0-1",
+"sup": true,
+"safe": false,
+"text": "前の球はファウルで{count}。ここは布石を挟まずに、{pitch}で積極的に打ち取る。",
+"old": "布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。"
+},
+{
+"dir": "新2",
+"v": "S.abe_finish/1",
+"rule": "abe_finish",
+"req": "cStyle=1",
+"sup": true,
+"safe": false,
+"text": "早めの勝負を重んじるリード。決め球が通用する状態にあるので、早い決着を狙う。",
+"old": "決め球が通用する状態のため早期決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "S.abe_finish/3",
+"rule": "abe_finish",
+"req": "two,cStyle=1",
+"sup": true,
+"safe": true,
+"text": "2ストライクと追い込み、決め球が通用する状態なので、早めの勝負を軸にした組み立てで決着をつけにいく。",
+"old": "決め球が通用する状態のため早期決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "S.yan_twoout/2",
+"rule": "yan_twoout_no_dp",
+"req": "cStyle=10",
+"sup": true,
+"safe": false,
+"text": "{count}。二死なので一つのアウトで足りる。守備の活用を重んじ、打者を打ち取りやすい{pitch}を選ぶ。",
+"old": "二死のため併殺ではなく、打者をアウトにしやすい{pitch}を選ぶ。"
+},
+{
+"dir": "新2",
+"v": "S.sat_settle/2",
+"rule": "sat_probe_value_limit",
+"req": "cStyle=12",
+"sup": true,
+"safe": false,
+"text": "{outs}。仮説の更新のために観察を続けても利点は小さい。ここは{pitch}で勝負を決めにいく。",
+"old": "これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "S.sat_settle/3",
+"rule": "sat_probe_value_limit",
+"req": "close,late,cStyle=12",
+"sup": true,
+"safe": false,
+"text": "終盤の接戦なので、仮説の更新型のリードでも、観察を重ねる利点は乏しく、{pitch}で決着をつけにいく。",
+"old": "これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "S.sat_settle/4",
+"rule": "sat_probe_value_limit",
+"req": "cStyle=12",
+"sup": true,
+"safe": false,
+"text": "走者{runners}の場面です。これ以上観察する利点は小さいので、仮説の更新はここで区切り、{pitch}で決着を狙います。",
+"old": "これ以上の観察で得られる利点が小さいため、{pitch}で決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "S.abe_edge/1",
+"rule": "abe_02_edge_attack",
+"req": "two,cStyle=1",
+"sup": true,
+"safe": true,
+"text": "早めの勝負を重んじるリード。2ストライクを取った今のうちに、甘く入らない際を{pitch}で突き、打者を仕留めにいく。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新2",
+"v": "S.abe_edge/3",
+"rule": "abe_02_edge_attack",
+"req": "two,cStyle=1",
+"sup": true,
+"safe": true,
+"text": "走者{runners}、打者は追い込まれている。早めの勝負を軸に、甘いコースは避けつつ、際を突く{pitch}で一気に決めにいく。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新2",
+"v": "S.abe_edge/4",
+"rule": "abe_02_edge_attack",
+"req": "two,cStyle=1",
+"sup": true,
+"safe": true,
+"text": "{outs}で2ストライクです。早めの勝負を重んじる捕手として、ここで勝負を決めるため、甘く入らない際へ{pitch}を求めます。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新2",
+"v": "S.abe_shortcut/1",
+"rule": "abe_01_finish_shortcut",
+"req": "ahead,cStyle=1",
+"sup": true,
+"safe": false,
+"text": "早めの勝負を重んじるリード。ストライク先行の今、遠回りの布石は要らないと見て、{pitch}で打ち取りにいく。",
+"old": "布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。"
+},
+{
+"dir": "新2",
+"v": "S.abe_shortcut/4",
+"rule": "abe_01_finish_shortcut",
+"req": "cStyle=1",
+"sup": true,
+"safe": false,
+"text": "{outs}の場面です。早めの勝負を重んじる捕手として、弱い当たりで打ち取れる見込みがある以上、回り道はせず{pitch}で勝負します。",
+"old": "布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。"
+},
+{
+"dir": "新2",
+"v": "S.abe_nowaste/1",
+"rule": "abe_no_waste",
+"req": "two,cStyle=1",
+"sup": false,
+"safe": true,
+"text": "早めの勝負を重んじるリード。2ストライクまで来たので、意味の薄い遊び球は挟まず、そのまま決着をつけにいく。",
+"old": "無意味な遊び球を減らし打者と勝負する。"
+},
+{
+"dir": "新2",
+"v": "S.abe_nowaste/3",
+"rule": "abe_no_waste",
+"req": "two,cStyle=1",
+"sup": false,
+"safe": true,
+"text": "走者{runners}で2ストライク。早めの勝負を軸にした組み立てで、外すだけの球に頼らず、この打者を打ち取りにいく。",
+"old": "無意味な遊び球を減らし打者と勝負する。"
+},
+{
+"dir": "新2",
+"v": "S.abe_full/3",
+"rule": "abe_32_attack_control",
+"req": "cnt=3-2,cStyle=1",
+"sup": true,
+"safe": true,
+"text": "走者{runners}でフルカウント。早めの勝負を軸にした組み立てで、四球のリスクと打ち取る見込みの両方をにらみ、{pitch}で勝負を決めにいく。",
+"old": "フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "S.abe_full/4",
+"rule": "abe_32_attack_control",
+"req": "cnt=3-2,cStyle=1",
+"sup": true,
+"safe": true,
+"text": "{outs}でフルカウントです。早めの勝負を重んじる捕手として、ボール球で逃げることはせず、打ち取れる見込みの高い{pitch}で決着を狙います。",
+"old": "フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "S.tan_out/2",
+"rule": "tan_no_setup_high_leverage",
+"req": "prevResult=ball,close,late,cStyle=2",
+"sup": true,
+"safe": false,
+"text": "前の球はボール球になり、終盤の接戦のここは、前球の伏線型のリードとして意識づけを続けたいところだが、このアウト一つを優先して{pitch}で打ち取りにいく。",
+"old": "ここでは意識誘導を続けるより目の前のアウトが重要。{pitch}で勝負する。"
+},
+{
+"dir": "新2",
+"v": "S.nis_route/4",
+"rule": "nis_route",
+"req": "cStyle=11",
+"sup": false,
+"safe": false,
+"text": "{outs}の場面です。アウトから逆算し、打ち取るまでの組み立てを複数比べたうえで、リスクの小さい経路を選びます。",
+"old": "複数の配球経路を比較して安全な経路を選ぶ。"
+},
+{
+"dir": "新2",
+"v": "R.bat_contact_vs_power/105",
+"rule": "bat_contact_vs_power",
+"req": "behind",
+"sup": true,
+"safe": false,
+"text": "ボール先行のカウントで、空振りで決めにいくのは難しい打者と見て、打球を弱くできる{pitch}を投げる。",
+"old": "空振りだけで仕留めるのは難しいと推定。弱い打球を見込める{pitch}を使う。"
+},
+{
+"dir": "新2",
+"v": "R.big_lead/101",
+"rule": "big_lead",
+"req": "behind",
+"sup": true,
+"safe": false,
+"text": "ボール先行だが点差には余裕があるので、四球を避けて早めに決着をつけにいく。",
+"old": "点差に余裕がある。四球を避けて早い決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "R.low_ground/101",
+"rule": "low_ground",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "追い込んだ場面で、低めに投げればゴロになりやすいと見て、{pitch}を低めに投げて打ち取る。",
+"old": "低めでゴロが見込める。低めの{pitch}で打ち取る。"
+},
+{
+"dir": "新2",
+"v": "R.low_ground/105",
+"rule": "low_ground",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "低めに集めればゴロが見込めるため、初球から低めを突いて{pitch}で打ち取りにいく。",
+"old": "低めでゴロが見込める。低めの{pitch}で打ち取る。"
+},
+{
+"dir": "新2",
+"v": "R.count_02_edge_finish/102",
+"rule": "count_02_edge_finish",
+"req": "prevResult=swing",
+"sup": true,
+"safe": false,
+"text": "前の球で空振りを奪ってボールを使える余裕ができたので、長打の危険を抑えるため、際の{pitch}で決めにいく。",
+"old": "ボールを使える余裕があり長打の危険を抑えたい。際の{pitch}で決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "R.count_02_edge_finish/105",
+"rule": "count_02_edge_finish",
+"req": "prevResult=strike",
+"sup": true,
+"safe": false,
+"text": "ボール球を使う余地はあるが長打は防ぎたいので、際どいところへ{pitch}を投げて決着を狙う。前の球は見逃しのストライクだった。",
+"old": "ボールを使える余裕があり長打の危険を抑えたい。際の{pitch}で決着を狙う。"
+},
+{
+"dir": "新2",
+"v": "R.run_first_twoouts/101",
+"rule": "run_first_twoouts",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "二死走者{runners}で追い込み、打者一人を打ち取れば終わる場面なので、仕留めにいく{pitch}を選ぶ。",
+"old": "二死のため併殺を狙う必要はない。打者を仕留める{pitch}を選ぶ。"
+},
+{
+"dir": "新2",
+"v": "R.run_first_twoouts/104",
+"rule": "run_first_twoouts",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "二死で一塁に走者がいるが、打者一人を打ち取れば終わるので、初球から仕留めにいく{pitch}を選ぶ。",
+"old": "二死のため併殺を狙う必要はない。打者を仕留める{pitch}を選ぶ。"
+},
+{
+"dir": "新2",
+"v": "R.abe_01_finish_shortcut/102",
+"rule": "abe_01_finish_shortcut",
+"req": "prevResult=strike",
+"sup": true,
+"safe": false,
+"text": "前の球で見逃しのストライクを取り、ここは布石を積む必要はないと見て、{pitch}を使って積極的に打ち取りにいく。",
+"old": "布石を重ねる必要はないと判断。今の{pitch}で積極的にアウトを狙う。"
+},
+{
+"dir": "新2",
+"v": "R.outside_contact/101",
+"rule": "outside_contact",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "2ストライクと追い込み、外角なら打球が弱くなる見込みがあるので、外で打ち取りにいく。",
+"old": "外角で弱い打球が見込める。外角で打ち取る。"
+},
+{
+"dir": "新2",
+"v": "R.two_out_batter/102",
+"rule": "two_out_batter",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "二死から追い込み、進塁よりも目の前の打者をアウトにすることを重く見て、仕留める球を選ぶ。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新2",
+"v": "R.two_out_batter/104",
+"rule": "two_out_batter",
+"req": "r2",
+"sup": true,
+"safe": false,
+"text": "二死で走者は得点圏だが、ここは進塁打の心配より打者のアウトが重要なので、打ち取る球を選ぶ。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新2",
+"v": "R.two_out_batter/105",
+"rule": "two_out_batter",
+"req": "first",
+"sup": true,
+"safe": false,
+"text": "二死で迎えた打者への初球は、進塁打を防ぐことより打者のアウトが重要なので、仕留める球を優先する。",
+"old": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。"
+},
+{
+"dir": "新2",
+"v": "R.abe_02_edge_attack/101",
+"rule": "abe_02_edge_attack",
+"req": "",
+"sup": true,
+"safe": false,
+"text": "{count}のここは、カウントの余裕を生かし、甘く入らない際の{pitch}で早めに仕留める。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新2",
+"v": "R.abe_02_edge_attack/102",
+"rule": "abe_02_edge_attack",
+"req": "prevResult=swing",
+"sup": true,
+"safe": false,
+"text": "前の球で空振りを奪って追い込んだので、甘くならない際への{pitch}で早めに勝負を決める。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新2",
+"v": "R.abe_02_edge_attack/103",
+"rule": "abe_02_edge_attack",
+"req": "prevResult=strike",
+"sup": true,
+"safe": false,
+"text": "前の球で見逃しのストライクを取り、追い込んだこのカウントのうちに、甘くならない際へ{pitch}を投げて早めに決着をつける。",
+"old": "追い込んだ優位性を生かし、甘くならない際の{pitch}で早めに仕留める。"
+},
+{
+"dir": "新2",
+"v": "R.score_lead_three_empty/102",
+"rule": "score_lead_three_empty",
+"req": "two",
+"sup": true,
+"safe": true,
+"text": "追い込んだ場面で走者はおらず、単打の失点への影響は小さいので、長打に注意しながら{pitch}で早めに打ち取る。",
+"old": "走者がいないため単打の失点影響は比較的小さい。長打リスクを抑えつつ{pitch}で早めのアウトを狙う。"
+},
+{
+"dir": "新2",
+"v": "R.abe_32_attack_control/102",
+"rule": "abe_32_attack_control",
+"req": "prevResult=foul",
+"sup": true,
+"safe": false,
+"text": "フルカウントから四球を避けつつ、打ち取る見込みの高い{pitch}で決着をつける。前の球はファウルだった。",
+"old": "フルカウントで四球を避けつつ、打ち取れる見込みの高い{pitch}で決着を狙う。"
+},
+{
+"dir": "新3",
+"v": "R.ahead_attack/201",
+"rule": "ahead_attack",
+"req": "two",
+"sup": false,
+"safe": true,
+"text": "ストライク先行で追い込んだので、主導権を握ったまま{pitch}で勝負を決めにいく。",
+"old": "ストライク先行で投手有利。{pitch}で早めに追い込む。"
+},
+{
+"dir": "新3",
+"v": "R.abe_ahead/201",
+"rule": "abe_ahead",
+"req": "two",
+"sup": false,
+"safe": true,
+"text": "ストライク先行のカウントを生かし、2ストライクから{pitch}で打ち取りにいく。",
+"old": "先行カウントの優位を生かし{pitch}で早めに追い込む。"
+},
+{
+"dir": "新4",
+"v": "S.tan_finish/311",
+"rule": "tan_finish",
+"req": "prevResult=swing,cStyle=2",
+"sup": true,
+"safe": false,
+"text": "前の球は空振りで、前球の伏線を重んじるリードとして、ここまで重ねた布石を土台に、投手の主武器で決めにいく。",
+"old": "これまでの布石から{finishPitch}へ移行する。"
+},
+{
+"dir": "新4",
+"v": "R.nis_finish/301",
+"rule": "nis_finish",
+"req": "ahead",
+"sup": true,
+"safe": false,
+"text": "ストライク先行で追い込んだので、打ち取りたい結果から逆算し、投手の主武器で勝負する。",
+"old": "打ち取りたい結果から{finishPitch}を先に設定する。"
+},
+{
+"dir": "新4",
+"v": "R.nis_finish/302",
+"rule": "nis_finish",
+"req": "cnt=2-2",
+"sup": true,
+"safe": true,
+"text": "{count}まで来たところで、打ち取りたい結果から逆算し、投手の主武器で決めにいく。",
+"old": "打ち取りたい結果から{finishPitch}を先に設定する。"
+},
+{
+"dir": "新4",
+"v": "R.nis_finish/303",
+"rule": "nis_finish",
+"req": "cnt=3-2",
+"sup": true,
+"safe": true,
+"text": "フルカウントでも、打ち取りたい結果から逆算して、最後は投手の主武器で勝負する。",
+"old": "打ち取りたい結果から{finishPitch}を先に設定する。"
+},
+{
+"dir": "新6",
+"v": "R.change_to_break/331",
+"rule": "change_to_break",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライク先行のうちに、変化球の{pitch}を選んで打ち取りにいく。",
+"old": "緩い球を見せた後。異なる変化方向の{pitch}を使う。"
+},
+{
+"dir": "新6",
+"v": "R.slow_again/331",
+"rule": "slow_again",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライク先行のうちに、球速の遅い球で攻めて打ち取りにいく。",
+"old": "緩い球への対応が遅れていると推定。緩い球を継続する。"
+},
+{
+"dir": "新6",
+"v": "R.slow_again/334",
+"rule": "slow_again",
+"req": "cnt=2-2",
+"sup": false,
+"safe": true,
+"text": "{count}と追い込んだこの場面で、球速の遅い球で打ち取りにいく。",
+"old": "緩い球への対応が遅れていると推定。緩い球を継続する。"
+},
+{
+"dir": "新6",
+"v": "R.fast_to_fork/331",
+"rule": "fast_to_fork",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライク先行のうちに、落差のあるフォークを選んで打ち取りにいく。",
+"old": "直球を意識させた後。フォークで速度と落差を利用する。"
+},
+{
+"dir": "新6",
+"v": "R.fork_to_fast/331",
+"rule": "fork_to_fast",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライクが先行しているうちに、直球で押して打ち取りにいく。",
+"old": "フォークを見せた後。直球でタイミングを変える。"
+},
+{
+"dir": "新6",
+"v": "R.slider_to_fast/331",
+"rule": "slider_to_fast",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライク先行のうちに、直球で力勝負を挑んで打ち取りにいく。",
+"old": "横の変化を見せた後。直球で軌道を変える。"
+},
+{
+"dir": "新6",
+"v": "R.curve_to_fast/331",
+"rule": "curve_to_fast",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライク先行のうちに、球速のある直球を選んで打ち取りにいく。",
+"old": "緩いカーブを見せた後。直球で速度差をつける。"
+},
+{
+"dir": "新6",
+"v": "R.inside_to_outside/331",
+"rule": "inside_to_outside",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライクが先行しているうちに、外角へ要求して打ち取りにいく。",
+"old": "内角を意識させた後。外角で打点をずらす。"
+},
+{
+"dir": "新6",
+"v": "R.high_to_low/331",
+"rule": "high_to_low",
+"req": "ahead",
+"sup": false,
+"safe": false,
+"text": "ストライクが先行したこの場面で、低めを突いて打ち取りにいく。",
+"old": "高めを見せた後。低めで目線を変える。"
+},
+{
+"dir": "新6",
+"v": "R.high_to_low/333",
+"rule": "high_to_low",
+"req": "cnt=1-1",
+"sup": false,
+"safe": false,
+"text": "{count}の平行カウントで、低めを狙って打ち取りにいく。",
+"old": "高めを見せた後。低めで目線を変える。"
+},
+{
+"dir": "新6",
+"v": "R.high_to_low/334",
+"rule": "high_to_low",
+"req": "cnt=2-2",
+"sup": false,
+"safe": true,
+"text": "{count}と追い込んだところで、低めを突いて勝負を決めにいく。",
+"old": "高めを見せた後。低めで目線を変える。"
+},
+{
+"dir": "新6",
+"v": "R.tan_finish/313",
+"rule": "tan_finish",
+"req": "cnt=2-2",
+"sup": true,
+"safe": true,
+"text": "{count}と追い込んだこの場面で、布石を置く段階を終えて、投手の主武器で決めにいく。",
+"old": "これまでの布石から{finishPitch}へ移行する。"
+},
+{
+"dir": "新6",
+"v": "R.slow_again/335",
+"rule": "slow_again",
+"req": "cnt=3-2",
+"sup": false,
+"safe": true,
+"text": "フルカウントでも、球速の遅い球を選んで、この打者を打ち取りにいく。",
+"old": "緩い球への対応が遅れていると推定。緩い球を継続する。"
+},
+{
+"dir": "新6",
+"v": "R.slider_to_fast/335",
+"rule": "slider_to_fast",
+"req": "cnt=3-2",
+"sup": false,
+"safe": true,
+"text": "フルカウントまで来たところで、直球で力勝負を挑み、この打者を打ち取りにいく。",
+"old": "横の変化を見せた後。直球で軌道を変える。"
+}
+]

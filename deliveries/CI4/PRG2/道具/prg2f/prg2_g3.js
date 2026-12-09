@@ -127,7 +127,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   // 掃く規則：既存の文面に照らしのビットか、選ばない・条件つきの除外の物がある規則
   const fbKeys = typeof PRG2_TPL_FB !== 'undefined' ? new Set(Object.keys(PRG2_TPL_FB)) : new Set();
   const rules = []; for (const [code, R] of X.rules) { const ts = R.rule[6].map(tp => X.tpl.get(tp[0])).filter(Boolean); if (ts.some(T => prg2ClaimMask(X, T.text) || PRG2_SKIP_TPL.has(T.id) || fbKeys.has(T.id))) rules.push(code); }
-  const res = { toolVer: 'D45', toolSub: 'D46', add6: 1, rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, badForced: 0, selBad: 0, hide: 0, recShown: 0, byRule: {}, ex: [], selEx: [],
+  const res = { toolVer: 'D45', toolSub: 'D46', add6: 1, rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, badForced: 0, selBad: 0, hide: 0, recShown: 0, byRule: {}, ex: [], selEx: [], hideBy: {}, hcBad: 0, hcEx: [],   // D46 の追記 8（審査 4 回目の軽 2）：断りの文の原因の印 hc ごとの数と、印の照らしに合わない数（合格は 0）
     d46: { f1: 0, pv2Out0: 0, pv2Out1: 0, pv2Non: 0, relT: 0, relF: 0, priNone: 0, priDiff: 0, priSame: 0, slowPrevS: 0, slowPrevN: 0, firstF: 0, firstL: 0, lastF1: 0 }, lastUnverified: [] };
   // D46：表にあって LVER（式で確かめた条件）に無い前の球の条件（しぼらずに掃く）
   { const u = new Set(); for (const code of rules) for (const c of (X.rules.get(code).rule[4] || [])) if (LASTC.has(c) && !LVER.has(c)) u.add(c); res.lastUnverified = [...u].sort(); }
@@ -169,7 +169,14 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
               if (priR) { if (!pri) d.priNone++; else if (pri.includes(tgt)) d.priSame++; else d.priDiff++; } if (slowR && pv) { if (PT_M[pv.t] && PT_M[pv.t][0] <= -8) d.slowPrevS++; else d.slowPrevN++; } if (firstR) { if (n0 === 1) d.firstF++; else d.firstL++; } }
             const fk = n0 === 1 ? 'first' : 'later'; if (firstR) st.byFirst[fk][0]++;
             if (o.ok) { const s46 = D46(o.text, { ...c46, tpl: o.variantId }); if (s46.bad.length) { res.selBad++; st.selBad++; if (res.selEx.length < 20 && !res.selEx.some(e => e.v === o.variantId && e.kinds === s46.bad.join('+'))) res.selEx.push({ code, v: o.variantId, kinds: s46.bad.join('+'), pv, pv2, rel, pri, cnt: [cb0, cs0], text: o.text }); } continue; }   // D46：参考（選ばれた文の (p6)〜(p12)）
-            if (o.hidden) { res.hide++; st.hide++; continue; }   // D46 の追記 6：断りの文（記録の文を出さない。主張は無い）
+            if (o.hidden) { res.hide++; st.hide++;   // D46 の追記 6：断りの文（記録の文を出さない。主張は無い）
+              // D46 の追記 8（審査 4 回目の軽 2・軽 3。試験の前。厳しくする向き）：印 hc を道ごとに数え、印が規則の形と合うかを照らす（G3 は差し込みの値がそろう形だけなので道は skip だけ）
+              { const hk = o.why + ':' + (o.hc || '?'); res.hideBy[hk] = (res.hideBy[hk] || 0) + 1; const tags = String(o.hc || '').split('+').filter(Boolean), hb = [];
+                if (o.why !== 'skip') hb.push('why'); if (!tags.length) hb.push('empty');
+                for (const tg of tags) { if (tg === 'skip') { if (!R.rule[6].some(tp => PRG2_SKIP_TPL.has(tp[0]))) hb.push('skip?'); } else if (tg === 'guard' || tg === 'last') { if (!lastR) hb.push(tg + '?'); if (tg === 'guard' && !(F && (F.pF || F.pF2 || F.pFany))) hb.push('guardNoForced?'); }
+                  else if (tg === 'flag') { if (!R.rule[6].some(tp => fbOf(tp))) hb.push('flag?'); } else if (tg !== 'claim') hb.push('unk:' + tg); }
+                if (hb.length) { res.hcBad++; if (res.hcEx.length < 12) res.hcEx.push({ code, hc: o.hc, why: o.why, hb, f1, cnt: [cb0, cs0] }); } }
+              continue; }
             if (o.why === 'skip') { res.skip++; st.skip++; } else { res.slots++; st.slots++; }
             const k5 = p5(o.text, ph, x, pv, A, o.variantId, T.id, c46); if (o.why === 'skip') { k5.push('recShown'); res.recShown++; st.recShown++; }   // D46 の追記 6（審査 2 回目の直し案 1）：候補が全部外れた行で記録の文（外した文面）が出たら bad
             if (!k5.length) continue;
@@ -189,6 +196,6 @@ if (require.main === module) (async () => {
   const r0 = await H.run({ command: 'newSeason', args: { team: 'G' } }); if (!r0 || r0.ok === false) throw new Error('newSeason');
   const g3 = H.ev(G3_SRC);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), ...g3 }, null, 1));
-  console.log('PRG2_G3', path.basename(hd), g3.toolSub, 'rules', g3.rules, 'goalOut', g3.goalOut, 'condOut', g3.condOut, 'forcedOnly', g3.forcedOnly, 'calls', g3.calls, 'skip', g3.skip, 'slots', g3.slots, 'hide', g3.hide, 'recShown', g3.recShown, 'bad', g3.bad, 'badForced', g3.badForced, 'selBad（参考）', g3.selBad, 'lastUnverified', JSON.stringify(g3.lastUnverified), 'd46', JSON.stringify(g3.d46), 'badRules', JSON.stringify(g3.badRules.map(r => [r.code, r.bad, r.kinds, r.badCnt])), 'ms', g3.ms);
+  console.log('PRG2_G3', path.basename(hd), g3.toolSub, 'rules', g3.rules, 'goalOut', g3.goalOut, 'condOut', g3.condOut, 'forcedOnly', g3.forcedOnly, 'calls', g3.calls, 'skip', g3.skip, 'slots', g3.slots, 'hide', g3.hide, 'recShown', g3.recShown, 'hideBy', JSON.stringify(g3.hideBy), 'hcBad', g3.hcBad, 'bad', g3.bad, 'badForced', g3.badForced, 'selBad（参考）', g3.selBad, 'lastUnverified', JSON.stringify(g3.lastUnverified), 'd46', JSON.stringify(g3.d46), 'badRules', JSON.stringify(g3.badRules.map(r => [r.code, r.bad, r.kinds, r.badCnt])), 'ms', g3.ms);
   process.exit(0);
 })().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });

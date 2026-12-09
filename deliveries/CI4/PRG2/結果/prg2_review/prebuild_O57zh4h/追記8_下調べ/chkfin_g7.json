@@ -1,0 +1,914 @@
+{
+ "games": 40,
+ "rows": 12803,
+ "shown": 37172,
+ "fin": {
+  "R.tan_setup/1": 80,
+  "R.tan_tunnel_setup/1": 53,
+  "OUTS-04-3": 19,
+  "FATIGUE-03-4": 3,
+  "R.high_to_low/333": 17,
+  "FATIGUE-03-1": 10,
+  "R.tan_setup/5": 26,
+  "R.slow_again/331": 3,
+  "SIDE-04-1": 49,
+  "R.outside_contact/2": 46,
+  "FATIGUE-03-2": 3,
+  "R.tan_tunnel_setup/3": 23,
+  "SIDE-04-3": 48,
+  "FATIGUE-03-3": 6,
+  "OUTS-04-4": 15,
+  "SETUP-04-4": 15,
+  "R.setup_cancel/21": 4,
+  "R.two_out_batter/104": 11,
+  "OUTS-04-5": 22,
+  "SETUP-06-2": 15,
+  "R.two_out_batter/105": 17,
+  "R.seq_finish_reserve/1": 126,
+  "R.inside_to_outside/331": 23,
+  "R.tan_setup/103": 13,
+  "SIDE-04-4": 38,
+  "R.setup_cancel/22": 14,
+  "SETUP-01-3": 8,
+  "XBAT-01-1": 31,
+  "SIDE-04-2": 35,
+  "XRUN-02-2": 15,
+  "FATIGUE-03-5": 2,
+  "SETUP-04-3": 11,
+  "OUTS-04-1": 17,
+  "SETUP-06-4": 18,
+  "R.fast_to_fork/331": 10,
+  "R.seq_finish_reserve/4": 12,
+  "OUTS-04-2": 21,
+  "SETUP-06-5": 14,
+  "XBAT-01-2": 28,
+  "R.run_first_twoouts/104": 9,
+  "SETUP-06-3": 14,
+  "R.setup_slow/21": 10,
+  "SETUP-04-5": 9,
+  "SETUP-04-2": 8,
+  "ABE-07": 46,
+  "SETUP-01-5": 9,
+  "R.high_to_low/331": 20,
+  "XSAFE-06-2": 3,
+  "R.fork_to_fast/331": 4,
+  "SIDE-04-5": 32,
+  "R.change_to_break/331": 5,
+  "SETUP-04-1": 10,
+  "HEIGHT-03-5": 7,
+  "R.low_ground/105": 8,
+  "R.big_lead/4": 26,
+  "XSAFE-06-1": 1,
+  "TAN-13": 29,
+  "SETUP-06-1": 10,
+  "R.slider_to_fast/331": 6,
+  "R.big_lead/101": 11,
+  "NOM-04": 4,
+  "XBAT-01-3": 40,
+  "R.curve_to_fast/331": 5,
+  "S.tan_setup/1": 10,
+  "XRUN-02-1": 14,
+  "S.tan_setup/2": 4,
+  "R.bat_contact_vs_power/105": 6,
+  "R.run_first_twoouts/3": 3,
+  "HEIGHT-03-4": 4,
+  "R.abe_01_finish_shortcut/102": 7,
+  "SETUP-01-1": 7,
+  "SETUP-01-2": 8,
+  "SETUP-01-4": 7,
+  "R.setup_high/1": 8,
+  "HEIGHT-03-1": 4,
+  "HEIGHT-03-3": 3,
+  "R.seq_finish_reserve/103": 5,
+  "NIS-02": 4,
+  "TSU-10": 5,
+  "R.nis_setup/1": 1,
+  "NIS-15": 1,
+  "HEIGHT-03-2": 2,
+  "TSU-04": 1,
+  "TSU-03": 3,
+  "S.nom_shape/5": 1,
+  "XSAFE-06-3": 1
+ },
+ "setup": {
+  "R.tan_tunnel_setup/3": 24,
+  "R.tan_setup/1": 34,
+  "R.tan_setup/5": 7,
+  "R.setup_fast/313": 33,
+  "TAN-10": 7,
+  "ABE-03": 83,
+  "TAN-07": 1,
+  "R.tan_tunnel_setup/1": 19,
+  "R.tan_risk/1": 5,
+  "R.setup_fast/314": 5,
+  "XSEQ-08-2": 4,
+  "S.nom_shape/5": 2,
+  "R.tan_finish/312": 2,
+  "S.tan_height/2": 13,
+  "ABE-12": 5,
+  "S.tan_setup/1": 7,
+  "S.tan_setup/2": 6,
+  "S.abe_weak/3": 2,
+  "XSEQ-08-1": 2,
+  "R.tan_setup/301": 6,
+  "XSEQ-08-3": 6,
+  "S.tan_finish/311": 1,
+  "S.tan_cycle/1": 4,
+  "R.tan_finish/311": 1,
+  "S.tan_out/2": 2,
+  "S.tan_memory/3": 1,
+  "S.tan_cycle/2": 1,
+  "TAN-05": 2
+ },
+ "finAll": {
+  "ABE-15|決着": 33,
+  "R.tan_setup/1|布石": 80,
+  "R.tan_tunnel_setup/1|布石": 53,
+  "OUTS-04-3|布石": 19,
+  "FATIGUE-03-4|布石": 3,
+  "WEAPON-03-3|決着": 13,
+  "WEAPON-03-4|決着": 10,
+  "R.best_whiff/2|決着": 3,
+  "FATIGUE-03-4|決着": 14,
+  "R.high_to_low/333|布石": 17,
+  "FATIGUE-03-2|決着": 10,
+  "R.tan_tunnel_setup/3|決着": 24,
+  "FATIGUE-03-1|布石": 10,
+  "R.tan_setup/5|布石": 26,
+  "OUTS-04-2|決着": 38,
+  "R.slow_again/331|布石": 3,
+  "SIDE-04-1|布石": 49,
+  "R.outside_contact/2|布石": 46,
+  "R.outside_contact/101|決着": 72,
+  "FATIGUE-03-3|決着": 20,
+  "FATIGUE-03-2|布石": 3,
+  "R.tan_tunnel_setup/3|布石": 23,
+  "SIDE-04-3|布石": 48,
+  "SIDE-04-4|決着": 35,
+  "FATIGUE-03-3|布石": 6,
+  "OUTS-04-4|布石": 15,
+  "SETUP-04-4|布石": 15,
+  "SETUP-06-5|決着": 16,
+  "R.fork_to_fast/331|決着": 18,
+  "R.ahead_attack/201|決着": 19,
+  "ABE-11|決着": 60,
+  "OUTS-04-4|決着": 35,
+  "R.setup_cancel/21|布石": 4,
+  "R.slider_to_fast/331|決着": 27,
+  "R.two_out_batter/104|布石": 11,
+  "OUTS-04-5|布石": 22,
+  "SETUP-06-2|布石": 15,
+  "SIDE-04-2|決着": 22,
+  "R.setup_slow/21|決着": 4,
+  "ABE-07|決着": 33,
+  "S.abe_finish/3|決着": 2,
+  "SIDE-04-1|決着": 40,
+  "R.seq_finish_reserve/103|決着": 15,
+  "R.seq_finish_reserve/1|決着": 39,
+  "R.change_to_break/331|決着": 20,
+  "R.tan_setup/1|決着": 34,
+  "R.tan_setup/5|決着": 7,
+  "R.slider_to_fast/335|決着": 6,
+  "FATIGUE-03-1|決着": 10,
+  "XRUN-02-2|決着": 9,
+  "R.curve_to_fast/331|決着": 10,
+  "R.inside_to_outside/331|決着": 56,
+  "SIDE-04-3|決着": 43,
+  "R.run_first_twoouts/101|決着": 22,
+  "XBAT-01-3|決着": 30,
+  "R.outside_contact/2|決着": 12,
+  "R.tan_setup/103|決着": 24,
+  "R.run_third_twoouts/1|決着": 3,
+  "SIDE-04-5|決着": 47,
+  "OUTS-04-3|決着": 23,
+  "OUTS-04-5|決着": 36,
+  "R.two_out_batter/102|決着": 52,
+  "OUTS-04-1|決着": 24,
+  "R.two_out_batter/105|布石": 17,
+  "R.seq_finish_reserve/1|布石": 126,
+  "R.count_02_edge_finish/102|決着": 5,
+  "R.inside_to_outside/331|布石": 23,
+  "R.high_to_low/331|決着": 36,
+  "R.tan_setup/103|布石": 13,
+  "SIDE-04-4|布石": 38,
+  "R.score_lead_three_empty/102|決着": 7,
+  "R.setup_cancel/22|布石": 14,
+  "SETUP-01-3|布石": 8,
+  "XBAT-01-1|布石": 31,
+  "R.fast_to_fork/331|決着": 24,
+  "SIDE-04-2|布石": 35,
+  "R.abe_02_edge_attack/103|決着": 6,
+  "XBAT-01-1|決着": 36,
+  "XRUN-02-1|決着": 17,
+  "R.high_to_low/334|決着": 17,
+  "XRUN-02-2|布石": 15,
+  "SETUP-01-1|決着": 11,
+  "R.two_out_batter/104|決着": 24,
+  "R.slow_again/331|決着": 12,
+  "FATIGUE-03-5|布石": 2,
+  "SETUP-06-3|決着": 12,
+  "SETUP-04-3|布石": 11,
+  "SETUP-04-5|決着": 5,
+  "OUTS-04-1|布石": 17,
+  "SETUP-06-4|布石": 18,
+  "R.fast_to_fork/331|布石": 10,
+  "R.seq_finish_reserve/4|布石": 12,
+  "R.bat_contact_vs_power/1|決着": 46,
+  "OUTS-04-2|布石": 21,
+  "SETUP-06-5|布石": 14,
+  "XBAT-01-2|布石": 28,
+  "R.abe_ahead/201|決着": 7,
+  "R.run_first_twoouts/104|布石": 9,
+  "R.tan_tunnel_setup/1|決着": 19,
+  "R.high_to_low/333|決着": 6,
+  "SETUP-04-1|決着": 3,
+  "XBAT-01-2|決着": 34,
+  "SETUP-06-3|布石": 14,
+  "R.setup_slow/21|布石": 10,
+  "SETUP-04-5|布石": 9,
+  "SETUP-04-2|布石": 8,
+  "ABE-07|布石": 46,
+  "SETUP-01-5|布石": 9,
+  "R.setup_cancel/24|決着": 12,
+  "XSAFE-06-1|決着": 4,
+  "R.high_to_low/331|布石": 20,
+  "XSAFE-06-2|布石": 3,
+  "R.fork_to_fast/331|布石": 4,
+  "XSEQ-08-2|決着": 4,
+  "R.seq_finish_reserve/4|決着": 3,
+  "SETUP-01-3|決着": 5,
+  "HEIGHT-03-2|決着": 3,
+  "R.low_ground/101|決着": 13,
+  "R.low_ground/105|決着": 5,
+  "R.bat_contact_vs_power/105|決着": 18,
+  "SIDE-04-5|布石": 32,
+  "FATIGUE-03-5|決着": 8,
+  "R.change_to_break/331|布石": 5,
+  "SETUP-04-1|布石": 10,
+  "HEIGHT-03-5|布石": 7,
+  "R.low_ground/105|布石": 8,
+  "R.big_lead/4|布石": 26,
+  "XSAFE-06-1|布石": 1,
+  "SETUP-06-2|決着": 9,
+  "TAN-13|布石": 29,
+  "SETUP-06-1|布石": 10,
+  "R.setup_cancel/22|決着": 11,
+  "R.slider_to_fast/331|布石": 6,
+  "R.big_lead/101|布石": 11,
+  "NOM-04|布石": 4,
+  "HEIGHT-03-3|決着": 5,
+  "S.nom_shape/5|決着": 2,
+  "XBAT-01-3|布石": 40,
+  "R.curve_to_fast/331|布石": 5,
+  "S.tan_setup/1|布石": 10,
+  "XRUN-02-1|布石": 14,
+  "S.tan_setup/2|布石": 4,
+  "WEAPON-03-2|決着": 7,
+  "R.bat_contact_vs_power/105|布石": 6,
+  "R.slow_again/335|決着": 2,
+  "SETUP-01-4|決着": 5,
+  "SETUP-01-2|決着": 4,
+  "R.run_first_twoouts/3|布石": 3,
+  "S.tan_setup/1|決着": 7,
+  "S.tan_setup/2|決着": 6,
+  "HEIGHT-03-4|布石": 4,
+  "SETUP-04-4|決着": 3,
+  "HEIGHT-03-5|決着": 3,
+  "R.abe_01_finish_shortcut/102|布石": 7,
+  "SETUP-01-1|布石": 7,
+  "SETUP-01-2|布石": 8,
+  "TAN-13|決着": 10,
+  "SETUP-01-4|布石": 7,
+  "R.setup_high/1|布石": 8,
+  "HEIGHT-03-1|布石": 4,
+  "HEIGHT-03-3|布石": 3,
+  "R.big_lead/101|決着": 9,
+  "SETUP-06-4|決着": 7,
+  "R.seq_finish_reserve/103|布石": 5,
+  "SETUP-04-2|決着": 4,
+  "R.setup_cancel/21|決着": 3,
+  "SETUP-06-1|決着": 9,
+  "SETUP-04-3|決着": 2,
+  "NIS-02|布石": 4,
+  "R.tsu_weapon/101|決着": 4,
+  "TSU-10|布石": 5,
+  "R.nis_setup/1|布石": 1,
+  "NIS-15|布石": 1,
+  "XSEQ-08-1|決着": 2,
+  "XSAFE-06-2|決着": 2,
+  "R.abe_02_edge_attack/102|決着": 2,
+  "WEAPON-03-5|決着": 12,
+  "WEAPON-03-1|決着": 8,
+  "XSEQ-08-3|決着": 6,
+  "JOH-07|決着": 47,
+  "HEIGHT-03-2|布石": 2,
+  "R.two_out_batter/105|決着": 4,
+  "S.tan_finish/311|決着": 1,
+  "SETUP-01-5|決着": 3,
+  "S.tan_out/2|決着": 2,
+  "HEIGHT-03-4|決着": 4,
+  "HEIGHT-03-1|決着": 6,
+  "R.run_first_twoouts/3|決着": 1,
+  "S.joh_finish/3|決着": 21,
+  "R.setup_high/1|決着": 3,
+  "NOM-04|決着": 1,
+  "TSU-04|布石": 1,
+  "R.tsu_secondary_setup/321|決着": 2,
+  "TSU-06|決着": 1,
+  "TSU-03|布石": 3,
+  "XSAFE-06-3|決着": 3,
+  "S.nom_shape/5|布石": 1,
+  "XSAFE-06-3|布石": 1
+ },
+ "setupAll": {
+  "R.tan_setup/1|布石": 80,
+  "R.tan_tunnel_setup/1|布石": 53,
+  "R.tan_tunnel_setup/3|決着": 24,
+  "R.tan_setup/5|布石": 26,
+  "ABE-12|布石": 20,
+  "ABE-03|布石": 39,
+  "R.tan_tunnel_setup/3|布石": 23,
+  "R.tan_setup/1|決着": 34,
+  "R.tan_setup/5|決着": 7,
+  "R.setup_fast/313|決着": 33,
+  "TAN-10|決着": 7,
+  "ABE-03|決着": 83,
+  "R.setup_fast/313|布石": 19,
+  "R.setup_fast/314|布石": 21,
+  "TAN-07|決着": 1,
+  "R.tan_tunnel_setup/1|決着": 19,
+  "R.tan_risk/1|決着": 5,
+  "R.setup_fast/314|決着": 5,
+  "TAN-07|布石": 2,
+  "S.abe_weak/3|布石": 7,
+  "XSEQ-08-2|決着": 4,
+  "R.tan_setup/301|布石": 11,
+  "S.nom_shape/5|決着": 2,
+  "S.tan_setup/1|布石": 10,
+  "S.tan_setup/2|布石": 4,
+  "R.tan_finish/312|決着": 2,
+  "S.tan_height/2|決着": 13,
+  "ABE-12|決着": 5,
+  "S.tan_setup/1|決着": 7,
+  "S.tan_setup/2|決着": 6,
+  "R.abe_01_finish_shortcut/102|布石": 7,
+  "S.tan_height/2|布石": 1,
+  "S.abe_weak/3|決着": 2,
+  "XSEQ-08-1|決着": 2,
+  "R.tan_setup/301|決着": 6,
+  "XSEQ-08-3|決着": 6,
+  "S.tan_finish/311|決着": 1,
+  "S.tan_cycle/1|決着": 4,
+  "R.tan_finish/311|決着": 1,
+  "S.tan_out/2|決着": 2,
+  "S.tan_memory/3|決着": 1,
+  "S.nom_shape/5|布石": 1,
+  "S.tan_cycle/2|決着": 1,
+  "S.tan_memory/2|布石": 1,
+  "TAN-05|決着": 2
+ },
+ "ex": {
+  "R.tan_setup/1": {
+   "text": "初球は、決め球とは違う軌道をまず見せておく。次の決め球を生かすための布石にする。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.tan_tunnel_setup/1": {
+   "text": "初球はストレートを見せておく。あとで投げる決め球との軌道の違いを生かすための一球になる。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "OUTS-04-3": {
+   "text": "状況：二死で進塁打より打者のアウトが重要／狙い：打者を仕留める球を優先する",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "FATIGUE-03-4": {
+   "text": "判断材料は「決め球の質が落ちていると推定」。方針は「別の有効球を選ぶ」。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.high_to_low/333": {
+   "text": "1ボール1ストライクの平行カウントで、低めを狙って打ち取りにいく。",
+   "before": "1-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "FATIGUE-03-1": {
+   "text": "決め球の質が落ちていると推定。別の有効球を選ぶ。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.tan_setup/5": {
+   "text": "ストライク先行のカウントで、決め球につなげる見せ球を入れる。先に異なる軌道を見せて、次の決め球を生かす。",
+   "before": "0-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.slow_again/331": {
+   "text": "ストライク先行のうちに、球速の遅い球で攻めて打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SIDE-04-1": {
+   "text": "外角で弱い打球が見込める。外角で打ち取る。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.outside_contact/2": {
+   "text": "初球から外角を攻める。弱い打球に抑えられる見込みのあるコースで打ち取る。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "FATIGUE-03-2": {
+   "text": "別の有効球を選ぶ。根拠：決め球の質が落ちていると推定。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "R.tan_tunnel_setup/3": {
+   "text": "ボール先行のカウントでも、決め球との軌道の差を使うために、先にストレートを見せておく。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SIDE-04-3": {
+   "text": "状況：外角で弱い打球が見込める／狙い：外角で打ち取る",
+   "before": "1-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "FATIGUE-03-3": {
+   "text": "状況：決め球の質が落ちていると推定／狙い：別の有効球を選ぶ",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "OUTS-04-4": {
+   "text": "判断材料は「二死で進塁打より打者のアウトが重要」。方針は「打者を仕留める球を優先する」。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SETUP-04-4": {
+   "text": "判断材料は「速球を決め球候補に設定」。方針は「緩い球で速度差を作る」。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.setup_cancel/21": {
+   "text": "前の球はファウルで、打者の反応が想定と違ったので、決め球の候補を考え直す。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.two_out_batter/104": {
+   "text": "二死で走者は得点圏だが、ここは進塁打の心配より打者のアウトが重要なので、打ち取る球を選ぶ。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "OUTS-04-5": {
+   "text": "着目点：二死で進塁打より打者のアウトが重要。選択方針：打者を仕留める球を優先する。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SETUP-06-2": {
+   "text": "決め球候補を再検討する。根拠：打者の反応が想定と異なった。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.two_out_batter/105": {
+   "text": "二死で迎えた打者への初球は、進塁打を防ぐことより打者のアウトが重要なので、仕留める球を優先する。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.seq_finish_reserve/1": {
+   "text": "初球から決め球は使わない。決め球を生かす条件がまだ整っていないので、先にストレートで投手側に流れを作る。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.inside_to_outside/331": {
+   "text": "ストライクが先行しているうちに、外角へ要求して打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.tan_setup/103": {
+   "text": "カウントはボール先行だが、次に使う決め球を生かすため、先に違う軌道の球を見せる。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SIDE-04-4": {
+   "text": "判断材料は「外角で弱い打球が見込める」。方針は「外角で打ち取る」。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.setup_cancel/22": {
+   "text": "前の球はボール球になり、反応が想定と異なったため、決め球候補を再検討する。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SETUP-01-3": {
+   "text": "状況：低めのスライダーを決め球候補に設定／狙い：高めで目線を変える",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "XBAT-01-1": {
+   "text": "空振りだけで仕留めるのは難しいと推定。弱い打球を見込めるシンカーを使う。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SIDE-04-2": {
+   "text": "外角で打ち取る。根拠：外角で弱い打球が見込める。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "XRUN-02-2": {
+   "text": "打者を仕留めるストレートを選ぶ。判断根拠：二死のため併殺を狙う必要はない。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "FATIGUE-03-5": {
+   "text": "着目点：決め球の質が落ちていると推定。選択方針：別の有効球を選ぶ。",
+   "before": "1-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SETUP-04-3": {
+   "text": "状況：速球を決め球候補に設定／狙い：緩い球で速度差を作る",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "OUTS-04-1": {
+   "text": "二死で進塁打より打者のアウトが重要。打者を仕留める球を優先する。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "SETUP-06-4": {
+   "text": "判断材料は「打者の反応が想定と異なった」。方針は「決め球候補を再検討する」。",
+   "before": "1-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.fast_to_fork/331": {
+   "text": "ストライク先行のうちに、落差のあるフォークを選んで打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.seq_finish_reserve/4": {
+   "text": "スライダーを先に投げて、決め球につなぐ形を作る。ストライク先行でも、決め球を出す条件はまだ整っていない。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "OUTS-04-2": {
+   "text": "打者を仕留める球を優先する。根拠：二死で進塁打より打者のアウトが重要。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SETUP-06-5": {
+   "text": "着目点：打者の反応が想定と異なった。選択方針：決め球候補を再検討する。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "XBAT-01-2": {
+   "text": "弱い打球を見込めるストレートを使う。判断根拠：空振りだけで仕留めるのは難しいと推定。",
+   "before": "0-1",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "R.run_first_twoouts/104": {
+   "text": "二死で一塁に走者がいるが、打者一人を打ち取れば終わるので、初球から仕留めにいくスライダーを選ぶ。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "SETUP-06-3": {
+   "text": "状況：打者の反応が想定と異なった／狙い：決め球候補を再検討する",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.setup_slow/21": {
+   "text": "決め球の候補に速球を置いているので、初球は緩い球を投げて速度差を作っておく。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SETUP-04-5": {
+   "text": "着目点：速球を決め球候補に設定。選択方針：緩い球で速度差を作る。",
+   "before": "1-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SETUP-04-2": {
+   "text": "緩い球で速度差を作る。根拠：速球を決め球候補に設定。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "ABE-07": {
+   "text": "決め球が通用する状態のため早期決着を狙う。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SETUP-01-5": {
+   "text": "着目点：低めのストレートを決め球候補に設定。選択方針：高めで目線を変える。",
+   "before": "0-0",
+   "plan": "布石/RECOVERY",
+   "code": null
+  },
+  "R.high_to_low/331": {
+   "text": "ストライクが先行したこの場面で、低めを突いて打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "XSAFE-06-2": {
+   "text": "代替のストレートを選ぶ。判断根拠：予定していた決め球の有効性が低下した。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "R.fork_to_fast/331": {
+   "text": "ストライクが先行しているうちに、直球で押して打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SIDE-04-5": {
+   "text": "着目点：外角で弱い打球が見込める。選択方針：外角で打ち取る。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.change_to_break/331": {
+   "text": "ストライク先行のうちに、変化球のフォークを選んで打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SETUP-04-1": {
+   "text": "速球を決め球候補に設定。緩い球で速度差を作る。",
+   "before": "0-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "HEIGHT-03-5": {
+   "text": "着目点：低めでゴロが見込める。選択方針：低めのストレートで打ち取る。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.low_ground/105": {
+   "text": "低めに集めればゴロが見込めるため、初球から低めを突いてストレートで打ち取りにいく。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.big_lead/4": {
+   "text": "初球から四球を避けて、早めに決着をつけたい。点差に余裕のある展開だ。",
+   "before": "0-0",
+   "plan": "布石/SETUP",
+   "code": null
+  },
+  "XSAFE-06-1": {
+   "text": "予定していた決め球の有効性が低下した。代替のストレートを選ぶ。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "TAN-13": {
+   "text": "前球で狙った意識誘導が成立しなかったため、決め球への経路を組み直す。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SETUP-06-1": {
+   "text": "打者の反応が想定と異なった。決め球候補を再検討する。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.slider_to_fast/331": {
+   "text": "ストライク先行のうちに、直球で力勝負を挑んで打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.big_lead/101": {
+   "text": "ボール先行だが点差には余裕があるので、四球を避けて早めに決着をつけにいく。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "NOM-04": {
+   "text": "将来の勝負球のために異なる軌道を見せる。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "XBAT-01-3": {
+   "text": "空振りだけで仕留めるのは難しいと推定。そこで、弱い打球を見込めるストレートを使う。",
+   "before": "0-1",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.curve_to_fast/331": {
+   "text": "ストライク先行のうちに、球速のある直球を選んで打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "S.tan_setup/1": {
+   "text": "前の球はボール球で、前球の伏線を重んじるリードとして、次の決め球を生かすため、先に異なる軌道を見せておく。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "XRUN-02-1": {
+   "text": "二死のため併殺を狙う必要はない。打者を仕留めるカットボールを選ぶ。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "S.tan_setup/2": {
+   "text": "前の球がファウルになったところで、前球の伏線型のリードとして、決め球との軌道の違いを後で生かせるよう、別の軌道の球を先に見せる。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.bat_contact_vs_power/105": {
+   "text": "ボール先行のカウントで、空振りで決めにいくのは難しい打者と見て、打球を弱くできるストレートを投げる。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.run_first_twoouts/3": {
+   "text": "打者を打ち取るフォークを投げる。ボール先行のカウントだが、二死なので必要なアウトは打者からの一つだけ。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "HEIGHT-03-4": {
+   "text": "判断材料は「低めでゴロが見込める」。方針は「低めのストレートで打ち取る」。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.abe_01_finish_shortcut/102": {
+   "text": "前の球で見逃しのストライクを取り、ここは布石を積む必要はないと見て、ストレートを使って積極的に打ち取りにいく。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "SETUP-01-1": {
+   "text": "低めのストレートを決め球候補に設定。高めで目線を変える。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SETUP-01-2": {
+   "text": "高めで目線を変える。根拠：低めのストレートを決め球候補に設定。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "SETUP-01-4": {
+   "text": "判断材料は「低めのフォークを決め球候補に設定」。方針は「高めで目線を変える」。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "R.setup_high/1": {
+   "text": "初球は高めを使う。決め球の候補を低めの球にしているので、先に打者の目線を上げておく。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "HEIGHT-03-1": {
+   "text": "低めでゴロが見込める。低めのストレートで打ち取る。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "HEIGHT-03-3": {
+   "text": "状況：低めでゴロが見込める／狙い：低めのストレートで打ち取る",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.seq_finish_reserve/103": {
+   "text": "ボール先行のカウントで、決め球を使う条件はまだ整わないので、先にストレートでカウントを立て直す。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "NIS-02": {
+   "text": "決め球へつながる候補を逆算して選ぶ。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "TSU-10": {
+   "text": "投手の球種感覚と合意傾向を踏まえて決め球を選ぶ。",
+   "before": "1-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "R.nis_setup/1": {
+   "text": "打席の1球目から、最後の決め球へつながる流れを逆算して候補を選ぶ。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "NIS-15": {
+   "text": "決め球までに余分な一球を挟む利点が小さいため、ストレートで直接勝負する。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "HEIGHT-03-2": {
+   "text": "低めのスライダーで打ち取る。根拠：低めでゴロが見込める。",
+   "before": "0-0",
+   "plan": "布石/OBSERVE",
+   "code": null
+  },
+  "TSU-04": {
+   "text": "投手が決め球を投げ切れる状態か評価する。",
+   "before": "1-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "TSU-03": {
+   "text": "決め球と異なる軌道を先に見せる。",
+   "before": "0-0",
+   "plan": "布石/RECOVERY",
+   "code": null
+  },
+  "S.nom_shape/5": {
+   "text": "ボール先行のカウントでも、次打席への布石を大切にし、将来の勝負球とは別の軌道を見せておく。",
+   "before": "1-0",
+   "plan": "布石/REPLAN",
+   "code": null
+  },
+  "XSAFE-06-3": {
+   "text": "予定していた決め球の有効性が低下したため、代替のストレートを選ぶ。",
+   "before": "0-1",
+   "plan": "布石/REPLAN",
+   "code": null
+  }
+ },
+ "plan": {
+  "布石|0-0": 2488,
+  "布石|1-0": 809,
+  "決着|2-0": 320,
+  "決着|2-1": 453,
+  "決着|2-2": 1331,
+  "決着|3-2": 763,
+  "布石|0-1": 1157,
+  "決着|0-2": 1316,
+  "決着|1-2": 1552,
+  "布石|1-1": 754,
+  "決着|3-1": 163,
+  "決着|0-0": 750,
+  "決着|0-1": 364,
+  "決着|1-0": 237,
+  "決着|1-1": 245,
+  "決着|3-0": 97,
+  "none|0-0": 1,
+  "none|1-0": 1,
+  "none|2-0": 1,
+  "none|3-0": 1
+ },
+ "seenGames": 40,
+ "tries": 40,
+ "ms": 49510,
+ "seed": 601
+}

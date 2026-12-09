@@ -35,10 +35,10 @@ const noCand = r => JSON.stringify(r, (k, v) => (k === 'cand' ? undefined : v));
 const cands = r => { const o = []; for (const g of r.games || []) for (const row of g.rows || []) for (const x of row.reasons || []) o.push(Number(x.cand)); return o; };
 const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why]);
 (async () => {
-  const t0 = Date.now(), res = { tool: 'prg2_equiv_d46', ver: 2, add6: 1, hdF: path.basename(hdA), hdF0: path.basename(hdB), seed, team, games: maxG, addVariants: ADD.size, modes: {}, ex: { other: [], carry0: [], skip: [], fb: [], add: [], hide: [], guard: [], recDiff: [], candLess: [] } };
+  const t0 = Date.now(), res = { tool: 'prg2_equiv_d46', ver: 2, add6: 1, hdF: path.basename(hdA), hdF0: path.basename(hdB), seed, team, games: maxG, addVariants: ADD.size, modes: {}, ex: { other: [], carry0: [], skip: [], fb: [], add: [], hide: [], guard: [], recDiff: [], candLess: [], hcMis: [] } };
   for (const mode of modes) {
     const mk = hd => { const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js'); return new DotHeadless({ seed, quiet: true }); };
-    const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, recCalls: 0, recDiff: 0, rowsDiff: 0, cand: { more: 0, same: 0, less: 0, lenDiff: 0 }, cls: { add: 0, skip: 0, fb: 0, hide: 0, guard: 0, carry: 0, carry0: 0, other: 0 }, byTier: {}, recGameDiff: 0, hideNoCause: 0, hideBy: { fb: 0, guard: 0 } };
+    const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, recCalls: 0, recDiff: 0, rowsDiff: 0, cand: { more: 0, same: 0, less: 0, lenDiff: 0 }, cls: { add: 0, skip: 0, fb: 0, hide: 0, guard: 0, carry: 0, carry0: 0, other: 0 }, byTier: {}, recGameDiff: 0, hideNoCause: 0, hcMis: 0, hideBy: { fb: 0, guard: 0 } };
     for (const H of [HA, HB]) { await run(H, 'newSeason', { team }); await run(H, 'setCi4Mode', { mode }); const g = await run(H, 'getCi4Mode', {}); if (g.mode !== mode) throw new Error('STOP モード ' + g.mode); }
     m.v = [HA.ev('PRG2_V'), HB.ev('PRG2_V')]; m.dict = [HA.ev('PRG2_DICT'), HB.ev('PRG2_DICT')]; m.marker = [HA.ev('typeof prg2CtrlG0'), HB.ev('typeof prg2CtrlG0')];
     { const pc = HA.ev('(prg2Index(), PRG2_IDX.prevClaim ? [...PRG2_IDX.prevClaim] : null)'); if (!Array.isArray(pc)) throw new Error('STOP O57zh4h の prevClaim が読めない'); for (const v of pc) FB.add(v); m.prevClaim = pc.length;
@@ -95,7 +95,10 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
                 // 追記 7（審査 3 回目の軽 6。厳しくする向き）：原因を旗（対照の文面が FB の表）と守り（対照の文面が既存の文面 OLD で、行の深さで守りが働く）に分けて数える。
                 //   守りは既存の文面だけを外すので、守りの原因は OLD.has(y.variantId) を要る
                 const hf = FB.has(y.variantId), hg = OLD.has(y.variantId) && guardOn(DP.get(String(ra.id)), code);
-                if (x.full === hideTxt && !y.hidden && (hf || hg)) { c = 'hide'; m.hideBy[hf ? 'fb' : 'guard']++; } else m.hideNoCause++; }
+                if (x.full === hideTxt && !y.hidden && (hf || hg)) { c = 'hide'; m.hideBy[hf ? 'fb' : 'guard']++;
+                  // 追記 8（審査 4 回目の軽 3。試験の前・厳しくする向き）：O57zh4h の原因の印 hc が、ここで見つけた原因と合うこと（fb→skip・flag・last のどれか、守り→guard）。合わない数 hcMis は 0 が決まり
+                  const tg = new Set(String(x.hc || '').split('+').filter(Boolean)), okF = hf && (tg.has('skip') || tg.has('flag') || tg.has('last')), okG = hg && tg.has('guard');
+                  if (!okF && !okG) { m.hcMis++; if (res.ex.hcMis.length < 8) res.ex.hcMis.push({ mode, tier, row: ra.id, hc: x.hc, hf, hg, f0: [y.variantId, y.text] }); } } else m.hideNoCause++; }
               else if (FB.has(y.variantId) && x.variantId !== y.variantId) c = 'fb';
               else if (OLD.has(y.variantId) && !OLD.has(x.variantId) && x.variantId !== y.variantId && guardOn(DP.get(String(ra.id)), String(y.meaningId || '').slice(2))) c = 'guard';
               if (c) { rowCause = true; m.cls[c]++; bt[c]++; if (res.ex[c].length < 8) res.ex[c].push({ mode, tier, row: ra.id, f: [x.variantId, x.text, x.why], f0: [y.variantId, y.text, y.why] }); }
@@ -121,7 +124,7 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
   }
   res.sec = Math.round((Date.now() - t0) / 1000);
   const M = Object.values(res.modes);
-  const base = M.length === modes.length && M.every(m => m.games >= maxG && m.hideNoCause === 0 && m.hideCtrl === 'undefined' && m.recGameDiff === 0 && m.recDiff === 0 && m.recCalls > 0 && m.cand.less === 0 && m.cand.lenDiff === 0 && m.v[0] === m.v[1] && m.dict[0] === m.dict[1] && m.marker[0] === 'undefined' && m.marker[1] === 'function');
+  const base = M.length === modes.length && M.every(m => m.games >= maxG && m.hideNoCause === 0 && m.hcMis === 0 && m.hideCtrl === 'undefined' && m.recGameDiff === 0 && m.recDiff === 0 && m.recCalls > 0 && m.cand.less === 0 && m.cand.lenDiff === 0 && m.v[0] === m.v[1] && m.dict[0] === m.dict[1] && m.marker[0] === 'undefined' && m.marker[1] === 'function');
   res.pass = base && M.every(m => m.cls.other === 0);
   res.strictPass = base && M.every(m => m.cls.other === 0 && m.cls.carry0 === 0);
   fs.writeFileSync(out, JSON.stringify(res, null, 1));

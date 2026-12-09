@@ -153,7 +153,7 @@ const D46_SRC = `(() => {
     return r; };
 })()`;
 // D46：P5 に足す数（CHK の o.p5 と集計の agg.p5 の初めの値。同じ物を使う）
-const P5D46 = { p6: [0, 0], p7: [0, 0], p8: [0, 0], p9: [0, 0], p10: [0, 0], p11: [0, 0], p12: [0, 0], p5d: [0, 0], i12s: [0, 0], p6f: 0, p12f: 0, p12u: 0, lfReasons2: 0, lfNew2: 0, lfNew2p: 0, lfRec2: 0, lfOld2: 0, excBy: {}, lfHide: 0, lfHide2: 0, hideBy: {} };   // 追記 7（審査 3 回目の軽 5・軽 7）：lfHide・lfHide2・hideBy
+const P5D46 = { p6: [0, 0], p7: [0, 0], p8: [0, 0], p9: [0, 0], p10: [0, 0], p11: [0, 0], p12: [0, 0], p5d: [0, 0], i12s: [0, 0], p6f: 0, p12f: 0, p12u: 0, lfReasons2: 0, lfNew2: 0, lfNew2p: 0, lfRec2: 0, lfOld2: 0, excBy: {}, lfHide: 0, lfHide2: 0, hideBy: {}, fin: [0, 0], finAll: 0, finNoPlan: 0 };   // 追記 7（審査 3 回目の軽 5・軽 7）：lfHide・lfHide2・hideBy。追記 8（審査 4 回目の中 1）：fin・finAll・finNoPlan
 // D46：gz の行の列の名前（添え字 0〜13 は D45 までと同じ。14〜23 を足した）
 const GZ_COLS = ['id', 'team', 'pa', 'n', 'side', 'forced', 'exception', 'req', 'ag', 'pitcher', 'reasons', 'before', 'style0', 'actual', 'mask', 'outs', 'inn', 'diff', 'reject', 'prev1[球種,コース,指定の球]', 'prev2[球種,コース,指定の球]', 'relFirst', 'priorSame', 'first'];
 // D46 の (C)：前の球を読む条件の表（prg2_lastconds.py が engine.js から作った TSV。「1035が前の球を読む」が True の条件）
@@ -240,6 +240,9 @@ const CHK = `window.__prg1chk = function (N, key) {
   const vb = (z, s) => { const w = nm(z, s); return /高め/.test(w) ? 'H' : /低め/.test(w) ? 'L' : 'M'; }, hb = (z, s) => { const w = nm(z, s); return /内角/.test(w) ? 'I' : /外角/.test(w) ? 'O' : 'C'; };
   const snapE = r => r ? { t: Array.isArray(r.actual) ? r.actual[0] || null : null, z: Array.isArray(r.actual) && Number.isFinite(r.actual[1]) ? r.actual[1] : null, k: typeof r.k === 'string' ? r.k : null, az: Array.isArray(r.ag) && Number.isFinite(r.ag[1]) ? r.ag[1] : null } : null;
   const TT = D.tplText, VV = D.vars, MM = D.means;
+  // D46 の追記 8：FINL＝この球で打ち取る・決めるの語、FINO＝規則の 1035 の文面にある終わりの語（規則の意味の支え）。finSup は規則ごとに 1 回だけ読む
+  const FINL = /打ち取りにいく|打ち取りに行|打ち取る[。、]|仕留めにいく|仕留める[。、]|決めにいく|決めに行|決めにかか|決着をつけ|勝負を決め|早期決着/, FINO = /打ち取|仕留め|決めにいく|決着|アウトを狙|アウトにしやすい|アウトが重要|で勝負する|へ移行する/, FSUP = new Map();
+  const finSup = code => { if (FSUP.has(code)) return FSUP.get(code); const R0 = X.rules.get(code), v = !!R0 && R0.rule[6].some(tp => { const T0 = X.tpl.get(tp[0]); return !!T0 && FINO.test(String(T0.text || '')); }); FSUP.set(code, v); return v; };
   // D46：前の球を言う新しい文面（requires か意味の requires に前の球の原子、または文に前の球の語。道具の側の語の表）
   const prevClaimV = (id, vt) => { const V = VV[id]; if (!V) return false; const Mi = MM[V.meaningId], rq = [...V.req, ...(Mi ? Mi.req : [])];
     return rq.some(t => /^prev(?:Type|Result)=/.test(t) || PREV_A.has(t)) || PREV_W.test(V.text) || PREV_W.test(String(vt || '')); };
@@ -294,6 +297,11 @@ const CHK = `window.__prg1chk = function (N, key) {
         o.p5.shown++; if (!y.ok && !y.hidden && y.why === 'skip') o.p5.skip++; if (!y.ok && !y.hidden && y.why === 'slots') o.p5.slots++;   // 追記 7（審査 3 回目の軽 5）：skip・slots は記録の文にもどった数なので、断りの文の行（hidden）を除く
         // D46 の追記 6（審査 2 回目の重 1）：hide＝断りの文の数、recShown＝候補が全部外れた行（skip）で記録の文が出た数（線 0）
         if (y.hidden) { o.p5.hide++; const hk = String(y.why) + ':' + String(y.hc || '?'); o.p5.hideBy[hk] = (o.p5.hideBy[hk] || 0) + 1; } else if (!y.ok && y.why === 'skip') { o.p5.recShown++; x5('recShown', { tpl: r.template }); }
+        // D46 の追記 8（審査 4 回目の中 1 の直し案。試験の前・厳しくする向き）：「この球で打ち取る・決める」の語（FINL）と、同じ球の 1035 の打席の計画（行の plan.intent）の照らし。
+        //   fin＝[表示した新しい文面で FINL に当たる数, そのうち計画が「布石」で、規則の 1035 の文面（rule[6]）に終わりの語（FINO）が無い数（線 0。規則の意味にも計画にも支えの無い終わりの主張）]
+        //   finAll＝FINL に当たる文（既存の文面・記録の文をふくむ）が計画「布石」の行に出た数（線の外。1035 自身の文面も出すので報告に書く）・finNoPlan＝新しい文面で FINL に当たり、行に plan.intent が無い数（照らせない。報告に書く）
+        if (!y.hidden && FINL.test(vt)) { const pi = x.plan && typeof x.plan.intent === 'string' ? x.plan.intent : null; if (pi === '布石') o.p5.finAll++;
+          if (isNew) { o.p5.fin[0]++; if (pi == null) o.p5.finNoPlan++; else if (pi === '布石' && !finSup(r.code)) { o.p5.fin[1]++; x5('fin', { code: r.code, plan: pi, before: x.before }); } } }
         const tz = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[1] : null) : (Array.isArray(x.req) ? x.req[1] : null), pz = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) && Number.isInteger(P1.actual[1]) ? P1.actual[1] : null;
         if (HRX.test(vt)) { o.p5.e[0]++; const pb = pz != null ? vb(pz, P1.side) : (vq.includes('prevHigh') ? 'H' : vq.includes('prevLow') ? 'L' : null);
           if (pb == null) o.p5.eNoPrev++; else if (Number.isInteger(tz) && pb === vb(tz, x.side)) { o.p5.e[1]++; x5('e', { prev: pz, to: tz, band: pb }); } }

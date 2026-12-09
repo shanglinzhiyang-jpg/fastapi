@@ -304,6 +304,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   const lastDepV = lastDep && R.rule[4].some(c => PRG2_LAST_V.has(c)), lastDepAny = lastDep && R.rule[4].some(c => PRG2_LAST_ANY.has(c));   // D46 の追記 5
   // D46 の追記 6（審査 2 回目の中 4。語でなく条件で選ぶ守り）：前の球を読む条件の規則は、条件が読む深さ（l＝前の行・v＝前の前の行・any＝この打席の前の行）に指定の球があれば、既存の文面を全部候補にしない（照らせない時も外す）
   let ofv; const oldForced = () => ofv !== undefined ? ofv : (ofv = !!lastDep && (() => { const f = F(); if (!f) return true; return !!(f.pF || ((lastDepV || lastDepAny) && f.pF2) || (lastDepAny && f.pFany)); })());   // 要る時だけ読む（D30 の速さ）
+  let skipped = 0, sk = null; const skc = k => { (sk || (sk = {}))[k] = 1; };   // D46 の追記 7（審査 3 回目の軽 7。追記 8：審査 4 回目の軽 4 で hide の前へ動かした）：断りの文の原因の印（skip＝PRG2_SKIP_TPL・flag＝旗・guard＝条件で選ぶ守り・claim＝主張の照らし・last＝前の球を言う新しい文面の除外）
   const hide = (why, hc) => { PRG2_ST.hide++; return { ...base, why, text: PRG2_HIDE_TEXT, hidden: true, hc: hc || (sk ? Object.keys(sk).sort().join('+') : '') }; };   // D46 の追記 6（重 1）。追記 7：hc＝原因の印
   // D46 の追記 6：記録の文が文面で読めない行（slots）も、記録の文面が全部の行で外す物・条件で選ぶ守り・旗に当たる時は断りの文（照らせない時は外す）
   if (!lab) { PRG2_ST.fbSlots++; if (mode !== 'record') { const hc = PRG2_SKIP_TPL.has(T.id) ? 'skip' : oldForced() ? 'guard' : prg2TplFb(T.id, null, rc, phase) ? 'flag' : null; if (hc) return hide('slots', hc); } return { ...base, why: 'slots' }; }
@@ -316,7 +317,6 @@ function prg2Reason(r, rowId, hist, mode, rc) {
     const t = prg2Fill(text, L); if (t == null) return; if (PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; }
     if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; skc('claim'); PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };
-  let skipped = 0, sk = null; const skc = k => { (sk || (sk = {}))[k] = 1; };   // D46 の追記 7（審査 3 回目の軽 7）：断りの文の原因の印（skip＝PRG2_SKIP_TPL・flag＝旗・guard＝条件で選ぶ守り・claim＝主張の照らし・last＝前の球を言う新しい文面の除外）
   for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; skc('skip'); continue; } if (oldForced()) { skipped++; skc('guard'); PRG2_ST.lastForcedOld++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc, phase)) { skipped++; skc('flag'); PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
   const usedM = rc && rc.usedM, usedT = rc && rc.usedT, nR = X.newR.get(base.meaningId), nA = X.anchor.get(code);

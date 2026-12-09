@@ -4,6 +4,7 @@
 - 対象の版：`git -C /home/user/fastapi log -1 --format=%h` の出力は `d966f95`。
   - 追記 7 の差分は `5d4cd6e..48fc956`（be4dd50・48fc956）。
   - `d966f95` は審査の途中で入った単体の直し（H1 の a.hc の期待を 'guard+last' にした）と、計画の末尾の開示の 3 行。
+  - 書き終える前に HEAD は `767c4e9` になった。中身はこの審査の途中のファイル（review_4.md・r_4回目.tsv）を入れただけで、文面・道具・モジュールは `d966f95` と同じ。
 - 試しの組み立て：`$S/work/try_h_gate7/tm_O53_99_zzci4r.js`（prg2-d2.7・登録 1,463・意味コード 459）。
   - データの 4 行（PRG2_DICT・PRG2_BUILD・PRG2_NEW_MEANINGS・PRG2_NEW_VARIANTS）のほかは `道具/prg2f/tm_O53_99_zzci4r.js` と同じ（diff で確かめた）。
   - このモジュールは写しのヘッドレス `headless172hx_g7/engine.js` にそのまま入っている。
@@ -264,9 +265,23 @@
   - /317 109・/313 55・/316 54・/314 30・/315 12・/318 0。
   - /331 56・/333 23・/334 17。
 
-## 試しの単体（try_h_gate7・unit_g7.log）
+## 試しの単体（try_h_gate7・unit_g7.log・unit_g7.json）
 
-（下の「試しの単体の結果」の節に書いた）
+- 終わった。最後の行は `PRG2_UNIT 44/45 FAIL H1_hide_text_d46`。
+- 回った prg2_unit.js は `d966f95` の前の物で、H1 の a.hc の期待が 'skip' のまま。
+- 結果の数（unit_g7.json から写した）：
+  - F12_tiers：PASS（n 957・bad 0・hid 4）。
+  - H1_hide_text_d46：FAIL（22 項目のうち 21 が合格）。
+    - 落ちたのは a.hc だけ（出た印 'guard+last'）。
+    - alog の 3 項目（alog.expr・alog.hidNote・alog.keep）は合格。
+    - 期待の直しは正しい（軽 2）。直した期待での 22/22 は未確認。
+  - H2_cond_guard_d46：PASS（規則 105・形 565/565・断りの文 255・新しい文面が選ばれた 0）。
+  - G1_claim_guard：PASS（n 2,138・bad 0・lfHide 2）。
+  - F46D_last_depth_d46：PASS。
+  - G3_fallback_sweep：PASS。
+    - calls 272,906,632・skip 0・slots 0・断りの文 83,040,576・recShown 0・bad 0・badForced 0。
+    - 参考の selBad 3,174,680（線なし。合成の形の既存の文面の「見せた後」の語）は、追記 6 の 1 回目（unit_g6_run1）と同じ数。
+  - ほかの 39 項目：PASS。
 
 ## 薄めてはいけないもの
 
@@ -276,7 +291,7 @@
 
 - 本番の組み立ての凍った区域の sha（まだ組み立てていない）。
 - 直した期待で H1 が 22/22 になること。
-  - いま回っている単体は、`d966f95` の前の prg2_unit.js を読んでいる。
+  - 終わった単体（44/45）は、`d966f95` の前の prg2_unit.js を読んでいた。
   - 印の値 'guard+last' は chk4b.js で確かめた。
 - 実際の試合で、印 guard・claim・last と slots の道が出るか。40 試合では出なかった。
 - 書きかえた 9 文面が、O57zh4h の 8 シーズンで出る数（表示の数）。
