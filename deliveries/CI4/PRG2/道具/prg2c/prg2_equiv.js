@@ -6,9 +6,10 @@
 //   ・prg2GameText（select・record：[球の ID, [意味 ID, 文面 ID, 文, ok]]）
 //  を比べる。最後に PRG2_ST（数え）も比べる（参考：作る回数の数えは直しで変わってよい物があれば info に書く）。ゲームのコードは変えない（読むだけ）。
 //  書いた時刻はファイルの保存の時刻を見ること。
+//  D42（PRG-2.2 の C4 の確かめの前）：--marker <関数名>（既定 prg2LazyRc）を足した。後のヘッドレスにだけある関数の名前で、前と後を取りちがえていないことを確かめる（C4 は prg2Clone）。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k); return i > 1 ? a[i + 1] : d; };
-const [hdA, hdB, out] = a, maxG = Number(opt('games', 20)), seed = Number(opt('seed', 601)), team = opt('team', 'G'), modes = String(opt('modes', 'strict,legacy')).split(',');
+const [hdA, hdB, out] = a, maxG = Number(opt('games', 20)), seed = Number(opt('seed', 601)), team = opt('team', 'G'), modes = String(opt('modes', 'strict,legacy')).split(','), marker = String(opt('marker', 'prg2LazyRc'));
 const hh = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
 const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
 const strip = r => { const o = Object.assign({}, r); delete o.ok; delete o.ms; delete o.elapsedMs; return o; };
@@ -19,7 +20,7 @@ const strip = r => { const o = Object.assign({}, r); delete o.ok; delete o.ms; d
     const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, calls: 0, diff: 0, recDiff: 0, textHash: null };
     for (const H of [HA, HB]) { await run(H, 'newSeason', { team }); await run(H, 'setCi4Mode', { mode }); const g = await run(H, 'getCi4Mode', {}); if (g.mode !== mode) throw new Error('STOP モード ' + g.mode); }
     const vA = HA.ev('PRG2_V'), vB = HB.ev('PRG2_V'); m.v = [vA, vB];
-    const lazyA = HA.ev('typeof prg2LazyRc'), lazyB = HB.ev('typeof prg2LazyRc'); m.lazy = [lazyA, lazyB];   // 後は function・前は undefined のはず
+    if (!/^[A-Za-z_$][\w$]*$/.test(marker)) throw new Error('STOP marker の名前'); const lazyA = HA.ev('typeof ' + marker), lazyB = HB.ev('typeof ' + marker); m.lazy = [lazyA, lazyB]; m.marker = marker;   // 後は function・前は undefined のはず
     const seen = new Set(), allText = crypto.createHash('sha256');
     for (let step = 0; step < 400 && m.games < maxG; step++) {
       const rA = await run(HA, 'advanceExactGames', { n: 1 }), rB = await run(HB, 'advanceExactGames', { n: 1 });
