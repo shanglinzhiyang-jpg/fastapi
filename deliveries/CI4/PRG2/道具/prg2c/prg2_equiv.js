@@ -7,9 +7,11 @@
 //  を比べる。最後に PRG2_ST（数え）も比べる（参考：作る回数の数えは直しで変わってよい物があれば info に書く）。ゲームのコードは変えない（読むだけ）。
 //  書いた時刻はファイルの保存の時刻を見ること。
 //  D42（PRG-2.2 の C4 の確かめの前）：--marker <関数名>（既定 prg2LazyRc）を足した。後のヘッドレスにだけある関数の名前で、前と後を取りちがえていないことを確かめる（C4 は prg2Clone）。
+//  D43（O57zh4d の確かめの前）：--marker-pre <関数名> を足した。前のヘッドレスにだけある関数の名前（D43 の前の写しは prg2_equiv_pre_d43.py で作り、prg2PreEagerD43 を持つ）。
+//    渡したときは、後で undefined・前で function を要る。--marker-pre だけを渡したときは --marker の確かめをしない（D43 の前の写しは prg2LazyRc も持つため）。両方渡せば両方を要る。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k); return i > 1 ? a[i + 1] : d; };
-const [hdA, hdB, out] = a, maxG = Number(opt('games', 20)), seed = Number(opt('seed', 601)), team = opt('team', 'G'), modes = String(opt('modes', 'strict,legacy')).split(','), marker = String(opt('marker', 'prg2LazyRc'));
+const [hdA, hdB, out] = a, maxG = Number(opt('games', 20)), seed = Number(opt('seed', 601)), team = opt('team', 'G'), modes = String(opt('modes', 'strict,legacy')).split(','), markerPre = opt('marker-pre', null), marker = opt('marker', markerPre != null ? null : 'prg2LazyRc');
 const hh = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
 const run = async (H, command, args) => { const r = await H.run({ command, args: args || {} }); if (!r || r.ok === false) throw new Error(command + ' ' + JSON.stringify(r && (r.error || r.err))); return r; };
 const strip = r => { const o = Object.assign({}, r); delete o.ok; delete o.ms; delete o.elapsedMs; return o; };
@@ -20,7 +22,8 @@ const strip = r => { const o = Object.assign({}, r); delete o.ok; delete o.ms; d
     const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, calls: 0, diff: 0, recDiff: 0, textHash: null };
     for (const H of [HA, HB]) { await run(H, 'newSeason', { team }); await run(H, 'setCi4Mode', { mode }); const g = await run(H, 'getCi4Mode', {}); if (g.mode !== mode) throw new Error('STOP モード ' + g.mode); }
     const vA = HA.ev('PRG2_V'), vB = HB.ev('PRG2_V'); m.v = [vA, vB];
-    if (!/^[A-Za-z_$][\w$]*$/.test(marker)) throw new Error('STOP marker の名前'); const lazyA = HA.ev('typeof ' + marker), lazyB = HB.ev('typeof ' + marker); m.lazy = [lazyA, lazyB]; m.marker = marker;   // 後は function・前は undefined のはず
+    if (marker != null) { if (!/^[A-Za-z_$][\w$]*$/.test(marker)) throw new Error('STOP marker の名前'); const lazyA = HA.ev('typeof ' + marker), lazyB = HB.ev('typeof ' + marker); m.lazy = [lazyA, lazyB]; m.marker = marker; }
+    if (markerPre != null) { if (!/^[A-Za-z_$][\w$]*$/.test(markerPre)) throw new Error('STOP marker-pre の名前'); m.pre = [HA.ev('typeof ' + markerPre), HB.ev('typeof ' + markerPre)]; m.markerPre = markerPre; }   // 後は function・前は undefined のはず
     const seen = new Set(), allText = crypto.createHash('sha256');
     for (let step = 0; step < 400 && m.games < maxG; step++) {
       const rA = await run(HA, 'advanceExactGames', { n: 1 }), rB = await run(HB, 'advanceExactGames', { n: 1 });
@@ -51,8 +54,8 @@ const strip = r => { const o = Object.assign({}, r); delete o.ok; delete o.ms; d
     res.modes[mode] = m; res.diff += m.diff; res.recDiff += m.recDiff; res.compared += m.calls;
   }
   res.sec = Math.round((Date.now() - t0) / 1000);
-  res.pass = res.diff === 0 && res.recDiff === 0 && res.compared > 0 && Object.values(res.modes).every(m => m.games >= Math.min(maxG, 1) && m.lazy[0] === 'function' && m.lazy[1] === 'undefined');
+  res.pass = res.diff === 0 && res.recDiff === 0 && res.compared > 0 && Object.values(res.modes).every(m => m.games >= Math.min(maxG, 1) && (marker == null || (m.lazy && m.lazy[0] === 'function' && m.lazy[1] === 'undefined')) && (markerPre == null || (m.pre && m.pre[0] === 'undefined' && m.pre[1] === 'function')));
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
-  process.stdout.write('PRG2_EQUIV ' + (res.pass ? 'PASS' : 'FAIL') + ' ' + JSON.stringify({ diff: res.diff, recDiff: res.recDiff, compared: res.compared, modes: Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, lazy: m.lazy }])) }));
+  process.stdout.write('PRG2_EQUIV ' + (res.pass ? 'PASS' : 'FAIL') + ' ' + JSON.stringify({ diff: res.diff, recDiff: res.recDiff, compared: res.compared, modes: Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, lazy: m.lazy, pre: m.pre }])) }));
   process.exit(0);
 })().catch(e => { process.stderr.write('ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // quiet のヘッドレスは console.error を飲むので stderr に直に書く
