@@ -10,7 +10,7 @@
 # 並べ方（計画 §10 D8 の P12）：1回ごとに別のプロセス。周ごとに順を入れかえて3周。
 #   1周目 土台の呼ばない → 新の呼ばない → 新の呼ぶ、2周目 新の呼ぶ → 新の呼ばない → 土台の呼ばない、3周目 1周目と同じ。
 #   そのあと 1球の文を作る時間（row・30 試合）と、辞書とメモのメモリ（mem・12 試合。D30 から prg2_perf.js の --warmAll 1＝照らしの控えを全部の文面で作ってから測る。道具の版3）。まとめは prg0_compose.py p12。
-source /home/user/fastapi/deliveries/CI4/PRG2/道具/prg2d/prg2_env.sh || exit 2
+source /home/user/fastapi/deliveries/CI4/PRG2/道具/prg2e/prg2_env.sh || exit 2
 L=$S/locks; P1=; P2=
 cleanup() { rm -f $L/run/zh.$P1 $L/run/zh.$P2; [ -n "$P1" ] && kill $P1 2>/dev/null; [ -n "$P2" ] && kill $P2 2>/dev/null; echo "PRG2_Q_RELEASE $(date +%T)"; }
 trap 'cleanup; echo "PRG2_Q_DONE $(date +%T)"' EXIT

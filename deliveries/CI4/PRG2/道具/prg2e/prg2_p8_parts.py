@@ -40,12 +40,18 @@ cnt = {}
 for nm, xs in (('A', Ls[:half]), ('B', Ls[half:]), ('C', Os)):
     open(os.path.join(P, f'見本_{nm}.md'), 'w', encoding='utf-8').write(head + ''.join(xs)); cnt[nm] = len(xs)
 shutil.copyfile(os.path.join(HERE, '..', '..', '結果', 'prg2_review', 'P8_審査の手引き.md'), os.path.join(P, '審査の手引き.md'))
-with open(os.path.join(P, '審査の手引き.md'), 'a', encoding='utf-8') as f:   # D44 の追記 2（PRG-2.3 の P8 から。数え方・線は変えない）
+with open(os.path.join(P, '審査の手引き.md'), 'a', encoding='utf-8') as f:   # D44 の追記 2（PRG-2.3 の P8 から。数え方・線は変えない）。D45：PRG-2.4 の追記（existingCounted・requires の出どころ・前の球と軌道）
     f.write('''
 
 ## 追記（PRG-2.3 の P8 から。数え方・合格の線は上と同じ）
 - 規則の条件.tsv に「目的(1035)」と「目的が決める物」の列を足した。1035 は、要求の段は要求の球、合意の段は合意の球について、その規則の目的の値が 0 より大きく、比べた相手の球より大きい時だけ、その規則の理由を出す（engine.js の finalEvidence：value>0&&delta>0）。だから目的が真偽の物（例 weapon＝選んだ球種が主武器）なら、その規則の理由が出ている行では、選んだ球でその条件が真。文がこれと食いちがう（例：目的 weapon の規則の文が、選んだ球とちがう球を「決め球」「主武器」と言う）なら事実の誤り。
 - 1035 の差し込み {finishPitch} は「続きの計画の次の球、無ければ主武器」で、決め球（主武器）とはかぎらない。
 - 既存の文面（1035 の文）の指摘（kind existing）には、subKind（factual・unnatural・dup のどれか）を必ず書く。
+
+## 追記（PRG-2.4 の P8 から。計画 D45。数え方・合格の線は上と同じ）
+- 事実の誤り・不自然の数（factualErrors・unnatural）には、既存の文面（1035 の文）の指摘もふくめる。返事に existingCounted（真偽）を必ず書き、ふくめたなら true と書く。
+  例：新しい文面の事実の誤り 1 件と、既存の XSEQ-01-2 の事実の誤り 1 件を見つけたら、factualErrors は 2、existingCounted は true、items に kind new の 1 件と kind existing・subKind factual の 1 件を書く。
+- 見本の「文面の requires」は組み立てたモジュールのコードから読んだ物（新しい意味の文は「意味の requires」も書いてある）。「実投球」は記録の行の実際の [球種, コース]。
+- 前の球と軌道を比べる主張（「直前の球と似た軌道」など）は、1035 の規則の条件・目的に無い（目的 tunnel は主武器と比べる）。そう言う文を見つけたら、既存の文面でも事実の誤りに数える。
 ''')
 print('P8_PARTS rules', len(R), 'parts', cnt, 'layerRange A 1-%d B %d-%d' % (half, half + 1, len(Ls)))
