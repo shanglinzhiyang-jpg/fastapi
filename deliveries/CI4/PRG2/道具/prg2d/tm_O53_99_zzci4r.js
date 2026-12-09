@@ -27,7 +27,7 @@
 //    記録の文・試合・乱数・セーブは変えない。記録の文面に固定する A（record）は照らさない。
 //  ・書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 // =============================================================================================
-const PRG2_V = 'prg2-2.2';  // 2.2（O57zh4d。計画 §10 D43）：文の主張と行の事実の照らし PRG2_CLAIM（表示だけ）・既存の文面の差し込みの守り。2.1（O57zh4c。計画 §10 D40）：文面の forbids・要求のコースの区分の原子 reqHigh・reqLow・reqInner・reqOuter・既存の文面の条件つきの除外 PRG2_TPL_FB。2.0（O57zh4）：事実の原子 cStyle（捕手の主の型）・型の家族 S.・状況の家族 O.（計画 §10 D22）。1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
+const PRG2_V = 'prg2-2.3';  // 2.3（O57zh4e。計画 §10 D44 と D44 の追記）：既存の文面の条件つきの除外に finishSame（差し込みの {finishPitch} が要求の球種と同じ TAN-01・TAN-11・XSEQ-10 を表示の候補にしない）。辞書 prg2-d2.4（コースの差し込みを持たない置きかえ・tsu の走者の塁・P8 の直し）。2.2（O57zh4d。計画 §10 D43）：文の主張と行の事実の照らし PRG2_CLAIM（表示だけ）・既存の文面の差し込みの守り。2.1（O57zh4c。計画 §10 D40）：文面の forbids・要求のコースの区分の原子 reqHigh・reqLow・reqInner・reqOuter・既存の文面の条件つきの除外 PRG2_TPL_FB。2.0（O57zh4）：事実の原子 cStyle（捕手の主の型）・型の家族 S.・状況の家族 O.（計画 §10 D22）。1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
 /* PRG2-DATA-BEGIN（prg2_build.py が書く。手で直さない） */
 const PRG2_DICT = "prg2-d2.3";
 const PRG2_BUILD = Object.freeze({"dict":"prg2-d2.3","existing":{"meanings":415,"variants":1035},"added":{"meanings":48,"variants":349},"invalid":0,"dupRejected":{"exact":0,"slot":0,"order":0,"jaccard":0},"existingDupPairs":{"withinRule":1350,"crossRule":0},"near":{"clusters":205,"members":825,"pairs":1350,"existingPairs":1350,"newInClusters":0}});
@@ -143,10 +143,15 @@ function prg2RowSlots(x) {   // 返す物は新しい物 sl（記録の行 x に
 const PRG2_CENTER_RE = /中央|真ん中/;
 // PRG-2.2（計画 §10 D40 の C3）：既存の文面の条件つきの除外（表示だけ。記録の文は変えない）。atoms＝その原子が立てば除く、pitch＝差し込みの球種がその名前なら除く
 const PRG2_TPL_FB = Object.freeze({ 'COUNT-02-1': { atoms: ['two'] }, 'COUNT-02-2': { atoms: ['two'] }, 'COUNT-02-3': { atoms: ['two'] }, 'COUNT-02-4': { atoms: ['two'] }, 'COUNT-02-5': { atoms: ['two'] },
-  'XPITCH-06-1': { pitch: ['フォーク'] }, 'XPITCH-06-3': { pitch: ['フォーク'] } });
+  'XPITCH-06-1': { pitch: ['フォーク'] }, 'XPITCH-06-3': { pitch: ['フォーク'] },
+  // PRG-2.3（計画 §10 D44 の追記 (C)）：1035 の {finishPitch} は「続きの計画の次の球、無ければ主武器」で、規則の目的（setupShape・tunnel・reserve）は主武器と比べる。
+  //   次の球が要求の球種と同じだと「次のストレートを生かすために先に異なる軌道（この球もストレート）」のように崩れるので、その時は表示の候補にしない（記録の文と判断は変えない）
+  'TAN-01': { finishSame: true }, 'TAN-11': { finishSame: true }, 'XSEQ-10-1': { finishSame: true }, 'XSEQ-10-2': { finishSame: true }, 'XSEQ-10-3': { finishSame: true } });
 function prg2TplFb(id, lab, rc) { const f = PRG2_TPL_FB[id]; if (!f) return false;
   if (f.pitch && lab && f.pitch.includes(lab.pitch)) return true;
   if (f.atoms) { const at = rc && rc.atoms; if (!at) return true; if (f.atoms.some(a => at.has(a))) return true; }
+  // D44：要求の球種の名（差し込みの {pitch} があればそれ、無ければ行の事実の要求の球種 rT）と {finishPitch} が同じなら除く。照らせない時も除く（atoms と同じ守り）
+  if (f.finishSame) { if (!lab || lab.finishPitch == null) return true; const fx = rc && rc.facts, pn = lab.pitch != null ? lab.pitch : (fx && fx.rT && PT_N[fx.rT]) || null; if (pn == null || pn === lab.finishPitch) return true; }
   return false; }
 // PRG-2.2（計画 §10 D43）：文の主張と行の事実の照らし（表示だけ。記録の文・試合・乱数・セーブは変えない）。語は試験の P5(e)(f)(g)（計画 D42）と同じ物に、
 //   高さの「異なる高さ」を足した（厳しくする向き）。ビットの意味：1＝前の球と別の高さ、2＝前の球と反対側、4＝別の候補・選び直し、8＝球種を変え・球種だけ、16＝コースを変え・コースだけ、

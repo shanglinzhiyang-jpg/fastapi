@@ -1,2 +1,17 @@
 variantId	action	value	why
 R.agree_pitcher_quality_alt/101	drop		O57zh4d の P8 の審査役 D：水増し（requires の reject=1 を文で言わず、既存の XAGREE-02-3 の言いかえだけ。計画 D44 の追記）
+S.tan_samecount/3	drop		O57zh4d の P8 の審査役 B：不自然（「ちがう{pitch}」。O57zh4b で外した /2 と同じ形。計画 D44 の追記）
+R.side_avoid_hot/202	drop		コースの差し込み {zone} が真ん中の行で中央の守りに除かれ、記録の文にもどっていた。/301 に置きかえ（計画 D44 の追記 (A)）
+R.side_avoid_hot/203	drop		同上。/302 に置きかえ
+R.side_avoid_hot/204	drop		同上。/303 に置きかえ
+R.side_avoid_hot/205	drop		同上。/304 に置きかえ
+G.risk_kept/102	drop		{agZone} が真ん中の行で中央の守りに除かれ、記録の文「別候補の」にもどっていた。G.risk_kept/301 に置きかえ（計画 D44 の追記 (A)）
+G.risk_limit/2	drop		同上。G.risk_limit/301 に置きかえ
+S.tan_finish/1	drop		O57zh4d の P8 の事実の誤り（審査役 B、/3）と同じ形：「決め球」が記録の {finishPitch} と食いちがう。規則の目的 weapon に合わせ「投手の主武器」にした /301 に置きかえ（計画 D44 の追記 (C)）
+S.tan_finish/2	drop		同上。/302 に置きかえ
+S.tan_finish/3	drop		O57zh4d の P8 の事実の誤り（審査役 B 層-165）。/303 に置きかえ
+R.agree_new_battery/102	drop		O57zh4d の P8 の不自然（審査役 A：初球を「中心に入る」）。/301 に置きかえ
+R.early_plan/104	drop		O57zh4d の P8 の不自然（審査役 A：「少ない対戦情報を次の打席へつなげる」）。/301 に置きかえ
+R.seq_same_zone_new_shape/23	drop		O57zh4d の P8 の不自然（審査役 A：「軌道の違う」と「異なる軌道」のくり返し）。/301 に置きかえ
+R.no_out_efficiency/3	drop		O57zh4d の P8 の不自然（審査役 C：「出塁を広げたくない」）。/301 に置きかえ
+S.tan_deceive/1	drop		O57zh4d の P8 の不自然（審査役 C：「偏る可能性を崩す」）。/301 に置きかえ

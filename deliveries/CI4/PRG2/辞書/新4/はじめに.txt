@@ -1,7 +1,13 @@
-辞書/新4（PRG-2.3、辞書 prg2-d2.4。計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §10 D44）
-- 文面_D44.tsv：O57zh4d の P5 で「候補が無くなり、記録の文にもどって線にかかった」3 つの形（R.side_avoid_hot の真ん中、R.agree_reject_risky の要求のまま、
-  R.tsu_primary_block_tradeoff のフォーク）に、差し込みの真ん中・「反対側」・「別の候補」・「代わりに{pitch}」を持たない代わりの文面。作ったのはまとめ役。
-  門（版7）と、作った本人でない審査役の審査を通す。「安全な代わりの文面」として別に数える（新しい意味・新しい事実には数えない）。
-- 上書き_D44.tsv：O57zh4d の P8 の審査役 D が水増しとした R.agree_pitcher_quality_alt/101 を登録から外す。
+辞書/新4（PRG-2.3、辞書 prg2-d2.4。計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §10 D44 と D44 の追記）
+- 文面_D44.tsv（16 本。作ったのはまとめ役。門〔版7〕と、作った本人でない審査役の審査を通す）：
+  (A) コースの差し込み（{zone}・{agZone}）を持たない形への置きかえ 5 本：R.side_avoid_hot/301〜/304（D43 の /202〜/205）、G.risk_kept/301（/102）。
+      G.risk_limit/2 は外すだけにした（/2 を外すと、前に /2 の言いかえとして門に落ちていた 新2 の G.risk_limit/101〔コースの差し込みなし〕が門を通る。
+      置きかえの案 G.risk_limit/301 はその言いかえとして門に落ちたので、表から消した）。
+      もとの文面は真ん中の行（legacy の区画 4）で中央の守りに除かれ、記録の文（「反対側の」「別候補の」）にもどっていた（O57zh4d の P5）。
+  (B) R.tsu_primary_block_tradeoff/301〜/303（走者の塁 r1・r2・r3 を足した文面。「代わりに」を使わない）。
+  (C) O57zh4d の P8 の指摘の直し 8 本：S.tan_finish/301〜/303（「決め球」→「投手の主武器」。規則の目的 weapon）、R.agree_new_battery/301・R.early_plan/301・
+      R.seq_same_zone_new_shape/301・R.no_out_efficiency/301・S.tan_deceive/301（不自然の所だけ直した）。
+- 上書き_D44.tsv（16 行、全部 drop）：置きかえたもとの文面 14 本と、P8 の水増し R.agree_pitcher_quality_alt/101・不自然 S.tan_samecount/3。
+- 「安全な代わりの文面」は D43 の 22 本（/202〜/205 を /301〜/304 に置きかえた）と tsu の 3 本で 25 本。新しい意味・新しい事実には数えない。
 - 新3 に足さず 新4 にしたのは、O57zh4d の判定（道具/prg2c。辞書/新・新2・新3 を読む）の数を変えないため。
 - 書いた時刻はファイルの保存の時刻（git の commit）を見ること。
