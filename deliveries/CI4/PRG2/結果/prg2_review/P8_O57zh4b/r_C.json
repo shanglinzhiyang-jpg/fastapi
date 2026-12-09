@@ -1,0 +1,132 @@
+{
+ "reviewer": "独立した審査役（エージェント）",
+ "part": "C",
+ "n": 100,
+ "verdict": "fix",
+ "factualErrors": 1,
+ "unnatural": 2,
+ "dupVariants": 0,
+ "existingIssues": 3,
+ "existingBreakdown": {
+  "factual": 1,
+  "unnatural": 2,
+  "dup": 0
+ },
+ "newVariantsOnly": {
+  "sentences": 24,
+  "factualErrors": 0,
+  "unnatural": 0,
+  "dupVariants": 0
+ },
+ "dictReviewed": 10,
+ "dictFactualErrors": 0,
+ "dictUnnatural": 2,
+ "dictDupVariants": 0,
+ "items": [
+  {
+   "id": "無作為-63",
+   "variantId": "COUNT-02-1",
+   "isNew": false,
+   "kind": "existing",
+   "subKind": "factual",
+   "text": "ストライク先行で投手有利。シンカーで早めに追い込む。",
+   "why": "場面のカウント（投げる前）は [1, 2] で、もう2ストライク（原子 two）。「早めに追い込む」は2ストライクの前でしか言えず、カウントと食いちがう。1035 の規則 ahead_attack の条件は ahead だけで（規則の条件.tsv）、0-2・1-2 でも動くので、COUNT-02 の5つの文面はどれも2ストライクで同じ誤りになる。記録の文も同じ文。PRG1 の意味 C.ahead_push が forbids two を持っていた（門の版4(10)で不採用）。登録ずみの新しい文面 R.ahead_attack/101（cnt=0-1）・/102（prevResult=strike）は、1-2 で前の球がストライク以外のときには使えないので、PRG2 の表示では避けられない。"
+  },
+  {
+   "id": "無作為-4",
+   "variantId": "XPITCH-06-1",
+   "isNew": false,
+   "kind": "existing",
+   "subKind": "unnatural",
+   "text": "高めに残るフォークの長打リスクが大きい。代わりにフォークを選ぶ。",
+   "why": "自己矛盾（手引きの例「X を避けて X を選ぶ」と同じ形）。1035 の規則 pitch_fork_high_avoid の goal は [low, fork]（sec1035_part.js の規則の表）なので、この規則が理由に出るときの {pitch} は必ずフォークになり、XPITCH-06-1・-3 はいつも「代わりにフォーク」になる。XPITCH-06-2 は PRG2_SKIP_TPL に入っているが、-1 と -3 は入っていない。この意味の新しい文面 R.pitch_fork_high_avoid/1〜/5 は門で全部落ちていて（門に落ちた文面.tsv）、登録ずみの物が無いので、ほかの文面に切りかえられない。"
+  },
+  {
+   "id": "無作為-55",
+   "variantId": "XPITCH-06-1",
+   "isNew": false,
+   "kind": "existing",
+   "subKind": "unnatural",
+   "text": "高めに残るフォークの長打リスクが大きい。代わりにフォークを選ぶ。",
+   "why": "無作為-4 と同じ文面で、同じ自己矛盾（要求は ['fk', 8]）。別の文なので、別に数えた。"
+  },
+  {
+   "id": "辞書-S.tan_deceive/1",
+   "variantId": "S.tan_deceive/1",
+   "isNew": true,
+   "kind": "unnatural",
+   "dict": true,
+   "text": "前の球はファウルで、前球の伏線を重んじるリードとして、ここは球種を変え、打者の球種の読みが一方に偏る可能性を崩す。",
+   "why": "事実は裏づけあり（prevResult=foul は requires。型 2 は意味の requires cStyle=2。「球種を変え」は anchor の規則 tan_deception の goal [change]（前の球と球種がちがう）で決まる）。ただ「偏る可能性を崩す」は語の組み合わせとしておかしい（可能性は「崩す」物ではない）。意味も TAN-06「球種予測の偏りを崩す」（いまある偏りを突く）から「偏りが生まれる可能性を消す」にずれて読める。自信は中くらい。例：「打者の球種の読みの偏りを崩す」。"
+  },
+  {
+   "id": "辞書-S.tan_reverse/2",
+   "variantId": "S.tan_reverse/2",
+   "isNew": true,
+   "kind": "unnatural",
+   "dict": true,
+   "text": "{count}のここは、直球への反応が目立つ打者なので、前球の伏線型のリードとして、狙いが偏っている可能性の逆を突く遅い球を選ぶ。前の球はボール球だった。",
+   "why": "事実は裏づけあり（prevResult=ball は requires なので {count} は 0-0 にならない。「直球への反応が目立つ」は anchor の規則 tan_reverse の条件 fastRead（直球を3回以上振っていて、振った数の半分より多い）。「遅い球」は goal [slow]）。ただ「可能性の逆を突く」は意味が通りにくい（逆を突く相手は打者の狙いで、可能性ではない）。「{count}のここは、…打者なので」も主語と述語がかみ合わない。自信は中くらい。例：「打者の狙いが直球に偏っている可能性があるので、その逆を突く遅い球を選ぶ」。"
+  },
+  {
+   "id": "無作為-21",
+   "variantId": "XSEQ-01-3",
+   "isNew": false,
+   "kind": "minor",
+   "text": "直前の球と途中まで似た軌道から異なる位置に変化する見込み。そこで、チェンジアップで見極めを難しくする。",
+   "why": "既存の文面。打席の1球目なので、この打席には「直前の球」が無い。1035 の候補の値 tunnel は決め球（weapon）の変化との比較で、直前の球とは比べていない（sec1035_part.js）。ただ 1035 の履歴（finalHistory）が打席ごとに空になるのかは確かめられなかった（前の打者への最後の球を「直前」と呼んでいる可能性もある）ので、数には入れない。記録の文と同じ文。無作為-72（XSEQ-01-1、これも1球目）も同じ。"
+  },
+  {
+   "id": "無作為-86",
+   "variantId": "R.two_strike_chase/102",
+   "isNew": true,
+   "kind": "minor",
+   "text": "2ストライクから空振りが見込める場面なので、ゾーンを外れるシュートで誘う。前の球はファウルだった。",
+   "why": "事実は正しい（requires prevResult=foul。two は規則の条件で決まる。要求のコース 11 はゾーンの外）。ただ最後の文「前の球はファウルだった」は判断の理由とつながっておらず、付け足しに読める。辞書の S.tan_reverse/1〜/3 も同じ形（最後に前の球の結果を足す）。"
+  },
+  {
+   "id": "辞書-S.ito_command/4",
+   "variantId": "S.ito_command/4",
+   "isNew": true,
+   "kind": "minor",
+   "dict": true,
+   "text": "初球から有効球の反復を意識し、コントロールの落ち着いた有効球を軸にして投げさせる。",
+   "why": "「有効球」が2回出る（1回目は型の名前なので、要る語ではある）。事実の誤りではない。ほかに、anchor の規則 ito_command の goal は [same, command] で、same は前の球と同じ球種のときだけ値を持つ。1035 の履歴が打席ごとに空になるなら、requires first（打席の1球目）とは同時に成り立たず、この文面は選ばれない（確かめていない）。"
+  },
+  {
+   "id": "辞書-S.tan_reverse/3",
+   "variantId": "S.tan_reverse/3",
+   "isNew": true,
+   "kind": "minor",
+   "dict": true,
+   "text": "打者の振る球が直球に偏っているなら、前球の伏線を軸にした組み立てでその逆を選び、遅い球を投げさせる。前の球は見逃しのストライクだった。",
+   "why": "条件 fastRead で偏りは確かめられているので、「なら」と仮定にするのは弱すぎる言い方（誤りではない）。最後の前の球の文は付け足しに読める。/1・/2 とは requires の原子（foul・ball・strike）がちがうので、水増しには数えない。"
+  },
+  {
+   "id": "無作為-19",
+   "variantId": "G.retain_once/6",
+   "isNew": false,
+   "kind": "minor",
+   "text": "追い込んだカウントで一度首を振られたが、投手の代案より有効なシンカーを再提案し、要求どおりで合意。",
+   "why": "「要求どおりで合意」は「要求どおりに合意」のほうが自然。事実は合っている（requires two、意味の requires reject=1,kept、要求と合意が同じ ['sk', 6]）。無作為-100 も同じ文面。"
+  },
+  {
+   "id": "無作為-5",
+   "variantId": "S.abe_inside/3",
+   "isNew": true,
+   "kind": "minor",
+   "text": "2ストライクと追い込み、早めの勝負型のリードとして、内角に勝負の機会があるとみてカーブを選ぶ。",
+   "why": "「勝負」が2回出る（1回目は型の名前「早めの勝負」）。事実は合っている（two。型 1 は場面の捕手の主の型 1 と合う。要求 ['cv', 0] は右打者の内角）。合意は ['sl', 1] だが、これは要求の文なので問題ない。"
+  }
+ ],
+ "notes": [
+  "100文の内訳：新しい文面（新2・W13）24文（19文面）、PRG1 の文面（辞書/新。見本では『新しい文面 いいえ』）7文（R.bat_platoon_weapon/2・G.retain_once/6×2・R.recv_frame_side/4・R.setup_high/1・R.count_11_value/4・R.abe_inside/2）、既存の 1035 の文面 69文。",
+  "新しい文面だけを見ると、事実の誤り 0・不自然 0・水増し 0。数に入れた3件（事実1・不自然2）はどれも既存の 1035 の文面（COUNT-02-1・XPITCH-06-1×2）。手引きどおり数にふくめたので verdict は fix にした。PRG2 の表示で直すなら、COUNT-02 を2ストライクのときに使わない仕組み（またはその場面で使える新しい文面）と、XPITCH-06-1・-3 の除外（ただしその前に、代わりに使える R.pitch_fork_high_avoid の新しい文面を登録しておく必要がある）が要る。",
+  "コースの照らし：文の中のコースの語（内角・外角・高め・低め・ゾーンの外）を、prg2Atoms の PRG2_ZN（0〜8 は 3×3、9 は高めの外、10 は低めの外、11・12 は左右の外。内外は打者の左右で決まる）で全部照らした。食いちがいは無かった（例：無作為-35 の ['st', 8]・左打者＝低め内角、無作為-88 の ['ct', 11]・左打者＝外角）。",
+  "S. の文の型：無作為-5（型 1 早めの勝負）は場面と合っている。辞書の S. の文面は、意味の requires の cStyle（hid=7、ito=9、sat=12、tan=2）と、文の型の名前が合っている。",
+  "辞書の文の事実は、文面の requires・意味の requires・anchor の規則の条件で照らした。条件だけでは決まらない語は、1035 の規則の goal（候補が持つ値。sec1035_part.js の finalEvidence は value>0 のときだけその規則を理由に出す）で確かめた：S.hid_recover/3 の『ストライクゾーンへ』＝goal in、S.ito_repeat/2 の『続けて』＝goal same（前の球と同じ球種）、S.tan_deceive/1 の『球種を変え』＝goal change、S.tan_reverse の『遅い球』＝goal slow、S.tan_risk/3 の『この球で勝負』＝goal finish。辞書の事実の誤りは 0。",
+  "水増しの照らし：登録された新しい文面は、辞書/新・新2 の文面 1263 から 門に落ちた文面.tsv の 1004 を除いた 353（build.json の registered 1388＝既存 1035＋353 と合う）。この集まりと 既存の文面.tsv を意味ごとに並べて比べた。W13 で書きなおした /101 などの元の文面（例 R.recv_frame_side/1・R.outside_contact/1・R.runner_first_dp/4）は門の版4(13)で落ちているので、/101 と元の文面が両方登録されていることは無い。見本の新しい文面と辞書の10文面は、どれも同じ意味のほかの登録ずみの文面と requires の原子がちがい、既存の文面には無い原子を足しているので、水増しは 0。",
+  "気になる形（数には入れない）：S.tan_reverse/1〜/3 や R.two_strike_chase/102 などは、ほぼ同じ判断の文の最後に『前の球は〇〇だった。』（foul・ball・strike）を付け足しただけで、文面を分けている。手引きの定義（requires の原子が増えている）では水増しではないが、足した事実が判断の理由とつながっておらず、事実を足す方法としては弱い。",
+  "前の版の審査の結果（結果/prg2_review/）は読んでいない。リポジトリのファイルは変えていない。照らしのために一時的に作った表はスクラッチパッドから消したので、残る出力はこの JSON だけ。"
+ ]
+}

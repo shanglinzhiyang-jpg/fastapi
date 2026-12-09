@@ -1,0 +1,20 @@
+{
+ "reviewer": "独立した審査役（エージェント）",
+ "part": "D",
+ "meaningsRead": 179,
+ "variantsRead": 297,
+ "dupVariants": 0,
+ "items": [],
+ "notes": [
+  "表の「新」の行は 297（意味 179：R. 135・S. 42・G. 1・O. 1）。門に落ちた文面.tsv の 1 列目の ID（文面の ID・意味の ID の両方で照らした）に当たる行は 0 で、除いた物は無い。表の 297 は 辞書/新2/文面_*.tsv のうち門に落ちていない物とちょうど同じで、文と requires も一致した。",
+  "比べた相手：同じ意味のほかの新しい文面（表の 297 と、辞書/新/文面_*.tsv の PRG-1 の文面のうち門に落ちていない 56）、同じ規則の既存の文面（表の英字-数字の ID）、同じ anchor の規則をもつほかの意味（S.・G.・O. と R.）の新しい文面。",
+  "必ず真の原子の扱い：規則の条件.tsv の列に加えて、論理で決まる物（cnt=b-s から two・three・ahead・behind、ストライク 0 でボール 1 以上なら prevResult=ball、first→cnt=0-0、loaded→r1・r2・r3、dpPossible→r1、close→late、reject=2＝maxRounds）と、ゲームの ci4Facts・finalFacts の式から決まる物（miss・repeatedMiss・missedSetup→prevMissed、reached→two、catcherRetain→kept、条件 prevOuter→prevOuter、lastSlider→prevType=sl、条件 newPitcher→原子 newPitcher）を除いて比べた。S. の cStyle=k（型の名前）は足した事実に数えなかった。",
+  "結果：同じ意味の中で、実効の原子の組が同じ新しい文面の対は 0。同じ anchor の別の意味（S.・G.・O. と R.）の間でも、原子の組が同じ対は 0。足した原子が 1 つも無い新しい文面は G.risk_kept/101 だけで、その事実は意味の requires（reject=1・kept）から来る（下の注）。どの文面も、足した原子を文の中に書いている（語の照らしで全部確かめた）。よって水増しは 0 と判断した。",
+  "注（数に入れなかったが際どい物）G.risk_kept/101：文面の requires は無いが、意味の requires の reject=1・kept は anchor の条件 rejectedRisk からは決まらない（1035 の finalNegotiate は断ったときに rejects を 1〜2 にし、2 回なら r.best に替わる。G.risk_limit のように 2 回の場合がある）。既存の XAGREE-07・XAGREE-10 に無い「一度首を振った」「要求どおり」を足しているので水増しではない。ただ、同じ規則の別の意味の R.agree_reject_risky/101（reject=1）とは、1035 では断って 1 回なら捕手の第 1 候補に戻る（kept がほぼ必ず真）ので、伝える事実がほぼ重なる（文の言い方は「要求どおり」と「別の候補」でちがう）。",
+  "注（数に入れなかった、足した事実の薄い物）：R.tsu_new_pitcher_repertoire/101 の first は、条件 newPitcher（その投手の最初の球）とほぼいつも一緒に真になる。打席の途中の継投は生中継の打席の途中の指示（redo）でだけ起きるので、必ず真ではないとして足した事実に数えた。R.agree_pitcher_command_alt/101・R.agree_pitcher_quality_alt/101 の reject=1 も、2 回振ると合意が r.best に替わるので、rejectCommand・rejectQuality が立つのはほぼ 1 回のときだけだが、必ず真ではないので足した事実に数えた。",
+  "注（判断の面は増えていないが、原子が別なので定義どおり水増しに数えなかった物）：前の球の結果を文の終わりに「前の球はファウルだった。」のように付けただけで、判断の文とつながっていない 13 文：R.abe_32_attack_control/102・R.best_whiff/103・R.count_02_edge_finish/103・R.count_02_edge_finish/105・R.high_fast/103・R.inside_jam/106・R.outside_to_inside/21・R.recv_frame_low/105・R.slider_to_fast/24・R.two_strike_chase/102・S.tan_reverse/1・S.tan_reverse/2・S.tan_reverse/3。このうち R.outside_to_inside/21 の「前の球は外角だった」は条件 prevOuter の言い直しで、足した事実は two だけ。",
+  "注：S.tan_finish/2・/3 の requires の two は、anchor の条件 reached（ci4Facts で s===2 をふくむ）から必ず真なので、足した事実は prevResult=strike・prevResult=foul だけになる（それでも互いに別で、/1 の prevResult=swing とも別）。",
+  "担当外で目立った物（自信は低い）：R.agree_reject_risky/101・/102 の「別の候補／別候補の{pitch}で合意する」は既存の XAGREE-07 から引いた言い方だが、1035 では断って首振り 1 回なら合意は捕手の要求に戻り、規則の goal も retained。「別の候補」が「投手の代案とは別」という意味なら正しいが、「要求とは別の球」と読まれるおそれがある。",
+  "前の版の審査の結果（結果/prg2_review/P8_O57zh4/ など）は開いていない。ただ、必ず真の原子の定義を確かめるために計画の本文（CI4_PRG2_PLAN.md の D36 の門の版6の節）を読んだので、そこに書いてある前の版の水増しの数の要約（103）は目に入った。判断にはこの数を使っていない。"
+ ]
+}
