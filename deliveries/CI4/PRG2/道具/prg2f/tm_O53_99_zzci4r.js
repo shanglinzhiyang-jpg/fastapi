@@ -54,8 +54,11 @@ const PRG2_LAST_CONDS = new Set(['abort', 'adapted', 'armMiss', 'chaseRecovered'
 // D46 の (B)：1035 の「緩い球」（目的 slow の定義 m[0] ≤ −8。PT_M は読むだけ）。球種が分からない・PT_M に無い時は false（照らせない＝候補にしない）
 function prg2Slow(t) { const M = typeof PT_M !== 'undefined' ? PT_M : null, m = M && t ? M[t] : null; return !!m && m[0] <= -8; }
 // D46 の追記：前の球の語（門 版9 (g6) の PREV6_RX＝prg2_gate2 の PREV_RX3＋足した語と同じ。単体試験で門の語と照らす）
-const PRG2_PREV_WORDS = /前の球|前球|直前の|直前に|1球前|一球前|ひとつ前|一つ前|1つ前|前の投球|前の1球|前の一球|さっきの球|先ほどの球|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから|意識させた|意識させて(?:ある|おいた|いる)|意識を持たせた/;   // D46 の追記 3：意識させた・意識させてある・意識を持たせた を足した
-const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2', 'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13']);
+const PRG2_PREV_WORDS = /前の球|前球|直前の|直前に|1球前|一球前|ひとつ前|一つ前|1つ前|前の投球|前の1球|前の一球|さっきの球|先ほどの球|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから|意識させた|意識させて(?:ある|おいた|いる)|意識を持たせた|見せたので|見せたから/;   // D46 の追記 3：意識させた・意識させてある・意識を持たせた を足した
+const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2', 'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13',
+  // D46 の追記 4（主張の表の審査・既存の文面で支えなし）：HISTORY-03「前打席で低い変化球を見極められた」（条件 priorLowTake はゾーン内の低めの見逃しもふくみ、球種を見ない）、
+  //   XPITCH-09「有効性の低下はまだ観測されていない…継続する」（条件 stable は制球の値）、XREACT-08「前打席の弱い打球」（条件はいまの打席の h.last を読む。成り立たない）
+  'HISTORY-03-1', 'HISTORY-03-2', 'HISTORY-03-3', 'HISTORY-03-4', 'HISTORY-03-5', 'XPITCH-09-1', 'XPITCH-09-2', 'XPITCH-09-3', 'XREACT-08-1', 'XREACT-08-2', 'XREACT-08-3']);
 function prg2Off() { try { return typeof window !== 'undefined' && !!window.__PRG2_OFF; } catch (e) { return false; } }
 function prg2Pref() { try { return typeof localStorage !== 'undefined' && localStorage.getItem('dotnpb_prg2') === '1035' ? '1035' : 'new'; } catch (e) { return 'new'; } }
 function prg2SetPref(v) { try { if (typeof localStorage !== 'undefined') localStorage.setItem('dotnpb_prg2', v === '1035' ? '1035' : 'new'); } catch (e) { } }
@@ -176,6 +179,31 @@ const PRG2_TPL_FB = Object.freeze({ 'COUNT-02-1': { atoms: ['two'] }, 'COUNT-02-
   'SPEED-02-1': { slowPrev: true, slowTgt: true }, 'SPEED-02-2': { slowPrev: true, slowTgt: true }, 'SPEED-02-3': { slowPrev: true, slowTgt: true }, 'SPEED-02-4': { slowPrev: true, slowTgt: true }, 'SPEED-02-5': { slowPrev: true, slowTgt: true },
   // SPEED-04（D46・P8 の審査役 4 人の事前の問いで 4 人とも「前の球が遅い球だった」という主張と読んだ）：前の行の実投球が 1035 の緩い球（PT_M[t][0] ≤ −8）で、前の行が指定の球でない行だけ候補
   'SPEED-04-1': { slowPrev: true }, 'SPEED-04-2': { slowPrev: true }, 'SPEED-04-3': { slowPrev: true }, 'SPEED-04-4': { slowPrev: true }, 'SPEED-04-5': { slowPrev: true },
+  // D46 の追記 4（主張の表の審査・既存の文面）：1035 は指定の球のあと h.last・h.prev・h.repeat・h.cycle を書きかえない（finalMark）。前の球を読む条件の既存の文面（主張の表で「穴＝指定の球のあと」）は、
+  //   1035 が読む行が表示の前の行と同じ行だけ候補にする：notPF＝前の行が指定の球でない（l を読む条件）、notPF2＝前の 2 行がどちらも指定の球でない（v も読む条件：recovery・runFast・repeatGood・edgeTakeTwice・chaseRecovered）、
+  //   notPFany＝この打席の前の行に指定の球が無い（h.repeat・h.cycle を読む条件：repeated・cycle）。どの条件が l・v・h.repeat／h.cycle を読むかは engine.js の finalFacts の式から道具で決めた（読むだけ）。
+  //   miss2（COMMAND-02「要求位置からのズレが続いている」）＝前の 2 行がどちらも実投球のコースが合意のコースとちがう（条件 wild は組の外れの率で、続いたことを言わない）
+  'ABE-04': { notPF: true }, 'COMMAND-03-1': { notPF: true }, 'COMMAND-03-2': { notPF: true }, 'COMMAND-03-3': { notPF: true }, 'COMMAND-03-4': { notPF: true }, 'COMMAND-03-5': { notPF: true }, 'COMMAND-05-1': { notPF2: true },
+  'COMMAND-05-2': { notPF2: true }, 'COMMAND-05-3': { notPF2: true }, 'COMMAND-05-4': { notPF2: true }, 'COMMAND-05-5': { notPF2: true }, 'FUR-04': { notPF: true }, 'HEIGHT-01-1': { notPF: true }, 'HEIGHT-01-2': { notPF: true },
+  'HEIGHT-01-3': { notPF: true }, 'HEIGHT-01-4': { notPF: true }, 'HEIGHT-01-5': { notPF: true }, 'HEIGHT-02-1': { notPF: true }, 'HEIGHT-02-2': { notPF: true }, 'HEIGHT-02-3': { notPF: true }, 'HEIGHT-02-4': { notPF: true },
+  'HEIGHT-02-5': { notPF: true }, 'HID-05': { notPF: true }, 'ISH-03': { notPF: true }, 'ITO-01': { notPF: true }, 'ITO-13': { notPF2: true }, 'JOH-05': { notPF: true }, 'NIS-14': { notPF: true }, 'PAIR-01-1': { notPF: true },
+  'PAIR-01-2': { notPF: true }, 'PAIR-01-3': { notPF: true }, 'PAIR-01-4': { notPF: true }, 'PAIR-01-5': { notPF: true }, 'PAIR-02-1': { notPF: true }, 'PAIR-02-2': { notPF: true }, 'PAIR-02-3': { notPF: true },
+  'PAIR-02-4': { notPF: true }, 'PAIR-02-5': { notPF: true }, 'PAIR-03-1': { notPF2: true }, 'PAIR-03-2': { notPF2: true }, 'PAIR-03-3': { notPF2: true }, 'PAIR-03-4': { notPF2: true }, 'PAIR-03-5': { notPF2: true },
+  'PAIR-04-1': { notPF: true }, 'PAIR-04-2': { notPF: true }, 'PAIR-04-3': { notPF: true }, 'PAIR-04-4': { notPF: true }, 'PAIR-04-5': { notPF: true }, 'PAIR-05-1': { notPF: true }, 'PAIR-05-2': { notPF: true },
+  'PAIR-05-3': { notPF: true }, 'PAIR-05-4': { notPF: true }, 'PAIR-05-5': { notPF: true }, 'PAIR-06-1': { notPF: true }, 'PAIR-06-2': { notPF: true }, 'PAIR-06-3': { notPF: true }, 'PAIR-06-4': { notPF: true },
+  'PAIR-06-5': { notPF: true }, 'PAIR-08-1': { notPF: true }, 'PAIR-08-2': { notPF: true }, 'PAIR-08-3': { notPF: true }, 'PAIR-08-4': { notPF: true }, 'PAIR-08-5': { notPF: true }, 'POWER-05-1': { notPFany: true },
+  'POWER-05-2': { notPFany: true }, 'POWER-05-3': { notPFany: true }, 'POWER-05-4': { notPFany: true }, 'POWER-05-5': { notPFany: true }, 'REACT-01-1': { notPF: true }, 'REACT-01-2': { notPF: true }, 'REACT-01-3': { notPF: true },
+  'REACT-01-4': { notPF: true }, 'REACT-01-5': { notPF: true }, 'REACT-03-1': { notPF: true }, 'REACT-03-2': { notPF: true }, 'REACT-03-3': { notPF: true }, 'REACT-03-4': { notPF: true }, 'REACT-03-5': { notPF: true },
+  'REACT-04-1': { notPF: true }, 'REACT-04-2': { notPF: true }, 'REACT-04-3': { notPF: true }, 'REACT-04-4': { notPF: true }, 'REACT-04-5': { notPF: true }, 'REACT-05-1': { notPF: true }, 'REACT-05-2': { notPF: true },
+  'REACT-05-3': { notPF: true }, 'REACT-05-4': { notPF: true }, 'REACT-05-5': { notPF: true }, 'REACT-06-1': { notPF: true }, 'REACT-06-2': { notPF: true }, 'REACT-06-3': { notPF: true }, 'REACT-06-4': { notPF: true },
+  'REACT-06-5': { notPF: true }, 'SAT-13': { notPF2: true }, 'SIDE-01-1': { notPF: true }, 'SIDE-01-2': { notPF: true }, 'SIDE-01-3': { notPF: true }, 'SIDE-01-4': { notPF: true }, 'SIDE-01-5': { notPF: true },
+  'SIDE-06-1': { notPF2: true }, 'SIDE-06-2': { notPF2: true }, 'SIDE-06-3': { notPF2: true }, 'SIDE-06-4': { notPF2: true }, 'SIDE-06-5': { notPF2: true }, 'SPEED-01-1': { notPF: true }, 'SPEED-01-2': { notPF: true },
+  'SPEED-01-3': { notPF: true }, 'SPEED-01-4': { notPF: true }, 'SPEED-01-5': { notPF: true }, 'TAN-03': { notPF: true }, 'TAN-12': { notPFany: true }, 'TAN-13': { notPF: true }, 'XREACT-05-1': { notPF2: true },
+  'XREACT-05-2': { notPF2: true }, 'XREACT-05-3': { notPF2: true }, 'XREACT-09-1': { notPF: true }, 'XREACT-09-2': { notPF: true }, 'XREACT-09-3': { notPF: true }, 'XSAFE-05-1': { notPFany: true }, 'XSAFE-05-3': { notPFany: true },
+  'XSEQ-02-1': { notPF: true }, 'XSEQ-02-2': { notPF: true }, 'XSEQ-02-3': { notPF: true }, 'XSEQ-03-1': { notPF: true }, 'XSEQ-03-2': { notPF: true }, 'XSEQ-03-3': { notPF: true }, 'XSEQ-04-1': { notPF: true },
+  'XSEQ-04-2': { notPF: true }, 'XSEQ-04-3': { notPF: true }, 'XSEQ-05-1': { notPF: true }, 'XSEQ-05-2': { notPF: true }, 'XSEQ-05-3': { notPF: true }, 'XSEQ-06-1': { notPF: true }, 'XSEQ-06-2': { notPF: true },
+  'XSEQ-06-3': { notPF: true }, 'XSEQ-09-1': { notPF: true }, 'XSEQ-09-2': { notPF: true }, 'XSEQ-09-3': { notPF: true }, 'COMMAND-02-1': { miss2: true }, 'COMMAND-02-2': { miss2: true }, 'COMMAND-02-3': { miss2: true },
+  'COMMAND-02-4': { miss2: true }, 'COMMAND-02-5': { miss2: true },
   'TAN-14': { priorDiff: true }, 'ABE-08': { atoms: ['behind'] } });
 // D45 の (B)：変化の向き（度）。PT_M に無い・変化の無い（[横, 縦] が 0）球種は null（照らせない＝候補にしない）
 function prg2BrkDeg(t) { const M = typeof PT_M !== 'undefined' ? PT_M : null, m = M && t ? M[t] : null; if (!m || !(Math.abs(m[1]) + Math.abs(m[2]) > 0)) return null; return Math.atan2(m[1], m[2]) * 180 / Math.PI; }
@@ -189,6 +217,10 @@ function prg2TplFb(id, lab, rc, phase) { const f = PRG2_TPL_FB[id]; if (!f) retu
     if (f.slowPrev && (!prg2Slow(fx.pT) || fx.pF)) return true;
     if (f.slowTgt && !prg2Slow(tT)) return true;
     if (f.priorDiff && (!Array.isArray(fx.priorSame) || !fx.priorSame.length || !tT || fx.priorSame.includes(tT))) return true; }
+  // D46 の追記 4：notPF・notPF2・notPFany・miss2（照らせない時は外す）
+  if (f.notPF || f.notPF2 || f.notPFany || f.miss2) { const fx = rc && rc.facts; if (!fx) return true;
+    if (fx.pF || ((f.notPF2 || f.notPFany) && fx.pF2) || (f.notPFany && fx.pFany)) return true;
+    if (f.miss2 && !(fx.pM && fx.pM2)) return true; }
   if (f.pitch && lab && f.pitch.includes(lab.pitch)) return true;
   if (f.atoms) { const at = rc && rc.atoms; if (!at) return true; if (f.atoms.some(a => at.has(a))) return true; }
   // D44：要求の球種の名（差し込みの {pitch} があればそれ、無ければ行の事実の要求の球種 rT）と {finishPitch} が同じなら除く。照らせない時も除く（atoms と同じ守り）
@@ -219,7 +251,8 @@ function prg2Facts(x, pv, pv2, cx) {
   const pz = pv ? pv.z : null, pz2 = pv2 ? pv2.z : null, rq = Array.isArray(x.req) ? x.req : null, ag = Array.isArray(x.ag) ? x.ag : null, rz = rq ? prg2N(rq[1]) : null, az = ag ? prg2N(ag[1]) : null, bf = Array.isArray(x.before) ? x.before : null;
   return { pV: ok(pz) ? vb(pz) : null, pH: ok(pz) ? hb(pz) : null, rV: ok(rz) ? vb(rz) : null, rH: ok(rz) ? hb(rz) : null, aV: ok(az) ? vb(az) : null, aH: ok(az) ? hb(az) : null, rq, ag, two: !!bf && prg2N(bf[1]) === 2,
     pz: ok(pz) ? pz : null, pT: pv && pv.t ? pv.t : null, pF: !!(pv && pv.f), rz: ok(rz) ? rz : null, az: ok(az) ? az : null, rT: rq && rq[0] ? rq[0] : null, aT: ag && ag[0] ? ag[0] : null,
-    pz2: ok(pz2) ? pz2 : null, pH2: ok(pz2) ? hb(pz2) : null, pT2: pv2 && pv2.t ? pv2.t : null, pF2: !!(pv2 && pv2.f), pN: pv ? (pv2 ? 2 : 1) : 0, relFirst: !!(cx && cx.relFirst), priorSame: cx && Array.isArray(cx.priorSame) ? cx.priorSame : null };
+    pz2: ok(pz2) ? pz2 : null, pH2: ok(pz2) ? hb(pz2) : null, pT2: pv2 && pv2.t ? pv2.t : null, pF2: !!(pv2 && pv2.f), pN: pv ? (pv2 ? 2 : 1) : 0, relFirst: !!(cx && cx.relFirst), priorSame: cx && Array.isArray(cx.priorSame) ? cx.priorSame : null,
+    pFany: !!(cx && cx.pFany), pM: !!pv && pv.z != null && pv.az != null && pv.z !== pv.az, pM2: !!pv2 && pv2.z != null && pv2.az != null && pv2.z !== pv2.az };   // D46 の追記 4：pFany＝この打席の前の行に指定の球がある、pM・pM2＝前の行・前の前の行の実投球のコースが合意のコースとちがう（原子 prevMissed と同じ定義）
 }
 // 主張が行の事実と食いちがえば真。F が無い（行の事実が無い）ときは、事実の要らない「代わりにフォーク」だけを見る。比べる相手は、要求の段は要求のコース、合意の段は合意のコース
 function prg2ClaimBad(m, F, phase, fill) {
@@ -314,7 +347,8 @@ function prg2Cx(M, x) {
   const f = M.pf.get(x.team), relFirst = !!f && x.p != null && f.p0 !== x.p && (f.p !== x.p || f.pa === x.pa);
   const bf = Array.isArray(x.before) ? x.before : null, b = bf ? prg2N(bf[0]) : null, s = bf ? prg2N(bf[1]) : null; let priorSame = null;
   if (b != null && s != null) { const r = M.bh.get(x.team + '|' + x.p + '|' + x.b), pr = r ? (r.pa === x.pa ? r.prior : r.cur) : null, a = pr ? pr[b * 3 + s] : null; if (a && a.length) priorSame = a.slice(); }
-  return { relFirst, priorSame };
+  const P = M.pa.get(x.team), pFany = !!(P && P.pa === x.pa && P.fa);   // D46 の追記 4：この打席の前の行に指定の球がある（prg2Game の写し M.pa の fa。この行は読まない）
+  return { relFirst, priorSame, pFany };
 }
 function prg2CxPush(M, x) {
   const f = M.pf.get(x.team); if (!f) M.pf.set(x.team, { p0: x.p, p: x.p, pa: x.pa }); else if (f.p !== x.p) { f.p = x.p; f.pa = x.pa; }
@@ -337,7 +371,7 @@ function prg2Game(g, mode) {
     w.push(out.length || !x.exception ? out.flatMap(o => [o.text, prg2NK(o.variantId)]) : (Array.isArray(x.reason) ? x.reason : []).flatMap(r => [r && typeof r.text === 'string' ? r.text : '', prg2NK(r && r.template)])); if (w.length > PRG2_WIN) w.shift(); M.win.set(x.team, w);
     // 次の行の「前の球」の事実のための写し（この行の実投球・結果は、次の行の判断のときにはもうある事実）
     const a = Array.isArray(x.actual) ? x.actual : [], snap = { t: a[0] || null, z: prg2N(a[1]), k: typeof x.k === 'string' ? x.k : null, az: Array.isArray(x.ag) ? prg2N(x.ag[1]) : null, f: x.forced ? 1 : 0 };
-    if (same) { same.push(snap); if (same.length > 2) same.shift(); } else M.pa.set(x.team, { pa: x.pa, a: [snap] });
+    if (same) { same.push(snap); if (same.length > 2) same.shift(); if (snap.f) P.fa = 1; } else M.pa.set(x.team, { pa: x.pa, a: [snap], fa: snap.f });   // D46 の追記 4：fa＝この打席に指定の球があった
     M.lt.set(x.team, { b: x.b, p: x.p }); prg2CxPush(M, x);   // D46 の (A)：この行のあとの行のための写し
   }
   return M;

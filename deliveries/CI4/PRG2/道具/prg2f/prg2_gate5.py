@@ -56,7 +56,7 @@ COMPOUND5 = (('rejectedRisk', 'reject=1', 'kept'),)   # (条件, requires の原
 # (g6)・(g7)
 PREV_ATOMS = frozenset({'prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'prevMissed', 'samePrevTake2'})
 # D46 の追記（試験の前・厳しくする向き）：「見せた緩い球のあとに」のように、見せた と あと の間に語をはさむ形と「見せてから」も前の球の語に数える
-PREV6_RX = re.compile(G2.PREV_RX3 + r'|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから|意識させた|意識させて(?:ある|おいた|いる)|意識を持たせた')   # D46 の追記 3：「意識させた（あと）」「意識させてある」「意識を持たせた」を足した（主張の表の審査で前の球の主張と読まれた語。SPEED-04 と同じ形）
+PREV6_RX = re.compile(G2.PREV_RX3 + r'|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから|意識させた|意識させて(?:ある|おいた|いる)|意識を持たせた|見せたので|見せたから')   # D46 の追記 3：「意識させた（あと）」「意識させてある」「意識を持たせた」を足した（主張の表の審査で前の球の主張と読まれた語。SPEED-04 と同じ形）
 OBS7_RX = re.compile(r'まだ(?:観測できていない|見えない|分からない|わからない)')
 REL7_RX = re.compile(REL_WORDS)
 TODAY7_RX = re.compile(r'(?:今日|当日|この日)の(?:状態|調子|出来)')
@@ -168,6 +168,7 @@ def selftest(engine_js):
         ('g5-meaning-C', [MM('C.t_g5', 'tan_finish', 'two')], mk('C.t_g5/1', 'C.t_g5', '追い込んだので、ここまでの布石を受けて{pitch}で勝負する。'), '版9(g5)'),
         ('g6-prev', [], mk('R.' + free[0] + '/973', 'R.' + free[0], T6, 'two'), '版9(g6)'),
         ('g6-ishiki', [], mk('R.' + free[0] + '/976', 'R.' + free[0], '内角を意識させたあとなので、外角の{pitch}で打ち取りにいく。', 'two'), '版9(g6)'),   # D46 の追記 3
+        ('g6-miseta-node', [], mk('R.' + free[0] + '/975', 'R.' + free[0], '緩い球を見せたので、追い込んだここは速い{pitch}で勝負する。', 'two'), '版9(g6)'),   # D46 の追記 4：「見せたので」も前の球の語
         ('g7-obs', [], mk('R.bat_pinch_hitter/974', 'R.bat_pinch_hitter', '追い込んではいるが、' + T7, 'two'), '版9(g7)'),
         ('g7-reliever', [], mk('R.pitch_new_reliever_unknown/975', 'R.pitch_new_reliever_unknown', T7R), '版9(g7)'),
     ]
