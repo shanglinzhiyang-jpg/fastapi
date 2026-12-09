@@ -1,0 +1,53 @@
+条件	1035が前の球を読む	ci4Factsが前の球を読む
+abort	True	True
+adapted	True	True
+armMiss	True	
+chaseRecovered	True	True
+checkSwing	True	True
+directional	True	
+driftCenter	True	
+earlySlow	True	True
+edgeTake	True	
+edgeTakeTwice	True	
+foul	True	True
+foulKnown	True	True
+foulOppo	True	True
+foulPull	True	True
+foulUnknown	True	True
+gloveMiss	True	
+hardContact	True	True
+hardFoul	True	True
+last	True	True
+lastCalled	True	True
+lastChange	True	True
+lastCurve	True	True
+lastFast	True	True
+lastFork	True	True
+lastGround	True	True
+lastOK	True	True
+lastSlider	True	True
+lastTake	True	True
+lastWild	True	
+lateFast	True	True
+lostWeak	True	True
+miss	True	True
+missedSetup	True	True
+missedWhiff	True	True
+prevHigh	True	True
+prevInner	True	True
+prevLow	True	True
+prevOuter	True	True
+prevWeapon	True	
+reached	True	True
+recovery	True	
+repeatGood	True	True
+repeatedMiss	True	True
+runFast	True	True
+softContact	True	True
+speedAdapt	True	True
+success	True	True
+takeCenter	True	True
+variedSuccess	True	True
+velocityLoss	True	True
+verticalMiss	True	
+whiff	True	True

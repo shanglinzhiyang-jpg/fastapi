@@ -1,0 +1,15 @@
+variantId	action	value	why
+R.bat_pinch_hitter/101	drop		O57zh4g の P15 事実の誤り 4：「今日の反応はまだ観測できていない」が requires two（必ずこの打席の球のあと）とぶつかる（計画 D46）
+R.bat_pinch_hitter/103	drop		O57zh4g の P15 事実の誤り 4：「今日の反応はまだ観測できていない」が requires behind（必ずこの打席の球のあと）とぶつかる（計画 D46）
+S.tan_deceive/311	drop		O57zh4g の P8 不自然（C）：「前の球はファウルで、前球の伏線を…」の語の重ね（D45 で外した S.tan_samecount/1 と同じ形。計画 D46）
+G.risk_kept/301	drop		O57zh4g の P8 水増し（C）：rejectedRisk で首振り 1 回なら合意は必ず要求のまま（kept が足した事実にならない。計画 D46）
+R.tan_finish/301	drop		O57zh4g の P8 水増し（D）：条件 reached から two が必ず真で、残りは既存 TAN-05 の言いかえ（計画 D46）
+R.slider_to_fast/22	requires	prevType=sl	O57zh4g の P8 事実の誤り（B）：「横に曲がる球を見せたあとなので」は前の球の主張なので前の球の原子を要る（手引き 4。計画 D46）
+R.high_to_low/21	requires	prevHigh	O57zh4g の P8 事実の誤り（B）：「高めを見せておいたので」は前の球の主張なので前の球の原子を要る（手引き 4。計画 D46）
+R.pitch_new_reliever_unknown/102	requires	relFirst	O57zh4g の P15 事実の誤り 2：救援の投手の「今日の状態がまだ見えない」は最初の打者の打席だけ（計画 D46）
+R.pitch_new_reliever_unknown/103	requires	relFirst	O57zh4g の P15 事実の誤り 2：救援の投手の「今日の状態がまだ見えない」は最初の打者の打席だけ（計画 D46）
+S.hid_keep/4	forbids	prevMissed	O57zh4g の P8 の気づき（B）：forbids prevMissed を足すと確か（計画 D46）
+R.change_to_break/311	forbids	two	O57zh4g の P8 の気づき（D）：ahead の文面が同じ意味の two の文面（/22）と 0-2・1-2 で重なる（計画 D46）
+R.ump_unknown/104	forbids	two	O57zh4g の P8 の気づき（D）：ahead の文面が同じ意味の two の文面（/102）と 0-2・1-2 で重なる（計画 D46）
+R.power_hitter/105	forbids	two	O57zh4g の P8 の気づき（D）：ahead の文面が同じ意味の two の文面（/101）と 0-2・1-2 で重なる（計画 D46）
+R.early_plan/301	forbids	two	O57zh4g の P8 の気づき（D）：ahead の文面が同じ意味の two の文面（/102）と 0-2・1-2 で重なる（計画 D46）
