@@ -1,0 +1,170 @@
+{
+ "h1": {
+  "mode": "strict",
+  "year": 2004,
+  "seed": 601,
+  "games": 139,
+  "lost": 1,
+  "seasonRows": {
+   "allRows": 44190,
+   "excRows": 24,
+   "nonExcRows": 44166,
+   "nonExcZone4": 0,
+   "autoReqDoMannaka": 0,
+   "autoAgDoMannaka": 0,
+   "forcedRows": 107,
+   "gzRows": 41692,
+   "autoRows": 41585
+  },
+  "league": {
+   "run": "c1",
+   "fp": {
+    "save": "a647f5a793a0cf47",
+    "rng": "1671863677",
+    "saveBytes": 15310525
+   },
+   "fpAfterCenter": {
+    "save": "a647f5a793a0cf47",
+    "rng": "1671863677"
+   },
+   "plogYear": 2004,
+   "yAsked": null,
+   "n": 270176,
+   "autoReqCenter": 0,
+   "actualCenter": 8667,
+   "offToCenter": 8667,
+   "offToCenterRate": 0.03207908918630818,
+   "ibb": 144,
+   "reqCI95": [
+    0,
+    1.4218677371524523e-05
+   ]
+  }
+ },
+ "h3": {
+  "mode": "strict",
+  "year": 2007,
+  "seed": 602,
+  "games": 144,
+  "lost": 0,
+  "seasonRows": {
+   "allRows": 45493,
+   "excRows": 40,
+   "nonExcRows": 45453,
+   "nonExcZone4": 0,
+   "autoReqDoMannaka": 0,
+   "autoAgDoMannaka": 0,
+   "forcedRows": 88,
+   "gzRows": 43474,
+   "autoRows": 43386
+  },
+  "league": {
+   "run": "c3",
+   "fp": {
+    "save": "2b36f8fb6a5fb32e",
+    "rng": "3773148916",
+    "saveBytes": 15521290
+   },
+   "fpAfterCenter": {
+    "save": "2b36f8fb6a5fb32e",
+    "rng": "3773148916"
+   },
+   "plogYear": 2007,
+   "yAsked": null,
+   "n": 272368,
+   "autoReqCenter": 0,
+   "actualCenter": 8726,
+   "offToCenter": 8726,
+   "offToCenterRate": 0.032037537449333256,
+   "ibb": 228,
+   "reqCI95": [
+    0,
+    1.4104247992131648e-05
+   ]
+  }
+ },
+ "h5": {
+  "mode": "strict",
+  "year": 2011,
+  "seed": 601,
+  "games": 144,
+  "lost": 0,
+  "seasonRows": {
+   "allRows": 43411,
+   "excRows": 32,
+   "nonExcRows": 43379,
+   "nonExcZone4": 0,
+   "autoReqDoMannaka": 0,
+   "autoAgDoMannaka": 0,
+   "forcedRows": 152,
+   "gzRows": 40788,
+   "autoRows": 40636
+  },
+  "league": {
+   "run": "c5",
+   "fp": {
+    "save": "d8e88f5d8b0e26e6",
+    "rng": "3503250736",
+    "saveBytes": 15293527
+   },
+   "fpAfterCenter": {
+    "save": "d8e88f5d8b0e26e6",
+    "rng": "3503250736"
+   },
+   "plogYear": 2011,
+   "yAsked": null,
+   "n": 261288,
+   "autoReqCenter": 0,
+   "actualCenter": 8510,
+   "offToCenter": 8510,
+   "offToCenterRate": 0.03256942530847188,
+   "ibb": 108,
+   "reqCI95": [
+    0,
+    1.4702334280612301e-05
+   ]
+  }
+ },
+ "h7": {
+  "mode": "strict",
+  "year": 2013,
+  "seed": 602,
+  "games": 140,
+  "lost": 0,
+  "seasonRows": {
+   "allRows": 42964,
+   "excRows": 56,
+   "nonExcRows": 42908,
+   "nonExcZone4": 0,
+   "autoReqDoMannaka": 0,
+   "autoAgDoMannaka": 0,
+   "forcedRows": 181,
+   "gzRows": 40900,
+   "autoRows": 40719
+  },
+  "league": {
+   "run": "c7",
+   "fp": {
+    "save": "34a194ed15a95e5f",
+    "rng": "279318226",
+    "saveBytes": 15496759
+   },
+   "fpAfterCenter": {
+    "save": "34a194ed15a95e5f",
+    "rng": "279318226"
+   },
+   "plogYear": 2004,
+   "yAsked": 2013,
+   "n": 265798,
+   "autoReqCenter": 0,
+   "actualCenter": 8275,
+   "offToCenter": 8275,
+   "offToCenterRate": 0.031132664655114033,
+   "ibb": 220,
+   "reqCI95": [
+    0,
+    1.4452872022539064e-05
+   ]
+  }
+ }
+}
