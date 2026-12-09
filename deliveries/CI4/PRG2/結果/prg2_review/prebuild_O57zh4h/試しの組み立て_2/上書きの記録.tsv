@@ -1,0 +1,141 @@
+file	variantId	action	value	変わった	当てたあとのrequires	当てたあとのforbids	門の結果
+新3/上書き_D40.tsv	R.seq_vertical_same_speed/23	forbids	reqHigh	はい	prevHigh	reqHigh	登録
+新3/上書き_D40.tsv	R.seq_vertical_same_speed/24	forbids	reqLow	はい	prevLow	reqLow	登録
+新3/上書き_D40.tsv	R.seq_same_pitch_new_height/23	forbids	reqHigh	はい	prevHigh	reqHigh	登録
+新3/上書き_D40.tsv	R.seq_same_pitch_new_height/24	forbids	reqLow	はい	prevLow	reqLow	登録
+新3/上書き_D40.tsv	S.tan_height/1	forbids	reqHigh	はい	prevHigh	reqHigh	登録
+新3/上書き_D40.tsv	S.tan_height/2	forbids	reqLow	はい	prevLow	reqLow	登録
+新3/上書き_D40.tsv	R.seq_horizontal_same_height/23	forbids	reqInner	はい	prevInner	reqInner	登録
+新3/上書き_D40.tsv	R.agree_limit_fallback/102	forbids	kept,zoneOnly	はい	maxRounds,two	kept,zoneOnly	登録
+新3/上書き_D40.tsv	R.agree_limit_fallback/103	forbids	kept,zoneOnly	はい	maxRounds,first	kept,zoneOnly	登録
+新3/上書き_D40.tsv	R.agree_reject_risky/101	forbids	kept	はい			上書き：drop（計画 D45 の 8：1035 の finalNegotiate（読むだけ）では、投手の案が選べない（refused）と合意は r.first にもどり、要求も r.first なので reject=1 のときは必ず要求のまま（kept）。forbids kept の文面は出る行が無い）
+新3/上書き_D40.tsv	R.agree_reject_risky/102	forbids	kept	はい			上書き：drop（計画 D45 の 8：/101 と同じ（reject=1 で refused なら必ず kept。forbids kept なので出ない））
+新3/上書き_D40.tsv	G.limit_pitch/1	forbids	kept,zoneOnly	はい		kept,zoneOnly	登録
+新3/上書き_D40.tsv	G.limit_zone/3	forbids	kept,pitchOnly	はい		kept,pitchOnly	登録
+新3/上書き_D40.tsv	R.ahead_attack/102	forbids	two	はい	prevResult=strike	two	登録
+新3/上書き_D40.tsv	G.limit_kept/3	drop		はい			上書き：drop（門 版7(25) の語「選び直し」を持つが、意味 G.limit_kept は要求のまま（kept）なので forbids kept と両立しない。文面ごと外す）
+新3/上書き_D40.tsv	G.risk_kept/101	drop		はい			上書き：drop（O57zh4b の P8 の不自然：「その案は」の指す物が前に無い（計画 D40））
+新3/上書き_D40.tsv	R.count_22_walk_tradeoff/103	drop		はい			上書き：drop（O57zh4b の P8 の不自然：「並行カウント」（計画 D40））
+新3/上書き_D40.tsv	R.seq_horizontal_same_height/24	drop		はい			上書き：drop（O57zh4b の P8 の不自然：何の反対側かが後ろの文にしか無い（計画 D40））
+新3/上書き_D40.tsv	S.tan_samecount/2	drop		はい			上書き：drop（O57zh4b の P8 の不自然：「異なるスライダー」（計画 D40））
+新3/上書き_D40.tsv	S.ito_command/4	drop		はい			上書き：drop（P15 指摘8(d)：試合では出ない。ito_command の目的 same は「!!l&&t===l.t」で、1035 は打席が変わると h.last を空にする（初球は l が無い）。O57zh4b の 8 シーズンで ito_command は 954 回発火し、初球は 0 回）
+新4/上書き_D44.tsv	R.agree_pitcher_quality_alt/101	drop		はい			上書き：drop（O57zh4d の P8 の審査役 D：水増し（requires の reject=1 を文で言わず、既存の XAGREE-02-3 の言いかえだけ。計画 D44 の追記））
+新4/上書き_D44.tsv	S.tan_samecount/3	drop		はい			上書き：drop（O57zh4d の P8 の審査役 B：不自然（「ちがう{pitch}」。O57zh4b で外した /2 と同じ形。計画 D44 の追記））
+新4/上書き_D44.tsv	R.side_avoid_hot/202	drop		はい			上書き：drop（コースの差し込み {zone} が真ん中の行で中央の守りに除かれ、記録の文にもどっていた。/301 に置きかえ（計画 D44 の追記 (A)））
+新4/上書き_D44.tsv	R.side_avoid_hot/203	drop		はい			上書き：drop（同上。/302 に置きかえ）
+新4/上書き_D44.tsv	R.side_avoid_hot/204	drop		はい			上書き：drop（同上。/303 に置きかえ）
+新4/上書き_D44.tsv	R.side_avoid_hot/205	drop		はい			上書き：drop（同上。/304 に置きかえ）
+新4/上書き_D44.tsv	G.risk_kept/102	drop		はい			上書き：drop（{agZone} が真ん中の行で中央の守りに除かれ、記録の文「別候補の」にもどっていた。G.risk_kept/301 に置きかえ（計画 D44 の追記 (A)））
+新4/上書き_D44.tsv	G.risk_limit/2	drop		はい			上書き：drop（同上。代わりは 新2/文面_W13.tsv の G.risk_limit/101（前は「G.risk_limit/301 に置きかえ」と書いたが、/301 は辞書に無い。O57zh4d の P15 の指摘 8(c) で直した））
+新4/上書き_D44.tsv	S.tan_finish/1	drop		はい			上書き：drop（言いかえ：「決め球」→「投手の主武器」（1035 の語では同じ中身）。/311 に置きかえ。O57zh4d の P15 の指摘 2：1035 の式（規則の目的 weapon＝要求が主武器）では /3 は判断と合い、食いちがうのは記録の文 TAN-05。言いかえの理由は事実の誤りではない（前の理由の文を直した））
+新4/上書き_D44.tsv	S.tan_finish/2	drop		はい			上書き：drop（同上。/302 に置きかえ）
+新4/上書き_D44.tsv	S.tan_finish/3	drop		はい			上書き：drop（同上（O57zh4d の P8 で審査役 B が事実の誤りとした 層-165。P8 の数は審査役の判定のまま残す）。/303 に置きかえ）
+新4/上書き_D44.tsv	R.agree_new_battery/102	drop		はい			上書き：drop（O57zh4d の P8 の不自然（審査役 A：初球を「中心に入る」）。/301 に置きかえ）
+新4/上書き_D44.tsv	R.early_plan/104	drop		はい			上書き：drop（O57zh4d の P8 の不自然（審査役 A：「少ない対戦情報を次の打席へつなげる」）。/301 に置きかえ）
+新4/上書き_D44.tsv	R.seq_same_zone_new_shape/23	drop		はい			上書き：drop（O57zh4d の P8 の不自然（審査役 A：「軌道の違う」と「異なる軌道」のくり返し）。/301 に置きかえ）
+新4/上書き_D44.tsv	R.no_out_efficiency/3	drop		はい			上書き：drop（O57zh4d の P8 の不自然（審査役 C：「出塁を広げたくない」）。/301 に置きかえ）
+新4/上書き_D44.tsv	S.tan_deceive/1	drop		はい			上書き：drop（O57zh4d の P8 の不自然（審査役 C：「偏る可能性を崩す」）。/301 に置きかえ）
+新4/上書き_D44.tsv	R.tsu_weapon/302	forbids	two	はい	ahead	two	登録
+新4/上書き_D44.tsv	R.tsu_weapon/303	forbids	two	はい	behind	two	登録
+新4/上書き_D44.tsv	S.tsu_weapon/4	drop		はい			上書き：drop（D44 の追記の審査の気づき 2：初球の tsu_weapon で捕手の主の型が 13 でない行に使える文面が無く、TSU-01 が finishDiff で除かれると記録の文にもどる。足す事実が同じ（初球）R.tsu_weapon/301 は門 版4(9) でこの文面と同じとされて通れない。全部の型で使える R.tsu_weapon/301 に置きかえる（意味 S.tsu_weapon は文面が無くなる））
+新5/上書き_D45.tsv	R.seq_tunnel_pair/1	drop		はい			上書き：drop（O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2））
+新5/上書き_D45.tsv	R.seq_tunnel_pair/2	drop		はい			上書き：drop（O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2））
+新5/上書き_D45.tsv	R.seq_tunnel_pair/3	drop		はい			上書き：drop（O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2））
+新5/上書き_D45.tsv	R.seq_tunnel_pair/4	drop		はい			上書き：drop（O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2））
+新5/上書き_D45.tsv	R.seq_tunnel_pair/101	drop		はい			上書き：drop（O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2））
+新5/上書き_D45.tsv	R.seq_tunnel_pair/102	drop		はい			上書き：drop（O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2））
+新5/上書き_D45.tsv	R.seq_tunnel_pair/103	drop		はい			上書き：drop（O57zh4e の P15：前の球と軌道を比べる主張（1035 の条件 setup は前の球を要件にせず、目的 tunnel は主武器と比べる。計画 D45 の 2））
+新5/上書き_D45.tsv	S.hid_recover/3	drop		はい			上書き：drop（O57zh4e の P15：「際を突かせる難しい要求は避け」は目的 in×command が際を決めないので照らせない（計画 D45 の 7））
+新5/上書き_D45.tsv	R.read_low/201	drop		はい			上書き：drop（O57zh4e の P15：水増し（requires の reqHigh は規則の目的 high から必ず真。計画 D45 の 6））
+新5/上書き_D45.tsv	R.pitch_fork_high_avoid/201	drop		はい			上書き：drop（O57zh4e の P15：水増し（requires の reqLow は規則の目的 low から必ず真。計画 D45 の 6））
+新5/上書き_D45.tsv	R.seq_same_zone_new_shape/21	drop		はい			上書き：drop（O57zh4e の P15：不自然（計画 D45 の 7））
+新5/上書き_D45.tsv	S.tan_samecount/1	drop		はい			上書き：drop（O57zh4e の P15：不自然（「前の球はボール球で、前球の伏線を重んじる…」の語の重ね。計画 D45 の 7））
+新5/上書き_D45.tsv	R.two_ball_zone/102	drop		はい			上書き：drop（計画 D45 の 5 のとおり外す（実装の前に数えた：8 シーズンで 715 回、どれも b>s〔規則の条件 ballsAhead〕、3-2 は 1 回。計画の「b>s を要件にしていない」は誤り。外すのは計画どおり））
+新5/上書き_D45.tsv	R.agree_reject_risky/101	drop		はい			上書き：drop（計画 D45 の 8：1035 の finalNegotiate（読むだけ）では、投手の案が選べない（refused）と合意は r.first にもどり、要求も r.first なので reject=1 のときは必ず要求のまま（kept）。forbids kept の文面は出る行が無い）
+新5/上書き_D45.tsv	R.agree_reject_risky/102	drop		はい			上書き：drop（計画 D45 の 8：/101 と同じ（reject=1 で refused なら必ず kept。forbids kept なので出ない））
+新5/上書き_D45.tsv	O.take2_zone/2	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.abe_inside/103	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.abe_lead/102	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.abe_power_override/101	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.agree_limit_fallback/105	forbids	two	はい	maxRounds,behind	two	登録
+新5/上書き_D45.tsv	R.agree_trust_not_override/102	forbids	two	はい	behind,reject=1	two	登録
+新5/上書き_D45.tsv	R.bat_contact_vs_power/105	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.bat_on_deck_comparison/103	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.bat_pinch_hitter/103	forbids	two	はい			上書き：drop（O57zh4g の P15 事実の誤り 4：「今日の反応はまだ観測できていない」が requires behind（必ずこの打席の球のあと）とぶつかる（計画 D46））
+新5/上書き_D45.tsv	R.bat_zone_sample_sparse/104	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.best_pitch/102	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.big_lead/101	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.command_good/23	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.command_pitch_bad/24	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.field_park_hr/105	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.fur_joint_shrink/106	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.inside_jam/104	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.inside_to_outside/24	forbids	two	はい	behind	two	版9(g6)：前の球の語「意識させた」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い
+新5/上書き_D45.tsv	R.ish_confidence/3	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.low_ground/104	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.nis_route/102	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.nis_route_skip_inefficient/102	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.no_out_efficiency/105	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.read_outside/23	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.recv_frame_low/102	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.recv_frame_side/102	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.run_first_twoouts/3	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.run_scoring_position_gap/105	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.runner_loaded/21	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.safe_candidate_tie/103	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.safe_unknown_not_claim/6	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.seq_finish_reserve/103	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.seq_setup_no_extra_pitch/101	forbids	two	はい			上書き：drop（D46 の追記 3（主張の表の審査・新しい文面）：「これ以上布石を重ねなくても」は布石の球をすでに投げたことを前提にするが、条件 setup・urgent はそれを見ない（照らす物が無い））
+新5/上書き_D45.tsv	R.setup_fast/103	forbids	two	はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で支えなし）：「遅い球」を決め球の候補と言うが、条件 finishSlow は主武器がストレートでない（シュート・カットボールをふくむ）だけで、1035 の緩い球（PT_M[t][0] ≦ −8）を要さない。「主武器がストレート以外の球」と言う代わりの文面（/311・/313・/314）に置きかえる）
+新5/上書き_D45.tsv	R.tan_setup/103	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.tan_tunnel_setup/3	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.trailing/103	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.ump_tight/23	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	S.nom_shape/5	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	S.tsu_count/3	forbids	two	はい	behind	two	登録
+新5/上書き_D45.tsv	R.change_to_break/312	forbids	two	はい			上書き：drop（版9(g6)で落ちる文面（前の球の語があるが requires に前の球の原子が無い）。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新5/上書き_D45b.tsv	R.pitch_fork_high_avoid/302	forbids	two	はい	reqLow,ahead	two	登録
+新5/上書き_D45b.tsv	R.pitch_fork_high_avoid/303	forbids	two	はい	reqLow,behind	two	登録
+新6/上書き_D46.tsv	R.bat_pinch_hitter/101	drop		はい			上書き：drop（O57zh4g の P15 事実の誤り 4：「今日の反応はまだ観測できていない」が requires two（必ずこの打席の球のあと）とぶつかる（計画 D46））
+新6/上書き_D46.tsv	R.bat_pinch_hitter/103	drop		はい			上書き：drop（O57zh4g の P15 事実の誤り 4：「今日の反応はまだ観測できていない」が requires behind（必ずこの打席の球のあと）とぶつかる（計画 D46））
+新6/上書き_D46.tsv	S.tan_deceive/311	drop		はい			上書き：drop（O57zh4g の P8 不自然（C）：「前の球はファウルで、前球の伏線を…」の語の重ね（D45 で外した S.tan_samecount/1 と同じ形。計画 D46））
+新6/上書き_D46.tsv	G.risk_kept/301	drop		はい			上書き：drop（O57zh4g の P8 水増し（C）：rejectedRisk で首振り 1 回なら合意は必ず要求のまま（kept が足した事実にならない。計画 D46））
+新6/上書き_D46.tsv	R.tan_finish/301	drop		はい			上書き：drop（O57zh4g の P8 水増し（D）：条件 reached から two が必ず真で、残りは既存 TAN-05 の言いかえ（計画 D46））
+新6/上書き_D46.tsv	R.slider_to_fast/22	requires	prevType=sl	はい	two,prevType=sl		requires の事実が文に無い（印だけの水増し）：prevType=sl
+新6/上書き_D46.tsv	R.high_to_low/21	requires	prevHigh	はい	two,prevHigh		requires の事実が文に無い（印だけの水増し）：prevHigh
+新6/上書き_D46.tsv	R.pitch_new_reliever_unknown/102	requires	relFirst	はい			上書き：drop（D46 の追記 3（G3 の穴の直し）：救援の投手の最初の打者でない行の初球を覆う代わりの文面（/316 requires first）が、門 版5(17)「ふくまれる」でこの文面（first,relFirst）に負けて落ちるので外す。救援の投手の最初の打者の初球は既存の XPITCH-10 が候補に残る）
+新6/上書き_D46.tsv	R.pitch_new_reliever_unknown/103	requires	relFirst	はい			上書き：drop（D46 の追記 3（G3 の穴の直し）：ストライク先行の代わりの文面（/317 requires ahead）が「ふくまれる」でこの文面（ahead,relFirst）に負けて落ちるので外す。あわせて、規則・段ごとの上限 6 に収める）
+新6/上書き_D46.tsv	S.hid_keep/4	forbids	prevMissed	はい	prevResult=strike	prevMissed	登録
+新6/上書き_D46.tsv	R.ump_unknown/104	forbids	two	はい	ahead	two	登録
+新6/上書き_D46.tsv	R.power_hitter/105	forbids	two	はい	ahead	two	登録
+新6/上書き_D46.tsv	R.early_plan/301	forbids	two	はい	ahead	two	登録
+新6/上書き_D46.tsv	R.change_to_break/22	drop		はい			上書き：drop（版9(g6)で落ちる文面（前の球の語があるが requires に前の球の原子が無い）。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	R.change_to_break/311	drop		はい			上書き：drop（版9(g6)で落ちる文面（前の球の語があるが requires に前の球の原子が無い）。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	R.change_to_break/312	drop		はい			上書き：drop（版9(g6)で落ちる文面（前の球の語があるが requires に前の球の原子が無い）。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	R.change_to_break/313	drop		はい			上書き：drop（版9(g6)で落ちる文面（前の球の語があるが requires に前の球の原子が無い）。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	R.outside_to_inside/21	drop		はい			上書き：drop（版7(23)で落ちる文面（終わりの文が「前の球は…だった。」だけ）。先に落とさないと D46 の代わりの文面が規則ごとの上限で落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	R.outside_to_inside/22	drop		はい			上書き：drop（版9(g5)で落ちる文面。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	R.outside_to_inside/23	drop		はい			上書き：drop（版9(g5)で落ちる文面。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	R.outside_to_inside/25	drop		はい			上書き：drop（版9(g5)で落ちる文面。版4 の規則ごとの言いかえ・上限の門が入力の順に当たるため、先に落とさないと D46 の代わりの文面がこの文面とぶつかって落ちる（計画 D46 追記））
+新6/上書き_D46.tsv	S.hid_pinch/2	drop		はい			上書き：drop（「ピンチ」と言うが、走者のいない終盤の接戦（pressure の close の側）の行でも出る（P8 の審査役 4 人が事前の問いで指摘。1035 の既存の文面は pressure をピンチと呼ぶが、新しい文面は厳しい側に倒す）。「ピンチ」を言わない代わりの文面に置きかえる（計画 D46 の追記 2））
+新6/上書き_D46.tsv	S.ish_pinch/3	drop		はい			上書き：drop（「ピンチ」と言うが、走者のいない終盤の接戦（pressure の close の側）の行でも出る（P8 の審査役 4 人が事前の問いで指摘。1035 の既存の文面は pressure をピンチと呼ぶが、新しい文面は厳しい側に倒す）。「ピンチ」を言わない代わりの文面に置きかえる（計画 D46 の追記 2））
+新6/上書き_D46.tsv	R.ish_pressure_no_assume/102	drop		はい			上書き：drop（「ピンチ」と言うが、走者のいない終盤の接戦（pressure の close の側）の行でも出る（P8 の審査役 4 人が事前の問いで指摘。1035 の既存の文面は pressure をピンチと呼ぶが、新しい文面は厳しい側に倒す）。「ピンチ」を言わない代わりの文面に置きかえる（計画 D46 の追記 2））
+新6/上書き_D46.tsv	R.ish_pressure/1	drop		はい			上書き：drop（「3ボールのピンチ」と言うが、規則 ish_pressure の条件 pressure は終盤の接戦か満塁で、走者のいない行でも出る（P8 の事前の問いの指摘と同じ形）。「ピンチ」を言わない代わりの文面に置きかえる（計画 D46 の追記 2））
+新6/上書き_D46.tsv	R.repeat_effective/23	drop		はい			上書き：drop（D46 の追記 3（主張の表の審査・新しい文面）：「同じ球種…無理に変えずに続ける」は前の球と同じ球種を続ける主張だが、前の球の原子も前の球の語も無く prevClaim に入らないので、前の球が指定の球の行（1035 の h.last とずれる）で外れない）
+新6/上書き_D46.tsv	R.pitch_stamina_vs_quality/21	drop		はい			上書き：drop（D46 の追記 3（主張の表の審査・新しい文面）：「通用している{pitch}を続ける」「効き目が落ちた形跡は無い」を支える物が無い（目的 quality は連続の値で前の球と同じ球種を要さない。stable は制球の外れで効き目でない））
+新6/上書き_D46.tsv	R.seq_setup_no_extra_pitch/101	drop		はい			上書き：drop（D46 の追記 3（主張の表の審査・新しい文面）：「これ以上布石を重ねなくても」は布石の球をすでに投げたことを前提にするが、条件 setup・urgent はそれを見ない（照らす物が無い））
+新6/上書き_D46.tsv	R.low_to_high/21	drop		はい			上書き：drop（D46 の追記 3（主張の表の審査・新しい文面で未確認）：「打者の意識が低めに強く向いている」は前の球（低め）からの推定の主張と読めるが、requires に前の球の原子が無い。SPEED-04 の読み方にそろえ、厳しい側に倒して外す）
+新6/上書き_D46.tsv	R.pitch_new_reliever_unknown/102	drop		はい			上書き：drop（D46 の追記 3（G3 の穴の直し）：救援の投手の最初の打者でない行の初球を覆う代わりの文面（/316 requires first）が、門 版5(17)「ふくまれる」でこの文面（first,relFirst）に負けて落ちるので外す。救援の投手の最初の打者の初球は既存の XPITCH-10 が候補に残る）
+新6/上書き_D46.tsv	R.pitch_new_reliever_unknown/103	drop		はい			上書き：drop（D46 の追記 3（G3 の穴の直し）：ストライク先行の代わりの文面（/317 requires ahead）が「ふくまれる」でこの文面（ahead,relFirst）に負けて落ちるので外す。あわせて、規則・段ごとの上限 6 に収める）
+新6/上書き_D46.tsv	R.command_miss_cost/101	forbids	two	はい	behind	two	登録
+新6/上書き_D46.tsv	R.setup_fast/1	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で支えなし）：「遅い球」を決め球の候補と言うが、条件 finishSlow は主武器がストレートでない（シュート・カットボールをふくむ）だけで、1035 の緩い球（PT_M[t][0] ≦ −8）を要さない。「主武器がストレート以外の球」と言う代わりの文面（/311・/313・/314）に置きかえる）
+新6/上書き_D46.tsv	R.setup_fast/103	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で支えなし）：「遅い球」を決め球の候補と言うが、条件 finishSlow は主武器がストレートでない（シュート・カットボールをふくむ）だけで、1035 の緩い球（PT_M[t][0] ≦ −8）を要さない。「主武器がストレート以外の球」と言う代わりの文面（/311・/313・/314）に置きかえる）
+新6/上書き_D46.tsv	R.setup_fast/104	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で支えなし）：「遅い球」を決め球の候補と言うが、条件 finishSlow は主武器がストレートでない（シュート・カットボールをふくむ）だけで、1035 の緩い球（PT_M[t][0] ≦ −8）を要さない。「主武器がストレート以外の球」と言う代わりの文面（/311・/313・/314）に置きかえる）
+新6/上書き_D46.tsv	R.tsu_secondary_setup/301	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で支えなし）：条件 adapted は打者が合わせた球種が主武器かを見ず、目的 secondSetup は「第二の決め球へつなぐ」を言わない。目的のとおり「主武器とも第二の決め球ともちがう」と言う代わりの文面（/321〜/323）に置きかえる）
+新6/上書き_D46.tsv	R.tsu_secondary_setup/311	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で支えなし）：条件 adapted は打者が合わせた球種が主武器かを見ず、目的 secondSetup は「第二の決め球へつなぐ」を言わない。目的のとおり「主武器とも第二の決め球ともちがう」と言う代わりの文面（/321〜/323）に置きかえる）
+新6/上書き_D46.tsv	R.tsu_secondary_setup/304	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で支えなし）：条件 adapted は打者が合わせた球種が主武器かを見ず、目的 secondSetup は「第二の決め球へつなぐ」を言わない。目的のとおり「主武器とも第二の決め球ともちがう」と言う代わりの文面（/321〜/323）に置きかえる）
+新6/上書き_D46.tsv	R.read_low/301	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で未確認）：条件 lowRead（低めの振りが 3 回以上で振りの半分より多い）は球種を見ず「警戒」も言わない。「低めの球をよく振っている」と言う代わりの文面（/311〜/315）に置きかえる）
+新6/上書き_D46.tsv	R.read_low/302	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で未確認）：条件 lowRead（低めの振りが 3 回以上で振りの半分より多い）は球種を見ず「警戒」も言わない。「低めの球をよく振っている」と言う代わりの文面（/311〜/315）に置きかえる）
+新6/上書き_D46.tsv	R.read_low/303	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で未確認）：条件 lowRead（低めの振りが 3 回以上で振りの半分より多い）は球種を見ず「警戒」も言わない。「低めの球をよく振っている」と言う代わりの文面（/311〜/315）に置きかえる）
+新6/上書き_D46.tsv	R.read_low/304	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で未確認）：条件 lowRead（低めの振りが 3 回以上で振りの半分より多い）は球種を見ず「警戒」も言わない。「低めの球をよく振っている」と言う代わりの文面（/311〜/315）に置きかえる）
+新6/上書き_D46.tsv	R.read_low/305	drop		はい			上書き：drop（D46 の追記 4（主張の表の審査・新しい文面で未確認）：条件 lowRead（低めの振りが 3 回以上で振りの半分より多い）は球種を見ず「警戒」も言わない。「低めの球をよく振っている」と言う代わりの文面（/311〜/315）に置きかえる）
