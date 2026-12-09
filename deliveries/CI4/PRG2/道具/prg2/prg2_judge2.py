@@ -107,8 +107,13 @@ def sample_mode():
     #  あわせて p8_dict_new.md（新しい文面を意味ごとに、同じ規則の既存の文面と並べた表。水増し〔言いかえだけ〕を見るため）
     rng = random.Random(20261209)
     newV = {}
+    # D35（P8 の審査の前）：門に落ちた文面（組み立てに入っていない）は見本・選ばれなかった一覧に入れない（reg_sets と同じ。前は落ちた文面も一覧に入っていた）
+    rp = os.path.join(BUILD_DIR, '門に落ちた文面.tsv'); rj = set()
+    if os.path.exists(rp):
+        with open(rp, encoding='utf-8') as f: rj = {ln.split('\t')[0] for i, ln in enumerate(f) if i > 0 and ln.strip()}
     for p in sorted(glob.glob(os.path.join(DIC, NEW2, '文面_*.tsv'))):
-        for r in tsv(p): newV[r['variantId']] = r
+        for r in tsv(p):
+            if r['variantId'] not in rj: newV[r['variantId']] = r
     items = []
     for s in SEASONS:
         G = gz_rows(s); H = J(s + '.json')
