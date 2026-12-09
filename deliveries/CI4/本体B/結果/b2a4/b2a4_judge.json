@@ -427,9 +427,34 @@
  },
  {
   "id": "T9",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：quiet.json",
-  "info": null
+  "st": "PASS",
+  "why": "新版の既定／土台の strict の CPU 時間の中央値の比 0.9869（基準 1.02 以下）。参考：新版の既定／土台の既定（legacy）1.0326（strict そのものの重さ）",
+  "info": {
+   "ratio": 0.9868571673812984,
+   "refRatioVsLegacy": 1.0325605385234355,
+   "median": {
+    "headless171c_default": 125066.573,
+    "headless171b_strict": 126732.193,
+    "headless171b_legacy": 121122.751
+   },
+   "runs": {
+    "headless171c_default": [
+     123190.991,
+     125066.573,
+     130156.404
+    ],
+    "headless171b_strict": [
+     124089.914,
+     126732.193,
+     127570.424
+    ],
+    "headless171b_legacy": [
+     121122.751,
+     119829.846,
+     122167.747
+    ]
+   }
+  }
  },
  {
   "id": "T10",
@@ -439,8 +464,8 @@
  },
  {
   "id": "T11",
-  "st": "UNVERIFIED",
-  "why": "入力が無い：t11_review.txt",
+  "st": "FAIL",
+  "why": "判定：fix・重大 0・中 1・軽 5（基準 ship・重大 0・中 0）",
   "info": null
  },
  {
