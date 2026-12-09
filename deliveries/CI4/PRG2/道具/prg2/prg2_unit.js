@@ -4,6 +4,8 @@
 //  ・S2 型の家族 S. の意味：主の型が k（cStyle=k）のときだけ選ばれる。同じ規則が副の型として動いた場面（主の型が k でない）・型の欄が無い場面では選ばれない。
 //    S. の意味の anchor の規則はすべて型 k の規則（FINAL_RULES の3つ目）で、文面に型の名前がある。
 //  ・N1（新しい意味）は S.・O. もふくめて同じ形で回す（requires に cStyle がある S. は、cStyle を抜くと選ばれないことも N1 の req の確かめで見る）。
+//  ・F9 の写し（CI4_PRE）に主の型 style を足した（1回目の試験 04:34 のあとの直し。zzci4a の写しには PRG-2 で style が入ったのに、この道具の写しに入れ忘れていて、
+//    型の家族 S. を選ぶ 13 行が投げる前だけ R. になった。判定の条件は変えていない。計画 §10 D34）。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
 // CI4 PRG2 PRG-1：単体の試験（U・F は PRG-0 の prg0_unit.js を写した物）と PRG-1 の足し（計画 §6 U・P4、§10 D11・D13・D13 の追記）。
@@ -139,7 +141,7 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       const fin = { key: g.key + '#live', records: rows.slice(0, k) }; CI4_LIVE.set(ctx, fin);
       const req = x.reason.filter(r => r.phase !== 'agreement'), ag = x.reason.filter(r => r.phase === 'agreement');
       // 投げる前の写し（zzci4a の包みが置くのと同じ欄。ここでは記録の行から作る）を理由の物に置く。要求は CI4_AUD、合意・首振り・出し手は判断の形で渡す
-      const sn = { pa: x.pa, n: x.n, before: x.before, mask: x.mask, outs: x.outs, diff: x.diff, inn: x.inn, bt: x.bt, side: x.side, b: x.b, p: x.p, team: x.team };
+      const sn = { pa: x.pa, n: x.n, before: x.before, mask: x.mask, outs: x.outs, diff: x.diff, inn: x.inn, bt: x.bt, side: x.side, b: x.b, p: x.p, team: x.team, style: Array.isArray(x.style) ? Object.freeze([x.style[0]]) : null };   // PRG-2：zzci4a の写しと同じく主の型 style を置く（patch_prg2.py。E1 で st.prof.main＝記録の行の style[0] を確かめている）
       for (const r of x.reason) CI4_PRE.set(r, sn);
       const au = { id: x.id, reason: req, agreement: ag, exception: x.exception || null }; CI4_AUD.set(au, { req: x.req });   // 判断の物（finalNegotiate の audit）は exception を持つ（計画 §10 D15）
       const L = { rows: [], why: [...ag, ...req].map(r => ({ phase: r.phase, text: r.text })) };
