@@ -81,7 +81,7 @@ R.inside_to_outside/333	R.inside_to_outside	{count}の平行カウントから�
 R.inside_to_outside/334	R.inside_to_outside	{count}と追い込んだこの場面で、外角へ要求して勝負する。	standard	条件つき	実行重視	cnt=2-2	
 R.high_to_low/331	R.high_to_low	ストライクが先行したこの場面で、低めを突いて打ち取りにいく。	standard	目的から	実行重視	ahead	
 R.high_to_low/332	R.high_to_low	{count}とボールが先行していても、低めを突いて攻める。	standard	条件つき	実行重視	behind	two
-R.high_to_low/333	R.high_to_low	{count}の平行カウントで、低めを狙っていく。	standard	条件つき	実行重視	cnt=1-1	
+R.high_to_low/333	R.high_to_low	{count}の平行カウントで、低めを狙って打ち取りにいく。	standard	条件つき	実行重視	cnt=1-1	
 R.high_to_low/334	R.high_to_low	{count}と追い込んだところで、低めを突いて勝負を決めにいく。	standard	条件つき	実行重視	cnt=2-2	
 R.tan_finish/313	R.tan_finish	{count}と追い込んだこの場面で、布石を置く段階を終えて、投手の主武器で決めにいく。	standard	条件つき	実行重視	cnt=2-2	
 R.early_swing/335	R.early_swing	フルカウントでも、緩い球を選んで打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=3-2	
