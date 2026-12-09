@@ -8,6 +8,7 @@
 #       - PRG2_TPL_FB の D46 の項目（XPITCH-10 の relFirst、XBAT-09 の firstPitch、SIDE-02 の outer2、REACT-02・SPEED-04 の slowPrev、SPEED-02 の slowPrev・slowTgt、TAN-14 の priorDiff、ABE-08 の atoms behind）
 #       - lastDep を D45 の形（規則の条件に last がある時、表示の前の球が指定の球なら新しい文面を全部候補にしない）にもどす（D46 の (C) と追記 1 の prevClaim を外す）
 #       行の事実を作るコード（prg2Cx・relFirst の原子）は残す（上の除外が無ければ表示に効かない。relFirst を requires に持つ新しい文面は両方に同じ形である）。
+#       D46 の追記 3・4：lastDep の除外の行（lastOnly をふくむ形）を D45 の形に、PRG2_TPL_FB の追記 4 の項目（notPF・notPF2・notPFany・miss2）と PRG2_SKIP_TPL の追記 4 の 11 文面も外す
 #   (3) 取りちがえの確かめのため、関数 prg2CtrlG0 を足す（O57zh4h には無い。prg2_equiv_d46.js が確かめる）。
 #  ほかは変えない。ゲームのコード（O57zh4h の HTML・headless172h）は変えない（headless172h を写し、写しの engine.js の中だけ置きかえる）。
 #  使い方：python3 -I prg2_ctrl_g0.py <O57zh4h の zzci4r.js> <土台の engine.js（組み立てと同じ headless172g）> <辞書の dir> <headless172h> <作る headless172h0> <作業の dir>
@@ -69,18 +70,23 @@ for k in DATA:
 # (2) PRG2_TPL_FB の D46 の項目：PAIR-07 の行（D45 の終わり）から ABE-08 の行（D46 の終わり）までを、PAIR-07 の行を D45 の形（' });' で閉じる）にして置きかえる
 i0 = [i for i, s in enumerate(A) if s.startswith("  'PAIR-07-1': { brk: true }")]
 i1 = [i for i, s in enumerate(A) if "'ABE-08': { atoms: ['behind'] } });" in s]
-if len(i0) != 1 or len(i1) != 1 or not (i0[0] < i1[0] <= i0[0] + 12): sys.exit(f'STOP PRG2_TPL_FB の D46 の区間が見つからない {i0} {i1}')
+if len(i0) != 1 or len(i1) != 1 or not (i0[0] < i1[0] <= i0[0] + 40): sys.exit(f'STOP PRG2_TPL_FB の D46 の区間が見つからない {i0} {i1}')   # D46 の追記 4 の項目（約 20 行）をふくむ
 blk = A[i0[0]:i1[0] + 1]
 if not blk[0].endswith("'PAIR-07-5': { brk: true },"): sys.exit('STOP PAIR-07 の行の形がちがう')
-fbKeys = sorted(set(re.findall(r"'([A-Z]+-\d+(?:-\d+)?)': \{ (?:relFirst|firstPitch|outer2|slowPrev|atoms: \['behind'\]|priorDiff)", '\n'.join(blk[1:]))))
+fbKeys = sorted(set(re.findall(r"'([A-Z]+-\d+(?:-\d+)?)': \{ (?:relFirst|firstPitch|outer2|slowPrev|atoms: \['behind'\]|priorDiff|notPF|notPF2|notPFany|miss2)", '\n'.join(blk[1:]))))
 rep.append(['\n'.join(blk), blk[0][:-1] + ' });  // 対照 headless172h0（試験のためだけ）：D46 の項目を外した'])
 # (2) lastDep を D45 の形に
 LD = "  const lastDep = mode !== 'record' && Array.isArray(R.rule[4]) && R.rule[4].some(c => PRG2_LAST_CONDS.has(c));   // D46 の (C)：前の球を読む条件の全部"
 if A.count(LD) != 1: sys.exit('STOP lastDep の行が見つからない')
 rep.append([LD, "  const lastDep = mode !== 'record' && Array.isArray(R.rule[4]) && R.rule[4].includes('last');   // 対照 headless172h0：D45 の形"])
-SKL = [s for s in A if 'if (lastDep && X.prevClaim.has(id) && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }' in s]
+SKL = [s for s in A if 'if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }' in s]   # D46 の追記 3 の形
 if len(SKL) != 1: sys.exit(f'STOP lastDep の除外の行が {len(SKL)} 行')
-rep.append([SKL[0], SKL[0].replace('if (lastDep && X.prevClaim.has(id) && F() && F().pF)', 'if (lastDep && F() && F().pF)').split('   // D46')[0] + '   // 対照 headless172h0：D45 の形（prevClaim なし）'])
+rep.append([SKL[0], SKL[0].replace('if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF)', 'if (lastDep && F() && F().pF)').split('   // D46')[0] + '   // 対照 headless172h0：D45 の形（prevClaim なし）'])
+# D46 の追記 4：PRG2_SKIP_TPL に足した HISTORY-03・XPITCH-09・XREACT-08 の 11 文面を外し、D45 の形（'TSU-13']); で閉じる）にもどす
+k0 = [i for i, s in enumerate(A) if s.endswith("'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13',")]
+if len(k0) != 1 or not A[k0[0] + 3].startswith("  'HISTORY-03-1'") or not A[k0[0] + 3].endswith("]);"): sys.exit('STOP PRG2_SKIP_TPL の追記 4 の区間が見つからない')
+skipAdded = re.findall(r"'([A-Z]+-\d+-\d+)'", A[k0[0] + 3])
+rep.append(['\n'.join(A[k0[0]:k0[0] + 4]), A[k0[0]][:-1] + ']);  // 対照 headless172h0：D46 の追記 4 の 11 文面を外した'])
 rep.append(['const PRG2_V = ', None])
 shutil.copytree(hd, hd0)
 p = os.path.join(hd0, 'engine.js'); s = open(p, encoding='utf-8').read()
@@ -96,7 +102,7 @@ open(p, 'w', encoding='utf-8').write(s)
 chk = subprocess.run(['node', '--check', p], capture_output=True, text=True)
 if chk.returncode != 0: shutil.rmtree(hd0); sys.exit('STOP 対照の engine.js が構文の誤り：' + chk.stderr[:400])
 info = {'hd': os.path.basename(hd), 'hd0': os.path.basename(hd0), 'replaced': len(rep), 'variantsNew': {'h': len(vh), 'h0': len(v0)}, 'onlyH': sorted(set(vh) - set(v0)),
-        'removedTsv': removed, 'overlayKept': kept_ov, 'overlaySkipped': skipped_ov, 'overlaySkippedIds': skipped_ids, 'fbKeysRemoved': fbKeys,
+        'removedTsv': removed, 'overlayKept': kept_ov, 'overlaySkipped': skipped_ov, 'overlaySkippedIds': skipped_ids, 'fbKeysRemoved': fbKeys, 'skipTplRemoved': skipAdded,
         'engineSha': {'h': hashlib.sha256(open(os.path.join(hd, 'engine.js'), 'rb').read()).hexdigest()[:16], 'h0': hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]}}
 json.dump(info, open(os.path.join(work, 'ctrl_h0.json'), 'w'), ensure_ascii=False, indent=1)
 print('PRG2_CTRL_G0', json.dumps({k: (v if k not in ('onlyH', 'overlaySkippedIds') else len(v)) for k, v in info.items()}, ensure_ascii=False))

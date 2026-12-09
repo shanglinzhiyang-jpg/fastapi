@@ -9,6 +9,7 @@
 //       fb    ：対照の文面 ID が D46 の表示の除外の文面（下の FB_D46 の既存の文面か、O57zh4h の prevClaim〔前の球を言う新しい文面。O57zh4h の PRG2_IDX から読む〕）で、O57zh4h はそれを選んでいない
 //       carry・carry0・other：d45 と同じ
 //     合格：d45 と同じ（取りちがえの確かめは 対照にだけ関数 prg2CtrlG0 がある）。
+//   D46 の追記 4（試験の前）：fb に PRG2_TPL_FB の notPF・notPF2・notPFany・miss2 の文面と、O57zh4h の PRG2_SKIP_TPL にだけある文面（追記 4 の 11 文面）を足す（O57zh4h から読む）。
 //  node prg2_equiv_d46.js <headless172h> <headless172h0> <辞書の dir> <out.json> [--games 20] [--seed 601] [--team G] [--modes strict,legacy]
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k); return i > 2 ? a[i + 1] : d; };
@@ -35,6 +36,10 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
     m.v = [HA.ev('PRG2_V'), HB.ev('PRG2_V')]; m.dict = [HA.ev('PRG2_DICT'), HB.ev('PRG2_DICT')]; m.marker = [HA.ev('typeof prg2CtrlG0'), HB.ev('typeof prg2CtrlG0')];
     { const pc = HA.ev('(prg2Index(), PRG2_IDX.prevClaim ? [...PRG2_IDX.prevClaim] : null)'); if (!Array.isArray(pc)) throw new Error('STOP O57zh4h の prevClaim が読めない'); for (const v of pc) FB.add(v); m.prevClaim = pc.length;
       const pc0 = HB.ev('(prg2Index(), PRG2_IDX.prevClaim ? [...PRG2_IDX.prevClaim] : null)'); m.prevClaimCtrl = Array.isArray(pc0) ? pc0.length : null; }
+    // D46 の追記 4：PRG2_TPL_FB の notPF・notPF2・notPFany・miss2 の既存の文面と、O57zh4h の PRG2_SKIP_TPL にあって対照に無い文面も fb に数える（O57zh4h から読む）
+    { const fb4 = HA.ev("Object.keys(PRG2_TPL_FB).filter(k => { const f = PRG2_TPL_FB[k]; return !!(f.notPF || f.notPF2 || f.notPFany || f.miss2); })"), skA = HA.ev('[...PRG2_SKIP_TPL]'), skB = HB.ev('[...PRG2_SKIP_TPL]');
+      if (!Array.isArray(fb4) || !Array.isArray(skA) || !Array.isArray(skB)) throw new Error('STOP 追記 4 の除外の表が読めない'); const sB = new Set(skB), skAdd = skA.filter(v => !sB.has(v));
+      for (const v of fb4) FB.add(v); for (const v of skAdd) FB.add(v); m.fb4 = fb4.length; m.skipAdd4 = skAdd; }
     const seen = new Set();
     for (let step = 0; step < 400 && m.games < maxG; step++) {
       const rA = await run(HA, 'advanceExactGames', { n: 1 }), rB = await run(HB, 'advanceExactGames', { n: 1 });
