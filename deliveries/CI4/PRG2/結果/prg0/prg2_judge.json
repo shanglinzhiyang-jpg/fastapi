@@ -1203,9 +1203,149 @@
   },
   {
    "id": "P14",
-   "st": "UNVERIFIED",
-   "why": "全体の回帰試験はまだ（r116〜r125 の再開のあとに回す）",
-   "info": null
+   "st": "FAIL",
+   "why": "新しい不合格 4",
+   "info": {
+    "label": "r130→r131",
+    "A": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r130",
+    "B": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r131",
+    "compared": 820,
+    "newFail": 4,
+    "newFailChanged": [
+     [
+      "bp4_ui.json::BP4-UI6",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "bp4_ui.log::BP4-UI6",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "dbl_ui.json::DBUI-03",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "dbl_ui.log::DBUI-03",
+      "PASS",
+      "FAIL"
+     ]
+    ],
+    "newFailOnlyB": [],
+    "newFailExit": [],
+    "vanished": [],
+    "changed": [
+     [
+      "bp4_ui.json::BP4-UI6",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "bp4_ui.log::BP4-UI6",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "dbl_ui.json::DBUI-03",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "dbl_ui.log::DBUI-03",
+      "PASS",
+      "FAIL"
+     ],
+     [
+      "f28.json::F28-02",
+      "FAIL",
+      "PASS"
+     ],
+     [
+      "f28.log::F28-02",
+      "FAIL",
+      "PASS"
+     ]
+    ],
+    "onlyB": [],
+    "exitChanged": [],
+    "countA": {
+     "FAIL": 42,
+     "INFO": 26,
+     "PASS": 738,
+     "一部": 3,
+     "対象外（EXT・P5）": 1,
+     "対象外（EXT）": 1,
+     "対象外（P1）": 1,
+     "対象外（P3-1）": 5,
+     "対象外（P3-1：簡略）": 1,
+     "未実装": 1,
+     "記録": 1
+    },
+    "countB": {
+     "FAIL": 44,
+     "INFO": 26,
+     "PASS": 736,
+     "一部": 3,
+     "対象外（EXT・P5）": 1,
+     "対象外（EXT）": 1,
+     "対象外（P1）": 1,
+     "対象外（P3-1）": 5,
+     "対象外（P3-1：簡略）": 1,
+     "未実装": 1,
+     "記録": 1
+    },
+    "failB": [
+     "bp2_api.json::BP2-A02",
+     "bp2_api.json::BP2-A05",
+     "bp2_api.log::BP2-A02",
+     "bp2_api.log::BP2-A05",
+     "bp4_commit.json::BP4-08",
+     "bp4_commit.log::BP4-08",
+     "bp4_ui.json::BP4-UI6",
+     "bp4_ui.log::BP4-UI6",
+     "bp5_map.log::MAP-13",
+     "bui.json::UI-02",
+     "bui.json::UI-03",
+     "bui.json::UI-05",
+     "bui.log::UI-02",
+     "bui.log::UI-03",
+     "bui.log::UI-05",
+     "dbl_ui.json::DBUI-03",
+     "dbl_ui.log::DBUI-03",
+     "mode_restore.json::M-3[physics-v1]",
+     "mode_restore.json::M-3[shadow]",
+     "mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]",
+     "mode_restore.json::M-4[shadow→legacy]",
+     "mode_restore.log::M-3",
+     "p61/acc/bp7_acc.json::BP7-01",
+     "p61/detsave/p61_detsave.json::CE-037-legacy",
+     "p61/detsave/p61_detsave.json::CE-037-shadow",
+     "p61_acc.log::BP7-01",
+     "p61_detsave.log::CE-037-legacy",
+     "p61_detsave.log::CE-037-shadow",
+     "p7/a2/p7_a2.json::P7-EQ-legacy",
+     "p7/a2/p7_a2.json::P7-EQ-phys",
+     "p7/a2/p7_a2.json::P7-EQ-shadow",
+     "p7_a2.log::P7-EQ-legacy",
+     "p7_a2.log::P7-EQ-phys",
+     "p7_a2.log::P7-EQ-shadow",
+     "r44_hl.json::R44-坂田遼",
+     "r44_hl.log::R44-坂田遼",
+     "r46_hl.json::R46-05",
+     "r46_hl.log::R46-05",
+     "r47_hl.json::R47-09",
+     "r47_hl.log::R47-09",
+     "s2_open.json::L-1[直す前]",
+     "s2_open.json::L-2[直す前]",
+     "s2_open.json::U-4a[直した版]",
+     "s2_open.log::U-4a"
+    ],
+    "vanishedUnverified": false,
+    "gone": 0,
+    "src": "道具 本体B/道具/b2a2/t14_cmp.py（regcmp.py）で r130→r131 を比べた。結果/prg0/p14_reg.txt"
+   }
   },
   {
    "id": "P15",
@@ -1242,7 +1382,6 @@
  "summary": {
   "PASS": 13,
   "PARTIAL": 1,
-  "FAIL": 3,
-  "UNVERIFIED": 1
+  "FAIL": 4
  }
 }
