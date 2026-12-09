@@ -105,12 +105,10 @@ F.reliever_obs/3	F.reliever_obs	投手が代わったばかりで、この日の
 F.reliever_obs/4	F.reliever_obs	打席の1球目です。救援投手の今日の状態を見極めるため、制球しやすい{pitch}から入ります。	standard	目的から	丁寧	first
 F.reliever_obs/5	F.reliever_obs	{inning}、救援で上がった投手の状態はまだ未知数。制球しやすい{pitch}を投げさせて、当日の出来を確かめる。	standard	目的から	状況重視	
 G.retain_once/1	G.retain_once	首振りは一度。それでも捕手は投手の代案より自分の候補に分があるとみて、{pitch}を出し直し、要求どおりに合意する。	standard	状況から	状況重視	
-G.retain_once/2	G.retain_once	一度首を振られたが、投手の案と比べて{agZone}への{pitch}を有効と評価。最初の要求のまま合意する。	standard	比べ	データ重視	
 G.retain_once/3	G.retain_once	{count}で投手が一度首を振った。それでも代案より有効とみた{pitch}を出し直し、要求を通して合意する。	standard	状況から	実行重視	
 G.retain_once/4	G.retain_once	{outs}の場面で首振りは一度。投手の代案を比べたうえで捕手の候補を再提案し、要求のまま{pitch}で合意する。	standard	条件つき	状況重視	
 G.retain_once/5	G.retain_once	走者{runners}で投手が一度首を振りました。代案よりも捕手の候補が有効と評価し、要求どおり{pitch}で合意します。	standard	状況から	丁寧	
 G.retain_once/6	G.retain_once	追い込んだカウントで一度首を振られたが、投手の代案より有効な{pitch}を再提案し、要求どおりで合意。	standard	条件つき	実行重視	two
-G.retain_twice/1	G.retain_twice	投手は二度首を振ったが、捕手は代案より自分の候補を有効とみて{pitch}を再提案し、要求どおりで合意する。	standard	状況から	状況重視	
 G.retain_twice/2	G.retain_twice	二度の首振りを受けても、{agZone}の{pitch}が投手の案より有効という評価は変わらず、最初の要求のまま合意に至る。	standard	比べ	データ重視	
 G.retain_twice/3	G.retain_twice	{count}で首振りが二度。捕手の候補が代案より有効とみて、要求を通して{pitch}で合意する。	standard	状況から	実行重視	
 G.retain_twice/4	G.retain_twice	{outs}の場面で二度首を振られました。それでも投手の代案より捕手の{pitch}が有効と評価し、要求のまま合意します。	standard	条件つき	丁寧	

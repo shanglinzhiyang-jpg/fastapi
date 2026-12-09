@@ -96,7 +96,6 @@ R.seq_vertical_same_speed/25	R.seq_vertical_same_speed	{outs}の場面。速度�
 R.low_to_high/21	R.low_to_high	追い込んだ場面で、打者の意識が低めに強く向いている可能性があるので、高めで目線を変える。	standard	状況から	実行重視	two
 R.low_to_high/22	R.low_to_high	{count}。低めを意識させた可能性を踏まえ、今度は高めに投げて目線を上げさせる。	standard	状況から	データ重視	
 R.low_to_high/23	R.low_to_high	{outs}の場面。打者が低めを強く意識しているかもしれず、高めを使って目線を動かす。	standard	状況から	状況重視	
-R.low_to_high/24	R.low_to_high	高めで目線を変える。ストライク先行のカウントで、低めへの意識が強まっている可能性に備えた。	standard	目的から	実行重視	ahead
 R.outside_to_inside/21	R.outside_to_inside	追い込んだ場面で、ここは内角へ攻めを切り替える。前の球は外角だった。	standard	状況から	実行重視	two,prevOuter
 R.outside_to_inside/22	R.outside_to_inside	{count}。前の球は外角だった。今度は内角を使い、配球に変化をつける。	standard	状況から	データ重視	prevOuter
 R.outside_to_inside/23	R.outside_to_inside	走者{runners}の場面。直前の球は外角に投げた。そこで内角へ切り替える。	standard	状況から	状況重視	prevOuter
@@ -105,7 +104,6 @@ R.high_to_low/21	R.high_to_low	追い込んだ場面で、高めを見せてお�
 R.high_to_low/22	R.high_to_low	{count}。先に高めを見せてあるので、ここは低めを攻めて打者の目線を変える。	standard	状況から	データ重視	
 R.high_to_low/23	R.high_to_low	{outs}の場面。高めを見せたあとなので、今度は低めで打者の目線を下げる。	standard	条件つき	状況重視	
 R.high_to_low/25	R.high_to_low	低めで目線を変えます。走者{runners}の場面で、その前に高めを見せてあるためです。	standard	目的から	丁寧	
-R.react_foul_unclear/21	R.react_foul_unclear	追い込んだ場面で、ファウル一つではタイミングが合っているとは言い切れないので、危険の小さい{pitch}で様子を見る。	standard	状況から	状況重視	two
 R.react_foul_unclear/22	R.react_foul_unclear	{count}。ファウルの中身からはタイミングを読み切れないので、リスクを抑えた{pitch}で反応を確かめる。	standard	状況から	データ重視	
 R.react_foul_unclear/23	R.react_foul_unclear	危険の少ない{pitch}で反応を探る。{outs}の場面で、ファウルだけでは打者のタイミングを断定できない。	standard	目的から	実行重視	
 R.seq_same_pitch_new_height/21	R.seq_same_pitch_new_height	追い込んだ場面で、球種を変えずに目線を動かせるので、{pitch}の高さを変えて要求する。	standard	状況から	実行重視	two

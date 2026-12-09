@@ -20,6 +20,12 @@
 #        (15) 状況の差し込みの値が規則の条件か requires で一つに決まるとき（count：first・cnt=…、outs：outs=…、runners：loaded・条件 firstThird・secondOnly）は、種類のちがいに数えない。
 #        (16) (13) は、最初の文から型の名前（STYLE_NAMES）を除いた文でも通ることを求める（今の (13) と両方）。
 #        (17) 文面の印が、むすんだ規則にすでにある文面（既存と、先に通った文面）の印にふくまれる（同じか少ないだけ）なら言いかえとして落とす（(9) の「同じ」を「ふくまれる」に広げる）。
+#  版6（2026-12-09。O57zh4 の P8〔4 人の審査〕で事実の誤り 1・不自然 5・水増し 103。厳しくする向きだけ。計画 §10 D36）：言いかえの比べの印（(9)(17)）と文の門。
+#        (18) 捕手の型の原子 cStyle=k は印（足す事実）に数えない。(19) 印から除く「必ず真」の原子を足す（印の比べだけ。事実の語の根拠〔(3)〕には使わない）：
+#        条件 miss・repeatedMiss・missedSetup → prevMissed、foulKnown・foulOppo・hardFoul → prevResult=foul、fastRunner → r1。原子 cnt=b-s → two・three・ahead・behind
+#        （ストライク 0・ボール 1 以上なら prevResult=ball）、first → newBatter・cnt=0-0、loaded → r1・r2・r3、dpPossible → r1、close → late、reject=2 ⇔ maxRounds（D36 の追記）。
+#        (20) 差し込みは種類のちがいに数えない（印は実効の原子だけ。(11)(15) はここにふくまれる）。(21) です・ます の文面は落とす。
+#        (22) {pitch}・{agPitch} のある文面は、文のどこにも球種の名前を書かない（(14) を文の全体に広げる）。
 #  書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 import sys, os, re, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,6 +70,11 @@ DECIDE_RX = re.compile(r'選|狙|ねら|使|避|攻め|攻める|勝負|優先|�
                        r'|変え|続け|重ね|散ら|揺さぶ|仕留|打ち取|防|抑え|封じ|備え|警戒|試|残す|残し|控え|捨て|投げ')
 PITCH_NAMES = re.compile(r'直球|ストレート|速球|スライダー|カーブ|フォーク|チェンジアップ|シュート|シンカー|カット|スプリット|ツーシーム|ナックル|スクリュー|パーム')
 MAX_PER_RULE_TIER = 6
+# 版6（D36）
+SIG_COND_IMPLIES = {'miss': {'prevMissed'}, 'repeatedMiss': {'prevMissed'}, 'missedSetup': {'prevMissed'},
+                    'foulKnown': {'prevResult=foul'}, 'foulOppo': {'prevResult=foul'}, 'hardFoul': {'prevResult=foul'}, 'fastRunner': {'r1'}}
+CNT_RX = re.compile(r'^cnt=(\d)-(\d)$')
+POLITE = re.compile(r'です|ます')
 
 
 def implied(codes, a):
@@ -88,11 +99,44 @@ def ctx_fixed(slot, grounds, conds):
     return False
 
 
-def rule_sig(codes, a, req, text):
-    """(9)(11)(15)：規則 a から見た文面の印（足す事実の原子＝requires から規則の条件で決まる物を除く, 種類のちがいに数える差し込み）"""
+def rule_sig_v5(codes, a, req, text):
+    """版5 までの印（記録のために残す。門は版6 の rule_sig を使う）"""
     imp = implied(codes, a); grounds = imp | set(req); conds = codes[a][4] or []
     sl = frozenset(x for x in L.slots_of(text) if x not in CTX_SLOTS or (ctx_relevant(x, grounds) and not ctx_fixed(x, grounds, conds)))
     return (frozenset(x for x in req if x not in imp), sl)
+
+
+def sig_closure(atoms):
+    """版6(19)：原子の集まりに、それから必ず真になる原子を足す（印の比べだけに使う）"""
+    out = set(atoms); todo = list(out)
+    while todo:
+        a = todo.pop(); add = set()
+        m = CNT_RX.match(a)
+        if m:
+            b, s = int(m.group(1)), int(m.group(2))
+            if s == 2: add.add('two')
+            if b == 3: add.add('three')
+            if s > b: add.add('ahead')
+            if b > s: add.add('behind')
+            if s == 0 and b >= 1: add.add('prevResult=ball')
+        elif a == 'first': add |= {'newBatter', 'cnt=0-0'}
+        elif a == 'loaded': add |= {'r1', 'r2', 'r3'}
+        elif a == 'dpPossible': add.add('r1')
+        elif a == 'close': add.add('late')
+        elif a == 'reject=2': add.add('maxRounds')
+        elif a == 'maxRounds': add.add('reject=2')
+        for x in add - out: out.add(x); todo.append(x)
+    return out
+
+
+def rule_sig(codes, a, req, text):
+    """版6（(9)(17)(18)(19)(20)）：規則 a から見た文面の印＝足す事実の原子だけ。型の原子 cStyle・差し込みは数えず、規則の条件と、それから必ず真の原子を除く。
+    形は版5 と同じ（原子の集まり, 差し込みの集まり）で、差し込みの集まりはいつも空。text は版5 との呼び方を合わせるために受けとるだけ"""
+    base = set(implied(codes, a))
+    for c in codes[a][4] or []: base |= SIG_COND_IMPLIES.get(c, set())
+    bc = sig_closure(base)
+    fc = sig_closure(base | {x for x in req if not x.startswith('cStyle')})
+    return (frozenset(fc - bc), frozenset())
 
 
 def sig_within(x, y):
@@ -118,6 +162,13 @@ def first_judges(text):
 def pitch_name_clash(text):
     """(14)：{pitch}・{agPitch} と同じ文に球種の名前"""
     return [s for s in text.split('。') if ('{pitch}' in s or '{agPitch}' in s) and PITCH_NAMES.search(s)]
+
+
+def pitch_name_clash_all(text):
+    """版6(22)：{pitch}・{agPitch} のある文面の、文のどこかに球種の名前"""
+    if '{pitch}' not in text and '{agPitch}' not in text: return None
+    m = PITCH_NAMES.search(text)
+    return m.group(0) if m else None
 
 
 def split(s):
@@ -171,6 +222,9 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
         if not first_judges(strip_style(text)): rej.append((vid, '版5(16)：最初の文の判断の語が型の名前の中だけ（型の名前を除くと判断が無い）')); continue
         pc = pitch_name_clash(text)
         if pc: rej.append((vid, '版4(14)：{pitch}・{agPitch} と同じ文に球種の名前：' + pc[0])); continue
+        if POLITE.search(text): rej.append((vid, '版6(21)：です・ます の文面（口調がまじる）')); continue
+        pa = pitch_name_clash_all(text)
+        if pa: rej.append((vid, '版6(22)：{pitch}・{agPitch} のある文面に球種の名前：' + pa)); continue
         keepV.append(v)
     okM2, okV, rej2, dup = B.gate(R, [mm for _, mm in keepM], keepV, tiers)
     dup = dup + dupA
@@ -187,9 +241,9 @@ def gate2(R, newM, newV, tiers=B.ALLOWED_TIERS):
         req = split(v.get('requires')) + ([] if mid.startswith('R.') else mreq.get(mid, []))
         sg = {a: rule_sig(codes, a, req, text) for a in anc}
         hit = [a for a in anc if sg[a] in rsig[a]]
-        if hit: dup['言いかえ（規則ごと）'] += 1; rej3.append((vid, '版4(9)(11)：言いかえだけ（むすんだ規則 ' + ','.join(hit) + ' の文面と、足す事実も種類のちがいに数える差し込みも同じ）')); continue
+        if hit: dup['言いかえ（規則ごと）'] += 1; rej3.append((vid, '版4(9)・版6：言いかえだけ（むすんだ規則 ' + ','.join(hit) + ' の文面と、足す事実が同じ。型の名前・差し込み・条件から必ず真の原子は数えない）')); continue
         sub = [a for a in anc if any(sig_within(sg[a], y) for y in rsig[a])]
-        if sub: dup['言いかえ（ふくまれる）'] += 1; rej3.append((vid, '版5(17)：言いかえだけ（むすんだ規則 ' + ','.join(sub) + ' にある文面の印に、足す事実も差し込みもふくまれる）')); continue
+        if sub: dup['言いかえ（ふくまれる）'] += 1; rej3.append((vid, '版5(17)・版6：言いかえだけ（むすんだ規則 ' + ','.join(sub) + ' にある文面の足す事実に、この文面の足す事実がふくまれる）')); continue
         full = [a for a in anc if per[(a, tier)] >= MAX_PER_RULE_TIER]
         if full: rej3.append((vid, f'版4(12)：1つの規則・段に足す文面が {MAX_PER_RULE_TIER} をこえる：' + ','.join(full))); continue
         for a in anc: rsig[a].add(sg[a]); per[(a, tier)] += 1
@@ -257,7 +311,7 @@ def selftest(engine_js):
     # (9)：別の意味の名前で同じ印（足す事実 prevResult=swing・差し込み {pitch}）は落ちる。(12) とは別の印の R. は通る
     m9 = [MM('O.t_new', hl[0], 'prevHigh,prevResult=swing'), MM('C.t_para', hl[0], 'prevResult=swing')]
     v9 = [VV('O.t_new/1', 'O.t_new', TNEW), VV('C.t_para/1', 'C.t_para', '前の球の空振りを生かして、目線を変える{pitch}をここで選んでいく。'),
-          VV('R.' + hl[0] + '/91', 'R.' + hl[0], '{zone}へ目線を変えて、打者の見え方をずらしていく。高めのあとの組み立て。')]
+          VV('R.' + hl[0] + '/91', 'R.' + hl[0], 'ボール先行でも{zone}へ目線を変えて、打者の見え方をずらしていく。高めのあとの組み立て。', 'behind')]   # 版6：差し込みだけのちがいは数えないので、条件から決まらない原子 behind を足した
     okM9, okV9, rj9, dup9 = gate2(R, m9, v9); r9 = dict(rj9)
     assert '版4(9)' in r9.get('C.t_para/1', '') and 'C.t_para' in r9 and {v['variantId'] for v in okV9} == {'O.t_new/1', 'R.' + hl[0] + '/91'} and dup9['言いかえ（規則ごと）'] == 1, (rj9, okV9)
     # (11)：状況の差し込み {count} だけのちがい（規則の条件に count が無い）は言いかえ。(13)：最初の文が状況だけ。(14)：フォークの代わりに{pitch}
@@ -286,7 +340,8 @@ def selftest(engine_js):
     # (15)：条件 c02 の規則では {count} の値が決まるので、印に入らない。cnt の決まらない規則（wp）では入る。走者の形が決まる条件では {runners} も入らない
     c02 = 'count_02_edge_finish'; assert 'c02' in codes[c02][4], codes[c02][4]
     assert rule_sig(codes, c02, [], '{count}で{pitch}を選ぶ。') == rule_sig(codes, c02, [], '{pitch}を選ぶ。')
-    assert rule_sig(codes, wp, ['two'], '{count}で{pitch}を選ぶ。') != rule_sig(codes, wp, ['two'], '{pitch}を選ぶ。')
+    assert rule_sig(codes, wp, ['two'], '{count}で{pitch}を選ぶ。') == rule_sig(codes, wp, ['two'], '{pitch}を選ぶ。')   # 版6(20)：差し込みは数えない（版5 では != だった）
+    assert rule_sig_v5(codes, wp, ['two'], '{count}で{pitch}を選ぶ。') != rule_sig_v5(codes, wp, ['two'], '{pitch}を選ぶ。')
     assert rule_sig(codes, 'runner_loaded', [], '走者{runners}で選ぶ。') == rule_sig(codes, 'runner_loaded', [], '選ぶ。')
     v15 = 'R.' + c02 + '/91'
     _, okV15, rj15, _ = gate2(R, [], [VV(v15, 'R.' + c02, '{count}でも考えは変えず、{pitch}で外の際を攻めていく。')])
@@ -299,12 +354,42 @@ def selftest(engine_js):
     _, okV16, rj16, _ = gate2(R, m16, v16)
     assert '版5(16)' in dict(rj16).get('S.t_name/1', '') and 'S.t_name/2' in {v['variantId'] for v in okV16}, (rj16, okV16)
     # (17)：既存の文面の差し込み {finishPitch} を言葉に開いただけ（印が既存の印にふくまれる）なら落ちる。条件から決まらない原子（behind）を足せば通る
+    #   版6：/91 は差し込みを開いただけで足す事実が無い（印が空＝既存と同じ）ので (9) で落ちる。ふくまれるの (17) は、先に通った /94（behind・r1）にふくまれる /95（r1）で確かめる
     sf = 'setup_fast'; assert all(L.slots_of(t) == ['finishPitch'] for _, t in codes[sf][6])
     _, okV17, rj17, dup17 = gate2(R, [], [VV('R.' + sf + '/91', 'R.' + sf, '最後は遅い球で仕留める組み立てなので、いまは直球を見せておく。'),
-                                         VV('R.' + sf + '/92', 'R.' + sf, 'ボール先行のカウントで、遅い球を決め球の候補に据えたうえで、ここは直球を見せる。', 'behind')])
-    assert '版5(17)' in dict(rj17).get('R.' + sf + '/91', '') and [v['variantId'] for v in okV17] == ['R.' + sf + '/92'] and dup17['言いかえ（ふくまれる）'] == 1, (rj17, okV17)
-    got |= {v15, 'S.t_name/1', 'R.' + sf + '/91'}
-    print('SELFTEST_OK', len(okM), sorted(got), 'O.t_new 通過', 'S.t_cs は (10) を通る', 'S.t_name/2・R.setup_fast/92 は版5を通る')
+                                         VV('R.' + sf + '/92', 'R.' + sf, 'ボール先行のカウントで、遅い球を決め球の候補に据えたうえで、ここは直球を見せる。', 'behind'),
+                                         VV('R.' + sf + '/94', 'R.' + sf, '一塁に走者がいてボール先行でも、最後の遅い球のために、いまは速い球を見せておく。', 'behind,r1'),
+                                         VV('R.' + sf + '/95', 'R.' + sf, '一塁に走者を置いた場面で、決め球の遅い球を生かすため、先に速い球を見せておく判断。', 'r1')])
+    r17 = dict(rj17)
+    assert '版4(9)' in r17.get('R.' + sf + '/91', '') and '版5(17)' in r17.get('R.' + sf + '/95', '') and [v['variantId'] for v in okV17] == ['R.' + sf + '/92', 'R.' + sf + '/94'] \
+        and dup17['言いかえ（ふくまれる）'] == 1, (rj17, okV17)
+    got |= {v15, 'S.t_name/1', 'R.' + sf + '/91', 'R.' + sf + '/95'}
+    # 版6（D36）
+    for c in SIG_COND_IMPLIES: assert any(c in (r[4] or []) for r in R), ('1035 の条件に無い', c)
+    # (18)：S. の文面の足す事実が型の原子 cStyle=k だけなら落ち、意味も数えない
+    okM18, okV18, rj18, _ = gate2(R, [MM('S.t_only', s0, 'cStyle=0')], [VV('S.t_only/1', 'S.t_only', '投手の感覚を重んじて、投手が自信を持つ{pitch}をここで選ぶ。')])
+    r18 = dict(rj18); assert not okV18 and '版4(9)' in r18.get('S.t_only/1', '') and 'S.t_only' in r18 and not okM18, rj18
+    # (19)：条件 c02 の規則に ahead（cnt=0-2 から必ず真）を足しても事実は増えない。条件 miss の規則に prevMissed、first の規則に newBatter も同じ。版5 の印では足す事実に数えていた
+    mi = [r[0] for r in R if list(r[4] or []) == ['miss'] and r[3] == 'request'][0]
+    fr = [r[0] for r in R if 'first' in (r[4] or []) and r[3] == 'request'][0]
+    for a, rq in ((c02, ['ahead']), (mi, ['prevMissed']), (fr, ['newBatter']), (c02, ['cnt=0-2', 'two', 'ahead'])):
+        assert rule_sig(codes, a, rq, '')[0] == frozenset() and rule_sig_v5(codes, a, rq, '')[0] != frozenset() or rq == ['cnt=0-2', 'two', 'ahead'], (a, rq)
+    assert rule_sig(codes, wp, ['cnt=1-2'], '') == rule_sig(codes, wp, ['cnt=1-2', 'two', 'ahead'], '') and rule_sig(codes, wp, ['cnt=2-0'], '')[0] >= {'behind', 'prevResult=ball'}
+    v19 = 'R.' + c02 + '/95'
+    _, okV19, rj19, _ = gate2(R, [], [VV(v19, 'R.' + c02, 'ストライク先行のカウントなので、{pitch}で外の際を攻めていく。', 'ahead')])
+    assert not okV19 and '版4(9)' in dict(rj19).get(v19, ''), rj19
+    # (20)：既存と差し込みの組がちがうだけ（{zone}）で足す事実の無い文面は落ちる
+    v20 = 'R.' + hl[0] + '/95'
+    _, okV20, rj20, _ = gate2(R, [], [VV(v20, 'R.' + hl[0], '{zone}へ目線を変えて、打者の見え方をずらしていく。高めのあとの組み立て。')])
+    assert not okV20 and '版4(9)' in dict(rj20).get(v20, ''), rj20
+    # (21)：です・ます。(22)：別の文に球種の名前（前の球は直球だった）と {pitch}
+    for vid, txt, rq, w in (('R.' + wp + '/96', '打者が合っていない{pitch}を軸にして攻めます。ボール先行でも考えは変えません。', 'behind', '版6(21)'),
+                            ('R.' + wp + '/97', '打者が合っていない{pitch}を軸にして攻める。前の球は直球だった。', 'prevType=st', '版6(22)')):
+        _, okVx, rjx, _ = gate2(R, [], [VV(vid, 'R.' + wp, txt, rq)])
+        assert not okVx and w in dict(rjx).get(vid, ''), (vid, rjx)
+        got.add(vid)
+    got |= {'S.t_only/1', v19, v20}
+    print('SELFTEST_OK', len(okM), sorted(got), 'O.t_new 通過', 'S.t_cs は (10) を通る', 'S.t_name/2・R.setup_fast/92・/94 は版6を通る')
 
 
 if __name__ == '__main__':

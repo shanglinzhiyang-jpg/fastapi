@@ -1,0 +1,37 @@
+==> sh_O57zh4_d1 04:23:33 others=[7]
+EXIT sh_O57zh4_d1 0 end=04:35:04 others_end=[6]
+{"file":"dot-npb.O57zh4.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[37,14,39,393,41,550],"errors":[]}
+==> sh_O57zh3f_d1 04:35:04 others=[10]
+EXIT sh_O57zh3f_d1 0 end=04:35:42 others_end=[5]
+{"file":"dot-npb.O57zh3f.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[37,425,43,19,636,43],"errors":[]}
+==> sh_O57zh4_d0 04:35:42 others=[5]
+EXIT sh_O57zh4_d0 0 end=04:36:17 others_end=[5]
+{"file":"dot-npb.O57zh4.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+==> sh_O57zh3f_d0 04:36:17 others=[5]
+EXIT sh_O57zh3f_d0 0 end=04:36:52 others_end=[8]
+{"file":"dot-npb.O57zh3f.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+B2A_COMPOSE state {"same": true, "diff": 0}
+==> qa_O57zh3f 04:36:52 others=[7]
+EXIT qa_O57zh3f 0 end=04:39:19 others_end=[5]
+==> qa_O57zh4 04:39:20 others=[5]
+EXIT qa_O57zh4 0 end=04:42:21 others_end=[3]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D21 → after A0/B18/C402/D22  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> ui 04:42:21 others=[3]
+EXIT ui 0 end=04:51:20 others_end=[3]
+PASS P11-browser-headless {"same":true,"n":357}
+PASS D5-alog-page {"s390":{"steps":[["card",true],["panel",true],["games",13],["game0","公式戦35広島　7－1　巨人357球›"],["pas",85]],"h1":"一球の詳細ログ","lines":["要求：細かなコース別データの標本が少ないため、弱点を断定せずフォークを選ぶ。"
+PASS P11-cmd-alog {"cmdRows":341,"games":1,"cmp":{"320":{"lines":4,"hit":"2005/R/35/12/G/C:1:1:p2:p970:p284:0","sample":["要求：細かなコース別データの標本が少ないため、弱点を断定せずフォークを選ぶ。","要求：状況：無死で出塁拡大を防ぎたい／狙�
+FAIL P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":109918,"steps":273,"stepRand":300,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":113108,"steps":273,"errs":[],"stepRand":299},"days3":
+PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detail_s.png","p13_trk_390_short.png","p13_trk_390_short_s.png","p13_trk_390_standard.png","p13_trk_390_standar
+SUMMARY {"PASS":8,"FAIL":1,"INFO":1}
+==> save_ui 04:51:20 others=[3]
+EXIT save_ui 0 end=04:56:07 others_end=[3]
+PASS P10-ui-midgame-resume {"started":true,"resumed":{"inn":3,"bottom":false,"outs":0,"last":{"inn":3,"bottom":false,"loaded":true},"flash":"セーブした3回表の頭から再開"},"atResume":{"key":"2005/R/35/12/G/C","n":87,"reasons":259},"prefix":{"same":87,"diff":[],"diffN":0,"miss":0},"end":{
+PASS P10-ui-midgame-full {"endA":true,"endB":true,"rowsA":357,"rowsB":357,"reasonsA":1045,"reasonsB":1045,"dict":["prg2-d2","prg2-d2"],"v":["prg2-2.0","prg2-2.0"],"diff":[]}
+PASS P10-ui-dayend {"saved":true,"games":3,"reasons":2763,"dict":"prg2-d2","v":"prg2-2.0","hashA":"38e44e74c5d4c781","hashD":"38e44e74c5d4c781","errs":[]}
+PASS P10-ui-nokey {"mid":false,"day":false}
+SUMMARY {"PASS":4}
+PRG2_LANE_C_DONE 04:56:07

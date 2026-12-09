@@ -1,0 +1,8 @@
+==> ui_r2 05:00:33 others=[1]
+EXIT ui_r2 0 end=05:09:16 others_end=[1]
+PASS P11-browser-headless {"same":true,"n":357}
+PASS D5-alog-page {"s390":{"steps":[["card",true],["panel",true],["games",13],["game0","公式戦35広島　7－1　巨人357球›"],["pas",85]],"h1":"一球の詳細ログ","lines":["要求：細かなコース別データの標本が少ないため、弱点を断定せずフォークを選ぶ。"
+PASS P11-cmd-alog {"cmdRows":341,"games":1,"cmp":{"320":{"lines":4,"hit":"2005/R/35/12/G/C:1:1:p2:p970:p284:0","sample":["要求：細かなコース別データの標本が少ないため、弱点を断定せずフォークを選ぶ。","要求：状況：無死で出塁拡大を防ぎたい／狙�
+FAIL P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":117343,"steps":273,"stepRand":301,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":115367,"steps":273,"errs":[],"stepRand":299},"days3":
+PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detail_s.png","p13_trk_390_short.png","p13_trk_390_short_s.png","p13_trk_390_standard.png","p13_trk_390_standar
+SUMMARY {"PASS":8,"FAIL":1,"INFO":1}

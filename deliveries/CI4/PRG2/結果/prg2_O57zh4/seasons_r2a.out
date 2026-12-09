@@ -1,0 +1,13 @@
+==> h1 05:12:35 others=[1]
+EXIT h1 0 end=05:15:43 others_end=[3]
+PRG2_SEASON headless172 strict 2004 601 call games=139 lost=1 rows=44190 reasons=118240 a=0 b=0/66228 new=52012(R 41055・意味 10957・S 3828・O 0) newBad=0 iaEngOnly=0 firedV=646 center={"slot":0,"words":0,"rows":44166,"zone4Slot":0} A=118240,0 rep8=888/19541/112942 skipSel=0 p9=0/0 e1=42006,0,0
+==> h2 05:15:43 others=[3]
+EXIT h2 0 end=05:19:20 others_end=[3]
+PRG2_SEASON headless172 legacy 2004 602 call games=140 lost=0 rows=44761 reasons=121973 a=0 b=0/86281 new=35692(R 30808・意味 4884・S 2273・O 1) newBad=0 iaEngOnly=0 firedV=1206 center={"slot":0,"words":0,"rows":42924,"zone4Slot":145} A=121973,0 rep8=194/8303/114705 skipSel=0 p9=0/0 e1=41548,0,
+==> h3 05:19:20 others=[3]
+EXIT h3 0 end=05:23:11 others_end=[3]
+PRG2_SEASON headless172 strict 2007 602 call games=144 lost=0 rows=45493 reasons=132505 a=0 b=0/91967 new=40538(R 32235・意味 8303・S 2593・O 5) newBad=0 iaEngOnly=0 firedV=1305 center={"slot":0,"words":0,"rows":45453,"zone4Slot":0} A=132505,0 rep8=241/9581/124356 skipSel=0 p9=0/0 e1=43476,0,0,
+==> h4 05:23:11 others=[3]
+EXIT h4 0 end=05:28:19 others_end=[3]
+PRG2_SEASON headless172 legacy 2007 601 call games=144 lost=0 rows=44553 reasons=129764 a=0 b=0/90452 new=39312(R 31335・意味 7977・S 2482・O 8) newBad=0 iaEngOnly=0 firedV=1333 center={"slot":0,"words":0,"rows":42662,"zone4Slot":98} A=129764,0 rep8=269/9313/121408 skipSel=0 p9=0/0 e1=42544,0,0
+PRG2_SEASONS_R2A_DONE 05:28:19

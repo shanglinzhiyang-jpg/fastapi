@@ -1,0 +1,59 @@
+{
+ "tool": "prg2_equiv",
+ "ver": 1,
+ "hdPost": "headless172",
+ "hdPre": "headless172u",
+ "seed": 601,
+ "team": "G",
+ "games": 20,
+ "modes": {
+  "strict": {
+   "games": 20,
+   "rows": 6216,
+   "reasons": 18235,
+   "calls": 160,
+   "diff": 0,
+   "recDiff": 0,
+   "textHash": "e355ed28cc00a034",
+   "v": [
+    "prg2-2.0",
+    "prg2-2.0"
+   ],
+   "lazy": [
+    "function",
+    "undefined"
+   ],
+   "st": [
+    "{\"rows\":49728,\"reasons\":145880,\"changed\":55784,\"kept\":90096,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":1008,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":22772,\"newMeaning\":4532,\"liveNoFacts\":0,\"exception\":0,\"fbSkip\":0,\"nearAvoid\":9676,\"nearRep\":9416,\"centerSkip\":0}",
+    "{\"rows\":49728,\"reasons\":145880,\"changed\":55784,\"kept\":90096,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":1008,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":22772,\"newMeaning\":4532,\"liveNoFacts\":0,\"exception\":0,\"fbSkip\":0,\"nearAvoid\":9676,\"nearRep\":9416,\"centerSkip\":0}"
+   ]
+  },
+  "legacy": {
+   "games": 20,
+   "rows": 6036,
+   "reasons": 18152,
+   "calls": 160,
+   "diff": 0,
+   "recDiff": 0,
+   "textHash": "436937f61e5d672b",
+   "v": [
+    "prg2-2.0",
+    "prg2-2.0"
+   ],
+   "lazy": [
+    "function",
+    "undefined"
+   ],
+   "st": [
+    "{\"rows\":48288,\"reasons\":145216,\"changed\":55648,\"kept\":89568,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":924,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":22540,\"newMeaning\":3996,\"liveNoFacts\":0,\"exception\":80,\"fbSkip\":0,\"nearAvoid\":9632,\"nearRep\":9528,\"centerSkip\":1032}",
+    "{\"rows\":48288,\"reasons\":145216,\"changed\":55648,\"kept\":89568,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":924,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":22540,\"newMeaning\":3996,\"liveNoFacts\":0,\"exception\":80,\"fbSkip\":0,\"nearAvoid\":9632,\"nearRep\":9528,\"centerSkip\":1032}"
+   ]
+  }
+ },
+ "diff": 0,
+ "recDiff": 0,
+ "compared": 320,
+ "ex": [],
+ "sec": -1790221,
+ "pass": true
+}
