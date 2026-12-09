@@ -1,0 +1,198 @@
+--- wait_end 14:56:14 load=1.04 2.47 3.57 1/161 16464
+  PID %CPU ELAPSED COMMAND
+  365  1.0   40726 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   40727 [rcu_preempt]
+    1  0.0   40727 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+22629  0.0    2030 [kworker/u16:2-iou_exit]
+   49  0.0   40727 [kcompactd0]
+  357  0.0   40727 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 3637  0.0    1273 [kworker/u16:0-kvfree_rcu_reclaim]
+--- before perf_headless171f_nocall_1 14:56:14 load=1.04 2.47 3.57 1/161 16480
+  PID %CPU ELAPSED COMMAND
+  365  1.0   40726 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   40727 [rcu_preempt]
+    1  0.0   40727 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+22629  0.0    2030 [kworker/u16:2-iou_exit]
+   49  0.0   40727 [kcompactd0]
+  357  0.0   40727 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 3637  0.0    1273 [kworker/u16:0-kvfree_rcu_reclaim]
+--- after perf_headless171f_nocall_1 14:59:18 load=1.01 1.82 3.12 1/165 18780
+  PID %CPU ELAPSED COMMAND
+18723  6.5       1 /usr/lib/git-core/git-remote-https origin https://github.com/shanglinzhiyang-jpg/fastapi
+  365  1.0   40910 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   40911 [rcu_preempt]
+    1  0.0   40911 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+   49  0.0   40911 [kcompactd0]
+16053  0.0     199 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+22629  0.0    2213 [kworker/u16:2-iou_exit]
+--- before perf_headless172e_nocall_1 14:59:18 load=1.01 1.82 3.12 1/165 18798
+  PID %CPU ELAPSED COMMAND
+18723  6.3       1 /usr/lib/git-core/git-remote-https origin https://github.com/shanglinzhiyang-jpg/fastapi
+  365  1.0   40910 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   40911 [rcu_preempt]
+    1  0.0   40911 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+   49  0.0   40911 [kcompactd0]
+16053  0.0     199 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+22629  0.0    2214 [kworker/u16:2-iou_exit]
+--- after perf_headless172e_nocall_1 15:02:24 load=1.21 1.61 2.79 1/155 20723
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41097 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41098 [rcu_preempt]
+    1  0.0   41098 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     386 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41098 [kcompactd0]
+22629  0.0    2400 [kworker/u16:2-iou_exit]
+  357  0.0   41097 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+--- before perf_headless172e_call_1 15:02:24 load=1.21 1.61 2.79 1/155 20741
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41097 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41098 [rcu_preempt]
+    1  0.0   41098 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     386 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41098 [kcompactd0]
+22629  0.0    2400 [kworker/u16:2-iou_exit]
+  357  0.0   41097 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+--- after perf_headless172e_call_1 15:05:41 load=1.02 1.32 2.45 1/155 22800
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41294 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41295 [rcu_preempt]
+    1  0.0   41295 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     582 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41295 [kcompactd0]
+  357  0.0   41294 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    2597 [kworker/u16:2-iou_exit]
+--- before perf_headless172e_call_2 15:05:41 load=1.02 1.32 2.45 1/155 22818
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41294 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41295 [rcu_preempt]
+    1  0.0   41295 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     583 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41295 [kcompactd0]
+  357  0.0   41294 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    2597 [kworker/u16:2-iou_exit]
+--- after perf_headless172e_call_2 15:09:01 load=1.04 1.21 2.18 1/156 24887
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41494 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41495 [rcu_preempt]
+    1  0.0   41495 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     783 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41495 [kcompactd0]
+  357  0.0   41494 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    2797 [kworker/u16:2-iou_exit]
+--- before perf_headless172e_nocall_2 15:09:01 load=1.04 1.21 2.18 2/156 24905
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41494 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41495 [rcu_preempt]
+    1  0.0   41495 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     783 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41495 [kcompactd0]
+  357  0.0   41494 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    2797 [kworker/u16:2-iou_exit]
+--- after perf_headless172e_nocall_2 15:12:08 load=1.08 1.17 1.98 1/156 26871
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41681 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41681 [rcu_preempt]
+    1  0.0   41681 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     969 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41681 [kcompactd0]
+  357  0.0   41681 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    2984 [kworker/u16:2-iou_exit]
+--- before perf_headless171f_nocall_2 15:12:08 load=1.08 1.17 1.98 1/156 26889
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41681 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41681 [rcu_preempt]
+    1  0.0   41681 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0     969 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41681 [kcompactd0]
+  357  0.0   41681 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    2984 [kworker/u16:2-iou_exit]
+--- after perf_headless171f_nocall_2 15:15:13 load=1.07 1.13 1.82 1/156 28804
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41865 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41866 [rcu_preempt]
+    1  0.0   41866 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1154 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41866 [kcompactd0]
+  357  0.0   41866 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3169 [kworker/u16:2-iou_exit]
+--- before perf_headless171f_nocall_3 15:15:13 load=1.07 1.13 1.82 1/156 28822
+  PID %CPU ELAPSED COMMAND
+  365  1.0   41865 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   41866 [rcu_preempt]
+    1  0.0   41866 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1154 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   41866 [kcompactd0]
+  357  0.0   41866 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3169 [kworker/u16:2-iou_exit]
+--- after perf_headless171f_nocall_3 15:18:25 load=1.03 1.13 1.69 1/157 31019
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42058 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42059 [rcu_preempt]
+    1  0.0   42059 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1347 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42059 [kcompactd0]
+  357  0.0   42058 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3361 [kworker/u16:2-iou_exit]
+--- before perf_headless172e_nocall_3 15:18:25 load=1.03 1.13 1.69 1/157 31037
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42058 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42059 [rcu_preempt]
+    1  0.0   42059 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1347 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42059 [kcompactd0]
+  357  0.0   42058 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3361 [kworker/u16:2-iou_exit]
+--- after perf_headless172e_nocall_3 15:21:31 load=1.10 1.09 1.57 1/156 603
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42244 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42245 [rcu_preempt]
+    1  0.0   42245 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1533 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42245 [kcompactd0]
+  357  0.0   42244 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3547 [kworker/u16:2+iou_exit]
+--- before perf_headless172e_call_3 15:21:31 load=1.10 1.09 1.57 1/156 621
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42244 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42245 [rcu_preempt]
+    1  0.0   42245 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1533 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42245 [kcompactd0]
+  357  0.0   42244 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3547 [kworker/u16:2-iou_exit]
+--- after perf_headless172e_call_3 15:24:23 load=1.15 1.14 1.50 1/156 2388
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42416 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42417 [rcu_preempt]
+    1  0.0   42417 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1705 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42417 [kcompactd0]
+  357  0.0   42416 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3719 [kworker/u16:2+iou_exit]
+--- before row 15:24:23 load=1.15 1.14 1.50 1/156 2406
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42416 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42417 [rcu_preempt]
+    1  0.0   42417 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1705 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42417 [kcompactd0]
+  357  0.0   42416 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3719 [kworker/u16:2-iou_exit]
+--- before mem 15:25:02 load=1.08 1.12 1.48 1/155 2927
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42455 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42456 [rcu_preempt]
+    1  0.0   42456 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1744 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42456 [kcompactd0]
+  357  0.0   42455 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3758 [kworker/u16:2-iou_exit]
+--- end 15:25:20 load=1.25 1.16 1.49 1/160 3245
+  PID %CPU ELAPSED COMMAND
+  365  1.0   42473 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   42474 [rcu_preempt]
+    1  0.0   42474 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+16053  0.0    1761 bash heavy.sh browser timeout 7200 node /home/user/fastapi/deliveries/CI4/PRG2/??????/prg2d/prg2_ui.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
+   49  0.0   42474 [kcompactd0]
+  357  0.0   42473 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+22629  0.0    3776 [kworker/u16:2-iou_exit]
