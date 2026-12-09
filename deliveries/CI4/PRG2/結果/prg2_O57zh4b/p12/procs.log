@@ -1,0 +1,198 @@
+--- wait_end 07:22:05 load=1.08 1.57 2.65 1/165 8185
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13477 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13478 [rcu_preempt]
+    1  0.0   13478 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13477 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 6458  0.0    5417 [kworker/u16:1-kvfree_rcu_reclaim]
+   14  0.0   13478 [ksoftirqd/0]
+   24  0.0   13478 [ksoftirqd/1]
+--- before perf_headless171f_nocall_1 07:22:05 load=1.08 1.57 2.65 1/165 8201
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13477 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13478 [rcu_preempt]
+    1  0.0   13478 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13478 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 6458  0.0    5417 [kworker/u16:1-kvfree_rcu_reclaim]
+   14  0.0   13478 [ksoftirqd/0]
+   24  0.0   13478 [ksoftirqd/1]
+--- after perf_headless171f_nocall_1 07:24:46 load=1.12 1.41 2.42 2/165 9718
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13639 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13640 [rcu_preempt]
+    1  0.0   13640 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13639 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0     177 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    5578 [kworker/u16:1-flush-254:0]
+   14  0.0   13640 [ksoftirqd/0]
+--- before perf_headless172b_nocall_1 07:24:46 load=1.12 1.41 2.42 3/165 9751
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13639 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13640 [rcu_preempt]
+    1  0.0   13640 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13639 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0     177 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    5578 [kworker/u16:1-flush-254:0]
+   14  0.0   13640 [ksoftirqd/0]
+--- after perf_headless172b_nocall_1 07:27:27 load=1.04 1.27 2.20 1/165 11258
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13799 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13800 [rcu_preempt]
+    1  0.0   13800 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13800 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0     338 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6919  0.0     679 [kworker/u16:0-iou_exit]
+ 6458  0.0    5739 [kworker/u16:1-flush-254:0]
+--- before perf_headless172b_call_1 07:27:27 load=1.04 1.27 2.20 1/165 11276
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13799 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13800 [rcu_preempt]
+    1  0.0   13800 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13800 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0     338 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6919  0.0     679 [kworker/u16:0-iou_exit]
+ 6458  0.0    5739 [kworker/u16:1-flush-254:0]
+--- after perf_headless172b_call_1 07:30:20 load=1.09 1.23 2.02 1/160 12874
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13972 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13973 [rcu_preempt]
+    1  0.0   13973 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13973 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0     511 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6919  0.0     852 [kworker/u16:0-iou_exit]
+ 6458  0.0    5912 [kworker/u16:1+iou_exit]
+--- before perf_headless172b_call_2 07:30:20 load=1.09 1.23 2.02 1/160 12892
+  PID %CPU ELAPSED COMMAND
+  365  1.0   13972 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   13973 [rcu_preempt]
+    1  0.0   13973 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   13973 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0     511 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6919  0.0     852 [kworker/u16:0-iou_exit]
+ 6458  0.0    5912 [kworker/u16:1-iou_exit]
+--- after perf_headless172b_call_2 07:33:08 load=1.08 1.20 1.88 2/165 14438
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14141 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14142 [rcu_preempt]
+    1  0.0   14142 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+ 7915  0.0     680 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+  357  0.0   14141 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 6458  0.0    6081 [kworker/u16:1+iou_exit]
+ 6919  0.0    1021 [kworker/u16:0-flush-254:0]
+--- before perf_headless172b_nocall_2 07:33:09 load=1.08 1.20 1.88 1/161 14463
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14141 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14142 [rcu_preempt]
+    1  0.0   14142 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+ 7915  0.0     680 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+  357  0.0   14141 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 6458  0.0    6081 [kworker/u16:1-iou_exit]
+ 6919  0.0    1021 [kworker/u16:0-flush-254:0]
+--- after perf_headless172b_nocall_2 07:35:51 load=1.58 1.35 1.83 1/161 16035
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14304 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14305 [rcu_preempt]
+    1  0.0   14305 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+ 7915  0.0     842 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+  357  0.0   14304 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 6458  0.0    6243 [kworker/u16:1+iou_exit]
+ 6919  0.0    1184 [kworker/u16:0-flush-254:0]
+--- before perf_headless171f_nocall_2 07:35:51 load=1.58 1.35 1.83 2/161 16054
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14304 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14305 [rcu_preempt]
+    1  0.0   14305 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+ 7915  0.0     842 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+  357  0.0   14304 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 6458  0.0    6243 [kworker/u16:1-iou_exit]
+ 6919  0.0    1184 [kworker/u16:0-flush-254:0]
+--- after perf_headless171f_nocall_2 07:38:29 load=1.08 1.24 1.70 1/166 17731
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14462 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14463 [rcu_preempt]
+    1  0.0   14463 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14462 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1000 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6401 [kworker/u16:1-iou_exit]
+ 6919  0.0    1342 [kworker/u16:0-flush-254:0]
+--- before perf_headless171f_nocall_3 07:38:29 load=1.08 1.24 1.70 1/166 17749
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14462 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14463 [rcu_preempt]
+    1  0.0   14463 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14462 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1000 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6401 [kworker/u16:1-iou_exit]
+ 6919  0.0    1342 [kworker/u16:0-flush-254:0]
+--- after perf_headless171f_nocall_3 07:41:11 load=1.20 1.29 1.65 1/162 19313
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14623 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14624 [rcu_preempt]
+    1  0.0   14624 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14624 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1162 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6563 [kworker/u16:1-iou_exit]
+   14  0.0   14624 [ksoftirqd/0]
+--- before perf_headless172b_nocall_3 07:41:11 load=1.20 1.29 1.65 1/162 19331
+  PID %CPU ELAPSED COMMAND
+  365  1.0   14623 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14624 [rcu_preempt]
+    1  0.0   14624 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14624 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1162 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6563 [kworker/u16:1-iou_exit]
+   14  0.0   14624 [ksoftirqd/0]
+--- after perf_headless172b_nocall_3 07:44:01 load=1.25 1.28 1.59 1/162 20849
+  PID %CPU ELAPSED COMMAND
+  365  0.9   14794 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14795 [rcu_preempt]
+    1  0.0   14795 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14794 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1333 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6734 [kworker/u16:1-iou_exit]
+   14  0.0   14795 [ksoftirqd/0]
+--- before perf_headless172b_call_3 07:44:01 load=1.25 1.28 1.59 1/162 20867
+  PID %CPU ELAPSED COMMAND
+  365  0.9   14794 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14795 [rcu_preempt]
+    1  0.0   14795 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14794 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1333 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6734 [kworker/u16:1-iou_exit]
+   14  0.0   14795 [ksoftirqd/0]
+--- after perf_headless172b_call_3 07:46:53 load=1.09 1.22 1.51 1/162 22391
+  PID %CPU ELAPSED COMMAND
+  365  0.9   14966 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14967 [rcu_preempt]
+    1  0.0   14967 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14966 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1504 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6906 [kworker/u16:1-iou_exit]
+   14  0.0   14967 [ksoftirqd/0]
+--- before row 07:46:53 load=1.09 1.22 1.51 1/162 22409
+  PID %CPU ELAPSED COMMAND
+  365  0.9   14966 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   14967 [rcu_preempt]
+    1  0.0   14967 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   14966 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1505 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6906 [kworker/u16:1-iou_exit]
+   14  0.0   14967 [ksoftirqd/0]
+--- before mem 07:47:32 load=1.21 1.24 1.50 1/162 22792
+  PID %CPU ELAPSED COMMAND
+  365  0.9   15005 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   15006 [rcu_preempt]
+    1  0.0   15006 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   15005 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1543 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6944 [kworker/u16:1-iou_exit]
+   14  0.0   15006 [ksoftirqd/0]
+--- end 07:47:49 load=1.15 1.22 1.49 1/162 22958
+  PID %CPU ELAPSED COMMAND
+  365  0.9   15022 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
+   15  0.0   15023 [rcu_preempt]
+    1  0.0   15023 /process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --log-vsock-port 5002 --control-vsock-port 5001 --listen-vsock-port 2024 --t
+  357  0.0   15022 /usr/local/bin/environment-manager task-run --stdin --session cse_018JtMvLWoGS1AZgH1D8ZESZ --session-mode resume --upgrade-claude-code=False
+ 7915  0.0    1561 bash /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/harness/heavy.sh hl timeout 5400 node p7_a2.js ../headless171b ../headless141 /tmp/claude-0/-ho
+ 6458  0.0    6962 [kworker/u16:1-iou_exit]
+   14  0.0   15023 [ksoftirqd/0]

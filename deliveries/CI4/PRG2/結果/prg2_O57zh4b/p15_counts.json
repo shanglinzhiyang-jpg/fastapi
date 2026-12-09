@@ -1,0 +1,378 @@
+{
+ "H6": {
+  "R.seq_vertical_same_speed/23": "prevHigh",
+  "R.seq_vertical_same_speed/24": "prevLow",
+  "R.seq_same_pitch_new_height/23": "prevHigh",
+  "R.seq_same_pitch_new_height/24": "prevLow",
+  "S.tan_height/1": "prevHigh",
+  "S.tan_height/2": "prevLow"
+ },
+ "seasons": {
+  "h1": {
+   "mode": "strict",
+   "counts": {
+    "rows": 41692,
+    "autoReqRows": 40484,
+    "autoRowsWithReq": 41585,
+    "autoRowsWithAg": 41585,
+    "count02": 609,
+    "autoAgRows": 13694,
+    "count02_two": 239,
+    "autoReqCenterText": 830,
+    "forcedRows": 107
+   },
+   "exception": {},
+   "h6": {}
+  },
+  "h2": {
+   "mode": "legacy",
+   "counts": {
+    "rows": 41540,
+    "autoReqRows": 41347,
+    "autoRowsWithReq": 41406,
+    "autoRowsWithAg": 41406,
+    "autoReqZone4": 1525,
+    "autoAgZone4": 1685,
+    "autoAgRows": 5114,
+    "count02": 505,
+    "autoReqCenterText": 653,
+    "count02_two": 123,
+    "forcedRows": 134
+   },
+   "exception": {},
+   "h6": {
+    "R.seq_vertical_same_speed/24": {
+     "picked": 195,
+     "sameBandPRG2": 42,
+     "reqOutside": 28
+    },
+    "R.seq_vertical_same_speed/23": {
+     "picked": 122,
+     "sameBandPRG2": 19,
+     "reqOutside": 23
+    },
+    "R.seq_same_pitch_new_height/24": {
+     "picked": 123,
+     "sameBandPRG2": 27,
+     "reqOutside": 22
+    },
+    "R.seq_same_pitch_new_height/23": {
+     "picked": 123,
+     "reqOutside": 16,
+     "sameBandPRG2": 21
+    },
+    "S.tan_height/1": {
+     "picked": 15,
+     "reqOutside": 2,
+     "sameBandPRG2": 1
+    },
+    "S.tan_height/2": {
+     "picked": 62,
+     "sameBandPRG2": 8,
+     "reqOutside": 10
+    }
+   }
+  },
+  "h3": {
+   "mode": "strict",
+   "counts": {
+    "rows": 43474,
+    "autoReqRows": 42638,
+    "autoRowsWithReq": 43386,
+    "autoRowsWithAg": 43386,
+    "autoAgRows": 12821,
+    "count02": 405,
+    "autoReqCenterText": 319,
+    "count02_two": 113,
+    "forcedRows": 88
+   },
+   "exception": {},
+   "h6": {
+    "R.seq_same_pitch_new_height/24": {
+     "picked": 149,
+     "sameBandPRG2": 35,
+     "reqOutside": 29
+    },
+    "R.seq_vertical_same_speed/24": {
+     "picked": 191,
+     "sameBandPRG2": 30,
+     "reqOutside": 32
+    },
+    "R.seq_same_pitch_new_height/23": {
+     "picked": 112,
+     "sameBandPRG2": 22,
+     "reqOutside": 18
+    },
+    "R.seq_vertical_same_speed/23": {
+     "picked": 185,
+     "reqOutside": 28,
+     "sameBandPRG2": 30
+    },
+    "S.tan_height/2": {
+     "picked": 40,
+     "sameBandPRG2": 4,
+     "reqOutside": 3
+    },
+    "S.tan_height/1": {
+     "picked": 10,
+     "sameBandPRG2": 1,
+     "reqOutside": 1
+    }
+   }
+  },
+  "h4": {
+   "mode": "legacy",
+   "counts": {
+    "rows": 42536,
+    "autoReqRows": 41728,
+    "autoRowsWithReq": 42424,
+    "autoRowsWithAg": 42424,
+    "autoAgRows": 12478,
+    "count02": 330,
+    "autoReqCenterText": 632,
+    "autoReqZone4": 1483,
+    "autoAgZone4": 1694,
+    "forcedRows": 112,
+    "count02_two": 51,
+    "autoAgCenterText": 5
+   },
+   "exception": {},
+   "h6": {
+    "R.seq_vertical_same_speed/24": {
+     "picked": 181,
+     "sameBandPRG2": 35,
+     "reqOutside": 36
+    },
+    "R.seq_same_pitch_new_height/24": {
+     "picked": 113,
+     "sameBandPRG2": 22,
+     "reqOutside": 24
+    },
+    "R.seq_vertical_same_speed/23": {
+     "picked": 142,
+     "sameBandPRG2": 23,
+     "reqOutside": 22
+    },
+    "R.seq_same_pitch_new_height/23": {
+     "picked": 113,
+     "sameBandPRG2": 17,
+     "reqOutside": 19
+    },
+    "S.tan_height/1": {
+     "picked": 14,
+     "sameBandPRG2": 2,
+     "reqOutside": 1
+    },
+    "S.tan_height/2": {
+     "picked": 41,
+     "sameBandPRG2": 4,
+     "reqOutside": 5
+    }
+   }
+  },
+  "h5": {
+   "mode": "strict",
+   "counts": {
+    "rows": 40788,
+    "autoReqRows": 40576,
+    "autoRowsWithReq": 40636,
+    "autoRowsWithAg": 40636,
+    "forcedRows": 152,
+    "autoAgRows": 5033,
+    "count02": 489,
+    "autoReqCenterText": 364,
+    "count02_two": 96
+   },
+   "exception": {},
+   "h6": {
+    "R.seq_same_pitch_new_height/24": {
+     "picked": 107,
+     "reqOutside": 12,
+     "sameBandPRG2": 18
+    },
+    "R.seq_vertical_same_speed/23": {
+     "picked": 133,
+     "reqOutside": 21,
+     "sameBandPRG2": 33
+    },
+    "R.seq_vertical_same_speed/24": {
+     "picked": 147,
+     "sameBandPRG2": 22,
+     "reqOutside": 21
+    },
+    "R.seq_same_pitch_new_height/23": {
+     "picked": 96,
+     "reqOutside": 14,
+     "sameBandPRG2": 16
+    },
+    "S.tan_height/1": {
+     "picked": 15,
+     "reqOutside": 2
+    },
+    "S.tan_height/2": {
+     "picked": 57,
+     "reqOutside": 8,
+     "sameBandPRG2": 4
+    }
+   }
+  },
+  "h6": {
+   "mode": "legacy",
+   "counts": {
+    "rows": 39842,
+    "autoReqRows": 38522,
+    "autoRowsWithReq": 39659,
+    "autoRowsWithAg": 39659,
+    "autoAgRows": 13185,
+    "autoReqCenterText": 1120,
+    "count02": 554,
+    "count02_two": 129,
+    "autoAgZone4": 1815,
+    "autoReqZone4": 1068,
+    "forcedRows": 183
+   },
+   "exception": {},
+   "h6": {}
+  },
+  "h7": {
+   "mode": "strict",
+   "counts": {
+    "rows": 40900,
+    "autoReqRows": 39946,
+    "autoRowsWithReq": 40719,
+    "autoRowsWithAg": 40719,
+    "autoAgRows": 12149,
+    "count02": 354,
+    "autoReqCenterText": 246,
+    "forcedRows": 181,
+    "count02_two": 55
+   },
+   "exception": {},
+   "h6": {
+    "R.seq_vertical_same_speed/24": {
+     "picked": 197,
+     "sameBandPRG2": 47,
+     "reqOutside": 38
+    },
+    "R.seq_vertical_same_speed/23": {
+     "picked": 130,
+     "sameBandPRG2": 36,
+     "reqOutside": 19
+    },
+    "R.seq_same_pitch_new_height/24": {
+     "picked": 117,
+     "reqOutside": 18,
+     "sameBandPRG2": 25
+    },
+    "R.seq_same_pitch_new_height/23": {
+     "picked": 81,
+     "sameBandPRG2": 18,
+     "reqOutside": 16
+    },
+    "S.tan_height/2": {
+     "picked": 49,
+     "sameBandPRG2": 4,
+     "reqOutside": 7
+    },
+    "S.tan_height/1": {
+     "picked": 22,
+     "reqOutside": 5,
+     "sameBandPRG2": 1
+    }
+   }
+  },
+  "h8": {
+   "mode": "legacy",
+   "counts": {
+    "rows": 41297,
+    "autoReqRows": 40306,
+    "autoAgRows": 12627,
+    "autoRowsWithReq": 41175,
+    "autoRowsWithAg": 41175,
+    "autoReqZone4": 1400,
+    "autoAgZone4": 1795,
+    "count02": 418,
+    "autoReqCenterText": 540,
+    "count02_two": 74,
+    "forcedRows": 122,
+    "autoAgCenterText": 3
+   },
+   "exception": {},
+   "h6": {
+    "R.seq_same_pitch_new_height/23": {
+     "picked": 89,
+     "reqOutside": 13,
+     "sameBandPRG2": 14
+    },
+    "R.seq_vertical_same_speed/23": {
+     "picked": 134,
+     "sameBandPRG2": 19,
+     "reqOutside": 15
+    },
+    "R.seq_vertical_same_speed/24": {
+     "picked": 186,
+     "sameBandPRG2": 35,
+     "reqOutside": 26
+    },
+    "R.seq_same_pitch_new_height/24": {
+     "picked": 109,
+     "reqOutside": 19,
+     "sameBandPRG2": 20
+    },
+    "S.tan_height/2": {
+     "picked": 55,
+     "sameBandPRG2": 9,
+     "reqOutside": 10
+    },
+    "S.tan_height/1": {
+     "picked": 14,
+     "reqOutside": 3,
+     "sameBandPRG2": 1
+    }
+   }
+  }
+ },
+ "h6Total": {
+  "picked": 3669,
+  "sameBandPRG2": 665,
+  "reqOutside": 586
+ },
+ "total": {
+  "rows": 332069,
+  "autoReqRows": 325547,
+  "autoRowsWithReq": 330990,
+  "autoRowsWithAg": 330990,
+  "count02": 3664,
+  "autoAgRows": 87101,
+  "count02_two": 880,
+  "autoReqCenterText": 4704,
+  "forcedRows": 1079,
+  "autoReqZone4": 5476,
+  "autoAgZone4": 6989,
+  "autoAgCenterText": 8
+ },
+ "form": {
+  "newVariants": 353,
+  "countPrefix": {
+   "ストライク先行のカウントで、": 5,
+   "ボール先行のカウントで、": 19,
+   "追い込んだ場面で、": 54
+  },
+  "countPrefixTotal": 78,
+  "prevTail": 12,
+  "prevTailIds": [
+   "R.outside_to_inside/21",
+   "S.tan_reverse/1",
+   "S.tan_reverse/2",
+   "S.tan_reverse/3",
+   "R.inside_jam/106",
+   "R.recv_frame_low/105",
+   "R.two_strike_chase/102",
+   "R.count_02_edge_finish/103",
+   "R.count_02_edge_finish/105",
+   "R.best_whiff/103",
+   "R.high_fast/103",
+   "R.abe_32_attack_control/102"
+  ]
+ }
+}

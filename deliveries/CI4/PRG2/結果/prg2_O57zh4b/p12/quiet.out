@@ -1,0 +1,38 @@
+PRG2_Q_HOLD 07:16:24 markers zh.6956 zh.6957
+PRG2_Q_WAIT quiet=1 waited=341s others=0 07:22:05
+==> perf_headless171f_nocall_1 07:22:05 others=[0] load=1.08
+EXIT perf_headless171f_nocall_1 0 end=07:24:46 others_end=[0] load=1.12
+PRG0_PERF {"hd":"headless171f","what":"time","mode":"nocall","seed":601,"year":2004,"ms":159489,"cpuMs":189834,"steps":140,"games":140,"calls":0,"callMs":0,"saveBytes":15599002}
+==> perf_headless172b_nocall_1 07:24:46 others=[0] load=1.12
+EXIT perf_headless172b_nocall_1 0 end=07:27:27 others_end=[0] load=1.04
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"nocall","seed":601,"year":2004,"ms":158681,"cpuMs":185111,"steps":140,"games":140,"calls":0,"callMs":0,"saveBytes":15599002}
+==> perf_headless172b_call_1 07:27:27 others=[0] load=1.04
+EXIT perf_headless172b_call_1 0 end=07:30:20 others_end=[0] load=1.09
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"call","seed":601,"year":2004,"ms":170732,"cpuMs":198571,"steps":140,"games":140,"calls":140,"callMs":3606,"saveBytes":15599002}
+==> perf_headless172b_call_2 07:30:20 others=[0] load=1.09
+EXIT perf_headless172b_call_2 0 end=07:33:08 others_end=[0] load=1.08
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"call","seed":601,"year":2004,"ms":166752,"cpuMs":195276,"steps":140,"games":140,"calls":140,"callMs":3538,"saveBytes":15599002}
+==> perf_headless172b_nocall_2 07:33:09 others=[0] load=1.08
+EXIT perf_headless172b_nocall_2 0 end=07:35:51 others_end=[0] load=1.58
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"nocall","seed":601,"year":2004,"ms":160465,"cpuMs":186890,"steps":140,"games":140,"calls":0,"callMs":0,"saveBytes":15599002}
+==> perf_headless171f_nocall_2 07:35:51 others=[0] load=1.58
+EXIT perf_headless171f_nocall_2 0 end=07:38:29 others_end=[0] load=1.08
+PRG0_PERF {"hd":"headless171f","what":"time","mode":"nocall","seed":601,"year":2004,"ms":156138,"cpuMs":181922,"steps":140,"games":140,"calls":0,"callMs":0,"saveBytes":15599002}
+==> perf_headless171f_nocall_3 07:38:29 others=[0] load=1.08
+EXIT perf_headless171f_nocall_3 0 end=07:41:11 others_end=[0] load=1.20
+PRG0_PERF {"hd":"headless171f","what":"time","mode":"nocall","seed":601,"year":2004,"ms":159299,"cpuMs":184982,"steps":140,"games":140,"calls":0,"callMs":0,"saveBytes":15599002}
+==> perf_headless172b_nocall_3 07:41:11 others=[0] load=1.20
+EXIT perf_headless172b_nocall_3 0 end=07:44:01 others_end=[0] load=1.25
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"nocall","seed":601,"year":2004,"ms":168567,"cpuMs":195934,"steps":140,"games":140,"calls":0,"callMs":0,"saveBytes":15599002}
+==> perf_headless172b_call_3 07:44:01 others=[0] load=1.25
+EXIT perf_headless172b_call_3 0 end=07:46:53 others_end=[0] load=1.09
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"call","seed":601,"year":2004,"ms":169921,"cpuMs":198381,"steps":140,"games":140,"calls":140,"callMs":3664,"saveBytes":15599002}
+==> row 07:46:53 others=[0]
+EXIT row 0 end=07:47:32 others_end=[0]
+PRG0_ROW {"hd":"headless172b","what":"row","seed":601,"games":30,"rows":9556,"reasons":27987,"rowMs":{"n":9556,"p50":0.03295399993658066,"p95":0.09274600073695183,"p99":0.1677170004695654,"max":6.0441870000213385,"mean":0.043859143159400975},"auditGameMs":{"n":30,"p50":3.296807000413537,"p95":7.5830
+==> mem 07:47:32 others=[0]
+EXIT mem 0 end=07:47:49 others_end=[0]
+PRG0_MEM {"toolVer":3,"warmAll":true,"hd":"headless172b","what":"mem","seed":601,"games":12,"memoGames":8,"tpl":1035,"rxEntries":1035,"memoJsonMB":2.895,"rxMB":3.228,"memoMB":2.274,"idxMB":0.41,"idxFreshMB":0.422,"totalMB":5.911,"heapA":238.839,"heapR":235.611,"heapM":233.338,"heapB":232.928,"heapC"
+PRG2_COMPOSE p12 {"quiet": 1, "ratioCpu": {"a_nocall": 1.0103145170881491, "b_call": 1.0724340746667242}, "ratioWall": {"a_nocall": 1.0073195688610725, "b_call": 1.0666796401735101}, "saveBytesAllSame": true, "rowP99Ms": 0.1677170004695654, "memJudgeMB": 6.533}
+PRG2_Q_RELEASE 07:47:49
+PRG2_Q_DONE 07:47:49

@@ -1254,13 +1254,25 @@
        "variants": 5
       },
       {
-       "rule": "field_park_hr",
+       "rule": "bat_zone_sample_sparse",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
       },
       {
-       "rule": "bat_zone_sample_sparse",
+       "rule": "read_take",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "tan_no_setup_high_leverage",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "inside_jam",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
@@ -1278,26 +1290,14 @@
        "variants": 4
       },
       {
-       "rule": "tan_tunnel_setup",
-       "meanings": 2,
+       "rule": "agree_trust_not_override",
+       "meanings": 3,
        "sigs": 4,
        "variants": 4
       },
       {
        "rule": "tan_risk",
        "meanings": 2,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "read_take",
-       "meanings": 2,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "recv_frame_low",
-       "meanings": 1,
        "sigs": 4,
        "variants": 4
       },
@@ -1314,49 +1314,49 @@
        "variants": 4
       },
       {
-       "rule": "inside_jam",
-       "meanings": 1,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "tan_no_setup_high_leverage",
+       "rule": "tan_tunnel_setup",
        "meanings": 2,
        "sigs": 4,
        "variants": 4
       },
       {
-       "rule": "agree_trust_not_override",
+       "rule": "field_park_hr",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "recv_frame_low",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "runner_first_dp",
+       "meanings": 1,
+       "sigs": 3,
+       "variants": 3
+      },
+      {
+       "rule": "tan_repeat_break_cycle",
+       "meanings": 1,
+       "sigs": 3,
+       "variants": 3
+      },
+      {
+       "rule": "tan_finish",
+       "meanings": 1,
+       "sigs": 3,
+       "variants": 3
+      },
+      {
+       "rule": "agree_catcher_retain",
        "meanings": 3,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "aik_runner",
-       "meanings": 1,
        "sigs": 3,
        "variants": 3
       },
       {
-       "rule": "tan_height",
-       "meanings": 1,
-       "sigs": 3,
-       "variants": 3
-      },
-      {
-       "rule": "fur_joint_shrink",
-       "meanings": 2,
-       "sigs": 3,
-       "variants": 3
-      },
-      {
-       "rule": "runner_second_hold",
-       "meanings": 1,
-       "sigs": 3,
-       "variants": 3
-      },
-      {
-       "rule": "seq_same_zone_new_shape",
+       "rule": "command_miss_cost",
        "meanings": 1,
        "sigs": 3,
        "variants": 3
@@ -1443,9 +1443,65 @@
   },
   {
    "id": "P12",
-   "st": "UNVERIFIED",
-   "why": "入力が無い：p12_perf.json",
-   "info": null
+   "st": "FAIL",
+   "why": "CPU 時間の比 b_call 1.0724340746667242",
+   "info": {
+    "ratioCpu": {
+     "a_nocall": 1.0103145170881491,
+     "b_call": 1.0724340746667242
+    },
+    "ratioWall": {
+     "a_nocall": 1.0073195688610725,
+     "b_call": 1.0666796401735101
+    },
+    "row": {
+     "n": 9556,
+     "p50": 0.03295399993658066,
+     "p95": 0.09274600073695183,
+     "p99": 0.1677170004695654,
+     "max": 6.0441870000213385,
+     "mean": 0.043859143159400975
+    },
+    "mem": {
+     "toolVer": 3,
+     "warmAll": true,
+     "hd": "headless172b",
+     "what": "mem",
+     "seed": 601,
+     "games": 12,
+     "memoGames": 8,
+     "tpl": 1035,
+     "rxEntries": 1035,
+     "memoJsonMB": 2.895,
+     "rxMB": 3.228,
+     "memoMB": 2.274,
+     "idxMB": 0.41,
+     "idxFreshMB": 0.422,
+     "totalMB": 5.911,
+     "heapA": 238.839,
+     "heapR": 235.611,
+     "heapM": 233.338,
+     "heapB": 232.928,
+     "heapC": 233.349,
+     "note": "辞書とメモ（計画 §6 P12）＝照らしの控え（rx。文面ごとの正規表現。文面の数で上限）＋メモ（試合の数 8 で上限）＋辞書の索引。判定は totalMB と（memoJsonMB＋rxMB＋idxMB）の大きいほう",
+     "judgeMB": 6.533
+    },
+    "saveBytes": [
+     15599002
+    ],
+    "sizes": {
+     "html": {
+      "base": 51809772,
+      "new": 51772984,
+      "diff": -36788
+     },
+     "engine": {
+      "base": 24689136,
+      "new": 24652348,
+      "diff": -36788
+     }
+    }
+   }
   },
   {
    "id": "P13",
@@ -1461,18 +1517,18 @@
   },
   {
    "id": "P15",
-   "st": "UNVERIFIED",
-   "why": "入力が無い：p15_review.txt",
-   "info": null
+   "st": "FAIL",
+   "why": "「判定：ship」と「重大 0・中 0・軽 N」の行がそろわない",
+   "info": "判定：fix"
   },
   {
    "id": "P16",
    "st": "PASS",
-   "why": "CI-229〜284 の 56 項目に状態を付けた：{'PASS': 20, 'FAIL': 4, '未実施': 10, '条件つき': 22}",
+   "why": "CI-229〜284 の 56 項目に状態を付けた：{'PASS': 20, 'FAIL': 5, '未実施': 9, '条件つき': 22}",
    "info": {
     "PASS": 20,
-    "FAIL": 4,
-    "未実施": 10,
+    "FAIL": 5,
+    "未実施": 9,
     "条件つき": 22
    }
   },
@@ -1495,8 +1551,8 @@
  ],
  "summary": {
   "PASS": 11,
-  "FAIL": 3,
+  "FAIL": 5,
   "PARTIAL": 1,
-  "UNVERIFIED": 3
+  "UNVERIFIED": 1
  }
 }
