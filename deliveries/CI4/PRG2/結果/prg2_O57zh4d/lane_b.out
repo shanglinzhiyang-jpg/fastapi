@@ -1,0 +1,21 @@
+COPY p1_build
+COPY build.json
+EXIT p3_selftest 0
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true, "paraphrase-only": true, "fact-word-no-atom": true, "fact-word-ok": true, "prev-word-needs-atom": true, "prev-word-ok": t
+SELFTEST_OK 0 ['C.t_cs', 'C.t_impl', 'C.t_para/1', 'F.t_empty', 'G.t_impl', 'O.t_dp', 'O.t_empty', 'O.t_mixanc', 'O.t_same', 'O.t_tie', 'R.12cap', 'R.count_02_edge_finish/91', 'R.count_02_edge_finish/95', 'R.high_to_low/95', 'R.setup_fast/91', 'R.setup_fast/95', 'R.weak_pitch/91', 'R.weak_pitch/92',
+GATE3_SELFTEST PASS height-no-fb 版7(25)：forbids が足りない：reqHigh
+GATE3_SELFTEST PASS height-unknown 版7(25)：高さを変える語があるが、前の球の高さの区分が分からない
+GATE3_SELFTEST PASS side-no-fb 版7(25)：forbids が足りない：reqOuter
+GATE3_SELFTEST PASS tail 版7(23)：終わりの文が「前の球は…だった。」だけ
+GATE3_SELFTEST PASS fb-unknown 版7(C1)：forbids の原子が語彙に無い：reqMiddle
+GATE3_SELFTEST PASS ag-reqatom 版7(C2)：合意の段の文面に要求のコースの区分の原子
+GATE3_SELFTEST PASS ag-rechoose 版7(25)：forbids が足りない：kept
+GATE3_SELFTEST PASS height-with-fb-not-v7 
+GATE3_SELFTEST PASS no-change-height-not-v7 
+GATE3_SELFTEST PASS prefix-one (['R.weak_pitch/911'], {'R.weak_pitch/912': '版7(24)：頭にカウントの状態だけの句の文面が、意味 R.weak_pitch に 2 つ以上（残すのは R.weak_pitch/911）'})
+SKIP unit（SKIP で外した。前の回の出力を使う）
+==> save 11:03:05 others=[12]
+EXIT save 0 end=11:12:52 others_end=[6]
+PRG0_SAVE_PASS {"dayEndSame":true,"callNoSaveChange":true,"noPrg2Key":true,"detailDict":true,"midGameSame":true,"oldSaveLoads":true,"oldSaveOrigKept":true,"oldSaveDictShown":true,"oldSaveSameAsNative":true}
+PRG2_SIZES {"html": {"base": 51809772, "new": 51788956, "diff": -20816}, "engine": {"base": 24689136, "new": 24668320, "diff": -20816}}
+PRG2_LANE_B_DONE 11:12:52
