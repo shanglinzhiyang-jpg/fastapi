@@ -1,0 +1,21 @@
+== card_320x640  before A0/B0/C24/D2 → after A0/B0/C24/D2
+== card_360x780  before A0/B0/C13/D2 → after A0/B0/C13/D2
+== card_390x844  before A0/B0/C10/D1 → after A0/B0/C10/D1
+== catcher_detail_320x640  before A0/B1/C8/D0 → after A0/B1/C8/D0
+== catcher_detail_360x780  before A0/B0/C9/D0 → after A0/B0/C9/D0
+== catcher_detail_390x844  before A0/B0/C9/D0 → after A0/B0/C9/D0
+== catcher_list_320x640  before A0/B3/C10/D0 → after A0/B3/C10/D0
+== catcher_list_360x780  before A0/B0/C11/D0 → after A0/B0/C11/D0
+== catcher_list_390x844  before A0/B0/C11/D0 → after A0/B0/C11/D0
+== home_320x640  before A0/B2/C37/D4 → after A0/B2/C37/D4
+== home_360x780  before A0/B1/C31/D3 → after A0/B1/C31/D4
+  + D idle 何もしていないのに #npbPortrait を毎秒 20.6 回描きなおす（rAF 21.1 回／秒のうち。29572 命令／秒）
+== home_390x844  before A0/B1/C16/D3 → after A0/B1/C16/D3
+== live_320x640  before A0/B2/C62/D1 → after A0/B2/C62/D1
+== live_360x780  before A0/B1/C29/D1 → after A0/B1/C29/D1
+== live_390x844  before A0/B1/C18/D0 → after A0/B1/C18/D0
+== live_trk_320x640  before A0/B2/C42/D2 → after A0/B2/C42/D2
+== live_trk_360x780  before A0/B4/C32/D2 → after A0/B4/C32/D2
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D21 → after A0/B18/C402/D22  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS

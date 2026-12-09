@@ -1,0 +1,3 @@
+variantId	action	value	why
+R.pitch_fork_high_avoid/302	forbids	two	D45 の追記 2（O57zh4f の U の G3）：ahead の代わりの文面。2 ストライクは R.pitch_fork_high_avoid/202（requires reqLow,two）が受けるので two を禁じる
+R.pitch_fork_high_avoid/303	forbids	two	D45 の追記 2（O57zh4f の U の G3）：behind の代わりの文面。3-2 は R.pitch_fork_high_avoid/202 が受けるので two を禁じる

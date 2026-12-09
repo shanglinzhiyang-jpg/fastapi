@@ -1,0 +1,8 @@
+==> h0_ai1 16:35:42 others=[3]
+EXIT h0_ai1 0 end=16:41:00 others_end=[7]
+PRG2_SEASON headless172f strict 2004 601 call games=0 lost=10 rows=0 reasons=0 a=0 b=0/0 new=0(R 0・意味 0・S 0・O 0) newBad=0 iaEngOnly=0 firedV=0 center={"slot":0,"words":0,"rows":0,"zone4Slot":0} A=0,0 rep8=0/0/0 skipSel=0 p5=e0,0/side0,0/f0,0/g20,0/fork0,0/skip0 p9=0/0 e1=0,0,0,0 dictChk={"
+==> h1 16:41:00 others=[7]
+EXIT h1 0 end=16:55:00 others_end=[4]
+PRG2_SEASON headless172f strict 2004 601 call games=139 lost=1 rows=44190 reasons=118240 a=0 b=0/72047 new=45389(R 39788・意味 5601・S 2200・O 0) newBad=0 iaEngOnly=0 firedV=572 center={"slot":0,"words":0,"rows":44166,"zone4Slot":0} A=118240,0 rep8=1118/17814/104841 skipSel=0 p5=e0,0/side0,0/f1
+==> p2_nocall_new 16:55:00 others=[4]
+PRG2_LANE_A_DONE 16:55:17

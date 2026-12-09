@@ -1,0 +1,5 @@
+==> p2_same_hl 16:35:42 others=[3]
+EXIT p2_same_hl 0 end=16:54:48 others_end=[4]
+SAME-ALL PASS
+==> h5 16:54:48 others=[4]
+PRG2_LANE_A2_DONE 16:55:17

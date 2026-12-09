@@ -1,0 +1,5 @@
+heavy.sh: hl を待つ（見積もりの合計 12600 MiB＋4000／上限 13500・空き 11168 MiB・browser 0 big 0 zh 1 meas 0 hl 1）
+heavy.sh: hl を 341 秒待って始めた
+{"lbl":"2004年 巨人 1シーズン","new":["415dd67c9b9a0a7e",140],"old":["415dd67c9b9a0a7e",140],"same":true}
+{"lbl":"2011年 日本ハム 1シーズン","new":["4fec76a4d1d999c5",144],"old":["4fec76a4d1d999c5",144],"same":true}
+SAME-ALL PASS

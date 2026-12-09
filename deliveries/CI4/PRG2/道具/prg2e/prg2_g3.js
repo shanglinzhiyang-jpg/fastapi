@@ -20,6 +20,12 @@
 //   (2) 条件つきの除外 brk（PAIR-07-1〜5）を持つ規則（change_to_break）は、前の球の球種を 2 つ（要求の球種と別の 1 つ）でなく 8 つ全部で掃く（前の球の球種 8×要求の球種 8）。
 //   (3) 組み立ての前の審査（指摘 1）：カウントに 1-0・2-1・3-0 を足し、12 のカウント全部を掃く（呼ぶ数は D44 より増える）。
 //   G3 の前の球は指定の球にならない（pF は偽）。例外の行（MANUAL・MANAGER・CENTER-02・FORK-HIGH）は PRG2 を通らないので掃かない（季節の道具の P5 で記録の文を数える）。
+// D45 の追記 2（O57zh4f の正式の試験の U で G3 が bad を出したあと・O57zh4g の試験の前。計画 §10 D45 の追記 2。線〔bad 0〕は変えない）：
+//   1035 の条件のうち前の球（h.last）を読む物（last・lastTake・lastFast・lastFork・lastSlider・lastCurve・lastChange・lastOK・lastGround・lastCalled・lastWild）を
+//   CNDC に足し、打席の初球（n＝1）を起こりえない形（condOut）に数える。1035 は打席が変わると h.last を null にし（engine.js の 1035 の区間の finalSetup の行
+//   『if(h.pa!==st.pa){…h.prev=h.last=null;…}』）、finalFacts は l=h.last・last=!!l・lastChange=l?.t==='ch' など、どれも l が null なら偽（読むだけで確かめた）。
+//   O57zh4f の G3 では change_to_break の 0-0・前の球なし（4,160）が bad に数えられていた。打席の 2 球目からは、前の球が指定の球（G3 は掃かない）でない限り
+//   h.last は前の球で、G3 は今までどおり全部の前の球を掃く（しぼるのは初球だけ。起こりうる形は減らさない）。
 const fs = require('fs'), path = require('path');
 const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   const TYPES = ['st', 'sl', 'cv', 'fk', 'ch', 'sk', 'sh', 'ct'].filter(t => PT_N[t]), KS = ['swing', 'strike', 'foul', 'ball'];
@@ -72,7 +78,8 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   const eq = (a, b) => a[0] === b[0] && a[1] === b[1];
   const COND = { pitchOnly: (q, a) => !eq(q, a) && q[1] === a[1], zoneOnly: (q, a) => !eq(q, a) && q[0] === a[0], catcherRetain: (q, a) => eq(q, a), agreeAlt: (q, a) => !eq(q, a), maxRounds: (q, a, rj) => rj === 2 };
   const CNDC = { first: (b, s, n) => n === 1, two: (b, s) => s === 2, three: (b, s) => b === 3, full: (b, s) => b === 3 && s === 2, ahead: (b, s) => s > b, ballsAhead: (b, s) => b > s,
-    setup: (b, s) => s < 2 && b < 3, reached: (b, s, n) => s === 2 && b <= 1 && n > 1, adapted: (b, s, n) => s === 2 && n > 2, runner: (b, s, n, mask) => mask !== 0 };
+    setup: (b, s) => s < 2 && b < 3, reached: (b, s, n) => s === 2 && b <= 1 && n > 1, adapted: (b, s, n) => s === 2 && n > 2, runner: (b, s, n, mask) => mask !== 0,
+    ...Object.fromEntries(['last', 'lastTake', 'lastFast', 'lastFork', 'lastSlider', 'lastCurve', 'lastChange', 'lastOK', 'lastGround', 'lastCalled', 'lastWild'].map(k => [k, (b, s, n) => n > 1])) };   // D45 の追記 2：h.last は打席の初球で null（1035）
   // D44 の追記の審査（2026-12-09）：reached は 1035 で「直前の指定でない球の計画の意図が布石（setup かつ urgent でない＝b<2・s<2。urgent＝pressure||b>=2||s===2）で、いま 2 ストライク」。
   //   前の球が指定でない形（G3 が掃く形。前の球＝布石の球）では、いまの b は 1 以下。adapted は直前の指定でない 2 球が「空振りか見逃し → ファウルか打球」なので、いまかならず 2 ストライク。
   // D44 の追記 2 の審査（d44rev3）の直し：布石の球と今の球の間に指定の球（1035 は h.last を書きかえない）をはさむと、2-2・3-2 でも reached が立ちうる（O57zh4d の 8 シーズンでは 0）。
@@ -86,7 +93,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   // 掃く規則：既存の文面に照らしのビットか、選ばない・条件つきの除外の物がある規則
   const fbKeys = typeof PRG2_TPL_FB !== 'undefined' ? new Set(Object.keys(PRG2_TPL_FB)) : new Set();
   const rules = []; for (const [code, R] of X.rules) { const ts = R.rule[6].map(tp => X.tpl.get(tp[0])).filter(Boolean); if (ts.some(T => prg2ClaimMask(X, T.text) || PRG2_SKIP_TPL.has(T.id) || fbKeys.has(T.id))) rules.push(code); }
-  const res = { toolVer: 'D45', rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, byRule: {}, ex: [] };
+  const res = { toolVer: 'D45', toolSub: 'D45-2', rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, byRule: {}, ex: [] };
   for (const code of rules) { const R = X.rules.get(code), ph = R.rule[3] === 'agreement' ? 'agreement' : 'request', st = { calls: 0, condOut: 0, forcedOnly: 0, skip: 0, slots: 0, bad: 0, kinds: {}, tpl: {} }; res.byRule[code] = st;
     const brkR = R.rule[6].some(tp => typeof PRG2_TPL_FB !== 'undefined' && PRG2_TPL_FB[tp[0]] && PRG2_TPL_FB[tp[0]].brk);   // D45：PAIR-07 の規則は前の球の球種 8 つ
     const combos = ph === 'agreement' ? [['kept', 1], ['kept', 2], ['pitchOnly', 1], ['zoneOnly', 1], ['both', 1], ['pitchOnly', 2], ['zoneOnly', 2], ['both', 2]] : [['req', 0]];
