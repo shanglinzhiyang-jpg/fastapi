@@ -21,6 +21,7 @@
 //    判断のときの st と同じ物。生中継の投げる前は zzci4a の写し CI4_PRE に同じ値を置く）を足した。型の家族 S. の意味の requires だけが使う（門が決める）。
 //    副の型は原子にしない。選び方・メモ・切りかえは PRG-1 のまま。
 //  ・PRG-2（計画 §10 D26）：新しい文面は、差し込んだ文が中央の名前をふくむ時は候補にしない（PRG2_CENTER_RE。PRG-1 の legacy で「ど真ん中へ…で合意」が出た）。
+//  ・PRG-2（計画 §10 D30。速さの直し。出る文は前と同じ）：mutex の逆の索引（mrev）・行の事実（原子・行の差し込み）は、その理由に新しい候補がある時だけ作る（prg2LazyRc）。
 //  ・書いた時刻はファイルの保存の時刻（git の commit）を見ること。
 // =============================================================================================
 const PRG2_V = 'prg2-2.0';  // 2.0（O57zh4）：事実の原子 cStyle（捕手の主の型）・型の家族 S.・状況の家族 O.（計画 §10 D22）。1.1（O57zh3b）：近い文の組を避ける・主体を段で決める（tactic を分ける）・球跡タブは短文でも全文・コースの区分を写す（計画 §10 D18）。1.0（O57zh3）：事実の原子（記録の行から作る）・行の欄の差し込み・新しい文面と規則にむすぶ新しい意味。0.1（O57zh2a）までの選び方・メモはそのまま
@@ -64,7 +65,9 @@ function prg2Index() {
     newM.set(o.id, o); for (const c of o.anchor) { const L = anchor.get(c) || []; L.push(o); anchor.set(c, L); } }
   for (const v of PRG2_NEW_VARIANTS) { const o = { id: v.variantId, text: v.text, req: split(v.requires), slots: [...String(v.text).matchAll(/\{(\w+)\}/g)].map(m => m[1]) };
     if (String(v.meaningId).startsWith('R.')) { const L = newR.get(v.meaningId) || []; L.push(o); newR.set(v.meaningId, L); } else { const M = newM.get(v.meaningId); if (M) M.vars.push(o); } }
-  Object.assign(PRG2_IDX, { newR, anchor, newM, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)) });
+  // D30（速さ）：mutex の逆の索引（意味 ID → その ID を mutex に持つ意味の集まり）。「使った意味のどれかが、この意味を mutex に持つ」を集まりの照らしにする（前と同じ答え）
+  const mrev = new Map(); for (const o of newM.values()) for (const z of o.mutex) { const S0 = mrev.get(z) || new Set(); S0.add(o.id); mrev.set(z, S0); }
+  Object.assign(PRG2_IDX, { newR, anchor, newM, mrev, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)) });
   return PRG2_IDX;
 }
 // 記録の文を文面に照らして、差し込みの値を読みもどす（D4）。同じ差し込みが2回出る文面は、2回目を前の値で照らす
@@ -78,6 +81,9 @@ function prg2Capture(T, text) {
   if (!c.re) return null; const m = c.re.exec(String(text)); if (!m) return null;
   const lab = {}; c.keys.forEach((k, j) => { lab[k] = m[j + 1]; }); return lab;
 }
+// D30（速さ）：行の事実を初めて読んだ時に作る（作り方・値は前と同じ。pv・pv2・lt は呼んだ時の写しを持つ）
+function prg2LazyRc(x, pv, pv2, lt) { let A, Sl, a = false, b = false; return { get atoms() { if (!a) { A = prg2Atoms(x, pv, pv2, lt); a = true; } return A; }, get slots() { if (!b) { Sl = prg2RowSlots(x); b = true; } return Sl; } }; }
+function prg2MutexHit(X, id, usedM) { const r = X.mrev.get(id); if (!r) return false; for (const u of usedM) if (r.has(u)) return true; return false; }
 function prg2Fill(tplText, lab) { let ok = true; const s = tplText.replace(/\{(\w+)\}/g, (_, k) => { if (lab[k] == null) { ok = false; return ''; } return lab[k]; }); return ok ? s : null; }
 // ---- PRG-1：事実の原子と行の欄の差し込み（計画 §10 D11 の直し・D13。記録の行から直接作る。試験の道具は別の実装で同じ値を作って照らす） ----
 function prg2N(v) { if (v == null || v === '') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
@@ -139,12 +145,14 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   let skipped = 0;
   for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
-  const at = rc && rc.atoms ? rc.atoms : null, L2 = rc && rc.slots ? Object.assign({}, rc.slots, lab) : lab, usedM = rc && rc.usedM, usedT = rc && rc.usedT;
+  const usedM = rc && rc.usedM, usedT = rc && rc.usedT, nR = X.newR.get(base.meaningId), nA = X.anchor.get(code);
+  // D30（速さ）：行の事実（原子・行の差し込み）は、この理由に新しい候補がある時だけ読む（無い時は使わない）
+  let at = null, L2 = lab; if ((nR && nR.length) || (nA && nA.length)) { at = rc && rc.atoms ? rc.atoms : null; L2 = rc && rc.slots ? Object.assign({}, rc.slots, lab) : lab; }
   const can = V => V.req.every(a => at && at.has(a)) && V.slots.every(k => L2[k] != null);
-  for (const V of X.newR.get(base.meaningId) || []) if (can(V)) add(base.meaningId, V.id, V.text, L2);
-  for (const M of X.anchor.get(code) || []) {
+  for (const V of nR || []) if (can(V)) add(base.meaningId, V.id, V.text, L2);
+  for (const M of nA || []) {
     if (M.phase !== phase || !M.req.every(a => at && at.has(a)) || (M.fb.length && (!at || M.fb.some(a => at.has(a))))) continue;
-    if (usedM && (usedM.has(M.id) || M.mutex.some(z => usedM.has(z)) || [...usedM].some(u => { const U = X.newM.get(u); return !!U && U.mutex.includes(M.id); }))) continue;
+    if (usedM && (usedM.has(M.id) || M.mutex.some(z => usedM.has(z)) || prg2MutexHit(X, M.id, usedM))) continue;
     for (const V of M.vars) if (can(V)) add(M.id, V.id, V.text, L2);
   }
   if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
@@ -168,7 +176,7 @@ function prg2RowOut(x, win, mode, rc) {
   // 例外（exception：MANUAL・MANAGER・CENTER-02・FORK-HIGH）のある球は PRG2 の理由を作らない。画面は記録の文のまま（計画 §10 D15）
   if (x && x.exception) { PRG2_ST.exception++; return []; }
   const hist = new Set(); for (const s of win) for (const t of s) hist.add(t);
-  const rs = Array.isArray(x.reason) ? x.reason : [], out = [], c = { atoms: rc ? rc.atoms : null, slots: rc ? rc.slots : null, usedT: new Set(), usedM: new Set() };
+  const rs = Array.isArray(x.reason) ? x.reason : [], out = [], c = { get atoms() { return rc ? rc.atoms : null; }, get slots() { return rc ? rc.slots : null; }, usedT: new Set(), usedM: new Set() };   // D30：読んだ時だけ行の事実を作る
   for (const r of rs) { PRG2_ST.reasons++; out.push(prg2Reason(r, String(x.id), hist, mode, c)); }
   return out;
 }
@@ -179,7 +187,7 @@ function prg2Game(g, mode) {
   for (; M.n < g.rows.length; M.n++) {
     const x = g.rows[M.n]; if (!x) continue; PRG2_ST.rows++;
     const P = M.pa.get(x.team), same = P && P.pa === x.pa ? P.a : null;
-    const rc = PRG2_NEW_VARIANTS.length ? { atoms: prg2Atoms(x, same ? same[same.length - 1] : null, same && same.length > 1 ? same[same.length - 2] : null, M.lt.get(x.team) || null), slots: prg2RowSlots(x) } : null;
+    const rc = PRG2_NEW_VARIANTS.length ? prg2LazyRc(x, same ? same[same.length - 1] : null, same && same.length > 1 ? same[same.length - 2] : null, M.lt.get(x.team) || null) : null;   // D30：要る時だけ作る
     const w = M.win.get(x.team) || []; const out = prg2RowOut(x, w, mode, rc);
     M.res.set(String(x.id), { id: x.id, team: x.team, i: M.n, out });
     // 出力の無い例外の球は、画面に出る記録の文を履歴に入れる（計画 §10 D15）
