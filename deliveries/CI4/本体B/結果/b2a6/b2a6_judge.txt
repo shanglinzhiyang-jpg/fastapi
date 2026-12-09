@@ -6,5 +6,5 @@ T5	PASS	N.L.players が配列のリーグ（create 真）：元の getN が作�
 T6	FAIL	通らない：T6d[320]・T6d[360]・T6d[390]・T6d[412]
 T7	PASS	b2a5_ui.js の 8 項目が全部 PASS（土台 O57zh3d の結果と同じ項目）
 T8	UNVERIFIED	入力が無い：t8_reg.txt
-T9	UNVERIFIED	入力が無い：t9_review.txt
-B2A6_JUDGE 合格 6・不合格 1・未確認 2
+T9	PASS	判定：ship・重大 0・中 0・軽 5（基準 ship・重大 0・中 0）
+B2A6_JUDGE 合格 7・不合格 1・未確認 1
