@@ -6,6 +6,10 @@
 //   D43 の試験のあとの直し（O57zh4d の列 C の 1 回目〔ui_1回目.json〕で P11-cmd-alog3 が FAIL。1 回目の結果は残す）：詳細ログは「次の球」を押すたびに戻る先を 1 つ積む
 //     （tm_O37_10_alog.js の go）。1 試合ぶん見たあと「戻る」を 2 回だけ押していたので試合の一覧まで戻れず、2 試合目の一覧が 0 件だった（道具の誤り）。
 //     戻るは、球の一覧（button.aiui-lrow）・試合の一覧（.aiui-grow）が出るまで押す（40 回まで。押した数を steps に書く）。照らしの決まりは変えない。
+//   D43 の直しの 2 回目（2 回目〔ui_2回目.json〕も FAIL：2・3 試合目の頁 0）：試験に使うセーブには、ほかの所（ヘッドレス）で遊んだ日程 34 の試合の記録が
+//     S.ai1035.recent に 2 つ入っていて、日を進める数が 0 のまま 3 試合になっていた。その 2 試合の詳細ログの中身はこのブラウザの保存領域に無いので
+//     （alogViewGame の「見つかりません」）、頁が 0 だった（道具の誤り）。日を進める前の記録の鍵（生中継の試合を除く）を覚え、このブラウザで遊んだ
+//     試合（その鍵に無いもの）が 3 つになるまで日を進める。試合を押したあと球の一覧が出るのを 300ms×10 回まで待ち、出なければ画面の注記を steps に書く。照らしの決まりは変えない。
 //   D42（計画 §10 D40・D42。PRG-2.2 の正式の試験の前）：P11-cmd-alog3 を足した。生中継の試合と今までの確かめのあと、ブラウザでヘッドレスの _stepGame と同じ処理
 //     （kmPending・kmPlayOne・G.soloNextDay）で日を進めて自分の試合の記録を 3 つにし、詳細ログの試合の一覧の上から 3 試合で、理由のある一球の頁を 2 つずつ開いて（縦 390）、
 //     ヘッドレスの命令 getPitchReasons（同じ 3 試合の記録を S.ai1035.recent に入れる）の行と照らす。前の P11-cmd-alog（生中継の試合・1 球の頁・390 と 320）はそのまま。
@@ -156,6 +160,7 @@ async function alogMulti(p, nG, nP) {
     const games = [];
     for (let gi = 0; gi < nG; gi++) { const gb = [...d.querySelectorAll('main .aiui-grow')]; steps.push(['games', gi, gb.length]); if (!gb[gi]) break;
       const name = gb[gi].textContent.slice(0, 60); gb[gi].click(); await sleep(900); const pages = [];
+      let nw = 0; for (; nw < 10 && !d.querySelector('main button.aiui-lrow'); nw++) await sleep(300); steps.push(['pitchList', gi, d.querySelectorAll('main button.aiui-lrow').length, nw, d.querySelector('main button.aiui-lrow') ? '' : [...d.querySelectorAll('main .aiui-note')].map(x => x.textContent.slice(0, 60)).join('|')]);
       for (let bi = 0; bi < 30 && pages.length < nP; bi++) { const pb = [...d.querySelectorAll('main button.aiui-lrow')]; if (!pb[bi]) break; pb[bi].click(); await sleep(500);
         for (let i = 0; i < 12 && pages.length < nP; i++) { const L = [...d.querySelectorAll('main .hrv-line')].map(x => x.textContent).filter(t => /^(要求|合意)：/.test(t)); if (L.length) pages.push(L);
           const nx = [...d.querySelectorAll('main button')].find(x => /次の球/.test(x.textContent)); if (!nx || nx.disabled) break; nx.click(); await sleep(350); }
@@ -241,13 +246,13 @@ async function alogPage(p, key) {
   R.data.p11cmd = p11c;
   // D42：P11-cmd-alog3（3 試合・各 2 球の頁）。ここまでの確かめ（P9・P11・D5・P11-cmd-alog）の後で日を進める（前の確かめの値は進める前に取ってある）
   let p11m = null; try {
-    const ext = await A.p.evaluate(async () => { const G = window.__game, N = G.state.npb, ev = window.__tmEval, sleep = ms => new Promise(r => setTimeout(r, ms)); let steps = 0;
-      const rec = () => (N.S.ai1035 && N.S.ai1035.recent) || [];
+    const ext = await A.p.evaluate(async liveKey => { const G = window.__game, N = G.state.npb, ev = window.__tmEval, sleep = ms => new Promise(r => setTimeout(r, ms)); let steps = 0;
+      const rec0 = () => (N.S.ai1035 && N.S.ai1035.recent) || [], k0 = new Set(rec0().map(g => g.key).filter(k => k !== liveKey)), rec = () => rec0().filter(g => !k0.has(g.key));
       while (rec().length < 3 && steps < 60) { steps++; let pend = 0; try { pend = Number(ev('kmPending')(G, N)) || 0; } catch (e) { pend = 0; }
         let free = false; if (pend === 1) { try { free = !!ev('dhMyFreeDue')(N, N.S); } catch (e) { free = false; } }
         try { if (pend >= 2 || free) { const sc = { queue: [], say() { } }; ev('kmPlayOne')(sc, G, N); } else G.soloNextDay(); } catch (e) { return { err: String(e && e.message || e), steps }; }
         G.morningNotes = []; const sc = G.stack.at(-1); if (sc && sc.modal) { try { sc.endModal(0); } catch (e) { sc.modal = null; } } await sleep(50); }
-      return { steps, n: rec().length, games: rec().slice(-3).map(g => JSON.parse(JSON.stringify(g))) }; });
+      return { steps, n: rec().length, k0: [...k0], games: rec().slice(-3).map(g => JSON.parse(JSON.stringify(g))) }; }, A.fin.game && A.fin.game.key);
     if (ext.err || ext.n < 3) throw new Error('日を進めて記録を 3 試合にできない：' + JSON.stringify({ err: ext.err, steps: ext.steps, n: ext.n }));
     const am = await alogMulti(A.p, 3, 2); if (am.err) throw new Error('詳細ログ：' + am.err);
     const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js'); const H3 = new DotHeadless({ seed: 1, quiet: true });
@@ -255,7 +260,7 @@ async function alogPage(p, key) {
     const N3 = H3._N(); N3.S = N3.S || {}; N3.S.ai1035 = N3.S.ai1035 || {}; N3.S.ai1035.recent = ext.games; let rows = [];
     for (const g of ext.games) { const r = await H3.run({ command: 'getPitchReasons', args: { game: g.key, limit: 5000 } }); if (!r || r.ok === false) throw new Error('getPitchReasons ' + JSON.stringify(r && r.error)); rows = rows.concat(((r.games && r.games[0] && r.games[0].rows) || []).map(x => ({ key: g.key, ...x }))); }
     const per = am.games.map(G0 => ({ name: G0.name, pages: G0.pages.length, hits: G0.pages.map(L => { const h = rows.find(rw => rw.reasons.length === L.length && rw.reasons.every((y, j) => L[j] === (y.phase === 'agreement' ? '合意' : '要求') + '：' + y.full)); return h ? h.key + '#' + h.id : null; }) }));
-    p11m = { daySteps: ext.steps, keys: ext.games.map(g => g.key), cmdRows: rows.length, per, alogSteps: am.steps };
+    p11m = { daySteps: ext.steps, k0: ext.k0, keys: ext.games.map(g => g.key), cmdRows: rows.length, per, alogSteps: am.steps };
   } catch (e) { p11m = { err: String(e && e.message || e) }; }
   R.data.p11cmd3 = p11m;
   C('P11-cmd-alog3', 'D42：ブラウザで日を進めて自分の試合の記録を 3 つにし、詳細ログの試合の一覧の上から 3 試合で理由のある一球の頁を 2 つずつ開いた要求・合意の行が、ヘッドレスの命令 getPitchReasons（同じ 3 試合の記録）の行と同じ（縦 390）',
