@@ -1,0 +1,416 @@
+meaningId	型(3つ目)	段	条件(ci4Facts)	条件から決まる原子	既存の文面ID	目的(1035)	目的が決める物(真偽の目的だけ)
+R.first_pitch_probe	-1	request	first,sparse	first	COUNT-01-1,COUNT-01-2,COUNT-01-3,COUNT-01-4,COUNT-01-5	probe	
+R.ahead_attack	-1	request	ahead	ahead	COUNT-02-1,COUNT-02-2,COUNT-02-3,COUNT-02-4,COUNT-02-5	strike	
+R.two_strike_chase	-1	request	two	two	COUNT-03-1,COUNT-03-2,COUNT-03-3,COUNT-03-4,COUNT-03-5	outside×whiff	outside＝ゾーンの外
+R.two_ball_zone	-1	request	ballsAhead	behind	COUNT-04-1,COUNT-04-2,COUNT-04-3,COUNT-04-4,COUNT-04-5	in	in＝ゾーンの中（区画 0〜8）
+R.three_ball_control	-1	request	three	three	COUNT-05-1,COUNT-05-2,COUNT-05-3,COUNT-05-4,COUNT-05-5	in×command	in＝ゾーンの中（区画 0〜8）
+R.full_count_balance	-1	request	full	cnt=3-2,three,two	COUNT-06-1,COUNT-06-2,COUNT-06-3,COUNT-06-4,COUNT-06-5	balanced	
+R.weak_pitch	-1	request	samples		WEAK-01-1,WEAK-01-2,WEAK-01-3,WEAK-01-4,WEAK-01-5	weak	
+R.weak_low	-1	request	samples		WEAK-02-1,WEAK-02-2,WEAK-02-3,WEAK-02-4,WEAK-02-5	weak×low	low＝低め
+R.weak_high	-1	request	samples		WEAK-03-1,WEAK-03-2,WEAK-03-3,WEAK-03-4,WEAK-03-5	weak×high	high＝高め
+R.weak_inside	-1	request	samples		WEAK-04-1,WEAK-04-2,WEAK-04-3,WEAK-04-4,WEAK-04-5	weak×inner	inner＝内角（打者の側から）
+R.weak_outside	-1	request	samples		WEAK-05-1,WEAK-05-2,WEAK-05-3,WEAK-05-4,WEAK-05-5	weak×outer	outer＝外角
+R.weak_speed	-1	request	samples		WEAK-06-1,WEAK-06-2,WEAK-06-3,WEAK-06-4,WEAK-06-5	weak×fast	fast＝ストレート
+R.weak_slow	-1	request	samples		WEAK-07-1,WEAK-07-2,WEAK-07-3,WEAK-07-4,WEAK-07-5	weak×slow	
+R.weak_break	-1	request	samples		WEAK-08-1,WEAK-08-2,WEAK-08-3,WEAK-08-4,WEAK-08-5	weak×breaking	breaking＝ストレートでない
+R.read_fast	-1	request	fastRead		READ-01-1,READ-01-2,READ-01-3,READ-01-4,READ-01-5	slow	
+R.read_break	-1	request	breakRead		READ-02-1,READ-02-2,READ-02-3,READ-02-4,READ-02-5	fast	fast＝ストレート
+R.read_outside	-1	request	outerRead		READ-03-1,READ-03-2,READ-03-3,READ-03-4,READ-03-5	inner	inner＝内角（打者の側から）
+R.read_inside	-1	request	innerRead		READ-04-1,READ-04-2,READ-04-3,READ-04-4,READ-04-5	outer	outer＝外角
+R.read_low	-1	request	lowRead		READ-05-1,READ-05-2,READ-05-3,READ-05-4,READ-05-5	high	high＝高め
+R.read_take	-1	request	takes		READ-06-1,READ-06-2,READ-06-3,READ-06-4,READ-06-5	in×called	in＝ゾーンの中（区画 0〜8）
+R.late_swing	-1	request	lateFast		REACT-01-1,REACT-01-2,REACT-01-3,REACT-01-4,REACT-01-5	fast	fast＝ストレート
+R.early_swing	-1	request	earlySlow		REACT-02-1,REACT-02-2,REACT-02-3,REACT-02-4,REACT-02-5	slow	
+R.foul_timing	-1	request	foul		REACT-03-1,REACT-03-2,REACT-03-3,REACT-03-4,REACT-03-5	change	change＝前の球とちがう球種
+R.whiff_repeat	-1	request	whiff		REACT-04-1,REACT-04-2,REACT-04-3,REACT-04-4,REACT-04-5	same	same＝前の球と同じ球種
+R.take_edge	-1	request	edgeTake		REACT-05-1,REACT-05-2,REACT-05-3,REACT-05-4,REACT-05-5	in	in＝ゾーンの中（区画 0〜8）
+R.hard_foul	-1	request	hardFoul		REACT-06-1,REACT-06-2,REACT-06-3,REACT-06-4,REACT-06-5	change	change＝前の球とちがう球種
+R.best_pitch	-1	request	knownWeapon		WEAPON-01-1,WEAPON-01-2,WEAPON-01-3,WEAPON-01-4,WEAPON-01-5	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.best_command	-1	request	stable		WEAPON-02-1,WEAPON-02-2,WEAPON-02-3,WEAPON-02-4,WEAPON-02-5	command	
+R.best_whiff	-1	request	two	two	WEAPON-03-1,WEAPON-03-2,WEAPON-03-3,WEAPON-03-4,WEAPON-03-5	whiff	
+R.best_ground	-1	request	dp	dpPossible,r1	WEAPON-04-1,WEAPON-04-2,WEAPON-04-3,WEAPON-04-4,WEAPON-04-5	low×ground	low＝低め
+R.best_matchup	-1	request	samples		WEAPON-05-1,WEAPON-05-2,WEAPON-05-3,WEAPON-05-4,WEAPON-05-5	weak×quality	
+R.command_good	-1	request	stable		COMMAND-01-1,COMMAND-01-2,COMMAND-01-3,COMMAND-01-4,COMMAND-01-5	edge×command	edge＝ゾーンの中で区画 4 でない
+R.command_bad	-1	request	wild		COMMAND-02-1,COMMAND-02-2,COMMAND-02-3,COMMAND-02-4,COMMAND-02-5	in×command	in＝ゾーンの中（区画 0〜8）
+R.command_pitch_bad	-1	request	lastWild		COMMAND-03-1,COMMAND-03-2,COMMAND-03-3,COMMAND-03-4,COMMAND-03-5	change×command	change＝前の球とちがう球種
+R.command_miss_cost	-1	request	power		COMMAND-04-1,COMMAND-04-2,COMMAND-04-3,COMMAND-04-4,COMMAND-04-5	tail	
+R.command_recover	-1	request	recovery		COMMAND-05-1,COMMAND-05-2,COMMAND-05-3,COMMAND-05-4,COMMAND-05-5	in×command	in＝ゾーンの中（区画 0〜8）
+R.fatigue_count	-1	request	tired		FATIGUE-01-1,FATIGUE-01-2,FATIGUE-01-3,FATIGUE-01-4,FATIGUE-01-5	finish	
+R.fatigue_command	-1	request	tired		FATIGUE-02-1,FATIGUE-02-2,FATIGUE-02-3,FATIGUE-02-4,FATIGUE-02-5	wield	
+R.fatigue_weapon	-1	request	weaponLoss		FATIGUE-03-1,FATIGUE-03-2,FATIGUE-03-3,FATIGUE-03-4,FATIGUE-03-5	other	other＝選んだ球種が主武器でない
+R.fatigue_lead	-1	request	tired,big	big	FATIGUE-04-1,FATIGUE-04-2,FATIGUE-04-3,FATIGUE-04-4,FATIGUE-04-5	in×finish	in＝ゾーンの中（区画 0〜8）
+R.fast_to_fork	-1	request	lastFast		PAIR-01-1,PAIR-01-2,PAIR-01-3,PAIR-01-4,PAIR-01-5	fork	fork＝フォーク
+R.fork_to_fast	-1	request	lastFork		PAIR-02-1,PAIR-02-2,PAIR-02-3,PAIR-02-4,PAIR-02-5	fast	fast＝ストレート
+R.fast_to_slider	-1	request	runFast		PAIR-03-1,PAIR-03-2,PAIR-03-3,PAIR-03-4,PAIR-03-5	slider	slider＝スライダー
+R.slider_to_fast	-1	request	lastSlider		PAIR-04-1,PAIR-04-2,PAIR-04-3,PAIR-04-4,PAIR-04-5	fast	fast＝ストレート
+R.curve_to_fast	-1	request	lastCurve		PAIR-05-1,PAIR-05-2,PAIR-05-3,PAIR-05-4,PAIR-05-5	fast	fast＝ストレート
+R.fast_to_change	-1	request	lastFast		PAIR-06-1,PAIR-06-2,PAIR-06-3,PAIR-06-4,PAIR-06-5	changeup	changeup＝チェンジ
+R.change_to_break	-1	request	lastChange		PAIR-07-1,PAIR-07-2,PAIR-07-3,PAIR-07-4,PAIR-07-5	breaking	breaking＝ストレートでない
+R.repeat_effective	-1	request	success		PAIR-08-1,PAIR-08-2,PAIR-08-3,PAIR-08-4,PAIR-08-5	same	same＝前の球と同じ球種
+R.inside_to_outside	-1	request	prevInner		SIDE-01-1,SIDE-01-2,SIDE-01-3,SIDE-01-4,SIDE-01-5	outer	outer＝外角
+R.outside_to_inside	-1	request	prevOuter		SIDE-02-1,SIDE-02-2,SIDE-02-3,SIDE-02-4,SIDE-02-5	inner	inner＝内角（打者の側から）
+R.inside_jam	-1	request	power		SIDE-03-1,SIDE-03-2,SIDE-03-3,SIDE-03-4,SIDE-03-5	inner×jam	inner＝内角（打者の側から）・jam＝内角のゾーンの中のストレート
+R.outside_contact	-1	request	contact		SIDE-04-1,SIDE-04-2,SIDE-04-3,SIDE-04-4,SIDE-04-5	outer×soft	outer＝外角
+R.side_avoid_hot	-1	request	hot		SIDE-05-1,SIDE-05-2,SIDE-05-3,SIDE-05-4,SIDE-05-5	cool	
+R.side_repeat	-1	request	repeatGood		SIDE-06-1,SIDE-06-2,SIDE-06-3,SIDE-06-4,SIDE-06-5	sameZone	sameZone＝前の球と同じ区画
+R.high_to_low	-1	request	prevHigh		HEIGHT-01-1,HEIGHT-01-2,HEIGHT-01-3,HEIGHT-01-4,HEIGHT-01-5	low	low＝低め
+R.low_to_high	-1	request	prevLow		HEIGHT-02-1,HEIGHT-02-2,HEIGHT-02-3,HEIGHT-02-4,HEIGHT-02-5	high	high＝高め
+R.low_ground	-1	request	grounder		HEIGHT-03-1,HEIGHT-03-2,HEIGHT-03-3,HEIGHT-03-4,HEIGHT-03-5	low×ground	low＝低め
+R.high_fast	-1	request	two	two	HEIGHT-04-1,HEIGHT-04-2,HEIGHT-04-3,HEIGHT-04-4,HEIGHT-04-5	high×fast	high＝高め・fast＝ストレート
+R.low_chase	-1	request	two,chases	two	HEIGHT-05-1,HEIGHT-05-2,HEIGHT-05-3,HEIGHT-05-4,HEIGHT-05-5	below×breaking	below＝区画 10（低めの外）・breaking＝ストレートでない
+R.height_avoid_hot	-1	request	hot		HEIGHT-06-1,HEIGHT-06-2,HEIGHT-06-3,HEIGHT-06-4,HEIGHT-06-5	coolHeight	
+R.speed_gap	-1	request	last		SPEED-01-1,SPEED-01-2,SPEED-01-3,SPEED-01-4,SPEED-01-5	gap	
+R.slow_again	-1	request	earlySlow		SPEED-02-1,SPEED-02-2,SPEED-02-3,SPEED-02-4,SPEED-02-5	slow	
+R.fast_again	-1	request	lateFast		SPEED-03-1,SPEED-03-2,SPEED-03-3,SPEED-03-4,SPEED-03-5	fast	fast＝ストレート
+R.speed_reverse	-1	request	slowRead		SPEED-04-1,SPEED-04-2,SPEED-04-3,SPEED-04-4,SPEED-04-5	fast	fast＝ストレート
+R.speed_avoid	-1	request	hardContact		SPEED-05-1,SPEED-05-2,SPEED-05-3,SPEED-05-4,SPEED-05-5	gap	
+R.setup_high	-1	request	setup,finishLow		SETUP-01-1,SETUP-01-2,SETUP-01-3,SETUP-01-4,SETUP-01-5	high	high＝高め
+R.setup_inside	-1	request	setup,finishOuter		SETUP-02-1,SETUP-02-2,SETUP-02-3,SETUP-02-4,SETUP-02-5	inner	inner＝内角（打者の側から）
+R.setup_fast	-1	request	setup,finishSlow		SETUP-03-1,SETUP-03-2,SETUP-03-3,SETUP-03-4,SETUP-03-5	fast	fast＝ストレート
+R.setup_slow	-1	request	setup,finishFast		SETUP-04-1,SETUP-04-2,SETUP-04-3,SETUP-04-4,SETUP-04-5	slow	
+R.setup_repeat	-1	request	setup,success		SETUP-05-1,SETUP-05-2,SETUP-05-3,SETUP-05-4,SETUP-05-5	same	same＝前の球と同じ球種
+R.setup_cancel	-1	request	abort		SETUP-06-1,SETUP-06-2,SETUP-06-3,SETUP-06-4,SETUP-06-5	change	change＝前の球とちがう球種
+R.runner_first_dp	-1	request	dp	dpPossible,r1	RUNNER-01-1,RUNNER-01-2,RUNNER-01-3,RUNNER-01-4,RUNNER-01-5	low×ground	low＝低め
+R.runner_second_hold	-1	request	second,beforeTwo	r2	RUNNER-02-1,RUNNER-02-2,RUNNER-02-3,RUNNER-02-4,RUNNER-02-5	whiff	
+R.runner_third_k	-1	request	third,beforeTwo	r3	RUNNER-03-1,RUNNER-03-2,RUNNER-03-3,RUNNER-03-4,RUNNER-03-5	whiff	
+R.runner_third_block	-1	request	third	r3	RUNNER-04-1,RUNNER-04-2,RUNNER-04-3,RUNNER-04-4,RUNNER-04-5	block	
+R.runner_loaded	-1	request	loaded	loaded,r1,r2,r3	RUNNER-05-1,RUNNER-05-2,RUNNER-05-3,RUNNER-05-4,RUNNER-05-5	in×command	in＝ゾーンの中（区画 0〜8）
+R.runner_steal	-1	request	fastRunner		RUNNER-06-1,RUNNER-06-2,RUNNER-06-3,RUNNER-06-4,RUNNER-06-5	throwReady	
+R.no_out_efficiency	-1	request	noneOut	outs=0	OUTS-01-1,OUTS-01-2,OUTS-01-3,OUTS-01-4,OUTS-01-5	finish	
+R.one_out_dp	-1	request	oneOut,dp	dpPossible,outs=1,r1	OUTS-02-1,OUTS-02-2,OUTS-02-3,OUTS-02-4,OUTS-02-5	low×ground	low＝低め
+R.one_out_third	-1	request	oneOut,third	outs=1,r3	OUTS-03-1,OUTS-03-2,OUTS-03-3,OUTS-03-4,OUTS-03-5	whiff	
+R.two_out_batter	-1	request	twoOut	outs=2	OUTS-04-1,OUTS-04-2,OUTS-04-3,OUTS-04-4,OUTS-04-5	finish	
+R.late_close	-1	request	close	close,late	SCORE-01-1,SCORE-01-2,SCORE-01-3,SCORE-01-4,SCORE-01-5	tail	
+R.big_lead	-1	request	big	big	SCORE-02-1,SCORE-02-2,SCORE-02-3,SCORE-02-4,SCORE-02-5	strike×finish	
+R.trailing	-1	request	behind		SCORE-03-1,SCORE-03-2,SCORE-03-3,SCORE-03-4,SCORE-03-5	balanced	
+R.early_plan	-1	request	early,sparse		SCORE-04-1,SCORE-04-2,SCORE-04-3,SCORE-04-4,SCORE-04-5	probe	
+R.late_tie	-1	request	tieLate	late,tie	SCORE-05-1,SCORE-05-2,SCORE-05-3,SCORE-05-4,SCORE-05-5	balanced	
+R.prior_hit	-1	request	priorHit		HISTORY-01-1,HISTORY-01-2,HISTORY-01-3,HISTORY-01-4,HISTORY-01-5	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.prior_whiff	-1	request	priorWhiff		HISTORY-02-1,HISTORY-02-2,HISTORY-02-3,HISTORY-02-4,HISTORY-02-5	priorSame	priorSame＝前の打席の球と同じ球種
+R.prior_take	-1	request	priorLowTake		HISTORY-03-1,HISTORY-03-2,HISTORY-03-3,HISTORY-03-4,HISTORY-03-5	in	in＝ゾーンの中（区画 0〜8）
+R.prior_read	-1	request	priorHit		HISTORY-04-1,HISTORY-04-2,HISTORY-04-3,HISTORY-04-4,HISTORY-04-5	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.prior_setup	-1	request	priorSetup		HISTORY-05-1,HISTORY-05-2,HISTORY-05-3,HISTORY-05-4,HISTORY-05-5	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.prior_small	-1	request	prior,sparse		HISTORY-06-1,HISTORY-06-2,HISTORY-06-3,HISTORY-06-4,HISTORY-06-5	priorBlend	
+R.power_hitter	-1	request	power		POWER-01-1,POWER-01-2,POWER-01-3,POWER-01-4,POWER-01-5	tail	
+R.power_hot	-1	request	power,hot		POWER-02-1,POWER-02-2,POWER-02-3,POWER-02-4,POWER-02-5	cool	
+R.power_miss	-1	request	power,wild		POWER-03-1,POWER-03-2,POWER-03-3,POWER-03-4,POWER-03-5	tail	
+R.power_count	-1	request	power,ballsAhead	behind	POWER-04-1,POWER-04-2,POWER-04-3,POWER-04-4,POWER-04-5	balanced	
+R.power_repeat	-1	request	power,repeated		POWER-05-1,POWER-05-2,POWER-05-3,POWER-05-4,POWER-05-5	change	change＝前の球とちがう球種
+R.field_infield	-1	request	dp,goodDefense	dpPossible,r1	FIELD-01-1,FIELD-01-2,FIELD-01-3,FIELD-01-4,FIELD-01-5	ground	
+R.field_outfield	-1	request	goodDefense,flyer		FIELD-02-1,FIELD-02-2,FIELD-02-3,FIELD-02-4,FIELD-02-5	fly	fly＝高めでフォーク・スプリット・チェンジでない
+R.field_shift	-1	request	shift		FIELD-03-1,FIELD-03-2,FIELD-03-3,FIELD-03-4,FIELD-03-5	shiftFit	
+R.field_weak	-1	request	weakDefense		FIELD-04-1,FIELD-04-2,FIELD-04-3,FIELD-04-4,FIELD-04-5	whiff	
+R.ump_low	-1	request	umpLow		UMPIRE-01-1,UMPIRE-01-2,UMPIRE-01-3,UMPIRE-01-4,UMPIRE-01-5	low×edge	low＝低め・edge＝ゾーンの中で区画 4 でない
+R.ump_side	-1	request	umpSide		UMPIRE-02-1,UMPIRE-02-2,UMPIRE-02-3,UMPIRE-02-4,UMPIRE-02-5	umpEdge	umpEdge＝球審の広い側の端
+R.ump_tight	-1	request	umpTight		UMPIRE-03-1,UMPIRE-03-2,UMPIRE-03-3,UMPIRE-03-4,UMPIRE-03-5	in	in＝ゾーンの中（区画 0〜8）
+R.ump_unknown	-1	request	umpSparse		UMPIRE-04-1,UMPIRE-04-2,UMPIRE-04-3,UMPIRE-04-4,UMPIRE-04-5	in	in＝ゾーンの中（区画 0〜8）
+R.ish_confidence	0	request	knownWeapon		ISH-01	quality	
+R.ish_unstable	0	request	wild		ISH-02	wield	
+R.ish_recovery	0	request	miss		ISH-03	wield	
+R.ish_agreement	0	agreement	agreeAlt		ISH-04	alt	alt＝別の候補（altId）
+R.ish_repertoire	0	request	knownWeapon		ISH-05	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.ish_low	0	request	stable		ISH-06	low×command	low＝低め
+R.ish_trust	0	request	pairKnown		ISH-07	command	
+R.ish_pressure	0	request	pressure		ISH-08	wield	
+R.ish_confidence_shift	0	request	weaponLoss		ISH-09	other	other＝選んだ球種が主武器でない
+R.ish_risk	0	request	repeated		ISH-10	newZone	newZone＝前の球とちがう区画
+R.abe_ahead	1	request	ahead	ahead	ABE-01	finish	
+R.abe_first	1	request	first	first	ABE-02	in	in＝ゾーンの中（区画 0〜8）
+R.abe_weak	1	request	weakSeen		ABE-03	weak	
+R.abe_whiff	1	request	whiff		ABE-04	same	same＝前の球と同じ球種
+R.abe_inside	1	request	opportunity		ABE-05	inner	inner＝内角（打者の側から）
+R.abe_threeball	1	request	three	three	ABE-06	in×command	in＝ゾーンの中（区画 0〜8）
+R.abe_finish	1	request	weaponReady		ABE-07	weapon×finish	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.abe_lead	1	request	big	big	ABE-08	strike	
+R.abe_correction	1	request	power,unsafe		ABE-09	tail	
+R.abe_no_waste	1	request	two	two	ABE-10	finish	
+R.tan_setup	2	request	setup		TAN-01	setupShape	setupShape＝主武器でなく、主武器と速さ（PT_M の 1 つ目）が 7 以上ちがう
+R.tan_memory	2	request	prior		TAN-02	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.tan_repeat	2	request	setup,success		TAN-03	same	same＝前の球と同じ球種
+R.tan_reverse	2	request	fastRead		TAN-04	slow	
+R.tan_finish	2	request	reached		TAN-05	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.tan_deception	2	request	repeated		TAN-06	change	change＝前の球とちがう球種
+R.tan_cancel	2	request	abort		TAN-07	change	change＝前の球とちがう球種
+R.tan_height	2	request	last		TAN-08	newBand	newBand＝前の球とちがう高さの帯
+R.tan_nextpa	2	request	prior		TAN-09	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.tan_risk	2	request	pressure,setup		TAN-10	finish	
+R.fur_pitchweak	3	request	samples		FUR-01	weak	
+R.fur_zoneweak	3	request	samples		FUR-02	weakZone	
+R.fur_joint	3	request	samples		FUR-03	weakJoint	
+R.fur_newobs	3	request	whiff		FUR-04	weak	
+R.fur_small	3	request	sparse		FUR-05	priorBlend	
+R.fur_counter	3	request	adapted		FUR-06	change	change＝前の球とちがう球種
+R.fur_matchup	3	request	samples		FUR-07	weak×quality	
+R.fur_first	3	request	first,weakSeen	first	FUR-08	weak	
+R.fur_reject	3	request	lostWeak		FUR-09	change	change＝前の球とちがう球種
+R.fur_uncertain	3	request	sparse		FUR-10	probe	
+R.joh_scatter	4	request	wild		JOH-01	tail	
+R.joh_margin	4	request	always		JOH-02	tail	
+R.joh_attack	4	request	ahead	ahead	JOH-03	in×tail	in＝ゾーンの中（区画 0〜8）
+R.joh_edge	4	request	stable		JOH-04	edge	edge＝ゾーンの中で区画 4 でない
+R.joh_miss	4	request	miss		JOH-05	correct	
+R.joh_power	4	request	power		JOH-06	tail	
+R.joh_finish	4	request	two	two	JOH-07	weapon×tail	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.joh_zone	4	request	three	three	JOH-08	balanced	
+R.joh_block	4	request	runner		JOH-09	block	
+R.joh_replan	4	request	unstable		JOH-10	in×command	in＝ゾーンの中（区画 0〜8）
+R.aik_aggressive	5	request	attack		AIK-01	finish	
+R.aik_careful	5	request	caution		AIK-02	tail	
+R.aik_balance	5	request	always		AIK-03	balanced	
+R.aik_pitcher	5	request	recovery		AIK-04	command	
+R.aik_batter	5	request	last		AIK-05	response	
+R.aik_runner	5	request	runner		AIK-06	ground	
+R.aik_late	5	request	close	close,late	AIK-07	tail	
+R.aik_reset	5	request	abort		AIK-08	change	change＝前の球とちがう球種
+R.aik_finish	5	request	reached		AIK-09	finish	
+R.aik_hysteresis	5	request	steady		AIK-10	mode	
+R.hos_prior	6	request	priorData		HOS-01	film	
+R.hos_split	6	request	priorData		HOS-02	split	
+R.hos_recent	6	request	priorData,samples		HOS-03	blend	
+R.hos_observe	6	request	priorData,last		HOS-04	blend	
+R.hos_shrink	6	request	priorData,sparse		HOS-05	priorBlend	
+R.hos_update	6	request	conflict		HOS-06	blend	
+R.hos_zone	6	request	samples		HOS-07	weakZone	
+R.hos_sequence	6	request	priorSetup		HOS-08	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.hos_decline	6	request	aged		HOS-09	blend	
+R.hos_conflict	6	request	conflict		HOS-10	tail	
+R.hid_young	7	request	young		HID-01	wield	
+R.hid_wild	7	request	wild		HID-02	in×command	in＝ゾーンの中（区画 0〜8）
+R.hid_hit	7	request	priorHit		HID-03	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.hid_simplify	7	request	wild		HID-04	wield	
+R.hid_repeat	7	request	lastOK		HID-05	same×command	same＝前の球と同じ球種
+R.hid_pressure	7	request	pressure		HID-06	wield	
+R.hid_learn	7	request	stable,samples		HID-07	edge	edge＝ゾーンの中で区画 4 でない
+R.hid_fallback	7	request	unstable		HID-08	fast	fast＝ストレート
+R.hid_agreement	7	agreement	agreeAlt		HID-09	alt	alt＝別の候補（altId）
+R.hid_attack	7	request	recovery		HID-10	finish	
+R.nom_next	8	request	prior		NOM-01	future	
+R.nom_lineup	8	request	always		NOM-02	deck	
+R.nom_memory	8	request	prior		NOM-03	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.nom_setup	8	request	setup		NOM-04	setupShape	setupShape＝主武器でなく、主武器と速さ（PT_M の 1 つ目）が 7 以上ちがう
+R.nom_avoid	8	request	power		NOM-05	tail	
+R.nom_count	8	request	always		NOM-06	path	
+R.nom_repeat	8	request	repeated		NOM-07	other	other＝選んだ球種が主武器でない
+R.nom_adjust	8	request	prior,adapted		NOM-08	change	change＝前の球とちがう球種
+R.nom_close	8	request	close	close,late	NOM-09	finish	
+R.nom_uncertain	8	request	sparse		NOM-10	probe	
+R.ito_repeat	9	request	success		ITO-01	same	same＝前の球と同じ球種
+R.ito_whiff	9	request	whiff		ITO-02	same	same＝前の球と同じ球種
+R.ito_ground	9	request	lastGround		ITO-03	same×low	same＝前の球と同じ球種・low＝低め
+R.ito_command	9	request	stable		ITO-04	same×command	same＝前の球と同じ球種
+R.ito_finish	9	request	two,success	two	ITO-05	same×finish	same＝前の球と同じ球種
+R.ito_walk	9	request	three	three	ITO-06	in×command	in＝ゾーンの中（区画 0〜8）
+R.ito_adapt	9	request	adapted		ITO-07	change	change＝前の球とちがう球種
+R.ito_fatigue	9	request	weaponLoss		ITO-08	other	other＝選んだ球種が主武器でない
+R.ito_limit	9	request	repeated		ITO-09	change	change＝前の球とちがう球種
+R.ito_pressure	9	request	pressure,weakSeen		ITO-10	weak	
+R.yan_ground	10	request	grounder		YAN-01	ground×low	low＝低め
+R.yan_dp	10	request	dp,goodDefense	dpPossible,r1	YAN-02	ground	
+R.yan_fly	10	request	flyer,goodDefense		YAN-03	fly	fly＝高めでフォーク・スプリット・チェンジでない
+R.yan_shift	10	request	shift		YAN-04	shiftFit	
+R.yan_weak	10	request	contact		YAN-05	soft	
+R.yan_runner	10	request	runner		YAN-06	soft	
+R.yan_k	10	request	third,beforeTwo	r3	YAN-07	whiff	
+R.yan_pitcher	10	request	goodDefense		YAN-08	soft	
+R.yan_field	10	request	weakDefense		YAN-09	whiff	
+R.yan_adjust	10	request	hardContact		YAN-10	change	change＝前の球とちがう球種
+R.nis_finish	11	request	two	two	NIS-01	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.nis_setup	11	request	setup		NIS-02	setupShape	setupShape＝主武器でなく、主武器と速さ（PT_M の 1 つ目）が 7 以上ちがう
+R.nis_count	11	request	ahead	ahead	NIS-03	path	
+R.nis_route	11	request	setup		NIS-04	path	
+R.nis_alternate	11	request	weaponLoss		NIS-05	other	other＝選んだ球種が主武器でない
+R.nis_chase	11	request	ahead	ahead	NIS-06	whiff	
+R.nis_ground	11	request	dp	dpPossible,r1	NIS-07	low×ground	low＝低め
+R.nis_cancel	11	request	abort		NIS-08	change	change＝前の球とちがう球種
+R.nis_shorten	11	request	two	two	NIS-09	finish	
+R.nis_risk	11	request	unsafe		NIS-10	finish	
+R.sat_probe	12	request	sparse		SAT-01	probe	
+R.sat_whiff	12	request	whiff		SAT-02	weak	
+R.sat_take	12	request	lastTake		SAT-03	response	
+R.sat_foul	12	request	foul		SAT-04	change	change＝前の球とちがう球種
+R.sat_conflict	12	request	conflict		SAT-05	change	change＝前の球とちがう球種
+R.sat_uncertain	12	request	sparse		SAT-06	probe	
+R.sat_confirm	12	request	confirmed		SAT-07	weak	
+R.sat_test	12	request	investigating		SAT-08	probe	
+R.sat_prior	12	request	prior		SAT-09	priorBlend	
+R.sat_stop	12	request	confirmed		SAT-10	finish	
+R.tsu_weapon	13	request	knownWeapon		TSU-01	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.tsu_setup	13	request	setup		TSU-02	strike	
+R.tsu_trajectory	13	request	setup		TSU-03	setupShape	setupShape＝主武器でなく、主武器と速さ（PT_M の 1 つ目）が 7 以上ちがう
+R.tsu_comfort	13	request	weaponReady		TSU-04	weapon×command	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.tsu_block	13	request	runner,dropWeapon		TSU-05	block	
+R.tsu_finish	13	request	two,weaponReady	two	TSU-06	weapon×finish	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.tsu_repeat	13	request	success,prevWeapon		TSU-07	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.tsu_alternate	13	request	adapted,prevWeapon		TSU-08	other	other＝選んだ球種が主武器でない
+R.tsu_fatigue	13	request	weaponLoss		TSU-09	other	other＝選んだ球種が主武器でない
+R.tsu_trust	13	request	pairKnown		TSU-10	weapon×command	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.count_00_take_prior	-1	request	c00,firstTake	cnt=0-0	XCOUNT-01-1,XCOUNT-01-2,XCOUNT-01-3	in×called	in＝ゾーンの中（区画 0〜8）
+R.count_00_swing_prior	-1	request	c00,firstSwing	cnt=0-0	XCOUNT-02-1,XCOUNT-02-2,XCOUNT-02-3	tail	
+R.count_01_no_free_ball	-1	request	c01	cnt=0-1	XCOUNT-03-1,XCOUNT-03-2,XCOUNT-03-3	strike	
+R.count_02_edge_finish	-1	request	c02	cnt=0-2,two	XCOUNT-04-1,XCOUNT-04-2,XCOUNT-04-3	edge×finish	edge＝ゾーンの中で区画 4 でない
+R.count_02_center_exception	-1	request	c02,approveCenter	cnt=0-2,two	XCOUNT-05-1,XCOUNT-05-2,XCOUNT-05-3	center	center＝区画 4（真ん中）
+R.count_10_recover_edge	-1	request	c10	cnt=1-0	XCOUNT-06-1,XCOUNT-06-2,XCOUNT-06-3	edge×command	edge＝ゾーンの中で区画 4 でない
+R.count_11_value	-1	request	c11	cnt=1-1	XCOUNT-07-1,XCOUNT-07-2,XCOUNT-07-3	strike	
+R.count_12_chase_budget	-1	request	c12,chases	cnt=1-2,two	XCOUNT-08-1,XCOUNT-08-2,XCOUNT-08-3	outside×whiff	outside＝ゾーンの外
+R.count_22_walk_tradeoff	-1	request	c22	cnt=2-2,two	XCOUNT-09-1,XCOUNT-09-2,XCOUNT-09-3	balanced	
+R.count_32_foul_escape	-1	request	c32,foul	cnt=3-2,three,two	XCOUNT-10-1,XCOUNT-10-2,XCOUNT-10-3	change	change＝前の球とちがう球種
+R.seq_tunnel_pair	-1	request	setup		XSEQ-01-1,XSEQ-01-2,XSEQ-01-3	tunnel	tunnel＝主武器でなく、主武器と横の変化の差 0.40 以下・縦の変化の差 0.15 以上
+R.seq_vertical_same_speed	-1	request	last		XSEQ-02-1,XSEQ-02-2,XSEQ-02-3	sameSpeed×newBand	sameSpeed＝前の球と速さの差 5 以下・newBand＝前の球とちがう高さの帯
+R.seq_horizontal_same_height	-1	request	last		XSEQ-03-1,XSEQ-03-2,XSEQ-03-3	sameBand×newSide	sameBand＝前の球と同じ高さの帯・newSide＝前の球と内外が反対
+R.seq_break_direction_reverse	-1	request	last		XSEQ-04-1,XSEQ-04-2,XSEQ-04-3	oppositeBreak	oppositeBreak＝前の球と横の変化の向きが反対
+R.seq_same_pitch_new_height	-1	request	last		XSEQ-05-1,XSEQ-05-2,XSEQ-05-3	same×newBand	same＝前の球と同じ球種・newBand＝前の球とちがう高さの帯
+R.seq_same_zone_new_shape	-1	request	last		XSEQ-06-1,XSEQ-06-2,XSEQ-06-3	newShape×sameZone	newShape＝前の球とちがう球種・sameZone＝前の球と同じ区画
+R.seq_avoid_pattern_cycle	-1	request	cycle		XSEQ-07-1,XSEQ-07-2,XSEQ-07-3	same	same＝前の球と同じ球種
+R.seq_setup_no_extra_pitch	-1	request	setup,urgent		XSEQ-08-1,XSEQ-08-2,XSEQ-08-3	finish	
+R.seq_setup_failed_location	-1	request	missedSetup		XSEQ-09-1,XSEQ-09-2,XSEQ-09-3	change	change＝前の球とちがう球種
+R.seq_finish_reserve	-1	request	setup		XSEQ-10-1,XSEQ-10-2,XSEQ-10-3	reserve	reserve＝選んだ球種が主武器でない
+R.react_foul_pull	-1	request	foulPull		XREACT-01-1,XREACT-01-2,XREACT-01-3	gap	
+R.react_foul_oppo	-1	request	foulOppo		XREACT-02-1,XREACT-02-2,XREACT-02-3	fast	fast＝ストレート
+R.react_foul_unclear	-1	request	foulUnknown		XREACT-03-1,XREACT-03-2,XREACT-03-3	probe	
+R.react_take_center	-1	request	takeCenter		XREACT-04-1,XREACT-04-2,XREACT-04-3	in×called	in＝ゾーンの中（区画 0〜8）
+R.react_take_close_twice	-1	request	edgeTakeTwice		XREACT-05-1,XREACT-05-2,XREACT-05-3	edge×called	edge＝ゾーンの中で区画 4 でない
+R.react_chase_recovery	-1	request	chaseRecovered		XREACT-06-1,XREACT-06-2,XREACT-06-3	in	in＝ゾーンの中（区画 0〜8）
+R.react_whiff_miss_not_proof	-1	request	missedWhiff		XREACT-07-1,XREACT-07-2,XREACT-07-3	command	
+R.react_contact_soft_location	-1	request	softContact		XREACT-08-1,XREACT-08-2,XREACT-08-3	soft	
+R.react_check_swing	-1	request	checkSwing		XREACT-09-1,XREACT-09-2,XREACT-09-3	probe	
+R.react_adjust_speed_band	-1	request	speedAdapt		XREACT-10-1,XREACT-10-2,XREACT-10-3	gap	
+R.pitch_center_drift	-1	request	driftCenter		XPITCH-01-1,XPITCH-01-2,XPITCH-01-3	tail	
+R.pitch_arm_side_miss	-1	request	armMiss		XPITCH-02-1,XPITCH-02-2,XPITCH-02-3	correct	
+R.pitch_glove_side_miss	-1	request	gloveMiss		XPITCH-03-1,XPITCH-03-2,XPITCH-03-3	correct	
+R.pitch_vertical_miss	-1	request	verticalMiss		XPITCH-04-1,XPITCH-04-2,XPITCH-04-3	correct	
+R.pitch_fork_high_exception	-1	request	approveFork		XPITCH-05-1,XPITCH-05-2,XPITCH-05-3	fork×high	fork＝フォーク・high＝高め
+R.pitch_fork_high_avoid	-1	request	hasFork		XPITCH-06-1,XPITCH-06-2,XPITCH-06-3	low×fork	low＝低め・fork＝フォーク
+R.pitch_velocity_loss	-1	request	velocityLoss		XPITCH-07-1,XPITCH-07-2,XPITCH-07-3	other	other＝選んだ球種が主武器でない
+R.pitch_break_loss	-1	request	breakLoss		XPITCH-08-1,XPITCH-08-2,XPITCH-08-3	other	other＝選んだ球種が主武器でない
+R.pitch_stamina_vs_quality	-1	request	tired,stable		XPITCH-09-1,XPITCH-09-2,XPITCH-09-3	quality	
+R.pitch_new_reliever_unknown	-1	request	reliever,sparse		XPITCH-10-1,XPITCH-10-2,XPITCH-10-3	probe	
+R.bat_contact_vs_power	-1	request	contact		XBAT-01-1,XBAT-01-2,XBAT-01-3	soft	
+R.bat_power_low_contact	-1	request	power,whiffs		XBAT-02-1,XBAT-02-2,XBAT-02-3	whiff	
+R.bat_chase_low	-1	request	lowAvoid		XBAT-03-1,XBAT-03-2,XBAT-03-3	in	in＝ゾーンの中（区画 0〜8）
+R.bat_chase_high	-1	request	highChase		XBAT-04-1,XBAT-04-2,XBAT-04-3	above×whiff	above＝区画 9（高めの外）
+R.bat_platoon_weapon	-1	request	platoon		XBAT-05-1,XBAT-05-2,XBAT-05-3	platoonFit	
+R.bat_zone_sample_sparse	-1	request	sparse		XBAT-06-1,XBAT-06-2,XBAT-06-3	priorBlend	
+R.bat_second_strike_change	-1	request	two,countAdapt	two	XBAT-07-1,XBAT-07-2,XBAT-07-3	response	
+R.bat_bunt_possible	-1	request	bunting		XBAT-08-1,XBAT-08-2,XBAT-08-3	fieldable	
+R.bat_pinch_hitter	-1	request	pinch,sparse		XBAT-09-1,XBAT-09-2,XBAT-09-3	film	
+R.bat_on_deck_comparison	-1	request	deckDiff		XBAT-10-1,XBAT-10-2,XBAT-10-3	deck	
+R.run_first_third_dp	-1	request	firstThird,dp	dpPossible,r1,r3	XRUN-01-1,XRUN-01-2,XRUN-01-3	ground	
+R.run_first_twoouts	-1	request	firstBase,twoOut	outs=2,r1	XRUN-02-1,XRUN-02-2,XRUN-02-3	finish	
+R.run_second_noout	-1	request	secondOnly,noneOut	outs=0,r2	XRUN-03-1,XRUN-03-2,XRUN-03-3	whiff	
+R.run_third_twoouts	-1	request	third,twoOut	outs=2,r3	XRUN-04-1,XRUN-04-2,XRUN-04-3	block×finish	
+R.run_loaded_twoouts	-1	request	loaded,twoOut	loaded,outs=2,r1,r2,r3	XRUN-05-1,XRUN-05-2,XRUN-05-3	balanced	
+R.run_loaded_threeballs	-1	request	loaded,three	loaded,r1,r2,r3,three	XRUN-06-1,XRUN-06-2,XRUN-06-3	in×command	in＝ゾーンの中（区画 0〜8）
+R.run_fast_first	-1	request	fastRunner		XRUN-07-1,XRUN-07-2,XRUN-07-3	throwReady	
+R.run_slow_first	-1	request	slowRunner		XRUN-08-1,XRUN-08-2,XRUN-08-3	finish	
+R.run_scoring_position_gap	-1	request	scoring		XRUN-09-1,XRUN-09-2,XRUN-09-3	tail	
+R.run_empty_block_relax	-1	request	empty,two	two	XRUN-10-1,XRUN-10-2,XRUN-10-3	drop×whiff	drop＝フォーク・スプリット・チェンジ
+R.score_lead_one_hr	-1	request	oneLead,empty		XGAME-01-1,XGAME-01-2,XGAME-01-3	tail	
+R.score_lead_three_empty	-1	request	big,empty	big	XGAME-02-1,XGAME-02-2,XGAME-02-3	finish	
+R.score_tying_runner	-1	request	tying		XGAME-03-1,XGAME-03-2,XGAME-03-3	tail	
+R.score_walkoff_runner	-1	request	walkoff		XGAME-04-1,XGAME-04-2,XGAME-04-3	balanced	
+R.score_bullpen_cost	-1	request	thinPen		XGAME-05-1,XGAME-05-2,XGAME-05-3	finish	
+R.field_dp_alignment	-1	request	dp,dpShift	dpPossible,r1	XGAME-06-1,XGAME-06-2,XGAME-06-3	ground	
+R.field_infield_in	-1	request	inShift		XGAME-07-1,XGAME-07-2,XGAME-07-3	soft	
+R.field_outfield_deep	-1	request	deepShift		XGAME-08-1,XGAME-08-2,XGAME-08-3	tail	
+R.field_park_hr	-1	request	hitterPark		XGAME-09-1,XGAME-09-2,XGAME-09-3	tail	
+R.field_wind_fly	-1	request	wind		XGAME-10-1,XGAME-10-2,XGAME-10-3	windFit	
+R.recv_block_good	-1	request	runner,goodBlock		XRECV-01-1,XRECV-01-2,XRECV-01-3	drop×low	drop＝フォーク・スプリット・チェンジ・low＝低め
+R.recv_block_bad	-1	request	runner,badBlock		XRECV-02-1,XRECV-02-2,XRECV-02-3	block	
+R.recv_frame_low	-1	request	goodFrame		XRECV-03-1,XRECV-03-2,XRECV-03-3	low×edge	low＝低め・edge＝ゾーンの中で区画 4 でない
+R.recv_frame_side	-1	request	goodFrame		XRECV-04-1,XRECV-04-2,XRECV-04-3	sideEdge	sideEdge＝ゾーンの中で区画 4 でなく内か外
+R.recv_frame_fatigue	-1	request	tiredCatcher		XRECV-05-1,XRECV-05-2,XRECV-05-3	in×command	in＝ゾーンの中（区画 0〜8）
+R.recv_miss_catch	-1	request	wild,runner		XRECV-06-1,XRECV-06-2,XRECV-06-3	block	
+R.recv_ump_high	-1	request	umpHigh		XRECV-07-1,XRECV-07-2,XRECV-07-3	high×edge	high＝高め・edge＝ゾーンの中で区画 4 でない
+R.recv_ump_changed	-1	request	umpChanged		XRECV-08-1,XRECV-08-2,XRECV-08-3	in	in＝ゾーンの中（区画 0〜8）
+R.recv_abs_mode	-1	request	abs		XRECV-09-1,XRECV-09-2,XRECV-09-3	in	in＝ゾーンの中（区画 0〜8）
+R.recv_steal_block_tradeoff	-1	request	fastRunner		XRECV-10-1,XRECV-10-2,XRECV-10-3	throwReady×block	
+R.agree_pitcher_command_alt	-1	agreement	rejectCommand		XAGREE-01-1,XAGREE-01-2,XAGREE-01-3	alt×command	alt＝別の候補（altId）
+R.agree_pitcher_quality_alt	-1	agreement	rejectQuality		XAGREE-02-1,XAGREE-02-2,XAGREE-02-3	alt×quality	alt＝別の候補（altId）
+R.agree_pitcher_read_alt	-1	agreement	rejectRead		XAGREE-03-1,XAGREE-03-2,XAGREE-03-3	alt×change	alt＝別の候補（altId）・change＝前の球とちがう球種
+R.agree_catcher_retain	-1	agreement	catcherRetain		XAGREE-04-1,XAGREE-04-2,XAGREE-04-3	retained	retained＝捕手が残した候補（keptId）
+R.agree_zone_only	-1	agreement	zoneOnly		XAGREE-05-1,XAGREE-05-2,XAGREE-05-3	alt×newZone	alt＝別の候補（altId）・newZone＝前の球とちがう区画
+R.agree_pitch_only	-1	agreement	pitchOnly		XAGREE-06-1,XAGREE-06-2,XAGREE-06-3	alt×change	alt＝別の候補（altId）・change＝前の球とちがう球種
+R.agree_reject_risky	-1	agreement	rejectedRisk		XAGREE-07-1,XAGREE-07-2,XAGREE-07-3	retained	retained＝捕手が残した候補（keptId）
+R.agree_limit_fallback	-1	agreement	maxRounds		XAGREE-08-1,XAGREE-08-2,XAGREE-08-3	retained	retained＝捕手が残した候補（keptId）
+R.agree_new_battery	-1	request	newPair		XAGREE-09-1,XAGREE-09-2,XAGREE-09-3	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.agree_trust_not_override	-1	agreement	rejectedRisk		XAGREE-10-1,XAGREE-10-2,XAGREE-10-3	retained	retained＝捕手が残した候補（keptId）
+R.safe_hot_center_avoid	-1	request	hotCenter		XSAFE-01-1,XSAFE-01-2,XSAFE-01-3	noncenter×tail	noncenter＝区画 4 でない
+R.safe_threeball_center_exception	-1	request	three,approveCenter	three	XSAFE-02-1,XSAFE-02-2,XSAFE-02-3	center	center＝区画 4（真ん中）
+R.safe_center_weak_exception	-1	request	approveCenter,weakSeen		XSAFE-03-1,XSAFE-03-2,XSAFE-03-3	center×weak	center＝区画 4（真ん中）
+R.safe_no_waste_02	-1	request	c02,noChase	cnt=0-2,two	XSAFE-04-1,XSAFE-04-2,XSAFE-04-3	edge	edge＝ゾーンの中で区画 4 でない
+R.safe_avoid_hot_repeat	-1	request	repeated,hot		XSAFE-05-1,XSAFE-05-2,XSAFE-05-3	cool	
+R.safe_decisive_unavailable	-1	request	weaponLoss		XSAFE-06-1,XSAFE-06-2,XSAFE-06-3	other	other＝選んだ球種が主武器でない
+R.safe_unknown_not_claim	-1	request	sparse		XSAFE-07-1,XSAFE-07-2,XSAFE-07-3	wield	
+R.safe_plan_overruled	-1	request	unsafePlan		XSAFE-08-1,XSAFE-08-2,XSAFE-08-3	safe	
+R.safe_no_result_bias	-1	request	priorGoodHit		XSAFE-09-1,XSAFE-09-2,XSAFE-09-3	priorSame	priorSame＝前の打席の球と同じ球種
+R.safe_candidate_tie	-1	request	tie		XSAFE-10-1,XSAFE-10-2,XSAFE-10-3	styleFit	
+R.ish_new_battery_calibration	0	request	newPair,knownWish		ISH-11	wish×command	wish＝投手の望む球種
+R.ish_miss_recovery_zone	0	request	repeatedMiss		ISH-12	correct	
+R.ish_block_confidence	0	request	goodBlock,dropWeapon		ISH-13	low×weapon	low＝低め・weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.ish_pressure_no_assume	0	request	pressure,sparse		ISH-14	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.ish_agreement_edge	0	agreement	agreeEdge		ISH-15	alt×edge	alt＝別の候補（altId）・edge＝ゾーンの中で区画 4 でない
+R.abe_02_edge_attack	1	request	c02	cnt=0-2,two	ABE-11	edge×finish	edge＝ゾーンの中で区画 4 でない
+R.abe_01_finish_shortcut	1	request	c01,shortcut	cnt=0-1	ABE-12	finish	
+R.abe_take_first_strike	1	request	c00,firstTake	cnt=0-0	ABE-13	in×command	in＝ゾーンの中（区画 0〜8）
+R.abe_power_override	1	request	power,unsafe		ABE-14	tail	
+R.abe_32_attack_control	1	request	c32	cnt=3-2,three,two	ABE-15	balanced	
+R.tan_tunnel_setup	2	request	setup		TAN-11	tunnel	tunnel＝主武器でなく、主武器と横の変化の差 0.40 以下・縦の変化の差 0.15 以上
+R.tan_repeat_break_cycle	2	request	cycle		TAN-12	same	same＝前の球と同じ球種
+R.tan_missed_setup_abort	2	request	missedSetup		TAN-13	change	change＝前の球とちがう球種
+R.tan_prior_count_reverse	2	request	priorCount		TAN-14	priorChange	priorChange＝前の打席の球と球種か区画がちがう
+R.tan_no_setup_high_leverage	2	request	pressure,setup		TAN-15	finish	
+R.fur_joint_shrink	3	request	sparse		FUR-11	priorBlend	
+R.fur_weak_vs_command	3	request	weakCommand		FUR-12	command	
+R.fur_count_split	3	request	countSample		FUR-13	countWeak	
+R.fur_weakness_conflict	3	request	conflict		FUR-14	blend	
+R.fur_hot_exception_test	3	request	hot,weakSeen		FUR-15	cool×weak	
+R.joh_tail_risk	4	request	power		JOH-11	tail	
+R.joh_bias_correct	4	request	directional		JOH-12	correct	
+R.joh_02_no_center	4	request	c02,unsafeCenter	cnt=0-2,two	JOH-13	edge	edge＝ゾーンの中で区画 4 でない
+R.joh_30_tradeoff	4	request	c30	cnt=3-0,three	JOH-14	balanced	
+R.joh_block_tail	4	request	runner,badBlock		JOH-15	block	
+R.aik_hysteresis_release	5	request	modeChanged		AIK-11	mode	
+R.aik_count_switch_02	5	request	c02,last	cnt=0-2,two	AIK-12	finish	
+R.aik_runner_switch	5	request	runnerChanged		AIK-13	mode	
+R.aik_uncertain_stable	5	request	conflict,steady		AIK-14	mode	
+R.aik_tie_preference	5	request	tie		AIK-15	mode	
+R.hos_recency_weight	6	request	aged,samples		HOS-11	blend	
+R.hos_pitcher_split	6	request	similarPitcher		HOS-12	split	
+R.hos_today_disagree	6	request	conflict,samples		HOS-13	blend	
+R.hos_missing_detail	6	request	foulUnknown		HOS-14	probe	
+R.hos_opponent_adjust	6	request	prior,adapted		HOS-15	change	change＝前の球とちがう球種
+R.hid_small_step_edge	7	request	recovery		HID-11	edge×command	edge＝ゾーンの中で区画 4 でない
+R.hid_3ball_reset	7	request	three,unstable	three	HID-12	fast×command	fast＝ストレート
+R.hid_bad_result_good_execution	7	request	priorGoodHit		HID-13	priorSame	priorSame＝前の打席の球と同じ球種
+R.hid_shake_reduce_load	7	agreement	rejectCommand		HID-14	alt×command	alt＝別の候補（altId）
+R.hid_pressure_recovery	7	request	pressure,miss		HID-15	in×command	in＝ゾーンの中（区画 0〜8）
+R.nom_next_pa_memory_cost	8	request	prior		NOM-11	future	
+R.nom_order_turn	8	request	orderTurn		NOM-12	future	
+R.nom_on_deck_risk	8	request	deckDiff		NOM-13	deck	
+R.nom_future_cost_cap	8	request	unsafePlan		NOM-14	safe	
+R.nom_pitch_usage_budget	8	request	overuse		NOM-15	other	other＝選んだ球種が主武器でない
+R.ito_repeat_same_result_diff	9	request	variedSuccess		ITO-11	same	same＝前の球と同じ球種
+R.ito_repeat_limit_read	9	request	repeated,adapted		ITO-12	change	change＝前の球とちがう球種
+R.ito_reuse_location_change	9	request	success,repeatGood		ITO-13	same×newZone	same＝前の球と同じ球種・newZone＝前の球とちがう区画
+R.ito_weak_sample_guard	9	request	sparse		ITO-14	priorBlend	
+R.ito_endgame_verified	9	request	close,confirmed	close,late	ITO-15	weak	
+R.yan_twoout_no_dp	10	request	twoOut,firstBase	outs=2,r1	YAN-11	finish	
+R.yan_infield_in_contact	10	request	inShift		YAN-12	soft	
+R.yan_runner_third_fly_avoid	10	request	third,beforeTwo	r3	YAN-13	whiff	
+R.yan_pitcher_ground_not_forced	10	request	grounder,ballsAhead	behind	YAN-14	balanced	
+R.yan_defense_change	10	request	defenseChanged		YAN-15	shiftFit	
+R.nis_route_02_finish	11	request	c02	cnt=0-2,two	NIS-11	finish	
+R.nis_route_32_rebuild	11	request	c32,priorOutside	cnt=3-2,three,two	NIS-12	in	in＝ゾーンの中（区画 0〜8）
+R.nis_target_changed	11	request	runnerChanged		NIS-13	path	
+R.nis_route_miss_dependency	11	request	missedSetup		NIS-14	change	change＝前の球とちがう球種
+R.nis_route_skip_inefficient	11	request	shortcut		NIS-15	finish	
+R.sat_foul_direction_known	12	request	foulKnown		SAT-11	response	
+R.sat_foul_direction_missing	12	request	foulUnknown		SAT-12	probe	
+R.sat_disconfirm_chase	12	request	chaseRecovered		SAT-13	in	in＝ゾーンの中（区画 0〜8）
+R.sat_probe_value_limit	12	request	urgent,investigating		SAT-14	finish	
+R.sat_take_not_proof	12	request	lastCalled,sparse		SAT-15	probe	
+R.tsu_primary_block_tradeoff	13	request	dropWeapon,runner,badBlock		TSU-11	other	other＝選んだ球種が主武器でない
+R.tsu_primary_repeat_quality	13	request	weaponReady,prevWeapon,whiff		TSU-12	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）
+R.tsu_secondary_setup	13	request	adapted,secondWeapon		TSU-13	secondSetup	secondSetup＝主武器でなく、主武器の次の球種でもない
+R.tsu_execution_over_reputation	13	request	weaponLoss		TSU-14	other	other＝選んだ球種が主武器でない
+R.tsu_new_pitcher_repertoire	13	request	newPitcher		TSU-15	weapon	weapon＝選んだ球種＝投手の主武器（f.weapon）

@@ -1,0 +1,176 @@
+{
+ "reviewer": "独立した審査役（エージェント 4 人：部分 A・B・C と水増しの確かめ D。文を作った本人ではない。O57zh4 の審査役とは別）",
+ "n": 331,
+ "verdict": "fix",
+ "factualErrors": 2,
+ "unnatural": 4,
+ "dupVariants": 1,
+ "dictReviewed": null,
+ "dictFactualErrors": null,
+ "dictUnnatural": null,
+ "dictDupVariants": null,
+ "parts": {
+  "A": {
+   "n": 110,
+   "verdict": "fix",
+   "factualErrors": 1,
+   "unnatural": 1,
+   "dupVariants": 0,
+   "existingIssues": 6,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "B": {
+   "n": 110,
+   "verdict": "ship",
+   "factualErrors": 0,
+   "unnatural": 1,
+   "dupVariants": 0,
+   "existingIssues": 0,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "C": {
+   "n": 111,
+   "verdict": "fix",
+   "factualErrors": 1,
+   "unnatural": 2,
+   "dupVariants": 0,
+   "existingIssues": 4,
+   "meaningsRead": null,
+   "variantsRead": null
+  },
+  "D": {
+   "n": null,
+   "verdict": null,
+   "factualErrors": null,
+   "unnatural": null,
+   "dupVariants": 1,
+   "existingIssues": null,
+   "meaningsRead": 182,
+   "variantsRead": 311
+  }
+ },
+ "factualIds": [
+  [
+   "A",
+   "層-108",
+   "R.seq_tunnel_pair/103",
+   "factual",
+   "規則の条件.tsv では R.seq_tunnel_pair の目的は tunnel（主武器でなく、主武器との横の変化の差 0.40 以下・縦の変化の差 0.15 以上）。engine.js（scratchpad/headless172e0。読むだけ）でも tunnel:!w&&|wm[1]-m[1]|<=.40&&|wm[2]-m[2]|>=.15、wm=PT_M[f.weapon] で、比べる相手は投手の主武器。前の球ではない。規則の条件も setup だけで、前の球を要件にしない。文は「1球前は低めで、その球と途中まで同じような軌道で入り」と、軌道が似る相手を前の球（低め）と言い切っている。requires の prevLow が裏づけるのは前の球が低めだったことだけ。前の球がこのカーブと似た軌道だったか（前の球が主武器だったか）は、場面・requires・意味・目的のどれにも無い。"
+  ],
+  [
+   "A",
+   "層-6",
+   "ABE-01",
+   "existing",
+   "カウント [1,2] ですでに 2 ストライクなのに「早めに追い込む」と言っている（規則の目的は finish）。表示では zzci4r の主張の照らし（128＝早めに追い込）が 2 ストライクでこの文を候補から外し、新しい文 R.abe_ahead/201（「2ストライクから…打ち取りにいく」）に置きかえている。表示の文には出ない。"
+  ],
+  [
+   "A",
+   "層-16",
+   "COUNT-02-4",
+   "existing",
+   "カウント [1,2] ですでに 2 ストライクなのに「早めに追い込む」と言っている。zzci4r の PRG2_TPL_FB（COUNT-02-1〜5 は two で除く）と主張の照らし 128 で表示からは除かれ、新しい文 R.ahead_attack/201 になっている。"
+  ],
+  [
+   "A",
+   "層-27",
+   "PAIR-07-2",
+   "existing",
+   "条件 lastChange は「前の球がチェンジアップ」（engine.js の l?.t==='ch'）で、要求もチェンジアップ。同じ球種なので「異なる変化方向の」に裏づけが無い（目的 breaking は「ストレートでない」だけ）。表示の除外（PRG2_TPL_FB・主張の照らし）に PAIR-07 は入っていないので、PAIR-07 が表示に選ばれれば画面に出る。新しい文 R.change_to_break/22 はこれを言わずに「変化球のチェンジアップ」と言っている。自信は中（1035 が何か別の物と比べるつもりだったかは分からない）。"
+  ],
+  [
+   "A",
+   "層-108",
+   "XSEQ-01-2",
+   "existing",
+   "1035 の目的 tunnel は主武器と比べる（wm=PT_M[f.weapon]）。規則の条件 setup は前の球を要件にしないので、打席の初球でも出うる。それなのに文面は「直前の球と途中まで似た軌道」と言っている。表示の除外は無く、XSEQ-01-1〜3 はそのまま表示されうる。新しい文面の層-108 の事実の誤りの元になっている。自信は中〜高。"
+  ],
+  [
+   "C",
+   "選ばれなかった-6",
+   "S.hid_recover/3",
+   "factual",
+   "「際を突かせる難しい要求は避け」は、要求のコースが際ではないという主張。裏づけになり得る物を見た：文面の requires は loaded だけ、意味 S.hid_recover の requires は cStyle=7 だけ、anchor の規則 R.hid_pressure_recovery の条件は pressure,miss、目的は in×command で、目的が決める物は「in＝ゾーンの中（区画 0〜8）」だけ（規則の条件.tsv）。この辞書は「際」を区画 4 でないゾーンの中の区画の意味で使っている（規則の条件.tsv の edge＝ゾーンの中で区画 4 でない。XRECV-03 の「低めの際」・XRECV-07 の「高めの際」も目的 low×edge・high×edge）。そうすると、際を避けたと言えるのは区画 4 の時だけになる。目的の in では区画 0〜3・5〜8"
+  ],
+  [
+   "C",
+   "無作為-12（記録の文）",
+   "COUNT-02-5",
+   "existing",
+   "表示の文ではなく、記録の文（1035）の指摘。投げる前のカウントは [1, 2] で、もう 2 ストライク（追い込んでいる）なのに「早めに追い込む」と言っている。表示では PRG2_TPL_FB（COUNT-02-1〜5 は two で除く）で既に除いていて、この行も新しい文面 R.ahead_attack/201 が出ていた。"
+  ],
+  [
+   "C",
+   "無作為-21",
+   "XSEQ-01-1",
+   "existing",
+   "表示に出た既存の文面（記録の文の XSEQ-01-3 も同じ中身）。規則 R.seq_tunnel_pair の条件は setup で、前の球の原子は無い。目的 tunnel は「主武器でなく、主武器と横の変化の差 0.40 以下・縦の変化の差 0.15 以上」で、比べる相手は主武器になっていて、直前の球ではない（規則の条件.tsv）。この行は打席の 1 球目（[0, 0]）で、同じ打席に直前の球も無い。だから「直前の球と途中まで似た軌道」は判断の材料と合わない（D44 の {finishPitch} と主武器のずれと同じ型）。自信は中：1035 の中で直前の球とも比べているかは見ていない。"
+  ]
+ ],
+ "unnaturalIds": [
+  [
+   "A",
+   "層-106",
+   "R.seq_same_zone_new_shape/21",
+   "unnatural"
+  ],
+  [
+   "A",
+   "層-65",
+   "XPITCH-06-3",
+   "existing"
+  ],
+  [
+   "A",
+   "層-103",
+   "XSEQ-10-3",
+   "existing"
+  ],
+  [
+   "B",
+   "層-175",
+   "S.tan_samecount/1",
+   "unnatural"
+  ],
+  [
+   "C",
+   "無作為-54",
+   "R.recv_frame_low/102",
+   "unnatural"
+  ],
+  [
+   "C",
+   "無作為-79",
+   "R.inside_jam/104",
+   "unnatural"
+  ],
+  [
+   "C",
+   "無作為-4（記録の文）",
+   "XPITCH-06-3",
+   "existing"
+  ],
+  [
+   "C",
+   "無作為-19",
+   "OUTS-01-4",
+   "existing"
+  ]
+ ],
+ "dupIds": [
+  "R.read_low/201"
+ ],
+ "existingNoSubKind（subKind が無く、理由の語で分けた既存の文面の指摘）": [],
+ "existingInCounts（既存の 1035 の文面で、数にふくめた物）": {
+  "factual": 6,
+  "unnatural": 4
+ },
+ "newVariantsOnly（参考・合否に使わない）": {
+  "factual": -4,
+  "unnatural": 0,
+  "dup": 1
+ },
+ "note": "数は A・B・C の和（既存の文面の問題も手引きのとおり数にふくめた）。水増しは A・B・C・D の指摘の文面 ID の和。verdict は A・B・C が全部 ship かつ事実の誤り 0・不自然 3% 以下・水増し 0 のときだけ ship"
+}
