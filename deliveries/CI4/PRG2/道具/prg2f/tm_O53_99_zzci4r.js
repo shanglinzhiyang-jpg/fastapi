@@ -302,7 +302,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
       if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; PRG2_ST.claimSkip++; return; }
       cands.push({ id, m: mid, t: null, src: text, L, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }
     if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }   // D46 の追記：前の球を言う新しい文面だけ。追記 3：条件 last の規則は D45 のとおり新しい文面を全部（D43 の線 lfNew＝0）
-    if (lastDep && (lastOnly || X.prevClaim.has(id)) && F() && ((lastDepV && F().pF2) || (lastDepAny && (F().pF2 || F().pFany)))) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced2++; return; }   // D46 の追記 5：前の前の球・打席の流れを読む規則
+    if (lastDep && X.prevClaim.has(id) && F() && ((lastDepV && F().pF2) || (lastDepAny && (F().pF2 || F().pFany)))) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced2++; return; }   // D46 の追記 5：前の前の球・打席の流れを読む規則（条件 last と重なる規則は無い）の、前の球を言う新しい文面だけ
     const t = prg2Fill(text, L); if (t == null) return; if (PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; }
     if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };
