@@ -1,0 +1,61 @@
+{
+ "tool": "prg2_equiv",
+ "ver": 1,
+ "hdPost": "headless172d",
+ "hdPre": "hl_pre_d43",
+ "seed": 601,
+ "team": "G",
+ "games": 20,
+ "modes": {
+  "strict": {
+   "games": 20,
+   "rows": 6216,
+   "reasons": 18235,
+   "calls": 160,
+   "diff": 0,
+   "recDiff": 0,
+   "textHash": "9f035103521f93c0",
+   "v": [
+    "prg2-2.2",
+    "prg2-2.2"
+   ],
+   "pre": [
+    "undefined",
+    "function"
+   ],
+   "markerPre": "prg2PreEagerD43",
+   "st": [
+    "{\"rows\":49728,\"reasons\":145880,\"changed\":55412,\"kept\":90468,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":1240,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":21336,\"newMeaning\":2408,\"liveNoFacts\":0,\"exception\":0,\"fbSkip\":0,\"nearAvoid\":8216,\"nearRep\":11788,\"centerSkip\":0,\"tplFb\":2356,\"claimSkip\":5264,\"lastForced\":0}",
+    "{\"rows\":49728,\"reasons\":145880,\"changed\":55412,\"kept\":90468,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":1240,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":21336,\"newMeaning\":2408,\"liveNoFacts\":0,\"exception\":0,\"fbSkip\":0,\"nearAvoid\":8216,\"nearRep\":11788,\"centerSkip\":0,\"tplFb\":2356,\"claimSkip\":5264,\"lastForced\":0}"
+   ]
+  },
+  "legacy": {
+   "games": 20,
+   "rows": 6036,
+   "reasons": 18152,
+   "calls": 160,
+   "diff": 0,
+   "recDiff": 0,
+   "textHash": "1108715fc7bbbbc3",
+   "v": [
+    "prg2-2.2",
+    "prg2-2.2"
+   ],
+   "pre": [
+    "undefined",
+    "function"
+   ],
+   "markerPre": "prg2PreEagerD43",
+   "st": [
+    "{\"rows\":48288,\"reasons\":145216,\"changed\":55456,\"kept\":89724,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":1160,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":21108,\"newMeaning\":2152,\"liveNoFacts\":0,\"exception\":80,\"fbSkip\":36,\"nearAvoid\":8184,\"nearRep\":11976,\"centerSkip\":200,\"tplFb\":2372,\"claimSkip\":3976,\"lastForced\":0}",
+    "{\"rows\":48288,\"reasons\":145216,\"changed\":55456,\"kept\":89724,\"fbSlots\":0,\"fbDict\":0,\"allExcluded\":1160,\"live\":0,\"liveNoRef\":0,\"liveCut\":0,\"err\":0,\"newVariant\":21108,\"newMeaning\":2152,\"liveNoFacts\":0,\"exception\":80,\"fbSkip\":36,\"nearAvoid\":8184,\"nearRep\":11976,\"centerSkip\":200,\"tplFb\":2372,\"claimSkip\":3976,\"lastForced\":0}"
+   ]
+  }
+ },
+ "diff": 0,
+ "recDiff": 0,
+ "compared": 320,
+ "ex": [],
+ "sec": -1812604,
+ "pass": true
+}

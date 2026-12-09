@@ -1,0 +1,15 @@
+{
+ "pre": "pre_zzci4r.js",
+ "post": "tm_O53_99_zzci4r.js",
+ "preSha": "862ff3df188ecef4efbf76646788e9e85a59729dead33055cb6d89636dc43549",
+ "hunks": [
+  [
+   "function prg2ClaimMask(X, text) { let m = X.cm.get(text); if (m === undefined) { m = 0; for (const [rx, b] of PRG2_CLAIM) if (rx.test(text)) m |= b; if (X.cm.size >= 8192) X.cm.clear(); X.cm.set(text, m); } return m; }",
+   "function prg2PreEagerD43() { return 1; } function prg2ClaimMask(X, text) { let m = X.cm.get(text); if (m === undefined) { m = 0; for (const [rx, b] of PRG2_CLAIM) if (rx.test(text)) m |= b; if (X.cm.size >= 8192) X.cm.clear(); X.cm.set(text, m); } return m; }"
+  ],
+  [
+   "    if (!X.newIds.has(id)) { let ks = X.ts.get(text); if (ks === undefined) { ks = [...String(text).matchAll(/\\{(\\w+)\\}/g)].map(m => m[1]); if (X.ts.size >= 4096) X.ts.clear(); X.ts.set(text, ks); } if (!ks.every(k => L[k] != null)) return;\n      if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; PRG2_ST.claimSkip++; return; }\n      cands.push({ id, m: mid, t: null, src: text, L, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }",
+   "    if (!X.newIds.has(id)) { const t = prg2Fill(text, L); if (t == null) return;\n      if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }\n      cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }"
+  ]
+ ]
+}
