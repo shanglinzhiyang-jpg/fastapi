@@ -16,7 +16,7 @@
 #   (3) 各回の間、10 秒ごとにほかの重い試験・ブラウザ・ほかの node を数える（自分の node は数えない）。組の 3 回のどれかで 1 回でも 0 でなければ、その組の 3 つの出力を
 #       $Q/overlap_g<組>_t<回> に移して（捨てない）、静かになるのを待ってから組を最初から回しなおす。5 回やりなおしても重なるなら止め、p12 は「未確認」（quiet=0）にする。
 #   まとめ（prg2_compose.py p12）は PRG2_P12_K=5 で 5 回の中央値を出す。
-source /home/user/fastapi/deliveries/CI4/PRG2/道具/prg2e/prg2_env.sh || exit 2
+source /home/user/fastapi/deliveries/CI4/PRG2/道具/prg2f/prg2_env.sh   # D46：prg2f の値（O57zh4h） || exit 2
 export PRG2_P12_K=5
 L=$S/locks; P1=; P2=
 cleanup() { rm -f $L/run/zh.$P1 $L/run/zh.$P2; [ -n "$P1" ] && kill $P1 2>/dev/null; [ -n "$P2" ] && kill $P2 2>/dev/null; echo "PRG2_Q_RELEASE $(date +%T)"; }

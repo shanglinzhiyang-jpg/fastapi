@@ -2,7 +2,7 @@
 # CI4 PRG2 PRG-2（prg1_lane_c.sh の写し。計画 §10 D22）：列 C（ブラウザ）：P2 の state_hash（6日、描く・描かない。土台 O57zh2a の記録は PRG-0 の列 C の物を使う）・P13 の canvas_qa（PRG-0 の測りなおしの版2と同じ道具・引数。
 #  PRG-2：canvas_qa の土台は PRG-1 の列 C の qa_O57zh3b、state_hash の土台は PRG-1 の列 C の sh_O57zh3b_d*。以下は prg1_lane_c.sh の説明（土台は PRG-0 の qa_O57zh2a_v2）・P2／P9／P11／P13／D5 のブラウザの試験（prg1_ui.js）・P10 のブラウザの保存・再開（PRG-0 の prg0_save_ui.js）。Chromium は heavy.sh の browser で1つずつ。
 # 書いた時刻はファイルの保存の時刻を見ること。
-source /home/user/fastapi/deliveries/CI4/PRG2/道具/prg2e/prg2_env.sh || exit 2
+source /home/user/fastapi/deliveries/CI4/PRG2/道具/prg2f/prg2_env.sh   # D46：prg2f の値（O57zh4h） || exit 2
 trap 'echo "PRG2_LANE_C_DONE $(date +%T)"' EXIT
 ( cd $S/harness && node inputs_protect.js check ) > $H/inputs_c.log 2>&1 || { echo "EXIT inputs FAIL"; exit 1; }
 [ -f $F1 ] && [ -f $F0 ] || { echo "STOP HTML が無い（$F0・$F1）"; exit 1; }

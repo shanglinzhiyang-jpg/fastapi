@@ -19,10 +19,12 @@ S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchp
 # 計画 §10 D45 の追記 2（O57zh4f の正式の試験の U の不合格のあと・O57zh4g の組み立ての前）：版を O57zh4g・headless172g（コード prg2-2.4・辞書 prg2-d2.6・門 版8）にした。
 #   O57zh4f は納品しない。O57zh4f の途中の出力は $S/out/prg2/prg2e/t_O57zh4f・q_O57zh4f に移した（一部を 結果/prg2_O57zh4f に写した）。O57zh4g の出力は前と同じ $S/out/prg2/prg2e/t・q（空から）。
 #   equiv の対照は headless172g0（prg2_ctrl_f0.py で作る。D45b の文面は「足した文面」として対照に入れない）。
-NAME=O57zh4g; HD=headless172g; BN=O57zh3f; BHD=headless171f; BT=$S/out/ci4b2a7/t
-H=$S/out/prg2/prg2e/t; Q=$S/out/prg2/prg2e/q; mkdir -p $H $Q
+# 計画 §10 D46（PRG-2.5。組み立ての前）：版を O57zh4h・headless172h（コード prg2-2.5・辞書 prg2-d2.7・門 版9）にした。道具は 道具/prg2f（道具/prg2e の写し。O57zh4g の判定のため prg2e は変えない）。
+#   出力は $S/out/prg2/prg2f/t・q（O57zh4g の出力は $S/out/prg2/prg2e/t のまま）、組み立ての出力は 結果/prg2f_build、辞書の dir に 新6。equiv の対照は headless172h0（prg2_ctrl_g0.py）。
+NAME=O57zh4h; HD=headless172h; BN=O57zh3f; BHD=headless171f; BT=$S/out/ci4b2a7/t
+H=$S/out/prg2/prg2f/t; Q=$S/out/prg2/prg2f/q; mkdir -p $H $Q
 export PRG2_NAME=$NAME PRG2_HD=$HD
-P=/home/user/fastapi/deliveries/CI4/PRG2; T=$P/道具/prg2e; T1=$P/道具/prg1; T0=$P/道具/prg0; DICT=$P/辞書/新,$P/辞書/新2,$P/辞書/新3,$P/辞書/新4,$P/辞書/新5; D=/home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き
+P=/home/user/fastapi/deliveries/CI4/PRG2; T=$P/道具/prg2f; T1=$P/道具/prg1; T0=$P/道具/prg0; DICT=$P/辞書/新,$P/辞書/新2,$P/辞書/新3,$P/辞書/新4,$P/辞書/新5,$P/辞書/新6; D=/home/user/fastapi/deliveries/CI4/本体B/道具/b2a/下書き
 K=/home/user/fastapi/.claude/skills/dot-npb-design/scripts; ST=$S/out/r76/pq_state.json
 F0=$S/out/dot-npb.$BN.html; F1=$S/out/dot-npb.$NAME.html
 # D43 の試験の途中（2026-12-09）：列の台本が背景の実行の上限で止められたので、終わった手順を外して続きから回せるよう、run に環境変数 SKIP（手順の名前を空白で区切る）を足した。手順の中身は変えない。
