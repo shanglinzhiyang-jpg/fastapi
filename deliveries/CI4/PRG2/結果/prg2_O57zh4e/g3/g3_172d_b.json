@@ -1,0 +1,356 @@
+{
+ "hd": "headless172d",
+ "rules": 25,
+ "goalOut": 778232,
+ "calls": 6931680,
+ "notCovered": 0,
+ "skip": 284536,
+ "slots": 0,
+ "bad": 284536,
+ "byRule": {
+  "ahead_attack": {
+   "calls": 382200,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "weak_pitch": {
+   "calls": 382200,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "read_low": {
+   "calls": 117600,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "side_avoid_hot": {
+   "calls": 382200,
+   "skip": 11200,
+   "slots": 0,
+   "bad": 11200,
+   "kinds": {
+    "eSide": 11200
+   },
+   "tpl": {
+    "SIDE-05-1": 2240,
+    "SIDE-05-2": 2240,
+    "SIDE-05-3": 2240,
+    "SIDE-05-4": 2240,
+    "SIDE-05-5": 2240
+   }
+  },
+  "height_avoid_hot": {
+   "calls": 382200,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "prior_setup": {
+   "calls": 382200,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "power_repeat": {
+   "calls": 189280,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "ump_side": {
+   "calls": 382200,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "abe_ahead": {
+   "calls": 76440,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "tan_height": {
+   "calls": 56448,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "fur_reject": {
+   "calls": 37856,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "joh_power": {
+   "calls": 76440,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "seq_vertical_same_speed": {
+   "calls": 108864,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "seq_horizontal_same_height": {
+   "calls": 10752,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "seq_same_pitch_new_height": {
+   "calls": 84672,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "pitch_fork_high_avoid": {
+   "calls": 10080,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "bat_pinch_hitter": {
+   "calls": 229320,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "run_first_twoouts": {
+   "calls": 229320,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "run_empty_block_relax": {
+   "calls": 98280,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "score_lead_three_empty": {
+   "calls": 229320,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "agree_pitch_only": {
+   "calls": 908544,
+   "skip": 227136,
+   "slots": 0,
+   "bad": 227136,
+   "kinds": {
+    "f": 227136
+   },
+   "tpl": {
+    "XAGREE-06-1": 75712,
+    "XAGREE-06-2": 75712,
+    "XAGREE-06-3": 75712
+   }
+  },
+  "agree_reject_risky": {
+   "calls": 1834560,
+   "skip": 35280,
+   "slots": 0,
+   "bad": 35280,
+   "kinds": {
+    "f": 35280
+   },
+   "tpl": {
+    "XAGREE-07-1": 11760,
+    "XAGREE-07-2": 11760,
+    "XAGREE-07-3": 11760
+   }
+  },
+  "safe_avoid_hot_repeat": {
+   "calls": 229320,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "ito_reuse_location_change": {
+   "calls": 34944,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "tsu_primary_block_tradeoff": {
+   "calls": 76440,
+   "skip": 10920,
+   "slots": 0,
+   "bad": 10920,
+   "kinds": {
+    "gFork": 10920
+   },
+   "tpl": {
+    "TSU-11": 10920
+   }
+  }
+ },
+ "ex": [
+  {
+   "code": "side_avoid_hot",
+   "tpl": "SIDE-05-1",
+   "why": "skip",
+   "kinds": "eSide",
+   "side": "R",
+   "req": [
+    "st",
+    4
+   ],
+   "ag": [
+    "st",
+    4
+   ],
+   "reject": 0,
+   "pv": {
+    "z": 1,
+    "t": "st",
+    "k": "swing"
+   },
+   "two": false,
+   "mask": 0,
+   "text": "打者の得意な側を警戒。反対側のど真ん中を使う。"
+  },
+  {
+   "code": "agree_pitch_only",
+   "tpl": "XAGREE-06-1",
+   "why": "skip",
+   "kinds": "f",
+   "side": "R",
+   "req": [
+    "st",
+    0
+   ],
+   "ag": [
+    "st",
+    0
+   ],
+   "reject": 1,
+   "pv": {
+    "z": 0,
+    "t": "cu",
+    "k": "swing"
+   },
+   "two": false,
+   "mask": 0,
+   "text": "コースの方針を維持したまま球種を見直した。ストレートで合意する。"
+  },
+  {
+   "code": "agree_reject_risky",
+   "tpl": "XAGREE-07-1",
+   "why": "skip",
+   "kinds": "f",
+   "side": "R",
+   "req": [
+    "st",
+    4
+   ],
+   "ag": [
+    "st",
+    4
+   ],
+   "reject": 1,
+   "pv": null,
+   "two": false,
+   "mask": 0,
+   "text": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。"
+  },
+  {
+   "code": "tsu_primary_block_tradeoff",
+   "tpl": "TSU-11",
+   "why": "skip",
+   "kinds": "gFork",
+   "side": "R",
+   "req": [
+    "fk",
+    0
+   ],
+   "ag": [
+    "fk",
+    0
+   ],
+   "reject": 0,
+   "pv": null,
+   "two": false,
+   "mask": 0,
+   "text": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+  }
+ ],
+ "badRules": [
+  {
+   "code": "side_avoid_hot",
+   "bad": 11200,
+   "kinds": {
+    "eSide": 11200
+   },
+   "tpl": {
+    "SIDE-05-1": 2240,
+    "SIDE-05-2": 2240,
+    "SIDE-05-3": 2240,
+    "SIDE-05-4": 2240,
+    "SIDE-05-5": 2240
+   }
+  },
+  {
+   "code": "agree_pitch_only",
+   "bad": 227136,
+   "kinds": {
+    "f": 227136
+   },
+   "tpl": {
+    "XAGREE-06-1": 75712,
+    "XAGREE-06-2": 75712,
+    "XAGREE-06-3": 75712
+   }
+  },
+  {
+   "code": "agree_reject_risky",
+   "bad": 35280,
+   "kinds": {
+    "f": 35280
+   },
+   "tpl": {
+    "XAGREE-07-1": 11760,
+    "XAGREE-07-2": 11760,
+    "XAGREE-07-3": 11760
+   }
+  },
+  {
+   "code": "tsu_primary_block_tradeoff",
+   "bad": 10920,
+   "kinds": {
+    "gFork": 10920
+   },
+   "tpl": {
+    "TSU-11": 10920
+   }
+  }
+ ],
+ "ms": 0
+}

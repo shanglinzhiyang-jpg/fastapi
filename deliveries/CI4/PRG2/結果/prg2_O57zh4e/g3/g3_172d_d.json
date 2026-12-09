@@ -1,0 +1,351 @@
+{
+ "hd": "headless172d",
+ "rules": 25,
+ "goalOut": 9256808,
+ "condOut": 1356472,
+ "calls": 53683872,
+ "notCovered": 0,
+ "skip": 469076,
+ "slots": 0,
+ "bad": 469076,
+ "byRule": {
+  "ahead_attack": {
+   "calls": 1310400,
+   "condOut": 437632,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "weak_pitch": {
+   "calls": 3498560,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "read_low": {
+   "calls": 1076480,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "side_avoid_hot": {
+   "calls": 3498560,
+   "condOut": 0,
+   "skip": 102400,
+   "slots": 0,
+   "bad": 102400,
+   "kinds": {
+    "eSide": 102400
+   },
+   "tpl": {
+    "SIDE-05-1": 20480,
+    "SIDE-05-2": 20480,
+    "SIDE-05-3": 20480,
+    "SIDE-05-4": 20480,
+    "SIDE-05-5": 20480
+   }
+  },
+  "height_avoid_hot": {
+   "calls": 3498560,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "prior_setup": {
+   "calls": 3498560,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "power_repeat": {
+   "calls": 1730560,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "ump_side": {
+   "calls": 3498560,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "abe_ahead": {
+   "calls": 262080,
+   "condOut": 437632,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "tan_height": {
+   "calls": 516096,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "fur_reject": {
+   "calls": 346112,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "joh_power": {
+   "calls": 699712,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "seq_vertical_same_speed": {
+   "calls": 967680,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "seq_horizontal_same_height": {
+   "calls": 98304,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "seq_same_pitch_new_height": {
+   "calls": 774144,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "pitch_fork_high_avoid": {
+   "calls": 80736,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "bat_pinch_hitter": {
+   "calls": 2099136,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "run_first_twoouts": {
+   "calls": 2099136,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "run_empty_block_relax": {
+   "calls": 393120,
+   "condOut": 131352,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "score_lead_three_empty": {
+   "calls": 2099136,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "agree_pitch_only": {
+   "calls": 2076672,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "agree_reject_risky": {
+   "calls": 16793088,
+   "condOut": 0,
+   "skip": 322944,
+   "slots": 0,
+   "bad": 322944,
+   "kinds": {
+    "f": 322944
+   },
+   "tpl": {
+    "XAGREE-07-1": 107648,
+    "XAGREE-07-2": 107648,
+    "XAGREE-07-3": 107648
+   }
+  },
+  "safe_avoid_hot_repeat": {
+   "calls": 2099136,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "ito_reuse_location_change": {
+   "calls": 319488,
+   "condOut": 0,
+   "skip": 0,
+   "slots": 0,
+   "bad": 0,
+   "kinds": {}
+  },
+  "tsu_primary_block_tradeoff": {
+   "calls": 349856,
+   "condOut": 349856,
+   "skip": 43732,
+   "slots": 0,
+   "bad": 43732,
+   "kinds": {
+    "gFork": 43732
+   },
+   "tpl": {
+    "TSU-11": 43732
+   }
+  }
+ },
+ "ex": [
+  {
+   "code": "side_avoid_hot",
+   "tpl": "SIDE-05-1",
+   "why": "skip",
+   "kinds": "eSide",
+   "side": "R",
+   "req": [
+    "st",
+    4
+   ],
+   "ag": [
+    "st",
+    4
+   ],
+   "reject": 0,
+   "pv": {
+    "z": 1,
+    "t": "st",
+    "k": "swing"
+   },
+   "cnt": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "fin": "fk",
+   "text": "打者の得意な側を警戒。反対側のど真ん中を使う。"
+  },
+  {
+   "code": "agree_reject_risky",
+   "tpl": "XAGREE-07-1",
+   "why": "skip",
+   "kinds": "f",
+   "side": "R",
+   "req": [
+    "st",
+    4
+   ],
+   "ag": [
+    "st",
+    4
+   ],
+   "reject": 1,
+   "pv": null,
+   "cnt": [
+    0,
+    0
+   ],
+   "mask": 0,
+   "fin": "fk",
+   "text": "投手の代案は長打や四球の危険が大きいと評価した。別候補のストレートで合意する。"
+  },
+  {
+   "code": "tsu_primary_block_tradeoff",
+   "tpl": "TSU-11",
+   "why": "skip",
+   "kinds": "gFork",
+   "side": "R",
+   "req": [
+    "fk",
+    0
+   ],
+   "ag": [
+    "fk",
+    0
+   ],
+   "reject": 0,
+   "pv": null,
+   "cnt": [
+    0,
+    0
+   ],
+   "mask": 1,
+   "fin": "fk",
+   "text": "投手の主武器でも後逸による失点リスクが大きい。代わりにフォークを使う。"
+  }
+ ],
+ "badRules": [
+  {
+   "code": "side_avoid_hot",
+   "bad": 102400,
+   "kinds": {
+    "eSide": 102400
+   },
+   "tpl": {
+    "SIDE-05-1": 20480,
+    "SIDE-05-2": 20480,
+    "SIDE-05-3": 20480,
+    "SIDE-05-4": 20480,
+    "SIDE-05-5": 20480
+   }
+  },
+  {
+   "code": "agree_reject_risky",
+   "bad": 322944,
+   "kinds": {
+    "f": 322944
+   },
+   "tpl": {
+    "XAGREE-07-1": 107648,
+    "XAGREE-07-2": 107648,
+    "XAGREE-07-3": 107648
+   }
+  },
+  {
+   "code": "tsu_primary_block_tradeoff",
+   "bad": 43732,
+   "kinds": {
+    "gFork": 43732
+   },
+   "tpl": {
+    "TSU-11": 43732
+   }
+  }
+ ],
+ "ms": 0
+}
