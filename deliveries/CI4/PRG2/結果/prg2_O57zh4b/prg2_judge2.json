@@ -1254,20 +1254,8 @@
        "variants": 5
       },
       {
-       "rule": "bat_zone_sample_sparse",
+       "rule": "recv_frame_low",
        "meanings": 1,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "read_take",
-       "meanings": 2,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "tan_no_setup_high_leverage",
-       "meanings": 2,
        "sigs": 4,
        "variants": 4
       },
@@ -1278,31 +1266,7 @@
        "variants": 4
       },
       {
-       "rule": "agree_new_battery",
-       "meanings": 1,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "run_scoring_position_gap",
-       "meanings": 1,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "agree_trust_not_override",
-       "meanings": 3,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "tan_risk",
-       "meanings": 2,
-       "sigs": 4,
-       "variants": 4
-      },
-      {
-       "rule": "safe_unknown_not_claim",
+       "rule": "field_park_hr",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
@@ -1314,44 +1278,80 @@
        "variants": 4
       },
       {
+       "rule": "agree_trust_not_override",
+       "meanings": 3,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "bat_zone_sample_sparse",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "tan_no_setup_high_leverage",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "read_take",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
        "rule": "tan_tunnel_setup",
        "meanings": 2,
        "sigs": 4,
        "variants": 4
       },
       {
-       "rule": "field_park_hr",
+       "rule": "run_scoring_position_gap",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
       },
       {
-       "rule": "recv_frame_low",
+       "rule": "tan_risk",
+       "meanings": 2,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "agree_new_battery",
        "meanings": 1,
        "sigs": 4,
        "variants": 4
       },
       {
-       "rule": "runner_first_dp",
+       "rule": "safe_unknown_not_claim",
+       "meanings": 1,
+       "sigs": 4,
+       "variants": 4
+      },
+      {
+       "rule": "two_out_batter",
        "meanings": 1,
        "sigs": 3,
        "variants": 3
       },
       {
-       "rule": "tan_repeat_break_cycle",
+       "rule": "setup_fast",
        "meanings": 1,
        "sigs": 3,
        "variants": 3
       },
       {
-       "rule": "tan_finish",
+       "rule": "high_fast",
        "meanings": 1,
        "sigs": 3,
        "variants": 3
       },
       {
-       "rule": "agree_catcher_retain",
-       "meanings": 3,
+       "rule": "tan_reverse",
+       "meanings": 1,
        "sigs": 3,
        "variants": 3
       },
@@ -1511,9 +1511,100 @@
   },
   {
    "id": "P14",
-   "st": "UNVERIFIED",
-   "why": "全体の回帰試験はまだ（r116〜r125 の再開のあとに回す）",
-   "info": null
+   "st": "PASS",
+   "why": "前の版の回帰試験と比べて新しい不合格 0・消えた項目 0",
+   "info": {
+    "label": "r135→r136",
+    "A": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r135",
+    "B": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/out/r136",
+    "compared": 821,
+    "newFail": 0,
+    "newFailChanged": [],
+    "newFailOnlyB": [],
+    "newFailExit": [],
+    "vanished": [],
+    "changed": [],
+    "onlyB": [],
+    "exitChanged": [],
+    "countA": {
+     "FAIL": 47,
+     "INFO": 24,
+     "PASS": 736,
+     "一部": 3,
+     "対象外（EXT・P5）": 1,
+     "対象外（EXT）": 1,
+     "対象外（P1）": 1,
+     "対象外（P3-1）": 5,
+     "対象外（P3-1：簡略）": 1,
+     "未実装": 1,
+     "記録": 1
+    },
+    "countB": {
+     "FAIL": 47,
+     "INFO": 24,
+     "PASS": 736,
+     "一部": 3,
+     "対象外（EXT・P5）": 1,
+     "対象外（EXT）": 1,
+     "対象外（P1）": 1,
+     "対象外（P3-1）": 5,
+     "対象外（P3-1：簡略）": 1,
+     "未実装": 1,
+     "記録": 1
+    },
+    "failB": [
+     "bp2_api.json::BP2-A02",
+     "bp2_api.json::BP2-A05",
+     "bp2_api.log::BP2-A02",
+     "bp2_api.log::BP2-A05",
+     "bp3_shadow.json::BP3S-HR-g2004",
+     "bp3_shadow.log::BP3S-HR-g2004",
+     "bp4_commit.json::BP4-08",
+     "bp4_commit.log::BP4-08",
+     "bp5_map.log::MAP-13",
+     "bui.json::UI-02",
+     "bui.json::UI-03",
+     "bui.json::UI-05",
+     "bui.log::UI-02",
+     "bui.log::UI-03",
+     "bui.log::UI-05",
+     "mode_restore.json::M-3[physics-v1]",
+     "mode_restore.json::M-3[shadow]",
+     "mode_restore.json::M-4[physics-v1（追加プレー bunt）→legacy]",
+     "mode_restore.json::M-4[shadow→legacy]",
+     "mode_restore.log::M-3",
+     "p61/acc/bp7_acc.json::BP7-01",
+     "p61/detsave/p61_detsave.json::CE-037-legacy",
+     "p61/detsave/p61_detsave.json::CE-037-shadow",
+     "p61_acc.log::BP7-01",
+     "p61_detsave.log::CE-037-legacy",
+     "p61_detsave.log::CE-037-shadow",
+     "p7/a2/p7_a2.json::P7-EQ-legacy",
+     "p7/a2/p7_a2.json::P7-EQ-phys",
+     "p7/a2/p7_a2.json::P7-EQ-shadow",
+     "p7_a2.log::P7-EQ-legacy",
+     "p7_a2.log::P7-EQ-phys",
+     "p7_a2.log::P7-EQ-shadow",
+     "plog_season.json::PLOG-S2",
+     "plog_season.log::PLOG-S2",
+     "r44_hl.json::R44-坂田遼",
+     "r44_hl.log::R44-坂田遼",
+     "r46_hl.json::R46-05",
+     "r46_hl.log::R46-05",
+     "r47_hl.json::R47-09",
+     "r47_hl.log::R47-09",
+     "r48_hl.json::R48-07",
+     "r48_hl.log::R48-07",
+     "s2_open.json::L-1[直す前]",
+     "s2_open.json::L-2[直す前]",
+     "s2_open.json::U-4a[直した版]",
+     "s2_open.log::U-4a",
+     "same_hl.log::SAME-ALL"
+    ],
+    "vanishedUnverified": false,
+    "gone": 0,
+    "src": "道具 本体B/道具/b2a2/t14_cmp.py（regcmp.py）で r135（土台 O57zh3f）→r136（O57zh4b）を比べた。r136 は r135 の台本の写しで版の名前と出力の場所だけを置きかえた（scratchpad の work/mk_reg136.py）。結果/prg2_O57zh4b/p14_reg.txt"
+   }
   },
   {
    "id": "P15",
@@ -1550,9 +1641,8 @@
   }
  ],
  "summary": {
-  "PASS": 11,
+  "PASS": 12,
   "FAIL": 5,
-  "PARTIAL": 1,
-  "UNVERIFIED": 1
+  "PARTIAL": 1
  }
 }
