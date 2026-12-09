@@ -370,7 +370,7 @@ else:
     if len(F) < 13: put('P4', 'FAIL', f'単体の場面 F がそろわない：{sorted(F)}')
     elif fb or lackN or badN: put('P4', 'FAIL', '；'.join((['落ちた場面：' + ','.join(fb + badN)] if fb or badN else []) + (['無い場面：' + ','.join(lackN)] if lackN else [])))
     else: put('P4', 'PARTIAL', 'PRG-2 の場面（F1〜F14・F8b・A1・A2・N0〜N2・E1・U6・U7・S1・S2・C1）は全部 PASS。§6.1 の残り（CI-258 熟練度の比べ・262・263 は根拠が記録に無いので無効・269〜271 の条件つきの計画と矛盾・比べ）は PRG-3 以降', {'covered': cov, 'F': sorted(F), 'N': NEED})
-    for k in ('V1_variant_forbids', 'T1_template_conditional_exclusion'):   # D42：U8 は U の名前で数える。V1・T1 も U に入れる（落ちた単体の数えの前に）
+    for k in ('V1_variant_forbids', 'T1_template_conditional_exclusion', 'F45B_D45_pair07_direction', 'F45D_D45_dictionary', 'G3_fallback_sweep'):   # D42：U8 は U の名前で数える。V1・T1 も U に入れる（落ちた単体の数えの前に）。読み方の直し（O57zh4g の仮の判定のあと・正式の判定の前）：D45 の F45B・F45D・G3 は名前が U\d+_・F\d+_ に合わないので U に入らず、下の「そろわない」で必ず FAIL になっていた。ほかの単体と同じく U に入れ、pass で見る（線は変えない）
         if k in res: U[k] = res[k]
     ub = [k for k, v in U.items() if not v.get('pass')]
     st = T('p3_selftest.log') or ''

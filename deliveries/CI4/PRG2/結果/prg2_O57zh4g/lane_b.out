@@ -1,0 +1,40 @@
+COPY p1_build
+COPY build.json
+EXIT p3_selftest 0
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true, "paraphrase-only": true, "fact-word-no-atom": true, "fact-word-ok": true, "prev-word-needs-atom": true, "prev-word-ok": t
+SELFTEST_OK 0 ['C.t_cs', 'C.t_impl', 'C.t_para/1', 'F.t_empty', 'G.t_impl', 'O.t_dp', 'O.t_empty', 'O.t_mixanc', 'O.t_same', 'O.t_tie', 'R.12cap', 'R.count_02_edge_finish/91', 'R.count_02_edge_finish/95', 'R.high_to_low/95', 'R.setup_fast/91', 'R.setup_fast/95', 'R.weak_pitch/91', 'R.weak_pitch/92',
+GATE3_SELFTEST PASS height-no-fb 版7(25)：forbids が足りない：reqHigh
+GATE3_SELFTEST PASS height-unknown 版7(25)：高さを変える語があるが、前の球の高さの区分が分からない
+GATE3_SELFTEST PASS side-no-fb 版7(25)：forbids が足りない：reqOuter
+GATE3_SELFTEST PASS tail 版7(23)：終わりの文が「前の球は…だった。」だけ
+GATE3_SELFTEST PASS fb-unknown 版7(C1)：forbids の原子が語彙に無い：reqMiddle
+GATE3_SELFTEST PASS ag-reqatom 版7(C2)：合意の段の文面に要求のコースの区分の原子
+GATE3_SELFTEST PASS ag-rechoose 版7(25)：forbids が足りない：kept
+GATE3_SELFTEST PASS height-with-fb-not-v7 
+GATE3_SELFTEST PASS no-change-height-not-v7 
+GATE3_SELFTEST PASS prefix-one (['R.weak_pitch/911'], {'R.weak_pitch/912': '版7(24)：頭にカウントの状態だけの句の文面が、意味 R.weak_pitch に 2 つ以上（残すのは R.weak_pitch/911）'})
+GATE4_SELFTEST PASS g1-no-two 版8(g1)：「ボール先行」と言うが、3-2（2 ストライク）を外していない（forbids に two が要る）
+GATE4_SELFTEST PASS g1-no-behind 版8(g1)：「ボール先行」と言うが、requires と規則の条件が b>s を要さない
+GATE4_SELFTEST PASS g2-high 版8(g2)：requires が規則の目的から必ず真（足した事実なし）：reqHigh
+GATE4_SELFTEST PASS g2-low 版8(g2)：requires が規則の目的から必ず真（足した事実なし）：reqLow
+GATE4_SELFTEST PASS g3-traj 版8(g3)：前の球と軌道を比べる主張（1035 は主武器と比べる）
+GATE4_SELFTEST PASS g3-traj2 版8(g3)：前の球と軌道を比べる主張（1035 は主武器と比べる）
+GATE4_SELFTEST PASS g3-dir 版8(g3)：変化の向きのちがいの主張（照らせない）
+GATE4_SELFTEST PASS g4-slot 版8(g4)：差し込みが、規則の文面の差し込みと行の差し込み（count・outs・runners・inning・agPitch・agZone）で埋まらない（選ばれない）
+GATE4_SELFTEST PASS g1-ok 
+GATE4_SELFTEST PASS g2-ok 
+GATE4_SELFTEST PASS g3-ok 言いかえだけ（同じ意味の文面と、文面だけの事実も差し込みの種類も同じ）
+GATE4_SELFTEST PASS g4-ok 
+==> unit 17:20:03 others=[1]
+EXIT unit 0 end=17:29:25 others_end=[4]
+PASS V1_variant_forbids {"n":57,"pos":57,"negN":61,"neg":61,"noAtN":0,"noAt":0,"untested":0,"ids":["R.inside_jam/104","R.setup_fast/103","R.seq_finish_reserve/103","R.tan_tunnel_setup/3","R.best_pitch/102","R.bat_contact_vs_power/105","R.big_lead/101","R.run_scoring_position_gap/105","R.run_first_tw
+PASS T1_template_conditional_exclusion {"n":14,"neg":7,"pos":7,"rec":14,"bad":[]}
+PASS G1_claim_guard {"n":2138,"badN":0,"bad":[],"words":41,"integ":4,"integSkip":4,"rec":4,"alt":0,"seqN":737,"lf":5}
+PASS G2_safe_variant_coverage {"n":156,"ok":156,"byRule":{"height_avoid_hot":20,"side_avoid_hot":40,"seq_vertical_same_speed":12,"tan_height":4,"seq_same_pitch_new_height":12,"read_low":5,"abe_ahead":1,"agree_reject_risky":12,"tsu_primary_block_tradeoff":3,"tan_setup":5,"tan_tunnel_setup":5,"seq_fin
+PASS G3_fallback_sweep {"rules":34,"calls":97476576,"skip":0,"slots":0,"bad":0,"goalOut":12722720,"condOut":6044480,"forcedOnly":174720,"notCovered":0,"badRules":[],"ex":[],"ms":0}
+PRG2_UNIT 39/39 FAIL none
+==> save 17:29:25 others=[4]
+EXIT save 0 end=17:32:28 others_end=[4]
+PRG0_SAVE_PASS {"dayEndSame":true,"callNoSaveChange":true,"noPrg2Key":true,"detailDict":true,"midGameSame":true,"oldSaveLoads":true,"oldSaveOrigKept":true,"oldSaveDictShown":true,"oldSaveSameAsNative":true}
+PRG2_SIZES {"html": {"base": 51809772, "new": 51798856, "diff": -10916}, "engine": {"base": 24689136, "new": 24678220, "diff": -10916}}
+PRG2_LANE_B_DONE 17:32:28
