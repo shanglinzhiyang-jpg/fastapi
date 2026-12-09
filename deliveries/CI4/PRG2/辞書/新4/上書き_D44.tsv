@@ -15,3 +15,6 @@ R.early_plan/104	drop		O57zh4d の P8 の不自然（審査役 A：「少ない�
 R.seq_same_zone_new_shape/23	drop		O57zh4d の P8 の不自然（審査役 A：「軌道の違う」と「異なる軌道」のくり返し）。/301 に置きかえ
 R.no_out_efficiency/3	drop		O57zh4d の P8 の不自然（審査役 C：「出塁を広げたくない」）。/301 に置きかえ
 S.tan_deceive/1	drop		O57zh4d の P8 の不自然（審査役 C：「偏る可能性を崩す」）。/301 に置きかえ
+R.tsu_weapon/302	forbids	two	D44 の追記の審査（審査_D44追記.txt）：水増し。2 ストライクの行は R.tsu_weapon/101 が覆うので、0-1 だけを受け持つ代わりの文面にする（文は変えない）
+R.tsu_weapon/303	forbids	two	D44 の追記の審査：不自然。「ボール先行」と言う行の 76% がフルカウントだった。2 ストライクは /101 が覆うので、1-0・2-0・2-1・3-0・3-1 だけにする（文は変えない）
+S.tsu_weapon/4	drop		D44 の追記の審査の気づき 2：初球の tsu_weapon で捕手の主の型が 13 でない行に使える文面が無く、TSU-01 が finishDiff で除かれると記録の文にもどる。足す事実が同じ（初球）R.tsu_weapon/301 は門 版4(9) でこの文面と同じとされて通れない。全部の型で使える R.tsu_weapon/301 に置きかえる（意味 S.tsu_weapon は文面が無くなる）

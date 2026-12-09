@@ -27,8 +27,8 @@
 //    G3 記録の文にもどる形の掃き出し（prg2_g3.js の G3_SRC）：P5 の線にかかる数 0。
 //  ・D44 の追記 2（O57zh4e の組み立て・試験の前。厳しくする向きだけ）：G2 の (4) の球種を 'cu' から 'cv' に直した（PT_N にカーブは 'cv'。前の版は差し込みが無く、
 //       (4) の 9 つの形が「試されていない」で落ちていた）。(4) のカウントは setup の条件（2 ストライク未満・3 ボール未満）の中で 初球・0-1・1-0・1-1・2-1。
-//    G2 に (5) tsu_secondary_setup の finishSame（TSU-13。{pitch}＝{finishPitch}。adapted の条件で前の 2 球がいるカウント 8 つ）と、
-//       (6) finishDiff（TSU-01・NIS-01・TAN-05 の {finishPitch} が要求の球種と違う。tan_finish・nis_finish は 2 ストライクの 4 つ、tsu_weapon は 12 のカウント全部）を足した。
+//    G2 に (5) tsu_secondary_setup の finishSame（TSU-13。{pitch}＝{finishPitch}。adapted の条件で 2 ストライクの 4 つ。D44 の追記の審査の前は 8 つ）と、
+//       (6) finishDiff（TSU-01・NIS-01・TAN-05 の {finishPitch} が要求の球種と違う。tan_finish は 0-2・1-2〔審査の前は 2 ストライクの 4 つ〕、nis_finish は 2 ストライクの 4 つ、tsu_weapon は 12 のカウント全部）を足した。
 //       選んだ文が hF・hW にかからないこと。足した 10 規則の形が全部とおること。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
@@ -480,12 +480,14 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     const CA = (b, s) => { const a = ['cnt=' + b + '-' + s]; if (s === 2) a.push('two'); if (b === 3) a.push('three'); if (s > b) a.push('ahead'); if (b > s) a.push('behind'); if (!b && !s) a.push('first'); return a; };
     for (const code of ['tan_setup', 'tan_tunnel_setup', 'seq_finish_reserve']) for (const [b, s] of [[1, 1], [2, 1]])
       one(code, 'fin' + b + s, prg2Facts({ side: 'R', req: ['cv', 7], ag: ['cv', 7], before: [b, s] }, null), CA(b, s), undefined, { L: { pitch: PT_N.cv, finishPitch: PT_N.cv, zone: lvCourse(7, 'R') }, filled: true });
-    // (5) TSU-13 の finishSame（{pitch}＝{finishPitch}＝スライダー）。adapted は前の 2 球がいるので、カウントの合計が 2 以上
-    for (const [b, s] of [[1, 1], [2, 0], [0, 2], [2, 1], [1, 2], [2, 2], [3, 1], [3, 2]])
+    // (5) TSU-13 の finishSame（{pitch}＝{finishPitch}＝スライダー）。adapted（直前の指定でない 2 球が「空振りか見逃し → ファウルか打球」）のときはかならず 2 ストライク
+    //   （D44 の追記の審査〔審査_D44追記.txt〕で 1035 の式を確かめた。前は 1-1・2-0・2-1・3-1 もふくめていた）
+    for (const [b, s] of [[0, 2], [1, 2], [2, 2], [3, 2]])
       one('tsu_secondary_setup', 'fin' + b + s, prg2Facts({ side: 'R', req: ['sl', 7], ag: ['sl', 7], before: [b, s] }, null), CA(b, s), undefined, { L: { pitch: PT_N.sl, finishPitch: PT_N.sl, zone: lvCourse(7, 'R') }, filled: true });
-    // (6) finishDiff：{finishPitch}＝フォーク、要求の球種＝ストレート。tan_finish（reached）・nis_finish（two）は 2 ストライク、tsu_weapon（knownWeapon）は全部のカウント
+    // (6) finishDiff：{finishPitch}＝フォーク、要求の球種＝ストレート。tan_finish（reached）は 0-2・1-2、nis_finish（two）は 2 ストライクの 4 つ、tsu_weapon（knownWeapon）は全部のカウント
+    //   reached は「直前の指定でない球の計画の意図が布石（b<2・s<2 でしか付かない）で、いま 2 ストライク」なので、指定の球をはさまなければ b は 1 以下（D44 の追記の審査。G3 の CNDC と同じ）
     const C12 = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0], [3, 1], [3, 2]];
-    for (const [code, cs] of [['tan_finish', C12.filter(c => c[1] === 2)], ['nis_finish', C12.filter(c => c[1] === 2)], ['tsu_weapon', C12]]) for (const [b, s] of cs)
+    for (const [code, cs] of [['tan_finish', C12.filter(c => c[1] === 2 && c[0] <= 1)], ['nis_finish', C12.filter(c => c[1] === 2)], ['tsu_weapon', C12]]) for (const [b, s] of cs)
       one(code, 'diff' + b + s, prg2Facts({ side: 'R', req: ['st', 7], ag: ['st', 7], before: [b, s] }, null), CA(b, s), undefined, { L: { pitch: PT_N.st, finishPitch: PT_N.fk, zone: lvCourse(7, 'R') }, filled: true });
     return out; })()`);
   put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7 && Object.keys(g2.d44By).length === 10, g2);   // D44 の追記：6 規則（side_avoid_hot・agree_reject_risky・tsu・tan_setup・tan_tunnel_setup・seq_finish_reserve）の足した形が全部とおる。D44 の追記 2：tsu_secondary_setup・tan_finish・nis_finish・tsu_weapon を足して 10 規則

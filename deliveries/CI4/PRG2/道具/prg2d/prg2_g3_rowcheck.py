@@ -22,7 +22,7 @@ rules = json.loads(src[i + len('const FINAL_RULES='):j + 1])
 COND = {r[0]: r[4] or [] for r in rules}
 CNDC = {'first': lambda b, s, n: n == 1, 'two': lambda b, s, n: s == 2, 'three': lambda b, s, n: b == 3, 'full': lambda b, s, n: b == 3 and s == 2,
         'ahead': lambda b, s, n: s > b, 'ballsAhead': lambda b, s, n: b > s, 'setup': lambda b, s, n: s < 2 and b < 3,
-        'reached': lambda b, s, n: s == 2 and n > 1, 'adapted': lambda b, s, n: n > 2}
+        'reached': lambda b, s, n: s == 2 and b <= 1 and n > 1, 'adapted': lambda b, s, n: s == 2 and n > 2}   # D44 の追記の審査：prg2_g3.js の CNDC と同じ
 res = {'files': [], 'rows': 0, 'reasons': 0, 'checked': 0, 'bad': 0, 'viaAnchor': 0, 'viaAnchorBad': 0, 'byCond': collections.Counter(), 'badByCond': collections.Counter(), 'noRule': 0, 'ex': []}
 for gz in gzs:
     nr = 0

@@ -55,7 +55,9 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   const eq = (a, b) => a[0] === b[0] && a[1] === b[1];
   const COND = { pitchOnly: (q, a) => !eq(q, a) && q[1] === a[1], zoneOnly: (q, a) => !eq(q, a) && q[0] === a[0], catcherRetain: (q, a) => eq(q, a), agreeAlt: (q, a) => !eq(q, a), maxRounds: (q, a, rj) => rj === 2 };
   const CNDC = { first: (b, s, n) => n === 1, two: (b, s) => s === 2, three: (b, s) => b === 3, full: (b, s) => b === 3 && s === 2, ahead: (b, s) => s > b, ballsAhead: (b, s) => b > s,
-    setup: (b, s) => s < 2 && b < 3, reached: (b, s, n) => s === 2 && n > 1, adapted: (b, s, n) => n > 2, runner: (b, s, n, mask) => mask !== 0 };
+    setup: (b, s) => s < 2 && b < 3, reached: (b, s, n) => s === 2 && b <= 1 && n > 1, adapted: (b, s, n) => s === 2 && n > 2, runner: (b, s, n, mask) => mask !== 0 };
+  // D44 の追記の審査（2026-12-09）：reached は 1035 で「直前の指定でない球の計画の意図が布石（setup かつ urgent でない＝b<2・s<2。urgent＝pressure||b>=2||s===2）で、いま 2 ストライク」。
+  //   G3 は前の球が指定の球の形を掃かない（前の球＝布石の球）ので、いまの b は 1 以下。adapted は直前の指定でない 2 球が「空振りか見逃し → ファウルか打球」なので、いまかならず 2 ストライク。
   const condOK = (R, b, s, n, mask) => (R.rule[4] || []).every(c => !CNDC[c] || CNDC[c](b, s, n, mask));
   const CNTS = [[0, 0], [0, 1], [1, 1], [2, 0], [0, 2], [1, 2], [2, 2], [3, 1], [3, 2]];
   const agOK = (R, q, a, rj) => (R.rule[4] || []).every(c => !COND[c] || COND[c](q, a, rj)) && (!(R.rule[5] || []).includes('alt') || !eq(q, a));

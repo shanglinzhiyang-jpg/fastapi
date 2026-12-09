@@ -1,0 +1,56 @@
+{
+ "files": [
+  [
+   "h1.games.jsonl.gz",
+   41692
+  ],
+  [
+   "h2.games.jsonl.gz",
+   41540
+  ],
+  [
+   "h3.games.jsonl.gz",
+   43474
+  ],
+  [
+   "h4.games.jsonl.gz",
+   42536
+  ],
+  [
+   "h5.games.jsonl.gz",
+   40788
+  ],
+  [
+   "h6.games.jsonl.gz",
+   39842
+  ],
+  [
+   "h7.games.jsonl.gz",
+   40900
+  ],
+  [
+   "h8.games.jsonl.gz",
+   41297
+  ]
+ ],
+ "rows": 332069,
+ "reasons": 987173,
+ "checked": 121825,
+ "bad": 0,
+ "viaAnchor": 29564,
+ "viaAnchorBad": 0,
+ "byCond": {
+  "setup": 70847,
+  "ahead": 5220,
+  "two": 27777,
+  "ballsAhead": 4205,
+  "first": 12191,
+  "three": 1177,
+  "full": 19,
+  "reached": 293,
+  "adapted": 96
+ },
+ "badByCond": {},
+ "noRule": 0,
+ "ex": []
+}
