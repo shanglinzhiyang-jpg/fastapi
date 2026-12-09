@@ -1,0 +1,69 @@
+# 1035 の条件の式（headless172g/engine.js から写した。読むだけ。書いた時刻は commit を見ること）
+## ci4Facts（CI4 の記録の行から 1035 の条件を作る式。engine.js 109332〜109365 行）
+function ci4Facts(x, h, G, first) {
+  const l = h.last, v = h.prev, b = num(x.before && x.before[0]), s = num(x.before && x.before[1]), n = num(x.n) - 1, bit = num(x.mask), outs = num(x.outs), diff = num(x.diff), inn = num(x.inn), bottom = !!x.bt, side = x.side;
+  const close = inn >= 7 && Math.abs(diff) <= 2, pressure = close || bit === 7, last = !!l, lastTake = last && !l.sw, whiff = l?.k === 'swing', foul = l?.k === 'foul', miss = last && !l.ok, sparse = h.n < 5, samples = h.n >= 4, lastFast = l?.t === 'st';
+  const forecast = h.plan, cnt = h.count[b * 3 + s], bz10 = h.byZone[10], bz9 = h.byZone[9], bt = l ? h.byType[l.t] : null;
+  const F = { always: true, first: n === 0, sparse, two: s === 2, three: b === 3, full: b === 3 && s === 2, ahead: s > b, ballsAhead: b > s, c00: !b && !s, c01: !b && s === 1, c02: !b && s === 2, c10: b === 1 && !s, c11: b === 1 && s === 1, c12: b === 1 && s === 2, c22: b === 2 && s === 2, c30: b === 3 && !s, c32: b === 3 && s === 2, samples,
+    fastRead: h.fastSw >= 3 && h.fastSw * 2 > h.sw, breakRead: h.sw >= 4 && h.fastSw * 3 < h.sw, innerRead: h.innerSw >= 3 && h.innerSw * 2 > h.sw, outerRead: h.outerSw >= 3 && h.outerSw * 2 > h.sw, lowRead: h.lowSw >= 3 && h.lowSw * 2 > h.sw, slowRead: h.slowSw >= 3 && h.slowSw * 2 > h.sw,
+    last, whiff, foul, lateFast: lastFast && l.motion === 'late', earlySlow: last && !lastFast && l.motion === 'early', hardFoul: foul && !!l.hard, miss, repeatedMiss: miss && !!v && !v.ok,
+    whiffs: h.sw >= 4 && h.whiffs / h.sw > .25, lastFast, lastFork: l?.t === 'fk', runFast: lastFast && v?.t === 'st', lastSlider: l?.t === 'sl', lastCurve: l?.t === 'cv', lastChange: l?.t === 'ch',
+    prevInner: last && finalInner(l.z, side), prevOuter: last && finalOuter(l.z, side), prevHigh: last && finalHigh(l.z), prevLow: last && finalLow(l.z), success: !!l && (whiff || l.k === 'strike'), repeatGood: !!v && l.t === v.t && l.ok && v.ok,
+    repeated: h.repeat >= 2, cycle: !!h.cycle, finishOuter: !!forecast && finalOuter(forecast.endZ, side), lastOK: !!l && l.ok, lastGround: l?.result === 'GO',
+    // CI4 第1段.2 B-1：abort・missedSetup・investigated は 1035（FinalFacts の引数の順）と1つずれて読んでいた（work/ci4b/factmap.py）。1035 と同じ式にした。
+    //   priorOutside（計画の終わりのコースが 9 以上）を足した。investigated は 1035 では h.attempt で、記録からは作れないので「記録では決まらない」（undefined）。
+    abort: !!l && l.hyp === '布石' && (!l.ok || l.k === 'ball' || l.k === 'foul'), missedSetup: miss && l.hyp === '布石', investigated: undefined, priorOutside: !!forecast && forecast.endZ >= 9, reached: !!l && l.ok && l.hyp === '布石' && s === 2,
+    pressure, close, big: diff >= 3, behind: diff < 0, early: inn <= 3, tieLate: inn >= 7 && diff === 0, oneLead: diff === 1, walkoff: bottom && inn >= 9 && diff >= 0 && ci4Pop(bit) > diff, urgent: pressure || b >= 2 || s === 2,
+    empty: bit === 0, runner: !!bit, scoring: !!(bit & 6), firstBase: !!(bit & 1), second: !!(bit & 2), secondOnly: bit === 2, third: !!(bit & 4), loaded: bit === 7, firstThird: bit === 5, dp: !!(bit & 1) && outs < 2,
+    noneOut: outs === 0, oneOut: outs === 1, twoOut: outs === 2, beforeTwo: outs < 2, tying: diff > 0 && ci4Pop(bit) >= diff,
+    abs: G.flags ? G.flags.aiStrikeJudge === 'abs' : undefined,
+    countSample: num(cnt && cnt.n) >= 3, countAdapt: s === 2 && h.twoN >= 3 && Math.abs(h.twoSw / h.twoN - (h.sw || 0) / Math.max(1, h.n)) > .15,
+    adapted: !!v && v.t === l.t && (v.k === 'swing' || v.k === 'strike') && (l.k === 'foul' || l.k === 'inplay'), lostWeak: !!l && (l.k === 'foul' || l.k === 'inplay') && h.repeat >= 2 && samples,
+    lowAvoid: bz10[0] >= 3 && h.lowChase / bz10[0] < .25, highChase: bz9[0] >= 3 && h.highChase / bz9[0] > .35, chaseRecovered: !!v && l.z === 10 && v.z === 10 && !l.sw && !v.sw && h.lowChase > 0,
+    speedAdapt: !!v && l.t === v.t && !!v.motion && l.motion !== v.motion && l.k === 'inplay', checkSwing: l?.motion === 'check',
+    // 打球の向き（l.dir）は、打球の記録（flight）があるときだけ記録で決まる（無いときは結果の duelDirection で、記録に無い）
+    foulKnown: !foul ? false : l.fl ? !!l.dir : undefined, foulPull: !foul ? false : l.fl ? l.dir === 'pull' : undefined, foulOppo: !foul ? false : l.fl ? l.dir === 'oppo' : undefined, foulUnknown: !foul ? false : l.fl ? !l.dir : undefined,
+    hardContact: !!l && !!l.hard, softContact: l?.k === 'inplay' && !!l.soft, takeCenter: lastTake && l.z === 4, lastTake, lastCalled: l?.k === 'strike', missedWhiff: whiff && miss,
+    velocityLoss: !!l && !!bt && bt[0] >= 3 && l.vel + 2 < bt[3] / bt[0], newPitcher: !!G.lastArm[x.team] && G.lastArm[x.team] !== x.p, knownWish: !!G.publicP[x.p],
+    attack: h.mode === 'attack', caution: h.mode === 'caution', steady: !h.modeChanged, modeChanged: !!h.modeChanged, runnerChanged: !!forecast && (forecast.bit !== bit || forecast.outs !== outs),
+    variedSuccess: !!v && l.t === v.t && l.k !== v.k && (!!l.soft || whiff) && h.repeat >= 2 };
+  // 合意の段階の事実（finalNegotiate）：A＝最初のサイン（要求の理由の候補から分かるときだけ）、F＝合意、top＝捕手の要求、alt＝投手の第1希望
+  const shook = num(x.reject) > 0, ag = x.ag, req = x.req, alt = x.prop, A = first, change = A ? !ci4Eq(A, ag) : undefined;
+  Object.assign(F, { catcherRetain: shook && ci4Eq(ag, req) && !ci4Eq(ag, alt), agreeEdge: shook && ci4Eq(ag, alt) && ag[1] < 9 && ag[1] !== 4, maxRounds: num(x.reject) === 2,
+    zoneOnly: A ? shook && change && A[0] === ag[0] : undefined, pitchOnly: A ? shook && change && A[1] === ag[1] : undefined, agreeAlt: A ? shook && change && ci4Eq(ag, alt) : undefined,
+    rejectCommand: A ? shook && change && ci4Eq(ag, alt) && x.why === 'control' : undefined, rejectQuality: A ? shook && change && ci4Eq(ag, alt) && x.why === 'form' : undefined, rejectRead: A ? shook && change && ci4Eq(ag, alt) && x.why === 'read' : undefined });
+  return F;
+}
+
+## finalFacts（1035 FINAL の本体の条件。engine.js 1489〜1519 行）
+function finalFacts(st,o,policy){
+  const h=st.finalHistory,l=h.last,v=h.prev,p=h.prior,b=st.cnt.b,s=st.cnt.s,n=st.cnt.n,bit=st.bit,outs=st.outs,
+    obs=st.duel.obs,pair=st.pair,ps=st.pitcher,a=st.prof,side=st.side,types=ps.types,sig=st.duel.publicSignature;
+  const old=!!p&&st.faced>1,last=!!l,lastTake=last&&!l.sw,whiff=l?.k==='swing',foul=l?.k==='foul',miss=last&&!l.ok,
+    priorHit=old&&['1B','2B','3B','HR'].includes(p.result),first=n===0,sparse=h.n<5,setup=s<2&&b<3&&types.length>1,
+    samples=h.n>=4,stable=pair.n>=4&&pair.misses<.39,wild=pair.n>=3&&pair.misses>.57,
+    fastRunner=!!(bit&1)&&!(bit&2)&&num(st.ctx.P(st.bases?.[0]?.id)?.spd)>=65,
+    pressure=st.close||bit===7,weapon=types[sig],dropWeapon=['fk','sk','ch'].includes(weapon),
+    lowObs=h.byZone[10],highObs=h.byZone[9],scalar=(col,i)=>col[i][0]>=4?col[i][1]/col[i][0]:null,ump=st.g.final.ump;
+  const record=st.mem.personal,priorData=!!record.hasPrior,aged=record.year!=null&&record.year<st.ctx.S?.y;
+  const count=h.count?.[b*3+s],forecast=h.plan,changed=!!forecast&&(forecast.bit!==bit||forecast.outs!==outs);
+  const seenWeak=st.est.some(e=>e[3]>=3&&e[1]<.31),hot=st.est.some(e=>e[3]>=3&&e[1]>.43);
+  const w=pair.condition[sig],lastFast=l?.t==='st',prevWeapon=l?.t===weapon,weaponLoss=pair.samples[sig]>=3&&w<-.13;
+  const cue=st.g.final.publicP?.[st.p.id],umpTotal=ump.reduce((sum,r)=>sum+r[0],0);
+  const skill=st.prof.skill,release=st.g.final.environment,field=policy.shift||'normal';
+  const plan=st.g.final.plan[st.F.T.id]||'auto',defSig=[field,num(st.F.defSubN)].join('|');
+  const priorCount=old&&h.priorCounts?.[b*3+s],weakSample=h.byType[weapon];
+  let max=0,min=Infinity,minId=-1,countRisk=0,centerMin=Infinity,forkMin=Infinity,safeMin=Infinity,second=Infinity;
+  for(let i=0;i<o.targets.length;i++){
+    const x=o.targets[i],val=st.g.finalWork.target[i*10+9];
+    if(val<min){second=min;min=val;minId=i;}else if(val<second)second=val;
+    max=Math.max(max,val);
+    if(x.z===4)centerMin=Math.min(centerMin,val);
+    if(finalHigh(x.z)&&x.t==='fk')forkMin=Math.min(forkMin,val);
+    if(x.z!==4&&!(finalHigh(x.z)&&x.t==='fk'))safeMin=Math.min(safeMin,val);
+    if(val-min>AI1035.budget)countRisk++;
+  }
+  // ヒステリシスの遷移はコミット時に一度だけ確定する。
+  const attack=h.mode==='attack',caution=h.mode==='caution',reach=!!l&&l.ok&&l.hyp==='布石'&&s===2;
+  return new FinalFacts(h,l,v,old?p:null,b,s,bit,outs,side,sig,weapon,plan,defSig,forecast,priorCount,min,minId,max,safeMin,centerMin,forkMin,true,first,sparse,s===2,b===3,b===3&&s===2,s>b,b>s,!b&&!s,!b&&s===1,!b&&s===2,b===1&&!s,b===1&&s===1,b===1&&s===2,b===2&&s===2,b===3&&!s,b===3&&s===2,samples,seenWeak,hot,st.est.some((e,i)=>i%13===4&&e[3]>=3&&e[1]>.43),h.fastSw>=3&&h.fastSw*2>h.sw,h.sw>=4&&h.fastSw*3<h.sw,h.innerSw>=3&&h.innerSw*2>h.sw,h.outerSw>=3&&h.outerSw*2>h.sw,h.lowSw>=3&&h.lowSw*2>h.sw,h.slowSw>=3&&h.slowSw*2>h.sw,obs.n>=4&&obs.sw/obs.n<.45,obs.first>=3&&obs.firstSW/obs.first<.4,obs.first>=3&&obs.firstSW/obs.first>.58,last,whiff,foul,lastFast&&l.motion==='late',last&&!lastFast&&l.motion==='early',foul&&l.hard,lastTake&&l.edge,lastTake&&l.edge&&v&&!v.sw&&v.edge,types.length>0,stable,wild,miss,miss&&!!v&&!v.ok,miss&&pair.samples[types.indexOf(l.t)]>=2,!!v&&l.ok&&!v.ok&&pair.samples[types.indexOf(l.t)]>=2,num(st.b.pow,50)>=65,num(st.b.con,50)>=62&&st.b.con>st.b.pow,h.sw>=4&&h.whiffs/h.sw>.25,st.F.pc>=78,weaponLoss,pair.samples[sig]>=2&&w>.02,num(st.p.age,28)<=24,wild||weaponLoss,lastFast,l?.t==='fk',lastFast&&v?.t==='st',l?.t==='sl',l?.t==='cv',l?.t==='ch',last&&finalInner(l.z,side),last&&finalOuter(l.z,side),last&&finalHigh(l.z),last&&finalLow(l.z),!!l&&(whiff||l.k==='strike'),!!v&&l.t===v.t&&l.ok&&v.ok,!wild&&(!h.innerSw||h.innerSw<h.sw*.4),h.repeat>=2,!!h.cycle,setup,dropWeapon,!!forecast&&finalOuter(forecast.endZ,side),weapon!=='st',weapon==='st',!!l&&l.ok,prevWeapon,l?.result==='GO',old,priorHit,old&&p.k==='swing',priorHit&&p.ok&&p.quality!=null&&p.quality<.012,old&&!p.sw&&finalLow(p.z)&&p.t!=='st',old&&p.hyp==='布石',!!forecast&&forecast.endZ>=9,!!l&&l.hyp==='布石'&&(!l.ok||l.k==='ball'||l.k==='foul'),miss&&l.hyp==='布石',reach,h.attempt,sparse||(!seenWeak&&h.n<12),seenWeak&&h.n>=8,pressure,st.close,st.diff>=3,st.diff<0,st.inn<=3,st.inn>=7&&st.diff===0,st.diff===1,st.bottom&&st.inn>=9&&st.diff>=0&&finalPop(bit)>st.diff,pressure||b>=2||s===2,bit===0,!!bit,!!(bit&6),!!(bit&1),!!(bit&2),bit===2,!!(bit&4),bit===7,bit===5,!!(bit&1)&&outs<2,outs===0,outs===1,outs===2,outs<2,fastRunner,!!(bit&1)&&num(st.ctx.P(st.bases?.[0]?.id)?.spd,60)<45,st.diff>0&&finalPop(bit)>=st.diff,st.defense>.53,st.defense<.39,abv(st.p,'gb')>=58,abv(st.p,'gb')<=42,field!=='normal',field,field==='dp',field==='in',field==='of_deep',!!forecast&&forecast.defSig!==defSig,num(a.field.blk,50)>=60,num(a.field.blk,50)<46,a.frame>=60,(st.g.catchers[st.cid]?.n||0)>95,scalar(ump,1)>.60,scalar(ump,0)>.60,scalar(ump,2)>.60||scalar(ump,3)>.60,scalar(ump,2)>.60,umpTotal>=10&&ump.reduce((n,r)=>n+r[1],0)/umpTotal<.3,umpTotal<6,!!st.g.final.umpChanged,st.g.final.flags.aiStrikeJudge==='abs',Number.isFinite(release.flyCarry)&&Math.abs(release.flyCarry)>.04,release.flyCarry,types.includes('fk'),dropWeapon,st.p.th==='L'||side==='L',!!st.duel.bunt||!!policy.bunt,st.Bt.phNew===st.b.id,st.faced>=2&&st.g.final.history.size>=9,st.nextBat!==0,!!st.F.T.pen&&st.F.T.pen.filter(id=>!st.F.used?.has(id)).length<=2,num(st.ctx.pfHR?.[st.bottom?"h":"a"],1)>1.02,priorData,aged,count?.n>=3,s===2&&h.twoN>=3&&Math.abs(h.twoSw/h.twoN-(h.sw||0)/Math.max(1,h.n))>.15,!!st.mem.comparable,!!v&&v.t===l.t&&(v.k==='swing'||v.k==='strike')&&(l.k==='foul'||l.k==='inplay'),!!l&&(l.k==='foul'||l.k==='inplay')&&h.repeat>=2&&samples,priorData&&st.est.some(e=>e[2]>.3&&Math.abs(e[1]-e[0])>.13),obs.away>=3&&obs.chase/obs.away>.28,obs.away>=3&&obs.chase/obs.away<.25,lowObs[0]>=3&&h.lowChase/lowObs[0]<.25,highObs[0]>=3&&h.highChase/highObs[0]>.35,!!v&&l.z===10&&v.z===10&&!l.sw&&!v.sw&&h.lowChase>0,!!v&&l.t===v.t&&v.motion&&l.motion!==v.motion&&l.k==='inplay',l?.motion==='check',foul&&!!l.dir,foul&&l.dir==='pull',foul&&l.dir==='oppo',foul&&!l.dir,!!l&&l.hard,l?.k==='inplay'&&l.soft,lastTake&&l.z===4,lastTake,l?.k==='strike',whiff&&miss,miss&&!!v&&!v.ok&&(Math.sign(l.dx)===Math.sign(v.dx)||Math.sign(l.dy)===Math.sign(v.dy)),miss&&l.z===4&&!!v&&v.z===4&&!v.ok,miss&&!!v&&!v.ok&&l.dx*v.dx>0&&l.dx*(st.p.th==='L'?-1:1)>.18,miss&&!!v&&!v.ok&&l.dx*v.dx>0&&l.dx*(st.p.th==='L'?1:-1)>.18,miss&&!!v&&l.dy*v.dy>.035,!!l&&h.byType[l.t]?.[0]>=3&&l.vel+2<h.byType[l.t][3]/h.byType[l.t][0],weaponLoss&&weapon!=='st',st.F.pit!==st.F.starter,!!st.g.final.lastArm?.[st.F.T.id]&&st.g.final.lastArm[st.F.T.id]!==st.p.id,pair.experience<.1&&pair.n<8,pair.experience>.1||pair.n>=10,!!cue,cue,attack,caution,!h.modeChanged,!!h.modeChanged,changed,seenWeak&&wild,weakSample?.[0]>=5&&weakSample[0]>.45*h.n,!!v&&l.t===v.t&&l.k!==v.k&&(l.soft||whiff)&&h.repeat>=2,types.length>2,second-min<.003,max-min>AI1035.budget,centerMin>min+.008,centerMin<=min+1e-10&&centerMin+.0001<safeMin,forkMin<=min+1e-10&&forkMin+.0001<safeMin,!!forecast&&forecast.end<o.targets.length&&st.g.finalWork.target[forecast.end*10+9]>min+AI1035.budget,setup&&st.g.finalWork.target[minId*10+7]>.10,skill);
+}
