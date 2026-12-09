@@ -39,7 +39,8 @@ const PRG2_WEAK = typeof WeakRef === 'function';
 function prg2RowsOf(M) { return M.ref ? M.ref.deref() : M.rows; }
 const PRG2_ST = { rows: 0, reasons: 0, changed: 0, kept: 0, fbSlots: 0, fbDict: 0, allExcluded: 0, live: 0, liveNoRef: 0, liveCut: 0, err: 0, newVariant: 0, newMeaning: 0, liveNoFacts: 0, exception: 0, fbSkip: 0, nearAvoid: 0, nearRep: 0, centerSkip: 0, tplFb: 0 };
 // 近い文の組の鍵（D18）：組に入る文面は組の代表、入らない文面は自分の ID。文と混ざらないよう頭に \u0001 を付ける
-function prg2NK(id) { return '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); }
+// PRG-2.2（計画 §10 D41 の C4）：鍵は辞書の索引の中に覚える（索引と一緒に捨てる。P12 のメモリの量りに入る）。値は前と同じ
+function prg2NK(id) { const C = prg2Index().nk; let k = C.get(id); if (k === undefined) { k = '\u0001' + ((typeof PRG2_NEAR !== 'undefined' && PRG2_NEAR[id]) || id); C.set(id, k); } return k; }
 // 表示の層で選ばない既存の文面（PRG-0 の P8 の審査の指摘。計画 §10 D16）：「ため」の二重（-3 型）・指す物が後ろにしか無い「その／異なる／代わりに」で始まる（-2 型）。
 // 文面は辞書と記録に残す（消さない）。記録の文面に固定する A（record）と、候補がほかに無いときは記録の文のまま出す。
 const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2']);
@@ -49,6 +50,8 @@ function prg2SetPref(v) { try { if (typeof localStorage !== 'undefined') localSt
 function prg2Mode() { try { return typeof window !== 'undefined' && window.__PRG2_MODE === 'record' ? 'record' : 'select'; } catch (e) { return 'select'; } }
 function prg2On() { return !prg2Off() && prg2Pref() === 'new'; }
 function prg2Fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+// D41（C4）：FNV-1a の続き（prg2FnvAdd(prg2Fnv(a), b) === prg2Fnv(a + b)）。理由ごとに同じ頭（行・段）を1回だけ数える
+function prg2FnvAdd(h, s) { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 let PRG2_IDX = null;
 function prg2Index() {
   if (PRG2_IDX) return PRG2_IDX;
@@ -67,7 +70,7 @@ function prg2Index() {
     if (String(v.meaningId).startsWith('R.')) { const L = newR.get(v.meaningId) || []; L.push(o); newR.set(v.meaningId, L); } else { const M = newM.get(v.meaningId); if (M) M.vars.push(o); } }
   // D30（速さ）：mutex の逆の索引（意味 ID → その ID を mutex に持つ意味の集まり）。「使った意味のどれかが、この意味を mutex に持つ」を集まりの照らしにする（前と同じ答え）
   const mrev = new Map(); for (const o of newM.values()) for (const z of o.mutex) { const S0 = mrev.get(z) || new Set(); S0.add(o.id); mrev.set(z, S0); }
-  Object.assign(PRG2_IDX, { newR, anchor, newM, mrev, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)) });
+  Object.assign(PRG2_IDX, { newR, anchor, newM, mrev, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)), nk: new Map(), cap: new Map() });   // D41：nk＝近い文の鍵、cap＝記録の文の照らしの控え（4,096 まで）
   return PRG2_IDX;
 }
 // 記録の文を文面に照らして、差し込みの値を読みもどす（D4）。同じ差し込みが2回出る文面は、2回目を前の値で照らす
@@ -146,11 +149,17 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   const base = { meaningId: 'R.' + code, variantId: r ? r.template : null, phase, actor: phase === 'agreement' ? 'P' : 'C', text: orig, orig, ok: false, why: null, cand: 0, excluded: false, near: false };
   const R = X.rules.get(code), T = r ? X.tpl.get(r.template) : null;
   if (!R || !T || T.rule !== R.rule) { PRG2_ST.fbDict++; return { ...base, why: 'dict' }; }
-  const lab = prg2Capture(T, orig);
-  if (!lab || prg2Fill(T.text, lab) !== orig) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
+  // D41（C4）：同じ文面・同じ記録の文の照らし（差し込みの読みもどしと、当てなおして同じ文になるか）は控えから読む（答えは前と同じ。lab は読むだけ）
+  const ck = T.id + '\u0000' + orig; let cv = X.cap.get(ck);
+  if (cv === undefined) { const l0 = prg2Capture(T, orig); cv = l0 && prg2Fill(T.text, l0) === orig ? l0 : null; if (X.cap.size >= 4096) X.cap.clear(); X.cap.set(ck, cv); }
+  const lab = cv;
+  if (!lab) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   // PRG-2（計画 §10 D26）：新しい文面（新・新2）は、差し込んだあとの文が中央の名前（中央・真ん中）をふくむ時は候補にしない（legacy の自動の中央の合意で「ど真ん中へ」と出ていた。PRG-1 の P5）。
   //   既存の 1035 の文面はそのまま（記録の文と同じ物を出せる）。中央の主張は記録の文だけに残る
-  const cands = [], add = (mid, id, text, L) => { const t = prg2Fill(text, L); if (t == null) return; if (X.newIds.has(id) && PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; } cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2Fnv(rowId + '|' + phase + '|' + mid + '|' + id + '|' + PRG2_DICT) }); };
+  // D41（C4）：点数の頭（行・段）は1回だけ数える。既存の文面（中央の照らしをしない物）は、文が要るときに当てる（差し込みの値は前に照らしてあるので当てそこなわない）
+  const h0 = prg2FnvAdd(0x811c9dc5, rowId + '|' + phase + '|'), tx = x => x.t != null ? x.t : (x.t = prg2Fill(x.src, x.L));
+  const cands = [], add = (mid, id, text, L) => { if (!X.newIds.has(id)) { cands.push({ id, m: mid, t: null, src: text, L, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }
+    const t = prg2Fill(text, L); if (t == null) return; if (PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; } cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };
   let skipped = 0;
   for (const tp of R.rule[6]) { const V = X.tpl.get(tp[0]); if (!V.slots.every(k => lab[k] != null)) continue; if (mode !== 'record' && PRG2_SKIP_TPL.has(V.id)) { skipped++; continue; } if (mode !== 'record' && prg2TplFb(V.id, lab, rc)) { skipped++; PRG2_ST.tplFb++; continue; } add(base.meaningId, V.id, V.text, lab); }
   // PRG-1：同じ規則の新しい文面と、この規則にむすんだ新しい意味の文面（requires が全部成り立ち、差し込みの値がある物。新しい意味は段が同じで forbids が成り立たない物）
@@ -168,12 +177,13 @@ function prg2Reason(r, rowId, hist, mode, rc) {
   if (!cands.length) { if (skipped) { PRG2_ST.fbSkip++; return { ...base, why: 'skip' }; } PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
   let pick = null, excluded = false;
   if (mode === 'record') pick = cands.find(x => x.id === T.id) || null;
-  else { cands.sort((a, b) => a.h - b.h || (a.id < b.id ? -1 : 1)); const free = x => !hist.has(x.t) && !(usedT && usedT.has(x.t)), p0 = cands.find(free) || null;
+  else { cands.sort((a, b) => a.h - b.h || (a.id < b.id ? -1 : 1)); const free = x => !hist.has(tx(x)) && !(usedT && usedT.has(tx(x))), p0 = cands.find(free) || null;
     // 近い文（D18）：直前8行に同じ組の文面が出ていない物を先に。無ければ文字の完全一致だけを避ける（今までの選び方）
     pick = cands.find(x => free(x) && !hist.has(x.k)) || p0; if (p0 && pick !== p0) PRG2_ST.nearAvoid++;
     // 全部除かれるときは、その規則の文面（R.）の点数の小さい物（同じ行で出た文はなるべく避ける。別の意味にすりかえない）
-    if (!pick) { pick = cands.find(x => x.m === base.meaningId && !(usedT && usedT.has(x.t))) || cands.find(x => x.m === base.meaningId) || null; excluded = true; PRG2_ST.allExcluded++; } }
+    if (!pick) { pick = cands.find(x => x.m === base.meaningId && !(usedT && usedT.has(tx(x)))) || cands.find(x => x.m === base.meaningId) || null; excluded = true; PRG2_ST.allExcluded++; } }
   if (!pick) { PRG2_ST.fbSlots++; return { ...base, why: 'slots' }; }
+  tx(pick);
   if (usedT) usedT.add(pick.t); if (usedM && pick.m !== base.meaningId) usedM.add(pick.m);
   if (pick.m !== base.meaningId) PRG2_ST.newMeaning++; if (X.newIds.has(pick.id)) PRG2_ST.newVariant++;
   if (pick.t !== orig) PRG2_ST.changed++; else PRG2_ST.kept++;

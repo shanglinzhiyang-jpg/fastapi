@@ -1,0 +1,4 @@
+variantId	meaningId	text	tier	form	tone	requires
+R.ahead_attack/201	R.ahead_attack	ストライク先行で追い込んだので、主導権を握ったまま{pitch}で勝負を決めにいく。	standard	状況から	状況重視	two
+R.pitch_fork_high_avoid/201	R.pitch_fork_high_avoid	{pitch}は高めに浮くと長打を浴びやすいので、低めへ要求する。	standard	状況から	状況重視	reqLow
+R.pitch_fork_high_avoid/202	R.pitch_fork_high_avoid	追い込んでいても{pitch}は低めに要求する。高めに残れば長打を浴びるおそれがあるからだ。	standard	条件つき	実行重視	reqLow,two

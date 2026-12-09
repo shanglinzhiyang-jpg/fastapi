@@ -1,0 +1,5 @@
+辞書/新3（PRG-2.2、辞書 prg2-d2.2。計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §10 D40・D41）
+- 上書き_D40.tsv：新・新2 の文面に forbids を足す（action forbids）か、登録から外す（action drop）。組み立て（道具/prg2c/prg2_build3.py）が門の前に当てる。
+- 文面_D40.tsv：2 ストライクで使える R.ahead_attack の文面（requires two。「早めに追い込む」と言わない）と、
+  R.pitch_fork_high_avoid の文面（requires reqLow。差し込みの球種がフォークでも「代わりに」と言わない）。作ったのはまとめ役。門と、作った本人でない審査役の審査を通す。
+- 書いた時刻はファイルの保存の時刻（git の commit）を見ること。

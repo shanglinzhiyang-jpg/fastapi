@@ -1,0 +1,7 @@
+==> call 07:59:33
+EXIT call 0 08:03:06
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"call","seed":601,"year":2004,"ms":210716,"cpuMs":247212,"steps":140,"games":140,"calls":140,"callMs":4590,"saveBytes":15599002}
+==> nocall 08:03:06
+EXIT nocall 0 08:06:13
+PRG0_PERF {"hd":"headless172b","what":"time","mode":"nocall","seed":601,"year":2004,"ms":184115,"cpuMs":217172,"steps":140,"games":140,"calls":0,"callMs":0,"saveBytes":15599002}
+PROF-DONE

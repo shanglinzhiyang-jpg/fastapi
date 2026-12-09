@@ -1,0 +1,21 @@
+variantId	action	value	why
+R.seq_vertical_same_speed/23	forbids	reqHigh	P15 指摘1：前の球が高めで要求も高めのときに「高さの異なる」と出ていた（計画 D40）
+R.seq_vertical_same_speed/24	forbids	reqLow	P15 指摘1：前の球が低めで要求も低めのときに「高さを変える」と出ていた（計画 D40）
+R.seq_same_pitch_new_height/23	forbids	reqHigh	P15 指摘1：前の球が高めで要求も高めのときに「別の高さ」と出ていた（計画 D40）
+R.seq_same_pitch_new_height/24	forbids	reqLow	P15 指摘1：前の球が低めで要求も低めのときに「別の高さ」と出ていた（計画 D40）
+S.tan_height/1	forbids	reqHigh	P15 指摘1：前の球が高めで要求も高めのときに「高さを変える」と出ていた（計画 D40）
+S.tan_height/2	forbids	reqLow	P15 指摘1：前の球が低めで要求も低めのときに「高さを変えていく」と出ていた（計画 D40）
+R.seq_horizontal_same_height/23	forbids	reqInner	横の「反対側」も高さと同じ形にそろえる（計画 D40）。前の球が内角で要求も内角のときは出さない
+R.agree_limit_fallback/102	forbids	kept,zoneOnly	P15：「見直した{pitch}」は球種が変わったと読める。要求のまま（kept）・球種が同じ（zoneOnly）のときは出さない（計画 D40）
+R.agree_limit_fallback/103	forbids	kept,zoneOnly	P15：「{pitch}を選び直して」は球種が変わったと読める。要求のまま・球種が同じのときは出さない（計画 D40）
+R.agree_reject_risky/101	forbids	kept	P15：「別の候補の{pitch}」は要求のまま（kept）のときに食いちがう（計画 D40）
+R.agree_reject_risky/102	forbids	kept	P15：「別候補の{pitch}」は要求のまま（kept）のときに食いちがう（計画 D40）
+G.limit_pitch/1	forbids	kept,zoneOnly	門 版7(25)：「球種だけ変えた」の文面。意味の requires（pitchOnly）と同じ向きで、文面にも書く
+G.limit_zone/3	forbids	kept,pitchOnly	門 版7(25)：「コースを変えて」の文面。意味の requires（zoneOnly）と同じ向きで、文面にも書く
+R.ahead_attack/102	forbids	two	P15 指摘3：2 ストライクで「早めに次のストライクを取る」と出ていた（計画 D40）
+G.limit_kept/3	drop		門 版7(25) の語「選び直し」を持つが、意味 G.limit_kept は要求のまま（kept）なので forbids kept と両立しない。文面ごと外す
+G.risk_kept/101	drop		O57zh4b の P8 の不自然：「その案は」の指す物が前に無い（計画 D40）
+R.count_22_walk_tradeoff/103	drop		O57zh4b の P8 の不自然：「並行カウント」（計画 D40）
+R.seq_horizontal_same_height/24	drop		O57zh4b の P8 の不自然：何の反対側かが後ろの文にしか無い（計画 D40）
+S.tan_samecount/2	drop		O57zh4b の P8 の不自然：「異なるスライダー」（計画 D40）
+S.ito_command/4	drop		P15 指摘8(d)：試合では出ない。ito_command の目的 same は「!!l&&t===l.t」で、1035 は打席が変わると h.last を空にする（初球は l が無い）。O57zh4b の 8 シーズンで ito_command は 954 回発火し、初球は 0 回
