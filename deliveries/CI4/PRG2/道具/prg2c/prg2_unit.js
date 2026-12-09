@@ -12,6 +12,15 @@
 //    V1 文面の forbids：forbids を持つ新しい文面ごとに、requires だけなら選ばれ、forbids の原子を 1 つ足すと選ばれない（原子ごと）。行の事実が無い時も選ばれない。
 //    T1 既存の文面の条件つきの除外（PRG2_TPL_FB）：COUNT-02-1〜5 は 2 ストライク（原子 two）で選ばれず、two が無ければ選ばれる。XPITCH-06-1・-3 は差し込みの球種がフォークの時は選ばれず、
 //       ほかの球種なら選ばれる。記録に固定（record）では除かない。
+//  ・PRG-2.2 の D43（O57zh4d の前に足した。計画 §10 D43）：
+//    A1 の首振りの 5 場面（req ['st',3]・左右の欄なし）に、D40 で足した原子 reqOuter を足した（D40 の前に書いた期待で、O57zh4c の前の試しで A1 が不合格だった。原子の作りは変えていない）。
+//    G1 文の主張の照らし PRG2_CLAIM：高さ・左右は全部のコースの組と左右と段（要求・合意）で、試験の側が 1035 の区間の finalHigh・finalLow・finalInner・finalOuter で帯（H・M・L／内・中・外）を出し、
+//       同じ帯の時だけ除く。前の球が無い時は除かない。合意の「別の候補・球種を変え・コースを変え・球種だけ・コースだけ」は要求と合意の組 4 つで照らし、要求の段では除かない。
+//       2 ストライクの「早めに追い込み」、「代わりにフォーク」と「代わりに{pitch}」（差し込みがフォークの時だけ）。語の形（否定の「変えず」は主張にしない）。
+//       既存の文面（主張が 1 つだけの物。主張 1・2・4・128。合意の段で 8・16 だけの文面は辞書に無い）で、同じ帯なら選ばれず（同じ規則に主張の無い文面があればそれが選ばれ、無ければ除いた印 skip）、
+//       ちがう帯なら選ばれる。記録に固定（record）では除かない。
+//    G2 代わりの文面の足りぐあい：照らしで除く文面を持つ規則ごとに、前の球の結果 4 つ（空振り・見逃し・ファウル・ボール）で同じ帯の行を作り、
+//       その規則の意味（またはその規則にむすんだ意味）の文で、主張が食いちがわない物が選ばれる（記録の文にもどらない）。read_low は要求が高め、abe_ahead は 2 ストライク、agree_reject_risky は要求のまま（首振り 1・2）。
 // node prg2_unit.js <headlessDir> <out.json>
 // --- 以下は prg1_unit.js の説明 ---
 // CI4 PRG2 PRG-1：単体の試験（U・F は PRG-0 の prg0_unit.js を写した物）と PRG-1 の足し（計画 §6 U・P4、§10 D11・D13・D13 の追記）。
@@ -197,11 +206,11 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       ['2球見送りでもコースがちがう', { side: 'R' }, { t: 'st', z: 9, k: 'ball', az: 9 }, { t: 'st', z: 10, k: 'ball', az: 10 }, null, ['prevType=st', 'prevHigh', 'prevResult=ball']],
       ['打者が代わった', { b: 'y', p: 'p' }, null, null, { b: 'x', p: 'p' }, ['newBatter']],
       ['投手が代わった', { b: 'x', p: 'q' }, null, null, { b: 'x', p: 'p' }, ['newPitcher']],
-      ['首振り1・要求のまま', { reject: 1, req: ['st', 3], ag: ['st', 3] }, null, null, null, ['reject=1', 'kept']],
-      ['首振り1・球種だけ', { reject: 1, req: ['st', 3], ag: ['sl', 3] }, null, null, null, ['reject=1', 'pitchOnly']],
-      ['首振り2・コースだけ', { reject: 2, req: ['st', 3], ag: ['st', 6] }, null, null, null, ['reject=2', 'maxRounds', 'zoneOnly']],
-      ['首振り1・両方ちがう', { reject: 1, req: ['st', 3], ag: ['sl', 6] }, null, null, null, ['reject=1']],
-      ['首振り0', { reject: 0, req: ['st', 3], ag: ['st', 3] }, null, null, null, ['reject=0']],
+      ['首振り1・要求のまま', { reject: 1, req: ['st', 3], ag: ['st', 3] }, null, null, null, ['reject=1', 'kept', 'reqOuter']],
+      ['首振り1・球種だけ', { reject: 1, req: ['st', 3], ag: ['sl', 3] }, null, null, null, ['reject=1', 'pitchOnly', 'reqOuter']],
+      ['首振り2・コースだけ', { reject: 2, req: ['st', 3], ag: ['st', 6] }, null, null, null, ['reject=2', 'maxRounds', 'zoneOnly', 'reqOuter']],
+      ['首振り1・両方ちがう', { reject: 1, req: ['st', 3], ag: ['sl', 6] }, null, null, null, ['reject=1', 'reqOuter']],
+      ['首振り0', { reject: 0, req: ['st', 3], ag: ['st', 3] }, null, null, null, ['reject=0', 'reqOuter']],
       ['出し手 捕手', { source: 'C' }, null, null, null, ['src=C']],
       ['監督の指定は原子にしない', { forced: true, exception: 'MANUAL' }, null, null, null, []] ];
     const bad = []; for (const [nm, x, pv, pv2, lt, want] of C) { const got = [...prg2Atoms(x, pv, pv2, lt)].sort(), w = [...want].sort(); if (JSON.stringify(got) !== JSON.stringify(w)) bad.push({ nm, got, want: w }); }
@@ -349,6 +358,73 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
     for (const id of ['XPITCH-06-1', 'XPITCH-06-3']) { one(id, 'フォーク', ['cnt=0-0'], true); one(id, PT_N.st, ['cnt=0-0'], false); }
     return out; })()`);
   put('T1_template_conditional_exclusion', t1.n === 14 && t1.neg === 7 && t1.pos === 7 && t1.rec === 14 && !t1.bad.length, t1);
+  // G1（D43）：文の主張と行の事実の照らし PRG2_CLAIM（表示だけ）
+  const g1 = E(`(() => { const X = prg2Index(), out = { n: 0, badN: 0, bad: [], words: 0, integ: 0, integSkip: 0, rec: 0 }, chk = (nm, got, want) => { out.n++; if (!!got !== !!want) { out.badN++; if (out.bad.length < 12) out.bad.push({ nm, got: !!got, want: !!want }); } };
+    const bad = (t, F, ph, fill) => prg2ClaimBad(prg2ClaimMask(X, t), F, ph, fill || (() => t));
+    const vb = z => finalHigh(z) ? 'H' : finalLow(z) ? 'L' : 'M', hb = (z, sd) => finalInner(z, sd) ? 'I' : finalOuter(z, sd) ? 'O' : 'C';
+    // (a) 語の形
+    for (const [w, b] of [['別の高さ', 1], ['高さを変えて', 1], ['高さの異なる', 1], ['高さの違う', 1], ['高さの違い', 1], ['高さをずらして', 1], ['異なる高さ', 1], ['高さを変えず', 0], ['高さをずらさず', 0],
+        ['反対側', 2], ['逆側', 2], ['逆サイド', 2], ['反対のコース', 2], ['別の候補', 4], ['別候補', 4], ['選び直し', 4], ['見直した', 4], ['球種を変えて', 8], ['球種を変えず', 0], ['コースを変えて', 16], ['コースを変えず', 0],
+        ['球種だけ', 8 | 32], ['コースだけ', 16 | 64], ['早めに追い込む', 128], ['追い込みにいく', 128], ['追い込みに行く', 128], ['代わりにフォーク', 256], ['代わりに{pitch}', 512], ['低めを使う', 0]]) { out.words++; const m = prg2ClaimMask(X, 'ここは' + w + '。'); if (m !== b) { out.badN++; out.bad.push({ w, m, want: b }); } }
+    // (b) 高さ・左右：全部のコースの組・左右・段
+    const HT = '前の球と別の高さを使う。', ST = '前の球と反対側を使う。';
+    for (const sd of ['R', 'L']) for (let pz = 0; pz <= 12; pz++) for (let z = 0; z <= 12; z++) for (const ph of ['request', 'agreement']) {
+      const o = (z + 4) % 13, x = ph === 'request' ? { side: sd, req: ['st', z], ag: ['sl', o] } : { side: sd, req: ['sl', o], ag: ['st', z] }, F = prg2Facts(x, { z: pz });
+      chk('H ' + [sd, pz, z, ph], bad(HT, F, ph), vb(pz) === vb(z)); chk('S ' + [sd, pz, z, ph], bad(ST, F, ph), hb(pz, sd) === hb(z, sd)); }
+    // (c) 前の球が無い・行の事実が無い
+    chk('no prev H', bad(HT, prg2Facts({ side: 'R', req: ['st', 0] }, null), 'request'), false); chk('no prev S', bad(ST, prg2Facts({ side: 'R', req: ['st', 0] }, null), 'request'), false); chk('no facts H', bad(HT, null, 'request'), false);
+    // (d) 合意の主張：要求と合意の組 4 つ
+    const AG = { '別の候補を選んだ。': [1, 0, 0, 0], '球種を変えて投げる。': [1, 0, 1, 0], 'コースを変えて投げる。': [1, 1, 0, 0], '球種だけを変える。': [1, 0, 1, 1], 'コースだけを変える。': [1, 1, 0, 1] };
+    const PAIRS = [[['st', 3], ['st', 3]], [['st', 3], ['sl', 3]], [['st', 3], ['st', 7]], [['st', 3], ['sl', 7]]];
+    for (const t in AG) PAIRS.forEach(([rq, ag], i) => { const F = prg2Facts({ side: 'R', req: rq, ag }, null); chk('AG ' + t + i, bad(t, F, 'agreement'), AG[t][i]); chk('AG req ' + t + i, bad(t, F, 'request'), false); });
+    // (e) 2 ストライク・フォーク
+    const TW = '早めに追い込みにいく。'; chk('two 1-2', bad(TW, prg2Facts({ side: 'R', before: [1, 2] }, null), 'request'), true); chk('two 1-1', bad(TW, prg2Facts({ side: 'R', before: [1, 1] }, null), 'request'), false); chk('two none', bad(TW, prg2Facts({ side: 'R' }, null), 'request'), false);
+    chk('fork', bad('代わりにフォークを使う。', null, 'request'), true); chk('fork slot fk', bad('代わりに{pitch}を使う。', null, 'request', () => '代わりにフォークを使う。'), true); chk('fork slot cv', bad('代わりに{pitch}を使う。', null, 'request', () => '代わりにカーブを使う。'), false);
+    // (f) 既存の文面（主張が 1 つだけの物）を prg2Reason で：同じ帯は選ばれない・ちがう帯は選ばれる・記録に固定は変えない
+    const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: PT_N.st, zone: lvCourse(5, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール1ストライク', outs: '一死', runners: '走者なし', inning: '5回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
+    const ruleOf = T => [...X.rules.keys()].find(k => X.rules.get(k).rule === T.rule);
+    const lowZ = [...Array(13).keys()].find(z => vb(z) === 'L'), outZ = [...Array(13).keys()].find(z => hb(z, 'R') === 'O' && vb(z) === 'H'), inZ = [...Array(13).keys()].find(z => hb(z, 'R') === 'I' && vb(z) === 'H');
+    // 合意の段で主張が「球種を変え」「コースを変え」だけの既存の文面は無い（8・16 は (d) だけで照らす）。同じ規則に主張の無い文面がある物を先に選ぶ（同じ帯の時にその文が選ばれることも見る）
+    const fit = T => !X.newIds.has(T.id) && !PRG2_SKIP_TPL.has(T.id) && T.slots.every(k => L[k] != null), plain = T => X.rules.get(ruleOf(T)).rule[6].some(tp => tp[0] !== T.id && fit(X.tpl.get(tp[0])) && prg2ClaimMask(X, X.tpl.get(tp[0]).text) === 0);
+    out.alt = 0;
+    for (const bit of [1, 2, 4, 128]) { const okT = T => fit(T) && prg2ClaimMask(X, T.text) === bit && X.rules.get(ruleOf(T)).rule[6].length >= 2 && ((bit & 28) ? X.rules.get(ruleOf(T)).rule[3] === 'agreement' : true);
+      const T = [...X.tpl.values()].find(T => okT(T) && plain(T)) || [...X.tpl.values()].find(okT), hasAlt = !!T && plain(T); if (hasAlt) out.alt++;
+      if (!T) { out.badN++; out.bad.push({ bit, why: 'no template' }); continue; }
+      const code = ruleOf(T), ph = X.rules.get(code).rule[3] === 'agreement' ? 'agreement' : 'request', lab = {}; for (const k of T.slots) lab[k] = L[k];
+      const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: ph }, hist = { has: t => t !== orig };
+      const mk = isBad => { const z0 = bit === 2 ? inZ : 0, zt = isBad ? z0 : (bit === 1 ? lowZ : bit === 2 ? outZ : z0);
+        const x = (bit & 28) ? { side: 'R', req: isBad ? ['st', 3] : ['st', 3], ag: isBad ? ['st', 3] : ['sl', 7] } : ph === 'agreement' ? { side: 'R', req: ['sl', (zt + 4) % 13], ag: ['st', zt] } : { side: 'R', req: ['st', zt], ag: ['sl', (zt + 4) % 13] };
+        if (bit === 128) x.before = isBad ? [0, 2] : [0, 1]; return prg2Facts(x, (bit & 3) ? { z: z0 } : null); };
+      const go = (F, mode) => prg2Reason(r, 'G1:' + T.id, hist, mode, { atoms: new Set(), slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
+      const Fb = mk(true), Fo = mk(false), ob = go(Fb, 'select'), oo = go(Fo, 'select'), orb = go(Fb, 'record'); out.integ++;
+      if (!ob.ok) { if (ob.why === 'skip' && !hasAlt) out.integSkip++; else { out.badN++; out.bad.push({ bit, id: T.id, why: 'not ok ' + ob.why, hasAlt }); } }
+      else if (ob.variantId === T.id) { out.badN++; out.bad.push({ bit, id: T.id, why: 'picked although claim is false' }); }
+      else if (bad(ob.text, Fb, ph)) { out.badN++; out.bad.push({ bit, id: T.id, why: 'picked text also false', got: ob.variantId }); }
+      if (oo.variantId !== T.id) { out.badN++; out.bad.push({ bit, id: T.id, why: 'not picked although claim is true', got: oo.variantId, w: oo.why }); }
+      if (orb.variantId === T.id && orb.text === orig) out.rec++; else { out.badN++; out.bad.push({ bit, id: T.id, why: 'record mode changed' }); } }
+    return out; })()`);
+  put('G1_claim_guard', g1.n > 1300 && g1.words === 29 && g1.integ === 4 && g1.rec === 4 && g1.badN === 0, g1);
+  // G2（D43）：代わりの文面の足りぐあい（照らしで既存の文面を除く行でも、その規則の意味の、主張の食いちがわない文が選ばれる）
+  const g2 = E(`(() => { const X = prg2Index(), out = { n: 0, ok: 0, byRule: {}, badN: 0, bad: [] };
+    const bad = (t, F, ph) => prg2ClaimBad(prg2ClaimMask(X, t), F, ph, () => t);
+    const L = { pitch: 'カーブ', prevPitch: 'スライダー', finishPitch: PT_N.st, zone: lvCourse(0, 'R'), pitcher: '山田 太郎' }, RS = { count: '1ボール2ストライク', outs: '一死', runners: '走者なし', inning: '5回表', agPitch: PT_N.st, agZone: lvCourse(0, 'R') };
+    const one = (code, tag, F, atoms, wantM) => { const R = X.rules.get(code); if (!R) { out.badN++; out.bad.push({ code, why: 'no rule' }); return; } const ph = R.rule[3] === 'agreement' ? 'agreement' : 'request';
+      for (const tp of R.rule[6]) { const T = X.tpl.get(tp[0]); if (!T.slots.every(k => L[k] != null) || !bad(T.text, F, ph) && !(prg2ClaimMask(X, T.text) & 256)) continue;
+        const lab = {}; for (const k of T.slots) lab[k] = L[k]; const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: ph };
+        const o = prg2Reason(r, 'G2:' + code + tag + T.id, { has: () => false }, 'select', { atoms: new Set(atoms), slots: RS, usedT: new Set(), usedM: new Set(), facts: F }); out.n++; out.byRule[code] = (out.byRule[code] || 0) + 1;
+        if (!o.ok) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'fallback to record text: ' + o.why }); continue; }
+        if (!(wantM ? wantM(o.meaningId) : true) || wantM === undefined && !(o.meaningId === 'R.' + code || (X.anchor.get(code) || []).some(M => M.id === o.meaningId))) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'other meaning', got: o.meaningId }); continue; }
+        if (bad(o.text, F, ph)) { out.badN++; out.bad.push({ code, tag, id: T.id, why: 'picked text false', got: o.variantId }); continue; }
+        out.ok++; } };
+    const same = (pz, z, k) => prg2Facts({ side: 'R', req: ['st', z], ag: ['st', z], before: [1, 1] }, { z: pz });
+    for (const code of ['height_avoid_hot', 'side_avoid_hot', 'seq_vertical_same_speed', 'tan_height', 'seq_same_pitch_new_height']) for (const k of ['swing', 'strike', 'foul', 'ball']) {
+      const F = same(0, 0), atoms = ['prevResult=' + k, 'prevHigh', 'prevInner', 'prevType=sl', 'reqHigh', 'reqInner', 'cnt=1-1'];
+      one(code, k, F, atoms); }
+    one('read_low', 'H', same(1, 0), ['reqHigh', 'prevHigh', 'prevResult=ball', 'prevType=sl', 'cnt=1-1']);
+    one('abe_ahead', 'two', prg2Facts({ side: 'R', req: ['st', 8], ag: ['st', 8], before: [0, 2] }, null), ['cnt=0-2', 'two', 'ahead', 'reqLow']);
+    for (const [rj, at] of [[1, ['reject=1', 'kept']], [2, ['reject=2', 'maxRounds', 'kept']]]) one('agree_reject_risky', 'kept' + rj, prg2Facts({ side: 'R', req: ['st', 3], ag: ['st', 3], before: [1, 1], reject: rj }, null), [...at, 'cnt=1-1'], () => true);
+    return out; })()`);
+  put('G2_safe_variant_coverage', g2.n >= 20 && g2.ok === g2.n && g2.badN === 0 && Object.keys(g2.byRule).length >= 7, g2);
   const all = Object.entries(res).filter(([, v]) => v);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');
