@@ -53,6 +53,8 @@ function prg2NK(id) { const C = prg2Index().nk; let k = C.get(id); if (k === und
 const PRG2_LAST_CONDS = new Set(['abort', 'adapted', 'armMiss', 'chaseRecovered', 'checkSwing', 'directional', 'driftCenter', 'earlySlow', 'edgeTake', 'edgeTakeTwice', 'foul', 'foulKnown', 'foulOppo', 'foulPull', 'foulUnknown', 'gloveMiss', 'hardContact', 'hardFoul', 'last', 'lastCalled', 'lastChange', 'lastCurve', 'lastFast', 'lastFork', 'lastGround', 'lastOK', 'lastSlider', 'lastTake', 'lastWild', 'lateFast', 'lostWeak', 'miss', 'missedSetup', 'missedWhiff', 'prevHigh', 'prevInner', 'prevLow', 'prevOuter', 'prevWeapon', 'reached', 'recovery', 'repeatGood', 'repeatedMiss', 'runFast', 'softContact', 'speedAdapt', 'success', 'takeCenter', 'variedSuccess', 'velocityLoss', 'verticalMiss', 'whiff']);
 // D46 の (B)：1035 の「緩い球」（目的 slow の定義 m[0] ≤ −8。PT_M は読むだけ）。球種が分からない・PT_M に無い時は false（照らせない＝候補にしない）
 function prg2Slow(t) { const M = typeof PT_M !== 'undefined' ? PT_M : null, m = M && t ? M[t] : null; return !!m && m[0] <= -8; }
+// D46 の追記：前の球の語（門 版9 (g6) の PREV6_RX＝prg2_gate2 の PREV_RX3＋足した語と同じ。単体試験で門の語と照らす）
+const PRG2_PREV_WORDS = /前の球|前球|直前の|直前に|1球前|一球前|ひとつ前|一つ前|1つ前|前の投球|前の1球|前の一球|さっきの球|先ほどの球|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから/;
 const PRG2_SKIP_TPL = new Set(['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2', 'XSEQ-01-1', 'XSEQ-01-2', 'XSEQ-01-3', 'TSU-13']);
 function prg2Off() { try { return typeof window !== 'undefined' && !!window.__PRG2_OFF; } catch (e) { return false; } }
 function prg2Pref() { try { return typeof localStorage !== 'undefined' && localStorage.getItem('dotnpb_prg2') === '1035' ? '1035' : 'new'; } catch (e) { return 'new'; } }
@@ -80,7 +82,11 @@ function prg2Index() {
     if (String(v.meaningId).startsWith('R.')) { const L = newR.get(v.meaningId) || []; L.push(o); newR.set(v.meaningId, L); } else { const M = newM.get(v.meaningId); if (M) M.vars.push(o); } }
   // D30（速さ）：mutex の逆の索引（意味 ID → その ID を mutex に持つ意味の集まり）。「使った意味のどれかが、この意味を mutex に持つ」を集まりの照らしにする（前と同じ答え）
   const mrev = new Map(); for (const o of newM.values()) for (const z of o.mutex) { const S0 = mrev.get(z) || new Set(); S0.add(o.id); mrev.set(z, S0); }
-  Object.assign(PRG2_IDX, { newR, anchor, newM, mrev, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)), nk: new Map(), cap: new Map(), ts: new Map(), cm: new Map() });   // D41：nk＝近い文の鍵、cap＝記録の文の照らしの控え（4,096 まで）
+  // D46 の追記（(C) の直し）：前の球を言う新しい文面＝requires（意味の requires をふくむ）に前の球の原子があるか、文に前の球の語（門 版9 (g6) の PREV6_RX と同じ語）がある物。
+  //   前の球を読む条件の規則で表示の前の球が指定の球のとき、この集まりの文面だけを候補にしない（前の球を言わない文面は残す。全部外すと記録の文にもどるため）
+  const prevA = a => /^prev(?:Type|Result)=/.test(a) || ['prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'prevMissed', 'samePrevTake2'].includes(a), prevClaim = new Set();
+  for (const v of PRG2_NEW_VARIANTS) { const M = newM.get(v.meaningId), rq = [...split(v.requires), ...(M ? M.req : [])]; if (rq.some(prevA) || PRG2_PREV_WORDS.test(v.text)) prevClaim.add(v.variantId); }
+  Object.assign(PRG2_IDX, { prevClaim, newR, anchor, newM, mrev, newIds: new Set(PRG2_NEW_VARIANTS.map(v => v.variantId)), nk: new Map(), cap: new Map(), ts: new Map(), cm: new Map() });   // D41：nk＝近い文の鍵、cap＝記録の文の照らしの控え（4,096 まで）
   return PRG2_IDX;
 }
 // 記録の文を文面に照らして、差し込みの値を読みもどす（D4）。同じ差し込みが2回出る文面は、2回目を前の値で照らす
@@ -254,7 +260,7 @@ function prg2Reason(r, rowId, hist, mode, rc) {
     if (!X.newIds.has(id)) { let ks = X.ts.get(text); if (ks === undefined) { ks = [...String(text).matchAll(/\{(\w+)\}/g)].map(m => m[1]); if (X.ts.size >= 4096) X.ts.clear(); X.ts.set(text, ks); } if (!ks.every(k => L[k] != null)) return;
       if (cm && prg2ClaimBad(cm, F(), phase, () => prg2Fill(text, L))) { skipped++; PRG2_ST.claimSkip++; return; }
       cands.push({ id, m: mid, t: null, src: text, L, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); return; }
-    if (lastDep && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }
+    if (lastDep && X.prevClaim.has(id) && F() && F().pF) { skipped++; PRG2_ST.claimSkip++; PRG2_ST.lastForced++; return; }   // D46 の追記：前の球を言う新しい文面だけ
     const t = prg2Fill(text, L); if (t == null) return; if (PRG2_CENTER_RE.test(t)) { PRG2_ST.centerSkip++; return; }
     if (cm && prg2ClaimBad(cm, F(), phase, () => t)) { skipped++; PRG2_ST.claimSkip++; return; }
     cands.push({ id, m: mid, t, k: prg2NK(id), h: prg2FnvAdd(h0, mid + '|' + id + '|' + PRG2_DICT) }); };

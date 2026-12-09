@@ -1,0 +1,26 @@
+variantId	meaningId	text	tier	form	tone	requires	forbids
+R.change_to_break/331	R.change_to_break	ストライク先行のうちに、変化球の{pitch}を選んで打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.change_to_break/332	R.change_to_break	{count}でボール先行だが、変化球の{pitch}を選んで攻める。	standard	条件つき	実行重視	behind	two
+R.change_to_break/333	R.change_to_break	{count}の並行カウントで、変化球の{pitch}を使っていく。	standard	条件つき	実行重視	cnt=1-1	
+R.change_to_break/334	R.change_to_break	{count}の勝負どころで、変化球の{pitch}を選んで勝負する。	standard	条件つき	実行重視	cnt=2-2	
+R.outside_to_inside/331	R.outside_to_inside	ストライク先行のこのカウントで、内角のコースを選んで攻めていく。	standard	目的から	実行重視	ahead	
+R.outside_to_inside/332	R.outside_to_inside	{count}でボール先行だが、内角のコースを選んで攻めていく。	standard	条件つき	実行重視	behind	two
+R.outside_to_inside/333	R.outside_to_inside	{count}の並行カウントで、内角のコースを選んで攻める。	standard	条件つき	実行重視	cnt=1-1	
+R.outside_to_inside/334	R.outside_to_inside	{count}の勝負どころで、内角のコースを選んで勝負する。	standard	条件つき	実行重視	cnt=2-2	
+R.early_swing/331	R.early_swing	ストライク先行のうちに、緩い球を選んでタイミングを外しにいく。	standard	目的から	実行重視	ahead	
+R.early_swing/332	R.early_swing	{count}でボール先行だが、緩い球を選んでタイミングを外す。	standard	条件つき	実行重視	behind	two
+R.early_swing/333	R.early_swing	{count}の並行カウントで、緩い球を使ってタイミングを外す。	standard	条件つき	実行重視	cnt=1-1	
+R.early_swing/334	R.early_swing	{count}の勝負どころで、緩い球を選んでタイミングを外しにいく。	standard	条件つき	実行重視	cnt=2-2	
+R.slow_again/331	R.slow_again	ストライク先行のうちに、球速の遅い球で攻めて打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.slow_again/332	R.slow_again	{count}でボール先行だが、球速の遅い球を選んで攻めていく。	standard	条件つき	実行重視	behind	two
+R.slow_again/333	R.slow_again	{count}の並行カウントで、球速の遅い球を選んで攻める。	standard	条件つき	実行重視	cnt=1-1	
+R.slow_again/334	R.slow_again	{count}の勝負どころで、球速の遅い球で打ち取りにいく。	standard	条件つき	実行重視	cnt=2-2	
+R.change_to_break/322	R.change_to_break	3ボールになっても、前の球のチェンジアップのあとは変化球で攻める。	standard	条件つき	状況重視	prevType=ch,three	
+R.outside_to_inside/322	R.outside_to_inside	3ボールになっても、内角を選んで攻める。前の球は外角に投げている。	standard	条件つき	状況重視	prevOuter,three	
+R.pitch_new_reliever_unknown/313	R.pitch_new_reliever_unknown	{count}から、救援の投手の状態を確かめるため、制球しやすい{pitch}を選ぶ。	standard	条件つき	状況重視	behind	two
+R.pitch_new_reliever_unknown/314	R.pitch_new_reliever_unknown	{count}で、救援の投手の状態を確かめるため、制球しやすい{pitch}を使う。	standard	条件つき	状況重視	cnt=1-1	
+R.pitch_new_reliever_unknown/315	R.pitch_new_reliever_unknown	{count}、救援の投手の状態を確かめるため、制球しやすい{pitch}で勝負する。	standard	条件つき	状況重視	cnt=2-2	
+R.bat_pinch_hitter/311	R.bat_pinch_hitter	ストライク先行のうちに、事前の評価で有効とされる{pitch}をこの打者に使う。	standard	目的から	実行重視	ahead	
+R.bat_pinch_hitter/312	R.bat_pinch_hitter	{count}でボール先行だが、事前の評価で有効とされる{pitch}を選ぶ。	standard	条件つき	状況重視	behind	two
+R.bat_pinch_hitter/313	R.bat_pinch_hitter	{count}の並行カウントで、事前の評価で有効とされる{pitch}を使う。	standard	条件つき	状況重視	cnt=1-1	
+R.bat_pinch_hitter/314	R.bat_pinch_hitter	{count}の勝負どころで、事前の評価で有効とされる{pitch}で勝負する。	standard	条件つき	状況重視	cnt=2-2	

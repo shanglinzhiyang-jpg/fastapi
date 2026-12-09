@@ -55,7 +55,8 @@ COMPOUND5 = (('rejectedRisk', 'reject=1', 'kept'),)   # (条件, requires の原
 
 # (g6)・(g7)
 PREV_ATOMS = frozenset({'prevHigh', 'prevLow', 'prevInner', 'prevOuter', 'prevMissed', 'samePrevTake2'})
-PREV6_RX = re.compile(G2.PREV_RX3 + r'|直前|見せたあと|見せた後|見せておいた|続いている|続けて')
+# D46 の追記（試験の前・厳しくする向き）：「見せた緩い球のあとに」のように、見せた と あと の間に語をはさむ形と「見せてから」も前の球の語に数える
+PREV6_RX = re.compile(G2.PREV_RX3 + r'|直前|見せたあと|見せた後|見せておいた|続いている|続けて|見せた[^。]{0,12}(?:あと|後)|見せてから')
 OBS7_RX = re.compile(r'まだ(?:観測できていない|見えない|分からない|わからない)')
 REL7_RX = re.compile(REL_WORDS)
 TODAY7_RX = re.compile(r'(?:今日|当日|この日)の(?:状態|調子|出来)')
