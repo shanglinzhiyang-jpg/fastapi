@@ -56,6 +56,35 @@ R.agree_reject_risky/324	R.agree_reject_risky	{count}の平行カウントで、
 R.agree_reject_risky/325	R.agree_reject_risky	追い込んだ場面で投手が一度首を振ったが、出された代案は長打や四球の危険が大きいので、要求どおり{pitch}で合意する。	standard	状況から	実行重視	reject=1,two	
 R.tan_finish/311	R.tan_finish	{count}と追い込んだので、ここまでの布石を受けて、投手の主武器で勝負する。	standard	状況から	実行重視	cnt=0-2	
 R.tan_finish/312	R.tan_finish	{count}まで来たところで、ここまでの布石の仕上げとして、投手の主武器を使う。	standard	条件つき	状況重視	cnt=1-2	
+R.fast_to_fork/331	R.fast_to_fork	ストライク先行のうちに、落差のある{pitch}を選んで打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.fast_to_fork/332	R.fast_to_fork	{count}でボール先行だが、落差のある{pitch}を選んで攻める。	standard	条件つき	実行重視	behind	two
+R.fast_to_fork/333	R.fast_to_fork	{count}の平行カウントで、落差のある{pitch}を使っていく。	standard	条件つき	実行重視	cnt=1-1	
+R.fast_to_fork/334	R.fast_to_fork	{count}と追い込んだこの場面で、落差のある{pitch}を選んで勝負する。	standard	条件つき	実行重視	cnt=2-2	
+R.fork_to_fast/331	R.fork_to_fast	ストライク先行のうちに、{pitch}で押して打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.fork_to_fast/332	R.fork_to_fast	{count}でボール先行だが、{pitch}で押して攻める。	standard	条件つき	実行重視	behind	two
+R.fork_to_fast/333	R.fork_to_fast	{count}の平行カウントで、{pitch}で押していく。	standard	条件つき	実行重視	cnt=1-1	
+R.fork_to_fast/334	R.fork_to_fast	{count}と追い込んだこの場面で、{pitch}で押して勝負する。	standard	条件つき	実行重視	cnt=2-2	
+R.slider_to_fast/331	R.slider_to_fast	ストライク先行のうちに、{pitch}で力勝負を挑んで打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.slider_to_fast/332	R.slider_to_fast	{count}でボール先行だが、{pitch}で力勝負を挑む。	standard	条件つき	実行重視	behind	two
+R.slider_to_fast/333	R.slider_to_fast	{count}の平行カウントで、{pitch}の力勝負を選ぶ。	standard	条件つき	実行重視	cnt=1-1	
+R.slider_to_fast/334	R.slider_to_fast	{count}と追い込んだこの場面で、{pitch}で力勝負を挑む。	standard	条件つき	実行重視	cnt=2-2	
+R.curve_to_fast/331	R.curve_to_fast	ストライク先行のうちに、球速のある{pitch}を選んで打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.curve_to_fast/332	R.curve_to_fast	{count}でボール先行だが、球速のある{pitch}を選んで攻める。	standard	条件つき	実行重視	behind	two
+R.curve_to_fast/333	R.curve_to_fast	{count}の平行カウントで、球速のある{pitch}を使っていく。	standard	条件つき	実行重視	cnt=1-1	
+R.curve_to_fast/334	R.curve_to_fast	{count}と追い込んだこの場面で、球速のある{pitch}を選んで勝負する。	standard	条件つき	実行重視	cnt=2-2	
+R.fast_to_change/331	R.fast_to_change	ストライク先行のうちに、{pitch}で打者のタイミングを外しにいく。	standard	目的から	実行重視	ahead	
+R.fast_to_change/332	R.fast_to_change	{count}でボール先行だが、{pitch}で打者のタイミングを外す。	standard	条件つき	実行重視	behind	two
+R.fast_to_change/333	R.fast_to_change	{count}の平行カウントで、{pitch}を使って打者のタイミングを外す。	standard	条件つき	実行重視	cnt=1-1	
+R.fast_to_change/334	R.fast_to_change	{count}と追い込んだこの場面で、{pitch}で打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=2-2	
+R.inside_to_outside/331	R.inside_to_outside	ストライク先行のうちに、外角へ{pitch}を要求して打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.inside_to_outside/332	R.inside_to_outside	{count}でボール先行だが、外角へ{pitch}を要求して攻める。	standard	条件つき	実行重視	behind	two
+R.inside_to_outside/333	R.inside_to_outside	{count}の平行カウントで、外角へ{pitch}を要求する。	standard	条件つき	実行重視	cnt=1-1	
+R.inside_to_outside/334	R.inside_to_outside	{count}と追い込んだこの場面で、外角へ{pitch}を要求して勝負する。	standard	条件つき	実行重視	cnt=2-2	
+R.high_to_low/331	R.high_to_low	ストライク先行のうちに、低めへ{pitch}を要求して打ち取りにいく。	standard	目的から	実行重視	ahead	
+R.high_to_low/332	R.high_to_low	{count}でボール先行だが、低めへ{pitch}を要求して攻める。	standard	条件つき	実行重視	behind	two
+R.high_to_low/333	R.high_to_low	{count}の平行カウントで、低めへ{pitch}を要求する。	standard	条件つき	実行重視	cnt=1-1	
+R.high_to_low/334	R.high_to_low	{count}と追い込んだこの場面で、低めへ{pitch}を要求して勝負する。	standard	条件つき	実行重視	cnt=2-2	
+R.tan_finish/313	R.tan_finish	{count}と追い込んだこの場面で、布石を置く段階を終えて、投手の主武器で決めにいく。	standard	条件つき	実行重視	cnt=2-2	
 R.early_swing/335	R.early_swing	フルカウントでも、緩い球を選んで打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=3-2	
 R.slow_again/335	R.slow_again	フルカウントでも、球速の遅い球を選んで、この打者を打ち取りにいく。	standard	条件つき	実行重視	cnt=3-2	
 R.bat_pinch_hitter/315	R.bat_pinch_hitter	フルカウントで、事前の評価で有効とされる{pitch}を選んで勝負する。	standard	条件つき	状況重視	cnt=3-2	
@@ -65,3 +94,11 @@ R.tan_prior_count_reverse/316	R.tan_prior_count_reverse	フルカウントは前
 R.change_to_break/335	R.change_to_break	フルカウントで、変化球の{pitch}を選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
 R.outside_to_inside/335	R.outside_to_inside	フルカウントになったので、内角のコースを選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
 R.tsu_secondary_setup/324	R.tsu_secondary_setup	フルカウントでも、主武器とも第二の決め球ともちがう{pitch}を選んで、この打者と勝負する。	standard	条件つき	状況重視	cnt=3-2	
+R.fast_to_fork/335	R.fast_to_fork	フルカウントで、落差のある{pitch}を選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.fork_to_fast/335	R.fork_to_fast	フルカウントで、{pitch}で押して、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.slider_to_fast/335	R.slider_to_fast	フルカウントで、{pitch}の力勝負を挑んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.curve_to_fast/335	R.curve_to_fast	フルカウントで、球速のある{pitch}を選んで、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.fast_to_change/335	R.fast_to_change	フルカウントでも、{pitch}で打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=3-2	
+R.inside_to_outside/335	R.inside_to_outside	フルカウントで、外角へ{pitch}を要求して、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.high_to_low/335	R.high_to_low	フルカウントで、低めへ{pitch}を要求して、この打者と勝負する。	standard	条件つき	実行重視	cnt=3-2	
+R.tan_finish/314	R.tan_finish	フルカウントでも、布石を置く段階は終えたとみて、投手の主武器で勝負する。	standard	条件つき	実行重視	cnt=3-2	
