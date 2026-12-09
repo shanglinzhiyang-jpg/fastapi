@@ -1,0 +1,22 @@
+==> h0_ai1 14:09:04 others=[2]
+EXIT h0_ai1 0 end=14:09:15 others_end=[4]
+PRG2_SEASON headless172e strict 2004 601 call games=0 lost=10 rows=0 reasons=0 a=0 b=0/0 new=0(R 0・意味 0・S 0・O 0) newBad=0 iaEngOnly=0 firedV=0 center={"slot":0,"words":0,"rows":0,"zone4Slot":0} A=0,0 rep8=0/0/0 skipSel=0 p5=e0,0/side0,0/f0,0/g20,0/fork0,0/skip0 p9=0/0 e1=0,0,0,0 dictChk={"
+==> h1 14:09:15 others=[4]
+EXIT h1 0 end=14:13:36 others_end=[3]
+PRG2_SEASON headless172e strict 2004 601 call games=139 lost=1 rows=44190 reasons=118240 a=0 b=0/71950 new=46290(R 40759・意味 5531・S 2137・O 0) newBad=0 iaEngOnly=0 firedV=576 center={"slot":0,"words":0,"rows":44166,"zone4Slot":0} A=118240,0 rep8=1154/18265/106960 skipSel=0 p5=e0,0/side0,0/f1
+==> p2_nocall_new 14:13:36 others=[3]
+EXIT p2_nocall_new 0 end=14:17:01 others_end=[3]
+PRG2_SEASON headless172e strict 2004 601 nocall games=0 lost=0 rows=0 reasons=0 a=0 b=0/0 new=0(R 0・意味 0・S 0・O 0) newBad=0 iaEngOnly=0 firedV=0 center={"slot":0,"words":0,"rows":0,"zone4Slot":0} A=0,0 rep8=0/0/0 skipSel=0 p5=e0,0/side0,0/f0,0/g20,0/fork0,0/skip0 p9=0/0 e1=- dictChk=null ms
+==> p2_nocall_base 14:17:01 others=[3]
+EXIT p2_nocall_base 0 end=14:22:33 others_end=[3]
+PRG2_SEASON headless171f strict 2004 601 nocall games=0 lost=0 rows=0 reasons=0 a=0 b=0/0 new=0(R 0・意味 0・S 0・O 0) newBad=0 iaEngOnly=0 firedV=0 center={"slot":0,"words":0,"rows":0,"zone4Slot":0} A=0,0 rep8=0/0/0 skipSel=0 p5=e0,0/side0,0/f0,0/g20,0/fork0,0/skip0 p9=0/0 e1=- dictChk=null ms
+==> h2 14:22:33 others=[3]
+EXIT h2 0 end=14:29:38 others_end=[3]
+PRG2_SEASON headless172e legacy 2004 602 call games=140 lost=0 rows=44761 reasons=121973 a=0 b=0/87665 new=34308(R 32413・意味 1895・S 958・O 2) newBad=0 iaEngOnly=0 firedV=1118 center={"slot":0,"words":0,"rows":42924,"zone4Slot":118} A=121973,0 rep8=297/8232/111354 skipSel=0 p5=e2965,0/side119
+==> h3 14:29:38 others=[3]
+EXIT h3 0 end=14:36:30 others_end=[3]
+PRG2_SEASON headless172e strict 2007 602 call games=144 lost=0 rows=45493 reasons=132505 a=0 b=0/94746 new=37759(R 33643・意味 4116・S 946・O 4) newBad=0 iaEngOnly=0 firedV=1197 center={"slot":0,"words":0,"rows":45453,"zone4Slot":0} A=132505,0 rep8=241/9039/119349 skipSel=0 p5=e2908,0/side1074,
+==> h4 14:36:30 others=[3]
+EXIT h4 0 end=14:40:13 others_end=[3]
+PRG2_SEASON headless172e legacy 2007 601 call games=144 lost=0 rows=44553 reasons=129764 a=0 b=0/92906 new=36858(R 32870・意味 3988・S 945・O 6) newBad=0 iaEngOnly=0 firedV=1232 center={"slot":0,"words":0,"rows":42662,"zone4Slot":84} A=129764,0 rep8=252/8744/116566 skipSel=0 p5=e2446,0/side923,
+PRG2_LANE_A_DONE 14:40:13

@@ -1,0 +1,16 @@
+==> p2_same_hl 14:09:04 others=[2]
+EXIT p2_same_hl 0 end=14:21:40 others_end=[3]
+SAME-ALL PASS
+==> h5 14:21:40 others=[3]
+EXIT h5 0 end=14:26:10 others_end=[3]
+PRG2_SEASON headless172e strict 2011 601 call games=144 lost=0 rows=43411 reasons=119040 a=0 b=0/87198 new=31842(R 30229・意味 1613・S 776・O 2) newBad=0 iaEngOnly=0 firedV=1153 center={"slot":0,"words":0,"rows":43379,"zone4Slot":0} A=119040,0 rep8=177/7163/108381 skipSel=0 p5=e2467,0/side937,0
+==> h6 14:26:10 others=[3]
+EXIT h6 0 end=14:32:45 others_end=[3]
+PRG2_SEASON headless172e legacy 2011 602 call games=144 lost=0 rows=42495 reasons=113607 a=0 b=0/71677 new=41930(R 37012・意味 4918・S 1767・O 0) newBad=0 iaEngOnly=0 firedV=580 center={"slot":0,"words":0,"rows":40457,"zone4Slot":12} A=113607,0 rep8=858/15707/102613 skipSel=0 p5=e0,0/side0,0/f1
+==> h7 14:32:45 others=[3]
+EXIT h7 0 end=14:36:45 others_end=[3]
+PRG2_SEASON headless172e strict 2013 602 call games=140 lost=0 rows=42964 reasons=125066 a=0 b=0/87978 new=37088(R 33403・意味 3685・S 670・O 0) newBad=0 iaEngOnly=0 firedV=1164 center={"slot":0,"words":0,"rows":42908,"zone4Slot":0} A=125066,0 rep8=275/8019/114618 skipSel=0 p5=e2496,0/side889,0
+==> h8 14:36:45 others=[3]
+EXIT h8 0 end=14:40:32 others_end=[2]
+PRG2_SEASON headless172e legacy 2013 601 call games=140 lost=0 rows=43654 reasons=126978 a=0 b=0/89273 new=37705(R 33818・意味 3887・S 770・O 5) newBad=0 iaEngOnly=0 firedV=1175 center={"slot":0,"words":0,"rows":41631,"zone4Slot":92} A=126978,0 rep8=243/8167/116370 skipSel=0 p5=e2647,0/side895,
+PRG2_LANE_A2_DONE 14:40:32

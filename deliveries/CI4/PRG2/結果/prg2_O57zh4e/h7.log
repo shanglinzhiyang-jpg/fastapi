@@ -1,0 +1,3 @@
+heavy.sh: hl を待つ（見積もりの合計 6600 MiB＋4000／上限 13500・空き 9948 MiB・browser 1 big 0 zh 0 meas 0 hl 1）
+heavy.sh: hl を 17 秒待って始めた
+PRG2_SEASON headless172e strict 2013 602 call games=140 lost=0 rows=42964 reasons=125066 a=0 b=0/87978 new=37088(R 33403・意味 3685・S 670・O 0) newBad=0 iaEngOnly=0 firedV=1164 center={"slot":0,"words":0,"rows":42908,"zone4Slot":0} A=125066,0 rep8=275/8019/114618 skipSel=0 p5=e2496,0/side889,0/f12247,0/g248531,0/fork5522,0/skip0 p9=0/0 e1=40900,0,0,0 dictChk={"withForbids":16,"tsvMeanings":47,"tsvVariants":364,"engMeanings":47,"engVariants":364,"variantBad":0,"meaningBad":0,"existingTemplates":1035} ms=220854
