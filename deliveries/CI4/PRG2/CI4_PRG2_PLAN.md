@@ -634,3 +634,10 @@
 - 試運転（headless172d・2 試合・strict。門の表だけ prg2c_build に向けた写しの道具）：req 0/3760・actual 102/3760・offToCenter 102/3760、fp と fpAfterCenter は同じ（結果/prg2_O57zh4e/cs_smoke/cs_smoke_172d.json）。
 - 追記（同じく試験の前）：114r の中央の表を作るために O57zh4d の strict の 4 シーズンを命令を呼ばずに回しなおしたところ（指紋が元の季節と同じ）、leagueYear 2013 の季節はゲームの中の暦（plog の年）が 2004 のままで、`{year: 2013}` の getCenterStats が空だった。道具は「空なら年を指定せずに聞きなおす」に直し、聞いた年（yAsked）・答えの年（y）・記録のある年（years）を残す。判定の「空なら不合格」は変えない。
 - **D44 の追記 2 の審査**（結果/prg2_review/D44_追記2/審査_D44追記2.txt。作った本人でない審査役 1 人）：判定 fix。文面は事実の誤り 0・不自然 0・水増し 0（R.tsu_weapon/301・S.tsu_weapon/4 を外したこと・adapted の絞りは ok）。直し 1 点：布石の球と今の球の間に指定の球をはさむと 2-2・3-2 でも reached が立ちうる（8 シーズンで 0）のに、G3 はこの形を condOut（起こりえない形）に数えていた。→ prg2_g3.js で forcedOnly に分けて数え（掃かないのは同じ）、説明と 結果/prg2_O57zh4e/g3/README.txt を直した。単体の出力にも forcedOnly を出す。合格の線（G3 の bad 0）は変えない。任意の案（R.tsu_weapon/301 の「この打者への」を「この打席の」に）は取らなかった（審査役は ok と判定。文を変えると門と審査をやりなおすため）。
+
+### D44 の equiv の道具（O57zh4e の equiv を回す前に書いた。書いた時刻は commit を見ること。合格の線は D44 の追記のまま・厳しくする向きだけ）
+- 対照 headless172e0：道具/prg2d/prg2_ctrl_e0.py。O57zh4e の zzci4r の写しに、組み立てと同じ prg2_build3.py（土台 headless172d の engine・辞書の版の文字 prg2-d2.4）で 新・新2・新3 だけの辞書を書き（新4 を入れない）、PRG2_TPL_FB の finishSame・finishDiff の 2 行を外し、取りちがえの確かめの関数 prg2CtrlE0 を足す。headless172e を写し、写しの engine.js の中のその行だけを置きかえる（置きかえた行 5：PRG2_BUILD・PRG2_NEW_MEANINGS・PRG2_NEW_VARIANTS・FB の 2 行。PRG2_DICT と PRG2_NEAR は同じだった）。新しい文面は e 364・e0 349。試験のためだけで納品しない。
+  - 1 回目は棚卸し（結果/prg0/inventory.json）を読めない場所に組み立ての出力を置いたので、PRG2_BUILD の表示の数 existingDupPairs が 0 になった（選び方には使わない数）。道具を直して作りなおした（1 回目の物は $S/trash/e0_1回目 に残す）。
+- 比べ：道具/prg2d/prg2_equiv_d44.js。D44 の追記の決まり (1)・(2) を、行ごと・理由ごと（意味 ID・文面 ID・文・ok・why）に分けて数える。d44（どちらかの文面が 新4 の文面・上書きの表に名のある文面）・skip（対照の why が skip）・fb（対照が finishSame・finishDiff の 9 文面を選び、e は選んでいない）・carry（同じ試合・同じ守備の球団の行の並びで、原因のちがいのある行の 1〜8 行あと）・other。
+  - 決まりで言っていなかった「同じ行の、ほかの理由」のちがいは carry0 として別に数える。合格（pass）は other 0 で carry0 を持ちこしに入れる読み方、厳しい読み方（strictPass：carry0 も 0）も出し、報告に両方を書く。
+  - 記録の文（mode record）は getPitchReasons の 3 つの tier の答えの JSON 全部と prg2GameText(record) を比べ、ちがい 0。各モード 20 試合（strict・legacy）、種 601、球団 G。
