@@ -42,6 +42,9 @@
 #  ・P7：発火確認済み（試合）＝試合で選ばれ（ok）、深い監査の不成立の欄が「空の並び」（無い＝None は確かめていないので数えない）、nw.badV 0。
 #        確かめられなかった条件（audit.skip）が空の発火が1回でもある物（全部の条件を確かめた）を別に数える。
 #        合格：登録 ≧ 1,500、新しい文面の 90% 以上が試合で発火確認済み、試合＋場面で 95% 以上、確かめの不成立のある発火 0。
+#  ・D30（2026-12-09。正式の試験の前に直した。厳しくする向きだけ。合格の線は §6 のまま）：P5 に、各シーズンの道具が D30 版で、CI4 のモードが列の名前（h1・h3・h5・h7 strict、h2・h4・h6・h8 legacy）と
+#        はじめも終わりも同じことを足した。P7 の「場面だけ」から、試合で確かめの不成立がある文面（nw.badV）と、場面で出た文が中央の語・差し込みの残りをふくむか最初の文が門の (13) を満たさない文面を除いた。
+#        P7 の参考に、規則ごとの意味 ID・文面の印（門の (9)(11) の印）の種類の数を足した（合否に使わない）。
 import json, os, sys, re, gzip, glob, random, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))   # 道具/（prg2_lib）
@@ -57,6 +60,7 @@ NEW2 = '新2'             # PRG-2 の新しい文面
 TARGET = 2000
 BUILD_DIR = os.path.join(P2DIR, '結果', 'prg2_build')
 SEASONS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8']
+MODE_OF = {'h1': 'strict', 'h2': 'legacy', 'h3': 'strict', 'h4': 'legacy', 'h5': 'strict', 'h6': 'legacy', 'h7': 'strict', 'h8': 'legacy'}   # D30：列の台本と同じ
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 D = args[0]
@@ -369,6 +373,10 @@ else:
         for k in ('exc', 'phase', 'actorBad', 'tacticBad'):
             if cl.get(k): e.append(f'分類 {k} {cl[k]}')
         if 'tacticBad' not in cl: e.append('分類 tacticBad の数が無い（道具が古い）')
+        # D30：道具が D30 版で、CI4 のモードが列の名前とはじめも終わりも同じ
+        cm = o.get('ci4Mode') or {}
+        if o.get('toolVer') != 'D30': e.append(f'道具の版が D30 でない（{o.get("toolVer")}）')
+        if o.get('mode') != MODE_OF.get(s) or cm.get('start') != MODE_OF.get(s) or cm.get('end') != MODE_OF.get(s): e.append(f'CI4 のモードが列の名前 {MODE_OF.get(s)} とちがう（指定 {o.get("mode")}・はじめ {cm.get("start")}・終わり {cm.get("end")}）')
         # PRG-1 の足し（計画 §10 D11・D13・D16）
         nw = a.get('nw') or {}
         for k in ('reqBad', 'ruleBad', 'anchorBad', 'phaseBad', 'mReqBad', 'fbBad', 'onceBad', 'mutexBad', 'unknown', 'center', 'sRuleBad', 'sMainBad'):
@@ -454,6 +462,33 @@ def reg_sets():
                 nw.add(c['variantId']); nwText[c['variantId']] = c['text']; nwMean[c['variantId']] = c['meaningId']
                 if dn == NEW2: nw2.add(c['variantId'])
     return ex, nw, nwText, nwMean, nw2
+def per_rule_div(REG_NEW, NEW_TEXT, NEW_MEAN):
+    """D30（P15 の8）：規則ごとに、登録した新しい文面の意味 ID の種類と、文面の印（門の (9)(11)）の種類の数。合否に使わない"""
+    try:
+        import prg2_lib as L2, prg2_gate2 as G2
+        codes = {r[0]: r for r in L2.load_final_rules(os.path.join(SCR, 'headless172', 'engine.js'))}   # 版のヘッドレスの engine.js（FINAL_RULES は 1035 の凍結区間なので土台と同じ）
+        anc, req = {}, {}
+        for dn in NEWDIRS:
+            for p in glob.glob(os.path.join(DIC, dn, '意味_*.tsv')):
+                for m in tsv(p): anc[m['meaningId']] = [a for a in m['anchor'].split(',') if a]; req[m['meaningId']] = [a for a in m['requires'].split(',') if a]
+        vreq = {}
+        for dn in NEWDIRS:
+            for p in glob.glob(os.path.join(DIC, dn, '文面_*.tsv')):
+                for v in tsv(p): vreq[v['variantId']] = [a for a in v.get('requires', '').split(',') if a]
+        byR = collections.defaultdict(lambda: [set(), set(), 0])
+        for v in REG_NEW:
+            mid = NEW_MEAN[v]; aa = [mid[2:]] if mid.startswith('R.') else anc.get(mid, [])
+            rq = vreq.get(v, []) + ([] if mid.startswith('R.') else req.get(mid, []))
+            for a in aa:
+                if a not in codes: continue
+                byR[a][0].add(mid); byR[a][1].add(G2.rule_sig(codes, a, rq, NEW_TEXT[v])); byR[a][2] += 1
+        rows = sorted(((a, len(x[0]), len(x[1]), x[2]) for a, x in byR.items()), key=lambda t: -t[3])
+        return {'rules': len(rows), 'top20': [{'rule': a, 'meanings': m, 'sigs': g, 'variants': n} for a, m, g, n in rows[:20]],
+                'sigsEqualVariants': sum(1 for _, _, g, n in rows if g == n), 'note': '門の (9) で同じ規則の中の印は重ならないので、印の数＝文面の数になるはず'}
+    except Exception as e:
+        return {'err': str(e)[:200]}
+
+
 bj = J('build.json')
 if missS or bj is None: miss('P7', missS + ([] if bj else ['build.json']))
 else:
@@ -479,11 +514,19 @@ else:
     if gzMiss: miss('P7', gzMiss)
     else:
         res = (UN or {}).get('res') or {}
-        fx = set()
+        fx = set(); fxTxt = {}
         for k in ('N1_new_meaning_gating', 'N2_new_variant_requires'):
-            if (res.get(k) or {}).get('pass'): fx |= set((res.get(k) or {}).get('posIds') or [])
+            if (res.get(k) or {}).get('pass'): fx |= set((res.get(k) or {}).get('posIds') or []); fxTxt.update((res.get(k) or {}).get('posTxt') or {})
         confNewGames = {v for v in REG_NEW if v in confAudit and not badV.get(v)}
-        fixtureOnly = (fx & REG_NEW) - confNewGames
+        # D30（P15 の3）：試合で確かめの不成立がある文面は場面に数えない。場面で出た文にも照らし（中央の語・差し込みの残り・最初の文の判断＝門の 13）を当てる
+        import prg2_gate2 as G2
+        fxBad = {}
+        for v in fx & REG_NEW:
+            t = fxTxt.get(v)
+            if t is None: fxBad[v] = '場面の文が無い'
+            elif re.search('中央|真ん中', t) or '{' in t: fxBad[v] = '場面の文に中央の語・差し込みの残り'
+            elif not G2.first_judges(NEW_TEXT.get(v, '')): fxBad[v] = '最初の文に判断が無い'
+        fixtureOnly = (fx & REG_NEW) - confNewGames - set(badV) - set(fxBad)
         neither = sorted(REG_NEW - confNewGames - fixtureOnly)
         badFired = sorted(v for v in REG_NEW if v in firedOk and badV.get(v))
         confEx = confAudit & REG_EX
@@ -506,6 +549,8 @@ else:
                                  'firedMeanings_R': len({m for m in fm if m.startswith('R.')}), 'firedMeanings_new': len({m for m in fm if not m.startswith('R.')}), 'firedMeanings_S': len({m for m in fm if m.startswith('S.')}), 'firedMeanings_O': len({m for m in fm if m.startswith('O.')}),
                                  'byFamily（登録した新しい文面）': bj.get('byFamily'), 'meaningsByFamily': bj.get('meaningsByFamily')},
                 'duplicates': {'dupRejected（完全一致・差し込みだけ・語順だけ・Jaccard）': bj.get('dupRejected'), 'gateRejected（言いかえだけ・ほか）': bj.get('rejected')},
+                'fixtureExcluded（D30：場面だけに数えなかった物）': {'badVinGames': sorted((fx & REG_NEW) & set(badV)), 'fixtureCheck': fxBad},
+                'perRule（D30：参考。合否に使わない）': per_rule_div(REG_NEW, NEW_TEXT, NEW_MEAN),
                 'invalid': bj.get('invalid'), 'uniqueDisplayedSentences': len(uniq),
                 'diversity': {'rowsWithReasons': rowsN, 'meanDistinctMeaningsPerRow_PRG2': distinctM / rowsN if rowsN else None, 'meanDistinctSentencesPerRow_1035record': distinctO / rowsN if rowsN else None,
                               'note': '1つの記録の理由に1つの文（理由を足さない・減らさない）ので、独立の根拠の数は 1035 の記録と同じ。新しい意味（C.・G.・F.・S.・O.）は記録の規則の代わりの文としてだけ出る'},

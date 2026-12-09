@@ -1,3 +1,4 @@
+// D30（2026-12-09）：legacy もはっきり setCi4Mode して getCi4Mode で確かめる（結果の ci4Mode）。center.manualSlot の名前を zone4Slot に（区画 4 の球。P15 の7）。
 // CI4 PRG2 PRG-2：prg1_season.js の写し（prg1_season.js は変えない。計画 deliveries/CI4/PRG2/CI4_PRG2_PLAN.md §10 D22）。PRG-2 で足した所：
 //   ・別の実装の原子 IA に捕手の主の型 cStyle=k（記録の行の style[0]）を足した（エンジンの prg2Atoms とは別に作る）。
 //   ・型の家族 S. の文が選ばれた理由ごとに、記録の規則の型（FINAL_RULES の3つ目）が意味の cStyle と同じか（sRuleBad）、記録の行の主の型が同じか（sMainBad）を数える（0 が決まり）。
@@ -16,7 +17,7 @@
 //   ・選ばれた新しい文面：文面の requires が全部、別の実装の原子にある。R. の文面は記録の規則と同じ規則。新しい意味は、記録の規則が anchor にあり、段が同じ、
 //     意味の requires が全部あり、forbids がどれも無い。1つの行で同じ意味を2回使わない・mutex の意味を一緒に使わない。
 //   ・差し込みの値：文面の差し込み（球種・コース・投手・前の球種・決め球）は記録の文から読みもどした値と同じ。行の欄の差し込み（カウント・アウト・走者・回・合意の球種とコース）は、
-//     この道具で記録の行から作った値と同じ（読みもどしもこの道具の中の別の実装）。中央の語・中央のコースの値なし（手動の指定の球は別に数える）。
+//     この道具で記録の行から作った値と同じ（読みもどしもこの道具の中の別の実装）。中央の語・中央のコースの値なし（区画 4 の球〔要求か合意が区画 4〕は center.zone4Slot に別に数える。D30 の前は manualSlot と呼んでいた）。
 //   ・深い監査（ci4Audit）の写し：新しい文面の理由は記録の理由のまま渡す（ci4Audit は 1,035 の文面の決まりで確かめる道具なので。新しい文面の事実は上の別の実装で確かめる）。
 //   ・発火の数：文面 ID ごと・意味 ID ごとに、試合で選ばれた回数（ok の物）。新しい文面ごとの確かめの不成立の数（nw.badV。1回でもあれば発火確認済みにしない）。選ばれずに記録の文に戻った物は理由ごとに数える。
 //   ・辞書：--dict の TSV（意味_*.tsv・文面_*.tsv）を読み、エンジンに入った辞書（PRG2_NEW_MEANINGS・PRG2_NEW_VARIANTS）と ID・文・requires が同じかを数える。
@@ -43,7 +44,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   const SKIP_TPL = ['XBAT-09-3', 'XGAME-02-3', 'XRUN-02-3', 'XRUN-10-3', 'UMPIRE-02-2', 'HISTORY-05-2', 'WEAK-01-2', 'XPITCH-06-2', 'XSAFE-05-2'];   // 道具の側の一覧（エンジンの一覧を読まない）
   const g = (N.S.ai1035.recent || []).find(x => x && x.key === key); if (!g) return null;
   const D = window.__PRG1_DICT, X = prg2Index(), M = prg2Game(g, 'select'), pname = id => { const p = N && N.L && N.L.players && N.L.players[id]; return p ? p.n : undefined; };
-  const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
+  const o = { rows: 0, reasons: 0, noOut: 0, a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 }, cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0 }, ex: [],
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} }, skipSel: 0 };
   const cen = s => { try { return lvCourse(4, s); } catch (e) { return null; } };
@@ -93,7 +94,7 @@ const CHK = `window.__prg1chk = function (N, key) {
       // 例外の球（計画 §10 D15）：PRG2 の出力 0 が決まり。出力が無ければ理由ごとの確かめは飛ばし（記録の文のまま出る）、数だけ別に数える
       if (!out.length) { o.cls.excReasons += rs.length; viewO.rows.push(x); viewN.rows.push(x);
         if (same.length && P.pa === x.pa) { same.push(x); if (same.length > 2) same.shift(); } else pa.set(x.team, { pa: x.pa, a: [x] }); lt.set(x.team, x); continue; } }
-    const manual = (x.req && x.req[1] === 4) || (x.ag && x.ag[1] === 4);
+    const manual = (x.req && x.req[1] === 4) || (x.ag && x.ag[1] === 4);   // D30（P15 の7）：名前は manual だが、要求か合意が区画 4 の球（監督の指定ではない。監督の指定・手動は例外の球で cls.exc に数える）
     rs.forEach((r, j) => {
       o.reasons++; const y = out[j];
       const c0 = { ...r }; const d = CI4_DEEP.get(r); if (d) CI4_DEEP.set(c0, d); ro.push(c0);
@@ -145,7 +146,7 @@ const CHK = `window.__prg1chk = function (N, key) {
         if (l1.zone != null) { o.c.zone[0]++; if (l1.zone !== lvCourse(r.ca[1], x.side)) { o.c.zone[1]++; o.cEx.length < 20 && o.cEx.push({ k: 'zone', id: x.id, j, v: l1.zone, want: lvCourse(r.ca[1], x.side) }); } }
       }
       if (l1.pitcher != null) { o.c.pitcher[0]++; if (l1.pitcher !== pname(x.p)) { o.c.pitcher[1]++; o.cEx.length < 20 && o.cEx.push({ k: 'pitcher', id: x.id, j, v: l1.pitcher, want: pname(x.p) }); } }
-      if (l1.zone != null && l1.zone === cen(x.side)) { if (manual) o.center.manualSlot++; else { o.center.slot++; o.ex.length < 20 && o.ex.push({ k: 'center', id: x.id, j }); } }
+      if (l1.zone != null && l1.zone === cen(x.side)) { if (manual) o.center.zone4Slot++; else { o.center.slot++; o.ex.length < 20 && o.ex.push({ k: 'center', id: x.id, j }); } }
       if (/中央|真ん中/.test(y.text) && !/中央|真ん中/.test(r.text)) o.center.words++;
     });
     if (!manual) o.center.rows++;
@@ -181,7 +182,10 @@ const CHK = `window.__prg1chk = function (N, key) {
   const H = new DotHeadless({ seed, quiet: true }), cfg = { team }; if (year !== 2004) cfg.leagueYear = year;
   const t0 = hr();
   await run(H, 'newSeason', cfg);
-  if (mode !== 'legacy') await run(H, 'setCi4Mode', { mode });
+  // 計画 §10 D30：O57zh3c から新しいゲームの初期値が strict なので、legacy の時もはっきり指定し、getCi4Mode でその名前になったことを確かめる（ちがえば止める）
+  await run(H, 'setCi4Mode', { mode });
+  const ci4M = await run(H, 'getCi4Mode', {});
+  if (ci4M.mode !== mode) throw new Error(`STOP CI4 のモードが ${mode} にならない（getCi4Mode=${ci4M.mode}）`);
   if (opts) { const N = H._N(); N.gopt = Object.assign({}, N.gopt || {}, JSON.parse(opts)); }
   const has = call ? !!H.ev('typeof hlPrg2 === "function"') : false;
   if (call && !has) throw new Error('このエンジンに hlPrg2 が無い（--call 0 で回すこと）');
@@ -202,7 +206,7 @@ const CHK = `window.__prg1chk = function (N, key) {
   }
   if (e1) H.ev(E1);
   const gz = call ? zlib.createGzip({ level: 6 }) : null, ws = call ? fs.createWriteStream(outP + '.games.jsonl.gz') : null; if (gz) gz.pipe(ws);
-  const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, noOut: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, manualSlot: 0 },
+  const seen = new Set(), agg = { games: 0, lost: 0, steps: 0, rows: 0, reasons: 0, noOut: 0, callMs: [], chkMs: [], a: 0, b: 0, bN: 0, c: { pitch: [0, 0], zone: [0, 0], pitcher: [0, 0] }, cEx: [], center: { slot: 0, words: 0, rows: 0, zone4Slot: 0 },
     cls: { exc: 0, excRows: 0, excReasons: 0, phase: 0, forcedRows: 0, forcedReasons: 0, tacticBad: 0, actorBad: 0 }, ex: [], A: [0, 0], Aexc: 0, rep: { n: 0, prg2: 0, orig: 0, clPrg2: 0, clOrig: 0, excluded: 0, single: 0, singleRepPrg2: 0, singleRepOrig: 0, nearKeyPrg2: 0, nearKeyOrig: 0, nearFlag: 0, ex: [] }, d: { orig: {}, prg2: {}, origCond: {}, prg2Cond: {}, deep: { orig: {}, prg2: {} } }, p9: { checked: 0, sameBad: 0, tierBad: 0, ex: [] },
     nw: { n: 0, nR: 0, nM: 0, nS: 0, nO: 0, sRuleBad: 0, sMainBad: 0, reqBad: 0, ruleBad: 0, anchorBad: 0, phaseBad: 0, mReqBad: 0, fbBad: 0, onceBad: 0, mutexBad: 0, unknown: 0, slotT: [0, 0], slotRow: [0, 0], slotBy: {}, center: 0, keptInView: 0, badV: {}, ex: [] },
     ia: { rows: 0, engOnly: {}, iaOnly: {}, engOnlyRows: 0, err: 0, ex: [] }, fired: { v: {}, m: {}, fb: {} }, skipSel: 0 };
@@ -258,7 +262,8 @@ const CHK = `window.__prg1chk = function (N, key) {
   const t1 = hr(), q = xs => { const s = xs.slice().sort((p, q) => p - q); const at = f => s.length ? s[Math.min(s.length - 1, Math.floor(f * s.length))] : null; return { n: s.length, p50: at(0.5), p95: at(0.95), p99: at(0.99), max: s.length ? s[s.length - 1] : null, sum: s.reduce((p, q) => p + q, 0) }; };
   let dict = null; if (call) dict = (await run(H, 'getReasonDictionary', {}));
   const e1r = e1 ? H.ev('JSON.parse(JSON.stringify(globalThis.__PRG1_E1))') : null;
-  const o = { tool: 'prg2_season', hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
+  const ci4End = await run(H, 'getCi4Mode', {});
+  const o = { tool: 'prg2_season', toolVer: 'D30', ci4Mode: { start: ci4M.mode, startInSave: ci4M.inSave, end: ci4End.mode }, hd: path.basename(hd), mode, year, seed, team, opts: opts ? JSON.parse(opts) : null, call, fp: { save: hh(H.saveText()), rng: String(H._rngState()), saveBytes: Buffer.byteLength(H.saveText()) }, lg,
     lastDate: lastAdv && lastAdv.nextDate, agg: { ...agg, callMs: q(agg.callMs), chkMs: q(agg.chkMs) }, dict: dict ? { registered: dict.registered, meanings: dict.meanings, stats: dict.stats, memo: dict.memo } : null, dictChk, e1: e1r,
     errors: (H.errors || []).slice(0, 20), ms: Math.round(t1 - t0) };
   fs.writeFileSync(outP + '.json', JSON.stringify(o));

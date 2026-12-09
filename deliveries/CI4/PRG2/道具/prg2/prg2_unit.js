@@ -10,6 +10,7 @@
 //  ・PRG-0 の U1〜U5・F1〜F12 を同じ形で回す。変えた所：F1・F2 の規則は、新しい文面・新しい意味の無い規則から選ぶ（PRG-0 と同じ意味の試し）。
 //    F9 は、投げる前の写し（CI4_PRE。ここでは記録の行の欄から作る）と要求（CI4_AUD）・合意・首振り・出し手を渡し、V.my をわざとちがう球団にして、写しの球団が使われることも確かめる。
 //  ・A1 事実の原子（27 の場面。あるべき原子は試験の側で書く）。A2 行の欄の差し込み。
+//  ・D30：N1・N2 は場面で出た文（posTxt）も出す（判定が中央の語・差し込みの残りを照らす）。
 //  ・N1・N2 は場面で選ばれた新しい文面の ID（posIds）を出す（判定の P7 の「場面だけで発火」の数に使う）。
 //  ・N2 新しい R. の文面：requires が全部成り立ち差し込みの値があるときだけ選ばれる（1つ欠けると選ばれない）。N1 新しい意味：むすんだ規則・同じ段・requires・forbids・mutex・同じ行の2回目。
 //  ・F8b 例外の4つの値（MANUAL・MANAGER・CENTER-02・FORK-HIGH）の行に PRG2 の理由 0（計画 §10 D15。PRG-0 の F8 は理由の空の行で試していて弱かった）。
@@ -238,28 +239,28 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
   put('A2_row_slots_fixture', a2.badN === 0, a2);
   // N2：新しい R. の文面。requires が全部成り立ち差し込みの値があるときだけ選ばれる（ほかの候補を履歴で除いて、その文面だけを残して確かめる）
   const n2 = E(`(() => { const X = prg2Index(), L = { pitch: 'カーブ', prevPitch: 'スライダー', zone: lvCourse(0, 'R'), pitcher: '山田 太郎', finishPitch: 'フォーク' }, RS = { count: '2ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
-    let n = 0, pos = 0, negReq = 0, negReqN = 0, negSlot = 0, negSlotN = 0, unsel = []; const bad = [], posIds = [];
+    let n = 0, pos = 0, negReq = 0, negReqN = 0, negSlot = 0, negSlotN = 0, unsel = []; const bad = [], posIds = [], posTxt = {};
     for (const [mid, vs] of X.newR) { const code = mid.slice(2), R = X.rules.get(code); if (!R) { bad.push({ mid, why: 'no rule' }); continue; }
       for (const V of vs) { n++; let T = null; for (const tp of R.rule[6]) { const t = X.tpl.get(tp[0]); if (V.slots.every(k => L[k] != null && t.slots.includes(k) || RS[k] != null) && t.slots.every(k => L[k] != null)) { T = t; break; } }
         if (!T) { unsel.push(V.id); continue; }
         const lab = {}; for (const k of T.slots) lab[k] = L[k]; const orig = prg2Fill(T.text, lab), r = { code, template: T.id, text: orig, phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' };
         const target = prg2Fill(V.text, Object.assign({}, RS, lab)), hist = { has: t => t !== target };
         const go = (atoms, slots) => prg2Reason(r, 'N2:' + V.id, hist, 'select', { atoms: new Set(atoms), slots, usedT: new Set(), usedM: new Set() });
-        const a = go(V.req, RS); if (a.variantId === V.id && a.text === target) { pos++; posIds.push(V.id); } else bad.push({ id: V.id, why: 'not picked', got: a.variantId });
+        const a = go(V.req, RS); if (a.variantId === V.id && a.text === target) { pos++; posIds.push(V.id); posTxt[V.id] = a.text; } else bad.push({ id: V.id, why: 'not picked', got: a.variantId });
         if (V.req.length) { negReqN++; const b = go(V.req.slice(1), RS); if (b.variantId !== V.id) negReq++; else bad.push({ id: V.id, why: 'picked without ' + V.req[0] }); }
         const rk = V.slots.find(k => RS[k] != null && !lab[k]); if (rk) { negSlotN++; const s2 = Object.assign({}, RS); delete s2[rk]; const c = go(V.req, s2); if (c.variantId !== V.id) negSlot++; else bad.push({ id: V.id, why: 'picked without slot ' + rk }); } } }
-    return { n, pos, posIds, negReqN, negReq, negSlotN, negSlot, unselN: unsel.length, unsel: unsel.slice(0, 20), badN: bad.length, bad: bad.slice(0, 10) }; })()`);
+    return { n, pos, posIds, posTxt, negReqN, negReq, negSlotN, negSlot, unselN: unsel.length, unsel: unsel.slice(0, 20), badN: bad.length, bad: bad.slice(0, 10) }; })()`);
   put('N2_new_variant_requires', n2.n > 0 && n2.badN === 0 && n2.unselN === 0 && n2.pos === n2.n, n2);   // 開発の回し1で {finishPitch}、回し2で {agPitch}・{agZone} の値が無く試せない物があったので値を足し、試せない物 0 を条件にした（強める向き）
   // N1：新しい意味。むすんだ規則で、段が同じで requires が成り立ち forbids が成り立たないときだけ。むすんでいない規則・段がちがう・forbids・requires の欠け・mutex・同じ行の2回目では選ばれない
   const n1 = E(`(() => { const X = prg2Index(), L = { pitch: 'カーブ', prevPitch: 'スライダー', zone: lvCourse(0, 'R'), pitcher: '山田 太郎', finishPitch: 'フォーク' }, RS = { count: '2ボール1ストライク', outs: '一死', runners: '一・三塁', inning: '7回表', agPitch: PT_N.sl, agZone: lvCourse(6, 'R') };
     const T0 = code => { const R = X.rules.get(code); if (!R) return null; for (const tp of R.rule[6]) { const t = X.tpl.get(tp[0]); if (t.slots.every(k => L[k] != null)) { const lab = {}; for (const k of t.slots) lab[k] = L[k]; return { R, t, lab, r: { code, template: t.id, text: prg2Fill(t.text, lab), phase: R.rule[3] === 'agreement' ? 'agreement' : 'request' } }; } } return null; };
-    let n = 0, pos = 0; const c = { fb: [0, 0], req: [0, 0], other: [0, 0], phase: [0, 0], mutex: [0, 0], once: [0, 0] }, bad = [], conflict = [], posIds = [];
+    let n = 0, pos = 0; const c = { fb: [0, 0], req: [0, 0], other: [0, 0], phase: [0, 0], mutex: [0, 0], once: [0, 0] }, bad = [], conflict = [], posIds = [], posTxt = {};
     for (const M of X.newM.values()) for (const V of M.vars) { n++; const A = [...new Set([...M.req, ...V.req])]; if (M.fb.some(f => A.includes(f))) { conflict.push(V.id); continue; }
       const code = M.anchor.find(k => T0(k)); if (!code) { bad.push({ id: V.id, why: 'no anchor template' }); continue; }
       const F = T0(code), target = prg2Fill(V.text, Object.assign({}, RS, F.lab)), hist = { has: t => t !== target };
       const go = (atoms, r, usedM) => prg2Reason(r || F.r, 'N1:' + V.id, hist, 'select', { atoms: new Set(atoms), slots: RS, usedT: new Set(), usedM: usedM || new Set() });
       const ok = o => o.variantId === V.id && o.meaningId === M.id;
-      if (ok(go(A))) { pos++; posIds.push(V.id); } else bad.push({ id: V.id, why: 'not picked at anchor ' + code });
+      const o0 = go(A); if (ok(o0)) { pos++; posIds.push(V.id); posTxt[V.id] = o0.text; } else bad.push({ id: V.id, why: 'not picked at anchor ' + code });
       if (M.fb.length) { c.fb[0]++; if (!ok(go([...A, M.fb[0]]))) c.fb[1]++; else bad.push({ id: V.id, why: 'picked with forbid ' + M.fb[0] }); }
       if (M.req.length) { c.req[0]++; if (!ok(go(A.filter(a => a !== M.req[0])))) c.req[1]++; else bad.push({ id: V.id, why: 'picked without ' + M.req[0] }); }
       const oc = [...X.rules.keys()].find(k => !M.anchor.includes(k) && (X.rules.get(k).rule[3] === 'agreement' ? 'agreement' : 'request') === M.phase && T0(k));
@@ -267,7 +268,7 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
       c.phase[0]++; if (!ok(go(A, { ...F.r, phase: M.phase === 'agreement' ? 'request' : 'agreement' }))) c.phase[1]++; else bad.push({ id: V.id, why: 'picked at other phase' });
       if (M.mutex.length) { c.mutex[0]++; if (!ok(go(A, null, new Set([M.mutex[0]])))) c.mutex[1]++; else bad.push({ id: V.id, why: 'picked with mutex ' + M.mutex[0] }); }
       c.once[0]++; if (!ok(go(A, null, new Set([M.id])))) c.once[1]++; else bad.push({ id: V.id, why: 'picked twice in a row' }); }
-    return { meanings: X.newM.size, n, pos, posIds, checks: c, conflictN: conflict.length, conflict: conflict.slice(0, 10), badN: bad.length, bad: bad.slice(0, 10) }; })()`);
+    return { meanings: X.newM.size, n, pos, posIds, posTxt, checks: c, conflictN: conflict.length, conflict: conflict.slice(0, 10), badN: bad.length, bad: bad.slice(0, 10) }; })()`);
   put('N1_new_meaning_gating', n1.meanings > 0 && n1.n > 0 && n1.badN === 0 && n1.conflictN === 0 && n1.pos === n1.n && Object.values(n1.checks).every(([a, b]) => a === b), n1);
   // S1：原子 cStyle（記録の行の style[0] だけ。0〜13 の整数）
   const s1 = E(`(() => { const cs = x => [...prg2Atoms(x, null, null, null)].filter(a => a.startsWith('cStyle')).sort();
