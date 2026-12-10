@@ -1,0 +1,9 @@
+{"year":2008,"on":true,"nG":140,"ge13":8,"months":{"4":[23,1,"13-2 HR13 RBI13 pHR13 oppR13 ER0"],"5":[23,1,"13-3 HR13 RBI13 pHR13 oppR13 ER0"],"6":[24,1,"13-8 HR13 RBI13 pHR13 oppR13 ER0"],"7":[23,1,"13-0 HR13 RBI13 pHR13 oppR13 ER0"],"8":[23,1,"13-2 HR13 RBI13 pHR13 oppR13 ER0"],"9":[24,1,"13-4 HR13 RBI13 pHR13 oppR13 ER0"]},"cnt":{"blk":22,"hr":73,"to2b":2},"nErr":0}
+{"year":2010,"on":true,"nG":140,"ge13":7,"months":{"4":[23,1,"13-2 HR13 RBI13 pHR13 oppR13 ER0"],"5":[23,1,"13-4 HR13 RBI13 pHR13 oppR13 ER0"],"6":[24,1,"13-3 HR13 RBI13 pHR13 oppR13 ER0"],"7":[23,1,"13-9 HR13 RBI13 pHR13 oppR13 ER0"],"8":[23,1,"13-1 HR13 RBI13 pHR13 oppR13 ER0"],"9":[24,1,"13-5 HR13 RBI13 pHR13 oppR13 ER0"]},"cnt":{"blk":23,"hr":66,"to2b":2},"nErr":0}
+{"year":2000,"on":true,"nG":140,"ge13":6,"months":{"4":[23,1,"13-2 HR13 RBI13 pHR13 oppR13 ER0"],"5":[23,1,"13-0 HR13 RBI13 pHR13 oppR13 ER0"],"6":[24,1,"13-1 HR13 RBI13 pHR13 oppR13 ER0"],"7":[23,1,"13-2 HR13 RBI13 pHR13 oppR13 ER0"],"8":[23,1,"13-0 HR13 RBI13 pHR13 oppR13 ER0"],"9":[24,1,"13-7 HR13 RBI13 pHR13 oppR13 ER0"]},"cnt":{"blk":15,"hr":61,"to2b":1},"nErr":0}
+{"year":2006,"on":false,"nG":140,"ge13":0,"months":{"4":[23,0,""],"5":[23,0,""],"6":[24,0,""],"7":[23,0,""],"8":[23,0,""],"9":[24,0,""]},"cnt":{"blk":0,"hr":0,"to2b":0},"nErr":0}
+{"year":2004,"on":false,"nG":140,"ge13":0,"months":{"4":[23,0,""],"5":[23,0,""],"6":[24,0,""],"7":[23,0,""],"8":[23,0,""],"9":[24,0,""]},"cnt":{"blk":0,"hr":0,"to2b":0},"nErr":0}
+{"HD":"headless173c","year":"2004","mode":"off","hash":"cfb790b78b483c19","nErr":0}
+{"HD":"headless173b","year":"2004","mode":"off","hash":"cfb790b78b483c19","nErr":0}
+{"HD":"headless173c","year":"2006","mode":"on","hash":"1064bc6bc83ed6b4","nErr":0}
+{"HD":"headless173b","year":"2006","mode":"on","hash":"1064bc6bc83ed6b4","nErr":0}
