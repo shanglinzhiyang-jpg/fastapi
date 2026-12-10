@@ -1,0 +1,59 @@
+==> build_prg2c O57zh4h headless172h (土台 O57zh4g headless172g) 02:46:38
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true, "paraphrase-only": true, "fact-word-no-atom": true, "fact-word-ok": true, "prev-word-needs-atom": true, "prev-word-ok": true, "unavailable-atom": true, "unavailable-slot": true, "center-word": true, "no-pinch-hit-word": true, "tier-not-allowed": true, "no-anchor": true, "bad-anchor": true, "phase-mismatch": true, "meaning-ok": true, "anchored-variant-ok": true, "slot-count-neutral": true, "agree-slot-in-request": true, "agree-atom-in-request": true, "agree-word-in-request": true, "agree-ok": true, "mind-assertion": true, "prev-descriptor-mismatch": true, "prev-descriptor-ok": true, "inning-digits": true, "count-digits": true, "newpitcher-cond-not-ground": true, "newpitcher-atom-ok": true, "style-atom": true, "finish-slot": true, "requires-not-expressed": true, "requires-expressed-by-slot": true, "prev-requires-not-expressed": true, "prevtype-expressed": true, "prevtype-wrong-word": true, "meaning-requires-not-expressed": true, "meaning-agree-atom-in-request": true}
+SELFTEST_OK 0 ['C.t_cs', 'C.t_impl', 'C.t_para/1', 'F.t_empty', 'G.t_impl', 'O.t_dp', 'O.t_empty', 'O.t_mixanc', 'O.t_same', 'O.t_tie', 'R.12cap', 'R.count_02_edge_finish/91', 'R.count_02_edge_finish/95', 'R.high_to_low/95', 'R.setup_fast/91', 'R.setup_fast/95', 'R.weak_pitch/91', 'R.weak_pitch/92', 'R.weak_pitch/93', 'R.weak_pitch/96', 'R.weak_pitch/97', 'R.直前/28', 'R.直前/29', 'S.t_mix', 'S.t_name/1', 'S.t_none', 'S.t_ok', 'S.t_only/1', 'S.t_same/1'] O.t_new 通過 S.t_cs は (10) を通る S.t_name/2・R.setup_fast/92・/94 は版6を通る
+GATE3_SELFTEST PASS height-no-fb 版7(25)：forbids が足りない：reqHigh
+GATE3_SELFTEST PASS height-unknown 版7(25)：高さを変える語があるが、前の球の高さの区分が分からない
+GATE3_SELFTEST PASS side-no-fb 版7(25)：forbids が足りない：reqOuter
+GATE3_SELFTEST PASS tail 版7(23)：終わりの文が「前の球は…だった。」だけ
+GATE3_SELFTEST PASS fb-unknown 版7(C1)：forbids の原子が語彙に無い：reqMiddle
+GATE3_SELFTEST PASS ag-reqatom 版7(C2)：合意の段の文面に要求のコースの区分の原子
+GATE3_SELFTEST PASS ag-rechoose 版7(25)：forbids が足りない：kept
+GATE3_SELFTEST PASS height-with-fb-not-v7 
+GATE3_SELFTEST PASS no-change-height-not-v7 
+GATE3_SELFTEST PASS prefix-one (['R.weak_pitch/911'], {'R.weak_pitch/912': '版7(24)：頭にカウントの状態だけの句の文面が、意味 R.weak_pitch に 2 つ以上（残すのは R.weak_pitch/911）'})
+GATE4_SELFTEST PASS g1-no-two 版8(g1)：「ボール先行」と言うが、3-2（2 ストライク）を外していない（forbids に two が要る）
+GATE4_SELFTEST PASS g1-no-behind 版8(g1)：「ボール先行」と言うが、requires と規則の条件が b>s を要さない
+GATE4_SELFTEST PASS g2-high 版8(g2)：requires が規則の目的から必ず真（足した事実なし）：reqHigh
+GATE4_SELFTEST PASS g2-low 版8(g2)：requires が規則の目的から必ず真（足した事実なし）：reqLow
+GATE4_SELFTEST PASS g3-traj 版8(g3)：前の球と軌道を比べる主張（1035 は主武器と比べる）
+GATE4_SELFTEST PASS g3-traj2 版8(g3)：前の球と軌道を比べる主張（1035 は主武器と比べる）
+GATE4_SELFTEST PASS g3-dir 版8(g3)：変化の向きのちがいの主張（照らせない）
+GATE4_SELFTEST PASS g4-slot 版8(g4)：差し込みが、規則の文面の差し込みと行の差し込み（count・outs・runners・inning・agPitch・agZone）で埋まらない（選ばれない）
+GATE4_SELFTEST PASS g1-ok 
+GATE4_SELFTEST PASS g2-ok 
+GATE4_SELFTEST PASS g3-ok 言いかえだけ（同じ意味の文面と、文面だけの事実も差し込みの種類も同じ）
+GATE4_SELFTEST PASS g4-ok 
+GATE5_SELFTEST PASS g5-reached 版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（tan_finish：two←条件 reached）
+GATE5_SELFTEST PASS g5-c02-closure 版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（count_02_edge_finish：ahead←条件 c02（cnt=0-2））
+GATE5_SELFTEST PASS g5-meaning-C 版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（tan_finish：two←条件 reached）
+GATE5_SELFTEST PASS g6-prev 版9(g6)：前の球の語「見せておいた」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い
+GATE5_SELFTEST PASS g6-ishiki 版9(g6)：前の球の語「意識させた」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い
+GATE5_SELFTEST PASS g6-miseta-node 版9(g6)：前の球の語「見せたので」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い
+GATE5_SELFTEST PASS g7-obs 版9(g7)：「まだ観測できていない」と言うが、この打席の球のあと：two
+GATE5_SELFTEST PASS g7-reliever 版9(g7)：救援の投手の「今日の状態」が「まだ」と言うが、requires に relFirst が無い
+GATE5_SELFTEST PASS g5-ok 通った
+GATE5_SELFTEST PASS g5-compound-ok 通った
+GATE5_SELFTEST PASS g5-meaning-ok 通った
+GATE5_SELFTEST PASS g6-ok 通った
+GATE5_SELFTEST PASS g6-ishiki-ok 通った
+GATE5_SELFTEST PASS g7-obs-ok 通った
+GATE5_SELFTEST PASS g7-reliever-ok 事実の語に根拠の原子が無い：初球
+BUILD5_SELFTEST PASS overlay-requires
+PRG2_BUILD3 {"dict": "prg2-d2.7", "existing": {"meanings": 415, "variants": 1035}, "added": {"meanings": 44, "variants": 428}, "invalid": 0, "dupRejected": {"exact": 0, "slot": 0, "order": 0, "jaccard": 0}, "existingDupPairs": {"withinRule": 1350, "crossRule": 0}, "near": {"clusters": 205, "members": 825, "pairs": 1350, "existingPairs": 1350, "newInClusters": 0}, "rejected": 1109, "proposed": {"meanings": 144, "variants": 1437}, "dirs": {"新": {"meanings": 30, "variants": 526}, "新2": {"meanings": 114, "variants": 737}, "新3": {"meanings": 0, "variants": 25}, "新4": {"meanings": 0, "variants": 31}, "新5": {"meanings": 0, "variants": 16}, "新6": {"meanings": 0, "variants": 102}}, "overlay": {"forbids": 64, "drop": 72, "requires": 4}, "registered": 1463, "meaningCodes": 459, "byFamily": {"R": 357, "G": 6, "O": 2, "S": 63}, "meaningsByFamily": {"G": 6, "O": 1, "S": 37}, "withForbids": 76, "rejectedByKind": {"上書き": 72, "版9(g5)": 119, "版9(g7)": 8, "版9(g6)": 33, "版8(g1)": 58, "版8(g3)": 1, "版7(25)": 33, "版7(23)": 11, "版4(10)": 21, "O. の意味の requires が、むすんだ規則の条件から決まる原子だけ（規則の言いかえ）": 13, "O. の意味は状況の原子を requires に持つ（版3": 1, "版4(13)": 560, "版4(14)": 2, "版6(22)": 2, "版6(21)": 34, "版5(16)": 16, "登録されていない意味": 6, "requires の事実が文に無い（印だけの水増し）": 2, "版4(9)・版6": 45, "版5(17)・版6": 4, "版4(12)": 1, "版4": 65, "版7(24)": 2}, "gateDup": {"言いかえ（規則ごと）": 45, "言いかえ（ふくまれる）": 4, "版7(24)": 2}, "gate9": {"g5": {"dropped": 119, "registeredUnderV8": 0}, "g6": {"dropped": 33, "registeredUnderV8": 10}, "g7": {"dropped": 8, "registeredUnderV8": 0}}}
+SYNTAX OK
+-- 土台の mods との差
+Files work/prg2/mods_O57zh4g/tm_O53_99_zzci4r.js and work/prg2/mods_O57zh4h/tm_O53_99_zzci4r.js differ
+ALREADY
+O57zh4h b4258efed6362e72
+EXIT rbc 0
+PATCH_HL_PRG2F_OK 1463 428 459
+-- P1 の土台 O57zh3f（work/ci4b2a7/mods_O57zh3f・headless171f）の mods との差
+Files work/ci4b2a7/mods_O57zh3f/tm_O53_99_zzci4a.js and work/prg2/mods_O57zh4h/tm_O53_99_zzci4a.js differ
+Files work/ci4b2a7/mods_O57zh3f/tm_O53_99_zzci4r.js and work/prg2/mods_O57zh4h/tm_O53_99_zzci4r.js differ
+P1_BUILD {"rbcExit": 0, "refusedOrWarning": 0, "guardsSame": true, "moduleDiff": ["tm_O53_99_zzci4a.js", "tm_O53_99_zzci4r.js"], "headlessDiff": ["README.md", "engine.js"], "wrapped": [], "rngGrep": 0, "stateWriteGrep": 3}
+html diff lines 164（O57zh4g と）
+html diff lines 302（P1 の土台 O57zh3f と）
+"output_sha256": "b4258efed6362e72e07958f9ae473b8d9cfb760e4e20b571d6d518f9ad6a272b"
+refused/WARNING 0
+BUILD_PRG2F_DONE O57zh4h 02:47:15
+EXIT 0
