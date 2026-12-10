@@ -1,0 +1,1 @@
+{"y":2004,"my":"T","league":0.342,"others":0.342,"othMin":0.25,"regMax":0.491,"regMin":0.233,"sb":741,"att":1166,"mine":[26,74,0.351],"nErr":0,"cnt":{"apply":8963,"skipMine":792,"sum":93984.86667607704}}

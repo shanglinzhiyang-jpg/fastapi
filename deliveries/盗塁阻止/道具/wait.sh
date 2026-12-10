@@ -1,0 +1,1 @@
+until grep -q "^BW" /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/csr/probe_G.txt 2>/dev/null || ! pgrep -f "probe.js" >/dev/null; do sleep 3; done; cat /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/csr/probe_G.txt

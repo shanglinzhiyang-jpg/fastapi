@@ -1,0 +1,1 @@
+{"y":2004,"my":"G","league":0.316,"others":0.308,"othMin":0,"regMax":0.5,"regMin":0.178,"sb":795,"att":1201,"mine":[35,82,0.427],"nErr":0,"cnt":null}

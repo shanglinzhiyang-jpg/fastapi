@@ -1,0 +1,10 @@
+const path = require('path'), fs = require('fs');
+const [HD, seed, n] = process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(HD, 'headless-api.js'));
+const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: +seed });
+h.newSeason({ team: 'G', year: 2004, leagueYear: 2004 });
+h.ev(fs.readFileSync(path.join(__dirname, 'mod/tm_O53_99_zzzcsr.js'), 'utf8'));
+h.ev(`(function(){ window.__DG = { pend: [0,0], nop: [0,0], val: {} }; const _f = fdEv; fdEv = function (ctx, F, kind) { try { if (kind === 'SB' || kind === 'CS') { const p = window.__csr.pend(); const k = p && p.T === F.T ? 'pend' : 'nop'; window.__DG[k][kind === 'CS' ? 1 : 0]++; if (p && p.T === F.T) { const d = (F.T.csA - p.raw).toFixed(0); window.__DG.val[d] = (window.__DG.val[d] || 0) + 1; } } } catch (e) {} return _f.apply(this, arguments); }; })()`);
+h.advanceExactGames(+n);
+console.log(JSON.stringify(h.ev('window.__DG')), JSON.stringify(h.ev('window.__csr.cnt')), h.errors.length);
+process.exit(0);
