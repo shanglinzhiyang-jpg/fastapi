@@ -1,0 +1,6 @@
+heavy.sh: browser を 1 秒待って始めた
+PASS P10-ui-midgame-resume {"started":true,"resumed":{"inn":3,"bottom":false,"outs":0,"last":{"inn":3,"bottom":false,"loaded":true},"flash":"セーブした3回表の頭から再開"},"atResume":{"key":"2005/R/35/12/G/C","n":87,"reasons":259},"prefix":{"same":87,"diff":[],"diffN":0,"miss":0},"end":{"steps":204,"done":true,"timeout":false},"gameReasons":1045,"dict":"prg2-d2.7","v":"prg2-2.5","errs":[]}
+PASS P10-ui-midgame-full {"endA":true,"endB":true,"rowsA":357,"rowsB":357,"reasonsA":1045,"reasonsB":1045,"dict":["prg2-d2.7","prg2-d2.7"],"v":["prg2-2.5","prg2-2.5"],"diff":[]}
+PASS P10-ui-dayend {"saved":true,"games":3,"reasons":2763,"dict":"prg2-d2.7","v":"prg2-2.5","hashA":"fd9c2b802b5d8373","hashD":"fd9c2b802b5d8373","errs":[]}
+PASS P10-ui-nokey {"mid":false,"day":false}
+SUMMARY {"PASS":4}

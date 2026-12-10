@@ -1,0 +1,655 @@
+{
+ "tool": "prg2_equiv_d46",
+ "ver": 2,
+ "add6": 1,
+ "hdF": "headless172h",
+ "hdF0": "headless172h0",
+ "seed": 601,
+ "team": "G",
+ "games": 20,
+ "addVariants": 102,
+ "modes": {
+  "strict": {
+   "games": 20,
+   "rows": 6216,
+   "reasons": 18235,
+   "recCalls": 80,
+   "recDiff": 0,
+   "rowsDiff": 3129,
+   "cand": {
+    "more": 5715,
+    "same": 48990,
+    "less": 0,
+    "lenDiff": 0
+   },
+   "cls": {
+    "add": 2997,
+    "skip": 0,
+    "fb": 27,
+    "hide": 312,
+    "guard": 0,
+    "carry": 9,
+    "carry0": 3,
+    "other": 0
+   },
+   "byTier": {
+    "short": {
+     "add": 999,
+     "skip": 0,
+     "fb": 9,
+     "hide": 104,
+     "guard": 0,
+     "carry": 3,
+     "carry0": 1,
+     "other": 0,
+     "reasons": 18235
+    },
+    "standard": {
+     "add": 999,
+     "skip": 0,
+     "fb": 9,
+     "hide": 104,
+     "guard": 0,
+     "carry": 3,
+     "carry0": 1,
+     "other": 0,
+     "reasons": 18235
+    },
+    "detail": {
+     "add": 999,
+     "skip": 0,
+     "fb": 9,
+     "hide": 104,
+     "guard": 0,
+     "carry": 3,
+     "carry0": 1,
+     "other": 0,
+     "reasons": 18235
+    }
+   },
+   "recGameDiff": 0,
+   "hideNoCause": 0,
+   "hcMis": 0,
+   "hcMisK": 0,
+   "hideBy": {
+    "fb": 312,
+    "guard": 0
+   },
+   "v": [
+    "prg2-2.5",
+    "prg2-2.5"
+   ],
+   "dict": [
+    "prg2-d2.7",
+    "prg2-d2.7"
+   ],
+   "marker": [
+    "undefined",
+    "function"
+   ],
+   "prevClaim": 87,
+   "prevClaimCtrl": 87,
+   "fb4": 143,
+   "skipAdd4": [
+    "HISTORY-03-1",
+    "HISTORY-03-2",
+    "HISTORY-03-3",
+    "HISTORY-03-4",
+    "HISTORY-03-5",
+    "XPITCH-09-1",
+    "XPITCH-09-2",
+    "XPITCH-09-3",
+    "XREACT-08-1",
+    "XREACT-08-2",
+    "XREACT-08-3",
+    "HID-02",
+    "YAN-10",
+    "POWER-05-1",
+    "POWER-05-2",
+    "POWER-05-3",
+    "POWER-05-4",
+    "POWER-05-5"
+   ],
+   "kindRules": 105,
+   "hideCtrl": "undefined"
+  },
+  "legacy": {
+   "games": 20,
+   "rows": 6036,
+   "reasons": 18152,
+   "recCalls": 80,
+   "recDiff": 0,
+   "rowsDiff": 2961,
+   "cand": {
+    "more": 5433,
+    "same": 49023,
+    "less": 0,
+    "lenDiff": 0
+   },
+   "cls": {
+    "add": 2760,
+    "skip": 0,
+    "fb": 51,
+    "hide": 327,
+    "guard": 0,
+    "carry": 3,
+    "carry0": 0,
+    "other": 0
+   },
+   "byTier": {
+    "short": {
+     "add": 920,
+     "skip": 0,
+     "fb": 17,
+     "hide": 109,
+     "guard": 0,
+     "carry": 1,
+     "carry0": 0,
+     "other": 0,
+     "reasons": 18152
+    },
+    "standard": {
+     "add": 920,
+     "skip": 0,
+     "fb": 17,
+     "hide": 109,
+     "guard": 0,
+     "carry": 1,
+     "carry0": 0,
+     "other": 0,
+     "reasons": 18152
+    },
+    "detail": {
+     "add": 920,
+     "skip": 0,
+     "fb": 17,
+     "hide": 109,
+     "guard": 0,
+     "carry": 1,
+     "carry0": 0,
+     "other": 0,
+     "reasons": 18152
+    }
+   },
+   "recGameDiff": 0,
+   "hideNoCause": 0,
+   "hcMis": 0,
+   "hcMisK": 0,
+   "hideBy": {
+    "fb": 327,
+    "guard": 0
+   },
+   "v": [
+    "prg2-2.5",
+    "prg2-2.5"
+   ],
+   "dict": [
+    "prg2-d2.7",
+    "prg2-d2.7"
+   ],
+   "marker": [
+    "undefined",
+    "function"
+   ],
+   "prevClaim": 87,
+   "prevClaimCtrl": 87,
+   "fb4": 143,
+   "skipAdd4": [
+    "HISTORY-03-1",
+    "HISTORY-03-2",
+    "HISTORY-03-3",
+    "HISTORY-03-4",
+    "HISTORY-03-5",
+    "XPITCH-09-1",
+    "XPITCH-09-2",
+    "XPITCH-09-3",
+    "XREACT-08-1",
+    "XREACT-08-2",
+    "XREACT-08-3",
+    "HID-02",
+    "YAN-10",
+    "POWER-05-1",
+    "POWER-05-2",
+    "POWER-05-3",
+    "POWER-05-4",
+    "POWER-05-5"
+   ],
+   "kindRules": 105,
+   "hideCtrl": "undefined"
+  }
+ },
+ "ex": {
+  "other": [],
+  "carry0": [
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/37/17/S/G:42:1:p347:p381:p5:0",
+    "lastCause": 7,
+    "e": [
+     "R.setup_fast",
+     "SETUP-03-1",
+     "遅いカーブを候補に設定。",
+     null
+    ],
+    "e0": [
+     "R.setup_fast",
+     "SETUP-03-3",
+     "状況：遅いカーブを候補に設定／狙い：直球を見せる",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/37/17/S/G:42:1:p347:p381:p5:0",
+    "lastCause": 7,
+    "e": [
+     "R.setup_fast",
+     "SETUP-03-1",
+     "遅いカーブを候補に設定。直球を見せる。",
+     null
+    ],
+    "e0": [
+     "R.setup_fast",
+     "SETUP-03-3",
+     "状況：遅いカーブを候補に設定／狙い：直球を見せる",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "detail",
+    "row": "2004/R/37/17/S/G:42:1:p347:p381:p5:0",
+    "lastCause": 7,
+    "e": [
+     "R.setup_fast",
+     "SETUP-03-1",
+     "遅いカーブを候補に設定。直球を見せる。〔R.setup_fast／SETUP-03-1／prg2-d2.7〕　記録の文：着目点：遅いカーブを候補に設定。選択方針：直球を見せる。",
+     null
+    ],
+    "e0": [
+     "R.setup_fast",
+     "SETUP-03-3",
+     "状況：遅いカーブを候補に設定／狙い：直球を見せる〔R.setup_fast／SETUP-03-3／prg2-d2.7〕　記録の文：着目点：遅いカーブを候補に設定。選択方針：直球を見せる。",
+     null
+    ]
+   }
+  ],
+  "skip": [],
+  "fb": [
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:25:5:p2:p42:p347:0",
+    "f": [
+     "SIDE-01-1",
+     "内角を意識させた後。",
+     null
+    ],
+    "f0": [
+     "SIDE-01-3",
+     "状況：内角を意識させた後／狙い：外角で打点をずらす",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/30/0/G/S:25:5:p2:p42:p347:0",
+    "f": [
+     "SIDE-01-1",
+     "内角を意識させた後。外角で打点をずらす。",
+     null
+    ],
+    "f0": [
+     "SIDE-01-3",
+     "状況：内角を意識させた後／狙い：外角で打点をずらす",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "detail",
+    "row": "2004/R/30/0/G/S:25:5:p2:p42:p347:0",
+    "f": [
+     "SIDE-01-1",
+     "内角を意識させた後。外角で打点をずらす。〔R.inside_to_outside／SIDE-01-1／prg2-d2.7〕　記録の文：外角で打点をずらす。根拠：内角を意識させた後。",
+     null
+    ],
+    "f0": [
+     "SIDE-01-3",
+     "状況：内角を意識させた後／狙い：外角で打点をずらす〔R.inside_to_outside／SIDE-01-3／prg2-d2.7〕　記録の文：外角で打点をずらす。根拠：内角を意識させた後。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/31/2/G/S:15:2:p347:p393:p45:0",
+    "f": [
+     "HEIGHT-01-2",
+     "低めで目線を変える。",
+     null
+    ],
+    "f0": [
+     "HEIGHT-01-1",
+     "高めを見せた後。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/31/2/G/S:25:2:p347:p389:p9:0",
+    "f": [
+     "XPITCH-10-3",
+     "交代直後で新しい投手の当日の状態がまだ分からないため、制球しやすいストレートから状態を確認する。",
+     null
+    ],
+    "f0": [
+     "XPITCH-10-1",
+     "交代直後で新しい投手の当日の状態がまだ分からない。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/31/2/G/S:61:7:p2:p45:p358:0",
+    "f": [
+     "PAIR-05-3",
+     "状況：緩いカーブを見せた後／狙い：直球で速度差をつける",
+     null
+    ],
+    "f0": [
+     "PAIR-05-2",
+     "直球で速度差をつける。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/31/2/G/S:15:2:p347:p393:p45:0",
+    "f": [
+     "HEIGHT-01-2",
+     "低めで目線を変える。根拠：高めを見せた後。",
+     null
+    ],
+    "f0": [
+     "HEIGHT-01-1",
+     "高めを見せた後。低めで目線を変える。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/31/2/G/S:25:2:p347:p389:p9:0",
+    "f": [
+     "XPITCH-10-3",
+     "交代直後で新しい投手の当日の状態がまだ分からないため、制球しやすいストレートから状態を確認する。",
+     null
+    ],
+    "f0": [
+     "XPITCH-10-1",
+     "交代直後で新しい投手の当日の状態がまだ分からない。制球しやすいストレートから状態を確認する。",
+     null
+    ]
+   }
+  ],
+  "add": [
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:3:1:p2:p42:p351:0",
+    "f": [
+     "R.setup_fast/311",
+     "初球はまず直球を見せる。",
+     null
+    ],
+    "f0": [
+     "SETUP-03-1",
+     "遅いカーブを候補に設定。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:6:4:p347:p383:p7:0",
+    "f": [
+     "R.agree_reject_risky/325",
+     "追い込んだ場面で投手が一度首を振ったが、出された代案は長打や四球の危険が大きいので、要求どおりカットボールで合意する。",
+     null
+    ],
+    "f0": [
+     "XAGREE-07-2",
+     "別候補のカットボールで合意する。",
+     "skip"
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:8:4:p347:p383:p2:0",
+    "f": [
+     "R.slider_to_fast/332",
+     "3ボール0ストライクとボールが先行しているが、直球を選んで要求する。",
+     null
+    ],
+    "f0": [
+     "PAIR-04-4",
+     "判断材料は「横の変化を見せた後」。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:9:3:p347:p383:p9:0",
+    "f": [
+     "R.outside_to_inside/332",
+     "2ボール0ストライクでボール先行だが、内角のコースを選んで攻めていく。",
+     null
+    ],
+    "f0": [
+     "SIDE-02-1",
+     "外角が続いている。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:19:2:p2:p42:p351:0",
+    "f": [
+     "R.tan_prior_count_reverse/312",
+     "ストライク先行のこのカウントは前の打席にもあったので、その配球を踏まえてストレートを使う。",
+     null
+    ],
+    "f0": [
+     "TAN-14",
+     "前打席の同じカウントでの配球記憶を踏まえ、異なるストレートを使う。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:19:3:p2:p42:p351:0",
+    "f": [
+     "R.inside_to_outside/331",
+     "外角のコースを選び、ストライクが先行したこのカウントで投手に求める。",
+     null
+    ],
+    "f0": [
+     "SIDE-01-2",
+     "外角で打点をずらす。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:22:2:p347:p383:p7:0",
+    "f": [
+     "R.fork_to_fast/331",
+     "ストライクが先行しているうちに、直球で打者のタイミングを変える。",
+     null
+    ],
+    "f0": [
+     "PAIR-02-4",
+     "判断材料は「フォークを見せた後」。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:22:4:p347:p383:p7:0",
+    "f": [
+     "R.early_swing/331",
+     "ストライク先行のうちに、緩い球を選んでタイミングを外しにいく。",
+     null
+    ],
+    "f0": [
+     "REACT-02-5",
+     "着目点：直前の緩い球に泳いだ。",
+     null
+    ]
+   }
+  ],
+  "hide": [
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:22:12:p347:p383:p7:0",
+    "f": [
+     "HISTORY-03-1",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "HISTORY-03-3",
+     "状況：前打席で低い変化球を見極められた／狙い：ストライクを取る球を増やす",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:26:3:p347:p383:p10:0",
+    "f": [
+     "POWER-05-5",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "POWER-05-3",
+     "状況：同じ軌道が続き長打リスクが上がったと推定／狙い：球種やコースを変える",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:36:2:p347:p383:p4:0",
+    "f": [
+     "HISTORY-03-4",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "HISTORY-03-1",
+     "前打席で低い変化球を見極められた。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:38:1:p2:p42:p351:0",
+    "f": [
+     "XPITCH-09-1",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "XPITCH-09-1",
+     "球数は増えているが有効性の低下はまだ観測されていない。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:41:3:p347:p383:p7:0",
+    "f": [
+     "HISTORY-03-3",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "HISTORY-03-2",
+     "ストライクを取る球を増やす。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:51:5:p2:p42:p388:0",
+    "f": [
+     "XPITCH-09-3",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "XPITCH-09-3",
+     "球数は増えているが有効性の低下はまだ観測されていないため、通用しているカーブを継続する。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "short",
+    "row": "2004/R/30/0/G/S:57:1:p2:p42:p351:0",
+    "f": [
+     "XPITCH-09-1",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "XPITCH-09-1",
+     "球数は増えているが有効性の低下はまだ観測されていない。",
+     null
+    ]
+   },
+   {
+    "mode": "strict",
+    "tier": "standard",
+    "row": "2004/R/30/0/G/S:22:12:p347:p383:p7:0",
+    "f": [
+     "HISTORY-03-1",
+     "（照らして合う理由の文が無いため、この理由は出していません）",
+     "skip"
+    ],
+    "f0": [
+     "HISTORY-03-3",
+     "状況：前打席で低い変化球を見極められた／狙い：ストライクを取る球を増やす",
+     null
+    ]
+   }
+  ],
+  "guard": [],
+  "recDiff": [],
+  "candLess": [],
+  "hcMis": [],
+  "hcMisK": []
+ },
+ "sec": -1871090,
+ "pass": true,
+ "strictPass": false
+}

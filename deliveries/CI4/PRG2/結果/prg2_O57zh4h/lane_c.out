@@ -1,0 +1,37 @@
+==> sh_O57zh4h_d1 02:52:03 others=[1]
+EXIT sh_O57zh4h_d1 0 end=02:52:35 others_end=[12]
+{"file":"dot-npb.O57zh4h.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[57,38,70,34,42,588],"errors":[]}
+==> sh_O57zh3f_d1 02:52:35 others=[10]
+EXIT sh_O57zh3f_d1 0 end=02:53:59 others_end=[9]
+{"file":"dot-npb.O57zh3f.html","days":6,"draw":1,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[71,23,28,569,51,641],"errors":[]}
+==> sh_O57zh4h_d0 02:53:59 others=[9]
+EXIT sh_O57zh4h_d0 0 end=02:56:13 others_end=[9]
+{"file":"dot-npb.O57zh4h.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+==> sh_O57zh3f_d0 02:56:13 others=[9]
+EXIT sh_O57zh3f_d0 0 end=02:59:22 others_end=[9]
+{"file":"dot-npb.O57zh3f.html","days":6,"draw":0,"hash":"97664683db270c43","simRandPerDay":[2048,2718,2045,2137,2659,2045],"uiRandPerDay":[],"errors":[]}
+B2A_COMPOSE state {"same": true, "diff": 0}
+==> qa_O57zh3f 02:59:22 others=[9]
+EXIT qa_O57zh3f 0 end=03:02:06 others_end=[12]
+==> qa_O57zh4h 03:02:06 others=[14]
+EXIT qa_O57zh4h 0 end=03:05:06 others_end=[9]
+EXIT qa_diff 0
+== live_trk_390x844  before A0/B0/C30/D0 → after A0/B0/C30/D0
+TOTAL before A0/B18/C402/D23 → after A0/B18/C402/D23  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+==> ui 03:05:06 others=[9]
+EXIT ui 0 end=03:19:24 others_end=[8]
+PASS P11-cmd-alog {"cmdRows":341,"games":1,"cmp":{"320":{"lines":4,"hit":"2005/R/35/12/G/C:1:1:p2:p970:p284:0","sample":["要求：細かなコース別データの標本が少ない。弱点を断定せずフォークを選ぶ。","要求：確実にアウトを取る方針で勝負する。根拠�
+PASS P2-display-onoff {"A":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":107921,"steps":273,"stepRand":302,"plRand":0},"B":{"key":"2005/R/35/12/G/C","rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","rcnt":110769,"steps":273,"errs":[],"stepRand":302},"reseed"
+PASS P2-display-rand-caller {"A":{"total":81980,"prg2Any":0,"prg2Ex":[],"top":[["burst",41934],["RND",13981],["draw",12808],["camFlash",6756],["step",3451],["newConf",2540],["launch",480],["hit",30]]},"B":{"total":84533,"prg2Any":0,"prg2Ex":[],"top":[["burst",43356],["RND",13981],["draw",13292],["ca
+INFO P2-display-onoff-old(INFO) {"A0":{"rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","steps":273,"done":true,"stepRand":300,"rcnt":106272},"B0":{"rows":"769aa1bdc27c6964","hash":"1afa03e7f8b350ad","steps":273,"done":true,"stepRand":302,"rcnt":114211},"sameStepRand":false,"sameRows":true,"rowsS
+PASS P13-trk-lines {"n":12,"bad":[],"files":["p13_trk_412_short.png","p13_trk_412_short_s.png","p13_trk_412_standard.png","p13_trk_412_standard_s.png","p13_trk_412_detail.png","p13_trk_412_detail_s.png","p13_trk_390_short.png","p13_trk_390_short_s.png","p13_trk_390_standard.png","p13_trk_390_standar
+SUMMARY {"PASS":11,"INFO":2}
+==> save_ui 03:19:24 others=[8]
+EXIT save_ui 0 end=03:23:33 others_end=[6]
+PASS P10-ui-midgame-resume {"started":true,"resumed":{"inn":3,"bottom":false,"outs":0,"last":{"inn":3,"bottom":false,"loaded":true},"flash":"セーブした3回表の頭から再開"},"atResume":{"key":"2005/R/35/12/G/C","n":87,"reasons":259},"prefix":{"same":87,"diff":[],"diffN":0,"miss":0},"end":{
+PASS P10-ui-midgame-full {"endA":true,"endB":true,"rowsA":357,"rowsB":357,"reasonsA":1045,"reasonsB":1045,"dict":["prg2-d2.7","prg2-d2.7"],"v":["prg2-2.5","prg2-2.5"],"diff":[]}
+PASS P10-ui-dayend {"saved":true,"games":3,"reasons":2763,"dict":"prg2-d2.7","v":"prg2-2.5","hashA":"fd9c2b802b5d8373","hashD":"fd9c2b802b5d8373","errs":[]}
+PASS P10-ui-nokey {"mid":false,"day":false}
+SUMMARY {"PASS":4}
+PRG2_LANE_C_DONE 03:23:33

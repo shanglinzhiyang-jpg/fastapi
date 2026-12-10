@@ -1,0 +1,17 @@
+==> ctrl_g0 02:51:16
+EXIT ctrl_g0 0
+PRG2_CTRL_G0 {"hd": "headless172h", "hd0": "headless172h0", "replaced": 15, "variantsNew": {"h": 428, "h0": 327}, "onlyH": 101, "removedTsv": ["新6/文面_D46.tsv"], "overlayKept": 43, "overlaySkipped": 0, "overlaySkippedIds": 0, "fbKeysRemoved": ["ABE-04", "ABE-08", "COMMAND-02-1", "COMMAND-02-2",
+==> equiv_d46/equiv_d46 02:51:27 others=[0]
+EXIT equiv_d46/equiv_d46 0 end=02:53:26 others_end=[9]
+PRG2_EQUIV_D46 PASS strict=FAIL {"strict":{"games":20,"rows":6216,"reasons":18235,"recDiff":0,"cand":{"more":5715,"same":48990,"less":0,"lenDiff":0},"recGameDiff":0,"rowsDiff":3129,"cls":{"add":2997,"skip":0,"fb":27,"hide":312,"guard":0,"carry":9,"carry0":3,"other":0},"hideNoCause":0,"hideBy":{"fb":
+==> chk7_40_601 02:53:26 others=[9]
+EXIT chk7_40_601 0 end=03:05:47 others_end=[9]
+==> chk7_120_602 03:05:47 others=[9]
+EXIT chk7_120_602 0 end=03:21:28 others_end=[8]
+EXIT fam8 0
+chk7_40_601.json 12803 {"を使う。": 152, "選ぶ。": 719, "要求する。": 79, "勝負する。": 66, "攻める。": 1, "求める。": 4, "狙う。": 41} どれかの文末が2本以上 1062
+chk7_120_602.json 37736 {"を使う。": 454, "選ぶ。": 1991, "要求する。": 269, "勝負する。": 218, "攻める。": 7, "求める。": 3, "狙う。": 92} どれかの文末が2本以上 3034
+EXIT cnt11 0
+chk7_40_601.json {"rows": 12803, "reqEnd2": 79, "stk2": 180, "req2": 659, "nage": 0, "nageV": 0, "nageAgChg": 0, "nageAll": 273}
+chk7_120_602.json {"rows": 37736, "reqEnd2": 269, "stk2": 362, "req2": 1845, "nage": 0, "nageV": 0, "nageAgChg": 0, "nageAll": 850}
+PRG2_LANE_E_DONE 03:21:29

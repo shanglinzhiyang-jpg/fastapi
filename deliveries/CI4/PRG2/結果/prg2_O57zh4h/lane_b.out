@@ -1,0 +1,56 @@
+COPY p1_build
+COPY build.json
+EXIT p3_selftest 0
+PRG2_BUILD_SELFTEST PASS {"dup-id-existing": true, "dup-id-new": true, "unknown-slot": true, "slot-only": true, "name-only": true, "order-only": true, "banned": true, "ok": true, "paraphrase-only": true, "fact-word-no-atom": true, "fact-word-ok": true, "prev-word-needs-atom": true, "prev-word-ok": t
+SELFTEST_OK 0 ['C.t_cs', 'C.t_impl', 'C.t_para/1', 'F.t_empty', 'G.t_impl', 'O.t_dp', 'O.t_empty', 'O.t_mixanc', 'O.t_same', 'O.t_tie', 'R.12cap', 'R.count_02_edge_finish/91', 'R.count_02_edge_finish/95', 'R.high_to_low/95', 'R.setup_fast/91', 'R.setup_fast/95', 'R.weak_pitch/91', 'R.weak_pitch/92',
+GATE3_SELFTEST PASS height-no-fb 版7(25)：forbids が足りない：reqHigh
+GATE3_SELFTEST PASS height-unknown 版7(25)：高さを変える語があるが、前の球の高さの区分が分からない
+GATE3_SELFTEST PASS side-no-fb 版7(25)：forbids が足りない：reqOuter
+GATE3_SELFTEST PASS tail 版7(23)：終わりの文が「前の球は…だった。」だけ
+GATE3_SELFTEST PASS fb-unknown 版7(C1)：forbids の原子が語彙に無い：reqMiddle
+GATE3_SELFTEST PASS ag-reqatom 版7(C2)：合意の段の文面に要求のコースの区分の原子
+GATE3_SELFTEST PASS ag-rechoose 版7(25)：forbids が足りない：kept
+GATE3_SELFTEST PASS height-with-fb-not-v7 
+GATE3_SELFTEST PASS no-change-height-not-v7 
+GATE3_SELFTEST PASS prefix-one (['R.weak_pitch/911'], {'R.weak_pitch/912': '版7(24)：頭にカウントの状態だけの句の文面が、意味 R.weak_pitch に 2 つ以上（残すのは R.weak_pitch/911）'})
+GATE4_SELFTEST PASS g1-no-two 版8(g1)：「ボール先行」と言うが、3-2（2 ストライク）を外していない（forbids に two が要る）
+GATE4_SELFTEST PASS g1-no-behind 版8(g1)：「ボール先行」と言うが、requires と規則の条件が b>s を要さない
+GATE4_SELFTEST PASS g2-high 版8(g2)：requires が規則の目的から必ず真（足した事実なし）：reqHigh
+GATE4_SELFTEST PASS g2-low 版8(g2)：requires が規則の目的から必ず真（足した事実なし）：reqLow
+GATE4_SELFTEST PASS g3-traj 版8(g3)：前の球と軌道を比べる主張（1035 は主武器と比べる）
+GATE4_SELFTEST PASS g3-traj2 版8(g3)：前の球と軌道を比べる主張（1035 は主武器と比べる）
+GATE4_SELFTEST PASS g3-dir 版8(g3)：変化の向きのちがいの主張（照らせない）
+GATE4_SELFTEST PASS g4-slot 版8(g4)：差し込みが、規則の文面の差し込みと行の差し込み（count・outs・runners・inning・agPitch・agZone）で埋まらない（選ばれない）
+GATE4_SELFTEST PASS g1-ok 
+GATE4_SELFTEST PASS g2-ok 
+GATE4_SELFTEST PASS g3-ok 言いかえだけ（同じ意味の文面と、文面だけの事実も差し込みの種類も同じ）
+GATE4_SELFTEST PASS g4-ok 
+GATE5_SELFTEST PASS g5-reached 版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（tan_finish：two←条件 reached）
+GATE5_SELFTEST PASS g5-c02-closure 版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：ahead（count_02_edge_finish：ahead←条件 c02（cnt=0-2））
+GATE5_SELFTEST PASS g5-meaning-C 版9(g5)：requires が、むすんだ規則の条件か目的から必ず真（足した事実なし）：two（tan_finish：two←条件 reached）
+GATE5_SELFTEST PASS g6-prev 版9(g6)：前の球の語「見せておいた」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い
+GATE5_SELFTEST PASS g6-ishiki 版9(g6)：前の球の語「意識させた」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い
+GATE5_SELFTEST PASS g6-miseta-node 版9(g6)：前の球の語「見せたので」があるが、requires に前の球の原子（prevType=・prevHigh・prevLow・prevInner・prevOuter・prevResult=・prevMissed・samePrevTake2）が無い
+GATE5_SELFTEST PASS g7-obs 版9(g7)：「まだ観測できていない」と言うが、この打席の球のあと：two
+GATE5_SELFTEST PASS g7-reliever 版9(g7)：救援の投手の「今日の状態」が「まだ」と言うが、requires に relFirst が無い
+GATE5_SELFTEST PASS g5-ok 通った
+GATE5_SELFTEST PASS g5-compound-ok 通った
+GATE5_SELFTEST PASS g5-meaning-ok 通った
+GATE5_SELFTEST PASS g6-ok 通った
+GATE5_SELFTEST PASS g6-ishiki-ok 通った
+GATE5_SELFTEST PASS g7-obs-ok 通った
+GATE5_SELFTEST PASS g7-reliever-ok 事実の語に根拠の原子が無い：初球
+BUILD5_SELFTEST PASS overlay-requires
+==> unit 02:52:04 others=[9]
+EXIT unit 0 end=03:13:06 others_end=[8]
+PASS F46C_tpl_fb_d46 {"n":215,"keep":73,"excl":142,"bad":[],"ids":27,"sel":27,"rec":27,"ptm":true}
+PASS F46D_last_depth_d46 {"exit":0,"stderr":"","unk":[],"gv":["adapted","armMiss","chaseRecovered","directional","driftCenter","edgeTakeTwice","gloveMiss","recovery","repeatGood","repeatedMiss","runFast","speedAdapt","verticalMiss"],"ga":["cycle","lostWeak","repeated","variedSuccess"],"ev":["adapted
+PASS H1_hide_text_d46 {"n":27,"ok":27,"bad":[],"alog":{"a":{"text":"（照らして合う理由の文が無いため、この理由は出していません）","orig":"（照らして合う理由の文が無いため、この理由は出していません）","ok":true,"hidden":true},"qSame":true,"o
+PASS H2_cond_guard_d46 {"rules":105,"l":71,"v":23,"any":11,"n":565,"ok":565,"hid":255,"newSel":0,"noTpl":0,"other":40,"bad":[]}
+PASS G3_fallback_sweep {"toolSub":"D46","add6":1,"add11":1,"styleRules":{"tan_setup":[1,2],"tan_finish":[1,2],"tan_height":[1,2],"hid_repeat":[1,7],"ito_repeat":[1,9],"tan_tunnel_setup":[1,2],"tan_repeat_break_cycle":[1,2],"tan_missed_setup_abort":[1,2]},"styleCalls":8076160,"add12":1,"ancHit":{"tan
+PRG2_UNIT 45/45 FAIL none
+==> save 03:13:06 others=[8]
+EXIT save 0 end=03:24:00 others_end=[6]
+PRG0_SAVE_PASS {"dayEndSame":true,"callNoSaveChange":true,"noPrg2Key":true,"detailDict":true,"midGameSame":true,"oldSaveLoads":true,"oldSaveOrigKept":true,"oldSaveDictShown":true,"oldSaveSameAsNative":true}
+PRG2_SIZES {"html": {"base": 51809772, "new": 51837264, "diff": 27492}, "engine": {"base": 24689136, "new": 24716628, "diff": 27492}}
+PRG2_LANE_B_DONE 03:24:00
