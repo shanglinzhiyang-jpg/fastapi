@@ -1,0 +1,208 @@
+{
+ "cands": {
+  "my": "G",
+  "jb": "p3",
+  "fr": "p54",
+  "jp": "p51",
+  "wv": "p18",
+  "oth": "p72",
+  "done": 30,
+  "y": 2004,
+  "inOrd": false
+ },
+ "M1": {
+  "pass": true,
+  "d": {
+   "a1": {
+    "ok": true,
+    "id": "mrel:free:721569:p3",
+    "type": "自由契約",
+    "name": "小田",
+    "foreign": false,
+    "wasActive": true,
+    "contractCut": [],
+    "promoted": [
+     "堀田"
+    ]
+   },
+   "c1": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "自由契約",
+     "by": "監督（シーズン途中）",
+     "intent": "現役続行",
+     "why": [
+      "自由契約（シーズン途中・ウエイバーを通さない）"
+     ]
+    },
+    "relFrom": "G",
+    "relY": 2004,
+    "hx": [
+     2004,
+     "巨人を自由契約"
+    ],
+    "tx": [
+     "自由契約"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2004"
+    ],
+    "leave": {
+     "y": 2004,
+     "why": "自由契約",
+     "d": 721569
+    }
+   },
+   "inOrdBefore": false
+  }
+ },
+ "M2": {
+  "pass": true,
+  "d": {
+   "a2": {
+    "ok": true,
+    "id": "mrel:term:721569:p54",
+    "type": "契約解除",
+    "name": "コーリー",
+    "foreign": true,
+    "wasActive": false,
+    "contractCut": [
+     2005
+    ],
+    "promoted": []
+   },
+   "c2": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "退団（外国人）",
+     "by": "監督（シーズン途中）",
+     "intent": "帰国",
+     "why": [
+      "契約解除（シーズン途中・退団して帰国）"
+     ]
+    },
+    "relFrom": "G",
+    "relY": 2004,
+    "hx": [
+     2004,
+     "巨人と契約解除（帰国）"
+    ],
+    "tx": [
+     "契約解除"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2004"
+    ],
+    "leave": {
+     "y": 2004,
+     "why": "契約解除",
+     "d": 721569
+    }
+   }
+  }
+ },
+ "M3": {
+  "pass": true,
+  "d": {
+   "a3": {
+    "ok": true,
+    "id": "mrel:term:721569:p51",
+    "type": "契約解除",
+    "name": "中村",
+    "foreign": false,
+    "wasActive": true,
+    "contractCut": [],
+    "promoted": [
+     "條辺"
+    ]
+   },
+   "c3": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "自由契約",
+     "by": "監督（シーズン途中）",
+     "intent": "現役続行",
+     "why": [
+      "契約解除（シーズン途中）"
+     ]
+    },
+    "relFrom": "G",
+    "relY": 2004,
+    "hx": [
+     2004,
+     "巨人と契約解除"
+    ],
+    "tx": [
+     "契約解除"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2004"
+    ],
+    "leave": {
+     "y": 2004,
+     "why": "契約解除",
+     "d": 721569
+    }
+   }
+  }
+ },
+ "M5": {
+  "pass": true,
+  "d": {
+   "a5a": "自分の球団の選手ではない",
+   "a5b": "自分の球団の選手ではない",
+   "a5c": "ウエイバーの受付中（締切で決まる）"
+  }
+ },
+ "M4": {
+  "pass": true,
+  "d": {
+   "a4": true,
+   "c4": {
+    "st": "不請求→自由契約",
+    "to": null,
+    "team": null,
+    "rel": "自由契約",
+    "claims": []
+   }
+  }
+ },
+ "M9": {
+  "pass": true,
+  "d": {
+   "m9": {
+    "team": null,
+    "rel": "自由契約"
+   },
+   "how": "G.state"
+  }
+ },
+ "M6": {
+  "pass": true,
+  "d": {
+   "c6": {
+    "done": 140,
+    "N": 140,
+    "audit": [],
+    "nAudit": 0,
+    "free": [
+     null,
+     null
+    ]
+   },
+   "errors": []
+  }
+ }
+}
