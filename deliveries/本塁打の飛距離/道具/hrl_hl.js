@@ -1,10 +1,10 @@
-// 強打者の本塁打の飛距離の試験（ヘッドレス）：node hrl_hl.js <HD> <seed> <year> <team> <out.json>
+// 強打者の本塁打の飛距離の試験（ヘッドレス）：node hrl_hl.js <HD> <seed> <year> <team> <out.json> [物理のモード]
 // 1シーズンを進め、本塁打の記録（被本塁打の1本ずつ：8番目＝打者、22番目＝[飛距離,打球速度,角度,方向]）を打者ごとに集める。成績のハッシュも出す
 const path = require('path'), fs = require('fs'), crypto = require('crypto');
 const [HD, seed, year, team, out] = process.argv.slice(2);
 const { DotHeadless } = require(path.resolve(HD, 'headless-api.js'));
 const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: +seed });
-h.newSeason({ team, year: +year });
+h.newSeason({ team, year: +year }); if (process.argv[7]) console.log('mode', JSON.stringify(h.setPhysicsMode({ mode: process.argv[7] })).slice(0, 200));
 h.finishSeason();
 const r = h.ev(`(function(){ const N = window.__game.state.npb, S = N.S, H = hrpStore(N), L = (H.y[String(S.y)] || {}).r || [], P = id => N.L.players[id];
   const B = {}; for (const rec of L) { const id = rec[8], p = P(id), nm = p ? p.n : String(id), d = rec[22] && rec[22][0], ev = rec[22] && rec[22][1]; const o = B[id] || (B[id] = { nm, team: p && p.team, rg: window.__hrl ? window.__hrl.range(p) : null, n: 0, nd: 0, min: 999, max: 0, sum: 0, evMax: 0, lz: 0, help: 0, ds: [] });

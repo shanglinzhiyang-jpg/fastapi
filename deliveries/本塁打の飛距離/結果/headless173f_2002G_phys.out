@@ -1,0 +1,2 @@
+mode {"ok":true,"before":"legacy","mode":"physics-v1","extras":[],"model":"bp-1.1","note":"インプレーの打球の結果を物理（打球・野手・送球・走者・裁定）で決めて、打席の終わりに一度だけ反映する。試合の結果・乱数は legacy と変わる。係数は P6・P6.1 で legacy の総合成績に合わせて校正した（bp-1.
+{"HD":"../../headless173f","year":"2002","team":"G","nHR":2002,"statHash":"56b86480e3e4569e","named":[],"othersMax":144,"nErr":0}

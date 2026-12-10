@@ -1,0 +1,2 @@
+mode {"ok":true,"before":"legacy","mode":"physics-v1","extras":[],"model":"bp-1.1","note":"インプレーの打球の結果を物理（打球・野手・送球・走者・裁定）で決めて、打席の終わりに一度だけ反映する。試合の結果・乱数は legacy と変わる。係数は P6・P6.1 で legacy の総合成績に合わせて校正した（bp-1.
+{"HD":"../../headless173g","year":"2002","team":"G","nHR":1947,"statHash":"e6ac6e15b6463c94","named":["松井 秀喜(G) n56 131-160 avg145.2 ev200 lz0 help0 rg130,160","カブレラ(L) n44 142-177 avg160.1 ev217 lz0 help0 rg140,180"],"othersMax":144,"nErr":0}
