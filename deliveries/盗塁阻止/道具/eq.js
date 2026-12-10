@@ -7,6 +7,7 @@ const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: +se
 h.newSeason({ team, year: +year, leagueYear: +year }); if (phys) h.setPhysicsMode({ mode: phys });
 const has = h.ev('!!window.__csr');
 if (has && mode !== 'none') h.ev(`window.__csr.set(window.__game.state.npb, ${mode === 'on'})`);
+if (process.env.HOFF) h.ev("(()=>{ const C = npbCfg(window.__game.state.npb); C.hinpa = C.tora = C.owarai = 'off'; return 1; })()");
 h.finishSeason();
 const js = h.ev('JSON.stringify(window.__game.state.npb.S)');
 const st = h.ev(`(function(){ const N = window.__game.state.npb, S = N.S; let sb = 0, cs = 0; for (const a of Object.values(S.bs)) { sb += num(a[B.SB]); cs += num(a[B.CS]); } return { sb, cs, cnt: window.__csr ? window.__csr.cnt : null }; })()`);

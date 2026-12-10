@@ -1,0 +1,70 @@
+{
+ "yr": 1996,
+ "onoff": "on",
+ "hy": 1996,
+ "eligible": true,
+ "labels": [
+  "あり",
+  "あり",
+  "あり"
+ ],
+ "games": 140,
+ "opening": [],
+ "final": [
+  [
+   9,
+   12
+  ]
+ ],
+ "first10": {
+  "games": 9,
+  "rpg": 2.11,
+  "avg": 0.236,
+  "risp": 0.151,
+  "hr": 6
+ },
+ "august": {
+  "games": 23,
+  "rpg": 0.78,
+  "avg": 0.232,
+  "risp": 0.065,
+  "hr": 2
+ },
+ "rest": {
+  "games": 106,
+  "rpg": 4.25,
+  "avg": 0.267,
+  "risp": 0.271,
+  "hr": 124
+ },
+ "season": {
+  "games": 140,
+  "rpg": 3.54,
+  "avg": 0.26,
+  "risp": 0.228,
+  "hr": 136
+ },
+ "augERA": 2.32,
+ "err3": [
+  9,
+  33,
+  49,
+  61,
+  83,
+  105,
+  120,
+  133
+ ],
+ "err3Windows": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "maxGap": 24,
+ "errTotal": 75,
+ "block": 3,
+ "herr": null,
+ "nErr": 0
+}

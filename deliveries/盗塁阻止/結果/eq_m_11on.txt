@@ -1,0 +1,1 @@
+{"HD":"../../headless173m","seed":"11","mode":"on","has":true,"len":5569833,"sha":"6fa33c32ef5c91f2","st":{"sb":748,"cs":503,"cnt":{"apply":9248,"skipMine":755,"sum":85758.38660602638}},"err":0}

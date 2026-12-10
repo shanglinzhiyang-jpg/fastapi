@@ -1,0 +1,63 @@
+{
+ "yr": 1996,
+ "onoff": "on",
+ "hy": 1996,
+ "eligible": false,
+ "labels": [
+  "対象外（阪神1996年）",
+  "対象外（阪神1996年）",
+  "対象外（阪神1996年）"
+ ],
+ "games": 140,
+ "opening": [],
+ "final": [
+  [
+   2,
+   9
+  ]
+ ],
+ "first10": {
+  "games": 9,
+  "rpg": 3.78,
+  "avg": 0.252,
+  "risp": 0.225,
+  "hr": 8
+ },
+ "august": {
+  "games": 23,
+  "rpg": 3.7,
+  "avg": 0.249,
+  "risp": 0.275,
+  "hr": 22
+ },
+ "rest": {
+  "games": 106,
+  "rpg": 2.85,
+  "avg": 0.247,
+  "risp": 0.239,
+  "hr": 74
+ },
+ "season": {
+  "games": 140,
+  "rpg": 3.05,
+  "avg": 0.248,
+  "risp": 0.246,
+  "hr": 105
+ },
+ "augERA": 3.91,
+ "err3": [
+  135
+ ],
+ "err3Windows": [
+  0,
+  0,
+  0,
+  0,
+  1
+ ],
+ "maxGap": 135,
+ "errTotal": 58,
+ "block": 0,
+ "herr": null,
+ "nErr": 0
+}
