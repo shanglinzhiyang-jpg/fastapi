@@ -69,10 +69,11 @@
         ['ウエイバーに公示する', '7日の受付。請求があれば優先順の球団へ（契約を引き継ぐ）、なければ自由契約', 'wv'],
         ['契約解除', p.fr ? '契約をここで終え、退団して帰国する' : '契約をここで終え、自由契約の選手になる', 'term'],
       ];
-      const j = await sc.pick(`${nm(N, id)}をどうするか`, ops.map(o => ({ label: o[0], right: '' })).concat([{ label: 'やめる' }]));
+      const ln = mrelLine(N, id), info = `${ln.label}${ln.right ? `\n今季の年俸 ${ln.right}` : ''}`;
+      const j = await sc.pick(`${nm(N, id)}をどうするか`, ops.map(o => ({ label: o[0] })).concat([{ label: 'やめる' }]), { note: `${info}\n\n${ops.map(o => `・${o[0]}：${o[1]}`).join('\n')}` });
       if (j == null || j < 0 || j >= ops.length) continue;
       const op = ops[j];
-      const c = await sc.pick(`${op[0]}：${nm(N, id)}`, [{ label: `決める（${op[1]}）` }, { label: 'やめる' }]);
+      const c = await sc.pick(`${op[0]}：${nm(N, id)}`, [{ label: '決める' }, { label: 'やめる' }], { note: `${info}\n\n${op[1]}。${op[2] === 'wv' ? '' : '\n来季以降の契約の年度は取り消す。今季の年俸は契約どおり払う。'}` });
       if (c !== 0) continue;
       if (op[2] === 'wv') { const r = offWaiver(N, my, id); await sc.info('ウエイバー', r.ok ? `公示した（受付 ${tmDayLabel(r.case.due)}まで）。請求があれば優先順の球団へ移り、なければ自由契約。` : r.why); continue; }
       const r = mrelDo(N, id, op[2]);

@@ -1,0 +1,210 @@
+{
+ "cands": {
+  "jpRot": false,
+  "rotLen": 0,
+  "my": "T",
+  "jb": "p84",
+  "fr": "p93",
+  "jp": "p122",
+  "wv": "p88",
+  "oth": "p2",
+  "done": 30,
+  "y": 2000,
+  "inOrd": false
+ },
+ "M1": {
+  "pass": true,
+  "d": {
+   "a1": {
+    "ok": true,
+    "id": "mrel:free:720129:p84",
+    "type": "自由契約",
+    "name": "広澤",
+    "foreign": false,
+    "wasActive": true,
+    "contractCut": [],
+    "promoted": [
+     "八木"
+    ]
+   },
+   "c1": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "自由契約",
+     "by": "監督（シーズン途中）",
+     "intent": "現役続行",
+     "why": [
+      "自由契約（シーズン途中・ウエイバーを通さない）"
+     ]
+    },
+    "relFrom": "T",
+    "relY": 2000,
+    "hx": [
+     2000,
+     "阪神を自由契約"
+    ],
+    "tx": [
+     "自由契約"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2000"
+    ],
+    "leave": {
+     "y": 2000,
+     "why": "自由契約",
+     "d": 720129
+    }
+   },
+   "inOrdBefore": false
+  }
+ },
+ "M2": {
+  "pass": true,
+  "d": {
+   "a2": {
+    "ok": true,
+    "id": "mrel:term:720129:p93",
+    "type": "契約解除",
+    "name": "フランクリン",
+    "foreign": true,
+    "wasActive": false,
+    "contractCut": [
+     2001
+    ],
+    "promoted": []
+   },
+   "c2": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "退団（外国人）",
+     "by": "監督（シーズン途中）",
+     "intent": "帰国",
+     "why": [
+      "契約解除（シーズン途中・退団して帰国）"
+     ]
+    },
+    "relFrom": "T",
+    "relY": 2000,
+    "hx": [
+     2000,
+     "阪神と契約解除（帰国）"
+    ],
+    "tx": [
+     "契約解除"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2000"
+    ],
+    "leave": {
+     "y": 2000,
+     "why": "契約解除",
+     "d": 720129
+    }
+   }
+  }
+ },
+ "M3": {
+  "pass": true,
+  "d": {
+   "a3": {
+    "ok": true,
+    "id": "mrel:term:720129:p122",
+    "type": "契約解除",
+    "name": "吉野",
+    "foreign": false,
+    "wasActive": true,
+    "contractCut": [],
+    "promoted": [
+     "井川"
+    ]
+   },
+   "c3": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "自由契約",
+     "by": "監督（シーズン途中）",
+     "intent": "現役続行",
+     "why": [
+      "契約解除（シーズン途中）"
+     ]
+    },
+    "relFrom": "T",
+    "relY": 2000,
+    "hx": [
+     2000,
+     "阪神と契約解除"
+    ],
+    "tx": [
+     "契約解除"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2000"
+    ],
+    "leave": {
+     "y": 2000,
+     "why": "契約解除",
+     "d": 720129
+    }
+   }
+  }
+ },
+ "M5": {
+  "pass": true,
+  "d": {
+   "a5a": "自分の球団の選手ではない",
+   "a5b": "自分の球団の選手ではない",
+   "a5c": "ウエイバーの受付中（締切で決まる）"
+  }
+ },
+ "M4": {
+  "pass": true,
+  "d": {
+   "a4": true,
+   "c4": {
+    "st": "不請求→自由契約",
+    "to": null,
+    "team": null,
+    "rel": "自由契約",
+    "claims": []
+   }
+  }
+ },
+ "M9": {
+  "pass": true,
+  "d": {
+   "m9": {
+    "team": null,
+    "rel": "自由契約"
+   },
+   "how": "exportSave→loadSave"
+  }
+ },
+ "M6": {
+  "pass": true,
+  "d": {
+   "c6": {
+    "done": 135,
+    "N": 135,
+    "audit": [],
+    "nAudit": 0,
+    "free": [
+     null,
+     null
+    ]
+   },
+   "errors": []
+  }
+ }
+}

@@ -7,14 +7,14 @@ h.newSeason({ team, year: +year, leagueYear: +year }); h.advanceExactGames(30);
 const R = {}; const ok = (k, v, d) => { R[k] = { pass: !!v, d }; };
 const Q = s => h.ev(`(function(){ const N = window.__game.state.npb; ${s} })()`);
 // 候補：一軍の野手で力の低い日本人・外国人・日本人投手
-const C = Q(`const my=tmMyTeam(N),T=N.L.teams[my],P=id=>N.L.players[id];const all=[...T.bat,...T.pit,...T.fb,...T.fp].filter(id=>id!=='ME'&&P(id));
+const C = Q(`const my=tmMyTeam(N),T=N.L.teams[my],P=id=>N.L.players[id]; if(${process.env.ROT?1:0}){ const sp=T.pit.filter(id=>!P(id).fr).sort((a,b)=>ovrOf(P(b))-ovrOf(P(a))); N.mgr.rot=sp.slice(0,5); N.mgr.cl=sp[5]; N.mgr.su=sp.slice(6,8); }const all=[...T.bat,...T.pit,...T.fb,...T.fp].filter(id=>id!=='ME'&&P(id));
  const jb=T.bat.filter(id=>!P(id).fr).sort((a,b)=>ovrOf(P(a))-ovrOf(P(b)))[0]; const fr=all.filter(id=>P(id).fr).sort((a,b)=>ovrOf(P(a))-ovrOf(P(b)))[0];
- const jp=((N.mgr.rot||[]).filter(id=>T.pit.includes(id)&&!P(id).fr)[0])||T.pit.filter(id=>!P(id).fr&&id!==jb).sort((a,b)=>ovrOf(P(a))-ovrOf(P(b)))[0]; const jpRot=(N.mgr.rot||[]).includes(jp); const wv=T.fb.filter(id=>!P(id).fr).sort((a,b)=>ovrOf(P(b))-ovrOf(P(a)))[0];
+ const jp=((N.mgr.rot||[]).filter(id=>T.pit.includes(id)&&!P(id).fr)[0])||T.pit.filter(id=>!P(id).fr&&id!==jb).sort((a,b)=>ovrOf(P(a))-ovrOf(P(b)))[0]; const jpRot=(N.mgr.rot||[]).includes(jp); const wv=${process.env.WVSTRONG?1:0}?T.pit.filter(id=>!P(id).fr&&!(N.mgr.rot||[]).includes(id)&&id!==N.mgr.cl).sort((a,b)=>ovrOf(P(b))-ovrOf(P(a)))[0]:T.fb.filter(id=>!P(id).fr).sort((a,b)=>ovrOf(P(b))-ovrOf(P(a)))[0];
  const ot=Object.keys(N.L.teams).find(t=>t!==my&&N.L.teams[t].bat.length); const oth=N.L.teams[ot].bat[0];
  // 外国人に来季の契約の年度を持たせる（契約の取り消しを確かめるため。試験だけの準備）
  if(fr){ const c=offCon(N,fr); c.yrs[N.S.y+1]={sal:c.yrs[N.S.y]?c.yrs[N.S.y].sal:1e8,g:1,how:'試験の準備'}; }
  // 打順・先発に入っている選手を放すときの後始末を見るため、jb を打順に入れる
- return {jpRot,rotLen:(N.mgr.rot||[]).length,my,jb,fr,jp,wv,oth,done:N.S.done,y:N.S.y,inOrd:!!(N.mgr.ord&&((N.mgr.ord.dh||[]).concat(N.mgr.ord.nodh||[])).some(o=>o.id===jb))};`);
+ return {rot:(N.mgr.rot||[]).slice(),jpRot,rotLen:(N.mgr.rot||[]).length,my,jb,fr,jp,wv,oth,done:N.S.done,y:N.S.y,inOrd:!!(N.mgr.ord&&((N.mgr.ord.dh||[]).concat(N.mgr.ord.nodh||[])).some(o=>o.id===jb))};`);
 R.cands = C;
 const act = a => { try { return h.rosterAction(a); } catch (e) { return { ok: false, err: String(e.message || e) }; } };
 const chk = (id) => Q(`const p=N.L.players['${id}'],my=tmMyTeam(N),T=N.L.teams[my],K=N.mgr,P2=offP2(N),r=P2.rel['${id}'];const ord=[].concat((K.ord&&K.ord.dh)||[],(K.ord&&K.ord.nodh)||[]).map(o=>o.id);

@@ -1,0 +1,3 @@
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/csr
+for a in "51 2004 G" "52 1996 T"; do set -- $a; for HD in headless173n headless173p; do timeout 900 node eq.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/$HD $1 $2 $3 none; done; done > /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/mrel/eq.txt 2>&1
+cd /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/mrel; ROT=1 WVSTRONG=1 timeout 900 node mrel_hl.js /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless173p 0 D 2010 13 > r3.json 2>&1; rm -f m9save.json; echo DONE >> eq.txt
