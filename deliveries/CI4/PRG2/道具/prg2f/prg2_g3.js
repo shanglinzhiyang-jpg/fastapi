@@ -132,7 +132,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   // D46：表にあって LVER（式で確かめた条件）に無い前の球の条件（しぼらずに掃く）
   { const u = new Set(); for (const code of rules) for (const c of (X.rules.get(code).rule[4] || [])) if (LASTC.has(c) && !LVER.has(c)) u.add(c); res.lastUnverified = [...u].sort(); }
   const uniq = a => [...new Set(a)], ZS = [...Array(13).keys()];
-  // D46 の追記 12（審査 8 回目の軽 2。試験の前・厳しくする向き）：表示の層の can(V) と同じ照らし。差し込みの値は、モジュールの L2（行の欄 RS ＋ 記録の文面の lab）と同じにする
+  // D46 の追記 12（審査 8 回目の軽 2。試験の前）：表示の層の can(V) と同じ照らし。差し込みの値は、モジュールの L2（行の欄 RS ＋ 記録の文面の lab）と同じにする（追記 13 で直した書き方：向きは使う所でちがう。下の claim? の行のコメントを見ること）
   const canG = (V, A, L) => V.req.every(a => A.has(a)) && !V.fb.some(a => A.has(a)) && V.slots.every(k => L[k] != null);
   const OZ = s => ZS.filter(z => z < 9 && finalOuter(z, s))[1];   // 外角の区画（右打者 5・左打者 3 の見こみ。1035 の finalOuter で決める）
   for (const code of rules) { const R = X.rules.get(code), ph = R.rule[3] === 'agreement' ? 'agreement' : 'request', st = { calls: 0, condOut: 0, forcedOnly: 0, skip: 0, slots: 0, bad: 0, badForced: 0, selBad: 0, hide: 0, recShown: 0, kinds: {}, tpl: {}, badCnt: {} }; res.byRule[code] = st;
@@ -171,7 +171,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
             const lab = {}; for (const k of T.slots) lab[k] = L[k]; const orig = prg2Fill(T.text, lab); if (orig == null) { res.notCovered++; continue; }
             const o = prg2Reason({ code, template: T.id, text: orig, phase: ph }, 'G3', { has: () => false }, 'select', { atoms: A, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
             res.calls++; st.calls++; if (sy !== 1) res.styleCalls++;
-            if (ancPh.length) { const L2g = Object.assign({}, RS, lab), okV = ancPh.filter(M => M.req.every(a => A.has(a)) && !M.fb.some(a => A.has(a))).flatMap(M => M.vars.filter(V => canG(V, A, L2g)));   // D46 の追記 12（審査 8 回目の軽 2）：足した道（cStyle の行・文面ごとの照らし）が通ったことを数える
+            if (ancPh.length) { const L2g = Object.assign({}, RS, lab), okV = ancPh.filter(M => M.req.every(a => A.has(a)) && !M.fb.some(a => A.has(a))).flatMap(M => M.vars.filter(V => canG(V, A, L2g)));   // D46 の追記 12（審査 8 回目の軽 2。追記 13 で直した書き方：ancHit・ancClaimHit は形の数ではなく呼び出しの数）：足した道（cStyle の行・文面ごとの照らし）が通ったことを数える
               if (okV.length) { const kk = code + ':' + sy; res.ancHit[kk] = (res.ancHit[kk] || 0) + 1; if (okV.some(V => prg2ClaimMask(X, V.text))) res.ancClaimHit[kk] = (res.ancClaimHit[kk] || 0) + 1; } }
             { const d = res.d46; if (f1) d.f1++; if (f1 && lastR) d.lastF1++; if (pv2) { if (pv2.f) d.pv2Out1++; else if (pv2.z === 4) d.pv2Non++; else d.pv2Out0++; } if (relR) { if (rel) d.relT++; else d.relF++; }
               if (priR) { if (!pri) d.priNone++; else if (pri.includes(tgt)) d.priSame++; else d.priDiff++; } if (slowR && pv) { if (PT_M[pv.t] && PT_M[pv.t][0] <= -8) d.slowPrevS++; else d.slowPrevN++; } if (firstR) { if (n0 === 1) d.firstF++; else d.firstL++; } }
@@ -192,7 +192,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
                   if (ts9.has('guard') && !gOn9) hb.push('guardFormula?');
                   if (ts9.has('last') && !gOn9) hb.push('lastFormula?');
                   const anc10 = (X.anchor.get(code) || []).filter(M => M.phase === ph && M.req.every(a => A.has(a)) && !M.fb.some(a => A.has(a)));   // D46 の追記 10（審査 6 回目の軽 6 (a)。試験の前。追記 11 で直した書き方：厳しくする向きではなく、偽の不合格を除く直し〔数を減らす向き〕）：規則にむすんだ意味（段と requires が行で成り立ち forbids が立たない物）の文面の印も見る
-                  // D46 の追記 11（審査 7 回目の軽 5）：文面ごとにも、表示の層の can(V) と同じく requires・forbids・差し込みが埋まる物だけを見る（追記 12：差し込みは RS＋lab。規則の新しい文面〔X.newR〕も同じ照らし。どちらも claim? が立ちやすくなる向き）
+                  // D46 の追記 11（審査 7 回目の軽 5）：文面ごとにも、表示の層の can(V) と同じく requires・forbids・差し込みが埋まる物だけを見る（追記 12：差し込みは RS＋lab。規則の新しい文面〔X.newR〕も同じ照らし。追記 13 で直した書き方：X.newR に canG を当てたのは claim? が立ちやすくなる向き〔厳しくする向き〕。anc10 の差し込みを RS＋lab にしたのは、モジュールに合わせて偽の不合格を除く直し〔立ちにくくなる向き。いまの 82 規則では RS を要る文面 0 で数は変わらない〕）
                   if (ts9.has('claim') && !(cov9.some(T0 => prg2ClaimMask(X, T0.text)) || nRG.some(V => canG(V, A, Object.assign({}, RS, lab)) && prg2ClaimMask(X, V.text)) || anc10.some(M => M.vars.some(V => canG(V, A, Object.assign({}, RS, lab)) && prg2ClaimMask(X, V.text))))) hb.push('claim?'); }
                 if (hb.length) { res.hcBad++; if (res.hcEx.length < 12) res.hcEx.push({ code, hc: o.hc, why: o.why, hb, f1, cnt: [cb0, cs0] }); } }
               continue; }

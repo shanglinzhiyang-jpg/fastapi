@@ -2,8 +2,8 @@ D46 の追記 12 の試しの組み立て（try_h_gate12。辞書・道具は co
 - 組み立て（build_g12.json）：登録 1,463・意味コード 459・足した文面 428・重複の門で落ちた数 0。門に落ちた文面の顔ぶれは try_h_gate11 と同じ。対照の置きかえ 15。
 - 単体 45/45 PASS（今の道具。単体_g12.txt）。G3：hcBad 0・recShown 0・bad 0・notCovered 0・呼び出し 280,982,792（g11 と同じ）・add11 1・add12 1。
   - styleRules は計画の追記 12 のとおり 8 規則（tan_setup・tan_finish・tan_height・tan_tunnel_setup・tan_repeat_break_cycle・tan_missed_setup_abort が [1, 2]、hid_repeat が [1, 7]、ito_repeat が [1, 9]）。型 1 でない呼び出し styleCalls 8,076,160。
-  - ancHit（canG を通る文面がある形の数。鍵は「規則:捕手の主の型」）：tan_setup:2 216,320・tan_finish:2 389,376・tan_height:2 703,488・hid_repeat:7 313,664・ito_repeat:9 627,328・tan_tunnel_setup:2 216,320・tan_repeat_break_cycle:2 1,070,784・agree_reject_risky:1 11,541,504。tan_missed_setup_abort は 0（probe12 と同じ）。hid_repeat・ito_repeat・tan_finish は probe12 の形では 0 だったが、G3 の総当たりでは通った。
-  - ancClaimHit（そのうち主張の照らしの印が立つ文面がある形）：tan_height:2 703,488 だけ。
+  - ancHit（canG を通る文面がある形の数〔計画の追記 13 で直した書き方：形の数ではなく呼び出しの数〕。鍵は「規則:捕手の主の型」）：tan_setup:2 216,320・tan_finish:2 389,376・tan_height:2 703,488・hid_repeat:7 313,664・ito_repeat:9 627,328・tan_tunnel_setup:2 216,320・tan_repeat_break_cycle:2 1,070,784・agree_reject_risky:1 11,541,504。tan_missed_setup_abort は 0（probe12 と同じ）。〔計画の追記 13：G3 は前の球のずれ az≠z の形を作らないので prevMissed が立たず、この規則は G3 で通らない〕hid_repeat・ito_repeat・tan_finish は probe12 の形では 0 だったが、G3 の総当たりでは通った。
+  - ancClaimHit（そのうち主張の照らしの印が立つ文面がある形〔これも呼び出しの数〕）：tan_height:2 703,488 だけ。
   - hideBy は g11 と同じで、claim の印は 0。計画の追記 12 に書いたとおり、claim? の枝そのものは試しで通っていない（隠さずに）。
 - 12 試合の季節（strict・2004・種 601。季節_g12.txt）：fin [271, 0]・finAll 282・finNoPlan 0・hideBy {}・rep8 106/1532/8884・firedV 501（g11 と同じ）。
 - equiv 4 試合（equiv_g12.txt）：strict・legacy とも PASS（hcMis 0・hcMisK 0・other 0）。
