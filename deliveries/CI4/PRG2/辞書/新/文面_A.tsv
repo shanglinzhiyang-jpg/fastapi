@@ -48,9 +48,9 @@ R.setup_fast/5	R.setup_fast	走者{runners}の場面。決め球の候補は遅�
 R.seq_finish_reserve/1	R.seq_finish_reserve	初球から決め球は使わない。決め球を生かす条件がまだ整っていないので、先に{pitch}で投手側に流れを作る。	standard	状況から	状況重視	first
 R.seq_finish_reserve/2	R.seq_finish_reserve	{count}では、まだ決め球を投げる条件がそろっていない。まずは{pitch}で投手が主導できる状況を作る。	standard	状況から	実行重視	
 R.seq_finish_reserve/3	R.seq_finish_reserve	ボール先行のカウント。決め球を使う条件はまだ整わず、先に{pitch}でカウントを立て直す。	standard	状況から	状況重視	behind
-R.seq_finish_reserve/4	R.seq_finish_reserve	{pitch}を先に投げて、決め球につなぐ形を作る。ストライク先行でも、決め球を出す条件はまだ整っていない。	standard	目的から	実行重視	ahead
+R.seq_finish_reserve/4	R.seq_finish_reserve	先に{pitch}を使って、決め球につなぐ形を作る。ストライク先行でも、決め球を出す条件はまだ整っていない。	standard	目的から	実行重視	ahead
 R.seq_finish_reserve/5	R.seq_finish_reserve	走者{runners}の場面。決め球を使える状況になっていないため、{pitch}で先に投手主導の状況を整える。	standard	状況から	状況重視	
-R.tan_tunnel_setup/1	R.tan_tunnel_setup	初球は{pitch}を見せておく。あとで投げる決め球との軌道の違いを生かすための一球になる。	standard	目的から	実行重視	first
+R.tan_tunnel_setup/1	R.tan_tunnel_setup	初球は{pitch}を見せておく。あとで使う決め球との軌道の違いを生かすための一球になる。	standard	目的から	実行重視	first
 R.tan_tunnel_setup/2	R.tan_tunnel_setup	{count}。決め球と軌道の異なる{pitch}を先に見せて、その違いをあとで生かす。	standard	状況から	データ重視	
 R.tan_tunnel_setup/3	R.tan_tunnel_setup	ボール先行のカウントでも、決め球との軌道の差を使うために、先に{pitch}を見せておく。	standard	状況から	状況重視	behind
 R.tan_tunnel_setup/4	R.tan_tunnel_setup	走者{runners}の場面。決め球と軌道の違いが出る{pitch}を見せておけば、その差を後で生かせる。	standard	条件つき	状況重視	
@@ -124,7 +124,7 @@ R.two_ball_zone/3	R.two_ball_zone	これ以上カウントを悪くしないよ�
 R.two_ball_zone/4	R.two_ball_zone	{outs}の場面でボールが先行している。{zone}を使って、まずストライクを一つ取る。	standard	状況から	状況重視	
 R.run_first_twoouts/1	R.run_first_twoouts	二死走者{runners}で追い込んだ。打者一人を打ち取れば終わる場面なので、仕留めにいく{pitch}を選ぶ。	standard	状況から	実行重視	two
 R.run_first_twoouts/2	R.run_first_twoouts	{count}、二死で一塁に走者。アウトをあと一つ取れば攻撃が終わるので、打者を仕留める{pitch}を選択する。	standard	状況から	状況重視	
-R.run_first_twoouts/3	R.run_first_twoouts	打者を打ち取る{pitch}を投げる。ボール先行のカウントだが、二死なので必要なアウトは打者からの一つだけ。	standard	目的から	実行重視	behind
+R.run_first_twoouts/3	R.run_first_twoouts	打者を打ち取る{pitch}を選ぶ。ボール先行のカウントだが、二死なので必要なアウトは打者からの一つだけ。	standard	目的から	実行重視	behind
 R.run_first_twoouts/4	R.run_first_twoouts	二死で一塁に走者。打者一人を打ち取れば終わるので、初球から仕留めにいく{pitch}を選ぶ。	standard	状況から	実行重視	first
 R.setup_high/1	R.setup_high	初球は高めを使う。決め球の候補を低めの球にしているので、先に打者の目線を上げておく。	standard	目的から	実行重視	first
 R.setup_high/2	R.setup_high	{count}。低めの決め球につなげるため、ここは高めに投げて打者の目線を動かす。	standard	状況から	状況重視	

@@ -127,7 +127,7 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
   // 掃く規則：既存の文面に照らしのビットか、選ばない・条件つきの除外の物がある規則
   const fbKeys = typeof PRG2_TPL_FB !== 'undefined' ? new Set(Object.keys(PRG2_TPL_FB)) : new Set();
   const rules = []; for (const [code, R] of X.rules) { const ts = R.rule[6].map(tp => X.tpl.get(tp[0])).filter(Boolean); if (ts.some(T => prg2ClaimMask(X, T.text) || PRG2_SKIP_TPL.has(T.id) || fbKeys.has(T.id))) rules.push(code); }
-  const res = { toolVer: 'D45', toolSub: 'D46', add6: 1, rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, badForced: 0, selBad: 0, hide: 0, recShown: 0, byRule: {}, ex: [], selEx: [], hideBy: {}, hcBad: 0, hcEx: [],   // D46 の追記 8（審査 4 回目の軽 2）：断りの文の原因の印 hc ごとの数と、印の照らしに合わない数（合格は 0）
+  const res = { toolVer: 'D45', toolSub: 'D46', add6: 1, add11: 1, styleRules: {}, styleCalls: 0, rules: rules.length, goalOut: 0, condOut: 0, forcedOnly: 0, calls: 0, notCovered: 0, skip: 0, slots: 0, bad: 0, badForced: 0, selBad: 0, hide: 0, recShown: 0, byRule: {}, ex: [], selEx: [], hideBy: {}, hcBad: 0, hcEx: [],   // D46 の追記 8（審査 4 回目の軽 2）：断りの文の原因の印 hc ごとの数と、印の照らしに合わない数（合格は 0）
     d46: { f1: 0, pv2Out0: 0, pv2Out1: 0, pv2Non: 0, relT: 0, relF: 0, priNone: 0, priDiff: 0, priSame: 0, slowPrevS: 0, slowPrevN: 0, firstF: 0, firstL: 0, lastF1: 0 }, lastUnverified: [] };
   // D46：表にあって LVER（式で確かめた条件）に無い前の球の条件（しぼらずに掃く）
   { const u = new Set(); for (const code of rules) for (const c of (X.rules.get(code).rule[4] || [])) if (LASTC.has(c) && !LVER.has(c)) u.add(c); res.lastUnverified = [...u].sort(); }
@@ -140,6 +140,9 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
     const lastR = (R.rule[4] || []).some(c => LASTC.has(c));   // D46 の (C)：広げた lastDep の規則
     const F1 = lastR || brkR || slowR || outer2R, RELS = relR ? [false, true] : [false];
     if (firstR) st.byFirst = { first: [0, 0], later: [0, 0] };   // [呼んだ数, bad]
+    // D46 の追記 11（審査 7 回目の軽 5。試験の前・厳しくする向き）：規則にむすんだ意味（段が同じ）が cStyle=k を要る時は、捕手の主の型 k の行（style[0]＝k）も掃く。cStyle=1 の行はいつも掃く
+    const STY = uniq([1, ...(X.anchor.get(code) || []).filter(M => M.phase === ph).flatMap(M => M.req.filter(a => a.startsWith('cStyle=') && a.length > 7 && Number.isInteger(+a.slice(7))).map(a => +a.slice(7)))]), MSY = [0, 1].flatMap(m => STY.map(sy => [m, sy]));
+    if (STY.length > 1) res.styleRules[code] = STY;
     const combos = ph === 'agreement' ? [['kept', 1], ['kept', 2], ['pitchOnly', 1], ['zoneOnly', 1], ['both', 1], ['pitchOnly', 2], ['zoneOnly', 2], ['both', 2]] : [['req', 0]];
     for (const side of ['R', 'L']) { const oz2 = OZ(side), PV2S = [{ z: oz2, t: 'st', k: 'ball', f: 0 }, { z: oz2, t: 'st', k: 'ball', f: 1 }, { z: 4, t: 'st', k: 'ball', f: 0 }];
     for (let tz = 0; tz <= 12; tz++) for (const tT of TYPES) for (const [cb, rj] of combos) {
@@ -154,17 +157,17 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
         if (!pv && pv2) continue;   // 前の球が無いのに前の前の球がある形は作らない
         L.prevPitch = pv ? PT_N[pv.t] : PT_N.sl;
         const f1 = !!(pv && pv.f), nf = (n0 - 1) - (f1 ? 1 : 0) - (pv2 && pv2.f ? 1 : 0);
-        for (const mask of [0, 1]) {
+        for (const [mask, sy] of MSY) {
           if (!goalOK(R, tT, tz, side, pv, f1) || (ph === 'agreement' && !agOK(R, req, ag, rj))) { res.goalOut++; continue; }
           if (!condOK(R, cb0, cs0, n0, mask, nf, f1)) { if (!f1 && condForced(R, cb0, cs0, n0, mask, nf)) { res.forcedOnly++; st.forcedOnly++; } else { res.condOut++; st.condOut++; } continue; }   // D44 の追記 2・D46：1035 の条件で起こりえない形（condOut）と、前の球が指定でない形で指定の球をはさむときだけ起こりうる形（forcedOnly。F1＝1 の形で掃く）
-          const x = { id: 'G3', side, req, ag, before: [cb0, cs0], mask, outs: 1, inn: 5, diff: 1, bt: 0, n: n0, reject: rj, source: 'C', style: [1, 0, 0] }, cx = { relFirst: rel, priorSame: pri };
+          const x = { id: 'G3', side, req, ag, before: [cb0, cs0], mask, outs: 1, inn: 5, diff: 1, bt: 0, n: n0, reject: rj, source: 'C', style: [sy, 0, 0] }, cx = { relFirst: rel, priorSame: pri };
           const A = prg2Atoms(x, pv ? { t: pv.t, z: pv.z, k: pv.k, az: pv.z } : null, pv2 ? { t: pv2.t, z: pv2.z, k: pv2.k, az: pv2.z } : null, null, cx);
           const F = prg2Facts(x, pv ? { z: pv.z, t: pv.t, k: pv.k, f: pv.f } : null, pv2 ? { z: pv2.z, t: pv2.t, k: pv2.k, f: pv2.f } : null, cx), RS = prg2RowSlots(x);
           const c46 = { q1: pv ? [pv.t, pv.z, pv.f, side] : null, q2: pv2 ? [pv2.t, pv2.z, pv2.f, side] : null, side, tT: tgt, relFirst: rel, priorSame: pri, first: n0 === 1 && !pv };
           for (const tp of R.rule[6]) { const T = X.tpl.get(tp[0]); if (!T) continue; if (!T.slots.every(k => L[k] != null)) { res.notCovered++; continue; }
             const lab = {}; for (const k of T.slots) lab[k] = L[k]; const orig = prg2Fill(T.text, lab); if (orig == null) { res.notCovered++; continue; }
             const o = prg2Reason({ code, template: T.id, text: orig, phase: ph }, 'G3', { has: () => false }, 'select', { atoms: A, slots: RS, usedT: new Set(), usedM: new Set(), facts: F });
-            res.calls++; st.calls++;
+            res.calls++; st.calls++; if (sy !== 1) res.styleCalls++;
             { const d = res.d46; if (f1) d.f1++; if (f1 && lastR) d.lastF1++; if (pv2) { if (pv2.f) d.pv2Out1++; else if (pv2.z === 4) d.pv2Non++; else d.pv2Out0++; } if (relR) { if (rel) d.relT++; else d.relF++; }
               if (priR) { if (!pri) d.priNone++; else if (pri.includes(tgt)) d.priSame++; else d.priDiff++; } if (slowR && pv) { if (PT_M[pv.t] && PT_M[pv.t][0] <= -8) d.slowPrevS++; else d.slowPrevN++; } if (firstR) { if (n0 === 1) d.firstF++; else d.firstL++; } }
             const fk = n0 === 1 ? 'first' : 'later'; if (firstR) st.byFirst[fk][0]++;
@@ -183,8 +186,9 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
                   if (gOn9 && cov9.some(T0 => !PRG2_SKIP_TPL.has(T0.id)) && !ts9.has('guard')) hb.push('guardMissing');
                   if (ts9.has('guard') && !gOn9) hb.push('guardFormula?');
                   if (ts9.has('last') && !gOn9) hb.push('lastFormula?');
-                  const anc10 = (X.anchor.get(code) || []).filter(M => M.phase === ph && M.req.every(a => A.has(a)) && !M.fb.some(a => A.has(a)));   // D46 の追記 10（審査 6 回目の軽 6 (a)。試験の前・厳しくする向き）：規則にむすんだ意味（段と requires が行で成り立ち forbids が立たない物）の文面の印も見る
-                  if (ts9.has('claim') && !(cov9.some(T0 => prg2ClaimMask(X, T0.text)) || PRG2_NEW_VARIANTS.some(v => v.meaningId === 'R.' + code && prg2ClaimMask(X, v.text)) || anc10.some(M => M.vars.some(V => prg2ClaimMask(X, V.text))))) hb.push('claim?'); }
+                  const anc10 = (X.anchor.get(code) || []).filter(M => M.phase === ph && M.req.every(a => A.has(a)) && !M.fb.some(a => A.has(a)));   // D46 の追記 10（審査 6 回目の軽 6 (a)。試験の前。追記 11 で直した書き方：厳しくする向きではなく、偽の不合格を除く直し〔数を減らす向き〕）：規則にむすんだ意味（段と requires が行で成り立ち forbids が立たない物）の文面の印も見る
+                  // D46 の追記 11（審査 7 回目の軽 5）：文面ごとにも、表示の層の can(V) と同じく requires・forbids・差し込みが埋まる物だけを見る
+                  if (ts9.has('claim') && !(cov9.some(T0 => prg2ClaimMask(X, T0.text)) || PRG2_NEW_VARIANTS.some(v => v.meaningId === 'R.' + code && prg2ClaimMask(X, v.text)) || anc10.some(M => M.vars.some(V => V.req.every(a => A.has(a)) && !V.fb.some(a => A.has(a)) && V.slots.every(k => lab[k] != null) && prg2ClaimMask(X, V.text))))) hb.push('claim?'); }
                 if (hb.length) { res.hcBad++; if (res.hcEx.length < 12) res.hcEx.push({ code, hc: o.hc, why: o.why, hb, f1, cnt: [cb0, cs0] }); } }
               continue; }
             if (o.why === 'skip') { res.skip++; st.skip++; } else { res.slots++; st.slots++; }
@@ -206,6 +210,6 @@ if (require.main === module) (async () => {
   const r0 = await H.run({ command: 'newSeason', args: { team: 'G' } }); if (!r0 || r0.ok === false) throw new Error('newSeason');
   const g3 = H.ev(G3_SRC);
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), ...g3 }, null, 1));
-  console.log('PRG2_G3', path.basename(hd), g3.toolSub, 'rules', g3.rules, 'goalOut', g3.goalOut, 'condOut', g3.condOut, 'forcedOnly', g3.forcedOnly, 'calls', g3.calls, 'skip', g3.skip, 'slots', g3.slots, 'hide', g3.hide, 'recShown', g3.recShown, 'hideBy', JSON.stringify(g3.hideBy), 'hcBad', g3.hcBad, 'bad', g3.bad, 'badForced', g3.badForced, 'selBad（参考）', g3.selBad, 'lastUnverified', JSON.stringify(g3.lastUnverified), 'd46', JSON.stringify(g3.d46), 'badRules', JSON.stringify(g3.badRules.map(r => [r.code, r.bad, r.kinds, r.badCnt])), 'ms', g3.ms);
+  console.log('PRG2_G3', path.basename(hd), g3.toolSub, 'rules', g3.rules, 'goalOut', g3.goalOut, 'condOut', g3.condOut, 'forcedOnly', g3.forcedOnly, 'calls', g3.calls, 'skip', g3.skip, 'slots', g3.slots, 'hide', g3.hide, 'recShown', g3.recShown, 'hideBy', JSON.stringify(g3.hideBy), 'hcBad', g3.hcBad, 'bad', g3.bad, 'badForced', g3.badForced, 'selBad（参考）', g3.selBad, 'lastUnverified', JSON.stringify(g3.lastUnverified), 'd46', JSON.stringify(g3.d46), 'badRules', JSON.stringify(g3.badRules.map(r => [r.code, r.bad, r.kinds, r.badCnt])), 'styleRules', JSON.stringify(g3.styleRules), 'styleCalls', g3.styleCalls, 'ms', g3.ms);
   process.exit(0);
 })().catch(e => { fs.writeSync(2, 'ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // D46 の追記 10（審査 6 回目の軽 8）：ヘッドレスの quiet が console.error を差しかえるので、止まった理由は fd 2 に書く（季節の道具と同じ）

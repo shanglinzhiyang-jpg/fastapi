@@ -12,6 +12,6 @@ S.tan_finish/302	S.tan_finish	前の球は見逃しのストライクで追い�
 S.tan_finish/303	S.tan_finish	前の球はファウルで、2ストライクのいま、前球の伏線を軸にした組み立てとして布石の段階を終え、投手の主武器で勝負する。	standard	条件つき	状況重視	prevResult=foul,two
 R.agree_new_battery/301	R.agree_new_battery	このバッテリーは組んだ回数が少ないので、初球は投手が得意と分かっている{pitch}から入る。	standard	状況から	状況重視	first
 R.early_plan/301	R.early_plan	ストライク先行のカウントで、対戦情報が少ない序盤のうちに打者の反応を探り、その結果を次の打席へつなげる。	standard	状況から	状況重視	ahead
-R.seq_same_zone_new_shape/301	R.seq_same_zone_new_shape	前の球は外角だったので、同じ外角へ軌道の違う{pitch}を投げ、打者の対応を難しくする。	standard	状況から	状況重視	prevOuter
+R.seq_same_zone_new_shape/301	R.seq_same_zone_new_shape	前の球は外角だったので、同じ外角へ軌道の違う{pitch}を選び、打者の対応を難しくする。	standard	状況から	状況重視	prevOuter
 R.no_out_efficiency/301	R.no_out_efficiency	アウトを取ることを第一に、初球から勝負にいく。無死なので走者を出したくない。	standard	目的から	実行重視	first
 S.tan_deceive/311	S.tan_deceive	前の球はファウルで、前球の伏線を重んじるリードとして、ここは打者の読みの偏りを崩す球種を選ぶ。	standard	目的から	実行重視	prevResult=foul
