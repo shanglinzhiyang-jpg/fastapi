@@ -8,7 +8,7 @@ h.ev(`(function(){ const N = window.__game.state.npb; if (!window.__lnp) window.
   if (${JSON.stringify(mode)} === 'off') { const C = window.__lnp.cfg(N); for (const d of window.__lnp.defs) C[d.k] = 'off'; }
   window.__lnpT = []; const _p = mgrPrep; mgrPrep = function (ctx, tid, dh, opt) { const r = _p.apply(this, arguments);
     try { if (r && tid === ${JSON.stringify(tgt)} && !(opt && opt.noRotate) && ctx.S) { const P = id => N.L.players[id]; const st = window.__lnp.store(N);
-      window.__lnpT.push({ d: ctx.S.done, md: ctx.md, dh: !!dh, L: r.lineup.map(id => { const p = P(id); if (!p) return id; const k = String(p.kkey || ''); return k ? k.slice(k.lastIndexOf('|') + 1) : (p.pos === 'P' ? 'P:' + p.name : p.name); }),
+      window.__lnpT.push({ d: ctx.S.done, md: ctx.md, dh: !!dh, L: r.lineup.map(id => { const p = P(id); if (!p) return id; const k = String(p.kkey || ''); return k ? k.slice(k.lastIndexOf('|') + 1) : (p.pos === 'P' ? 'P:' : '') + (p.name || shortName(p) || id); }),
         sl: Object.entries(st.c || {}).filter(([, v]) => v >= window.__lnp.sl.run).map(([k]) => k) }); } } catch (e) { }
     return r; }; })()`);
 h.finishSeason();
