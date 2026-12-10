@@ -1,0 +1,16 @@
+D46 の追記 12 の試しの組み立て（try_h_gate12。辞書・道具は commit d511d4b）の結果の控え。読むだけの道具で数えた。台本は chain12.sh。
+- 組み立て（build_g12.json）：登録 1,463・意味コード 459・足した文面 428・重複の門で落ちた数 0。門に落ちた文面の顔ぶれは try_h_gate11 と同じ。対照の置きかえ 15。
+- 単体 45/45 PASS（今の道具。単体_g12.txt）。G3：hcBad 0・recShown 0・bad 0・notCovered 0・呼び出し 280,982,792（g11 と同じ）・add11 1・add12 1。
+  - styleRules は計画の追記 12 のとおり 8 規則（tan_setup・tan_finish・tan_height・tan_tunnel_setup・tan_repeat_break_cycle・tan_missed_setup_abort が [1, 2]、hid_repeat が [1, 7]、ito_repeat が [1, 9]）。型 1 でない呼び出し styleCalls 8,076,160。
+  - ancHit（canG を通る文面がある形の数。鍵は「規則:捕手の主の型」）：tan_setup:2 216,320・tan_finish:2 389,376・tan_height:2 703,488・hid_repeat:7 313,664・ito_repeat:9 627,328・tan_tunnel_setup:2 216,320・tan_repeat_break_cycle:2 1,070,784・agree_reject_risky:1 11,541,504。tan_missed_setup_abort は 0（probe12 と同じ）。hid_repeat・ito_repeat・tan_finish は probe12 の形では 0 だったが、G3 の総当たりでは通った。
+  - ancClaimHit（そのうち主張の照らしの印が立つ文面がある形）：tan_height:2 703,488 だけ。
+  - hideBy は g11 と同じで、claim の印は 0。計画の追記 12 に書いたとおり、claim? の枝そのものは試しで通っていない（隠さずに）。
+- 12 試合の季節（strict・2004・種 601。季節_g12.txt）：fin [271, 0]・finAll 282・finNoPlan 0・hideBy {}・rep8 106/1532/8884・firedV 501（g11 と同じ）。
+- equiv 4 試合（equiv_g12.txt）：strict・legacy とも PASS（hcMis 0・hcMisK 0・other 0）。
+- 審査 6 回目の chk6.js 40 試合（種 601。chk6_g12_40.txt）：rowsA 299・stkRows 20・endReqRows 39・fin9 [511, 0]・bad 0（g11 と同じ）。
+- 審査 7 回目の chk7.js の書き出し（40 試合 種 601・120 試合 種 602）を数えた：
+  - cnt12.out（cnt11.py）：g11 と g12 で全部の数が同じ（要求の段の「投げる／投げて」0 のまま）。
+  - fam12.out（審査 8 回目の fam8.py）：文末「を使う。」が 2 本以上の行 178→152（40 試合）・568→454（120 試合）。どれかの文末が 2 本以上の行 1,087→1,062・3,147→3,034。「求める。」は 3→4・2→3。ほかの文末は同じ。
+    - 審査 8 回目の軽 1 の数（g10→g11 で 120→178・366→568）は半分ほどもどったが、g10 の数（120・366）まではもどっていない（隠さずに）。追記 12 の直しは重なりの中心の 2 本だけで、線にはしていない。
+  - ana8_g12対g11_40.out・ana8_g12対g11_120.out（審査 8 回目の ana8.py）：endUse2 が 178→152・568→454、rowsS36_use が 60→33・205→88。ほかの欄は同じ。
+    - 注意：ana8.py は見出しの名前を決め打ちしていて、1 つ目の引数を「g11」、2 つ目を「g10」と書く。この控えでは 1 つ目が g12、2 つ目が g11（見出しの「g11」は g12、「g10」は g11 と読む）。道具は変えていない。

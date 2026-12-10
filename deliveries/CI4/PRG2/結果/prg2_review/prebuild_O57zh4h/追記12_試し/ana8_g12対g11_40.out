@@ -1,0 +1,87 @@
+== g11 rows 12803 shown 37172 hidden {'skip:skip': 133, 'skip:flag': 65} fin [511, 0] []
+ all {'rows2': 11527, 'rowsS36': 949, 'clause2': 187, 'op6_2': 742, 'endSel2': 716, 'rowsS36_sel': 47, 'endUse2': 152, 'stk2': 140, 'stkAny2': 180, 'rowsS36_use': 33, 'req2': 659, 'endReq2': 79, 'rowsS36_op6': 107, 'rowsS36_req': 9, 'rowsS36_clause': 63, 'rowsS36_stkAny': 5, 'ending2': 3}
+ nine {'rowsA': 299, 'endReqRows': 39, 'stkRows': 20}
+ 27本（g10 で投げ）の出た数 680 種 25 合意が変わった 27 | 要求の段で「投げる/投げて」の文 {}
+== g10 rows 12803 shown 37172 hidden {'skip:skip': 133, 'skip:flag': 65} fin [511, 0] []
+ all {'rows2': 11527, 'rowsS36': 949, 'clause2': 187, 'op6_2': 742, 'endSel2': 716, 'rowsS36_sel': 47, 'endUse2': 178, 'stk2': 140, 'stkAny2': 180, 'rowsS36_use': 60, 'req2': 659, 'endReq2': 79, 'rowsS36_op6': 107, 'rowsS36_req': 9, 'rowsS36_clause': 63, 'rowsS36_stkAny': 5, 'ending2': 3}
+ nine {'rowsA': 299, 'endReqRows': 39, 'stkRows': 20}
+ 27本（g10 で投げ）の出た数 680 種 25 合意が変わった 27 | 要求の段で「投げる/投げて」の文 {}
+--- S36 (g11)
+R.high_to_low/331 {'n': 56, 'bf 1-2': 18, 'plan 決着': 36, 'ph request': 56, 'act!=req': 27, 'prev st': 31, 'bf 0-2': 15, 'prev sl': 13, 'bf 0-1': 23, 'plan 布石': 20, 'reject>0': 18, 'prev cv': 4, 'ag!=req': 3, 'prev ch': 2, 'prev sk': 3, 'prev fk': 1, 'prev sh': 2, 'agT!=reqT': 1}
+R.fork_to_fast/331 {'n': 22, 'bf 0-2': 9, 'plan 決着': 18, 'ph request': 22, 'act!=req': 9, 'prev fk': 22, 'bf 0-1': 6, 'plan 布石': 4, 'bf 1-2': 7, 'reject>0': 2}
+R.fork_to_fast/332 {'n': 14, 'bf 1-0': 7, 'plan 布石': 6, 'ph request': 14, 'act!=req': 8, 'prev fk': 14, 'bf 2-1': 4, 'plan 決着': 8, 'reject>0': 4, 'bf 3-1': 2, 'bf 3-0': 1}
+R.fork_to_fast/333 {'n': 4, 'bf 1-1': 4, 'plan 布石': 3, 'ph request': 4, 'act!=req': 2, 'reject>0': 1, 'prev fk': 4, 'plan 決着': 1}
+R.fork_to_fast/334 {'n': 11, 'bf 2-2': 11, 'plan 決着': 11, 'ph request': 11, 'act!=req': 10, 'reject>0': 4, 'prev fk': 11}
+R.fork_to_fast/335 {'n': 5, 'bf 3-2': 5, 'plan 決着': 5, 'ph request': 5, 'reject>0': 2, 'prev fk': 5, 'act!=req': 3}
+R.slider_to_fast/333 {'n': 4, 'bf 1-1': 4, 'plan 布石': 2, 'ph request': 4, 'reject>0': 2, 'prev sl': 4, 'plan 決着': 2, 'act!=req': 1}
+R.recv_frame_side/101 {'n': 131, 'bf 3-2': 23, 'plan 決着': 131, 'ph request': 131, 'ag!=req': 6, 'act!=req': 73, 'reject>0': 43, 'prev st': 54, 'bf 0-2': 29, 'prev cv': 15, 'bf 2-2': 42, 'prev sl': 28, 'bf 1-2': 37, 'prev ch': 3, 'prev sh': 13, 'prev fk': 13, 'agT!=reqT': 2, 'prev ct': 2, 'prev sk': 3}
+R.inside_jam/104 {'n': 41, 'bf 2-1': 10, 'plan 決着': 29, 'ph request': 41, 'ag!=req': 6, 'agT!=reqT': 5, 'act!=req': 29, 'reject>0': 12, 'prev ch': 5, 'prev fk': 4, 'bf 1-0': 20, 'prev st': 20, 'bf 2-0': 5, 'plan 布石': 12, 'bf 3-1': 4, 'prev sh': 2, 'bf 3-0': 2, 'prev sk': 3, 'prev sl': 4, 'prev cv': 3}
+R.seq_finish_reserve/4 {'n': 15, 'bf 0-1': 15, 'plan 布石': 12, 'ph request': 15, 'act!=req': 5, 'prev st': 9, 'plan 決着': 3, 'reject>0': 6, 'prev sl': 2, 'prev cv': 1, 'prev fk': 1, 'prev sh': 2}
+R.tan_tunnel_setup/1 {'n': 72, 'bf 0-0': 72, 'plan 布石': 53, 'ph request': 72, 'reject>0': 24, 'prev none': 72, 'act!=req': 30, 'ag!=req': 3, 'plan 決着': 19}
+R.run_first_twoouts/3 {'n': 4, 'bf 1-0': 3, 'plan 布石': 3, 'ph request': 4, 'act!=req': 2, 'prev st': 2, 'bf 2-0': 1, 'plan 決着': 1, 'prev sl': 1, 'prev sh': 1}
+O.take2_zone/2 0
+O.take2_zone/4 0
+R.seq_same_zone_new_shape/24 {'n': 33, 'bf 2-2': 8, 'plan 決着': 20, 'ph request': 33, 'act!=req': 19, 'prev sk': 1, 'bf 0-2': 2, 'prev fk': 9, 'prev st': 10, 'bf 1-1': 5, 'prev sh': 1, 'bf 1-0': 4, 'plan 布石': 13, 'prev cv': 6, 'bf 1-2': 4, 'prev ct': 1, 'reject>0': 6, 'bf 2-0': 2, 'prev sl': 3, 'prev ch': 2, 'bf 0-1': 6, 'bf 3-1': 1, 'bf 3-2': 1}
+R.seq_same_zone_new_shape/301 {'n': 34, 'bf 0-2': 4, 'plan 決着': 28, 'ph request': 34, 'act!=req': 20, 'prev st': 11, 'bf 1-2': 8, 'reject>0': 11, 'prev fk': 3, 'ag!=req': 2, 'prev sl': 10, 'bf 2-2': 7, 'bf 1-1': 4, 'plan 布石': 6, 'prev sh': 4, 'bf 3-1': 1, 'prev cv': 3, 'prev ch': 1, 'bf 3-2': 3, 'prev ct': 1, 'bf 0-1': 4, 'prev sk': 1, 'agT!=reqT': 1, 'bf 2-1': 2, 'bf 1-0': 1}
+R.best_ground/101 {'n': 3, 'bf 0-0': 3, 'plan 決着': 2, 'ph request': 3, 'reject>0': 3, 'prev none': 3, 'act!=req': 2, 'plan 布石': 1}
+R.react_foul_pull/22 {'n': 62, 'bf 2-2': 14, 'plan 決着': 62, 'ph request': 62, 'act!=req': 29, 'prev sk': 4, 'bf 1-2': 25, 'prev st': 38, 'reject>0': 16, 'bf 0-2': 17, 'prev fk': 4, 'prev ct': 3, 'bf 3-2': 6, 'prev ch': 2, 'prev sl': 4, 'prev sh': 6, 'ag!=req': 3, 'agT!=reqT': 2, 'prev cv': 1}
+R.command_good/23 {'n': 8, 'bf 2-0': 2, 'plan 決着': 7, 'ph request': 8, 'act!=req': 5, 'reject>0': 4, 'prev st': 6, 'bf 2-1': 4, 'bf 1-0': 2, 'prev sh': 1, 'prev fk': 1, 'plan 布石': 1}
+R.ump_side/21 {'n': 124, 'bf 1-2': 34, 'plan 決着': 124, 'ph request': 124, 'prev st': 55, 'bf 2-2': 40, 'ag!=req': 5, 'agT!=reqT': 4, 'act!=req': 66, 'reject>0': 29, 'bf 0-2': 38, 'prev sl': 20, 'prev ch': 12, 'prev cv': 10, 'prev fk': 11, 'prev sh': 6, 'prev sk': 8, 'bf 3-2': 12, 'prev ct': 2}
+R.ump_tight/21 {'n': 2, 'bf 0-2': 2, 'plan 決着': 2, 'ph request': 2, 'prev fk': 1, 'act!=req': 1, 'prev sl': 1}
+R.setup_slow/21 {'n': 14, 'bf 0-0': 14, 'plan 決着': 4, 'ph request': 14, 'act!=req': 3, 'reject>0': 5, 'prev none': 14, 'plan 布石': 10, 'ag!=req': 1, 'agT!=reqT': 1}
+R.recv_ump_high/21 {'n': 41, 'bf 0-2': 15, 'plan 決着': 41, 'ph request': 41, 'prev sl': 7, 'act!=req': 17, 'reject>0': 12, 'prev fk': 4, 'bf 3-2': 4, 'bf 2-2': 9, 'prev st': 23, 'bf 1-2': 13, 'prev cv': 4, 'ag!=req': 1, 'agT!=reqT': 1, 'prev sk': 1, 'prev sh': 1, 'prev ch': 1}
+R.weak_high/21 {'n': 5, 'bf 3-2': 3, 'plan 決着': 5, 'ph request': 5, 'prev sl': 2, 'bf 1-2': 2, 'act!=req': 2, 'prev st': 2, 'prev ch': 1, 'reject>0': 1}
+R.bat_zone_sample_sparse/104 {'n': 104, 'bf 3-1': 10, 'plan 決着': 60, 'ph request': 104, 'act!=req': 48, 'prev st': 50, 'bf 1-0': 58, 'plan 布石': 44, 'prev sl': 18, 'prev cv': 6, 'reject>0': 23, 'prev ch': 8, 'bf 2-1': 20, 'ag!=req': 4, 'agT!=reqT': 4, 'prev fk': 8, 'bf 2-0': 10, 'prev sh': 9, 'bf 3-0': 6, 'prev ct': 2, 'prev sk': 3}
+R.recv_frame_low/104 {'n': 40, 'bf 3-2': 23, 'plan 決着': 40, 'ph request': 40, 'prev st': 15, 'bf 3-1': 12, 'ag!=req': 2, 'act!=req': 25, 'reject>0': 11, 'prev sh': 8, 'prev sl': 8, 'prev fk': 4, 'bf 3-0': 5, 'prev cv': 2, 'prev ct': 2, 'agT!=reqT': 1, 'prev ch': 1}
+R.bat_contact_vs_power/105 {'n': 24, 'bf 2-1': 5, 'plan 決着': 18, 'ph request': 24, 'act!=req': 13, 'prev st': 13, 'bf 1-0': 13, 'plan 布石': 6, 'prev sl': 4, 'bf 2-0': 3, 'ag!=req': 1, 'agT!=reqT': 1, 'reject>0': 8, 'prev sh': 1, 'bf 3-0': 2, 'bf 3-1': 1, 'prev cv': 2, 'prev ch': 1, 'prev fk': 3}
+R.power_hitter/101 {'n': 21, 'bf 1-2': 9, 'plan 決着': 21, 'ph request': 21, 'reject>0': 6, 'prev fk': 3, 'bf 2-2': 7, 'act!=req': 7, 'prev st': 8, 'prev sh': 5, 'prev cv': 3, 'prev sl': 2, 'bf 0-2': 5, 'ag!=req': 1, 'agT!=reqT': 1}
+R.two_strike_chase/103 {'n': 4, 'bf 0-2': 3, 'plan 決着': 4, 'ph request': 4, 'ag!=req': 1, 'act!=req': 2, 'reject>0': 1, 'prev st': 3, 'bf 1-2': 1, 'prev ch': 1}
+R.low_ground/101 {'n': 13, 'bf 2-2': 2, 'plan 決着': 13, 'ph request': 13, 'act!=req': 8, 'prev st': 7, 'bf 1-2': 7, 'bf 0-2': 3, 'reject>0': 3, 'prev fk': 1, 'prev cv': 1, 'bf 3-2': 1, 'prev sh': 2, 'prev sl': 2, 'ag!=req': 1, 'agT!=reqT': 1}
+R.low_ground/104 {'n': 6, 'bf 2-1': 2, 'plan 決着': 4, 'ph request': 6, 'act!=req': 3, 'prev st': 5, 'bf 2-0': 2, 'reject>0': 2, 'bf 1-0': 2, 'plan 布石': 2, 'prev sl': 1}
+R.bat_on_deck_comparison/103 {'n': 6, 'bf 2-1': 2, 'plan 決着': 4, 'ph request': 6, 'prev st': 4, 'bf 3-1': 1, 'act!=req': 2, 'reject>0': 2, 'prev fk': 1, 'bf 1-0': 2, 'plan 布石': 2, 'bf 3-0': 1, 'prev cv': 1}
+R.yan_weak/101 {'n': 3, 'bf 1-2': 2, 'plan 決着': 3, 'ph request': 3, 'ag!=req': 1, 'agT!=reqT': 1, 'act!=req': 2, 'reject>0': 2, 'prev fk': 2, 'prev st': 1, 'bf 0-2': 1}
+R.recv_block_good/103 {'n': 12, 'bf 0-0': 3, 'plan 布石': 4, 'ph request': 12, 'act!=req': 1, 'prev none': 3, 'bf 1-2': 2, 'plan 決着': 8, 'prev st': 5, 'bf 1-1': 3, 'reject>0': 4, 'bf 0-1': 1, 'prev fk': 1, 'bf 1-0': 1, 'prev cv': 2, 'bf 0-2': 2, 'prev sh': 1}
+R.count_01_no_free_ball/104 {'n': 24, 'bf 0-1': 24, 'plan 布石': 21, 'ph request': 24, 'prev sh': 1, 'act!=req': 15, 'reject>0': 8, 'prev fk': 5, 'prev st': 7, 'plan 決着': 3, 'prev sl': 5, 'ag!=req': 1, 'agT!=reqT': 1, 'prev ct': 2, 'prev sk': 3, 'prev cv': 1}
+R.abe_02_edge_attack/103 {'n': 6, 'bf 0-2': 6, 'plan 決着': 6, 'ph request': 6, 'prev sl': 2, 'act!=req': 4, 'prev st': 3, 'prev cv': 1, 'reject>0': 1}
+--- pairs S36 (g11), top
+7 sel|R.bat_zone_sample_sparse/104 + R.field_park_hr/105 
+7 clause|R.bat_platoon_weapon/101 + R.recv_frame_side/101 ['追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、外角を狙ってカットボールを使う。', '追い込んだ場面で、投手と打者の左右から球種ごとの相性を比べ、この対戦に合うカットボールを選ぶ。']
+7 op6|R.bat_platoon_weapon/101 + R.recv_frame_side/101 ['追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、外角を狙ってカットボールを使う。', '追い込んだ場面で、投手と打者の左右から球種ごとの相性を比べ、この対戦に合うカットボールを選ぶ。']
+6 op6|R.inside_jam/104 + R.setup_fast/313 ['ボール先行のカウントで、主武器がストレート以外の球なので、ここは直球を見せておく。', 'ボール先行のカウントでも、内角なら詰まらせることが期待できるので、内角のストレートを選ぶ。']
+6 clause|R.recv_frame_side/101 + R.ump_side/21 ['追い込んだ場面で、低め外角側は境界の判定が広い可能性があるので、そのコースを突く。', '追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め外角を狙ってシンカーを使う。']
+6 op6|R.recv_frame_side/101 + R.ump_side/21 ['追い込んだ場面で、低め外角側は境界の判定が広い可能性があるので、そのコースを突く。', '追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め外角を狙ってシンカーを使う。']
+5 sel|R.bat_zone_sample_sparse/104 + R.height_avoid_hot/205 
+5 clause|R.bat_platoon_weapon/101 + R.react_foul_pull/22 ['追い込んだ場面で、引っ張り方向のファウルから打点が早い可能性を見て、速度か打点を変えるスライダーを使う。', '追い込んだ場面で、投手と打者の左右から球種ごとの相性を比べ、この対戦に合うスライダーを選ぶ。']
+5 op6|R.bat_platoon_weapon/101 + R.react_foul_pull/22 ['追い込んだ場面で、引っ張り方向のファウルから打点が早い可能性を見て、速度か打点を変えるスライダーを使う。', '追い込んだ場面で、投手と打者の左右から球種ごとの相性を比べ、この対戦に合うスライダーを選ぶ。']
+4 clause|R.inside_jam/101 + R.ump_side/21 ['追い込んだ場面で、内角を突けば詰まった打球が期待できるので、ストレートを内角に要求する。', '追い込んだ場面で、低め内角側は境界の判定が広い可能性があるので、そのコースを突く。']
+4 op6|R.inside_jam/101 + R.ump_side/21 ['追い込んだ場面で、内角を突けば詰まった打球が期待できるので、ストレートを内角に要求する。', '追い込んだ場面で、低め内角側は境界の判定が広い可能性があるので、そのコースを突く。']
+4 sel|ABE-05 + R.inside_jam/104 
+3 op6|R.field_park_hr/104 + R.recv_frame_side/101 ['追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め外角を狙ってシュートを使う。', '追い込んだ場面でも、この球場では長打が出やすいので、被弾のリスクが小さいシュートを選ぶ。']
+3 op6|R.pitch_vertical_miss/22 + R.recv_frame_side/101 ['追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め外角を狙ってシュートを使う。', '追い込んだ場面だが、上下方向の制球にばらつきが出ているので、高さが多少ずれても通用しやすいシュートを選ぶ。']
+3 req|R.recv_frame_low/104 + R.seq_vertical_same_speed/205 
+3 clause|R.react_foul_oppo/22 + R.ump_side/21 ['追い込んだ場面で、低め内角側は境界の判定が広い可能性があるので、そのコースを突く。', '追い込んだ場面で、流したファウルに打点の遅れが見えるため、打点を合わせにくいストレートを使う。']
+3 op6|R.react_foul_oppo/22 + R.ump_side/21 ['追い込んだ場面で、低め内角側は境界の判定が広い可能性があるので、そのコースを突く。', '追い込んだ場面で、流したファウルに打点の遅れが見えるため、打点を合わせにくいストレートを使う。']
+3 clause|R.fork_to_fast/334 + R.inside_to_outside/334 ['2ボール2ストライクと追い込んだこの場面で、直球で打者のタイミングを変える。', '2ボール2ストライクと追い込んだこの場面で、外角へ要求して勝負する。']
+3 op6|R.fork_to_fast/334 + R.inside_to_outside/334 ['2ボール2ストライクと追い込んだこの場面で、直球で打者のタイミングを変える。', '2ボール2ストライクと追い込んだこの場面で、外角へ要求して勝負する。']
+3 clause|R.command_good/21 + R.recv_frame_side/101 ['追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め内角を狙ってストレートを使う。', '追い込んだ場面で、今日は制球が安定していると見て、ストライクゾーンの境界付近を狙う。']
+3 op6|R.command_good/21 + R.recv_frame_side/101 ['追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め内角を狙ってストレートを使う。', '追い込んだ場面で、今日は制球が安定していると見て、ストライクゾーンの境界付近を狙う。']
+3 use|R.recv_frame_side/101 + XSEQ-06-1 
+3 sel|R.bat_zone_sample_sparse/104 + XPITCH-02-1 
+3 sel|ABE-05 + R.bat_zone_sample_sparse/104 
+3 use|R.recv_frame_side/101 + UMPIRE-02-5 
+3 clause|R.ump_side/21 + S.fur_shrink/5 ['追い込んだ場面で、外角ボール側は境界の判定が広い可能性があるので、そのコースを突く。', '追い込んだ場面で、弱点分析型のリードとして、球種とコースの組合せの標本が少ない点を考え、過大評価をせずにストレートを選ぶ。']
+3 op6|R.ump_side/21 + S.fur_shrink/5 ['追い込んだ場面で、外角ボール側は境界の判定が広い可能性があるので、そのコースを突く。', '追い込んだ場面で、弱点分析型のリードとして、球種とコースの組合せの標本が少ない点を考え、過大評価をせずにストレートを選ぶ。']
+3 use|R.recv_frame_side/101 + UMPIRE-02-1 
+3 sel|HOS-12 + R.bat_zone_sample_sparse/104 
+3 use|R.recv_frame_side/101 + READ-04-1 
+2 op6|R.agree_limit_fallback/102 + R.ump_side/21 ['追い込んだ場面で、外角側は境界の判定が広い可能性があるので、そのコースを突く。', '追い込んだ場面で首振りが二度続いたので、これ以上の交渉より安全な候補を優先し、見直したスライダーで合意する。']
+2 req|R.recv_frame_low/104 + R.seq_same_pitch_new_height/205 
+2 use|R.recv_frame_side/101 + XSEQ-02-1 
+2 op6|R.agree_reject_risky/325 + R.recv_frame_side/101 ['追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め外角を狙ってストレートを使う。', '追い込んだ場面で投手が一度首を振ったが、出された代案は長打や四球の危険が大きいので、要求どおりストレートで合意する。']
+2 op6|R.command_pitch_bad/21 + R.react_foul_pull/22 ['追い込んだ場面で、引っ張り方向のファウルから打点が早い可能性を見て、速度か打点を変えるストレートを使う。', '追い込んだ場面だが、フォークの制球が定まらないので、制球しやすいストレートに切り替えて勝負する。']
+2 sel|R.inside_jam/104 + XBAT-05-3 
+2 req|R.count_01_no_free_ball/104 + SIDE-03-5 
+2 clause|R.bat_zone_sample_sparse/104 + R.setup_fast/313 ['ボール先行のカウントで、主武器がストレート以外の球なので、ここは直球を見せておく。', 'ボール先行のカウントで、コースごとに見るとデータの標本が足りないため、弱点を断定せずにストレートを選ぶ。']
+2 op6|R.bat_zone_sample_sparse/104 + R.setup_fast/313 ['ボール先行のカウントで、主武器がストレート以外の球なので、ここは直球を見せておく。', 'ボール先行のカウントで、コースごとに見るとデータの標本が足りないため、弱点を断定せずにストレートを選ぶ。']
+2 clause|R.inside_jam/101 + R.recv_frame_side/101 ['追い込んだ場面で、内角を突けば詰まった打球が期待できるので、ストレートを内角に要求する。', '追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、低め内角を狙ってストレートを使う。']
+--- window (g11)
