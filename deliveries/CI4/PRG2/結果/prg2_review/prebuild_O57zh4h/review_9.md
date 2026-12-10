@@ -1,29 +1,143 @@
 # 組み立ての前の審査 9 回目（PRG2・D46 の追記 12）
 
-（書いている途中。判定はまだ。試しの数は終わってから書く）
-
 - 審査役：9 回目の審査役。文面と道具を作った本人ではなく、1〜8 回目の審査役とも別。ほかの審査役とは相談していない。
-- 対象の版：`git -C /home/user/fastapi log -1 --format=%h` の出力は、審査を始めた時 `d511d4b`（D46 の追記 12）。
-- 審査を始めた時刻（`date -u`）：Thu Dec 10 02:17:12 UTC 2026。
+- 対象の版：`git -C /home/user/fastapi log -1 --format=%h` の出力は、審査を始めた時 `d511d4b`（D46 の追記 12）。審査の途中で `1b80f67`・`713ba33`（この review_9.md の途中の控え。作者の側が commit した物）と `682ff6b`（試し try_h_gate12 の作者の控え）が入った。辞書・道具・計画は d511d4b から変わっていない（`git diff --stat d511d4b HEAD -- 辞書 道具 CI4_PRG2_PLAN.md` が空）。
+- 審査を始めた時刻（`date -u`）：Thu Dec 10 02:17:12 UTC 2026。書き終えた時の `git log -1 --format=%h` は `713ba33`、`date -u` は Thu Dec 10 02:43:38 UTC 2026。
 - `$S`＝`/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad`。
-- 確かめに使った台本と出力は `$S/work/review9/` にある（mask9.js・cand9.py・nr9.js・ana9.py・stylprobe8_g12.json・data_g12.json）。どれも読むだけで、辞書・道具・モジュールは変えていない。走っていた試し（chain12）は止めず、同じ物を回しなおしていない。
+- 確かめに使った台本と出力は `$S/work/review9/` にある（mask9.js・cand9.py・cand9b.py・nr9.js・unit9.py・ana9.py・fam9b.py・fam9c.py・partner9.py・fk9.py・ana9_40_601.out・ana9_120_602.out・stylprobe8_g12.json・data_g12.json）。どれも読むだけで、辞書・道具・モジュールは変えていない。走っていた試し（chain12）は止めず、同じ物を回しなおしていない。chk7 も回しなおしていない（試しの書き出しを読んだだけ）。数は自分の台本で数えた（作者の控え `追記12_試し/` の数とも合った）。
 
 ## 読んだ物
 
 - 計画 `CI4_PRG2_PLAN.md` §10 D46 の追記 11・追記 12（末尾）。
 - 審査 8 回目 `review_8.md`・`r_8回目.tsv`。
 - 追記 12 の差分 `git diff 6666813 d511d4b -- deliveries/CI4/PRG2`（辞書 新2/文面_OR.tsv の 2 行・prg2_g3.js・prg2_unit.js・計画）と、追記 11 のあとの道具の足し `ba840d9`（prg2_unit.js）。
-- モジュール `道具/prg2f/tm_O53_99_zzci4r.js` の prg2Index（newR・anchor・prevClaim）・prg2Reason（lab・add・can(V)・L2・nR・nA・hide の印）。試しのモジュール（try_h_gate12）とはコードの行が同じ（ちがうのはデータの行だけ）。
-- 試しの組み立て `$S/work/try_h_gate12/`（build/build.json・門に落ちた文面.tsv・門_版9で落ちた文面.tsv・tm_O53_99_zzci4r.js・chain12.sh・試しの書き出し）と、追記 11 の `$S/work/try_h_gate11/`（くらべの元）。
+- モジュール `道具/prg2f/tm_O53_99_zzci4r.js` の prg2Index（newR・anchor・prevClaim）・prg2Reason（lab の読みもどし・add・can(V)・L2・nR・nA・hide の印）・prg2Atoms の prevMissed（144 行）。試しのモジュール（try_h_gate12）とはコードの行が同じ（ちがうのはデータの行だけ）。
+- 試しの組み立て `$S/work/try_h_gate12/`（build/build.json・門に落ちた文面.tsv・門_版9で落ちた文面.tsv・tm_O53_99_zzci4r.js・chain12.sh・unit_g12・season12・equiv12・chk6_g12_40・chk7_g12_40_601・chk7_g12_120_602）と、くらべの元の `$S/work/try_h_gate11/`・7 回目の `$S/work/review7/chk7_g10_*.json`。作者の控え `結果/prg2_review/prebuild_O57zh4h/追記12_試し/はじめに.txt`（commit 682ff6b）。
 - 8 回目の台本（`$S/work/review8/` の fam8.py・ana8.py・cand8.py・sim8.py・stylprobe8.js・same8.py・extract8.py・eng_stub8.js）と 7 回目の `chk7.js`・`final_rules_line.js`。追記 12 の読むだけの確かめ `$S/work/d46a12/probe12.js`（回して、計画の数と合うのを見た）。
-- 1035 の式（`$S/headless172g/engine.js`。読むだけ）：FINAL_RULES の ump_side（UMPIRE-02）・recv_ump_high（XRECV-07）・fork_to_fast（PAIR-02）、finalFeatureValues の high（finalHigh：z＝9 か 0〜2）・edge（ゾーンの中で z≠4）・umpEdge（左右の列か左右のボール）、umpHigh の名前（「球審が高めの際をストライクにしやすい」）。
-- 門 `道具/prg2f/prg2_gate5.py` の (g5)・(g6)（PREV6_RX）と `道具/prg2_build.py` の atom_expressed（軽 3 の (b) の理由を照らすため）。
+- 1035 の式（`$S/headless172g/engine.js`。読むだけ）：FINAL_RULES の ump_side（UMPIRE-02。条件 umpSide・目的 umpEdge）・recv_ump_high（XRECV-07。条件 umpHigh・目的 high・edge）・fork_to_fast（PAIR-02）、finalFeatureValues の high（finalHigh：z＝9 か 0〜2）・edge（ゾーンの中で z≠4。1522 行）・umpEdge（左右の列か左右のボール。1546 行）、umpHigh の名前（「球審が高めの際をストライクにしやすい」）。
+- 門 `道具/prg2f/prg2_gate5.py` の (g5)・(g6)（PREV6_RX）と `道具/prg2_build.py` の atom_expressed・requires の表しの照らし（軽 3 の (b) の理由を照らすため）。
 - tasks/*.output は読んでいない。
 
-## 下書き（途中の控え）
+## 判定：ship
 
-- A：2 本の文は辞書（新2/文面_OR.tsv）と試しのモジュール（try_h_gate12）で同じ。g11 とのモジュールのデータの差は、この 2 本の text だけ（意味・requires・forbids・ほかの 426 本は同じ。`data_g12.json` と g11 の写しを照らした）。build.json と門に落ちた文面の 2 つの表は g11 と同じ物（cmp で同じ）。
-- 字数（prg2_lib.filled）：R.ump_side/21 41・R.recv_ump_high/21 50（門 30 以上）。ほかの新しい文面 427 本（意味をこえて）との Jaccard の最大 0.364（R.ump_side/25）・0.247（R.recv_frame_low/101）、1035 の文面との最大 0.35（UMPIRE-02-3〜5）・0.115（XRECV-04-1・-2）。重複の種類（exact・slot・order・jaccard 0.75）に当たる物なし（cand9.py）。
-- 主張の印（prg2ClaimMask）0・前の球の語 なし・prevClaim でない・中央の語（/中央|真ん中/）なし（mask9.js）。
-- B：canG はモジュールの can(V)（rc.atoms＝A・L2＝{...rc.slots, ...lab}・rc.slots＝RS）と同じ式。nRG＝X.newR.get('R.'+code) はモジュールの nR（base.meaningId＝'R.'+code）と同じ。
-- B：G3 の 82 規則で、規則にむすぶ意味の文面に RS の差し込みを要る物は 0（stylprobe8 を g12 で回しなおし、g11 と同じ）。規則の新しい文面（X.newR）のうち主張の印がある物は 13 本で、どれも requires（前の球の原子）があり、5 本は forbids もある。RS の差し込みを要る物は 0（nr9.js）。
+| | 数 |
+|---|---|
+| 重 | 0 |
+| 中 | 0 |
+| 軽 | 2 |
+| 指摘の計 | 2 |
+| 審査した文面（r_9回目.tsv） | 2（支えあり 2・支えなし 0・未確認 0） |
+
+- 8 回目の軽 1・軽 2 は直った。軽 3 は直し案 (b) で、理由と数を計画に書いて残した（g12 でも 0）。
+- 書きかえた 2 本は、言っている事実が 1035 の規則の条件・目的、requires、段で支えられる（r_9回目.tsv）。中央・まだ無い戦術・決める時に無い事実・前の球のことを言わない。字数の門・重複の門も、言う物のある語で通る。
+- 試しの線はどれも通った：単体 45/45 PASS（G3 の hcBad 0・recShown 0・bad 0・add11 1・add12 1・styleRules 8 規則・ancHit と ancClaimHit に型 1 でない鍵がある）、12 試合の季節 fin [271, 0]・finAll 282・finNoPlan 0、equiv PASS（hcMis 0・hcMisK 0）、chk6 40 試合 fin9 [511, 0]・bad 0。chk7 の 40・120 試合は、行ごとの表示の文面 ID・隠した印・要求・合意・実際の球が g11 と全部同じで（12,803／12,803 行・37,736／37,736 行）、ちがうのはこの 2 本の文だけ。
+- 残る 2 件の軽は、どちらも書き方と記録の物で、文の選ばれ方・道具の動き・線の数を変えない。本番の組み立ての前に書く追記（計画）で直せばよく、試しを回しなおす要はない。だから ship とする。軽 2 で文を書きかえる道 (b) をとるなら、組み立ての前に試しと審査がもう一度要る（この審査はそれをすすめない）。
+
+## 指摘
+
+### 軽 1　追記 12 の道具の直しの書き方：anc10 の側の RS＋lab の向き、ancHit の数の単位、tan_missed_setup_abort が 0 のことが正しく書かれていない
+
+- **場所**：`道具/prg2f/prg2_g3.js` 135 行（canG の定義のコメント「試験の前・厳しくする向き」）・195 行（claim? の行のコメント「差し込みは RS＋lab。規則の新しい文面〔X.newR〕も同じ照らし。どちらも claim? が立ちやすくなる向き」）・174 行（ancHit・ancClaimHit）。計画の追記 12「軽 2」の見出し（「道具だけ。試験の前・厳しくする向き」）・ancHit の説明（「canG を通る文面がある形の数」）・「残る物」。作者の控え `追記12_試し/はじめに.txt` も「形の数」と書く。
+- **見方**
+  - claim? の照らしは「断りの文の原因の印に claim があるなら、主張の印のある候補がどこかにあるはず」を見る。候補の元を狭めると claim? が立ちやすく（厳しく）、広げると立ちにくくなる。
+  - 規則の新しい文面の側（nRG）：前は照らしなしで、規則の文面で主張の印がある物を全部数えていた。canG を当てて狭めたので、立ちやすくなる向き（厳しくする向き）。正しい。G3 の 82 規則で主張の印のある規則の新しい文面は 13 本で、どれも requires（前の球の原子）があり、5 本は forbids もあるので、実際に狭まる（nr9.js）。
+  - 規則にむすんだ意味の側（anc10）：前は差し込みを `lab` だけで照らしていた。RS＋lab にすると、照らしを通る文面が増える（広がる）ので、claim? は立ちにくくなる向き。モジュールの can(V) の L2（{...rc.slots, ...lab}）に合わせた正しい直しで、偽の不合格を除く直し（8 回目の軽 2 の見方のとおり）だが、「厳しくする向き」でも「claim? が立ちやすくなる向き」でもない。追記 10 の anc10 を「厳しくする向き」と書いて 7 回目の軽 5 で直したのと同じ種類の書きちがい。数は変わらない：G3 の 82 規則で、規則にむすぶ意味の文面に RS の差し込み（count・outs・runners・inning・agPitch・agZone）を要る物は 0（stylprobe8 を g12 のモジュールで回しなおし、g11 と同じ）。
+  - ancHit・ancClaimHit は、prg2Reason を呼ぶたび（res.calls を足す所）に数える。1 回の呼び出しは「形（側・コース・球種・合意の組・決め球・カウント・前の球・前の前の球・救援・priorSame）×走者の印 0／1×その規則の 1035 の文面 1 つ（差し込みがそろう物）」なので、数は形の数ではなく呼び出しの数。合格の決まり（鍵があること）には影響しない。
+  - G3 の ancHit で、styleRules の 8 規則のうち tan_missed_setup_abort だけ鍵が無い（型 2 の行でも 0）。むすぶ意味 S.tan_reroute の文面 2 本（/2・/3）は requires に prevMissed を持つが、G3 は前の球を `az: pv.z`（要求の位置どおり）で作るので、モジュールの prevMissed（`z !== pv.az`、144 行）が一度も立たない。だからこの規則の型 2 の行は掃いても、規則にむすぶ文面は一度も候補にならない。計画の「残る物」には claim? の枝のことしか書いていない（作者の控えには「tan_missed_setup_abort は 0（probe12 と同じ）」とだけある）。
+- **影響**：線の数（bad 0・hcBad 0・recShown 0）と文には影響しない。道具の直しの向きの記録が 1 か所正しくなく、「足した道が通った」ことの範囲（8 規則のうち 7 規則）も記録にない。計画の決まり（試験の前の道具の直しは厳しくする向きだけ・向きを書く）の記録として正しくない。
+- **直し案**（文面は変えないので、字数の門・重複の門は関係しない。試しの回しなおしは要らない）
+  - 本番の組み立ての前の追記で、軽 2 の道具の直しを 2 つに分けて書く：(1) nR に canG を当てた＝claim? が立ちやすくなる向き（厳しくする向き）。(2) anc10 の差し込みを RS＋lab にした＝モジュールに合わせて偽の不合格を除く直し（立ちにくくなる向き。いまの 82 規則では RS を要る文面 0 で数は変わらない）。prg2_g3.js の 135・195 行のコメントも同じに直す（コメントだけ。動きは変えない）。
+  - ancHit・ancClaimHit の説明を「canG を通る文面がある呼び出しの数（形×走者の印×1035 の文面）」に直す。
+  - 「残る物」に足す：tan_missed_setup_abort（S.tan_reroute。prevMissed を要る）の型 2 の行では、G3 が前の球のずれ（az≠z）の形を作らないので、規則にむすぶ文面が候補にならない（ancHit 0）。prevMissed を要る文面の照らしは G3 では通っていない。
+
+### 軽 2　行の文末の重なりは、8 回目の直し案のとおり半分ほどもどったが、g10 の数まではもどっていない。計画にその数と残す理由が無い
+
+- **場所**：辞書の R.recv_frame_side/101（新2/文面_W13.tsv。追記 11 で文末「を要求する。」→「を使う。」）・R.bat_zone_sample_sparse/104（追記 11 で文末「選ぶ。」に）など、追記 11 で文末を「を使う。」「選ぶ。」に寄せた文面。計画の追記 12「軽 1」（直したあとは数えなおす、とだけ書いてある）。
+- **見方**（8 回目の fam8.py の数え方。全部の行・隠した文を除く・同じ文末が 2 本以上。fam9c.py は「投げる。」「突く。」も足した）
+
+  | 同じ文末が 2 本以上の行 | 40 試合（種 601）g10→g11→g12 | 120 試合（種 602）g10→g11→g12 |
+  |---|---|---|
+  | 「を使う。」 | 120→178→152 | 366→568→454 |
+  | 「選ぶ。」 | 680→719→719 | 1,909→1,991→1,991 |
+  | 「要求する。」 | 89→79→79 | 336→269→269 |
+  | 「求める。」 | 3→3→4 | 2→2→3 |
+  | 「突く。」 | 0→0→0 | 0→0→0 |
+  | どれか（fam8 の 7 語） | 1,000→1,087→1,062 | 2,930→3,147→3,034 |
+  | どれか（「投げる。」「突く。」も足した 9 語） | 1,001→1,087→1,062 | 2,944→3,147→3,034 |
+
+  - g12 の数は 8 回目の sim8.py の見こみ（152・454・1,062・3,034）と同じ。追記 12 の 2 本の直しは見こみどおりに効いた。
+  - g10 との差（9 語で 40 試合 +61・120 試合 +90）は、追記 11 で「投げる」を除いた書きかえの代わりに入った物。「を使う。」の重なりで新しい文面が入る行は 120 試合で 145（g10）→233（g12）、1035 の文面だけの行は 221→221。いま多いのは R.recv_frame_side/101（54 行。相手は UMPIRE-02-5・HEIGHT-04-5・XSEQ-03-1・-3 など 1035 の文面に広く散る）。「選ぶ。」の重なりでは R.bat_zone_sample_sparse/104（120 試合 106 行。出た行 346 の 33%。相手は ABE-05・R.height_avoid_hot/205・R.field_park_hr/105・XGAME-09 など）（fam9b.py・partner9.py）。
+  - 作者の控え（はじめに.txt）は「g10 の数まではもどっていない（隠さずに）」と書いたが、計画には数も残す理由も無い。
+- **影響**：行を読んだ時の単調さ（7 回目の軽 3・8 回目の軽 1 と同じ種類）。事実の食いちがいではない。g11 よりは減り、g10 よりは 3〜6% 多い。
+- **直し案**
+  - (a)（すすめる。文面は変えないので字数・重複の門は関係しない）：本番の組み立ての前の追記に、上の g10・g11・g12 の数と、残す理由（追記 11 の「投げる／投げて」の除去〔要求の段で投げたと読める文 1,923→0〕の代わりに入った重なりで、残りは 1035 の文面の文末と並ぶ行に散っている）を書く。線にはしない。本番の 8 シーズンでも同じ数え方（fam8.py）で数えて報告に書く。
+  - (b)（g10 の数より下げたい時だけ。組み立ての前に試しと審査がもう一度要る）：R.recv_frame_side/101 →「追い込んだ場面で、左右の際なら見逃しのストライクが期待できるので、{zone}を狙って{pitch}で攻める。」（字数 53・ほかの新しい文面との最大 0.42〔R.recv_frame_side/4〕・1035 との最大 0.38〔XRECV-04-2〕・重複の種類に当たる物なし）、R.bat_zone_sample_sparse/104 →「…弱点を断定せずに{pitch}を選択する。」（字数 56・最大 0.352〔R.fur_joint_shrink/106〕・1035 との最大 0.364〔XBAT-06-3〕・重複なし）。chk7 g12 の表示の文を置きかえて数えると（選ばれる文面は変わらないとした数。cand9b.py）、どれかの文末が 2 本以上の行は 40 試合 1,062→1,011・120 試合 3,034→2,887 で g10 の数より下がる（「攻める。」7→11・「選択する。」5→6）。ほかの門（事実の語・禁止の語など）は測っていない（未確認）。
+
+## 8 回目の指摘の直りぐあい
+
+| 8 回目 | 直りぐあい | 見方 |
+|---|---|---|
+| 軽 1（文末が「…を使う。」に寄り、行の文末の重なりが増えた） | 直った（直し案どおり。残りは今回の軽 2） | R.ump_side/21「…そのコースを突く。」・R.recv_ump_high/21「…高めいっぱいに{pitch}を求める。」は直し案と同じ文。「を使う。」が 2 本以上の行 178→152・568→454、どれか 1,087→1,062・3,147→3,034（見こみと同じ）。2 本の組（R.ump_side/21＋R.recv_frame_side/101 の「を使う。」11 行、R.recv_ump_high/21＋HEIGHT-04-5 の 8 行など）は消えた。「突く。」の重なり 0。「求める。」は 1 行ずつ増えた（R.recv_ump_high/21＋R.inside_to_outside/331。高めの外角で両方の目的が立つ行）。R.recv_ump_high/21 の「そこで」の二通りの読みは消えた。 |
+| 軽 2（追記 11 で足した G3 の道が試しで一度も通っていない） | 直った（書き方の残りは今回の軽 1） | 単体を今の道具（d511d4b）で回し 45/45 PASS。styleRules は 8 規則（stylprobe8 の予想と同じ）、styleCalls 8,076,160（8 回目の calls の差からの推定と同じ）、add11 1・add12 1。ancHit に型 1 でない鍵 7 つ、ancClaimHit に tan_height:2（703,488）。anc10 の差し込みは RS＋lab になり、nR に canG が当たった（式はモジュールの can(V) と同じ）。計画の「S.ish_*（cStyle=0）」には直した印がある。claim? の枝そのものは通らないこと（hideBy の claim 0）を「残る物」に書いた。 |
+| 軽 3（R.fork_to_fast/331〜/335 が前の球が指定の球の行で残る。観測 0） | 残した（直し案 (b)。理由と数を計画に書いた） | g12 でも、新しい fork の 5 本が出た行の前の行はいつもフォーク（40 試合 56/56・120 試合 89/89。PAIR-02 の行も 122/122・278/278）。理由（門 (g6) に語を足すと 5 本が落ちる・モジュールだけに足すと語の表の決まりがくずれる）は門とモジュールの式のとおり（下の B）。 |
+
+## 見たが問題が無かった物
+
+### A. 2 文面の見方 (1)〜(11)（語ごとの支えは r_9回目.tsv）
+
+- 2 本の文は、辞書（新2/文面_OR.tsv）と試しのモジュールで同じ。g11 とのモジュールのデータの差はこの 2 本の text だけで、意味・requires（どちらも two）・forbids（なし）・段・ほかの 426 本は同じ（data_g12.json と g11 を照らした）。build.json と門に落ちた文面の 2 つの表は g11 と同じ物（cmp で同じ）。
+- 字数（prg2_lib.filled）は R.ump_side/21 41・R.recv_ump_high/21 50（門 30 以上）。ほかの新しい文面 427 本（意味をこえて）との Jaccard の最大は 0.364（R.ump_side/25）・0.247（R.recv_frame_low/101）、1035 の文面との最大は 0.35（UMPIRE-02-3〜5）・0.115（XRECV-04-1・-2）。重複の種類（exact・slot・order・jaccard 0.75）に当たる物なし（cand9.py）。主張の印（prg2ClaimMask）0・前の球の語なし・prevClaim でない・中央の語（/中央|真ん中/）なし（mask9.js）。
+- (1) 判断との一致：R.ump_side/21 は条件 umpSide（「{zone}側は境界の判定が広い可能性」）と目的 umpEdge（「そのコースを突く」）。要求のコースは 40・120 試合とも左右の列か左右のボール（z 0・2・3・5・6・8・11・12）だけで、umpEdge の外 0。R.recv_ump_high/21 は条件 umpHigh（「高めの際を取ってもらえる可能性」）と目的 high・edge（「高めいっぱいに」）。要求のコースは z 0・1・2 だけで、high と edge の外 0。
+- (2) 判断の時に無かった事実：無い。「可能性がある」「可能性を見て」は推定の言い方。「突く」「求める」は意図で、結果を言わない。
+- (3) 前の球：言わない（前の球の語・前の球の原子なし）。
+- (4) strict の中央：「高めいっぱい」はゾーンの中の高めの段（1035 の high かつ edge＝z 0〜2）で、中央（z 4）も甘い所もふくまない。実際の行でも z 4 は 0。季節の center も slot 0・words 0。
+- (5) 未実装の戦術：無い。
+- (6) 打席の計画：2 本とも計画はいつも決着（40 試合 124/124・41/41、120 試合 358/358・122/122）。決着の語（FINL）は言わないので、布石の行との食いちがいも起きない。
+- (7) 字数の水増し：無い。「高めいっぱいに」は目的 high・edge を言い、旧「そこで」の二通りの読みを消すための語。「高めの際…高めいっぱい」の「高め」の重ねは、条件（球審の高めの際）と目的（要求の位置）の 2 つを言うためで、水増しではない。
+- (8) カウントを理由に：しない。「追い込んだ場面で」「2ストライクと追い込み」は場面の言い方で、理由（「ので」「見て」）は umpSide・umpHigh。
+- (9) 自然さと同じ行の文末の重なり：2 本とも自然に読める。「そのコースを突く」は辞書のほかの文面（「低めを突いて」「内角を突けば」）と同じ言い方。同じ行の文末の重なりは軽 1 の 2 本の組が消え、「突く。」の重なり 0、「求める。」は R.inside_to_outside/331 と 1 行（40・120 試合とも）。書き出し「追い込んだ場面で、」の重なり（op6）は g11 と同じ物で、追記 12 では変わらない。R.ump_side/21 の {zone} が「外角ボール」「内角ボール」の時（120 試合 19 行）の「外角ボール側は」は 1035 の UMPIRE-02 と同じ差し込みの使い方で、追記 12 では変わらない。
+- (10) 合意との食いちがい：合意が要求と変わった行は R.ump_side/21 で 40 試合 5・120 試合 18（コースが変わった 5・17）、R.recv_ump_high/21 で 1・1。「突く」は要求の段の意図の語で（「攻める」「狙う」と同じ）、投げた球のことと読めない。「求める」は要求の語そのもので、合意が変わっても食いちがわない。
+- (11) 規則のちがう文どうしの近さ：2 本が出た行で、同じ行の Jaccard 0.5 以上の組 0、同じ球団の前の 8 行に Jaccard 0.6 以上の規則のちがう文 0（ana9.py）。R.recv_frame_low/101「…低めいっぱいに{pitch}を求める。」とは形が似るが、高さがちがい（目的 low と high）同じ行には出ない（Jaccard 0.247）。
+
+### B. 道具の直し
+
+- canG（prg2_g3.js 136 行）は、モジュールの can(V)（326 行）と同じ式：V.req が行の原子で全部成り立つ・V.fb が 1 つも立たない・差し込みの値がある。G3 は rc に atoms＝A・slots＝RS を渡すので、モジュールの L2＝{...rc.slots, ...lab} は G3 の Object.assign({}, RS, lab) と同じ（lab のキーはどちらも記録の文面の差し込み）。nRG＝X.newR.get('R.'+code) は、モジュールの nR（base.meaningId＝'R.'+code）と同じ。
+- claim? の照らしの元（cov9・nRG に canG・anc10 に canG）は、モジュールが主張の照らし（prg2ClaimBad）にかける候補を必ずふくむ（モジュールはその前に lastDep・prevClaim・中央・usedM でさらに除くだけ）。だから claim? は偽の不合格を出さず、nR の側を狭めた分だけ厳しくなった。向きの書き方だけが軽 1。
+- ancHit・ancClaimHit：規則にむすんだ意味（段が同じ）がある規則で、呼び出しごとに数える。鍵は「規則:捕手の主の型（MSY の sy。整数）」。主張の印はモジュールの add と同じく、差し込み前の文面に prg2ClaimMask を当てる。数えるだけの足しで、ほかの数を変えない（calls・hide・hideBy・selBad・goalOut・condOut・forcedOnly・d46 は g11 と全部同じ）。数の単位の書き方が軽 1。
+- prg2_unit.js の合格の決まり：前の決まりを消さずに、add12＝1・ancHit と ancClaimHit に型 1 でない鍵があることを「かつ」で足しただけ（ba840d9 の add11・styleCalls＞0・styleRules が空でない も残る）。ゆるめていない。styleRules の 8 規則そのものや tan_height:2 の名指しまでは固めていない（固めるなら厳しくする向き。今は要らない）。
+- 計画の追記 11 の直した印（S.ish_* は当たらない・掃くのは 8 規則）と、追記 12 の「残る物」（claim? の枝そのものは通らない）は、正しく書かれている（tan_missed_setup_abort のことは軽 1）。probe12 を回すと、計画の数（tan_height:2 が [11, 11]、型 1 は 0、tan_setup・tan_tunnel_setup・tan_repeat_break_cycle の型 2 は [11, 0]、ほかは 0）と同じ。
+- 軽 3 の (b) の理由：門の (g6) は、PREV6_RX の語がある文面で requires（意味の requires もふくむ）に前の球の原子が無ければ落とす。fork の 5 本の requires は ahead・behind・cnt=1-1・2-2・3-2 で前の球の原子が無いので、門に「タイミングを変え」を足すと 5 本とも落ちる。モジュールの PRG2_PREV_WORDS は門の語と同じにする決まり（モジュール 61 行のコメント・単体で照らす）。理由はそのとおり。なお、辞書だけで直す道 (c)（requires に prevType=fk を足し、文に「前の球のフォーク」のように前の球の原子を言う語を入れる。atom_expressed は前の球の語のあとの球種の名で表しを認める）もある。そうすると 5 本は prevClaim に入り、前の球が指定の球の行で外れる。文の書きかえと試しが要るので、観測 0 のいまは (b) で残してよい（(c) が門を通るかは未確認）。
+
+### C. 試しの単体の G3 と計画の見こみ
+
+- styleRules は 8 規則（tan_setup・tan_finish・tan_height・tan_tunnel_setup・tan_repeat_break_cycle・tan_missed_setup_abort が [1, 2]、hid_repeat が [1, 7]、ito_repeat が [1, 9]）。計画の見こみと同じ。
+- 型 2 の行で tan_height の主張の印のある文面が通る：ancClaimHit は tan_height:2 の 703,488 だけで、ancHit の tan_height:2 と同じ数（S.tan_height/1・/2 は prevHigh・prevLow を要り、印 1）。型 1 の行では 0。計画の見こみと同じ。
+- ancHit は tan_setup:2 216,320・tan_finish:2 389,376・tan_height:2 703,488・hid_repeat:7 313,664・ito_repeat:9 627,328・tan_tunnel_setup:2 216,320・tan_repeat_break_cycle:2 1,070,784・agree_reject_risky:1 11,541,504。probe12 の形で 0 だった hid_repeat・ito_repeat・tan_finish も G3 の総当たりでは通った。tan_missed_setup_abort は 0（軽 1）。
+
+## 試しの結果
+
+- **単体**（try_h_gate12・今の道具 d511d4b・unit_g12.log）：`PRG2_UNIT 45/45 FAIL none`。合否は 45 項目とも g11 と同じ。
+  - G3_fallback_sweep PASS：rules 82・calls 280,982,792・skip 0・slots 0・hide 87,193,920・recShown 0・hcBad 0・hcEx []・bad 0・badForced 0・selBad 3,174,680・goalOut 50,358,944・condOut 18,771,000・forcedOnly 349,440・notCovered 0（どれも g11 と同じ）。add11 1・add12 1・styleCalls 8,076,160・styleRules 8 規則・ancHit と ancClaimHit は上の C。
+  - hideBy：skip:guard 48,953,920・skip:flag 3,416,640・skip:guard+last 11,475,072・skip:skip 20,492,864・skip:guard+skip 2,855,424（g11 と同じ。claim の印は 0）。d46 の数も g11 と同じ。
+  - H1_hide_text_d46 27/27、H2_cond_guard_d46 565/565。
+- **12 試合の季節**（strict・2004・種 601・duelLearning 0。season12.log・season12.json）：games 12・lost 0・rows 3,719・reasons 10,141・newBad 0・skipSel 0・center slot 0・words 0。dictChk：tsvVariants 428・engVariants 428・variantBad 0・meaningBad 0・drop 72・lastConds 54。P5：fin [271, 0]・finAll 282・finNoPlan 0・hide 0・recShown 0・hideBy {}（g11 と同じ）。
+- **equiv 4 試合**（equiv12.log）：`PRG2_EQUIV_D46 PASS strict=PASS`。strict：rows 1,235・reasons 3,709・recDiff 0・cand.less 0・cls add 537／fb 12／hide 57／guard 0／carry 3／other 0・hideNoCause 0・hcMis 0・hcMisK 0・prevClaim 87。legacy：rows 1,219・hcMis 0・hcMisK 0。
+- **chk6.js 40 試合**（chk6_g12_40）：rowsA 299・rowsA2 3・stkRows 20・endReqRows 39・hide skip:skip 133／skip:flag 65・cons.bad 0・fin9 [511, 0]・finNoPlan9 0（g11 と同じ）。
+- **chk7.js**（chk7_g12_40_601：40 試合・行 12,803・表示 37,172。chk7_g12_120_602：120 試合・行 37,736・表示 109,150）：隠した文は skip:skip 133／398・skip:flag 65／197（g11 と同じ）。行ごとの表示の文面 ID・隠した印・要求・合意・実際の球は g11 と全部同じで、同じ文面 ID で文がちがう表示は R.ump_side/21（124・358）と R.recv_ump_high/21（41・122）だけ。文末の重なりは軽 2 の表。
+- **組み立て**（build/build.json）：登録 1,463・意味コード 459・足した文面 428。build.json と門に落ちた文面の 2 つの表は g11 と同じ物。
+- chain12.done あり（CHAIN12_DONE）。この審査の間、試しは止めず、回しなおしていない。
+
+## 薄めてはいけないもの
+
+新しい文面は 1035 の規則の条件・目的・requires・表示の層の守りで支えられる語だけを言い、字数の門も重複の門も言う物のある語で通す。道具の直しは、厳しくする向きか、偽の不合格を除く直しかを分けて書く。候補が全部外れた行では記録の文を出さない（recShown＝0）。
+
+## 未確認
+
+- 本番の組み立ての凍った区域の sha（まだ組み立てていない）。
+- 2 本が O57zh4h の 8 シーズンで出る数（表示の数）と、本番の 8 シーズンでの文末の重なりの数。この審査の数は、試しの 40・120 試合だけ。
+- claim? の枝そのもの（断りの文の原因の印に claim がある時の照らし）が働くこと（hideBy に claim が無く、通っていない）。
+- G3 で前の球のずれ（az≠z）の形を掃いた時の数（tan_missed_setup_abort の型 2 の行と、prevMissed を要るほかの文面の照らし）。
+- 軽 2 の (b) の案の、字数と重複の門のほかの門（事実の語・禁止の語・規則ごとの上限など）と、選ばれる文面が変わらないという前提（cand9b.py は表示の文を置きかえて数えただけ）。
+- 軽 3 の (c)（requires に prevType=fk・文に前の球のフォーク）が門を通るか。
+- 指定の球のある対戦で、軽 3 の行が出る数。
+- 対照（置きかえ 15 か所）の中身。
