@@ -174,7 +174,7 @@ R.command_good/22	R.command_good	{count}。当日の制球に安定感がある�
 R.command_good/23	R.command_good	ボール先行でも、この日の制球は安定していると判断し、境界付近を狙って勝負する。	standard	条件つき	状況重視	behind
 R.command_good/24	R.command_good	走者{runners}の場面です。今日はコントロールが落ち着いていると見て、ストライクゾーンの縁を攻めます。	standard	状況から	丁寧	
 R.command_good/25	R.command_good	初球はゾーンのぎりぎりを攻める。きょうの投手は狙ったところへ投げられていると推定した。	standard	目的から	実行重視	first
-R.ump_side/21	R.ump_side	追い込んだ場面で、{zone}側は境界の判定が広い可能性があるので、そのコースを使う。	standard	状況から	実行重視	two
+R.ump_side/21	R.ump_side	追い込んだ場面で、{zone}側は境界の判定が広い可能性があるので、そのコースを突く。	standard	状況から	実行重視	two
 R.ump_side/22	R.ump_side	{count}。{zone}側の際がストライクになりやすい可能性を考え、そのコースを使う。	standard	状況から	データ重視	
 R.ump_side/24	R.ump_side	{zone}側を使います。走者{runners}の場面で、この側の境界判定が広い可能性を踏まえました。	standard	目的から	丁寧	
 R.ump_side/25	R.ump_side	初球は{zone}側を使う。その側では境界の判定が広い可能性がある。	standard	目的から	実行重視	first
@@ -233,7 +233,7 @@ R.weak_low/23	R.weak_low	低めの{pitch}を求めます。走者{runners}の場
 R.count_00_take_prior/21	R.count_00_take_prior	{outs}の場面での初球。初球を見送ることが多い打者と推定し、ゾーン内の{pitch}でストライクを先に取る。	standard	状況から	状況重視	
 R.count_00_take_prior/22	R.count_00_take_prior	走者{runners}で迎えた打者の初球。初球は見送る傾向があるとみて、ゾーン内に{pitch}を投げてカウントを先行させる。	standard	状況から	実行重視	
 R.count_00_take_prior/24	R.count_00_take_prior	{inning}、打者への初球です。初球をあまり振らない打者と推定されるため、ゾーン内の{pitch}で先手を取ります。	standard	状況から	丁寧	
-R.recv_ump_high/21	R.recv_ump_high	2ストライクと追い込み、高めの際を取ってもらえる可能性を見て、そこで{pitch}を使う。	standard	状況から	実行重視	two
+R.recv_ump_high/21	R.recv_ump_high	2ストライクと追い込み、高めの際を取ってもらえる可能性を見て、高めいっぱいに{pitch}を求める。	standard	状況から	実行重視	two
 R.recv_ump_high/22	R.recv_ump_high	{count}。高めの境界が取られやすいかもしれないので、高めの際で{pitch}を使う。	standard	状況から	データ重視	
 R.recv_ump_high/23	R.recv_ump_high	高めの際に{pitch}を使います。ボール先行のカウントで、高めの境界の判定が広い可能性があるためです。	standard	目的から	丁寧	behind
 R.command_bad/21	R.command_bad	前の球も狙いから外れて要求位置からのずれが続いているので、投げやすい{zone}を要求する。	standard	状況から	データ重視	prevMissed
