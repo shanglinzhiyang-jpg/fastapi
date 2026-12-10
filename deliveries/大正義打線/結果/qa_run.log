@@ -1,0 +1,25 @@
+== qa O57zh4h
+83s measured catcher_detail_390x844 {"text_size:C":6,"tap_size:C":3,"idle:D":1}
+done 98s {"text_clip":{"A":0,"B":2,"C":0,"D":2},"text_overflow":{"A":0,"B":0,"C":0,"D":0},"text_overlap":{"A":0,"B":0,"C":0,"D":0},"overdraw":{"A":0,"B":0,"C":0,"D":6},"tap_size":{"A":0,"B":0,"C":42,"D":0},"tap_overlap":{"A":0,"B":0,"C":0,"D":0},"tap_offscreen":{"A":0,"B":0,"C":0,"D":0},"pixel":{"A"
+== qa O57zi4
+83s measured catcher_detail_390x844 {"text_size:C":6,"tap_size:C":3,"idle:D":1}
+done 98s {"text_clip":{"A":0,"B":2,"C":0,"D":2},"text_overflow":{"A":0,"B":0,"C":0,"D":0},"text_overlap":{"A":0,"B":0,"C":0,"D":0},"overdraw":{"A":0,"B":0,"C":0,"D":6},"tap_size":{"A":0,"B":0,"C":42,"D":0},"tap_overlap":{"A":0,"B":0,"C":0,"D":0},"tap_offscreen":{"A":0,"B":0,"C":0,"D":0},"pixel":{"A"
+== diff
+== card_360x780  before A0/B1/C12/D3 → after A0/B1/C12/D3
+== card_390x844  before A0/B1/C9/D2 → after A0/B1/C9/D2
+== catcher_detail_360x780  before A0/B0/C9/D1 → after A0/B0/C9/D1
+== catcher_detail_390x844  before A0/B0/C9/D1 → after A0/B0/C9/D1
+== catcher_list_360x780  before A0/B0/C11/D1 → after A0/B0/C11/D1
+== catcher_list_390x844  before A0/B0/C11/D1 → after A0/B0/C11/D1
+== home_360x780  before A0/B0/C0/D3 → after A0/B0/C0/D3
+== home_390x844  before A0/B0/C0/D2 → after A0/B0/C0/D2
+== schedule_360x780  before A0/B9/C29/D4 → after A0/B9/C29/D4
+== schedule_390x844  before A0/B9/C13/D4 → after A0/B9/C13/D4
+TOTAL before A0/B20/C103/D22 → after A0/B20/C103/D22  新しい A・B（許可なし）: 0  after に無い測定: 0
+QA-DIFF PASS
+diff exit 0
+== perf O57zh4h
+SUMMARY {"file":"dot-npb.O57zh4h.html","bytes":51837264,"runs":3,"bootReadyMs":2156,"loadEventMs":2135,"loadStateMs":56,"saveMs":252,"dayMs":2396,"frameMedianMs":33.3,"heapLoadedMB":112.3,"heapAfterDaysMB":329,"listenersAfterDays":127,"errors":[]}
+== perf O57zi4
+SUMMARY {"file":"dot-npb.O57zi4.html","bytes":51853651,"runs":3,"bootReadyMs":2135,"loadEventMs":2103,"loadStateMs":63,"saveMs":223,"dayMs":2000,"frameMedianMs":16.7,"heapLoadedMB":124,"heapAfterDaysMB":336.8,"listenersAfterDays":130,"errors":[]}
+QA_DONE

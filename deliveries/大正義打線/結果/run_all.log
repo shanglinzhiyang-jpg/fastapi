@@ -7,3 +7,8 @@
 {"HD":"headless173b","year":"2004","mode":"off","hash":"cfb790b78b483c19","nErr":0}
 {"HD":"headless173c","year":"2006","mode":"on","hash":"1064bc6bc83ed6b4","nErr":0}
 {"HD":"headless173b","year":"2006","mode":"on","hash":"1064bc6bc83ed6b4","nErr":0}
+{"lbl":"2004年 巨人 1シーズン","new":["ee3f537e312ee383",140],"old":["415dd67c9b9a0a7e",140],"same":false,"ibbNew":{"bIbb":20,"pIbb":20,"gBad":0,"n":292},"ibbOk":true}
+{"lbl":"2011年 日本ハム 1シーズン","new":["4fec76a4d1d999c5",144],"old":["4fec76a4d1d999c5",144],"same":true,"ibbNew":{"bIbb":26,"pIbb":26,"gBad":0,"n":380},"ibbOk":true}
+SAME-ALL FAIL
+IBB-SUM PASS
+DSD_ALL_DONE
