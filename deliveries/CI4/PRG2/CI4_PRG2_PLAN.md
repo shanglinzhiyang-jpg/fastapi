@@ -1044,3 +1044,7 @@
   - equiv（prg2_equiv_d46.js）：対照の文面の種類ごとに合うはずの印を 1 つに決める hcMisK を足し、合格に hcMisK＝0 を足した。既存の文面なら PRG2_SKIP_TPL→skip・守りの形→guard・ほか→flag（モジュールの順）、新しい文面（prevClaim）なら last か claim。
 - **軽 6（追記 8 の数の読み）**：追記 8 の「106 本・75・40・12」は辞書の TSV の数（門に落ちた文面をふくむ）。追記 8 のあとで FIN に当たり試しの組み立てで登録される物は 35 本で、どれも規則の 1035 の文面か requires の保証がある。直さなかった 3 本（R.inside_jam/5・R.setup_fast/2・S.nis_route/4）は門 版4(13) で落ちていて、登録されず画面に出ない。
 - **組み立ての前の確かめ**：try_h_gate9 の写しで、対照（置きかえ 15 か所）・単体（全部 PASS が要る。G3 の hcBad 0 をふくむ）・12 試合の季節（fin の 2 つ目 0・finNoPlan 0）・equiv 4 試合（hcMis 0・hcMisK 0）を回す。書きかえた 7 本と、上の「力勝負」「押していく」「投げさせる」の見方は、組み立ての前の審査 6 回目（新しい審査役）で照らす。主張の表は 3〜6 回目の答えで合わせる。
+- **道具の読みの直し（追記 9 の試しで見つけた。隠さず書く）**：季節の道具 prg2_season.js が、12 試合の試し（try_h_gate8 の season10・try_h_gate9 の season9）で何も出さずに止まっていた。
+  - 原因 1：loadDict が上書きの表の action「requires」（D46 で足した 新6/上書き_D46.tsv の 4 行：R.slider_to_fast/22・R.high_to_low/21・R.pitch_new_reliever_unknown/102・/103）を知らず、STOP で止まった。組み立て（prg2_build5.py の apply_overlay_rows）は読んでいた。→ 組み立てと同じく、文面の requires に原子を足す（重なる原子は足さない・値が空なら STOP）。読む上書きが増えて照らしは厳しくなる向き。
+  - 原因 2：止まった理由を console.error で書いていたが、ヘッドレスの quiet が console.error を差しかえて記録の中にためるので、ログが空になった。→ fs.writeSync(2) で書く。
+  - 本番の組み立てのあとの 8 シーズンでも同じく止まっていた（判定はシーズンの JSON が無いので不合格になり、合格にはならない）。直した道具の 1 試合の試し：fin [36, 0]・finAll 23・finNoPlan 0。12 試合を回しなおす。

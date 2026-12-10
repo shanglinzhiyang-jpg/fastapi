@@ -166,6 +166,9 @@ const loadDict = (dirs, bdir) => { const M = [], V = [], OV = []; for (const dir
   const byV = new Map(V.map(v => [v.variantId, v])), drop = new Set();
   for (const o of OV) { const v = byV.get(o.variantId); if (!v) throw new Error('STOP 上書きの表の文面が辞書に無い：' + o.variantId);
     if (o.action === 'drop') drop.add(o.variantId); else if (o.action === 'forbids') v.forbids = [...String(v.forbids || '').split(',').filter(Boolean), ...String(o.value || '').split(',').filter(Boolean)].join(',');
+    else if (o.action === 'requires') {   // D46 の追記 9（道具の読みの直し）：組み立て（prg2_build5.py の apply_overlay_rows）と同じく、文面の requires に原子を足す。新6 の上書き_D46.tsv に 4 行ある
+      const at = String(o.value || '').split(',').filter(Boolean); if (!at.length) throw new Error('STOP 上書きの表の requires の値が空：' + o.variantId);
+      const old = String(v.requires || '').split(',').filter(Boolean); v.requires = [...old, ...at.filter(a => !old.includes(a))].join(','); }
     else throw new Error('STOP 上書きの表の action が分からない：' + o.action); }
   // 計画 §10 D35（1 回目のシーズンのあと）：門に落ちた意味・文面（組み立てに入っていない。<辞書の親>/結果/prg2_build/門に落ちた文面.tsv）は照らさない。判定の reg_sets と同じ。
   //   前は落ちた物も TSV の行として照らし、エンジンに無いので「ちがう」に数えていた（1 回目：文面 882・意味 45＝門に落ちた数と同じ）
@@ -533,4 +536,4 @@ if (require.main === module) (async () => {
   const nwBad = ['sRuleBad', 'sMainBad', 'reqBad', 'ruleBad', 'anchorBad', 'phaseBad', 'mReqBad', 'fbBad', 'vfbBad', 'onceBad', 'mutexBad', 'unknown', 'center'].reduce((s, k) => s + agg.nw[k], 0) + agg.nw.slotT[1] + agg.nw.slotRow[1];
   console.log('PRG2_SEASON', o.hd, mode, year, seed, call ? 'call' : 'nocall', `games=${agg.games} lost=${agg.lost} rows=${agg.rows} reasons=${agg.reasons} a=${agg.a} b=${agg.b}/${agg.bN} new=${agg.nw.n}(R ${agg.nw.nR}・意味 ${agg.nw.nM}・S ${agg.nw.nS}・O ${agg.nw.nO}) newBad=${nwBad} iaEngOnly=${agg.ia.engOnlyRows} firedV=${Object.keys(agg.fired.v).length} center=${JSON.stringify(agg.center)} A=${agg.A} rep8=${agg.rep.prg2}/${agg.rep.orig}/${agg.rep.n} skipSel=${agg.skipSel} p5=e${agg.p5.e}/side${agg.p5.eSide}/f${agg.p5.f}/g2${agg.p5.g2}/fork${agg.p5.gFork}/skip${agg.p5.skip} d46=${['p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p5d'].map(k => k + ':' + agg.p5[k]).join('/')} lf2=${agg.p5.lfNew2p}/${agg.p5.lfNew2}/${agg.p5.lfReasons2} pExc=${agg.p5.pExc} p9=${agg.p9.sameBad}/${agg.p9.tierBad} e1=${e1r ? [e1r.rows, e1r.noSnap, e1r.bad, e1r.err] : '-'} dictChk=${JSON.stringify(dictChk)} ms=${o.ms}`);
   process.exit(0);
-})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
+})().catch(e => { fs.writeSync(2, 'ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // 追記 9：ヘッドレスの quiet が console.error を差しかえるので、止まった理由が出なかった（season9・season10 のログが空）
