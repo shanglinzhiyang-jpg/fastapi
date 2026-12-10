@@ -138,7 +138,7 @@ R.count_10_recover_edge/3	R.count_10_recover_edge	投げ切れる際の{pitch}�
 R.abe_01_finish_shortcut/1	R.abe_01_finish_shortcut	{count}。これ以上布石を重ねる必要はないと見て、{pitch}で積極的にアウトを取りにいく。	standard	状況から	実行重視	
 R.abe_01_finish_shortcut/2	R.abe_01_finish_shortcut	前の球は見逃しのストライク。ここで布石を積む必要はなく、{pitch}を使って積極的に打ち取りにいく。	standard	状況から	データ重視	prevResult=strike
 R.best_whiff/1	R.best_whiff	{count}と追い込んだ。{pitch}なら空振りを取れる見込みがあり、決め球として使う。	standard	状況から	実行重視	
-R.best_whiff/2	R.best_whiff	3ボールからでも、{pitch}は空振りが見込める球。決め球として投げさせる。	standard	条件つき	状況重視	three
+R.best_whiff/2	R.best_whiff	3ボールからでも、{pitch}は空振りが見込める球。決め球として要求する。	standard	条件つき	状況重視	three
 R.best_whiff/3	R.best_whiff	前の球はファウル。追い込んだ今、空振りを奪える見込みのある{pitch}を決め球に使う。	standard	状況から	データ重視	prevResult=foul
 R.run_third_twoouts/1	R.run_third_twoouts	三塁に走者を置いて二死、カウントは追い込んだ。打者を打ち取れば終わるので、後逸の危険にも気を配って{pitch}を選ぶ。	standard	状況から	実行重視	two
 R.run_third_twoouts/2	R.run_third_twoouts	二死走者{runners}。打者をアウトにすればこの回は終わる。捕り損ねて後ろにそらさないことも考えて{pitch}を選ぶ。	standard	状況から	状況重視	

@@ -776,4 +776,4 @@ const res = {}, put = (k, pass, info) => { res[k] = { pass: !!pass, ...info }; c
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), res, pass: all.filter(([, v]) => v.pass).length, fail: all.filter(([, v]) => !v.pass).map(([k]) => k) }, null, 1));
   console.log('PRG2_UNIT', all.filter(([, v]) => v.pass).length + '/' + all.length, 'FAIL', all.filter(([, v]) => !v.pass).map(([k]) => k).join(',') || 'none');
   process.exit(0);
-})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
+})().catch(e => { fs.writeSync(2, 'ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // D46 の追記 10（審査 6 回目の軽 8）：ヘッドレスの quiet が console.error を差しかえるので、止まった理由は fd 2 に書く（季節の道具と同じ）

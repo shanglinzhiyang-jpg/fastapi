@@ -165,7 +165,7 @@ R.react_foul_pull/22	R.react_foul_pull	追い込んだ場面で、引っ張り�
 R.react_foul_pull/23	R.react_foul_pull	{count}。引っ張りのファウルは打点の早さを示すかもしれず、{pitch}で速度か打点を変える。	standard	条件つき	データ重視	
 R.count_32_foul_escape/22	R.count_32_foul_escape	{outs}、フルカウント。ファウルで粘られるのを避けたいので、ストライクを狙える別の軌道の{pitch}を投げる。	standard	条件つき	実行重視	
 R.count_32_foul_escape/23	R.count_32_foul_escape	ストライクを狙える軌道の違う{pitch}を使います。走者{runners}のフルカウントで、ファウルで粘られる展開を警戒しています。	standard	目的から	丁寧	
-R.runner_loaded/21	R.runner_loaded	ボール先行で走者は満塁のため、押し出しの危険を考えて、ストライクを取りにいきやすい球を使う。	standard	状況から	状況重視	behind
+R.runner_loaded/21	R.runner_loaded	満塁で押し出しを警戒し、ボール先行のこのカウントで、ストライクを取りにいきやすい球を使う。	standard	状況から	状況重視	behind
 R.runner_loaded/23	R.runner_loaded	満塁を背負った{inning}。押し出しへの警戒から、ゾーンに投げ込みやすい球を選びます。	standard	目的から	丁寧	
 R.runner_third_k/21	R.runner_third_k	三塁に走者を置いて追い込んだ。生還を許したくないので、三振を奪える{pitch}を選ぶ。	standard	状況から	実行重視	two
 R.runner_third_k/22	R.runner_third_k	{outs}で三塁に走者。走者を還さないために、三振の取れる{pitch}を選択する。	standard	状況から	状況重視	
@@ -188,7 +188,7 @@ R.read_fast/23	R.read_fast	走者{runners}。直球への意識が強い可能�
 R.read_fast/24	R.read_fast	ボール先行のカウント。打者は直球を意識しているかもしれず、速度差のある{pitch}を使う。	standard	状況から	状況重視	behind
 R.ump_tight/21	R.ump_tight	追い込んだ場面で、境界付近の判定が厳しいとみて、ゾーン内に投げて勝負する。	standard	状況から	実行重視	two
 R.ump_tight/22	R.ump_tight	{count}。際どいコースはストライクになりにくいと推定し、ゾーン内を選ぶ。	standard	状況から	データ重視	
-R.ump_tight/23	R.ump_tight	ボール先行のカウントで境界の判定も辛い傾向なので、ゾーンの内側を選んでストライクを取る。	standard	条件つき	状況重視	behind
+R.ump_tight/23	R.ump_tight	ボール先行のこのカウントで、境界の判定が辛い傾向を考え、ゾーンの内側を選んでストライクを取る。	standard	条件つき	状況重視	behind
 R.ump_tight/24	R.ump_tight	ゾーン内を選びます。{outs}の場面で、境界付近の判定が厳しいと推定されるためです。	standard	目的から	丁寧	
 R.side_avoid_hot/21	R.side_avoid_hot	追い込んだ場面で、打者の得意な側は避け、反対側の{zone}で勝負する。	standard	状況から	実行重視	two
 R.side_avoid_hot/22	R.side_avoid_hot	{count}。得意な側への投球を警戒して、反対側の{zone}を選ぶ。	standard	状況から	データ重視	

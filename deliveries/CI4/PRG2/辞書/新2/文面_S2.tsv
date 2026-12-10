@@ -19,7 +19,7 @@ S.nom_memory/2	S.nom_memory	この打者への初球は、次打席への布石�
 S.nom_memory/3	S.nom_memory	{count}。同じ配球の流れを次に読まれるおそれも踏まえるのが次打席への布石。その考えから{pitch}を使う。	standard	状況から	状況重視	
 S.nom_memory/4	S.nom_memory	{outs}の場面です。次打席への布石を考え、次の対戦で手の内を読まれる可能性も考慮して{pitch}を要求します。	standard	条件つき	丁寧	
 S.ito_guard/2	S.ito_guard	{count}。有効球の反復を重んじつつ、一度の成功で有効と断定はせず、これまでの球の質も合わせて{pitch}を選ぶ。	standard	状況から	状況重視	
-S.ito_guard/3	S.ito_guard	追い込んだ場面で、有効球の反復型のリードではあるが、成功一つで決めつけず、これまでの球質も考えて{pitch}を投げさせる。	standard	状況から	実行重視	two
+S.ito_guard/3	S.ito_guard	追い込んだ場面で、有効球の反復型のリードではあるが、成功一つで決めつけず、これまでの球質も考えて{pitch}を要求する。	standard	状況から	実行重視	two
 S.ito_guard/5	S.ito_guard	走者{runners}の場面。有効球の反復を考えるリードで、一球の成功に頼らず、これまでに投げてきた球の質も合わせて{pitch}を使う。	standard	状況から	状況重視	
 S.ito_command/2	S.ito_command	{count}。有効球の反復型の捕手らしく、狙いどおりに制球できている有効球を中心に組み立てる。	standard	状況から	データ重視	
 S.ito_command/3	S.ito_command	{outs}の場面。制球が安定した有効球を軸にするのが、この捕手の有効球の反復という考え方だ。	standard	状況から	状況重視	

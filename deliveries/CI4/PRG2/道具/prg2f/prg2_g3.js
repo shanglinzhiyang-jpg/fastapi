@@ -183,7 +183,8 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
                   if (gOn9 && cov9.some(T0 => !PRG2_SKIP_TPL.has(T0.id)) && !ts9.has('guard')) hb.push('guardMissing');
                   if (ts9.has('guard') && !gOn9) hb.push('guardFormula?');
                   if (ts9.has('last') && !gOn9) hb.push('lastFormula?');
-                  if (ts9.has('claim') && !(cov9.some(T0 => prg2ClaimMask(X, T0.text)) || PRG2_NEW_VARIANTS.some(v => v.meaningId === 'R.' + code && prg2ClaimMask(X, v.text)))) hb.push('claim?'); }
+                  const anc10 = (X.anchor.get(code) || []).filter(M => M.phase === ph && M.req.every(a => A.has(a)) && !M.fb.some(a => A.has(a)));   // D46 の追記 10（審査 6 回目の軽 6 (a)。試験の前・厳しくする向き）：規則にむすんだ意味（段と requires が行で成り立ち forbids が立たない物）の文面の印も見る
+                  if (ts9.has('claim') && !(cov9.some(T0 => prg2ClaimMask(X, T0.text)) || PRG2_NEW_VARIANTS.some(v => v.meaningId === 'R.' + code && prg2ClaimMask(X, v.text)) || anc10.some(M => M.vars.some(V => prg2ClaimMask(X, V.text))))) hb.push('claim?'); }
                 if (hb.length) { res.hcBad++; if (res.hcEx.length < 12) res.hcEx.push({ code, hc: o.hc, why: o.why, hb, f1, cnt: [cb0, cs0] }); } }
               continue; }
             if (o.why === 'skip') { res.skip++; st.skip++; } else { res.slots++; st.slots++; }
@@ -207,4 +208,4 @@ if (require.main === module) (async () => {
   fs.writeFileSync(outF, JSON.stringify({ hd: path.basename(hd), ...g3 }, null, 1));
   console.log('PRG2_G3', path.basename(hd), g3.toolSub, 'rules', g3.rules, 'goalOut', g3.goalOut, 'condOut', g3.condOut, 'forcedOnly', g3.forcedOnly, 'calls', g3.calls, 'skip', g3.skip, 'slots', g3.slots, 'hide', g3.hide, 'recShown', g3.recShown, 'hideBy', JSON.stringify(g3.hideBy), 'hcBad', g3.hcBad, 'bad', g3.bad, 'badForced', g3.badForced, 'selBad（参考）', g3.selBad, 'lastUnverified', JSON.stringify(g3.lastUnverified), 'd46', JSON.stringify(g3.d46), 'badRules', JSON.stringify(g3.badRules.map(r => [r.code, r.bad, r.kinds, r.badCnt])), 'ms', g3.ms);
   process.exit(0);
-})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
+})().catch(e => { fs.writeSync(2, 'ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // D46 の追記 10（審査 6 回目の軽 8）：ヘッドレスの quiet が console.error を差しかえるので、止まった理由は fd 2 に書く（季節の道具と同じ）

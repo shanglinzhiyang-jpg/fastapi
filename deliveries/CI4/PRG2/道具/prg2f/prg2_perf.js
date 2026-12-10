@@ -61,4 +61,4 @@ const q = xs => { const s = xs.slice().sort((p, r) => p - r); const at = f => s.
     fs.writeFileSync(outF, JSON.stringify(out)); console.log('PRG0_MEM', JSON.stringify(out));
   } else throw new Error('time・row・mem');
   process.exit(0);
-})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
+})().catch(e => { fs.writeSync(2, 'ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // D46 の追記 10（審査 6 回目の軽 8）：ヘッドレスの quiet が console.error を差しかえるので、止まった理由は fd 2 に書く（季節の道具と同じ）

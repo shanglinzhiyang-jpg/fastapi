@@ -65,4 +65,4 @@ const R = {}, why = {};
   fs.writeFileSync(outF, JSON.stringify(o, null, 1));
   const bad = Object.entries(R).filter(([, v]) => v !== true).map(([k]) => k);
   console.log(bad.length ? 'PRG0_SAVE_FAIL ' + bad.join(',') : 'PRG0_SAVE_PASS', JSON.stringify(R)); process.exit(0);
-})().catch(e => { console.error('ERR', e && e.stack || e); process.exit(1); });
+})().catch(e => { fs.writeSync(2, 'ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });   // D46 の追記 10（審査 6 回目の軽 8）：ヘッドレスの quiet が console.error を差しかえるので、止まった理由は fd 2 に書く（季節の道具と同じ）
