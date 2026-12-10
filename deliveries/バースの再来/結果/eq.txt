@@ -1,0 +1,4 @@
+{"inj":"0","seed":"61","year":"2004","team":"G","off":false,"sha":"be2a0cc5557ec84b","marked":[],"err":0}
+{"inj":"1","seed":"61","year":"2004","team":"G","off":false,"sha":"be2a0cc5557ec84b","marked":[],"err":0}
+{"inj":"0","seed":"62","year":"1987","team":"G","off":false,"sha":"2a5d7ae39713ef2f","marked":[],"err":0}
+{"inj":"1","seed":"62","year":"1987","team":"G","off":true,"sha":"2a5d7ae39713ef2f","marked":["ラブラドール:T","ノイマン:T"],"err":0}
