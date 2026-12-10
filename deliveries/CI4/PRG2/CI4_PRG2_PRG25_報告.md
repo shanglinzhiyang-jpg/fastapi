@@ -134,7 +134,18 @@
 | equiv 同じ文の確かめ | §4.2 | 対照 headless172h0。決まりは D45 と同じ考え（`道具/prg2f/prg2_equiv_d46.js`） |
 
 ### 4.2 equiv（同じ文の確かめ）
-（数がそろったら書く）
+- 記録：`結果/prg2_O57zh4h/equiv_d46/`（equiv_d46.json・equiv_d46.log）。各モード 20 試合、乱数の種 601、巨人。O57zh4h（headless172h）と対照 headless172h0。対照の作り方は §1。
+- 結果：**決まりどおりなら PASS**（pass true）。carry0 を other に数える厳しい読み方では FAIL（strictPass false。strict の carry0 3）。
+- 記録の文：中身のちがい 0（strict 6,216 行・legacy 6,036 行、recDiff 0・recGameDiff 0）。候補の数は O57zh4h が少ない行 0（strict 多い 5,715・同じ 48,990、legacy 多い 5,433・同じ 49,023）。
+- 選ぶ文：other 0。
+  - strict（理由 18,235）：add 2,997・skip 0・fb 27・hide 312・guard 0・carry 9・carry0 3。
+  - legacy（理由 18,152）：add 2,760・skip 0・fb 51・hide 327・guard 0・carry 3・carry0 0。
+  - hide（断りの文を出した理由）は、どれも原因が分かる物（hideNoCause 0。原因はどれも表示の層の除外 fb）。原因の印が対照の照らしと合わない物 0（hcMis 0・hcMisK 0）。
+  - 前の球を言う文の数は O57zh4h と対照で同じ 87（prevClaim・prevClaimCtrl）。
+- carry0 の数：strict 1 理由（表示の量 3 つで 3）・legacy 0。
+  - strict の 1 件：行 2004/R/37/17（42 球目）の setup_fast。O57zh4h は SETUP-03-1、対照は SETUP-03-3（どちらも既存の文面で、辞書にあって条件を満たす）。同じ行のほかの理由がちがう行で、直近 8 球の反復を抑える選び方の結果、この理由の文面が変わった物。
+  - O57zh4g のときは strict 1・legacy 4 理由だった。
+- 決まり（計画 D45・D46）は carry0 を other に数えないので PASS。厳しい読み方の FAIL も隠さずに書く（O57zh4f・O57zh4g のときと同じ扱い）。
 
 ## 7. 不合格・未確認（隠さずに）
 - 本番の組み立ての 1 回目の P1 stateWriteGrep 3（§1。使わない。変数の名前を変えて組み立てなおした）。
