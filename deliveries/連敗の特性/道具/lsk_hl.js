@@ -4,7 +4,7 @@ const path = require('path'), fs = require('fs');
 const [HD, seed, year, team, mode, out, phys] = process.argv.slice(2);
 const { DotHeadless } = require(path.resolve(HD, 'headless-api.js'));
 const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: +seed });
-h.newSeason({ team, year: +year }); if (phys) h.setPhysicsMode({ mode: phys });
+h.newSeason({ team, year: +year, leagueYear: +year }); if (phys) h.setPhysicsMode({ mode: phys });
 h.ev(`(function(){ const N = window.__game.state.npb; if (${JSON.stringify(mode)} === 'off') { const C = window.__lsk.cfg(N); for (const d of window.__lsk.defs) C[d.k] = 'off'; }
   window.__lskT = {}; const _ag = tmAfterGame; tmAfterGame = function (N, S, cur, res, live) {
     try { if (cur && cur.kind === 'R' && res) for (const d of window.__lsk.active()) if (cur.h === d.tid || cur.a === d.tid) { const me = cur.h === d.tid ? res.hs : res.as, op = cur.h === d.tid ? res.as : res.hs; (window.__lskT[d.k] = window.__lskT[d.k] || []).push([me, op, tmTeamGames(S, d.tid)]); } } catch (e) { console.error('[lskT]', e); }
