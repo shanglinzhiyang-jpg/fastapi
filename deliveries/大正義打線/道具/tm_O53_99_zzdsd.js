@@ -73,4 +73,19 @@ async function dsdMenu(sc, N) {
   };
   try { return await _sm.apply(this, arguments); } finally { if (own) sc.pick = op; else delete sc.pick; }
 }; }
+
+// ---- ライブの画面：打球の動きも、結果と同じ本塁打（二塁打）にする ----
+//  ライブでは、捕手リードの打席の最後の1球の打球の動き（lvBatted）が、打席の結果の口（dsdConv）より先に作られる。
+//  同じ条件（走者なし・巨人の得点・回・前に飛んだ打球）で先に判断して、打球の動きを結果に合わせる（試合の結果・乱数は変えない。画面だけ）。
+let DSD_V = null;
+if (typeof lvPump === 'function') { const _lp = lvPump; lvPump = function (V, val) { DSD_V = V || null; return _lp.apply(this, arguments); }; }
+function dsdLiveC(r, b) {
+  const V = DSD_V; if (!V || !V.ctx || !r || !b || b.team !== 'G') return null;
+  const A = dsdAct(V.ctx); if (!A) return null;
+  const g = V.ctx.home === 'G', n = num(g ? V.hs : V.as), bs = V.bases || [], empty = !(bs[0] || bs[1] || bs[2]);
+  if (n >= DSD_N || !empty) return r.c === 'HR' ? '2B' : null;
+  if (r.c !== 'HR' && n < dsdNeed(num(V.inn)) && DSD_INPLAY.has(r.c)) return 'HR';
+  return null;
+}
+if (typeof lvBatted === 'function') { const _lb = lvBatted; lvBatted = function (r, b, p) { try { const c = dsdLiveC(r, b); if (c) return _lb.call(this, Object.assign({}, r, { c }), b, p); } catch (e) { console.error('[dsd] live', e); } return _lb.apply(this, arguments); }; }
 if (typeof window !== 'undefined') window.__dsd = { cnt: DSD_CNT, on: N => dsdOn(N), year: dsdYear, store: N => dsdStore(N) };
