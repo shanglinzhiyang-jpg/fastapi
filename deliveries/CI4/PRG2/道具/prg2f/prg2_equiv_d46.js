@@ -30,15 +30,16 @@ for (const d of ['新6']) for (const f of fs.readdirSync(path.join(dicRoot, d)).
 const FB_D46 = ['XPITCH-10-1', 'XPITCH-10-2', 'XPITCH-10-3', 'XBAT-09-1', 'XBAT-09-2', 'SIDE-02-1', 'SIDE-02-2', 'SIDE-02-3', 'SIDE-02-4', 'SIDE-02-5', 'REACT-02-1', 'REACT-02-2', 'REACT-02-3', 'REACT-02-4', 'REACT-02-5',
   'SPEED-02-1', 'SPEED-02-2', 'SPEED-02-3', 'SPEED-02-4', 'SPEED-02-5', 'SPEED-04-1', 'SPEED-04-2', 'SPEED-04-3', 'SPEED-04-4', 'SPEED-04-5', 'TAN-14', 'ABE-08'];
 const FB = new Set(FB_D46);   // prevClaim は下で O57zh4h から足す
+const SKA = new Set();   // D46 の追記 9：O57zh4h の PRG2_SKIP_TPL（印の種類ごとの照らし hcMisK に使う）
 // (1) の比べ：理由ごとの cand を除いた JSON と、cand の並び
 const noCand = r => JSON.stringify(r, (k, v) => (k === 'cand' ? undefined : v));
 const cands = r => { const o = []; for (const g of r.games || []) for (const row of g.rows || []) for (const x of row.reasons || []) o.push(Number(x.cand)); return o; };
 const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why]);
 (async () => {
-  const t0 = Date.now(), res = { tool: 'prg2_equiv_d46', ver: 2, add6: 1, hdF: path.basename(hdA), hdF0: path.basename(hdB), seed, team, games: maxG, addVariants: ADD.size, modes: {}, ex: { other: [], carry0: [], skip: [], fb: [], add: [], hide: [], guard: [], recDiff: [], candLess: [], hcMis: [] } };
+  const t0 = Date.now(), res = { tool: 'prg2_equiv_d46', ver: 2, add6: 1, hdF: path.basename(hdA), hdF0: path.basename(hdB), seed, team, games: maxG, addVariants: ADD.size, modes: {}, ex: { other: [], carry0: [], skip: [], fb: [], add: [], hide: [], guard: [], recDiff: [], candLess: [], hcMis: [], hcMisK: [] } };
   for (const mode of modes) {
     const mk = hd => { const { DotHeadless } = require(path.resolve(hd) + '/headless-api.js'); return new DotHeadless({ seed, quiet: true }); };
-    const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, recCalls: 0, recDiff: 0, rowsDiff: 0, cand: { more: 0, same: 0, less: 0, lenDiff: 0 }, cls: { add: 0, skip: 0, fb: 0, hide: 0, guard: 0, carry: 0, carry0: 0, other: 0 }, byTier: {}, recGameDiff: 0, hideNoCause: 0, hcMis: 0, hideBy: { fb: 0, guard: 0 } };
+    const HA = mk(hdA), HB = mk(hdB), m = { games: 0, rows: 0, reasons: 0, recCalls: 0, recDiff: 0, rowsDiff: 0, cand: { more: 0, same: 0, less: 0, lenDiff: 0 }, cls: { add: 0, skip: 0, fb: 0, hide: 0, guard: 0, carry: 0, carry0: 0, other: 0 }, byTier: {}, recGameDiff: 0, hideNoCause: 0, hcMis: 0, hcMisK: 0, hideBy: { fb: 0, guard: 0 } };
     for (const H of [HA, HB]) { await run(H, 'newSeason', { team }); await run(H, 'setCi4Mode', { mode }); const g = await run(H, 'getCi4Mode', {}); if (g.mode !== mode) throw new Error('STOP モード ' + g.mode); }
     m.v = [HA.ev('PRG2_V'), HB.ev('PRG2_V')]; m.dict = [HA.ev('PRG2_DICT'), HB.ev('PRG2_DICT')]; m.marker = [HA.ev('typeof prg2CtrlG0'), HB.ev('typeof prg2CtrlG0')];
     { const pc = HA.ev('(prg2Index(), PRG2_IDX.prevClaim ? [...PRG2_IDX.prevClaim] : null)'); if (!Array.isArray(pc)) throw new Error('STOP O57zh4h の prevClaim が読めない'); for (const v of pc) FB.add(v); m.prevClaim = pc.length;
@@ -46,7 +47,7 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
     // D46 の追記 4：PRG2_TPL_FB の notPF・notPF2・notPFany・miss2 の既存の文面と、O57zh4h の PRG2_SKIP_TPL にあって対照に無い文面も fb に数える（O57zh4h から読む）
     { const fb4 = HA.ev("Object.keys(PRG2_TPL_FB).filter(k => { const f = PRG2_TPL_FB[k]; return !!(f.notPF || f.notPF2 || f.notPFany || f.miss2); })"), skA = HA.ev('[...PRG2_SKIP_TPL]'), skB = HB.ev('[...PRG2_SKIP_TPL]');
       if (!Array.isArray(fb4) || !Array.isArray(skA) || !Array.isArray(skB)) throw new Error('STOP 追記 4 の除外の表が読めない'); const sB = new Set(skB), skAdd = skA.filter(v => !sB.has(v));
-      for (const v of fb4) FB.add(v); for (const v of skAdd) FB.add(v); m.fb4 = fb4.length; m.skipAdd4 = skAdd; }
+      for (const v of fb4) FB.add(v); for (const v of skAdd) FB.add(v); m.fb4 = fb4.length; m.skipAdd4 = skAdd; for (const v of skA) SKA.add(v); }
     // D46 の追記 6：前の球を読む条件の規則の深さ（O57zh4h の PRG2_LAST_CONDS・PRG2_LAST_V・PRG2_LAST_ANY から読む）と既存の文面の ID
     const KIND = HA.ev("(() => { const X = prg2Index(), o = {}; for (const [c, R] of X.rules) if (R.rule[4].some(k => PRG2_LAST_CONDS.has(k))) o[c] = R.rule[4].some(k => PRG2_LAST_ANY.has(k)) ? 'any' : R.rule[4].some(k => PRG2_LAST_V.has(k)) ? 'v' : 'l'; return o; })()"),
       OLD = new Set(HA.ev('[...prg2Index().tpl.keys()]') || []), hideTxt = HA.ev('typeof PRG2_HIDE_TEXT === "string" ? PRG2_HIDE_TEXT : null');
@@ -98,7 +99,11 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
                 if (x.full === hideTxt && !y.hidden && (hf || hg)) { c = 'hide'; m.hideBy[hf ? 'fb' : 'guard']++;
                   // 追記 8（審査 4 回目の軽 3。試験の前・厳しくする向き）：O57zh4h の原因の印 hc が、ここで見つけた原因と合うこと（fb→skip・flag・last のどれか、守り→guard）。合わない数 hcMis は 0 が決まり
                   const tg = new Set(String(x.hc || '').split('+').filter(Boolean)), okF = hf && (tg.has('skip') || tg.has('flag') || tg.has('last')), okG = hg && tg.has('guard');
-                  if (!okF && !okG) { m.hcMis++; if (res.ex.hcMis.length < 8) res.ex.hcMis.push({ mode, tier, row: ra.id, hc: x.hc, hf, hg, f0: [y.variantId, y.text] }); } } else m.hideNoCause++; }
+                  if (!okF && !okG) { m.hcMis++; if (res.ex.hcMis.length < 8) res.ex.hcMis.push({ mode, tier, row: ra.id, hc: x.hc, hf, hg, f0: [y.variantId, y.text] }); }
+                  // 追記 9（審査 5 回目の軽 5。試験の前・厳しくする向き）：対照の文面の種類ごとに合うはずの印を 1 つに決める。モジュールは 1035 の文面を skip（PRG2_SKIP_TPL）→ guard → flag の順に見るので、
+                  //   既存の文面なら PRG2_SKIP_TPL→skip・守りの形→guard・ほか→flag。新しい文面（prevClaim）なら last か claim（前の球の除外か主張の照らし）。合わない数 hcMisK は 0 が決まり
+                  const expK = OLD.has(y.variantId) ? (SKA.has(y.variantId) ? 'skip' : hg ? 'guard' : 'flag') : null, okK = expK ? tg.has(expK) : (tg.has('last') || tg.has('claim'));
+                  if (!okK) { m.hcMisK++; if (res.ex.hcMisK.length < 8) res.ex.hcMisK.push({ mode, tier, row: ra.id, hc: x.hc, exp: expK || 'last|claim', hf, hg, f0: [y.variantId, y.text] }); } } else m.hideNoCause++; }
               else if (FB.has(y.variantId) && x.variantId !== y.variantId) c = 'fb';
               else if (OLD.has(y.variantId) && !OLD.has(x.variantId) && x.variantId !== y.variantId && guardOn(DP.get(String(ra.id)), String(y.meaningId || '').slice(2))) c = 'guard';
               if (c) { rowCause = true; m.cls[c]++; bt[c]++; if (res.ex[c].length < 8) res.ex[c].push({ mode, tier, row: ra.id, f: [x.variantId, x.text, x.why], f0: [y.variantId, y.text, y.why] }); }
@@ -124,10 +129,10 @@ const key = x => JSON.stringify([x.meaningId, x.variantId, x.text, x.ok, x.why])
   }
   res.sec = Math.round((Date.now() - t0) / 1000);
   const M = Object.values(res.modes);
-  const base = M.length === modes.length && M.every(m => m.games >= maxG && m.hideNoCause === 0 && m.hcMis === 0 && m.hideCtrl === 'undefined' && m.recGameDiff === 0 && m.recDiff === 0 && m.recCalls > 0 && m.cand.less === 0 && m.cand.lenDiff === 0 && m.v[0] === m.v[1] && m.dict[0] === m.dict[1] && m.marker[0] === 'undefined' && m.marker[1] === 'function');
+  const base = M.length === modes.length && M.every(m => m.games >= maxG && m.hideNoCause === 0 && m.hcMis === 0 && m.hcMisK === 0 && m.hideCtrl === 'undefined' && m.recGameDiff === 0 && m.recDiff === 0 && m.recCalls > 0 && m.cand.less === 0 && m.cand.lenDiff === 0 && m.v[0] === m.v[1] && m.dict[0] === m.dict[1] && m.marker[0] === 'undefined' && m.marker[1] === 'function');
   res.pass = base && M.every(m => m.cls.other === 0);
   res.strictPass = base && M.every(m => m.cls.other === 0 && m.cls.carry0 === 0);
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
-  process.stdout.write('PRG2_EQUIV_D46 ' + (res.pass ? 'PASS' : 'FAIL') + ' strict=' + (res.strictPass ? 'PASS' : 'FAIL') + ' ' + JSON.stringify(Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, recDiff: m.recDiff, cand: m.cand, recGameDiff: m.recGameDiff, rowsDiff: m.rowsDiff, cls: m.cls, hideNoCause: m.hideNoCause, hideBy: m.hideBy, kindRules: m.kindRules, hideCtrl: m.hideCtrl, marker: m.marker, prevClaim: m.prevClaim }]))) + '\n');
+  process.stdout.write('PRG2_EQUIV_D46 ' + (res.pass ? 'PASS' : 'FAIL') + ' strict=' + (res.strictPass ? 'PASS' : 'FAIL') + ' ' + JSON.stringify(Object.fromEntries(Object.entries(res.modes).map(([k, m]) => [k, { games: m.games, rows: m.rows, reasons: m.reasons, recDiff: m.recDiff, cand: m.cand, recGameDiff: m.recGameDiff, rowsDiff: m.rowsDiff, cls: m.cls, hideNoCause: m.hideNoCause, hideBy: m.hideBy, hcMis: m.hcMis, hcMisK: m.hcMisK, kindRules: m.kindRules, hideCtrl: m.hideCtrl, marker: m.marker, prevClaim: m.prevClaim }]))) + '\n');
   process.exit(0);
 })().catch(e => { process.stderr.write('ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });

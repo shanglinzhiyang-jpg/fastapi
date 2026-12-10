@@ -175,6 +175,15 @@ const G3_SRC = `(() => { const X = prg2Index(), t0 = Date.now();
                 if (o.why !== 'skip') hb.push('why'); if (!tags.length) hb.push('empty');
                 for (const tg of tags) { if (tg === 'skip') { if (!R.rule[6].some(tp => PRG2_SKIP_TPL.has(tp[0]))) hb.push('skip?'); } else if (tg === 'guard' || tg === 'last') { if (!lastR) hb.push(tg + '?'); if (tg === 'guard' && !(F && (F.pF || F.pF2 || F.pFany))) hb.push('guardNoForced?'); }
                   else if (tg === 'flag') { if (!R.rule[6].some(tp => fbOf(tp))) hb.push('flag?'); } else if (tg !== 'claim') hb.push('unk:' + tg); }
+                // D46 の追記 9（審査 5 回目の軽 5。試験の前・厳しくする向き）：逆向きの照らし（あるはずの印が無い）と、守り・前の球の式どおりの照らし。
+                //   モジュールは 1035 の文面（差し込みが lab でそろう物）ごとに skip（PRG2_SKIP_TPL）→ guard（oldForced）→ flag の順に見る。lab は記録の文面の差し込みだけ
+                { const ts9 = new Set(tags), cov9 = R.rule[6].map(tp => X.tpl.get(tp[0])).filter(T0 => T0 && T0.slots.every(k => lab[k] != null)), r4 = R.rule[4] || [];
+                  const lV9 = lastR && r4.some(c => PRG2_LAST_V.has(c)), lA9 = lastR && r4.some(c => PRG2_LAST_ANY.has(c)), gOn9 = lastR && (!F || !!(F.pF || ((lV9 || lA9) && F.pF2) || (lA9 && F.pFany)));
+                  if (cov9.some(T0 => PRG2_SKIP_TPL.has(T0.id)) && !ts9.has('skip')) hb.push('skipMissing');
+                  if (gOn9 && cov9.some(T0 => !PRG2_SKIP_TPL.has(T0.id)) && !ts9.has('guard')) hb.push('guardMissing');
+                  if (ts9.has('guard') && !gOn9) hb.push('guardFormula?');
+                  if (ts9.has('last') && !gOn9) hb.push('lastFormula?');
+                  if (ts9.has('claim') && !(cov9.some(T0 => prg2ClaimMask(X, T0.text)) || PRG2_NEW_VARIANTS.some(v => v.meaningId === 'R.' + code && prg2ClaimMask(X, v.text)))) hb.push('claim?'); }
                 if (hb.length) { res.hcBad++; if (res.hcEx.length < 12) res.hcEx.push({ code, hc: o.hc, why: o.why, hb, f1, cnt: [cb0, cs0] }); } }
               continue; }
             if (o.why === 'skip') { res.skip++; st.skip++; } else { res.slots++; st.slots++; }

@@ -1015,3 +1015,32 @@
   - zzci4r：`let skipped = 0, sk = null; const skc = …` を hide の前へ動かした（hide が後で宣言する変数を読む形をやめた。動きは同じ）。
   - 書き方の直し：印は、候補が 0 になった道（why 'skip'）では文面ごとに先に当たった原因を + でつなぎ、記録の文が文面で読めない道（why 'slots'）では 1 つだけ（skip・guard・flag の順に先に当たった物）。追記 7 の「+ でつなぐ」はこの意味に読む。ヘッドレスの README の節（patch_hl_prg2f.py）も同じ書き方にした。
 - **組み立ての前の確かめ**：try_h_gate8 の写しで対照（prg2_ctrl_g0.py。置きかえ 15 か所）と単体を回す。単体は全部 PASS（H1 27/27、G3 の recShown 0・bad 0・hcBad 0）が要る。季節の道具の fin を 12 試合で動かして確かめる。そのあと審査 5 回目をして、主張の表を合わせ、本番の組み立てをする。
+
+#### D46 の追記 9（組み立ての前の審査 5 回目〔判定 fix：重 0・中 1・軽 5。`結果/prg2_review/prebuild_O57zh4h/review_5.md`・`r_5回目.tsv`〕のあと、本番の組み立てと試験の前に書いた。書いた時刻は commit を見ること。線は変えない・厳しくする向きだけ）
+- **試しの単体（try_h_gate8）の終わり**：`PRG2_UNIT 45/45 FAIL none`。H1 27/27、H2 565/565、G3 の recShown 0・hcBad 0（hideBy：skip:guard 46,942,144・skip:skip 20,492,864・skip:guard+last 9,333,504・skip:flag 3,416,640・skip:guard+skip 2,855,424）。
+  - 12 試合の季節（season10）は始まっていなかった（heavy.sh の待ちの中で止まった。原因は見ていない）。辞書を直すので、季節は追記 9 の試し（try_h_gate9）で回す。
+- **中 1（R.slider_to_fast/331 の「力で押していく」に 1035 の支えが無い）と軽 2・軽 3 の直し**：規則の目的（球種・コース）とカウントだけを言い、要求の段の文は「要求する」で終える。字数のための「ここは」をやめる。
+  - 規則の群（finalEvidence の categories。同じ判断に 1 つしか出ない）を見て、群のちがう物どうしが同じ行に並んでも書き出しが同じにならないよう、文の形を分けた。群 7（change_to_break・fast_to_fork・fork_to_fast・slider_to_fast・curve_to_fast）、群 8（inside_to_outside）、群 9（high_to_low）、群 10（slow_again）。
+  - R.change_to_break/331「ストライクが先行しているので、変化球の{pitch}を要求する。」（32）
+  - R.slow_again/331「球速の遅い球を選んで要求する。カウントはストライクが先行している。」（33。群 10 は目的を先に言う形）
+  - R.fast_to_fork/331「落差のあるフォークを、ストライクが先行した今のカウントで要求する。」（33。審査 5 回目でいちばん多く並んだ R.pitch_fork_high_avoid/302「ストライク先行の場面で、…」と書き出しを分けた）
+  - R.fork_to_fast/331「ストライクが先行しているうちに、球種は直球を選んで要求する。」（30。「ここは」を「球種は」に替えた）
+  - R.slider_to_fast/331「ストライク先行のこのカウントでは、直球を選んで投手に要求する。」（31。中 1・軽 2）
+  - R.inside_to_outside/331「外角のコースを選び、ストライクが先行したこのカウントで投手に要求する。」（35。軽 2。群 8 は目的を先に言う形）
+  - R.high_to_low/333「{count}の平行カウントで、低めのコースへ要求する。」（31。「ここは」を取った）
+  - R.curve_to_fast/331・R.high_to_low/331 は変えない（審査 5 回目で支えあり。群 9 の high_to_low/331 の形は群 7 のどれとも同じにならない）。
+  - （ ）は差し込みのあとの字数（prg2_lib.filled）。どれも標準の段の門 30 以上。字数の門はゆるめない。
+  - 審査 5 回目の範囲の外の R.slider_to_fast/332〜/335「力勝負」・R.fork_to_fast/333「押していく」は、審査 3・4 回目で「直球を選ぶことの言いかえ」として支えありとされた。審査 5 回目の見方とちがうので、組み立ての前の審査 6 回目で同じ見方で照らす（直すかは 6 回目の答えで決める）。要求の段のほかの「投げさせる」も同じ。
+- **軽 4（季節の道具の線 fin の語の表）**：試験の前・厳しくする向き。線（fin の 2 つ目＝0）は変えない。
+  - FINL を下調べの語とそろえて広げた：打ち取る（句点の前に限らない）・打ち取れ・仕留める（同じ）・早めに決着・早めの決着・早い決着・決着を狙。打ち消しの句「（打ち取る｜仕留める｜決めにいく｜決めに行く）のは難しい」は FINL の前に取りのぞく（R.bat_contact_vs_power/105「空振りで決めにいくのは難しい打者と見て」は終わりの主張ではない）。
+  - 支えを語の表 FINO から規則ごとの表 FIN_RULES に替えた：1035 の文面が、この球で打ち取る・決める・アウトを取る、または布石をやめて決める、と言う 20 規則（abe_01_finish_shortcut・abe_02_edge_attack・abe_32_attack_control・abe_finish・aik_count_switch_02・big_lead・count_02_edge_finish・fatigue_count・joh_02_no_center・low_ground・no_out_efficiency・outside_contact・run_first_twoouts・sat_probe_value_limit・score_lead_three_empty・seq_setup_no_extra_pitch・tan_finish・tan_no_setup_high_leverage・two_out_batter・yan_twoout_no_dp）。
+    - FINO に当たっていた 32 規則から、「で勝負する」だけの 9 規則（count_02_center_exception・count_22_walk_tradeoff・full_count_balance・ish_pressure_no_assume・nom_future_cost_cap・read_break・safe_no_waste_02・take_edge・yan_pitcher_ground_not_forced）と、文脈が終わりの主張でない nis_finish（NIS-01）・nis_risk（NIS-10）・bat_contact_vs_power（XBAT-01、打ち消し）を外した。
+    - 「へ移行する」の tan_finish（TAN-05「これまでの布石から{finishPitch}へ移行する」）は、規則の意味が決め球への移行なので表に入れた。no_out_efficiency（「確実にアウトを取る方針」）・seq_setup_no_extra_pitch（「布石を追加しなくても決め球が通用する見込み。計画を短縮し」）も同じ理由で入れた。
+  - 下調べ（読むだけ。`結果/prg2_review/prebuild_O57zh4h/追記9_下調べ/finscan9.py`・`finscan9_g8.json`）：try_h_gate8 の登録文面で、新しい FINL に当たる物 33 本（打ち消しを除いて）。表の外で requires が s＝2（two・cnt=x-2・cnt=3-2）を保証しない物 0。だから、いまの辞書で fin の 2 つ目は変わらない見込み（季節の試しで確かめる）。
+  - 判定の P5：finNoPlan が 0 でなければ不合格（理由のある行は 1035 の記録で必ず plan を持つ。審査 5 回目の軽 4 (c)）。
+- **軽 5（原因の印の照らしの片向き）**：試験の前・厳しくする向き。
+  - G3（prg2_g3.js）：逆向きの照らしを足した。規則の 1035 の文面で差し込みが記録の文面の差し込み（lab）でそろう物に PRG2_SKIP_TPL があるのに印 skip が無い（skipMissing）、守りの式（モジュールの oldForced と同じ式：pF、lastDepV・lastDepAny の時の pF2、lastDepAny の時の pFany）が立ち PRG2_SKIP_TPL でない文面があるのに guard が無い（guardMissing）。あわせて guard・last が式どおりでない（guardFormula?・lastFormula?）、claim なのに規則の文面にも新しい文面にも prg2ClaimMask の立つ物が無い（claim?）を hcBad に数える。flag の逆向きは prg2TplFb が行の材料を要るので足していない。
+  - 判定の P5：hideBy の鍵が「(skip｜slots):印(+印)*」（印は skip・guard・flag・claim・last）に合わない物、slots の道で印が 2 つ以上の物があれば不合格。
+  - equiv（prg2_equiv_d46.js）：対照の文面の種類ごとに合うはずの印を 1 つに決める hcMisK を足し、合格に hcMisK＝0 を足した。既存の文面なら PRG2_SKIP_TPL→skip・守りの形→guard・ほか→flag（モジュールの順）、新しい文面（prevClaim）なら last か claim。
+- **軽 6（追記 8 の数の読み）**：追記 8 の「106 本・75・40・12」は辞書の TSV の数（門に落ちた文面をふくむ）。追記 8 のあとで FIN に当たり試しの組み立てで登録される物は 35 本で、どれも規則の 1035 の文面か requires の保証がある。直さなかった 3 本（R.inside_jam/5・R.setup_fast/2・S.nis_route/4）は門 版4(13) で落ちていて、登録されず画面に出ない。
+- **組み立ての前の確かめ**：try_h_gate9 の写しで、対照（置きかえ 15 か所）・単体（全部 PASS が要る。G3 の hcBad 0 をふくむ）・12 試合の季節（fin の 2 つ目 0・finNoPlan 0）・equiv 4 試合（hcMis 0・hcMisK 0）を回す。書きかえた 7 本と、上の「力勝負」「押していく」「投げさせる」の見方は、組み立ての前の審査 6 回目（新しい審査役）で照らす。主張の表は 3〜6 回目の答えで合わせる。

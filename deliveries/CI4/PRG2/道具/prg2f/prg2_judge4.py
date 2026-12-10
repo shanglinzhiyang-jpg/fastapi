@@ -544,11 +544,16 @@ else:
             # D46 の追記 8（試験の前・厳しくする向き。審査 4 回目の軽 3）：原因の印の無い断りの文（鍵が「:?」か「:」で終わる物）が 1 つでもあれば不合格
             nq5 = sorted(k for k in hb5 if str(k).endswith(':?') or str(k).endswith(':'))
             if nq5: e.append(f'P5 の hideBy に原因の印の無い断りの文がある：{nq5}')
+            # D46 の追記 9（試験の前・厳しくする向き。審査 5 回目の軽 5）：鍵は「道:印(+印)*」で、印は skip・guard・flag・claim・last だけ。slots の道は印が 1 つ
+            bk5 = sorted(k for k in hb5 if k not in nq5 and not (re.fullmatch(r'(skip|slots):(skip|guard|flag|claim|last)(\+(skip|guard|flag|claim|last))*', str(k)) and (not str(k).startswith('slots:') or '+' not in str(k))))
+            if bk5: e.append(f'P5 の hideBy に形のちがう鍵がある（印の名の表の外・slots の道で印が 2 つ以上）：{bk5}')
         if not isinstance(((a.get('rep') or {}).get('hideN')), (int, float)): e.append('agg.rep の hideN が無い（追記 7 の季節の道具でない）')
         # D46 の追記 8（試験の前・厳しくする向き。審査 4 回目の中 1）：fin＝[新しい文面で「この球で打ち取る・決める」の語に当たる数, そのうち 1035 の計画が布石で規則の 1035 の文面に終わりの語が無い数]。線は fin の 2 つ目＝0。finAll・finNoPlan は報告
         fin5 = q5.get('fin')
         if not (isinstance(fin5, list) and len(fin5) == 2) or not isinstance(q5.get('finAll'), (int, float)) or not isinstance(q5.get('finNoPlan'), (int, float)): e.append('P5 の fin・finAll・finNoPlan が無い（追記 8 の季節の道具でない）')
         elif fin5[1]: e.append(f'P5 計画が布石の球に、規則の意味に支えの無い終わりの主張（打ち取る・決めにいく）の新しい文面が出た {fin5[1]}/{fin5[0]}（追記 8 の線 0）')
+        # D46 の追記 9（試験の前・厳しくする向き。審査 5 回目の軽 4 (c)）：理由のある行は 1035 の記録で必ず plan を持つので、plan の無い行で終わりの語の新しい文面が出たら照らせない＝不合格
+        if isinstance(q5.get('finNoPlan'), (int, float)) and q5.get('finNoPlan'): e.append(f'P5 計画（plan.intent）の無い行に終わりの語の新しい文面が出た {q5.get("finNoPlan")}（照らせない。追記 9 の線 0）')
         for k, v5 in (q5.get('excBy') or {}).items(): p5exc[k] += v5 if isinstance(v5, (int, float)) else 0
         for k, v5 in q5.items():
             if isinstance(v5, list) and len(v5) == 2 and k != 'ex': p5sum[k + '.n'] += v5[0]; p5sum[k + '.bad'] += v5[1]

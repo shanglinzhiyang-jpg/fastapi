@@ -241,8 +241,11 @@ const CHK = `window.__prg1chk = function (N, key) {
   const snapE = r => r ? { t: Array.isArray(r.actual) ? r.actual[0] || null : null, z: Array.isArray(r.actual) && Number.isFinite(r.actual[1]) ? r.actual[1] : null, k: typeof r.k === 'string' ? r.k : null, az: Array.isArray(r.ag) && Number.isFinite(r.ag[1]) ? r.ag[1] : null } : null;
   const TT = D.tplText, VV = D.vars, MM = D.means;
   // D46 の追記 8：FINL＝この球で打ち取る・決めるの語、FINO＝規則の 1035 の文面にある終わりの語（規則の意味の支え）。finSup は規則ごとに 1 回だけ読む
-  const FINL = /打ち取りにいく|打ち取りに行|打ち取る[。、]|仕留めにいく|仕留める[。、]|決めにいく|決めに行|決めにかか|決着をつけ|勝負を決め|早期決着/, FINO = /打ち取|仕留め|決めにいく|決着|アウトを狙|アウトにしやすい|アウトが重要|で勝負する|へ移行する/, FSUP = new Map();
-  const finSup = code => { if (FSUP.has(code)) return FSUP.get(code); const R0 = X.rules.get(code), v = !!R0 && R0.rule[6].some(tp => { const T0 = X.tpl.get(tp[0]); return !!T0 && FINO.test(String(T0.text || '')); }); FSUP.set(code, v); return v; };
+  // 追記 9（審査 5 回目の軽 4。試験の前・厳しくする向き）：FINL を下調べの語とそろえて広げ（打ち取る・仕留める・打ち取れ・早め／早いの決着・決着を狙う）、打ち消しの句（〜のは難しい）は FINL の前に取りのぞく。
+  //   支え（finSup）は規則ごとの表 FIN_RULES（1035 の文面が、この球で打ち取る・決める・アウトを取る、または布石をやめて決める、と言う 20 規則だけ）。語の表 FINO（「で勝負する」「へ移行する」や文脈を見ない「打ち取」をふくむ）はやめた
+  const FINL = /打ち取りにいく|打ち取りに行|打ち取る|打ち取れ|仕留めにいく|仕留める|決めにいく|決めに行|決めにかか|決着をつけ|勝負を決め|早期決着|早めに決着|早めの決着|早い決着|決着を狙/, FINNEG = /(打ち取る|仕留める|決めにいく|決めに行く)のは難しい/g;
+  const FIN_RULES = new Set(['abe_01_finish_shortcut', 'abe_02_edge_attack', 'abe_32_attack_control', 'abe_finish', 'aik_count_switch_02', 'big_lead', 'count_02_edge_finish', 'fatigue_count', 'joh_02_no_center', 'low_ground', 'no_out_efficiency', 'outside_contact', 'run_first_twoouts', 'sat_probe_value_limit', 'score_lead_three_empty', 'seq_setup_no_extra_pitch', 'tan_finish', 'tan_no_setup_high_leverage', 'two_out_batter', 'yan_twoout_no_dp']);
+  const finSup = code => FIN_RULES.has(code);
   // D46：前の球を言う新しい文面（requires か意味の requires に前の球の原子、または文に前の球の語。道具の側の語の表）
   const prevClaimV = (id, vt) => { const V = VV[id]; if (!V) return false; const Mi = MM[V.meaningId], rq = [...V.req, ...(Mi ? Mi.req : [])];
     return rq.some(t => /^prev(?:Type|Result)=/.test(t) || PREV_A.has(t)) || PREV_W.test(V.text) || PREV_W.test(String(vt || '')); };
@@ -298,9 +301,9 @@ const CHK = `window.__prg1chk = function (N, key) {
         // D46 の追記 6（審査 2 回目の重 1）：hide＝断りの文の数、recShown＝候補が全部外れた行（skip）で記録の文が出た数（線 0）
         if (y.hidden) { o.p5.hide++; const hk = String(y.why) + ':' + String(y.hc || '?'); o.p5.hideBy[hk] = (o.p5.hideBy[hk] || 0) + 1; } else if (!y.ok && y.why === 'skip') { o.p5.recShown++; x5('recShown', { tpl: r.template }); }
         // D46 の追記 8（審査 4 回目の中 1 の直し案。試験の前・厳しくする向き）：「この球で打ち取る・決める」の語（FINL）と、同じ球の 1035 の打席の計画（行の plan.intent）の照らし。
-        //   fin＝[表示した新しい文面で FINL に当たる数, そのうち計画が「布石」で、規則の 1035 の文面（rule[6]）に終わりの語（FINO）が無い数（線 0。規則の意味にも計画にも支えの無い終わりの主張）]
+        //   fin＝[表示した新しい文面で FINL に当たる数, そのうち計画が「布石」で、規則が FIN_RULES（追記 9。追記 8 は 1035 の文面の終わりの語 FINO）に無い数（線 0。規則の意味にも計画にも支えの無い終わりの主張）]
         //   finAll＝FINL に当たる文（既存の文面・記録の文をふくむ）が計画「布石」の行に出た数（線の外。1035 自身の文面も出すので報告に書く）・finNoPlan＝新しい文面で FINL に当たり、行に plan.intent が無い数（照らせない。報告に書く）
-        if (!y.hidden && FINL.test(vt)) { const pi = x.plan && typeof x.plan.intent === 'string' ? x.plan.intent : null; if (pi === '布石') o.p5.finAll++;
+        if (!y.hidden && FINL.test(String(vt).replace(FINNEG, ''))) { const pi = x.plan && typeof x.plan.intent === 'string' ? x.plan.intent : null; if (pi === '布石') o.p5.finAll++;
           if (isNew) { o.p5.fin[0]++; if (pi == null) o.p5.finNoPlan++; else if (pi === '布石' && !finSup(r.code)) { o.p5.fin[1]++; x5('fin', { code: r.code, plan: pi, before: x.before }); } } }
         const tz = ph === 'agreement' ? (Array.isArray(x.ag) ? x.ag[1] : null) : (Array.isArray(x.req) ? x.req[1] : null), pz = P1 && P1.n === x.n - 1 && Array.isArray(P1.actual) && Number.isInteger(P1.actual[1]) ? P1.actual[1] : null;
         if (HRX.test(vt)) { o.p5.e[0]++; const pb = pz != null ? vb(pz, P1.side) : (vq.includes('prevHigh') ? 'H' : vq.includes('prevLow') ? 'L' : null);

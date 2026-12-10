@@ -1,5 +1,5 @@
 variantId	meaningId	text	tier	form	tone	requires	forbids
-R.change_to_break/331	R.change_to_break	ストライクが先行しているので、ここは変化球の{pitch}を要求する。	standard	目的から	実行重視	ahead	
+R.change_to_break/331	R.change_to_break	ストライクが先行しているので、変化球の{pitch}を要求する。	standard	目的から	実行重視	ahead	
 R.change_to_break/332	R.change_to_break	{count}でボール先行だが、変化球の{pitch}を選んで攻める。	standard	条件つき	実行重視	behind	two
 R.change_to_break/333	R.change_to_break	{count}の平行カウントで、変化球の{pitch}を使っていく。	standard	条件つき	実行重視	cnt=1-1	
 R.change_to_break/334	R.change_to_break	{count}と追い込んだこの場面で、変化球の{pitch}を選んで勝負する。	standard	条件つき	実行重視	cnt=2-2	
@@ -11,7 +11,7 @@ R.early_swing/331	R.early_swing	ストライク先行のうちに、緩い球を
 R.early_swing/332	R.early_swing	{count}でボール先行だが、緩い球を選んでタイミングを外す。	standard	条件つき	実行重視	behind	two
 R.early_swing/333	R.early_swing	{count}の平行カウントで、緩い球を使ってタイミングを外す。	standard	条件つき	実行重視	cnt=1-1	
 R.early_swing/334	R.early_swing	{count}と追い込んだこの場面で、緩い球を選んでタイミングを外しにいく。	standard	条件つき	実行重視	cnt=2-2	
-R.slow_again/331	R.slow_again	ストライクが先行したこのカウントで、球速の遅い球を選んで要求する。	standard	目的から	実行重視	ahead	
+R.slow_again/331	R.slow_again	球速の遅い球を選んで要求する。カウントはストライクが先行している。	standard	目的から	実行重視	ahead	
 R.slow_again/332	R.slow_again	{count}でボール先行だが、球速の遅い球を選んで攻めていく。	standard	条件つき	実行重視	behind	two
 R.slow_again/333	R.slow_again	{count}の平行カウントで、球速の遅い球を選んで攻める。	standard	条件つき	実行重視	cnt=1-1	
 R.slow_again/334	R.slow_again	{count}と追い込んだこの場面で、球速の遅い球で打ち取りにいく。	standard	条件つき	実行重視	cnt=2-2	
@@ -55,15 +55,15 @@ R.agree_reject_risky/324	R.agree_reject_risky	{count}の平行カウントで、
 R.agree_reject_risky/325	R.agree_reject_risky	追い込んだ場面で投手が一度首を振ったが、出された代案は長打や四球の危険が大きいので、要求どおり{pitch}で合意する。	standard	状況から	実行重視	reject=1,two	
 R.tan_finish/311	R.tan_finish	{count}と追い込んだので、ここまでの布石を受けて、投手の主武器で勝負する。	standard	状況から	実行重視	cnt=0-2	
 R.tan_finish/312	R.tan_finish	{count}まで来たところで、ここまでの布石の仕上げとして、投手の主武器を使う。	standard	条件つき	状況重視	cnt=1-2	
-R.fast_to_fork/331	R.fast_to_fork	ストライク先行の今のカウントで、ここは落差のあるフォークを要求する。	standard	目的から	実行重視	ahead	
+R.fast_to_fork/331	R.fast_to_fork	落差のあるフォークを、ストライクが先行した今のカウントで要求する。	standard	目的から	実行重視	ahead	
 R.fast_to_fork/332	R.fast_to_fork	{count}でボール先行だが、落差のあるフォークを選んで攻める。	standard	条件つき	実行重視	behind	two
 R.fast_to_fork/333	R.fast_to_fork	{count}の平行カウントで、落差のあるフォークを使っていく。	standard	条件つき	実行重視	cnt=1-1	
 R.fast_to_fork/334	R.fast_to_fork	{count}と追い込んだこの場面で、落差のあるフォークを選んで勝負する。	standard	条件つき	実行重視	cnt=2-2	
-R.fork_to_fast/331	R.fork_to_fast	ストライクが先行しているうちに、ここは直球を選んで要求する。	standard	目的から	実行重視	ahead	
+R.fork_to_fast/331	R.fork_to_fast	ストライクが先行しているうちに、球種は直球を選んで要求する。	standard	目的から	実行重視	ahead	
 R.fork_to_fast/332	R.fork_to_fast	{count}とボールが先行しているが、直球で押して攻める。	standard	条件つき	実行重視	behind	two
 R.fork_to_fast/333	R.fork_to_fast	{count}の平行カウントから、直球を選んで押していく。	standard	条件つき	実行重視	cnt=1-1	
 R.fork_to_fast/334	R.fork_to_fast	{count}と追い込んだこの場面で、直球で押して勝負する。	standard	条件つき	実行重視	cnt=2-2	
-R.slider_to_fast/331	R.slider_to_fast	ストライクが先行したこの場面では、直球を投げて力で押していく。	standard	目的から	実行重視	ahead	
+R.slider_to_fast/331	R.slider_to_fast	ストライク先行のこのカウントでは、直球を選んで投手に要求する。	standard	目的から	実行重視	ahead	
 R.slider_to_fast/332	R.slider_to_fast	{count}とボールが先行しているが、直球で力勝負を挑む。	standard	条件つき	実行重視	behind	two
 R.slider_to_fast/333	R.slider_to_fast	{count}の平行カウントから、直球での力勝負を選ぶ。	standard	条件つき	実行重視	cnt=1-1	
 R.slider_to_fast/334	R.slider_to_fast	{count}と追い込んだこの場面で、直球で力勝負を挑む。	standard	条件つき	実行重視	cnt=2-2	
@@ -75,13 +75,13 @@ R.fast_to_change/331	R.fast_to_change	ストライク先行のうちに、チェ
 R.fast_to_change/332	R.fast_to_change	{count}でボール先行だが、チェンジアップで打者のタイミングを外す。	standard	条件つき	実行重視	behind	two
 R.fast_to_change/333	R.fast_to_change	{count}の平行カウントで、チェンジアップを使って打者のタイミングを外す。	standard	条件つき	実行重視	cnt=1-1	
 R.fast_to_change/334	R.fast_to_change	{count}と追い込んだこの場面で、チェンジアップで打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=2-2	
-R.inside_to_outside/331	R.inside_to_outside	ストライクが先行したこのカウントで、外角のコースへ投げさせる。	standard	目的から	実行重視	ahead	
+R.inside_to_outside/331	R.inside_to_outside	外角のコースを選び、ストライクが先行したこのカウントで投手に要求する。	standard	目的から	実行重視	ahead	
 R.inside_to_outside/332	R.inside_to_outside	{count}でボール先行だが、外角へ要求して攻める。	standard	条件つき	実行重視	behind	two
 R.inside_to_outside/333	R.inside_to_outside	{count}の平行カウントから、外角を選んで要求していく。	standard	条件つき	実行重視	cnt=1-1	
 R.inside_to_outside/334	R.inside_to_outside	{count}と追い込んだこの場面で、外角へ要求して勝負する。	standard	条件つき	実行重視	cnt=2-2	
 R.high_to_low/331	R.high_to_low	ストライクが先行したこの場面で、低めのコースを選んで要求する。	standard	目的から	実行重視	ahead	
 R.high_to_low/332	R.high_to_low	{count}とボールが先行していても、低めを突いて攻める。	standard	条件つき	実行重視	behind	two
-R.high_to_low/333	R.high_to_low	{count}の平行カウントで、ここは低めのコースへ要求する。	standard	条件つき	実行重視	cnt=1-1	
+R.high_to_low/333	R.high_to_low	{count}の平行カウントで、低めのコースへ要求する。	standard	条件つき	実行重視	cnt=1-1	
 R.high_to_low/334	R.high_to_low	{count}と追い込んだところで、低めを突いて勝負を決めにいく。	standard	条件つき	実行重視	cnt=2-2	
 R.tan_finish/313	R.tan_finish	{count}と追い込んだこの場面で、布石を置く段階を終えて、投手の主武器で決めにいく。	standard	条件つき	実行重視	cnt=2-2	
 R.early_swing/335	R.early_swing	フルカウントでも、緩い球を選んで打者のタイミングを外しにいく。	standard	条件つき	実行重視	cnt=3-2	
