@@ -1047,4 +1047,4 @@
 - **道具の読みの直し（追記 9 の試しで見つけた。隠さず書く）**：季節の道具 prg2_season.js が、12 試合の試し（try_h_gate8 の season10・try_h_gate9 の season9）で何も出さずに止まっていた。
   - 原因 1：loadDict が上書きの表の action「requires」（D46 で足した 新6/上書き_D46.tsv の 4 行：R.slider_to_fast/22・R.high_to_low/21・R.pitch_new_reliever_unknown/102・/103）を知らず、STOP で止まった。組み立て（prg2_build5.py の apply_overlay_rows）は読んでいた。→ 組み立てと同じく、文面の requires に原子を足す（重なる原子は足さない・値が空なら STOP）。読む上書きが増えて照らしは厳しくなる向き。
   - 原因 2：止まった理由を console.error で書いていたが、ヘッドレスの quiet が console.error を差しかえて記録の中にためるので、ログが空になった。→ fs.writeSync(2) で書く。
-  - 本番の組み立てのあとの 8 シーズンでも同じく止まっていた（判定はシーズンの JSON が無いので不合格になり、合格にはならない）。直した道具の 1 試合の試し：fin [36, 0]・finAll 23・finNoPlan 0。12 試合を回しなおす。
+  - 直さなければ、本番の組み立てのあとの 8 シーズンも同じく止まるところだった（判定はシーズンの JSON が無いので不合格にする。合格にはならない）。直した道具の 1 試合の試し：fin [36, 0]・finAll 23・finNoPlan 0。12 試合を回しなおす。
