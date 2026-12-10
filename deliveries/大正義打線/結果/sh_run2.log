@@ -1,0 +1,9 @@
+== O57zi4 ../ibb/state_T2m.json draw1
+{"file":"dot-npb.O57zi4.html","days":6,"draw":1,"hash":"2bb31df4c24298f7","simRandPerDay":[2765,2116,2200,2637,2100,2160],"uiRandPerDay":[77,53,421,53,67,685],"errors":[]}
+== O57zi4 ../ibb/state_T2m.json draw0
+{"file":"dot-npb.O57zi4.html","days":6,"draw":0,"hash":"2bb31df4c24298f7","simRandPerDay":[2765,2116,2200,2637,2100,2160],"uiRandPerDay":[],"errors":[]}
+== O57zi2 state_T2m_dsdoff.json draw1
+{"file":"dot-npb.O57zi2.html","days":6,"draw":1,"hash":"908ae06465e2d0ac","simRandPerDay":[2765,2103,2048,2697,2142,2178],"uiRandPerDay":[67,77,56,112,64,423],"errors":[]}
+== O57zi4 state_T2m_dsdoff.json draw1
+{"file":"dot-npb.O57zi4.html","days":6,"draw":1,"hash":"908ae06465e2d0ac","simRandPerDay":[2765,2103,2048,2697,2142,2178],"uiRandPerDay":[74,43,61,695,83,84],"errors":[]}
+SH_DONE

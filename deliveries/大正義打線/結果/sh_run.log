@@ -1,0 +1,13 @@
+== O57zi4 state_T2m.json draw1
+  syscall: 'open',
+  path: 'state_T2m.json'
+}
+== O57zi4 state_T2m.json draw0
+  syscall: 'open',
+  path: 'state_T2m.json'
+}
+== O57zi2 state_T2m_dsdoff.json draw1
+{"file":"dot-npb.O57zi2.html","days":6,"draw":1,"hash":"908ae06465e2d0ac","simRandPerDay":[2765,2103,2048,2697,2142,2178],"uiRandPerDay":[469,56,76,71,61,624],"errors":[]}
+== O57zi4 state_T2m_dsdoff.json draw1
+{"file":"dot-npb.O57zi4.html","days":6,"draw":1,"hash":"908ae06465e2d0ac","simRandPerDay":[2765,2103,2048,2697,2142,2178],"uiRandPerDay":[81,829,72,90,87,1462],"errors":[]}
+SH_DONE
