@@ -1,0 +1,229 @@
+{
+ "cands": {
+  "rot": [
+   "p182",
+   "p176",
+   "p177",
+   "p181",
+   "p178"
+  ],
+  "jpRot": true,
+  "rotLen": 5,
+  "my": "D",
+  "jb": "p142",
+  "fr": "p151",
+  "jp": "p182",
+  "wv": "p183",
+  "oth": "p2",
+  "done": 30,
+  "y": 2010,
+  "inOrd": false
+ },
+ "M1": {
+  "pass": true,
+  "d": {
+   "a1": {
+    "ok": true,
+    "id": "mrel:free:723726:p142",
+    "type": "自由契約",
+    "name": "小田",
+    "foreign": false,
+    "wasActive": true,
+    "contractCut": [],
+    "promoted": [
+     "平田"
+    ]
+   },
+   "c1": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "自由契約",
+     "by": "監督（シーズン途中）",
+     "intent": "現役続行",
+     "why": [
+      "自由契約（シーズン途中・ウエイバーを通さない）"
+     ]
+    },
+    "relFrom": "D",
+    "relY": 2010,
+    "hx": [
+     2010,
+     "中日を自由契約"
+    ],
+    "tx": [
+     "自由契約"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2010"
+    ],
+    "leave": {
+     "y": 2010,
+     "why": "自由契約",
+     "d": 723726
+    }
+   },
+   "inOrdBefore": false
+  }
+ },
+ "M2": {
+  "pass": true,
+  "d": {
+   "a2": {
+    "ok": true,
+    "id": "mrel:term:723726:p151",
+    "type": "契約解除",
+    "name": "セサル",
+    "foreign": true,
+    "wasActive": true,
+    "contractCut": [
+     2011
+    ],
+    "promoted": [
+     "岩崎"
+    ]
+   },
+   "c2": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "退団（外国人）",
+     "by": "監督（シーズン途中）",
+     "intent": "帰国",
+     "why": [
+      "契約解除（シーズン途中・退団して帰国）"
+     ]
+    },
+    "relFrom": "D",
+    "relY": 2010,
+    "hx": [
+     2010,
+     "中日と契約解除（帰国）"
+    ],
+    "tx": [
+     "契約解除"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2010"
+    ],
+    "leave": {
+     "y": 2010,
+     "why": "契約解除",
+     "d": 723726
+    }
+   }
+  }
+ },
+ "M3": {
+  "pass": true,
+  "d": {
+   "a3": {
+    "ok": true,
+    "id": "mrel:term:723726:p182",
+    "type": "契約解除",
+    "name": "浅尾",
+    "foreign": false,
+    "wasActive": true,
+    "contractCut": [],
+    "promoted": [
+     "伊藤"
+    ]
+   },
+   "c3": {
+    "team": null,
+    "inLists": false,
+    "bat": 13,
+    "pit": 13,
+    "rel": {
+     "st": "自由契約",
+     "by": "監督（シーズン途中）",
+     "intent": "現役続行",
+     "why": [
+      "契約解除（シーズン途中）"
+     ]
+    },
+    "relFrom": "D",
+    "relY": 2010,
+    "hx": [
+     2010,
+     "中日と契約解除"
+    ],
+    "tx": [
+     "契約解除"
+    ],
+    "inRole": false,
+    "yrs": [
+     "2010"
+    ],
+    "leave": {
+     "y": 2010,
+     "why": "契約解除",
+     "d": 723726
+    }
+   }
+  }
+ },
+ "M5": {
+  "pass": true,
+  "d": {
+   "a5a": "自分の球団の選手ではない",
+   "a5b": "自分の球団の選手ではない",
+   "a5c": "ウエイバーの受付中（締切で決まる）"
+  }
+ },
+ "M4": {
+  "pass": true,
+  "d": {
+   "a4": true,
+   "c4": {
+    "st": "獲得",
+    "to": "YB",
+    "team": "YB",
+    "rel": null,
+    "claims": [
+     "YB",
+     "S",
+     "T",
+     "F",
+     "M",
+     "BW",
+     "Bu",
+     "L",
+     "H"
+    ]
+   }
+  }
+ },
+ "M9": {
+  "pass": true,
+  "d": {
+   "m9": {
+    "team": null,
+    "rel": "自由契約"
+   },
+   "how": "exportSave→loadSave"
+  }
+ },
+ "M6": {
+  "pass": true,
+  "d": {
+   "c6": {
+    "done": 144,
+    "N": 144,
+    "audit": [],
+    "nAudit": 0,
+    "free": [
+     null,
+     null
+    ]
+   },
+   "errors": []
+  }
+ }
+}
