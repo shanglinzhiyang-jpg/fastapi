@@ -107,6 +107,7 @@ const INTL2 = (() => {
     return L;
   }
   const EV_MD = { wbc: 22, oly: 75, p12: 104 };
+  const DE_L = ['1回戦', '勝者戦', '敗者戦', '敗者復活戦', '1位決定戦']; // ダブルイリミネーションの試合の名前
   // その年の大会（新しい処理の対象）
   function mainOf(y) { const L = [], k = intlKind(y); if (k === 'wbc') L.push('wbc'); if (k === 'oly' && OLY_F[y]) L.push('oly'); if (intlP12Year(y)) L.push('p12'); return L; }
   const kindName = k => k === 'wbc' ? 'WBC' : k === 'p12' ? 'プレミア12' : k === 'oly' ? '五輪' : k === 'kyoka' ? '強化試合' : k;
@@ -216,7 +217,7 @@ const INTL2 = (() => {
         if (bs.ME) bsME = exAdd(bsME, bs.ME); if (ps.ME) psME = exAdd(psME, ps.ME);
         const ml = res.me && opt.sel ? meLine({ me: res.me }) : '';
         rec[6] = games.length;
-        games.push({ lab, win, hs: jr, as: or, opp, tb, me: opt.sel ? ml : '' });
+        { const gg = { lab, win, hs: jr, as: or, opp }; if (tb) gg.tb = 1; if (opt.sel) gg.me = ml; games.push(gg); } // 既定の値（タイブレークなし・選手モードでない）は残さない
         { const d = detail(res, J, O, jpH, bs, ps, P, opt); d.o = opp; gd.push(d); }
         opt.lines.push(`${lab} ${win ? '○' : '●'} 日本 ${jr}-${or}${tb ? '（タイブレーク）' : ''} ${opp}${ml && opt.sel ? `　あなた：${ml}` : ''}`);
       }
@@ -237,10 +238,11 @@ const INTL2 = (() => {
     function rrStage(teams, lab, sub) { const { st, G } = rr(teams, lab); const ord = order(st, G, teams); stages.push({ lab: sub || lab, type: 'rr', st: ord.map(r => r.slice()), g: G }); return ord.map(r => r[0]); }
     // ダブルエリミネーション（4チーム）：teams = [a, b, c, d]（1回戦は a-b・c-d）
     function deStage(teams, lab, sub) {
-      const G = [], g = (x, u, l) => { const [h, a] = u === '日本' ? [u, x] : [x, u]; const { hw, rec } = playG(h, a, `${lab}`); rec.push(l); G.push(rec); return hw ? [h, a] : [a, h]; };
-      const [w1, l1] = g(teams[0], teams[1], '1回戦'), [w2, l2] = g(teams[2], teams[3], '1回戦');
-      const [w3, l3] = g(w1, w2, '勝者戦'), [w4, l4] = g(l1, l2, '敗者戦');
-      const [w5, l5] = g(l3, w4, '敗者復活戦'), [w6, l6] = g(w3, w5, '1位決定戦');
+      // 記録を小さくするため、試合の名前は DE_L の番号で残す
+      const G = [], g = (x, u, li) => { const [h, a] = u === '日本' ? [u, x] : [x, u]; const { hw, rec } = playG(h, a, `${lab} ${DE_L[li]}`); rec.push(li); G.push(rec); return hw ? [h, a] : [a, h]; };
+      const [w1, l1] = g(teams[0], teams[1], 0), [w2, l2] = g(teams[2], teams[3], 0);
+      const [w3, l3] = g(w1, w2, 1), [w4, l4] = g(l1, l2, 2);
+      const [w5, l5] = g(l3, w4, 3), [w6, l6] = g(w3, w5, 4);
       const ord = [w6, l6, l5, l4]; stages.push({ lab: sub || lab, type: 'de', ord, g: G }); return ord;
     }
     function ko(x, u, lab) { const [h, a] = u === '日本' ? [u, x] : [x, u]; const { hw, rec } = playG(h, a, lab); stages.push({ lab, type: 'ko', g: [rec] }); return hw ? [h, a] : [a, h]; }
@@ -258,7 +260,7 @@ const INTL2 = (() => {
     const order = id => { const i = J.lineup.indexOf(id); return i >= 0 ? i : 9; };
     const jb = [], ob = [], jp = [], op = [];
     for (const [id, b] of Object.entries(bs)) { if (!(num(b[B.PA]) > 0)) continue; const isJ = jIds.has(id);
-      if (isJ) jb.push([ri(id), order(id), J.pos[id] || (J.lineup.includes(id) ? '' : '代'), num(b[B.PA]), num(b[B.AB]), num(b[B.H]), num(b[B.D]), num(b[B.T]), num(b[B.HR]), num(b[B.RBI]), num(b[B.BB]) + num(b[B.HBP]), num(b[B.K]), num(b[B.SB]), num(b[B.R])]);
+      if (isJ) jb.push([ri(id), order(id), J.pos[id] || (J.lineup.includes(id) ? '' : '代'), num(b[B.AB]), num(b[B.H]), num(b[B.D]), num(b[B.T]), num(b[B.HR]), num(b[B.RBI]), num(b[B.BB]) + num(b[B.HBP]), num(b[B.K]), num(b[B.SB]), num(b[B.R])]);
       else ob.push([nm(id), O.lineup.indexOf(id) >= 0 ? O.lineup.indexOf(id) : 9, O.pos[id] || '代', num(b[B.AB]), num(b[B.H]), num(b[B.HR]), num(b[B.RBI]), num(b[B.BB]) + num(b[B.HBP]), num(b[B.K])]); }
     const dec = p => num(p[Pp.W]) ? 'W' : num(p[Pp.L]) ? 'L' : num(p[Pp.SV]) ? 'S' : num(p[Pp.HLD]) ? 'H' : 0;
     for (const [id, p] of Object.entries(ps)) { if (!(OUTS(p) > 0 || num(p[Pp.BF]) > 0)) continue; const row = [OUTS(p), num(p[Pp.H]), num(p[Pp.R]), num(p[Pp.ER]), num(p[Pp.BB]) + num(p[Pp.HBP]), num(p[Pp.K]), num(p[Pp.HR]), num(p[Pp.NP]), dec(p), num(p[Pp.GS])];
@@ -272,7 +274,7 @@ const INTL2 = (() => {
     let mvp = null; { const winJ = (jpH ? res.hs : res.as) > (jpH ? res.as : res.hs); let best = -1;
       for (const [id, b] of Object.entries(bs)) { if (jIds.has(id) !== winJ && !(res.hs === res.as)) continue; const s = num(b[B.H]) + num(b[B.HR]) * 2.2 + num(b[B.RBI]) * 0.9 + num(b[B.BB]) * 0.3; if (s > best) { best = s; mvp = [jIds.has(id) ? 0 : 1, jIds.has(id) ? ri(id) : nm(id), `${num(b[B.AB])}打数${num(b[B.H])}安打${num(b[B.HR]) ? ` ${num(b[B.HR])}本塁打` : ''}${num(b[B.RBI]) ? ` ${num(b[B.RBI])}打点` : ''}`]; } }
       for (const [id, p] of Object.entries(ps)) { if (jIds.has(id) !== winJ) continue; const s = OUTS(p) / 3 * 0.75 + num(p[Pp.K]) * 0.35 - num(p[Pp.R]) * 1.2; if (OUTS(p) >= 15 && s > best) { best = s; mvp = [jIds.has(id) ? 0 : 1, jIds.has(id) ? ri(id) : nm(id), `${fmtIP(OUTS(p))}回 ${num(p[Pp.R])}失点 ${num(p[Pp.K])}奪三振`]; } } }
-    const hJ = jb.reduce((s, x) => s + x[5], 0), hO = ob.reduce((s, x) => s + x[4], 0); [jb, ob, jp, op].forEach(a => a.forEach(tz));
+    const hJ = jb.reduce((s, x) => s + x[4], 0), hO = ob.reduce((s, x) => s + x[4], 0); [jb, ob, jp, op].forEach(a => a.forEach(tz));
     return { home: jpH ? 1 : 0, ls: [jl.slice(), ol.slice()], r: [jpH ? res.hs : res.as, jpH ? res.as : res.hs], h: [hJ, hO], e: [num(jpH ? er[0] : er[1]), num(jpH ? er[1] : er[0])], inn: num(res.inn),
       jb, ob, jp, op, hr, w: dName(Pp.W), l: dName(Pp.L), s: dName(Pp.SV), mvp, lu: J.lineup.map(id => ri(id)), sp: ri(J.sp), cl: J.cl ? ri(J.cl) : -1 };
   }
@@ -512,7 +514,7 @@ const INTL2 = (() => {
     ver: VER, on: () => on(CUR_N || (typeof window !== 'undefined' && window.__game && window.__game.state.npb)),
     N: () => (typeof window !== 'undefined' && window.__game && window.__game.state && window.__game.state.npb) || CUR_N,
   };
-  const pub = { oppName, setOff: v => { I2_OFF = v; }, VER, on, setOn, strOf, wbcF, p12F, OLY_F, kyokaPlan, mainOf, kindName, fullTitle, decide, candidates, scoreOf, userSeasons, cpuSeasons, curMgr, userMgr, nextEvents, selFor, aiSelFor, setSel, accept, validOrd, shortI, runMain, runKyoka, daily, EV_MD, NEED };
+  const pub = { DE_L, oppName, setOff: v => { I2_OFF = v; }, VER, on, setOn, strOf, wbcF, p12F, OLY_F, kyokaPlan, mainOf, kindName, fullTitle, decide, candidates, scoreOf, userSeasons, cpuSeasons, curMgr, userMgr, nextEvents, selFor, aiSelFor, setSel, accept, validOrd, shortI, runMain, runKyoka, daily, EV_MD, NEED };
   if (typeof window !== 'undefined') window.__intl2 = {
     ver: VER, on: () => on(api.N()), setOn: v => setOn(api.N(), v), events: () => nextEvents(api.N()), mg: key => (intlStore(api.N()).mg || {})[key] || null, mgH: () => intlStore(api.N()).mgH || [],
     decide: (y, kind) => decide(api.N(), y, kind), cand: y => candidates(api.N(), y), accept: (key, yes) => accept(api.N(), key, yes),
