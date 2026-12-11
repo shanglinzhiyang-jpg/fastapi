@@ -1,0 +1,2 @@
+{"mode":"eq","HD":"headless173s","seed":"129","cands":9,"sha":"b1586a2992dd4437","len":7390148,"rng":"c9de6c6d681ea765","done":20,"err":[]}
+{"mode":"eq","HD":"headless173r","seed":"129","cands":9,"sha":"b1586a2992dd4437","len":7390148,"rng":"c9de6c6d681ea765","done":20,"err":[]}
