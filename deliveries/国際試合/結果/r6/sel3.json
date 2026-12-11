@@ -1,0 +1,160 @@
+{
+ "pass": {
+  "A3": false,
+  "B": true,
+  "I9sup": false
+ },
+ "R": {
+  "A3": {
+   "runs": [
+    {
+     "salt": "i9a",
+     "user": 1,
+     "acc": true,
+     "set": true,
+     "out": {
+      "droppedBat": "p485",
+      "ob": "p140",
+      "oldDH": "p6",
+      "droppedRp": "p518",
+      "op": "p43"
+     },
+     "result": "ベスト4",
+     "mgr": {
+      "n": "AI 監督",
+      "user": 1,
+      "st": "accepted"
+     },
+     "games": 6,
+     "clApp": 3,
+     "sv": 1,
+     "svInfo": [
+      {
+       "g": 3,
+       "s": 20,
+       "cl": 23,
+       "clPitched": false
+      }
+     ],
+     "fixes": [],
+     "nbad": 1,
+     "err": []
+    },
+    {
+     "salt": "i9b",
+     "user": 1,
+     "acc": true,
+     "set": true,
+     "out": {
+      "droppedBat": "p485",
+      "ob": "p140",
+      "oldDH": "p6",
+      "droppedRp": "p518",
+      "op": "p43"
+     },
+     "result": "ベスト8",
+     "mgr": {
+      "n": "AI 監督",
+      "user": 1,
+      "st": "accepted"
+     },
+     "games": 5,
+     "clApp": 1,
+     "sv": 1,
+     "svInfo": [
+      {
+       "g": 4,
+       "s": 23,
+       "cl": 23,
+       "clPitched": true
+      }
+     ],
+     "fixes": [],
+     "nbad": 0,
+     "err": []
+    },
+    {
+     "salt": "i9c",
+     "user": 1,
+     "acc": true,
+     "set": true,
+     "out": {
+      "droppedBat": "p485",
+      "ob": "p140",
+      "oldDH": "p6",
+      "droppedRp": "p518",
+      "op": "p43"
+     },
+     "result": "1次ラウンド敗退",
+     "mgr": {
+      "n": "AI 監督",
+      "user": 1,
+      "st": "accepted"
+     },
+     "games": 4,
+     "clApp": 0,
+     "sv": 0,
+     "svInfo": [],
+     "fixes": [],
+     "nbad": 0,
+     "err": []
+    },
+    {
+     "salt": "i9d",
+     "user": 1,
+     "acc": true,
+     "set": true,
+     "out": {
+      "droppedBat": "p485",
+      "ob": "p140",
+      "oldDH": "p6",
+      "droppedRp": "p518",
+      "op": "p43"
+     },
+     "result": "ベスト4",
+     "mgr": {
+      "n": "AI 監督",
+      "user": 1,
+      "st": "accepted"
+     },
+     "games": 6,
+     "clApp": 1,
+     "sv": 1,
+     "svInfo": [
+      {
+       "g": 3,
+       "s": 23,
+       "cl": 23,
+       "clPitched": true
+      }
+     ],
+     "fixes": [],
+     "nbad": 0,
+     "err": []
+    }
+   ],
+   "bad": [
+    "WBC2023/i9a: 試合3 セーブ 20 ≠ 抑え 23"
+   ]
+  },
+  "B": {
+   "acc": true,
+   "set": true,
+   "result": "金メダル",
+   "mgr": {
+    "n": "AI 監督",
+    "t": "G",
+    "user": 1,
+    "how": "record",
+    "note": "",
+    "st": "accepted"
+   },
+   "games": 9,
+   "clApp": 6,
+   "sv": 5,
+   "fixes": [],
+   "bad": [],
+   "err": []
+  }
+ }
+}

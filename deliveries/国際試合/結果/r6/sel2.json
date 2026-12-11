@@ -1,0 +1,124 @@
+{
+ "pass": {
+  "A": false,
+  "B": true,
+  "I9": false
+ },
+ "R": {
+  "A": {
+   "mg": {
+    "user": 1,
+    "st": "offer",
+    "how": "record"
+   },
+   "acc": true,
+   "set": true,
+   "out": {
+    "droppedBat": "p485",
+    "ob": "p140",
+    "oldDH": "p6",
+    "droppedRp": "p518",
+    "op": "p43"
+   },
+   "runs": [
+    {
+     "salt": "i9a",
+     "result": "ベスト4",
+     "mgr": {
+      "n": "AI 監督",
+      "t": "G",
+      "user": 1,
+      "how": "record",
+      "note": "",
+      "st": "accepted"
+     },
+     "games": 6,
+     "clApp": 3,
+     "sv": 1,
+     "fixes": [],
+     "nbad": 1
+    },
+    {
+     "salt": "i9b",
+     "result": "ベスト8",
+     "mgr": {
+      "n": "AI 監督",
+      "t": "G",
+      "user": 1,
+      "how": "record",
+      "note": "",
+      "st": "accepted"
+     },
+     "games": 5,
+     "clApp": 1,
+     "sv": 1,
+     "fixes": 1,
+     "nbad": 2
+    },
+    {
+     "salt": "i9c",
+     "result": "1次ラウンド敗退",
+     "mgr": {
+      "n": "AI 監督",
+      "t": "G",
+      "user": 1,
+      "how": "record",
+      "note": "",
+      "st": "accepted"
+     },
+     "games": 4,
+     "clApp": 0,
+     "sv": 0,
+     "fixes": 1,
+     "nbad": 2
+    },
+    {
+     "salt": "i9d",
+     "result": "ベスト4",
+     "mgr": {
+      "n": "AI 監督",
+      "t": "G",
+      "user": 1,
+      "how": "record",
+      "note": "",
+      "st": "accepted"
+     },
+     "games": 6,
+     "clApp": 1,
+     "sv": 1,
+     "fixes": 1,
+     "nbad": 2
+    }
+   ],
+   "bad": [
+    "WBC2023/i9a: 試合3 セーブ 20 ≠ 抑え 23",
+    "WBC2023/i9b: 名簿の外の選手 p485",
+    "WBC2023/i9b: 選んだ選手が名簿にいない p6",
+    "WBC2023/i9c: 名簿の外の選手 p485",
+    "WBC2023/i9c: 選んだ選手が名簿にいない p6",
+    "WBC2023/i9d: 名簿の外の選手 p485",
+    "WBC2023/i9d: 選んだ選手が名簿にいない p6"
+   ],
+   "err": []
+  },
+  "B": {
+   "acc": true,
+   "set": true,
+   "result": "金メダル",
+   "mgr": {
+    "n": "AI 監督",
+    "t": "G",
+    "user": 1,
+    "how": "record",
+    "note": "",
+    "st": "accepted"
+   },
+   "games": 9,
+   "clApp": 6,
+   "sv": 5,
+   "fixes": [],
+   "bad": [],
+   "err": []
+  }
+ }
+}

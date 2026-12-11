@@ -1,0 +1,21 @@
+// I9 の食い違いの調べ：node dbg_sel.js <HD>
+const path = require('path'); const [HD] = process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(HD, 'headless-api.js'));
+const src = require('fs').readFileSync(path.join(__dirname, 't_sel2.js'), 'utf8');
+const mkSelSrc = src.match(/const mkSel = [\s\S]*?\}\)\(\)`;/)[0]; eval(mkSelSrc.replace('const mkSel', 'global.mkSel'));
+const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: 91 }); h.newSeason({ team: 'G', year: 2009, leagueYear: 2009 }); h.advanceExactGames(1);
+h.ev(`(function(){ const N=window.__game.state.npb; N.mgr.hist=[{y:2021,t:'G',w:88,l:52,rank:1,lc:1,jp:1},{y:2022,t:'G',w:85,l:55,rank:1,lc:1,jp:0}]; return 1; })()`);
+h.ev(`JSON.stringify(window.__intl2.decide(2023,'wbc'))`); h.ev(`JSON.stringify(window.__intl2.accept('2023:wbc', true))`);
+const s = JSON.parse(h.ev(mkSel('2023:wbc', true)));
+const injBefore = JSON.parse(h.ev(`JSON.stringify(['p6','p485','p140'].map(id=>{const p=window.__game.state.npb.L.players[id]; return [id,p&&p.name,p&&p.inj,p&&p.pos];}))`));
+const e = JSON.parse(h.ev(`JSON.stringify(window.__intl2.run('wbc', 2023, 'i9a').e)`));
+const ri = {}; e.ro.forEach((r, i) => ri[r[0]] = i);
+console.log('sel.cl', s.sel.cl, 'ri', ri[s.sel.cl], 'rps', s.sel.rps.map(id => ri[id]));
+console.log('ro sample', JSON.stringify(e.ro.slice(0, 3)));
+e.gd.forEach((d, i) => { console.log(`g${i + 1}`, 'score', d.r, 'cl', d.cl, 's', JSON.stringify(d.s), 'w', JSON.stringify(d.w), 'jp', JSON.stringify((d.jp || []).map(r => [r[0], r.slice(1, 12)]))); });
+const injAfter = JSON.parse(h.ev(`JSON.stringify(['p6','p485','p140'].map(id=>{const p=window.__game.state.npb.L.players[id]; return [id,p&&p.name,p&&p.inj,p&&p.pos];}))`));
+console.log('inj before', JSON.stringify(injBefore), 'after', JSON.stringify(injAfter));
+const e2 = JSON.parse(h.ev(`JSON.stringify(window.__intl2.run('wbc', 2023, 'i9b').e)`));
+const ri2 = {}; e2.ro.forEach((r, i) => ri2[r[0]] = i); const k485 = ri2['p485'];
+console.log('i9b fixes', e2.fixes, 'p485 ri', k485, 'appeared', e2.gd.map(d => [...(d.jb || []), ...(d.jp || [])].some(r => r[0] === k485)));
+process.exit(0);
