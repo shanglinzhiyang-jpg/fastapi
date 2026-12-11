@@ -1,0 +1,3 @@
+{"HD":"headless173s","state":"e9452363e5a616e5","rng":1917785674,"withUs":"d9401f1ec4ea2eef","withoutUs":"9c10bc2c1ce677f6","usSum":3101,"usN":50}
+{"HD":"headless173s","state":"e9452363e5a616e5","rng":1917785674,"withUs":"01db0b84fbf9a380","withoutUs":"3e60eed4ab7c9294","usSum":2864,"usN":50}
+{"HD":"headless173u","state":"e9452363e5a616e5","rng":1917785674,"withUs":"7b0673d17e6423d4","withoutUs":"9d442b158f7014ca","usSum":5368,"usN":50}

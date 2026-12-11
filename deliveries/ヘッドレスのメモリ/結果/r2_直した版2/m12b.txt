@@ -1,0 +1,6 @@
+{"HD":"headless173s","mode":"legacy","g2":"5,2 5,0","curIsRestored":false,"ok":true,"g5":"5,2 5,0 10,4 7,10 7,6","state":"a1733e2a3ac5f684","rng":2354438661,"errors":0}
+{"HD":"headless173t","mode":"legacy","g2":"5,2 5,0","curIsRestored":false,"ok":true,"g5":"5,2 5,0 10,4 7,10 7,6","state":"a1733e2a3ac5f684","rng":2354438661,"errors":0}
+{"HD":"headless173u","mode":"legacy","g2":"5,2 5,0","curIsRestored":true,"ok":true,"g5":"5,2 5,0 10,4 7,10 7,6","state":"a1733e2a3ac5f684","rng":2354438661,"errors":0}
+{"HD":"headless173s","mode":"shadow","g2":"10,7 3,4","curIsRestored":false,"ok":true,"g5":"10,7 3,4 8,3 10,2 9,14","state":"22e8bc6b155ede6c","rng":3225864462,"errors":0}
+{"HD":"headless173t","mode":"shadow","g2":"10,7 3,4","curIsRestored":false,"ok":true,"g5":"10,7 3,4 8,3 10,2 9,14","state":"22e8bc6b155ede6c","rng":3225864462,"errors":0}
+{"HD":"headless173u","mode":"shadow","g2":"10,7 3,4","curIsRestored":true,"ok":true,"g5":"10,7 3,4 8,3 10,2 9,14","state":"22e8bc6b155ede6c","rng":3225864462,"errors":0}

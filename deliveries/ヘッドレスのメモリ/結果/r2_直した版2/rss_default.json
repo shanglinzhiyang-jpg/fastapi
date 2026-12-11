@@ -1,0 +1,150 @@
+{
+ "HD": "headless173u",
+ "N": 10,
+ "env": {
+  "MALLOC_ARENA_MAX": null
+ },
+ "execArgv": [
+  "--expose-gc",
+  "--max-old-space-size=2096"
+ ],
+ "pts": [
+  {
+   "tag": "load",
+   "heap": 163.3,
+   "heapTotal": 199.1,
+   "ext": 1.6,
+   "rss": 407,
+   "VmRSS": 407,
+   "RssAnon": 369.7,
+   "RssFile": 37.3,
+   "VmHWM": 442.1,
+   "threads": 0,
+   "smaps": {
+    "anonBig": 0,
+    "anonMid": 44.3,
+    "anonSmall": 158,
+    "heapBrk": 167.2,
+    "file": 37.6,
+    "nBig": 6,
+    "nMid": 9
+   }
+  },
+  {
+   "tag": "try1",
+   "heap": 176.2,
+   "heapTotal": 218.1,
+   "ext": 37.2,
+   "rss": 474.1,
+   "VmRSS": 474.6,
+   "RssAnon": 435.6,
+   "RssFile": 39,
+   "VmHWM": 479.7,
+   "threads": 0,
+   "smaps": {
+    "anonBig": 0,
+    "anonMid": 81.1,
+    "anonSmall": 186.7,
+    "heapBrk": 167.4,
+    "file": 39.4,
+    "nBig": 2,
+    "nMid": 15
+   }
+  },
+  {
+   "tag": "try10",
+   "heap": 182.9,
+   "heapTotal": 232.2,
+   "ext": 37.2,
+   "rss": 1034,
+   "VmRSS": 1034.3,
+   "RssAnon": 995,
+   "RssFile": 39.2,
+   "VmHWM": 1036.5,
+   "threads": 0,
+   "smaps": {
+    "anonBig": 0,
+    "anonMid": 144.5,
+    "anonSmall": 682.3,
+    "heapBrk": 167.8,
+    "file": 39.6,
+    "nBig": 2,
+    "nMid": 15
+   }
+  },
+  {
+   "tag": "end",
+   "heap": 182.6,
+   "heapTotal": 221.4,
+   "ext": 1.7,
+   "rss": 1033.8,
+   "VmRSS": 1034,
+   "RssAnon": 994.8,
+   "RssFile": 39.2,
+   "VmHWM": 1036.7,
+   "threads": 0,
+   "smaps": {
+    "anonBig": 0,
+    "anonMid": 144.5,
+    "anonSmall": 682,
+    "heapBrk": 167.8,
+    "file": 39.6,
+    "nBig": 2,
+    "nMid": 15
+   }
+  },
+  {
+   "tag": "lastResortGC",
+   "heap": 184.5,
+   "heapTotal": 192.5,
+   "ext": 1.7,
+   "rss": 498.3,
+   "VmRSS": 498.8,
+   "RssAnon": 459.5,
+   "RssFile": 39.2,
+   "VmHWM": 1038.4,
+   "threads": 0,
+   "smaps": {
+    "anonBig": 0,
+    "anonMid": 146.6,
+    "anonSmall": 144.7,
+    "heapBrk": 167.8,
+    "file": 39.6,
+    "nBig": 2,
+    "nMid": 16
+   }
+  },
+  {
+   "tag": "idle3s",
+   "heap": 183.2,
+   "heapTotal": 195.2,
+   "ext": 1.7,
+   "rss": 501.7,
+   "VmRSS": 502,
+   "RssAnon": 462.7,
+   "RssFile": 39.3,
+   "VmHWM": 1038.4,
+   "threads": 0,
+   "smaps": {
+    "anonBig": 0,
+    "anonMid": 144.5,
+    "anonSmall": 150,
+    "heapBrk": 167.8,
+    "file": 39.7,
+    "nBig": 2,
+    "nMid": 15
+   }
+  }
+ ],
+ "hist": [
+  "256KB rw-p x566 rss 138.2MB",
+  "40264KB rw-p x1 rss 39.3MB",
+  "26664KB rw-p x1 rss 25.9MB",
+  "26924KB rw-p x1 rss 25.9MB",
+  "26484KB rw-p x1 rss 25.8MB",
+  "26612KB rw-p x1 rss 25.6MB",
+  "240KB rwxp x33 rss 7.5MB",
+  "2068KB rw-p x1 rss 2.0MB"
+ ],
+ "maxRss": 1038.4
+}

@@ -1,0 +1,38 @@
+{
+ "HD": "headless173u",
+ "mode": "gc",
+ "gcExposed": true,
+ "a": {
+  "ok": true,
+  "res": {
+   "flavor": "last-resort",
+   "ms": 294,
+   "before": {
+    "heapMB": 433.3,
+    "rssMB": 1062.9
+   },
+   "after": {
+    "heapMB": 182.1,
+    "rssMB": 490.3
+   }
+  },
+  "rss0": 1062.9,
+  "rss1": 533.1,
+  "drop": 0.498,
+  "same": true
+ },
+ "c": {
+  "withRelease": {
+   "state": "38a5bff694c85731",
+   "rng": 3278148993
+  },
+  "without": {
+   "state": "38a5bff694c85731",
+   "rng": 3278148993
+  },
+  "games1": "5,2 5,0 10,4",
+  "games2": "5,2 5,0 10,4",
+  "same": true
+ },
+ "pass": true
+}

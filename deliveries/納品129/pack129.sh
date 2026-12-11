@@ -1,10 +1,10 @@
 set -e
-# 納品129：ヘッドレスのメモリの版 O57zk2・headless173t。
+# 納品129：ヘッドレスのメモリの版 O57zk2・headless173u。
 # pack128.sh の写しから、版の名前と書類を変えた。試験あとは引数 r。
 # 使い方：bash deliveries/納品129/pack129.sh [r]
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S
 REPO=/home/user/fastapi/deliveries; C=$REPO/納品129
-PH=O57zk2; HD=headless173t
+PH=O57zk2; HD=headless173u
 if [ "$1" = r ]; then Z=dot-npb_129_ヘッドレスのメモリ_試験あと.zip; N=129r; else Z=dot-npb_129_ヘッドレスのメモリ.zip; N=129; fi
 [ -f out/dot-npb.$PH.html ] && [ -f $HD/engine.js ] || { echo "版が無い"; exit 1; }
 [ -f out/manifest.$PH.json ] || cp root91/var/$PH/out/manifest.O53.json out/manifest.$PH.json

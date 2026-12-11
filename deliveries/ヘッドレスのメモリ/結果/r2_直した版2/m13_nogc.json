@@ -1,0 +1,13 @@
+{
+ "HD": "headless173u",
+ "mode": "nogc",
+ "gcExposed": false,
+ "b": {
+  "ok": false,
+  "code": "NO_GC",
+  "msg": "node --expose-gc で起動したときだけ使えます（例：node --expose-gc headless-cli.mjs ...）",
+  "same": true,
+  "stateUnchanged": true
+ },
+ "pass": true
+}
