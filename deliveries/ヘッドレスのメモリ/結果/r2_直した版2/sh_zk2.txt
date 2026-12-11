@@ -1,0 +1,1 @@
+{"file":"dot-npb.O57zk2.html","days":6,"draw":1,"hash":"eb6a501802ff38da","simRandPerDay":[2094,2721,2096,2648,2075,2130],"uiRandPerDay":[39,51,74,48,585,66],"errors":[]}
