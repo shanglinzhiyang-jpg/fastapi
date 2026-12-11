@@ -365,11 +365,13 @@ const INTL2 = (() => {
         const nm = kind === 'oly' ? ttl : kind === 'p12' ? 'WBSCプレミア12' : INTL_NAME.wbc;
         out.notes.push(`【日本代表に選出！】\n${y}年の${nm}に、日本代表として出場した。\n${lines.join('\n')}\n結果：${result.res}！\n（あなたの成績：${sum}）${mvp ? '\n大会MVPに選ばれた！' : ''}`);
         const medal = /メダル|準優勝|3位/.test(result.res);
-        try { fameGain(g, N, champ ? (kind === 'p12' ? 180 : kind === 'oly' ? 300 : 280) : medal ? (kind === 'oly' ? 140 : 120) : 60); } catch (e) { }
+        // 名声はこれまでの処理と同じ決まり（WBC：優勝280・「準」「銀」「銅」の付く結果120、五輪：金300・メダル140、プレミア12：優勝180、ほかは60）
+        try { fameGain(g, N, champ ? (kind === 'p12' ? 180 : kind === 'oly' ? 300 : 280) : kind === 'p12' ? 60 : kind === 'oly' ? (medal ? 140 : 60) : (/準|銀|銅/.test(result.res) ? 120 : 60)); } catch (e) { }
         const tag = kind === 'wbc' ? 'WBC' : kind === 'p12' ? 'プレミア12' : '五輪';
         if (champ || (kind === 'oly' && medal)) { try { if (!(typeof isMinor === 'function' && isMinor(me))) g.addMoney(champ ? (kind === 'p12' ? 3e6 : 5e6) : 2e6, true); } catch (e) { } me.titles.push([y, `${tag}${result.res}`]); }
         if (mvp) me.titles.push([y, `${tag} MVP`]);
-        try { hist(g, `${y}年 日本代表として${nm.replace(/（.*）/, '')}に出場（${result.res}）`, 'work'); meNews(N, g, `日本代表${kind === 'p12' ? '（プレミア12）' : ''}：${result.res}`); } catch (e) { }
+        try { hist(g, `${y}年 日本代表として${nm.replace(/（.*）/, '')}に出場（${result.res}）`, 'work'); meNews(N, g, kind === 'oly' ? `五輪：${result.res}` : `日本代表${kind === 'p12' ? '（プレミア12）' : ''}：${result.res}`); } catch (e) { }
+        if (kind === 'oly') { try { if (typeof isMinor === 'function' && isMinor(me)) me.scout = num(me.scout) + (medal ? 10 : 5); } catch (e) { } }
       }
       intlAfter(N, S, kind, ihe);
     } finally { baseballRandom = oldR; INTL_BOX = wasBox; }
@@ -474,8 +476,8 @@ const INTL2 = (() => {
   }
   // ---- 毎日：代表監督を決める・打診・強化試合 ----
   function daily(g, N, S, md, out) {
-    if (!on(N) || !S) return; const y = num(S.y), K = intlStore(N); K.mg = isObj(K.mg) ? K.mg : {};
-    for (const k of mainOf(y)) { const key = `${y}:${k}`, emd = EV_MD[k]; if (md >= emd - 12 && md < emd && !K.mg[key] && !(N.IH || []).some(e => e.y === y && e.kind === k)) { const M = decide(N, y, k); if (M.user) offerNote(N, M); else if (kmOn(N)) { try { kmLog(N, `${y}年 ${kindName(k)}の日本代表監督：${M.n}${M.t && TEAM[M.t] ? `（${TEAM[M.t].short}）` : ''}`); } catch (e) { } } } }
+    if (!on(N) || !S) return; const y = num(S.y), K = intlStore(N);
+    for (const k of mainOf(y)) { const key = `${y}:${k}`, emd = EV_MD[k]; if (md >= emd - 12 && md < emd && !(isObj(K.mg) && K.mg[key]) && !(N.IH || []).some(e => e.y === y && e.kind === k)) { const M = decide(N, y, k); if (M.user) offerNote(N, M); else if (kmOn(N)) { try { kmLog(N, `${y}年 ${kindName(k)}の日本代表監督：${M.n}${M.t && TEAM[M.t] ? `（${TEAM[M.t].short}）` : ''}`); } catch (e) { } } } }
     const ev = S.ev = isObj(S.ev) ? S.ev : {};
     for (const e of kyokaPlan(y)) { const id = `i2ky_${e.md}`; if (md >= e.md && md < e.md + 6 && !ev[id] && (ev[id] = 1)) { try { runKyoka(g, N, S, out, e); } catch (er) { console.error('[intl2] kyoka', er); } } }
   }
@@ -492,7 +494,7 @@ const INTL2 = (() => {
       for (const e of kyokaPlan(yy)) { const id = `i2ky_${e.md}`; if (yy > y || (md <= e.md && !(S.ev && S.ev[id]))) L.push({ y: yy, kind: 'kyoka', md: e.md, key: `${yy}:kyoka${e.md}`, opp: e.opp, n: e.n, own: e.own }); } }
     return L.sort((a, b) => a.y - b.y || a.md - b.md);
   }
-  function selFor(N, key) { const K = intlStore(N); K.sel = isObj(K.sel) ? K.sel : {}; return K.sel[key] || null; }
+  function selFor(N, key) { const K = intlStore(N); return (isObj(K.sel) && K.sel[key]) || null; } // 読むだけ（画面から呼んでもセーブにキーを足さない）
   function aiSelFor(N, key) { const [yy, k0] = key.split(':'), y = num(yy), kind = /^kyoka/.test(k0) ? 'kyoka' : k0; const sq = aiSquad(N, y, kind); return { bats: sq.bats.slice(), sps: sq.sps.slice(), rps: sq.rps.slice(), ord: aiOrder(N, sq), rot: sq.sps.slice(), cl: sq.rps[0] || null }; }
   function setSel(N, key, s) {
     const K = intlStore(N); K.sel = isObj(K.sel) ? K.sel : {};
