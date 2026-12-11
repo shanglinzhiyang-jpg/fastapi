@@ -12,7 +12,7 @@
   ・試行・再試行・確定の専用の命令を足した：trialBegin・trialRun・trialRetry・trialUntil・trialCommit・trialEnd・trialStatus・trial。
     写しは1つだけで、中身をヒープの外に持つ。条件（勝つ・点差・得点・失点など）を満たすまで自動で試せる。AI DIRECT にも trial。
   ・releaseMemory：V8 が空いたまま持っているメモリを OS に返す（node --expose-gc で起動したとき）。
-  ・ログをメモリに残す設定では、配球の詳細ログと PDB を圧縮して持つ（66試合で 108.8MB → 13.5MB）。
+  ・ログをメモリに残す設定では、配球の詳細ログと PDB を圧縮して持つ（66試合で 108.8MB → 13.4MB）。
   使い方は headless/README.md の「試行・再試行・確定とメモリ（納品129〜）」。
   納品128 までの機能はそのまま。
 

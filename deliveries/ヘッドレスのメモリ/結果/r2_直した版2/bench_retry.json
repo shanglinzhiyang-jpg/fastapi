@@ -1,0 +1,16 @@
+{
+ "mode": "retry",
+ "n": 30,
+ "itOld": {
+  "mean": 937.7,
+  "median": 921.2,
+  "n": 30
+ },
+ "itNew": {
+  "mean": 947.3,
+  "median": 901.2,
+  "n": 30
+ },
+ "itRatioMean": 1.01,
+ "itRatioMedian": 0.978
+}
