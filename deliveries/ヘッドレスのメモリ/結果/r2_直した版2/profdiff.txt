@@ -1,0 +1,56 @@
+total ms 21386 22940
+--- 新しい方で増えた上位
+   2043       0    2043 _restoreAll headless-api.js:451
+    456       0     456 finalForecast engine.js:110604
+    398       0     398 DotHeadless headless-api.js:19
+    219    2131    2350 (garbage collector) :-1
+    157       0     157 loadSave headless-api.js:146
+    143       0     143 (anon) headless-api.js:440
+    135       0     135 count engine.js:110663
+     68       0      68 leadDecision engine.js:110624
+     64     827     891 finalRank engine.js:1573
+     62     474     536 leadOptions engine.js:2781
+     62     273     334 leadDecision engine.js:2875
+     57       0      57 leadOptions engine.js:110569
+     54       0      54 leadCommit engine.js:110689
+     49     334     383 finalCommit engine.js:1704
+     44     349     393 halfInning engine.js:3557
+     41      89     130 dotSort engine.js:8
+     41       0      41 leadCommit engine.js:110240
+     35     111     146 finalActive engine.js:1553
+     35     173     208 NPB_factory.FINAL_VALUE engine.js:1550
+     33      73     106 FinalFacts engine.js:1487
+     32      54      86 NPB_factory engine.js:7
+     27       0      27 duelPitchRank engine.js:110586
+     26      44      70 leadRatePitch engine.js:2975
+     22     197     218 duelPitchRank engine.js:2459
+     21     150     171 finalApplicable engine.js:1029
+--- 新しい方で減った上位
+  -1735    1735       0 _restoreAll headless-api.js:439
+   -473     473       0 DotHeadless headless-api.js:16
+   -323     323       0 finalForecast engine.js:110599
+   -126     126       0 count engine.js:110658
+   -116     116       0 loadSave headless-api.js:143
+   -104     104       0 (anon) headless-api.js:437
+    -66      66       0 leadDecision engine.js:110619
+    -65      65       0 leadOptions engine.js:110564
+    -46      46       0 leadCommit engine.js:110684
+    -44      44       0 leadCommit engine.js:110235
+    -38     374     336 wrapSafe loader:1670
+    -36     204     168 finalWords engine.js:1615
+--- 新しい方の上位（self）
+    219    2131    2350 (garbage collector) :-1
+   2043       0    2043 _restoreAll headless-api.js:451
+     64     827     891 finalRank engine.js:1573
+     62     474     536 leadOptions engine.js:2781
+     -9     543     534 finalForecast engine.js:890
+    456       0     456 finalForecast engine.js:110604
+    -19     437     419 leadAtBat engine.js:3472
+    398       0     398 DotHeadless headless-api.js:19
+     44     349     393 halfInning engine.js:3557
+     49     334     383 finalCommit engine.js:1704
+     20     347     367 finalFacts engine.js:1488
+     -8     373     365 finalFeatureValues engine.js:1519
+    -38     374     336 wrapSafe loader:1670
+     62     273     334 leadDecision engine.js:2875
+     19     278     297 finalNegotiate engine.js:1647

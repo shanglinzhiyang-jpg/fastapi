@@ -1,0 +1,4 @@
+{"HD":"headless173s","n":40,"wallMs":32807,"meanMs":816,"gcMs":3243,"gcPerRetry":81.1,"gcN":824,"kinds":{"1":3177,"4":56,"8":11},"cpuUserMs":39148,"cpuSysMs":905,"noGcPerRetry":739.1}
+{"HD":"headless173u","n":40,"wallMs":34859,"meanMs":866.6,"gcMs":3167,"gcPerRetry":79.2,"gcN":831,"kinds":{"1":3103,"4":53,"8":11},"cpuUserMs":41074,"cpuSysMs":894,"noGcPerRetry":792.3}
+{"HD":"headless173u","n":40,"wallMs":33767,"meanMs":840.2,"gcMs":2997,"gcPerRetry":74.9,"gcN":826,"kinds":{"1":2939,"4":48,"8":10},"cpuUserMs":40007,"cpuSysMs":984,"noGcPerRetry":769.2}
+{"HD":"headless173s","n":40,"wallMs":33289,"meanMs":827.9,"gcMs":3096,"gcPerRetry":77.4,"gcN":824,"kinds":{"1":3035,"4":52,"8":9},"cpuUserMs":39663,"cpuSysMs":869,"noGcPerRetry":754.8}

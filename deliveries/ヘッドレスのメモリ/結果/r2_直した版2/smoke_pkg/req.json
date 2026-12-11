@@ -1,0 +1,4 @@
+{ "save": "s.json", "commands": [
+  { "command": "trial", "args": { "games": 1, "rng": "derive", "maxTries": 5, "cond": { "win": true } } },
+  { "command": "releaseMemory" }
+] }

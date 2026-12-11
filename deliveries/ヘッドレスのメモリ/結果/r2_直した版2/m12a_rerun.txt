@@ -1,0 +1,4 @@
+headless173u load: {"nAlive":false,"playersAlive":false,"heap":163.3}
+headless173u game: {"nAlive":false,"playersAlive":false,"heap":178.5}
+headless173u shadow: {"nAlive":false,"playersAlive":false,"heap":186.2}
+headless173u trial: {"nAlive":false,"playersAlive":false,"heap":179.3}

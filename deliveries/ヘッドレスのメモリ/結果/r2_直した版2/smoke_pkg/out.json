@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "results": [
+  {
+   "requestId": null,
+   "command": "trial",
+   "engineVersion": "1.0.0",
+   "ms": 1594.153906,
+   "ok": true,
+   "met": true,
+   "tries": 1,
+   "snapshotBytes": 37069234,
+   "committed": 1,
+   "games": [
+    {
+     "round": 80,
+     "kind": "R",
+     "opponent": "C",
+     "home": true,
+     "score": [
+      6,
+      5
+     ],
+     "winner": "前田",
+     "loser": "玉木",
+     "save": ""
+    }
+   ],
+   "date": "2005-07-10"
+  },
+  {
+   "requestId": null,
+   "command": "releaseMemory",
+   "engineVersion": "1.0.0",
+   "ms": 138,
+   "ok": true,
+   "flavor": "last-resort",
+   "before": {
+    "heapMB": 201.5,
+    "rssMB": 524.4
+   },
+   "after": {
+    "heapMB": 177.3,
+    "rssMB": 448.3
+   },
+   "savePath": "s.json",
+   "saveBytes": 20100669
+  }
+ ],
+ "savePath": "s.json"
+}

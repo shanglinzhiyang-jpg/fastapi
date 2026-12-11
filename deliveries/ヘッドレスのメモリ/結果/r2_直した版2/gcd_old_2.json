@@ -1,0 +1,17 @@
+{
+ "HD": "headless173s",
+ "n": 40,
+ "wallMs": 33289,
+ "meanMs": 827.9,
+ "gcMs": 3096,
+ "gcPerRetry": 77.4,
+ "gcN": 824,
+ "kinds": {
+  "1": 3035,
+  "4": 52,
+  "8": 9
+ },
+ "cpuUserMs": 39663,
+ "cpuSysMs": 869,
+ "noGcPerRetry": 754.8
+}
