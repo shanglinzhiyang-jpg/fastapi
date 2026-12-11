@@ -22,6 +22,7 @@ const cnt = () => { const N = H._N(); const o = { errors: H.errors.length, reque
 const sig = r => { try { const g = r && (r.lastGame || r.game || (r.games && r.games[0])); return g ? JSON.stringify(g).slice(0, 400) : null; } catch (e) { return null; } };
 const hash = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
 const stHash = () => hash(H._saveJson(() => JSON.stringify(H.G.state)));
+if (opt.pre) { const a = now(); const r = H.advanceExactGames(Number(opt.pre)); modeR.pre = { games: r.gamesAdvanced, ms: Math.round(now() - a), date: r.nextDate }; }
 gc(); const base = { mem: mem(), cnt: cnt(), loadMs: Math.round(loadMs), bootMs: Math.round(boot), saveBytes: fs.statSync(SAVE).size, warnings: ld.warnings, modeR };
 const out = { HD: path.basename(HD), mode: MODE, n: NREP, logs, base, samples: [], times: [], sigs: {}, err: [] };
 const rngOf = () => H._rngState();
@@ -46,7 +47,7 @@ const rngOf = () => H._rngState();
         if (opt.yield === '1') await new Promise(r => setImmediate(r));
         const ms = now() - a; out.times.push(Math.round(ms));
         const sg = sig(r); out.sigs[sg] = (out.sigs[sg] || 0) + 1;
-        if (i % EVERY === 0 || i === NREP) { gc(); const sm = { i, t: Math.round(now() - t0), ...mem(), ...cnt() }; out.samples.push(sm); if (OUT) fs.appendFileSync(OUT + '.jsonl', JSON.stringify(sm) + '\n'); }
+        if (i % EVERY === 0 || i === NREP || i === 1) { gc(); const sm = { i, t: Math.round(now() - t0), ...mem(), ...cnt() }; out.samples.push(sm); if (OUT) fs.appendFileSync(OUT + '.jsonl', JSON.stringify(sm) + '\n'); }
       }
       if (MODE === 'api' && H.trialEnd) out.end = H.trialEnd({ keep: false });
       out.sameAfter = stHash() === h0; out.rngSameAfter = rngOf() === r0;

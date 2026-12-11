@@ -1,0 +1,87 @@
+{
+ "HD": "headless173t",
+ "tests": {
+  "a_same": {
+   "pass": true,
+   "h0": "7c5093c869c182e5",
+   "ha": "38a5bff694c85731",
+   "hb": "38a5bff694c85731",
+   "ra": 3278148993,
+   "rb": 3278148993,
+   "trial": "[[5,2],[5,0],[10,4]]",
+   "plain": "[[5,2],[5,0],[10,4]]",
+   "snapshotBytes": 37069234
+  },
+  "b_fresh": {
+   "pass": true,
+   "distinct": 17,
+   "of": 20,
+   "rebuildTry": 7,
+   "want": "[[3,2]]",
+   "got": "[[3,2]]",
+   "rebuilt": true
+  },
+  "c_commit_rebuild": {
+   "pass": true,
+   "ha": "fdcbaea9eb235868",
+   "hb": "fdcbaea9eb235868",
+   "ra": 3423204696,
+   "rb": 3423204696,
+   "a": "[[6,5],[1,3]]",
+   "b": "[[6,5],[1,3]]"
+  },
+  "d_cond": {
+   "pass": true,
+   "met": true,
+   "tries": 13,
+   "last": [
+    10,
+    4
+   ],
+   "firstMet": 13,
+   "endBack": true,
+   "noMet": {
+    "met": false,
+    "tries": 5,
+    "back": true
+   }
+  },
+  "e_error": {
+   "pass": true,
+   "trial": {
+    "code": "NOT_MY_TEAM",
+    "message": "試行の setLineup が失敗しました：打順を決められるのは自分の球団だけ"
+   },
+   "back": true,
+   "outside": {
+    "code": "TRIAL_ACTIVE",
+    "message": "試行の途中です（状態を変える命令は trialRun の steps で・trialCommit で確定・trialEnd でやめる）"
+   }
+  },
+  "f_save_load": {
+   "pass": true,
+   "hA0": "976b3edc79c3cfc4",
+   "hB0": "976b3edc79c3cfc4",
+   "ha": "be058e25fcebeb74",
+   "hb": "be058e25fcebeb74",
+   "ra": 3330102716,
+   "rb": 3330102716
+  },
+  "cli": {
+   "pass": true,
+   "met": true,
+   "tries": 1,
+   "game": [
+    6,
+    5
+   ],
+   "saveBytes": 20100669,
+   "cmds": [],
+   "noCommitNotSaved": true,
+   "warn": [
+    "試行を確定せずに終わったので、試行の前の状態にもどした（trialCommit か、一回で終わる trial を使う）"
+   ]
+  }
+ },
+ "pass": true
+}
