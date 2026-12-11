@@ -1,0 +1,43 @@
+{
+ "HD": "headless173u",
+ "mode": "logs",
+ "m0": {
+  "heap": 163.3,
+  "ext": 1.6,
+  "rss": 407.5,
+  "maxRss": 442.7
+ },
+ "ms": 59862,
+ "games": 66,
+ "date": "2005-10-01",
+ "errors": 0,
+ "mWith": {
+  "heap": 197.6,
+  "ext": 15.2,
+  "rss": 992.9,
+  "maxRss": 1000.5
+ },
+ "nLog": 66,
+ "nPdb": 397,
+ "readLogMs": 395,
+ "readPdbMs": 182,
+ "logHash": "4b030c4c7a301e3e",
+ "pdbHash": "2cc83a93fcd1b64d",
+ "logJsonMB": 37.1,
+ "pdbJsonMB": 16.2,
+ "mWith2": {
+  "heap": 197.5,
+  "ext": 15.2,
+  "rss": 993.2,
+  "maxRss": 1186.6
+ },
+ "mClear": {
+  "heap": 197.4,
+  "ext": 1.9,
+  "rss": 993.2,
+  "maxRss": 1186.6
+ },
+ "logMemMB": 13.4,
+ "state": "144e169c25667b2c",
+ "rng": 426349676
+}
