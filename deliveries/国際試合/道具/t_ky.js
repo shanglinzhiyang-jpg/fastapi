@@ -5,10 +5,11 @@ const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: 131
 const log = []; const st = () => JSON.parse(h.ev(`(function(){ const N=window.__game.state.npb, S=N.S, K=tmLeague(N).intl||{}; return JSON.stringify({ y:S&&S.y, md:S&&S.curMd, done:S&&S.done, N:S&&S.N, kx:(K.kx||[]).map(e=>({y:e.y,md:e.md,opp:e.opp,ng:(e.games||[]).length,res:e.result,gd:(e.gd||[]).length,mgr:e.mgr&&e.mgr.n})), statHash: S? JSON.stringify([S.bs,S.ps]).length : 0, ev:Object.keys((S&&S.ev)||{}).filter(k=>/^i2ky/.test(k)) }); })()`));
 const step = (nm, f) => { try { f(); log.push([nm, st()]); } catch (e) { log.push([nm, 'ERR ' + e.message]); } };
 step('2011 finishSeason', () => h.finishSeason()); step('2011 post', () => h.finishPostseason());
-step('2012 04-05', () => h.advanceTo('2012-04-05')); step('2012 finishSeason', () => h.finishSeason()); step('2012 post', () => h.finishPostseason());
-step('2012 10-31', () => h.advanceTo('2012-10-31'));
+// 年をまたぐ：試験の道具から内部の _advance（1日ずつ進める）を使う
+step('to 2012 opening', () => h._advance(N => N.S && +N.S.y >= 2012 && +N.S.curMd >= 30, 400)); step('2012 finishSeason', () => h.finishSeason()); step('2012 post', () => h.finishPostseason());
+step('2012 md105', () => h._advance(N => +N.S.curMd >= 105 || +N.S.y > 2012, 60));
 const pre = h.ev(`(function(){ const N=window.__game.state.npb, S=N.S; return JSON.stringify({ bs:S.bs, ps:S.ps, car: Object.values(N.L.players).slice(0,4000).map(p=>JSON.stringify([p.id,p.car||p.career||null])).join('|').length }); })()`);
-step('2012 11-25', () => h.advanceTo('2012-11-25'));
+step('2012 md113', () => h._advance(N => +N.S.curMd >= 113 || +N.S.y > 2012, 60));
 const post = h.ev(`(function(){ const N=window.__game.state.npb, S=N.S; return JSON.stringify({ bs:S.bs, ps:S.ps, car: Object.values(N.L.players).slice(0,4000).map(p=>JSON.stringify([p.id,p.car||p.career||null])).join('|').length }); })()`);
 const last = log[log.length - 1][1]; const k = (last.kx || []).find(e => e.y === 2012);
 const e = JSON.parse(h.ev(`JSON.stringify(((tmLeague(window.__game.state.npb).intl||{}).kx||[]).find(e=>e.y===2012)||null)`));

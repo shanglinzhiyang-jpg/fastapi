@@ -232,7 +232,7 @@ const I3UI = (() => {
   function mainNext(N) { const I = X(); return (I.nextEvents(N) || []).find(ev => ev.kind !== 'kyoka') || null; }
   function mgrTab(sc, N) {
     const I = X(), ev = mainNext(N), bl = [];
-    if (!ev) return [{ t: 'empty', text: '3年以内に代表の大会はない' }];
+    if (!ev) return [{ t: 'empty', text: '4年先まで代表の大会はない' }];
     const M = I.curMgr(N, ev.y, ev.kind), K = intlStore(N), y = num(N.S && N.S.y);
     const myS = kmOn(N) ? I.userSeasons(N, ev.y) : [], mySc = I.scoreOf(myS);
     bl.push({ t: 'kv', items: [['次の大会', evTitle(ev), `${ev.y}年${when(ev.md)}`], ['代表監督', M ? mgrText(M) : 'まだ決まっていない', M ? howText(M.how) : `大会のおよそ1か月あまり前（${when(Math.max(0, ev.md - 12))}）に決まる`, M && M.user ? NU.acc : null],
@@ -253,7 +253,7 @@ const I3UI = (() => {
   // 代表の編成：名簿・打順・守備・先発の順・抑え
   const POSN = { C: '捕', '1B': '一', '2B': '二', '3B': '三', SS: '遊', OF: '外', DH: '指' };
   function selTab(sc, N) {
-    const I = X(), ev = mainNext(N); if (!ev) return [{ t: 'empty', text: '3年以内に代表の大会はない' }];
+    const I = X(), ev = mainNext(N); if (!ev) return [{ t: 'empty', text: '4年先まで代表の大会はない' }];
     const key = `${ev.y}:${ev.kind}`, M = I.curMgr(N, ev.y, ev.kind), mine = !!(M && M.user && kmOn(N) && ['offer', 'accepted', 'auto'].includes(M.st));
     let s = null; try { s = I.selFor(N, key) || I.aiSelFor(N, key); } catch (er) { return [{ t: 'empty', text: '名簿を作れなかった' }]; }
     const P = id => N.L.players[id], nm = id => (P(id) || {}).n || '？', tm = id => tname((P(id) || {}).team);
@@ -292,7 +292,7 @@ const I3UI = (() => {
   }
   function schedTab(sc, N) {
     const I = X(), L = I.nextEvents(N) || [], bl = [];
-    bl.push({ t: 'sec', title: 'これからの大会と試合' }, { t: 'cards', empty: '3年以内に予定はない', items: L.slice(0, 10).map(ev => { const M = ev.kind !== 'kyoka' ? I.curMgr(N, ev.y, ev.kind) : null; return { title: evTitle(ev), sub: `${ev.y}年${when(ev.md)}${M ? `　監督 ${mgrText(M)}` : ''}${ev.own ? '　ゲーム独自の日程' : ''}`, acc: ev.kind === 'kyoka' ? NU.info : NU.acc }; }) });
+    bl.push({ t: 'sec', title: 'これからの大会と試合' }, { t: 'cards', empty: '4年先まで予定はない', items: L.slice(0, 16).map(ev => { const M = ev.kind !== 'kyoka' ? I.curMgr(N, ev.y, ev.kind) : null; return { title: evTitle(ev), sub: `${ev.y}年${when(ev.md)}${M ? `　監督 ${mgrText(M)}` : ''}${ev.own ? '　ゲーム独自の日程' : ''}`, acc: ev.kind === 'kyoka' ? NU.info : NU.acc }; }) });
     const IH = (N.IH || []).slice().reverse();
     bl.push({ t: 'sec', title: 'これまでの大会', sub: 'タップで大会の記録' }, { t: 'cards', empty: 'まだない', items: IH.slice(0, 20).map(e => ({ title: e.v2 ? ttl(e) : (typeof intlTitle === 'function' ? intlTitle(e) : `${e.y}年`), sub: `${e.y}年　${e.result}${e.mgr ? `　監督 ${e.mgr.user ? 'あなた' : e.mgr.n}` : ''}`, right: INTL_MEDAL[e.result] ? INTL_MEDAL[e.result][1] : '', rightCol: INTL_MEDAL[e.result] ? INTL_MEDAL[e.result][0] : NU.t2, on: () => { tt.sfx('ok'); openEvent(sc, N, e); } })) });
     bl.push({ t: 'note', text: '大会の方式（組・試合数・決勝の形）は、史実の大会はその年の方式に合わせ、組の相手は史実の国。これからの大会はゲーム独自。相手国の選手は架空。' });

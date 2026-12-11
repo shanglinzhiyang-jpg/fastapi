@@ -490,7 +490,7 @@ const INTL2 = (() => {
   // ---- 操作（画面とヘッドレスの両方から使う） ----
   function nextEvents(N) {
     const S = N.S, y = num(S && S.y), md = num(S && S.curMd), L = [], K = intlStore(N), done = (yy, k) => (N.IH || []).some(e => e.y === yy && e.kind === k);
-    for (const yy of [y, y + 1, y + 2]) { for (const k of mainOf(yy)) if (!done(yy, k) && (yy > y || md <= EV_MD[k])) L.push({ y: yy, kind: k, md: EV_MD[k], key: `${yy}:${k}` });
+    for (let yy = y; yy <= y + 4; yy++) { for (const k of mainOf(yy)) if (!done(yy, k) && (yy > y || md <= EV_MD[k])) L.push({ y: yy, kind: k, md: EV_MD[k], key: `${yy}:${k}` });
       for (const e of kyokaPlan(yy)) { const id = `i2ky_${e.md}`; if (yy > y || (md <= e.md && !(S.ev && S.ev[id]))) L.push({ y: yy, kind: 'kyoka', md: e.md, key: `${yy}:kyoka${e.md}`, opp: e.opp, n: e.n, own: e.own }); } }
     return L.sort((a, b) => a.y - b.y || a.md - b.md);
   }

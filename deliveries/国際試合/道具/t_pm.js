@@ -5,7 +5,7 @@ const craft = pos => `(function(){ const N=window.__game.state.npb; const ps=Obj
   const best=${pos === 'P' ? "ps.filter(p=>p.pos==='P'&&p.role==='SP').sort((a,b)=>spvOf(b)-spvOf(a))[0]" : "ps.filter(p=>p.pos!=='P'&&p.pos!=='C').sort((a,b)=>ovrOf(b)-ovrOf(a))[0]"};
   const me=N.me=N.me||{}; me.p=JSON.parse(JSON.stringify(best)); me.p.id='ME'; me.p.n='試験 選手'; me.p.team='G'; me.st='pro'; me.team='G'; me.titles=Array.isArray(me.titles)?me.titles:[]; me.news=Array.isArray(me.news)?me.news:[]; me.ikusei=false; me.p.star=50;
   return JSON.stringify({ src: best.n, pos: me.p.pos, ovr: meOvr(me) }); })()`;
-const snap = `(function(){ const g=window.__game, N=g.state.npb, me=N.me; return JSON.stringify({ fans:+g.state.fans||0, fameAcc:+me.fameAcc||0, titles:(me.titles||[]).slice(-3), news:(me.news||[]).slice(-2).map(x=>x.t) }); })()`;
+const snap = `(function(){ const g=window.__game, N=g.state.npb, me=N.me; return JSON.stringify({ fans:+g.state.fans||0, fameAcc:+me.fameAcc||0, titles:(me.titles||[]).slice(-3), news:(me.news||[]).map(x=>x.t) }); })()`;
 const R = {}, P = {};
 // A：WBC 2009（打者・実際の日程で行う）
 { const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: 101 }); h.newSeason({ team: 'G', year: 2009, leagueYear: 2009 });

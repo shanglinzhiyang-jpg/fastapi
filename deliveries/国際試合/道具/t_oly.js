@@ -7,7 +7,7 @@ const day = `(function(){ const N=window.__game.state.npb, S=N.S, K=tmLeague(N).
   return JSON.stringify(out); })()`;
 const L = []; const dates = []; for (let d = 1; d <= 31; d++) dates.push(`08-${String(d).padStart(2, '0')}`); dates.push('09-03', '09-06');
 h.advanceTo('07-31'); L.push(JSON.parse(h.ev(day)));
-for (const d of dates) { h.advanceTo(d); L.push(JSON.parse(h.ev(day))); }
+for (const d of dates) { try { h.advanceTo(d); } catch (e) { if (e.code !== 'PAST_DATE') throw e; continue; } L.push(JSON.parse(h.ev(day))); } // 試合のない日はとばして進むので、過ぎた日は数えない
 const bad = []; let first = null, last = null;
 for (const x of L) { if (x.md >= 72 && x.md < 79) { if (!x.held) bad.push(`md${x.md}: 招集がない`); if (x.onRoster.length) bad.push(`md${x.md}: 一軍にいる ${x.onRoster.join(',')}`); if (!first) first = x; last = x; }
   for (const [t, n] of Object.entries(x.perTeam)) if (n > 3) bad.push(`md${x.md}: ${t} が ${n}人`); }
