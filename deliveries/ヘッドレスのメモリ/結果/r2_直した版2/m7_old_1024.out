@@ -1,0 +1,19 @@
+
+<--- Last few GCs --->
+
+[19401:0x1953f000]   251451 ms: Scavenge 1016.4 (1043.8) -> 1016.3 (1051.8) MB, pooled: 1 MB, 73.13 / 0.00 ms  (average mu = 0.337, current mu = 0.036) allocation failure; 
+[19401:0x1953f000]   252040 ms: Mark-Compact (reduce) 1020.4 (1052.0) -> 1018.5 (1043.3) MB, pooled: 0 MB, 572.42 / 0.00 ms  (+ 0.9 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 589 ms) (average mu = 0.263, cur
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x578312c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 2: 0x59af9e8 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]
+ 3: 0x5b313e5  [node]
+ 4: 0x40ee3a3 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [node]
+ 5: 0x40675f6 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [node]
+ 6: 0x40f7f7a v8::internal::Runtime_AllocateInYoungGeneration(int, unsigned long*, v8::internal::Isolate*) [node]
+ 7: 0x4cfd6b6  [node]
+EXIT=134
