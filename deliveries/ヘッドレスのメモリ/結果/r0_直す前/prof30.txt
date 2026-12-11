@@ -1,0 +1,67 @@
+total live sampled 221.1MB after 30 retries
+88.2MB _restoreAll headless-api.js:440
+24.6MB finalCommit engine.js:1705
+11.5MB leadBookRow engine.js:2677
+10.6MB duelCommit engine.js:2512
+7.0MB finalNegotiate engine.js:1648
+6.5MB finalMark engine.js:958
+5.2MB duelPlan engine.js:2383
+5.0MB finalCommit engine.js:103331
+4.9MB leadAtBat engine.js:3473
+4.7MB finalEvidence engine.js:109534
+4.5MB leadMemory engine.js:2686
+4.2MB set :0
+4.1MB finalEvidence engine.js:1622
+3.5MB duelIdentity engine.js:2317
+3.4MB leadLearn engine.js:2943
+2.9MB (anon) engine.js:865
+2.9MB duelPrepare engine.js:2353
+2.7MB (anon) engine.js:2671
+2.2MB replace :0
+1.6MB leadSetup engine.js:2704
+1.2MB from :0
+1.2MB assign :0
+1.1MB join :0
+1.1MB alogSave engine.js:103349
+0.9MB leadCommit engine.js:3067
+0.8MB Float32Array :0
+0.7MB leadRatePitch engine.js:2976
+0.6MB map :0
+0.6MB Float64Array :0
+0.5MB flatMap :0
+0.5MB finalSetup engine.js:863
+0.5MB push :0
+0.4MB leadBattery engine.js:2691
+0.4MB leadRow engine.js:2614
+0.3MB NPB_factory.FINAL_VALUE engine.js:1551
+0.3MB num engine.js:359
+0.3MB leadProfile engine.js:2656
+0.3MB Uint8Array :0
+0.3MB duelProfile engine.js:2340
+0.3MB finalForecast engine.js:891
+--- stacks
+88.2MB (root) :0 < (anon) :0 < (anon) prof.js:7 < _restoreAll headless-api.js:440
+22.0MB leadAtBat engine.js:3473 < leadCommit engine.js:3067 < finalCommit engine.js:104312 < finalCommit engine.js:103979 < finalCommit engine.js:103331 < finalCommit engine.js:1705
+11.5MB halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadSetup engine.js:2704 < leadMemory engine.js:2686 < leadBookRow engine.js:2677
+10.0MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadCommit engine.js:3067 < duelCommit engine.js:2512
+6.7MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648
+6.0MB leadCommit engine.js:3067 < finalCommit engine.js:104312 < finalCommit engine.js:103979 < finalCommit engine.js:103331 < finalCommit engine.js:1705 < finalMark engine.js:958
+5.2MB simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < duelPlan engine.js:2383
+4.9MB next :0 < simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473
+4.5MB next :0 < leadAtBat engine.js:3473 < leadCommit engine.js:3067 < finalCommit engine.js:104312 < finalCommit engine.js:103979 < finalCommit engine.js:103331
+4.5MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadSetup engine.js:2704 < leadMemory engine.js:2686
+4.5MB halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534
+3.7MB next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534 < finalEvidence engine.js:1622
+3.5MB simGameGen engine.js:106100 < simGameGen engine.js:105966 < simGameGen engine.js:2572 < finalStart engine.js:852 < duelProfile engine.js:2340 < duelIdentity engine.js:2317
+3.2MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadCommit engine.js:3067 < leadLearn engine.js:2943
+2.9MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadSetup engine.js:2704 < duelPrepare engine.js:2353
+2.2MB halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadSetup engine.js:2704 < from :0 < (anon) engine.js:865
+2.1MB leadCommit engine.js:3067 < finalCommit engine.js:107013 < finalCommit engine.js:104312 < finalCommit engine.js:103979 < finalCommit engine.js:103331 < finalCommit engine.js:1705
+1.9MB leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534 < finalEvidence engine.js:1622 < replace :0
+1.6MB simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadSetup engine.js:2704
+1.5MB leadSetup engine.js:2704 < leadPitcher engine.js:2667 < flatMap :0 < (anon) engine.js:2671 < map :0 < (anon) engine.js:2671
+1.2MB next :0 < leadAtBat engine.js:3473 < leadSetup engine.js:2704 < leadPitcher engine.js:2667 < flatMap :0 < (anon) engine.js:2671
+1.1MB stream engine.js:2579 < next :0 < simGameBody engine.js:3164 < leadFinish engine.js:3111 < finalFinish engine.js:103358 < alogSave engine.js:103349
+1.0MB next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534 < set :0
+0.9MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadSetup engine.js:2704 < from :0
+0.8MB simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadCommit engine.js:3067

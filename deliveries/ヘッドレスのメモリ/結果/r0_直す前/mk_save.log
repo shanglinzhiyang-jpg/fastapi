@@ -1,0 +1,21 @@
+0s new {"rss":402243584,"heapTotal":170160128,"heapUsed":136768768,"external":1694905,"arrayBuffers":54426}
+0s season1 14872834 {"rss":1914736640,"heapTotal":1452769280,"heapUsed":1187720120,"external":170037702,"arrayBuffers":168394962}
+0s post1 15458158 {"rss":1899331584,"heapTotal":1472290816,"heapUsed":1223769440,"external":172837134,"arrayBuffers":171194394}
+0s to y2 days=47 y=2005 phase=regularSeason {"rss":1961447424,"heapTotal":1517383680,"heapUsed":1339948112,"external":181948998,"arrayBuffers":180306258}
+0s adv 7 13541101 {"rss":2050895872,"heapTotal":1598590976,"heapUsed":1436086008,"external":188185974,"arrayBuffers":186543234}
+0s adv 12 14146284 {"rss":2107449344,"heapTotal":1602240512,"heapUsed":995245328,"external":191897526,"arrayBuffers":190254786}
+0s adv 17 14396136 {"rss":2082963456,"heapTotal":1602871296,"heapUsed":1057810824,"external":197944182,"arrayBuffers":196301442}
+0s adv 24 14816938 {"rss":2098331648,"heapTotal":1605783552,"heapUsed":1152726056,"external":206574014,"arrayBuffers":204931274}
+0s adv 29 15425993 {"rss":2108387328,"heapTotal":1606586368,"heapUsed":1218263776,"external":212732982,"arrayBuffers":211090242}
+0s adv 34 15674114 {"rss":2118426624,"heapTotal":1607491584,"heapUsed":1295828656,"external":218832222,"arrayBuffers":217189482}
+0s adv 41 16252274 {"rss":2234777600,"heapTotal":1688862720,"heapUsed":1405112576,"external":227456398,"arrayBuffers":225813658}
+0s adv 46 16391903 {"rss":2271526912,"heapTotal":1749958656,"heapUsed":1485148672,"external":233423174,"arrayBuffers":231780434}
+0s adv 51 16723887 {"rss":2357596160,"heapTotal":1779965952,"heapUsed":1157921304,"external":238950262,"arrayBuffers":237307522}
+0s adv 58 17109849 {"rss":2337546240,"heapTotal":1781784576,"heapUsed":1270097048,"external":247457718,"arrayBuffers":245814978}
+0s adv 63 17538993 {"rss":2347433984,"heapTotal":1783955456,"heapUsed":1349102816,"external":253070222,"arrayBuffers":251427482}
+0s adv 68 17712969 {"rss":2388762624,"heapTotal":1827815424,"heapUsed":1429157696,"external":259181630,"arrayBuffers":257538890}
+0s adv 73 18010791 {"rss":2497634304,"heapTotal":1893351424,"heapUsed":1514911008,"external":265059838,"arrayBuffers":263417098}
+0s adv 80 18534678 {"rss":2576568320,"heapTotal":1992441856,"heapUsed":1635596728,"external":274053886,"arrayBuffers":272411146}
+0s saved 19485404 err=0 {"rss":2577051648,"heapTotal":1992441856,"heapUsed":1635632936,"external":274053886,"arrayBuffers":272411146}
+[]
+done
