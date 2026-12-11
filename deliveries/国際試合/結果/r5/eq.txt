@@ -1,0 +1,4 @@
+{"HD":"headless173r","seed":"61","year":"2010","team":"G","old":false,"setOld":null,"shaS":"b932ca4e21bc12c7","shaL":"3853ab1fc052a7f4","shaIntlFull":"ae44c5f7bdcde982","extra":[],"rng":"11fe63283a4877dd","err":0,"errs":[]}
+{"HD":"headless173r","seed":"62","year":"2009","team":"G","old":true,"setOld":"set:old","shaS":"9064b99dc604de04","shaL":"2ae08d6b8c5e6fe8","shaIntlFull":"332c6baadd13aa69","extra":["v2"],"rng":"08f34981d0f8ac69","err":0,"errs":[]}
+{"HD":"headless173r","seed":"62","year":"2009","team":"G","old":true,"setOld":"set:old","shaS":"653a88fd8f077d71","shaL":"05235e0edc518024","shaIntlFull":"e596d74f49898092","extra":["v2","mg","mgH"],"rng":"f9290d7d16c399d2","err":0,"errs":[]}
+{"HD":"headless173q","seed":"62","year":"2009","team":"G","old":true,"setOld":"none","shaS":"9064b99dc604de04","shaL":"99d66edd50a4f7fd","shaIntlFull":"c39df901e48d8577","extra":[],"rng":"08f34981d0f8ac69","err":0,"errs":[]}

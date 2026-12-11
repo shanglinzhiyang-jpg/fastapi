@@ -1,0 +1,1 @@
+{"HD":"headless173q","seed":"62","year":"2009","team":"G","old":true,"setOld":"open:5","shaS":"9064b99dc604de04","shaL":"2ae08d6b8c5e6fe8","shaIntlFull":"c39df901e48d8577","extra":[],"rng":"08f34981d0f8ac69","err":0,"errs":[]}
