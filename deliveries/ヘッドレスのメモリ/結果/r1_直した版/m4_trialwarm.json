@@ -1,0 +1,56 @@
+{
+ "HD": "headless173t",
+ "mode": "trialwarm",
+ "m0": {
+  "heap": 225.8,
+  "ext": 1.9,
+  "rss": 1280,
+  "maxRss": 1284.4
+ },
+ "begin": {
+  "ok": true,
+  "bytes": 37069234
+ },
+ "mBegin": {
+  "heap": 210.5,
+  "ext": 37.2,
+  "rss": 1278.7,
+  "maxRss": 1350.6
+ },
+ "m30": {
+  "heap": 170.8,
+  "ext": 37.2,
+  "rss": 1281.8,
+  "maxRss": 1350.6
+ },
+ "commit": {
+  "ok": true,
+  "committed": 3,
+  "active": false
+ },
+ "mCommit": {
+  "heap": 171.8,
+  "ext": 1.9,
+  "rss": 1281.7,
+  "maxRss": 1350.6
+ },
+ "m1": {
+  "heap": 171.9,
+  "ext": 1.9,
+  "rss": 1281.7,
+  "maxRss": 1350.6
+ },
+ "end": {
+  "ok": true,
+  "active": false
+ },
+ "mEnd": {
+  "heap": 226.4,
+  "ext": 1.9,
+  "rss": 1320.6,
+  "maxRss": 1360.1
+ },
+ "commitDiff": -54,
+ "endDiff": 54.5,
+ "pass": false
+}

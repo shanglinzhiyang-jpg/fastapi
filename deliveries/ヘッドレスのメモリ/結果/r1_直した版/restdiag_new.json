@@ -1,0 +1,77 @@
+{
+ "HD": "headless173t",
+ "pts": [
+  {
+   "tag": "load",
+   "heap": 163.3,
+   "ext": 1.6,
+   "old": 117.3,
+   "lo": 43.9,
+   "code": 0.1
+  },
+  {
+   "tag": "snap(held)",
+   "heap": 198.7,
+   "ext": 1.6,
+   "old": 117.4,
+   "lo": 79.2,
+   "code": 0.1
+  },
+  {
+   "tag": "restore1(held)",
+   "heap": 242.7,
+   "ext": 1.6,
+   "old": 161.3,
+   "lo": 79.2,
+   "code": 0.2
+  },
+  {
+   "tag": "restore1",
+   "heap": 207.3,
+   "ext": 1.6,
+   "old": 161.3,
+   "lo": 43.9,
+   "code": 0.2
+  },
+  {
+   "tag": "restore2",
+   "heap": 250.9,
+   "ext": 1.6,
+   "old": 204.9,
+   "lo": 43.9,
+   "code": 0.2
+  },
+  {
+   "tag": "load2",
+   "heap": 250.9,
+   "ext": 1.6,
+   "old": 204.9,
+   "lo": 43.9,
+   "code": 0.2
+  },
+  {
+   "tag": "load2+1game",
+   "heap": 264.1,
+   "ext": 1.9,
+   "old": 210.9,
+   "lo": 43.9,
+   "code": 4.4
+  },
+  {
+   "tag": "restore3",
+   "heap": 308.2,
+   "ext": 1.9,
+   "old": 255,
+   "lo": 43.9,
+   "code": 4.4
+  },
+  {
+   "tag": "load(saved after restore3)",
+   "heap": 351.9,
+   "ext": 1.9,
+   "old": 298.7,
+   "lo": 43.9,
+   "code": 4.4
+  }
+ ]
+}

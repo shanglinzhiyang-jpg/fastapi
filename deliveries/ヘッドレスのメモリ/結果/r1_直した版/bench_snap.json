@@ -1,0 +1,27 @@
+{
+ "mode": "snap",
+ "n": 30,
+ "snapOld": {
+  "mean": 181.3,
+  "median": 162.9,
+  "n": 30
+ },
+ "snapNew": {
+  "mean": 169.8,
+  "median": 157.8,
+  "n": 30
+ },
+ "restOld": {
+  "mean": 298.4,
+  "median": 184,
+  "n": 30
+ },
+ "restNew": {
+  "mean": 269.6,
+  "median": 166.6,
+  "n": 30
+ },
+ "snapRatioMean": 0.937,
+ "snapRatioMedian": 0.969,
+ "restRatioMean": 0.903
+}

@@ -1,0 +1,72 @@
+heap after load+gc 163.3MB → after trials+gc 224.3MB (+61.0). live sampled allocations made after load: 122.4MB
+85.5MB _restoreAll headless-api.js:452
+2.3MB k69Eval engine.js:67258
+1.1MB finalCommit engine.js:1705
+0.8MB set :0
+0.8MB test :0
+0.8MB push :0
+0.6MB finalNegotiate engine.js:1648
+0.6MB num engine.js:359
+0.6MB finalCommit engine.js:103331
+0.5MB finalEvidence engine.js:109534
+0.5MB k68Best engine.js:61906
+0.4MB replace :0
+0.4MB filter :0
+0.4MB NPB_factory.FINAL_VALUE engine.js:1551
+0.3MB finalEvidence engine.js:1622
+0.3MB halfInning engine.js:3558
+0.3MB duelFinish engine.js:2552
+0.3MB duelCommit engine.js:2512
+0.3MB NPB_factory.window.__tmEval engine.js:94805
+0.3MB mgrSur engine.js:12065
+0.3MB leadAtBat engine.js:3473
+0.2MB bdInjNow engine.js:107926
+0.2MB finalForecast engine.js:110605
+0.2MB trCapsOf engine.js:54281
+0.2MB bdDaily engine.js:107985
+0.2MB map :0
+0.2MB values :0
+0.2MB simGameBody engine.js:3164
+0.2MB leadSaveLearning engine.js:3009
+0.2MB k69Text engine.js:66897
+0.2MB tvCap engine.js:62911
+0.2MB finalFlight engine.js:872
+0.2MB next :0
+0.2MB clamp engine.js:355
+0.2MB splice :0
+0.1MB log engine.js:54
+0.1MB c engine.js:9
+0.1MB (anon) engine.js:887
+0.1MB apaAdd engine.js:103464
+0.1MB join :0
+--- stacks
+44.7MB (root) :0 < (anon) :0 < (anon) prof2.js:7 < run headless-api.js:453 < P.trialEnd headless-trial.js:116 < P._trialReset headless-trial.js:63 < _restoreAll headless-api.js:452
+40.8MB (root) :0 < (anon) :0 < (anon) prof2.js:7 < run headless-api.js:453 < P.trialRun headless-trial.js:81 < P._trialReset headless-trial.js:63 < _restoreAll headless-api.js:452
+1.9MB critGame engine.js:92857 < critGame engine.js:92399 < critGame engine.js:67355 < k69GameCol engine.js:67294 < k69GameAll engine.js:67262 < (anon) engine.js:67296 < k69Eval engine.js:67258
+1.1MB next :0 < leadAtBat engine.js:3473 < leadCommit engine.js:3067 < finalCommit engine.js:104312 < finalCommit engine.js:103979 < finalCommit engine.js:103331 < finalCommit engine.js:1705
+0.5MB simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648
+0.5MB halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadCommit engine.js:3067 < finalCommit engine.js:104312 < finalCommit engine.js:103979 < finalCommit engine.js:103331
+0.5MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534
+0.5MB next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:110625 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534 < set :0
+0.3MB simGame engine.js:831 < next :0 < stream engine.js:2579 < next :0 < simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558
+0.3MB simGame engine.js:831 < next :0 < stream engine.js:2579 < next :0 < simGameBody engine.js:3164 < leadFinish engine.js:3111 < duelFinish engine.js:2552
+0.3MB simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadCommit engine.js:3067 < duelCommit engine.js:2512
+0.3MB halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534 < finalEvidence engine.js:1622
+0.3MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalRank engine.js:1574 < NPB_factory.FINAL_VALUE engine.js:1551
+0.3MB critDaily engine.js:92136 < critDaily engine.js:86612 < critDaily engine.js:67372 < k69DayCol engine.js:67342 < k69DayAll engine.js:67279 < (anon) engine.js:67346 < k69Eval engine.js:67258
+0.3MB (anon) :0 < (anon) prof2.js:7 < run headless-api.js:453 < P.trialRun headless-trial.js:81 < P._trialReset headless-trial.js:63 < _restoreAll headless-api.js:452 < NPB_factory.window.__tmEval engine.js:94805
+0.3MB next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalNegotiate engine.js:1648 < finalEvidence engine.js:109534 < finalEvidence engine.js:1622 < replace :0
+0.3MB critDaily engine.js:44767 < critDaily engine.js:43628 < g engine.js:105457 < phaseNews engine.js:43596 < phHalfCands engine.js:43527 < crCtx engine.js:12791 < mgrSur engine.js:12065
+0.3MB stream engine.js:2579 < next :0 < simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473
+0.3MB critGame engine.js:67355 < k69GameCol engine.js:67294 < k69GameAll engine.js:67262 < (anon) engine.js:67296 < k69Eval engine.js:67258 < (anon) engine.js:67296 < push :0
+0.2MB playRoundR engine.js:100746 < playRoundR engine.js:96276 < playRoundR engine.js:94351 < playRoundR engine.js:62909 < playRoundR engine.js:4114 < critRound engine.js:107945 < bdInjNow engine.js:107926
+0.2MB next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:2876 < finalRank engine.js:1574 < finalForecast engine.js:110605
+0.2MB simGameBody engine.js:3164 < next :0 < halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < buildMatchup engine.js:3284 < trCapsOf engine.js:54281
+0.2MB advance engine.js:116471 < advance engine.js:114099 < advance engine.js:93681 < advance engine.js:49759 < advance engine.js:7174 < processDay engine.js:108047 < bdDaily engine.js:107985
+0.2MB critGame engine.js:92857 < critGame engine.js:92399 < critGame engine.js:67355 < k69GameCol engine.js:67294 < k69GameAll engine.js:67262 < k69BatS engine.js:67134 < k68Best engine.js:61906
+0.2MB playGame engine.js:4070 < simGame engine.js:100642 < simGame engine.js:831 < next :0 < stream engine.js:2579 < next :0 < simGameBody engine.js:3164
+0.2MB critDaily engine.js:92136 < critDaily engine.js:86612 < critDaily engine.js:67372 < k69DayCol engine.js:67342 < k69DayAll engine.js:67279 < k69PitS engine.js:67154 < k68Best engine.js:61906
+0.2MB simGame engine.js:831 < next :0 < stream engine.js:2579 < next :0 < simGameBody engine.js:3164 < leadFinish engine.js:3111 < leadSaveLearning engine.js:3009
+0.2MB playGame engine.js:96589 < playGame engine.js:95208 < playGame engine.js:94001 < playGame engine.js:62907 < playGame engine.js:4070 < awGame engine.js:62908 < tvCap engine.js:62911
+0.1MB apaHook engine.js:104333 < apaHook engine.js:104138 < apaHook engine.js:104008 < apaHook engine.js:103858 < apaHook engine.js:103777 < apaHook engine.js:103467 < apaAdd engine.js:103464
+0.1MB halfInning engine.js:3558 < next :0 < leadAtBat engine.js:3473 < leadDecision engine.js:110625 < leadDecision engine.js:2876 < finalRank engine.js:1574 < finalFacts engine.js:1489

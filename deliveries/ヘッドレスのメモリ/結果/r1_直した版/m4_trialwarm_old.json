@@ -1,0 +1,20 @@
+{
+ "HD": "headless173s",
+ "mode": "trialwarm",
+ "m0": {
+  "heap": 163.3,
+  "ext": 1.6,
+  "rss": 395.9,
+  "maxRss": 431.1
+ },
+ "begin": {
+  "ok": false
+ },
+ "mBegin": {
+  "heap": 163.2,
+  "ext": 1.6,
+  "rss": 396,
+  "maxRss": 431.1
+ },
+ "err": "Error: {\"code\":\"BAD_COMMAND\",\"message\":\"命令 trialRun はありません\"}\n    at /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/work/mem/t/m4.js:15:131"
+}
