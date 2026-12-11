@@ -1,0 +1,47 @@
+     1361  2026-12-11 07:20   headless/tests/same_hl.js
+     4797  2026-12-11 07:20   headless/tests/inputs_protect.js
+    13818  2026-12-11 07:20   headless/tests/mode_restore.js
+     7033  2026-12-11 07:20   headless/tests/s3_lib.js
+ 24906097  2026-12-11 07:20   headless/engine.js
+     4083  2026-12-11 07:20   headless/ai-server.mjs
+        0  2026-12-11 07:20   headless/samples/
+      305  2026-12-11 07:20   headless/samples/07_tempo_fanvotes.json
+      262  2026-12-11 07:20   headless/samples/06_season_awards.json
+      123  2026-12-11 07:20   headless/samples/10_sponsor_awards.json
+      221  2026-12-11 07:20   headless/samples/04_apply_decision.json
+      309  2026-12-11 07:20   headless/samples/16_scenario.json
+      207  2026-12-11 07:20   headless/samples/08_catcher_analysis.json
+      529  2026-12-11 07:20   headless/samples/15_analytics.json
+      366  2026-12-11 07:20   headless/samples/11_offseason.json
+      435  2026-12-11 07:20   headless/samples/05_stats_logs.json
+      487  2026-12-11 07:20   headless/samples/14_dev.json
+      394  2026-12-11 07:20   headless/samples/01_hanshin1995_month.json
+       89  2026-12-11 07:20   headless/samples/03_until_decision.json
+      649  2026-12-11 07:20   headless/samples/13_team.json
+      458  2026-12-11 07:20   headless/samples/12_roster.json
+      202  2026-12-11 07:20   headless/samples/02_next_month.json
+      274  2026-12-11 07:20   headless/samples/09_lineup_compare.json
+    11065  2026-12-11 07:20   headless/ai-team.js
+    67305  2026-12-11 07:20   headless/ai-direct.js
+     4027  2026-12-11 07:20   headless/headless-cli.mjs
+ 52059319  2026-12-11 07:20   dot-npb.html
+   643955  2026-12-11 07:20   OFF_PROGRESS.md
+---------                     -------
+ 78396428                     54 files
+f3ef49c37ded5e54ee740ef3b9666929814fae32146b76d6e8dace3474e5b912  dot-npb.html
+3ce7b325fad5c2ca72f62d5037e994e10d9df37c3d545d2b83efbc66220c0671  headless/ai-analytics.js
+fb16002351ad9a4288233d6746259eca82d9646dc3f5916a5d0894031736cc3f  headless/ai-dev.js
+f7b1b7ed80a98d8b9aaa5dc4c19997cbdcd333d96d7eee342942c96991ee0eb4  headless/ai-direct.js
+221c2b418895bac6ed2cf6ecd43b6e262a45f754a054e98e43bab873d3be6d53  headless/ai-offseason.js
+a2ec0687902302897842463fcb5d3b3fff15cb1c3773860524fa295a81ca92ff  headless/ai-roster.js
+ba98f928c807035cab53a514723679fe8fd6f9ff8613cd821e4323854f33d2f3  headless/ai-team.js
+4b2875b157dc7b25d517d1f39e88284ce242659e5fc9e59d4074db9520e78e08  headless/engine.js
+fa92da7a40e0c584c53682d3af02e2d05e921a850b6181491b07eabfcd8f823d  headless/headless-api.js
+98add26c215ff89ab7293425013a71b9749e8ef2d2b0ece10d1485573c00cf6a  headless/headless-build.js
+099c2b09531460b1f43c809560f9339ca7bda377b54884a1729924890e6f8fbf  headless/headless-env.js
+b026a82e294a2e8e59825917796b92b73f00e51f2dc13db985521ac2bef993b7  headless/headless-live.js
+848b83d22c7febd2e3306a83af617a8b2c2fa2900661fe4b3ee131f5ca59efcc  headless/pdb.js
+c97461ba23f824da8589c31b97cbaf18ac8c54b1be930cd8c6648b3f70441817  headless/ai-manager.mjs
+5904364150db019fecdd85fa916cdfd613a557a84b31a18d4f2c7559dc0985e2  headless/ai-server.mjs
+b9590eb885a43a5e0778362c38935f4efd19c04c7e46617e6bd16bbb1a295567  headless/headless-cli.mjs
+"output_sha256": "f3ef49c37ded5e54ee740ef3b9666929814fae32146b76d6e8dace3474e5b912"
