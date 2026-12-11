@@ -1,0 +1,11 @@
+const path = require('path'), fs = require('fs'); const [HD, MODS] = process.argv.slice(2);
+const { DotHeadless } = require(path.resolve(HD, 'headless-api.js'));
+const h = new DotHeadless({ enginePath: path.resolve(HD, 'engine.js'), seed: 7 });
+for (const f of fs.readdirSync(MODS).filter(f => /^tm_.*\.js$/.test(f)).sort()) h.ev(fs.readFileSync(path.join(MODS, f), 'utf8'));
+h.newSeason({ team: 'G', year: 2009, leagueYear: 2009 }); h.advanceExactGames(1); h.ev('window.__intl2.setOff(13,0.5)');
+console.log(h.ev(`JSON.stringify((function(){ const x = window.__intl2.run('wbc', 2023, 'z0'); const e = x.e; const N = window.__dbgN ? window.__dbgN() : null;
+ const av = (a, k) => a.length ? Math.round(a.reduce((s, p) => s + (+p[k] || 0), 0) / a.length) : null;
+ const P = id => (typeof findP === 'function' ? findP(id) : null);
+ return { ro: (e.ro || []).slice(0, 30), keys: Object.keys(e), jt: e.jt && e.jt.slice ? e.jt.slice(0,3) : e.jt };
+})())`));
+process.exit(0);
