@@ -1,0 +1,1 @@
+{"ok":true,"status":"paused","result":null,"byTier":null,"tries":1007,"games":9,"rebuilds":0,"avgTryMs":851,"elapsedSec":861,"stop":"pauseRequest","verifyN":6,"verifyFails":[],"sec":863.3,"maxRssMB":1578.3,"peakHeapMB":1184.8,"errors":0}

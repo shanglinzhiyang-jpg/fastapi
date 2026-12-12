@@ -537,7 +537,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     if (!this._cmpMD) { /* 最初の試合でモデルがまだない間：その試合でほしい出来事をぜんぶ持つ試行なら、すぐ決める（単純な探索と同じ基準） */ const last = x && cur.cands.length ? cur.cands[cur.cands.length - 1] : null; if (last && last.t === x.t && last.sc.adm && last.w && last.w.have === last.w.want) { cur.best = last; return 'ideal'; } if (cur.t >= cur.w0 || Brem <= 0) return 'model'; return null; }
     const b = cur.best; if (!b) return Brem <= 0 ? 'blocked' : null; const L = b.sc.loss, MD = this._cmpMD;
     if (cur.allWants) return 'wants'; /* この試合でほしい出来事をぜんぶ持つ（単純な探索と同じ基準。易しいときに試行をむだにしない） */
-    if (b.sc.adm && L[0] <= 1e-4 && L[1] <= 1e-3 && L[2] <= 1e-2) return 'ideal'; /* どの条件も、これまでの一番よい値と同じ */
+    if (b.sc.adm && L[0] <= 1e-4 && L[1] <= 1e-3 && L[2] <= 1e-2 && L[3] <= 0.1) return 'ideal'; /* どの条件も（SOFT もふくめて）、これまでの一番よい値と同じ */
     if (b.sc.adm && MD && MD.thr != null && scal(b.sc) >= MD.thr) return 'top'; /* 上から 1/k に入った */
     if (cur.t >= cur.kBase && b.sc.adm && L[0] <= 0.10 && L[1] <= 0.30) return 'base';
     if (cur.t >= cur.cap || Brem <= 0) return b.sc.adm ? 'cap' : 'blocked';

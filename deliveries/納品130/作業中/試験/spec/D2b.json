@@ -1,0 +1,1 @@
+{"period":{"games":23},"conditions":[{"id":"d2a","tier":"HARD","type":"team","stat":"shutoutL","op":"ge","value":1,"window":{"games":[5]}},{"id":"d2b","tier":"HARD","type":"batter","stat":"HR","player":"p78","op":"ge","value":1,"window":{"games":[5]}}]}

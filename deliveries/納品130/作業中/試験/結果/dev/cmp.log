@@ -1,0 +1,3 @@
+{"save":"T2000_0430.json","set":"X","seed":1,"st":"smart","result":"achievedHardHigh","tries":33,"verify":true,"sec":42}
+{"save":"T2000_0430.json","set":"X","seed":1,"st":"naive","result":"achieved","tries":58,"verify":true,"sec":62.1}
+{"save":"T2000_0430.json","set":"X","seed":2,"st":"smart","result":"achieved","tries":62,"verify":true,"sec":65.9}
