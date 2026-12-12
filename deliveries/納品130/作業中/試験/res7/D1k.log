@@ -1,0 +1,11 @@
+{"tag":"step","tries":100,"games":0,"status":"paused","heapMB":150.4,"rssMB":1190.4,"extMB":1.7,"sec":101.7,"pool":100,"releases":0}
+{"tag":"step","tries":200,"games":0,"status":"paused","heapMB":152.8,"rssMB":1194.1,"extMB":1.7,"sec":204.7,"pool":200,"releases":0}
+{"tag":"step","tries":300,"games":0,"status":"paused","heapMB":154,"rssMB":1194.6,"extMB":1.7,"sec":300.4,"pool":300,"releases":0}
+{"tag":"step","tries":400,"games":0,"status":"paused","heapMB":155.3,"rssMB":1196.4,"extMB":1.7,"sec":407.9,"pool":400,"releases":0}
+{"tag":"step","tries":500,"games":0,"status":"paused","heapMB":156.2,"rssMB":1197.7,"extMB":1.7,"sec":512.8,"pool":500,"releases":0}
+{"tag":"step","tries":600,"games":0,"status":"paused","heapMB":157.3,"rssMB":1199,"extMB":1.7,"sec":618.7,"pool":600,"releases":0}
+{"tag":"step","tries":700,"games":0,"status":"paused","heapMB":156.7,"rssMB":1199.5,"extMB":1.7,"sec":726.2,"pool":700,"releases":0}
+{"tag":"step","tries":800,"games":0,"status":"paused","heapMB":157.2,"rssMB":1199.1,"extMB":1.7,"sec":832.5,"pool":800,"releases":0}
+{"tag":"step","tries":900,"games":0,"status":"paused","heapMB":158,"rssMB":1199.8,"extMB":1.7,"sec":932.1,"pool":900,"releases":0}
+{"tag":"step","tries":1000,"games":0,"status":"blocked","heapMB":158.9,"rssMB":1200.2,"extMB":1.7,"sec":1034.9,"pool":1000,"releases":0}
+DONE {"final":"blocked","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true]],"maxRssMB":1216.6}

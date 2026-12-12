@@ -1,0 +1,96 @@
+[
+ {
+  "n": 0,
+  "ks": [],
+  "done": 22,
+  "pend": 2,
+  "tag": "init",
+  "sDone": 22
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 24,
+  "pend": 4,
+  "tag": "afterRun g1 steps=null",
+  "sDone": 24
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 24,
+  "pend": 4,
+  "tag": "afterCommit g1",
+  "sDone": 24
+ },
+ {
+  "n": 10,
+  "ks": [
+   "gotako@24",
+   "senpan@24",
+   "b12_hrgap@24",
+   "g_sayonara@24",
+   "g_gowari@24",
+   "gotako@24",
+   "senpan@24",
+   "sayonara@24",
+   "g12_sweep@24",
+   "g12_500@24"
+  ],
+  "done": 24,
+  "pend": 3,
+  "tag": "afterRun g2 steps=null",
+  "sDone": 24
+ },
+ {
+  "n": 10,
+  "ks": [
+   "gotako@24",
+   "senpan@24",
+   "b12_hrgap@24",
+   "g_sayonara@24",
+   "g_gowari@24",
+   "gotako@24",
+   "senpan@24",
+   "sayonara@24",
+   "g12_sweep@24",
+   "g12_500@24"
+  ],
+  "done": 24,
+  "pend": 3,
+  "tag": "afterCommit g2",
+  "sDone": 24
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 25,
+  "pend": 2,
+  "tag": "afterRun g3 steps=null",
+  "sDone": 25
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 25,
+  "pend": 2,
+  "tag": "afterCommit g3",
+  "sDone": 25
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 26,
+  "pend": 1,
+  "tag": "afterRun g4 steps=null",
+  "sDone": 26
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 26,
+  "pend": 1,
+  "tag": "afterCommit g4",
+  "sDone": 26
+ }
+]

@@ -22,3 +22,27 @@
 07:49:45 A cm19 ":true}],"start1":{"ok":true,"err":null,"applied":[{"cond":"s1","what":"slot","slot":4,"player":"p76"},{"cond":"s2","what":"closer","player":"p119"},{"cond":"s3","what":"lockFirst","player":"p78"},{"cond":"s4","what":"rotation","players":["p112","p113","p114","p115","p116","p117"]}],"warnings":[]}}
 07:49:45 A LANE_A_DONE
 07:58:46 B C {"ok":true,"status":"achieved","result":"achieved","byTier":"HARD 1/1 HIGH 2/2 NORMAL 1/1 SOFT 0/0","tries":471,"games":23,"rebuilds":2,"avgTryMs":1314,"elapsedSec":635,"stop":"done","verifyN":6,"verifyFails":[],"sec":637.4,"maxRssMB":1250.4,"peakHeapMB":850.1,"errors":0}
+08:22:43 B B {"ok":true,"status":"achieved","result":"achieved","byTier":"HARD 4/4 HIGH 2/2 NORMAL 0/0 SOFT 0/0","tries":1421,"games":23,"rebuilds":0,"avgTryMs":999,"elapsedSec":1432,"stop":"done","verifyN":6,"verifyFails":[],"sec":1434.1,"maxRssMB":1291.9,"peakHeapMB":861.9,"errors":0}
+08:22:47 B cm07 A1 true games=1 bat=0 pit=0 mis=0
+08:22:47 B cm07 A2 true games=1 bat=0 pit=0 mis=0
+08:22:48 B cm07 A3 true games=1 bat=0 pit=0 mis=0
+08:22:48 B cm07 A4 true games=1 bat=0 pit=0 mis=0
+08:22:48 B cm07 E0 true games=6 bat=0 pit=0 mis=0
+08:22:49 B cm07 Ealw true games=6 bat=0 pit=0 mis=0
+08:22:49 B cm07 Esm true games=6 bat=0 pit=0 mis=0
+08:22:50 B cm07 Esmpo true games=6 bat=0 pit=0 mis=0
+08:22:50 B cm07 C true games=23 bat=0 pit=0 mis=0
+08:22:51 B cm07 B true games=23 bat=0 pit=0 mis=0
+08:22:51 B cm15 E2 {  "dir": "t7/E2",  "last": "state-0006.json.gz",  "finalLog": 28,  "init": 22,  "checkpoints": [   {    "file": "E2_state-0002.json.gz",    "gamesInCheckpoint": 2,    "same": true,    "changedGames": []   },   {    "file": "E2_state-0003.json.gz",    "gamesInCheckpoint": 3,    "same": true,    "cha
+08:22:52 B cm15 E3 {  "dir": "t7/E3",  "last": "state-0006.json.gz",  "finalLog": 28,  "init": 22,  "checkpoints": [   {    "file": "E3_state-0003.json.gz",    "gamesInCheckpoint": 3,    "same": true,    "changedGames": []   }  ],  "pass": true }
+08:22:56 B cm15 B all {  "dir": "t7/B",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "B_state-0000.json.gz",    "gamesInCheckpoint": 0,    "same": true,    "changedGames": [
+08:23:00 B cm15 B excl0 {  "dir": "t7/B",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "B_state-0001.json.gz",    "gamesInCheckpoint": 1,    "same": true,    "changedGames": [
+08:23:04 B cm15 C all {  "dir": "t7/C",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "C_state-0000.json.gz",    "gamesInCheckpoint": 0,    "same": true,    "changedGames": [
+08:23:08 B cm15 C excl0 {  "dir": "t7/C",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "C_state-0001.json.gz",    "gamesInCheckpoint": 1,    "same": true,    "changedGames": [
+08:25:47 B reverify_v63 d",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay.games",true],["replay",true]],"allOk":true,"replay":{"mode":"fresh","games":6,"tries":6,"mismatch":[],"finalState":"5b6973973b6d28ab7f245cf46b5656bcf265647bf310a5b18b7182cf18babcd7","liveState":"5b6973973b6d28ab7f245cf46b5656bcf265647bf310a5b18b7182cf18babcd7","liveRestored":true}} REVERIFY_DONE 11/13 
+08:43:03 B D1k DONE {"final":"blocked","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true]],"maxRssMB":1216.6}
+08:46:02 B m8 11b89b92","ra":866335760,"rb":866335760}
+cli PASS {"met":true,"tries":1,"game":[6,5],"saveBytes":20100669,"cmds":[],"noCommitNotSaved":true,"warn":["試行を確定せずに終わったので、試行の前の状態にもどした（trialCommit か、一回で終わる trial を使う）"]}
+M8 PASS
+08:56:23 B same_hl {"lbl":"2011年 日本ハム 1シーズン","new":["4b5d4560193c1907",144],"old":["4b5d4560193c1907",144],"same":true} SAME-ALL PASS 
+08:56:23 B LANE_B_DONE

@@ -1,0 +1,535 @@
+{
+ "dir": "t6/C",
+ "GN": 3,
+ "startSame": true,
+ "startLen": [
+  160,
+  160
+ ],
+ "startDiff": [],
+ "nullsM": 0,
+ "nullsX": 0,
+ "unmappedM": 0,
+ "unmappedX": 0,
+ "pushes": [
+  31,
+  32
+ ],
+ "firstPush": 25,
+ "atFirst": {
+  "M": {
+   "v": "s:主軸を任された打者の5タコは、チームにとって致命的だ。",
+   "cands": [
+    "s:主軸を任された打者の5タコは、チームにとって致命的だ。",
+    "s:主軸の沈黙は、そのまま得点力不足につながる。"
+   ],
+   "ka": 160
+  },
+  "X": {
+   "v": "s:主軸の沈黙は、そのまま得点力不足につながる。",
+   "cands": [
+    "s:主軸を任された打者の5タコは、チームにとって致命的だ。",
+    "s:主軸の沈黙は、そのまま得点力不足につながる。"
+   ],
+   "ka": 160
+  }
+ },
+ "crs": {
+  "M": [
+   {
+    "done": 24,
+    "L": [
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.37
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.247
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.391
+     },
+     {
+      "k": "g_sayonara",
+      "r": 24,
+      "sc": 52.893
+     },
+     {
+      "k": "g_gowari",
+      "r": 24,
+      "sc": 37.373
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 46.87
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.459
+     },
+     {
+      "k": "sayonara",
+      "r": 24,
+      "sc": 49.185
+     },
+     {
+      "k": "g12_sweep",
+      "r": 24,
+      "sc": 42.95
+     },
+     {
+      "k": "g12_500",
+      "r": 24,
+      "sc": 49.989
+     },
+     {
+      "k": "g_kantou",
+      "r": 24,
+      "sc": 37.989
+     },
+     {
+      "k": "g_gyaku",
+      "r": 24,
+      "sc": 55.961
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43.154
+     },
+     {
+      "k": "gyakuten",
+      "r": 24,
+      "sc": 56.852
+     },
+     {
+      "k": "keitou",
+      "r": 24,
+      "sc": 45.533
+     },
+     {
+      "k": "b12_slugdry",
+      "r": 24,
+      "sc": 42.827
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 40.127
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.7
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 48.836
+     },
+     {
+      "k": "g12_hrstreak",
+      "r": 24,
+      "sc": 67.263
+     },
+     {
+      "k": "jimetsu",
+      "r": 24,
+      "sc": 47.848
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 33.485
+     },
+     {
+      "k": "assho",
+      "r": 24,
+      "sc": 42.271
+     },
+     {
+      "k": "kosu",
+      "r": 24,
+      "sc": 30.882
+     },
+     {
+      "k": "g_hr3",
+      "r": 24,
+      "sc": 77.096
+     },
+     {
+      "k": "g_moda",
+      "r": 24,
+      "sc": 44.702
+     },
+     {
+      "k": "g_gs",
+      "r": 24,
+      "sc": 38.134
+     },
+     {
+      "k": "ko",
+      "r": 24,
+      "sc": 55.502
+     },
+     {
+      "k": "kanpai",
+      "r": 24,
+      "sc": 45.696
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.72
+     },
+     {
+      "k": "manrui",
+      "r": 24,
+      "sc": 36.339
+     },
+     {
+      "k": "sanpai",
+      "r": 24,
+      "sc": 78.713
+     },
+     {
+      "k": "toukai",
+      "r": 24,
+      "sc": 39.882
+     },
+     {
+      "k": "g12_rout",
+      "r": 24,
+      "sc": 43.09
+     },
+     {
+      "k": "g12_hrrain",
+      "r": 24,
+      "sc": 50.378
+     }
+    ]
+   }
+  ],
+  "X": [
+   {
+    "done": 24,
+    "L": [
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.37
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.247
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.391
+     },
+     {
+      "k": "g_sayonara",
+      "r": 24,
+      "sc": 52.893
+     },
+     {
+      "k": "g_gowari",
+      "r": 24,
+      "sc": 37.373
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 46.87
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.459
+     },
+     {
+      "k": "sayonara",
+      "r": 24,
+      "sc": 49.185
+     },
+     {
+      "k": "g12_sweep",
+      "r": 24,
+      "sc": 42.95
+     },
+     {
+      "k": "g12_500",
+      "r": 24,
+      "sc": 49.989
+     },
+     {
+      "k": "g_kantou",
+      "r": 24,
+      "sc": 37.989
+     },
+     {
+      "k": "g_gyaku",
+      "r": 24,
+      "sc": 55.961
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43.154
+     },
+     {
+      "k": "gyakuten",
+      "r": 24,
+      "sc": 56.852
+     },
+     {
+      "k": "keitou",
+      "r": 24,
+      "sc": 45.533
+     },
+     {
+      "k": "b12_slugdry",
+      "r": 24,
+      "sc": 42.827
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 40.127
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.7
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 48.836
+     },
+     {
+      "k": "g12_hrstreak",
+      "r": 24,
+      "sc": 67.263
+     },
+     {
+      "k": "jimetsu",
+      "r": 24,
+      "sc": 47.848
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 33.485
+     },
+     {
+      "k": "assho",
+      "r": 24,
+      "sc": 42.271
+     },
+     {
+      "k": "kosu",
+      "r": 24,
+      "sc": 30.882
+     },
+     {
+      "k": "g_hr3",
+      "r": 24,
+      "sc": 77.096
+     },
+     {
+      "k": "g_moda",
+      "r": 24,
+      "sc": 44.702
+     },
+     {
+      "k": "g_gs",
+      "r": 24,
+      "sc": 38.134
+     },
+     {
+      "k": "ko",
+      "r": 24,
+      "sc": 55.502
+     },
+     {
+      "k": "kanpai",
+      "r": 24,
+      "sc": 45.696
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.72
+     },
+     {
+      "k": "manrui",
+      "r": 24,
+      "sc": 36.339
+     },
+     {
+      "k": "sanpai",
+      "r": 24,
+      "sc": 78.713
+     },
+     {
+      "k": "toukai",
+      "r": 24,
+      "sc": 39.882
+     },
+     {
+      "k": "g12_rout",
+      "r": 24,
+      "sc": 43.09
+     },
+     {
+      "k": "g12_hrrain",
+      "r": 24,
+      "sc": 50.378
+     }
+    ]
+   }
+  ]
+ },
+ "draws": [
+  538,
+  526
+ ],
+ "firstDraw": 509,
+ "drawCtx": {
+  "M": [
+   {
+    "i": 506,
+    "ka": 25,
+    "v": 1034030299,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crObVerb<crObQ<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn"
+   },
+   {
+    "i": 507,
+    "ka": 25,
+    "v": 1509563769,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 508,
+    "ka": 25,
+    "v": 866459925,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 509,
+    "ka": 25,
+    "v": 1427860864,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crPost<crPost<crPost<crPost<crPost<crPost<crPost"
+   },
+   {
+    "i": 510,
+    "ka": 25,
+    "v": 2075269670,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaApply<crPost<crPost<crPost<crPost<crPost<crPost<g"
+   },
+   {
+    "i": 511,
+    "ka": 25,
+    "v": 1775432763,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaSyn<kaApply<crPost<crPost<crPost<crPost<crPost<crPost"
+   },
+   {
+    "i": 512,
+    "ka": 25,
+    "v": 413172676,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<KA_P</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:48235:1101<String.replace<kaSyn<kaApply<crPost<crPost<crPost"
+   }
+  ],
+  "X": [
+   {
+    "i": 506,
+    "ka": 25,
+    "v": 1034030299,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crObVerb<crObQ<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn"
+   },
+   {
+    "i": 507,
+    "ka": 25,
+    "v": 1509563769,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 508,
+    "ka": 25,
+    "v": 866459925,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 509,
+    "ka": 27,
+    "v": 505349168,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 510,
+    "ka": 27,
+    "v": 105642691,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 511,
+    "ka": 27,
+    "v": 1715215215,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 512,
+    "ka": 27,
+    "v": 1949124824,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   }
+  ]
+ },
+ "siteDiff": [
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<KA_P",
+   "M": 31,
+   "X": 29
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP",
+   "M": 62,
+   "X": 60
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaApply",
+   "M": 10,
+   "X": 9
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaSyn",
+   "M": 16,
+   "X": 13
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaMedia",
+   "M": 16,
+   "X": 12
+  }
+ ]
+}

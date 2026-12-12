@@ -1,0 +1,420 @@
+[
+ {
+  "n": 0,
+  "ks": [],
+  "done": 22,
+  "pend": 2,
+  "tag": "init",
+  "sDone": 22
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 24,
+  "pend": 4,
+  "tag": "afterRun g1 steps=null",
+  "sDone": 24
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 24,
+  "pend": 4,
+  "tag": "afterCommit g1",
+  "sDone": 24
+ },
+ {
+  "n": 10,
+  "ks": [
+   "gotako@24",
+   "senpan@24",
+   "b12_hrgap@24",
+   "g_sayonara@24",
+   "g_gowari@24",
+   "gotako@24",
+   "senpan@24",
+   "sayonara@24",
+   "g12_sweep@24",
+   "g12_500@24"
+  ],
+  "done": 24,
+  "pend": 3,
+  "tag": "afterRun g2 steps=null",
+  "sDone": 24
+ },
+ {
+  "n": 10,
+  "ks": [
+   "gotako@24",
+   "senpan@24",
+   "b12_hrgap@24",
+   "g_sayonara@24",
+   "g_gowari@24",
+   "gotako@24",
+   "senpan@24",
+   "sayonara@24",
+   "g12_sweep@24",
+   "g12_500@24"
+  ],
+  "done": 24,
+  "pend": 3,
+  "tag": "afterCommit g2",
+  "sDone": 24
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 25,
+  "pend": 2,
+  "tag": "afterRun g3 steps=null",
+  "sDone": 25
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 25,
+  "pend": 2,
+  "tag": "afterCommit g3",
+  "sDone": 25
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 26,
+  "pend": 1,
+  "tag": "afterRun g4 steps=null",
+  "sDone": 26
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 26,
+  "pend": 1,
+  "tag": "afterCommit g4",
+  "sDone": 26
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 28,
+  "pend": 1,
+  "tag": "afterRun g5 steps=null",
+  "sDone": 28
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 28,
+  "pend": 1,
+  "tag": "afterCommit g5",
+  "sDone": 28
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 29,
+  "pend": 3,
+  "tag": "afterRun g6 steps=null",
+  "sDone": 29
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 29,
+  "pend": 3,
+  "tag": "afterCommit g6",
+  "sDone": 29
+ },
+ {
+  "n": 7,
+  "ks": [
+   "tobu@29",
+   "gotako@29",
+   "gotako@29",
+   "senpan@29",
+   "setsukou@29",
+   "g_renshou@29",
+   "g12_roadS@29"
+  ],
+  "done": 29,
+  "pend": 2,
+  "tag": "afterRun g7 steps=null",
+  "sDone": 29
+ },
+ {
+  "n": 7,
+  "ks": [
+   "tobu@29",
+   "gotako@29",
+   "gotako@29",
+   "senpan@29",
+   "setsukou@29",
+   "g_renshou@29",
+   "g12_roadS@29"
+  ],
+  "done": 29,
+  "pend": 2,
+  "tag": "afterCommit g7",
+  "sDone": 29
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 30,
+  "pend": 1,
+  "tag": "afterRun g8 steps=null",
+  "sDone": 30
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 30,
+  "pend": 1,
+  "tag": "afterCommit g8",
+  "sDone": 30
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 31,
+  "pend": 2,
+  "tag": "afterRun g9 steps=null",
+  "sDone": 31
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 31,
+  "pend": 2,
+  "tag": "afterCommit g9",
+  "sDone": 31
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 32,
+  "pend": 1,
+  "tag": "afterRun g10 steps=null",
+  "sDone": 32
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 32,
+  "pend": 1,
+  "tag": "afterCommit g10",
+  "sDone": 32
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 33,
+  "pend": 3,
+  "tag": "afterRun g11 steps=null",
+  "sDone": 33
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 33,
+  "pend": 3,
+  "tag": "afterCommit g11",
+  "sDone": 33
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 34,
+  "pend": 2,
+  "tag": "afterRun g12 steps=null",
+  "sDone": 34
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 34,
+  "pend": 2,
+  "tag": "afterCommit g12",
+  "sDone": 34
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 35,
+  "pend": 1,
+  "tag": "afterRun g13 steps=null",
+  "sDone": 35
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 35,
+  "pend": 1,
+  "tag": "afterCommit g13",
+  "sDone": 35
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 36,
+  "pend": 2,
+  "tag": "afterRun g14 steps=null",
+  "sDone": 36
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 36,
+  "pend": 2,
+  "tag": "afterCommit g14",
+  "sDone": 36
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 37,
+  "pend": 1,
+  "tag": "afterRun g15 steps=null",
+  "sDone": 37
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 37,
+  "pend": 1,
+  "tag": "afterCommit g15",
+  "sDone": 37
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 38,
+  "pend": 2,
+  "tag": "afterRun g16 steps=null",
+  "sDone": 38
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 38,
+  "pend": 2,
+  "tag": "afterCommit g16",
+  "sDone": 38
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 39,
+  "pend": 1,
+  "tag": "afterRun g17 steps=null",
+  "sDone": 39
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 39,
+  "pend": 1,
+  "tag": "afterCommit g17",
+  "sDone": 39
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 40,
+  "pend": 2,
+  "tag": "afterRun g18 steps=null",
+  "sDone": 40
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 40,
+  "pend": 2,
+  "tag": "afterCommit g18",
+  "sDone": 40
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 42,
+  "pend": 4,
+  "tag": "afterRun g19 steps=null",
+  "sDone": 42
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 42,
+  "pend": 4,
+  "tag": "afterCommit g19",
+  "sDone": 42
+ },
+ {
+  "n": 1,
+  "ks": [
+   "senpan@42"
+  ],
+  "done": 42,
+  "pend": 3,
+  "tag": "afterRun g20 steps=null",
+  "sDone": 42
+ },
+ {
+  "n": 1,
+  "ks": [
+   "senpan@42"
+  ],
+  "done": 42,
+  "pend": 3,
+  "tag": "afterCommit g20",
+  "sDone": 42
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 43,
+  "pend": 2,
+  "tag": "afterRun g21 steps=null",
+  "sDone": 43
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 43,
+  "pend": 2,
+  "tag": "afterCommit g21",
+  "sDone": 43
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 44,
+  "pend": 1,
+  "tag": "afterRun g22 steps=null",
+  "sDone": 44
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 44,
+  "pend": 1,
+  "tag": "afterCommit g22",
+  "sDone": 44
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 45,
+  "pend": 2,
+  "tag": "afterRun g23 steps=null",
+  "sDone": 45
+ },
+ {
+  "n": 0,
+  "ks": [],
+  "done": 45,
+  "pend": 2,
+  "tag": "afterCommit g23",
+  "sDone": 45
+ }
+]

@@ -1,0 +1,274 @@
+{
+ "res/F2096.json": {
+  "done": true,
+  "totalTries": 10000,
+  "sec": 12430,
+  "at1000": {
+   "tries": 1000,
+   "heapMB": 184.9,
+   "rssMB": 1252.1,
+   "sec": 1145
+  },
+  "at3000": {
+   "tries": 2931,
+   "heapMB": 207.4,
+   "rssMB": 602.9,
+   "sec": 3624
+  },
+  "at5000": {
+   "tries": 4904,
+   "heapMB": 193.3,
+   "rssMB": 1213.5,
+   "sec": 6222
+  },
+  "at10000": {
+   "tries": 10000,
+   "heapMB": 194.8,
+   "rssMB": 1360.1,
+   "sec": 12430
+  },
+  "maxRssMB": 1450.2,
+  "peakRssMB": 1414.3,
+  "errors": 0,
+  "errorRows": 0,
+  "heapSlope100": 0.00129,
+  "rssSlope100": 0.01666,
+  "heapSlope100_1000": 0.02996,
+  "heapSlope1000_end": 0.00038,
+  "heapMin": 157.9,
+  "heapMax": 200,
+  "camps": [
+   {
+    "k": 0,
+    "seed": 777,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 2931,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 1,
+    "seed": 778,
+    "status": "blocked",
+    "result": null,
+    "tries": 1273,
+    "games": 57,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 2,
+    "seed": 779,
+    "status": "partial",
+    "result": "achievedHard",
+    "tries": 857,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 3,
+    "seed": 780,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 2081,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 4,
+    "seed": 781,
+    "status": "partial",
+    "result": "achievedHard",
+    "tries": 499,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 5,
+    "seed": 782,
+    "status": "blocked",
+    "result": null,
+    "tries": 144,
+    "games": 6,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 6,
+    "seed": 783,
+    "status": "blocked",
+    "result": null,
+    "tries": 555,
+    "games": 41,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 7,
+    "seed": 784,
+    "status": "blocked",
+    "result": null,
+    "tries": 86,
+    "games": 5,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 8,
+    "seed": 785,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 1288,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 9,
+    "seed": 786,
+    "status": "blocked",
+    "result": null,
+    "tries": 74,
+    "games": 32,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 10,
+    "seed": 787,
+    "status": "blocked",
+    "result": null,
+    "tries": 212,
+    "games": 99,
+    "verify": true,
+    "last": true
+   }
+  ]
+ },
+ "res/F1024.json": {
+  "done": false,
+  "totalTries": 8626,
+  "sec": 12361,
+  "at1000": {
+   "tries": 1000,
+   "heapMB": 183.2,
+   "rssMB": 772.7,
+   "sec": 1354
+  },
+  "at3000": {
+   "tries": 2931,
+   "heapMB": 206.4,
+   "rssMB": 597.1,
+   "sec": 4237
+  },
+  "at5000": {
+   "tries": 4904,
+   "heapMB": 191.8,
+   "rssMB": 792.1,
+   "sec": 7100
+  },
+  "at10000": {
+   "tries": 8626,
+   "heapMB": 184.7,
+   "rssMB": 804.6,
+   "sec": 12361
+  },
+  "maxRssMB": 892.4,
+  "peakRssMB": 843.8,
+  "errors": 0,
+  "errorRows": 0,
+  "heapSlope100": 0.00116,
+  "rssSlope100": 0.01219,
+  "heapSlope100_1000": 0.02982,
+  "heapSlope1000_end": -0.00014,
+  "heapMin": 156.8,
+  "heapMax": 197.3,
+  "camps": [
+   {
+    "k": 0,
+    "seed": 777,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 2931,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 1,
+    "seed": 778,
+    "status": "blocked",
+    "result": null,
+    "tries": 1273,
+    "games": 57,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 2,
+    "seed": 779,
+    "status": "partial",
+    "result": "achievedHard",
+    "tries": 857,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 3,
+    "seed": 780,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 2081,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 4,
+    "seed": 781,
+    "status": "partial",
+    "result": "achievedHard",
+    "tries": 499,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 5,
+    "seed": 782,
+    "status": "blocked",
+    "result": null,
+    "tries": 144,
+    "games": 6,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 6,
+    "seed": 783,
+    "status": "blocked",
+    "result": null,
+    "tries": 555,
+    "games": 41,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   },
+   {
+    "k": 7,
+    "seed": 784,
+    "status": "blocked",
+    "result": null,
+    "tries": 86,
+    "games": 5,
+    "verify": "NO_CAMPAIGN",
+    "last": false
+   }
+  ]
+ }
+}

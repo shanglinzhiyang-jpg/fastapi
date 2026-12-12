@@ -1,0 +1,674 @@
+{
+ "dir": "t6/C",
+ "GN": 3,
+ "startSame": true,
+ "startLen": [
+  160,
+  160
+ ],
+ "startDiff": [],
+ "nullsM": 0,
+ "nullsX": 0,
+ "unmappedM": 0,
+ "unmappedX": 0,
+ "pushes": [
+  31,
+  32
+ ],
+ "firstPush": 25,
+ "atFirst": {
+  "M": {
+   "v": "s:主軸を任された打者の5タコは、チームにとって致命的だ。",
+   "cands": [
+    "s:主軸を任された打者の5タコは、チームにとって致命的だ。",
+    "s:主軸の沈黙は、そのまま得点力不足につながる。"
+   ],
+   "ka": 160
+  },
+  "X": {
+   "v": "s:主軸の沈黙は、そのまま得点力不足につながる。",
+   "cands": [
+    "s:主軸を任された打者の5タコは、チームにとって致命的だ。",
+    "s:主軸の沈黙は、そのまま得点力不足につながる。"
+   ],
+   "ka": 160
+  }
+ },
+ "crs": {
+  "M": [
+   {
+    "done": 24,
+    "L": [
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.37
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.247
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.391
+     },
+     {
+      "k": "g_sayonara",
+      "r": 24,
+      "sc": 52.893
+     },
+     {
+      "k": "g_gowari",
+      "r": 24,
+      "sc": 37.373
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 46.87
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.459
+     },
+     {
+      "k": "sayonara",
+      "r": 24,
+      "sc": 49.185
+     },
+     {
+      "k": "g12_sweep",
+      "r": 24,
+      "sc": 42.95
+     },
+     {
+      "k": "g12_500",
+      "r": 24,
+      "sc": 49.989
+     },
+     {
+      "k": "g_kantou",
+      "r": 24,
+      "sc": 37.989
+     },
+     {
+      "k": "g_gyaku",
+      "r": 24,
+      "sc": 55.961
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43.154
+     },
+     {
+      "k": "gyakuten",
+      "r": 24,
+      "sc": 56.852
+     },
+     {
+      "k": "keitou",
+      "r": 24,
+      "sc": 45.533
+     },
+     {
+      "k": "b12_slugdry",
+      "r": 24,
+      "sc": 42.827
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 40.127
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.7
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 48.836
+     },
+     {
+      "k": "g12_hrstreak",
+      "r": 24,
+      "sc": 67.263
+     },
+     {
+      "k": "jimetsu",
+      "r": 24,
+      "sc": 47.848
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 33.485
+     },
+     {
+      "k": "assho",
+      "r": 24,
+      "sc": 42.271
+     },
+     {
+      "k": "kosu",
+      "r": 24,
+      "sc": 30.882
+     },
+     {
+      "k": "g_hr3",
+      "r": 24,
+      "sc": 77.096
+     },
+     {
+      "k": "g_moda",
+      "r": 24,
+      "sc": 44.702
+     },
+     {
+      "k": "g_gs",
+      "r": 24,
+      "sc": 38.134
+     },
+     {
+      "k": "ko",
+      "r": 24,
+      "sc": 55.502
+     },
+     {
+      "k": "kanpai",
+      "r": 24,
+      "sc": 45.696
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.72
+     },
+     {
+      "k": "manrui",
+      "r": 24,
+      "sc": 36.339
+     },
+     {
+      "k": "sanpai",
+      "r": 24,
+      "sc": 78.713
+     },
+     {
+      "k": "toukai",
+      "r": 24,
+      "sc": 39.882
+     },
+     {
+      "k": "g12_rout",
+      "r": 24,
+      "sc": 43.09
+     },
+     {
+      "k": "g12_hrrain",
+      "r": 24,
+      "sc": 50.378
+     }
+    ]
+   }
+  ],
+  "X": [
+   {
+    "done": 24,
+    "L": [
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.37
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.247
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.391
+     },
+     {
+      "k": "g_sayonara",
+      "r": 24,
+      "sc": 52.893
+     },
+     {
+      "k": "g_gowari",
+      "r": 24,
+      "sc": 37.373
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 46.87
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 47.459
+     },
+     {
+      "k": "sayonara",
+      "r": 24,
+      "sc": 49.185
+     },
+     {
+      "k": "g12_sweep",
+      "r": 24,
+      "sc": 42.95
+     },
+     {
+      "k": "g12_500",
+      "r": 24,
+      "sc": 49.989
+     },
+     {
+      "k": "g_kantou",
+      "r": 24,
+      "sc": 37.989
+     },
+     {
+      "k": "g_gyaku",
+      "r": 24,
+      "sc": 55.961
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43.154
+     },
+     {
+      "k": "gyakuten",
+      "r": 24,
+      "sc": 56.852
+     },
+     {
+      "k": "keitou",
+      "r": 24,
+      "sc": 45.533
+     },
+     {
+      "k": "b12_slugdry",
+      "r": 24,
+      "sc": 42.827
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 40.127
+     },
+     {
+      "k": "senpan",
+      "r": 24,
+      "sc": 43
+     },
+     {
+      "k": "b12_hrgap",
+      "r": 24,
+      "sc": 40.7
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 48.836
+     },
+     {
+      "k": "g12_hrstreak",
+      "r": 24,
+      "sc": 67.263
+     },
+     {
+      "k": "jimetsu",
+      "r": 24,
+      "sc": 47.848
+     },
+     {
+      "k": "g12_formula",
+      "r": 24,
+      "sc": 33.485
+     },
+     {
+      "k": "assho",
+      "r": 24,
+      "sc": 42.271
+     },
+     {
+      "k": "kosu",
+      "r": 24,
+      "sc": 30.882
+     },
+     {
+      "k": "g_hr3",
+      "r": 24,
+      "sc": 77.096
+     },
+     {
+      "k": "g_moda",
+      "r": 24,
+      "sc": 44.702
+     },
+     {
+      "k": "g_gs",
+      "r": 24,
+      "sc": 38.134
+     },
+     {
+      "k": "ko",
+      "r": 24,
+      "sc": 55.502
+     },
+     {
+      "k": "kanpai",
+      "r": 24,
+      "sc": 45.696
+     },
+     {
+      "k": "gotako",
+      "r": 24,
+      "sc": 33.72
+     },
+     {
+      "k": "manrui",
+      "r": 24,
+      "sc": 36.339
+     },
+     {
+      "k": "sanpai",
+      "r": 24,
+      "sc": 78.713
+     },
+     {
+      "k": "toukai",
+      "r": 24,
+      "sc": 39.882
+     },
+     {
+      "k": "g12_rout",
+      "r": 24,
+      "sc": 43.09
+     },
+     {
+      "k": "g12_hrrain",
+      "r": 24,
+      "sc": 50.378
+     }
+    ]
+   }
+  ]
+ },
+ "postFirst": 7,
+ "postCtx": {
+  "M": [
+   {
+    "kind": "g12_formula",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": true,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1,\"k68_2b3\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 5,
+    "mine": 1,
+    "ret": true
+   },
+   {
+    "kind": "gyakuten",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": true,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1,\"k68_2b3\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 5,
+    "ret": true
+   },
+   {
+    "kind": "gotako",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": false,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 4,
+    "mine": false,
+    "ret": true
+   },
+   {
+    "kind": "ko",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": true,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1,\"k68_2b3\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 5,
+    "mine": false,
+    "ret": true
+   },
+   {
+    "kind": "k68_back",
+    "game": false,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": false,
+    "today": "{\"d\":12,\"n\":0,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1},\"ng\":0}",
+    "force": 0,
+    "pri": 4,
+    "mine": false,
+    "ret": true
+   }
+  ],
+  "X": [
+   {
+    "kind": "g12_formula",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": true,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1,\"k68_2b3\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 5,
+    "mine": 1,
+    "ret": true
+   },
+   {
+    "kind": "gyakuten",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": true,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1,\"k68_2b3\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 5,
+    "ret": true
+   },
+   {
+    "kind": "gotako",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": false,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1,\"k68_back\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 4,
+    "mine": false,
+    "ret": true
+   },
+   {
+    "kind": "ko",
+    "game": true,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": true,
+    "today": "{\"d\":12,\"n\":3,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1,\"k68_2b3\":1},\"ng\":7}",
+    "force": 0,
+    "pri": 5,
+    "mine": false,
+    "ret": true
+   },
+   {
+    "kind": "k68_back",
+    "game": false,
+    "crGame": "assho,b12_acelost,b12_hrdry,b12_hrgap,b12_lateL,b12_outhit,b12_slugdry,bigin,boutou,datsusan,enchou,enjo,furusu,g12_500,g12_ace,g12_c4first,g12_duel,g12_extra,g12_formula,g12_homeS,g12_hrend,g12_hrrain,g12_hrstreak,g12_late,g12_nemesis,g12_relay,g12_roadS,g12_rout,g12_slugend,g12_sweep,g12_winN,g_cycle,g_dasshin,g_first,g_firsthr,g_gowari,g_gs,g_gyaku,g_hr3,g_kanpu,g_kantou,g_moda,g_nohit,g_renshou,g_sayonara,g_stop,gotako,gowari,gyakuten,hatsuhr,hatsushori,hikiwake,hinda,homels,jakkata,jimetsu,k68_1hit,k68_1hw,k68_2b3,k68_3b2,k68_3hr,k68_allob,k68_cycl,k68_hits,k68_hr3l,k68_hr4,k68_inn,k68_kk,k68_lead,k68_long,k68_madd,k68_maikai,k68_rbig,k68_sb4,k68_t20,k68_xhr,k68_zenin,k69_a007,k69_a014,k69_a015,k69_a023,k69_a024,k69_a036,k69_a038,k69_a052,k69_a056,k69_a058,k69_b025,k69_c006,k69_c007,k69_c016,k69_c019,k69_c034,k69_c067,k69_c070,k69_d002,k69_d012,k69_d013,k69_d016,k69_d039,k69_d053,k69_e011,k69_e018,k69_e032,k69_e038,k69_e046,k69_e050,k69_e051,k69_e061,k69_e062,k69_e068,k69_i018,k69_i038,k69_l066,k69_m016,k69_m024,k69_n002,k69_n006,k69_n012,k69_n021,k69_n023,k69_o006,k69_o015,k69_o022,k69_o026,k69_o027,k69_p034,k69_p038,k69_q012,k69_q024,k69_s001,k69_x_ph2rbi,k90block,k90call,k90callx,k90lead,k92mur_hr,kaimaku,kamo,kanpai,kanpu,kantou,keitou,ko,kosu,maikai,manrui,mikoroshi,nonono,rantou,reifu,renpai,sanpai,sayonara,senpan,sesshu,setsukou,sutamen,taijou,tobu,toukai,yonban,yonshin,zenin",
+    "CR_DAY": 12,
+    "gday": 12,
+    "gIsCur": false,
+    "today": "{\"d\":12,\"n\":0,\"k\":{\"k68_3hr\":1,\"slump\":1,\"k25hero\":1,\"ritsudatsu\":1,\"k68_inn\":1,\"k68_car\":1,\"ph_hrpace\":1,\"ph_xg_hot\":1,\"k25sen\":1,\"k25let\":1,\"k26pre\":1,\"k27data\":1,\"k69_e062\":1,\"k69_f003\":1,\"k69_o026\":1,\"k69_j055\":1,\"k69_d039\":1,\"k69_e038\":1,\"k69_l052\":1,\"k69_e068\":1,\"k89fix\":1,\"k68_allob\":1},\"ng\":0}",
+    "force": 0,
+    "pri": 4,
+    "mine": false,
+    "ret": true
+   }
+  ]
+ },
+ "postN": [
+  10,
+  10
+ ],
+ "draws": [
+  538,
+  526
+ ],
+ "firstDraw": 509,
+ "drawCtx": {
+  "M": [
+   {
+    "i": 506,
+    "ka": 25,
+    "v": 1034030299,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crObVerb<crObQ<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn"
+   },
+   {
+    "i": 507,
+    "ka": 25,
+    "v": 1509563769,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 508,
+    "ka": 25,
+    "v": 866459925,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 509,
+    "ka": 25,
+    "v": 1427860864,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crPost<crPost<crPost<crPost<crPost<crPost<crPost"
+   },
+   {
+    "i": 510,
+    "ka": 25,
+    "v": 2075269670,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaApply<crPost<crPost<crPost<crPost<crPost<crPost<g"
+   },
+   {
+    "i": 511,
+    "ka": 25,
+    "v": 1775432763,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaSyn<kaApply<crPost<crPost<crPost<crPost<crPost<crPost"
+   },
+   {
+    "i": 512,
+    "ka": 25,
+    "v": 413172676,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<KA_P</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:48235:1101<String.replace<kaSyn<kaApply<crPost<crPost<crPost"
+   }
+  ],
+  "X": [
+   {
+    "i": 506,
+    "ka": 25,
+    "v": 1034030299,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crObVerb<crObQ<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn"
+   },
+   {
+    "i": 507,
+    "ka": 25,
+    "v": 1509563769,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 508,
+    "ka": 25,
+    "v": 866459925,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crGotako</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13898:43</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 509,
+    "ka": 27,
+    "v": 505349168,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 510,
+    "ka": 27,
+    "v": 105642691,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 511,
+    "ka": 27,
+    "v": 1715215215,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   },
+   {
+    "i": 512,
+    "ka": 27,
+    "v": 1949124824,
+    "st": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP<crKO</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13888:101</tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:13481:122<k29With<Object.fn<critRound<critRound"
+   }
+  ]
+ },
+ "siteDiff": [
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<KA_P",
+   "M": 31,
+   "X": 29
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<crP",
+   "M": 62,
+   "X": 60
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaApply",
+   "M": 10,
+   "X": 9
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaSyn",
+   "M": 16,
+   "X": 13
+  },
+  {
+   "k": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/engine.js:105454:129<RND<kaMedia",
+   "M": 16,
+   "X": 12
+  }
+ ]
+}
