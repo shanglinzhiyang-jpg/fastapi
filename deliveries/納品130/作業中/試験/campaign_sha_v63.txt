@@ -1,0 +1,2 @@
+86bfcd2d07768f725b73af084f8c3ae54bab708ba07db96c2a6347a88400bd13  /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/headless-campaign.js
+faa98755f8d4dbf1d949403c872437194698411b6cd54a0a3a177908545f93cf  /tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/headless174f/ai-campaign.js

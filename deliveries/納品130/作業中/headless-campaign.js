@@ -517,10 +517,15 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
      モデルは「先の試合でも k 回ずつ試す」と見こんでいるので、いまの試合でも同じだけ選ぶ（見こみと実際の選び方を合わせる） */
   P._cmpThr = function (C, MD, gi, recs, k) { const R = recs.length > 600 ? recs.slice(recs.length - 600) : recs; if (R.length < Math.max(20, k)) return null; /* 記録が k 回より少ないと、上から 1/k は測れない */ const v = R.map(r => scal(this._cmpScore(C, MD, gi, r.f, null))).sort((a, b) => b - a); return v[Math.min(v.length - 1, Math.floor(v.length / Math.max(1, k)))]; };
   P._cmpFeats = function (GR) { return this._cmpCC.map(c => { try { return c.f(GR); } catch (e) { return null; } }); };
+  /* v6.3：試合を試す前に、いまの状態を、試行の写し（trialBegin で取ったもの）から必ず戻す。
+     エンジンの記事の文は、確定したままの状態（作りなおしていないもの）で走らせたときと、写しから戻した状態（JSON から作りなおしたもの）で走らせたときで変わることがある
+     （試合の結果・乱数・成績は同じ。納品130 の調べ：res6/news_leak*）。1回目の試行も2回目からと同じ形で走らせ、元の実行・作りなおし・止めて再開した実行をそろえる。
+     fresh の印のない前の版のキャンペーン（v6.2 まで）は、前と同じ動き（1回目の試行は戻さずに走らせる）のままにする */
+  P._cmpFresh = function () { const T = this._trial; if (T && !T.dirty) T.dirty = true; };
   /* 1回試す */
   P._cmpTry = async function (C) {
     const gi = C.gi, cur = C.cur, t = cur.t + 1, seed = this._cmpSeed(C, gi, t), t0 = process.hrtime.bigint();
-    this._cmpBufNew(C.my); let r; try { r = await this.trialRun({ games: 1, seed }); } finally { }
+    if (C.fresh === 1) this._cmpFresh(); this._cmpBufNew(C.my); let r; try { r = await this.trialRun({ games: 1, seed }); } finally { }
     cur.t = t; C.used.tries++; this._cmpLastSeed = seed; const ms = Number(process.hrtime.bigint() - t0) / 1e6; C.used.tryMs += ms;
     if (!r.ok) { C.used.errors++; cur.errs++; C.errorsSeen = (C.errorsSeen || []).concat([{ game: gi + 1, try: t, seed, error: r.error }]).slice(-20); return null; }
     const GR = this._cmpGR(C, this._cmpBase0); this._cmpBuf = null; if (!GR) { cur.noGame = (cur.noGame || 0) + 1; return { noGame: true }; }
@@ -531,7 +536,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   P._cmpCommit = async function (C, best, how) {
     let rebuilt = false, GR = null;
     const sameLive = this._cmpLastSeed === best.seed && this._trial && this._trial.dirty && C.spec.verifyCommit !== 'always';
-    if (!sameLive) { this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: best.seed }); C.used.rebuilds++; if (!r.ok) throw bad('REPLAY_FAILED', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を作りなおせなかった：${r.error && r.error.message}`); GR = this._cmpGR(C, this._cmpBase0); this._cmpBuf = null; rebuilt = true; if (!GR || GR.sig !== best.sig) { C.replayMismatch = (C.replayMismatch || 0) + 1; throw bad('REPLAY_MISMATCH', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を同じ種で作りなおしたら、記録が違った（確定しない）`, { game: C.gi + 1, try: best.t, seed: best.seed }); } }
+    if (!sameLive) { if (C.fresh === 1) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: best.seed }); C.used.rebuilds++; if (!r.ok) throw bad('REPLAY_FAILED', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を作りなおせなかった：${r.error && r.error.message}`); GR = this._cmpGR(C, this._cmpBase0); this._cmpBuf = null; rebuilt = true; if (!GR || GR.sig !== best.sig) { C.replayMismatch = (C.replayMismatch || 0) + 1; throw bad('REPLAY_MISMATCH', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を同じ種で作りなおしたら、記録が違った（確定しない）`, { game: C.gi + 1, try: best.t, seed: best.seed }); } }
     else GR = best.GR;
     await this.trialCommit({});
     const gi = C.gi, CC = this._cmpCC, f = best.f;
@@ -566,6 +571,8 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   P._cmpBetterNaive = (a, b) => { if (!b) return true; if (a.sc.adm !== b.sc.adm) return a.sc.adm; if (a.w.have !== b.w.have) return a.w.have > b.w.have; return false; };
   /* 本体のループ：期間が終わる・止める（予算・時間・メモリ・頼まれた・HARD を守れない）まで */
   P._cmpLoop = async function (C, lim = {}) {
+    /* 始める・進める・再開するときは、その前に残った止める頼み（PAUSE ファイル）を消す。動いている間に置かれた PAUSE だけで止まる */
+    if (C.dir) { try { fs.unlinkSync(path.join(C.dir, 'PAUSE')); } catch (e) { } }
     const t0 = nowMs(), startTries = C.used.tries, startGames = C.gi; let stop = null; this._cmpRunT0 = t0; C.status = 'running'; C.stop = null; this._cmpPauseReq = false;
     let sigH = null; if (C.spec.signals) { sigH = () => { this._cmpPauseReq = true; }; process.on('SIGTERM', sigH); process.on('SIGINT', sigH); }
     const deadline = (lim.timeLimitSec || C.spec.timeLimitSec) ? t0 + 1000 * num(lim.timeLimitSec || C.spec.timeLimitSec) : null;
@@ -631,7 +638,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   // ---------------------------------------------------------------------------------------------
   P._cmpSetup = function (A) {
     const Z = this._cmpNormalize(A); this._cmpZ = Z; this._cmpHooks(); const { conds, issues } = this._cmpCompile(Z); Z.issues.push(...issues); this._cmpCC = conds;
-    const C = { format: FORMAT, version: VERSION, id: A.id || `cmp-${Z.spec.seed.toString(16)}`, created: this._cmpIso(), engine: this.engineMeta ? this.engineMeta.sha256 : null, spec: Z.spec, my: Z.my, year: Z.year, lg: Z.lg, G: Z.G, sched: Z.sched, until: Z.until || null, gi: 0, st: conds.map(c => this._cmpSt0(c, Z)), used: { tries: 0, rebuilds: 0, errors: 0, ms: 0, tryMs: 0 }, pool: [], poolSeq: 0, ledger: [], cur: null, status: 'new', mem: { maxRss: 0, maxHeap: 0, gc: 0 } };
+    const C = { format: FORMAT, version: VERSION, id: A.id || `cmp-${Z.spec.seed.toString(16)}`, created: this._cmpIso(), engine: this.engineMeta ? this.engineMeta.sha256 : null, spec: Z.spec, my: Z.my, year: Z.year, lg: Z.lg, G: Z.G, sched: Z.sched, until: Z.until || null, gi: 0, st: conds.map(c => this._cmpSt0(c, Z)), used: { tries: 0, rebuilds: 0, errors: 0, ms: 0, tryMs: 0 }, pool: [], poolSeq: 0, ledger: [], cur: null, status: 'new', mem: { maxRss: 0, maxHeap: 0, gc: 0 }, fresh: 1 };
     const fe = this._cmpFeasible(Z, conds, C); return { Z, C, fe };
   };
   P.campaignPlan = async function (A = {}) {
@@ -695,7 +702,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     const st = S.st[C.my] || [], b0 = C.base0.st, L = C.ledger; const tW = L.filter(x => x.res === 'W').length, tL = L.filter(x => x.res === 'L').length, tD = L.filter(x => x.res === 'D').length, tRS = L.reduce((a, x) => a + x.rs, 0), tRA = L.reduce((a, x) => a + x.ra, 0);
     add('team.standings', st[0] - b0[0] === tW && st[1] - b0[1] === tL && st[2] - b0[2] === tD && st[3] - b0[3] === tRS && st[4] - b0[4] === tRA, { official: [st[0] - b0[0], st[1] - b0[1], st[2] - b0[2], st[3] - b0[3], st[4] - b0[4]], ledger: [tW, tL, tD, tRS, tRA] });
     // ログ：期間の試合の得点・相手
-    const logs = S.log.filter(e => e && e.k === 'R').slice(-L.length); add('log.games', logs.length === L.length && logs.every((e, k) => e.s[0] === L[k].rs && e.s[1] === L[k].ra && e.o === L[k].opp && e.r === L[k].round), { log: logs.length, ledger: L.length });
+    const logs = L.length ? S.log.filter(e => e && e.k === 'R').slice(-L.length) : []; add('log.games', logs.length === L.length && logs.every((e, k) => e.s[0] === L[k].rs && e.s[1] === L[k].ra && e.o === L[k].opp && e.r === L[k].round), { log: logs.length, ledger: L.length });
     // 条件の値：記録から計算しなおす
     let mism = 0; const det = [];
     for (let i = 0; i < CC.length; i++) { const c = CC[i]; let v = null, w = null;
@@ -716,7 +723,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     if (A.replay) { if (!C.dir || !C.init) throw bad('BAD_ARGS', 'replay には区切りのフォルダ（始める前の状態）が要ります');
       const liveSha = sha(this._cmpStateText()), hold = this._snapAll({ compact: 'ext' }), holdC = this._camp, holdCC = this._cmpCC, rep = { games: 0, mismatch: [] };
       try { this._cmpLoadStateText(this._cmpReadState(C.dir, C.init)); const C2 = { ...C, settings: { backup: C.settings.backup } }; this._cmpSettingsApply(C2);
-        for (const g of C.ledger) { this.trialBegin({}); const base = this._cmpBase(C2); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: g.seed }); const GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; if (!GR || GR.sig !== g.sig) rep.mismatch.push(g.g); await this.trialCommit({}); rep.games++; }
+        rep.mode = C.fresh === 1 ? 'fresh' : 'v6-mirror'; for (const g of C.ledger) { this.trialBegin({}); const base = this._cmpBase(C2); if (C.fresh === 1 || num(g.try) > 1 || g.rebuilt) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: g.seed }); const GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; if (!GR || GR.sig !== g.sig) rep.mismatch.push(g.g); await this.trialCommit({}); rep.games++; }
         if (C.settings && C.settings.restored) this._cmpSettingsRestore({ settings: { backup: C.settings.backup } });
         rep.finalState = sha(this._cmpStateText()); }
       catch (e) { rep.error = String(e.message || e); }

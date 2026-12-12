@@ -1,0 +1,11 @@
+{
+ "shallowN": false,
+ "shallowS": false,
+ "shallowG": false,
+ "undefKeys": {
+  "G": [],
+  "N": [],
+  "S": []
+ },
+ "undef": false
+}

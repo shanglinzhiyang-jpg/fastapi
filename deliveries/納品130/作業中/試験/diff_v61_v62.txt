@@ -1,0 +1,3 @@
+568a569,570
+>     /* 始める・進める・再開するときは、その前に残った止める頼み（PAUSE ファイル）を消す。動いている間に置かれた PAUSE だけで止まる */
+>     if (C.dir) { try { fs.unlinkSync(path.join(C.dir, 'PAUSE')); } catch (e) { } }

@@ -1,0 +1,1 @@
+{"period":{"games":1},"maxTries":30,"perGameMax":30,"seed":778,"conditions":[{"id":"r1","tier":"HARD","type":"team","stat":"RS","op":"ge","value":25}]}

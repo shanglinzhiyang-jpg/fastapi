@@ -1,0 +1,22 @@
+519a520,524
+>   /* v6.3：試合を試す前に、いまの状態を、試行の写し（trialBegin で取ったもの）から必ず戻す。
+>      エンジンの記事の文は、確定したままの状態（作りなおしていないもの）で走らせたときと、写しから戻した状態（JSON から作りなおしたもの）で走らせたときで変わることがある
+>      （試合の結果・乱数・成績は同じ。納品130 の調べ：res6/news_leak*）。1回目の試行も2回目からと同じ形で走らせ、元の実行・作りなおし・止めて再開した実行をそろえる。
+>      fresh の印のない前の版のキャンペーン（v6.2 まで）は、前と同じ動き（1回目の試行は戻さずに走らせる）のままにする */
+>   P._cmpFresh = function () { const T = this._trial; if (T && !T.dirty) T.dirty = true; };
+523c528
+<     this._cmpBufNew(C.my); let r; try { r = await this.trialRun({ games: 1, seed }); } finally { }
+---
+>     if (C.fresh === 1) this._cmpFresh(); this._cmpBufNew(C.my); let r; try { r = await this.trialRun({ games: 1, seed }); } finally { }
+534c539
+<     if (!sameLive) { this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: best.seed }); C.used.rebuilds++; if (!r.ok) throw bad('REPLAY_FAILED', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を作りなおせなかった：${r.error && r.error.message}`); GR = this._cmpGR(C, this._cmpBase0); this._cmpBuf = null; rebuilt = true; if (!GR || GR.sig !== best.sig) { C.replayMismatch = (C.replayMismatch || 0) + 1; throw bad('REPLAY_MISMATCH', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を同じ種で作りなおしたら、記録が違った（確定しない）`, { game: C.gi + 1, try: best.t, seed: best.seed }); } }
+---
+>     if (!sameLive) { if (C.fresh === 1) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: best.seed }); C.used.rebuilds++; if (!r.ok) throw bad('REPLAY_FAILED', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を作りなおせなかった：${r.error && r.error.message}`); GR = this._cmpGR(C, this._cmpBase0); this._cmpBuf = null; rebuilt = true; if (!GR || GR.sig !== best.sig) { C.replayMismatch = (C.replayMismatch || 0) + 1; throw bad('REPLAY_MISMATCH', `試合 ${C.gi + 1} の候補（試行 ${best.t}・種 ${best.seed}）を同じ種で作りなおしたら、記録が違った（確定しない）`, { game: C.gi + 1, try: best.t, seed: best.seed }); } }
+636c641
+<     const C = { format: FORMAT, version: VERSION, id: A.id || `cmp-${Z.spec.seed.toString(16)}`, created: this._cmpIso(), engine: this.engineMeta ? this.engineMeta.sha256 : null, spec: Z.spec, my: Z.my, year: Z.year, lg: Z.lg, G: Z.G, sched: Z.sched, until: Z.until || null, gi: 0, st: conds.map(c => this._cmpSt0(c, Z)), used: { tries: 0, rebuilds: 0, errors: 0, ms: 0, tryMs: 0 }, pool: [], poolSeq: 0, ledger: [], cur: null, status: 'new', mem: { maxRss: 0, maxHeap: 0, gc: 0 } };
+---
+>     const C = { format: FORMAT, version: VERSION, id: A.id || `cmp-${Z.spec.seed.toString(16)}`, created: this._cmpIso(), engine: this.engineMeta ? this.engineMeta.sha256 : null, spec: Z.spec, my: Z.my, year: Z.year, lg: Z.lg, G: Z.G, sched: Z.sched, until: Z.until || null, gi: 0, st: conds.map(c => this._cmpSt0(c, Z)), used: { tries: 0, rebuilds: 0, errors: 0, ms: 0, tryMs: 0 }, pool: [], poolSeq: 0, ledger: [], cur: null, status: 'new', mem: { maxRss: 0, maxHeap: 0, gc: 0 }, fresh: 1 };
+721c726
+<         for (const g of C.ledger) { this.trialBegin({}); const base = this._cmpBase(C2); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: g.seed }); const GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; if (!GR || GR.sig !== g.sig) rep.mismatch.push(g.g); await this.trialCommit({}); rep.games++; }
+---
+>         rep.mode = C.fresh === 1 ? 'fresh' : 'v6-mirror'; for (const g of C.ledger) { this.trialBegin({}); const base = this._cmpBase(C2); if (C.fresh === 1 || num(g.try) > 1 || g.rebuilt) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: g.seed }); const GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; if (!GR || GR.sig !== g.sig) rep.mismatch.push(g.g); await this.trialCommit({}); rep.games++; }

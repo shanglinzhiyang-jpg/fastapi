@@ -395,7 +395,7 @@ node ai-manager.mjs report --type physics --part status,coverage
 | `campaign-step` | 区切りから少しだけ進める | `--dir`・`--tries`・`--games`・`--time-limit-sec`・`--add-tries N`（予算を足す） |
 | `campaign-resume` | 区切りから続ける（終わるか止まるまで） | `--dir`・`--max-tries`・`--add-tries`・`--time-limit-sec`・`--force`（エンジンが違っても続ける） |
 | `campaign-status` | 区切りのファイルから状態を返す。読取専用 | `--dir` |
-| `campaign-pause` | 別のプロセスで動いているキャンペーンに、次の試行の区切りで止まるよう頼む（`DIR/PAUSE` を置く） | `--dir` |
+| `campaign-pause` | 別のプロセスで動いているキャンペーンに、次の試行の区切りで止まるよう頼む（`DIR/PAUSE` を置く）。動いていなければ何もしない（次の `campaign-start`・`campaign-step`・`campaign-resume` は、始めるときに残った `PAUSE` を消して進む） | `--dir` |
 | `campaign-verify` | 公式の記録と台帳を比べる・区切りの sha256・（`--replay`）始める前の状態から台帳の種で作りなおして同じ状態になるか。読取専用 | `--dir`・`--replay` |
 | `campaign-report` | 試合ごとの結果（何回試して何回目を選んだか・選んだ理由）・満たしていない条件と一番近い値。読取専用 | `--dir` |
 | `campaign-cancel` | 取り消す。`keep`＝確定した試合は残し設定を戻す、`initial`＝始める前の状態にもどす | `--dir`・`--restore keep/initial` |

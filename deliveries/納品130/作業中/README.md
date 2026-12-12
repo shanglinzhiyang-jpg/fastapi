@@ -251,7 +251,7 @@ if (u.met) await H.trialCommit(); else H.trialEnd();
 | `campaignPlan` | 条件の JSON（下）＋ `probe`（0〜200） | 始める前の確かめ：期間の日程・条件ごとの見こみ（必要な数・残りの試合・余裕）・不可能と矛盾の判定と理由・代わりの案。`probe: n` なら次の試合を n 回だけ試して（確定しない）、条件ごとの見こみ（選ぶとき・選ばないとき）を出す。状態は変えない |
 | `campaignStart` | 条件の JSON ＋ `dir`（区切りのフォルダ）・`overwrite`・`run`（false＝準備だけ）・`games`・`tries`・`timeLimitSec` | 始める。矛盾・不可能なら探索しないで `CONTRADICTION`・`IMPOSSIBLE`（理由と代わりの案は `detail.issues`）。`games`・`tries`・`timeLimitSec` はこの1回で進める上限 |
 | `campaignStep` | `games`・`tries`・`timeLimitSec`・`addTries`（予算を足す）・`moreTries`（`blocked` の試合に足す回数） | 続ける |
-| `campaignPause` | なし | 止める（次の試行の区切りで止まり、区切りを書く）。別のプロセスからは、区切りのフォルダに `PAUSE` というファイルを置く（AI DIRECT の `campaign-pause`）。`SIGTERM`・`SIGINT` でも区切りを書いて止まる |
+| `campaignPause` | なし | 止める（次の試行の区切りで止まり、区切りを書く）。別のプロセスからは、区切りのフォルダに `PAUSE` というファイルを置く（AI DIRECT の `campaign-pause`）。動いている間に置かれた `PAUSE` だけで止まる（`campaignStart`・`campaignStep`・`campaignResume` は、始めるときに前から残っている `PAUSE` を消す）。`SIGTERM`・`SIGINT` でも区切りを書いて止まる |
 | `campaignResume` | `dir`・`maxTries`・`addTries`・`timeLimitSec`・`rssLimitMB`・`run`・`force` | 区切りから再開（`campaign.json` と状態のファイルの sha256 を確かめて読む）。エンジンが違えば `ENGINE_MISMATCH` |
 | `campaignStatus` | なし | 進み具合（下の「進み具合の項目」） |
 | `campaignVerify` | `replay`（true＝作りなおして比べる） | 確かめる（読むだけ）：成績の差・試合のログ・条件の値を公式の記録から計算しなおす・打席の並び・区切りのファイルの sha256・いまの状態と区切りが同じか。`replay: true` は、始める前の状態から台帳の種で全部の試合を作りなおして、同じ状態になるか |

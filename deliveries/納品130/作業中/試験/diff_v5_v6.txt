@@ -1,0 +1,194 @@
+--- headless-campaign.v5.js	2026-12-12 05:17:23.023120180 +0000
++++ headless-campaign.v6.js	2026-12-12 06:02:54.363397666 +0000
+@@ -60,6 +60,9 @@
+     w.__cmpPrep = (tid, dh, r) => { const Bf = this._cmpBuf; if (!Bf || tid !== Bf.my) return; Bf.prep = { lu: (r.lineup || []).slice(), pos: Object.assign({}, r.pos || {}), sp: r.sp || null, dh: !!dh }; };
+     this._cmpHooked = true;
+   };
++  P._cmpPinfo = function (C) { const sch = this._cmpSchedule(this._N(), C.my); return { next: sch.games[0] ? sch.games[0].date : null, postponed: sch.postponed }; }; /* 確定した状態（試行の外）で読む */
++  P._cmpPeriodOver = function (C, tried) { if (!C.until) return null; const pi = tried && C.cur && C.cur.pinf ? C.cur.pinf : this._cmpPinfo(C), sch = { postponed: pi.postponed }, nx = pi.next ? { date: pi.next } : null; if (nx && nx.date <= C.until) return null; if (sch.postponed > 0 && !tried) return null; return { played: C.gi, planned: C.G, nextGame: nx ? nx.date : null, ...(sch.postponed ? { postponed: sch.postponed, byTry: tried } : {}) }; }; /* tried：試した試合が期間の外だった（延期の振替も期間の後になった） */
++  P._cmpRdMD = function (S, r) { const f = this._cmpRd || (this._cmpRd = this.ev('rdMD')); return f(S, r); };
+   P._cmpBufNew = function (my) { this._cmpBuf = { my, pa: {}, pp: {}, lu: [], prep: null }; };
+ 
+   // ---------------------------------------------------------------------------------------------
+@@ -92,7 +95,7 @@
+     const maxTries = Math.floor(num(spec.maxTries, 2000)); if (!(maxTries >= 1)) throw bad('BAD_ARGS', 'maxTries は 1 以上');
+     const seed = spec.seed != null ? (Math.floor(num(spec.seed)) >>> 0) : (fnv(`${this._rngState()}|${my}|${S.y}|${this._myGames(N)}`) >>> 0);
+     return { spec: { period: pr, conditions: conds, strategy, onBudget, maxTries, timeLimitSec: spec.timeLimitSec != null ? num(spec.timeLimitSec) : null, rssLimitMB: spec.rssLimitMB != null ? num(spec.rssLimitMB) : null, perGameMax: Math.min(4000, Math.max(1, Math.floor(num(spec.perGameMax, 4000)))), seed, checkpointEvery: Math.max(1, Math.floor(num(spec.checkpointEvery, 1))), verifyCommit: spec.verifyCommit === 'always' ? 'always' : 'auto', autoRelease: spec.autoRelease !== false, signals: spec.signals !== false, blowoutMargin: Math.max(1, Math.floor(num(spec.blowoutMargin, 5))), applySettings: spec.applySettings !== false },
+-      my, year: num(S.y), lg: this._cmpLeague(N, my), G, sched: all.slice(0, G), until, issues };
++      my, year: num(S.y), lg: this._cmpLeague(N, my), G, sched: all.slice(0, G), until, postponed: sch.postponed, issues };
+   };
+ 
+   /* 条件を作る（関数をふくむ。保存しない） */
+@@ -113,7 +116,7 @@
+       let win = null; const w = s.window;
+       if (w) { const set = new Set(); const addN = n => { n = Math.floor(num(n)); if (n < 1 || n > G) throw bad('BAD_ARGS', `${id}：window の試合の番号 ${n} は 1〜${G}`); set.add(n - 1); };
+         if (Array.isArray(w.games)) w.games.forEach(addN); if (w.from != null || w.to != null) { const a = Math.floor(num(w.from, 1)), b = Math.floor(num(w.to, G)); for (let k = a; k <= b; k++) addN(k); }
+-        const dl = [].concat(w.date || [], w.dates || []); for (const d of dl) { const k = sched.findIndex(g => g.date === d); if (k < 0) throw bad('BAD_ARGS', `${id}：${d} は期間の自分の試合の日ではありません（日程：${sched.slice(0, 40).map(g => g.date).join(',')}）`); set.add(k); }
++        const dl = [].concat(w.date || [], w.dates || []); for (const d of dl) { const k = sched.findIndex(g => g.date === d); if (k >= 0) (c.dateAt || (c.dateAt = {}))[k] = d; if (k < 0) throw bad('BAD_ARGS', `${id}：${d} は期間の自分の試合の日ではありません（日程：${sched.slice(0, 40).map(g => g.date).join(',')}）`); set.add(k); }
+         if (!set.size) throw bad('BAD_ARGS', `${id}：window に試合がありません`); win = [...set].sort((a, b) => a - b); }
+       if (!win) win = Array.from({ length: G }, (_, k) => k);
+       c.win = win; c.nW = win.length; c.inW = Array.from({ length: G }, (_, k) => win.includes(k)); c.restAfter = Array.from({ length: G }, (_, k) => win.filter(x => x > k).length); c.restFrom = Array.from({ length: G }, (_, k) => win.filter(x => x >= k).length); c.winKey = win.length === G ? 'all' : win.join(',');
+@@ -181,8 +184,10 @@
+     const T = N.L.teams[my], first = new Set([...(T.bat || []), ...(T.pit || [])]), farm = new Set([...(T.fb || []), ...(T.fp || [])]);
+     const lu = Bf.lu.slice(0, 9), prep = Bf.prep; const pos = Bf.pos0 || (prep && prep.lu && prep.lu.slice(0, 9).every((x, k) => !lu[k] || x === lu[k]) ? prep.pos : null);
+     let sp = null; for (const [id, dd] of Object.entries(pit)) if (num(dd[Pp.GS]) > 0 && N.L.players[id] && N.L.players[id].team === my) sp = id; if (!sp && e.bx && e.bx.p) sp = (e.bx.p.find(x => x && num(x[1]) === 0) || [])[0] || null;
+-    const d = this.G.state.day > base.day ? this._dateOfDay(this.G.state.day - 1) : this._dateOfDay(this.G.state.day);
+-    const GR = { e, date: d, round: e.r, opp: e.o, home, res, rs, ra, sayo, inn: e.inn, team, bat, pit, pa: Bf.pa, pp: Bf.pp, lu, pos, sp, first, farm, hrRows: (e.bx && e.bx.hr) || [], B, Pp, paBad: {} };
++    let d = null; try { const m = this._cmpRdMD(S, num(e.r)); if (m && m.m && num(m.md) === num(e.md)) d = `${num(S.y)}-${String(m.m).padStart(2, '0')}-${String(m.d).padStart(2, '0')}`; } catch (x) { } /* 試合の記録の節の日付（ゲームの日は3日の単位なので、日の数からは出さない） */
++    const dApprox = !d; if (!d) d = this.G.state.day > base.day ? this._dateOfDay(this.G.state.day - 1) : this._dateOfDay(this.G.state.day);
++    const plan = Z.sched && Z.gi != null ? Z.sched[Z.gi] : null, shift = !!(plan && (plan.date !== d || plan.opp !== e.o || plan.home !== home)), oop = !!(Z.until && d && d > Z.until);
++    const GR = { e, date: d, dApprox, plan: plan ? plan.date : null, shift, oop, round: e.r, opp: e.o, home, res, rs, ra, sayo, inn: e.inn, team, bat, pit, pa: Bf.pa, pp: Bf.pp, lu, pos, sp, first, farm, hrRows: (e.bx && e.bx.hr) || [], B, Pp, paBad: {} };
+     // 打席の記録が通算の差と合うか（合わない選手の連続記録は安全側にする）
+     for (const [id, L] of Object.entries(Bf.pa)) { const dd = bat[id]; const s = L.reduce((a, x) => [a[0] + 1, a[1] + x[0], a[2] + x[1], a[3] + x[2]], [0, 0, 0, 0]); if (!dd || s[0] !== num(dd[B.PA]) || s[1] !== num(dd[B.AB]) || s[2] !== num(dd[B.H]) || s[3] !== num(dd[B.HR])) GR.paBad[id] = 1; }
+     for (const [id, dd] of Object.entries(bat)) if (num(dd[B.PA]) > 0 && !Bf.pa[id] && N.L.players[id] && N.L.players[id].team === my) GR.paBad[id] = 1;
+@@ -244,7 +249,8 @@
+   const stepStreak = (c, st, f) => { const o = { s: st.s, x: st.x, occ: st.occ, best: st.best }; const N = c.avoid ? c.M : c.N;
+     const add = len => { o.s += len; if (o.s > o.best) o.best = o.s; if (!o.x && o.s >= N) { o.occ++; o.x = 1; } };
+     f.r.forEach((len, i) => { if (i > 0) { o.s = 0; o.x = 0; } add(len); }); return o; };
+-  P._cmpStep = function (c, st, f, GR) {
++  P._cmpStep = function (c, st, f, GR) { const r = this._cmpStep0(c, st, f, GR); if (st && st.dmiss && r && r !== st) r.dmiss = st.dmiss; return r; };
++  P._cmpStep0 = function (c, st, f, GR) {
+     if (c.kind === 'count') return { sum: st.sum + num(f), seen: st.seen + 1 };
+     if (c.kind === 'rate') { const n = st.n.slice(), d = st.d.slice(); c.parts.forEach((_, j) => { n[j] += num(f[2 * j]); d[j] += num(f[2 * j + 1]); }); return { n, d }; }
+     if (c.kind === 'streak') return stepStreak(c, st, f);
+@@ -258,7 +264,8 @@
+       let hi, lo; const cap = RCAP[nn]; if (cap) { const k = cap[1]; const a = (n + k * dm) / (d + dm); hi = Math.max(Number.isFinite(cur) ? cur : -INF, dm > 0 ? s * a : -INF); lo = Math.min(Number.isFinite(cur) ? cur : INF, dm > 0 ? s * n / (d + dm) : INF); } else { hi = R > 0 ? INF : cur; lo = Math.min(Number.isFinite(cur) ? cur : INF, dm > 0 ? s * n / (d + dm) : INF); }
+       if (!Number.isFinite(lo) && lo !== INF) lo = 0; if (lo === INF) lo = NaN; mx += hi; mn += lo; }
+     return [mn, mx]; };
+-  P._cmpCheck = function (c, st, R) {
++  P._cmpCheck = function (c, st, R) { if (st && st.dmiss) return 'violated'; return this._cmpCheck0(c, st, R); };
++  P._cmpCheck0 = function (c, st, R) {
+     if (c.kind === 'count') { const v = st.sum; if (v > c.hi) return 'violated'; if (v + R * c.max < c.lo) return 'violated'; if (R === 0) return v >= c.lo && v <= c.hi ? 'met' : 'violated'; if (v >= c.lo && c.hi === INF) return 'met'; return 'pending'; }
+     if (c.kind === 'rate') { if (R === 0) { const v = rateVal(c, st.n, st.d); return Number.isFinite(v) && v >= c.lo - 1e-12 && v <= c.hi + 1e-12 ? 'met' : 'violated'; } const [mn, mx] = rateBounds(c, st, R); if (Number.isFinite(mx) && mx < c.lo - 1e-12) return 'violated'; if (Number.isFinite(mn) && mn > c.hi + 1e-12) return 'violated'; return 'pending'; }
+     if (c.kind === 'streak') { if (c.avoid) { if (st.best >= c.M) return 'violated'; return R === 0 ? 'met' : 'pending'; }
+@@ -331,12 +338,15 @@
+   /* 候補（1試合の特徴）を点数にする：段ごとの Σ log Φ（HARD から順にくらべる）・HARD を破った数 */
+   P._cmpScore = function (C, MD, gi, f, GR) {
+     const CC = this._cmpCC, sums = [0, 0, 0, 0], loss = [0, 0, 0, 0], ph = new Array(CC.length), stat = new Array(CC.length); let vH = 0, vAny = 0;
+-    for (let i = 0; i < CC.length; i++) { const c = CC[i], inW = c.inW[gi], st1 = inW ? this._cmpStep(c, C.st[i], f[i], GR) : C.st[i], R = c.restAfter[gi], s = this._cmpCheck(c, st1, R);
++    for (let i = 0; i < CC.length; i++) { const c = CC[i], inW = c.inW[gi], st1 = inW ? this._cmpStep(c, C.st[i], f[i], GR) : C.st[i], R = c.restAfter[gi]; let s = this._cmpCheck(c, st1, R);
++      if (inW && dMiss(c, gi, GR)) s = 'violated';
+       let p = s === 'violated' ? 0 : s === 'met' ? 1 : MD ? this._cmpPhi(c, MD.M[i], st1, i) : 0.5; if (s === 'violated') { vAny++; if (c.tier === 0) vH++; }
+       p = Math.max(1e-15, Math.min(1, p)); ph[i] = p; stat[i] = s; sums[c.tier] += Math.log(p); if (MD && MD.star) loss[c.tier] += Math.max(0, MD.star[i] - Math.log(p)); }
+-    return { adm: vH === 0, vH, vAny, sums, loss, ph, stat };
++    const oop = !!(GR && GR.oop); if (oop) { vH++; vAny++; } /* 期間（月・日付まで）の外の試合（雨天中止で日程がずれた）は採らない */
++    return { adm: vH === 0, vH, vAny, sums, loss, ph, stat, oop };
+   };
+   /* 段の重み：HARD の log Φ の差 1e-4 が HIGH の 0.1 にあたる（辞書式に近い。単純な合計ではない）。HARD を破る候補は必ず下 */
++  const dMiss = (c, gi, GR) => !!(GR && c.dateAt && c.dateAt[gi] != null && GR.date !== c.dateAt[gi]); /* 日付の窓：計画のその試合が、雨天中止などで別の日になった */
+   const scal = sc => (sc.adm ? 0 : -1e12 * (1 + sc.vH)) + 1e6 * sc.sums[0] + 1e3 * sc.sums[1] + sc.sums[2] + 1e-3 * sc.sums[3];
+   const better = (a, b) => { if (!b) return true; if (a.adm !== b.adm) return a.adm; if (!a.adm && a.vH !== b.vH) return a.vH < b.vH; return scal(a) > scal(b) + 1e-9; };
+   /* 理想（その条件だけを見たときの一番よい Φ）：これまでの試行の記録の中で一番よいもの */
+@@ -356,7 +366,7 @@
+   P._cmpWanted = function (C, gi, f, GR) {
+     const CC = this._cmpCC; let have = 0, want = 0;
+     for (let i = 0; i < CC.length; i++) { const c = CC[i]; if (!c.inW[gi]) continue; const st = C.st[i], st1 = this._cmpStep(c, st, f[i], GR), R1 = c.restFrom[gi]; let ok = true;
+-      if (this._cmpCheck(c, st, R1) === 'met' && !(c.kind === 'count' && c.hi !== INF) && !(c.kind === 'streak' && c.avoid)) continue; want++;
++      if (this._cmpCheck(c, st, R1) === 'met' && !(c.kind === 'count' && c.hi !== INF) && !(c.kind === 'streak' && c.avoid)) continue; want++; if (dMiss(c, gi, GR)) continue;
+       if (c.kind === 'count') { const v = num(f[i]), lo = c.lo === -INF ? -INF : (c.lo - st.sum) / R1, hi = c.hi === INF ? INF : (c.hi - st.sum) / R1; ok = v >= Math.min(lo, c.max) - 1e-9 && v <= Math.max(0, hi) + 1e-9; if (c.hi !== INF && st.sum + v > c.hi) ok = false; }
+       else if (c.kind === 'rate') { let n = 0, d = 0, v = 0; for (let j = 0; j < c.parts.length; j++) { n = num(f[i][2 * j]); d = num(f[i][2 * j + 1]); if (!(d > 0)) { v = NaN; break; } v += c.parts[j][2] * n / d; } ok = !Number.isFinite(v) || (v >= c.lo && v <= c.hi); }
+       else if (c.kind === 'streak') { const x = f[i]; if (c.avoid) ok = st1.best < c.M; else ok = !x.n || x.r.length === 1; }
+@@ -470,12 +480,13 @@
+   P._cmpSeed = (C, gi, t) => ((fnv(`${C.spec.seed}:${gi}:${t}`) % 2147483645) + 1) >>> 0;
+   P._cmpMem = function (C) { const m = process.memoryUsage(); if (m.rss > C.mem.maxRss) C.mem.maxRss = m.rss; if (m.heapUsed > C.mem.maxHeap) C.mem.maxHeap = m.heapUsed; return m; };
+   P._cmpCondView = function (C, i, extra) {
+-    const c = this._cmpCC[i], st = C.st[i], R = c.restFrom[Math.min(C.gi, C.G - 1)] != null && C.gi < C.G ? c.restFrom[C.gi] : 0, s = this._cmpCheck(c, st, R);
++    const c = this._cmpCC[i], st = C.st[i], R = !C.periodOver && c.restFrom[Math.min(C.gi, C.G - 1)] != null && C.gi < C.G ? c.restFrom[C.gi] : 0, s = this._cmpCheck(c, st, R);
+     const o = { id: c.id, tier: c.tierS, type: c.type, stat: c.usage ? `usage.${c.usage}` : c.stat, player: c.player, name: c.pname || null, status: s, remainingGames: R };
+     if (c.kind === 'count') { o.value = st.sum; o.target = [c.lo === -INF ? null : c.lo, c.hi === INF ? null : c.hi]; if (c.lo !== -INF) { o.need = Math.max(0, c.lo - st.sum); if (c.max === 1) o.slack = R - o.need; } if (c.hi !== INF) o.room = c.hi - st.sum; }
+     else if (c.kind === 'rate') { o.value = r4(rateVal(c, st.n, st.d)); o.target = [c.lo === -INF ? null : c.lo, c.hi === INF ? null : c.hi]; o.totals = { n: st.n, d: st.d }; }
+     else if (c.kind === 'streak') { o.value = st.best; o.current = st.s; o.occurrences = st.occ; o.target = c.avoid ? { longestBelow: c.M } : { length: c.N, count: c.cnt }; if (!c.avoid) o.need = Math.max(0, c.cnt - st.occ); }
+     else if (c.kind === 'rank') { o.value = st.rank; o.target = [c.lo, c.hi]; }
++    if (st && st.dmiss) o.reason = { code: 'DATE_MOVED', games: st.dmiss, msg: '指定した日の試合が、雨天中止などで別の日になった（その日の試合として数えない）' };
+     if (extra && extra.phi != null) o.estimate = r4(extra.phi);
+     return o;
+   };
+@@ -492,11 +503,12 @@
+   /* 1試合の探索を始める（写しを1つ取る） */
+   P._cmpGameBegin = function (C) {
+     const gi = C.gi; if (this._trial) { try { this.trialEnd(); } catch (e) { } }
+-    this.trialBegin({}); this._cmpBase0 = this._cmpBase(C); this._cmpLastSeed = null;
++    const pinf = C.until ? this._cmpPinfo(C) : null; this.trialBegin({}); this._cmpBase0 = this._cmpBase(C); this._cmpLastSeed = null;
+     if (!C.cur || C.cur.gi !== gi) { const Brem = C.spec.maxTries - C.used.tries, Grem = C.G - gi; C.cur = { gi, t: 0, best: null, cands: [], mseq: null, mBrem: Brem, errs: 0 };
+       if (C.spec.strategy === 'naive') { C.cur.kBase = Math.max(1, Math.floor(Brem / Math.max(1, Grem))); C.cur.cap = Math.max(1, Math.min(C.spec.perGameMax, C.cur.kBase)); } /* 単純探索：残りの予算を残り試合で等分した回数まで（設計書のとおり） */
+       else { C.cur.kBase = Math.max(1, Math.floor(Brem / Math.max(1, Grem))); C.cur.cap = Math.max(1, Math.min(C.spec.perGameMax, Math.max(C.cur.kBase, Math.min(3 * C.cur.kBase, Brem - (Grem - 1))))); }
+-      C.cur.w0 = Math.min(20, C.cur.kBase); }
++      C.cur.w0 = Math.min(20, C.cur.kBase, C.cur.cap); }
++    if (pinf) C.cur.pinf = pinf;
+     /* 計画のモデル：この試合より前の試行の記録から作る（最初の試合は、記録が 20 回たまったところで作る）。再開したときも同じ記録・同じ予算から作るので、同じモデルになる */
+     this._cmpMD = null; if (C.spec.strategy !== 'naive') { const recs = C.cur.mseq != null ? C.pool.filter(r => r.s <= C.cur.mseq) : C.pool.filter(r => r.g < gi); if (C.cur.mseq != null || recs.length >= 20) { if (C.cur.mseq == null) C.cur.mseq = recs.length ? recs[recs.length - 1].s : 0; this._cmpMD = this._cmpBuildModel(C, gi, recs); } }
+   };
+@@ -523,10 +535,10 @@
+     else GR = best.GR;
+     await this.trialCommit({});
+     const gi = C.gi, CC = this._cmpCC, f = best.f;
+-    for (let i = 0; i < CC.length; i++) if (CC[i].inW[gi]) C.st[i] = this._cmpStep(CC[i], C.st[i], f[i], GR);
++    for (let i = 0; i < CC.length; i++) if (CC[i].inW[gi]) { C.st[i] = this._cmpStep(CC[i], C.st[i], f[i], GR); if (dMiss(CC[i], gi, GR)) C.st[i] = Object.assign({}, C.st[i], { dmiss: (C.st[i].dmiss || []).concat([gi + 1]) }); }
+     const seq = {}; for (const c of CC) { if (c.kind !== 'streak' || !c.player) continue; const L = c.type === 'pitcher' ? GR.pp[c.player] : GR.pa[c.player]; if (!L) continue; seq[c.player] = c.type === 'pitcher' ? L.map(x => (x[0] ? 'K' : 'o') + (x[1] > 0 ? '!' : '') + (x[2] ? x[2] : '')).join(' ') : L.map(x => x[2] ? 'R' : x[1] ? 'H' : x[3] ? 'K' : x[4] ? 'W' : x[5] ? 'P' : !x[0] ? 'S' : 'O').join(''); }
+     const tracked = {}; for (const c of CC) if (c.player && !tracked[c.player]) { const d = GR.bat[c.player], q = GR.pit[c.player]; tracked[c.player] = { bat: d ? d.slice(0, 22) : null, pit: q ? q.slice(0, 20) : null, slot: GR.lu.indexOf(c.player) + 1 || null, pos: GR.pos ? GR.pos[c.player] || null : null }; }
+-    C.ledger.push({ g: gi + 1, date: GR.date, round: GR.round, opp: GR.opp, home: GR.home, rs: GR.rs, ra: GR.ra, res: GR.res, sayo: GR.sayo ? 1 : 0, seed: best.seed, try: best.t, tried: C.cur.t, rebuilt, how, sig: GR.sig, rng: this._rngState(), team: GR.team, lineup: GR.lu, sp: GR.sp, seq, tracked, paBad: Object.keys(GR.paBad), phi: best.sc ? best.sc.ph.map(r4) : null });
++    C.ledger.push({ g: gi + 1, date: GR.date, ...(GR.dApprox ? { dateApprox: true } : {}), ...(GR.shift ? { shifted: true, plannedDate: GR.plan } : {}), round: GR.round, opp: GR.opp, home: GR.home, rs: GR.rs, ra: GR.ra, res: GR.res, sayo: GR.sayo ? 1 : 0, seed: best.seed, try: best.t, tried: C.cur.t, rebuilt, how, sig: GR.sig, rng: this._rngState(), team: GR.team, lineup: GR.lu, sp: GR.sp, seq, tracked, paBad: Object.keys(GR.paBad), phi: best.sc ? best.sc.ph.map(r4) : null });
+     C.lastPhi = best.sc ? best.sc.ph : null; C.gi++; C.cur = null; this._cmpMD = null;
+     if (C.pool.length > 3000) C.pool = C.pool.slice(C.pool.length - 3000);
+   };
+@@ -560,6 +572,7 @@
+     try {
+       while (true) {
+         if (C.gi >= C.G) { stop = 'done'; break; }
++        if (C.until && !C.cur) { const po = this._cmpPeriodOver(C); if (po) { C.periodOver = po; stop = 'done'; break; } } /* 雨天中止の振替が期間の後になり、期間の試合が予定より少なく終わった */
+         if (lim.games != null && C.gi - startGames >= lim.games) { stop = 'stepGames'; break; }
+         if (lim.tries != null && C.used.tries - startTries >= lim.tries) { stop = 'stepTries'; break; }
+         if (this._cmpPauseReq) { stop = 'pauseRequest'; break; }
+@@ -571,6 +584,7 @@
+         if (Brem <= 0 && !(cur.best && cur.best.sc && cur.best.sc.adm)) { if (C.spec.onBudget === 'playOut') { await this._cmpPlayOut(C); stop = 'done'; break; } stop = 'budget'; break; }
+         let x = null; if (Brem > 0) { x = await this._cmpTry(C); await new Promise(r => setImmediate(r)); }
+         if (x && x.noGame) { stop = 'seasonEnd'; break; }
++        if (x && x.GR && x.GR.oop && C.until) { cur.oop = (cur.oop || 0) + 1; if (cur.oop >= 3 && cur.oop === cur.t) { const po = this._cmpPeriodOver(C, true); if (po) { C.periodOver = po; stop = 'done'; break; } } } /* 予定の次の試合も期間の後で、この試合を3回試して3回とも期間の外：振替の試合は期間の後になった（これらの試行は確定しない） */
+         if (cur.errs >= 3) { stop = 'engineError'; break; }
+         if (x) this._cmpConsider(C, x);
+         let d = this._cmpDecide(C, x);
+@@ -578,7 +592,7 @@
+           const gi = C.gi; C.cur.mseq = C.poolSeq; C.cur.mBrem = C.spec.maxTries - C.used.tries; this._cmpMD = this._cmpBuildModel(C, gi, C.pool);
+           for (const c2 of cur.cands) { c2.sc = this._cmpScore(C, this._cmpMD, gi, c2.f, c2.GR); if (better(c2.sc, cur.best && cur.best.sc)) cur.best = c2; } for (const c2 of cur.cands) if (c2 !== cur.best) c2.GR = null; cur.cands = [];
+           d = this._cmpDecide(C, null); }
+-        if (d === 'blocked') { C.blocked = { game: C.gi + 1, tries: cur.t, nearest: cur.best ? { try: cur.best.t, seed: cur.best.seed, hardViolations: cur.best.sc.vH, violated: this._cmpCC.filter((c, i) => cur.best.sc.stat[i] === 'violated').map(c => c.id), score: cur.best.res } : null }; stop = 'blocked'; break; }
++        if (d === 'blocked') { C.blocked = { game: C.gi + 1, tries: cur.t, nearest: cur.best ? { try: cur.best.t, seed: cur.best.seed, hardViolations: cur.best.sc.vH, ...(cur.best.sc.oop ? { outOfPeriod: true, date: cur.best.GR ? cur.best.GR.date : null } : {}), violated: this._cmpCC.filter((c, i) => cur.best.sc.stat[i] === 'violated').map(c => c.id), score: cur.best.res } : null }; stop = 'blocked'; break; }
+         if (d) { await this._cmpCommit(C, cur.best, d); this._cmpMem(C);
+           if (C.dir && C.gi % C.spec.checkpointEvery === 0) { this._cmpCheckpoint(C, 'game'); }
+           if (C.spec.autoRelease && typeof global.gc === 'function' && C.used.tries - (C.mem.lastGcTry || 0) >= 200) { try { this.releaseMemory(); C.mem.gc++; C.mem.lastGcTry = C.used.tries; } catch (e) { } } }
+@@ -590,12 +604,15 @@
+     this._cmpMem(C); return this._cmpFinishStop(C, stop);
+   };
+   /* 予算を使いきったとき（onBudget:playOut）：探索せずに残りの試合を1回ずつ進める（HARD を満たさないこともある。報告に書く） */
+-  P._cmpPlayOut = async function (C) { while (C.gi < C.G) { if (!C.cur || C.cur.gi !== C.gi || !this._trial) this._cmpGameBegin(C); const cur = C.cur; const seed = this._cmpSeed(C, C.gi, cur.t + 1); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed }); cur.t++; if (!r.ok) throw bad('ENGINE_ERROR', `残りを進める途中でエラー：${r.error && r.error.message}`); const GR = this._cmpGR(C, this._cmpBase0); if (!GR) break; const f = this._cmpFeats(GR); const sc = this._cmpScore(C, null, C.gi, f, GR); this._cmpLastSeed = seed; await this._cmpCommit(C, { t: cur.t, seed, f, GR, sig: GR.sig, sc }, 'playOut'); C.playedOut = (C.playedOut || 0) + 1; if (C.dir) this._cmpCheckpoint(C, 'game'); } };
++  P._cmpPlayOut = async function (C) { while (C.gi < C.G) { if (C.until && (!C.cur || C.cur.gi !== C.gi)) { const po = this._cmpPeriodOver(C); if (po) { C.periodOver = po; break; } } if (!C.cur || C.cur.gi !== C.gi || !this._trial) this._cmpGameBegin(C); const cur = C.cur; const seed = this._cmpSeed(C, C.gi, cur.t + 1); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed }); cur.t++; if (!r.ok) throw bad('ENGINE_ERROR', `残りを進める途中でエラー：${r.error && r.error.message}`); const GR = this._cmpGR(C, this._cmpBase0); if (!GR) break; if (GR.oop) { this._cmpBuf = null; C.oopSkips = (C.oopSkips || 0) + 1; cur.oop = (cur.oop || 0) + 1; const po = cur.oop >= 3 ? this._cmpPeriodOver(C, true) : null; if (po) { C.periodOver = po; break; } if (cur.t >= 20) { C.periodEnded = { game: C.gi + 1, date: GR.date }; break; } continue; } /* 同じ試行の中で次の種を試す（trialRun は試行の始めから作りなおす） */ const f = this._cmpFeats(GR); const sc = this._cmpScore(C, null, C.gi, f, GR); this._cmpLastSeed = seed; await this._cmpCommit(C, { t: cur.t, seed, f, GR, sig: GR.sig, sc }, 'playOut'); C.playedOut = (C.playedOut || 0) + 1; if (C.dir) this._cmpCheckpoint(C, 'game'); } };
+   P._cmpFinal = function (C) {
+-    const CC = this._cmpCC, conds = CC.map((c, i) => this._cmpCondView(C, i)), met = conds.map(x => x.status === 'met');
++    const CC = this._cmpCC, conds = CC.map((c, i) => this._cmpCondView(C, i)); let left = null;
++    if (C.until && (C.gi >= C.G || C.periodOver)) { try { const sch = this._cmpSchedule(this._N(), C.my); left = sch.games.filter(g => g.date <= C.until).length + (C.periodOver && C.periodOver.byTry ? 0 : sch.postponed); if (left > 0) conds.forEach((o, i) => { const c = CC[i]; if (o.status === 'met' && !((c.kind === 'count' && c.hi === INF) || (c.kind === 'streak' && !c.avoid))) { o.status = 'unverified'; o.reason = { code: 'PERIOD_NOT_OVER', msg: `期間（〜${C.until}）の自分の試合がまだ ${left} 試合ある（雨天中止の振替で日の決まっていない試合をふくむ）。この先の試合で変わりうるので、満たしたとは言わない` }; } }); } catch (e) { } }
++    const met = conds.map(x => x.status === 'met');
+     const byTier = TIERS.map((t, k) => ({ tier: t, total: CC.filter(c => c.tier === k).length, met: CC.filter((c, i) => c.tier === k && met[i]).length }));
+     const all = met.every(Boolean), hardOk = CC.every((c, i) => c.tier !== 0 || met[i]), hiOk = CC.every((c, i) => c.tier > 1 || met[i]);
+-    return { result: all ? 'achieved' : hardOk && hiOk ? 'achievedHardHigh' : hardOk ? 'achievedHard' : 'unmet', byTier, conditions: conds };
++    const out = { result: all ? 'achieved' : hardOk && hiOk ? 'achievedHardHigh' : hardOk ? 'achievedHard' : 'unmet', byTier, conditions: conds };
++    if (left) out.periodGamesLeft = left; if (C.periodOver) out.periodOver = C.periodOver; const sh = (C.ledger || []).filter(g => g.shifted).map(g => g.g); if (sh.length) out.scheduleShifted = sh; return out;
+   };
+   P._cmpFinishStop = function (C, stop) {
+     C.stop = { reason: stop, at: this._cmpIso(), games: C.gi, tries: C.used.tries };
+@@ -614,14 +631,14 @@
+   // ---------------------------------------------------------------------------------------------
+   P._cmpSetup = function (A) {
+     const Z = this._cmpNormalize(A); this._cmpZ = Z; this._cmpHooks(); const { conds, issues } = this._cmpCompile(Z); Z.issues.push(...issues); this._cmpCC = conds;
+-    const C = { format: FORMAT, version: VERSION, id: A.id || `cmp-${Z.spec.seed.toString(16)}`, created: this._cmpIso(), engine: this.engineMeta ? this.engineMeta.sha256 : null, spec: Z.spec, my: Z.my, year: Z.year, lg: Z.lg, G: Z.G, sched: Z.sched, gi: 0, st: conds.map(c => this._cmpSt0(c, Z)), used: { tries: 0, rebuilds: 0, errors: 0, ms: 0, tryMs: 0 }, pool: [], poolSeq: 0, ledger: [], cur: null, status: 'new', mem: { maxRss: 0, maxHeap: 0, gc: 0 } };
++    const C = { format: FORMAT, version: VERSION, id: A.id || `cmp-${Z.spec.seed.toString(16)}`, created: this._cmpIso(), engine: this.engineMeta ? this.engineMeta.sha256 : null, spec: Z.spec, my: Z.my, year: Z.year, lg: Z.lg, G: Z.G, sched: Z.sched, until: Z.until || null, gi: 0, st: conds.map(c => this._cmpSt0(c, Z)), used: { tries: 0, rebuilds: 0, errors: 0, ms: 0, tryMs: 0 }, pool: [], poolSeq: 0, ledger: [], cur: null, status: 'new', mem: { maxRss: 0, maxHeap: 0, gc: 0 } };
+     const fe = this._cmpFeasible(Z, conds, C); return { Z, C, fe };
+   };
+   P.campaignPlan = async function (A = {}) {
+     if (this._camp && ['running', 'paused', 'budget', 'blocked'].includes(this._camp.status)) throw bad('CAMPAIGN_ACTIVE', 'キャンペーンの途中です（campaignCancel か campaignResume）');
+     const prevCC = this._cmpCC, prevZ = this._cmpZ; let out;
+     try { const { Z, C, fe } = this._cmpSetup(A);
+-      out = { ok: true, feasibility: { status: fe.status, issues: fe.issues }, period: { games: Z.G, from: Z.sched[0] && Z.sched[0].date, to: Z.sched[Z.G - 1] && Z.sched[Z.G - 1].date, schedule: Z.sched }, strategy: Z.spec.strategy, budget: { maxTries: Z.spec.maxTries, perGameBase: Math.max(1, Math.floor(Z.spec.maxTries / Z.G)) }, seed: Z.spec.seed,
++      out = { ok: true, feasibility: { status: fe.status, issues: fe.issues }, period: { games: Z.G, from: Z.sched[0] && Z.sched[0].date, to: Z.sched[Z.G - 1] && Z.sched[Z.G - 1].date, schedule: Z.sched, ...(Z.until ? { until: Z.until, note: `日付までの期間：試合の数は予定（${Z.G} 試合）。雨天中止の振替で期間内の試合の数が変わることがある（期間の外の試合は採らない・期間が早く終われば、そこで終える・期間内に試合が残れば、くずれうる条件は満たしたと言わない）${Z.postponed ? `。いま延期の試合が ${Z.postponed} 試合ある（日はまだ決まっていない）` : ''}` } : {}) }, strategy: Z.spec.strategy, budget: { maxTries: Z.spec.maxTries, perGameBase: Math.max(1, Math.floor(Z.spec.maxTries / Z.G)) }, seed: Z.spec.seed,
+         conditions: this._cmpCC.map((c, i) => ({ ...this._cmpCondView(C, i), window: c.winKey === 'all' ? 'period' : c.win.map(x => x + 1), feasibility: fe.byCond[c.id] || 'ok' })), settingsToApply: this._cmpCC.filter(c => c.usage && ['slot', 'firstTeam', 'farm', 'closer', 'rotation'].includes(c.usage) && c.op === 'every').map(c => ({ cond: c.id, usage: c.usage, player: c.player || c.set })) };
+       /* probe：次の試合を n 回だけ試して（写しにもどす）、条件ごとの見こみを出す（何も確定しない） */
+       const np = Math.min(200, Math.floor(num(A.probe, 0)));

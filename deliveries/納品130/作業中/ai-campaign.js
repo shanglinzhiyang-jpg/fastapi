@@ -58,7 +58,7 @@ module.exports = function install(AiDirect, X) {
   };
   P['c_campaign-pause'] = async function (a) {
     const dir = dirOf(a); if (!fs.existsSync(path.join(dir, 'campaign.json'))) throw new AdcError('NO_CHECKPOINT', `${dir} にキャンペーンがない`);
-    fs.writeFileSync(path.join(dir, 'PAUSE'), new Date().toISOString()); return { campaign: { requested: true, note: '動いているキャンペーンは、次の試行の区切りで止まって区切りを書く。動いていなければ、次の campaign-resume／step が始まってすぐ止まる（PAUSE ファイルを消すと取り消せる）' }, readOnly: true };
+    fs.writeFileSync(path.join(dir, 'PAUSE'), new Date().toISOString()); return { campaign: { requested: true, note: '動いているキャンペーンは、次の試行の区切りで止まって区切りを書く。動いていなければ何もしない（次の campaign-start／step／resume は、始めるときに残った PAUSE ファイルを消して進む）' }, readOnly: true };
   };
   P['c_campaign-verify'] = async function (a, t) { const H = await peek(this, a, t); const ts = ms(); const r = await wrap(() => H.campaignVerify({ replay: flag(a.replay) })); t.simulate += ms() - ts; return { verify: r, readOnly: true }; };
   P['c_campaign-report'] = async function (a, t) { const H = await peek(this, a, t); const r = await wrap(() => H.campaignReport({})); return { report: r.report, readOnly: true }; };

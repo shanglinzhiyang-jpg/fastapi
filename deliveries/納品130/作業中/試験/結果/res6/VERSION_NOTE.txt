@@ -1,0 +1,3 @@
+07:03:33 headless174f/headless-campaign.js を v6.1（sha256 8be376cf…）に差しかえ：campaignVerify の log.games が台帳 0 試合のとき slice(-0) で全部のログを取っていた誤りの直し。これより後に始まった項目（m8・same_hl・cmpeq・Feq。adc は 07:02:57 に v6 で開始）は v6.1
+07:11:14 headless174f を v6.2 に：headless-campaign.js（_cmpLoop の始めに残った PAUSE を消す）・ai-campaign.js（campaign-pause の説明）・README・AI_DIRECT_COMMAND。これより後に始まった項目は v6.2
+07:26:52 headless174f を v6.3 に：headless-campaign.js（_cmpFresh：fresh の印のあるキャンペーンは、試合の試行を毎回 写しから戻した状態で走らせる・作りなおしの確かめも同じ。印のない前の版は前の動きをまねる）。Feq（07:22:47 開始）は v6.2 のまま。これより後に始まった項目は v6.3

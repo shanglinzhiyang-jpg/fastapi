@@ -1,0 +1,4 @@
+698c698
+<     const logs = S.log.filter(e => e && e.k === 'R').slice(-L.length); add('log.games', logs.length === L.length && logs.every((e, k) => e.s[0] === L[k].rs && e.s[1] === L[k].ra && e.o === L[k].opp && e.r === L[k].round), { log: logs.length, ledger: L.length });
+---
+>     const logs = L.length ? S.log.filter(e => e && e.k === 'R').slice(-L.length) : []; add('log.games', logs.length === L.length && logs.every((e, k) => e.s[0] === L[k].rs && e.s[1] === L[k].ra && e.o === L[k].opp && e.r === L[k].round), { log: logs.length, ledger: L.length });

@@ -1,0 +1,26 @@
+{
+ "dir": "t6/C",
+ "resumed": true,
+ "replay": {
+  "name": "replay",
+  "ok": false,
+  "detail": {
+   "games": 23,
+   "mismatch": [],
+   "finalState": "1121ea82ef0a368d799d9a23307836f0f9496c230ae6453133d48bd9894d0ed5",
+   "liveState": "d596ebe1e2feb79c31b98a3c212f7557da31a4c3e4794003a953ae454cc23878",
+   "liveRestored": true
+  }
+ },
+ "settings": {
+  "applied": [
+   {
+    "cond": "c1",
+    "what": "closer",
+    "player": "p119"
+   }
+  ],
+  "restored": true
+ },
+ "rebuilt": "00011000000000000000000"
+}

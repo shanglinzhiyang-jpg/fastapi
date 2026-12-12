@@ -1,0 +1,115 @@
+{
+ "top": "p483",
+ "sec": "p484",
+ "ace": "p516",
+ "status": "blocked",
+ "stop": {
+  "reason": "blocked",
+  "at": "2026-12-12T07:01:11.575Z",
+  "games": 6,
+  "tries": 199
+ },
+ "tries": 199,
+ "blocked": {
+  "game": 7,
+  "tries": 96,
+  "nearest": {
+   "try": 31,
+   "seed": 313833641,
+   "hardViolations": 1,
+   "violated": [
+    "y1"
+   ]
+  }
+ },
+ "conds": [],
+ "progress": {
+  "budget": {
+   "maxTries": 200,
+   "left": 1
+  },
+  "current": {
+   "game": 7,
+   "tries": 96,
+   "best": {
+    "try": 31,
+    "seed": 313833641,
+    "admissible": false
+   }
+  }
+ },
+ "games": [
+  {
+   "g": 1,
+   "date": "2005-06-01",
+   "opp": "C",
+   "home": true,
+   "score": "15-1",
+   "res": "W",
+   "tried": 25,
+   "chosenTry": 5,
+   "how": "base",
+   "rebuilt": true
+  },
+  {
+   "g": 2,
+   "date": "2005-06-02",
+   "opp": "C",
+   "home": true,
+   "score": "7-11",
+   "res": "L",
+   "tried": 2,
+   "chosenTry": 2,
+   "how": "ideal",
+   "rebuilt": false
+  },
+  {
+   "g": 3,
+   "date": "2005-06-03",
+   "opp": "YB",
+   "home": false,
+   "score": "3-0",
+   "res": "W",
+   "tried": 28,
+   "chosenTry": 6,
+   "how": "base",
+   "rebuilt": true
+  },
+  {
+   "g": 4,
+   "date": "2005-06-04",
+   "opp": "YB",
+   "home": false,
+   "score": "9-7",
+   "res": "W",
+   "tried": 29,
+   "chosenTry": 10,
+   "how": "base",
+   "rebuilt": true
+  },
+  {
+   "g": 5,
+   "date": "2005-06-05",
+   "opp": "YB",
+   "home": false,
+   "score": "7-2",
+   "res": "W",
+   "tried": 15,
+   "chosenTry": 15,
+   "how": "top",
+   "rebuilt": false
+  },
+  {
+   "g": 6,
+   "date": "2005-06-07",
+   "opp": "D",
+   "home": true,
+   "score": "2-1",
+   "res": "W",
+   "tried": 4,
+   "chosenTry": 4,
+   "how": "top",
+   "rebuilt": false
+  }
+ ]
+}

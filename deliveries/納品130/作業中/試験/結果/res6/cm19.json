@@ -1,0 +1,64 @@
+{
+ "cases": [
+  {
+   "name": "done",
+   "status": "achieved",
+   "result": "achieved",
+   "changedDuring": true,
+   "restoredAfter": true,
+   "restoredFlag": true
+  },
+  {
+   "name": "cancel",
+   "startOk": true,
+   "cancelOk": true,
+   "err": null,
+   "changedDuring": true,
+   "restoredAfter": true
+  },
+  {
+   "name": "applySettings:false",
+   "startOk": true,
+   "err": null,
+   "unchangedDuring": true,
+   "unchangedAfter": true
+  }
+ ],
+ "start1": {
+  "ok": true,
+  "err": null,
+  "applied": [
+   {
+    "cond": "s1",
+    "what": "slot",
+    "slot": 4,
+    "player": "p76"
+   },
+   {
+    "cond": "s2",
+    "what": "closer",
+    "player": "p119"
+   },
+   {
+    "cond": "s3",
+    "what": "lockFirst",
+    "player": "p78"
+   },
+   {
+    "cond": "s4",
+    "what": "rotation",
+    "players": [
+     "p112",
+     "p113",
+     "p114",
+     "p115",
+     "p116",
+     "p117"
+    ]
+   }
+  ],
+  "warnings": []
+ },
+ "pass": true,
+ "errors": []
+}
