@@ -1,0 +1,30 @@
+{
+ "M1_vs_D1_same": false,
+ "revertAll_eq_M1": false,
+ "revertAllPut": {
+  "SNS_UQ_RT": true,
+  "TR_CAP_CACHE": true,
+  "RQ": true,
+  "HL_LU": true,
+  "ALOG_Q": true,
+  "CUR_OUT": true,
+  "FX_N": true,
+  "ZS1_MAP": true,
+  "CI4_DEEPS": true,
+  "finalScatterCache": true,
+  "ALOG_MEM": true
+ },
+ "single": {
+  "SNS_UQ_RT": false,
+  "TR_CAP_CACHE": false,
+  "RQ": false,
+  "HL_LU": false,
+  "ALOG_Q": false,
+  "CUR_OUT": false,
+  "FX_N": false,
+  "ZS1_MAP": false,
+  "CI4_DEEPS": false,
+  "finalScatterCache": false,
+  "ALOG_MEM": false
+ }
+}

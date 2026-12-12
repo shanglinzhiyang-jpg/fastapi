@@ -1,0 +1,11 @@
+{
+ "dir": "t6/C",
+ "mode": "mirror",
+ "games": 23,
+ "tries": 23,
+ "mismatch": [],
+ "finalState": "9f364a30bd97902c60473b51e5bd21c0650a563bf97480e8b80fcd027dc93eab",
+ "liveState": "d596ebe1e2feb79c31b98a3c212f7557da31a4c3e4794003a953ae454cc23878",
+ "same": false,
+ "sec": -2061794.854
+}

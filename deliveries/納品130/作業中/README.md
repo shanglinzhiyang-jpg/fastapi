@@ -254,7 +254,7 @@ if (u.met) await H.trialCommit(); else H.trialEnd();
 | `campaignPause` | なし | 止める（次の試行の区切りで止まり、区切りを書く）。別のプロセスからは、区切りのフォルダに `PAUSE` というファイルを置く（AI DIRECT の `campaign-pause`）。動いている間に置かれた `PAUSE` だけで止まる（`campaignStart`・`campaignStep`・`campaignResume` は、始めるときに前から残っている `PAUSE` を消す）。`SIGTERM`・`SIGINT` でも区切りを書いて止まる |
 | `campaignResume` | `dir`・`maxTries`・`addTries`・`timeLimitSec`・`rssLimitMB`・`run`・`force` | 区切りから再開（`campaign.json` と状態のファイルの sha256 を確かめて読む）。エンジンが違えば `ENGINE_MISMATCH` |
 | `campaignStatus` | なし | 進み具合（下の「進み具合の項目」） |
-| `campaignVerify` | `replay`（true＝作りなおして比べる） | 確かめる（読むだけ）：成績の差・試合のログ・条件の値を公式の記録から計算しなおす・打席の並び・区切りのファイルの sha256・いまの状態と区切りが同じか。`replay: true` は、始める前の状態から台帳の種で全部の試合を作りなおして、同じ状態になるか |
+| `campaignVerify` | `replay`（true＝作りなおして比べる・`'exact'`＝捨てた試行もふくめて同じ順に作りなおす） | 確かめる（読むだけ）：成績の差・試合のログ・条件の値を公式の記録から計算しなおす・打席の並び・区切りのファイルの sha256・いまの状態と区切りが同じか。`replay: true` は、始める前の状態から台帳の種で全部の試合を作りなおす（選んだ試行だけ）。`replay.games`＝全部の試合の結果（試合の記録・乱数の状態）が台帳と同じか、`replay`＝最後の状態全体（記事の文をふくむ）が同じか。違えば `detail.replay.diffPaths` に違う所の一覧（場所と数）。`replay: 'exact'` は、台帳の試行の回数（`tried`）だけ、捨てた試行もふくめて同じ種・同じ順に作りなおす（時間は探索と同じくらい） |
 | `campaignReport` | なし | 結果の報告：試合ごとの結果（何回試して何回目を選んだか・選んだ理由）・満たしていない条件と一番近い値・設定を戻したか |
 | `campaignCancel` | `restore`（`keep`＝既定：確定した試合は残して設定を戻す・`initial`＝始める前の状態にもどす） | 取り消す |
 
@@ -310,6 +310,7 @@ const plan = await H.campaignPlan({ spec });                 // 矛盾・不可�
 const r = await H.campaignStart({ ...spec, dir: 'camp1' });  // 終わるか止まるまで
 // 別のプロセスで：const H2 = new DotHeadless({ seed: 1 }); await H2.campaignResume({ dir: 'camp1' });
 const v = await H.campaignVerify({ replay: true });          // 公式の記録と作りなおしで確かめる
+const v2 = await H.campaignVerify({ replay: 'exact' });    // 捨てた試行もふくめて同じ順に作りなおす（時間がかかる）
 H.writeSave('x.json');
 ```
 
@@ -321,6 +322,7 @@ H.writeSave('x.json');
 - 順位（`rank`）の見こみは目安です。チームの率は `winPct` だけ今季の通算（`scope: season`）を使えます。
 - 先読み（何試合か先までまとめて選ぶ）・ビーム探索・確定した試合のやりなおし（バックトラック）・並列の探索は、していません（確定した試合を変えない決まりと、1つの写しで動かすメモリのため）。
 - 続けて動かしたときと再開したときで、`rebuilt`（選んだ試行を作りなおしたか）の印は違うことがあります（結果・状態は同じ）。
+- 選んだ試行だけを作りなおすと（`campaignVerify` の `replay: true`）、試合の結果・成績・乱数はすべて同じですが、新聞の記事・SNS の文・観客の数など、試合の外の一部が違うことがあります（試験 C）。捨てた試行が、写し（セーブの形）に入らないエンジンの中のどこかに跡を残し、それが後の記事などに効くためと考えています。どこに残るかは特定できていません（試行の仕組みだけの試験と、ふつうの進め方では、続けても・読みなおしても・試行を捨てても同じでした）。捨てた試行もふくめて同じ種・同じ順に作りなおす `replay: 'exact'` では、最後の状態（記事・SNS・観客をふくむ全部）まで同じになることを確かめました（試験 C：23試合・473試行）。違うときは `diffPaths` で違う所が分かります。v6.3 から、試行は毎回、写しから戻した状態で動かします（`fresh: 1`。続けて動かしたときと区切りから再開したときの条件をそろえるため）。
 
 ## 結果が毎回同じになるしくみ
 

@@ -1,0 +1,429 @@
+{
+ "spec": {
+  "period": {
+   "games": 1
+  },
+  "maxTries": 200,
+  "seed": 14,
+  "conditions": [
+   {
+    "id": "a4",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "slot",
+    "player": "p76",
+    "slot": 4,
+    "op": "every"
+   }
+  ]
+ },
+ "plan": {
+  "requestId": null,
+  "command": "campaignPlan",
+  "engineVersion": "1.0.0",
+  "ms": 13,
+  "ok": true,
+  "feasibility": {
+   "status": "ok",
+   "issues": []
+  },
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01",
+   "schedule": [
+    {
+     "round": 22,
+     "date": "2000-05-01",
+     "home": true,
+     "opp": "YB"
+    }
+   ]
+  },
+  "strategy": "smart",
+  "budget": {
+   "maxTries": 200,
+   "perGameBase": 200
+  },
+  "seed": 14,
+  "conditions": [
+   {
+    "id": "a4",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "usage.slot",
+    "player": "p76",
+    "name": "ハートキー",
+    "status": "pending",
+    "remainingGames": 1,
+    "value": 0,
+    "target": [
+     1,
+     1
+    ],
+    "need": 1,
+    "slack": 0,
+    "room": 1,
+    "window": "period",
+    "feasibility": "ok"
+   }
+  ],
+  "settingsToApply": [
+   {
+    "cond": "a4",
+    "usage": "slot",
+    "player": "p76"
+   }
+  ]
+ },
+ "t0": "2026-11-18T11:06:40.000Z",
+ "start": {
+  "requestId": null,
+  "command": "campaignStart",
+  "engineVersion": "1.0.0",
+  "ms": 6392,
+  "ok": true,
+  "started": true,
+  "id": "cmp-e",
+  "status": "achieved",
+  "strategy": "smart",
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01"
+  },
+  "gamesCommitted": 1,
+  "date": "2000-05-01",
+  "tries": 1,
+  "accepted": 1,
+  "rejected": 0,
+  "rebuilds": 0,
+  "errors": 0,
+  "budget": {
+   "maxTries": 200,
+   "left": 199
+  },
+  "avgTryMs": 5230,
+  "elapsedSec": 6,
+  "memory": {
+   "maxRssMB": 528.1,
+   "maxHeapMB": 231.8,
+   "rssMB": 528.2,
+   "heapMB": 230.4,
+   "releases": 0,
+   "poolRecords": 1
+  },
+  "current": null,
+  "method": "smart",
+  "stop": {
+   "reason": "done",
+   "at": "2026-12-12T07:45:02.118Z",
+   "games": 1,
+   "tries": 1
+  },
+  "checkpoint": {
+   "file": "state-0001.json.gz",
+   "sha256": "589f4fafdbf2405f50e92a0f3d3d3b82c71d70fc99fbe2492089b22cec1b913f",
+   "games": 1,
+   "at": "2026-12-12T07:45:02.405Z"
+  },
+  "conditions": [
+   {
+    "id": "a4",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "usage.slot",
+    "player": "p76",
+    "name": "ハートキー",
+    "status": "met",
+    "remainingGames": 0,
+    "value": 1,
+    "target": [
+     1,
+     1
+    ],
+    "need": 0,
+    "slack": 0,
+    "room": 0,
+    "estimate": 1
+   }
+  ],
+  "final": {
+   "result": "achieved",
+   "byTier": [
+    {
+     "tier": "HARD",
+     "total": 1,
+     "met": 1
+    },
+    {
+     "tier": "HIGH",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "NORMAL",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "SOFT",
+     "total": 0,
+     "met": 0
+    }
+   ],
+   "conditions": [
+    {
+     "id": "a4",
+     "tier": "HARD",
+     "type": "usage",
+     "stat": "usage.slot",
+     "player": "p76",
+     "name": "ハートキー",
+     "status": "met",
+     "remainingGames": 0,
+     "value": 1,
+     "target": [
+      1,
+      1
+     ],
+     "need": 0,
+     "slack": 0,
+     "room": 0
+    }
+   ]
+  },
+  "warnings": []
+ },
+ "verify": {
+  "requestId": null,
+  "command": "campaignVerify",
+  "engineVersion": "1.0.0",
+  "ms": 195,
+  "ok": true,
+  "checks": [
+   {
+    "name": "team.standings",
+    "ok": true,
+    "detail": {
+     "official": [
+      1,
+      0,
+      0,
+      5,
+      4
+     ],
+     "ledger": [
+      1,
+      0,
+      0,
+      5,
+      4
+     ]
+    }
+   },
+   {
+    "name": "log.games",
+    "ok": true,
+    "detail": {
+     "log": 1,
+     "ledger": 1
+    }
+   },
+   {
+    "name": "conditions.recomputed",
+    "ok": true,
+    "detail": {
+     "mismatches": 0,
+     "detail": []
+    }
+   },
+   {
+    "name": "pa.sequence",
+    "ok": true,
+    "detail": {
+     "paMismatchTries": 0,
+     "committedGamesWithMismatch": 0
+    }
+   },
+   {
+    "name": "checkpoint.sha256",
+    "ok": true,
+    "detail": {
+     "file": "state-0001.json.gz",
+     "sha256": "589f4fafdbf2405f50e92a0f3d3d3b82c71d70fc99fbe2492089b22cec1b913f",
+     "error": null
+    }
+   },
+   {
+    "name": "checkpoint.equalsLive",
+    "ok": true,
+    "detail": {
+     "live": "589f4fafdbf2405f50e92a0f3d3d3b82c71d70fc99fbe2492089b22cec1b913f",
+     "checkpoint": "589f4fafdbf2405f50e92a0f3d3d3b82c71d70fc99fbe2492089b22cec1b913f",
+     "checkpointGames": 1,
+     "games": 1
+    }
+   }
+  ]
+ },
+ "report": {
+  "requestId": null,
+  "command": "campaignReport",
+  "engineVersion": "1.0.0",
+  "ms": 0,
+  "ok": true,
+  "report": {
+   "id": "cmp-e",
+   "status": "achieved",
+   "resultText": "すべての条件を満たした",
+   "final": {
+    "result": "achieved",
+    "byTier": [
+     {
+      "tier": "HARD",
+      "total": 1,
+      "met": 1
+     },
+     {
+      "tier": "HIGH",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "NORMAL",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "SOFT",
+      "total": 0,
+      "met": 0
+     }
+    ],
+    "conditions": [
+     {
+      "id": "a4",
+      "tier": "HARD",
+      "type": "usage",
+      "stat": "usage.slot",
+      "player": "p76",
+      "name": "ハートキー",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 1,
+      "target": [
+       1,
+       1
+      ],
+      "need": 0,
+      "slack": 0,
+      "room": 0
+     }
+    ]
+   },
+   "progress": {
+    "id": "cmp-e",
+    "status": "achieved",
+    "strategy": "smart",
+    "period": {
+     "games": 1,
+     "from": "2000-05-01",
+     "to": "2000-05-01"
+    },
+    "gamesCommitted": 1,
+    "date": "2000-05-01",
+    "tries": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "rebuilds": 0,
+    "errors": 0,
+    "budget": {
+     "maxTries": 200,
+     "left": 199
+    },
+    "avgTryMs": 5230,
+    "elapsedSec": 6,
+    "memory": {
+     "maxRssMB": 528.1,
+     "maxHeapMB": 231.8,
+     "rssMB": 532,
+     "heapMB": 233.9,
+     "releases": 0,
+     "poolRecords": 1
+    },
+    "current": null,
+    "method": "smart",
+    "stop": {
+     "reason": "done",
+     "at": "2026-12-12T07:45:02.118Z",
+     "games": 1,
+     "tries": 1
+    },
+    "checkpoint": {
+     "file": "state-0001.json.gz",
+     "sha256": "589f4fafdbf2405f50e92a0f3d3d3b82c71d70fc99fbe2492089b22cec1b913f",
+     "games": 1,
+     "at": "2026-12-12T07:45:02.405Z"
+    },
+    "conditions": [
+     {
+      "id": "a4",
+      "tier": "HARD",
+      "type": "usage",
+      "stat": "usage.slot",
+      "player": "p76",
+      "name": "ハートキー",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 1,
+      "target": [
+       1,
+       1
+      ],
+      "need": 0,
+      "slack": 0,
+      "room": 0,
+      "estimate": 1
+     }
+    ]
+   },
+   "games": [
+    {
+     "g": 1,
+     "date": "2000-05-01",
+     "opp": "YB",
+     "home": true,
+     "score": "5-4",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    }
+   ],
+   "blocked": null,
+   "warnings": [],
+   "settings": {
+    "applied": [
+     {
+      "cond": "a4",
+      "what": "slot",
+      "slot": 4,
+      "player": "p76"
+     }
+    ],
+    "restored": true
+   },
+   "errors": [],
+   "replayMismatch": 0,
+   "paMismatchTries": 0,
+   "unmet": []
+  }
+ },
+ "ms": 8351.631620999426,
+ "peakHeapMB": 233.9,
+ "peakRssMB": 532,
+ "maxRssMB": 532,
+ "errors": []
+}

@@ -1,0 +1,410 @@
+{
+ "spec": {
+  "period": {
+   "games": 1
+  },
+  "maxTries": 200,
+  "seed": 11,
+  "conditions": [
+   {
+    "id": "a1",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "W",
+    "op": "ge",
+    "value": 1
+   }
+  ]
+ },
+ "plan": {
+  "requestId": null,
+  "command": "campaignPlan",
+  "engineVersion": "1.0.0",
+  "ms": 13,
+  "ok": true,
+  "feasibility": {
+   "status": "ok",
+   "issues": []
+  },
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01",
+   "schedule": [
+    {
+     "round": 22,
+     "date": "2000-05-01",
+     "home": true,
+     "opp": "YB"
+    }
+   ]
+  },
+  "strategy": "smart",
+  "budget": {
+   "maxTries": 200,
+   "perGameBase": 200
+  },
+  "seed": 11,
+  "conditions": [
+   {
+    "id": "a1",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "W",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 1,
+    "value": 0,
+    "target": [
+     1,
+     null
+    ],
+    "need": 1,
+    "slack": 0,
+    "window": "period",
+    "feasibility": "ok"
+   }
+  ],
+  "settingsToApply": []
+ },
+ "t0": "2026-11-18T11:06:40.000Z",
+ "start": {
+  "requestId": null,
+  "command": "campaignStart",
+  "engineVersion": "1.0.0",
+  "ms": 9297,
+  "ok": true,
+  "started": true,
+  "id": "cmp-b",
+  "status": "achieved",
+  "strategy": "smart",
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01"
+  },
+  "gamesCommitted": 1,
+  "date": "2000-05-01",
+  "tries": 3,
+  "accepted": 1,
+  "rejected": 2,
+  "rebuilds": 0,
+  "errors": 0,
+  "budget": {
+   "maxTries": 200,
+   "left": 197
+  },
+  "avgTryMs": 2709,
+  "elapsedSec": 8,
+  "memory": {
+   "maxRssMB": 634.2,
+   "maxHeapMB": 313.2,
+   "rssMB": 634.3,
+   "heapMB": 313.2,
+   "releases": 0,
+   "poolRecords": 3
+  },
+  "current": null,
+  "method": "smart",
+  "stop": {
+   "reason": "done",
+   "at": "2026-12-12T07:44:19.182Z",
+   "games": 1,
+   "tries": 3
+  },
+  "checkpoint": {
+   "file": "state-0001.json.gz",
+   "sha256": "3a7e2b762b7e6412fc1edcf32676b0750998c674aef0b59cb2cb8972a1ef14b6",
+   "games": 1,
+   "at": "2026-12-12T07:44:19.277Z"
+  },
+  "conditions": [
+   {
+    "id": "a1",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "W",
+    "player": null,
+    "name": null,
+    "status": "met",
+    "remainingGames": 0,
+    "value": 1,
+    "target": [
+     1,
+     null
+    ],
+    "need": 0,
+    "slack": 0,
+    "estimate": 1
+   }
+  ],
+  "final": {
+   "result": "achieved",
+   "byTier": [
+    {
+     "tier": "HARD",
+     "total": 1,
+     "met": 1
+    },
+    {
+     "tier": "HIGH",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "NORMAL",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "SOFT",
+     "total": 0,
+     "met": 0
+    }
+   ],
+   "conditions": [
+    {
+     "id": "a1",
+     "tier": "HARD",
+     "type": "team",
+     "stat": "W",
+     "player": null,
+     "name": null,
+     "status": "met",
+     "remainingGames": 0,
+     "value": 1,
+     "target": [
+      1,
+      null
+     ],
+     "need": 0,
+     "slack": 0
+    }
+   ]
+  },
+  "warnings": []
+ },
+ "verify": {
+  "requestId": null,
+  "command": "campaignVerify",
+  "engineVersion": "1.0.0",
+  "ms": 202,
+  "ok": true,
+  "checks": [
+   {
+    "name": "team.standings",
+    "ok": true,
+    "detail": {
+     "official": [
+      1,
+      0,
+      0,
+      7,
+      5
+     ],
+     "ledger": [
+      1,
+      0,
+      0,
+      7,
+      5
+     ]
+    }
+   },
+   {
+    "name": "log.games",
+    "ok": true,
+    "detail": {
+     "log": 1,
+     "ledger": 1
+    }
+   },
+   {
+    "name": "conditions.recomputed",
+    "ok": true,
+    "detail": {
+     "mismatches": 0,
+     "detail": []
+    }
+   },
+   {
+    "name": "pa.sequence",
+    "ok": true,
+    "detail": {
+     "paMismatchTries": 0,
+     "committedGamesWithMismatch": 0
+    }
+   },
+   {
+    "name": "checkpoint.sha256",
+    "ok": true,
+    "detail": {
+     "file": "state-0001.json.gz",
+     "sha256": "3a7e2b762b7e6412fc1edcf32676b0750998c674aef0b59cb2cb8972a1ef14b6",
+     "error": null
+    }
+   },
+   {
+    "name": "checkpoint.equalsLive",
+    "ok": true,
+    "detail": {
+     "live": "3a7e2b762b7e6412fc1edcf32676b0750998c674aef0b59cb2cb8972a1ef14b6",
+     "checkpoint": "3a7e2b762b7e6412fc1edcf32676b0750998c674aef0b59cb2cb8972a1ef14b6",
+     "checkpointGames": 1,
+     "games": 1
+    }
+   }
+  ]
+ },
+ "report": {
+  "requestId": null,
+  "command": "campaignReport",
+  "engineVersion": "1.0.0",
+  "ms": 0,
+  "ok": true,
+  "report": {
+   "id": "cmp-b",
+   "status": "achieved",
+   "resultText": "すべての条件を満たした",
+   "final": {
+    "result": "achieved",
+    "byTier": [
+     {
+      "tier": "HARD",
+      "total": 1,
+      "met": 1
+     },
+     {
+      "tier": "HIGH",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "NORMAL",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "SOFT",
+      "total": 0,
+      "met": 0
+     }
+    ],
+    "conditions": [
+     {
+      "id": "a1",
+      "tier": "HARD",
+      "type": "team",
+      "stat": "W",
+      "player": null,
+      "name": null,
+      "status": "met",
+      "remainingGames": 0,
+      "value": 1,
+      "target": [
+       1,
+       null
+      ],
+      "need": 0,
+      "slack": 0
+     }
+    ]
+   },
+   "progress": {
+    "id": "cmp-b",
+    "status": "achieved",
+    "strategy": "smart",
+    "period": {
+     "games": 1,
+     "from": "2000-05-01",
+     "to": "2000-05-01"
+    },
+    "gamesCommitted": 1,
+    "date": "2000-05-01",
+    "tries": 3,
+    "accepted": 1,
+    "rejected": 2,
+    "rebuilds": 0,
+    "errors": 0,
+    "budget": {
+     "maxTries": 200,
+     "left": 197
+    },
+    "avgTryMs": 2709,
+    "elapsedSec": 8,
+    "memory": {
+     "maxRssMB": 634.2,
+     "maxHeapMB": 313.2,
+     "rssMB": 638.1,
+     "heapMB": 317.1,
+     "releases": 0,
+     "poolRecords": 3
+    },
+    "current": null,
+    "method": "smart",
+    "stop": {
+     "reason": "done",
+     "at": "2026-12-12T07:44:19.182Z",
+     "games": 1,
+     "tries": 3
+    },
+    "checkpoint": {
+     "file": "state-0001.json.gz",
+     "sha256": "3a7e2b762b7e6412fc1edcf32676b0750998c674aef0b59cb2cb8972a1ef14b6",
+     "games": 1,
+     "at": "2026-12-12T07:44:19.277Z"
+    },
+    "conditions": [
+     {
+      "id": "a1",
+      "tier": "HARD",
+      "type": "team",
+      "stat": "W",
+      "player": null,
+      "name": null,
+      "status": "met",
+      "remainingGames": 0,
+      "value": 1,
+      "target": [
+       1,
+       null
+      ],
+      "need": 0,
+      "slack": 0,
+      "estimate": 1
+     }
+    ]
+   },
+   "games": [
+    {
+     "g": 1,
+     "date": "2000-05-01",
+     "opp": "YB",
+     "home": true,
+     "score": "7-5",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    }
+   ],
+   "blocked": null,
+   "warnings": [],
+   "settings": {
+    "applied": [],
+    "restored": true
+   },
+   "errors": [],
+   "replayMismatch": 0,
+   "paMismatchTries": 0,
+   "unmet": []
+  }
+ },
+ "ms": 10962.683614000678,
+ "peakHeapMB": 317.1,
+ "peakRssMB": 638.1,
+ "maxRssMB": 638.2,
+ "errors": []
+}

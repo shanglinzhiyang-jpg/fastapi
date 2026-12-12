@@ -1,0 +1,18 @@
+// エンジンのいちばん外側の変数を全部、試行の前と、試して写しから戻したあとで比べ、戻っていないものを探す（調べるためだけ）
+const path = require('path'), fs = require('fs'), crypto = require('crypto'); const [HD, SAVE, DIR, OUT] = process.argv.slice(2);
+const { DotHeadless } = require(path.join(HD, 'headless-api.js'));
+const src = fs.readFileSync(path.join(HD, 'engine.js'), 'utf8'); const names = new Set();
+for (const m of src.matchAll(/^(?:let|var|const) ([^\n]*)/gm)) { const line = m[1]; let depth = 0, cur = '', parts = []; for (const ch of line) { if ('([{'.includes(ch)) depth++; else if (')]}'.includes(ch)) depth--; if (ch === ',' && depth === 0) { parts.push(cur); cur = ''; } else if (ch === ';' && depth === 0) { parts.push(cur); cur = ''; break; } else cur += ch; } if (cur) parts.push(cur); for (const p of parts) { const mm = /^\s*([A-Za-z_$][\w$]*)\s*(=|$)/.exec(p); if (mm) names.add(mm[1]); } }
+const ser = (v) => { const seen = new Map(); let n = 0; const h = crypto.createHash('sha1'); const walk = (x, d) => { if (++n > 3e6) { h.update('#TRUNC'); return; } const t = typeof x; if (x === null || t !== 'object' && t !== 'function') { h.update(t + ':' + String(x) + ';'); return; } if (t === 'function') { h.update('f;'); return; } if (seen.has(x)) { h.update('@' + seen.get(x) + ';'); return; } seen.set(x, seen.size); if (x instanceof Map) { h.update('M{'); for (const [k, y] of x) { walk(k, d + 1); walk(y, d + 1); } h.update('}'); return; } if (x instanceof Set) { h.update('S{'); for (const y of x) walk(y, d + 1); h.update('}'); return; } if (ArrayBuffer.isView(x)) { h.update('B' + Buffer.from(x.buffer, x.byteOffset, x.byteLength).toString('base64').slice(0, 2e5)); return; } if (Array.isArray(x)) { h.update('['); for (const y of x) walk(y, d + 1); h.update(']'); return; } h.update('{'); for (const k of Object.keys(x)) { h.update(k + ':'); walk(x[k], d + 1); } h.update('}'); }; walk(v, 0); return h.digest('hex').slice(0, 16) + (n > 3e6 ? '+T' : ''); };
+(async () => { const h = new DotHeadless({ seed: 1, quiet: true }); h.loadSave(SAVE); await h.run({ command: 'campaignResume', args: { dir: DIR } });
+  const C = h._camp; const C2 = { ...C, settings: { backup: C.settings.backup } }; h._cmpLoadStateText(h._cmpReadState(C.dir, C.init)); h._cmpSettingsApply(C2);
+  for (const g of C.ledger.slice(0, 2)) { h.trialBegin({}); h._cmpBase(C2); if (Number(g.try) > 1 || g.rebuilt) h._cmpFresh(); h._cmpBufNew(C.my); await h.trialRun({ games: 1, seed: g.seed }); h._cmpBuf = null; await h.trialCommit({}); }
+  const get = {}; for (const nm of names) { try { const f = h.ev(`(function(){ try { return ${nm}; } catch (e) { return undefined; } })`); get[nm] = f; } catch (e) { } }
+  const fp = () => { const o = {}; for (const [nm, f] of Object.entries(get)) { let v; try { v = f(); } catch (e) { continue; } if (typeof v === 'function') continue; try { o[nm] = ser(v); } catch (e) { o[nm] = 'ERR'; } } return o; };
+  const seeds = [1, 2, 3, 4].map(t => h._cmpSeed(C, 2, t));
+  h.trialBegin({}); h._cmpBase(C2); h._cmpFresh(); h._trialReset(); h._trial.dirty = false; const t0 = Date.now(); const f0 = fp(); const fpMs = Date.now() - t0;
+  h._cmpBufNew(C.my); await h.trialRun({ games: 1, seed: seeds[0] }); h._cmpBuf = null; h._trialReset(); const f1 = fp();
+  const changed = Object.keys(f0).filter(k => f0[k] !== f1[k]);
+  const res = { names: names.size, fingerprinted: Object.keys(f0).length, fpMs, changed };
+  fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); process.stdout.write(JSON.stringify(res) + '\n'); process.exit(0);
+})().catch(e => { process.stdout.write('ERR ' + (e && e.stack || e) + '\n'); process.exit(1); });

@@ -1,0 +1,2 @@
+{"dir":"t6/C","resumed":true,"alreadyFinished":true,"err":null,"status":"achieved","games":23,"checks":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay.games",true],["replay",true]],"allOk":true,"replay":{"mode":"exact","games":23,"tries":473,"mismatch":[],"finalState":"d596ebe1e2feb79c31b98a3c212f7557da31a4c3e4794003a953ae454cc23878","liveState":"d596ebe1e2feb79c31b98a3c212f7557da31a4c3e4794003a953ae454cc23878","liveRestored":true}}
+REVERIFY_DONE 1/1

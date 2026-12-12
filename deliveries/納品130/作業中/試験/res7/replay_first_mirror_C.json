@@ -1,0 +1,29 @@
+[
+ {
+  "k": 1,
+  "try": 4,
+  "rebuilt": false,
+  "n": 0,
+  "first": [],
+  "nKA": 0,
+  "ex": []
+ },
+ {
+  "k": 2,
+  "try": 4,
+  "rebuilt": false,
+  "n": 0,
+  "first": [],
+  "nKA": 0,
+  "ex": []
+ },
+ {
+  "k": 3,
+  "try": 4,
+  "rebuilt": false,
+  "n": 159,
+  "first": [],
+  "nKA": 159,
+  "ex": []
+ }
+]

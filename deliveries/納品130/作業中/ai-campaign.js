@@ -8,7 +8,7 @@
 //   campaign-resume  --dir DIR [--max-tries N] [--add-tries N] [--time-limit-sec S] [--force]
 //   campaign-status  --dir DIR                                            読むだけ（区切りのファイルから）
 //   campaign-pause   --dir DIR                                            別のプロセスで動いているキャンペーンに止めるよう頼む（PAUSE ファイル）
-//   campaign-verify  --dir DIR [--replay]                                 読むだけ：公式の記録と台帳・区切りの sha256・（--replay）種から作りなおし
+//   campaign-verify  --dir DIR [--replay [exact]]                         読むだけ：公式の記録と台帳・区切りの sha256・（--replay）種から作りなおし（exact：捨てた試行もふくめて探索と同じ順に）
 //   campaign-report  --dir DIR                                            読むだけ
 //   campaign-cancel  --dir DIR [--restore keep|initial]
 //  キャンペーンの状態は区切りのフォルダ（--dir）に置く。AI DIRECT はコマンドごとに別のプロセスなので、続きは必ず区切りから読む。
@@ -60,7 +60,7 @@ module.exports = function install(AiDirect, X) {
     const dir = dirOf(a); if (!fs.existsSync(path.join(dir, 'campaign.json'))) throw new AdcError('NO_CHECKPOINT', `${dir} にキャンペーンがない`);
     fs.writeFileSync(path.join(dir, 'PAUSE'), new Date().toISOString()); return { campaign: { requested: true, note: '動いているキャンペーンは、次の試行の区切りで止まって区切りを書く。動いていなければ何もしない（次の campaign-start／step／resume は、始めるときに残った PAUSE ファイルを消して進む）' }, readOnly: true };
   };
-  P['c_campaign-verify'] = async function (a, t) { const H = await peek(this, a, t); const ts = ms(); const r = await wrap(() => H.campaignVerify({ replay: flag(a.replay) })); t.simulate += ms() - ts; return { verify: r, readOnly: true }; };
+  P['c_campaign-verify'] = async function (a, t) { const H = await peek(this, a, t); const ts = ms(); const r = await wrap(() => H.campaignVerify({ replay: String(a.replay) === 'exact' ? 'exact' : flag(a.replay) })); t.simulate += ms() - ts; return { verify: r, readOnly: true }; };
   P['c_campaign-report'] = async function (a, t) { const H = await peek(this, a, t); const r = await wrap(() => H.campaignReport({})); return { report: r.report, readOnly: true }; };
   P['c_campaign-cancel'] = async function (a, t) {
     const H = await peek(this, a, t, true); const restore = a.restore ? String(a.restore) : 'keep'; if (!['keep', 'initial'].includes(restore)) throw new AdcError('BAD_ARGS', '--restore は keep か initial');
@@ -76,7 +76,7 @@ module.exports = function install(AiDirect, X) {
   HELP.commands['campaign-resume'] = '--dir DIR [--max-tries N] [--add-tries N] [--time-limit-sec S] [--force]：区切りから続ける';
   HELP.commands['campaign-status'] = '--dir DIR：区切りのファイルから状態を返す（読むだけ）';
   HELP.commands['campaign-pause'] = '--dir DIR：動いているキャンペーンに、次の試行の区切りで止まるよう頼む';
-  HELP.commands['campaign-verify'] = '--dir DIR [--replay]：公式の記録と台帳を比べる・区切りの sha256・（--replay）始める前の状態から種で作りなおす（読むだけ）';
+  HELP.commands['campaign-verify'] = '--dir DIR [--replay [exact]]：公式の記録と台帳を比べる・区切りの sha256・（--replay）始める前の状態から種で作りなおす（exact：捨てた試行もふくめて探索と同じ順に走らせる。時間は探索と同じくらい）（読むだけ）';
   HELP.commands['campaign-report'] = '--dir DIR：試合ごとの結果・条件・未達の理由（読むだけ）';
   HELP.commands['campaign-cancel'] = '--dir DIR [--restore keep|initial]：取り消す。keep＝確定した試合は残し設定をもどす、initial＝始める前の状態にもどす';
 };

@@ -1,0 +1,22 @@
+{
+ "all": {
+  "ka": false,
+  "news": true,
+  "all": false
+ },
+ "none": {
+  "ka": false,
+  "news": true,
+  "all": false
+ },
+ "nocloser": {
+  "ka": false,
+  "news": true,
+  "all": false
+ },
+ "closeronly": {
+  "ka": false,
+  "news": true,
+  "all": false
+ }
+}

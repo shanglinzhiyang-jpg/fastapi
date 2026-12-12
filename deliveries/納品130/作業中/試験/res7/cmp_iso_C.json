@@ -1,0 +1,18 @@
+{
+ "seeds": [
+  465469996,
+  482247615,
+  499025234,
+  515802853
+ ],
+ "pure": {
+  "ka": true,
+  "news": true,
+  "all": true
+ },
+ "hooks": {
+  "ka": true,
+  "news": true,
+  "all": true
+ }
+}

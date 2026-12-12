@@ -522,6 +522,12 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
      （試合の結果・乱数・成績は同じ。納品130 の調べ：res6/news_leak*）。1回目の試行も2回目からと同じ形で走らせ、元の実行・作りなおし・止めて再開した実行をそろえる。
      fresh の印のない前の版のキャンペーン（v6.2 まで）は、前と同じ動き（1回目の試行は戻さずに走らせる）のままにする */
   P._cmpFresh = function () { const T = this._trial; if (T && !T.dirty) T.dirty = true; };
+  /* 2つの状態の違う所（パス。配列の番号は [] にまとめ、同じパスの数を数える。40 か所まで） */
+  const diffPaths = (a, b) => { const out = new Map(); const add = p => out.set(p, (out.get(p) || 0) + 1);
+    const walk = (x, y, p, d) => { if (x === y || out.size >= 40 && !out.has(p)) return; const ox = x && typeof x === 'object', oy = y && typeof y === 'object';
+      if (ox && oy && d < 14 && Array.isArray(x) === Array.isArray(y)) { const A = Array.isArray(x); for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) walk(x[k], y[k], p + (A ? '[]' : '.' + k), d + 1); return; }
+      if (JSON.stringify(x) !== JSON.stringify(y)) add(p || '.'); };
+    walk(a, b, '', 0); return [...out].map(([path, n]) => ({ path, n })); };
   /* 1回試す */
   P._cmpTry = async function (C) {
     const gi = C.gi, cur = C.cur, t = cur.t + 1, seed = this._cmpSeed(C, gi, t), t0 = process.hrtime.bigint();
@@ -721,14 +727,26 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     if (C.dir && C.ckpt) { let ok = true, msg = null; try { this._cmpReadState(C.dir, C.ckpt); } catch (e) { ok = false; msg = e.message; } add('checkpoint.sha256', ok, { file: C.ckpt.file, sha256: C.ckpt.sha256, error: msg }); const live = sha(this._cmpStateText()); add('checkpoint.equalsLive', live === C.ckpt.sha256 || C.ckpt.games !== C.gi, { live, checkpoint: C.ckpt.sha256, checkpointGames: C.ckpt.games, games: C.gi }); }
     // 作りなおし
     if (A.replay) { if (!C.dir || !C.init) throw bad('BAD_ARGS', 'replay には区切りのフォルダ（始める前の状態）が要ります');
-      const liveSha = sha(this._cmpStateText()), hold = this._snapAll({ compact: 'ext' }), holdC = this._camp, holdCC = this._cmpCC, rep = { games: 0, mismatch: [] };
+      const liveSha = sha(this._cmpStateText()), hold = this._snapAll({ compact: 'ext' }), holdC = this._camp, holdCC = this._cmpCC, rep = { games: 0, mismatch: [] }; let repTxt = null;
       try { this._cmpLoadStateText(this._cmpReadState(C.dir, C.init)); const C2 = { ...C, settings: { backup: C.settings.backup } }; this._cmpSettingsApply(C2);
-        rep.mode = C.fresh === 1 ? 'fresh' : 'v6-mirror'; for (const g of C.ledger) { this.trialBegin({}); const base = this._cmpBase(C2); if (C.fresh === 1 || num(g.try) > 1 || g.rebuilt) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: g.seed }); const GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; if (!GR || GR.sig !== g.sig) rep.mismatch.push(g.g); await this.trialCommit({}); rep.games++; }
+        rep.mode = A.replay === 'exact' ? 'exact' : C.fresh === 1 ? 'fresh' : 'v6-mirror'; rep.tries = 0;
+        for (const g of C.ledger) { this.trialBegin({}); const base = this._cmpBase(C2); let GR = null;
+          /* exact：その試合を探索したときと同じ順に、捨てた試行もふくめて種 1〜tried を走らせる。選んだ試行が最後の試行なら、それをそのまま確定し、
+             最後でない（または確定のときに作りなおして確かめた）試合は、選んだ種でもう一度走らせる（探索の確定と同じ）。エンジンの記事の文が捨てた試行の影響を受けても、同じ順なら同じになる */
+          if (rep.mode === 'exact') { const n = Math.max(1, Math.floor(num(g.tried, 1))), keepLast = !g.rebuilt && this._cmpSeed(C, g.g - 1, n) === g.seed;
+            for (let t = 1; t <= n; t++) { const sd = this._cmpSeed(C, g.g - 1, t); if (C.fresh === 1) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: sd }); rep.tries++; if (t === n && keepLast) GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; }
+            if (!keepLast) { if (C.fresh === 1) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: g.seed }); rep.tries++; GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; } }
+          else { if (C.fresh === 1 || num(g.try) > 1 || g.rebuilt) this._cmpFresh(); this._cmpBufNew(C.my); const r = await this.trialRun({ games: 1, seed: g.seed }); rep.tries++; GR = r.ok ? this._cmpGR(C2, base) : null; this._cmpBuf = null; }
+          if (!GR || GR.sig !== g.sig) rep.mismatch.push(g.g); await this.trialCommit({}); rep.games++; }
         if (C.settings && C.settings.restored) this._cmpSettingsRestore({ settings: { backup: C.settings.backup } });
-        rep.finalState = sha(this._cmpStateText()); }
+        { const t = this._cmpStateText(); rep.finalState = sha(t); if (rep.finalState !== liveSha) repTxt = t; } }
       catch (e) { rep.error = String(e.message || e); }
       finally { if (this._trial) { try { this.trialEnd(); } catch (e) { } } this._restoreAll(hold, true); this._camp = holdC; this._cmpCC = holdCC; }
-      rep.liveState = liveSha; rep.liveRestored = sha(this._cmpStateText()) === liveSha; add('replay', !rep.error && !rep.mismatch.length && rep.finalState === liveSha && rep.liveRestored, rep); }
+      { const lt = this._cmpStateText(); rep.liveState = liveSha; rep.liveRestored = sha(lt) === liveSha;
+        /* 最後の状態が違うとき：どこが違うか（配列の番号はまとめる。40 か所まで）。試合の結果・成績が同じで、記事の文だけ違う、などを見分ける */
+        if (repTxt) { try { rep.diffPaths = diffPaths(JSON.parse(repTxt), JSON.parse(lt)); } catch (e) { rep.diffPaths = [{ path: '(比べられなかった)', error: String(e.message || e) }]; } repTxt = null; } }
+      add('replay.games', !rep.error && !rep.mismatch.length && rep.games === C.ledger.length, { games: rep.games, ledger: C.ledger.length, mismatch: rep.mismatch, mode: rep.mode });
+      add('replay', !rep.error && !rep.mismatch.length && rep.finalState === liveSha && rep.liveRestored, rep); }
     out.ok = out.checks.every(x => x.ok); return out;
   };
   P.campaignReport = function () {
