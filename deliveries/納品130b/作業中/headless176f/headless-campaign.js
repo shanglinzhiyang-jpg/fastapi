@@ -8,6 +8,8 @@
  *  - 確定した試合は変えない。探索の候補は試行の写しの中だけにある
  *  - 区切り（チェックポイント）を原子的に書く。止めて別のプロセスで再開しても、続けて動かしたときと同じ結果になる
  *    （試行の種は campaign の種・試合の番号・試行の番号だけで決まり、判断は確定した状態と試行の記録だけで決まる。時間・メモリは止める時だけに使う）
+ * 納品130b：探索の版（spec.searchVersion）。2（新しいキャンペーンの既定）＝出場の見こみ・段ごとの許し幅・この試合でもう1回試す値打ち（EI）で止める。
+ *   1＝納品130a と同じ探索（searchVersion の無い古い campaign.json は 1 として再開する）。単純探索（naive）はどちらでも同じ。
  * 試合の記録の読み方：自分の試合のログ（S.log）・通算成績の差（S.bs / S.ps / S.st）・打席ごとの記録（apaHook を外から包む。読むだけ）・先発の打順と守備（mgrPrep を外から包む。読むだけ）。
  */
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
@@ -283,6 +285,17 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   //  選ぶ力：残りの予算 ÷ 残りの試合 ＝ 1試合に試せる数 k。条件が J 個なら、1つの条件には k/J 回ぶんの選ぶ力があると見る（k 個から一番よいものを選んだ分布）
   // ---------------------------------------------------------------------------------------------
   const pmfOf = (vals) => { let mx = 0; for (const v of vals) if (v > mx) mx = v; mx = Math.min(200, Math.max(1, Math.round(mx))); const p = new Float64Array(mx + 2); for (const v of vals) p[Math.max(0, Math.min(mx, Math.round(v)))] += 1; const add = 1 / (mx + 2); let t = 0; for (let k = 0; k < p.length; k++) { p[k] += add; t += p[k]; } for (let k = 0; k < p.length; k++) p[k] /= t; return p; };
+  /* 版 2（納品130b）：1 試合の値の分布。見た値（経験分布）に、平均・分散を合わせた負の二項（分散が平均以下ならポアソン）を、試行 2 回ぶんの重みでまぜる。
+     見たことのない大きい値（12 奪三振など）や、まだ出ていない出来事にも小さい確率を残す。1 試合に 1 回までの数（勝ち・完封勝ちなど）は、出た割合を (k+0.5)/(n+1) にする */
+  const lgam = x => { const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; if (x < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI * x))) - lgam(1 - x); x -= 1; let a = c[0]; const t = x + 7.5; for (let i = 1; i < 9; i++) a += c[i] / (x + i); return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a); };
+  const pmfOf2 = (vals, cmax) => {
+    const n = vals.length; let mu = 0; for (const v of vals) mu += v; mu = n ? mu / n : 0; let va = 0; for (const v of vals) va += (v - mu) * (v - mu); va = n > 1 ? va / (n - 1) : mu;
+    if (cmax === 1) { let k = 0; for (const v of vals) if (v >= 1) k++; const p1 = (k + 0.5) / (n + 1); return new Float64Array([1 - p1, p1]); }
+    let mx = 0; for (const v of vals) if (v > mx) mx = v; const sd = Math.sqrt(Math.max(va, mu, 0.25)); const L = Math.max(1, Math.min(200, cmax || 200, Math.max(Math.round(mx) + 2, Math.ceil(mu + 6 * sd + 2))));
+    const q = new Float64Array(L + 1), m2 = Math.max(mu, 0.05);
+    if (va > m2 * 1.05) { const r = m2 * m2 / (va - m2), pp = r / (r + m2); for (let k = 0; k <= L; k++) q[k] = Math.exp(lgam(k + r) - lgam(r) - lgam(k + 1) + r * Math.log(pp) + k * Math.log(1 - pp)); }
+    else { for (let k = 0; k <= L; k++) q[k] = Math.exp(-m2 + k * Math.log(m2) - lgam(k + 1)); }
+    let tq = 0; for (let k = 0; k <= L; k++) tq += q[k]; const a = 2, p = new Float64Array(L + 1); for (const v of vals) p[Math.max(0, Math.min(L, Math.round(v)))] += 1; for (let k = 0; k <= L; k++) p[k] = (p[k] + a * q[k] / tq) / (n + a); return p; };
   const selPmf = (p, k, dir) => { if (!(k > 1) || !dir) return p; const F = new Float64Array(p.length); let a = 0; for (let i = 0; i < p.length; i++) { a += p[i]; F[i] = Math.min(1, a); } const G = F.map(x => dir > 0 ? Math.pow(x, k) : 1 - Math.pow(1 - x, k)); const q = new Float64Array(p.length); let prev = 0; for (let i = 0; i < p.length; i++) { q[i] = Math.max(0, G[i] - prev); prev = G[i]; } return q; };
   const convPow = (p, R) => { let d = new Float64Array([1]); for (let t = 0; t < R; t++) { const nd = new Float64Array(d.length + p.length - 1); for (let i = 0; i < d.length; i++) { const di = d[i]; if (di < 1e-300) continue; for (let j = 0; j < p.length; j++) nd[i + j] += di * p[j]; } d = nd; } const c = new Float64Array(d.length); let a = 0; for (let i = 0; i < d.length; i++) { a += d[i]; c[i] = a; } return c; };
   const meanVar = p => { let m = 0, v = 0; for (let i = 0; i < p.length; i++) m += i * p[i]; for (let i = 0; i < p.length; i++) v += (i - m) * (i - m) * p[i]; return [m, v]; };
@@ -294,7 +307,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
       const c = CC[i], R = c.restAfter[gi], kc = C.spec.strategy === 'smart0' ? 1 : Math.pow(kfut, 1 / active), recs = pool.map(r => r.f[i]).filter(x => x != null), m = { R, kc, n: recs.length };
       if (c.kind === 'count') { const pg = SV(C) >= 2 && C.cur && C.cur.pg ? C.cur.pg[i] : null, P1 = pg != null ? pool.filter(r => r.pt && r.pt[i] === 1 && r.f[i] != null).map(r => num(r.f[i])) : null, part = !!(P1 && P1.length);
         /* 版 2：選手の数の条件は「出る確率 × 出たときの値（選ぶ力をかける）＋ 出ない確率 × 0」。出るかどうかは種では選べない（ローテーション・休養） */
-        const p = pmfOf(part ? P1 : recs.map(num)); let [mu] = meanVar(p); if (part) mu *= pg; let dir = 0; if (c.hi === INF && c.lo !== -INF) dir = 1; else if (c.lo === -INF && c.hi !== INF) dir = -1; else { const exp = C.st[i].sum + mu * c.restFrom[gi]; dir = exp < c.lo ? 1 : exp > c.hi ? -1 : 0; } let q = selPmf(p, kc, dir); m.dir = dir;
+        const p = SV(C) >= 2 ? pmfOf2(part ? P1 : recs.map(num), c.max) : pmfOf(part ? P1 : recs.map(num)); if (SV(C) >= 2) m.p1 = p; let [mu] = meanVar(p); if (part) mu *= pg; let dir = 0; if (c.hi === INF && c.lo !== -INF) dir = 1; else if (c.lo === -INF && c.hi !== INF) dir = -1; else { const exp = C.st[i].sum + mu * c.restFrom[gi]; dir = exp < c.lo ? 1 : exp > c.hi ? -1 : 0; } let q = selPmf(p, kc, dir); m.dir = dir;
         if (part) { const q2 = new Float64Array(q.length); for (let k = 0; k < q.length; k++) q2[k] = pg * q[k]; q2[0] += 1 - pg; q = q2; m.pg = pg; m.n1 = P1.length; }
         if (R * (q.length - 1) <= 4000) { m.cdf = convPow(q, R); } else { const [mq, vq] = meanVar(q); m.mean = mq * R; m.sd = Math.sqrt(Math.max(1e-9, vq * R)); } m.vmax = p.length - 1; }
       else if (c.kind === 'rate') { const dim = c.parts.length * 2, mu = new Array(dim).fill(0); for (const f of recs) for (let j = 0; j < dim; j++) mu[j] += num(f[j]) / Math.max(1, recs.length); m.mu = mu;
@@ -420,10 +433,19 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   };
   /* 版 2：もう 1 回試したときに、段ごとの達成の見こみ（段の Φ の積）がどれだけ上がりそうか（期待される改善量）。上の段を幅 TAU より悪くしない試行だけを数える */
   P._cmpEI = function (C, b) {
-    const S0 = this._cmpSamp(C, this._cmpMD, C.gi), bq = [0, 1, 2].map(t => Math.round(b.sc.sums[t] / TAU[t])), bp = b.sc.sums.map(Math.exp), ei = [0, 0, 0, 0]; let n = 0;
-    const add = x => { n++; if (!x.adm) return; for (let t = 0; t < 4; t++) { const g = Math.exp(x.s[t]) - bp[t]; if (g > 0) ei[t] += g; if (t < 3 && Math.round(x.s[t] / TAU[t]) < bq[t]) break; } };
+    const S0 = this._cmpSamp(C, this._cmpMD, C.gi), bq = [0, 1, 2].map(t => Math.round(b.sc.sums[t] / TAU[t])), bp = b.sc.sums.map(Math.exp), ei = [0, 0, 0, 0], comp = [0, 0, 0, 0]; let n = 0;
+    const add = x => { n++; if (!x.adm) return; for (let t = 0; t < 4; t++) { comp[t]++; const g = Math.exp(x.s[t]) - bp[t]; if (g > 0) ei[t] += g; if (t < 3 && Math.round(x.s[t] / TAU[t]) < bq[t]) break; } };
     for (const x of S0.list) add(x); for (const x of S0.cur.values()) add(x);
-    return n ? ei.map(v => v / n) : ei;
+    const eiS = n ? ei.map(v => v / n) : ei;
+    /* 数の条件は、モデルの 1 試合の分布（裾をふくむ）からも計算する：その条件だけがよくなったときの段の見こみの上がり方の期待値 × 上の段をこわさない試行の割合。
+       見本にまだ出ていない出来事（完封勝ちなど）も数えるため。見本からの値と大きいほうを使う */
+    const MD = this._cmpMD, CC = this._cmpCC, gi = C.gi, pn = C.cur.pn || [], eiA = [0, 0, 0, 0];
+    for (let i = 0; i < CC.length; i++) { const c = CC[i], m = MD && MD.M[i]; if (c.kind !== 'count' || !c.inW[gi] || !m || !m.p1) continue;
+      if (m.pg != null && pn[i] && !(pn[i][0] > 0 && pn[i][0] >= pn[i][1])) continue; /* その選手がこの試合に出ていない：この試合では選べない */
+      const t = c.tier, st = C.st[i], R = c.restAfter[gi], base = b.sc.ph[i]; let oth = 1; for (let j = 0; j < CC.length; j++) if (j !== i && CC[j].tier === t) oth *= b.sc.ph[j];
+      let e = 0; for (let v = 0; v < m.p1.length; v++) { const pv = m.p1[v]; if (pv < 1e-12) continue; const st1 = this._cmpStep(c, st, v, null), s2 = this._cmpCheck(c, st1, R); const ph = s2 === 'violated' ? 0 : s2 === 'met' ? 1 : this._cmpPhi(c, m, st1, i); if (ph > base) e += pv * (ph - base); }
+      eiA[t] += e * oth; }
+    return eiS.map((v, t) => Math.max(v, eiA[t] * (comp[t] + 0.5) / (n + 1)));
   };
   /* 版 2：HARD を守れないのが、選手がこの試合のどの試行にも出ていないためだけか（休養・ベンチ）。そうなら、その選手の名前を残す */
   P._cmpAbsent = function (C, b) { const cur = C.cur, pn = cur.pn; if (!pn) return false; const ids = []; for (let i = 0; i < this._cmpCC.length; i++) { const c = this._cmpCC[i]; if (c.tier !== 0 || b.sc.stat[i] !== 'violated') continue; if (!c.player || !pn[i] || pn[i][0] !== 0) return false; ids.push(c.player); } if (!ids.length) return false; cur.absent = [...new Set(ids)]; return true; };
