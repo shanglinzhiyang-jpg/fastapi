@@ -1,0 +1,4 @@
+{"save":"T2000_0430.json","set":"X","seed":1,"st":"naive","result":"achieved","tries":58,"verify":true,"sec":66.5}
+{"save":"T2000_0430.json","set":"X","seed":2,"st":"naive","result":"achieved","tries":45,"verify":true,"sec":54.7}
+{"save":"T2000_0430.json","set":"X","seed":3,"st":"naive","result":"achieved","tries":42,"verify":true,"sec":51}
+{"save":"T2000_0430.json","set":"X","seed":4,"st":"naive","result":"achieved","tries":21,"verify":true,"sec":28.7}

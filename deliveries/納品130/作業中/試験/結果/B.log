@@ -1,0 +1,2 @@
+{"ok":true,"status":"achieved","result":"achieved","byTier":"HARD 4/4 HIGH 2/2 NORMAL 0/0 SOFT 0/0","tries":1421,"games":23,"rebuilds":0,"avgTryMs":926,"elapsedSec":1327,"stop":"done","verifyN":6,"verifyFails":[],"sec":1329,"maxRssMB":1255.6,"peakHeapMB":857.9,"errors":0}
+EXIT 0

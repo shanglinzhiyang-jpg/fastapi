@@ -1,0 +1,33 @@
+{
+ "dir": "t/B",
+ "last": "state-0023.json.gz",
+ "finalLog": 45,
+ "init": 22,
+ "checkpoints": [
+  {
+   "file": "B_state-0005.json.gz",
+   "gamesInCheckpoint": 5,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "B_state-0010.json.gz",
+   "gamesInCheckpoint": 10,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "B_state-0015.json.gz",
+   "gamesInCheckpoint": 15,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "B_state-0021.json.gz",
+   "gamesInCheckpoint": 21,
+   "same": true,
+   "changedGames": []
+  }
+ ],
+ "pass": true
+}
