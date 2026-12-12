@@ -99,12 +99,16 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   P._cmpCompile = function (Z) {
     const N = this._N(), my = Z.my, G = Z.G, out = [], issues = [], ids = new Set(), sched = Z.sched;
     const pl = id => N.L.players[id];
+    /* 選手は番号（p78 など）で指定する。番号でないときは名前でさがし、同じ名前が2人以上なら AMBIGUOUS で止める */
+    const byName = q => { const hit = []; for (const k of Object.keys(N.L.players)) { const p = N.L.players[k]; if (p && p.n === q) hit.push(k); } return hit; };
+    const pid = (id, q) => { q = String(q); if (pl(q)) return q; const h = byName(q); if (h.length === 1) return h[0]; if (h.length > 1) throw bad("AMBIGUOUS", `${id}：${q} という名前の選手が ${h.length} 人いる（番号で指定する：${h.join(",")}）`, { candidates: h }); throw bad("BAD_PLAYER", `${id}：選手 ${q} はいません`); };
     for (let i = 0; i < Z.spec.conditions.length; i++) {
       const s = Z.spec.conditions[i] || {}, id = String(s.id || `c${i + 1}`); if (ids.has(id)) throw bad('BAD_ARGS', `条件の id ${id} が重なっています`); ids.add(id);
       const tierS = String(s.tier || 'HARD').toUpperCase(), tier = TIERS.indexOf(tierS); if (tier < 0) throw bad('BAD_ARGS', `${id}：tier は ${TIERS.join('・')}`);
       let type = s.type || (s.player ? 'batter' : 'team'); if (!['team', 'batter', 'pitcher', 'usage'].includes(type)) throw bad('BAD_ARGS', `${id}：type は team・batter・pitcher・usage`);
       const stat = String(s.stat || ''); const op = OPS_[s.op || (s.value == null && s.min == null && s.max == null ? 'every' : 'ge')]; if (!op) throw bad('BAD_ARGS', `${id}：op は ge(>=)・le(<=)・eq(==)・range・none・every`);
-      const c = { i, id, tier, tierS, type, stat, op, player: s.player || null, raw: s, text: s.text || null };
+      if (s.carryIn != null) throw bad("BAD_ARGS", `${id}：carryIn（期間の前からの続きを数える）はこの版では使えない。連続記録は期間の中だけで数える`);
+      const c = { i, id, tier, tierS, type, stat, op, player: s.player != null && s.player !== "" ? pid(id, s.player) : null, raw: s, text: s.text || null };
       // 窓（期間の中の何試合目か。1 から）
       let win = null; const w = s.window;
       if (w) { const set = new Set(); const addN = n => { n = Math.floor(num(n)); if (n < 1 || n > G) throw bad('BAD_ARGS', `${id}：window の試合の番号 ${n} は 1〜${G}`); set.add(n - 1); };
@@ -123,7 +127,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
         c.kind = 'count'; c.max = 1; c.usage = stat;
         if (stat === 'slot') { c.slot = Math.floor(num(s.slot)); if (!(c.slot >= 1 && c.slot <= 9)) throw bad('BAD_ARGS', `${id}：slot は 1〜9`); }
         if (stat === 'pos') { c.pos = String(s.pos || ''); if (!POS.includes(c.pos)) throw bad('BAD_ARGS', `${id}：pos は ${POS.join('・')}`); }
-        if (stat === 'rotation') { c.set = Array.isArray(s.players) ? s.players.map(String) : []; if (c.set.length < 1 || c.set.length > 6) throw bad('BAD_ARGS', `${id}：rotation の players は 1〜6 人`); for (const q of c.set) { const p = pl(q); if (!p) throw bad('BAD_PLAYER', `${id}：選手 ${q} はいません`); if (p.team !== my) issues.push({ class: 'impossible_rule', cond: id, msg: `${q} は自分の球団の選手ではない` }); if (p.pos !== 'P') issues.push({ class: 'impossible_rule', cond: id, msg: `${q}（${p.n || ''}）は投手ではないので先発の順番に入れられない` }); } }
+        if (stat === 'rotation') { c.set = Array.isArray(s.players) ? s.players.map(q => pid(id, q)) : []; if (c.set.length < 1 || c.set.length > 6) throw bad('BAD_ARGS', `${id}：rotation の players は 1〜6 人`); for (const q of c.set) { const p = pl(q); if (!p) throw bad('BAD_PLAYER', `${id}：選手 ${q} はいません`); if (p.team !== my) issues.push({ class: 'impossible_rule', cond: id, msg: `${q} は自分の球団の選手ではない` }); if (p.pos !== 'P') issues.push({ class: 'impossible_rule', cond: id, msg: `${q}（${p.n || ''}）は投手ではないので先発の順番に入れられない` }); } }
         if ((stat === 'closer') && pl(c.player) && pl(c.player).pos !== 'P') issues.push({ class: 'impossible_rule', cond: id, msg: `${c.player} は投手ではないので抑えにできない` });
         [c.lo, c.hi] = tgt();
       } else if (type === 'team' && STREAK.team.includes(stat) || type === 'batter' && STREAK.batter.includes(stat) || type === 'pitcher' && STREAK.pitcher.includes(stat)) {

@@ -1,0 +1,14 @@
+{
+  "save": "kurose2000.json",
+  "seed": 7,
+  "commands": [
+    { "command": "campaignPlan", "requestId": "cmp-001", "args": { "spec": { "period": { "games": 6 }, "maxTries": 240, "seed": 4242, "conditions": [
+      { "id": "e1", "tier": "HARD", "type": "team", "stat": "W", "op": "ge", "value": 4 },
+      { "id": "e2", "tier": "HIGH", "type": "batter", "stat": "H", "player": "p78", "op": "ge", "value": 7 } ] } } },
+    { "command": "campaignStart", "requestId": "cmp-002", "args": { "dir": "camp1", "period": { "games": 6 }, "maxTries": 240, "seed": 4242, "conditions": [
+      { "id": "e1", "tier": "HARD", "type": "team", "stat": "W", "op": "ge", "value": 4 },
+      { "id": "e2", "tier": "HIGH", "type": "batter", "stat": "H", "player": "p78", "op": "ge", "value": 7 } ] } },
+    { "command": "campaignVerify", "requestId": "cmp-003", "args": { "replay": true } },
+    { "command": "campaignReport", "requestId": "cmp-004" }
+  ]
+}

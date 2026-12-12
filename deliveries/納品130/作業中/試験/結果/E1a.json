@@ -1,0 +1,18 @@
+{
+ "mode": "part",
+ "ok": true,
+ "err": null,
+ "status": "paused",
+ "stop": {
+  "reason": "stepTries",
+  "at": "2026-12-12T04:53:34.916Z",
+  "games": 0,
+  "tries": 30
+ },
+ "tries": 30,
+ "games": 0,
+ "warnings": [],
+ "final": null,
+ "seeds": [],
+ "stateSha": "7afccf8520bd85190ce13e80d765cbffbc8df8469f92355bc073a3ce7ec7ef08"
+}

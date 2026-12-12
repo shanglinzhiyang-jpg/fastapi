@@ -1,0 +1,1 @@
+{"period":{"games":23},"conditions":[{"id":"d1","tier":"HARD","type":"team","stat":"loseStreak","op":"ge","value":13,"count":2}]}

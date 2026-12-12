@@ -18,7 +18,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), v8 = require('v8'), vm = require('vm');
 const RealDate = globalThis.Date; /* 決まった時計のモードでは Date が置きかわるので、本物の時計をとっておく */
 const { DotHeadless, HeadlessError, ENGINE_VERSION } = require('./headless-api.js');
-const SCHEMA_VERSION = '1.0', TOOL_VERSION = 'ai-direct-command-1.15'; /* 1.15（納品129）：trial（条件を満たすまで写しから試して確定） */
+const SCHEMA_VERSION = '1.0', TOOL_VERSION = 'ai-direct-command-1.16'; /* 1.15（納品129）：trial（条件を満たすまで写しから試して確定）。1.16（納品130）：campaign-*（複数条件同時達成AI） */
 let GC = null; try { v8.setFlagsFromString('--expose-gc'); GC = vm.runInNewContext('gc'); } catch (e) { GC = null; }
 class AdcError extends Error { constructor(code, message, extra) { super(message); this.code = code; this.extra = extra; } }
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');

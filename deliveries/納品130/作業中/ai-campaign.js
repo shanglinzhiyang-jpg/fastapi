@@ -21,7 +21,8 @@ module.exports = function install(AiDirect, X) {
   const { AdcError, HELP } = X, P = AiDirect.prototype;
   const num = v => (Number.isFinite(+v) ? +v : undefined), flag = v => v === true || v === 'true' || v === 'on';
   const WRITES = new Set(['campaign-start', 'campaign-step', 'campaign-resume', 'campaign-cancel']);
-  const _iw = P.isWrite; P.isWrite = function (cmd, a) { if (WRITES.has(cmd)) return true; return _iw ? _iw.call(this, cmd, a) : false; };
+  const ACTS = ["plan", "start", "step", "resume", "status", "pause", "verify", "report", "cancel"];
+  const _iw = P.isWrite; P.isWrite = function (cmd, a) { if (WRITES.has(cmd)) return true; if (cmd === "campaign" && a && WRITES.has("campaign-" + a.action)) return true; return _iw ? _iw.call(this, cmd, a) : false; };
   /* ヘッドレスのエラー（code・detail）を AI DIRECT のエラーにする */
   const wrap = async f => { try { return await f(); } catch (e) { if (e instanceof AdcError) throw e; throw new AdcError(e.code || 'CAMPAIGN_ERROR', String(e.message || e), e.detail || undefined); } };
   const need = H => { if (typeof H.campaignStart !== 'function') throw new AdcError('NOT_SUPPORTED', 'このヘッドレスにはキャンペーンの命令がありません（納品130 以降のヘッドレスが必要）'); };
@@ -65,7 +66,10 @@ module.exports = function install(AiDirect, X) {
     const H = await peek(this, a, t, true); const restore = a.restore ? String(a.restore) : 'keep'; if (!['keep', 'initial'].includes(restore)) throw new AdcError('BAD_ARGS', '--restore は keep か initial');
     const r = await wrap(() => H.campaignCancel({ restore })); return this.finish(H, 'campaign-cancel', a, { campaign: r }, t);
   };
+  /* 設計書の形（campaign --action plan|start|…）でも同じコマンドを使える */
+  P.c_campaign = async function (a, t) { const act = String(a.action || ""); if (!ACTS.includes(act)) throw new AdcError("BAD_ARGS", "--action は " + ACTS.join("・") + "（campaign-plan などと同じ）"); return this["c_campaign-" + act](a, t); };
   const D = '（納品130・複数条件同時達成AI。条件の書き方は schemas/campaign-1.0.schema.json と AI_DIRECT_COMMAND.md）';
+  HELP.commands.campaign = '--action plan|start|step|resume|status|pause|verify|report|cancel ＋ それぞれの指定：campaign-<action> と同じ';
   HELP.commands['campaign-plan'] = '--spec FILE [--probe N]：条件ができるかどうか（矛盾・不可能・確率の見込み）と予算の見込み。セーブは変えない' + D;
   HELP.commands['campaign-start'] = '--spec FILE --dir DIR [--overwrite] [--tries N] [--games N] [--time-limit-sec S] [--max-tries N]：始める。確定した試合はセーブに書く';
   HELP.commands['campaign-step'] = '--dir DIR [--tries N] [--games N] [--time-limit-sec S] [--add-tries N]：区切りから少しだけ進める';

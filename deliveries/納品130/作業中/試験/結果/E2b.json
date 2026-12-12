@@ -1,0 +1,129 @@
+{
+ "mode": "resume",
+ "ok": true,
+ "err": null,
+ "status": "achieved",
+ "stop": {
+  "reason": "done",
+  "at": "2026-12-12T04:57:20.869Z",
+  "games": 6,
+  "tries": 73
+ },
+ "tries": 73,
+ "games": 6,
+ "warnings": [
+  "いまの状態はキャンペーンを始める前のもの。区切りから続ける"
+ ],
+ "final": {
+  "result": "achieved",
+  "conds": [
+   [
+    "e1",
+    "met",
+    4
+   ],
+   [
+    "e2",
+    "met",
+    13
+   ],
+   [
+    "e3",
+    "met",
+    1
+   ],
+   [
+    "e4",
+    "met",
+    6
+   ]
+  ]
+ },
+ "seeds": [
+  [
+   1,
+   1502935067,
+   9,
+   40,
+   "base",
+   1,
+   "79341a43c0a6a008f5b612e3125e2f1957550d205c24c4a46e5b229826fbafd0"
+  ],
+  [
+   2,
+   1130295293,
+   15,
+   15,
+   "top",
+   0,
+   "ba906fb9832959fe643331ec18af513a86c14becbdeebbe816c4b6c5dbe911d4"
+  ],
+  [
+   3,
+   648373197,
+   1,
+   1,
+   "top",
+   0,
+   "29ef512c64513614e23ac0889ad477043de43419d1b18b3774d3b1b6bffae3d7"
+  ],
+  [
+   4,
+   1925187971,
+   15,
+   15,
+   "wants",
+   0,
+   "c1e363b5e64b5c11467b69da3d633049925040dd0727666491a4821662f89e8c"
+  ],
+  [
+   5,
+   350510602,
+   1,
+   1,
+   "wants",
+   0,
+   "f83f5197a711c7ef6204c7d099213b21c30450cfb592d00044064ba2fc6f48da"
+  ],
+  [
+   6,
+   811001001,
+   1,
+   1,
+   "wants",
+   0,
+   "0d53fd5d1771f839b1129268446aff41c039f0211f78c3246728a15530d830cc"
+  ]
+ ],
+ "stateSha": "0a70880994c86e28bc0674ab1df93225db6a52130f9e15b62b4502ee20a35d09",
+ "verify": [
+  [
+   "team.standings",
+   true
+  ],
+  [
+   "log.games",
+   true
+  ],
+  [
+   "conditions.recomputed",
+   true
+  ],
+  [
+   "pa.sequence",
+   true
+  ],
+  [
+   "checkpoint.sha256",
+   true
+  ],
+  [
+   "checkpoint.equalsLive",
+   true
+  ],
+  [
+   "replay",
+   true
+  ]
+ ]
+}
