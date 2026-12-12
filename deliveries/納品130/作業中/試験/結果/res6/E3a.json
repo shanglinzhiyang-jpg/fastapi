@@ -1,0 +1,46 @@
+{
+ "mode": "full",
+ "ok": true,
+ "err": null,
+ "status": "paused",
+ "stop": {
+  "reason": "pauseRequest",
+  "at": "2026-12-12T06:11:11.046Z",
+  "games": 3,
+  "tries": 65
+ },
+ "tries": 65,
+ "games": 3,
+ "warnings": [],
+ "final": null,
+ "seeds": [
+  [
+   1,
+   1502935067,
+   9,
+   40,
+   "base",
+   1,
+   "79341a43c0a6a008f5b612e3125e2f1957550d205c24c4a46e5b229826fbafd0"
+  ],
+  [
+   2,
+   1130295293,
+   15,
+   15,
+   "top",
+   0,
+   "ba906fb9832959fe643331ec18af513a86c14becbdeebbe816c4b6c5dbe911d4"
+  ],
+  [
+   3,
+   648373197,
+   1,
+   1,
+   "top",
+   0,
+   "29ef512c64513614e23ac0889ad477043de43419d1b18b3774d3b1b6bffae3d7"
+  ]
+ ],
+ "stateSha": "bebd474ee8ab16faec5347781ca0da4be0241ab0463aec878225e201dabf0b84"
+}

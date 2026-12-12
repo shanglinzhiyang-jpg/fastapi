@@ -60,7 +60,8 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     w.__cmpPrep = (tid, dh, r) => { const Bf = this._cmpBuf; if (!Bf || tid !== Bf.my) return; Bf.prep = { lu: (r.lineup || []).slice(), pos: Object.assign({}, r.pos || {}), sp: r.sp || null, dh: !!dh }; };
     this._cmpHooked = true;
   };
-  P._cmpPeriodOver = function (C, tried) { if (!C.until) return null; const sch = this._cmpSchedule(this._N(), C.my), nx = sch.games[0]; if (nx && nx.date <= C.until) return null; if (sch.postponed > 0 && !tried) return null; return { played: C.gi, planned: C.G, nextGame: nx ? nx.date : null, ...(sch.postponed ? { postponed: sch.postponed, byTry: tried } : {}) }; }; /* tried：試した試合が期間の外だった（延期の振替も期間の後になった） */
+  P._cmpPinfo = function (C) { const sch = this._cmpSchedule(this._N(), C.my); return { next: sch.games[0] ? sch.games[0].date : null, postponed: sch.postponed }; }; /* 確定した状態（試行の外）で読む */
+  P._cmpPeriodOver = function (C, tried) { if (!C.until) return null; const pi = tried && C.cur && C.cur.pinf ? C.cur.pinf : this._cmpPinfo(C), sch = { postponed: pi.postponed }, nx = pi.next ? { date: pi.next } : null; if (nx && nx.date <= C.until) return null; if (sch.postponed > 0 && !tried) return null; return { played: C.gi, planned: C.G, nextGame: nx ? nx.date : null, ...(sch.postponed ? { postponed: sch.postponed, byTry: tried } : {}) }; }; /* tried：試した試合が期間の外だった（延期の振替も期間の後になった） */
   P._cmpRdMD = function (S, r) { const f = this._cmpRd || (this._cmpRd = this.ev('rdMD')); return f(S, r); };
   P._cmpBufNew = function (my) { this._cmpBuf = { my, pa: {}, pp: {}, lu: [], prep: null }; };
 
@@ -502,11 +503,12 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   /* 1試合の探索を始める（写しを1つ取る） */
   P._cmpGameBegin = function (C) {
     const gi = C.gi; if (this._trial) { try { this.trialEnd(); } catch (e) { } }
-    this.trialBegin({}); this._cmpBase0 = this._cmpBase(C); this._cmpLastSeed = null;
+    const pinf = C.until ? this._cmpPinfo(C) : null; this.trialBegin({}); this._cmpBase0 = this._cmpBase(C); this._cmpLastSeed = null;
     if (!C.cur || C.cur.gi !== gi) { const Brem = C.spec.maxTries - C.used.tries, Grem = C.G - gi; C.cur = { gi, t: 0, best: null, cands: [], mseq: null, mBrem: Brem, errs: 0 };
       if (C.spec.strategy === 'naive') { C.cur.kBase = Math.max(1, Math.floor(Brem / Math.max(1, Grem))); C.cur.cap = Math.max(1, Math.min(C.spec.perGameMax, C.cur.kBase)); } /* 単純探索：残りの予算を残り試合で等分した回数まで（設計書のとおり） */
       else { C.cur.kBase = Math.max(1, Math.floor(Brem / Math.max(1, Grem))); C.cur.cap = Math.max(1, Math.min(C.spec.perGameMax, Math.max(C.cur.kBase, Math.min(3 * C.cur.kBase, Brem - (Grem - 1))))); }
       C.cur.w0 = Math.min(20, C.cur.kBase, C.cur.cap); }
+    if (pinf) C.cur.pinf = pinf;
     /* 計画のモデル：この試合より前の試行の記録から作る（最初の試合は、記録が 20 回たまったところで作る）。再開したときも同じ記録・同じ予算から作るので、同じモデルになる */
     this._cmpMD = null; if (C.spec.strategy !== 'naive') { const recs = C.cur.mseq != null ? C.pool.filter(r => r.s <= C.cur.mseq) : C.pool.filter(r => r.g < gi); if (C.cur.mseq != null || recs.length >= 20) { if (C.cur.mseq == null) C.cur.mseq = recs.length ? recs[recs.length - 1].s : 0; this._cmpMD = this._cmpBuildModel(C, gi, recs); } }
   };
