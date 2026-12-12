@@ -1,0 +1,15 @@
+{
+ "dir": "t/E1",
+ "last": "state-0006.json.gz",
+ "finalLog": 28,
+ "init": 22,
+ "checkpoints": [
+  {
+   "file": "E1_state-0000.json.gz",
+   "gamesInCheckpoint": 0,
+   "same": true,
+   "changedGames": []
+  }
+ ],
+ "pass": false
+}

@@ -1,0 +1,15 @@
+{
+ "dir": "t/E3",
+ "last": "state-0006.json.gz",
+ "finalLog": 28,
+ "init": 22,
+ "checkpoints": [
+  {
+   "file": "E3_state-0003.json.gz",
+   "gamesInCheckpoint": 3,
+   "same": true,
+   "changedGames": []
+  }
+ ],
+ "pass": true
+}

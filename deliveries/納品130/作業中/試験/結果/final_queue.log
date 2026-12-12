@@ -1,0 +1,10 @@
+05:15:50 wait for pid 5469
+05:28:31 start
+05:29:59 E0 {"mode":"full","status":"achieved","stop":"done","tries":73,"games":6,"result":"achieved","sha":"0a70880994c8","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay",true]]}
+05:30:38 E1a {"mode":"part","status":"paused","stop":"stepTries","tries":30,"games":0,"result":null,"sha":"7afccf8520bd"}
+05:31:35 E1b {"mode":"resume","status":"achieved","stop":"done","tries":73,"games":6,"result":"achieved","sha":"0a70880994c8","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay",true]]}
+05:32:45 E2a killed gi=3 files=campaign.json init.json.gz state-0002.json.gz state-0003.json.gz 
+05:33:16 E2b {"mode":"resume","status":"achieved","stop":"done","tries":73,"games":6,"result":"achieved","sha":"0a70880994c8","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay",true]]}
+05:34:30 E3a TERM rc=0 gi=3 status=paused {"reason":"pauseRequest","at":"2026-12-12T05:34:30.219Z","games":3,"tries":65} log={"mode":"full","status":"paused","stop":"pauseRequest","tries":65,"games":3,"result":null,"sha":"bebd474ee8ab"}
+05:34:54 E3b {"mode":"resume","status":"achieved","stop":"done","tries":73,"games":6,"result":"achieved","sha":"0a70880994c8","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay",true]]}
+05:36:27 E_always {"mode":"full","status":"achieved","stop":"done","tries":73,"games":6,"result":"achieved","sha":"0a70880994c8","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay",true]]}

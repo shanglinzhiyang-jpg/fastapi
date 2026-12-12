@@ -1,0 +1,53 @@
+{
+ "dir": "t/Ealw",
+ "last": "state-0006.json.gz",
+ "my": "T",
+ "gamesPlanned": 6,
+ "gi": 6,
+ "logNew": 6,
+ "checks": [
+  {
+   "name": "games=log",
+   "log": 6,
+   "table": 6,
+   "ok": true
+  },
+  {
+   "name": "logPrefixSame",
+   "log": true,
+   "table": true,
+   "ok": true
+  },
+  {
+   "name": "team W/L/D/RS/RA",
+   "log": [
+    4,
+    2,
+    0,
+    36,
+    21
+   ],
+   "table": [
+    4,
+    2,
+    0,
+    36,
+    21
+   ],
+   "ok": true
+  }
+ ],
+ "mismatches": [],
+ "batters": {
+  "compared": 21,
+  "ok": 21,
+  "ng": 0
+ },
+ "pitchers": {
+  "compared": 13,
+  "ok": 13,
+  "ng": 0,
+  "missing": []
+ },
+ "pass": true
+}

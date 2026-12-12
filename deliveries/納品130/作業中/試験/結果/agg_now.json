@@ -1,0 +1,306 @@
+{
+ "cm11": {
+  "pairs": 6,
+  "expected": 24,
+  "smartAchieved": 4,
+  "naiveAchieved": 4,
+  "bothAchieved": 4,
+  "smartMeanTriesBoth": 59.5,
+  "naiveMeanTriesBoth": 41.5,
+  "ratio": 1.434,
+  "hardHighSmart": 6,
+  "hardHighNaive": 5,
+  "condMetSmart": 22,
+  "condMetNaive": 21,
+  "verifyAll": true,
+  "pass": false,
+  "rows": [
+   [
+    "T2000_0430.json|X|1",
+    "achieved",
+    76,
+    "achieved",
+    58
+   ],
+   [
+    "T2000_0430.json|X|2",
+    "achieved",
+    62,
+    "achieved",
+    45
+   ],
+   [
+    "T2000_0430.json|X|3",
+    "achieved",
+    79,
+    "achieved",
+    42
+   ],
+   [
+    "T2000_0430.json|X|4",
+    "achieved",
+    21,
+    "achieved",
+    21
+   ],
+   [
+    "T2000_0430.json|Y|1",
+    "achievedHardHigh",
+    155,
+    "achievedHard",
+    200
+   ],
+   [
+    "T2000_0430.json|Y|2",
+    "achievedHardHigh",
+    155,
+    "achievedHardHigh",
+    200
+   ]
+  ]
+ },
+ "cm04": {
+  "E0": {
+   "status": "achieved",
+   "tries": 73,
+   "games": 6,
+   "result": "achieved",
+   "stateSha": "0a70880994c86e28",
+   "sameSeedsAsE0": true,
+   "sameShaAsE0": true,
+   "sameCondsAsE0": true,
+   "verify": [
+    [
+     "team.standings",
+     true
+    ],
+    [
+     "log.games",
+     true
+    ],
+    [
+     "conditions.recomputed",
+     true
+    ],
+    [
+     "pa.sequence",
+     true
+    ],
+    [
+     "checkpoint.sha256",
+     true
+    ],
+    [
+     "checkpoint.equalsLive",
+     true
+    ],
+    [
+     "replay",
+     true
+    ]
+   ],
+   "rebuilt": 1
+  },
+  "E1b": {
+   "status": "achieved",
+   "tries": 73,
+   "games": 6,
+   "result": "achieved",
+   "stateSha": "0a70880994c86e28",
+   "sameSeedsAsE0": true,
+   "sameShaAsE0": true,
+   "sameCondsAsE0": true,
+   "verify": [
+    [
+     "team.standings",
+     true
+    ],
+    [
+     "log.games",
+     true
+    ],
+    [
+     "conditions.recomputed",
+     true
+    ],
+    [
+     "pa.sequence",
+     true
+    ],
+    [
+     "checkpoint.sha256",
+     true
+    ],
+    [
+     "checkpoint.equalsLive",
+     true
+    ],
+    [
+     "replay",
+     true
+    ]
+   ],
+   "rebuilt": 1
+  },
+  "E2b": {
+   "status": "achieved",
+   "tries": 73,
+   "games": 6,
+   "result": "achieved",
+   "stateSha": "0a70880994c86e28",
+   "sameSeedsAsE0": true,
+   "sameShaAsE0": true,
+   "sameCondsAsE0": true,
+   "verify": [
+    [
+     "team.standings",
+     true
+    ],
+    [
+     "log.games",
+     true
+    ],
+    [
+     "conditions.recomputed",
+     true
+    ],
+    [
+     "pa.sequence",
+     true
+    ],
+    [
+     "checkpoint.sha256",
+     true
+    ],
+    [
+     "checkpoint.equalsLive",
+     true
+    ],
+    [
+     "replay",
+     true
+    ]
+   ],
+   "rebuilt": 1
+  },
+  "E3b": {
+   "status": "achieved",
+   "tries": 73,
+   "games": 6,
+   "result": "achieved",
+   "stateSha": "0a70880994c86e28",
+   "sameSeedsAsE0": true,
+   "sameShaAsE0": true,
+   "sameCondsAsE0": true,
+   "verify": [
+    [
+     "team.standings",
+     true
+    ],
+    [
+     "log.games",
+     true
+    ],
+    [
+     "conditions.recomputed",
+     true
+    ],
+    [
+     "pa.sequence",
+     true
+    ],
+    [
+     "checkpoint.sha256",
+     true
+    ],
+    [
+     "checkpoint.equalsLive",
+     true
+    ],
+    [
+     "replay",
+     true
+    ]
+   ],
+   "rebuilt": 1
+  },
+  "Ealw": {
+   "status": "achieved",
+   "tries": 73,
+   "games": 6,
+   "result": "achieved",
+   "stateSha": "0a70880994c86e28",
+   "sameSeedsAsE0": true,
+   "sameShaAsE0": true,
+   "sameCondsAsE0": true,
+   "verify": [
+    [
+     "team.standings",
+     true
+    ],
+    [
+     "log.games",
+     true
+    ],
+    [
+     "conditions.recomputed",
+     true
+    ],
+    [
+     "pa.sequence",
+     true
+    ],
+    [
+     "checkpoint.sha256",
+     true
+    ],
+    [
+     "checkpoint.equalsLive",
+     true
+    ],
+    [
+     "replay",
+     true
+    ]
+   ],
+   "rebuilt": 6
+  },
+  "pass": true
+ },
+ "cm06": {
+  "sameSeedsAsE0": true,
+  "sameShaAsE0": true,
+  "rebuiltGames": 6,
+  "games": 6,
+  "verify": [
+   [
+    "team.standings",
+    true
+   ],
+   [
+    "log.games",
+    true
+   ],
+   [
+    "conditions.recomputed",
+    true
+   ],
+   [
+    "pa.sequence",
+    true
+   ],
+   [
+    "checkpoint.sha256",
+    true
+   ],
+   [
+    "checkpoint.equalsLive",
+    true
+   ],
+   [
+    "replay",
+    true
+   ]
+  ]
+ }
+}
