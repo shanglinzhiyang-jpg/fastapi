@@ -418,6 +418,8 @@ node ai-manager.mjs campaign-report --dir camp1
     { "id": "e3", "tier": "NORMAL", "type": "team",   "stat": "shutoutW", "op": "ge", "value": 1 },
     { "id": "e4", "tier": "SOFT",   "type": "batter", "stat": "hitGames", "player": "p78", "op": "ge", "value": 5 } ] }
 ```
+雨天中止：報告の試合の `date` は実際の日付（ずれた試合は `shifted`・`plannedDate`）。日付の窓（`window.date`）の試合が別の日になった条件は数えません（`reason.code: DATE_MOVED`）。`month`・`until` の期間は、期間の外の試合を採らず、期間が早く終われば終え（`final.periodOver`）、期間内に試合が残れば、くずれうる条件を `unverified` にします（`final.periodGamesLeft`）。くわしくは README。
+
 ほかの例は `samples/campaign-*.json`。条件の JSON のスキーマは `schemas/campaign-1.0.schema.json`（エラーの番号は `x-errors`、結果の種類は `x-result`）。
 
 応答（`campaign-start`・`campaign-step`・`campaign-resume`）の `campaign` には、`status`（`achieved`・`partial`・`unmet`・`budget`・`blocked`・`paused`・`cancelled`・`error`）・`stop`（止めた理由）・`gamesCommitted`・`tries`・`budget`・`elapsedSec`・`memory`（最大 RSS・ヒープ）・`checkpoint`・`conditions`（条件ごとの値・目標・必要な数・余裕・状態）・`final`（終わったとき：`result`〈`achieved`・`achievedHardHigh`・`achievedHard`・`unmet`〉と重みごとの満たした数 `byTier`）が入ります。`budget`・`blocked`・`paused` は区切りから続けられます。

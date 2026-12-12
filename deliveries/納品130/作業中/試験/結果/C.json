@@ -48,7 +48,7 @@
   "requestId": null,
   "command": "campaignPlan",
   "engineVersion": "1.0.0",
-  "ms": 7,
+  "ms": 21,
   "ok": true,
   "feasibility": {
    "status": "ok",
@@ -304,7 +304,7 @@
   "requestId": null,
   "command": "campaignStart",
   "engineVersion": "1.0.0",
-  "ms": 444764,
+  "ms": 488389,
   "ok": true,
   "started": true,
   "id": "cmp-bb8",
@@ -326,13 +326,13 @@
    "maxTries": 1500,
    "left": 1029
   },
-  "avgTryMs": 920,
-  "elapsedSec": 444,
+  "avgTryMs": 1010,
+  "elapsedSec": 488,
   "memory": {
-   "maxRssMB": 1296.7,
-   "maxHeapMB": 783.4,
-   "rssMB": 1284,
-   "heapMB": 273.3,
+   "maxRssMB": 1222.6,
+   "maxHeapMB": 838.5,
+   "rssMB": 1194,
+   "heapMB": 267.5,
    "releases": 2,
    "poolRecords": 471
   },
@@ -340,7 +340,7 @@
   "method": "smart",
   "stop": {
    "reason": "done",
-   "at": "2026-12-12T04:57:59.478Z",
+   "at": "2026-12-12T05:45:55.383Z",
    "games": 23,
    "tries": 471
   },
@@ -348,7 +348,7 @@
    "file": "state-0023.json.gz",
    "sha256": "d596ebe1e2feb79c31b98a3c212f7557da31a4c3e4794003a953ae454cc23878",
    "games": 23,
-   "at": "2026-12-12T04:57:59.700Z"
+   "at": "2026-12-12T05:45:55.611Z"
   },
   "conditions": [
    {
@@ -541,7 +541,7 @@
   "requestId": null,
   "command": "campaignVerify",
   "engineVersion": "1.0.0",
-  "ms": 230,
+  "ms": 318,
   "ok": true,
   "checks": [
    {
@@ -742,13 +742,13 @@
      "maxTries": 1500,
      "left": 1029
     },
-    "avgTryMs": 920,
-    "elapsedSec": 444,
+    "avgTryMs": 1010,
+    "elapsedSec": 488,
     "memory": {
-     "maxRssMB": 1296.7,
-     "maxHeapMB": 783.4,
-     "rssMB": 1283.3,
-     "heapMB": 187,
+     "maxRssMB": 1222.6,
+     "maxHeapMB": 838.5,
+     "rssMB": 1193.3,
+     "heapMB": 186.9,
      "releases": 2,
      "poolRecords": 471
     },
@@ -756,7 +756,7 @@
     "method": "smart",
     "stop": {
      "reason": "done",
-     "at": "2026-12-12T04:57:59.478Z",
+     "at": "2026-12-12T05:45:55.383Z",
      "games": 23,
      "tries": 471
     },
@@ -764,7 +764,7 @@
      "file": "state-0023.json.gz",
      "sha256": "d596ebe1e2feb79c31b98a3c212f7557da31a4c3e4794003a953ae454cc23878",
      "games": 23,
-     "at": "2026-12-12T04:57:59.700Z"
+     "at": "2026-12-12T05:45:55.611Z"
     },
     "conditions": [
      {
@@ -1145,9 +1145,9 @@
    "unmet": []
   }
  },
- "ms": 446218.32817600016,
- "peakHeapMB": 931.1,
- "peakRssMB": 1296.7,
- "maxRssMB": 1314.8,
+ "ms": 489970.02899899986,
+ "peakHeapMB": 851.3,
+ "peakRssMB": 1223.5,
+ "maxRssMB": 1255.6,
  "errors": []
 }

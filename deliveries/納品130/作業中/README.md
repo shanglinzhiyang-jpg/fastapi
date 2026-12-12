@@ -269,8 +269,8 @@ if (u.met) await H.trialCommit(); else H.trialEnd();
     { "id": "e3", "tier": "NORMAL", "type": "team",   "stat": "shutoutW", "op": "ge", "value": 1 },
     { "id": "e4", "tier": "SOFT",   "type": "batter", "stat": "hitGames", "player": "p78", "op": "ge", "value": 5 } ] }
 ```
-- `period`：`{ "games": n }`（次の試合から n 試合）・`{ "until": "YYYY-MM-DD" }`・`{ "month": "YYYY-MM" }`・`{ "season": true }`。始めるときに試合の数に直します（雨で流れた試合は数えません）。
-- 条件：`id`・`tier`（HARD・HIGH・NORMAL・SOFT。既定 HARD）・`type`（team・batter・pitcher・usage）・`stat`・`player`（選手の番号。例 `p78`。番号でない文字は名前としてさがし、同じ名前が2人以上なら `AMBIGUOUS`）・`op`・`value`・`min`・`max`・`window`（期間の中の何試合目か：`{ "games": [1,3] }`・`{ "from": 2, "to": 5 }`・`{ "date": "2000-05-03" }`）・`scope`（`period`＝既定・`season`＝今季の通算）・`text`（メモ）。
+- `period`：`{ "games": n }`（次の試合から n 試合）・`{ "until": "YYYY-MM-DD" }`・`{ "month": "YYYY-MM" }`・`{ "season": true }`。始めるときに予定の試合の数に直します（雨で流れた試合は数えません）。`until`・`month` の期間は日付でも区切ります：雨天中止の振替で期間の外（`until` より後）になった試合は採りません。振替で期間の試合が予定より少なく終わったら、そこで終えます（`final.periodOver`。予定の次の試合が期間の後で、延期の試合も無いとき。延期の試合があるときは、同じ試合を3回試して3回とも期間の外なら、振替も期間の後とみて終えます）。予定の数を終えても期間内に自分の試合が残っているとき（延期の試合で日の決まっていないものをふくむ）は、この先の試合で変わりうる条件（`le`・率・順位・禁止など）を `unverified`（未確定）にし、満たしたとは言いません（`final.periodGamesLeft`）。
+- 条件：`id`・`tier`（HARD・HIGH・NORMAL・SOFT。既定 HARD）・`type`（team・batter・pitcher・usage）・`stat`・`player`（選手の番号。例 `p78`。番号でない文字は名前としてさがし、同じ名前が2人以上なら `AMBIGUOUS`）・`op`・`value`・`min`・`max`・`window`（期間の中の何試合目か：`{ "games": [1,3] }`・`{ "from": 2, "to": 5 }`・`{ "date": "2000-05-03" }`＝計画の日程でその日の試合。雨天中止などでその試合が別の日になったら、その条件はその試合を数えず「破った」扱い（`reason.code: DATE_MOVED`）。HARD ならその試行は採りません）・`scope`（`period`＝既定・`season`＝今季の通算）・`text`（メモ）。
 - `op`：`ge`（以上）・`le`（以下）・`eq`（ちょうど）・`range`（`min`〜`max`）・`none`（禁止：0 回）・`every`（毎試合。起用の条件だけ）。`>=`・`<=`・`==`・`atLeast` なども使えます。
 - チームの数：`games`・`W`・`L`・`D`・`RS`（得点）・`RA`（失点）・`HR`・`H`・`AB`・`BB`・`K`・`SB`・`ER`・`OUT`・`shutoutW`（完封勝ち）・`shutoutL`（完封負け）・`comebackW`・`comebackL`（逆転）・`walkoffW`・`walkoffL`（サヨナラ）・`blowoutW`・`blowoutL`（大差。`blowoutMargin` 点以上・既定 5）・`grandSlam`。率：`winPct`・`AVG`・`ERA`。順位：`rank`（期間の終わり）。連続：`winStreak`・`loseStreak`・`shutoutWStreak`・`shutoutLStreak`。
 - 打者の数：`G`・`PA`・`AB`・`H`・`2B`・`3B`・`HR`・`RBI`・`R`・`BB`・`K`・`SB`・`CS`・`SF`・`SH`・`GIDP`・`HBP`・`RAB`・`RH`（得点圏の打数・安打）・`grandSlam`・`TB`・`multiHit`・`multiHR`・`hitGame`（試合の数）。率：`AVG`・`OBP`・`SLG`・`OPS`・`RISP`。連続：`hitlessPA`・`hitlessAB`（無安打）・`hitsAB`（連続安打）・`hrPA`・`kPA`・`hitGames`（連続試合安打）・`playedGames`。
@@ -316,7 +316,8 @@ H.writeSave('x.json');
 ### わかっている制限（キャンペーン）
 - 打順（`slot`）・守備（`pos`）は、エンジンの打席ごとの記録（打席の `slot`・守備の表）から読みます。セーブの試合の記録（ボックススコア）には打順がないので、公式の記録との照合はできません。
 - 代走と守備固めは分けていません（どちらも `sub`）。
-- 期間は始めるときに試合の数に直します（あとで雨で流れても、数は変えません）。
+- 期間は始めるときに予定の試合の数に直します（あとで雨で流れても、数は変えません）。`games` の期間で雨天中止があると、何試合目かの日付が計画とずれます。報告の試合の `date` は実際の日付（試合の記録の節の日付）、ずれた試合には `shifted: true` と計画の日付 `plannedDate` をつけます（`final.scheduleShifted` に試合の番号）。
+- 日付の窓は計画の日程の何試合目かで持ち、実際の日付が違えば数えません（満たしたことにしない側に倒します）。振替の試合が別の番号の試合になった場合に、その日の試合を数えられないことがあります。
 - 順位（`rank`）の見こみは目安です。チームの率は `winPct` だけ今季の通算（`scope: season`）を使えます。
 - 先読み（何試合か先までまとめて選ぶ）・ビーム探索・確定した試合のやりなおし（バックトラック）・並列の探索は、していません（確定した試合を変えない決まりと、1つの写しで動かすメモリのため）。
 - 続けて動かしたときと再開したときで、`rebuilt`（選んだ試行を作りなおしたか）の印は違うことがあります（結果・状態は同じ）。

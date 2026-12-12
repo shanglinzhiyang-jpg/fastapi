@@ -476,6 +476,10 @@
   "x-result": {
     "status": "running・paused・budget（予算を使いきって止めた）・blocked（HARD を守れる候補が見つからず、確定せずに止めた）・achieved（全部達成）・partial（HARD は全部達成・ほかに未達）・unmet（HARD に未達）・cancelled・error",
     "final.result": "achieved・achievedHardHigh・achievedHard・unmet",
-    "final.conditions[].status": "met（達成）・violated（届かない：上限・下限の計算で確定）・pending（期間の途中）"
+    "final.conditions[].status": "met（達成）・violated（届かない：上限・下限の計算で確定。日付の窓の試合が雨天中止などで別の日になったときも：reason.code DATE_MOVED）・pending（期間の途中）・unverified（month・until の期間で、予定の試合を終えても期間内に自分の試合が残り、この先で変わりうる：reason.code PERIOD_NOT_OVER。満たしたとは数えない）",
+    "final.periodOver": "month・until の期間で、雨天中止の振替で期間の試合が予定より少なく終わった：{ played, planned, nextGame, postponed?, byTry? }（byTry＝延期の試合があり、3回試して3回とも期間の外だった）",
+    "final.periodGamesLeft": "予定の試合を終えたあとも期間内に残る自分の試合の数（延期で日の決まっていない試合をふくむ）",
+    "final.scheduleShifted": "計画の日程とずれた（雨天中止の振替など）試合の番号。台帳の試合には shifted・plannedDate がつく",
+    "blocked.nearest.outOfPeriod": "候補の試合が期間（month・until）の外だった（雨天中止の振替）"
   }
 }

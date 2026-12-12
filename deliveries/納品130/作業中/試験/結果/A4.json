@@ -21,7 +21,7 @@
   "requestId": null,
   "command": "campaignPlan",
   "engineVersion": "1.0.0",
-  "ms": 11,
+  "ms": 9,
   "ok": true,
   "feasibility": {
    "status": "ok",
@@ -81,7 +81,7 @@
   "requestId": null,
   "command": "campaignStart",
   "engineVersion": "1.0.0",
-  "ms": 2778,
+  "ms": 4255,
   "ok": true,
   "started": true,
   "id": "cmp-e",
@@ -103,12 +103,12 @@
    "maxTries": 200,
    "left": 199
   },
-  "avgTryMs": 1958,
-  "elapsedSec": 2,
+  "avgTryMs": 3345,
+  "elapsedSec": 4,
   "memory": {
-   "maxRssMB": 487.4,
+   "maxRssMB": 503.5,
    "maxHeapMB": 206.1,
-   "rssMB": 487.6,
+   "rssMB": 503.7,
    "heapMB": 206,
    "releases": 0,
    "poolRecords": 1
@@ -117,7 +117,7 @@
   "method": "smart",
   "stop": {
    "reason": "done",
-   "at": "2026-12-12T04:44:51.813Z",
+   "at": "2026-12-12T05:37:45.470Z",
    "games": 1,
    "tries": 1
   },
@@ -125,7 +125,7 @@
    "file": "state-0001.json.gz",
    "sha256": "589f4fafdbf2405f50e92a0f3d3d3b82c71d70fc99fbe2492089b22cec1b913f",
    "games": 1,
-   "at": "2026-12-12T04:44:52.002Z"
+   "at": "2026-12-12T05:37:45.705Z"
   },
   "conditions": [
    {
@@ -199,7 +199,7 @@
   "requestId": null,
   "command": "campaignVerify",
   "engineVersion": "1.0.0",
-  "ms": 163,
+  "ms": 179,
   "ok": true,
   "checks": [
    {
@@ -342,12 +342,12 @@
      "maxTries": 200,
      "left": 199
     },
-    "avgTryMs": 1958,
-    "elapsedSec": 2,
+    "avgTryMs": 3345,
+    "elapsedSec": 4,
     "memory": {
-     "maxRssMB": 487.4,
+     "maxRssMB": 503.5,
      "maxHeapMB": 206.1,
-     "rssMB": 491.3,
+     "rssMB": 507.3,
      "heapMB": 209.6,
      "releases": 0,
      "poolRecords": 1
@@ -356,7 +356,7 @@
     "method": "smart",
     "stop": {
      "reason": "done",
-     "at": "2026-12-12T04:44:51.813Z",
+     "at": "2026-12-12T05:37:45.470Z",
      "games": 1,
      "tries": 1
     },
@@ -364,7 +364,7 @@
      "file": "state-0001.json.gz",
      "sha256": "589f4fafdbf2405f50e92a0f3d3d3b82c71d70fc99fbe2492089b22cec1b913f",
      "games": 1,
-     "at": "2026-12-12T04:44:52.002Z"
+     "at": "2026-12-12T05:37:45.705Z"
     },
     "conditions": [
      {
@@ -421,9 +421,9 @@
    "unmet": []
   }
  },
- "ms": 4071.1364420000464,
+ "ms": 5727.070913000032,
  "peakHeapMB": 209.6,
- "peakRssMB": 491.3,
- "maxRssMB": 491.3,
+ "peakRssMB": 507.4,
+ "maxRssMB": 507.5,
  "errors": []
 }
