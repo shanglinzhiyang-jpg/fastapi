@@ -87,7 +87,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     const issues = [];
     if (G > all.length) issues.push({ class: 'impossible_rule', cond: null, msg: `期間の試合数 ${G} は、残りの日程（${all.length} 試合）より多い`, alt: `period.games を ${all.length} 以下にする` });
     const conds = Array.isArray(spec.conditions) ? spec.conditions : []; if (!conds.length) throw bad('BAD_ARGS', 'conditions（条件の配列）がありません');
-    const strategy = spec.strategy || 'smart'; if (!['smart', 'smart0', 'naive'].includes(strategy)) throw bad('BAD_ARGS', 'strategy は smart（既定：逆算と選ぶ力の見こみ）・smart0（選ぶ力の見こみなし）・naive（試合ごとに同じ数を試す単純な探索）');
+    const strategy = spec.strategy || 'smart'; if (!['smart', 'smart0', 'naive'].includes(strategy)) throw bad('BAD_ARGS', 'strategy は smart（既定：逆算と選ぶ力の見こみ）・smart0（選ぶ力の見こみなし）・naive（残りの予算を残り試合で等分した回数まで試す単純な探索）');
     const onBudget = spec.onBudget || 'pause'; if (!['pause', 'playOut'].includes(onBudget)) throw bad('BAD_ARGS', 'onBudget は pause（既定：止めて保存）か playOut（探索せずに残りを進める。HARD を満たさないこともある）');
     const maxTries = Math.floor(num(spec.maxTries, 2000)); if (!(maxTries >= 1)) throw bad('BAD_ARGS', 'maxTries は 1 以上');
     const seed = spec.seed != null ? (Math.floor(num(spec.seed)) >>> 0) : (fnv(`${this._rngState()}|${my}|${S.y}|${this._myGames(N)}`) >>> 0);
@@ -494,7 +494,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     const gi = C.gi; if (this._trial) { try { this.trialEnd(); } catch (e) { } }
     this.trialBegin({}); this._cmpBase0 = this._cmpBase(C); this._cmpLastSeed = null;
     if (!C.cur || C.cur.gi !== gi) { const Brem = C.spec.maxTries - C.used.tries, Grem = C.G - gi; C.cur = { gi, t: 0, best: null, cands: [], mseq: null, mBrem: Brem, errs: 0 };
-      if (C.spec.strategy === 'naive') { C.cur.kBase = Math.max(1, Math.floor(C.spec.maxTries / C.G)); C.cur.cap = C.cur.kBase; }
+      if (C.spec.strategy === 'naive') { C.cur.kBase = Math.max(1, Math.floor(Brem / Math.max(1, Grem))); C.cur.cap = Math.max(1, Math.min(C.spec.perGameMax, C.cur.kBase)); } /* 単純探索：残りの予算を残り試合で等分した回数まで（設計書のとおり） */
       else { C.cur.kBase = Math.max(1, Math.floor(Brem / Math.max(1, Grem))); C.cur.cap = Math.max(1, Math.min(C.spec.perGameMax, Math.max(C.cur.kBase, Math.min(3 * C.cur.kBase, Brem - (Grem - 1))))); }
       C.cur.w0 = Math.min(20, C.cur.kBase); }
     /* 計画のモデル：この試合より前の試行の記録から作る（最初の試合は、記録が 20 回たまったところで作る）。再開したときも同じ記録・同じ予算から作るので、同じモデルになる */

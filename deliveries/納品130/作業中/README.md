@@ -277,7 +277,7 @@ if (u.met) await H.trialCommit(); else H.trialEnd();
 - 投手の数：`G`・`GS`・`W`・`L`・`SV`・`HLD`・`IP`（回。内部はアウトの数）・`OUT`・`K`・`BB`・`H`・`HR`・`R`・`ER`・`HBP`・`BF`・`CG`・`SHO`・`QS`。率：`ERA`・`WHIP`。連続：`consecK`（連続奪三振）・`scorelessOuts`（連続無失点のアウトの数。`innings` で回を指定できる）。
 - 連続の条件：`op: "ge"` で `value` の長さに届く（`count` で回数）、`op: "le"` でそれより長くしない、`op: "none"` で一度も起こさない。`draws: "break"` で引き分けを途切れにする（既定は飛ばす）。
 - 起用（usage）：`slot`（`slot` 番を打つ）・`pos`（`pos` を守る：C・1B・2B・3B・SS・LF・CF・RF・OF・DH・P）・`start`（先発出場）・`appear`（出場）・`sub`（途中出場）・`ph`（代打）・`firstTeam`（一軍）・`farm`（二軍）・`closer`（抑え）・`rotation`（`players` の 1〜6 人で先発を回す）。`every` の `slot`・`firstTeam`・`farm`・`closer`・`rotation` は、始めるときにゲームの設定（固定打順・抑え・先発の順番）に入れて、終わったら元にもどします（`applySettings: false` で入れない）。
-- そのほか：`strategy`（`smart`＝既定：逆算と選ぶ力の見こみ・`smart0`：選ぶ力の見こみなし・`naive`：試合ごとに同じ数を試す単純な探索）・`maxTries`（試行の総数の上限。既定 2000）・`perGameMax`（1試合の上限。既定 4000）・`onBudget`（`pause`＝既定：止めて保存・`playOut`：探索せずに残りを進める）・`seed`・`timeLimitSec`・`rssLimitMB`（超えたらメモリを返し、まだ超えていれば止める）・`checkpointEvery`（何試合ごとに区切りを書くか。既定 1）・`autoRelease`（既定 true：200 試行ごとに `releaseMemory`。`--expose-gc` のとき）・`signals`・`blowoutMargin`・`applySettings`。スキーマは `schemas/campaign-1.0.schema.json`。
+- そのほか：`strategy`（`smart`＝既定：逆算と選ぶ力の見こみ・`smart0`：選ぶ力の見こみなし・`naive`：残りの予算を残り試合で等分した回数まで試す単純な探索）・`maxTries`（試行の総数の上限。既定 2000）・`perGameMax`（1試合の上限。既定 4000）・`onBudget`（`pause`＝既定：止めて保存・`playOut`：探索せずに残りを進める）・`seed`・`timeLimitSec`・`rssLimitMB`（超えたらメモリを返し、まだ超えていれば止める）・`checkpointEvery`（何試合ごとに区切りを書くか。既定 1）・`autoRelease`（既定 true：200 試行ごとに `releaseMemory`。`--expose-gc` のとき）・`signals`・`blowoutMargin`・`applySettings`。スキーマは `schemas/campaign-1.0.schema.json`。
 
 ### 不可能と矛盾の判定（始める前と、試合を確定するたび）
 - `impossible_rule`：ルールで不可能（自分の球団の選手でない・投手でない選手の投手成績・期間の試合が残りの日程より多い など）。

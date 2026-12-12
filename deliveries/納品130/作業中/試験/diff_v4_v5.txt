@@ -1,0 +1,8 @@
+90c90
+<     const strategy = spec.strategy || 'smart'; if (!['smart', 'smart0', 'naive'].includes(strategy)) throw bad('BAD_ARGS', 'strategy は smart（既定：逆算と選ぶ力の見こみ）・smart0（選ぶ力の見こみなし）・naive（試合ごとに同じ数を試す単純な探索）');
+---
+>     const strategy = spec.strategy || 'smart'; if (!['smart', 'smart0', 'naive'].includes(strategy)) throw bad('BAD_ARGS', 'strategy は smart（既定：逆算と選ぶ力の見こみ）・smart0（選ぶ力の見こみなし）・naive（残りの予算を残り試合で等分した回数まで試す単純な探索）');
+497c497
+<       if (C.spec.strategy === 'naive') { C.cur.kBase = Math.max(1, Math.floor(C.spec.maxTries / C.G)); C.cur.cap = C.cur.kBase; }
+---
+>       if (C.spec.strategy === 'naive') { C.cur.kBase = Math.max(1, Math.floor(Brem / Math.max(1, Grem))); C.cur.cap = Math.max(1, Math.min(C.spec.perGameMax, C.cur.kBase)); } /* 単純探索：残りの予算を残り試合で等分した回数まで（設計書のとおり） */
