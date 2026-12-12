@@ -1,0 +1,3 @@
+const path = require('path'); const [HD, team, year, date, out] = process.argv.slice(2); const { DotHeadless } = require(path.join(HD, 'headless-api.js'));
+(async () => { const h = new DotHeadless({ seed: 7, quiet: true }); const r = h.newSeason({ team, year: +year, leagueYear: +year }); process.stdout.write('warn ' + JSON.stringify(r.warnings || []) + '\n');
+  const a = h.advanceTo(date); const N = h._N(); process.stdout.write(`date ${h._date()} myGames ${h._myGames(N)} st ${JSON.stringify(N.S.st[team])}\n`); h.exportSave(out); process.exit(0); })().catch(e => { process.stdout.write('ERR ' + e.stack + '\n'); process.exit(1); });
