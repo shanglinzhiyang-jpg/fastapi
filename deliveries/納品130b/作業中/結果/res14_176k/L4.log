@@ -36,3 +36,5 @@
 19:40:32 CMB09 cm15 B {  "dir": "t14/B",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "B_state-0000.json.gz",    "gamesInCheckpoint": 0,    "same": true,    "changedGames": 
 19:43:25 CMB09 m8 19ed6b","ra":1695974392,"rb":1695974392} cli PASS {"met":true,"tries":1,"game":[6,5],"saveBytes":20100669,"cmds":[],"noCommitNotSaved":true,"warn":["試行を確定せずに終わったので、試行の前の状態にもどした（trialCommit か、一回で終わる trial を使う）"]} M8 PASS 
 19:54:45 CMB09 same_hl {"lbl":"2011年 日本ハム 1シーズン","new":["4b5d4560193c1907",144],"old":["4b5d4560193c1907",144],"same":true} SAME-ALL PASS 
+20:57:31 CMB08 D3k DONE {"slope":0.00381,"camps":2,"maxRssMB":874,"points":{"1000":{"tries":1000,"heapMB":186.8,"rssMB":780.9,"sec":1610.6},"3000":{"tries":3000,"heapMB":194.8,"rssMB":836.8,"sec":3765.4},"5000":null,"10000":null}}
+20:57:31 L4_DONE
