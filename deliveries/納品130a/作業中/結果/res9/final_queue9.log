@@ -71,3 +71,8 @@ M8 PASS
 13:21:07 F F2096 DONE {"slope":0.00149,"camps":8,"maxRssMB":1527.6,"points":{"1000":{"tries":1000,"heapMB":183.8,"rssMB":1286.6,"sec":1093.4},"3000":{"tries":3026,"heapMB":180.3,"rssMB":1246.4,"sec":3809.5},"5000":{"tries":5026,"heapMB":192.5,"rssMB":818.4,"sec":6339.5},"10000":{"tries":10000,"heapMB":194.4,"rssMB":1290.6,"sec":11808.9}}}
 13:21:07 F LANE_F_DONE
 13:21:55 K start hd=headless175 code=23996578988fd26a
+13:45:03 K2 start hd=headless175 code=23996578988fd26a
+13:48:40 K F778 {"ok":true,"status":"blocked","result":null,"byTier":null,"tries":1273,"games":57,"rebuilds":4,"avgTryMs":1239,"elapsedSec":1603,"stop":"blocked","verifyN":6,"verifyFails":[],"sec":1605.1,"maxRssMB":1898.2,"peakHeapMB":1430.7,"errors":0}
+13:48:40 K LANE_K_DONE
+14:25:36 K2 F778 {"ok":true,"status":"partial","result":"achievedHardHigh","byTier":"HARD 1/1 HIGH 1/1 NORMAL 1/1 SOFT 0/1","tries":2103,"games":100,"rebuilds":5,"avgTryMs":1132,"elapsedSec":2432,"stop":"done","verifyN":6,"verifyFails":[],"sec":2433.7,"maxRssMB":1544.7,"peakHeapMB":1020.8,"errors":0}
+14:25:36 K2 LANE_K2_DONE

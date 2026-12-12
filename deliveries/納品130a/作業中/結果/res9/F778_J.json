@@ -1,0 +1,1864 @@
+{
+ "spec": {
+  "period": {
+   "games": 100
+  },
+  "maxTries": 7069,
+  "perGameMax": 400,
+  "seed": 778,
+  "conditions": [
+   {
+    "id": "d1",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "slot",
+    "player": "p76",
+    "slot": 4,
+    "op": "every"
+   },
+   {
+    "id": "d2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "W",
+    "op": "ge",
+    "value": 90
+   },
+   {
+    "id": "d3",
+    "tier": "NORMAL",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "op": "ge",
+    "value": 30
+   },
+   {
+    "id": "d4",
+    "tier": "SOFT",
+    "type": "team",
+    "stat": "RS",
+    "op": "ge",
+    "value": 700
+   }
+  ]
+ },
+ "plan": {
+  "requestId": null,
+  "command": "campaignPlan",
+  "engineVersion": "1.0.0",
+  "ms": 7,
+  "ok": true,
+  "feasibility": {
+   "status": "ok",
+   "issues": []
+  },
+  "period": {
+   "games": 100,
+   "from": "2000-05-01",
+   "to": "2000-09-13",
+   "schedule": [
+    {
+     "round": 22,
+     "date": "2000-05-01",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 23,
+     "date": "2000-05-02",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 24,
+     "date": "2000-05-04",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 25,
+     "date": "2000-05-05",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 26,
+     "date": "2000-05-06",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 27,
+     "date": "2000-05-07",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 28,
+     "date": "2000-05-08",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 29,
+     "date": "2000-05-10",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 30,
+     "date": "2000-05-11",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 31,
+     "date": "2000-05-13",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 32,
+     "date": "2000-05-14",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 33,
+     "date": "2000-05-16",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 34,
+     "date": "2000-05-17",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 35,
+     "date": "2000-05-18",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 36,
+     "date": "2000-05-19",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 37,
+     "date": "2000-05-20",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 38,
+     "date": "2000-05-22",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 39,
+     "date": "2000-05-23",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 40,
+     "date": "2000-05-25",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 41,
+     "date": "2000-05-26",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 42,
+     "date": "2000-05-28",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 43,
+     "date": "2000-05-29",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 44,
+     "date": "2000-05-30",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 45,
+     "date": "2000-06-01",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 46,
+     "date": "2000-06-02",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 47,
+     "date": "2000-06-04",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 48,
+     "date": "2000-06-05",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 49,
+     "date": "2000-06-07",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 50,
+     "date": "2000-06-08",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 51,
+     "date": "2000-06-10",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 52,
+     "date": "2000-06-11",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 53,
+     "date": "2000-06-12",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 54,
+     "date": "2000-06-13",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 55,
+     "date": "2000-06-14",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 56,
+     "date": "2000-06-16",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 57,
+     "date": "2000-06-17",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 58,
+     "date": "2000-06-19",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 59,
+     "date": "2000-06-20",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 60,
+     "date": "2000-06-22",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 61,
+     "date": "2000-06-23",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 62,
+     "date": "2000-06-24",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 63,
+     "date": "2000-06-25",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 64,
+     "date": "2000-06-26",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 65,
+     "date": "2000-06-28",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 66,
+     "date": "2000-06-29",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 67,
+     "date": "2000-07-01",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 68,
+     "date": "2000-07-02",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 69,
+     "date": "2000-07-04",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 70,
+     "date": "2000-07-05",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 71,
+     "date": "2000-07-06",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 72,
+     "date": "2000-07-07",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 73,
+     "date": "2000-07-08",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 74,
+     "date": "2000-07-10",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 75,
+     "date": "2000-07-11",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 76,
+     "date": "2000-07-13",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 77,
+     "date": "2000-07-14",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 78,
+     "date": "2000-07-16",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 79,
+     "date": "2000-07-17",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 80,
+     "date": "2000-07-18",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 81,
+     "date": "2000-07-19",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 82,
+     "date": "2000-07-20",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 83,
+     "date": "2000-07-22",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 84,
+     "date": "2000-07-23",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 85,
+     "date": "2000-07-25",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 86,
+     "date": "2000-07-26",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 87,
+     "date": "2000-07-28",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 88,
+     "date": "2000-07-29",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 89,
+     "date": "2000-07-30",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 90,
+     "date": "2000-08-01",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 91,
+     "date": "2000-08-02",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 92,
+     "date": "2000-08-04",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 93,
+     "date": "2000-08-05",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 94,
+     "date": "2000-08-07",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 95,
+     "date": "2000-08-08",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 96,
+     "date": "2000-08-10",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 97,
+     "date": "2000-08-11",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 98,
+     "date": "2000-08-12",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 99,
+     "date": "2000-08-13",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 100,
+     "date": "2000-08-14",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 101,
+     "date": "2000-08-16",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 102,
+     "date": "2000-08-17",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 103,
+     "date": "2000-08-19",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 104,
+     "date": "2000-08-20",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 105,
+     "date": "2000-08-22",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 106,
+     "date": "2000-08-23",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 107,
+     "date": "2000-08-24",
+     "home": false,
+     "opp": "C"
+    },
+    {
+     "round": 108,
+     "date": "2000-08-25",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 109,
+     "date": "2000-08-26",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 110,
+     "date": "2000-08-28",
+     "home": false,
+     "opp": "G"
+    },
+    {
+     "round": 111,
+     "date": "2000-08-29",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 112,
+     "date": "2000-09-01",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 113,
+     "date": "2000-09-02",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 114,
+     "date": "2000-09-04",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 115,
+     "date": "2000-09-05",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 116,
+     "date": "2000-09-06",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 117,
+     "date": "2000-09-07",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 118,
+     "date": "2000-09-08",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 119,
+     "date": "2000-09-10",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 120,
+     "date": "2000-09-11",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 121,
+     "date": "2000-09-13",
+     "home": true,
+     "opp": "C"
+    }
+   ]
+  },
+  "strategy": "smart",
+  "budget": {
+   "maxTries": 7069,
+   "perGameBase": 70
+  },
+  "seed": 778,
+  "conditions": [
+   {
+    "id": "d1",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "usage.slot",
+    "player": "p76",
+    "name": "ハートキー",
+    "status": "pending",
+    "remainingGames": 100,
+    "value": 0,
+    "target": [
+     100,
+     100
+    ],
+    "need": 100,
+    "slack": 0,
+    "room": 100,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "d2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "W",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 100,
+    "value": 0,
+    "target": [
+     90,
+     null
+    ],
+    "need": 90,
+    "slack": 10,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "d3",
+    "tier": "NORMAL",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "pending",
+    "remainingGames": 100,
+    "value": 0,
+    "target": [
+     30,
+     null
+    ],
+    "need": 30,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "d4",
+    "tier": "SOFT",
+    "type": "team",
+    "stat": "RS",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 100,
+    "value": 0,
+    "target": [
+     700,
+     null
+    ],
+    "need": 700,
+    "window": "period",
+    "feasibility": "ok"
+   }
+  ],
+  "settingsToApply": [
+   {
+    "cond": "d1",
+    "usage": "slot",
+    "player": "p76"
+   }
+  ]
+ },
+ "t0": "2026-11-18T11:06:40.000Z",
+ "start": {
+  "requestId": null,
+  "command": "campaignStart",
+  "engineVersion": "1.0.0",
+  "ms": 1603717,
+  "ok": true,
+  "started": true,
+  "id": "cmp-30a",
+  "status": "blocked",
+  "strategy": "smart",
+  "period": {
+   "games": 100,
+   "from": "2000-05-01",
+   "to": "2000-09-13"
+  },
+  "gamesCommitted": 57,
+  "date": "2000-07-16",
+  "tries": 1273,
+  "accepted": 57,
+  "rejected": 1216,
+  "rebuilds": 4,
+  "errors": 0,
+  "budget": {
+   "maxTries": 7069,
+   "left": 5796
+  },
+  "avgTryMs": 1239,
+  "elapsedSec": 1603,
+  "memory": {
+   "maxRssMB": 1858.6,
+   "maxHeapMB": 1329.4,
+   "rssMB": 1441.6,
+   "heapMB": 909,
+   "releases": 4,
+   "poolRecords": 1273
+  },
+  "current": {
+   "game": 58,
+   "tries": 400,
+   "best": {
+    "try": 74,
+    "seed": 1047007331,
+    "admissible": false
+   }
+  },
+  "method": "smart",
+  "stop": {
+   "reason": "blocked",
+   "at": "2026-12-12T13:48:39.941Z",
+   "games": 57,
+   "tries": 1273
+  },
+  "checkpoint": {
+   "file": "state-0057.json.gz",
+   "sha256": "017866e38bc844fccc337bbd8adefca56eabae11725482773f66e7c9fc7bbb22",
+   "games": 57,
+   "at": "2026-12-12T13:48:40.096Z"
+  },
+  "conditions": [
+   {
+    "id": "d1",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "usage.slot",
+    "player": "p76",
+    "name": "ハートキー",
+    "status": "pending",
+    "remainingGames": 43,
+    "value": 57,
+    "target": [
+     100,
+     100
+    ],
+    "need": 43,
+    "slack": 0,
+    "room": 43,
+    "estimate": 0.9673
+   },
+   {
+    "id": "d2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "W",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 43,
+    "value": 57,
+    "target": [
+     90,
+     null
+    ],
+    "need": 33,
+    "slack": 10,
+    "estimate": 0.0001
+   },
+   {
+    "id": "d3",
+    "tier": "NORMAL",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "pending",
+    "remainingGames": 43,
+    "value": 23,
+    "target": [
+     30,
+     null
+    ],
+    "need": 7,
+    "estimate": 0.9967
+   },
+   {
+    "id": "d4",
+    "tier": "SOFT",
+    "type": "team",
+    "stat": "RS",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 43,
+    "value": 322,
+    "target": [
+     700,
+     null
+    ],
+    "need": 378,
+    "estimate": 0
+   }
+  ],
+  "final": null,
+  "warnings": []
+ },
+ "verify": {
+  "requestId": null,
+  "command": "campaignVerify",
+  "engineVersion": "1.0.0",
+  "ms": 232,
+  "ok": true,
+  "checks": [
+   {
+    "name": "team.standings",
+    "ok": true,
+    "detail": {
+     "official": [
+      57,
+      0,
+      0,
+      322,
+      143
+     ],
+     "ledger": [
+      57,
+      0,
+      0,
+      322,
+      143
+     ]
+    }
+   },
+   {
+    "name": "log.games",
+    "ok": true,
+    "detail": {
+     "log": 57,
+     "ledger": 57
+    }
+   },
+   {
+    "name": "conditions.recomputed",
+    "ok": true,
+    "detail": {
+     "mismatches": 0,
+     "detail": []
+    }
+   },
+   {
+    "name": "pa.sequence",
+    "ok": true,
+    "detail": {
+     "paMismatchTries": 0,
+     "committedGamesWithMismatch": 0
+    }
+   },
+   {
+    "name": "checkpoint.sha256",
+    "ok": true,
+    "detail": {
+     "file": "state-0057.json.gz",
+     "sha256": "017866e38bc844fccc337bbd8adefca56eabae11725482773f66e7c9fc7bbb22",
+     "error": null
+    }
+   },
+   {
+    "name": "checkpoint.equalsLive",
+    "ok": true,
+    "detail": {
+     "live": "017866e38bc844fccc337bbd8adefca56eabae11725482773f66e7c9fc7bbb22",
+     "checkpoint": "017866e38bc844fccc337bbd8adefca56eabae11725482773f66e7c9fc7bbb22",
+     "checkpointGames": 57,
+     "games": 57
+    }
+   }
+  ]
+ },
+ "report": {
+  "requestId": null,
+  "command": "campaignReport",
+  "engineVersion": "1.0.0",
+  "ms": 0,
+  "ok": true,
+  "report": {
+   "id": "cmp-30a",
+   "status": "blocked",
+   "resultText": "HARD を守れる候補が見つからず止めた（確定していない）",
+   "final": null,
+   "progress": {
+    "id": "cmp-30a",
+    "status": "blocked",
+    "strategy": "smart",
+    "period": {
+     "games": 100,
+     "from": "2000-05-01",
+     "to": "2000-09-13"
+    },
+    "gamesCommitted": 57,
+    "date": "2000-07-16",
+    "tries": 1273,
+    "accepted": 57,
+    "rejected": 1216,
+    "rebuilds": 4,
+    "errors": 0,
+    "budget": {
+     "maxTries": 7069,
+     "left": 5796
+    },
+    "avgTryMs": 1239,
+    "elapsedSec": 1603,
+    "memory": {
+     "maxRssMB": 1858.6,
+     "maxHeapMB": 1329.4,
+     "rssMB": 1441.6,
+     "heapMB": 908.8,
+     "releases": 4,
+     "poolRecords": 1273
+    },
+    "current": {
+     "game": 58,
+     "tries": 400,
+     "best": {
+      "try": 74,
+      "seed": 1047007331,
+      "admissible": false
+     }
+    },
+    "method": "smart",
+    "stop": {
+     "reason": "blocked",
+     "at": "2026-12-12T13:48:39.941Z",
+     "games": 57,
+     "tries": 1273
+    },
+    "checkpoint": {
+     "file": "state-0057.json.gz",
+     "sha256": "017866e38bc844fccc337bbd8adefca56eabae11725482773f66e7c9fc7bbb22",
+     "games": 57,
+     "at": "2026-12-12T13:48:40.096Z"
+    },
+    "conditions": [
+     {
+      "id": "d1",
+      "tier": "HARD",
+      "type": "usage",
+      "stat": "usage.slot",
+      "player": "p76",
+      "name": "ハートキー",
+      "status": "pending",
+      "remainingGames": 43,
+      "value": 57,
+      "target": [
+       100,
+       100
+      ],
+      "need": 43,
+      "slack": 0,
+      "room": 43,
+      "estimate": 0.9673
+     },
+     {
+      "id": "d2",
+      "tier": "HIGH",
+      "type": "team",
+      "stat": "W",
+      "player": null,
+      "name": null,
+      "status": "pending",
+      "remainingGames": 43,
+      "value": 57,
+      "target": [
+       90,
+       null
+      ],
+      "need": 33,
+      "slack": 10,
+      "estimate": 0.0001
+     },
+     {
+      "id": "d3",
+      "tier": "NORMAL",
+      "type": "batter",
+      "stat": "HR",
+      "player": "p78",
+      "name": "新庄 剛志",
+      "status": "pending",
+      "remainingGames": 43,
+      "value": 23,
+      "target": [
+       30,
+       null
+      ],
+      "need": 7,
+      "estimate": 0.9967
+     },
+     {
+      "id": "d4",
+      "tier": "SOFT",
+      "type": "team",
+      "stat": "RS",
+      "player": null,
+      "name": null,
+      "status": "pending",
+      "remainingGames": 43,
+      "value": 322,
+      "target": [
+       700,
+       null
+      ],
+      "need": 378,
+      "estimate": 0
+     }
+    ]
+   },
+   "games": [
+    {
+     "g": 1,
+     "date": "2000-05-01",
+     "opp": "YB",
+     "home": true,
+     "score": "5-4",
+     "res": "W",
+     "tried": 20,
+     "chosenTry": 17,
+     "how": "ideal",
+     "rebuilt": true
+    },
+    {
+     "g": 2,
+     "date": "2000-05-02",
+     "opp": "YB",
+     "home": true,
+     "score": "4-2",
+     "res": "W",
+     "tried": 4,
+     "chosenTry": 4,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 3,
+     "date": "2000-05-04",
+     "opp": "S",
+     "home": false,
+     "score": "10-0",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 4,
+     "date": "2000-05-05",
+     "opp": "S",
+     "home": false,
+     "score": "8-0",
+     "res": "W",
+     "tried": 13,
+     "chosenTry": 13,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 5,
+     "date": "2000-05-06",
+     "opp": "S",
+     "home": false,
+     "score": "8-6",
+     "res": "W",
+     "tried": 20,
+     "chosenTry": 20,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 6,
+     "date": "2000-05-07",
+     "opp": "D",
+     "home": false,
+     "score": "13-3",
+     "res": "W",
+     "tried": 4,
+     "chosenTry": 4,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 7,
+     "date": "2000-05-08",
+     "opp": "D",
+     "home": false,
+     "score": "8-4",
+     "res": "W",
+     "tried": 74,
+     "chosenTry": 40,
+     "how": "base",
+     "rebuilt": true
+    },
+    {
+     "g": 8,
+     "date": "2000-05-10",
+     "opp": "D",
+     "home": false,
+     "score": "11-5",
+     "res": "W",
+     "tried": 63,
+     "chosenTry": 63,
+     "how": "top",
+     "rebuilt": false
+    },
+    {
+     "g": 9,
+     "date": "2000-05-11",
+     "opp": "C",
+     "home": true,
+     "score": "7-5",
+     "res": "W",
+     "tried": 54,
+     "chosenTry": 54,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 10,
+     "date": "2000-05-13",
+     "opp": "C",
+     "home": true,
+     "score": "7-2",
+     "res": "W",
+     "tried": 11,
+     "chosenTry": 11,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 11,
+     "date": "2000-05-14",
+     "opp": "C",
+     "home": true,
+     "score": "12-6",
+     "res": "W",
+     "tried": 11,
+     "chosenTry": 11,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 12,
+     "date": "2000-05-16",
+     "opp": "G",
+     "home": true,
+     "score": "7-6",
+     "res": "W",
+     "tried": 76,
+     "chosenTry": 19,
+     "how": "base",
+     "rebuilt": true
+    },
+    {
+     "g": 13,
+     "date": "2000-05-17",
+     "opp": "G",
+     "home": true,
+     "score": "2-0",
+     "res": "W",
+     "tried": 9,
+     "chosenTry": 9,
+     "how": "top",
+     "rebuilt": false
+    },
+    {
+     "g": 14,
+     "date": "2000-05-18",
+     "opp": "G",
+     "home": true,
+     "score": "3-2",
+     "res": "W",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 15,
+     "date": "2000-05-19",
+     "opp": "YB",
+     "home": false,
+     "score": "9-2",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 16,
+     "date": "2000-05-20",
+     "opp": "YB",
+     "home": false,
+     "score": "6-1",
+     "res": "W",
+     "tried": 40,
+     "chosenTry": 40,
+     "how": "top",
+     "rebuilt": false
+    },
+    {
+     "g": 17,
+     "date": "2000-05-22",
+     "opp": "YB",
+     "home": false,
+     "score": "2-1",
+     "res": "W",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 18,
+     "date": "2000-05-25",
+     "opp": "S",
+     "home": true,
+     "score": "2-1",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 19,
+     "date": "2000-05-26",
+     "opp": "S",
+     "home": true,
+     "score": "2-1",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 20,
+     "date": "2000-05-28",
+     "opp": "S",
+     "home": true,
+     "score": "2-1",
+     "res": "W",
+     "tried": 7,
+     "chosenTry": 7,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 21,
+     "date": "2000-05-28",
+     "opp": "D",
+     "home": true,
+     "score": "6-5",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 22,
+     "date": "2000-05-29",
+     "opp": "D",
+     "home": true,
+     "score": "4-3",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 23,
+     "date": "2000-05-30",
+     "opp": "D",
+     "home": true,
+     "score": "3-2",
+     "res": "W",
+     "tried": 4,
+     "chosenTry": 4,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 24,
+     "date": "2000-06-02",
+     "opp": "C",
+     "home": false,
+     "score": "8-2",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 25,
+     "date": "2000-06-04",
+     "opp": "C",
+     "home": false,
+     "score": "8-3",
+     "res": "W",
+     "tried": 15,
+     "chosenTry": 15,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 26,
+     "date": "2000-06-04",
+     "opp": "C",
+     "home": false,
+     "score": "6-1",
+     "res": "W",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 27,
+     "date": "2000-06-05",
+     "opp": "G",
+     "home": false,
+     "score": "4-2",
+     "res": "W",
+     "tried": 9,
+     "chosenTry": 9,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 28,
+     "date": "2000-06-07",
+     "opp": "G",
+     "home": false,
+     "score": "4-3",
+     "res": "W",
+     "tried": 18,
+     "chosenTry": 18,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 29,
+     "date": "2000-06-08",
+     "opp": "G",
+     "home": false,
+     "score": "5-3",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 30,
+     "date": "2000-06-10",
+     "opp": "YB",
+     "home": true,
+     "score": "4-2",
+     "res": "W",
+     "tried": 6,
+     "chosenTry": 6,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 31,
+     "date": "2000-06-12",
+     "opp": "YB",
+     "home": true,
+     "score": "6-1",
+     "res": "W",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 32,
+     "date": "2000-06-13",
+     "opp": "S",
+     "home": false,
+     "score": "3-1",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 33,
+     "date": "2000-06-14",
+     "opp": "S",
+     "home": false,
+     "score": "5-2",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 34,
+     "date": "2000-06-16",
+     "opp": "YB",
+     "home": true,
+     "score": "5-4",
+     "res": "W",
+     "tried": 13,
+     "chosenTry": 13,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 35,
+     "date": "2000-06-16",
+     "opp": "S",
+     "home": false,
+     "score": "5-0",
+     "res": "W",
+     "tried": 13,
+     "chosenTry": 13,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 36,
+     "date": "2000-06-17",
+     "opp": "D",
+     "home": false,
+     "score": "6-0",
+     "res": "W",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 37,
+     "date": "2000-06-19",
+     "opp": "D",
+     "home": false,
+     "score": "5-1",
+     "res": "W",
+     "tried": 21,
+     "chosenTry": 21,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 38,
+     "date": "2000-06-20",
+     "opp": "D",
+     "home": false,
+     "score": "2-1",
+     "res": "W",
+     "tried": 9,
+     "chosenTry": 9,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 39,
+     "date": "2000-06-22",
+     "opp": "C",
+     "home": true,
+     "score": "3-2",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 40,
+     "date": "2000-06-23",
+     "opp": "C",
+     "home": true,
+     "score": "2-1",
+     "res": "W",
+     "tried": 9,
+     "chosenTry": 9,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 41,
+     "date": "2000-06-24",
+     "opp": "C",
+     "home": true,
+     "score": "6-4",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 42,
+     "date": "2000-06-25",
+     "opp": "G",
+     "home": true,
+     "score": "7-0",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 43,
+     "date": "2000-06-28",
+     "opp": "G",
+     "home": true,
+     "score": "6-3",
+     "res": "W",
+     "tried": 44,
+     "chosenTry": 44,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 44,
+     "date": "2000-06-29",
+     "opp": "YB",
+     "home": false,
+     "score": "5-4",
+     "res": "W",
+     "tried": 26,
+     "chosenTry": 26,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 45,
+     "date": "2000-07-01",
+     "opp": "G",
+     "home": true,
+     "score": "4-3",
+     "res": "W",
+     "tried": 114,
+     "chosenTry": 11,
+     "how": "base",
+     "rebuilt": true
+    },
+    {
+     "g": 46,
+     "date": "2000-07-01",
+     "opp": "YB",
+     "home": false,
+     "score": "7-5",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "top",
+     "rebuilt": false
+    },
+    {
+     "g": 47,
+     "date": "2000-07-02",
+     "opp": "YB",
+     "home": false,
+     "score": "5-0",
+     "res": "W",
+     "tried": 40,
+     "chosenTry": 40,
+     "how": "top",
+     "rebuilt": false
+    },
+    {
+     "g": 48,
+     "date": "2000-07-04",
+     "opp": "S",
+     "home": true,
+     "score": "9-8",
+     "res": "W",
+     "tried": 33,
+     "chosenTry": 33,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 49,
+     "date": "2000-07-05",
+     "opp": "S",
+     "home": true,
+     "score": "8-2",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 50,
+     "date": "2000-07-06",
+     "opp": "S",
+     "home": true,
+     "score": "1-0",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 51,
+     "date": "2000-07-07",
+     "opp": "D",
+     "home": true,
+     "score": "3-2",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 52,
+     "date": "2000-07-08",
+     "opp": "D",
+     "home": true,
+     "score": "2-0",
+     "res": "W",
+     "tried": 8,
+     "chosenTry": 8,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 53,
+     "date": "2000-07-10",
+     "opp": "D",
+     "home": true,
+     "score": "14-2",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 54,
+     "date": "2000-07-11",
+     "opp": "C",
+     "home": false,
+     "score": "4-3",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 55,
+     "date": "2000-07-13",
+     "opp": "C",
+     "home": false,
+     "score": "3-2",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 56,
+     "date": "2000-07-14",
+     "opp": "C",
+     "home": false,
+     "score": "10-9",
+     "res": "W",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 57,
+     "date": "2000-07-16",
+     "opp": "G",
+     "home": false,
+     "score": "6-5",
+     "res": "W",
+     "tried": 19,
+     "chosenTry": 19,
+     "how": "ideal",
+     "rebuilt": false
+    }
+   ],
+   "blocked": {
+    "game": 58,
+    "tries": 400,
+    "nearest": {
+     "try": 74,
+     "seed": 1047007331,
+     "hardViolations": 1,
+     "violated": [
+      "d1"
+     ]
+    }
+   },
+   "warnings": [],
+   "settings": {
+    "applied": [
+     {
+      "cond": "d1",
+      "what": "slot",
+      "slot": 4,
+      "player": "p76"
+     }
+    ],
+    "restored": false
+   },
+   "errors": [],
+   "replayMismatch": 0,
+   "paMismatchTries": 0,
+   "unmet": [
+    {
+     "id": "d1",
+     "tier": "HARD",
+     "value": 57,
+     "target": [
+      100,
+      100
+     ],
+     "status": "pending",
+     "reason": "期間が終わっていない（途中）"
+    },
+    {
+     "id": "d2",
+     "tier": "HIGH",
+     "value": 57,
+     "target": [
+      90,
+      null
+     ],
+     "status": "pending",
+     "reason": "期間が終わっていない（途中）"
+    },
+    {
+     "id": "d3",
+     "tier": "NORMAL",
+     "value": 23,
+     "target": [
+      30,
+      null
+     ],
+     "status": "pending",
+     "reason": "期間が終わっていない（途中）"
+    },
+    {
+     "id": "d4",
+     "tier": "SOFT",
+     "value": 322,
+     "target": [
+      700,
+      null
+     ],
+     "status": "pending",
+     "reason": "期間が終わっていない（途中）"
+    }
+   ]
+  }
+ },
+ "ms": 1605052.9037420005,
+ "peakHeapMB": 1430.7,
+ "peakRssMB": 1858.8,
+ "maxRssMB": 1898.2,
+ "errors": []
+}

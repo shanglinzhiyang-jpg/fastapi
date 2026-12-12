@@ -2,3 +2,23 @@ g10 tries 476 -2081185s
 g20 tries 565 -2081185s
 g30 tries 623 -2081185s
 g40 tries 694 -2081185s
+g50 tries 794 -2081185s
+g60 tries 880 -2081185s
+g70 tries 1051 -2081185s
+g80 tries 2059 -2081185s
+asis [25,419597489,"fe9bae9ee9d9",[1,0]]
+all [25,419597489,"fe9bae9ee9d9",[1,0]]
++CR_BUF [25,419597489,"fe9bae9ee9d9",[1,0]]
++K68_BUF [25,419597489,"fe9bae9ee9d9",[1,0]]
++PH_G [25,419597489,"fe9bae9ee9d9",[1,0]]
++FR_MAX [25,419597489,"fe9bae9ee9d9",[1,0]]
++LG_CACHE [25,419597489,"fe9bae9ee9d9",[1,0]]
++MT_LG [25,419597489,"fe9bae9ee9d9",[1,0]]
++OFF_AX [25,419597489,"fe9bae9ee9d9",[1,0]]
++OFF_PR [25,419597489,"fe9bae9ee9d9",[1,0]]
++OFF_SC [25,419597489,"fe9bae9ee9d9",[1,0]]
++OFF_DREF [25,419597489,"fe9bae9ee9d9",[1,0]]
++YS7_C [25,419597489,"fe9bae9ee9d9",[1,0]]
++KM_USE_C [25,419597489,"fe9bae9ee9d9",[1,0]]
++RP_CACHE [25,419597489,"fe9bae9ee9d9",[1,0]]
+asis2 [25,419597489,"fe9bae9ee9d9",[1,0]]
