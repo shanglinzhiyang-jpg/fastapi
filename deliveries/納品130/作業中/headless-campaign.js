@@ -332,7 +332,9 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
       p = Math.max(1e-15, Math.min(1, p)); ph[i] = p; stat[i] = s; sums[c.tier] += Math.log(p); if (MD && MD.star) loss[c.tier] += Math.max(0, MD.star[i] - Math.log(p)); }
     return { adm: vH === 0, vH, vAny, sums, loss, ph, stat };
   };
-  const better = (a, b, tol = 0.005) => { if (!b) return true; if (a.adm !== b.adm) return a.adm; if (!a.adm && a.vH !== b.vH) return a.vH < b.vH; for (let t = 0; t < 4; t++) { const d = a.sums[t] - b.sums[t]; if (Math.abs(d) > tol) return d > 0; } return false; };
+  /* 段の重み：HARD の log Φ の差 1e-4 が HIGH の 0.1 にあたる（辞書式に近い。単純な合計ではない）。HARD を破る候補は必ず下 */
+  const scal = sc => (sc.adm ? 0 : -1e12 * (1 + sc.vH)) + 1e6 * sc.sums[0] + 1e3 * sc.sums[1] + sc.sums[2] + 1e-3 * sc.sums[3];
+  const better = (a, b) => { if (!b) return true; if (a.adm !== b.adm) return a.adm; if (!a.adm && a.vH !== b.vH) return a.vH < b.vH; return scal(a) > scal(b) + 1e-9; };
   /* 理想（その条件だけを見たときの一番よい Φ）：これまでの試行の記録の中で一番よいもの */
   P._cmpStar = function (C, MD, gi) {
     const CC = this._cmpCC, star = new Array(CC.length).fill(-INF);
@@ -436,7 +438,10 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     }
     // 窓どうし（同じ選手・同じ数で、窓 A が窓 B にふくまれる）
     const vs = [...V.values()]; for (const a of vs) for (const b of vs) { if (a === b || a.ent !== b.ent || a.st !== b.st || a.wk === b.wk) continue; const A = a.wk === 'all' ? null : a.wk.split(',').map(Number), Bw = b.wk === 'all' ? null : b.wk.split(',').map(Number); const sub = Bw === null ? true : A === null ? false : A.every(x => Bw.includes(x)); if (!sub) continue; const m = mx(a.ent, a.st); le(a, b); rules.push(() => { const h = a.hi + m * (b.n - a.n); if (h < b.hi) { b.hi = h; a.src.forEach(x => b.src.add(x)); return true; } const l = b.lo - m * (b.n - a.n); if (l > a.lo) { a.lo = l; b.src.forEach(x => a.src.add(x)); return true; } return false; }); }
-    for (let it = 0; it < 200; it++) { let ch = false; for (const r of rules) if (r()) ch = true; if (!ch) break; }
+    // 最初の矛盾が出たところで止める（その先の伝わりは、もとの矛盾から出た見かけのものなので出さない）
+    const anyBad = () => { for (const v of V.values()) if (v.lo > v.hi) return true; return false; };
+    let stop = anyBad();
+    for (let it = 0; it < 200 && !stop; it++) { let ch = false; for (const r of rules) { if (r()) { ch = true; if (anyBad()) { stop = true; break; } } } if (!ch) break; }
     const nm = v => `${v.ent === 'team' ? 'チーム' : v.ent.slice(2)}の${v.st}（${v.wk === 'all' ? '期間' : '試合 ' + v.wk.split(',').map(x => +x + 1).join('・')}）`;
     for (const v of V.values()) if (v.lo > v.hi) issues.push({ class: 'impossible_math', cond: [...v.src].join(','), msg: `${nm(v)} は ${v.lo} 以上かつ ${v.hi} 以下が要る（矛盾）`, conds: [...v.src], alt: `${[...v.src].join('・')} のどれかを外す・ゆるめる・別の試合にする` });
     // いまの状態から（期間の初め）
@@ -469,7 +474,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     const m = process.memoryUsage(), sched = C.sched || [];
     return { id: C.id, status: C.status, strategy: C.spec.strategy, period: { games: C.G, from: sched[0] && sched[0].date, to: sched[C.G - 1] && sched[C.G - 1].date }, gamesCommitted: C.gi, date: this._date(),
       tries: C.used.tries, accepted: C.gi, rejected: Math.max(0, C.used.tries - C.gi), rebuilds: C.used.rebuilds, errors: C.used.errors, budget: { maxTries: C.spec.maxTries, left: Math.max(0, C.spec.maxTries - C.used.tries) },
-      avgTryMs: C.used.tries ? Math.round(C.used.tryMs / C.used.tries) : null, elapsedSec: Math.round(C.used.ms / 1000), memory: { maxRssMB: MBf(C.mem.maxRss), maxHeapMB: MBf(C.mem.maxHeap), rssMB: MBf(m.rss), heapMB: MBf(m.heapUsed), releases: C.mem.gc, poolRecords: C.pool.length },
+      avgTryMs: C.used.tries ? Math.round(C.used.tryMs / C.used.tries) : null, elapsedSec: Math.round((C.used.ms + (C.status === 'running' && this._cmpRunT0 ? nowMs() - this._cmpRunT0 : 0)) / 1000), memory: { maxRssMB: MBf(C.mem.maxRss), maxHeapMB: MBf(C.mem.maxHeap), rssMB: MBf(m.rss), heapMB: MBf(m.heapUsed), releases: C.mem.gc, poolRecords: C.pool.length },
       current: C.cur ? { game: C.cur.gi + 1, tries: C.cur.t, best: C.cur.best ? { try: C.cur.best.t, seed: C.cur.best.seed, admissible: C.cur.best.sc.adm } : null } : null, method: C.spec.strategy,
       stop: C.stop || null, checkpoint: C.ckpt ? { file: C.ckpt.file, sha256: C.ckpt.sha256, games: C.ckpt.games, at: C.ckptAt } : null,
       conditions: this._cmpCC.map((c, i) => this._cmpCondView(C, i, { phi: C.lastPhi ? C.lastPhi[i] : null })) };
@@ -486,7 +491,10 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     /* 計画のモデル：この試合より前の試行の記録から作る（最初の試合は、記録が 20 回たまったところで作る）。再開したときも同じ記録・同じ予算から作るので、同じモデルになる */
     this._cmpMD = null; if (C.spec.strategy !== 'naive') { const recs = C.cur.mseq != null ? C.pool.filter(r => r.s <= C.cur.mseq) : C.pool.filter(r => r.g < gi); if (C.cur.mseq != null || recs.length >= 20) { if (C.cur.mseq == null) C.cur.mseq = recs.length ? recs[recs.length - 1].s : 0; this._cmpMD = this._cmpBuildModel(C, gi, recs); } }
   };
-  P._cmpBuildModel = function (C, gi, recs) { const save = C.pool; C.pool = recs; try { const MD = this._cmpModel(C, gi, C.cur.mBrem); MD.star = this._cmpStar(C, MD, gi); return MD; } finally { C.pool = save; } };
+  P._cmpBuildModel = function (C, gi, recs) { const save = C.pool; C.pool = recs; try { const MD = this._cmpModel(C, gi, C.cur.mBrem); MD.star = this._cmpStar(C, MD, gi); MD.thr = this._cmpThr(C, MD, gi, recs, C.cur.kBase); return MD; } finally { C.pool = save; } };
+  /* 早く決めてよい線：これまでの試行の記録（最大 600）をこの試合に当てはめた点数の、上から 1/k（k＝この試合に予定した試行の回数）。
+     モデルは「先の試合でも k 回ずつ試す」と見こんでいるので、いまの試合でも同じだけ選ぶ（見こみと実際の選び方を合わせる） */
+  P._cmpThr = function (C, MD, gi, recs, k) { const R = recs.length > 600 ? recs.slice(recs.length - 600) : recs; if (R.length < 20) return null; const v = R.map(r => scal(this._cmpScore(C, MD, gi, r.f, null))).sort((a, b) => b - a); return v[Math.min(v.length - 1, Math.floor(v.length / Math.max(1, k)))]; };
   P._cmpFeats = function (GR) { return this._cmpCC.map(c => { try { return c.f(GR); } catch (e) { return null; } }); };
   /* 1回試す */
   P._cmpTry = async function (C) {
@@ -518,8 +526,9 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     const cur = C.cur, Brem = C.spec.maxTries - C.used.tries;
     if (C.spec.strategy === 'naive') { const last = x && cur.best && cur.best.t === x.t ? cur.best : null; if (last && last.sc.adm && last.w.have === last.w.want) return 'ideal'; if (cur.t >= cur.cap || Brem <= 0) return cur.best && cur.best.sc.adm ? 'cap' : 'blocked'; return null; }
     if (!this._cmpMD) { /* 最初の試合でモデルがまだない間：その試合でほしい出来事をぜんぶ持つ試行なら、すぐ決める（単純な探索と同じ基準） */ const last = x && cur.cands.length ? cur.cands[cur.cands.length - 1] : null; if (last && last.t === x.t && last.sc.adm && last.w && last.w.have === last.w.want) { cur.best = last; return 'ideal'; } if (cur.t >= cur.w0 || Brem <= 0) return 'model'; return null; }
-    const b = cur.best; if (!b) return Brem <= 0 ? 'blocked' : null; const L = b.sc.loss;
-    if (b.sc.adm && L[0] <= 0.05 && L[1] <= 0.15 && L[2] <= 0.5) return 'ideal';
+    const b = cur.best; if (!b) return Brem <= 0 ? 'blocked' : null; const L = b.sc.loss, MD = this._cmpMD;
+    if (b.sc.adm && L[0] <= 1e-4 && L[1] <= 1e-3 && L[2] <= 1e-2) return 'ideal'; /* どの条件も、これまでの一番よい値と同じ */
+    if (b.sc.adm && MD && MD.thr != null && scal(b.sc) >= MD.thr) return 'top'; /* 上から 1/k に入った */
     if (cur.t >= cur.kBase && b.sc.adm && L[0] <= 0.10 && L[1] <= 0.30) return 'base';
     if (cur.t >= cur.cap || Brem <= 0) return b.sc.adm ? 'cap' : 'blocked';
     return null;
@@ -535,7 +544,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   P._cmpBetterNaive = (a, b) => { if (!b) return true; if (a.sc.adm !== b.sc.adm) return a.sc.adm; if (a.w.have !== b.w.have) return a.w.have > b.w.have; return false; };
   /* 本体のループ：期間が終わる・止める（予算・時間・メモリ・頼まれた・HARD を守れない）まで */
   P._cmpLoop = async function (C, lim = {}) {
-    const t0 = nowMs(), startTries = C.used.tries, startGames = C.gi; let stop = null; C.status = 'running'; C.stop = null; this._cmpPauseReq = false;
+    const t0 = nowMs(), startTries = C.used.tries, startGames = C.gi; let stop = null; this._cmpRunT0 = t0; C.status = 'running'; C.stop = null; this._cmpPauseReq = false;
     let sigH = null; if (C.spec.signals) { sigH = () => { this._cmpPauseReq = true; }; process.on('SIGTERM', sigH); process.on('SIGINT', sigH); }
     const deadline = (lim.timeLimitSec || C.spec.timeLimitSec) ? t0 + 1000 * num(lim.timeLimitSec || C.spec.timeLimitSec) : null;
     try {
@@ -544,6 +553,8 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
         if (lim.games != null && C.gi - startGames >= lim.games) { stop = 'stepGames'; break; }
         if (lim.tries != null && C.used.tries - startTries >= lim.tries) { stop = 'stepTries'; break; }
         if (this._cmpPauseReq) { stop = 'pauseRequest'; break; }
+        /* 別のプロセス（AI DIRECT の campaign-pause）からの頼み：区切りのフォルダの PAUSE ファイル */
+        if (C.dir) { const pf = path.join(C.dir, 'PAUSE'); if (fs.existsSync(pf)) { try { fs.unlinkSync(pf); } catch (e) { } stop = 'pauseRequest'; break; } }
         if (deadline && nowMs() > deadline) { stop = 'time'; break; }
         if (!C.cur || C.cur.gi !== C.gi || !this._trial) this._cmpGameBegin(C);
         const cur = C.cur, Brem = C.spec.maxTries - C.used.tries;
@@ -564,7 +575,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
         if (C.used.tries % 10 === 0) { const m = this._cmpMem(C); if (C.spec.rssLimitMB && m.rss > C.spec.rssLimitMB * 1048576) { if (typeof global.gc === 'function') { try { this.releaseMemory(); C.mem.gc++; } catch (e) { } } if (process.memoryUsage().rss > C.spec.rssLimitMB * 1048576) { stop = 'memory'; break; } } }
       }
     } catch (e) { stop = 'error'; C.lastError = { code: e.code || 'ERROR', message: String(e.message || e), detail: e.detail }; }
-    finally { if (sigH) { process.removeListener('SIGTERM', sigH); process.removeListener('SIGINT', sigH); } C.used.ms += nowMs() - t0; }
+    finally { if (sigH) { process.removeListener('SIGTERM', sigH); process.removeListener('SIGINT', sigH); } C.used.ms += nowMs() - t0; this._cmpRunT0 = null; }
     if (this._trial) { try { this.trialEnd(); } catch (e) { } } /* 確定していない試行は戻す（いまの状態＝確定した試合まで） */
     this._cmpMem(C); return this._cmpFinishStop(C, stop);
   };
