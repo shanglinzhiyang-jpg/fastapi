@@ -1,0 +1,7 @@
+// 開発用の調べ：判断ごとの EI・V・見こみを記録しながら campaign を走らせる。使い方: node dbg_run.js <HD> <save> <spec.json> <dir> <out.jsonl> [上書きJSON] [games=3,10]
+const path = require('path'), fs = require('fs'); const HD = process.argv[2]; const { DotHeadless } = require(path.join(HD, 'headless-api.js'));
+const P = DotHeadless.prototype, dec0 = P._cmpDecide, outF = process.argv[6], GS = new Set((process.argv[8] || '').split(',').filter(Boolean).map(Number));
+P._cmpDecide = function (C, x) { const d = dec0.call(this, C, x); const cur = C.cur; if (!GS.size || GS.has(C.gi + 1)) { const b = cur.best; fs.appendFileSync(outF, JSON.stringify({ g: C.gi + 1, t: cur.t, d, kBase: cur.kBase, cap: cur.cap, ei: cur.ei, vf: cur.vf, sums: b && b.sc && b.sc.sums.map(v => +Math.exp(v).toPrecision(4)), ph: b && b.sc && b.sc.ph && b.sc.ph.map(v => v == null ? v : +v.toPrecision(3)), adm: b && b.sc && b.sc.adm, w: b && b.w && { have: b.w.have, want: b.w.want, miss: b.w.miss }, xf: x && x.f && JSON.stringify(x.f).slice(0, 200) }) + '\n'); } return d; };
+(async () => { const h = new DotHeadless({ seed: 1, quiet: true }); h.loadSave(process.argv[3]);
+  const spec = Object.assign(JSON.parse(fs.readFileSync(process.argv[4], 'utf8')), process.argv[7] ? JSON.parse(process.argv[7]) : {});
+  const r = await h.run({ command: 'campaignStart', args: { ...spec, dir: process.argv[5], overwrite: true } }); process.stdout.write(JSON.stringify({ tries: r.tries, status: r.status, stop: r.stop }) + '\n'); process.exit(0); })().catch(e => { process.stdout.write('ERR ' + e.stack + '\n'); process.exit(1); });

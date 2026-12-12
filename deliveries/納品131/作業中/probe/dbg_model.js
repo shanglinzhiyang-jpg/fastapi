@@ -1,0 +1,8 @@
+// 開発用：モデルを作った直後の条件 i のモデルの値と、候補の点数を出す。使い方: node dbg_model.js <HD> <save> <spec.json> <dir> <game> <i> [上書きJSON]
+const path = require('path'), fs = require('fs'); const HD = process.argv[2]; const { DotHeadless } = require(path.join(HD, 'headless-api.js'));
+const P = DotHeadless.prototype, bm0 = P._cmpBuildModel, G = +process.argv[6], I = +process.argv[7];
+P._cmpBuildModel = function (C, gi, recs) { const MD = bm0.call(this, C, gi, recs); if (gi + 1 > G) process.exit(0); if (gi + 1 === G) { const m = MD.M[I]; const o = {}; for (const k of Object.keys(m)) { const v = m[k]; if (v && typeof v === 'object' && v.length > 12) continue; o[k] = v; } process.stdout.write('MODEL ' + JSON.stringify(o) + '\n');
+  for (const c2 of (C.cur.cands || [])) { const sc = this._cmpScore(C, MD, gi, c2.f, c2.GR); process.stdout.write(JSON.stringify({ t: c2.t, f: JSON.stringify(c2.f[I]), ph: +sc.ph[I].toPrecision(3) }) + '\n'); }
+  const st = C.st[I]; process.stdout.write('ST ' + JSON.stringify(st) + ' restFrom ' + this._cmpCC[I].restFrom[gi] + ' restAfter ' + this._cmpCC[I].restAfter[gi] + ' pool ' + C.pool.length + ' ' + JSON.stringify(C.pool.map(r => [r.g, r.f[I], r.pt && r.pt[I]])) + '\n'); } return MD; };
+(async () => { const h = new DotHeadless({ seed: 1, quiet: true }); h.loadSave(process.argv[3]); const spec = Object.assign(JSON.parse(fs.readFileSync(process.argv[4], 'utf8')), process.argv[8] ? JSON.parse(process.argv[8]) : {});
+  const r = await h.run({ command: 'campaignStart', args: { ...spec, dir: process.argv[5], overwrite: true } }); process.stdout.write(JSON.stringify({ tries: r.tries, status: r.status, err: r.error }) + '\n'); process.exit(0); })().catch(e => { process.stdout.write('ERR ' + e.stack + '\n'); process.exit(1); });
