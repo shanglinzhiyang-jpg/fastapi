@@ -1,0 +1,26 @@
+組        naive      smart      HARD(n/s) HARD+HIGH(n/s) verify(n/s)
+F X13     A:35       A:23       1/1       1/1            true/true
+F Y13     HH:200     HH:36      1/1       1/1            true/true
+G X13     A:37       A:24       1/1       1/1            true/true
+G Y13     A:154      A:31       1/1       1/1            true/true
+T X13     A:60       A:51       1/1       1/1            true/true
+T Y13     HH:200     HH:70      1/1       1/1            true/true
+F X14     A:60       A:24       1/1       1/1            true/true
+F Y14     HH:200     HH:31      1/1       1/1            true/true
+G X14     A:60       A:38       1/1       1/1            true/true
+G Y14     HH:200     A:35       1/1       1/1            true/true
+T X14     A:50       A:32       1/1       1/1            true/true
+T Y14     HH:200     HH:40      1/1       1/1            true/true
+F X15     A:61       A:36       1/1       1/1            true/true
+F Y15     HH:200     HH:30      1/1       1/1            true/true
+G X15     A:30       A:17       1/1       1/1            true/true
+G Y15     A:153      null:20    1/0       1/0            true/true
+T X15     A:94       A:42       1/1       1/1            true/true
+T Y15     HH:200     HH:76      1/1       1/1            true/true
+F X16     A:82       HH:100     1/1       1/1            true/true
+F Y16     HH:200     A:26       1/1       1/1            true/true
+G X16     A:23       A:21       1/1       1/1            true/true
+G Y16     A:148      A:20       1/1       1/1            true/true
+T X16     A:114      A:78       1/1       1/1            true/true
+T Y16     HH:200     A:66       1/1       1/1            true/true
+組 24・全達成 naive 15 / smart 16・両方達成 13 組の試行 naive 926 / smart 437・比 0.472・HARD naive 24 / smart 23・HARD と HIGH naive 24 / smart 23・確かめ true 48 / 48・試行の合計 naive 2961 / smart 967

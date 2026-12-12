@@ -34,3 +34,6 @@
 17:30:02 CMB09 html=ebc71b498d0f535a engine=9fd8fdaa2730c9c5 engine175=9fd8fdaa2730c9c5
 17:30:07 CMB09 cm15 C {  "dir": "t13/C",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "C_state-0000.json.gz",    "gamesInCheckpoint": 0,    "same": true,    "changedGames": 
 17:30:11 CMB09 cm15 B {  "dir": "t13/B",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "B_state-0000.json.gz",    "gamesInCheckpoint": 0,    "same": true,    "changedGames": 
+17:33:47 CMB09 m8 cfd141","ra":2683792107,"rb":2683792107} cli PASS {"met":true,"tries":1,"game":[6,5],"saveBytes":20100669,"cmds":[],"noCommitNotSaved":true,"warn":["試行を確定せずに終わったので、試行の前の状態にもどした（trialCommit か、一回で終わる trial を使う）"]} M8 PASS 
+17:49:04 CMB09 same_hl {"lbl":"2011年 日本ハム 1シーズン","new":["4b5d4560193c1907",144],"old":["4b5d4560193c1907",144],"same":true} SAME-ALL PASS 
+18:25:17 STOPPED_BY_ME CMB08 D3k（176j/176k に移るため。D3k は 3 本目の途中 1183 試行で止めた）
