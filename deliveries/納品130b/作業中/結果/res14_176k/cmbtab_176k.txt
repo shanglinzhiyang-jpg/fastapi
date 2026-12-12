@@ -1,0 +1,54 @@
+組        naive      smart      HARD(n/s) HARD+HIGH(n/s) verify(n/s) sv
+F X1      A:51       A:16       1/1       1/1            true/true  2
+F Y1      HH:200     A:16       1/1       1/1            true/true  2
+G X1      A:47       A:38       1/1       1/1            true/true  2
+G Y1      A:146      A:15       1/1       1/1            true/true  2
+T X1      A:58       A:90       1/1       1/1            true/true  2
+T Y1      H:200      HH:70      1/1       0/1            true/true  2
+F X2      A:57       A:29       1/1       1/1            true/true  2
+F Y2      HH:200     A:24       1/1       1/1            true/true  2
+G X2      A:144      A:69       1/1       1/1            true/true  2
+G Y2      HH:200     A:52       1/1       1/1            true/true  2
+T X2      A:45       A:31       1/1       1/1            true/true  2
+T Y2      HH:200     HH:33      1/1       1/1            true/true  2
+F X3      A:34       A:30       1/1       1/1            true/true  2
+F Y3      HH:200     A:13       1/1       1/1            true/true  2
+G X3      A:34       A:39       1/1       1/1            true/true  2
+G Y3      HH:200     HH:18      1/1       1/1            true/true  2
+T X3      A:42       A:78       1/1       1/1            true/true  2
+T Y3      HH:200     HH:38      1/1       1/1            true/true  2
+F X4      A:84       A:79       1/1       1/1            true/true  2
+F Y4      A:165      A:19       1/1       1/1            true/true  2
+G X4      A:54       A:76       1/1       1/1            true/true  2
+G Y4      A:157      A:19       1/1       1/1            true/true  2
+T X4      A:21       A:21       1/1       1/1            true/true  2
+T Y4      HH:200     HH:21      1/1       1/1            true/true  2
+F X5      A:64       A:25       1/1       1/1            true/true  2
+F Y5      HH:200     HH:20      1/1       1/1            true/true  2
+G X5      A:56       A:26       1/1       1/1            true/true  2
+G Y5      A:146      A:30       1/1       1/1            true/true  2
+T X5      A:34       A:39       1/1       1/1            true/true  2
+T Y5      HH:200     HH:31      1/1       1/1            true/true  2
+F X6      A:73       HH:53      1/1       1/1            true/true  2
+F Y6      HH:200     A:39       1/1       1/1            true/true  2
+G X6      A:33       A:24       1/1       1/1            true/true  2
+G Y6      A:156      A:32       1/1       1/1            true/true  2
+T X6      A:72       A:33       1/1       1/1            true/true  2
+T Y6      HH:200     HH:24      1/1       1/1            true/true  2
+F X7      A:27       A:40       1/1       1/1            true/true  2
+F Y7      HH:200     HH:53      1/1       1/1            true/true  2
+G X7      A:43       A:28       1/1       1/1            true/true  2
+G Y7      HH:200     A:62       1/1       1/1            true/true  2
+T X7      A:79       A:53       1/1       1/1            true/true  2
+T Y7      HH:200     HH:32      1/1       1/1            true/true  2
+F X8      A:65       A:35       1/1       1/1            true/true  2
+F Y8      HH:200     HH:24      1/1       1/1            true/true  2
+G X8      A:60       A:24       1/1       1/1            true/true  2
+G Y8      A:154      A:27       1/1       1/1            true/true  2
+T X8      A:39       A:40       1/1       1/1            true/true  2
+T Y8      HH:200     HH:61      1/1       1/1            true/true  2
+CMB-01（種 1〜4）：組 24（足りない 0）・全達成 naive 15 / smart 19・両方達成 15 組の試行 naive 1139 / smart 649・比 0.570（平均 75.9 / 43.3）→ 合格
+CMB-02（種 5〜8）：組 24（足りない 0）・全達成 naive 15 / smart 16・両方達成 14 組の試行 naive 1028 / smart 456・比 0.444（平均 73.4 / 32.6）→ 合格
+CMB-03（48 組）：HARD をすべて満たした naive 48 / smart 48・HARD と HIGH をすべて満たした naive 47 / smart 48 → 合格
+CMB-04：campaignVerify がすべて true 96 / 96 → 合格
+参考：試行の合計（全組）naive 5840 / smart 1789
