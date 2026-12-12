@@ -1,0 +1,216 @@
+[
+ {
+  "dir": "t8/CP8",
+  "resumed": true,
+  "alreadyFinished": true,
+  "err": null,
+  "status": "achieved",
+  "games": 23,
+  "checks": [
+   [
+    "team.standings",
+    true
+   ],
+   [
+    "log.games",
+    true
+   ],
+   [
+    "conditions.recomputed",
+    true
+   ],
+   [
+    "pa.sequence",
+    true
+   ],
+   [
+    "checkpoint.sha256",
+    true
+   ],
+   [
+    "checkpoint.equalsLive",
+    true
+   ],
+   [
+    "replay.games",
+    true
+   ],
+   [
+    "replay",
+    false
+   ]
+  ],
+  "allOk": false,
+  "replay": {
+   "mode": "loadlike",
+   "games": 23,
+   "tries": 23,
+   "mismatch": [],
+   "finalState": "09d322d50fa55c8667853a1394af376c5246785cbf6ce00ae785d29fb35507ec",
+   "liveState": "075c34690a21da7e9965b9e3890e4fa39044b99edf22dab0fdea750468fdf7a1",
+   "liveRestored": true,
+   "diffPaths": [
+    {
+     "path": ".state.npb.S.news[].t",
+     "n": 33
+    },
+    {
+     "path": ".state.npb.S.pn.att.T",
+     "n": 1
+    },
+    {
+     "path": ".state.npb.sns.posts[].id",
+     "n": 85
+    },
+    {
+     "path": ".state.npb.sns.posts[].who.k",
+     "n": 74
+    },
+    {
+     "path": ".state.npb.sns.posts[].who.v",
+     "n": 22
+    },
+    {
+     "path": ".state.npb.sns.posts[].who.n",
+     "n": 77
+    },
+    {
+     "path": ".state.npb.sns.posts[].who.h",
+     "n": 77
+    },
+    {
+     "path": ".state.npb.sns.posts[].who.c",
+     "n": 77
+    },
+    {
+     "path": ".state.npb.sns.posts[].who.off",
+     "n": 14
+    },
+    {
+     "path": ".state.npb.sns.posts[].who.mk",
+     "n": 22
+    },
+    {
+     "path": ".state.npb.sns.posts[].t",
+     "n": 84
+    },
+    {
+     "path": ".state.npb.sns.posts[].m",
+     "n": 10
+    },
+    {
+     "path": ".state.npb.sns.posts[].kind",
+     "n": 18
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].who.k",
+     "n": 75
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].who.v",
+     "n": 25
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].who.n",
+     "n": 80
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].who.h",
+     "n": 81
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].who.c",
+     "n": 80
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].who.mk",
+     "n": 26
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].t",
+     "n": 84
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].m",
+     "n": 45
+    },
+    {
+     "path": ".state.npb.sns.posts[].big",
+     "n": 9
+    },
+    {
+     "path": ".state.npb.sns.posts[].lk",
+     "n": 86
+    },
+    {
+     "path": ".state.npb.sns.posts[].rt",
+     "n": 85
+    },
+    {
+     "path": ".state.npb.sns.posts[].rc",
+     "n": 86
+    },
+    {
+     "path": ".state.npb.sns.posts[].tags[]",
+     "n": 63
+    },
+    {
+     "path": ".state.npb.sns.posts[].pid",
+     "n": 42
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[]",
+     "n": 48
+    },
+    {
+     "path": ".state.npb.sns.posts[].ev",
+     "n": 11
+    },
+    {
+     "path": ".state.npb.sns.posts[].ai",
+     "n": 9
+    },
+    {
+     "path": ".state.npb.sns.posts[].wp",
+     "n": 8
+    },
+    {
+     "path": ".state.npb.sns.posts[].wpT",
+     "n": 8
+    },
+    {
+     "path": ".state.npb.sns.posts[].wpD",
+     "n": 8
+    },
+    {
+     "path": ".state.npb.sns.posts[].aiF",
+     "n": 9
+    },
+    {
+     "path": ".state.npb.sns.posts[].aiF[]",
+     "n": 30
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].lk",
+     "n": 2
+    },
+    {
+     "path": ".state.npb.sns.posts[].rep[].rr",
+     "n": 2
+    },
+    {
+     "path": ".state.npb.sns.posts[].gn",
+     "n": 5
+    },
+    {
+     "path": ".state.npb.sns.posts[].long",
+     "n": 4
+    },
+    {
+     "path": ".state.npb.sns.posts[].day",
+     "n": 1
+    }
+   ]
+  }
+ }
+]

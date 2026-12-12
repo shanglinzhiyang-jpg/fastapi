@@ -1,0 +1,71 @@
+{
+ "K": 2,
+ "fresh": 2,
+ "names": 2665,
+ "fpCount": 1559,
+ "changedBeforeNext": [
+  "document",
+  "finalScatterCache",
+  "CUR_OUT",
+  "FR_MAX",
+  "PH_G",
+  "TR_CAP_CACHE",
+  "SNS_UQ_RT",
+  "RQ",
+  "K68_BUF",
+  "K69_BYS",
+  "ALOG_MEM",
+  "ALOG_Q",
+  "HL_LU",
+  "FX_N",
+  "FRN_POOL",
+  "CI4_DEEPS",
+  "DSD_CNT",
+  "ZS1",
+  "ZS1_MAP"
+ ],
+ "rows": [
+  {
+   "g": 3,
+   "s1": "4da935e15cc3cbc4",
+   "s2": "0307b958e76b528b",
+   "diff": [
+    {
+     "path": ".state.npb.fxr",
+     "n": 1
+    },
+    {
+     "path": ".state.npb.__hm.data.KA_RECENT[]",
+     "n": 151
+    },
+    {
+     "path": ".state.npb.__hm.data.KA_RECENT[].__fn",
+     "n": 9
+    }
+   ]
+  }
+ ],
+ "changedAtFirst": [
+  "document",
+  "CUR_N",
+  "CUR_G",
+  "finalScatterCache",
+  "FR_MAX",
+  "PH_G",
+  "KA_RECENT",
+  "TR_CAP_CACHE",
+  "RQ",
+  "ALOG_MEM",
+  "ALOG_Q",
+  "HL_LU",
+  "CRES_P",
+  "AWX_PA",
+  "HM_LAST_N",
+  "FX_N",
+  "FRN_POOL",
+  "CI4_DEEPS",
+  "DSD_CNT",
+  "ZS1",
+  "ZS1_MAP"
+ ]
+}

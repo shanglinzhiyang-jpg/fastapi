@@ -1,0 +1,82 @@
+{
+ "mode": "part",
+ "ok": true,
+ "err": null,
+ "status": "paused",
+ "stop": {
+  "reason": "stepTries",
+  "at": "2026-12-12T09:53:01.650Z",
+  "games": 7,
+  "tries": 434
+ },
+ "tries": 434,
+ "games": 7,
+ "warnings": [],
+ "final": null,
+ "seeds": [
+  [
+   1,
+   948193443,
+   4,
+   4,
+   "ideal",
+   0,
+   "3d6b842c974a4840af87163f57c9d71ca4616441eb7ff35649aa3f950ccf08a7"
+  ],
+  [
+   2,
+   923921138,
+   4,
+   4,
+   "ideal",
+   0,
+   "cba88c1f336d26d269ed4c7172e06802f095ce11b43fb58375d13958153ba80e"
+  ],
+  [
+   3,
+   515802853,
+   4,
+   4,
+   "ideal",
+   0,
+   "87c4f3988337237aa632e034b219f2248ef8bebcf39ea1d95fefeeae136e0ca8"
+  ],
+  [
+   4,
+   999188705,
+   176,
+   222,
+   "cap",
+   1,
+   "3c2eeff07ca5698fa7bf84c9fbaf2cfe9576d2792a4187c000ef6685fa6ab1c5"
+  ],
+  [
+   5,
+   1944554390,
+   56,
+   198,
+   "cap",
+   1,
+   "168109cc47277ee16962fbe1f39bdcb7dad12df6dcfa0335cffaf34a1891149a"
+  ],
+  [
+   6,
+   2124322479,
+   1,
+   1,
+   "wants",
+   0,
+   "d948e986fc2e821c03441101716405dcbc1c6a974f98ea64192cf0c15ac201e4"
+  ],
+  [
+   7,
+   1618149923,
+   1,
+   1,
+   "wants",
+   0,
+   "ca52b1063a00ab49d441829835c0ccc59869d0d0a3730b138d6147ba6fd0b5b3"
+  ]
+ ],
+ "stateSha": "a1479ec956fb3be2dd50fcda5e8dee4c1e2f9451b7fcb0fa4a9ce9d1ef714729"
+}
