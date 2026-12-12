@@ -1,0 +1,7 @@
+{"tag":"step","camp":0,"tries":100,"campTries":100,"games":4,"status":"paused","heapMB":157.8,"rssMB":1099,"extMB":2.6,"sec":143.9,"pool":100,"releases":0}
+{"tag":"step","camp":0,"tries":200,"campTries":200,"games":4,"status":"paused","heapMB":163.7,"rssMB":1123.3,"extMB":2.6,"sec":306.9,"pool":200,"releases":0}
+{"tag":"step","camp":0,"tries":300,"campTries":300,"games":6,"status":"paused","heapMB":164.8,"rssMB":1087.5,"extMB":3,"sec":436.5,"pool":300,"releases":1}
+{"tag":"step","camp":0,"tries":400,"campTries":400,"games":7,"status":"paused","heapMB":164.7,"rssMB":1125.9,"extMB":3.2,"sec":549.4,"pool":400,"releases":1}
+{"tag":"step","camp":0,"tries":500,"campTries":500,"games":11,"status":"paused","heapMB":164.5,"rssMB":1016.3,"extMB":4,"sec":651,"pool":500,"releases":2}
+{"tag":"step","camp":0,"tries":600,"campTries":600,"games":26,"status":"paused","heapMB":170.9,"rssMB":1176.8,"extMB":7,"sec":808.1,"pool":600,"releases":2}
+DONE {"slope":0.01937,"camps":1,"maxRssMB":1197.3,"points":{"1000":null,"3000":null,"5000":null,"10000":null}}

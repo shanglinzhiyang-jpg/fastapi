@@ -1,0 +1,24 @@
+{"g":1,"try":4,"tried":4,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":true,"kaSame":true}
+{"g":2,"try":4,"tried":4,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":true,"kaSame":true}
+{"g":3,"try":4,"tried":4,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false,"diff":[{"path":".state.npb.__hm.data.KA_RECENT[]","n":150},{"path":".state.npb.__hm.data.KA_RECENT[].__fn","n":9}]}
+{"g":4,"try":176,"tried":222,"rebuilt":true,"keepLast":false,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":5,"try":56,"tried":198,"rebuilt":true,"keepLast":false,"sigM":true,"sigX":true,"same":true,"kaSame":true}
+{"g":6,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":true,"kaSame":true}
+{"g":7,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":true,"kaSame":true}
+{"g":8,"try":4,"tried":4,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":9,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":10,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":11,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":12,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":13,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":14,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":15,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":16,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":17,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":18,"try":19,"tried":19,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":19,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":20,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":21,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":22,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+{"g":23,"try":1,"tried":1,"rebuilt":false,"keepLast":true,"sigM":true,"sigX":true,"same":false,"kaSame":false}
+FINAL {"first":3,"finalSame":false}

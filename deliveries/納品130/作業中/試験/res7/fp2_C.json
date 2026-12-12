@@ -1,0 +1,19 @@
+{
+ "NG": 2,
+ "stateSame": true,
+ "names": 2665,
+ "fingerprinted": 1559,
+ "changed": [
+  "document",
+  "finalScatterCache",
+  "TR_CAP_CACHE",
+  "RQ",
+  "ALOG_MEM",
+  "ALOG_Q",
+  "HL_LU",
+  "FX_N",
+  "CI4_DEEPS",
+  "ZS1",
+  "ZS1_MAP"
+ ]
+}

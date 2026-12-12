@@ -1,0 +1,60 @@
+{
+ "dir": "t6/C",
+ "rows": [
+  {
+   "g": 1,
+   "try": 4,
+   "tried": 4,
+   "rebuilt": false,
+   "keepLast": true,
+   "sigM": true,
+   "sigX": true,
+   "same": true,
+   "kaSame": true
+  },
+  {
+   "g": 2,
+   "try": 4,
+   "tried": 4,
+   "rebuilt": false,
+   "keepLast": true,
+   "sigM": true,
+   "sigX": true,
+   "same": true,
+   "kaSame": true
+  },
+  {
+   "g": 3,
+   "try": 4,
+   "tried": 4,
+   "rebuilt": false,
+   "keepLast": true,
+   "sigM": true,
+   "sigX": true,
+   "same": false,
+   "kaSame": false,
+   "diff": [
+    {
+     "path": ".state.npb.__hm.data.KA_RECENT[]",
+     "n": 150
+    },
+    {
+     "path": ".state.npb.__hm.data.KA_RECENT[].__fn",
+     "n": 9
+    }
+   ]
+  },
+  {
+   "g": 4,
+   "try": 176,
+   "tried": 222,
+   "rebuilt": true,
+   "keepLast": false,
+   "sigM": true,
+   "sigX": true,
+   "same": false,
+   "kaSame": false
+  }
+ ],
+ "first": 3
+}
