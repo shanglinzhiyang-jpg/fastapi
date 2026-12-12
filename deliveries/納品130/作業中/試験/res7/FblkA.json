@@ -1,0 +1,144 @@
+[
+ {
+  "seed": 778,
+  "maxTries": 7069,
+  "ok": true,
+  "error": null,
+  "status": "blocked",
+  "result": null,
+  "tries": 1273,
+  "games": 57,
+  "blocked": {
+   "game": 58,
+   "tries": 400,
+   "nearest": {
+    "try": 74,
+    "seed": 1047007331,
+    "hardViolations": 1,
+    "violated": [
+     "d1"
+    ]
+   }
+  },
+  "verify": {
+   "allOk": true,
+   "checks": [
+    [
+     "team.standings",
+     true
+    ],
+    [
+     "log.games",
+     true
+    ],
+    [
+     "conditions.recomputed",
+     true
+    ],
+    [
+     "pa.sequence",
+     true
+    ],
+    [
+     "checkpoint.sha256",
+     true
+    ],
+    [
+     "checkpoint.equalsLive",
+     true
+    ]
+   ]
+  },
+  "verifyExact": {
+   "allOk": true,
+   "checks": [
+    [
+     "team.standings",
+     true
+    ],
+    [
+     "log.games",
+     true
+    ],
+    [
+     "conditions.recomputed",
+     true
+    ],
+    [
+     "pa.sequence",
+     true
+    ],
+    [
+     "checkpoint.sha256",
+     true
+    ],
+    [
+     "checkpoint.equalsLive",
+     true
+    ],
+    [
+     "replay.games",
+     true
+    ],
+    [
+     "replay",
+     true
+    ]
+   ],
+   "replay": {
+    "games": 57,
+    "ledger": 57,
+    "mismatch": [],
+    "mode": "exact"
+   }
+  },
+  "unmet": [
+   {
+    "id": "d1",
+    "tier": "HARD",
+    "value": 57,
+    "target": [
+     100,
+     100
+    ],
+    "status": "pending",
+    "reason": "期間が終わっていない（途中）"
+   },
+   {
+    "id": "d2",
+    "tier": "HIGH",
+    "value": 57,
+    "target": [
+     90,
+     null
+    ],
+    "status": "pending",
+    "reason": "期間が終わっていない（途中）"
+   },
+   {
+    "id": "d3",
+    "tier": "NORMAL",
+    "value": 23,
+    "target": [
+     30,
+     null
+    ],
+    "status": "pending",
+    "reason": "期間が終わっていない（途中）"
+   },
+   {
+    "id": "d4",
+    "tier": "SOFT",
+    "value": 322,
+    "target": [
+     700,
+     null
+    ],
+    "status": "pending",
+    "reason": "期間が終わっていない（途中）"
+   }
+  ],
+  "sec": 2704.1,
+  "maxRssMB": 945.1
+ }
+]
