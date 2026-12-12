@@ -1,0 +1,99 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "dot-npb/campaign-1.0",
+ "title": "DOT-NPB 複数条件同時達成AI（キャンペーン）1.0 の入力",
+ "description": "ヘッドレスの campaignPlan・campaignStart の引数、AI DIRECT の campaign-plan・campaign-start の --spec に渡す JSON。期間（次の自分の試合から）の中で、本物のエンジンの試合を何度も試し、条件の段（HARD > HIGH > NORMAL > SOFT）の順に一番よい試行を1試合ずつ確定する。試合の計算・能力・確率・乱数の使い方・セーブの形は変えない。",
+ "type": "object",
+ "required": ["period", "conditions"],
+ "properties": {
+  "period": {
+   "description": "期間。いつも次の自分の試合から始まる。試合数は始めるときに決まる（雨で日がずれても数は同じ）",
+   "oneOf": [
+    { "type": "object", "required": ["games"], "properties": { "games": { "type": "integer", "minimum": 1, "description": "自分の試合の数" } } },
+    { "type": "object", "required": ["until"], "properties": { "until": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "この日までの自分の試合" } } },
+    { "type": "object", "required": ["month"], "properties": { "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$", "description": "その月の自分の試合。次の試合がその月より前なら BAD_PERIOD（先に advanceTo で月の初めまで進める）" } } },
+    { "type": "object", "required": ["season"], "properties": { "season": { "const": true, "description": "シーズンの残りの全部" } } }
+   ]
+  },
+  "conditions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } },
+  "strategy": { "enum": ["smart", "smart0", "naive"], "default": "smart", "description": "smart＝逆算・選ぶ力の見こみ・上から1/kの線（既定）。smart0＝選ぶ力の見こみなし（比べるための版）。naive＝試合ごとに同じ数を試し、ほしい出来事をぜんぶ持つ最初の試行を取る単純な探索（比べるための基準）" },
+  "maxTries": { "type": "integer", "minimum": 1, "default": 2000, "description": "試行（1試合を写しから1回進める）の予算。全試合の合計" },
+  "perGameMax": { "type": "integer", "minimum": 1, "maximum": 4000, "default": 4000, "description": "1試合に使う試行の上限" },
+  "onBudget": { "enum": ["pause", "playOut"], "default": "pause", "description": "予算を使いきったとき。pause＝止めて区切りを書く（あとで maxTries・addTries を足して続けられる）。playOut＝探索せずに残りを1回ずつ進める（HARD を満たさないことがある。報告に書く）" },
+  "seed": { "type": "integer", "minimum": 0, "description": "試行の種の元。同じ状態・同じ seed・同じ予算なら同じ結果。なければ、いまの乱数の状態などから決める" },
+  "timeLimitSec": { "type": ["number", "null"], "description": "この実行の時間の上限（秒）。届いたら区切りを書いて止まる" },
+  "rssLimitMB": { "type": ["number", "null"], "description": "RSS の上限（MB）。越えたらメモリを返し（--expose-gc のとき）、まだ越えていれば区切りを書いて止まる（stop.reason＝memory）" },
+  "checkpointEvery": { "type": "integer", "minimum": 1, "default": 1, "description": "何試合ごとに区切り（状態のファイル）を書くか" },
+  "verifyCommit": { "enum": ["auto", "always"], "default": "auto", "description": "always＝確定する試合を、いつも写しから同じ種で作りなおし、記録が同じかを確かめてから確定する（遅い）。auto＝最後の試行がそのまま一番よいときは作りなおさない" },
+  "autoRelease": { "type": "boolean", "default": true, "description": "確定のあと 200 試行ごとにメモリを返す（node --expose-gc のときだけ）" },
+  "signals": { "type": "boolean", "default": true, "description": "SIGTERM・SIGINT を受けたら次の試行の区切りで止まり、区切りを書く" },
+  "blowoutMargin": { "type": "integer", "minimum": 1, "default": 5, "description": "大勝・大敗の点差" },
+  "applySettings": { "type": "boolean", "default": true, "description": "op:every の起用（打順の固定・抑え・ローテ・一軍／二軍）を始めるときに監督の設定にする。終わると前の設定にもどす" },
+  "probe": { "type": "integer", "minimum": 0, "description": "campaignPlan だけ：N 回の試行で1試合の分布を測り、見こみを出す（状態は変えない）" }
+ },
+ "$defs": {
+  "condition": {
+   "type": "object",
+   "required": ["stat"],
+   "properties": {
+    "id": { "type": "string", "description": "条件の名前（なければ c1, c2, …）。重なると BAD_ARGS" },
+    "tier": { "enum": ["HARD", "HIGH", "NORMAL", "SOFT"], "default": "HARD", "description": "段。HARD を破る候補は決して確定しない。比べ方は段ごとの Σ log Φ を HARD から順に（辞書式に近い重み）" },
+    "type": { "enum": ["team", "batter", "pitcher", "usage"], "description": "なければ player があれば batter、なければ team" },
+    "stat": { "type": "string", "description": "下の表のどれか" },
+    "op": { "enum": ["ge", ">=", "min", "atLeast", "le", "<=", "max", "atMost", "eq", "==", "=", "exact", "range", "between", "none", "never", "prohibit", "every", "always"], "description": "ge＝以上・le＝以下・eq＝ちょうど・range＝min〜max・none＝0（禁止）・every＝毎試合（起用だけ）。連続記録は ge（その長さに届く。count で回数）・le（それより長くしない）・none" },
+    "value": { "type": "number" },
+    "min": { "type": "number" },
+    "max": { "type": "number" },
+    "player": { "type": "string", "pattern": "^p\\d+$", "description": "選手の番号（例 p78）。自分の球団の選手だけ" },
+    "players": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 6, "description": "usage:rotation の先発の順番" },
+    "slot": { "type": "integer", "minimum": 1, "maximum": 9, "description": "usage:slot の打順" },
+    "pos": { "enum": ["C", "1B", "2B", "3B", "SS", "LF", "CF", "RF", "OF", "DH", "P"], "description": "usage:pos の守備位置（試合の最初の守備位置）" },
+    "count": { "type": "integer", "minimum": 1, "default": 1, "description": "連続記録（ge）の回数。別々の連続として数える（間に1つ以上の区切り）" },
+    "draws": { "enum": ["skip", "break"], "default": "skip", "description": "チームの連続記録で引き分けを、skip＝とばす（続く）・break＝切る" },
+    "innings": { "type": "number", "description": "scorelessOuts の長さをイニングで（×3 アウト）" },
+    "scope": { "enum": ["period", "season"], "default": "period", "description": "period＝期間の中の数。season＝今季の通算（期間の前の分もふくむ。チームの率は winPct だけ）" },
+    "window": { "type": "object", "description": "期間の中の何試合目か（1 から）・日付で、条件を数える試合をしぼる", "properties": { "games": { "type": "array", "items": { "type": "integer", "minimum": 1 } }, "from": { "type": "integer", "minimum": 1 }, "to": { "type": "integer", "minimum": 1 }, "date": { "type": "string" }, "dates": { "type": "array", "items": { "type": "string" } } } },
+    "text": { "type": "string", "description": "人が読むための説明（判定には使わない）" }
+   }
+  }
+ },
+ "x-stats": {
+  "team.count": ["games", "W", "L", "D", "RS", "RA", "HR", "H", "AB", "BB", "K", "SB", "ER", "OUT", "shutoutW", "shutoutL", "comebackW", "comebackL", "walkoffW", "walkoffL", "blowoutW", "blowoutL", "grandSlam"],
+  "team.rate": ["winPct", "AVG", "ERA"],
+  "team.streak": ["winStreak", "loseStreak", "shutoutLStreak", "shutoutWStreak"],
+  "team.rank": ["rank（期間の終わりの順位。value・min・max は 1〜6）"],
+  "batter.count": ["G", "PA", "AB", "H", "2B", "3B", "HR", "RBI", "R", "BB", "K", "SB", "CS", "SF", "SH", "GIDP", "HBP", "RAB", "RH", "grandSlam", "TB", "multiHit（猛打賞＝3安打以上の試合）", "multiHR（1試合2本以上の試合）", "hitGame（安打のあった試合）"],
+  "batter.rate": ["AVG", "OBP", "SLG", "OPS", "RISP（得点圏打率）"],
+  "batter.streak": ["hitlessPA（打席連続無安打）", "hitlessAB（打数連続無安打：四死球・犠打・犠飛は数えずに続く）", "hitsAB（打数連続安打）", "hrPA（打席連続本塁打）", "kPA（打席連続三振）", "hitGames（連続試合安打：打数0の試合はとばす）", "playedGames（連続試合出場）"],
+  "pitcher.count": ["G", "GS", "W", "L", "SV", "HLD", "OUT", "IP（×3 で OUT）", "K", "BB", "H", "HR", "R", "ER", "HBP", "BF", "CG", "SHO", "QS"],
+  "pitcher.rate": ["ERA", "WHIP"],
+  "pitcher.streak": ["consecK（連続奪三振：対戦打者で数える）", "scorelessOuts（連続無失点：アウトで数える。点を取られた打席で切れる）"],
+  "usage": ["slot（打順）", "pos（守備位置）", "start（先発出場）", "appear（出場）", "sub（途中出場）", "ph（代打）", "firstTeam（一軍）", "farm（二軍）", "closer（抑え）", "rotation（先発投手が players のだれか）"]
+ },
+ "x-errors": {
+  "BAD_ARGS": "入力の形・値の誤り",
+  "BAD_PLAYER": "選手がいない",
+  "BAD_PERIOD": "期間に自分の試合がない・次の試合が期間より前",
+  "BAD_STATE": "レギュラーシーズンの途中でない",
+  "CONTRADICTION": "条件どうしが数学的に矛盾（探索しない。detail.issues に理由と代わりの案）",
+  "IMPOSSIBLE": "制度・いまの成績から不可能（探索しない。detail.issues）",
+  "CAMPAIGN_ACTIVE": "キャンペーンの途中に、ほかの更新・試行・読みこみのコマンドを使った",
+  "CAMPAIGN_EXISTS": "区切りのフォルダにもうキャンペーンがある（overwrite:true で上書き）",
+  "CAMPAIGN_DONE": "終わったキャンペーンに campaignStep",
+  "NO_CAMPAIGN": "キャンペーンがない",
+  "NO_CHECKPOINT": "区切りのファイルを読めない",
+  "BAD_CHECKPOINT": "区切りの形が違う",
+  "CHECKPOINT_CORRUPT": "区切りの状態のファイルの sha256 が合わない",
+  "ENGINE_MISMATCH": "区切りを作ったエンジンと違う（force:true で続ける）",
+  "TRIAL_ACTIVE": "試行（trialBegin）の途中",
+  "LIVE_ACTIVE": "試合采配の途中",
+  "REPLAY_FAILED": "確定する候補を同じ種で作りなおせなかった（確定しない）",
+  "REPLAY_MISMATCH": "同じ種で作りなおした試合の記録が違った（確定しない）",
+  "ENGINE_ERROR": "試合のエンジンのエラーが続いた"
+ },
+ "x-result": {
+  "status": "running・paused・budget（予算を使いきって止めた）・blocked（HARD を守れる候補が見つからず、確定せずに止めた）・achieved（全部達成）・partial（HARD は全部達成・ほかに未達）・unmet（HARD に未達）・cancelled・error",
+  "final.result": "achieved・achievedHardHigh・achievedHard・unmet",
+  "final.conditions[].status": "met（達成）・violated（届かない：上限・下限の計算で確定）・pending（期間の途中）"
+ }
+}

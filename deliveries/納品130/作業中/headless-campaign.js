@@ -279,7 +279,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     const kfut = Math.max(1, Brem / Math.max(1, Grem));
     const active = CC.filter((c, i) => { const s = this._cmpCheck(c, C.st[i], c.restFrom[gi]); return s === 'pending'; }).length || 1;
     for (let i = 0; i < CC.length; i++) {
-      const c = CC[i], R = c.restAfter[gi], kc = C.spec.strategy === 'smart0' ? 1 : 1 + (kfut - 1) / active, recs = pool.map(r => r.f[i]).filter(x => x != null), m = { R, kc, n: recs.length };
+      const c = CC[i], R = c.restAfter[gi], kc = C.spec.strategy === 'smart0' ? 1 : Math.pow(kfut, 1 / active), recs = pool.map(r => r.f[i]).filter(x => x != null), m = { R, kc, n: recs.length };
       if (c.kind === 'count') { const p = pmfOf(recs.map(num)); const [mu] = meanVar(p); let dir = 0; if (c.hi === INF && c.lo !== -INF) dir = 1; else if (c.lo === -INF && c.hi !== INF) dir = -1; else { const exp = C.st[i].sum + mu * c.restFrom[gi]; dir = exp < c.lo ? 1 : exp > c.hi ? -1 : 0; } const q = selPmf(p, kc, dir); m.dir = dir;
         if (R * (q.length - 1) <= 4000) { m.cdf = convPow(q, R); } else { const [mq, vq] = meanVar(q); m.mean = mq * R; m.sd = Math.sqrt(Math.max(1e-9, vq * R)); } m.vmax = p.length - 1; }
       else if (c.kind === 'rate') { const dim = c.parts.length * 2, mu = new Array(dim).fill(0); for (const f of recs) for (let j = 0; j < dim; j++) mu[j] += num(f[j]) / Math.max(1, recs.length); m.mu = mu;
@@ -339,7 +339,12 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   P._cmpStar = function (C, MD, gi) {
     const CC = this._cmpCC, star = new Array(CC.length).fill(-INF);
     for (let i = 0; i < CC.length; i++) { const c = CC[i]; if (!c.inW[gi]) { const s = this._cmpCheck(c, C.st[i], c.restAfter[gi]); star[i] = Math.log(Math.max(1e-15, s === 'violated' ? 0 : s === 'met' ? 1 : this._cmpPhi(c, MD.M[i], C.st[i], i))); continue; }
-      const seen = new Set(); for (const r of C.pool) { const f = r.f[i]; const key = JSON.stringify(f); if (seen.has(key)) continue; seen.add(key); if (c.kind === 'rank') continue; const st1 = this._cmpStep(c, C.st[i], f, null), s = this._cmpCheck(c, st1, c.restAfter[gi]); const p = s === 'violated' ? 0 : s === 'met' ? 1 : this._cmpPhi(c, MD.M[i], st1, i); const lp = Math.log(Math.max(1e-15, p)); if (lp > star[i]) star[i] = lp; }
+      /* 記録の中の値に、1試合で一番よい出来事（数：これまでの一番大きい値〔1 以上〕と 0・連続：その試合はずっと続く）を足す。
+         記録が少ないうちに「見たことのある一番よい値」だけを理想にすると、まだ出ていない出来事（完封負けなど）を理想に入れられないため */
+      const cand = C.pool.map(r => r.f[i]);
+      if (c.kind === 'count') { let mx = 1; for (const f of cand) if (num(f) > mx) mx = num(f); cand.push(0, Math.min(mx, c.max || mx)); }
+      else if (c.kind === 'streak' && !c.avoid) { let U = c.gameLevel ? 1 : 4; for (const f of cand) if (f && f.n && f.r.length === 1 && f.r[0] > U) U = f.r[0]; cand.push({ r: [U], n: U }); }
+      const seen = new Set(); for (const f of cand) { const key = JSON.stringify(f); if (seen.has(key)) continue; seen.add(key); if (c.kind === 'rank') continue; const st1 = this._cmpStep(c, C.st[i], f, null), s = this._cmpCheck(c, st1, c.restAfter[gi]); const p = s === 'violated' ? 0 : s === 'met' ? 1 : this._cmpPhi(c, MD.M[i], st1, i); const lp = Math.log(Math.max(1e-15, p)); if (lp > star[i]) star[i] = lp; }
       if (c.kind === 'rank') star[i] = 0; if (star[i] === -INF) star[i] = 0; }
     return star;
   };
@@ -494,7 +499,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
   P._cmpBuildModel = function (C, gi, recs) { const save = C.pool; C.pool = recs; try { const MD = this._cmpModel(C, gi, C.cur.mBrem); MD.star = this._cmpStar(C, MD, gi); MD.thr = this._cmpThr(C, MD, gi, recs, C.cur.kBase); return MD; } finally { C.pool = save; } };
   /* 早く決めてよい線：これまでの試行の記録（最大 600）をこの試合に当てはめた点数の、上から 1/k（k＝この試合に予定した試行の回数）。
      モデルは「先の試合でも k 回ずつ試す」と見こんでいるので、いまの試合でも同じだけ選ぶ（見こみと実際の選び方を合わせる） */
-  P._cmpThr = function (C, MD, gi, recs, k) { const R = recs.length > 600 ? recs.slice(recs.length - 600) : recs; if (R.length < 20) return null; const v = R.map(r => scal(this._cmpScore(C, MD, gi, r.f, null))).sort((a, b) => b - a); return v[Math.min(v.length - 1, Math.floor(v.length / Math.max(1, k)))]; };
+  P._cmpThr = function (C, MD, gi, recs, k) { const R = recs.length > 600 ? recs.slice(recs.length - 600) : recs; if (R.length < Math.max(20, k)) return null; /* 記録が k 回より少ないと、上から 1/k は測れない */ const v = R.map(r => scal(this._cmpScore(C, MD, gi, r.f, null))).sort((a, b) => b - a); return v[Math.min(v.length - 1, Math.floor(v.length / Math.max(1, k)))]; };
   P._cmpFeats = function (GR) { return this._cmpCC.map(c => { try { return c.f(GR); } catch (e) { return null; } }); };
   /* 1回試す */
   P._cmpTry = async function (C) {
@@ -527,6 +532,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     if (C.spec.strategy === 'naive') { const last = x && cur.best && cur.best.t === x.t ? cur.best : null; if (last && last.sc.adm && last.w.have === last.w.want) return 'ideal'; if (cur.t >= cur.cap || Brem <= 0) return cur.best && cur.best.sc.adm ? 'cap' : 'blocked'; return null; }
     if (!this._cmpMD) { /* 最初の試合でモデルがまだない間：その試合でほしい出来事をぜんぶ持つ試行なら、すぐ決める（単純な探索と同じ基準） */ const last = x && cur.cands.length ? cur.cands[cur.cands.length - 1] : null; if (last && last.t === x.t && last.sc.adm && last.w && last.w.have === last.w.want) { cur.best = last; return 'ideal'; } if (cur.t >= cur.w0 || Brem <= 0) return 'model'; return null; }
     const b = cur.best; if (!b) return Brem <= 0 ? 'blocked' : null; const L = b.sc.loss, MD = this._cmpMD;
+    if (cur.allWants) return 'wants'; /* この試合でほしい出来事をぜんぶ持つ（単純な探索と同じ基準。易しいときに試行をむだにしない） */
     if (b.sc.adm && L[0] <= 1e-4 && L[1] <= 1e-3 && L[2] <= 1e-2) return 'ideal'; /* どの条件も、これまでの一番よい値と同じ */
     if (b.sc.adm && MD && MD.thr != null && scal(b.sc) >= MD.thr) return 'top'; /* 上から 1/k に入った */
     if (cur.t >= cur.kBase && b.sc.adm && L[0] <= 0.10 && L[1] <= 0.30) return 'base';
@@ -538,7 +544,7 @@ module.exports = function installCampaign(DotHeadless, HeadlessError) {
     const cur = C.cur, sc = this._cmpScore(C, this._cmpMD, C.gi, x.f, x.GR), cand = { t: x.t, seed: x.seed, f: x.f, GR: x.GR, sig: x.GR.sig, sc }, prev = cur.best;
     if (C.spec.strategy === 'naive') { cand.w = this._cmpWanted(C, C.gi, x.f, x.GR); if (this._cmpBetterNaive(cand, cur.best)) cur.best = cand; }
     else if (!this._cmpMD) { cand.w = this._cmpWanted(C, C.gi, x.f, x.GR); cur.cands.push(cand); if (better(sc, cur.best && cur.best.sc)) cur.best = cand; return; }
-    else if (better(sc, cur.best && cur.best.sc)) cur.best = cand;
+    else { cand.w = this._cmpWanted(C, C.gi, x.f, x.GR); if (cand.sc.adm && cand.w.have === cand.w.want) { cur.best = cand; cur.allWants = true; } else if (better(sc, cur.best && cur.best.sc) && !cur.allWants) cur.best = cand; }
     if (cur.best !== cand) cand.GR = null; if (prev && prev !== cur.best) prev.GR = null;
   };
   P._cmpBetterNaive = (a, b) => { if (!b) return true; if (a.sc.adm !== b.sc.adm) return a.sc.adm; if (a.w.have !== b.w.have) return a.w.have > b.w.have; return false; };
