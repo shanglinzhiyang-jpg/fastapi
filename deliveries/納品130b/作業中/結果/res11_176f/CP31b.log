@@ -1,0 +1,1 @@
+{"mode":"resume","status":"partial","stop":"done","tries":35,"games":23,"result":"achievedHard","sha":"bca464338821","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay.games",true],["replay",true]]}

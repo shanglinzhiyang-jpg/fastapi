@@ -1,0 +1,14 @@
+15:45:02 Cg {"ok":true,"status":"achieved","result":"achieved","byTier":"HARD 1/1 HIGH 2/2 NORMAL 1/1 SOFT 0/0","tries":40,"games":23,"rebuilds":0,"avgTryMs":1334,"elapsedSec":61,"stop":"done","verifyN":6,"verifyFails":[],"sec":63,"maxRssMB":1161.1,"peakHeapMB":739.6,"errors":0}
+{"save":"F2005_0531.json","set":"Y","seed":11,"st":"smart","result":"achievedHardHigh","tries":40,"verify":true,"how":"ideal:4 enough:9 wants:1 enough:1 enough:2 wants:18 enough:4 wants:1","planMs":17,"sec":54.3}
+{"save":"F2005_0531.json","set":"Y","seed":12,"st":"smart","result":"achieved","tries":22,"verify":true,"how":"ideal:5 enough:8 wants:2 wants:2 wants:1 enough:1 wants:2 wants:1","planMs":14,"sec":32.6}
+{"save":"F2005_0531.json","set":"X","seed":11,"st":"smart","result":"achieved","tries":32,"verify":true,"how":"enough:8 enough:7 wants:2 enough:1 enough:3 wants:5 wants:5 wants:1","planMs":43,"sec":44.4}
+{"save":"F2005_0531.json","set":"X","seed":12,"st":"smart","result":"achieved","tries":54,"verify":true,"how":"enough:28 enough:7 enough:1 enough:8 wants:1 enough:1 wants:3 wants:5","planMs":39,"sec":64.7}
+{"save":"G2005_0531.json","set":"Y","seed":11,"st":"smart","result":"achieved","tries":28,"verify":true,"how":"ideal:1 ideal:3 ideal:2 wants:12 wants:4 wants:2 wants:2 wants:2","planMs":29,"sec":40.3}
+{"save":"G2005_0531.json","set":"Y","seed":12,"st":"smart","result":"achieved","tries":22,"verify":true,"how":"ideal:1 ideal:2 ideal:7 enough:2 wants:3 enough:1 wants:4 wants:2","planMs":11,"sec":35.6}
+{"save":"G2005_0531.json","set":"X","seed":11,"st":"smart","result":"achieved","tries":27,"verify":true,"how":"wants:15 enough:1 enough:1 enough:1 enough:1 wants:3 enough:3 wants:2","planMs":29,"sec":39}
+{"save":"G2005_0531.json","set":"X","seed":12,"st":"smart","result":"achieved","tries":34,"verify":true,"how":"wants:22 wants:1 enough:1 enough:1 enough:1 wants:4 wants:1 wants:3","planMs":83,"sec":49.4}
+{"save":"T2000_0430.json","set":"Y","seed":11,"st":"smart","result":"achievedHardHigh","tries":67,"verify":true,"how":"wants:31 wants:1 wants:12 wants:10 enough:8 wants:3 wants:1 wants:1","planMs":28,"sec":78.9}
+{"save":"T2000_0430.json","set":"Y","seed":12,"st":"smart","result":"achievedHardHigh","tries":29,"verify":true,"how":"ideal:7 ideal:1 wants:1 wants:6 enough:6 wants:2 wants:5 wants:1","planMs":11,"sec":38.9}
+{"save":"T2000_0430.json","set":"X","seed":11,"st":"smart","result":"achieved","tries":62,"verify":true,"how":"enough:8 enough:5 enough:1 enough:19 enough:1 enough:1 enough:1 wants:26","planMs":25,"sec":70.2}
+{"save":"T2000_0430.json","set":"X","seed":12,"st":"smart","result":"achieved","tries":50,"verify":true,"how":"enough:8 enough:1 enough:2 enough:1 enough:8 enough:1 enough:26 wants:3","planMs":22,"sec":47.5}
+WORKER_DONE 28210
