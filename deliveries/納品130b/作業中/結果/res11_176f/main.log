@@ -63,3 +63,38 @@
 {"save":"F2005_0531.json","set":"X","seed":6,"st":"naive","result":"achieved","tries":73,"verify":true,"how":"cap:25 cap:25 ideal:16 ideal:2 ideal:2 ideal:1 ideal:1 ideal:1","planMs":3,"sec":94.2}
 {"save":"F2005_0531.json","set":"X","seed":6,"st":"smart","result":"achievedHardHigh","tries":37,"verify":true,"how":"enough:10 enough:4 enough:4 enough:10 enough:5 enough:2 enough:1 enough:1","planMs":29,"sec":56.9}
 {"save":"F2005_0531.json","set":"Y","seed":6,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 ideal:3 cap:28 cap:28 cap:29 cap:29 ideal:12 cap:46","planMs":12,"sec":243.2}
+{"save":"G2005_0531.json","set":"Y","seed":6,"st":"smart","result":"achieved","tries":37,"verify":true,"how":"ideal:1 ideal:2 ideal:7 enough:3 wants:7 wants:15 enough:1 wants:1","planMs":12,"sec":44.9}
+{"save":"G2005_0531.json","set":"X","seed":6,"st":"naive","result":"achieved","tries":33,"verify":true,"how":"ideal:13 ideal:1 ideal:8 ideal:1 ideal:7 ideal:1 ideal:1 ideal:1","planMs":2,"sec":41.3}
+{"save":"G2005_0531.json","set":"X","seed":6,"st":"smart","result":"achieved","tries":22,"verify":true,"how":"wants:13 wants:1 enough:1 enough:1 enough:1 enough:1 wants:1 wants:3","planMs":30,"sec":29.4}
+{"save":"T2000_0430.json","set":"Y","seed":6,"st":"smart","result":"achievedHardHigh","tries":59,"verify":true,"how":"ideal:5 ideal:3 enough:16 wants:13 enough:18 enough:1 wants:2 enough:1","planMs":22,"sec":72.4}
+{"save":"G2005_0531.json","set":"Y","seed":6,"st":"naive","result":"achieved","tries":156,"verify":true,"how":"cap:25 ideal:2 cap:28 cap:29 cap:29 cap:29 ideal:1 ideal:13","planMs":8,"sec":178.6}
+{"save":"T2000_0430.json","set":"X","seed":6,"st":"naive","result":"achieved","tries":72,"verify":true,"how":"cap:25 cap:25 ideal:1 ideal:6 ideal:12 ideal:1 ideal:1 ideal:1","planMs":4,"sec":89.5}
+{"save":"T2000_0430.json","set":"X","seed":6,"st":"smart","result":"achieved","tries":65,"verify":true,"how":"enough:8 enough:1 enough:1 enough:3 enough:2 enough:8 wants:41 wants:1","planMs":36,"sec":78.7}
+{"save":"T2000_0430.json","set":"Y","seed":6,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 cap:25 cap:25 cap:25 ideal:25 cap:25 cap:25 cap:25","planMs":11,"sec":215.2}
+{"save":"F2005_0531.json","set":"Y","seed":7,"st":"smart","result":"achieved","tries":38,"verify":true,"how":"enough:19 enough:1 wants:2 wants:3 wants:5 enough:1 wants:4 wants:3","planMs":20,"sec":51}
+{"save":"F2005_0531.json","set":"X","seed":7,"st":"naive","result":"achieved","tries":27,"verify":true,"how":"ideal:12 ideal:2 ideal:3 ideal:1 ideal:6 ideal:1 ideal:1 ideal:1","planMs":2,"sec":38.9}
+{"save":"F2005_0531.json","set":"X","seed":7,"st":"smart","result":"achieved","tries":38,"verify":true,"how":"enough:8 enough:14 enough:4 enough:3 enough:1 wants:6 wants:1 wants:1","planMs":21,"sec":50.1}
+{"save":"G2005_0531.json","set":"Y","seed":7,"st":"smart","result":"achieved","tries":29,"verify":true,"how":"ideal:1 ideal:5 wants:9 enough:4 wants:4 enough:3 enough:2 enough:1","planMs":61,"sec":42.7}
+{"save":"G2005_0531.json","set":"X","seed":7,"st":"naive","result":"achieved","tries":43,"verify":true,"how":"ideal:21 ideal:3 ideal:1 ideal:14 ideal:1 ideal:1 ideal:1 ideal:1","planMs":2,"sec":54.3}
+{"save":"F2005_0531.json","set":"Y","seed":7,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 ideal:19 cap:26 cap:26 cap:26 cap:26 ideal:6 cap:46","planMs":11,"sec":237.5}
+{"save":"G2005_0531.json","set":"X","seed":7,"st":"smart","result":"achieved","tries":28,"verify":true,"how":"wants:21 enough:1 enough:1 wants:1 wants:1 enough:1 wants:1 wants:1","planMs":23,"sec":38.7}
+{"save":"T2000_0430.json","set":"Y","seed":7,"st":"smart","result":"achievedHardHigh","tries":57,"verify":true,"how":"ideal:8 wants:14 enough:11 wants:16 enough:1 enough:5 enough:1 enough:1","planMs":22,"sec":67.6}
+{"save":"G2005_0531.json","set":"Y","seed":7,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 ideal:5 cap:28 cap:28 cap:28 cap:28 ideal:13 cap:45","planMs":11,"sec":221.8}
+{"save":"T2000_0430.json","set":"X","seed":7,"st":"smart","result":"achieved","tries":41,"verify":true,"how":"enough:8 enough:4 enough:2 wants:15 enough:1 wants:8 enough:1 wants:2","planMs":30,"sec":49.6}
+{"save":"T2000_0430.json","set":"X","seed":7,"st":"naive","result":"achieved","tries":79,"verify":true,"how":"cap:25 ideal:23 ideal:5 ideal:14 ideal:2 ideal:6 ideal:3 ideal:1","planMs":4,"sec":90.6}
+{"save":"F2005_0531.json","set":"Y","seed":8,"st":"smart","result":"achievedHardHigh","tries":29,"verify":true,"how":"ideal:6 enough:8 wants:1 enough:1 enough:1 enough:2 enough:9 enough:1","planMs":15,"sec":42.8}
+{"save":"T2000_0430.json","set":"Y","seed":7,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 cap:25 cap:25 cap:25 cap:25 cap:25 cap:25 cap:25","planMs":28,"sec":209.3}
+{"save":"F2005_0531.json","set":"X","seed":8,"st":"smart","result":"achieved","tries":34,"verify":true,"how":"enough:8 enough:12 wants:9 wants:1 wants:1 enough:1 enough:1 wants:1","planMs":23,"sec":48.4}
+{"save":"F2005_0531.json","set":"X","seed":8,"st":"naive","result":"achieved","tries":65,"verify":true,"how":"cap:25 cap:25 ideal:9 ideal:1 ideal:1 ideal:2 ideal:1 ideal:1","planMs":3,"sec":80.7}
+{"save":"G2005_0531.json","set":"Y","seed":8,"st":"smart","result":"achieved","tries":46,"verify":true,"how":"ideal:2 ideal:5 enough:28 enough:6 enough:2 wants:1 enough:1 enough:1","planMs":37,"sec":61}
+{"save":"F2005_0531.json","set":"Y","seed":8,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 ideal:7 cap:28 cap:28 cap:28 cap:28 ideal:3 cap:53","planMs":11,"sec":227.6}
+{"save":"G2005_0531.json","set":"X","seed":8,"st":"smart","result":"achieved","tries":33,"verify":true,"how":"wants:13 wants:1 enough:1 enough:1 enough:1 wants:3 wants:1 wants:12","planMs":36,"sec":44.5}
+{"save":"G2005_0531.json","set":"X","seed":8,"st":"naive","result":"achieved","tries":60,"verify":true,"how":"ideal:13 ideal:1 ideal:18 ideal:2 ideal:23 ideal:1 ideal:1 ideal:1","planMs":7,"sec":79.2}
+{"save":"G2005_0531.json","set":"Y","seed":8,"st":"naive","result":"achieved","tries":154,"verify":true,"how":"cap:25 ideal:2 cap:28 cap:29 cap:29 cap:29 ideal:11 ideal:1","planMs":10,"sec":172.9}
+{"save":"T2000_0430.json","set":"X","seed":8,"st":"naive","result":"achieved","tries":39,"verify":true,"how":"ideal:19 ideal:3 ideal:5 ideal:3 ideal:4 ideal:3 ideal:1 ideal:1","planMs":2,"sec":53.3}
+{"save":"T2000_0430.json","set":"Y","seed":8,"st":"smart","result":"achievedHardHigh","tries":58,"verify":true,"how":"ideal:8 wants:10 enough:7 wants:10 enough:9 enough:12 enough:1 enough:1","planMs":25,"sec":71.7}
+WORKER_DONE 26709
+{"save":"T2000_0430.json","set":"X","seed":8,"st":"smart","result":"achieved","tries":36,"verify":true,"how":"enough:8 enough:2 enough:5 enough:7 enough:3 enough:6 enough:1 wants:4","planMs":37,"sec":45.1}
+WORKER_DONE 26724
+{"save":"T2000_0430.json","set":"Y","seed":8,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 cap:25 cap:25 cap:25 cap:25 cap:25 cap:25 cap:25","planMs":12,"sec":210.5}
+WORKER_DONE 26694

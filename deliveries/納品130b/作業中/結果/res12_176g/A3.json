@@ -1,0 +1,407 @@
+{
+ "spec": {
+  "period": {
+   "games": 1
+  },
+  "maxTries": 200,
+  "seed": 13,
+  "conditions": [
+   {
+    "id": "a3",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "op": "none"
+   }
+  ]
+ },
+ "plan": {
+  "requestId": null,
+  "command": "campaignPlan",
+  "engineVersion": "1.0.0",
+  "ms": 6,
+  "ok": true,
+  "feasibility": {
+   "status": "ok",
+   "issues": []
+  },
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01",
+   "schedule": [
+    {
+     "round": 22,
+     "date": "2000-05-01",
+     "home": true,
+     "opp": "YB"
+    }
+   ]
+  },
+  "strategy": "smart",
+  "budget": {
+   "maxTries": 200,
+   "perGameBase": 200
+  },
+  "seed": 13,
+  "conditions": [
+   {
+    "id": "a3",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "pending",
+    "remainingGames": 1,
+    "value": 0,
+    "target": [
+     null,
+     0
+    ],
+    "room": 0,
+    "window": "period",
+    "feasibility": "ok"
+   }
+  ],
+  "settingsToApply": []
+ },
+ "t0": "2026-11-18T11:06:40.000Z",
+ "start": {
+  "requestId": null,
+  "command": "campaignStart",
+  "engineVersion": "1.0.0",
+  "ms": 3947,
+  "ok": true,
+  "started": true,
+  "id": "cmp-d",
+  "status": "achieved",
+  "strategy": "smart",
+  "searchVersion": 2,
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01"
+  },
+  "gamesCommitted": 1,
+  "date": "2000-05-01",
+  "tries": 1,
+  "accepted": 1,
+  "rejected": 0,
+  "rebuilds": 0,
+  "errors": 0,
+  "budget": {
+   "maxTries": 200,
+   "left": 199
+  },
+  "avgTryMs": 3208,
+  "elapsedSec": 3,
+  "memory": {
+   "maxRssMB": 521.1,
+   "maxHeapMB": 226.3,
+   "rssMB": 521.3,
+   "heapMB": 226.3,
+   "releases": 0,
+   "poolRecords": 1
+  },
+  "current": null,
+  "method": "smart",
+  "stop": {
+   "reason": "done",
+   "at": "2026-12-12T16:16:44.402Z",
+   "games": 1,
+   "tries": 1
+  },
+  "checkpoint": {
+   "file": "state-0001.json.gz",
+   "sha256": "b71b6cbd3780ffbb39ac0fd5712615b87b509a3904e97834b9f8ceaa8978df25",
+   "games": 1,
+   "at": "2026-12-12T16:16:44.504Z"
+  },
+  "conditions": [
+   {
+    "id": "a3",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "met",
+    "remainingGames": 0,
+    "value": 0,
+    "target": [
+     null,
+     0
+    ],
+    "room": 0,
+    "estimate": 1
+   }
+  ],
+  "final": {
+   "result": "achieved",
+   "byTier": [
+    {
+     "tier": "HARD",
+     "total": 1,
+     "met": 1
+    },
+    {
+     "tier": "HIGH",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "NORMAL",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "SOFT",
+     "total": 0,
+     "met": 0
+    }
+   ],
+   "conditions": [
+    {
+     "id": "a3",
+     "tier": "HARD",
+     "type": "batter",
+     "stat": "HR",
+     "player": "p78",
+     "name": "新庄 剛志",
+     "status": "met",
+     "remainingGames": 0,
+     "value": 0,
+     "target": [
+      null,
+      0
+     ],
+     "room": 0
+    }
+   ]
+  },
+  "warnings": []
+ },
+ "verify": {
+  "requestId": null,
+  "command": "campaignVerify",
+  "engineVersion": "1.0.0",
+  "ms": 169,
+  "ok": true,
+  "checks": [
+   {
+    "name": "team.standings",
+    "ok": true,
+    "detail": {
+     "official": [
+      1,
+      0,
+      0,
+      4,
+      3
+     ],
+     "ledger": [
+      1,
+      0,
+      0,
+      4,
+      3
+     ]
+    }
+   },
+   {
+    "name": "log.games",
+    "ok": true,
+    "detail": {
+     "log": 1,
+     "ledger": 1
+    }
+   },
+   {
+    "name": "conditions.recomputed",
+    "ok": true,
+    "detail": {
+     "mismatches": 0,
+     "detail": []
+    }
+   },
+   {
+    "name": "pa.sequence",
+    "ok": true,
+    "detail": {
+     "paMismatchTries": 0,
+     "committedGamesWithMismatch": 0
+    }
+   },
+   {
+    "name": "checkpoint.sha256",
+    "ok": true,
+    "detail": {
+     "file": "state-0001.json.gz",
+     "sha256": "b71b6cbd3780ffbb39ac0fd5712615b87b509a3904e97834b9f8ceaa8978df25",
+     "error": null
+    }
+   },
+   {
+    "name": "checkpoint.equalsLive",
+    "ok": true,
+    "detail": {
+     "live": "b71b6cbd3780ffbb39ac0fd5712615b87b509a3904e97834b9f8ceaa8978df25",
+     "checkpoint": "b71b6cbd3780ffbb39ac0fd5712615b87b509a3904e97834b9f8ceaa8978df25",
+     "checkpointGames": 1,
+     "games": 1
+    }
+   }
+  ]
+ },
+ "report": {
+  "requestId": null,
+  "command": "campaignReport",
+  "engineVersion": "1.0.0",
+  "ms": 0,
+  "ok": true,
+  "report": {
+   "id": "cmp-d",
+   "status": "achieved",
+   "resultText": "すべての条件を満たした",
+   "final": {
+    "result": "achieved",
+    "byTier": [
+     {
+      "tier": "HARD",
+      "total": 1,
+      "met": 1
+     },
+     {
+      "tier": "HIGH",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "NORMAL",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "SOFT",
+      "total": 0,
+      "met": 0
+     }
+    ],
+    "conditions": [
+     {
+      "id": "a3",
+      "tier": "HARD",
+      "type": "batter",
+      "stat": "HR",
+      "player": "p78",
+      "name": "新庄 剛志",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 0,
+      "target": [
+       null,
+       0
+      ],
+      "room": 0
+     }
+    ]
+   },
+   "progress": {
+    "id": "cmp-d",
+    "status": "achieved",
+    "strategy": "smart",
+    "searchVersion": 2,
+    "period": {
+     "games": 1,
+     "from": "2000-05-01",
+     "to": "2000-05-01"
+    },
+    "gamesCommitted": 1,
+    "date": "2000-05-01",
+    "tries": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "rebuilds": 0,
+    "errors": 0,
+    "budget": {
+     "maxTries": 200,
+     "left": 199
+    },
+    "avgTryMs": 3208,
+    "elapsedSec": 3,
+    "memory": {
+     "maxRssMB": 521.1,
+     "maxHeapMB": 226.3,
+     "rssMB": 525.2,
+     "heapMB": 230.1,
+     "releases": 0,
+     "poolRecords": 1
+    },
+    "current": null,
+    "method": "smart",
+    "stop": {
+     "reason": "done",
+     "at": "2026-12-12T16:16:44.402Z",
+     "games": 1,
+     "tries": 1
+    },
+    "checkpoint": {
+     "file": "state-0001.json.gz",
+     "sha256": "b71b6cbd3780ffbb39ac0fd5712615b87b509a3904e97834b9f8ceaa8978df25",
+     "games": 1,
+     "at": "2026-12-12T16:16:44.504Z"
+    },
+    "conditions": [
+     {
+      "id": "a3",
+      "tier": "HARD",
+      "type": "batter",
+      "stat": "HR",
+      "player": "p78",
+      "name": "新庄 剛志",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 0,
+      "target": [
+       null,
+       0
+      ],
+      "room": 0,
+      "estimate": 1
+     }
+    ]
+   },
+   "games": [
+    {
+     "g": 1,
+     "date": "2000-05-01",
+     "opp": "YB",
+     "home": true,
+     "score": "4-3",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    }
+   ],
+   "blocked": null,
+   "warnings": [],
+   "settings": {
+    "applied": [],
+    "restored": true
+   },
+   "errors": [],
+   "replayMismatch": 0,
+   "paMismatchTries": 0,
+   "unmet": []
+  }
+ },
+ "ms": 5435.472157999873,
+ "peakHeapMB": 230.1,
+ "peakRssMB": 525.2,
+ "maxRssMB": 525.2,
+ "errors": []
+}

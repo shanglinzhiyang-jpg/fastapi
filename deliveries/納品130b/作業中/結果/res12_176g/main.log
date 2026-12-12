@@ -1,0 +1,12 @@
+16:13:11 main start
+{"save":"F2005_0531.json","set":"Y","seed":1,"st":"smart","result":"achieved","tries":16,"verify":true,"how":"ideal:2 ideal:3 ideal:4 wants:3 wants:1 wants:1 wants:1 wants:1","planMs":10,"sec":27.6}
+{"save":"F2005_0531.json","set":"X","seed":1,"st":"smart","result":"achieved","tries":16,"verify":true,"how":"enough:8 enough:2 wants:1 enough:1 wants:1 wants:1 wants:1 wants:1","planMs":25,"sec":28.6}
+{"save":"F2005_0531.json","set":"X","seed":1,"st":"naive","result":"achieved","tries":51,"verify":true,"how":"cap:25 ideal:6 ideal:3 ideal:2 ideal:12 ideal:1 ideal:1 ideal:1","planMs":3,"sec":70.9}
+{"save":"G2005_0531.json","set":"Y","seed":1,"st":"smart","result":"achieved","tries":15,"verify":true,"how":"ideal:2 ideal:1 ideal:4 ideal:3 enough:1 wants:1 wants:1 wants:2","planMs":8,"sec":26.2}
+{"save":"G2005_0531.json","set":"X","seed":1,"st":"naive","result":"achieved","tries":47,"verify":true,"how":"ideal:24 ideal:1 ideal:5 ideal:5 ideal:9 ideal:1 ideal:1 ideal:1","planMs":2,"sec":59.3}
+{"save":"F2005_0531.json","set":"Y","seed":1,"st":"naive","result":"achievedHardHigh","tries":200,"verify":true,"how":"cap:25 ideal:5 cap:28 cap:28 cap:28 cap:28 ideal:7 cap:51","planMs":16,"sec":209.2}
+{"save":"G2005_0531.json","set":"X","seed":1,"st":"smart","result":"achieved","tries":38,"verify":true,"how":"wants:24 wants:1 enough:1 enough:1 enough:1 wants:6 wants:3 wants:1","planMs":62,"sec":51.9}
+{"save":"G2005_0531.json","set":"Y","seed":1,"st":"naive","result":"achieved","tries":146,"verify":true,"how":"cap:25 ideal:1 cap:29 cap:29 cap:29 cap:29 ideal:3 ideal:1","planMs":15,"sec":170.7}
+{"save":"T2000_0430.json","set":"Y","seed":1,"st":"smart","result":"achievedHardHigh","tries":75,"verify":true,"how":"enough:11 wants:3 wants:3 wants:17 wants:32 enough:1 wants:7 wants:1","planMs":26,"sec":83.2}
+{"save":"T2000_0430.json","set":"X","seed":1,"st":"naive","result":"achieved","tries":58,"verify":true,"how":"cap:25 ideal:3 ideal:21 ideal:1 ideal:4 ideal:1 ideal:2 ideal:1","planMs":3,"sec":69.2}
+16:18:34 手で止めた：176f の判定の記録で G X4（版 2）が HARD を落とした（7 試合目に 162 回、次の試合の探しを見こんだ HARD の Φ）。原因を直した版で判定をやり直す

@@ -1,0 +1,413 @@
+{
+ "spec": {
+  "period": {
+   "games": 1
+  },
+  "maxTries": 200,
+  "seed": 12,
+  "conditions": [
+   {
+    "id": "a2",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "shutoutL",
+    "op": "ge",
+    "value": 1
+   }
+  ],
+  "searchVersion": 1
+ },
+ "plan": {
+  "requestId": null,
+  "command": "campaignPlan",
+  "engineVersion": "1.0.0",
+  "ms": 18,
+  "ok": true,
+  "feasibility": {
+   "status": "ok",
+   "issues": []
+  },
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01",
+   "schedule": [
+    {
+     "round": 22,
+     "date": "2000-05-01",
+     "home": true,
+     "opp": "YB"
+    }
+   ]
+  },
+  "strategy": "smart",
+  "budget": {
+   "maxTries": 200,
+   "perGameBase": 200
+  },
+  "seed": 12,
+  "conditions": [
+   {
+    "id": "a2",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "shutoutL",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 1,
+    "value": 0,
+    "target": [
+     1,
+     null
+    ],
+    "need": 1,
+    "slack": 0,
+    "window": "period",
+    "feasibility": "ok"
+   }
+  ],
+  "settingsToApply": []
+ },
+ "t0": "2026-11-18T11:06:40.000Z",
+ "start": {
+  "requestId": null,
+  "command": "campaignStart",
+  "engineVersion": "1.0.0",
+  "ms": 17755,
+  "ok": true,
+  "started": true,
+  "id": "cmp-c",
+  "status": "achieved",
+  "strategy": "smart",
+  "searchVersion": 1,
+  "period": {
+   "games": 1,
+   "from": "2000-05-01",
+   "to": "2000-05-01"
+  },
+  "gamesCommitted": 1,
+  "date": "2000-05-01",
+  "tries": 11,
+  "accepted": 1,
+  "rejected": 10,
+  "rebuilds": 0,
+  "errors": 0,
+  "budget": {
+   "maxTries": 200,
+   "left": 189
+  },
+  "avgTryMs": 1545,
+  "elapsedSec": 17,
+  "memory": {
+   "maxRssMB": 765.8,
+   "maxHeapMB": 357.3,
+   "rssMB": 765.9,
+   "heapMB": 356.2,
+   "releases": 0,
+   "poolRecords": 11
+  },
+  "current": null,
+  "method": "smart",
+  "stop": {
+   "reason": "done",
+   "at": "2026-12-12T15:56:39.184Z",
+   "games": 1,
+   "tries": 11
+  },
+  "checkpoint": {
+   "file": "state-0001.json.gz",
+   "sha256": "29e93822317bb887dce58305b822ee255758d7060b25b073658b9e1a04bac632",
+   "games": 1,
+   "at": "2026-12-12T15:56:39.295Z"
+  },
+  "conditions": [
+   {
+    "id": "a2",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "shutoutL",
+    "player": null,
+    "name": null,
+    "status": "met",
+    "remainingGames": 0,
+    "value": 1,
+    "target": [
+     1,
+     null
+    ],
+    "need": 0,
+    "slack": 0,
+    "estimate": 1
+   }
+  ],
+  "final": {
+   "result": "achieved",
+   "byTier": [
+    {
+     "tier": "HARD",
+     "total": 1,
+     "met": 1
+    },
+    {
+     "tier": "HIGH",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "NORMAL",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "SOFT",
+     "total": 0,
+     "met": 0
+    }
+   ],
+   "conditions": [
+    {
+     "id": "a2",
+     "tier": "HARD",
+     "type": "team",
+     "stat": "shutoutL",
+     "player": null,
+     "name": null,
+     "status": "met",
+     "remainingGames": 0,
+     "value": 1,
+     "target": [
+      1,
+      null
+     ],
+     "need": 0,
+     "slack": 0
+    }
+   ]
+  },
+  "warnings": []
+ },
+ "verify": {
+  "requestId": null,
+  "command": "campaignVerify",
+  "engineVersion": "1.0.0",
+  "ms": 164,
+  "ok": true,
+  "checks": [
+   {
+    "name": "team.standings",
+    "ok": true,
+    "detail": {
+     "official": [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     "ledger": [
+      0,
+      1,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "name": "log.games",
+    "ok": true,
+    "detail": {
+     "log": 1,
+     "ledger": 1
+    }
+   },
+   {
+    "name": "conditions.recomputed",
+    "ok": true,
+    "detail": {
+     "mismatches": 0,
+     "detail": []
+    }
+   },
+   {
+    "name": "pa.sequence",
+    "ok": true,
+    "detail": {
+     "paMismatchTries": 0,
+     "committedGamesWithMismatch": 0
+    }
+   },
+   {
+    "name": "checkpoint.sha256",
+    "ok": true,
+    "detail": {
+     "file": "state-0001.json.gz",
+     "sha256": "29e93822317bb887dce58305b822ee255758d7060b25b073658b9e1a04bac632",
+     "error": null
+    }
+   },
+   {
+    "name": "checkpoint.equalsLive",
+    "ok": true,
+    "detail": {
+     "live": "29e93822317bb887dce58305b822ee255758d7060b25b073658b9e1a04bac632",
+     "checkpoint": "29e93822317bb887dce58305b822ee255758d7060b25b073658b9e1a04bac632",
+     "checkpointGames": 1,
+     "games": 1
+    }
+   }
+  ]
+ },
+ "report": {
+  "requestId": null,
+  "command": "campaignReport",
+  "engineVersion": "1.0.0",
+  "ms": 0,
+  "ok": true,
+  "report": {
+   "id": "cmp-c",
+   "status": "achieved",
+   "resultText": "すべての条件を満たした",
+   "final": {
+    "result": "achieved",
+    "byTier": [
+     {
+      "tier": "HARD",
+      "total": 1,
+      "met": 1
+     },
+     {
+      "tier": "HIGH",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "NORMAL",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "SOFT",
+      "total": 0,
+      "met": 0
+     }
+    ],
+    "conditions": [
+     {
+      "id": "a2",
+      "tier": "HARD",
+      "type": "team",
+      "stat": "shutoutL",
+      "player": null,
+      "name": null,
+      "status": "met",
+      "remainingGames": 0,
+      "value": 1,
+      "target": [
+       1,
+       null
+      ],
+      "need": 0,
+      "slack": 0
+     }
+    ]
+   },
+   "progress": {
+    "id": "cmp-c",
+    "status": "achieved",
+    "strategy": "smart",
+    "searchVersion": 1,
+    "period": {
+     "games": 1,
+     "from": "2000-05-01",
+     "to": "2000-05-01"
+    },
+    "gamesCommitted": 1,
+    "date": "2000-05-01",
+    "tries": 11,
+    "accepted": 1,
+    "rejected": 10,
+    "rebuilds": 0,
+    "errors": 0,
+    "budget": {
+     "maxTries": 200,
+     "left": 189
+    },
+    "avgTryMs": 1545,
+    "elapsedSec": 17,
+    "memory": {
+     "maxRssMB": 765.8,
+     "maxHeapMB": 357.3,
+     "rssMB": 765.9,
+     "heapMB": 358.9,
+     "releases": 0,
+     "poolRecords": 11
+    },
+    "current": null,
+    "method": "smart",
+    "stop": {
+     "reason": "done",
+     "at": "2026-12-12T15:56:39.184Z",
+     "games": 1,
+     "tries": 11
+    },
+    "checkpoint": {
+     "file": "state-0001.json.gz",
+     "sha256": "29e93822317bb887dce58305b822ee255758d7060b25b073658b9e1a04bac632",
+     "games": 1,
+     "at": "2026-12-12T15:56:39.295Z"
+    },
+    "conditions": [
+     {
+      "id": "a2",
+      "tier": "HARD",
+      "type": "team",
+      "stat": "shutoutL",
+      "player": null,
+      "name": null,
+      "status": "met",
+      "remainingGames": 0,
+      "value": 1,
+      "target": [
+       1,
+       null
+      ],
+      "need": 0,
+      "slack": 0,
+      "estimate": 1
+     }
+    ]
+   },
+   "games": [
+    {
+     "g": 1,
+     "date": "2000-05-01",
+     "opp": "YB",
+     "home": true,
+     "score": "0-1",
+     "res": "L",
+     "tried": 11,
+     "chosenTry": 11,
+     "how": "ideal",
+     "rebuilt": false
+    }
+   ],
+   "blocked": null,
+   "warnings": [],
+   "settings": {
+    "applied": [],
+    "restored": true
+   },
+   "errors": [],
+   "replayMismatch": 0,
+   "paMismatchTries": 0,
+   "unmet": []
+  }
+ },
+ "ms": 19122.787879005075,
+ "peakHeapMB": 404.6,
+ "peakRssMB": 765.9,
+ "maxRssMB": 765.9,
+ "errors": []
+}
