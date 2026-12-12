@@ -1,0 +1,1 @@
+{"mode":"resume","status":"achieved","stop":"done","tries":40,"games":23,"result":"achieved","sha":"9a846db1cb62","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay.games",true],["replay",true]]}

@@ -1,0 +1,5 @@
+a_same PASS {"h0":"7c5093c869c182e5","ha":"38a5bff694c85731","hb":"38a5bff694c85731","ra":3278148993,"rb":3278148993,"trial":"[[5,2],[5,0],[10,4]]","plain":"[[5,2],[5,0],[10,4]]","snapshotBytes":37069234}
+b_fresh PASS {"distinct":19,"of":20,"rebuildTry":7,"want":"[[8,4]]","got":"[[8,4]]","rebuilt":true}
+c_commit_rebuild PASS {"ha":"fdcbaea9eb235868","hb":"fdcbaea9eb235868","ra":3423204696,"rb":3423204696,"a":"[[6,5],[1,3]]","b":"[[6,5],[1,3]]"}
+d_cond PASS {"met":true,"tries":13,"last":[10,4],"firstMet":13,"endBack":true,"noMet":{"met":false,"tries":5,"back":true}}
+e_error PASS {"trial":{"code":"NOT_MY_TEAM","message":"試行の setLineup が失敗しました：打順を決められるのは自分の球団だけ"},"back":true,"outside":{"code":"TRIAL_ACTIVE","message":"試行の途中です（状態を変える命令は trialRun の steps で・trialCommit で確定・trialEnd でやめる）"}}

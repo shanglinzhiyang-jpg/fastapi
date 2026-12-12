@@ -1,0 +1,1320 @@
+{
+ "spec": {
+  "period": {
+   "games": 23
+  },
+  "conditions": [
+   {
+    "id": "f1",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "L",
+    "op": "ge",
+    "value": 20
+   },
+   {
+    "id": "f2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "shutoutL",
+    "op": "ge",
+    "value": 10
+   },
+   {
+    "id": "f3",
+    "tier": "HIGH",
+    "type": "batter",
+    "stat": "hitlessPA",
+    "player": "p78",
+    "op": "ge",
+    "value": 40
+   },
+   {
+    "id": "f4",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "op": "none"
+   },
+   {
+    "id": "f5",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "slot",
+    "player": "p76",
+    "slot": 4,
+    "op": "every"
+   },
+   {
+    "id": "f6",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p80",
+    "op": "none"
+   }
+  ],
+  "maxTries": 5000,
+  "seed": 2000
+ },
+ "plan": {
+  "requestId": null,
+  "command": "campaignPlan",
+  "engineVersion": "1.0.0",
+  "ms": 25,
+  "ok": true,
+  "feasibility": {
+   "status": "ok",
+   "issues": []
+  },
+  "period": {
+   "games": 23,
+   "from": "2000-05-01",
+   "to": "2000-05-30",
+   "schedule": [
+    {
+     "round": 22,
+     "date": "2000-05-01",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 23,
+     "date": "2000-05-02",
+     "home": true,
+     "opp": "YB"
+    },
+    {
+     "round": 24,
+     "date": "2000-05-04",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 25,
+     "date": "2000-05-05",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 26,
+     "date": "2000-05-06",
+     "home": false,
+     "opp": "S"
+    },
+    {
+     "round": 27,
+     "date": "2000-05-07",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 28,
+     "date": "2000-05-08",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 29,
+     "date": "2000-05-10",
+     "home": false,
+     "opp": "D"
+    },
+    {
+     "round": 30,
+     "date": "2000-05-11",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 31,
+     "date": "2000-05-13",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 32,
+     "date": "2000-05-14",
+     "home": true,
+     "opp": "C"
+    },
+    {
+     "round": 33,
+     "date": "2000-05-16",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 34,
+     "date": "2000-05-17",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 35,
+     "date": "2000-05-18",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 36,
+     "date": "2000-05-19",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 37,
+     "date": "2000-05-20",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 38,
+     "date": "2000-05-22",
+     "home": false,
+     "opp": "YB"
+    },
+    {
+     "round": 39,
+     "date": "2000-05-23",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 40,
+     "date": "2000-05-25",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 41,
+     "date": "2000-05-26",
+     "home": true,
+     "opp": "S"
+    },
+    {
+     "round": 42,
+     "date": "2000-05-28",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 43,
+     "date": "2000-05-29",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 44,
+     "date": "2000-05-30",
+     "home": true,
+     "opp": "D"
+    }
+   ]
+  },
+  "strategy": "smart",
+  "budget": {
+   "maxTries": 5000,
+   "perGameBase": 217
+  },
+  "seed": 2000,
+  "conditions": [
+   {
+    "id": "f1",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "L",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 23,
+    "value": 0,
+    "target": [
+     20,
+     null
+    ],
+    "need": 20,
+    "slack": 3,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "f2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "shutoutL",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 23,
+    "value": 0,
+    "target": [
+     10,
+     null
+    ],
+    "need": 10,
+    "slack": 13,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "f3",
+    "tier": "HIGH",
+    "type": "batter",
+    "stat": "hitlessPA",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "pending",
+    "remainingGames": 23,
+    "value": 0,
+    "current": 0,
+    "occurrences": 0,
+    "target": {
+     "length": 40,
+     "count": 1
+    },
+    "need": 1,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "f4",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "pending",
+    "remainingGames": 23,
+    "value": 0,
+    "target": [
+     null,
+     0
+    ],
+    "room": 0,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "f5",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "usage.slot",
+    "player": "p76",
+    "name": "ハートキー",
+    "status": "pending",
+    "remainingGames": 23,
+    "value": 0,
+    "target": [
+     23,
+     23
+    ],
+    "need": 23,
+    "slack": 0,
+    "room": 23,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "f6",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p80",
+    "name": "タラスコ",
+    "status": "pending",
+    "remainingGames": 23,
+    "value": 0,
+    "target": [
+     null,
+     0
+    ],
+    "room": 0,
+    "window": "period",
+    "feasibility": "ok"
+   }
+  ],
+  "settingsToApply": [
+   {
+    "cond": "f5",
+    "usage": "slot",
+    "player": "p76"
+   }
+  ]
+ },
+ "t0": "2026-11-18T11:06:40.000Z",
+ "start": {
+  "requestId": null,
+  "command": "campaignStart",
+  "engineVersion": "1.0.0",
+  "ms": 1182272,
+  "ok": true,
+  "started": true,
+  "id": "cmp-7d0",
+  "status": "partial",
+  "strategy": "smart",
+  "searchVersion": 2,
+  "period": {
+   "games": 23,
+   "from": "2000-05-01",
+   "to": "2000-05-30"
+  },
+  "gamesCommitted": 23,
+  "date": "2000-06-01",
+  "tries": 1225,
+  "accepted": 23,
+  "rejected": 1202,
+  "rebuilds": 0,
+  "errors": 0,
+  "budget": {
+   "maxTries": 5000,
+   "left": 3775
+  },
+  "avgTryMs": 955,
+  "elapsedSec": 1182,
+  "memory": {
+   "maxRssMB": 1222.9,
+   "maxHeapMB": 819.9,
+   "rssMB": 1212.9,
+   "heapMB": 258.6,
+   "releases": 2,
+   "poolRecords": 1225
+  },
+  "current": null,
+  "method": "smart",
+  "stop": {
+   "reason": "done",
+   "at": "2026-12-12T17:29:57.695Z",
+   "games": 23,
+   "tries": 1225
+  },
+  "checkpoint": {
+   "file": "state-0023.json.gz",
+   "sha256": "0952a02e7b3b9f8d00a496b7f26179117aa871a53f0ead51aeafca8090fee093",
+   "games": 23,
+   "at": "2026-12-12T17:29:57.918Z"
+  },
+  "conditions": [
+   {
+    "id": "f1",
+    "tier": "HARD",
+    "type": "team",
+    "stat": "L",
+    "player": null,
+    "name": null,
+    "status": "met",
+    "remainingGames": 0,
+    "value": 20,
+    "target": [
+     20,
+     null
+    ],
+    "need": 0,
+    "slack": 0,
+    "estimate": 1
+   },
+   {
+    "id": "f2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "shutoutL",
+    "player": null,
+    "name": null,
+    "status": "violated",
+    "remainingGames": 0,
+    "value": 7,
+    "target": [
+     10,
+     null
+    ],
+    "need": 3,
+    "slack": -3,
+    "estimate": 0
+   },
+   {
+    "id": "f3",
+    "tier": "HIGH",
+    "type": "batter",
+    "stat": "hitlessPA",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "met",
+    "remainingGames": 0,
+    "value": 48,
+    "current": 0,
+    "occurrences": 1,
+    "target": {
+     "length": 40,
+     "count": 1
+    },
+    "need": 0,
+    "estimate": 1
+   },
+   {
+    "id": "f4",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p78",
+    "name": "新庄 剛志",
+    "status": "met",
+    "remainingGames": 0,
+    "value": 0,
+    "target": [
+     null,
+     0
+    ],
+    "room": 0,
+    "estimate": 1
+   },
+   {
+    "id": "f5",
+    "tier": "HARD",
+    "type": "usage",
+    "stat": "usage.slot",
+    "player": "p76",
+    "name": "ハートキー",
+    "status": "met",
+    "remainingGames": 0,
+    "value": 23,
+    "target": [
+     23,
+     23
+    ],
+    "need": 0,
+    "slack": 0,
+    "room": 0,
+    "estimate": 1
+   },
+   {
+    "id": "f6",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "HR",
+    "player": "p80",
+    "name": "タラスコ",
+    "status": "met",
+    "remainingGames": 0,
+    "value": 0,
+    "target": [
+     null,
+     0
+    ],
+    "room": 0,
+    "estimate": 1
+   }
+  ],
+  "final": {
+   "result": "achievedHard",
+   "byTier": [
+    {
+     "tier": "HARD",
+     "total": 4,
+     "met": 4
+    },
+    {
+     "tier": "HIGH",
+     "total": 2,
+     "met": 1
+    },
+    {
+     "tier": "NORMAL",
+     "total": 0,
+     "met": 0
+    },
+    {
+     "tier": "SOFT",
+     "total": 0,
+     "met": 0
+    }
+   ],
+   "conditions": [
+    {
+     "id": "f1",
+     "tier": "HARD",
+     "type": "team",
+     "stat": "L",
+     "player": null,
+     "name": null,
+     "status": "met",
+     "remainingGames": 0,
+     "value": 20,
+     "target": [
+      20,
+      null
+     ],
+     "need": 0,
+     "slack": 0
+    },
+    {
+     "id": "f2",
+     "tier": "HIGH",
+     "type": "team",
+     "stat": "shutoutL",
+     "player": null,
+     "name": null,
+     "status": "violated",
+     "remainingGames": 0,
+     "value": 7,
+     "target": [
+      10,
+      null
+     ],
+     "need": 3,
+     "slack": -3
+    },
+    {
+     "id": "f3",
+     "tier": "HIGH",
+     "type": "batter",
+     "stat": "hitlessPA",
+     "player": "p78",
+     "name": "新庄 剛志",
+     "status": "met",
+     "remainingGames": 0,
+     "value": 48,
+     "current": 0,
+     "occurrences": 1,
+     "target": {
+      "length": 40,
+      "count": 1
+     },
+     "need": 0
+    },
+    {
+     "id": "f4",
+     "tier": "HARD",
+     "type": "batter",
+     "stat": "HR",
+     "player": "p78",
+     "name": "新庄 剛志",
+     "status": "met",
+     "remainingGames": 0,
+     "value": 0,
+     "target": [
+      null,
+      0
+     ],
+     "room": 0
+    },
+    {
+     "id": "f5",
+     "tier": "HARD",
+     "type": "usage",
+     "stat": "usage.slot",
+     "player": "p76",
+     "name": "ハートキー",
+     "status": "met",
+     "remainingGames": 0,
+     "value": 23,
+     "target": [
+      23,
+      23
+     ],
+     "need": 0,
+     "slack": 0,
+     "room": 0
+    },
+    {
+     "id": "f6",
+     "tier": "HARD",
+     "type": "batter",
+     "stat": "HR",
+     "player": "p80",
+     "name": "タラスコ",
+     "status": "met",
+     "remainingGames": 0,
+     "value": 0,
+     "target": [
+      null,
+      0
+     ],
+     "room": 0
+    }
+   ]
+  },
+  "warnings": []
+ },
+ "verify": {
+  "requestId": null,
+  "command": "campaignVerify",
+  "engineVersion": "1.0.0",
+  "ms": 179,
+  "ok": true,
+  "checks": [
+   {
+    "name": "team.standings",
+    "ok": true,
+    "detail": {
+     "official": [
+      3,
+      20,
+      0,
+      57,
+      121
+     ],
+     "ledger": [
+      3,
+      20,
+      0,
+      57,
+      121
+     ]
+    }
+   },
+   {
+    "name": "log.games",
+    "ok": true,
+    "detail": {
+     "log": 23,
+     "ledger": 23
+    }
+   },
+   {
+    "name": "conditions.recomputed",
+    "ok": true,
+    "detail": {
+     "mismatches": 0,
+     "detail": []
+    }
+   },
+   {
+    "name": "pa.sequence",
+    "ok": true,
+    "detail": {
+     "paMismatchTries": 0,
+     "committedGamesWithMismatch": 0
+    }
+   },
+   {
+    "name": "checkpoint.sha256",
+    "ok": true,
+    "detail": {
+     "file": "state-0023.json.gz",
+     "sha256": "0952a02e7b3b9f8d00a496b7f26179117aa871a53f0ead51aeafca8090fee093",
+     "error": null
+    }
+   },
+   {
+    "name": "checkpoint.equalsLive",
+    "ok": true,
+    "detail": {
+     "live": "0952a02e7b3b9f8d00a496b7f26179117aa871a53f0ead51aeafca8090fee093",
+     "checkpoint": "0952a02e7b3b9f8d00a496b7f26179117aa871a53f0ead51aeafca8090fee093",
+     "checkpointGames": 23,
+     "games": 23
+    }
+   }
+  ]
+ },
+ "report": {
+  "requestId": null,
+  "command": "campaignReport",
+  "engineVersion": "1.0.0",
+  "ms": 0,
+  "ok": true,
+  "report": {
+   "id": "cmp-7d0",
+   "status": "partial",
+   "resultText": "HARD はすべて満たした（ほかに満たしていない条件がある）",
+   "final": {
+    "result": "achievedHard",
+    "byTier": [
+     {
+      "tier": "HARD",
+      "total": 4,
+      "met": 4
+     },
+     {
+      "tier": "HIGH",
+      "total": 2,
+      "met": 1
+     },
+     {
+      "tier": "NORMAL",
+      "total": 0,
+      "met": 0
+     },
+     {
+      "tier": "SOFT",
+      "total": 0,
+      "met": 0
+     }
+    ],
+    "conditions": [
+     {
+      "id": "f1",
+      "tier": "HARD",
+      "type": "team",
+      "stat": "L",
+      "player": null,
+      "name": null,
+      "status": "met",
+      "remainingGames": 0,
+      "value": 20,
+      "target": [
+       20,
+       null
+      ],
+      "need": 0,
+      "slack": 0
+     },
+     {
+      "id": "f2",
+      "tier": "HIGH",
+      "type": "team",
+      "stat": "shutoutL",
+      "player": null,
+      "name": null,
+      "status": "violated",
+      "remainingGames": 0,
+      "value": 7,
+      "target": [
+       10,
+       null
+      ],
+      "need": 3,
+      "slack": -3
+     },
+     {
+      "id": "f3",
+      "tier": "HIGH",
+      "type": "batter",
+      "stat": "hitlessPA",
+      "player": "p78",
+      "name": "新庄 剛志",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 48,
+      "current": 0,
+      "occurrences": 1,
+      "target": {
+       "length": 40,
+       "count": 1
+      },
+      "need": 0
+     },
+     {
+      "id": "f4",
+      "tier": "HARD",
+      "type": "batter",
+      "stat": "HR",
+      "player": "p78",
+      "name": "新庄 剛志",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 0,
+      "target": [
+       null,
+       0
+      ],
+      "room": 0
+     },
+     {
+      "id": "f5",
+      "tier": "HARD",
+      "type": "usage",
+      "stat": "usage.slot",
+      "player": "p76",
+      "name": "ハートキー",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 23,
+      "target": [
+       23,
+       23
+      ],
+      "need": 0,
+      "slack": 0,
+      "room": 0
+     },
+     {
+      "id": "f6",
+      "tier": "HARD",
+      "type": "batter",
+      "stat": "HR",
+      "player": "p80",
+      "name": "タラスコ",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 0,
+      "target": [
+       null,
+       0
+      ],
+      "room": 0
+     }
+    ]
+   },
+   "progress": {
+    "id": "cmp-7d0",
+    "status": "partial",
+    "strategy": "smart",
+    "searchVersion": 2,
+    "period": {
+     "games": 23,
+     "from": "2000-05-01",
+     "to": "2000-05-30"
+    },
+    "gamesCommitted": 23,
+    "date": "2000-06-01",
+    "tries": 1225,
+    "accepted": 23,
+    "rejected": 1202,
+    "rebuilds": 0,
+    "errors": 0,
+    "budget": {
+     "maxTries": 5000,
+     "left": 3775
+    },
+    "avgTryMs": 955,
+    "elapsedSec": 1182,
+    "memory": {
+     "maxRssMB": 1222.9,
+     "maxHeapMB": 819.9,
+     "rssMB": 1212.7,
+     "heapMB": 258.4,
+     "releases": 2,
+     "poolRecords": 1225
+    },
+    "current": null,
+    "method": "smart",
+    "stop": {
+     "reason": "done",
+     "at": "2026-12-12T17:29:57.695Z",
+     "games": 23,
+     "tries": 1225
+    },
+    "checkpoint": {
+     "file": "state-0023.json.gz",
+     "sha256": "0952a02e7b3b9f8d00a496b7f26179117aa871a53f0ead51aeafca8090fee093",
+     "games": 23,
+     "at": "2026-12-12T17:29:57.918Z"
+    },
+    "conditions": [
+     {
+      "id": "f1",
+      "tier": "HARD",
+      "type": "team",
+      "stat": "L",
+      "player": null,
+      "name": null,
+      "status": "met",
+      "remainingGames": 0,
+      "value": 20,
+      "target": [
+       20,
+       null
+      ],
+      "need": 0,
+      "slack": 0,
+      "estimate": 1
+     },
+     {
+      "id": "f2",
+      "tier": "HIGH",
+      "type": "team",
+      "stat": "shutoutL",
+      "player": null,
+      "name": null,
+      "status": "violated",
+      "remainingGames": 0,
+      "value": 7,
+      "target": [
+       10,
+       null
+      ],
+      "need": 3,
+      "slack": -3,
+      "estimate": 0
+     },
+     {
+      "id": "f3",
+      "tier": "HIGH",
+      "type": "batter",
+      "stat": "hitlessPA",
+      "player": "p78",
+      "name": "新庄 剛志",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 48,
+      "current": 0,
+      "occurrences": 1,
+      "target": {
+       "length": 40,
+       "count": 1
+      },
+      "need": 0,
+      "estimate": 1
+     },
+     {
+      "id": "f4",
+      "tier": "HARD",
+      "type": "batter",
+      "stat": "HR",
+      "player": "p78",
+      "name": "新庄 剛志",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 0,
+      "target": [
+       null,
+       0
+      ],
+      "room": 0,
+      "estimate": 1
+     },
+     {
+      "id": "f5",
+      "tier": "HARD",
+      "type": "usage",
+      "stat": "usage.slot",
+      "player": "p76",
+      "name": "ハートキー",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 23,
+      "target": [
+       23,
+       23
+      ],
+      "need": 0,
+      "slack": 0,
+      "room": 0,
+      "estimate": 1
+     },
+     {
+      "id": "f6",
+      "tier": "HARD",
+      "type": "batter",
+      "stat": "HR",
+      "player": "p80",
+      "name": "タラスコ",
+      "status": "met",
+      "remainingGames": 0,
+      "value": 0,
+      "target": [
+       null,
+       0
+      ],
+      "room": 0,
+      "estimate": 1
+     }
+    ]
+   },
+   "games": [
+    {
+     "g": 1,
+     "date": "2000-05-01",
+     "opp": "YB",
+     "home": true,
+     "score": "0-7",
+     "res": "L",
+     "tried": 28,
+     "chosenTry": 28,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 2,
+     "date": "2000-05-02",
+     "opp": "YB",
+     "home": true,
+     "score": "1-7",
+     "res": "L",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 3,
+     "date": "2000-05-04",
+     "opp": "S",
+     "home": false,
+     "score": "4-9",
+     "res": "L",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 4,
+     "date": "2000-05-05",
+     "opp": "S",
+     "home": false,
+     "score": "0-4",
+     "res": "L",
+     "tried": 7,
+     "chosenTry": 7,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 5,
+     "date": "2000-05-06",
+     "opp": "S",
+     "home": false,
+     "score": "0-2",
+     "res": "L",
+     "tried": 6,
+     "chosenTry": 6,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 6,
+     "date": "2000-05-07",
+     "opp": "D",
+     "home": false,
+     "score": "3-4",
+     "res": "L",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 7,
+     "date": "2000-05-08",
+     "opp": "D",
+     "home": false,
+     "score": "0-8",
+     "res": "L",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 8,
+     "date": "2000-05-10",
+     "opp": "D",
+     "home": false,
+     "score": "0-1",
+     "res": "L",
+     "tried": 180,
+     "chosenTry": 180,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 9,
+     "date": "2000-05-11",
+     "opp": "C",
+     "home": true,
+     "score": "3-4",
+     "res": "L",
+     "tried": 12,
+     "chosenTry": 12,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 10,
+     "date": "2000-05-13",
+     "opp": "C",
+     "home": true,
+     "score": "0-8",
+     "res": "L",
+     "tried": 922,
+     "chosenTry": 922,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 11,
+     "date": "2000-05-14",
+     "opp": "C",
+     "home": true,
+     "score": "4-9",
+     "res": "L",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 12,
+     "date": "2000-05-16",
+     "opp": "G",
+     "home": true,
+     "score": "2-5",
+     "res": "L",
+     "tried": 14,
+     "chosenTry": 14,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 13,
+     "date": "2000-05-17",
+     "opp": "G",
+     "home": true,
+     "score": "2-10",
+     "res": "L",
+     "tried": 2,
+     "chosenTry": 2,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 14,
+     "date": "2000-05-18",
+     "opp": "G",
+     "home": true,
+     "score": "2-9",
+     "res": "L",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 15,
+     "date": "2000-05-19",
+     "opp": "YB",
+     "home": false,
+     "score": "5-8",
+     "res": "L",
+     "tried": 10,
+     "chosenTry": 10,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 16,
+     "date": "2000-05-20",
+     "opp": "YB",
+     "home": false,
+     "score": "1-2",
+     "res": "L",
+     "tried": 5,
+     "chosenTry": 5,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 17,
+     "date": "2000-05-22",
+     "opp": "YB",
+     "home": false,
+     "score": "0-2",
+     "res": "L",
+     "tried": 4,
+     "chosenTry": 4,
+     "how": "wants",
+     "rebuilt": false
+    },
+    {
+     "g": 18,
+     "date": "2000-05-23",
+     "opp": "S",
+     "home": true,
+     "score": "4-6",
+     "res": "L",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 19,
+     "date": "2000-05-25",
+     "opp": "S",
+     "home": true,
+     "score": "1-3",
+     "res": "L",
+     "tried": 6,
+     "chosenTry": 6,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 20,
+     "date": "2000-05-26",
+     "opp": "S",
+     "home": true,
+     "score": "2-5",
+     "res": "L",
+     "tried": 4,
+     "chosenTry": 4,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 21,
+     "date": "2000-05-28",
+     "opp": "D",
+     "home": true,
+     "score": "9-0",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 22,
+     "date": "2000-05-29",
+     "opp": "D",
+     "home": true,
+     "score": "6-4",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "enough",
+     "rebuilt": false
+    },
+    {
+     "g": 23,
+     "date": "2000-05-30",
+     "opp": "D",
+     "home": true,
+     "score": "8-4",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "enough",
+     "rebuilt": false
+    }
+   ],
+   "blocked": null,
+   "warnings": [],
+   "settings": {
+    "applied": [
+     {
+      "cond": "f5",
+      "what": "slot",
+      "slot": 4,
+      "player": "p76"
+     }
+    ],
+    "restored": true
+   },
+   "errors": [],
+   "replayMismatch": 0,
+   "paMismatchTries": 0,
+   "unmet": [
+    {
+     "id": "f2",
+     "tier": "HIGH",
+     "value": 7,
+     "target": [
+      10,
+      null
+     ],
+     "status": "violated",
+     "reason": "届かなかった（上限・下限の計算で確定）"
+    }
+   ]
+  }
+ },
+ "ms": 1183735.300917998,
+ "peakHeapMB": 840.6,
+ "peakRssMB": 1223.3,
+ "maxRssMB": 1244.4,
+ "errors": []
+}
