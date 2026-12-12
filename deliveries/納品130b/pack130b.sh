@@ -1,10 +1,10 @@
 set -e
-# 納品130b：複数条件同時達成AI（キャンペーン）探索の効率（CM-11）の直し。ゲーム O57zk2（変更なし）・headless176g（zip の中では headless/）。
+# 納品130b：複数条件同時達成AI（キャンペーン）探索の効率（CM-11）の直し。ゲーム O57zk2（変更なし）・headless176h（zip の中では headless/）。
 # pack130a.sh の写しから、版の名前・書類を変えた。
 # 使い方：bash deliveries/納品130b/pack130b.sh
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S
 REPO=/home/user/fastapi/deliveries; C=$REPO/納品130b
-PH=O57zk2; HD=headless176g; N=130b; Z=dot-npb_130b_複数条件同時達成AI_探索の効率.zip
+PH=O57zk2; HD=headless176h; N=130b; Z=dot-npb_130b_複数条件同時達成AI_探索の効率.zip
 [ -f out/dot-npb.$PH.html ] && [ -f $HD/engine.js ] || { echo "版が無い"; exit 1; }
 [ -e out/off/$N ] && { echo "out/off/$N がもうある（消さない。中を見てから決める）"; exit 1; }
 PH=$PH HD=$HD TESTS="lib.js same_hl.js state_hash.js s3_lib.js heavy.sh inputs_protect.js inputs_scan.js safe_rm.sh mode_restore.js" bash tools/pack_off_hl.sh $N $Z > $C/pack${N}_1.log 2>&1 || true
