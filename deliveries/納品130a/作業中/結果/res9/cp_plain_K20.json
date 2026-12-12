@@ -1,0 +1,194 @@
+{
+ "mode": "plain-continue-vs-load",
+ "K": 20,
+ "fresh": 2,
+ "names": 2665,
+ "fpCount": 1559,
+ "changedBeforeNext": [
+  "document",
+  "CUR_N",
+  "CUR_G",
+  "finalScatterCache",
+  "LG_CACHE",
+  "CR_BUF",
+  "CUR_OUT",
+  "FR_MAX",
+  "PH_G",
+  "K12_LAST",
+  "TR_CAP_CACHE",
+  "SNS_UQ_RT",
+  "RQ",
+  "K68_BUF",
+  "K69_RECENT",
+  "K69_TA",
+  "K69_BYS",
+  "ALOG_MEM",
+  "ALOG_Q",
+  "HL_LU",
+  "CRES_P",
+  "AWX_PA",
+  "HM_LAST_N",
+  "FX_N",
+  "FRN_POOL",
+  "CI4_DEEPS",
+  "DSD_CNT",
+  "ZS1",
+  "ZS1_MAP"
+ ],
+ "rows": [
+  {
+   "g": 21,
+   "s1": "52d127d5231af895",
+   "s2": "684a4bfbbf1ff696",
+   "diff": [
+    {
+     "path": ".state.npb.S.news[].t",
+     "n": 58
+    },
+    {
+     "path": ".state.npb.S.news[].me",
+     "n": 8
+    },
+    {
+     "path": ".state.npb.S.news[].md",
+     "n": 1
+    },
+    {
+     "path": ".state.npb.S.news[].pn",
+     "n": 2
+    },
+    {
+     "path": ".state.npb.fxr",
+     "n": 1
+    },
+    {
+     "path": ".state.npb.crit.today.k.k68_srb",
+     "n": 1
+    },
+    {
+     "path": ".state.npb.crit.cnt.2000:S:k68_srb",
+     "n": 1
+    },
+    {
+     "path": ".state.npb.crit.serial",
+     "n": 1
+    },
+    {
+     "path": ".state.npb.papers[].id",
+     "n": 23
+    },
+    {
+     "path": ".state.npb.papers[].paras[]",
+     "n": 116
+    },
+    {
+     "path": ".state.npb.papers[].from",
+     "n": 23
+    },
+    {
+     "path": ".state.npb.papers[].media",
+     "n": 16
+    },
+    {
+     "path": ".state.npb.papers[].kind",
+     "n": 22
+    },
+    {
+     "path": ".state.npb.papers[].tag",
+     "n": 22
+    },
+    {
+     "path": ".state.npb.papers[].tid",
+     "n": 21
+    },
+    {
+     "path": ".state.npb.papers[].pid",
+     "n": 16
+    },
+    {
+     "path": ".state.npb.papers[].pri",
+     "n": 8
+    },
+    {
+     "path": ".state.npb.papers[].head",
+     "n": 22
+    },
+    {
+     "path": ".state.npb.papers[].sub",
+     "n": 20
+    },
+    {
+     "path": ".state.npb.papers[].cap",
+     "n": 15
+    },
+    {
+     "path": ".state.npb.papers[].game",
+     "n": 4
+    },
+    {
+     "path": ".state.npb.papers[].facts[]",
+     "n": 97
+    },
+    {
+     "path": ".state.npb.papers[].good",
+     "n": 6
+    },
+    {
+     "path": ".state.npb.papers[].score",
+     "n": 2
+    },
+    {
+     "path": ".state.npb.papers[].score.t[]",
+     "n": 2
+    },
+    {
+     "path": ".state.npb.papers[].score.ls[][]",
+     "n": 7
+    },
+    {
+     "path": ".state.npb.papers[].score.r[]",
+     "n": 2
+    },
+    {
+     "path": ".state.npb.papers[].score.hh[]",
+     "n": 2
+    },
+    {
+     "path": ".state.npb.papers[].big",
+     "n": 3
+    },
+    {
+     "path": ".state.npb.papers[].mine",
+     "n": 1
+    }
+   ]
+  }
+ ],
+ "changedAtFirst": [
+  "document",
+  "CUR_N",
+  "CUR_G",
+  "finalScatterCache",
+  "LG_CACHE",
+  "FR_MAX",
+  "PH_G",
+  "KA_RECENT",
+  "TR_CAP_CACHE",
+  "RQ",
+  "K68_GAME_BUF0",
+  "K69_RECENT",
+  "K69_TA",
+  "ALOG_MEM",
+  "ALOG_Q",
+  "HL_LU",
+  "CRES_P",
+  "AWX_PA",
+  "HM_LAST_N",
+  "FX_N",
+  "FRN_POOL",
+  "CI4_DEEPS",
+  "DSD_CNT",
+  "ZS1",
+  "ZS1_MAP"
+ ]
+}
