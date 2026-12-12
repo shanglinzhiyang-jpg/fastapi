@@ -1,0 +1,14 @@
+F X11 naive=A:49        smart=A:23        smartb=A:32       smartv1=-         smartc=-          smartd=-          
+F X12 naive=-           smart=A:27        smartb=A:54       smartv1=-         smartc=-          smartd=-          
+F Y11 naive=HH:200      smart=HH:40       smartb=HH:40      smartv1=-         smartc=-          smartd=-          
+F Y12 naive=-           smart=A:45        smartb=A:53       smartv1=-         smartc=-          smartd=-          
+G X11 naive=A:45        smart=A:19        smartb=A:27       smartv1=-         smartc=-          smartd=-          
+G X12 naive=A:38        smart=A:131       smartb=A:34       smartv1=-         smartc=-          smartd=-          
+G Y11 naive=HH:200      smart=A:22        smartb=A:22       smartv1=-         smartc=-          smartd=-          
+G Y12 naive=-           smart=A:26        smartb=A:26       smartv1=-         smartc=-          smartd=-          
+T X11 naive=A:55        smart=A:62        smartb=A:62       smartv1=-         smartc=-          smartd=-          
+T X12 naive=-           smart=HH:17       smartb=A:50       smartv1=-         smartc=-          smartd=-          
+T Y11 naive=HH:200      smart=HH:90       smartb=HH:90      smartv1=-         smartc=-          smartd=-          
+T Y12 naive=-           smart=HH:31       smartb=HH:31      smartv1=-         smartc=-          smartd=-          
+smart: groups 7 achieved 5 vs naive 4; both-achieved tries 235/187 = 1.257
+smartb: groups 7 achieved 5 vs naive 4; both-achieved tries 155/187 = 0.829
