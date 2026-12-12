@@ -1,0 +1,123 @@
+{
+ "res9/F2096.json": {
+  "done": true,
+  "totalTries": 10000,
+  "sec": 11809,
+  "at1000": {
+   "tries": 1000,
+   "heapMB": 183.8,
+   "rssMB": 1286.6,
+   "sec": 1093
+  },
+  "at3000": {
+   "tries": 2926,
+   "heapMB": 208,
+   "rssMB": 1235,
+   "sec": 3703
+  },
+  "at5000": {
+   "tries": 4926,
+   "heapMB": 194.4,
+   "rssMB": 1309.6,
+   "sec": 6224
+  },
+  "at10000": {
+   "tries": 10000,
+   "heapMB": 194.4,
+   "rssMB": 1290.6,
+   "sec": 11809
+  },
+  "maxRssMB": 1527.6,
+  "peakRssMB": 1500.8,
+  "errors": 0,
+  "errorRows": 0,
+  "heapSlope100": 0.00149,
+  "rssSlope100": 0.01052,
+  "heapSlope100_1000": 0.02893,
+  "heapSlope1000_end": 0.00047,
+  "heapMin": 157.9,
+  "heapMax": 228.4,
+  "camps": [
+   {
+    "k": 0,
+    "seed": 777,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 2926,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 1,
+    "seed": 778,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 2103,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 2,
+    "seed": 779,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 2428,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 3,
+    "seed": 780,
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "tries": 1323,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 4,
+    "seed": 781,
+    "status": "partial",
+    "result": "achievedHard",
+    "tries": 589,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 5,
+    "seed": 782,
+    "status": "blocked",
+    "result": null,
+    "tries": 186,
+    "games": 66,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 6,
+    "seed": 783,
+    "status": "partial",
+    "result": "achievedHard",
+    "tries": 348,
+    "games": 100,
+    "verify": true,
+    "last": false
+   },
+   {
+    "k": 7,
+    "seed": 784,
+    "status": "budget",
+    "result": null,
+    "tries": 97,
+    "games": 97,
+    "verify": true,
+    "last": true
+   }
+  ]
+ }
+}

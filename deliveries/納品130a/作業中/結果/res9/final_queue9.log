@@ -29,3 +29,45 @@
 10:38:35 B CP dh1:20:2000-05-28:468 a={"mode":"part","status":"paused","stop":"stepTries","tries":468,"games":20,"result":null,"sha":"2e75619e7382"} b={"mode":"resume","status":"achieved","stop":"done","tries":471,"games":23,"result":"achieved","sha":"91afcb309bcb","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay.games",true],["replay",true]]}
 10:41:34 C cp_sweep {"allSame":true,"games":23,"sec":502,"ng":[]}
 10:47:35 B CP mid:4:2000-05-05:123 a={"mode":"part","status":"paused","stop":"stepTries","tries":123,"games":3,"result":null,"sha":"0307b958e76b"} b={"mode":"resume","status":"achieved","stop":"done","tries":471,"games":23,"result":"achieved","sha":"91afcb309bcb","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay.games",true],["replay",true]]}
+11:00:17 C D1k DONE {"final":"blocked","verify":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true]],"maxRssMB":1105.1}
+11:03:32 C m8 eaa9ea","ra":4118333273,"rb":4118333273}
+cli PASS {"met":true,"tries":1,"game":[6,5],"saveBytes":20100669,"cmds":[],"noCommitNotSaved":true,"warn":["試行を確定せずに終わったので、試行の前の状態にもどした（trialCommit か、一回で終わる trial を使う）"]}
+M8 PASS
+11:13:56 C same_hl {"lbl":"2011年 日本ハム 1シーズン","new":["4b5d4560193c1907",144],"old":["4b5d4560193c1907",144],"same":true} SAME-ALL PASS 
+11:13:56 C LANE_C_DONE
+11:14:34 B B {"ok":true,"status":"achieved","result":"achieved","byTier":"HARD 4/4 HIGH 2/2 NORMAL 0/0 SOFT 0/0","tries":1421,"games":23,"rebuilds":0,"avgTryMs":1129,"elapsedSec":1616,"stop":"done","verifyN":6,"verifyFails":[],"sec":1617.9,"maxRssMB":1274.1,"peakHeapMB":860.8,"errors":0}
+11:14:37 B cm07 A1 true games=1 bat=0 pit=0 mis=0
+11:14:37 B cm07 A2 true games=1 bat=0 pit=0 mis=0
+11:14:38 B cm07 A3 true games=1 bat=0 pit=0 mis=0
+11:14:38 B cm07 A4 true games=1 bat=0 pit=0 mis=0
+11:14:39 B cm07 E0 true games=6 bat=0 pit=0 mis=0
+11:14:39 B cm07 Ealw true games=6 bat=0 pit=0 mis=0
+11:14:39 B cm07 Esm true games=6 bat=0 pit=0 mis=0
+11:14:40 B cm07 Esmpo true games=6 bat=0 pit=0 mis=0
+11:14:40 B cm07 C true games=23 bat=0 pit=0 mis=0
+11:14:41 B cm07 B true games=23 bat=0 pit=0 mis=0
+11:14:42 B cm15 E2 {  "dir": "t9/E2",  "last": "state-0006.json.gz",  "finalLog": 28,  "init": 22,  "checkpoints": [   {    "file": "E2_state-0002.json.gz",    "gamesInCheckpoint": 2,    "same": true,    "changedGames": []   },   {    "file": "E2_state-0003.json.gz",    "gamesInCheckpoint": 3,    "same": true,    "cha
+11:14:42 B cm15 E3 {  "dir": "t9/E3",  "last": "state-0006.json.gz",  "finalLog": 28,  "init": 22,  "checkpoints": [   {    "file": "E3_state-0003.json.gz",    "gamesInCheckpoint": 3,    "same": true,    "changedGames": []   }  ],  "pass": true }
+11:14:46 B cm15 B all {  "dir": "t9/B",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "B_state-0000.json.gz",    "gamesInCheckpoint": 0,    "same": true,    "changedGames": [
+11:14:51 B cm15 B excl0 {  "dir": "t9/B",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "B_state-0001.json.gz",    "gamesInCheckpoint": 1,    "same": true,    "changedGames": [
+11:14:56 B cm15 C all {  "dir": "t9/C",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "C_state-0000.json.gz",    "gamesInCheckpoint": 0,    "same": true,    "changedGames": [
+11:15:00 B cm15 C excl0 {  "dir": "t9/C",  "last": "state-0023.json.gz",  "finalLog": 45,  "init": 22,  "checkpoints": [   {    "file": "C_state-0001.json.gz",    "gamesInCheckpoint": 1,    "same": true,    "changedGames": [
+11:17:35 B reverify_v7 d7","liveRestored":true}} {"dir":"t9/Esmpo","resumed":true,"alreadyFinished":true,"err":null,"status":"partial","games":6,"checks":[["team.standings",true],["log.games",true],["conditions.recomputed",true],["pa.sequence",true],["checkpoint.sha256",true],["checkpoint.equalsLive",true],["replay.games",true],["replay",true]],"allOk":true,"replay":{"mode":"loadlike","games":6,"tries":6,"mismatch":[],"finalState":"5b6973973b6d28ab7f245cf46b5656bcf265647bf310a5b18b7182cf18babcd7","liveState":"5b6973973b6d28ab7f245cf46b5656bcf265647bf310a5b18b7182cf18babcd7","liveRestored":true}} REVERIFY_DONE 13/13 
+11:17:48 B crbuf_loss FINAL {"sig":{"P":true,"T":true},"nP":10,"nT":8,"staleP":0,"staleT":2,"onlyP":["k68_back:小野、復帰登板で好投","ko:豊田、1回途中で降板　4安打5失点","gotako:西武・高木、5打数無安打2三振"],"onlyT":["ko:西武・豊田、1回途中でKO"]}
+11:17:51 B stopped after crbuf_loss (残り cp_sweep・D1k・m8・same_hl は列 C)
+11:18:14 G start code=23996578988fd26a
+11:18:43 H start code=23996578988fd26a
+11:18:50 G cp_sweep E0 {"allSame":true,"games":6,"sec":35,"ng":[]}
+11:26:36 G cp_sweep B {"allSame":true,"games":23,"sec":465,"ng":[]}
+11:26:36 G LANE_G_DONE
+11:37:30 I start hd=headless174f code=3adf789c351cc90b
+11:37:30 J start hd=headless175 code=23996578988fd26a
+11:58:12 H reverify_exact REVERIFY_DONE 8/8
+11:58:12 H LANE_H_DONE
+12:36:27 J F0 {"ok":true,"status":"partial","result":"achievedHardHigh","byTier":"HARD 1/1 HIGH 1/1 NORMAL 1/1 SOFT 0/1","tries":2926,"games":100,"rebuilds":6,"avgTryMs":1187,"elapsedSec":3534,"stop":"done","verifyN":6,"verifyFails":[],"sec":3537.1,"maxRssMB":1601.7,"peakHeapMB":1122.2,"errors":0}
+12:36:27 J LANE_J_DONE
+12:42:30 I F0 {"ok":true,"status":"partial","result":"achievedHardHigh","byTier":"HARD 1/1 HIGH 1/1 NORMAL 1/1 SOFT 0/1","tries":3228,"games":100,"rebuilds":7,"avgTryMs":1188,"elapsedSec":3897,"stop":"done","verifyN":6,"verifyFails":[],"sec":3900,"maxRssMB":1563.3,"peakHeapMB":1025.9,"errors":0}
+12:42:30 I LANE_I_DONE
+13:21:07 F F2096 DONE {"slope":0.00149,"camps":8,"maxRssMB":1527.6,"points":{"1000":{"tries":1000,"heapMB":183.8,"rssMB":1286.6,"sec":1093.4},"3000":{"tries":3026,"heapMB":180.3,"rssMB":1246.4,"sec":3809.5},"5000":{"tries":5026,"heapMB":192.5,"rssMB":818.4,"sec":6339.5},"10000":{"tries":10000,"heapMB":194.4,"rssMB":1290.6,"sec":11808.9}}}
+13:21:07 F LANE_F_DONE
+13:21:55 K start hd=headless175 code=23996578988fd26a

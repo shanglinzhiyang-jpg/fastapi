@@ -1,0 +1,171 @@
+{
+ "DA": "ck7",
+ "DB": "ck9",
+ "NAME": "B",
+ "first": "B_state-0016.json.gz",
+ "rows": [
+  {
+   "f": "B_state-0000.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0001.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0002.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0003.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0004.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0005.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0006.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0007.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0008.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0009.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0010.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0011.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0012.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0013.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0014.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0015.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "B_state-0016.json.gz",
+   "same": false,
+   "top": [],
+   "S": [
+    "p3"
+   ]
+  },
+  {
+   "f": "B_state-0017.json.gz",
+   "same": false,
+   "top": [],
+   "S": [
+    "p3"
+   ]
+  },
+  {
+   "f": "B_state-0018.json.gz",
+   "same": false,
+   "top": [],
+   "S": [
+    "p3"
+   ]
+  },
+  {
+   "f": "B_state-0019.json.gz",
+   "same": false,
+   "top": [],
+   "S": [
+    "p3"
+   ]
+  },
+  {
+   "f": "B_state-0020.json.gz",
+   "same": false,
+   "top": [],
+   "S": [
+    "p3"
+   ]
+  },
+  {
+   "f": "B_state-0021.json.gz",
+   "same": false,
+   "top": [],
+   "S": [
+    "p3"
+   ]
+  },
+  {
+   "f": "B_state-0022.json.gz",
+   "same": false,
+   "top": [],
+   "S": [
+    "p3"
+   ]
+  },
+  {
+   "f": "B_state-0023.json.gz",
+   "same": false,
+   "top": [
+    "fanv"
+   ],
+   "S": [
+    "p2",
+    "p3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "dir": "t9/E0",
+ "games": 6,
+ "fresh": 2,
+ "finalR1": "0a70880994c86e28",
+ "ks": [
+  {
+   "K": 1,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 2,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 3,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 4,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 5,
+   "same": true,
+   "firstDiffGame": null
+  }
+ ],
+ "allSame": true,
+ "sec": 35
+}

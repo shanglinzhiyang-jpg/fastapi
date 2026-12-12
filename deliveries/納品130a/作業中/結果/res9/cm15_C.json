@@ -1,0 +1,153 @@
+{
+ "dir": "t9/C",
+ "last": "state-0023.json.gz",
+ "finalLog": 45,
+ "init": 22,
+ "checkpoints": [
+  {
+   "file": "C_state-0000.json.gz",
+   "gamesInCheckpoint": 0,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0001.json.gz",
+   "gamesInCheckpoint": 1,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0002.json.gz",
+   "gamesInCheckpoint": 2,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0003.json.gz",
+   "gamesInCheckpoint": 3,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0004.json.gz",
+   "gamesInCheckpoint": 4,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0005.json.gz",
+   "gamesInCheckpoint": 5,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0006.json.gz",
+   "gamesInCheckpoint": 6,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0007.json.gz",
+   "gamesInCheckpoint": 7,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0008.json.gz",
+   "gamesInCheckpoint": 8,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0009.json.gz",
+   "gamesInCheckpoint": 9,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0010.json.gz",
+   "gamesInCheckpoint": 10,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0011.json.gz",
+   "gamesInCheckpoint": 11,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0012.json.gz",
+   "gamesInCheckpoint": 12,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0013.json.gz",
+   "gamesInCheckpoint": 13,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0014.json.gz",
+   "gamesInCheckpoint": 14,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0015.json.gz",
+   "gamesInCheckpoint": 15,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0016.json.gz",
+   "gamesInCheckpoint": 16,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0017.json.gz",
+   "gamesInCheckpoint": 17,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0018.json.gz",
+   "gamesInCheckpoint": 18,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0019.json.gz",
+   "gamesInCheckpoint": 19,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0020.json.gz",
+   "gamesInCheckpoint": 20,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0021.json.gz",
+   "gamesInCheckpoint": 21,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0022.json.gz",
+   "gamesInCheckpoint": 22,
+   "same": true,
+   "changedGames": []
+  },
+  {
+   "file": "C_state-0023.json.gz",
+   "gamesInCheckpoint": 23,
+   "same": true,
+   "changedGames": []
+  }
+ ],
+ "pass": false
+}

@@ -1,0 +1,509 @@
+{
+ "DA": "ck7",
+ "DB": "ck9",
+ "NAME": "C",
+ "first": "C_state-0003.json.gz",
+ "rows": [
+  {
+   "f": "C_state-0000.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "C_state-0001.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "C_state-0002.json.gz",
+   "same": true,
+   "top": [],
+   "S": []
+  },
+  {
+   "f": "C_state-0003.json.gz",
+   "same": false,
+   "top": [
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "paperX",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0004.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "paperNew",
+    "pnews",
+    "k24",
+    "paperX",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0005.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "paperNew",
+    "pnews",
+    "k24",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0006.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k24",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0007.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k24",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0008.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "paperNew",
+    "pnews",
+    "k90",
+    "k24",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0009.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0010.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "paperNew",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0011.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news"
+   ]
+  },
+  {
+   "f": "C_state-0012.json.gz",
+   "same": false,
+   "top": [
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "paperNew",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0013.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "paperNew",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0014.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0015.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0016.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0017.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0018.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k28",
+    "k82",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0019.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k27",
+    "k28",
+    "k82",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0020.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k27",
+    "k28",
+    "k82",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0021.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k27",
+    "k28",
+    "k82",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0022.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k27",
+    "k28",
+    "k82",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  },
+  {
+   "f": "C_state-0023.json.gz",
+   "same": false,
+   "top": [
+    "tm",
+    "sns",
+    "fxr",
+    "crit",
+    "papers",
+    "pnews",
+    "k90",
+    "k24",
+    "k27",
+    "k28",
+    "k82",
+    "k68",
+    "k69",
+    "paperX",
+    "k25",
+    "__hm"
+   ],
+   "S": [
+    "news",
+    "pn"
+   ]
+  }
+ ]
+}

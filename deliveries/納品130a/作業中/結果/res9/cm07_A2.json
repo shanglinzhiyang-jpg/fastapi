@@ -1,0 +1,53 @@
+{
+ "dir": "t9/A2",
+ "last": "state-0001.json.gz",
+ "my": "T",
+ "gamesPlanned": 1,
+ "gi": 1,
+ "logNew": 1,
+ "checks": [
+  {
+   "name": "games=log",
+   "log": 1,
+   "table": 1,
+   "ok": true
+  },
+  {
+   "name": "logPrefixSame",
+   "log": true,
+   "table": true,
+   "ok": true
+  },
+  {
+   "name": "team W/L/D/RS/RA",
+   "log": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "table": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "mismatches": [],
+ "batters": {
+  "compared": 10,
+  "ok": 10,
+  "ng": 0
+ },
+ "pitchers": {
+  "compared": 4,
+  "ok": 4,
+  "ng": 0,
+  "missing": []
+ },
+ "pass": true
+}

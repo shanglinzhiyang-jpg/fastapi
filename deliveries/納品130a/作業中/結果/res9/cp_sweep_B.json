@@ -1,0 +1,120 @@
+{
+ "dir": "t9/B",
+ "games": 23,
+ "fresh": 2,
+ "finalR1": "12791a3a58288300",
+ "ks": [
+  {
+   "K": 1,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 2,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 3,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 4,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 5,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 6,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 7,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 8,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 9,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 10,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 11,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 12,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 13,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 14,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 15,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 16,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 17,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 18,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 19,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 20,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 21,
+   "same": true,
+   "firstDiffGame": null
+  },
+  {
+   "K": 22,
+   "same": true,
+   "firstDiffGame": null
+  }
+ ],
+ "allSame": true,
+ "sec": 465
+}
