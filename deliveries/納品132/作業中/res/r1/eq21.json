@@ -1,0 +1,36 @@
+{
+ "n": 2,
+ "same": 2,
+ "rows": [
+  {
+   "a": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/c132/r1/devC_D.json",
+   "b": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/c132/r1/devC_OFF.json",
+   "same": true,
+   "diff": [],
+   "games": 23,
+   "E": [
+    40,
+    40
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  },
+  {
+   "a": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/c132/r1/FF_D.json",
+   "b": "/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad/c132/r1/FF_OFF.json",
+   "same": true,
+   "diff": [],
+   "games": 20,
+   "E": [
+    172,
+    172
+   ],
+   "status": [
+    "partial",
+    "partial"
+   ]
+  }
+ ]
+}
