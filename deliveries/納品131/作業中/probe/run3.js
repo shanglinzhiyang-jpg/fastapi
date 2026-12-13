@@ -19,7 +19,7 @@ const out = s => process.stdout.write(s + '\n');
     const C = h._camp; if (C) { R.used = C.used; R.playedOut = C.playedOut || 0; R.ledger = C.ledger.map(g => ({ g: g.g, date: g.date, how: g.how, tried: g.tried, try: g.try, res: g.res, rs: g.rs, ra: g.ra, seed: g.seed, sig: g.sig, rebuilt: g.rebuilt, phi: g.phi, ei: g.ei, vf: g.vf, la: g.la ? { why: g.la.why, games: g.la.games, changed: g.la.changed } : undefined })); R.cur = C.cur ? { gi: C.cur.gi, t: C.cur.t } : null; }
   } else R.start = null;
   smp(); clearInterval(iv); R.ms = hr() - t0; R.peakHeapMB = +(pkHeap / 1048576).toFixed(1); R.maxRssMB = +(process.resourceUsage().maxRSS / 1024).toFixed(1); R.errors = h.errors.slice(-10); R.harness = cnt;
-  const st = R.start || {}, fin = st.final || null, U = R.used || {}; const E = (U.tries || 0) + (U.rebuilds || 0) + (R.playedOut || 0);
+  const st = R.start || {}, fin = st.final || null, U = R.used || {}; const E = (U.tries || 0) + (U.rebuilds || 0) + (R.playedOut || 0) + (U.extraGames || 0); /* extraGames：1 歩で 2 試合以上進んだときの、ほかで数えていない試合（納品131 の直し。ほかの組では 0） */
   R.E = E; R.harnessEq = cnt.start.games === E;
   fs.writeFileSync(OUT, JSON.stringify(R));
   const vc = (R.verify && R.verify.checks) || [];
