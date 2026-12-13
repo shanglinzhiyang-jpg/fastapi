@@ -1,0 +1,1030 @@
+{
+ "sets": 24,
+ "complete": true,
+ "tot": {
+  "C": {
+   "n": 24,
+   "hard": 23,
+   "hardHigh": 23,
+   "all": 17,
+   "E": 1476,
+   "sec": 2255.9,
+   "blocked": 1,
+   "verifyBad": 0
+  },
+  "G": {
+   "n": 24,
+   "hard": 24,
+   "hardHigh": 23,
+   "all": 18,
+   "E": 1810,
+   "sec": 2691.2,
+   "blocked": 0,
+   "verifyBad": 0
+  },
+  "H": {
+   "n": 24,
+   "hard": 24,
+   "hardHigh": 23,
+   "all": 18,
+   "E": 1810,
+   "sec": 2709.6,
+   "blocked": 0,
+   "verifyBad": 0
+  }
+ },
+ "iw3": {
+  "hard": true,
+  "all": true,
+  "E": true,
+  "ratioE": 1,
+  "pass": true
+ },
+ "diffs": [],
+ "rows": {
+  "W_BW2000_0531_9802": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 42,
+    "tries": 42,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 67.4
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 42,
+    "tries": 42,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 72.4
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 42,
+    "tries": 42,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 73
+   }
+  },
+  "W_BW2000_0531_9803": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 25,
+    "tries": 25,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 43.6
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 25,
+    "tries": 25,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 44.6
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 25,
+    "tries": 25,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 48.1
+   }
+  },
+  "W_BW2000_0531_9804": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 39,
+    "tries": 39,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 71.5
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 45,
+    "tries": 45,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 79.7
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 45,
+    "tries": 45,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 82.3
+   }
+  },
+  "W_BW2000_0531_9805": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 32,
+    "tries": 32,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 67.1
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 32,
+    "tries": 32,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 67.3
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 32,
+    "tries": 32,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 65.4
+   }
+  },
+  "W_BW2000_0531_9806": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 57,
+    "tries": 57,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 107.5
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 57,
+    "tries": 57,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 94.8
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 57,
+    "tries": 57,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 95.2
+   }
+  },
+  "W_BW2000_0531_9807": {
+   "C": {
+    "status": "blocked",
+    "result": null,
+    "hard": null,
+    "high": null,
+    "all": null,
+    "E": 42,
+    "tries": 42,
+    "la": 0,
+    "verify": true,
+    "blocked": "blocked",
+    "sec": 72.2
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 38,
+    "tries": 36,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 76.9
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 38,
+    "tries": 36,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 75.9
+   }
+  },
+  "W_D2020_0531_9802": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 37,
+    "tries": 35,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 74.5
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 48,
+    "tries": 47,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 93.6
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 48,
+    "tries": 47,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 101.5
+   }
+  },
+  "W_D2020_0531_9803": {
+   "C": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 33,
+    "tries": 32,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 72.2
+   },
+   "G": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 33,
+    "tries": 32,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 70.7
+   },
+   "H": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 33,
+    "tries": 32,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 68.6
+   }
+  },
+  "W_D2020_0531_9804": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 23,
+    "tries": 23,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 45.4
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 23,
+    "tries": 23,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 51.8
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 23,
+    "tries": 23,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 50
+   }
+  },
+  "W_D2020_0531_9805": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 24,
+    "tries": 24,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 60.2
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 24,
+    "tries": 24,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 55
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 24,
+    "tries": 24,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 55
+   }
+  },
+  "W_D2020_0531_9806": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 35,
+    "tries": 35,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 76.3
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 35,
+    "tries": 35,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 75.3
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 35,
+    "tries": 35,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 68.8
+   }
+  },
+  "W_D2020_0531_9807": {
+   "C": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 40,
+    "tries": 40,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 75.5
+   },
+   "G": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 40,
+    "tries": 40,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 79.8
+   },
+   "H": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 40,
+    "tries": 40,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 79.8
+   }
+  },
+  "Z_BW2000_0531_9802": {
+   "C": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 141,
+    "tries": 141,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 182
+   },
+   "G": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 125,
+    "tries": 122,
+    "la": 54,
+    "verify": true,
+    "blocked": null,
+    "sec": 186.4
+   },
+   "H": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 125,
+    "tries": 122,
+    "la": 54,
+    "verify": true,
+    "blocked": null,
+    "sec": 173.3
+   }
+  },
+  "Z_BW2000_0531_9803": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 66,
+    "tries": 66,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 103.8
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 178,
+    "tries": 176,
+    "la": 27,
+    "verify": true,
+    "blocked": null,
+    "sec": 238.1
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 178,
+    "tries": 176,
+    "la": 27,
+    "verify": true,
+    "blocked": null,
+    "sec": 221.1
+   }
+  },
+  "Z_BW2000_0531_9804": {
+   "C": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 195,
+    "tries": 195,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 242.4
+   },
+   "G": {
+    "status": "partial",
+    "result": "achievedHard",
+    "hard": true,
+    "high": false,
+    "all": false,
+    "E": 255,
+    "tries": 250,
+    "la": 72,
+    "verify": true,
+    "blocked": null,
+    "sec": 346.4
+   },
+   "H": {
+    "status": "partial",
+    "result": "achievedHard",
+    "hard": true,
+    "high": false,
+    "all": false,
+    "E": 255,
+    "tries": 250,
+    "la": 72,
+    "verify": true,
+    "blocked": null,
+    "sec": 385.6
+   }
+  },
+  "Z_BW2000_0531_9805": {
+   "C": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 37,
+    "tries": 37,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 55.1
+   },
+   "G": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 78,
+    "tries": 74,
+    "la": 45,
+    "verify": true,
+    "blocked": null,
+    "sec": 124.6
+   },
+   "H": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 78,
+    "tries": 74,
+    "la": 45,
+    "verify": true,
+    "blocked": null,
+    "sec": 122.5
+   }
+  },
+  "Z_BW2000_0531_9806": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 147,
+    "tries": 147,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 207.1
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 207,
+    "tries": 203,
+    "la": 63,
+    "verify": true,
+    "blocked": null,
+    "sec": 279.1
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 207,
+    "tries": 203,
+    "la": 63,
+    "verify": true,
+    "blocked": null,
+    "sec": 309
+   }
+  },
+  "Z_BW2000_0531_9807": {
+   "C": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 161,
+    "tries": 161,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 232.9
+   },
+   "G": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 200,
+    "tries": 196,
+    "la": 81,
+    "verify": true,
+    "blocked": null,
+    "sec": 256.2
+   },
+   "H": {
+    "status": "partial",
+    "result": "achievedHardHigh",
+    "hard": true,
+    "high": true,
+    "all": false,
+    "E": 200,
+    "tries": 196,
+    "la": 81,
+    "verify": true,
+    "blocked": null,
+    "sec": 252.6
+   }
+  },
+  "Z_D2020_0531_9802": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 76,
+    "tries": 76,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 133.5
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 76,
+    "tries": 76,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 121.1
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 76,
+    "tries": 76,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 117.1
+   }
+  },
+  "Z_D2020_0531_9803": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 43,
+    "tries": 43,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 66.8
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 66,
+    "tries": 64,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 73.1
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 66,
+    "tries": 64,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 62.2
+   }
+  },
+  "Z_D2020_0531_9804": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 20,
+    "tries": 20,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 24.7
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 22,
+    "tries": 22,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 26.2
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 22,
+    "tries": 22,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 26.3
+   }
+  },
+  "Z_D2020_0531_9805": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 74,
+    "tries": 74,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 74.7
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 74,
+    "tries": 74,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 78.2
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 74,
+    "tries": 74,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 78.3
+   }
+  },
+  "Z_D2020_0531_9806": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 54,
+    "tries": 54,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 61.3
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 54,
+    "tries": 54,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 62
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 54,
+    "tries": 54,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 60.2
+   }
+  },
+  "Z_D2020_0531_9807": {
+   "C": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 33,
+    "tries": 33,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 38.2
+   },
+   "G": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 33,
+    "tries": 33,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 37.9
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 33,
+    "tries": 33,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 37.8
+   }
+  }
+ }
+}

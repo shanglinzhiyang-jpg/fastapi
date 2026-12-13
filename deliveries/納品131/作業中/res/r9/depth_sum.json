@@ -1,0 +1,230 @@
+{
+ "rows": {
+  "BL_D2007_2101": {
+   "d1": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 768,
+    "tries": 762,
+    "la": 90,
+    "laRuns": 4,
+    "laChanged": 1,
+    "games": 24,
+    "maxTried": 199,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 802
+   },
+   "d2": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 1313,
+    "tries": 1307,
+    "la": 396,
+    "laRuns": 5,
+    "laChanged": 1,
+    "games": 24,
+    "maxTried": 436,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 2002
+   },
+   "d3": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 1188,
+    "tries": 1183,
+    "la": 525,
+    "laRuns": 2,
+    "laChanged": 2,
+    "games": 24,
+    "maxTried": 199,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 1852
+   }
+  },
+  "B_T2000_2001": {
+   "d1": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 871,
+    "tries": 862,
+    "la": 144,
+    "laRuns": 6,
+    "laChanged": 0,
+    "games": 23,
+    "maxTried": 91,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 875
+   },
+   "d2": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 1167,
+    "tries": 1160,
+    "la": 429,
+    "laRuns": 5,
+    "laChanged": 1,
+    "games": 23,
+    "maxTried": 91,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 1571
+   },
+   "d3": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 3303,
+    "tries": 3296,
+    "la": 1785,
+    "laRuns": 6,
+    "laChanged": 2,
+    "games": 23,
+    "maxTried": 571,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 4047
+   }
+  },
+  "B_T2000_2002": {
+   "d1": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 473,
+    "tries": 469,
+    "la": 63,
+    "laRuns": 3,
+    "laChanged": 0,
+    "games": 23,
+    "maxTried": 71,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 492
+   },
+   "d2": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 642,
+    "tries": 638,
+    "la": 231,
+    "laRuns": 3,
+    "laChanged": 0,
+    "games": 23,
+    "maxTried": 71,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 923
+   },
+   "d3": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 1140,
+    "tries": 1137,
+    "la": 735,
+    "laRuns": 3,
+    "laChanged": 0,
+    "games": 23,
+    "maxTried": 71,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 1635
+   }
+  },
+  "devB_2000": {
+   "d1": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 2273,
+    "tries": 2268,
+    "la": 36,
+    "laRuns": 2,
+    "laChanged": 0,
+    "games": 23,
+    "maxTried": 918,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 1989
+   },
+   "d2": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 2348,
+    "tries": 2343,
+    "la": 132,
+    "laRuns": 2,
+    "laChanged": 0,
+    "games": 23,
+    "maxTried": 897,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 3180
+   },
+   "d3": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "E": 1943,
+    "tries": 1934,
+    "la": 1365,
+    "laRuns": 5,
+    "laChanged": 2,
+    "games": 23,
+    "maxTried": 92,
+    "verify": true,
+    "harnessEq": true,
+    "sec": 1671
+   }
+  }
+ },
+ "tot": {
+  "d1": {
+   "n": 4,
+   "hardHigh": 4,
+   "all": 4,
+   "E": 4385,
+   "la": 333,
+   "laChanged": 1
+  },
+  "d2": {
+   "n": 4,
+   "hardHigh": 4,
+   "all": 4,
+   "E": 5470,
+   "la": 1188,
+   "laChanged": 2
+  },
+  "d3": {
+   "n": 4,
+   "hardHigh": 4,
+   "all": 4,
+   "E": 7574,
+   "la": 4410,
+   "laChanged": 6
+  }
+ }
+}
