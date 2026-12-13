@@ -1,0 +1,21 @@
+{"g":1,"how":"enough","try":5,"inLineup":true}
+{"g":2,"how":"wants","try":1,"inLineup":true}
+{"g":3,"how":"wants","try":2,"inLineup":true}
+{"g":4,"how":"wants","try":4,"inLineup":true}
+{"g":5,"how":"wants","try":2,"inLineup":true}
+{"g":6,"how":"wants","try":5,"inLineup":true}
+{"g":7,"how":"wants","try":1,"inLineup":true}
+{"g":8,"how":"wants","try":3,"inLineup":true}
+{"g":9,"how":"enough","try":1,"inLineup":true}
+{"g":10,"how":"wants","try":1,"inLineup":true}
+{"g":11,"how":"wants","try":1,"inLineup":true}
+{"g":12,"how":"wants","try":1,"inLineup":true}
+{"g":13,"how":"wants","try":1,"inLineup":true}
+{"g":14,"how":"wants","try":1,"inLineup":true}
+{"g":15,"how":"wants","try":1,"inLineup":true}
+end achieved {
+  reason: 'done',
+  at: '2026-12-13T11:00:20.340Z',
+  games: 15,
+  tries: 37
+} null
