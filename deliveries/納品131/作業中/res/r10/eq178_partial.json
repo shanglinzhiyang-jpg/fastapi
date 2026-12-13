@@ -1,0 +1,51 @@
+{
+ "n": 3,
+ "same": 3,
+ "rows": [
+  {
+   "a": "r8/BL_L2018_0531_9201_G.json",
+   "b": "r10/eq_BL_L2018_0531_9201_G.json",
+   "same": true,
+   "diff": [],
+   "games": 24,
+   "E": [
+    1768,
+    1768
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  },
+  {
+   "a": "r8/Z_C2016_0531_9101_A.json",
+   "b": "r10/eq_Z_C2016_0531_9101_A.json",
+   "same": true,
+   "diff": [],
+   "games": 10,
+   "E": [
+    258,
+    258
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  },
+  {
+   "a": "r8/Z_C2016_0531_9101_B.json",
+   "b": "r10/eq_Z_C2016_0531_9101_B.json",
+   "same": true,
+   "diff": [],
+   "games": 10,
+   "E": [
+    126,
+    126
+   ],
+   "status": [
+    "partial",
+    "partial"
+   ]
+  }
+ ]
+}
