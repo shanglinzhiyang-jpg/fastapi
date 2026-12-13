@@ -1,0 +1,2 @@
+const path=require('path');const {DotHeadless}=require(path.join(process.argv[2],'headless-api.js'));
+(async()=>{const ok=[];for(let y=1985;y<=2025;y++){const h=new DotHeadless({seed:1,quiet:true});try{const r=h.newSeason({team:'G',year:y,leagueYear:y});const w=(r.warnings||[]).filter(x=>/ペナントになる/.test(x));ok.push(y+(w.length?'x':''));}catch(e){ok.push(y+'E');}}console.log(ok.join(' '));process.exit(0);})();
