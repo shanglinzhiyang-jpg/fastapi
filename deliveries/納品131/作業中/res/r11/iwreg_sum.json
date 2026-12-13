@@ -1,0 +1,119 @@
+{
+ "sets": 2,
+ "complete": true,
+ "tot": {
+  "G": {
+   "n": 2,
+   "hard": 0,
+   "hardHigh": 0,
+   "all": 0,
+   "E": 75,
+   "sec": 121.6,
+   "blocked": 2,
+   "verifyBad": 0
+  },
+  "H": {
+   "n": 2,
+   "hard": 2,
+   "hardHigh": 2,
+   "all": 2,
+   "E": 71,
+   "sec": 148.8,
+   "blocked": 0,
+   "verifyBad": 0
+  }
+ },
+ "iw3": {
+  "hard": true,
+  "all": true,
+  "E": true,
+  "ratioE": 0.9467,
+  "pass": true
+ },
+ "diffs": [
+  {
+   "key": "W_L2018_0531_9103",
+   "G": [
+    null,
+    19,
+    "blocked"
+   ],
+   "H": [
+    "achieved",
+    32,
+    null
+   ]
+  },
+  {
+   "key": "W_L2018_0531_9104",
+   "G": [
+    null,
+    56,
+    "blocked"
+   ],
+   "H": [
+    "achieved",
+    39,
+    null
+   ]
+  }
+ ],
+ "rows": {
+  "W_L2018_0531_9103": {
+   "G": {
+    "status": "blocked",
+    "result": null,
+    "hard": null,
+    "high": null,
+    "all": null,
+    "E": 19,
+    "tries": 19,
+    "la": 0,
+    "verify": true,
+    "blocked": "blocked",
+    "sec": 38.9
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 32,
+    "tries": 32,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 72.1
+   }
+  },
+  "W_L2018_0531_9104": {
+   "G": {
+    "status": "blocked",
+    "result": null,
+    "hard": null,
+    "high": null,
+    "all": null,
+    "E": 56,
+    "tries": 54,
+    "la": 27,
+    "verify": true,
+    "blocked": "blocked",
+    "sec": 82.7
+   },
+   "H": {
+    "status": "achieved",
+    "result": "achieved",
+    "hard": true,
+    "high": true,
+    "all": true,
+    "E": 39,
+    "tries": 37,
+    "la": 0,
+    "verify": true,
+    "blocked": null,
+    "sec": 76.7
+   }
+  }
+ }
+}

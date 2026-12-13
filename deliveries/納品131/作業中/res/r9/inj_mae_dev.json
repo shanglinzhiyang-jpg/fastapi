@@ -1,0 +1,84 @@
+{
+ "perSave": {
+  "D2007_0531.json": {
+   "events": 4,
+   "healed": 3,
+   "censored": 1,
+   "maeV2": 8,
+   "maeV3": 0,
+   "biasV2": -8,
+   "biasV3": 0,
+   "exactV3": 3,
+   "censoredUnderV2": 1,
+   "censoredUnderV3": 0
+  },
+  "F2005_0531.json": {
+   "events": 3,
+   "healed": 3,
+   "censored": 0,
+   "maeV2": 6.667,
+   "maeV3": 0,
+   "biasV2": -6.667,
+   "biasV3": 0,
+   "exactV3": 3,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  },
+  "G2009_0415.json": {
+   "events": 2,
+   "healed": 2,
+   "censored": 0,
+   "maeV2": 3.5,
+   "maeV3": 0,
+   "biasV2": -3.5,
+   "biasV3": 0,
+   "exactV3": 2,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  },
+  "H2011_0531.json": {
+   "events": 6,
+   "healed": 6,
+   "censored": 0,
+   "maeV2": 7.333,
+   "maeV3": 0,
+   "biasV2": -7.333,
+   "biasV3": 0,
+   "exactV3": 6,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  },
+  "T2000_0430.json": {
+   "events": 3,
+   "healed": 2,
+   "censored": 1,
+   "maeV2": 6.5,
+   "maeV3": 0,
+   "biasV2": -6.5,
+   "biasV3": 0,
+   "exactV3": 2,
+   "censoredUnderV2": 1,
+   "censoredUnderV3": 0
+  },
+  "T2020_0701.json": {
+   "events": 2,
+   "healed": 2,
+   "censored": 0,
+   "maeV2": 4,
+   "maeV3": 0,
+   "biasV2": -4,
+   "biasV3": 0,
+   "exactV3": 2,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  }
+ },
+ "total": {
+  "events": 20,
+  "healed": 18,
+  "maeV2": 6.444,
+  "maeV3": 0,
+  "pass": true
+ },
+ "sample": []
+}

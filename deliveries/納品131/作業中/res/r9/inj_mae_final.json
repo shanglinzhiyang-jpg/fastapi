@@ -1,0 +1,109 @@
+{
+ "perSave": {
+  "C2016_0531.json": {
+   "events": 2,
+   "healed": 2,
+   "censored": 0,
+   "maeV2": 7.5,
+   "maeV3": 0,
+   "biasV2": -7.5,
+   "biasV3": 0,
+   "exactV3": 2,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  },
+  "L2018_0531.json": {
+   "events": 2,
+   "healed": 2,
+   "censored": 0,
+   "maeV2": 5.5,
+   "maeV3": 0,
+   "biasV2": -5.5,
+   "biasV3": 0,
+   "exactV3": 2,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  },
+  "M2010_0531.json": {
+   "events": 2,
+   "healed": 1,
+   "censored": 1,
+   "maeV2": 12,
+   "maeV3": 1,
+   "biasV2": -12,
+   "biasV3": -1,
+   "exactV3": 0,
+   "censoredUnderV2": 1,
+   "censoredUnderV3": 0
+  },
+  "M2010dh_0531.json": {
+   "events": 0,
+   "healed": 0,
+   "censored": 0,
+   "maeV2": null,
+   "maeV3": null,
+   "biasV2": null,
+   "biasV3": null,
+   "exactV3": 0,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  },
+  "S2014_open.json": {
+   "events": 0,
+   "healed": 0,
+   "censored": 0,
+   "maeV2": null,
+   "maeV3": null,
+   "biasV2": null,
+   "biasV3": null,
+   "exactV3": 0,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  },
+  "YB2025_open.json": {
+   "events": 2,
+   "healed": 2,
+   "censored": 0,
+   "maeV2": 6,
+   "maeV3": 0.5,
+   "biasV2": -6,
+   "biasV3": -0.5,
+   "exactV3": 1,
+   "censoredUnderV2": 0,
+   "censoredUnderV3": 0
+  }
+ },
+ "total": {
+  "events": 8,
+  "healed": 7,
+  "maeV2": 7.143,
+  "maeV3": 0.286,
+  "pass": true
+ },
+ "sample": [
+  {
+   "save": "M2010_0531.json",
+   "id": "p692",
+   "k": 25,
+   "inj": 28,
+   "isP": 0,
+   "miss": 15,
+   "healed": true,
+   "v2": 3,
+   "v3": 14,
+   "left": 15
+  },
+  {
+   "save": "YB2025_open.json",
+   "id": "p222",
+   "k": 18,
+   "inj": 22,
+   "isP": 0,
+   "miss": 12,
+   "healed": true,
+   "v2": 2,
+   "v3": 11,
+   "left": 22
+  }
+ ]
+}
