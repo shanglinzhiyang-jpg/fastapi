@@ -1,0 +1,8 @@
+// CMC-10 の比べ：full と chain の最後の結果（台帳・試行の数・最後の状態の sha256・結果）
+const fs = require('fs'), path = require('path'); const [WD] = process.argv.slice(2); const L = JSON.parse(fs.readFileSync(path.join(WD, 'chain.chain.json'), 'utf8'));
+const F = JSON.parse(fs.readFileSync(path.join(WD, 'full_full.json'), 'utf8')); const last = L.filter(r => !r.killed).slice(-1)[0]; const C = JSON.parse(fs.readFileSync(path.join(WD, `chain_${last.tag}.json`), 'utf8'));
+const eqL = JSON.stringify(F.ledger) === JSON.stringify(C.ledger); let firstDiff = null; if (!eqL) for (let i = 0; i < Math.max(F.ledger.length, C.ledger.length); i++) if (JSON.stringify(F.ledger[i]) !== JSON.stringify(C.ledger[i])) { firstDiff = { i, full: F.ledger[i], chain: C.ledger[i] }; break; }
+const stops = L.filter(r => r.killed || (r.status && !['achieved', 'partial', 'unmet', 'cancelled'].includes(r.status)));
+const o = { ledgerSame: eqL, games: [F.ledger.length, C.ledger.length], firstDiff, triesSame: F.used.tries === C.used.tries, tries: [F.used.tries, C.used.tries], la: [F.used.la, C.used.la], rebuilds: [F.used.rebuilds, C.used.rebuilds], stateSame: F.stateSha === C.stateSha, state: [F.stateSha, C.stateSha], result: [F.final && F.final.result, C.final && C.final.result], condsSame: JSON.stringify(F.final && F.final.conds) === JSON.stringify(C.final && C.final.conds), stops: stops.length, kinds: L.map(r => [r.tag, r.killed ? 'kill:' + (r.kill && r.kill.why) + (r.kill && r.kill.inLa ? '(先読みの中)' : '') : r.stop, r.laPending ? 'laPending' : '']), resumes: C.resumes };
+o.pass = o.ledgerSame && o.triesSame && o.stateSame && o.condsSame && o.stops >= 4 && L.some(r => r.killed && r.kill && r.kill.inLa) && L.some(r => r.laPending);
+console.log(JSON.stringify(o, null, 1)); process.exit(0);
