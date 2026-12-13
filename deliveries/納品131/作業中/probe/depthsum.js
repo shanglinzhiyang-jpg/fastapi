@@ -1,0 +1,9 @@
+// 納品131：先読みの深さ 2・3（r9/depth）と深さ 1（既定の G：調整用は res/tune、開発用 B は res/dev）を比べる。記録を読むだけ。
+// 使い方: node depthsum.js <out.json>
+const fs = require('fs'), path = require('path'); const OUT = process.argv[2]; const R = '/home/user/fastapi/deliveries/納品131/作業中/res';
+const base = { BL_D2007_2101: R + '/tune/BL_D2007_2101_G.json', B_T2000_2001: R + '/tune/B_T2000_2001_G.json', B_T2000_2002: R + '/tune/B_T2000_2002_G.json', devB_2000: R + '/dev/devB_2000_G.json' };
+const one = f => { if (!fs.existsSync(f)) return null; const r = JSON.parse(fs.readFileSync(f, 'utf8')); const s = r.start || {}, fin = s.final || {}; const bt = fin.byTier || []; const met = t => { const x = bt.find(y => y.tier === t); return x ? x.met === x.total : null; };
+  return { status: s.status, result: fin.result || null, hard: met('HARD'), high: met('HIGH'), E: r.E, tries: r.used && r.used.tries, la: (r.used && r.used.la) || 0, laRuns: s.lookahead ? s.lookahead.runs : null, laChanged: s.lookahead ? s.lookahead.changed : null, games: r.ledger.length, maxTried: Math.max(...r.ledger.map(x => x.tried)), verify: !!(r.verify && r.verify.ok), harnessEq: r.harnessEq, sec: +(r.ms / 1000).toFixed(0) }; };
+const rows = {}; for (const [k, f] of Object.entries(base)) rows[k] = { d1: one(f), d2: one(`r9/depth/${k}_d2.json`), d3: one(`r9/depth/${k}_d3.json`) };
+const tot = {}; for (const d of ['d1', 'd2', 'd3']) { const v = Object.values(rows).map(o => o[d]).filter(Boolean); tot[d] = { n: v.length, hardHigh: v.filter(x => x.hard && x.high).length, all: v.filter(x => x.result === 'achieved').length, E: v.reduce((a, x) => a + x.E, 0), la: v.reduce((a, x) => a + x.la, 0), laChanged: v.reduce((a, x) => a + (x.laChanged || 0), 0) }; }
+fs.writeFileSync(OUT, JSON.stringify({ rows, tot }, null, 1)); console.log(JSON.stringify({ rows, tot }, null, 1)); process.exit(0);
