@@ -1,0 +1,7 @@
+// 納品132 CMD-13 の比べ：full と chain の最後の結果（台帳〈asc の説明の行もふくむ〉・試行の数・最後の状態の sha256・C.asc・結果）と、来た止め方
+const fs=require('fs'),path=require('path');const [WD,WH='chain']=process.argv.slice(2);const L=JSON.parse(fs.readFileSync(path.join(WD,WH+'.chain.json'),'utf8'));
+const F=JSON.parse(fs.readFileSync(path.join(WD,'full_full.json'),'utf8'));const last=L.filter(r=>!r.killed).slice(-1)[0];const C=JSON.parse(fs.readFileSync(path.join(WD,`${WH}_${last.tag}.json`),'utf8'));
+const eqL=JSON.stringify(F.ledger)===JSON.stringify(C.ledger);let firstDiff=null;if(!eqL)for(let i=0;i<Math.max(F.ledger.length,C.ledger.length);i++)if(JSON.stringify(F.ledger[i])!==JSON.stringify(C.ledger[i])){firstDiff={i,full:F.ledger[i],chain:C.ledger[i]};break;}
+const kinds=L.map(r=>[r.tag,r.killed?'kill:'+(r.kill&&r.kill.why)+(r.kill&&r.kill.mode?'('+r.kill.mode+')':''):(r.hit?'pause:'+r.hit.why+'('+(r.hit.mode||'')+')':r.stop)]);
+const o={ledgerSame:eqL,games:[F.ledger.length,C.ledger.length],firstDiff,triesSame:F.used.tries===C.used.tries,tries:[F.used.tries,C.used.tries],la:[F.used.la,C.used.la],rebuilds:[F.used.rebuilds,C.used.rebuilds],stateSame:F.stateSha===C.stateSha,ascSame:F.ascSha===C.ascSha,result:[F.final&&F.final.result,C.final&&C.final.result],condsSame:JSON.stringify(F.final&&F.final.conds)===JSON.stringify(C.final&&C.final.conds),stops:L.filter(r=>r.killed||r.hit).length,kinds,resumes:C.resumes};
+o.pass=o.ledgerSame&&o.triesSame&&o.stateSame&&o.ascSame&&o.condsSame;console.log(JSON.stringify(o,null,1));process.exit(0);

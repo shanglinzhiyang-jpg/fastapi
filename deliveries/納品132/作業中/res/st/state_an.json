@@ -1,0 +1,189 @@
+{
+ "T2000_0430.json": {
+  "games": 60,
+  "starter": {
+   "distinct": 6,
+   "sameAs5ago": 0.236,
+   "sameAs6ago": 0.296,
+   "sameAs7ago": 0.396,
+   "rotPointerHit": 0.167,
+   "longestRestHit": 0.685
+  },
+  "catcher": {
+   "share": {
+    "p73": 43,
+    "p72": 17
+   },
+   "sameAsPrev": 0.864
+  },
+  "regulars": {
+   "n": 8,
+   "startRate": [
+    [
+     "p73",
+     0.78
+    ],
+    [
+     "p74",
+     0.83
+    ],
+    [
+     "p75",
+     0.95
+    ],
+    [
+     "p76",
+     1
+    ],
+    [
+     "p77",
+     0.82
+    ],
+    [
+     "p78",
+     1
+    ],
+    [
+     "p79",
+     0.68
+    ],
+    [
+     "p80",
+     1
+    ]
+   ],
+   "corrFatigueStart": 0.222,
+   "corrFormHitRate": 0.043,
+   "lag1HitRate": 0.047,
+   "nForm": 424
+  },
+  "rosterInPer10": 0,
+  "newInjuries": 4
+ },
+ "D2007_0531.json": {
+  "games": 60,
+  "starter": {
+   "distinct": 6,
+   "sameAs5ago": 0.218,
+   "sameAs6ago": 0.259,
+   "sameAs7ago": 0.264,
+   "rotPointerHit": 0.117,
+   "longestRestHit": 0.556
+  },
+  "catcher": {
+   "share": {
+    "p141": 30,
+    "p142": 30
+   },
+   "sameAsPrev": 0.949
+  },
+  "regulars": {
+   "n": 8,
+   "startRate": [
+    [
+     "p142",
+     0.5
+    ],
+    [
+     "p143",
+     1
+    ],
+    [
+     "p144",
+     0.72
+    ],
+    [
+     "p145",
+     1
+    ],
+    [
+     "p146",
+     1
+    ],
+    [
+     "p147",
+     0.92
+    ],
+    [
+     "p149",
+     1
+    ],
+    [
+     "p151",
+     0.63
+    ]
+   ],
+   "corrFatigueStart": 0.48,
+   "corrFormHitRate": -0.023,
+   "lag1HitRate": 0.034,
+   "nForm": 406
+  },
+  "rosterInPer10": 0,
+  "newInjuries": 4
+ },
+ "L2018_0531.json": {
+  "games": 60,
+  "starter": {
+   "distinct": 6,
+   "sameAs5ago": 0.418,
+   "sameAs6ago": 0.056,
+   "sameAs7ago": 0.396,
+   "rotPointerHit": 0.133,
+   "longestRestHit": 0.519
+  },
+  "catcher": {
+   "share": {
+    "p761": 59,
+    "p773": 1
+   },
+   "sameAsPrev": 0.966
+  },
+  "regulars": {
+   "n": 9,
+   "startRate": [
+    [
+     "p761",
+     1
+    ],
+    [
+     "p763",
+     1
+    ],
+    [
+     "p764",
+     1
+    ],
+    [
+     "p765",
+     1
+    ],
+    [
+     "p766",
+     1
+    ],
+    [
+     "p767",
+     1
+    ],
+    [
+     "p768",
+     1
+    ],
+    [
+     "p772",
+     0.77
+    ],
+    [
+     "p773",
+     0.63
+    ]
+   ],
+   "corrFatigueStart": 0.433,
+   "corrFormHitRate": -0.034,
+   "lag1HitRate": 0.005,
+   "nForm": 504
+  },
+  "rosterInPer10": 0,
+  "newInjuries": 4
+ }
+}
