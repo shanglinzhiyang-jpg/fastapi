@@ -1,0 +1,51 @@
+{
+ "ledgerSame": true,
+ "games": [
+  100,
+  100
+ ],
+ "firstDiff": null,
+ "triesSame": true,
+ "tries": [
+  1512,
+  1512
+ ],
+ "la": [
+  null,
+  null
+ ],
+ "rebuilds": [
+  30,
+  30
+ ],
+ "stateSame": true,
+ "state": [
+  "870387501c7f7d790a4299fae3872fbd052b11b6518e7b183ed9bda29261df7b",
+  "870387501c7f7d790a4299fae3872fbd052b11b6518e7b183ed9bda29261df7b"
+ ],
+ "result": [
+  "achievedHardHigh",
+  "achievedHardHigh"
+ ],
+ "condsSame": true,
+ "stops": 2,
+ "kinds": [
+  [
+   "1_pauseAtTry",
+   "pauseRequest",
+   ""
+  ],
+  [
+   "2_killInLa_0",
+   "stepTries",
+   ""
+  ],
+  [
+   "2_killInLa_1",
+   "done",
+   ""
+  ]
+ ],
+ "resumes": 2,
+ "pass": false
+}
