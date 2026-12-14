@@ -1,0 +1,126 @@
+{
+ "n": 8,
+ "same": 8,
+ "rows": [
+  {
+   "a": "r2/W3_D.json",
+   "b": "d4/W3_D.json",
+   "same": true,
+   "diff": [],
+   "games": 5,
+   "E": [
+    19,
+    19
+   ],
+   "status": [
+    "blocked",
+    "blocked"
+   ]
+  },
+  {
+   "a": "r2/W4_OFF.json",
+   "b": "d4/W4_OFF.json",
+   "same": true,
+   "diff": [],
+   "games": 7,
+   "E": [
+    56,
+    56
+   ],
+   "status": [
+    "blocked",
+    "blocked"
+   ]
+  },
+  {
+   "a": "r1/devC_D.json",
+   "b": "d4/devC_D.json",
+   "same": true,
+   "diff": [],
+   "games": 23,
+   "E": [
+    40,
+    40
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  },
+  {
+   "a": "r1/FF_G.json",
+   "b": "d4/FF_G.json",
+   "same": true,
+   "diff": [],
+   "games": 20,
+   "E": [
+    65,
+    65
+   ],
+   "status": [
+    "partial",
+    "partial"
+   ]
+  },
+  {
+   "a": "r2/FF2_G.json",
+   "b": "d4/FF2_G.json",
+   "same": true,
+   "diff": [],
+   "games": 24,
+   "E": [
+    55,
+    55
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  },
+  {
+   "a": "r1/devC_G.json",
+   "b": "d4/devC_G.json",
+   "same": true,
+   "diff": [],
+   "games": 23,
+   "E": [
+    37,
+    37
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  },
+  {
+   "a": "r1/W4_G.json",
+   "b": "d4/W4_G.json",
+   "same": true,
+   "diff": [],
+   "games": 15,
+   "E": [
+    32,
+    32
+   ],
+   "status": [
+    "partial",
+    "partial"
+   ]
+  },
+  {
+   "a": "r1/W3_G.json",
+   "b": "d4/W3_G.json",
+   "same": true,
+   "diff": [],
+   "games": 15,
+   "E": [
+    32,
+    32
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  }
+ ]
+}
