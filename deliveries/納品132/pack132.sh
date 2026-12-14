@@ -1,5 +1,5 @@
 set -e
-# 納品132：探索方式自動選択AI（ASC、searchVersion 4）。ゲーム O57zk2（変更なし）・headless180（zip の中では headless/。179 に patch_v4・v4b・v4c・docs_v4 を足したもの）。
+# 納品132：探索方式自動選択AI（ASC、searchVersion 4）。ゲーム O57zk2（変更なし）・headless180（zip の中では headless/。179 に patch_v4・v4b・v4c・v4d・v4e・docs_v4 を足したもの。作り方は 作業中/patch/mk_hl180.sh）。
 # pack131.sh の写しから、版の名前・書類を変えた。
 # 使い方：bash deliveries/納品132/pack132.sh
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S
