@@ -3,7 +3,7 @@
 # 採った部品は今までどおり既定で使い、false で切れる。判断の中身（規則）は変えない。
 # DEF は調整用の比べ（t2、res/t2/adopt.json）の採否から決める。値は調べ_132-3.md §6 に書いた。
 import sys
-DEF = None  # 例：{'laGate': True, 'defer': False, 'dep': False, 'modes': False, 'stage': True, 'injWait': True}
+DEF = {'laGate': False, 'defer': False, 'dep': False, 'modes': False, 'stage': False, 'injWait': True}  # t2：5 つの部品は採らない（調べ_132-3.md §6）。injWait は採った部品だけの G で W-reg を流しなおして決める（§6。採らないときは False にする）
 if DEF is None: raise SystemExit('DEF（採否）がまだ書かれていない')
 p = sys.argv[1]; s = open(p, encoding='utf-8').read()
 js = lambda b: 'true' if b else 'false'
