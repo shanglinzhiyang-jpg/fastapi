@@ -1,5 +1,5 @@
 // 納品132：最終評価用の結果（run3.js の出力）から、合格基準 CMD-01・02・03（最終の分）・04・05・07・08・09（後半）・10・11・16・17・19・20 を判定し、表を作る。
-// 判定のしかたは 設計と合格基準_納品132.md §7 のとおり（結果を見たあとで変えない）。
+// 判定のしかたは 設計と合格基準_納品132.md §7 のとおり（結果を見たあとで変えない）。Gall（参考）は判定に使わず refGall に別に出す。
 // 使い方: node cmdf.js <最終の結果のフォルダ> <sets.json> [out.json]
 const fs = require('fs'); const [D, SJ, OUT] = process.argv.slice(2); const sets = JSON.parse(fs.readFileSync(SJ, 'utf8'));
 const rd = (k, m) => { try { return JSON.parse(fs.readFileSync(`${D}/${k}__${m}.json`, 'utf8')); } catch (e) { return null; } };
@@ -53,10 +53,18 @@ const C = 'C', G = 'G';
   pass: g.every(r => r.ascRows === r.games) && g.reduce((s, r) => s + r.ascMissing + r.ascBad, 0) === 0 && Math.max(0, ...g.map(r => r.ascBytesMax)) <= 1024 }; }
 { const g = rows.filter(r => r.m === G && r.started); out.injWait = { holds: g.reduce((s, r) => s + ((r.iw && r.iw.holds) || 0), 0), cands: g.reduce((s, r) => s + ((r.iw && r.iw.cands) || 0), 0), improved: g.reduce((s, r) => s + ((r.iw && r.iw.improved) || 0), 0), extra: g.reduce((s, r) => s + ((r.iw && r.iw.extra) || 0), 0), worse: g.reduce((s, r) => s + ((r.iw && r.iw.worse) || 0), 0) };
   const mg = {}; for (const r of g) for (const k in (r.mg || {})) mg[k] = (mg[k] || 0) + r.mg[k]; out.modeEngineGames = mg; }
+/* 参考：Gall（ASC の部品を全部入れた版 4）。合格基準の判定には使わない（調べ_132-3 §7 で流す前に決めた）。表と、すべての実行に当てる CMD-03・11 の値だけを別に出す */
+{ const gr = []; for (const fam of [...fams, 'FG']) for (const x of sets[fam] || []) { const r = rd(x.key, 'Gall'); if (r) gr.push({ fam, key: x.key, tpl: x.tpl, m: 'Gall', ...one(r) }); }
+  const ref = { byFam: {}, n: gr.length }; for (const fam of fams) { const rr = gr.filter(r => r.fam === fam); if (rr.length) ref.byFam[fam] = agg(rr); }
+  const ks = gr.map(r => r.key).filter(k => rd(k, C) && rd(k, G)); ref.vsCG = { n: ks.length, C: agg(pick(fams, C, ks)), G: agg(pick(fams, G, ks)), Gall: agg(gr.filter(r => ks.includes(r.key))) };
+  const st = gr.filter(r => r.started); ref.cmd03 = { n: st.length, verifyBad: st.filter(r => !r.verify).map(r => r.key), falseMet: st.reduce((s, r) => s + r.falseMet, 0), resultInconsistent: st.filter(r => !r.resultConsistent).map(r => r.key) };
+  ref.cmd11 = { maxSwitchesPerGame: Math.max(0, ...st.map(r => r.swMax)), swOver: st.reduce((s, r) => s + r.swOver, 0), errors: st.reduce((s, r) => s + r.errors, 0), eqBad: st.filter(r => r.eq !== true).map(r => r.key) };
+  ref.iw = { worse: st.reduce((s, r) => s + ((r.iw && r.iw.worse) || 0), 0) }; ref.unmet = st.filter(r => r.all !== 1).map(r => `${r.key}: ${r.result || r.status} [${r.unmet.join(' ')}]`); ref.rows = gr.map(r => { const { triesList, ...o } = r; return o; }); out.refGall = ref; }
 for (const m of M) out.unmet[m] = rows.filter(r => r.m === m && r.started && r.all !== 1).map(r => `${r.key}: ${r.result || r.status} [${r.unmet.join(' ')}]`);
 for (const k in out.cmd) if (out.cmd[k].n === 0) out.cmd[k].pass = null; /* データがない基準は判定しない（合格にしない） */
 out.rows = rows.map(r => { const { triesList, ...o } = r; return o; }); if (OUT) fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 for (const fam of fams) { const line = M.filter(m => out.byFam[fam][m]).map(m => { const a = out.byFam[fam][m]; return `${m}:n${a.n} H${a.hard} HH${a.hh} A${a.all} E${a.E} la${a.la}/${a.laChanged} max${a.tmax}`; }); console.log(fam.padEnd(3), line.join(' | ')); }
 for (const k in out.cmd) { const o = { ...out.cmd[k] }; if (o.rows) o.rows = o.rows.map(x => x.tpl + ':' + JSON.stringify([x.C, x.G])); console.log(k, JSON.stringify(o).slice(0, 400)); }
+if (out.refGall.n) { const v = out.refGall.vsCG; console.log('参考 Gall n', out.refGall.n, 'C/G/Gall', JSON.stringify([v.C, v.G, v.Gall].map(a => [a.n, a.hard, a.hh, a.all, a.E, a.sec])), 'cmd03', JSON.stringify(out.refGall.cmd03), 'cmd11', JSON.stringify(out.refGall.cmd11)); }
 console.log('injWait', JSON.stringify(out.injWait), 'modeEngineGames', JSON.stringify(out.modeEngineGames));
 process.exit(0);
