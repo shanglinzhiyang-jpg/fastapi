@@ -8,7 +8,7 @@ const V=['G','G-laGate','G-defer','G-dep','G-modes','G-stage','G-injWait'];const
 const tot=v=>{const t={sets:0,H:0,HH:0,A:0,E:0,la:0,iwWorse:0,iwHolds:0};for(const s of complete){const x=R[s][v];t.sets++;t.H+=x.H;t.HH+=x.HH;t.A+=x.A;t.E+=x.E;t.la+=x.la;t.iwWorse+=x.iwWorse||0;t.iwHolds+=x.iwHolds||0;}return t;};
 const T={};for(const v of V)T[v]=tot(v);const safe=new Set(['laGate','dep']);const dec={};
 for(const v of V.slice(1)){const x=v.slice(2),g=T.G,o=T[v];const noDrop=g.H>=o.H&&g.HH>=o.HH;const ratio=o.E?g.E/o.E:null;const more=(g.H+g.HH+g.A)>(o.H+o.HH+o.A)&&g.H>=o.H&&g.HH>=o.HH;
- let adopt,why;if(x==='injWait'){adopt=noDrop&&g.A>=o.A&&g.iwWorse===0;why=`W-reg は r1 で 2 組とも達成（9103 achieved・9104 achievedHardHigh）。保留で悪くなった試合 ${g.iwWorse}。達成 H ${g.H}/${o.H}・HH ${g.HH}/${o.HH}・全部 ${g.A}/${o.A}`;}
+ let adopt,why;if(x==='injWait'){const wr=['TS_W_L2018_9103','TS_W_L2018_9104'].map(k=>R[k]&&R[k].G?R[k].G.status:null);const wOk=wr.every(z=>z==='achieved');adopt=wOk&&noDrop&&g.A>=o.A&&g.iwWorse===0;why=`W-reg（調整用 TS の同じ組の G）：9103 ${wr[0]}・9104 ${wr[1]}（達成＝全部の条件 achieved と読む）。保留で悪くなった試合 ${g.iwWorse}。達成 H ${g.H}/${o.H}・HH ${g.HH}/${o.HH}・全部 ${g.A}/${o.A}。ほかの部品を採らないときは、採った部品だけの G で W-reg を流しなおして決めなおす`;}
  else if(!noDrop){adopt=false;why='HARD か HARD+HIGH の数が減る';}
  else if(ratio!=null&&ratio<=0.98){adopt=true;why='E が 2% 以上少なく、達成が減らない';}
  else if(ratio!=null&&ratio<1.02&&more){adopt=true;why='E が同じ（±2% 未満）で達成が多い';}
