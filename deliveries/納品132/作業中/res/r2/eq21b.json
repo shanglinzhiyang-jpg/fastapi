@@ -1,0 +1,51 @@
+{
+ "n": 3,
+ "same": 3,
+ "rows": [
+  {
+   "a": "r2/devB_D.json",
+   "b": "r2/devB_OFF.json",
+   "same": true,
+   "diff": [],
+   "games": 23,
+   "E": [
+    2273,
+    2273
+   ],
+   "status": [
+    "achieved",
+    "achieved"
+   ]
+  },
+  {
+   "a": "r2/W3_D.json",
+   "b": "r2/W3_OFF.json",
+   "same": true,
+   "diff": [],
+   "games": 5,
+   "E": [
+    19,
+    19
+   ],
+   "status": [
+    "blocked",
+    "blocked"
+   ]
+  },
+  {
+   "a": "r2/W4_D.json",
+   "b": "r2/W4_OFF.json",
+   "same": true,
+   "diff": [],
+   "games": 7,
+   "E": [
+    56,
+    56
+   ],
+   "status": [
+    "blocked",
+    "blocked"
+   ]
+  }
+ ]
+}
