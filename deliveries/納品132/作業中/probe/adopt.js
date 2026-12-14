@@ -12,7 +12,8 @@ for(const v of V.slice(1)){const x=v.slice(2),g=T.G,o=T[v];const noDrop=g.H>=o.H
  else if(!noDrop){adopt=false;why='HARD か HARD+HIGH の数が減る';}
  else if(ratio!=null&&ratio<=0.98){adopt=true;why='E が 2% 以上少なく、達成が減らない';}
  else if(ratio!=null&&ratio<1.02&&more){adopt=true;why='E が同じ（±2% 未満）で達成が多い';}
- else if(safe.has(x)){adopt=true;why='安全のための部品：達成が減らないので採る（E は '+(ratio>=1?'増える':'ほぼ同じ')+'。原因を書く）';}
+ else if(safe.has(x)&&g.A>=o.A){adopt=true;why='安全のための部品：達成（HARD・HARD+HIGH・全部の条件）が減らないので採る（E は '+(ratio>=1?'増える':'ほぼ同じ')+'。原因を書く）';}
+ else if(safe.has(x)){adopt=false;why='安全のための部品だが、全部の条件を満たした数が減る（決め方 2. の「達成が減らなければ」を、HARD・HARD+HIGH・全部の条件のどれも減らないことと読む）';}
  else {adopt=false;why='E が 2% 以上は減らず、達成も多くない';}
  dec[x]={adopt,why,E:[g.E,o.E],ratio:ratio&&+ratio.toFixed(4),H:[g.H,o.H],HH:[g.HH,o.HH],A:[g.A,o.A]};}
 const o={complete:complete.length,sets:sets.length,missing:sets.filter(s=>!complete.includes(s)).map(s=>[s,V.filter(v=>!R[s][v])]),totals:T,decision:dec,perSet:R};fs.writeFileSync(OUT,JSON.stringify(o,null,1));
