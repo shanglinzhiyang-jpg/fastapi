@@ -1,0 +1,69 @@
+{
+ "ledgerSame": true,
+ "games": [
+  23,
+  23
+ ],
+ "firstDiff": null,
+ "triesSame": true,
+ "tries": [
+  642,
+  642
+ ],
+ "la": [
+  135,
+  135
+ ],
+ "rebuilds": [
+  11,
+  11
+ ],
+ "stateSame": true,
+ "ascSame": true,
+ "result": [
+  "achieved",
+  "achieved"
+ ],
+ "condsSame": true,
+ "stops": 8,
+ "kinds": [
+  [
+   "1_pauseStd_0",
+   "pause:pauseMode:STANDARD(STANDARD)"
+  ],
+  [
+   "2_pauseInt_0",
+   "pause:pauseMode:INTENSIVE(INTENSIVE)"
+  ],
+  [
+   "3_pauseSw_0",
+   "pause:pauseAfterSwitch:INTENSIVE>LOOKAHEAD(LOOKAHEAD)"
+  ],
+  [
+   "4_pauseInLa_0",
+   "pause:pauseInLa(LOOKAHEAD)"
+  ],
+  [
+   "5_killCommit_0",
+   "kill:killBeforeCommit(LOOKAHEAD)"
+  ],
+  [
+   "6_killCkpt_0",
+   "kill:killInCkpt"
+  ],
+  [
+   "7_killAtTry_0",
+   "kill:killAtTry(STANDARD)"
+  ],
+  [
+   "8_killInLa_0",
+   "kill:killInLa(LOOKAHEAD)"
+  ],
+  [
+   "9_end_0",
+   "done"
+  ]
+ ],
+ "resumes": 6,
+ "pass": true
+}
