@@ -1,0 +1,1 @@
+{"period":{"games":10},"maxTries":300,"conditions":[{"id":"h1","tier":"HARD","type":"team","stat":"W","op":"ge","value":6},{"id":"h2","tier":"HARD","type":"team","stat":"L","op":"ge","value":6}],"seed":13701,"signals":false,"template":"FG2","save":"T2004_0531.json"}
