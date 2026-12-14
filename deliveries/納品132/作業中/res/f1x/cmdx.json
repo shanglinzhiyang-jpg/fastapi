@@ -1,0 +1,383 @@
+{
+ "cmd": {
+  "CMD-06": {
+   "devB": {
+    "status": "achieved",
+    "result": "achieved",
+    "H": 1,
+    "HH": 1,
+    "A": 1,
+    "E": 2273,
+    "tries": 2268,
+    "la": 36,
+    "laChanged": 0,
+    "verify": true,
+    "eq": true,
+    "iwWorse": 0
+   },
+   "ideal1000": false,
+   "B": [
+    {
+     "seed": "2001",
+     "G": [
+      1,
+      871
+     ],
+     "C": [
+      1,
+      773
+     ]
+    },
+    {
+     "seed": "2002",
+     "G": [
+      1,
+      473
+     ],
+     "C": [
+      1,
+      426
+     ]
+    }
+   ],
+   "pass": false,
+   "note": "B 2001・2002 の G は t3（headless-campaign.js が固めた版と同じ）、C は t1（版 2）"
+  },
+  "CMD-09(前半)": {
+   "G": {
+    "status": "partial",
+    "result": "achievedHard",
+    "H": 1,
+    "HH": 0,
+    "A": 0,
+    "E": 172,
+    "tries": 158,
+    "la": 99,
+    "laChanged": 0,
+    "verify": true,
+    "eq": true,
+    "iwWorse": 0
+   },
+   "g131": {
+    "status": "partial",
+    "result": "achievedHard",
+    "H": 1,
+    "HH": 0,
+    "A": 0,
+    "E": 172,
+    "tries": 158,
+    "la": 99,
+    "laChanged": 0,
+    "verify": true,
+    "eq": true,
+    "iwWorse": null
+   },
+   "pass": false
+  },
+  "CMD-18(W-reg)": {
+   "rows": [
+    {
+     "seed": "9103",
+     "status": "achieved",
+     "E": 32,
+     "iwWorse": 0
+    },
+    {
+     "seed": "9104",
+     "status": "achieved",
+     "E": 39,
+     "iwWorse": 0
+    }
+   ],
+   "pass": true,
+   "note": "保留でかえって悪くなった試合の数（最終評価用・調整用）は cmdf.js の injWait と t3 の adopt.json で見る"
+  },
+  "CMD-21": {
+   "rows": [
+    {
+     "k": "devB",
+     "same": true,
+     "diff": [],
+     "games": 23,
+     "E": [
+      2273,
+      2273
+     ],
+     "status": [
+      "achieved",
+      "achieved"
+     ]
+    },
+    {
+     "k": "devC",
+     "same": true,
+     "diff": [],
+     "games": 23,
+     "E": [
+      40,
+      40
+     ],
+     "status": [
+      "achieved",
+      "achieved"
+     ]
+    },
+    {
+     "k": "FFreg",
+     "same": true,
+     "diff": [],
+     "games": 20,
+     "E": [
+      172,
+      172
+     ],
+     "status": [
+      "partial",
+      "partial"
+     ]
+    },
+    {
+     "k": "W9103",
+     "same": true,
+     "diff": [],
+     "games": 5,
+     "E": [
+      19,
+      19
+     ],
+     "status": [
+      "blocked",
+      "blocked"
+     ]
+    },
+    {
+     "k": "W9104",
+     "same": true,
+     "diff": [],
+     "games": 7,
+     "E": [
+      56,
+      56
+     ],
+     "status": [
+      "blocked",
+      "blocked"
+     ]
+    }
+   ],
+   "pass": true
+  }
+ },
+ "runs": {
+  "FFreg__D": {
+   "status": "partial",
+   "result": "achievedHard",
+   "H": 1,
+   "HH": 0,
+   "A": 0,
+   "E": 172,
+   "tries": 158,
+   "la": 99,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": null
+  },
+  "FFreg__G": {
+   "status": "partial",
+   "result": "achievedHard",
+   "H": 1,
+   "HH": 0,
+   "A": 0,
+   "E": 172,
+   "tries": 158,
+   "la": 99,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "FFreg__OFF": {
+   "status": "partial",
+   "result": "achievedHard",
+   "H": 1,
+   "HH": 0,
+   "A": 0,
+   "E": 172,
+   "tries": 158,
+   "la": 99,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "W9103__D": {
+   "status": "blocked",
+   "result": null,
+   "H": 0,
+   "HH": 0,
+   "A": 0,
+   "E": 19,
+   "tries": 19,
+   "la": 0,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": null
+  },
+  "W9103__G": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 32,
+   "tries": 32,
+   "la": 0,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "W9103__OFF": {
+   "status": "blocked",
+   "result": null,
+   "H": 0,
+   "HH": 0,
+   "A": 0,
+   "E": 19,
+   "tries": 19,
+   "la": 0,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "W9104__D": {
+   "status": "blocked",
+   "result": null,
+   "H": 0,
+   "HH": 0,
+   "A": 0,
+   "E": 56,
+   "tries": 54,
+   "la": 27,
+   "laChanged": 1,
+   "verify": true,
+   "eq": true,
+   "iwWorse": null
+  },
+  "W9104__G": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 39,
+   "tries": 37,
+   "la": 0,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "W9104__OFF": {
+   "status": "blocked",
+   "result": null,
+   "H": 0,
+   "HH": 0,
+   "A": 0,
+   "E": 56,
+   "tries": 54,
+   "la": 27,
+   "laChanged": 1,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "devB__D": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 2273,
+   "tries": 2268,
+   "la": 36,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": null
+  },
+  "devB__G": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 2273,
+   "tries": 2268,
+   "la": 36,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "devB__OFF": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 2273,
+   "tries": 2268,
+   "la": 36,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "devC__D": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 40,
+   "tries": 40,
+   "la": 0,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": null
+  },
+  "devC__G": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 40,
+   "tries": 40,
+   "la": 0,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  },
+  "devC__OFF": {
+   "status": "achieved",
+   "result": "achieved",
+   "H": 1,
+   "HH": 1,
+   "A": 1,
+   "E": 40,
+   "tries": 40,
+   "la": 0,
+   "laChanged": 0,
+   "verify": true,
+   "eq": true,
+   "iwWorse": 0
+  }
+ }
+}
