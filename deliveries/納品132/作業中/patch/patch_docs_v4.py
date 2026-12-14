@@ -42,5 +42,8 @@ so['properties']['asc']={"type":"object","description":"版 4 だけ（ほかの
  "dep":{"type":"boolean","default":True,"description":"依存：同じ期間・自分のチームの条件で、ある出来事が起きると必ず起きる関係（完封負け ⇒ 負け・本塁打なし など）にある条件を、先の試合で選べる回数を分けるときに数えない"},
  "modes":{"type":"boolean","default":True,"description":"モード：ENDGAME（残りが少ない）・ECONOMY（HARD・HIGH が全部安全で、割り当てに届き値打ちが小さければ確定）を選ぶ"},
  "stage":{"type":"boolean","default":True,"description":"先読みの段：まず半分を作り、決定が変わりそうなときだけ残りを作る"}}}
+so['properties']['asc'].pop('additionalProperties',None) # コードは知らないキーを読まない（エラーにしない）ので、スキーマでも縛らない
+J['x-result']['progress.asc']="版 4（納品132）：いまのモード（mode）・理由（modeReason）・モードの変化の数（switches）・モードごとのエンジンの試合の数（modeEngineGames。COMMIT＝確定のときの作りなおし）・先読み（runs・changed・skipped＝やめた理由ごとの数・noChangeStreak）・injWait（holds・cands・improved・extra・worse）・条件ごとの危険度（risk：level・phi・effGames・lowConfidence・slack・budgetShort・stateBlocked）・最近のモードの変化（recentModeChanges）と全部の数（modeChangesTotal）"
+J['x-result']['report.asc']="版 4（納品132）：summary（progress.asc と同じ）と table（試合ごとの 試合番号・探索モード・変更前・理由・先読み・残り試行予算・候補確定理由・試行）。games の行には mode・modeBefore・reason・lookahead・budgetLeft・commitReason・risk"
 open(p,'w',encoding='utf-8').write(json.dumps(J,ensure_ascii=False,indent=2)+'\n')
 print('ok')
