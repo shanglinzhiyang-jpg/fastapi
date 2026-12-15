@@ -1,0 +1,21 @@
+missing files 0
+C          {"n":80,"E":21884,"h":76,"hh":76,"a":52,"ver":80,"worse":0,"la":0,"lac":0,"ms":22682683.378210012} easyE 15804 (n52)
+G4         {"n":80,"E":23195,"h":80,"hh":79,"a":56,"ver":80,"worse":0,"la":1332,"lac":6,"ms":25023385.995819964} easyE 16916 (n52)
+G5c        {"n":80,"E":18153,"h":80,"hh":79,"a":56,"ver":80,"worse":0,"la":125,"lac":4,"ms":17993679.109297983} easyE 12237 (n52)
+G5c-dep    {"n":80,"E":18822,"h":80,"hh":79,"a":57,"ver":80,"worse":0,"la":80,"lac":0,"ms":19256614.040487997} easyE 12965 (n52)
+G5c-defer  {"n":80,"E":23477,"h":80,"hh":79,"a":56,"ver":80,"worse":0,"la":285,"lac":9,"ms":23150005.753690958} easyE 16327 (n52)
+G5c-laGate {"n":80,"E":18873,"h":80,"hh":79,"a":56,"ver":80,"worse":0,"la":955,"lac":19,"ms":19977115.444642987} easyE 12266 (n52)
+G5c-stage  {"n":80,"E":18298,"h":80,"hh":79,"a":56,"ver":80,"worse":0,"la":153,"lac":5,"ms":17870902.037098} easyE 12229 (n52)
+G5c-modes  {"n":80,"E":18153,"h":80,"hh":79,"a":56,"ver":80,"worse":0,"la":125,"lac":4,"ms":17903813.121139977} easyE 12237 (n52)
+G5c E/C 0.8295 easyE/C 0.7743 gate {"n80":true,"h":true,"hh":true,"all":true,"E095":true,"easy105":true,"worse0":true,"verify":true} PASS
+  HH lost vs C or G4: none
+G5c-dep E/C 0.8601 easyE/C 0.8204 gate {"n80":true,"h":true,"hh":true,"all":true,"E095":true,"easy105":true,"worse0":true,"verify":true} PASS
+  HH lost vs C or G4: none
+G5c-defer E/C 1.0728 easyE/C 1.0331 gate {"n80":true,"h":true,"hh":true,"all":true,"E095":false,"easy105":true,"worse0":true,"verify":true} FAIL
+  HH lost vs C or G4: none
+G5c-laGate E/C 0.8624 easyE/C 0.7761 gate {"n80":true,"h":true,"hh":true,"all":true,"E095":true,"easy105":true,"worse0":true,"verify":true} PASS
+  HH lost vs C or G4: none
+G5c-stage E/C 0.8361 easyE/C 0.7738 gate {"n80":true,"h":true,"hh":true,"all":true,"E095":true,"easy105":true,"worse0":true,"verify":true} PASS
+  HH lost vs C or G4: none
+G5c-modes E/C 0.8295 easyE/C 0.7743 gate {"n80":true,"h":true,"hh":true,"all":true,"E095":true,"easy105":true,"worse0":true,"verify":true} PASS
+  HH lost vs C or G4: none
