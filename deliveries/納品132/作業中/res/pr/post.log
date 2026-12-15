@@ -1,0 +1,21 @@
+01:29:17 コンテナの再起動（01:2x UTC ごろ）で、耐久 1024・2096（1,500 回のところ）と互換（Cv2 まで）が止まった。最初から流しなおす（restart1/ に前の記録）
+01:29:17 post start code=07cf29bb454e993b
+01:29:17 lane1 DUR1024 start
+01:29:17 lane2 DUR2096 start
+01:29:17 lane3 compat start
+04:42:01 lane2 DUR2096 exit=0
+04:42:01 lane2 chainW W9103 start
+04:42:50 lane2 chainW W9103 full exit=0
+04:43:52 lane2 chainW W9103 chainW exit=0
+04:43:52 LANE2_DONE
+05:00:47 lane3 compat exit=0
+05:00:47 LANE3_DONE
+05:01:28 lane1 DUR1024 exit=0
+05:01:28 lane1 chain devB start
+05:32:19 lane1 chain devB full exit=0
+05:39:02 コンテナの再起動（05:3x UTC ごろ）で devB の chain が止まった（6_killCkpt まで。restart2/ に前の記録）。full は済み。chain を最初から流しなおす
+05:39:02 post-b start code=07cf29bb454e993b
+05:39:02 lane1 chain devB chain restart
+06:20:29 lane1 chain devB chain exit=0
+06:20:29 LANE1_DONE
+06:20:29 POST_ALL_DONE
