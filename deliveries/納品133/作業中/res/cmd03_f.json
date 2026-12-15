@@ -1,8 +1,29 @@
 {
- "n": 556,
+ "n": 538,
  "skipped": 0,
  "derived": 160,
  "notStarted": 24,
+ "dup": 18,
+ "dups": [
+  "tn/BL_Bu2004_0531_13202__G5a.json = rg1/BL13202__G5a.json",
+  "tn/BL_Bu2004_0531_13202__G5c-dep.json = rg2/BL13202__G5c-dep.json",
+  "tn/BL_Bu2004_0531_13202__G5c.json = rg2/BL13202__G5c.json",
+  "tn/TB_B_T2000_2001__G5a.json = rg1/B2001__G5a.json",
+  "tn/TB_B_T2000_2001__G5c-dep.json = rg2/B2001__G5c-dep.json",
+  "tn/TB_B_T2000_2001__G5c.json = rg2/B2001__G5c.json",
+  "tn/TB_B_T2000_2002__G5a.json = rg1/B2002__G5a.json",
+  "tn/TB_B_T2000_2002__G5c-dep.json = rg2/B2002__G5c-dep.json",
+  "tn/TB_B_T2000_2002__G5c.json = rg2/B2002__G5c.json",
+  "tn/TC_CL_M2010_9301__G5a.json = rg1/TC9301__G5a.json",
+  "tn/TC_CL_M2010_9301__G5c-dep.json = rg2/TC9301__G5c-dep.json",
+  "tn/TC_CL_M2010_9301__G5c.json = rg2/TC9301__G5c.json",
+  "tn/TS_W_L2018_9103__G5a.json = rg1/W9103__G5a.json",
+  "tn/TS_W_L2018_9103__G5c-dep.json = rg2/W9103__G5c-dep.json",
+  "tn/TS_W_L2018_9103__G5c.json = rg2/W9103__G5c.json",
+  "tn/TS_W_L2018_9104__G5a.json = rg1/W9104__G5a.json",
+  "tn/TS_W_L2018_9104__G5c-dep.json = rg2/W9104__G5c-dep.json",
+  "tn/TS_W_L2018_9104__G5c.json = rg2/W9104__G5c.json"
+ ],
  "verifyBad": [],
  "falseMet": 0,
  "unknownCond": 0,
@@ -42,7 +63,7 @@
    "errors": 0
   },
   "tn": {
-   "n": 354,
+   "n": 336,
    "verifyBad": 0,
    "falseMet": 0,
    "inconsistent": 0,
@@ -559,16 +580,6 @@
    "errors": 0
   },
   {
-   "f": "tn/BL_Bu2004_0531_13202__G5a.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/BL_Bu2004_0531_13202__G5c-defer.json",
    "status": "achieved",
    "verify": true,
@@ -579,27 +590,7 @@
    "errors": 0
   },
   {
-   "f": "tn/BL_Bu2004_0531_13202__G5c-dep.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/BL_Bu2004_0531_13202__G5c-laGate.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/BL_Bu2004_0531_13202__G5c.json",
    "status": "achieved",
    "verify": true,
    "falseMet": 0,
@@ -1079,27 +1070,7 @@
    "errors": 0
   },
   {
-   "f": "tn/TB_B_T2000_2001__G5a.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/TB_B_T2000_2001__G5c-defer.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TB_B_T2000_2001__G5c-dep.json",
    "status": "achieved",
    "verify": true,
    "falseMet": 0,
@@ -1119,27 +1090,7 @@
    "errors": 0
   },
   {
-   "f": "tn/TB_B_T2000_2001__G5c.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/TB_B_T2000_2002__C.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TB_B_T2000_2002__G5a.json",
    "status": "achieved",
    "verify": true,
    "falseMet": 0,
@@ -1159,27 +1110,7 @@
    "errors": 0
   },
   {
-   "f": "tn/TB_B_T2000_2002__G5c-dep.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/TB_B_T2000_2002__G5c-laGate.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TB_B_T2000_2002__G5c.json",
    "status": "achieved",
    "verify": true,
    "falseMet": 0,
@@ -1239,37 +1170,7 @@
    "errors": 0
   },
   {
-   "f": "tn/TC_CL_M2010_9301__G5a.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/TC_CL_M2010_9301__G5c-defer.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TC_CL_M2010_9301__G5c-dep.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TC_CL_M2010_9301__G5c.json",
    "status": "achieved",
    "verify": true,
    "falseMet": 0,
@@ -2169,37 +2070,7 @@
    "errors": 0
   },
   {
-   "f": "tn/TS_W_L2018_9103__G5a.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/TS_W_L2018_9103__G5c-defer.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TS_W_L2018_9103__G5c-dep.json",
-   "status": "achieved",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TS_W_L2018_9103__G5c.json",
    "status": "achieved",
    "verify": true,
    "falseMet": 0,
@@ -2219,28 +2090,8 @@
    "errors": 0
   },
   {
-   "f": "tn/TS_W_L2018_9104__G5a.json",
-   "status": "partial",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
    "f": "tn/TS_W_L2018_9104__G5c-defer.json",
    "status": "partial",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TS_W_L2018_9104__G5c-dep.json",
-   "status": "achieved",
    "verify": true,
    "falseMet": 0,
    "unknown": 0,
@@ -2260,16 +2111,6 @@
   },
   {
    "f": "tn/TS_W_L2018_9104__G5c-modes.json",
-   "status": "partial",
-   "verify": true,
-   "falseMet": 0,
-   "unknown": 0,
-   "consistent": true,
-   "eq": true,
-   "errors": 0
-  },
-  {
-   "f": "tn/TS_W_L2018_9104__G5c.json",
    "status": "partial",
    "verify": true,
    "falseMet": 0,
