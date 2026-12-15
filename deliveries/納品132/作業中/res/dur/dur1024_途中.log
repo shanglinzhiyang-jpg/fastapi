@@ -1,0 +1,9 @@
+{"tag":"step","camp":0,"tries":100,"eg":103,"la":0,"campTries":100,"games":18,"status":"paused","heapMB":159.8,"rssMB":674.1,"extMB":5.2,"sec":125.3,"pool":100,"releases":0}
+{"tag":"step","camp":0,"tries":200,"eg":203,"la":0,"campTries":200,"games":36,"status":"paused","heapMB":169.9,"rssMB":724.5,"extMB":8.8,"sec":240,"pool":200,"releases":0}
+{"tag":"step","camp":0,"tries":300,"eg":303,"la":0,"campTries":300,"games":46,"status":"paused","heapMB":176.2,"rssMB":756,"extMB":10.7,"sec":363.5,"pool":300,"releases":1}
+{"tag":"step","camp":0,"tries":400,"eg":406,"la":36,"campTries":400,"games":57,"status":"paused","heapMB":179.4,"rssMB":758,"extMB":12.9,"sec":487.2,"pool":377,"releases":1}
+{"tag":"step","camp":0,"tries":500,"eg":511,"la":36,"campTries":500,"games":65,"status":"paused","heapMB":178.6,"rssMB":773.5,"extMB":14.6,"sec":616.7,"pool":477,"releases":2}
+{"tag":"step","camp":0,"tries":600,"eg":614,"la":36,"campTries":600,"games":69,"status":"paused","heapMB":183.5,"rssMB":775.8,"extMB":15.2,"sec":727.5,"pool":577,"releases":2}
+{"tag":"step","camp":0,"tries":700,"eg":715,"la":36,"campTries":700,"games":71,"status":"paused","heapMB":184.9,"rssMB":800.8,"extMB":15.5,"sec":848.6,"pool":677,"releases":2}
+{"tag":"step","camp":0,"tries":800,"eg":817,"la":36,"campTries":800,"games":73,"status":"paused","heapMB":185.6,"rssMB":776.8,"extMB":15.9,"sec":953.2,"pool":777,"releases":3}
+{"tag":"step","camp":0,"tries":900,"eg":920,"la":36,"campTries":900,"games":76,"status":"paused","heapMB":187.9,"rssMB":781.1,"extMB":16.5,"sec":1065.4,"pool":877,"releases":3}

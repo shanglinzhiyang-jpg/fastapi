@@ -4,7 +4,7 @@ set -e
 # 使い方：bash deliveries/納品132/pack132.sh
 S=/tmp/claude-0/-home-user-fastapi/c34335fd-ad33-5cd1-8ca6-4b153ab66064/scratchpad; cd $S
 REPO=/home/user/fastapi/deliveries; C=$REPO/納品132
-PH=O57zk2; HD=headless180; N=132; Z=dot-npb_132_探索方式自動選択AI_ASC.zip
+PH=O57zk2; HD=headless180; N=${N:-132}; Z=${Z:-dot-npb_132_探索方式自動選択AI_ASC.zip}  # 途中版は N・Z を変えて流す
 [ -f out/dot-npb.$PH.html ] && [ -f $HD/engine.js ] || { echo "版が無い"; exit 1; }
 [ -e out/off/$N ] && { echo "out/off/$N がもうある（消さない。中を見てから決める）"; exit 1; }
 PH=$PH HD=$HD TESTS="lib.js same_hl.js state_hash.js s3_lib.js heavy.sh inputs_protect.js inputs_scan.js safe_rm.sh mode_restore.js" bash tools/pack_off_hl.sh $N $Z > $C/pack${N}_1.log 2>&1 || true
