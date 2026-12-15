@@ -1,0 +1,80 @@
+{"tpl":"Z","save":"S2009_0630.json","seed":14101,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p345ge6 z3:NORMAL:HRge10 z4:SOFT:K@p375ge14"}
+
+{"tpl":"Z","save":"S2009_0630.json","seed":14102,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p345ge6 z3:NORMAL:HRge10 z4:SOFT:K@p375ge14"}
+
+{"tpl":"Z","save":"S2009_0630.json","seed":14103,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p345ge6 z3:NORMAL:HRge10 z4:SOFT:K@p375ge14"}
+
+{"tpl":"Z","save":"D2016_0630.json","seed":14101,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p148ge6 z3:NORMAL:HRge10 z4:SOFT:K@p175ge14"}
+
+{"tpl":"Z","save":"D2016_0630.json","seed":14102,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p148ge6 z3:NORMAL:HRge10 z4:SOFT:K@p175ge14"}
+
+{"tpl":"Z","save":"D2016_0630.json","seed":14103,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p148ge6 z3:NORMAL:HRge10 z4:SOFT:K@p175ge14"}
+
+{"tpl":"Z","save":"F2025_0615.json","seed":14101,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p498ge6 z3:NORMAL:HRge10 z4:SOFT:K@p520ge14"}
+
+{"tpl":"Z","save":"F2025_0615.json","seed":14102,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p498ge6 z3:NORMAL:HRge10 z4:SOFT:K@p520ge14"}
+
+{"tpl":"Z","save":"F2025_0615.json","seed":14103,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p498ge6 z3:NORMAL:HRge10 z4:SOFT:K@p520ge14"}
+
+{"tpl":"Z","save":"YB2011_0531.json","seed":14101,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p216ge6 z3:NORMAL:HRge10 z4:SOFT:K@p242ge14"}
+
+{"tpl":"Z","save":"YB2011_0531.json","seed":14102,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p216ge6 z3:NORMAL:HRge10 z4:SOFT:K@p242ge14"}
+
+{"tpl":"Z","save":"YB2011_0531.json","seed":14103,"period":{"games":10},"conds":"z1:HARD:Wge6 z2:HIGH:RBI@p216ge6 z3:NORMAL:HRge10 z4:SOFT:K@p242ge14"}
+
+{"tpl":"W","save":"S2009_0630.json","seed":14101,"period":{"games":15},"conds":"w1:HARD:hitGames@p348ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p380ge4"}
+
+{"tpl":"W","save":"S2009_0630.json","seed":14102,"period":{"games":15},"conds":"w1:HARD:hitGames@p348ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p380ge4"}
+
+{"tpl":"W","save":"S2009_0630.json","seed":14103,"period":{"games":15},"conds":"w1:HARD:hitGames@p348ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p380ge4"}
+
+{"tpl":"W","save":"D2016_0630.json","seed":14101,"period":{"games":15},"conds":"w1:HARD:hitGames@p147ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p181ge4"}
+
+{"tpl":"W","save":"D2016_0630.json","seed":14102,"period":{"games":15},"conds":"w1:HARD:hitGames@p147ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p181ge4"}
+
+{"tpl":"W","save":"D2016_0630.json","seed":14103,"period":{"games":15},"conds":"w1:HARD:hitGames@p147ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p181ge4"}
+
+{"tpl":"W","save":"F2025_0615.json","seed":14101,"period":{"games":15},"conds":"w1:HARD:hitGames@p494ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p528ge4"}
+
+{"tpl":"W","save":"F2025_0615.json","seed":14102,"period":{"games":15},"conds":"w1:HARD:hitGames@p494ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p528ge4"}
+
+{"tpl":"W","save":"F2025_0615.json","seed":14103,"period":{"games":15},"conds":"w1:HARD:hitGames@p494ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p528ge4"}
+
+{"tpl":"W","save":"YB2011_0531.json","seed":14101,"period":{"games":15},"conds":"w1:HARD:hitGames@p217ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p248ge4"}
+
+{"tpl":"W","save":"YB2011_0531.json","seed":14102,"period":{"games":15},"conds":"w1:HARD:hitGames@p217ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p248ge4"}
+
+{"tpl":"W","save":"YB2011_0531.json","seed":14103,"period":{"games":15},"conds":"w1:HARD:hitGames@p217ge12 w2:HIGH:ERAle3.2 w3:NORMAL:Lle6 w4:SOFT:SV@p248ge4"}
+
+{"tpl":"BL","save":"G2014_0630.json","seed":14201,"period":{"month":"2014-07"},"conds":"f1:HARD:Lge21 f2:HIGH:shutoutLge10 f3:HIGH:hitlessPA@p5ge40 f4:HARD:HR@p5none f5:HARD:slot@p10every f6:HARD:HR@p4none"}
+
+{"tpl":"BL","save":"G2014_0630.json","seed":14202,"period":{"month":"2014-07"},"conds":"f1:HARD:Lge21 f2:HIGH:shutoutLge10 f3:HIGH:hitlessPA@p5ge40 f4:HARD:HR@p5none f5:HARD:slot@p10every f6:HARD:HR@p4none"}
+
+{"tpl":"BL","save":"H2018_0531.json","seed":14201,"period":{"month":"2018-06"},"conds":"f1:HARD:Lge21 f2:HIGH:shutoutLge10 f3:HIGH:hitlessPA@p427ge40 f4:HARD:HR@p427none f5:HARD:slot@p423every f6:HARD:HR@p426none"}
+
+{"tpl":"BL","save":"H2018_0531.json","seed":14202,"period":{"month":"2018-06"},"conds":"f1:HARD:Lge21 f2:HIGH:shutoutLge10 f3:HIGH:hitlessPA@p427ge40 f4:HARD:HR@p427none f5:HARD:slot@p423every f6:HARD:HR@p426none"}
+
+{"tpl":"CL","save":"L2009_0531.json","seed":14301,"period":{"month":"2009-06"},"conds":"c1:HARD:closer@p786every c2:HIGH:SV@p786ge5 c3:HIGH:ERA@p780range c4:NORMAL:scorelessOuts@p791ge15"}
+
+{"tpl":"CL","save":"T2016_0531.json","seed":14301,"period":{"month":"2016-06"},"conds":"c1:HARD:closer@p112every c2:HIGH:SV@p112ge5 c3:HIGH:ERA@p106range c4:NORMAL:scorelessOuts@p115ge15"}
+
+{"tpl":"EA","save":"T2010_open.json","seed":14401,"period":{"season":true},"conds":"e1:HARD:Wrange e2:HIGH:HR@p72ge30 e3:HIGH:AVG@p74range e4:NORMAL:SV@p113ge30 e5:HARD:slot@p77every e6:NORMAL:winStreakge8"}
+
+{"tpl":"LT50","save":"C2007_open.json","seed":14501,"period":{"games":50},"conds":"l1:HARD:Wge30 l2:HIGH:HR@p284ge10 l3:NORMAL:W@p313ge5 l4:SOFT:shutoutWge2"}
+
+{"tpl":"LT100","save":"C2007_open.json","seed":14502,"period":{"games":100},"conds":"l1:HARD:Wge60 l2:HIGH:HR@p284ge20 l3:NORMAL:W@p313ge10 l4:SOFT:shutoutWge4"}
+
+{"tpl":"FF","save":"G2018dh_0531.json","seed":14601,"period":{"month":"2018-06"},"conds":"g1:HARD:Wge13 g2:HIGH:H@p8ge12 g3:NORMAL:RSge96 g4:SOFT:K@p38ge20"}
+
+{"tpl":"FF","save":"S2025_0531.json","seed":14601,"period":{"month":"2025-06"},"conds":"g1:HARD:Wge13 g2:HIGH:H@p357ge12 g3:NORMAL:RSge96 g4:SOFT:K@p385ge20"}
+
+{"tpl":"FF","save":"T2014_0531.json","seed":14601,"period":{"month":"2014-06"},"conds":"g1:HARD:Wge13 g2:HIGH:H@p83ge12 g3:NORMAL:RSge96 g4:SOFT:K@p118ge20"}
+
+{"tpl":"FG1","save":"M2016_0531.json","seed":14701,"period":{"games":10},"conds":"h1:HARD:Wge15"}
+
+{"tpl":"FG2","save":"M2016_0531.json","seed":14701,"period":{"games":10},"conds":"h1:HARD:Wge6 h2:HARD:Lge6"}
+
+{"tpl":"FG3","save":"M2016_0531.json","seed":14701,"period":{"games":10},"conds":"h1:HARD:W@p698ge1"}
+
+{"tpl":"FG4","save":"M2016_0531.json","seed":14701,"period":{"games":10},"conds":"h1:HARD:Wge10"}
+
