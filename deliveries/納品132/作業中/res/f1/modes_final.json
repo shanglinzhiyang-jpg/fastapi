@@ -1,0 +1,588 @@
+{
+ "f1:G": {
+  "files": 40,
+  "modeGames": {
+   "LOOKAHEAD": 28,
+   "INTENSIVE": 64,
+   "STANDARD": 721,
+   "STATE_GUARD": 1
+  },
+  "riskLetters": {
+   "W": 479,
+   "R": 798,
+   "S": 2348,
+   "C": 29,
+   "I": 40
+  },
+  "examples": {
+   "LOOKAHEAD|streak": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 1,
+    "date": "2004-06-01",
+    "how": "wants",
+    "tried": 383,
+    "res": "L",
+    "asc": {
+     "m": "LOOKAHEAD",
+     "m0": "STANDARD",
+     "p": "INTENSIVE",
+     "why": "streak",
+     "sw": [
+      [
+       8,
+       "STANDARD",
+       "INTENSIVE",
+       "hm:f2,f3"
+      ],
+      [
+       383,
+       "INTENSIVE",
+       "LOOKAHEAD",
+       "streak"
+      ]
+     ],
+     "la": "run:streak/27/0/s1",
+     "b": 4590,
+     "cw": "wants",
+     "risk": [
+      "f1:W~",
+      "f2:W~",
+      "f3:W~",
+      "f4:W~",
+      "f5:W~",
+      "f6:W~"
+     ]
+    }
+   },
+   "INTENSIVE|hm": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 4,
+    "date": "2004-06-04",
+    "how": "wants",
+    "tried": 33,
+    "res": "L",
+    "asc": {
+     "m": "INTENSIVE",
+     "m0": "STANDARD",
+     "p": "STANDARD",
+     "why": "hm:f2,f3",
+     "sw": [
+      [
+       1,
+       "STANDARD",
+       "INTENSIVE",
+       "hm:f2,f3"
+      ]
+     ],
+     "la": "skip:v3rule",
+     "b": 4453,
+     "ru": 8,
+     "cw": "wants",
+     "risk": [
+      "f1:R0.1567~",
+      "f2:W0.6375~",
+      "f3:R0.0079~",
+      "f4:S0.993~",
+      "f5:S1~",
+      "f6:R0.414~"
+     ]
+    }
+   },
+   "STANDARD|default": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 8,
+    "date": "2004-06-10",
+    "how": "enough",
+    "tried": 19,
+    "res": "L",
+    "asc": {
+     "m": "STANDARD",
+     "m0": "STANDARD",
+     "p": "LOOKAHEAD",
+     "why": "default",
+     "la": "skip:v3rule",
+     "b": 4360,
+     "ru": 8,
+     "cw": "enough:ei",
+     "risk": [
+      "f1:R0.0829",
+      "f2:R0.4472",
+      "f3:R0.1263",
+      "f4:S0.9956",
+      "f5:S1",
+      "f6:W0.7666"
+     ]
+    }
+   },
+   "LOOKAHEAD|injury": {
+    "set": "BL_G2004_0531_13202",
+    "g": 13,
+    "date": "2004-06-16",
+    "how": "enough",
+    "tried": 9,
+    "res": "L",
+    "asc": {
+     "m": "LOOKAHEAD",
+     "m0": "STANDARD",
+     "p": "STANDARD",
+     "why": "injury",
+     "sw": [
+      [
+       9,
+       "STANDARD",
+       "LOOKAHEAD",
+       "injury"
+      ]
+     ],
+     "la": "run:injury/18/0/s1",
+     "b": 2941,
+     "cw": "enough:ei",
+     "risk": [
+      "f1:R0.3421",
+      "f2:W0.7382",
+      "f3:S",
+      "f4:R0.5687",
+      "f5:S1",
+      "f6:W0.6313"
+     ]
+    }
+   },
+   "LOOKAHEAD|schedule": {
+    "set": "FF_F2008_0531_13601",
+    "g": 21,
+    "date": "2008-06-26",
+    "how": "wants",
+    "tried": 2,
+    "res": "W",
+    "asc": {
+     "m": "LOOKAHEAD",
+     "m0": "STANDARD",
+     "p": "STANDARD",
+     "why": "schedule",
+     "sw": [
+      [
+       2,
+       "STANDARD",
+       "LOOKAHEAD",
+       "schedule"
+      ]
+     ],
+     "la": "run:schedule/18/0/s1",
+     "b": 2951,
+     "cw": "wants",
+     "risk": [
+      "g1:S1",
+      "g2:S",
+      "g3:S0.9958",
+      "g4:S"
+     ]
+    }
+   },
+   "STATE_GUARD|injHold": {
+    "set": "W_G2004_0531_13101",
+    "g": 4,
+    "date": "2004-06-04",
+    "how": "wants",
+    "tried": 5,
+    "res": "W",
+    "asc": {
+     "m": "STATE_GUARD",
+     "m0": "STANDARD",
+     "p": "STANDARD",
+     "why": "injHold:w1",
+     "sw": [
+      [
+       1,
+       "STANDARD",
+       "STATE_GUARD",
+       "injHold:w1"
+      ]
+     ],
+     "la": "skip:v3rule",
+     "b": 381,
+     "cw": "wants",
+     "risk": [
+      "w1:W0.6189~",
+      "w2:S0.9746~",
+      "w3:S0.9999~",
+      "w4:R0.1216~"
+     ],
+     "iw": {
+      "n": 1,
+      "first": 1,
+      "extra": 4,
+      "imp": [
+       "w1"
+      ],
+      "worse": false
+     }
+    }
+   }
+  },
+  "riskExamples": {
+   "C": {
+    "set": "CL_YB2008_0531_13301",
+    "g": 7,
+    "date": "2008-06-09",
+    "how": "wants",
+    "tried": 1,
+    "res": "W",
+    "asc": {
+     "m": "STANDARD",
+     "m0": "STANDARD",
+     "p": null,
+     "why": "default",
+     "la": "skip:v3rule",
+     "b": 1491,
+     "cw": "wants",
+     "risk": [
+      "c1:C0.5",
+      "c2:R0.5",
+      "c3:R0.5",
+      "c4:R0.5"
+     ]
+    }
+   },
+   "I": {
+    "set": "EA_S2004_open_13401",
+    "g": 114,
+    "date": "2004-09-01",
+    "how": "enough",
+    "tried": 4,
+    "res": "L",
+    "asc": {
+     "m": "LOOKAHEAD",
+     "m0": "STANDARD",
+     "p": "STANDARD",
+     "why": "injury",
+     "sw": [
+      [
+       4,
+       "STANDARD",
+       "LOOKAHEAD",
+       "injury"
+      ]
+     ],
+     "la": "run:injury/27/1/s1",
+     "b": 1816,
+     "cw": "enough:ei",
+     "risk": [
+      "e1:S0.9349",
+      "e2:S1",
+      "e3:S1",
+      "e4:I",
+      "e5:S1",
+      "e6:W0.7785"
+     ]
+    }
+   }
+  }
+ },
+ "f1:Gall": {
+  "files": 36,
+  "modeGames": {
+   "LOOKAHEAD": 30,
+   "INTENSIVE": 37,
+   "STANDARD": 399,
+   "ENDGAME": 128,
+   "ECONOMY": 209,
+   "STATE_GUARD": 1
+  },
+  "riskLetters": {
+   "W": 469,
+   "S": 2372,
+   "R": 782,
+   "C": 25,
+   "I": 36
+  },
+  "examples": {
+   "LOOKAHEAD|streak": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 1,
+    "date": "2004-06-01",
+    "how": "wants",
+    "tried": 383,
+    "res": "L",
+    "asc": {
+     "m": "LOOKAHEAD",
+     "m0": "STANDARD",
+     "p": "INTENSIVE",
+     "why": "streak",
+     "sw": [
+      [
+       8,
+       "STANDARD",
+       "INTENSIVE",
+       "hm:f3"
+      ],
+      [
+       383,
+       "INTENSIVE",
+       "LOOKAHEAD",
+       "streak"
+      ]
+     ],
+     "la": "run:streak/15/0/s1",
+     "b": 4602,
+     "cw": "wants",
+     "risk": [
+      "f1:W~",
+      "f2:W~",
+      "f3:W~",
+      "f4:W~",
+      "f5:W~",
+      "f6:W~"
+     ]
+    }
+   },
+   "INTENSIVE|hm": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 3,
+    "date": "2004-06-03",
+    "how": "wants",
+    "tried": 20,
+    "res": "L",
+    "asc": {
+     "m": "INTENSIVE",
+     "m0": "STANDARD",
+     "p": "STANDARD",
+     "why": "hm:f3",
+     "sw": [
+      [
+       10,
+       "STANDARD",
+       "INTENSIVE",
+       "hm:f3"
+      ]
+     ],
+     "la": "skip:noNear",
+     "b": 4558,
+     "ru": 8,
+     "cw": "wants",
+     "dfr": [
+      "f2:lowConf"
+     ],
+     "risk": [
+      "f1:W0.8401~",
+      "f2:R0~",
+      "f3:R0.2628~",
+      "f4:S1~",
+      "f5:S1~",
+      "f6:S0.9874~"
+     ]
+    }
+   },
+   "STANDARD|default": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 9,
+    "date": "2004-06-11",
+    "how": "enough",
+    "tried": 1,
+    "res": "L",
+    "asc": {
+     "m": "STANDARD",
+     "m0": "STANDARD",
+     "p": "LOOKAHEAD",
+     "why": "default",
+     "la": "skip:noNear",
+     "b": 4330,
+     "ru": 1,
+     "cw": "enough:ei",
+     "risk": [
+      "f1:S0.9924",
+      "f2:W0.8664",
+      "f3:R0.2541",
+      "f4:S1",
+      "f5:S1",
+      "f6:S0.9974"
+     ]
+    }
+   },
+   "LOOKAHEAD|injury": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 16,
+    "date": "2004-06-20",
+    "how": "enough",
+    "tried": 204,
+    "res": "L",
+    "asc": {
+     "m": "LOOKAHEAD",
+     "m0": "STANDARD",
+     "p": "INTENSIVE",
+     "why": "injury",
+     "sw": [
+      [
+       13,
+       "STANDARD",
+       "INTENSIVE",
+       "hm:f2"
+      ],
+      [
+       204,
+       "INTENSIVE",
+       "LOOKAHEAD",
+       "injury"
+      ]
+     ],
+     "la": "run:injury/30/1/s2",
+     "b": 3845,
+     "ru": 8,
+     "cw": "enough:defer",
+     "dfr": [
+      "f2:rare"
+     ],
+     "risk": [
+      "f1:S0.9999",
+      "f2:W0.6021",
+      "f3:W0.6112",
+      "f4:S1",
+      "f5:S1",
+      "f6:S0.9998"
+     ]
+    }
+   },
+   "ENDGAME|rest": {
+    "set": "BL_Bu2004_0531_13201",
+    "g": 22,
+    "date": "2004-06-28",
+    "how": "wants",
+    "tried": 75,
+    "res": "L",
+    "asc": {
+     "m": "ENDGAME",
+     "m0": "ENDGAME",
+     "p": "STANDARD",
+     "why": "rest3",
+     "la": "skip:noNear",
+     "b": 3711,
+     "cw": "wants",
+     "risk": [
+      "f1:S1",
+      "f2:S0.9595",
+      "f3:S",
+      "f4:S1",
+      "f5:S1",
+      "f6:S1"
+     ]
+    }
+   },
+   "ECONOMY|upperSafe": {
+    "set": "EA_S2004_open_13401",
+    "g": 97,
+    "date": "2004-08-07",
+    "how": "enough",
+    "tried": 4,
+    "res": "L",
+    "asc": {
+     "m": "ECONOMY",
+     "m0": "ECONOMY",
+     "p": "STANDARD",
+     "why": "upperSafe",
+     "la": "skip:injury:noDiff",
+     "b": 3769,
+     "cw": "enough:ei",
+     "risk": [
+      "e1:S0.9291",
+      "e2:S",
+      "e3:S1",
+      "e4:R0",
+      "e5:S1",
+      "e6:S0.9088"
+     ]
+    }
+   },
+   "STATE_GUARD|injHold": {
+    "set": "W_G2004_0531_13101",
+    "g": 4,
+    "date": "2004-06-04",
+    "how": "wants",
+    "tried": 5,
+    "res": "W",
+    "asc": {
+     "m": "STATE_GUARD",
+     "m0": "STANDARD",
+     "p": "STANDARD",
+     "why": "injHold:w1",
+     "sw": [
+      [
+       1,
+       "STANDARD",
+       "STATE_GUARD",
+       "injHold:w1"
+      ]
+     ],
+     "la": "skip:noReason",
+     "b": 381,
+     "cw": "wants",
+     "risk": [
+      "w1:W0.8249~",
+      "w2:S0.9984~",
+      "w3:S1~",
+      "w4:R0.2062~"
+     ],
+     "iw": {
+      "n": 1,
+      "first": 1,
+      "extra": 4,
+      "imp": [
+       "w1"
+      ],
+      "worse": false
+     }
+    }
+   }
+  },
+  "riskExamples": {
+   "C": {
+    "set": "BL_G2004_0531_13202",
+    "g": 23,
+    "date": "2004-06-29",
+    "how": "wants",
+    "tried": 3,
+    "res": "L",
+    "asc": {
+     "m": "ENDGAME",
+     "m0": "ENDGAME",
+     "p": null,
+     "why": "rest2",
+     "la": "skip:noNear",
+     "b": 3882,
+     "cw": "wants",
+     "risk": [
+      "f1:C0.5951",
+      "f2:S",
+      "f3:S",
+      "f4:R0.5142",
+      "f5:S0.999",
+      "f6:R0.5532"
+     ]
+    }
+   },
+   "I": {
+    "set": "EA_S2004_open_13401",
+    "g": 120,
+    "date": "2004-09-07",
+    "how": "wants",
+    "tried": 1,
+    "res": "W",
+    "asc": {
+     "m": "STANDARD",
+     "m0": "STANDARD",
+     "p": "ECONOMY",
+     "why": "default",
+     "la": "skip:noNear",
+     "b": 3710,
+     "cw": "wants",
+     "risk": [
+      "e1:S0.9997",
+      "e2:S",
+      "e3:S0.9999",
+      "e4:I",
+      "e5:S1",
+      "e6:S"
+     ]
+    }
+   }
+  }
+ }
+}
