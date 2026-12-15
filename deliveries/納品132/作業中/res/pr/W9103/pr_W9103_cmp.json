@@ -1,0 +1,49 @@
+{
+ "ledgerSame": true,
+ "games": [
+  15,
+  15
+ ],
+ "firstDiff": null,
+ "triesSame": true,
+ "tries": [
+  32,
+  32
+ ],
+ "la": [
+  null,
+  null
+ ],
+ "rebuilds": [
+  0,
+  0
+ ],
+ "stateSame": true,
+ "ascSame": true,
+ "result": [
+  "achieved",
+  "achieved"
+ ],
+ "condsSame": true,
+ "stops": 3,
+ "kinds": [
+  [
+   "1_pauseInHold_0",
+   "pause:pauseInHold(STATE_GUARD)"
+  ],
+  [
+   "2_killAtTry_0",
+   "kill:killAtTry(STANDARD)"
+  ],
+  [
+   "3_killBeforeCommit_0",
+   "kill:killBeforeCommit(STANDARD)"
+  ],
+  [
+   "9_end_0",
+   "done"
+  ]
+ ],
+ "resumes": 3,
+ "pass": true
+}

@@ -1,0 +1,792 @@
+{
+ "spec": {
+  "period": {
+   "games": 15
+  },
+  "maxTries": 400,
+  "onBudget": "playOut",
+  "conditions": [
+   {
+    "id": "w1",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "hitGames",
+    "op": "ge",
+    "value": 12,
+    "player": "p767"
+   },
+   {
+    "id": "w2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "ERA",
+    "op": "le",
+    "value": 3.2
+   },
+   {
+    "id": "w3",
+    "tier": "NORMAL",
+    "type": "team",
+    "stat": "L",
+    "op": "le",
+    "value": 6
+   },
+   {
+    "id": "w4",
+    "tier": "SOFT",
+    "type": "pitcher",
+    "stat": "SV",
+    "op": "ge",
+    "value": 4,
+    "player": "p800"
+   }
+  ],
+  "seed": 9103,
+  "signals": false,
+  "template": "W",
+  "save": "L2018_0531.json",
+  "searchVersion": 3
+ },
+ "plan": {
+  "requestId": null,
+  "command": "campaignPlan",
+  "engineVersion": "1.0.0",
+  "ms": 9,
+  "ok": true,
+  "feasibility": {
+   "status": "ok",
+   "issues": []
+  },
+  "period": {
+   "games": 15,
+   "from": "2018-06-01",
+   "to": "2018-06-19",
+   "schedule": [
+    {
+     "round": 47,
+     "date": "2018-06-01",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 48,
+     "date": "2018-06-02",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 49,
+     "date": "2018-06-03",
+     "home": true,
+     "opp": "D"
+    },
+    {
+     "round": 50,
+     "date": "2018-06-04",
+     "home": false,
+     "opp": "T"
+    },
+    {
+     "round": 51,
+     "date": "2018-06-05",
+     "home": false,
+     "opp": "T"
+    },
+    {
+     "round": 52,
+     "date": "2018-06-07",
+     "home": false,
+     "opp": "T"
+    },
+    {
+     "round": 53,
+     "date": "2018-06-08",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 54,
+     "date": "2018-06-10",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 55,
+     "date": "2018-06-11",
+     "home": true,
+     "opp": "G"
+    },
+    {
+     "round": 56,
+     "date": "2018-06-12",
+     "home": true,
+     "opp": "M"
+    },
+    {
+     "round": 57,
+     "date": "2018-06-13",
+     "home": true,
+     "opp": "F"
+    },
+    {
+     "round": 58,
+     "date": "2018-06-14",
+     "home": true,
+     "opp": "F"
+    },
+    {
+     "round": 59,
+     "date": "2018-06-16",
+     "home": true,
+     "opp": "F"
+    },
+    {
+     "round": 60,
+     "date": "2018-06-17",
+     "home": false,
+     "opp": "Bu"
+    },
+    {
+     "round": 61,
+     "date": "2018-06-19",
+     "home": false,
+     "opp": "Bu"
+    }
+   ]
+  },
+  "strategy": "smart",
+  "budget": {
+   "maxTries": 400,
+   "perGameBase": 26
+  },
+  "seed": 9103,
+  "conditions": [
+   {
+    "id": "w1",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "hitGames",
+    "player": "p767",
+    "name": "秋山 翔吾",
+    "status": "pending",
+    "remainingGames": 15,
+    "value": 0,
+    "current": 0,
+    "occurrences": 0,
+    "target": {
+     "length": 12,
+     "count": 1
+    },
+    "need": 1,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "w2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "ERA",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 15,
+    "value": null,
+    "target": [
+     null,
+     3.2
+    ],
+    "totals": {
+     "n": [
+      0
+     ],
+     "d": [
+      0
+     ]
+    },
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "w3",
+    "tier": "NORMAL",
+    "type": "team",
+    "stat": "L",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 15,
+    "value": 0,
+    "target": [
+     null,
+     6
+    ],
+    "room": 6,
+    "window": "period",
+    "feasibility": "ok"
+   },
+   {
+    "id": "w4",
+    "tier": "SOFT",
+    "type": "pitcher",
+    "stat": "SV",
+    "player": "p800",
+    "name": "ヒース",
+    "status": "pending",
+    "remainingGames": 15,
+    "value": 0,
+    "target": [
+     4,
+     null
+    ],
+    "need": 4,
+    "slack": 11,
+    "pace": {
+     "played": 0,
+     "of": 15,
+     "expectedNow": 0
+    },
+    "window": "period",
+    "feasibility": "ok"
+   }
+  ],
+  "settingsToApply": []
+ },
+ "t0": "2026-11-18T11:06:40.000Z",
+ "start": {
+  "requestId": null,
+  "command": "campaignStart",
+  "engineVersion": "1.0.0",
+  "ms": 25058,
+  "ok": true,
+  "started": true,
+  "id": "cmp-238f",
+  "status": "blocked",
+  "strategy": "smart",
+  "searchVersion": 3,
+  "period": {
+   "games": 15,
+   "from": "2018-06-01",
+   "to": "2018-06-19"
+  },
+  "gamesCommitted": 5,
+  "date": "2018-06-07",
+  "tries": 19,
+  "accepted": 5,
+  "rejected": 14,
+  "rebuilds": 0,
+  "errors": 0,
+  "budget": {
+   "maxTries": 400,
+   "left": 381
+  },
+  "searchOptions": {
+   "sample": true,
+   "budget": false,
+   "lookahead": true,
+   "state": true,
+   "laK": 3,
+   "laM": 8,
+   "laDepth": 1,
+   "laM2": 3,
+   "laVerify": false
+  },
+  "engineGames": 19,
+  "lookahead": {
+   "games": 0,
+   "runs": 0,
+   "changed": 0,
+   "reused": 0,
+   "mismatch": 0,
+   "ms": 0
+  },
+  "avgTryMs": 1181,
+  "elapsedSec": 24,
+  "memory": {
+   "maxRssMB": 1021.3,
+   "maxHeapMB": 407.9,
+   "rssMB": 1042.4,
+   "heapMB": 255.7,
+   "releases": 0,
+   "poolRecords": 19
+  },
+  "current": {
+   "game": 6,
+   "tries": 10,
+   "best": {
+    "try": 5,
+    "seed": 1522043231,
+    "admissible": false
+   }
+  },
+  "method": "smart",
+  "stop": {
+   "reason": "blocked",
+   "at": "2026-12-15T04:07:09.985Z",
+   "games": 5,
+   "tries": 19
+  },
+  "checkpoint": {
+   "file": "state-0005.json.gz",
+   "sha256": "934647ce303563d8a945d82f8ac70a7d9d9e8f6e919c28d07ab9b3fa8644e468",
+   "games": 5,
+   "at": "2026-12-15T04:07:10.092Z"
+  },
+  "conditions": [
+   {
+    "id": "w1",
+    "tier": "HARD",
+    "type": "batter",
+    "stat": "hitGames",
+    "player": "p767",
+    "name": "秋山 翔吾",
+    "status": "pending",
+    "remainingGames": 10,
+    "value": 2,
+    "current": 2,
+    "occurrences": 0,
+    "target": {
+     "length": 12,
+     "count": 1
+    },
+    "need": 1,
+    "estimate": 0
+   },
+   {
+    "id": "w2",
+    "tier": "HIGH",
+    "type": "team",
+    "stat": "ERA",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 10,
+    "value": 3.1304,
+    "target": [
+     null,
+     3.2
+    ],
+    "totals": {
+     "n": [
+      16
+     ],
+     "d": [
+      138
+     ]
+    },
+    "estimate": 0.9669
+   },
+   {
+    "id": "w3",
+    "tier": "NORMAL",
+    "type": "team",
+    "stat": "L",
+    "player": null,
+    "name": null,
+    "status": "pending",
+    "remainingGames": 10,
+    "value": 0,
+    "target": [
+     null,
+     6
+    ],
+    "room": 6,
+    "estimate": 1
+   },
+   {
+    "id": "w4",
+    "tier": "SOFT",
+    "type": "pitcher",
+    "stat": "SV",
+    "player": "p800",
+    "name": "ヒース",
+    "status": "met",
+    "remainingGames": 10,
+    "value": 4,
+    "target": [
+     4,
+     null
+    ],
+    "need": 0,
+    "slack": 10,
+    "estimate": 1,
+    "pace": {
+     "played": 5,
+     "of": 15,
+     "expectedNow": 1.3333
+    }
+   }
+  ],
+  "final": null,
+  "warnings": []
+ },
+ "verify": {
+  "requestId": null,
+  "command": "campaignVerify",
+  "engineVersion": "1.0.0",
+  "ms": 190,
+  "ok": true,
+  "checks": [
+   {
+    "name": "team.standings",
+    "ok": true,
+    "detail": {
+     "official": [
+      5,
+      0,
+      0,
+      30,
+      17
+     ],
+     "ledger": [
+      5,
+      0,
+      0,
+      30,
+      17
+     ]
+    }
+   },
+   {
+    "name": "log.games",
+    "ok": true,
+    "detail": {
+     "log": 5,
+     "ledger": 5
+    }
+   },
+   {
+    "name": "conditions.recomputed",
+    "ok": true,
+    "detail": {
+     "mismatches": 0,
+     "detail": []
+    }
+   },
+   {
+    "name": "pa.sequence",
+    "ok": true,
+    "detail": {
+     "paMismatchTries": 0,
+     "committedGamesWithMismatch": 0
+    }
+   },
+   {
+    "name": "checkpoint.sha256",
+    "ok": true,
+    "detail": {
+     "file": "state-0005.json.gz",
+     "sha256": "934647ce303563d8a945d82f8ac70a7d9d9e8f6e919c28d07ab9b3fa8644e468",
+     "error": null
+    }
+   },
+   {
+    "name": "checkpoint.equalsLive",
+    "ok": true,
+    "detail": {
+     "live": "934647ce303563d8a945d82f8ac70a7d9d9e8f6e919c28d07ab9b3fa8644e468",
+     "checkpoint": "934647ce303563d8a945d82f8ac70a7d9d9e8f6e919c28d07ab9b3fa8644e468",
+     "checkpointGames": 5,
+     "games": 5
+    }
+   }
+  ]
+ },
+ "report": {
+  "requestId": null,
+  "command": "campaignReport",
+  "engineVersion": "1.0.0",
+  "ms": 0,
+  "ok": true,
+  "report": {
+   "id": "cmp-238f",
+   "status": "blocked",
+   "resultText": "HARD を守れる候補が見つからず止めた（確定していない）",
+   "final": null,
+   "progress": {
+    "id": "cmp-238f",
+    "status": "blocked",
+    "strategy": "smart",
+    "searchVersion": 3,
+    "period": {
+     "games": 15,
+     "from": "2018-06-01",
+     "to": "2018-06-19"
+    },
+    "gamesCommitted": 5,
+    "date": "2018-06-07",
+    "tries": 19,
+    "accepted": 5,
+    "rejected": 14,
+    "rebuilds": 0,
+    "errors": 0,
+    "budget": {
+     "maxTries": 400,
+     "left": 381
+    },
+    "searchOptions": {
+     "sample": true,
+     "budget": false,
+     "lookahead": true,
+     "state": true,
+     "laK": 3,
+     "laM": 8,
+     "laDepth": 1,
+     "laM2": 3,
+     "laVerify": false
+    },
+    "engineGames": 19,
+    "lookahead": {
+     "games": 0,
+     "runs": 0,
+     "changed": 0,
+     "reused": 0,
+     "mismatch": 0,
+     "ms": 0
+    },
+    "avgTryMs": 1181,
+    "elapsedSec": 24,
+    "memory": {
+     "maxRssMB": 1021.3,
+     "maxHeapMB": 407.9,
+     "rssMB": 1042.4,
+     "heapMB": 255.6,
+     "releases": 0,
+     "poolRecords": 19
+    },
+    "current": {
+     "game": 6,
+     "tries": 10,
+     "best": {
+      "try": 5,
+      "seed": 1522043231,
+      "admissible": false
+     }
+    },
+    "method": "smart",
+    "stop": {
+     "reason": "blocked",
+     "at": "2026-12-15T04:07:09.985Z",
+     "games": 5,
+     "tries": 19
+    },
+    "checkpoint": {
+     "file": "state-0005.json.gz",
+     "sha256": "934647ce303563d8a945d82f8ac70a7d9d9e8f6e919c28d07ab9b3fa8644e468",
+     "games": 5,
+     "at": "2026-12-15T04:07:10.092Z"
+    },
+    "conditions": [
+     {
+      "id": "w1",
+      "tier": "HARD",
+      "type": "batter",
+      "stat": "hitGames",
+      "player": "p767",
+      "name": "秋山 翔吾",
+      "status": "pending",
+      "remainingGames": 10,
+      "value": 2,
+      "current": 2,
+      "occurrences": 0,
+      "target": {
+       "length": 12,
+       "count": 1
+      },
+      "need": 1,
+      "estimate": 0
+     },
+     {
+      "id": "w2",
+      "tier": "HIGH",
+      "type": "team",
+      "stat": "ERA",
+      "player": null,
+      "name": null,
+      "status": "pending",
+      "remainingGames": 10,
+      "value": 3.1304,
+      "target": [
+       null,
+       3.2
+      ],
+      "totals": {
+       "n": [
+        16
+       ],
+       "d": [
+        138
+       ]
+      },
+      "estimate": 0.9669
+     },
+     {
+      "id": "w3",
+      "tier": "NORMAL",
+      "type": "team",
+      "stat": "L",
+      "player": null,
+      "name": null,
+      "status": "pending",
+      "remainingGames": 10,
+      "value": 0,
+      "target": [
+       null,
+       6
+      ],
+      "room": 6,
+      "estimate": 1
+     },
+     {
+      "id": "w4",
+      "tier": "SOFT",
+      "type": "pitcher",
+      "stat": "SV",
+      "player": "p800",
+      "name": "ヒース",
+      "status": "met",
+      "remainingGames": 10,
+      "value": 4,
+      "target": [
+       4,
+       null
+      ],
+      "need": 0,
+      "slack": 10,
+      "estimate": 1,
+      "pace": {
+       "played": 5,
+       "of": 15,
+       "expectedNow": 1.3333
+      }
+     }
+    ]
+   },
+   "games": [
+    {
+     "g": 1,
+     "date": "2018-06-01",
+     "opp": "D",
+     "home": true,
+     "score": "8-3",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 2,
+     "date": "2018-06-02",
+     "opp": "D",
+     "home": true,
+     "score": "6-1",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 3,
+     "date": "2018-06-03",
+     "opp": "D",
+     "home": true,
+     "score": "6-5",
+     "res": "W",
+     "tried": 3,
+     "chosenTry": 3,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 4,
+     "date": "2018-06-04",
+     "opp": "T",
+     "home": false,
+     "score": "5-4",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "ideal",
+     "rebuilt": false
+    },
+    {
+     "g": 5,
+     "date": "2018-06-05",
+     "opp": "T",
+     "home": false,
+     "score": "5-4",
+     "res": "W",
+     "tried": 1,
+     "chosenTry": 1,
+     "how": "wants",
+     "rebuilt": false
+    }
+   ],
+   "blocked": {
+    "game": 6,
+    "tries": 10,
+    "reason": "PLAYER_ABSENT",
+    "absent": [
+     "p767"
+    ],
+    "nearest": {
+     "try": 5,
+     "seed": 1522043231,
+     "hardViolations": 1,
+     "violated": [
+      "w1"
+     ]
+    }
+   },
+   "warnings": [],
+   "settings": {
+    "applied": [],
+    "restored": false
+   },
+   "errors": [],
+   "replayMismatch": 0,
+   "paMismatchTries": 0,
+   "unmet": [
+    {
+     "id": "w1",
+     "tier": "HARD",
+     "value": 2,
+     "target": {
+      "length": 12,
+      "count": 1
+     },
+     "status": "pending",
+     "reason": "期間が終わっていない（途中）"
+    },
+    {
+     "id": "w2",
+     "tier": "HIGH",
+     "value": 3.1304,
+     "target": [
+      null,
+      3.2
+     ],
+     "status": "pending",
+     "reason": "期間が終わっていない（途中）"
+    },
+    {
+     "id": "w3",
+     "tier": "NORMAL",
+     "value": 0,
+     "target": [
+      null,
+      6
+     ],
+     "status": "pending",
+     "reason": "期間が終わっていない（途中）"
+    }
+   ]
+  }
+ },
+ "ms": 26938.602476000786,
+ "peakHeapMB": 658.8,
+ "peakRssMB": 1042.4,
+ "maxRssMB": 1042.8,
+ "errors": []
+}

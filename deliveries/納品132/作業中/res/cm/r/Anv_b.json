@@ -1,0 +1,73 @@
+{
+ "mode": "resume",
+ "ok": true,
+ "err": null,
+ "status": "achieved",
+ "stop": {
+  "reason": "done",
+  "at": "2026-12-15T04:11:19.992Z",
+  "games": 1,
+  "tries": 11
+ },
+ "tries": 11,
+ "games": 1,
+ "warnings": [
+  "いまの状態は区切りと同じ"
+ ],
+ "final": {
+  "result": "achieved",
+  "conds": [
+   [
+    "a2",
+    "met",
+    1
+   ]
+  ]
+ },
+ "seeds": [
+  [
+   1,
+   1616302872,
+   11,
+   11,
+   "ideal",
+   0,
+   "3426fed35a5312fb7564f378610975f8ca27a9db38c48d4a5bf92596ec351e2c"
+  ]
+ ],
+ "stateSha": "29e93822317bb887dce58305b822ee255758d7060b25b073658b9e1a04bac632",
+ "verify": [
+  [
+   "team.standings",
+   true
+  ],
+  [
+   "log.games",
+   true
+  ],
+  [
+   "conditions.recomputed",
+   true
+  ],
+  [
+   "pa.sequence",
+   true
+  ],
+  [
+   "checkpoint.sha256",
+   true
+  ],
+  [
+   "checkpoint.equalsLive",
+   true
+  ],
+  [
+   "replay.games",
+   true
+  ],
+  [
+   "replay",
+   true
+  ]
+ ]
+}

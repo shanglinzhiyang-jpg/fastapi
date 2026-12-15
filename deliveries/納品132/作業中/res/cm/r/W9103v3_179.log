@@ -1,0 +1,1 @@
+{"ok":true,"status":"blocked","result":null,"byTier":null,"tries":19,"games":5,"rebuilds":0,"avgTryMs":1181,"elapsedSec":24,"stop":"blocked","verifyN":6,"verifyFails":[],"sec":26.9,"maxRssMB":1042.8,"peakHeapMB":658.8,"errors":0}

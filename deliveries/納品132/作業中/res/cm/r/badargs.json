@@ -1,0 +1,93 @@
+{
+ "pass": true,
+ "res": [
+  {
+   "name": "v1+searchOptions",
+   "want": "BAD_ARGS",
+   "got": "BAD_ARGS",
+   "pass": true,
+   "msg": "searchOptions は searchVersion 3・4 のときだけ使えます",
+   "specSearchVersion": null
+  },
+  {
+   "name": "v2+searchOptions",
+   "want": "BAD_ARGS",
+   "got": "BAD_ARGS",
+   "pass": true,
+   "msg": "searchOptions は searchVersion 3・4 のときだけ使えます",
+   "specSearchVersion": null
+  },
+  {
+   "name": "v3+asc",
+   "want": "BAD_ARGS",
+   "got": "BAD_ARGS",
+   "pass": true,
+   "msg": "searchOptions.asc は searchVersion 4 のときだけ使えます",
+   "specSearchVersion": null
+  },
+  {
+   "name": "v4+asc配列",
+   "want": "BAD_ARGS",
+   "got": "BAD_ARGS",
+   "pass": true,
+   "msg": "searchOptions.asc はオブジェクト（laGate・defer・dep・modes・stage を false で切れる）",
+   "specSearchVersion": null
+  },
+  {
+   "name": "v4+asc文字",
+   "want": "BAD_ARGS",
+   "got": "BAD_ARGS",
+   "pass": true,
+   "msg": "searchOptions.asc はオブジェクト（laGate・defer・dep・modes・stage を false で切れる）",
+   "specSearchVersion": null
+  },
+  {
+   "name": "v5",
+   "want": "BAD_ARGS",
+   "got": "BAD_ARGS",
+   "pass": true,
+   "msg": "searchVersion は 1（納品130a までの探索）・2（既定：出場の見こみ・段の許容幅・期待される改善量で止める）・3（納品131：見本の重み・予算の配り方・先読み・状態の見こみ）・4（納品132：探索方式の自動選択 ASC）",
+   "specSearchVersion": null
+  },
+  {
+   "name": "v4+searchOptions配列",
+   "want": "BAD_ARGS",
+   "got": "BAD_ARGS",
+   "pass": true,
+   "msg": "searchOptions はオブジェクト",
+   "specSearchVersion": null
+  },
+  {
+   "name": "v4 asc 全部 false",
+   "want": "ok",
+   "got": "ok",
+   "pass": true,
+   "msg": null,
+   "specSearchVersion": 4
+  },
+  {
+   "name": "v4",
+   "want": "ok",
+   "got": "ok",
+   "pass": true,
+   "msg": null,
+   "specSearchVersion": 4
+  },
+  {
+   "name": "v3",
+   "want": "ok",
+   "got": "ok",
+   "pass": true,
+   "msg": null,
+   "specSearchVersion": 3
+  },
+  {
+   "name": "版なし",
+   "want": "ok",
+   "got": "ok",
+   "pass": true,
+   "msg": null,
+   "specSearchVersion": 2
+  }
+ ]
+}

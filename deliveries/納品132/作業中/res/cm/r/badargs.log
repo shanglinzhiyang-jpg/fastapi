@@ -1,0 +1,11 @@
+PASS v1+searchOptions BAD_ARGS
+PASS v2+searchOptions BAD_ARGS
+PASS v3+asc BAD_ARGS
+PASS v4+asc配列 BAD_ARGS
+PASS v4+asc文字 BAD_ARGS
+PASS v5 BAD_ARGS
+PASS v4+searchOptions配列 BAD_ARGS
+PASS v4 asc 全部 false ok
+PASS v4 ok
+PASS v3 ok
+PASS 版なし ok
